@@ -74,7 +74,6 @@ To quickly get a glimpse of the [code coverage status of our repositories](https
 | [profile](https://github.com/ultralytics/profile)                   | [![codecov](https://codecov.io/github/ultralytics/profile/branch/main/graph/badge.svg)](https://app.codecov.io/github/ultralytics/profile)                   | <a href="https://app.codecov.io/github/ultralytics/profile">[profile Codecov sunburst]</a>                            |
 | [template](https://github.com/ultralytics/template)                 | [![codecov](https://codecov.io/github/ultralytics/template/branch/main/graph/badge.svg)](https://app.codecov.io/github/ultralytics/template)                 | <a href="https://app.codecov.io/github/ultralytics/template">[template Codecov sunburst]</a>                         |
 | [template-rust](https://github.com/ultralytics/template-rust)       | [![codecov](https://codecov.io/github/ultralytics/template-rust/branch/main/graph/badge.svg)](https://app.codecov.io/github/ultralytics/template-rust)       | <a href="https://app.codecov.io/github/ultralytics/template-rust">[template-rust Codecov sunburst]</a>          |
-| [replicate](https://github.com/ultralytics/replicate)               | [![codecov](https://codecov.io/github/ultralytics/replicate/branch/main/graph/badge.svg)](https://app.codecov.io/github/ultralytics/replicate)               | <a href="https://app.codecov.io/github/ultralytics/replicate">[replicate Codecov sunburst]</a>                      |
 
 ## FAQ
 
