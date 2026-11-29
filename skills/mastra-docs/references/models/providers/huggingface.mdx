@@ -5,7 +5,7 @@ description: "Browse Hugging Face model IDs, capabilities, context windows, and 
 
 # [Hugging Face logo]Hugging Face
 
-Access 95 Hugging Face models through Mastra's model router. Authentication is handled automatically using the `HF_TOKEN` environment variable.
+Access 105 Hugging Face models through Mastra's model router. Authentication is handled automatically using the `HF_TOKEN` environment variable.
 
 Learn more in the [Hugging Face documentation](https://huggingface.co).
 
@@ -20,7 +20,7 @@ const agent = new Agent({
   id: "my-agent",
   name: "My Agent",
   instructions: "You are a helpful assistant",
-  model: "huggingface/CohereLabs/command-a-plus-05-2026-bf16"
+  model: "huggingface/ByteDance-Seed/UI-TARS-1.5-7B"
 });
 
 // Generate a response
@@ -50,6 +50,18 @@ for await (const chunk of stream) {
     "maxOutput": 4096,
     "inputCost": 2.5,
     "outputCost": 5
+  },
+  {
+    "model": "huggingface/ByteDance-Seed/UI-TARS-1.5-7B",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": false,
+    "reasoning": false,
+    "contextWindow": 128000,
+    "maxOutput": 128000,
+    "inputCost": 0.1,
+    "outputCost": 0.2
   },
   {
     "model": "huggingface/CohereLabs/command-a-plus-05-2026-bf16",
@@ -86,6 +98,18 @@ for await (const chunk of stream) {
     "maxOutput": 8192,
     "inputCost": 0.32,
     "outputCost": 0.89
+  },
+  {
+    "model": "huggingface/deepseek-ai/DeepSeek-V3-0324",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": false,
+    "contextWindow": 131072,
+    "maxOutput": 131072,
+    "inputCost": 1,
+    "outputCost": 2.625
   },
   {
     "model": "huggingface/deepseek-ai/DeepSeek-V3.1",
@@ -252,8 +276,8 @@ for await (const chunk of stream) {
     "reasoning": false,
     "contextWindow": 131072,
     "maxOutput": 131072,
-    "inputCost": 0.04,
-    "outputCost": 0.05
+    "inputCost": 0.05,
+    "outputCost": 0.1
   },
   {
     "model": "huggingface/google/gemma-4-26B-A4B-it",
@@ -276,8 +300,8 @@ for await (const chunk of stream) {
     "reasoning": true,
     "contextWindow": 262144,
     "maxOutput": 32768,
-    "inputCost": 0.34,
-    "outputCost": 0.1
+    "inputCost": 0.1,
+    "outputCost": 0.34
   },
   {
     "model": "huggingface/Gryphe/MythoMax-L2-13b",
@@ -340,6 +364,18 @@ for await (const chunk of stream) {
     "outputCost": 0.18
   },
   {
+    "model": "huggingface/LiquidAI/LFM2.5-24B-A2B",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 128000,
+    "maxOutput": 128000,
+    "inputCost": 0.05,
+    "outputCost": 0.7
+  },
+  {
     "model": "huggingface/meta-llama/Llama-3.1-70B-Instruct",
     "imageInput": false,
     "audioInput": false,
@@ -362,6 +398,18 @@ for await (const chunk of stream) {
     "maxOutput": 4096,
     "inputCost": 0.02,
     "outputCost": 0.04
+  },
+  {
+    "model": "huggingface/meta-llama/Llama-3.2-3B-Instruct",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": false,
+    "contextWindow": 131072,
+    "maxOutput": 131072,
+    "inputCost": 0.05,
+    "outputCost": 0.33
   },
   {
     "model": "huggingface/meta-llama/Llama-3.3-70B-Instruct",
@@ -434,6 +482,18 @@ for await (const chunk of stream) {
     "maxOutput": 131072,
     "inputCost": 1.25,
     "outputCost": 4.25
+  },
+  {
+    "model": "huggingface/microsoft/phi-4",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": false,
+    "reasoning": false,
+    "contextWindow": 16384,
+    "maxOutput": 16384,
+    "inputCost": 0.07,
+    "outputCost": 0.14
   },
   {
     "model": "huggingface/MiniMaxAI/MiniMax-M2.5",
@@ -624,8 +684,8 @@ for await (const chunk of stream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 8192,
-    "inputCost": 0.1,
-    "outputCost": 0.4
+    "inputCost": 0.07,
+    "outputCost": 0.37
   },
   {
     "model": "huggingface/openai/gpt-oss-120b",
@@ -664,6 +724,18 @@ for await (const chunk of stream) {
     "outputCost": 0.2
   },
   {
+    "model": "huggingface/Qwen/Qwen2.5-72B-Instruct",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": false,
+    "contextWindow": 32768,
+    "maxOutput": 8192,
+    "inputCost": 0.36,
+    "outputCost": 0.4
+  },
+  {
     "model": "huggingface/Qwen/Qwen2.5-Coder-32B-Instruct",
     "imageInput": false,
     "audioInput": false,
@@ -686,6 +758,18 @@ for await (const chunk of stream) {
     "maxOutput": 8192,
     "inputCost": 0.8,
     "outputCost": 1
+  },
+  {
+    "model": "huggingface/Qwen/Qwen3-14B",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 40960,
+    "maxOutput": 32768,
+    "inputCost": 0.1,
+    "outputCost": 0.22
   },
   {
     "model": "huggingface/Qwen/Qwen3-235B-A22B-Instruct-2507",
@@ -746,6 +830,18 @@ for await (const chunk of stream) {
     "maxOutput": 65536,
     "inputCost": 0.15,
     "outputCost": 0.6
+  },
+  {
+    "model": "huggingface/Qwen/Qwen3-Coder-480B-A35B-Instruct",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": false,
+    "contextWindow": 262144,
+    "maxOutput": 65536,
+    "inputCost": 0.3,
+    "outputCost": 1
   },
   {
     "model": "huggingface/Qwen/Qwen3-Coder-Next",
@@ -820,6 +916,18 @@ for await (const chunk of stream) {
     "outputCost": 0.6
   },
   {
+    "model": "huggingface/Qwen/Qwen3-VL-8B-Instruct",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": false,
+    "contextWindow": 262144,
+    "maxOutput": 32768,
+    "inputCost": 0.25,
+    "outputCost": 0.75
+  },
+  {
     "model": "huggingface/Qwen/Qwen3.5-27B",
     "imageInput": true,
     "audioInput": false,
@@ -864,8 +972,8 @@ for await (const chunk of stream) {
     "reasoning": true,
     "contextWindow": 262144,
     "maxOutput": 65536,
-    "inputCost": 0.066,
-    "outputCost": 0.097
+    "inputCost": 0.085,
+    "outputCost": 0.125
   },
   {
     "model": "huggingface/Qwen/Qwen3.6-27B",
@@ -1048,6 +1156,18 @@ for await (const chunk of stream) {
     "outputCost": 1.2
   },
   {
+    "model": "huggingface/tngtech/DeepSeek-TNG-R1T2-Chimera",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": false,
+    "reasoning": true,
+    "contextWindow": 131072,
+    "maxOutput": 131072,
+    "inputCost": 1,
+    "outputCost": 2.625
+  },
+  {
     "model": "huggingface/Undi95/ReMM-SLERP-L2-13B",
     "imageInput": false,
     "audioInput": false,
@@ -1196,7 +1316,7 @@ const agent = new Agent({
   name: "custom-agent",
   model: {
     url: "https://router.huggingface.co/v1",
-    id: "huggingface/CohereLabs/command-a-plus-05-2026-bf16",
+    id: "huggingface/ByteDance-Seed/UI-TARS-1.5-7B",
     apiKey: process.env.HF_TOKEN,
     headers: {
       "X-Custom-Header": "value"
@@ -1217,7 +1337,7 @@ const agent = new Agent({
     const useAdvanced = requestContext.task === "complex";
     return useAdvanced
       ? "huggingface/zai-org/GLM-5.3-Flash"
-      : "huggingface/CohereLabs/command-a-plus-05-2026-bf16";
+      : "huggingface/ByteDance-Seed/UI-TARS-1.5-7B";
   }
 });
 ```

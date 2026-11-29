@@ -449,6 +449,7 @@ To view all the pipelines that ran for your project:
 You can filter the  page by:
 
 - Trigger author
+- Pipeline name
 - Branch name
 - Status
 - Tag
@@ -460,6 +461,31 @@ Select  to display the pipeline IIDs (internal ID, unique across the project onl
 
 To view the pipelines that relate to a specific merge request, go to the  tab
 in the merge request.
+
+### Filter pipelines by name
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/262417) in GitLab 19.7 [with a feature flag](../../administration/feature_flags/_index.md) named `pipeline_name_filter`. Disabled by default.
+
+> [!flag]
+> The availability of this feature is controlled by a feature flag.
+> For more information, see the history.
+
+To filter pipelines by the name defined by [`workflow:name`](../yaml/_index.md#workflowname):
+
+1. In the left sidebar, select **Build** > **Pipelines**.
+1. In the filter bar, select **Pipeline name**.
+1. Enter the complete, case-sensitive name and press <kbd>Enter</kbd>.
+
+For example, `Nightly build` matches that exact name.
+`Nightly` and `nightly build` do not match.
+You can combine the name with other filters and share the filtered list by copying the URL.
+The **All** tab count is hidden when you combine a pipeline name with another filter.
+
+On the **Branches** and **Tags** tabs, the name filter applies to the latest pipeline
+for each branch or tag.
+
+To filter pipelines by name through the API, you can also
+[use the GraphQL API](../../api/graphql/reference/objects.md#project).
 
 ### Pipeline details
 
