@@ -5,7 +5,7 @@ description: "Browse Concentrate model IDs, capabilities, context windows, and p
 
 # [Concentrate logo]Concentrate
 
-Access 157 Concentrate models through Mastra's model router. Authentication is handled automatically using the `CONCENTRATE_API_KEY` environment variable.
+Access 158 Concentrate models through Mastra's model router. Authentication is handled automatically using the `CONCENTRATE_API_KEY` environment variable.
 
 Learn more in the [Concentrate documentation](https://concentrate.ai/docs).
 
@@ -1526,6 +1526,18 @@ for await (const chunk of stream) {
     "maxOutput": 32768,
     "inputCost": 0.115,
     "outputCost": 0.287
+  },
+  {
+    "model": "concentrate/qwen3-14b",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 40960,
+    "maxOutput": 32768,
+    "inputCost": 0.12,
+    "outputCost": 0.24
   },
   {
     "model": "concentrate/qwen3-235b-a22b-instruct",

@@ -5,7 +5,7 @@ description: "Browse Deep Infra model IDs, capabilities, context windows, and pr
 
 # [Deep Infra logo]Deep Infra
 
-Access 77 Deep Infra models through Mastra's model router. Authentication is handled automatically using the `DEEPINFRA_API_KEY` environment variable.
+Access 80 Deep Infra models through Mastra's model router. Authentication is handled automatically using the `DEEPINFRA_API_KEY` environment variable.
 
 Learn more in the [Deep Infra documentation](https://deepinfra.com/models).
 
@@ -386,6 +386,18 @@ for await (const chunk of stream) {
     "outputCost": 1.2
   },
   {
+    "model": "deepinfra/microsoft/phi-4",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": false,
+    "reasoning": false,
+    "contextWindow": 16384,
+    "maxOutput": 16384,
+    "inputCost": 0.07,
+    "outputCost": 0.14
+  },
+  {
     "model": "deepinfra/MiniMaxAI/MiniMax-M3",
     "imageInput": true,
     "audioInput": false,
@@ -552,6 +564,30 @@ for await (const chunk of stream) {
     "maxOutput": 16384,
     "inputCost": 0.03,
     "outputCost": 0.14
+  },
+  {
+    "model": "deepinfra/Qwen/Qwen2.5-72B-Instruct",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": false,
+    "contextWindow": 32768,
+    "maxOutput": 8192,
+    "inputCost": 0.36,
+    "outputCost": 0.4
+  },
+  {
+    "model": "deepinfra/Qwen/Qwen3-14B",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 40960,
+    "maxOutput": 32768,
+    "inputCost": 0.12,
+    "outputCost": 0.24
   },
   {
     "model": "deepinfra/Qwen/Qwen3-235B-A22B-Instruct-2507",
