@@ -4,6 +4,9 @@
 
 List evaluations for a project.
 
+Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.
+[Migrate to Promptfoo](/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
+
 ### Query Parameters
 
 - `after: optional string`

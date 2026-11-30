@@ -163,6 +163,27 @@ Required API token permissions
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
+- <code>Observability Write</code>
+- <code>Observability Read</code>
+- <code>Zone Security Insights Partner Assets Read</code>
+- <code>Workers Metadata Read-Only</code>
+- <code>Workers Editor</code>
+- <code>Workers Content Read-Only</code>
+- <code>Workers Admin</code>
+- <code>Registrar Sandbox Domains Read</code>
+- <code>Registrar Sandbox Domains Admin</code>
+- <code>Precursor Write</code>
+- <code>Precursor Read</code>
+- <code>Account Abuse Protection PII Read</code>
+- <code>Registrar Domains Admin</code>
+- <code>Zone Security Center Insights Write</code>
+- <code>Zone Security Center Insights Read</code>
+- <code>Access: Policies Write</code>
+- <code>Access: Policies Read</code>
+- <code>Access: Apps Write</code>
+- <code>Access: Apps Revoke</code>
+- <code>Access: Apps Read</code>
+- <code>Registrar Domains Read</code>
 - <code>Trust and Safety Write</code>
 - <code>Trust and Safety Read</code>
 - <code>Zero Trust: PII Read</code>

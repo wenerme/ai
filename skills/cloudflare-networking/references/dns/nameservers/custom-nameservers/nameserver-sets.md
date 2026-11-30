@@ -85,6 +85,20 @@ Include a top-level `name` to identify the set. Each nameserver name in `nameser
 
 Omit `advanced` or set it to `false` to create a standard nameserver set. Standard sets can use a different `ip_count` for each nameserver name.
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Account Settings Write</code>
+
+</details>
+
 *Create Custom Nameserver Setbash*
 
 ```bash
@@ -140,6 +154,20 @@ The response contains the set ID, set name, and addresses assigned to each names
 With a Foundation DNS subscription, set `advanced` to `true` to create an Advanced Custom Nameserver set. Cloudflare distributes its addresses across [Advanced anycast network groups](https://developers.cloudflare.com/dns/foundation-dns/advanced-nameservers/#anycast-network-groups) to improve resiliency.
 
 Every nameserver name in the request must have the same `ip_count`. Cloudflare chooses the anycast groups.
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Account Settings Write</code>
+
+</details>
 
 *Create Custom Nameserver Setbash*
 
@@ -230,7 +258,7 @@ Required API token permissions
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
-- <code>Account DNS Settings Write</code>
+- <code>Account Settings Write</code>
 
 </details>
 
@@ -354,6 +382,20 @@ curl "https://api.cloudflare.com/client/v4/zones/$ZONE_ID/dns_settings" \
 After the delegation or nameserver change has propagated, remove obsolete `A`, `AAAA`, and parent glue records. Wait for these removals to propagate.
 
 Once no zone uses the set and these removals have propagated, [delete the set](https://developers.cloudflare.com/api/resources/dns/subresources/settings/subresources/account/subresources/nameserver_sets/methods/delete/):
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Account Settings Write</code>
+
+</details>
 
 *Delete Custom Nameserver Setbash*
 

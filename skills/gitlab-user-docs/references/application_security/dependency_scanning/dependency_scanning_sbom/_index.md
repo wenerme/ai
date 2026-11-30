@@ -569,6 +569,301 @@ When the variable is set, the dependency scanning job runs only if the project c
 one file in the [supported files list](#supported-languages-and-files), or a custom pattern is set
 with `DS_PIPCOMPILE_LOCKFILE_FILE_NAME_PATTERN`, `DS_PIP_MANIFEST_FILE_NAME_PATTERN`, or `PIP_REQUIREMENTS_FILE` (deprecated).
 
+### Override the analyzer image for mirrored registries
+
+In environments where runners restrict container images through
+[`allowed_images`](https://docs.gitlab.com/runner/executors/docker/#restrict-docker-images-and-services) (for
+example, to enforce use of an internal registry mirror), you must override the default analyzer
+image used by the v2 template. If the override is not applied correctly, the job fails at
+environment preparation. For troubleshooting, see
+[Error: image is not present on list of allowed images](troubleshooting_ds_sbom_analyzer.md#error-image-is-not-present-on-list-of-allowed-images).
+
+Use one of the following approaches to override the analyzer image. They are listed from most
+recommended to least recommended.
+
+All three approaches set only the analyzer image. The Maven, Python, and Gradle
+[dependency resolution](#dependency-resolution) jobs run in their own images, which default to
+`registry.gitlab.com/security-products/dependency-resolution/...` and do not use
+`SECURE_ANALYZERS_PREFIX`. If your project triggers a resolution job, also mirror its image and
+override it with the `maven_resolution_image`, `python_resolution_image`, or
+`gradle_resolution_image` input, or disable the job with the `disabled_resolution_jobs` input.
+
+#### Variable precedence in the v2 template
+
+The `Dependency-Scanning.v2.gitlab-ci.yml` template sets `DS_ANALYZER_IMAGE` at the job level
+using interpolated spec inputs:
+
+```yaml
+# Inside the v2 template (simplified)
+"dependency-scanning":
+  variables:
+    DS_ANALYZER_IMAGE: $[[ inputs.analyzer_image_prefix ]]/$[[ inputs.analyzer_image_name ]]:$[[ inputs.analyzer_image_version ]]
+  image: "$DS_ANALYZER_IMAGE"
+```
+
+In GitLab CI/CD, [job-level variables take precedence over global variables](../../../../ci/variables/_index.md#cicd-variable-precedence).
+This means that setting `DS_ANALYZER_IMAGE` in a shared include file at the global level
+(for example, in `ci/security-images.yml`) does not override the job-level definition from
+the v2 template. The runner still uses the template's default image
+(`registry.gitlab.com/security-products/dependency-scanning:2`), which fails if `allowed_images`
+restricts images to an internal registry.
+
+#### Set `SECURE_ANALYZERS_PREFIX` globally
+
+The `SECURE_ANALYZERS_PREFIX` variable controls the registry prefix for all security analyzer
+images. When set as a global CI/CD variable, it is used by the v2 template's default
+`analyzer_image_prefix` spec input. This approach is the simplest and works across all security
+scanning templates.
+
+```yaml
+# In your project or shared CI/CD configuration
+variables:
+  SECURE_ANALYZERS_PREFIX: "my-registry.example.com/gitlab/security-products"
+
+include:
+  - template: Jobs/Dependency-Scanning.v2.gitlab-ci.yml
+```
+
+#### Use spec inputs when you include the template
+
+If you need to override only the dependency scanning image (not all security analyzers), use the
+template's spec inputs directly:
+
+```yaml
+include:
+  - template: Jobs/Dependency-Scanning.v2.gitlab-ci.yml
+    inputs:
+      analyzer_image_prefix: "my-registry.example.com/gitlab/security-products"
+      analyzer_image_name: "dependency-scanning"
+      analyzer_image_version: "2"
+```
+
+#### Re-declare `DS_ANALYZER_IMAGE` at the job level
+
+If you cannot use `SECURE_ANALYZERS_PREFIX` or spec inputs (for example, because a shared
+configuration that you can't change includes the template), you can override `DS_ANALYZER_IMAGE`
+at the job level in your
+project or shared CI/CD configuration. The override must be at the job level, not the global
+level, to take precedence over the template's job-level definition.
+
+This option applies only to the jobs you re-declare. The v2 template also sets a job-level
+`DS_ANALYZER_IMAGE` in the Maven, Python, and Gradle dependency resolution jobs and uses it as a
+`services` image. If your project contains a `pom.xml`, `requirements.txt`, or `build.gradle`
+file, re-declare the variable for each resolution job that runs, or disable the resolution jobs
+with the `disabled_resolution_jobs` input. The examples use the default job names. If you change
+them with the `job_name` or `*_resolution_job_name` inputs, use your job names instead. When
+resolution jobs run, setting `SECURE_ANALYZERS_PREFIX` or using spec inputs is simpler because they
+set `DS_ANALYZER_IMAGE` for every job.
+
+```yaml
+include:
+  - template: Jobs/Dependency-Scanning.v2.gitlab-ci.yml
+  - local: ci/security-images.yml
+
+# Override at the job level to take precedence over the template
+dependency-scanning:
+  variables:
+    DS_ANALYZER_IMAGE: "my-registry.example.com/gitlab/security-products/dependency-scanning:2"
+
+# Repeat for each resolution job that runs in your project
+"dependency-scanning:maven-resolution":
+  variables:
+    DS_ANALYZER_IMAGE: "my-registry.example.com/gitlab/security-products/dependency-scanning:2"
+```
+
+Alternatively, place this override in a separate include file that is included after the v2
+template:
+
+```yaml
+# ci/ds-image-override.yml
+dependency-scanning:
+  variables:
+    DS_ANALYZER_IMAGE: "my-registry.example.com/gitlab/security-products/dependency-scanning:2"
+```
+
+```yaml
+# Project or shared CI/CD configuration
+include:
+  - template: Jobs/Dependency-Scanning.v2.gitlab-ci.yml
+  - local: ci/ds-image-override.yml  # Must come after the v2 template
+```
+
+> [!note]
+> When you re-declare `DS_ANALYZER_IMAGE` at the job level, the override include must appear after
+> the v2 template include.
+> GitLab CI/CD merges job definitions from multiple includes, and the last definition of a
+> job-level variable wins. If the override appears before the template, the template's
+> value takes precedence.
+
+#### Avoid marking image variables as protected
+
+[Protected CI/CD variables](../../../../ci/variables/_index.md#protect-a-cicd-variable) are only
+available to pipelines running on
+[protected branches](../../../project/repository/branches/protected.md) or
+[protected tags](../../../project/protected_tags.md). Merge request pipelines that run on
+non-protected feature branches do not have access to protected variables, even when the target
+branch (for example, `main`) is protected.
+
+If you mark `SECURE_ANALYZERS_PREFIX`, `DS_ANALYZER_IMAGE`, or any variable used to construct the
+analyzer image as protected, the variable is not defined in merge request pipelines
+from feature branches. This causes the dependency scanning job to fall back to the template's
+default image (`registry.gitlab.com/security-products/dependency-scanning:2`), which can:
+
+- Fail `allowed_images` checks on runners restricted to an internal registry.
+- Produce unexpected scan results if the default image differs from your mirrored version.
+
+To avoid this issue:
+
+- Do not mark image override variables (`SECURE_ANALYZERS_PREFIX`, `DS_ANALYZER_IMAGE`) as
+  protected. These variables typically contain a registry URL, not a secret, and must be available
+  in all pipeline contexts.
+- If you must use protected variables for security reasons, consider using
+  [spec inputs](#available-spec-inputs) instead, which are resolved at template inclusion time and
+  are not affected by variable protection.
+- Alternatively, starting in GitLab 18.1, you can
+  [allow merge request pipelines to access protected variables and runners](../../../../ci/pipelines/merge_request_pipelines.md#control-access-to-protected-variables-and-runners)
+  when both the source and target branches are protected. However, this requires that feature
+  branches are also protected, which might not be practical for all workflows.
+
+#### Centralize analyzer image settings with group or instance variables
+
+In large environments with many projects, you can use
+[group](../../../../ci/variables/_index.md#define-a-cicd-variable-in-the-ui) or
+[instance](../../../../ci/variables/_index.md#for-an-instance) CI/CD variables
+to define analyzer image settings once and have them apply to all projects automatically. This
+approach provides a single source of truth for the analyzer registry location, so you
+don't need to edit dozens of CI/CD configuration files when you change registries.
+
+To centralize analyzer image configuration:
+
+1. Define `SECURE_ANALYZERS_PREFIX` as a group-level or instance-level CI/CD variable with the
+   value of your internal registry prefix, for example,
+   `my-registry.example.com/gitlab/security-products`.
+
+   This variable is used by all security scanning templates (SAST, Dependency Scanning, Container
+   Scanning, and others), so setting it once applies to all analyzers.
+
+1. In your project or shared CI/CD configuration, include the v2 template without any image
+   overrides. The template's default `analyzer_image_prefix` spec input resolves to
+   `$SECURE_ANALYZERS_PREFIX`, which picks up the group or instance variable:
+
+   ```yaml
+   include:
+     - template: Jobs/Dependency-Scanning.v2.gitlab-ci.yml
+   ```
+
+1. When you need to change the registry the analyzers are pulled from, change the variable in one
+   place (the group or instance settings). All projects that inherit the variable automatically
+   use the new prefix on their next pipeline run.
+
+This approach works because of
+[CI/CD variable precedence](../../../../ci/variables/_index.md#cicd-variable-precedence):
+group and instance variables are evaluated when the pipeline runs, and the v2 template's
+`analyzer_image_prefix` spec input defaults to `$SECURE_ANALYZERS_PREFIX`. A project-level variable
+with the same name takes precedence over the group or instance value. Variables defined in the
+`.gitlab-ci.yml` file, including job-level variables, have lower precedence and do not override it.
+
+> [!note]
+>
+> `SECURE_ANALYZERS_PREFIX` does not set the image tag. To pin a project to a specific analyzer
+> version, set the `analyzer_image_version` spec input when you
+> [include the template](#use-spec-inputs-when-you-include-the-template).
+
+For environments that mirror all security analyzer images to an internal registry, this pattern
+pairs well with the [offline environment](#offline-environment) configuration and the
+[gradual migration strategy](../migration_guide_to_sbom_based_scans.md#gradual-migration-in-large-shared-ci-environments)
+for transitioning from Gemnasium to SBOM-based scanning.
+
+#### Use dynamic registries with multi-region runners
+
+In environments where runners in different regions use different container registries (for example,
+region-specific AWS ECR mirrors), you can use a runner-provided CI/CD variable to dynamically
+resolve the analyzer image to the correct regional registry. This approach avoids hard-coding a single
+registry host and allows the same CI/CD configuration to work across all regions.
+
+A common pattern is to define a runner-level variable (for example, `RUNNER_IMAGE_REGISTRY`) in each
+runner's `config.toml` that points to the regional registry, then reference it in your analyzer
+image configuration.
+
+To set up dynamic registry resolution:
+
+1. On each runner, define a variable in the runner's
+   [`config.toml`](https://docs.gitlab.com/runner/configuration/advanced-configuration/) that
+   points to the regional registry:
+
+   ```toml
+   # config.toml on an EU runner
+   [[runners]]
+     environment = ["RUNNER_IMAGE_REGISTRY=123456789012.dkr.ecr.eu-central-1.amazonaws.com"]
+   ```
+
+   ```toml
+   # config.toml on a US runner
+   [[runners]]
+     environment = ["RUNNER_IMAGE_REGISTRY=123456789012.dkr.ecr.us-east-1.amazonaws.com"]
+   ```
+
+1. Define `SECURE_ANALYZERS_PREFIX` as a project or group CI/CD variable with the value
+   `$RUNNER_IMAGE_REGISTRY/gitlab/security-products`. Select the
+    checkbox so that the
+   `$RUNNER_IMAGE_REGISTRY` reference is expanded at runtime.
+
+   For more information, see
+   [allow CI/CD variable expansion](../../../../ci/variables/_index.md#allow-cicd-variable-expansion).
+
+   > [!note]
+   > Starting in GitLab 18.6,  is disabled
+   > by default for new variables. You must explicitly enable it for variables that reference
+   > other variables.
+
+1. Include the v2 template without additional image overrides:
+
+   ```yaml
+   include:
+     - template: Jobs/Dependency-Scanning.v2.gitlab-ci.yml
+   ```
+
+   When the pipeline runs, the expansion chain resolves as follows:
+   - The v2 template sets `DS_ANALYZER_IMAGE` to `$SECURE_ANALYZERS_PREFIX/dependency-scanning:2`.
+   - `$SECURE_ANALYZERS_PREFIX` expands to `$RUNNER_IMAGE_REGISTRY/gitlab/security-products`.
+   - `$RUNNER_IMAGE_REGISTRY` expands to the runner's regional registry (for example,
+     `123456789012.dkr.ecr.eu-central-1.amazonaws.com`).
+   - The final image is
+     `123456789012.dkr.ecr.eu-central-1.amazonaws.com/gitlab/security-products/dependency-scanning:2`.
+
+#### Match `allowed_images` to the resolved image
+
+If your runners use
+[`allowed_images`](https://docs.gitlab.com/runner/executors/docker/#restrict-docker-images-and-services) to restrict
+which container images can run, ensure the pattern matches the dynamically resolved image. Because
+the runner variable is expanded before the image is pulled, the `allowed_images` pattern must match
+the final resolved image path, not the variable reference.
+
+For example, if your EU runner resolves images to
+`123456789012.dkr.ecr.eu-central-1.amazonaws.com/...`, the `allowed_images` configuration on that
+runner should include a matching pattern:
+
+```toml
+# config.toml
+[[runners]]
+  [runners.docker]
+    allowed_images = ["123456789012.dkr.ecr.eu-central-1.amazonaws.com/**/*:*"]
+```
+
+Alternatively, if you use the same ECR account across regions, you can use a broader pattern:
+
+```toml
+# config.toml
+[[runners]]
+  [runners.docker]
+    allowed_images = ["123456789012.dkr.ecr.*.amazonaws.com/**/*:*"]
+```
+
+> [!warning]
+> Do not [mask](../../../../ci/variables/_index.md#mask-a-cicd-variable) a variable that uses
+> variable expansion. Masking restricts the characters allowed in the value and prevents the use of
+> `$` to reference other variables.
+
 ### Custom TLS certificate authority
 
 Dependency scanning allows for use of custom TLS certificates for SSL/TLS connections instead of the
@@ -1437,6 +1732,152 @@ The dependency scanning report follows the generic process for [security scannin
   and can be seen in the [vulnerability report](../../vulnerability_report/_index.md).
 - If the dependency scanning report is declared by a CI/CD job on a non-default branch: security findings are created,
   and can be seen in the [security tab of the pipeline view](../../detect/security_scanning_results.md) and [merge request reports](../../../project/merge_requests/reports.md).
+
+## Reference configuration for mirrored registries and merge request policies
+
+Use the following configuration to run SBOM-based dependency scanning on GitLab Self-Managed when:
+
+- Analyzer images are mirrored to an internal container registry, like AWS ECR.
+- Runners use `allowed_images` to restrict images to the internal registry.
+- Merge request approval policies use `scan_finding` rules for `dependency_scanning`.
+
+Adjust the registry URLs, image versions, and variable names to match your environment.
+
+Prerequisites:
+
+- GitLab Self-Managed with the Ultimate tier, version 18.10 or later. The v2 template was
+  introduced in GitLab 18.5, but the feature is enabled by default only in GitLab 18.10 and later.
+- The dependency scanning analyzer image mirrored to your internal registry:
+
+  ```shell
+  docker pull registry.gitlab.com/security-products/dependency-scanning:2
+  docker tag registry.gitlab.com/security-products/dependency-scanning:2 \
+    my-registry.example.com/gitlab/security-products/dependency-scanning:2
+  docker push my-registry.example.com/gitlab/security-products/dependency-scanning:2
+  ```
+
+- [Package metadata](../../../../administration/settings/security_and_compliance.md#choose-package-registry-metadata-to-sync)
+  synchronized for all PURL types you scan.
+
+### Configure runners
+
+Configure each runner's `config.toml` to allow images from your internal registry:
+
+```toml
+[[runners]]
+  name = "k8s-runner-eu"
+  [runners.kubernetes]
+    allowed_images = ["my-registry.example.com/**/*:*"]
+```
+
+If you use region-specific registries, see
+[use dynamic registries with multi-region runners](#use-dynamic-registries-with-multi-region-runners).
+
+### Define group variables
+
+1. In the top bar, select  and find your group.
+1. In the left sidebar, select  > .
+1. Expand .
+1. Add a variable with the following settings:
+
+   | Variable                  | Value                                              | Protected | Masked | Expand variable reference |
+   | ------------------------- | -------------------------------------------------- | --------- | ------ | ------------------------- |
+   | `SECURE_ANALYZERS_PREFIX` | `my-registry.example.com/gitlab/security-products` | No        | No     | No                        |
+
+This variable is inherited by all projects in the group and used by the v2 template to construct
+the analyzer image path. Do not mark it as protected (see
+[Avoid marking image variables as protected](#avoid-marking-image-variables-as-protected)).
+
+### Configure the shared CI/CD template
+
+In your shared CI/CD configuration repository, create a template that projects include:
+
+```yaml
+# templates/dependency-scanning-v2.yml
+# SBOM-based dependency scanning.
+
+include:
+  - template: Jobs/Dependency-Scanning.v2.gitlab-ci.yml
+
+# No image overrides needed here. The v2 template uses
+# $SECURE_ANALYZERS_PREFIX from the group variable to construct
+# DS_ANALYZER_IMAGE automatically.
+```
+
+Projects include this template in their `.gitlab-ci.yml`:
+
+```yaml
+include:
+  - project: 'my-group/ci-templates'
+    file: 'templates/dependency-scanning-v2.yml'
+```
+
+### Configure the merge request approval policy
+
+In your security policy project, create a merge request approval policy with a `scan_finding` rule
+targeting `dependency_scanning`:
+
+```yaml
+approval_policy:
+  - name: Require approval for new high or critical dependency vulnerabilities
+    description: >-
+      Requires approval when new high or critical vulnerabilities are
+      introduced by dependency changes.
+    enabled: true
+    rules:
+      - type: scan_finding
+        scanners:
+          - dependency_scanning
+        vulnerabilities_allowed: 0
+        severity_levels:
+          - critical
+          - high
+        vulnerability_states:
+          - new_needs_triage
+        branch_type: protected
+    actions:
+      - type: require_approval
+        approvals_required: 1
+        user_approvers_ids:
+          - 42  # Replace with your security team user IDs
+```
+
+### Verify the configuration
+
+After setting up the configuration, verify it by running a merge request pipeline:
+
+1. In the dependency scanning job log, verify the image line:
+
+   ```plaintext
+   Using Kubernetes executor with image my-registry.example.com/gitlab/security-products/dependency-scanning:2 ...
+   ```
+
+   If it shows `registry.gitlab.com/...` instead, the `SECURE_ANALYZERS_PREFIX` override is not
+   being applied. See
+   [Variable precedence in the v2 template](#variable-precedence-in-the-v2-template).
+
+1. Verify the job produces both:
+   - `gl-sbom-*.cdx.json` (CycloneDX SBOMs)
+   - `gl-dependency-scanning-report.json` (dependency scanning report)
+
+1. Verify the merge request displays dependency scanning findings in the security widget.
+
+1. If the merge request introduces new high or critical vulnerabilities, verify the approval
+   policy requires approval. If the approval is optional instead, check that:
+   - The dependency scanning job completed and uploaded its artifacts.
+   - The policy's `scanners` list includes `dependency_scanning`.
+   - The pipeline completed successfully on both the source and target branches.
+
+### Summary of components
+
+| Component                              | Configuration                                                                                                    |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Analyzer image                         | Mirrored to `my-registry.example.com/gitlab/security-products/dependency-scanning:2`                             |
+| Runner `allowed_images`                | `my-registry.example.com/**/*:*`                                                                                 |
+| `SECURE_ANALYZERS_PREFIX`              | Group variable: `my-registry.example.com/gitlab/security-products` (not protected, not masked)                   |
+| CI/CD template                         | `Jobs/Dependency-Scanning.v2.gitlab-ci.yml`                                                                      |
+| MR approval policy                     | `scan_finding` rule targeting `dependency_scanning` with `new_needs_triage` vulnerabilities                    |
+| Job artifacts                          | `gl-sbom-*.cdx.json` (CycloneDX) and `gl-dependency-scanning-report.json` (dependency scanning report)           |
 
 ## Offline environment
 

@@ -26,7 +26,7 @@ For additional resources on learning Durable Objects with Cloudflare, refer to t
 - [Veet Github repository code ↗︎](https://github.com/megaconfidence/veet)
 - [Cloudflare Durable Objects documentation](https://developers.cloudflare.com/durable-objects/)
 - [Cloudflare TURN service documentation](https://developers.cloudflare.com/realtime/turn/)
-- [CLI command for creating new Workers and Pages projects](https://developers.cloudflare.com/pages/get-started/c3/)
+- [Get started with Workers CLI](https://developers.cloudflare.com/workers/get-started/guide/)
 - [Hopscotch.io for local WebSocket testing ↗︎](https://hoppscotch.io/)
 - [Sign up for a Cloudflare account ↗︎](https://dash.cloudflare.com/sign-up)
 

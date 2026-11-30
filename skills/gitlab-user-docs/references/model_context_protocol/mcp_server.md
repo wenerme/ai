@@ -182,7 +182,7 @@ on the Ultimate plan, including Ultimate trials. Access to a project in that gro
 On GitLab Self-Managed and GitLab Dedicated, the tools are listed if the instance license includes the feature.
 
 The `orbit` toolset has one tool for each Orbit command, for example `query_graph`, and the `get_orbit_context` tool.
-For more information, see [Orbit tools](mcp_server_tools.md#orbit-tools).
+For more information, see [Orbit tools](mcp_server_tools_orbit.md).
 The Orbit server sets the names, descriptions, and input schemas of the command tools.
 The tools are listed and run only when you meet the [Orbit requirements](https://docs.gitlab.com/orbit/).
 

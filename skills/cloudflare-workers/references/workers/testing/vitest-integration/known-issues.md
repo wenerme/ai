@@ -27,17 +27,37 @@ Native code coverage via [V8 ↗︎](https://v8.dev/blog/javascript-code-coverag
 
 Vitest's [fake timers ↗︎](https://vitest.dev/guide/mocking.html#timers) do not apply to KV, R2 and cache simulators. For example, you cannot expire a KV key by advancing fake time.
 
+Fake timers change JavaScript time, including `Date.now()`, but do not change SQLite functions such as `CURRENT_TIMESTAMP`. To control timestamps in SQL, pass JavaScript time as a bound parameter:
+
+```js
+const row = ctx.storage.sql.exec("SELECT ? AS now", Date.now()).one();
+```
+
+```ts
+const row = ctx.storage.sql.exec("SELECT ? AS now", Date.now()).one();
+```
+
+Advancing fake time does not trigger Durable Object alarms. Use [`runDurableObjectAlarm()`](https://developers.cloudflare.com/workers/testing/vitest-integration/test-apis/#durable-objects) to trigger them explicitly.
+
 ### Dynamic `import()` statements with `exports` and Durable Objects
 
 Dynamic `import()` statements do not work inside `export default { ... }` handlers when writing integration tests with `exports.default.fetch()`, or inside Durable Object event handlers. You must import and call your handlers directly, or use static `import` statements in the global scope.
 
 ### WebSockets
 
-Using WebSockets with Durable Objects is not supported with per-file storage isolation. To work around this, run your tests with shared storage using `--max-workers=1 --no-isolate`.
+Durable Object WebSockets support per-file storage isolation with `@cloudflare/vitest-plugin` and with `@cloudflare/vitest-pool-workers` 0.13.0 and later.
+
+The legacy Vitest 3 pool requires shared storage for these tests. To use per-file isolation, first [migrate from Vitest 3 to Vitest 4](https://developers.cloudflare.com/workers/testing/vitest-integration/migration-guides/migrate-from-vitest-3-to-vitest-4/). You can then [migrate to the Vitest plugin](https://developers.cloudflare.com/workers/testing/vitest-integration/migration-guides/migrate-to-vitest-plugin/). To share state across test files, refer to [Isolation model](https://developers.cloudflare.com/workers/testing/vitest-integration/isolation-and-concurrency/#isolation-model).
 
 ### Storage isolation
 
-Storage isolation is per test file. The test runner will undo any writes to storage at the end of each test file as detailed in the [isolation and concurrency documentation](https://developers.cloudflare.com/workers/testing/vitest-integration/isolation-and-concurrency/). Cloudflare recommends the following actions to avoid common issues:
+By default, each test file has its own local storage environment. Tests within the same file share local KV, R2, D1, Durable Object, and Cache API state.
+
+The integration ignores the removed `isolatedStorage` and `singleWorker` options at runtime. TypeScript reports them as unknown properties when you specify them directly in a type-checked `cloudflareTest()` options object literal.
+
+If tests in the same file affect each other, refer to [Clean up state between tests in the same file](https://developers.cloudflare.com/workers/testing/vitest-integration/isolation-and-concurrency/#clean-up-state-between-tests-in-the-same-file) for cleanup and isolation patterns.
+
+When working with per-file storage isolation, Cloudflare recommends the following actions to avoid common issues:
 
 #### Await all storage operations
 
@@ -191,5 +211,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/testing/vitest-integration/known-issues/#page","headline":"Known issues","description":"Explore the known issues associated with the Workers Vitest integration.","url":"https://developers.cloudflare.com/workers/testing/vitest-integration/known-issues/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/testing/vitest-integration/known-issues/og.png?v=a1b1f93e8b0c7037","dateModified":"2026-11-12","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/testing/vitest-integration/known-issues/#page","headline":"Known issues","description":"Explore the known issues associated with the Workers Vitest integration.","url":"https://developers.cloudflare.com/workers/testing/vitest-integration/known-issues/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/testing/vitest-integration/known-issues/og.png?v=a1b1f93e8b0c7037","dateModified":"2026-11-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

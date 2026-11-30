@@ -4,14 +4,7 @@
 
 Generative AI is variable. Models sometimes produce different output from the same input, which makes traditional software testing methods insufficient for AI architectures. Evaluations (**evals**) are a way to test your AI system despite this variability.
 
-This guide provides high-level guidance on designing evals. To get started with the [Evals API](https://developers.openai.com/api/reference/resources/evals), see [evaluating model performance](https://developers.openai.com/api/docs/guides/evals).
-
-OpenAI is deprecating the Evals platform. Existing evals content remains
-  available during the transition window. Evals will become read-only for
-  existing users on October 31, 2026, and the platform is scheduled to shut down
-  on November 30, 2026. See the [deprecations
-  page](https://developers.openai.com/api/docs/deprecations#2026-06-03-evals-platform) for the current
-  timeline.
+This guide explains how to design evaluations for AI applications. To run your first evaluation, [get started with Promptfoo](https://developers.openai.com/api/docs/guides/promptfoo-codex).
 
 ## What are evals?
 
@@ -22,7 +15,7 @@ Evals are structured tests for measuring a model's performance. They help ensure
 When you see the word "evals," it could refer to a few things:
 
 - Industry benchmarks for comparing models in isolation, like [MMLU](https://github.com/openai/evals/blob/main/examples/mmlu.ipynb) and those listed on [HuggingFace's leaderboard](https://huggingface.co/collections/open-llm-leaderboard/the-big-benchmarks-collection-64faca6335a7fc7d4ffe974a)
-- Standard numerical scores—like [ROUGE](https://aclanthology.org/W04-1013/), [BERTScore](https://arxiv.org/abs/1904.09675)—that you can use as you design evals for your use case
+- Standard metrics you can use in your evals, such as [ROUGE](https://aclanthology.org/W04-1013/) and [semantic similarity scores](https://arxiv.org/abs/1904.09675)
 - Specific tests you implement to measure your LLM application's performance
 
 This guide is about the third type: designing your own evals.
@@ -77,7 +70,7 @@ To test your LLM-based application's ability to summarize transcripts, your eval
    On a held-out set of 1000 reference transcripts → summaries, the implementation should achieve a ROUGE-L score of at least 0.40 and coherence score of at least 80% using G-Eval.
 1. **Run and compare evals**
 
-   Use the [Evals API](https://developers.openai.com/api/docs/guides/evals) to create and run evals in the OpenAI dashboard.
+   Run your test cases and compare the results against your target metrics.
 1. **Continuously evaluate**
 
    Set up continuous evaluation (CE) to run evals on every change, monitor your app to identify new cases of nondeterminism, and grow the eval set over time.
@@ -103,7 +96,7 @@ To test your LLM-based application's ability to do Q&A over docs, your eval desi
    Context recall of at least 0.85, context precision of over 0.7, and 70+% positively rated answers.
 1. **Run and compare evals**
 
-   Use the [Evals API](https://developers.openai.com/api/docs/guides/evals) to create and run evals in the OpenAI dashboard.
+   Run your test cases and compare the results against your target metrics.
 1. **Continuously evaluate**
 
    Set up continuous evaluation (CE) to run evals on every change, monitor your app to identify new cases of nondeterminism, and grow the eval set over time.
@@ -485,8 +478,6 @@ When your evals reach a level of maturity that consistently measures performance
 
 For more inspiration, visit the [OpenAI Cookbook](https://developers.openai.com/cookbook), which contains example code and links to third-party resources, or learn more about our tools for evals:
 
-- [Evaluating model performance](https://developers.openai.com/api/docs/guides/evals)
+- [Get started with Promptfoo](https://developers.openai.com/api/docs/guides/promptfoo-codex)
 - [How to evaluate a summarization task](https://developers.openai.com/cookbook/examples/evaluation/how_to_eval_abstractive_summarization)
 - [Fine-tuning](https://developers.openai.com/api/docs/guides/model-optimization)
-- [Graders](https://developers.openai.com/api/docs/guides/graders)
-- [Evals API reference](https://developers.openai.com/api/reference/resources/evals)

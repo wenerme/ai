@@ -1635,6 +1635,7 @@ Deletes up to 1000 manifests of one image, by digest. Applies to Docker and OCI 
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
+| `deletedCount` | [`Int`](scalars.md#int) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Number of distinct manifests the batch deleted, as Artifact Registry reports it. Null when the batch was refused or not accepted, or Artifact Registry returns no count. |
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
 | `repository` | [`ArtifactRegistryRepository`](objects.md#artifactregistryrepository) | Repository holding the deleted manifests. Counters were read before the deletion applied, so they can lag its result. Null when the batch was refused or not accepted. |
 
@@ -1980,6 +1981,7 @@ Deletes up to 1000 versions of one package in an Artifact Registry repository, e
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
+| `deletedCount` | [`Int`](scalars.md#int) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Number of distinct versions the batch deleted, as Artifact Registry reports it. Null when the batch was refused or not accepted, or Artifact Registry returns no count. |
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
 | `repository` | [`ArtifactRegistryRepository`](objects.md#artifactregistryrepository) | Repository holding the deleted versions. Counters were read before the deletion applied, so they can lag its result. Null when the batch was refused or not accepted. |
 
@@ -15294,6 +15296,53 @@ Unlink a merge request from a vulnerability.
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
 | `vulnerability` | [`Vulnerability`](objects.md#vulnerability) | Updated vulnerability. |
 
+## `wikiPageCreate`
+
+- Status: Experiment
+
+- Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.
+
+**Input type:** `WikiPageCreateInput`
+
+### `wikiPageCreate` arguments {.no_toc}
+
+| Name | Type | Description | Default |
+| ---- | ---- | ----------- | ------- |
+| `content` | [`String!`](scalars.md#string) | Content of the wiki page. |  |
+| `format` | [`WikiPageFormat`](enums.md#wikipageformat) | Format of the wiki page. | `MARKDOWN` |
+| `namespaceId` | [`GroupID`](scalars.md#groupid) | Global ID of the group the wiki page belongs to. |  |
+| `projectId` | [`ProjectID`](scalars.md#projectid) | Global ID of the project the wiki page belongs to. |  |
+| `title` | [`String!`](scalars.md#string) | Title of the wiki page. |  |
+
+### `wikiPageCreate` fields {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
+| `wikiPage` | [`WikiPage`](objects.md#wikipage) | Wiki page after mutation. |
+
+## `wikiPageDestroy`
+
+- Status: Experiment
+
+- Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.
+
+**Input type:** `WikiPageDestroyInput`
+
+### `wikiPageDestroy` arguments {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `namespaceId` | [`GroupID`](scalars.md#groupid) | Global ID of the group the wiki page belongs to. |
+| `projectId` | [`ProjectID`](scalars.md#projectid) | Global ID of the project the wiki page belongs to. |
+| `slug` | [`String!`](scalars.md#string) | Slug of the wiki page. |
+
+### `wikiPageDestroy` fields {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
+
 ## `wikiPageSubscribe`
 
 - Status: Experiment
@@ -15310,6 +15359,32 @@ Unlink a merge request from a vulnerability.
 | `subscribed` | [`Boolean!`](scalars.md#boolean) | Desired state of the subscription. |
 
 ### `wikiPageSubscribe` fields {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
+| `wikiPage` | [`WikiPage`](objects.md#wikipage) | Wiki page after mutation. |
+
+## `wikiPageUpdate`
+
+- Status: Experiment
+
+- Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.
+
+**Input type:** `WikiPageUpdateInput`
+
+### `wikiPageUpdate` arguments {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `content` | [`String`](scalars.md#string) | New content of the wiki page. |
+| `format` | [`WikiPageFormat`](enums.md#wikipageformat) | New format of the wiki page. |
+| `namespaceId` | [`GroupID`](scalars.md#groupid) | Global ID of the group the wiki page belongs to. |
+| `projectId` | [`ProjectID`](scalars.md#projectid) | Global ID of the project the wiki page belongs to. |
+| `slug` | [`String!`](scalars.md#string) | Slug of the wiki page. |
+| `title` | [`String`](scalars.md#string) | New title of the wiki page. |
+
+### `wikiPageUpdate` fields {.no_toc}
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |

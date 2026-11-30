@@ -2,6 +2,8 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
+You are responsible for ensuring that your and your End Users’ API use complies with all applicable laws and regulations, including obtaining required consent, honoring applicable do-not-call, time-of-day, and opt-out requirements, and providing required disclosures.
+
 Choose your API to see its connection steps and session events.
 
 

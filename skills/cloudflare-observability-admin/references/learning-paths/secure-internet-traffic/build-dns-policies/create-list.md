@@ -29,6 +29,20 @@ The following DNS policy will allow access to all approved corporate domains inc
 | --- | --- | --- | --- |
 | Domain | in list | *Corporate Domains* | Allow |
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
+
 *Create a Zero Trust Gateway rulebash*
 
 ```bash

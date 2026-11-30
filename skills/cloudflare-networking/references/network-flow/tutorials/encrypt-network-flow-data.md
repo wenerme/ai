@@ -58,8 +58,7 @@ At least one of the following <a href="https://developers.cloudflare.com/fundame
 ```bash
 curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/mnm/config" \
 	--request PATCH \
-	--header "X-Auth-Email: $CLOUDFLARE_EMAIL" \
-	--header "X-Auth-Key: $CLOUDFLARE_API_KEY" \
+	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
 	--json '{
 		"warp_devices": [
 				{

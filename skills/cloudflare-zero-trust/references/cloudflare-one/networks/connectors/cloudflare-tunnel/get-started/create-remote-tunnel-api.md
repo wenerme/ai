@@ -252,6 +252,9 @@ Required API token permissions
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
+- <code>Connectivity Directory Read</code>
+- <code>Connectivity Directory Bind</code>
+- <code>Connectivity Directory Admin</code>
 - <code>Cloudflare One Connectors Write</code>
 - <code>Cloudflare One Connectors Read</code>
 - <code>Cloudflare One Connector: cloudflared Write</code>

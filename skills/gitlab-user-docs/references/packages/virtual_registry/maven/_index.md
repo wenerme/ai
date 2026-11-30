@@ -38,7 +38,8 @@ Before you can use the Maven virtual registry:
 
 - Review the [prerequisites](../_index.md#prerequisites) to use the virtual registry.
 - Configure authentication to the virtual registry. For more information, see [Authenticate to the virtual registry](../_index.md#authenticate-to-the-virtual-registry).
-- On GitLab Self-Managed: Allow outbound requests to the local network. For more information, see [allow requests to the local network](../../../../security/webhooks.md#allow-requests-to-the-local-network-from-webhooks-and-integrations).
+- On GitLab Self-Managed: If an upstream URL resolves to a local network address, such as another
+  registry on the same GitLab instance, [add the upstream host to the outbound requests allowlist](../../../../security/webhooks.md#allow-outbound-requests-to-certain-ip-addresses-and-domains).
 
 When using the Maven virtual registry, remember the following restrictions:
 
@@ -298,15 +299,16 @@ This issue can occur on GitLab Self-Managed instances when the upstream
 registry URL resolves to a local network address. By default, GitLab
 blocks outbound requests to local network addresses for security reasons.
 
-To resolve this issue:
+To resolve this issue, [add the upstream host to the outbound requests allowlist](../../../../security/webhooks.md#allow-outbound-requests-to-certain-ip-addresses-and-domains).
 
-1. In the upper-right corner, select **Admin**.
-1. In the left sidebar, select **Settings > Network**.
-1. Expand **Outbound requests**.
-1. Select the **Allow requests to the local network from webhooks and integrations** checkbox.
-1. Optional. If you prefer to allow only specific addresses instead of all local network requests,
-   in **Local IP addresses and domain names that hooks and integrations can access**,
-   add the hostname or IP address of your upstream registry.
-1. Select **Save changes**.
+### Error: `403 Forbidden` for files that exist in the upstream
 
-For more information, see [allow requests to the local network](../../../../security/webhooks.md#allow-requests-to-the-local-network-from-webhooks-and-integrations).
+On GitLab Self-Managed, you might get a `403 Forbidden` error for files that exist in the upstream.
+Files that don't exist return `404 Not Found`.
+
+This issue occurs when the upstream URL resolves to a private IP address, such as
+another registry on the same GitLab instance.
+The virtual registry blocks private IP addresses that aren't in the outbound requests allowlist,
+even when requests to the local network are allowed.
+
+To resolve this issue, [add the upstream host to the outbound requests allowlist](../../../../security/webhooks.md#allow-outbound-requests-to-certain-ip-addresses-and-domains).

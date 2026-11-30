@@ -57,6 +57,7 @@ postgresql['autovacuum_max_workers'] = "<value>"
 postgresql['autovacuum_vacuum_cost_limit'] = "<value>"
 postgresql['autovacuum_vacuum_cost_delay'] = "<value>"
 postgresql['maintenance_work_mem'] = "<value>"
+postgresql['log_autovacuum_min_duration'] = "<value>"
 ```
 
 For an [external PostgreSQL instance](external.md), set the same parameters in `postgresql.conf`
@@ -68,6 +69,7 @@ autovacuum_vacuum_cost_limit = <value>
 autovacuum_vacuum_cost_delay = <value>
 maintenance_work_mem = <value>
 autovacuum_work_mem = <value>
+log_autovacuum_min_duration = <value>
 ```
 
 Reload PostgreSQL with `SELECT pg_reload_conf();` or by reloading the service. For both
@@ -85,6 +87,11 @@ The following settings have the largest effect on whether autovacuum keeps up:
 | `maintenance_work_mem`           | 1 GB to 2 GB                | Memory for maintenance operations such as index creation. Each autovacuum worker also uses this much to track dead tuples when `autovacuum_work_mem` is `-1`. A low value makes a worker scan indexes repeatedly on large tables. Size it against the available RAM and the worker count.                                                                   |
 | `autovacuum_work_mem`            | 512 MB                      | Memory each autovacuum worker uses to track dead tuples. When set to `-1`, workers inherit `maintenance_work_mem`. Total autovacuum memory then scales with the worker count. PostgreSQL 17 removed the 1 GB cap on this memory. Bound it explicitly when you raise the worker count. Linux package installations cannot set this parameter in `gitlab.rb`. |
 | `autovacuum_naptime`             | A few seconds (optional)    | Time autovacuum waits between checks of a database. Lower it for databases with rapid churn so autovacuum responds faster.                                                                                                                                                                                                                                  |
+
+To see how often autovacuum runs and how long each run takes, also set
+`log_autovacuum_min_duration`. A value of `0` logs every autovacuum run. A duration in milliseconds
+logs only the runs that take longer. Linux package installations ship `-1`, which disables this
+logging.
 
 ### Tune large tables individually
 
@@ -123,6 +130,7 @@ Avoid these configurations:
 - Vacuum activity [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/239928) in GitLab 19.2.
 - Autovacuum settings and findings [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/242428) in GitLab 19.4.
 - Per-table overrides and scale factor risk [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/245561) in GitLab 19.5.
+- Low autovacuum memory and disabled autovacuum logging findings [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273896) in GitLab 19.7.
 
 The Database diagnostics page shows vacuum activity and autovacuum settings for each database.
 
@@ -227,7 +235,7 @@ it runs one check, or when you pipe or redirect the output, the task prints the 
 ### Autovacuum findings
 
 The Database diagnostics page and the Rake task use the same checks. Both report the same
-findings. The first five findings each concern one setting and appear in the **Status** column of
+findings. The first seven findings each concern one setting and appear in the **Status** column of
 the **Effective settings** panel. The last two concern tables and appear as alerts.
 
 | Finding             | Setting                          | Severity | Reported when                                                                                                                                                                                                                                                                                                                                             | Action                                                                                                                                                                                                                  |
@@ -237,6 +245,8 @@ the **Effective settings** panel. The last two concern tables and appear as aler
 | Low                 | `autovacuum_max_workers`         | Warning  | Fewer than three workers are configured. This can be too few for a large or decomposed database.                                                                                                                                                                                                                                                          | Raise the worker count. See [Cluster-wide settings](#cluster-wide-settings).                                                                                                                                            |
 | Low                 | `autovacuum_vacuum_cost_limit`   | Warning  | The effective limit is `200` or less. That limit is likely too low for modern storage. The check uses the value inherited from `vacuum_cost_limit` when the setting is `-1`. Linux package installations ship `-1` by default. The PostgreSQL default for `vacuum_cost_limit` is `200`. This finding therefore appears on a default Linux package installation. | Set the limit explicitly. See [Cluster-wide settings](#cluster-wide-settings).                                                                                                                                          |
 | Inherited           | `autovacuum_work_mem`            | Warning  | The setting is `-1`. Each worker inherits `maintenance_work_mem`.                                                                                                                                                                                                                                                                                         | Set it explicitly to bound the memory each worker uses. Linux package installations cannot set this parameter in `gitlab.rb`; tune `maintenance_work_mem` instead. See [Cluster-wide settings](#cluster-wide-settings). |
+| Low                 | `maintenance_work_mem` or `autovacuum_work_mem` | Warning  | Each autovacuum worker has less than 64 MB to track dead tuples. A worker can then scan the indexes of a large table more than once. The check uses `autovacuum_work_mem`, or `maintenance_work_mem` when `autovacuum_work_mem` is `-1`, and reports the finding on the setting that supplies the memory. Linux package installations ship `maintenance_work_mem` at 16 MB. This finding therefore appears on a default Linux package installation. 64 MB is the lowest value the check accepts, not a recommended value. | When the finding is on `maintenance_work_mem`: on a Linux package installation, raise `maintenance_work_mem`. On an external PostgreSQL instance, set `autovacuum_work_mem`. When the finding is on `autovacuum_work_mem`, raise that setting. Raising `maintenance_work_mem` has no effect on autovacuum in that case. For recommended values, see [Cluster-wide settings](#cluster-wide-settings). |
+| Disabled            | `log_autovacuum_min_duration`    | Warning  | The setting is `-1`. PostgreSQL then logs no autovacuum run, so the logs do not show how often autovacuum runs or how long it takes. Linux package installations ship `-1` by default. This finding therefore appears on a default Linux package installation. | Set it to `0` to log every run, or to a duration to log only the runs that take longer. On a Linux package installation, set `postgresql['log_autovacuum_min_duration']` in `gitlab.rb`. See [Cluster-wide settings](#cluster-wide-settings). |
 | Tables disabled     | Per-table `autovacuum_enabled`   | Error    | One or more tables set `autovacuum_enabled = false` in their storage parameters. Their dead tuples are never reclaimed automatically. The **Per-table overrides** panel marks each such table.                                                                                                                                                            | Turn autovacuum back on for each table with `ALTER TABLE <table_name> RESET (autovacuum_enabled);`.                                                                                                                     |
 | Scale factor risk   | `autovacuum_vacuum_scale_factor` | Warning  | The cluster-wide scale factor is `0.1` or more, and one of the 20 largest tables is 10 GiB or more with a scale factor in effect of `0.1` or more. Linux package installations ship `0.02`. This finding therefore appears mainly on external PostgreSQL instances that keep the PostgreSQL default of `0.2`.                                             | Lower the cluster-wide scale factor, or set a per-table value on the listed tables. See [Tune large tables individually](#tune-large-tables-individually).                                                              |
 

@@ -91,7 +91,7 @@ The deploy keys available are listed:
 - **Privately accessible deploy keys**: Project deploy keys that don't have access to the project.
 - **Public accessible deploy keys**: Public deploy keys that don't have access to the project.
 
-The [GitLab CLI](../../../editor_extensions/gitlab_cli/_index.md) provides a `glab deploy-key list` command.
+The [GitLab CLI](https://docs.gitlab.com/cli/) provides a `glab deploy-key list` command.
 
 ## Create a project deploy key
 
@@ -113,7 +113,7 @@ Prerequisites:
 A project deploy key is enabled when it is created. You can modify only a project deploy key's
 name and permissions. If the deploy key is enabled in more than one project, you can't modify the deploy key name.
 
-The [GitLab CLI](../../../editor_extensions/gitlab_cli/_index.md) provides a `glab deploy-key add` command.
+The [GitLab CLI](https://docs.gitlab.com/cli/) provides a `glab deploy-key add` command.
 
 ## Create a public deploy key
 

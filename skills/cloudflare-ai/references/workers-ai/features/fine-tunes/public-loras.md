@@ -43,6 +43,9 @@ Required API token permissions
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
+- <code>Workers AI Metadata Read</code>
+- <code>AI Search Index Engine</code>
+- <code>Auto Rag Write Run Engine</code>
 - <code>Workers AI Write</code>
 - <code>Workers AI Read</code>
 

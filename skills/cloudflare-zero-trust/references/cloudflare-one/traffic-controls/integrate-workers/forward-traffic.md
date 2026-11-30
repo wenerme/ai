@@ -98,7 +98,7 @@ A normal Workers `fetch()` is an independent subrequest. Use `next()` to continu
      "name": "gateway-worker",
      "main": "src/index.ts",
      // Set this to today's date
-     "compatibility_date": "2026-11-25",
+     "compatibility_date": "2026-11-30",
      "workers_dev": false,
      "preview_urls": false
    }
@@ -108,7 +108,7 @@ A normal Workers `fetch()` is an independent subrequest. Use `next()` to continu
    name = "gateway-worker"
    main = "src/index.ts"
    # Set this to today's date
-   compatibility_date = "2026-11-25"
+   compatibility_date = "2026-11-30"
    workers_dev = false
    preview_urls = false
    ```
@@ -211,6 +211,20 @@ A normal Workers `fetch()` is an independent subrequest. Use `next()` to continu
 ### Configure with the API
 
 Use the [Create a Zero Trust Gateway rule](https://developers.cloudflare.com/api/resources/zero_trust/subresources/gateway/subresources/rules/methods/create/) endpoint with `action: "forward"` and the Worker's ID in `rule_settings.forward.worker_id`. The Worker ID is a 32-character lowercase hexadecimal identifier. Use its ID, rather than its name or a `workers.dev` URL.
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
 
 *Create a Zero Trust Gateway rulebash*
 

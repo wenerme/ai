@@ -411,7 +411,10 @@ Content type: `multipart/form-data`
   - `prompt: optional ResponsePrompt or null`
 
     Reference to a prompt template and its variables.
-    [Learn more](/api/docs/guides/text?api-mode=responses#version-prompts-in-code).
+
+    This field is deprecated in favor of
+    [prompts in application code](/api/docs/guides/prompting/migrate-from-prompt-object).
+    OpenAI scheduled the shutdown of saved prompts for November 30, 2026.
 
     - `id: string`
 

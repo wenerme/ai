@@ -381,9 +381,22 @@ automatically revoked, you must do so manually.
 
 [Purging a secret from the repository's history](../../../project/repository/repository_size.md#purge-files-from-repository-history)
 does not fully address the leak. The original secret remains in any existing forks or
-clones of the repository.
+clones of the repository. Purging is optional and does not change the status of the vulnerability.
 
-For instructions on how to respond to a leaked secret, select the vulnerability in the vulnerability report.
+To remediate a leaked secret:
+
+1. Revoke or rotate the secret. For instructions on how to respond to a leaked secret, select the
+   vulnerability in the vulnerability report.
+1. Remove the secret from the code.
+1. [Change the status of the vulnerability](../../vulnerabilities/_index.md#change-the-status-of-a-vulnerability)
+   to .
+
+Removing the secret from the code does not change the status of the vulnerability. A removed secret
+is still exposed, so GitLab does not treat the vulnerability as fixed. The vulnerability does not
+appear when you filter the vulnerability report by the
+ activity, and a
+[vulnerability management policy](../../policies/vulnerability_management_policy.md#restrictions)
+does not automatically resolve it. You must resolve it manually.
 
 ## Optimization
 
@@ -621,3 +634,26 @@ Added project directory to Git safe.directory configuration
 ```
 
 This indicates typical security configuration in containerized environments. No action is required.
+
+#### Vulnerability stays open after the secret is removed
+
+A secret detection vulnerability keeps its status, like
+, after you remove the secret from the code,
+even when the latest pipeline no longer detects it.
+This is expected behavior. The secret is still exposed until you revoke or rotate it, so GitLab does
+not treat the vulnerability as fixed. The vulnerability does not appear when you filter the
+vulnerability report by the  activity, and a
+vulnerability management policy does not resolve it.
+
+To close the vulnerability:
+
+1. Revoke or rotate the secret.
+1. [Change the status of the vulnerability](../../vulnerabilities/_index.md#change-the-status-of-a-vulnerability)
+   to .
+
+Until you resolve the vulnerability, a
+[merge request approval policy](../../policies/merge_request_approval_policies.md#accepting-risk-and-ignoring-vulnerabilities-in-future-merge-requests)
+that includes previously detected findings requires approval when a pipeline still reports the
+secret, for example, in a historic scan. If a later default branch pipeline reports the secret
+again, the vulnerability changes back to
+and the policy requires approval again.

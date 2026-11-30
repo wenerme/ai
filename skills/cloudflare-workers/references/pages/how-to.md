@@ -26,7 +26,6 @@ image: https://developers.cloudflare.com/pages/how-to/og.png?v=cfc12b4557de0c9f
 - [Preview Local Projects with Cloudflare Tunnel](https://developers.cloudflare.com/pages/how-to/preview-with-cloudflare-tunnel/)
 - [Redirecting \*.pages.dev to a Custom Domain](https://developers.cloudflare.com/pages/how-to/redirect-to-custom-domain/)
 - [Redirecting www to domain apex](https://developers.cloudflare.com/pages/how-to/www-redirect/)
-- [Refactor a Worker to a Pages Function](https://developers.cloudflare.com/pages/how-to/refactor-a-worker-to-pages-functions/)
 - [Set build commands per branch](https://developers.cloudflare.com/pages/how-to/build-commands-branches/)
 - [Use Direct Upload with continuous integration](https://developers.cloudflare.com/pages/how-to/use-direct-upload-with-continuous-integration/)
 - [Use Pages Functions for A/B testing](https://developers.cloudflare.com/pages/how-to/use-worker-for-ab-testing-in-pages/)

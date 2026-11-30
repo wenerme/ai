@@ -13,6 +13,7 @@ Use the GraphQL API to retrieve and export GitLab Duo data.
 - Feature flag `move_ai_tracking_to_instrumentation_layer` [added](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/167415) in GitLab 17.7. Disabled by default.
 - Dependency on `move_ai_tracking_to_instrumentation_layer` [removed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/179527) in GitLab 17.8.
 - Feature flag `code_suggestions_usage_events_in_pg` [removed](https://gitlab.com/gitlab-org/gitlab/-/issues/486469) in GitLab 17.8.
+- Feature flag `move_ai_tracking_to_instrumentation_layer` [removed](https://gitlab.com/gitlab-org/gitlab/-/work_items/506471) in GitLab 17.9.
 - GitLab Duo Enterprise add-on requirement for `AiUsageData` [removed](https://gitlab.com/gitlab-org/gitlab/-/issues/580174) in GitLab 18.7.
 
 The `AiUsageData` endpoint provides raw event data. It exposes Code Suggestions-specific events through `codeSuggestionEvents` and all raw event data through `all`.

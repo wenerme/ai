@@ -31,6 +31,20 @@ This policy allows users to access official corporate domains. By deploying the 
 | --- | --- | --- | --- | --- |
 | Domain | in list | *Allowed domains* | Allow | 1 |
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
+
 *Create a Zero Trust Gateway rulebash*
 
 ```bash
@@ -60,6 +74,20 @@ Block [security categories](https://developers.cloudflare.com/cloudflare-one/tra
 | Selector | Operator | Value | Action |
 | --- | --- | --- | --- |
 | Security Categories | in | *All security risks* | Block |
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
 
 *Create a Zero Trust Gateway rulebash*
 
@@ -101,6 +129,20 @@ The categories included in this policy are not always a security threat, but blo
 | Selector | Operator | Value | Action |
 | --- | --- | --- | --- |
 | Content Categories | in | *Questionable Content*, *Security Risks*, *Miscellaneous* | Block |
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
 
 *Create a Zero Trust Gateway rulebash*
 
@@ -151,6 +193,20 @@ With the [Request Context Categories](https://developers.cloudflare.com/cloudfla
 | --- | --- | --- | --- |
 | Request Context Category | is | *Present* | Block |
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
+
 *Create a Zero Trust Gateway rulebash*
 
 ```bash
@@ -195,6 +251,20 @@ To minimize the risk of [shadow IT](https://www.cloudflare.com/learning/access-m
 | --- | --- | --- | --- |
 | Application | in | *Artificial Intelligence* | Block |
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
+
 *Create a Zero Trust Gateway rulebash*
 
 ```bash
@@ -236,6 +306,20 @@ You can implement policies to block websites hosted in countries categorized as 
 | --- | --- | --- | --- |
 | Resolved Country IP Geolocation | in | *Afghanistan*, *Belarus*, *Congo (Kinshasa)*, *Cuba*, *Iran*, *Iraq*, *Korea, North*, *Myanmar*, *Russian Federation*, *Sudan*, *Syria*, *Ukraine*, *Zimbabwe* | Block |
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
+
 *Create a Zero Trust Gateway rulebash*
 
 ```bash
@@ -265,6 +349,20 @@ Blocking [frequently misused ↗︎](https://www.spamhaus.org/statistics/tlds/) 
 | Domain | matches regex | `[.](rest\|hair\|top\|live\|cfd\|boats\|beauty\|mom\|skin\|okinawa)$` | Or | |
 | Domain | matches regex | `[.](zip\|mobi)$` |  | |
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
+
 *Create a Zero Trust Gateway rulebash*
 
 ```bash
@@ -292,6 +390,20 @@ To protect against [sophisticated phishing attacks ↗︎](https://blog.cloudfla
 | --- | --- | --- | --- | --- |
 | Domain | not in list | *Corporate Domains* | And | Block |
 | Domain | matches regex | `.*okta.*\|.*cloudflare.*\|.*mfa.*\|.sso.*` |  | |
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
 
 *Create a Zero Trust Gateway rulebash*
 
@@ -322,6 +434,20 @@ To safeguard user privacy, some organizations will block tracking domains such a
 | --- | --- | --- | --- |
 | Domain | in list | *Top tracking domains* | Block |
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
+
 *Create a Zero Trust Gateway rulebash*
 
 ```bash
@@ -350,6 +476,20 @@ Block specific IP addresses that are known to be malicious or pose a threat to y
 | Selector | Operator | Value | Action |
 | --- | --- | --- | --- |
 | Resolved IP | in list | *DShield* | Block |
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
 
 *Create a Zero Trust Gateway rulebash*
 
@@ -380,6 +520,20 @@ The CIPA (Children's Internet Protection Act) Filter is a collection of subcateg
 | --- | --- | --- | --- |
 | Content Categories | in | *CIPA Filter* | Block |
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
+
 *Create a Zero Trust Gateway rulebash*
 
 ```bash
@@ -406,6 +560,20 @@ SafeSearch is a feature of search engines that helps you filter explicit or offe
 | Selector | Operator | Value | Action |
 | --- | --- | --- | --- |
 | Content Categories | in | *Search Engines* | Safe Search |
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
 
 *Create a Zero Trust Gateway rulebash*
 
@@ -434,6 +602,20 @@ Configure access on a per user or group basis by adding [identity-based conditio
 | --- | --- | --- | --- | --- |
 | Application | in | *Salesforce* | And | Block |
 | User Group Names | in | `Contractors` |  | |
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
 
 *Create a Zero Trust Gateway rulebash*
 
@@ -467,6 +649,20 @@ The following example includes two policies. The first policy allows the specifi
 | Content Categories | in | *Social Networks* | And | Allow |
 | User Group Names | in | `Marketing` |  | |
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
+
 *Create a Zero Trust Gateway rulebash*
 
 ```bash
@@ -492,6 +688,20 @@ curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/gateway/rules" \
 | Selector | Operator | Value | Action |
 | --- | --- | --- | --- |
 | Content Categories | in | *Social Networks* | Block |
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
 
 *Create a Zero Trust Gateway rulebash*
 
@@ -531,6 +741,20 @@ Force users to connect with IPv4 by blocking `AAAA` (IPv6) record resolution.
 | --- | --- | --- | --- |
 | Query Record Type | is | *AAAA* | Block |
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
+
 *Create a Zero Trust Gateway rulebash*
 
 ```bash
@@ -557,6 +781,20 @@ Force users to connect with IPv6 by blocking `A` (IPv4) record resolution.
 | Selector | Operator | Value | Action |
 | --- | --- | --- | --- |
 | Query Record Type | is | *A* | Block |
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
 
 *Create a Zero Trust Gateway rulebash*
 

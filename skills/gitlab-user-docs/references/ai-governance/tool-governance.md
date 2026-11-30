@@ -345,6 +345,15 @@ apply in [auto mode](../gitlab_duo_cli/use.md#auto-mode):
 
 - Tools set to **Always ask** still prompt for approval.
 - Tools set to **Always deny** do not run.
+- Tools left on **Default** run without approval, even when the default mode is **Always ask**.
+  This includes shell tools such as `run_command`.
+
+To require approval for a tool in auto mode, set it to **Always ask**.
+
+> [!warning]
+> If you set a single tool, such as `mkdir`, to **Always deny**, GitLab Duo can still run
+> the same action as a shell command with `run_command`. To prevent this, also set `run_command`
+> to **Always ask** or **Always deny**.
 
 If tool governance for local access is not turned on for your top-level group, auto mode runs
 tools without approval.

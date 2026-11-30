@@ -4,7 +4,7 @@ agent:
   endpoint: "https://developers.cloudflare.com/.well-known/search?q={query}"
   method: "GET"
   documentation: "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"
-description: Connect your Git provider to Pages.
+description: Connect a Git repository to Cloudflare Pages for automatic builds and deployments. For new Git-connected projects, use Workers Builds.
 title: Git integration
 image: https://developers.cloudflare.com/pages/get-started/git-integration/og.png?v=3810f30cf057aa14
 ---
@@ -17,6 +17,8 @@ image: https://developers.cloudflare.com/pages/get-started/git-integration/og.pn
 
 # Git integration
 
+For new Git-connected web applications, use [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/), which supports automatic project configuration, static assets, and preview URLs on Cloudflare Workers.
+
 In this guide, you will get started with Cloudflare Pages and deploy your first website to the Pages platform through Git integration. The Git integration enables automatic builds and deployments every time you push a change to your connected [GitHub](https://developers.cloudflare.com/pages/configuration/git-integration/github-integration/) or [GitLab](https://developers.cloudflare.com/pages/configuration/git-integration/gitlab-integration/) repository.
 
 You cannot switch to Direct Upload later
@@ -28,7 +30,8 @@ If you deploy using the Git integration, you cannot switch to [Direct Upload](ht
 Pages offers support for [GitHub ↗︎](https://github.com/) and [GitLab ↗︎](https://gitlab.com/). To create your first Pages project:
 
 1. In the Cloudflare dashboard, go to the **Workers & Pages** page. [Go to **Workers & Pages** ↗](https://dash.cloudflare.com/?to=/:account/workers-and-pages)
-2. Select **Create application** > **Pages** > **Connect to Git**.
+2. Select **Create application** (if prompted).
+3. At the bottom of the page, select the link to continue to Cloudflare Pages (**Get started** or **Continue to Pages**), then select **Import an existing Git repository**.
 
 Select **GitHub** or **GitLab**. If prompted, authenticate with your Git provider. This allows Cloudflare Pages to deploy your projects and update your pull requests with [preview deployments](https://developers.cloudflare.com/pages/configuration/preview-deployments/).
 
@@ -50,7 +53,7 @@ If using GitLab, you can select a project from your personal account or from a G
 
 ## Configure your deployment
 
-Once you have selected a Git repository, select **Install & Authorize** and **Begin setup**. You can then customize your deployment in **Set up builds and deployments**.
+After authorizing Cloudflare to access your Git account, select the repository you want to deploy and select **Begin setup**. You can then customize your deployment in **Set up builds and deployments**.
 
 Your **project name** will be used to generate your project's hostname. By default, this matches your Git project name.
 
@@ -86,9 +89,9 @@ Understanding your build configuration
 
 </summary>
 
-The build command is provided by your framework. For example, the Gatsby framework uses <code>gatsby build</code> as its build command. When you are working without a framework, leave the **Build command** field blank.
+The build command is provided by your framework. For example, a Vite project typically uses <code>npm run build</code> as its build command. When you are working without a framework, leave the **Build command** field blank.
 
-The build output directory is generated from the build command. Each <a href="https://developers.cloudflare.com/pages/configuration/build-configuration/#framework-presets">framework</a> has its own naming convention, for example, the build output directory is named <code>/public</code> for many frameworks.
+The build output directory is generated from the build command. Each <a href="https://developers.cloudflare.com/pages/configuration/build-configuration/#framework-presets">framework</a> has its own naming convention. For example, the build output directory is <code>dist</code> or <code>public</code> for many frameworks.
 
 The root directory is where your site's content lives. If not specified, Cloudflare assumes that your linked Git repository is the root directory. The root directory needs to be specified in cases like monorepos, where there may be multiple projects in one repository.
 
@@ -100,9 +103,9 @@ Refer to <a href="https://developers.cloudflare.com/pages/configuration/build-co
 
 Environment variables are a common way of providing configuration to your build workflow. While setting up your project, you can specify a number of key-value pairs as environment variables. These can be further customized once your project has finished building for the first time.
 
-Refer to the [Hexo framework guide](https://developers.cloudflare.com/pages/framework-guides/deploy-a-hexo-site/#using-a-specific-nodejs-version) for more information on how to set up a Node.js version environment variable.
+For information on overriding default language and tool versions (such as Node.js) with environment variables, refer to [Override default versions](https://developers.cloudflare.com/pages/configuration/build-image/#override-default-versions).
 
-After you have chosen your *Framework preset* or left this field blank if you are working without a framework, configured **Root directory (advanced)**, and customized your **Environment variables (optional)**, you are ready to deploy.
+After you have chosen your **Framework preset** or left this field blank if you are working without a framework, configured **Root directory (advanced)**, and customized your **Environment variables (optional)**, you are ready to deploy.
 
 ## Your first deploy
 
@@ -127,7 +130,7 @@ After your first deploy, select **Continue to project** to see your project's co
 To delete your Pages project:
 
 1. In the Cloudflare dashboard, go to the **Workers & Pages** page. [Go to **Workers & Pages** ↗](https://dash.cloudflare.com/?to=/:account/workers-and-pages)
-2. Select your Pages project > **Settings** > **Delete project**.
+2. Select your Pages project > **Settings** > **General** > **Delete project**.
 
 Caution
 
@@ -137,7 +140,7 @@ For projects without a custom domain (any project on a `*.pages.dev` subdomain),
 
 ## Advanced project settings
 
-In the **Settings** section, you can configure advanced settings, such as changing your project name, updating your Git configuration, or updating your build command, build directory or environment variables.
+In the **Settings** section, you can configure advanced settings, such as your production branch, Git configuration, build command, build output directory, and environment variables.
 
 ## Related resources
 
@@ -154,5 +157,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/pages/get-started/git-integration/#page","headline":"Git integration","description":"Connect your Git provider to Pages.","url":"https://developers.cloudflare.com/pages/get-started/git-integration/","inLanguage":"en","image":"https://developers.cloudflare.com/pages/get-started/git-integration/og.png?v=3810f30cf057aa14","dateModified":"2026-04-21","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/pages/get-started/git-integration/#page","headline":"Git integration","description":"Connect a Git repository to Cloudflare Pages for automatic builds and deployments. For new Git-connected projects, use Workers Builds.","url":"https://developers.cloudflare.com/pages/get-started/git-integration/","inLanguage":"en","image":"https://developers.cloudflare.com/pages/get-started/git-integration/og.png?v=3810f30cf057aa14","dateModified":"2026-11-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

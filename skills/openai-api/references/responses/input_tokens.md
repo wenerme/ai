@@ -12,6 +12,20 @@ Returns an object with `object` set to `response.input_tokens` and an `input_tok
 
 Content type: `application/json`
 
+- `access_programs: optional object { cyber }`
+
+  Access-program settings to use when counting input tokens.
+
+  - `cyber: optional "standard" or "daybreak_blue" or "daybreak_red"`
+
+    The Cyber mode to use when counting input tokens. Use the same mode as your generation request. Supported values are `standard`, `daybreak_blue`, and `daybreak_red`. If omitted, counting uses Standard and does not automatically select a Daybreak mode from the model or workspace access. Selecting a mode for counting does not authorize generation or grant access to that mode. A generation request independently applies its model and access requirements.
+
+    - `"standard"`
+
+    - `"daybreak_blue"`
+
+    - `"daybreak_red"`
+
 - `conversation: optional string or ResponseConversationParam or null`
 
   The conversation that this response belongs to. Items from this conversation are prepended to `input_items` for this response request.

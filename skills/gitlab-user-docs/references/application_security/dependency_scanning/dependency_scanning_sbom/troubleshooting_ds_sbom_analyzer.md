@@ -117,6 +117,85 @@ dependency-scanning:
     - export SSL_CERT_FILE="/tmp/cacert.pem"
 ```
 
+## Error: image is not present on list of allowed images
+
+When runners enforce
+[`allowed_images`](https://docs.gitlab.com/runner/executors/kubernetes/#restrict-docker-images-and-services) to restrict
+which container images can run, the dependency scanning job fails at environment preparation with an
+error like:
+
+```plaintext
+ERROR: The "registry.gitlab.com/security-products/dependency-scanning:2" image is not present on list of allowed images:
+- my-registry.example.com/**/*:*
+Please check runner's allowed_images configuration: https://docs.gitlab.com/runner/configuration/advanced-configuration/
+ERROR: Job failed (system failure): prepare environment: setting up build pod: building build container: disallowed image.
+```
+
+This error occurs when the effective image used by the dependency scanning job does not match
+any pattern in the runner's `allowed_images` list. The effective image is the final resolved value
+after all CI/CD variable expansion and template overrides are applied.
+
+Common causes:
+
+- The v2 template's default image (`registry.gitlab.com/security-products/dependency-scanning:2`)
+  is used because the image override variable was not applied correctly. For more information, see
+  [variable precedence in the v2 template](_index.md#variable-precedence-in-the-v2-template).
+- The image override variable (for example, `SECURE_ANALYZERS_PREFIX` or `DS_ANALYZER_IMAGE`) is
+  [protected](_index.md#avoid-marking-image-variables-as-protected) and not available in merge request
+  pipelines from non-protected feature branches.
+- The `allowed_images` pattern does not match the mirrored image path.
+
+To resolve this issue:
+
+1. Check the job log for the line `Using Kubernetes executor with image ...`
+   (or `Using Docker executor with image ...`). This
+   shows the actual image the runner attempted to use. If it shows
+   `registry.gitlab.com/security-products/dependency-scanning:2` instead of your mirrored image,
+   the override is not being applied.
+
+1. Mirror the dependency scanning analyzer image to your internal registry. For the commands, see the
+   [reference configuration for mirrored registries](_index.md#reference-configuration-for-mirrored-registries-and-merge-request-policies).
+
+   If your project uses [dependency resolution](_index.md#dependency-resolution), you must also
+   mirror the resolution images (for example,
+   `registry.gitlab.com/security-products/dependency-resolution/ubi9/openjdk-21:1` for Maven).
+   Override these using the `maven_resolution_image`, `python_resolution_image`, or
+   `gradle_resolution_image` spec inputs.
+
+1. Use one of the approaches described in
+   [Override the analyzer image for mirrored registries](_index.md#override-the-analyzer-image-for-mirrored-registries)
+   to point the dependency scanning job to your mirrored image.
+
+1. Ensure the runner's `allowed_images` configuration matches the final resolved image path.
+   For example:
+
+   ```toml
+   # config.toml
+   [[runners]]
+     [runners.docker]
+       allowed_images = ["my-registry.example.com/**/*:*"]
+   ```
+
+   For Kubernetes executors, the configuration is similar:
+
+   ```toml
+   [[runners]]
+     [runners.kubernetes]
+       allowed_images = ["my-registry.example.com/**/*:*"]
+   ```
+
+   The pattern must match the fully resolved image path, not the CI/CD variable reference.
+   For example, if your image resolves to
+   `my-registry.example.com/gitlab/security-products/dependency-scanning:2`, the pattern
+   `my-registry.example.com/**/*:*` matches it.
+
+1. Run a merge request pipeline and verify that:
+   - The job log shows `Using Kubernetes executor with image my-registry.example.com/...`
+     (your mirrored image, not the GitLab registry default).
+   - The job passes environment preparation without `allowed_images` errors.
+   - The job produces the expected artifacts (`gl-sbom-*.cdx.json` and
+     `gl-dependency-scanning-report.json`).
+
 ## Only dependency scanning runs in merge request pipelines, other jobs appear skipped
 
 By default, the `Dependency-Scanning.v2.gitlab-ci.yml` template runs the dependency scanning job in

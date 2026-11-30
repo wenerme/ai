@@ -106,7 +106,7 @@ Refer to [Bidirectional gRPC with Workers and Containers](https://developers.clo
 By default, running `wrangler dev` / `vite dev` (when using the [Vite plugin](https://developers.cloudflare.com/workers/vite-plugin/get-started/)) means that:
 
 - Your Worker code runs on your local machine.
-- All resources your Worker is bound to in your [Wrangler configuration](https://developers.cloudflare.com/workers/wrangler/configuration/) are simulated locally.
+- Bindings in your [Wrangler configuration](https://developers.cloudflare.com/workers/wrangler/configuration/) use local resources where supported.
 - The local `workerd` runtime runs with `TZ=UTC` so that `Date` and `Intl` APIs inside your Worker observe UTC, matching the production Cloudflare runtime regardless of your machine's timezone.
 
 ### Bindings during local development
@@ -115,9 +115,9 @@ By default, running `wrangler dev` / `vite dev` (when using the [Vite plugin](ht
 
 During local development, your Worker code interacts with these bindings using the exact same API calls (such as `env.MY_KV.put()`) as it would in a deployed environment. These local resources are initially empty, but you can populate them with data, as documented in [Adding local data](https://developers.cloudflare.com/workers/local-development/local-data/).
 
-- By default, bindings connect to **local resource simulations** (except for [AI bindings](https://developers.cloudflare.com/workers-ai/configuration/bindings/), as AI models always run remotely).
+- By default, bindings connect to **local resource simulations** where supported. Bindings with no local simulation — such as [Workers AI](https://developers.cloudflare.com/workers-ai/configuration/bindings/), [Vectorize](https://developers.cloudflare.com/vectorize/), [Media Transformations](https://developers.cloudflare.com/stream/transform-videos/bindings/), and [mTLS](https://developers.cloudflare.com/workers/wrangler/configuration/#mtls-certificates) — require a remote binding connection. Refer to [Supported bindings per development mode](https://developers.cloudflare.com/workers/local-development/bindings-per-env/) for the full breakdown.
 - You can override this default behavior and **connect to the remote resource** on a per-binding basis with [remote bindings](https://developers.cloudflare.com/workers/local-development/#remote-bindings). This lets you connect to real, production resources while still running your Worker code locally.
-- When using `wrangler dev`, you can temporarily disable all [remote bindings](https://developers.cloudflare.com/workers/local-development/#remote-bindings) (and connect only to local resources) by providing the `--local` flag (i.e. `wrangler dev --local`)
+- Run `wrangler dev --local` to disable all [remote binding connections](#remote-bindings). Bindings without local support do not work in this mode. The flag does not block outbound network requests from your Worker. Use it when you are offline or not logged in and your configuration would otherwise connect to a remote binding, such as Workers AI, Media Transformations, or a binding that supports `remote: true` and has it enabled. Without the flag, Wrangler can exit before starting the local server with `Failed to start the remote proxy session`.
 
 ## Remote bindings
 
@@ -129,7 +129,7 @@ During local development, your Worker code interacts with these bindings using t
 {
 	"name": "my-worker",
 	// Set this to today's date
-	"compatibility_date": "2026-11-28",
+	"compatibility_date": "2026-11-30",
 
 	"r2_buckets": [
 		{
@@ -144,7 +144,7 @@ During local development, your Worker code interacts with these bindings using t
 ```toml
 name = "my-worker"
 # Set this to today's date
-compatibility_date = "2026-11-28"
+compatibility_date = "2026-11-30"
 
 [[r2_buckets]]
 bucket_name = "screenshots-bucket"
@@ -152,7 +152,7 @@ binding = "screenshots_bucket"
 remote = true
 ```
 
-When remote bindings are configured, your Worker still **executes locally**, only the underlying resources your bindings connect to change. For all bindings marked with `remote: true`, Miniflare will route its operations (such as `env.MY_KV.put()`) to the deployed resource. All other bindings not explicitly configured with `remote: true` continue to use their default local simulations.
+With remote bindings, your Worker still **runs locally**. For a binding that supports remote connections, `remote: true` routes calls such as `env.MY_KV.put()` to the deployed resource. When you omit `remote`, each binding uses its default behavior. For example, KV uses its local simulation, while Workers AI uses the remote service.
 
 ### Integration with environments
 
@@ -164,7 +164,7 @@ Remote Bindings work well together with [Workers Environments](https://developer
 {
 	"name": "my-worker",
 	// Set this to today's date
-	"compatibility_date": "2026-11-28",
+	"compatibility_date": "2026-11-30",
 
 	"env": {
 		"production": {
@@ -191,7 +191,7 @@ Remote Bindings work well together with [Workers Environments](https://developer
 ```toml
 name = "my-worker"
 # Set this to today's date
-compatibility_date = "2026-11-28"
+compatibility_date = "2026-11-30"
 
 [[env.production.r2_buckets]]
 bucket_name = "screenshots-bucket"
@@ -210,13 +210,15 @@ Running `wrangler dev -e staging` (or `CLOUDFLARE_ENV=staging vite dev`) with th
 
 ### Recommended remote bindings
 
-We recommend configuring specific bindings to connect to their remote counterparts. These services often rely on Cloudflare's network infrastructure or have complex backends that are not fully simulated locally.
+We recommend configuring specific bindings to connect to their remote counterparts. These services rely on Cloudflare's network infrastructure or have complex backends that are not simulated (or are only partially simulated) locally.
+
+If you need to run automated tests completely offline without Cloudflare credentials or remote usage charges, refer to [Offline and local binding support](https://developers.cloudflare.com/workers/testing/vitest-integration/#offline-and-local-binding-support).
 
 The following bindings are recommended to have `remote: true` in your Wrangler configuration:
 
 #### [Browser Run](https://developers.cloudflare.com/workers/wrangler/configuration/#browser-run):
 
-To interact with a real headless browser for rendering. There is no current local simulation for Browser Run.
+Use a remote binding to access Cloudflare's managed Browser Run service. By default, local development runs Puppeteer, Playwright, Chrome DevTools Protocol (CDP), and `.quickAction()` calls against local Chrome with [limited feature support](https://developers.cloudflare.com/browser-run/faq/#does-local-development-support-all-browser-run-features).
 
 ```jsonc
 {
@@ -275,6 +277,25 @@ index_name = "my-prod-index"
 remote = true
 ```
 
+#### [Media Transformations](https://developers.cloudflare.com/stream/transform-videos/bindings/):
+
+Use the remote binding to transform videos while your Worker runs locally. Media Transformations has no local simulation.
+
+```jsonc
+{
+	"media": {
+		"binding": "MEDIA",
+		"remote": true
+	}
+}
+```
+
+```toml
+[media]
+binding = "MEDIA"
+remote = true
+```
+
 #### [mTLS](https://developers.cloudflare.com/workers/wrangler/configuration/#mtls-certificates):
 
 To verify that the certificate exchange and validation process work as expected. There is no current local simulation for mTLS bindings.
@@ -319,9 +340,13 @@ remote = true
 
 Note
 
-If `remote: true` is not specified for Browser Run, Vectorize, mTLS, or Images, Cloudflare **will issue a warning**. This prompts you to consider enabling it for a more production-like testing experience.
+Workers AI and Media Transformations use remote resources by default. If you omit `remote`, Wrangler warns that the binding uses a remote resource. Set `remote: true` to suppress the warning.
 
-If a Workers AI binding has `remote` set to `false`, Cloudflare will **produce an error**. If the property is omitted, Cloudflare will connect to the remote resource and issue a warning to add the property to configuration.
+Vectorize and mTLS require `remote: true` to connect. If you omit `remote`, Wrangler warns and does not connect either binding. Wrangler rejects `remote: false` for all four binding types because none have a local simulation.
+
+#### [Hyperdrive](https://developers.cloudflare.com/hyperdrive/configuration/local-development/):
+
+Set `remote: true` to use your deployed Hyperdrive configuration while your Worker runs locally. To connect directly to a database instead, configure `localConnectionString` without `remote: true`.
 
 #### [Dispatch Namespaces](https://developers.cloudflare.com/cloudflare-for-platforms/workers-for-platforms/reference/local-development/):
 
@@ -352,15 +377,16 @@ This allows you to run your [dynamic dispatch Worker](https://developers.cloudfl
 
 Certain bindings are not supported for remote connections (i.e. with `remote: true`) during local development. These will always use local simulations or local values.
 
-If `remote: true` is specified in Wrangler configuration for any of the following unsupported binding types, Cloudflare **will issue an error**. See [all supported and unsupported bindings for remote bindings](https://developers.cloudflare.com/workers/local-development/bindings-per-env/).
+Wrangler ignores `remote: true` on these bindings and usually warns about an unexpected field. Version Metadata ignores it without a warning. Queues does not warn either and continues routing to the local queue. Refer to [Supported bindings per development mode](https://developers.cloudflare.com/workers/local-development/bindings-per-env/).
 
 - [**Durable Objects**](https://developers.cloudflare.com/workers/wrangler/configuration/#durable-objects): Enabling remote connections for Durable Objects may be supported in the future, but currently will always run locally. However, using Durable Objects in combination with remote bindings is possible. Refer to [Using remote resources with Durable Objects and Workflows](#using-remote-resources-with-durable-objects-and-workflows) below.
 - [**Workflows**](https://developers.cloudflare.com/workflows/): Enabling remote connections for Workflows may be supported in the future, but currently will only run locally. However, using Workflows in combination with remote bindings is possible. Refer to [Using remote resources with Durable Objects and Workflows](#using-remote-resources-with-durable-objects-and-workflows) below.
+- [**Containers**](https://developers.cloudflare.com/containers/guides/local-dev/): Container instances run locally through your local Docker-compatible engine during development and do not support remote binding connections.
 - [**Environment Variables ( `vars`)**](https://developers.cloudflare.com/workers/wrangler/configuration/#environment-variables): Environment variables are intended to be distinct between local development and deployed environments. They are easily configurable locally (such as in a `.dev.vars` file or directly in Wrangler configuration).
 - [**Secrets**](https://developers.cloudflare.com/workers/wrangler/configuration/#secrets): Like environment variables, secrets are expected to have different values in local development versus deployed environments for security reasons. Use `.dev.vars` for local secret management.
 - [**Static Assets**](https://developers.cloudflare.com/workers/wrangler/configuration/#assets) Static assets are always served from your local disk during development for speed and direct feedback on changes.
 - [**Version Metadata**](https://developers.cloudflare.com/workers/runtime-apis/bindings/version-metadata/): Since your Worker code is running locally, version metadata (like commit hash, version tags) associated with a specific deployed version is not applicable or accurate.
-- [**Hyperdrive**](https://developers.cloudflare.com/workers/wrangler/configuration/#hyperdrive): This is being actively worked on, but is currently unsupported.
+- [**Queues**](https://developers.cloudflare.com/queues/configuration/local-development/): Producer bindings send messages to the local queue, even if you set `remote: true`.
 - [**Rate Limiting**](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/#configuration): Local development sessions typically should not share or affect rate limits of your deployed Workers. Rate limiting logic should be tested against local simulations.
 
 Note
@@ -470,5 +496,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"WebPage","@id":"https://developers.cloudflare.com/workers/local-development/#page","headline":"Local development","description":"Develop and test HTTP, TCP, and gRPC Workers locally.","url":"https://developers.cloudflare.com/workers/local-development/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/local-development/og.png?v=f54ca19c6e1d7c99","dateModified":"2026-11-28","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"WebPage","@id":"https://developers.cloudflare.com/workers/local-development/#page","headline":"Local development","description":"Develop and test HTTP, TCP, and gRPC Workers locally.","url":"https://developers.cloudflare.com/workers/local-development/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/local-development/og.png?v=f54ca19c6e1d7c99","dateModified":"2026-11-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

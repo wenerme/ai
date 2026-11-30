@@ -90,7 +90,7 @@ interface EmailSendResult {
 
 Local development with binary attachments
 
-When using `wrangler dev` without [remote bindings](https://developers.cloudflare.com/workers/local-development/#remote-bindings), `ArrayBuffer` and `ArrayBufferView` content in attachments cannot be serialized by the local simulator. Refer to [local development for email sending](https://developers.cloudflare.com/email-service/observability/local-development/sending/#known-limitations).
+When you use `wrangler dev` without [remote bindings](https://developers.cloudflare.com/workers/local-development/#remote-bindings), the local simulator saves `ArrayBuffer` and `ArrayBufferView` attachments to files without delivering the email. Refer to [Test email sending locally](https://developers.cloudflare.com/email-service/observability/local-development/sending/).
 
 ### Basic usage
 
@@ -163,10 +163,13 @@ export default {
 			}
 
 			// Email Service errors have .code and .message properties
-			console.error("Email sending failed:", error.code, error.message);
+			const code =
+				error instanceof Error && "code" in error ? error.code : undefined;
+			const message = error instanceof Error ? error.message : String(error);
+			console.error("Email sending failed:", code, message);
 
 			// Handle specific error types
-			switch (error.code) {
+			switch (code) {
 				case "E_SENDER_DOMAIN_NOT_AVAILABLE":
 					return new Response(
 						JSON.stringify({
@@ -189,7 +192,7 @@ export default {
 					return new Response(
 						JSON.stringify({
 							success: false,
-							error: error.message,
+							error: message,
 						}),
 						{ status: 500 },
 					);
@@ -284,5 +287,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/email-service/api/send-emails/workers-api/#page","headline":"Email Sending Workers API","description":"Email Sending Workers API methods, types, binding, and errors.","url":"https://developers.cloudflare.com/email-service/api/send-emails/workers-api/","inLanguage":"en","image":"https://developers.cloudflare.com/email-service/api/send-emails/workers-api/og.png?v=84b629fb5504662d","dateModified":"2026-11-24","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/email-service/api/send-emails/workers-api/#page","headline":"Email Sending Workers API","description":"Email Sending Workers API methods, types, binding, and errors.","url":"https://developers.cloudflare.com/email-service/api/send-emails/workers-api/","inLanguage":"en","image":"https://developers.cloudflare.com/email-service/api/send-emails/workers-api/og.png?v=84b629fb5504662d","dateModified":"2026-11-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

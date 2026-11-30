@@ -108,6 +108,7 @@ class Default(WorkerEntrypoint):
 - `get` `(key: string, options?: R2GetOptions): Promise<R2ObjectBody | R2Object | null>`
   - Retrieves the `R2ObjectBody` for the given key containing object metadata and the object body as a `ReadableStream`, if the key exists, and `null` if the key does not exist.
   - In the event that a precondition specified in `options` fails, `get()` returns an `R2Object` with `body` undefined.
+  - Pass an `R2Range` or `Headers` to `options.range` for [ranged reads](#ranged-reads). If R2 cannot satisfy the range, `get()` throws an error whose message ends with `(10039)`.
 - `put` `(key: string, value: ReadableStream | ArrayBuffer | ArrayBufferView | string | null | Blob, options?: R2PutOptions): Promise<R2Object | null>`
   - Stores the given `value` and metadata under the associated `key`. Once the write succeeds, returns an `R2Object` containing metadata about the stored Object.
   - If `value` is a `ReadableStream`, its length must be known: for example, a request body with a `Content-Length` header, or the readable half of a [`FixedLengthStream`](https://developers.cloudflare.com/workers/runtime-apis/streams/transformstream/#fixedlengthstream). Otherwise, `put()` throws `TypeError: Provided readable stream must have a known length (request/response body or readable half of FixedLengthStream)`. This includes a request body sent without `Content-Length` (chunked) and the readable side of a `TransformStream`. To store such a stream, buffer it first, for example with `await request.arrayBuffer()`, or pipe it through a `FixedLengthStream` if you know its length.
@@ -157,7 +158,7 @@ Cloudflare recommends using the `httpEtag` field when returning an etag in a res
 - `customMetadata` `Record<string, string>`
   - A map of custom, user-defined metadata associated with the object.
 - `range` `R2Range` optional
-  - A `R2Range` object containing the returned range of the object.
+  - For `get()`, `offset` and `length` describe the bytes in the returned body, even if you requested a suffix. This property can also describe the full object, so its presence does not imply a partial read.
 - `checksums` `R2Checksums`
   - A `R2Checksums` object containing the stored checksums of the object. Refer to [checksums](#checksums).
 - `writeHttpMetadata` `(headers: Headers): void`
@@ -236,6 +237,12 @@ There are 3 variations of arguments that can be used in a range:
   - The number of bytes to return. If more bytes are requested than exist in the object, fewer bytes than this number may be returned.
 - `suffix` `number`
   - The number of bytes to return from the end of the file, starting from the last byte. If more bytes are requested than exist in the object, fewer bytes than this number may be returned.
+
+Pass a `Headers` object (such as `request.headers`) to let R2 parse an incoming HTTP `Range` header. R2 supports a single byte range. If the header is missing, malformed, or specifies multiple ranges, R2 reads the full object.
+
+Unsatisfiable ranges
+
+If R2 cannot satisfy a well-formed byte range (for example, the start offset is at or beyond the object size), `get()` throws an error whose `message` ends with `(10039)`. For more information, refer to [Error codes](https://developers.cloudflare.com/r2/api/error-codes/). To return HTTP `416` from a Worker, refer to [Handle range requests](https://developers.cloudflare.com/r2/api/workers/workers-api-usage/#handle-range-requests).
 
 ### R2PutOptions
 
@@ -430,5 +437,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/r2/api/workers/workers-api-reference/#page","headline":"Workers API reference","description":"Complete reference for the R2 in-Worker API, including bucket and object operations.","url":"https://developers.cloudflare.com/r2/api/workers/workers-api-reference/","inLanguage":"en","image":"https://developers.cloudflare.com/r2/api/workers/workers-api-reference/og.png?v=c3d660cabeabbae1","dateModified":"2026-11-04","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/r2/api/workers/workers-api-reference/#page","headline":"Workers API reference","description":"Complete reference for the R2 in-Worker API, including bucket and object operations.","url":"https://developers.cloudflare.com/r2/api/workers/workers-api-reference/","inLanguage":"en","image":"https://developers.cloudflare.com/r2/api/workers/workers-api-reference/og.png?v=c3d660cabeabbae1","dateModified":"2026-11-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

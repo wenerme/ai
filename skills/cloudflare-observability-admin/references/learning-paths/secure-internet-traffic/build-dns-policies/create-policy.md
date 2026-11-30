@@ -38,6 +38,20 @@ For more information, refer to [DNS policies](https://developers.cloudflare.com/
 
 To create a new DNS policy using cURL:
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
+
 *Create a Zero Trust Gateway rulebash*
 
 ```bash

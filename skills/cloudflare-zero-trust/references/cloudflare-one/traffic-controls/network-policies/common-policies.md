@@ -37,6 +37,20 @@ To minimize the risk of [shadow IT](https://www.cloudflare.com/learning/access-m
 
 In the following API examples, `filters: ["l4"]` indicates that this is a network (Layer 4) policy.
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
+
 *Create a Zero Trust Gateway rulebash*
 
 ```bash
@@ -65,6 +79,20 @@ Configure access on a per user or group basis by adding [identity-based conditio
 | --- | --- | --- | --- | --- |
 | Application | in | *Salesforce* | And | Block |
 | User Group Names | in | *Contractors* |  | |
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
 
 *Create a Zero Trust Gateway rulebash*
 
@@ -96,6 +124,20 @@ In the following example, you can use a list of [device serial numbers](https://
 | --- | --- | --- | --- | --- |
 | SNI Domain | is | `internalapp.com` | And | Block |
 | Passed Device Posture Checks | not in | *Device serial numbers* |  | |
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
 
 *Create a Zero Trust Gateway rulebash*
 
@@ -148,6 +190,20 @@ Restrict user access to only the specific sites or applications configured in yo
 | Detected Protocol | is | *TLS* | And | Allow |
 | Destination Port | in | `80`, `443` |  | |
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
+
 *Create a Zero Trust Gateway rulebash*
 
 ```bash
@@ -173,6 +229,20 @@ curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/gateway/rules" \
 | Selector | Operator | Value | Action |
 | --- | --- | --- | --- |
 | Protocol | in | *TCP*, *UDP* | Block |
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
 
 *Create a Zero Trust Gateway rulebash*
 
@@ -202,6 +272,20 @@ If your organization blocks traffic by default with a Network policy and you wan
 | --- | --- | --- | --- | --- |
 | Detected Protocol | is | *TLS* | Or | Allow |
 | Detected Protocol | is | *HTTP* |  | |
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
 
 *Create a Zero Trust Gateway rulebash*
 
@@ -239,6 +323,20 @@ When using [source IP proxy endpoints](https://developers.cloudflare.com/cloudfl
 | Source IP | in | `203.0.113.0/24` | And | |
 | Destination IP | in | `10.0.0.0/8` |  | |
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
+
 *Create a Zero Trust Gateway rulebash*
 
 ```bash
@@ -267,6 +365,20 @@ Replace `<PROXY_ENDPOINT_ID>` with your proxy endpoint ID.
 | --- | --- | --- | --- | --- |
 | Proxy Endpoint | in | *Proxy Endpoint* | And | Block |
 | Destination IP | in | `10.0.0.0/8` |  | |
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
 
 *Create a Zero Trust Gateway rulebash*
 
@@ -302,6 +414,20 @@ When using [authorization proxy endpoints](https://developers.cloudflare.com/clo
 | Source IP | in | `203.0.113.0/24` | And | |
 | Destination IP | in | `10.0.0.0/8` |  | |
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
+
 *Create a Zero Trust Gateway rulebash*
 
 ```bash
@@ -330,6 +456,20 @@ Replace `<PROXY_ENDPOINT_ID>` with your proxy endpoint ID.
 | --- | --- | --- | --- | --- |
 | Proxy Endpoint | in | *Proxy Endpoint* | And | Block |
 | Destination IP | in | `10.0.0.0/8` |  | |
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
 
 *Create a Zero Trust Gateway rulebash*
 
@@ -366,6 +506,20 @@ The following example consists of two policies: the first allows specific users 
 | Destination IP | in | `10.0.0.0/8` | And | Allow |
 | User Email | matches regex | `.*@example.com` |  | |
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
+
 *Create a Zero Trust Gateway rulebash*
 
 ```bash
@@ -391,6 +545,20 @@ curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/gateway/rules" \
 | Selector | Operator | Value | Action |
 | --- | --- | --- | --- |
 | Destination IP | in | `10.0.0.0/8` | Block |
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
 
 *Create a Zero Trust Gateway rulebash*
 
@@ -424,6 +592,20 @@ Override traffic directed toward a specific IP address with a different IP addre
 | Override IP | Override Port |
 | --- | --- |
 | `1.1.1.1` | `80` |
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
 
 *Create a Zero Trust Gateway rulebash*
 

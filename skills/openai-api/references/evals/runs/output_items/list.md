@@ -4,6 +4,9 @@
 
 Get a list of output items for an evaluation run.
 
+Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.
+[Migrate to Promptfoo](/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
+
 ### Path Parameters
 
 - `eval_id: string`

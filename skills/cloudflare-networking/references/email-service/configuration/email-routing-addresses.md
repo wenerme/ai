@@ -17,25 +17,28 @@ image: https://developers.cloudflare.com/email-service/configuration/email-routi
 
 # Email routing rules
 
-In Email Routing, a routing rule pairs an email pattern with a destination — either a verified email address or a Worker. You can route emails to either:
+In Email Routing, a routing rule matches an incoming recipient (`to`) address on your domain and applies an action:
 
-- Verified email addresses
-- Workers with the `email` handler
+- Forward to a verified email address
+- Send to a Worker with an `email` handler
+- Drop the message without forwarding it
 
-This allows you to route emails to your preferred inbox, or apply logic with Workers before deciding what should happen to your emails. You can have multiple routing rules to route email from specific senders to specific mailboxes.
+This lets you route incoming emails sent to specific custom addresses on your domain to your preferred inbox, process them with a Worker, or discard them. You can create multiple routing rules to route different recipient addresses to different destinations. Routing rules match the recipient address only — to apply logic based on the sender (`from`) address, route the recipient address to a [Worker](https://developers.cloudflare.com/email-service/api/route-emails/email-handler/).
 
 ## Destination addresses
 
-Routing rules forward email to verified destination addresses. Before you create a routing rule, add and verify at least one destination address. Refer to [Destination addresses](https://developers.cloudflare.com/email-service/configuration/destination-addresses/).
+Routing rules that use the *Send to an email* action forward messages to a verified destination address. Before you create a forwarding rule, add and verify at least one destination address. Refer to [Destination addresses](https://developers.cloudflare.com/email-service/configuration/destination-addresses/).
+
+Rules that use *Send to a Worker* require a deployed Worker with an [`email` handler](https://developers.cloudflare.com/email-service/api/route-emails/email-handler/), and rules that use *Drop* do not require a destination.
 
 ## Routing rules
 
 1. Log in to the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/) and select your account and domain.
 2. Go to **Compute** > **Email Service** > **Email Routing** > **Routing Rules**. [Go to **Email Routing** ↗](https://dash.cloudflare.com/?to=/:account/email-service/routing)
 3. Select **Create routing rule**.
-4. In **Email pattern**, enter the local part of the email address you want to use (for example, `my-new-email`), and select your domain.
-5. In the **Action** drop-down menu, choose what this routing rule should do. Refer to [Routing rule actions](#routing-rule-actions) for more information.
-6. In **Destination**, choose the verified address or Worker you want your emails to be forwarded to — for example, `your-name@gmail.com`. To add a new destination address, refer to [Add a destination address](#add-a-destination-address).
+4. In **Email pattern**, enter the local part of the recipient email address you want to match (for example, `my-new-email`), and select your domain.
+5. In the **Action** drop-down menu, select what this routing rule should do. Refer to [Routing rule actions](#routing-rule-actions) for more information.
+6. If you selected *Send to an email* or *Send to a Worker*, select the verified destination address (for example, `your-name@gmail.com`) or Worker in **Destination**. To add a new destination address, refer to [Add a destination address](https://developers.cloudflare.com/email-service/configuration/destination-addresses/#add-a-destination-address). If you selected *Drop*, no destination is required.
 
 Note
 
@@ -45,13 +48,13 @@ If you create more than one rule with the same email pattern, only the rule show
 
 When creating a routing rule, you must specify an **Action**:
 
-- *Send to an email*: Emails will be routed to your destination address.
-- *Send to a Worker*: Emails will be processed by the logic in your [Worker](https://developers.cloudflare.com/email-service/api/route-emails/email-handler/).
-- *Drop*: Deletes emails matching the rule without routing them. This can be useful if you want to make an email address appear valid for privacy reasons.
+- *Send to an email*: Forwards emails to a verified destination address.
+- *Send to a Worker*: Sends emails to a [Worker](https://developers.cloudflare.com/email-service/api/route-emails/email-handler/) with an `email` handler.
+- *Drop*: Discards emails matching the rule without forwarding them. This can be useful if you want to make an email address appear valid for privacy reasons.
 
 Note
 
-To prevent spamming unintended recipients, all routing rules are automatically disabled until the destination address is validated by the user.
+To prevent forwarding mail to unintended recipients, you must verify a destination address before creating or updating a *Send to an email* rule that points to it. Requests targeting an unverified destination address are rejected (`400`). If you delete a verified destination address later, any forwarding rules that point to it are automatically disabled.
 
 ### Disable a routing rule
 
@@ -59,7 +62,7 @@ To prevent spamming unintended recipients, all routing rules are automatically d
 2. Select **Routing Rules**.
 3. Identify the routing rule you want to pause, and toggle the status button to **Disabled**.
 
-Your routing rule is now disabled. It will not forward emails to a destination address or Worker. To forward emails again, toggle the routing rule status button to **Active**.
+Your routing rule is now disabled and no longer matches incoming emails. If the [catch-all rule](#catch-all-rule) is enabled, emails sent to this address fall through to the catch-all rule. Otherwise, Email Routing rejects them. To re-enable the rule, toggle the routing rule status button to **Active**.
 
 Renaming a Worker
 
@@ -81,11 +84,11 @@ Renaming a Worker removes the binding between that Worker and any routes that po
 
 Caution
 
-Deleting a routing rule permanently removes it. Emails matching its pattern will no longer be routed. If you want to temporarily stop routing without deleting the rule, refer to [Disable a routing rule](#disable-a-routing-rule).
+Deleting a routing rule permanently removes it. Emails sent to that address fall through to the [catch-all rule](#catch-all-rule) if it is enabled, or are rejected if the catch-all rule is disabled. If you want to pause a rule without deleting it, refer to [Disable a routing rule](#disable-a-routing-rule).
 
 ### Catch-all rule
 
-When you enable this feature, Email Routing forwards every email sent to your domain, including misspelled local parts, to a single destination. For example, if you created a rule for `info@example.com` and a sender accidentally types `ifno@example.com`, the email will still be handled if you have the **Catch-all rule** enabled.
+Enabled named routing rules always take precedence over the catch-all rule. When you enable the catch-all rule, Email Routing applies its configured action — *Send to an email*, *Send to a Worker*, or *Drop* — to any incoming email sent to your domain that does not match an enabled named routing rule. For example, if you have an enabled rule for `info@example.com` and a sender sends mail to `ifno@example.com`, the catch-all rule handles `ifno@example.com`, while `info@example.com` continues to match its named rule.
 
 To enable the catch-all rule:
 
@@ -118,7 +121,7 @@ This feature requires Wrangler 4.113.0 or later.
   "main": "src/index.ts",
   "upload_source_maps": true,
   // Set this to today's date
-  "compatibility_date": "2026-11-25",
+  "compatibility_date": "2026-11-30",
   "addresses": [
     "support@example.com",
     "*@example.com"
@@ -131,7 +134,7 @@ name = "my-worker"
 main = "src/index.ts"
 upload_source_maps = true
 # Set this to today's date
-compatibility_date = "2026-11-25"
+compatibility_date = "2026-11-30"
 addresses = ["support@example.com", "*@example.com"]
 ```
 
@@ -167,5 +170,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/email-service/configuration/email-routing-addresses/#page","headline":"Email routing rules","description":"Create and manage routing rules and the catch-all rule in Email Service.","url":"https://developers.cloudflare.com/email-service/configuration/email-routing-addresses/","inLanguage":"en","image":"https://developers.cloudflare.com/email-service/configuration/email-routing-addresses/og.png?v=86a53e43e2c2e9b7","dateModified":"2026-11-24","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/email-service/configuration/email-routing-addresses/#page","headline":"Email routing rules","description":"Create and manage routing rules and the catch-all rule in Email Service.","url":"https://developers.cloudflare.com/email-service/configuration/email-routing-addresses/","inLanguage":"en","image":"https://developers.cloudflare.com/email-service/configuration/email-routing-addresses/og.png?v=86a53e43e2c2e9b7","dateModified":"2026-11-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

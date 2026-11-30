@@ -25,7 +25,7 @@ To add a custom domain:
 
 1. In the Cloudflare dashboard, go to the **Workers & Pages** page. [Go to **Workers & Pages** ↗](https://dash.cloudflare.com/?to=/:account/workers-and-pages)
 2. Select your Pages project > **Custom domains**.
-3. Select **Set up a domain**.
+3. Select **Set up a custom domain**.
 4. Provide the domain that you would like to serve your Cloudflare Pages site on and select **Continue**.
 
 ![Adding a custom domain for your Pages project through the Cloudflare dashboard](https://developers.cloudflare.com/cdn-cgi/image/onerror=redirect,width=1401,height=410,format=webp/_astro/domains.zq4iMU_J.png)

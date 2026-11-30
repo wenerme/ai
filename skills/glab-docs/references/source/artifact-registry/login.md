@@ -17,6 +17,18 @@ Use the flag for your package manager:
 
 - `--docker`: registers `glab` as a Docker credential
   helper for the registry.
+- `--dnf`: configures dnf for an RPM repository. Pass the
+  repository URL, `https://{host}/{handle}/rpm/{repository}`, as
+  `--registry`. It writes `/etc/yum.repos.d/{repository}.repo`,
+  the token in `/etc/dnf/vars/artoken_{host}_{handle}`, readable by
+  root only, and the repository's public keys in
+  `/etc/pki/rpm-gpg/RPM-GPG-KEY-glab-{repository}`, so it must run
+  as root. It trusts only keys whose fingerprints match the ones the
+  repository selects in the Artifact Registry API, and writes nothing
+  if they differ. It refuses to replace a `.repo` file that it did
+  not write. A `dnf` run without root cannot read the token and
+  skips the repository. `microdnf` on RHEL 8 does not read the
+  token file.
 - `--maven`: writes a `<server>` block in
   `~/.m2/settings.xml`, or `--config-file`, keyed by
   `--registry-alias`.
@@ -53,11 +65,27 @@ Use the flag for your package manager:
   To write a different file, pass it with `--config-file`. It
   must be a `.sbt` file that sbt loads, not a properties file
   such as `~/.sbt/.credentials`.
+- `--apt`: on Linux, writes
+  `/etc/apt/auth.conf.d/{repository}.conf` with mode `0600`,
+  so run it as root. Root needs its own GitLab credential, because
+  `sudo` resets `HOME` and drops `GITLAB_TOKEN`. Run
+  `sudo glab auth login` first, or pass
+  `sudo --preserve-env=GITLAB_TOKEN`. `--registry` is the
+  https URL of the Debian repository,
+  which ends in `/{namespace}/debian/{repository}`. The command
+  prints the `.sources` entry to add. You choose its suite and
+  component. The files are named after the repository only, so one
+  machine can use one repository of each name: logging in to a second
+  repository with the same name, in another namespace or on another
+  host, replaces the first one's files.
 
 Token lifetime:
 
 - `--docker` exchanges a fresh token on every pull or push,
   so `--duration` does not apply.
+- `--dnf` always requests a 12-hour token, so
+  `--duration` does not apply. Nothing refreshes it: run the
+  command again before it expires.
 - Every other flag writes one token, and nothing refreshes it. Run
   the command again before `--duration` elapses. The default
   is 15 minutes and the maximum is 12 hours.
@@ -69,6 +97,8 @@ Credential resolution:
   `GITLAB_TOKEN`. This command verifies the login the same
   way, so run `glab auth login` first if no token is stored
   for the host.
+- `--dnf` also reads only the configuration file, and runs as
+  root, so it reads root's: run `sudo glab auth login` first.
 - Every other flag does read `GITLAB_TOKEN`. `glab`
   writes the token into each file itself, so the tool can read it
   without fetching credentials itself.
@@ -102,6 +132,9 @@ glab artifact-registry login [flags]
 # Configure Docker to authenticate against a registry
 glab artifact-registry login --docker --registry registry.example.com
 
+# Configure dnf for an RPM repository
+sudo glab artifact-registry login --dnf --registry https://ar.example.com/my-handle/rpm/my-repository
+
 # Configure Maven to authenticate against a registry for two hours
 glab artifact-registry login --maven --registry https://ar.example.com --duration 2h
 
@@ -116,6 +149,9 @@ glab artifact-registry login --yarn --registry https://ar.example.com --duration
 
 # Configure sbt to authenticate against a registry for two hours
 glab artifact-registry login --sbt --registry https://ar.example.com --duration 2h
+
+# Configure apt to authenticate against a Debian repository for two hours
+sudo --preserve-env=GITLAB_TOKEN glab artifact-registry login --apt --registry https://ar.example.com/acme/debian/apt-internal --duration 2h
 
 # Configure Maven through a settings.xml passed to mvn with -s
 glab artifact-registry login --maven --registry https://ar.example.com --config-file ~/.m2/ci-settings.xml
@@ -136,14 +172,16 @@ LOCALAPPDATA: on Windows, used by --sbt in place of XDG_CONFIG_HOME, and for the
 ## Options
 
 ```plaintext
+      --apt                     Configure apt to authenticate against a Debian repository. Linux only. Writes /etc/apt/auth.conf.d/{repository}.conf, so run it as root.
       --config-file string      File to write (Maven/sbt only). Defaults to ~/.m2/settings.xml for --maven and the sbt 1.x and 2.x global bases for --sbt, where it replaces every file --sbt writes.
+      --dnf                     Configure dnf for an RPM repository. Writes under /etc/yum.repos.d, /etc/dnf/vars, and /etc/pki/rpm-gpg, so it needs root.
       --docker                  Configure Docker to authenticate against the registry. Writes to $DOCKER_CONFIG, or ~/.docker when it is unset.
-      --duration duration       How long the exchanged token should remain valid. Ignored for --docker. (default 15m0s)
+      --duration duration       How long the exchanged token should remain valid. Ignored for --docker and --dnf. (default 15m0s)
       --gradle                  Configure Gradle to authenticate against the registry. Writes to ~/.gradle/gradle.properties.
       --hostname string         GitLab hostname to request the token from. Defaults to the configured GitLab instance.
       --maven                   Configure Maven to authenticate against the registry. Writes to ~/.m2/settings.xml.
       --npm                     Configure npm to authenticate against the registry. Writes to ~/.npmrc.
-      --registry string         Registry to authenticate against. For --docker, a bare hostname; for others, typically a URL.
+      --registry string         Registry to authenticate against. For --docker, a bare hostname; for --dnf, the repository URL; for others, typically a URL.
       --registry-alias string   Alias/ID to register the registry under (Maven/Gradle only). Defaults to a name derived from --registry.
       --sbt                     Configure sbt to authenticate against the registry. Writes credentials.sbt to the sbt 1.x and 2.x global bases.
       --yarn                    Configure Yarn 2 or later to authenticate against the registry. Writes to ~/.yarnrc.yml. For Yarn 1, use --npm.

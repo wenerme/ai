@@ -12,7 +12,7 @@ You can add and replace Gitaly nodes on a Gitaly Cluster (Praefect).
 To add a new Gitaly node:
 
 1. Install the new Gitaly node by following the [documentation](configure.md#gitaly).
-1. Add the new node to your [Praefect configuration](configure.md#praefect) under `praefect['virtual_storages']`.
+1. Under `praefect['configuration'][:virtual_storage]`, add the new node to your [Praefect configuration](configure.md#praefect).
 1. Reconfigure and restart Praefect by running the following commands:
 
    ```shell
@@ -114,7 +114,7 @@ replicates all repositories to any newly added node to maintain the factor. No p
 
 After you [verify](#check-for-data-loss) that the repository is successfully replicated to the new node:
 
-1. Remove the `gitaly-1` node from the [Praefect configuration](configure.md#praefect) under `praefect['virtual_storages']`.
+1. Under `praefect['configuration'][:virtual_storage]`, remove the `gitaly-1` node from the [Praefect configuration](configure.md#praefect).
 1. Reconfigure and restart Praefect:
 
    ```shell

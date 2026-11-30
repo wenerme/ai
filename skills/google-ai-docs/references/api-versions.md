@@ -86,6 +86,13 @@ shown in the following code samples. You can also set the
 `GOOGLE_GENAI_API_VERSION=v1beta`). A version set in code takes precedence
 over the environment variable.
 
+{% callout type="note" %}
+  Unlike the latest Google GenAI SDKs, the [Gemini API CLI](/docs/cli)
+  (`gemini-api`) defaults to **`v1beta`**. Override it with `--api-version` or
+  `GEMINI_API_VERSION`.
+
+{% /callout %}
+
 {% tabs %}
   {% tab filename="api_version.py" label="Python" %}
   ```python

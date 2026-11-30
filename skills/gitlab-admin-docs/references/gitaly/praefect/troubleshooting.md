@@ -324,7 +324,9 @@ If `gitlab-ctl reconfigure` fails, you might see this error:
 STDOUT: praefect: configuration error: error reading config file: toml: cannot store TOML string into a Go int
 ```
 
-This error occurs when `praefect['database_port']` or `praefect['database_direct_port']` are configured as a string instead of an integer.
+This error occurs when `praefect['configuration'][:database][:port]` or
+`praefect['configuration'][:database][:session_pooled][:port]` is configured
+as a string instead of an integer.
 
 ## Common replication errors
 

@@ -36,11 +36,15 @@ class Default(WorkerEntrypoint):
 
 A D1 binding has the type `D1Database`, and supports a number of methods, as listed below.
 
+Timeouts and cancellation
+
+The D1 binding does not accept a per-query timeout or `AbortSignal`. For guidance on retrying writes, refer to [Timeouts, aborts, and idempotent writes](https://developers.cloudflare.com/d1/best-practices/retry-queries/#timeouts-aborts-and-idempotent-writes).
+
 ## Methods
 
 ### `prepare()`
 
-Prepares a query statement to be later executed.
+Creates a prepared statement without executing it. D1 rejects [SQL transaction control statements](https://developers.cloudflare.com/d1/sql-api/sql-statements/#transactions) when you execute the statement, not when you call `prepare()`.
 
 ```js
 const someVariable = `Bs Beverages`;
@@ -93,9 +97,9 @@ Refer to the [`bind` method documentation](https://developers.cloudflare.com/d1/
 
 ### `batch()`
 
-Sends multiple SQL statements inside a single call to the database. This can have a huge performance impact as it reduces latency from network round trips to D1. D1 operates in auto-commit. Our implementation guarantees that each statement in the list will execute and commit, sequentially, non-concurrently.
+Sends multiple SQL statements in one call to D1, reducing network round trips. D1 runs the statements in order in one [SQLite transaction ↗︎](https://www.sqlite.org/lang_transaction.html) and commits them together. If a statement fails or D1 cannot commit the transaction, none of the changes in the batch take effect.
 
-Batched statements are [SQL transactions ↗︎](https://www.sqlite.org/lang_transaction.html). If a statement in the sequence fails, then an error is returned for that specific statement, and it aborts or rolls back the entire sequence.
+D1 manages the transaction for you. Do not include [SQL transaction control statements](https://developers.cloudflare.com/d1/sql-api/sql-statements/#transactions) in a batch.
 
 To send batch statements, provide `D1Database::batch` a list of prepared statements and get the results in the same order.
 
@@ -258,6 +262,73 @@ print(stmt[1].results.to_py())
   return Response.json(batch_result)
   ```
 
+#### Multi-write atomic `batch()`
+
+Use `env.DB.batch([...])` when multiple dependent writes must commit or roll back together.
+
+This example inserts an order, writes a ledger entry, and debits an account in one `batch()` call. It uses whole credits and assumes `orders.account_id` references `accounts(id)` and `accounts.balance` uses `INTEGER NOT NULL CHECK (balance >= 0)`. If the account does not exist or the debit would make its balance negative, a constraint fails and D1 rolls back the batch.
+
+```js
+async function placeOrder(env, orderId, accountId, amount) {
+	if (!Number.isSafeInteger(amount) || amount <= 0) {
+		return Response.json(
+			{ error: "Amount must be a positive safe integer" },
+			{ status: 400 },
+		);
+	}
+
+	const results = await env.DB.batch([
+		env.DB.prepare(
+			"INSERT INTO orders (id, account_id, amount) VALUES (?, ?, ?)",
+		).bind(orderId, accountId, amount),
+		env.DB.prepare(
+			"INSERT INTO ledger (order_id, account_id, delta) VALUES (?, ?, ?)",
+		).bind(orderId, accountId, -amount),
+		env.DB.prepare(
+			"UPDATE accounts SET balance = balance - ? WHERE id = ?",
+		).bind(amount, accountId),
+	]);
+
+	return Response.json({ ok: true, results });
+}
+```
+
+```ts
+export interface Env {
+	DB: D1Database;
+}
+
+async function placeOrder(
+	env: Env,
+	orderId: string,
+	accountId: string,
+	amount: number,
+): Promise<Response> {
+	if (!Number.isSafeInteger(amount) || amount <= 0) {
+		return Response.json(
+			{ error: "Amount must be a positive safe integer" },
+			{ status: 400 },
+		);
+	}
+
+	const results = await env.DB.batch([
+		env.DB.prepare(
+			"INSERT INTO orders (id, account_id, amount) VALUES (?, ?, ?)",
+		).bind(orderId, accountId, amount),
+		env.DB.prepare(
+			"INSERT INTO ledger (order_id, account_id, delta) VALUES (?, ?, ?)",
+		).bind(orderId, accountId, -amount),
+		env.DB.prepare(
+			"UPDATE accounts SET balance = balance - ? WHERE id = ?",
+		).bind(amount, accountId),
+	]);
+
+	return Response.json({ ok: true, results });
+}
+```
+
+An `UPDATE` whose `WHERE` clause matches no rows still succeeds. It does not cause D1 to roll back the batch. To check a condition and update a row in one statement, refer to [Conditional atomic updates](https://developers.cloudflare.com/d1/best-practices/query-d1/#conditional-atomic-updates).
+
 ### `exec()`
 
 Executes one or more queries directly without prepared statements or parameter bindings.
@@ -317,6 +388,7 @@ return Response.json(return_value)
 - This method can have poorer performance (prepared statements can be reused in some cases) and, more importantly, is less safe.
 - Only use this method for maintenance and one-shot tasks (for example, migration jobs).
 - The input can be one or multiple queries separated by `\n`.
+- Do not include [SQL transaction control statements](https://developers.cloudflare.com/d1/sql-api/sql-statements/#transactions). D1 rejects them when you call `exec()`.
 
 ### `dump`
 
@@ -438,5 +510,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/d1/worker-api/d1-database/#page","headline":"D1 Database","description":"Use the D1Database binding to prepare statements, execute queries, batch operations, and dump a D1 database from a Worker.","url":"https://developers.cloudflare.com/d1/worker-api/d1-database/","inLanguage":"en","image":"https://developers.cloudflare.com/d1/worker-api/d1-database/og.png?v=7da9be65777a1f22","dateModified":"2026-06-22","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/d1/worker-api/d1-database/#page","headline":"D1 Database","description":"Use the D1Database binding to prepare statements, execute queries, batch operations, and dump a D1 database from a Worker.","url":"https://developers.cloudflare.com/d1/worker-api/d1-database/","inLanguage":"en","image":"https://developers.cloudflare.com/d1/worker-api/d1-database/og.png?v=7da9be65777a1f22","dateModified":"2026-11-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

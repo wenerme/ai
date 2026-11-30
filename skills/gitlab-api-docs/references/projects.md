@@ -115,6 +115,7 @@ Use the alternative attributes instead.
 - `automatic_rebase_enabled` [introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/623568) in GitLab 19.4.
 - `dap_powered` value for `reviewer_assignment_strategy` [removed](https://gitlab.com/gitlab-org/gitlab/-/issues/607677) in GitLab 19.4.
 - `duo_scheduled_automations_enabled` [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/634139) in GitLab 19.6.
+- `ai_governance_enabled` [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275185) in GitLab 19.7.
 
 Retrieves the specified project. This endpoint can be accessed without authentication if
 the project is publicly accessible.
@@ -313,6 +314,7 @@ following response attributes:
 | `allow_pipeline_trigger_approve_deployment` | boolean | Whether pipeline triggers can approve deployments. |
 | `prevent_merge_without_jira_issue` | boolean | Indicates if merges require an associated Jira issue. |
 | `reviewer_assignment_strategy` | string | Strategy used to automatically assign reviewers to merge requests. One of `disabled` or `code_owners`. This attribute can also return `dap_powered` for projects configured before GitLab 19.4. Premium and Ultimate only. |
+| `ai_governance_enabled` | boolean | Whether AI Governance is turned on for the project. Returned only for users with the Developer, Maintainer, or Owner role, and for auditor users. |
 | `duo_remote_flows_enabled` | boolean | Indicates if GitLab Duo remote flows are enabled. |
 | `duo_foundational_flows_enabled` | boolean | Indicates if GitLab Duo foundational flows are enabled. |
 | `duo_scheduled_automations_enabled` | boolean | Indicates if GitLab Duo scheduled automations are turned on. |
@@ -3141,7 +3143,7 @@ PUT /projects/:id
 Prerequisites:
 
 - You must have the Maintainer or Owner role for the project.
-- Your file must be 200 KB or smaller. The ideal image size is 192 x 192 pixels.
+- Your file must be 200 KiB or smaller. The ideal image size is 192 x 192 pixels.
 - The image must be one of the following file types:
   - `.avif`
   - `.bmp`

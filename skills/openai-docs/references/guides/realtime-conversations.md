@@ -34,9 +34,14 @@ All these components together make up a Realtime Session. You will use client ev
 
 After initiating a session via either [WebRTC](https://developers.openai.com/api/docs/guides/voice-webrtc?api=realtime) or [WebSockets](https://developers.openai.com/api/docs/guides/voice-websockets?api=realtime), the server will send a [`session.created`](https://developers.openai.com/api/reference/resources/realtime) event indicating the session is ready. On the client, you can update the current session configuration with the [`session.update`](https://developers.openai.com/api/reference/resources/realtime) event. Most session properties can be updated at any time, except for the `voice` the model uses for audio output, after the model has responded with audio once during the session. The maximum duration of a Realtime session is **60 minutes**.
 
-The following example shows updating the session with a `session.update` client event. See the [WebRTC](https://developers.openai.com/api/docs/guides/voice-webrtc?api=realtime#sending-and-receiving-events) or [WebSocket](https://developers.openai.com/api/docs/guides/voice-websockets?api=realtime#sending-and-receiving-events) guide for more on sending client events over these channels.
+Send a `session.update` event with `session.type` set to `realtime` and the new instructions in `session.instructions`. You can send this event over your existing WebRTC data channel or WebSocket. For a running WebRTC call, the [server-side WebSocket example](https://developers.openai.com/api/docs/guides/voice-server-controls?api=realtime#with-webrtc) sends the update and waits for the matching response.
 
-Update the system instructions used by the model in this session
+<details>
+<summary>Identify a saved prompt in an older session update</summary>
+
+These historical examples include `session.prompt`. Remove that field, substitute any variables in your application, and pass the resulting instructions and session settings directly. See [Migrate from prompt objects](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object).
+
+Legacy session update with a saved prompt ID
 
 ```typescript
 const event = {
@@ -245,6 +250,7 @@ connection.session.update(
 )
 ```
 
+</details>
 
 When the session has been updated, the server will emit a [`session.updated`](https://developers.openai.com/api/reference/resources/realtime) event with the new state of the session.
 

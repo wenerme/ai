@@ -5,7 +5,7 @@ description: "Browse OpenCode Go model IDs, capabilities, context windows, and p
 
 # [OpenCode Go logo]OpenCode Go
 
-Access 44 OpenCode Go models through Mastra's model router. Authentication is handled automatically using the `OPENCODE_API_KEY` environment variable.
+Access 45 OpenCode Go models through Mastra's model router. Authentication is handled automatically using the `OPENCODE_API_KEY` environment variable.
 
 Learn more in the [OpenCode Go documentation](https://opencode.ai/v2/docs/console/go/).
 
@@ -160,18 +160,6 @@ for await (const chunk of stream) {
     "outputCost": 6
   },
   {
-    "model": "opencode-go/hungerg-free",
-    "imageInput": true,
-    "audioInput": false,
-    "videoInput": true,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 1000000,
-    "maxOutput": 65536,
-    "inputCost": null,
-    "outputCost": null
-  },
-  {
     "model": "opencode-go/hy3",
     "imageInput": false,
     "audioInput": false,
@@ -196,7 +184,7 @@ for await (const chunk of stream) {
     "outputCost": 2.501
   },
   {
-    "model": "opencode-go/hy4-flash-free",
+    "model": "opencode-go/hy4-flash",
     "imageInput": true,
     "audioInput": false,
     "videoInput": false,
@@ -204,8 +192,8 @@ for await (const chunk of stream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 65536,
-    "inputCost": null,
-    "outputCost": null
+    "inputCost": 0.07,
+    "outputCost": 0.281
   },
   {
     "model": "opencode-go/hy4-preview",
@@ -400,7 +388,7 @@ for await (const chunk of stream) {
     "outputCost": 4.5
   },
   {
-    "model": "opencode-go/step-5-preview",
+    "model": "opencode-go/step-5",
     "imageInput": true,
     "audioInput": false,
     "videoInput": true,

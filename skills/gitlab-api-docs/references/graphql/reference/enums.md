@@ -1960,6 +1960,15 @@ Values for sorting runners.
 | `NOT_AVAILABLE` | Upgrade is not available for the runner. |
 | `RECOMMENDED` | Upgrade is available and recommended for the runner. |
 
+## `CiVariablePotentialSecretReasonKind`
+
+Kind of reason a CI/CD variable looks like a secret.
+
+| Value | Description |
+| ----- | ----------- |
+| `HIDDEN` | Variable is hidden. |
+| `MASKED` | Variable is masked but not hidden. |
+
 ## `CiVariableSort`
 
 Values for sorting variables.
@@ -6226,6 +6235,7 @@ Name of the feature that the callout is for.
 | `PREVIEW_USER_OVER_LIMIT_FREE_PLAN_ALERT` | Callout feature name for preview_user_over_limit_free_plan_alert. |
 | `PROFILE_PERSONAL_ACCESS_TOKEN_EXPIRY` | Callout feature name for profile_personal_access_token_expiry. |
 | `PROJECT_REPOSITORY_LIMIT_ALERT_WARNING_THRESHOLD` | Callout feature name for project_repository_limit_alert_warning_threshold. |
+| `REBASED_2026_PROMO` | Callout feature name for rebased_2026_promo. |
 | `REGISTRATION_ENABLED_CALLOUT` | Callout feature name for registration_enabled_callout. |
 | `SECRETS_MANAGER_NAV_BADGE` | Callout feature name for secrets_manager_nav_badge. |
 | `SECURITY_CONFIGURATION_DEVOPS_ALERT` | Callout feature name for security_configuration_devops_alert. |
@@ -6887,6 +6897,17 @@ Values for filtering wiki pages.
 | `ALL` | All wiki pages, including templates and uploads. |
 | `PAGES` | Wiki pages outside the `templates/` and `uploads/` directories. |
 | `TEMPLATES` | Wiki pages in the `templates/` directory. |
+
+## `WikiPageFormat`
+
+Markup format used for a wiki page.
+
+| Value | Description |
+| ----- | ----------- |
+| `ASCIIDOC` | AsciiDoc markup format. |
+| `MARKDOWN` | Markdown markup format. |
+| `ORG` | Org markup format. |
+| `RDOC` | RDoc markup format. |
 
 ## `WikiPageSort`
 

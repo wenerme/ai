@@ -130,6 +130,8 @@ To update a named image, change its Dockerfile or set `image` to a new digest-pi
 
 Deploying an updated image map does not restart running Containers. A running Container continues to use its startup image. Durable Object code decides when to stop that Container and start it with the updated reference. This application-controlled restart is how you roll out image changes with the `durable_object` policy.
 
+#### Use the new image on next start
+
 To keep a running Container on its current image, use the configured image only on its next start:
 
 *src/index.jsjs*
@@ -156,9 +158,11 @@ if (!this.ctx.container.running) {
 }
 ```
 
+#### Replace immediately
+
 To upgrade a running Container immediately, compare its image with the configured image. When they differ, stop the Container and start it with the configured image.
 
-`inspect()` reports an empty image while a Container is starting and for a Container restored from a snapshot. The following example does not replace a Container in either case:
+`inspect()` reports an empty image while a Container is starting and for a Container restored from a snapshot. Both replacement examples skip these cases.
 
 *src/index.jsjs*
 
@@ -201,6 +205,104 @@ if (!this.ctx.container.running) {
 Caution
 
 `destroy()` stops the Container immediately. In-progress work and any filesystem changes made since startup are lost. To preserve the filesystem, create a [snapshot](https://developers.cloudflare.com/containers/guides/snapshots/) before you stop the Container. A snapshot is tied to the image it was created from, so you cannot restore it onto the updated image.
+
+#### Replace after draining
+
+To give in-progress work time to finish before upgrading, send `SIGTERM` (`15`) with [`signal()`](https://developers.cloudflare.com/containers/api/durable-object-container/#signal). Handle `SIGTERM` in your container process so it stops accepting new work and exits after finishing active work.
+
+Wait for [`monitor()`](https://developers.cloudflare.com/containers/api/durable-object-container/#monitor) up to a deadline you choose. This example waits up to 30 seconds, then calls [`destroy()`](https://developers.cloudflare.com/containers/api/durable-object-container/#destroy) if the Container is still running. The fallback stops any remaining work before the Container starts with the updated image.
+
+*src/index.jsjs*
+
+```js
+const container = this.ctx.container;
+if (!container) {
+	throw new Error("No container is configured for this Durable Object");
+}
+
+const image = container.images.base;
+const info = await container.inspect();
+
+if (info && info.image !== "" && info.image !== image) {
+	const SIGTERM = 15;
+	const drainTimeoutMs = 30_000;
+	let drainTimer;
+
+	container.signal(SIGTERM);
+	try {
+		await Promise.race([
+			container.monitor().catch((error) => {
+				console.error("Container stopped with an error", error);
+			}),
+			new Promise((resolve) => {
+				drainTimer = setTimeout(resolve, drainTimeoutMs);
+			}),
+		]);
+	} finally {
+		if (drainTimer !== undefined) {
+			clearTimeout(drainTimer);
+		}
+	}
+
+	if (container.running) {
+		await container.destroy();
+	}
+}
+
+if (!container.running) {
+	container.start({
+		image,
+		instance: "standard-2",
+		enableInternet: false,
+	});
+}
+```
+
+*src/index.tsts*
+
+```ts
+const container = this.ctx.container;
+if (!container) {
+	throw new Error("No container is configured for this Durable Object");
+}
+
+const image = container.images.base;
+const info = await container.inspect();
+
+if (info && info.image !== "" && info.image !== image) {
+	const SIGTERM = 15;
+	const drainTimeoutMs = 30_000;
+	let drainTimer: ReturnType<typeof setTimeout> | undefined;
+
+	container.signal(SIGTERM);
+	try {
+		await Promise.race([
+			container.monitor().catch((error) => {
+				console.error("Container stopped with an error", error);
+			}),
+			new Promise<void>((resolve) => {
+				drainTimer = setTimeout(resolve, drainTimeoutMs);
+			}),
+		]);
+	} finally {
+		if (drainTimer !== undefined) {
+			clearTimeout(drainTimer);
+		}
+	}
+
+	if (container.running) {
+		await container.destroy();
+	}
+}
+
+if (!container.running) {
+	container.start({
+		image,
+		instance: "standard-2",
+		enableInternet: false,
+	});
+}
+```
 
 ### Use an external image
 
@@ -612,5 +714,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/containers/guides/image-management/#page","headline":"Image Management","description":"Configure and update Container images with the durable_object and default scheduling policies.","url":"https://developers.cloudflare.com/containers/guides/image-management/","inLanguage":"en","image":"https://developers.cloudflare.com/containers/guides/image-management/og.png?v=3fd9a8c2d3fb3253","dateModified":"2026-09-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/containers/guides/image-management/#page","headline":"Image Management","description":"Configure and update Container images with the durable_object and default scheduling policies.","url":"https://developers.cloudflare.com/containers/guides/image-management/","inLanguage":"en","image":"https://developers.cloudflare.com/containers/guides/image-management/og.png?v=3fd9a8c2d3fb3253","dateModified":"2026-11-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

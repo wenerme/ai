@@ -2,17 +2,22 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-OpenAI is deprecating reusable prompt objects in the API. Prompt creation will
-  be de-emphasized beginning June 3, 2026, and `v1/prompts` is scheduled to shut
-  down on November 30, 2026. See the [deprecations
-  page](https://developers.openai.com/api/docs/deprecations#2026-06-03-reusable-prompts) for the current
-  timeline.
+The `/v1/prompts` endpoint and reusable prompt objects [shut
+  down](https://developers.openai.com/api/docs/deprecations#2026-06-03-reusable-prompts) on November 30,
+  2026.
 
 To migrate away from **Prompts** in the OpenAI API platform, move the prompt content out of the managed `prompt` object and into your application code. This gives you more control over review, testing, deployment, and versioning.
 
-## Before: using a Prompt Object
+Find the prompt IDs and pinned versions in your application. Look for the corresponding text and settings in source control, exports, or test fixtures. Recreate each version still in use, including its variables, message roles, and model settings. If you only have an ID, rebuild the instructions from the behavior your application requires and compare its output with the expected results in your test cases.
 
-Use a prompt object
+
+
+
+## Before: Use a prompt object
+
+Use this historical example to identify requests that need migrating.
+
+Legacy request with a prompt ID
 
 ```typescript
 import OpenAI from "openai";
@@ -137,7 +142,7 @@ curl https://api.openai.com/v1/responses \
   -H "Authorization: Bearer $OPENAI_API_KEY" \
   -d '{
     "prompt": {
-      "prompt_id": "pmpt_123",
+      "id": "pmpt_123",
       "version": "1",
       "variables": {
         "customer_name": "Acme",
@@ -148,7 +153,7 @@ curl https://api.openai.com/v1/responses \
 ```
 
 
-## After: inline the prompt in code
+## After: Inline the prompt in code
 
 Inline the prompt in code
 

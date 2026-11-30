@@ -55,7 +55,7 @@ To see earlier revisions of a specific line:
 
 To configure Git blame to ignore specific revisions:
 
-1. In the root of your repository, create a `.git-blame-ignore-revs` file.
+1. On the default branch, create a `.git-blame-ignore-revs` file in the root of your repository.
 1. Add the commit hashes you want to ignore, one per line.
    For example:
 
@@ -70,6 +70,11 @@ To configure Git blame to ignore specific revisions:
 
 The blame view refreshes and skips the revisions specified in the `.git-blame-ignore-revs` file,
 showing the previous meaningful changes instead.
+
+GitLab reads the `.git-blame-ignore-revs` file only from the default branch,
+even when you view the blame for another branch.
+If the file does not exist on the default branch,
+the  checkbox does not appear.
 
 ### Show age indicator legend
 

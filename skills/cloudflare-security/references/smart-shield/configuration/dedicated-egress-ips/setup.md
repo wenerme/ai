@@ -51,6 +51,7 @@ Required API token permissions
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
 - <code>Zone Settings Write</code>
+- <code>Workers Routes Write</code>
 
 </details>
 
@@ -81,8 +82,14 @@ Required API token permissions
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
+- <code>Workers Metadata Read-Only</code>
+- <code>Workers Editor</code>
+- <code>Workers Content Read-Only</code>
+- <code>Workers Admin</code>
 - <code>Zone Settings Write</code>
 - <code>Zone Settings Read</code>
+- <code>Workers Routes Write</code>
+- <code>Workers Routes Read</code>
 
 </details>
 
@@ -107,6 +114,7 @@ Required API token permissions
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
 - <code>Zone Settings Write</code>
+- <code>Workers Routes Write</code>
 
 </details>
 

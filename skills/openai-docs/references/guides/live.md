@@ -49,6 +49,8 @@ GPT-Live bills voice sessions by duration and charges separately for backend mod
 - **[WebSockets](https://developers.openai.com/api/docs/guides/voice-websockets?api=live)** are a supported alternative. One connection carries audio and control events.
 - **[Telephony and SIP](https://developers.openai.com/api/docs/guides/voice-sip?api=live)** for connecting phone calls.
 
+You are responsible for ensuring that your and your End Users’ API use complies with all applicable laws and regulations, including obtaining required consent, honoring applicable do-not-call, time-of-day, and opt-out requirements, and providing required disclosures.
+
 To monitor or control an existing session from your backend, add a [server-side connection](https://developers.openai.com/api/docs/guides/voice-server-controls?api=live). This additional WebSocket is called a **sideband**; audio continues through the session’s primary connection.
 
 ## Partner integrations

@@ -275,6 +275,58 @@ The device is not connected to a Wi-Fi network or LAN that has connectivity to t
 3. Check that your device is retrieving a valid IP address.
 4. If this does not resolve the error, try rebooting your device or running your system's network diagnostics tool.
 
+## CF\_PACKET\_TUNNEL\_AWAITING\_SYSTEM
+
+### Symptoms
+
+- Unable to connect the Cloudflare One Client on macOS
+- The client shows **Restart required**
+
+### Cause
+
+The device uses the [macOS Network Extension](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/macos-network-extension/) tunnel provider. After a client update, macOS keeps the previous version of the system extension running until it can replace it, typically at the next restart.
+
+### Resolution
+
+Restart the Mac.
+
+## CF\_PACKET\_TUNNEL\_SETUP\_REQUIRED
+
+### Symptoms
+
+- Unable to connect the Cloudflare One Client on macOS
+- The client shows **Setup required**
+
+### Cause
+
+The device uses the [macOS Network Extension](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/macos-network-extension/) tunnel provider, and the system extension or VPN configuration is not approved. The error code ends with one of these reasons:
+
+- `(SystemExtensionApproval)`: The system extension is not installed or not approved.
+- `(VpnConfigurationApproval)`: The user has not allowed the VPN configuration.
+- `(BlockedBySystemPolicy)`: An MDM profile prevents the system extension from loading.
+
+### Resolution
+
+1. For `(SystemExtensionApproval)` or `(VpnConfigurationApproval)`, ask the user to open the Cloudflare One Client and approve the macOS prompts, or deploy the [MDM configuration profiles](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/macos-network-extension/#turn-on-the-network-extension-tunnel-provider) that pre-approve them.
+2. For `(BlockedBySystemPolicy)`, allow team identifier `68WVV388M8` and bundle identifier `com.cloudflare.warp.PacketTunnel` in your System Extensions payload.
+
+## CF\_PACKET\_TUNNEL\_UNAVAILABLE
+
+### Symptoms
+
+- Unable to connect the Cloudflare One Client on macOS
+- The client shows **Couldn't connect**
+
+### Cause
+
+The device uses the [macOS Network Extension](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/macos-network-extension/) tunnel provider, and the packet tunnel provider failed to start or did not start connecting in time. The client retries automatically.
+
+### Resolution
+
+1. Wait for the client to retry.
+2. If the error continues, restart the Mac.
+3. If this does not resolve the error, retrieve [client diagnostic logs](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/troubleshooting/diagnostic-logs/) for the device.
+
 ## CF\_REGISTRATION\_MISSING
 
 ### Symptoms
@@ -465,5 +517,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/troubleshooting/client-errors/#page","headline":"Client errors","description":"Reference information for Client errors in Zero Trust.","url":"https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/troubleshooting/client-errors/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/troubleshooting/client-errors/og.png?v=ef947ab86cd3e080","dateModified":"2026-11-16","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Debugging"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/troubleshooting/client-errors/#page","headline":"Client errors","description":"Reference information for Client errors in Zero Trust.","url":"https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/troubleshooting/client-errors/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/troubleshooting/client-errors/og.png?v=ef947ab86cd3e080","dateModified":"2026-11-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Debugging"]}
 ```

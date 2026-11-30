@@ -34,21 +34,21 @@ The following table lists the current pinned versions:
 
 | Component                             | Version or source                                       |
 |---------------------------------------|---------------------------------------------------------|
-| Base image                            | Red Hat UBI 9 Minimal (`ubi9-minimal:9.7-1776833838`)   |
+| Base image                            | Red Hat UBI 9 Minimal (`ubi9-minimal:9.9-1795198179`)   |
 | `git`                                 | 2.47.x (UBI 9 stock)                                    |
 | `git-lfs`                             | UBI 9 stock                                             |
 | Node.js                               | 24 (UBI 9 module stream `nodejs:24`)                    |
 | `npm`                                 | Bundled with Node.js 24                                 |
-| `@gitlab/duo-cli`                     | 10.4.0                                                  |
-| `glab` (GitLab CLI)                   | 1.128.0                                                 |
+| `@gitlab/duo-cli`                     | 10.5.0                                                  |
+| `glab` (GitLab CLI)                   | 1.133.0                                                 |
 | `oras` (OCI registry client)          | 1.2.2 (GitHub release, SHA-256 pinned)                  |
-| `@anthropic-ai/sandbox-runtime` (SRT) | 0.0.77 (via npm)                                        |
+| `@anthropic-ai/sandbox-runtime` (SRT) | 0.0.83 (via npm)                                        |
 | `bwrap` (bubblewrap)                  | AlmaLinux 9 EPEL (plain binary, root-based sandboxing)  |
 | `socat`                               | AlmaLinux 9 EPEL                                        |
 | `rg` (ripgrep)                        | AlmaLinux 9 EPEL                                        |
 | `unshare`                             | UBI 9 (`util-linux-core`)                               |
 | Python                                | 3.12 with pip (`python3.12`, `python3.12-pip`)          |
-| Go                                    | 1.22.12 (upstream tarball)                              |
+| Go                                    | 1.27.4 (upstream tarball)                               |
 | Ruby                                  | 3.3 (UBI 9 module stream `ruby:3.3`)                    |
 | Java                                  | 17 (`java-17-openjdk-headless`)                         |
 | Runtime user                          | root                                                    |
@@ -325,21 +325,21 @@ in the `default-docker-image` README.
 
 The following table lists the current pinned versions:
 
-| Component                             | Version or source                                        |
-|---------------------------------------|----------------------------------------------------------|
-| Base image                            | Red Hat UBI 9 Minimal (`ubi9-minimal:9.7-1776833838`)    |
-| `git`                                 | 2.47.x (UBI 9 stock)                                     |
-| `git-lfs`                             | UBI 9 stock                                              |
-| Node.js                               | 24 (UBI 9 module stream `nodejs:24`)                     |
-| `npm`                                 | Bundled with Node.js 24                                  |
-| `@gitlab/duo-cli`                     | 10.4.0                                                   |
-| `glab` (GitLab CLI)                   | 1.128.0                                                  |
-| `oras` (OCI registry client)          | 1.2.2 (GitHub release, SHA-256 pinned)                   |
-| `@anthropic-ai/sandbox-runtime` (SRT) | 0.0.77 (via npm)                                         |
-| `bwrap` (bubblewrap)                  | AlmaLinux 9 EPEL (plain binary, userns-based sandboxing) |
-| `socat`                               | AlmaLinux 9 EPEL                                         |
-| `rg` (ripgrep)                        | AlmaLinux 9 EPEL                                         |
-| `unshare`                             | UBI 9 (`util-linux-core`)                                |
+| Component                             | Version or source                                          |
+|---------------------------------------|------------------------------------------------------------|
+| Base image                            | Red Hat UBI 9 Minimal (`ubi9-minimal:9.9-1795198179`)      |
+| `git`                                 | 2.47.x (UBI 9 stock)                                       |
+| `git-lfs`                             | UBI 9 stock                                                |
+| Node.js                               | 24 (UBI 9 module stream `nodejs:24`)                       |
+| `npm`                                 | Bundled with Node.js 24                                    |
+| `@gitlab/duo-cli`                     | 10.5.0                                                     |
+| `glab` (GitLab CLI)                   | 1.133.0                                                    |
+| `oras` (OCI registry client)          | 1.2.2 (GitHub release, SHA-256 pinned)                     |
+| `@anthropic-ai/sandbox-runtime` (SRT) | 0.0.83 (via npm)                                           |
+| `bwrap` (bubblewrap)                  | AlmaLinux 9 EPEL (plain binary, userns-based sandboxing)   |
+| `socat`                               | AlmaLinux 9 EPEL                                           |
+| `rg` (ripgrep)                        | AlmaLinux 9 EPEL                                           |
+| `unshare`                             | UBI 9 (`util-linux-core`)                                  |
 | Runtime user                          | Non-root, UID 1001 (`duo-runner`), `HOME=/home/duo-runner` |
 
 The image includes the GitLab Duo CLI and `glab`. Outbound access to `registry.npmjs.org` or `registry.gitlab.com`

@@ -55,7 +55,26 @@ Options narrow the results. For example, list only `A` records:
 cf dns records list --zone example.com --type A
 ```
 
-`cf dns records list` returns one page of results. To get more, use `--page` and `--per-page`.
+### Paginate results
+
+`cf dns records list` returns one page of results. To request more pages, pass `--page` and `--per-page` (or check a command's `--help` output for cursor-based options such as `--cursor`).
+
+Paginated `cf` list commands print page items as JSON on standard output (`stdout`) so you can pipe them directly to `jq`, and write API pagination metadata to standard error (`stderr`) as a `result_info:` line:
+
+```txt
+result_info: {"page":1,"per_page":100,"count":100,"total_count":142,"total_pages":2}
+```
+
+When scripting across pages, capture `stdout` and `stderr` separately — do not merge `2>&1` into a `stdout` JSON parser — and omit `--quiet` (`-q`) so `cf` still prints `result_info:` on `stderr`:
+
+```sh
+cf dns records list --zone example.com --page 1 --per-page 50 >page.json 2>meta.err
+result_info=$(sed -n 's/^result_info: //p' meta.err | tail -n 1)
+```
+
+Compute total pages safely
+
+Not every Cloudflare API endpoint includes `total_pages` in `result_info`. Some endpoints (such as `cf d1 list`) return `total_count` and `per_page` — or only `count` or a `cursor` — without `total_pages`. When `total_pages` is absent, compute it from `total_count` and `per_page` (for example, `Math.ceil(total_count / per_page)`, or in `jq`: `(.total_pages // (((.total_count + .per_page - 1) / .per_page) | floor))`), and stop when a page returns an empty list or fewer items than `per_page`. For a complete pagination loop, refer to [Paginate list results](https://developers.cloudflare.com/cf/agents/#paginate-list-results).
 
 ## 3. Preview a change
 
@@ -170,5 +189,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cf/get-started/resources/#page","headline":"Manage resources from the command line","description":"Find a zone, list, create, and delete DNS records, and find other commands with the Cloudflare CLI.","url":"https://developers.cloudflare.com/cf/get-started/resources/","inLanguage":"en","image":"https://developers.cloudflare.com/cf/get-started/resources/og.png?v=bacce884889204ff","dateModified":"2026-11-17","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cf/get-started/resources/#page","headline":"Manage resources from the command line","description":"Find a zone, list, create, and delete DNS records, and find other commands with the Cloudflare CLI.","url":"https://developers.cloudflare.com/cf/get-started/resources/","inLanguage":"en","image":"https://developers.cloudflare.com/cf/get-started/resources/og.png?v=bacce884889204ff","dateModified":"2026-11-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

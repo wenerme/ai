@@ -72,9 +72,41 @@ In the above code, you have configured your Function to return a response under 
 - `ASSETS` is a default Function binding that allows communication between your Function and Pages' asset serving resource.
 - `fetch()` calls to Pages' asset-serving resource and serves the requested asset.
 
-## Migrate from Workers
+## Use an existing Worker with static assets
 
-To migrate an existing Worker to your Pages project, copy your Worker code and paste it into your new `_worker.js` file. Then handle static assets by adding the following code snippet to `_worker.js`:
+If you already have a Worker and want to serve static assets alongside it, add [Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/binding/) directly to your Worker instead of moving it to Pages. To move an existing Pages project to Workers, refer to [Migrate from Pages to Workers](https://developers.cloudflare.com/workers/static-assets/migration-guides/migrate-from-pages/).
+
+Unlike Pages, Workers do not provide a default `ASSETS` binding. To call `env.ASSETS.fetch(request)` from your Worker, configure the binding in your Wrangler configuration file. Without it, `env.ASSETS` is `undefined` and requests that reach your Worker return a `500` error.
+
+```jsonc
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "my-worker",
+	"main": "./src/index.js",
+	// Set this to today's date
+	"compatibility_date": "2026-11-30",
+	"assets": {
+		"directory": "./public/",
+		"binding": "ASSETS",
+	},
+}
+```
+
+```toml
+"$schema" = "./node_modules/wrangler/config-schema.json"
+name = "my-worker"
+main = "./src/index.js"
+# Set this to today's date
+compatibility_date = "2026-11-30"
+
+[assets]
+directory = "./public/"
+binding = "ASSETS"
+```
+
+A Pages `_worker.js` runs on every request. By default, a Worker serves a matching static asset without running your Worker code. If your code must run before static assets are served, such as middleware or authentication, set [`run_worker_first`](https://developers.cloudflare.com/workers/static-assets/binding/#run_worker_first) to `true`, or to an array of route patterns such as `["/admin/*"]`.
+
+If you need to run a `_worker.js` script inside an existing Pages project, place your Module Worker script in `_worker.js` inside your output directory and forward asset requests with:
 
 ```ts
 return env.ASSETS.fetch(request);
@@ -82,7 +114,7 @@ return env.ASSETS.fetch(request);
 
 ## Deploy your Function
 
-After you have set up a new Function or migrated your Worker to `_worker.js`, make sure your `_worker.js` file is placed in your Pages' project output directory. Deploy your project through your Git integration for advanced mode to take effect.
+After you have set up your Function in `_worker.js`, make sure your `_worker.js` file is placed in your Pages' project output directory. Deploy your project through your Git integration for advanced mode to take effect.
 
 Was this helpful?
 
@@ -93,5 +125,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/pages/functions/advanced-mode/#page","headline":"Advanced mode","description":"Use a _worker.js file to develop Pages Functions instead of the /functions directory.","url":"https://developers.cloudflare.com/pages/functions/advanced-mode/","inLanguage":"en","image":"https://developers.cloudflare.com/pages/functions/advanced-mode/og.png?v=23c3d4d9b10b9513","dateModified":"2026-04-21","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/pages/functions/advanced-mode/#page","headline":"Advanced mode","description":"Use a _worker.js file to develop Pages Functions instead of the /functions directory.","url":"https://developers.cloudflare.com/pages/functions/advanced-mode/","inLanguage":"en","image":"https://developers.cloudflare.com/pages/functions/advanced-mode/og.png?v=23c3d4d9b10b9513","dateModified":"2026-11-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

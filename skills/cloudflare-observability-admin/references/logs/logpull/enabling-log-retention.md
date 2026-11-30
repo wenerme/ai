@@ -46,6 +46,8 @@ Required API token permissions
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
+- <code>Observability Write</code>
+- <code>Observability Read</code>
 - <code>Logs Write</code>
 - <code>Logs Read</code>
 
@@ -84,6 +86,7 @@ Required API token permissions
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
+- <code>Observability Write</code>
 - <code>Logs Write</code>
 
 </details>
@@ -134,6 +137,7 @@ Required API token permissions
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
+- <code>Observability Write</code>
 - <code>Logs Write</code>
 
 </details>

@@ -395,6 +395,28 @@ to create a compliance framework for this standard.
 | PW.8 Test Executable Code to Identify Vulnerabilities and Verify Compliance with Security Requirements                      | PW.8.2: Scope the testing, design the tests, perform the testing, and document the results, including recording and triaging all discovered issues and recommended remediations in the development team's workflow or issue tracking system.                                                                                                                                                                                     | <ul><li>DAST running</li><li>API security running</li></ul> |
 | RV.1 Identify and Confirm Vulnerabilities on an Ongoing Basis                                                               | RV.1.1: Gather information from software acquirers, users, and public sources on potential vulnerabilities in the software and third-party components that the software uses, and investigate all credible reports.                                                                                                                                                                                                              | <ul><li>Dependency scanning running</li><li>Container scanning running</li></ul> |
 
+### NIST AI RMF compliance requirements
+
+The NIST Artificial Intelligence Risk Management Framework (AI RMF) is a voluntary framework that helps organizations
+manage risks to individuals, organizations, and society that are associated with AI. It organizes outcomes into four
+functions: Govern, Map, Measure, and Manage.
+
+The following table lists the requirements supported by GitLab for the NIST AI RMF and the controls for the requirements.
+You can use the NIST AI RMF [framework template](_index.md#create-a-compliance-framework-from-a-template)
+to create a compliance framework for this standard.
+
+The template covers a subset of the NIST AI RMF subcategories. Passing these controls helps you gather evidence
+for your assessment, but does not on its own demonstrate compliance with the framework.
+
+| NIST AI RMF requirement | Description                                                                                                                                                                                                                                            | Supported controls |
+|:------------------------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:-------------------|
+| GOVERN 1.6              | Mechanisms are in place to inventory AI systems and are resourced according to organizational risk priorities.                                                                                                                                         | <ul><li>Model registry access level configured</li></ul> |
+| GOVERN 3.2              | Policies and procedures are in place to define and differentiate roles and responsibilities for human-AI configurations and oversight of AI systems.                                                                                                   | <ul><li>Duo agentic flow governance oversight configured</li></ul> |
+| MAP 3.5                 | Processes for human oversight are defined, assessed, and documented in accordance with organizational policies from the GOVERN function.                                                                                                               | <ul><li>Duo agentic flow governance oversight configured</li></ul> |
+| MEASURE 2.1             | Test sets, metrics, and details about the tools used during test, evaluation, validation, and verification (TEVV) are documented.                                                                                                                      | <ul><li>Model experiments access level configured</li></ul> |
+| MEASURE 2.7             | AI system security and resilience, as identified in the MAP function, are evaluated and documented.                                                                                                                                                    | <ul><li>Model registry access level configured</li></ul> |
+| MANAGE 4.1              | Post-deployment AI system monitoring plans are implemented, including mechanisms for capturing and evaluating input from users and other relevant AI actors, appeal and override, decommissioning, incident response, recovery, and change management. | <ul><li>Duo Agentic Flow audit events streaming</li></ul> |
+
 ## PCI DSS v4.0.1 compliance requirements
 
 PCI DSS is the PCI Data Security Standard.

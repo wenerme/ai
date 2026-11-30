@@ -124,6 +124,7 @@ authenticates you as the feed reader.
 - Filter by `merged by` [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/140002) in GitLab 16.9. Available only when the feature flag `mr_merge_user_filter` is enabled.
 - Filter by `merged by` [generally available](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/142666) in GitLab 17.0. Feature flag `mr_merge_user_filter` removed.
 - Filter by `merged before` and `merged after` [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/209458) in GitLab 18.6.
+- Filter by created date and updated date [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/121728) in GitLab 19.7.
 
 To filter the list of merge requests:
 
@@ -131,7 +132,8 @@ To filter the list of merge requests:
 1. In the left sidebar, select **Code** > **Merge requests**.
 1. Above the list of merge requests, select **Search or filter results**.
 1. From the dropdown list, select the attribute you want to filter by. Some examples:
-   - **By environment or deployment date**.
+   - By creation or update date.
+   - By environment or deployment date.
    - **ID**: Enter filter `#30` to return only merge request 30.
    - User filters:
      - **Approved by**, for merge requests already approved by a user. Premium and Ultimate only.
@@ -139,10 +141,12 @@ To filter the list of merge requests:
        (For more information, read about [Code Owners](../codeowners/_index.md)). Premium and Ultimate only.
      - **Merged by**, for merge requests merged by this user.
      - **Reviewer**, for merge requests reviewed by this user.
-1. Select or type the operator to use for filtering the attribute. The following operators are
-   available:
+1. Select or type the operator to use for filtering the attribute. Depending on the filter, the
+   following operators are available:
    - `=`: Is
    - `!=`: Is not
+   - `≥`: On or after
+   - `<`: Before
 1. Enter the text to filter the attribute by.
    You can filter some attributes by **None** or **Any**.
 1. Repeat this process to filter by more attributes, joined by a logical

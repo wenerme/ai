@@ -441,7 +441,7 @@ These metrics include:
 The Guided Exploration project [Utterly Automated Software and Artifact Versioning with GitVersion](https://gitlab.com/guided-explorations/devops-patterns/utterly-automated-versioning) demonstrates:
 
 - Using GitLab releases.
-- Using the [GitLab CLI](../../../editor_extensions/gitlab_cli/_index.md).
+- Using the [GitLab CLI](https://docs.gitlab.com/cli/).
 - Creating a generic package.
 - Linking the package to the release.
 - Using a tool called [GitVersion](https://gitversion.net/) to automatically determine and increment versions for complex repositories.

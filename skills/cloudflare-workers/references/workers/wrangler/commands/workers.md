@@ -103,7 +103,7 @@ None of the options for this command are required. Many of these options can be 
 - `--site` `string` optional deprecated, use \`--assets\`
   - Folder of static assets for Workers Sites. Caution
 
-    Workers Sites is deprecated. Please use [Workers Assets](https://developers.cloudflare.com/workers/static-assets/) or [Pages](https://developers.cloudflare.com/pages/).
+    Workers Sites is deprecated. Use [Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/) instead.
 - `--site-include` `string[]` optional deprecated
   - Array of `.gitignore`-style patterns that match file or directory names from the sites directory. Only matched items will be uploaded.
 - `--site-exclude` `string[]` optional deprecated
@@ -210,7 +210,7 @@ None of the options for this command are required. Also, many can be set in your
 - `--site` `string` optional deprecated, use \`--assets\`
   - Folder of static assets for Workers Sites. Caution
 
-    Workers Sites is deprecated. Please use [Workers Assets](https://developers.cloudflare.com/workers/static-assets/) or [Pages](https://developers.cloudflare.com/pages/).
+    Workers Sites is deprecated. Use [Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/) instead.
 - `--site-include` `string[]` optional deprecated
   - Array of `.gitignore`-style patterns that match file or directory names from the sites directory. Only matched items will be uploaded.
 - `--site-exclude` `string[]` optional deprecated
@@ -1137,6 +1137,27 @@ Finished processing secrets file:
 
 ---
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+## `observability tail`
+
+Stream live observability events as newline-delimited JSON. Select --all for all events, --worker for a deployed Worker, --zone for a zone and its subdomains, or --filters for matching observability events. Use --filters alone or with --worker or --zone. Filters accept a JSON object or @file with filterCombination and filters; conditions can be nested in groups. Run cf observability tail --help for filter shapes and examples. Worker events require Workers logs. Each user can run one live tail per Worker and one account live tail. Streaming connections use HTTPS\_PROXY and NO\_PROXY. --worker requires Worker metadata access. --zone requires Zone read access. Use cf o11y telemetry keys and cf o11y telemetry values to discover fields and values.
+
+```sh
+cf observability tail [options]
+```
+
+- `--all` `boolean` Stream all observability events
+- `--worker` `string` Deployed Worker script name
+- `--filters` `string` Filters to narrow live tail events. Supports nested groups via kind: 'group'. Maximum nesting depth is 4. Provide as a JSON object or @path/to/file.json. Shape: {"filterCombination": "and" | "or", "filters": \[{...}]}.
+- `--dry-run` `boolean` default: false
+
+  Preview the live tail request
+
+Wrangler
+
 ## `tail`
 
 🦚 Start a log tailing session for a Worker
@@ -1191,9 +1212,9 @@ Global flags
 
 </details>
 
-After starting `wrangler tail`, you will receive a live feed of console and exception logs for each request your Worker receives.
+`cf observability tail` requires [Workers Logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/#enable-workers-logs). `wrangler tail` does not require Workers Logs and streams console and exception logs for requests to your Worker. For examples for both commands, refer to [Real-time logs](https://developers.cloudflare.com/workers/observability/logs/real-time-logs/).
 
-If your Worker has a high volume of traffic, the tail might enter sampling mode. This will cause some of your messages to be dropped and a warning to appear in your tail logs. To prevent messages from being dropped, add the options listed above to filter the volume of tail messages.
+If your Worker has a high volume of traffic, `wrangler tail` might enter sampling mode. Wrangler drops some messages and shows a warning in your tail logs. Use the Wrangler filters to reduce the volume of tail messages.
 
 Note
 
@@ -1287,6 +1308,38 @@ Global flags
 - <code>--profile</code><code>string</code>Use a specific auth profile
 
 </details>
+
+For CI scripts, use [structured output](https://developers.cloudflare.com/workers/wrangler/system-environment-variables/#example-output-file) to read the Worker name and version ID. Use a new output file for each command and read it only if the upload succeeds. For example, in a POSIX shell:
+
+```sh
+export WRANGLER_OUTPUT_FILE_PATH="$(mktemp)"
+```
+
+npmyarnpnpm
+
+```
+npx wrangler versions upload && cat "$WRANGLER_OUTPUT_FILE_PATH"
+```
+
+```
+yarn wrangler versions upload && cat "$WRANGLER_OUTPUT_FILE_PATH"
+```
+
+```
+pnpm wrangler versions upload && cat "$WRANGLER_OUTPUT_FILE_PATH"
+```
+
+The `version-upload` record includes these fields:
+
+*Version upload record (other fields omitted)json*
+
+```json
+{
+  "type": "version-upload",
+  "worker_name": "my-worker",
+  "version_id": "<VERSION_ID>"
+}
+```
 
 ### `versions deploy`
 
@@ -1929,5 +1982,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/wrangler/commands/workers/#page","headline":"Workers","description":"Wrangler commands for creating, developing, deploying, and managing Workers.","url":"https://developers.cloudflare.com/workers/wrangler/commands/workers/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/wrangler/commands/workers/og.png?v=23e946081c972e5c","dateModified":"2026-10-26","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/wrangler/commands/workers/#page","headline":"Workers","description":"Wrangler commands for creating, developing, deploying, and managing Workers.","url":"https://developers.cloudflare.com/workers/wrangler/commands/workers/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/wrangler/commands/workers/og.png?v=23e946081c972e5c","dateModified":"2026-11-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

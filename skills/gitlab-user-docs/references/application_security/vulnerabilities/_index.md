@@ -323,12 +323,19 @@ as a side effect of other changes. The vulnerability might also be no longer det
 because the analyzer that reported it no longer scans its language. For an example, see
 [vulnerability changes](../sast/gitlab_advanced_sast.md#vulnerability-changes).
 When a security scan runs and a vulnerability is no longer
-detected in the default branch, the scanner adds **No longer detected** to the record's activity log
+detected in the default branch, the scanner adds a no longer detected entry to the record's activity log
 but the record's status does not change. Instead, you should check and confirm the
 vulnerability has been resolved and if so,
 [manually change its status to **Resolved**](#change-the-status-of-a-vulnerability). You can also
 use a [vulnerability management policy](../policies/vulnerability_management_policy.md) to
 automatically change the status of vulnerabilities matching specific criteria to **Resolved**.
+
+Secret detection vulnerabilities are an exception. A removed secret is still exposed, so GitLab does
+not treat the vulnerability as fixed. The scanner does not add a no longer detected entry to the
+activity log, and a vulnerability management policy does not resolve the vulnerability. To close the
+vulnerability, revoke or rotate the secret, then manually change the status to
+.
+For more information, see [remediate a leaked secret](../secret_detection/pipeline/_index.md#remediate-a-leaked-secret).
 
 For secret detection vulnerabilities, GitLab also hides the secret's location and file contents
 when a full scan no longer detects the secret. For more information, see

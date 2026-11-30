@@ -7,28 +7,29 @@ View and manage the status and execution data for agents and flows you have run.
 
 Sessions show the status and execution data for the agents and flows you've run.
 
-Sessions are created by GitLab Duo Agentic Chat and foundational flows in the IDE or UI. Examples include:
+GitLab creates a session each time GitLab Duo Agentic Chat, a flow, or an external agent runs.
+Examples include:
 
-- Flows that are executed on a runner, like the [Fix CI/CD Pipeline Flow](../../../ci/pipelines/fix_pipeline.md).
-  These sessions are visible in the UI under **AI** > **Sessions**.
+- Flows that run on a runner or that an automation starts, like the
+  [Fix CI/CD Pipeline Flow](../../../ci/pipelines/fix_pipeline.md).
+  These sessions are visible in the UI under  > .
 - Flows that run in the IDE, like the [Software Development Flow](../../../editor_extensions/software_development.md).
   These sessions are visible in the IDE, on the **Flows** tab, under **Sessions**.
   In VS Code and JetBrains IDEs, the **Flows** tab is available only in the
   [classic layout](../../gitlab_duo_chat/agentic_chat.md#change-the-layout-in-your-ide).
 - Sessions created by GitLab Duo Chat. These sessions are visible on the right sidebar
   by selecting **GitLab Duo Chat history**.
-- Flows that are invoked by automations. These sessions are visible in the UI under **AI** > **Sessions**.
 
 ## View sessions for your project
 
 Prerequisites:
 
-- You must have the Developer, Maintainer, or Owner role for the project.
+- The Developer, Maintainer, or Owner role for the project.
 
 To view sessions for your project:
 
-1. In the top bar, select **Search or go to** and find your project.
-1. In the left sidebar, select **AI** > **Sessions**.
+1. In the top bar, select  and find your project.
+1. In the left sidebar, select  > .
 1. Select any session to view more details.
 
 ## View sessions you've triggered
@@ -69,14 +70,54 @@ You can cancel a session that is running or waiting for input. To cancel a sessi
 
 1. In the top bar, select **Search or go to** and find your project.
 1. In the left sidebar, select **AI** > **Sessions**.
-1. On the **Details** tab, scroll to the bottom.
-1. Select **Cancel session**.
-1. In the confirmation dialog, select **Cancel session** to confirm.
+1. Select the session.
+1. In the upper-right corner, select .
+1. In the confirmation dialog, select  to confirm.
 
 After cancellation:
 
-- The session status changes to **Stopped**.
-- The session cannot be resumed or restarted.
+- The session status changes to **Canceled**.
+- The session cannot be resumed. To run it again, retry the session.
+
+## Retry a failed or canceled session
+
+- Status: Beta
+
+- [Introduced](https://gitlab.com/groups/gitlab-org/-/work_items/22549) in GitLab 19.6
+  [with a feature flag](../../../administration/feature_flags/_index.md) named `dap_session_restarts`.
+  Disabled by default.
+- [Enabled on GitLab.com, GitLab Self-Managed, and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275587)
+  in GitLab 19.7 as a [beta](../../../policy/development_stages_support.md#beta) feature.
+
+> [!flag]
+> The availability of this feature is controlled by a feature flag.
+> For more information, see the history.
+
+Retry a failed or canceled session to run the flow again with the same prompt.
+
+Prerequisites:
+
+- You must have the Developer, Maintainer, or Owner role for the project.
+- You must be the user who started the session.
+- The session must belong to a project.
+
+To retry a session:
+
+1. In the top bar, select **Search or go to** and find your project.
+1. In the left sidebar, select **AI** > **Sessions**.
+1. Select a session with the **Failed** or **Canceled** status.
+1. In the upper-right corner, select .
+
+You can also retry a session from the  list
+on a work item, merge request, or pipeline.
+
+After you retry a session:
+
+- A new session starts with the same flow and prompt.
+- If you retried from the session page, the new session opens.
+- The original session keeps its status.
+- In the  list on a work item, merge request, or pipeline,
+  the original session shows , which links to the new session.
 
 ## Agent attribution on comments and work items
 

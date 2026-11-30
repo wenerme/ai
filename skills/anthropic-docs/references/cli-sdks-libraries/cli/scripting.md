@@ -90,7 +90,7 @@ ant beta:agents retrieve --agent-id bogus \
 ```
 
 ```text Output wrap
-GET "https://api.anthropic.com/v1/agents/bogus?beta=true": 404 Not Found
+GET "https://api.anthropic.com/v1/agents/bogus": 404 Not Found
 Agent not found.
 ```
 
@@ -98,9 +98,9 @@ Agent not found.
 
 [Claude Code](https://code.claude.com/docs/en/overview) can use the `ant` CLI out of the box. With the CLI installed and authenticated, you can ask Claude Code to operate on your API resources directly. For example:
 
-* "List my recent agent sessions and summarize which ones errored."
-* "Upload every PDF in `./reports` to the Files API and print the resulting IDs."
-* "Pull the events for session `session_01...` and tell me where the agent got stuck."
+* “List my recent agent sessions and summarize which ones errored.”
+* “Upload every PDF in `./reports` to the Files API and print the resulting IDs.”
+* “Pull the events for session `session_01...` and tell me where the agent got stuck.”
 
 Claude Code runs `ant` commands, parses the structured output, and reasons over the results (no custom integration code required).
 
@@ -108,12 +108,12 @@ Claude Code runs `ant` commands, parses the structured output, and reasons over 
 
 Scripts that call the API with `curl` or another HTTP client can use the credentials stored by [`ant auth login`](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart#authentication) instead of a static API key. The OAuth access token goes in the `Authorization` header as a bearer token; the `x-api-key` header is only for static API keys.
 
-`ant auth print-credentials --access-token` prints the active profile's access token, refreshing it first if it is expired or near expiry:
+`ant auth print-credentials --access-token` prints the active profile’s access token, refreshing it first if it is expired or near expiry:
 
 ```bash cURL
 curl https://api.anthropic.com/v1/messages \
   -H "Authorization: Bearer $(ant auth print-credentials --access-token)" \
-  -H "anthropic-version: 2023-06-01" \
+  -H "anthropic-version: 2026-10-21" \
   -H "content-type: application/json" \
   -d '{
     "model": "claude-opus-5-5",

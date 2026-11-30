@@ -170,6 +170,20 @@ Isolate security threats such as malware and phishing.
 | --- | --- | --- | --- |
 | Security Categories | in | *All security risks* | Isolate |
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
+
 *Create a Zero Trust Gateway rulebash*
 
 ```bash
@@ -197,6 +211,20 @@ Isolate high risk content categories such as newly registered domains.
 | Selector | Operator | Value | Action |
 | --- | --- | --- | --- |
 | Content Categories | in | *Security Risks* | Isolate |
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
 
 *Create a Zero Trust Gateway rulebash*
 
@@ -226,6 +254,20 @@ Isolate news and media sites, which are targets for malvertising attacks.
 | --- | --- | --- | --- |
 | Content Categories | in | *News and Media* | Isolate |
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
+
 *Create a Zero Trust Gateway rulebash*
 
 ```bash
@@ -253,6 +295,20 @@ Isolate content that has not been categorized by [Cloudflare Radar](https://deve
 | Selector | Operator | Value | Action |
 | --- | --- | --- | --- |
 | Content Categories | not in | *All content categories* | Isolate |
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
 
 *Create a Zero Trust Gateway rulebash*
 
@@ -283,6 +339,20 @@ Isolate the use of ChatGPT.
 | Application | in | *ChatGPT* | Isolate |
 
 In **Configure policy settings**, you can customize restrictions for ChatGPT. For example, to prevent your users from inputting sensitive information, you can select **Disable copy / paste** and **Disable file uploads**.
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
 
 *Create a Zero Trust Gateway rulebash*
 

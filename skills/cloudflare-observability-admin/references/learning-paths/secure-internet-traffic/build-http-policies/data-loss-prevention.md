@@ -84,6 +84,20 @@ To help this better match the needs of your organization, you can also build a c
 | DLP Profile | in | *Credentials and Secrets* | Or | Block |
 | DLP Profile | in | *AWS Key Dataset* |  | |
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
+
 *Create a Zero Trust Gateway rulebash*
 
 ```bash
@@ -126,6 +140,20 @@ For example, you can use a custom expression to detect when your users share pro
    | --- | --- | --- | --- | --- |
    | DLP Profile | in | *Product SKUs* | And | Block |
    | User Email | matches regex | `[a-z0-9]{0,15}@example.com` |  |  |
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
 
 *Create a Zero Trust Gateway rulebash*
 
@@ -179,6 +207,20 @@ Many organizations want to detect and log financial information egressing from u
 | --- | --- | --- | --- | --- |
 | DLP Profile | in | *Financial Information* | And | Block |
 | Content Categories | in | *Artificial Intelligence* |  | |
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
 
 *Create a Zero Trust Gateway rulebash*
 

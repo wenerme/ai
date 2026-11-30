@@ -41,6 +41,20 @@ Block the upload or download of files based on their type.
 | Upload File Types | in | *Microsoft Office Word Document (docx)* | And | Block |
 | Download File Types | in | *PDF (pdf)* |  | |
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
+
 *Create a Zero Trust Gateway rulebash*
 
 ```bash

@@ -83,6 +83,20 @@ You can now use this list in the policy builder by choosing the *in list* operat
 4. Enter your list element manually into the **Add entry** field and select **Add**.
 5. Select **Save**.
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
+
 *Create Zero Trust listbash*
 
 ```bash

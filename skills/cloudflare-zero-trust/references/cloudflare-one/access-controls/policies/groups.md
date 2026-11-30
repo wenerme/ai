@@ -50,6 +50,8 @@ Required API token permissions
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
+- <code>Access: Groups Write</code>
+- <code>Zero Trust Write</code>
 - <code>Access: Organizations, Identity Providers, and Groups Write</code>
 
 </details>

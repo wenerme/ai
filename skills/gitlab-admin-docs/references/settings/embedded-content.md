@@ -1,6 +1,6 @@
 # Embedded content
 
-Choose the embed providers that users can embed content from in Markdown.
+Choose the embed providers that users can embed content from.
 
 - Tier: Free, Premium, Ultimate
 - Offering: GitLab Self-Managed, GitLab Dedicated
@@ -10,7 +10,7 @@ Choose the embed providers that users can embed content from in Markdown.
 - Custom embed providers [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271233) in GitLab 19.7.
 - [Generally available](https://gitlab.com/gitlab-org/gitlab/-/work_items/596742) in GitLab 19.7. Feature flag `allow_iframes_in_markdown` removed.
 
-Users can embed content from external providers, like YouTube videos and Figma designs, in Markdown.
+Users can embed content from external providers, like YouTube videos and Figma designs.
 You choose which embed providers to allow on your instance.
 For the available providers and their IDs, see [embedded content](../../user/markdown.md#embedded-content).
 

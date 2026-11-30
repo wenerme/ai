@@ -216,6 +216,7 @@ When you create a custom finding type with the API or Terraform, you provide the
    Required API token permissions</summary>
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+   - <code>CASB Write</code>
    - <code>Zero Trust Write</code></details>
 
    *Create a custom finding typebash*
@@ -391,6 +392,7 @@ Required API token permissions
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
+- <code>CASB Write</code>
 - <code>Zero Trust Write</code>
 
 </details>
@@ -435,6 +437,7 @@ Required API token permissions
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
+- <code>CASB Write</code>
 - <code>Zero Trust Write</code>
 
 </details>

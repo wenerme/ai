@@ -38,6 +38,7 @@ This table shows which resources are automatically provisioned and which require
 | `analytics_engine_datasets` | Writes to the `dataset` name you specify. Datasets are created implicitly by writes. Two Previews writing to the same dataset share rows. | Bind to a different dataset name. |
 | `pipelines` | Binds to a Pipeline stream by `pipeline` ID. Two Previews sharing the same stream send events to the same destination. | Bind to a different stream. |
 | `workflows` | Binds to an existing Workflow. Calls use that Workflow's deployed code, bindings, and instances. | Bind to a dedicated non-production Workflow. |
+| [`services`](#service-bindings) | Binds to a deployed Worker by `service` name. Always calls that Worker's deployed version, not a Preview of that Worker. | Bind to a dedicated non-production Worker, such as `api-staging`. |
 | `secrets_store_secrets` | Binds to a Secrets Store secret by `store_id` and `secret_name`. | Bind to a different store or secret name. |
 | `dispatch_namespaces` | Binds to a Workers for Platforms dispatch namespace by `namespace`. | Bind to a different namespace. |
 | `mtls_certificates` | Binds to an mTLS client certificate by `certificate_id`. | Bind to a different certificate. |
@@ -58,7 +59,7 @@ export default defineConfig(({ isPreview }) => ({
 	worker: {
 		name: "my-worker",
 		entrypoint: "./src/index.ts",
-		compatibilityDate: "2026-11-25",
+		compatibilityDate: "2026-11-30",
 		env: {
 			DB: bindings.d1({
 				id: isPreview ? "<PREVIEW_DATABASE_ID>" : "<PRODUCTION_DATABASE_ID>",
@@ -77,7 +78,7 @@ export default defineConfig(({ isPreview }) => ({
 	worker: {
 		name: "my-worker",
 		entrypoint: "./src/index.ts",
-		compatibilityDate: "2026-11-25",
+		compatibilityDate: "2026-11-30",
 		env: {
 			DB: bindings.d1({
 				id: isPreview
@@ -112,7 +113,7 @@ With [`ctx.exports`](https://developers.cloudflare.com/workers/runtime-apis/cont
 ```jsonc
 {
 	// Set this to today's date
-	"compatibility_date": "2026-11-25",
+	"compatibility_date": "2026-11-30",
 	"migrations": [
 		{ "tag": "v1", "new_classes": ["Counter"] }
 	],
@@ -122,7 +123,7 @@ With [`ctx.exports`](https://developers.cloudflare.com/workers/runtime-apis/cont
 
 ```toml
 # Set this to today's date
-compatibility_date = "2026-11-25"
+compatibility_date = "2026-11-30"
 previews = { }
 
 [[migrations]]
@@ -208,7 +209,7 @@ Declare the SQLite-backed Durable Object migration and the container configurati
 ```jsonc
 {
 	// Set this to today's date
-	"compatibility_date": "2026-11-25",
+	"compatibility_date": "2026-11-30",
 	"migrations": [
 		{ "tag": "v1", "new_sqlite_classes": ["MyContainer"] }
 	],
@@ -235,7 +236,7 @@ Declare the SQLite-backed Durable Object migration and the container configurati
 
 ```toml
 # Set this to today's date
-compatibility_date = "2026-11-25"
+compatibility_date = "2026-11-30"
 
 [[migrations]]
 tag = "v1"
@@ -268,7 +269,7 @@ return container.fetch(request);
 ```jsonc
 {
 	// Set this to today's date
-	"compatibility_date": "2026-11-25",
+	"compatibility_date": "2026-11-30",
 	"migrations": [
 		{ "tag": "v1", "new_sqlite_classes": ["MyContainer"] }
 	],
@@ -305,7 +306,7 @@ return container.fetch(request);
 
 ```toml
 # Set this to today's date
-compatibility_date = "2026-11-25"
+compatibility_date = "2026-11-30"
 
 [[migrations]]
 tag = "v1"
@@ -455,11 +456,49 @@ Preview support for these areas may come later. If one of these limitations bloc
 
 ### Service bindings
 
-A [service binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/) from Worker A to Worker B tells Cloudflare: when Worker A calls `env.AUTH.fetch()`, route that request to Worker B.
+A [service binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/) from Worker A to Worker B routes calls such as `env.API.fetch()` directly to Worker B.
 
-Today, if Worker A has a service binding to Worker B and you deploy a Preview of Worker A, the Preview of Worker A can only bind to the production Worker B. It does not automatically bind to a matching Preview of Worker B.
+A service binding in a Preview always calls a deployed Worker. It cannot target another Worker's Preview, even if both Workers have a Preview for the same branch. If you copy a production service binding (such as `"service": "api"`) into `previews.services`, requests from your Preview read and write production data, even when the target Worker's own Preview uses isolated resources.
 
-If you need same-Worker calls to stay inside the Preview, use [`ctx.exports`](https://developers.cloudflare.com/workers/runtime-apis/context/#exports) instead of a service binding.
+To avoid touching production data when testing a Preview, point `previews.services` at a dedicated non-production Worker, such as a staging environment created with [Wrangler environments](https://developers.cloudflare.com/workers/wrangler/environments/#service-bindings):
+
+```jsonc
+{
+	"name": "web",
+	"services": [
+		{
+			"binding": "API",
+			"service": "api"
+		}
+	],
+	"previews": {
+		"services": [
+			{
+				"binding": "API",
+				"service": "api-staging"
+			}
+		]
+	}
+}
+```
+
+```toml
+name = "web"
+
+[[services]]
+binding = "API"
+service = "api"
+
+[[previews.services]]
+binding = "API"
+service = "api-staging"
+```
+
+To test branch changes across both Workers together, a service binding cannot route to the downstream Worker's Preview. Send HTTP requests to the target Worker's Preview URL instead (for example, by configuring the URL in `previews.vars` and protecting it with [Cloudflare Access](https://developers.cloudflare.com/workers/previews/custom-domains/#protect-preview-content)), or deploy separate per-branch Workers with [Wrangler environments](https://developers.cloudflare.com/workers/wrangler/environments/#service-bindings).
+
+For a same-account `fetch()` to another Worker's `workers.dev` URL, enable [`global_fetch_strictly_public`](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#global-fetch-strictly-public) on the calling Worker to avoid [error 1042](https://developers.cloudflare.com/workers/observability/errors/#error-pages-generated-by-workers). If Access protects the target Preview, configure a Service Auth policy that accepts an [Access service token](https://developers.cloudflare.com/cloudflare-one/access-controls/service-credentials/service-tokens/#connect-your-service-to-access) and send the token with each request.
+
+For calls within the same Worker — not calls between separate Workers — use [`ctx.exports`](https://developers.cloudflare.com/workers/runtime-apis/context/#exports) instead of a service binding so calls stay inside the Preview.
 
 ### Workflows
 
@@ -502,5 +541,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/previews/resources/#page","headline":"Resources and isolation","description":"Understand which Preview resources are shared, which are isolated, and which invocation types have limitations.","url":"https://developers.cloudflare.com/workers/previews/resources/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/previews/resources/og.png?v=a51699232e855b7d","dateModified":"2026-11-21","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/previews/resources/#page","headline":"Resources and isolation","description":"Understand which Preview resources are shared, which are isolated, and which invocation types have limitations.","url":"https://developers.cloudflare.com/workers/previews/resources/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/previews/resources/og.png?v=a51699232e855b7d","dateModified":"2026-11-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

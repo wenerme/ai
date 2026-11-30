@@ -630,7 +630,7 @@ An AI catalog agent.
 | `createdAt` | [`Time!`](scalars.md#time) | Timestamp of when the item was created. |
 | `description` | [`String!`](scalars.md#string) | Description of the item. |
 | `descriptionHtml` | [`String`](scalars.md#string) | GitLab Flavored Markdown rendering of `description`. |
-| `effectiveVersion` | [`AiCatalogItemVersion`](interfaces.md#aicatalogitemversion) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.3.Version of the item in effect for the given namespace, falling back to the latest version when none is in effect. In a project namespace, resolves to the project configuration pinned version when enabled, otherwise the latest version. In a group namespace, resolves to the group configuration pinned version when enabled, otherwise the latest version. In the global namespace, always resolves to the latest version.  <strong>Arguments for `effectiveVersion`:</strong> <dl><dt>`groupId` ([`GroupID`](scalars.md#groupid))</dt><dd>Global ID of the group to return the effective version for.</dd><dt>`projectId` ([`ProjectID`](scalars.md#projectid))</dt><dd>Global ID of the project to return the effective version for.</dd></dl> |
+| `effectiveVersion` | [`AiCatalogItemVersion`](interfaces.md#aicatalogitemversion) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.3.Version of the item in effect for the given namespace, falling back to the latest version when none is in effect. In a project namespace, resolves to the pinned version of the project configuration. A project with no configuration of its own resolves to the pinned version of the configuration inherited from the project's top-level group. Otherwise, resolves to the latest version. When the `ai_catalog_group_inherited_consumers` feature flag is disabled, a project with no configuration of its own resolves to the latest version. In a group namespace, resolves to the group configuration pinned version when enabled, otherwise the latest version. In the global namespace, always resolves to the latest version.  <strong>Arguments for `effectiveVersion`:</strong> <dl><dt>`groupId` ([`GroupID`](scalars.md#groupid))</dt><dd>Global ID of the group to return the effective version for.</dd><dt>`projectId` ([`ProjectID`](scalars.md#projectid))</dt><dd>Global ID of the project to return the effective version for.</dd></dl> |
 | `foundational` | [`Boolean!`](scalars.md#boolean) | Whether the item is a foundational item. |
 | `foundationalAgentReference` | [`String`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.2.Foundational agent reference. |
 | `foundationalFlowReference` | [`String`](scalars.md#string) | Foundational flow reference. |
@@ -717,7 +717,7 @@ An AI catalog flow.
 | `createdAt` | [`Time!`](scalars.md#time) | Timestamp of when the item was created. |
 | `description` | [`String!`](scalars.md#string) | Description of the item. |
 | `descriptionHtml` | [`String`](scalars.md#string) | GitLab Flavored Markdown rendering of `description`. |
-| `effectiveVersion` | [`AiCatalogItemVersion`](interfaces.md#aicatalogitemversion) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.3.Version of the item in effect for the given namespace, falling back to the latest version when none is in effect. In a project namespace, resolves to the project configuration pinned version when enabled, otherwise the latest version. In a group namespace, resolves to the group configuration pinned version when enabled, otherwise the latest version. In the global namespace, always resolves to the latest version.  <strong>Arguments for `effectiveVersion`:</strong> <dl><dt>`groupId` ([`GroupID`](scalars.md#groupid))</dt><dd>Global ID of the group to return the effective version for.</dd><dt>`projectId` ([`ProjectID`](scalars.md#projectid))</dt><dd>Global ID of the project to return the effective version for.</dd></dl> |
+| `effectiveVersion` | [`AiCatalogItemVersion`](interfaces.md#aicatalogitemversion) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.3.Version of the item in effect for the given namespace, falling back to the latest version when none is in effect. In a project namespace, resolves to the pinned version of the project configuration. A project with no configuration of its own resolves to the pinned version of the configuration inherited from the project's top-level group. Otherwise, resolves to the latest version. When the `ai_catalog_group_inherited_consumers` feature flag is disabled, a project with no configuration of its own resolves to the latest version. In a group namespace, resolves to the group configuration pinned version when enabled, otherwise the latest version. In the global namespace, always resolves to the latest version.  <strong>Arguments for `effectiveVersion`:</strong> <dl><dt>`groupId` ([`GroupID`](scalars.md#groupid))</dt><dd>Global ID of the group to return the effective version for.</dd><dt>`projectId` ([`ProjectID`](scalars.md#projectid))</dt><dd>Global ID of the project to return the effective version for.</dd></dl> |
 | `foundational` | [`Boolean!`](scalars.md#boolean) | Whether the item is a foundational item. |
 | `foundationalFlowReference` | [`String`](scalars.md#string) | Foundational flow reference. |
 | `hasDirectProjectConfigurationsInGroup` | [`Boolean`](scalars.md#boolean) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.Whether any project in the group has its own configuration of the item. Returns `null` when the user cannot read the group's item configurations, or the group is not a top-level group.  <strong>Arguments for `hasDirectProjectConfigurationsInGroup`:</strong> <dl><dt>`groupId` ([`GroupID!`](scalars.md#groupid))</dt><dd>Global ID of the group.</dd></dl> |
@@ -923,7 +923,7 @@ An AI catalog skill. The repository pointer fields resolve against the latest it
 | `description` | [`String!`](scalars.md#string) | Description of the item. |
 | `descriptionHtml` | [`String`](scalars.md#string) | GitLab Flavored Markdown rendering of `description`. |
 | `directory` | [`String`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.5.Directory of the skill. Co-located resources live alongside SKILL.md. |
-| `effectiveVersion` | [`AiCatalogItemVersion`](interfaces.md#aicatalogitemversion) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.3.Version of the item in effect for the given namespace, falling back to the latest version when none is in effect. In a project namespace, resolves to the project configuration pinned version when enabled, otherwise the latest version. In a group namespace, resolves to the group configuration pinned version when enabled, otherwise the latest version. In the global namespace, always resolves to the latest version.  <strong>Arguments for `effectiveVersion`:</strong> <dl><dt>`groupId` ([`GroupID`](scalars.md#groupid))</dt><dd>Global ID of the group to return the effective version for.</dd><dt>`projectId` ([`ProjectID`](scalars.md#projectid))</dt><dd>Global ID of the project to return the effective version for.</dd></dl> |
+| `effectiveVersion` | [`AiCatalogItemVersion`](interfaces.md#aicatalogitemversion) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.3.Version of the item in effect for the given namespace, falling back to the latest version when none is in effect. In a project namespace, resolves to the pinned version of the project configuration. A project with no configuration of its own resolves to the pinned version of the configuration inherited from the project's top-level group. Otherwise, resolves to the latest version. When the `ai_catalog_group_inherited_consumers` feature flag is disabled, a project with no configuration of its own resolves to the latest version. In a group namespace, resolves to the group configuration pinned version when enabled, otherwise the latest version. In the global namespace, always resolves to the latest version.  <strong>Arguments for `effectiveVersion`:</strong> <dl><dt>`groupId` ([`GroupID`](scalars.md#groupid))</dt><dd>Global ID of the group to return the effective version for.</dd><dt>`projectId` ([`ProjectID`](scalars.md#projectid))</dt><dd>Global ID of the project to return the effective version for.</dd></dl> |
 | `foundational` | [`Boolean!`](scalars.md#boolean) | Whether the item is a foundational item. |
 | `foundationalFlowReference` | [`String`](scalars.md#string) | Foundational flow reference. |
 | `gitRef` | [`String`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.5.Git reference the skill was published from. |
@@ -990,7 +990,7 @@ An AI catalog third party flow.
 | `createdAt` | [`Time!`](scalars.md#time) | Timestamp of when the item was created. |
 | `description` | [`String!`](scalars.md#string) | Description of the item. |
 | `descriptionHtml` | [`String`](scalars.md#string) | GitLab Flavored Markdown rendering of `description`. |
-| `effectiveVersion` | [`AiCatalogItemVersion`](interfaces.md#aicatalogitemversion) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.3.Version of the item in effect for the given namespace, falling back to the latest version when none is in effect. In a project namespace, resolves to the project configuration pinned version when enabled, otherwise the latest version. In a group namespace, resolves to the group configuration pinned version when enabled, otherwise the latest version. In the global namespace, always resolves to the latest version.  <strong>Arguments for `effectiveVersion`:</strong> <dl><dt>`groupId` ([`GroupID`](scalars.md#groupid))</dt><dd>Global ID of the group to return the effective version for.</dd><dt>`projectId` ([`ProjectID`](scalars.md#projectid))</dt><dd>Global ID of the project to return the effective version for.</dd></dl> |
+| `effectiveVersion` | [`AiCatalogItemVersion`](interfaces.md#aicatalogitemversion) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.3.Version of the item in effect for the given namespace, falling back to the latest version when none is in effect. In a project namespace, resolves to the pinned version of the project configuration. A project with no configuration of its own resolves to the pinned version of the configuration inherited from the project's top-level group. Otherwise, resolves to the latest version. When the `ai_catalog_group_inherited_consumers` feature flag is disabled, a project with no configuration of its own resolves to the latest version. In a group namespace, resolves to the group configuration pinned version when enabled, otherwise the latest version. In the global namespace, always resolves to the latest version.  <strong>Arguments for `effectiveVersion`:</strong> <dl><dt>`groupId` ([`GroupID`](scalars.md#groupid))</dt><dd>Global ID of the group to return the effective version for.</dd><dt>`projectId` ([`ProjectID`](scalars.md#projectid))</dt><dd>Global ID of the project to return the effective version for.</dd></dl> |
 | `foundational` | [`Boolean!`](scalars.md#boolean) | Whether the item is a foundational item. |
 | `foundationalFlowReference` | [`String`](scalars.md#string) | Foundational flow reference. |
 | `hasDirectProjectConfigurationsInGroup` | [`Boolean`](scalars.md#boolean) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.Whether any project in the group has its own configuration of the item. Returns `null` when the user cannot read the group's item configurations, or the group is not a top-level group.  <strong>Arguments for `hasDirectProjectConfigurationsInGroup`:</strong> <dl><dt>`groupId` ([`GroupID!`](scalars.md#groupid))</dt><dd>Global ID of the group.</dd></dl> |
@@ -5542,6 +5542,49 @@ GitLab CI/CD configuration template.
 | `content` | [`String!`](scalars.md#string) | Contents of the CI template. |
 | `name` | [`String!`](scalars.md#string) | Name of the CI template. |
 
+## `CiVariablePotentialSecretReason`
+
+Reason a CI/CD variable looks like a secret.
+
+### `CiVariablePotentialSecretReason` fields {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `kind` | [`CiVariablePotentialSecretReasonKind!`](enums.md#civariablepotentialsecretreasonkind) | Kind of the reason. |
+
+## `CiVariableSecretsMigrationCandidate`
+
+CI/CD variable that looks like a secret.
+
+### `CiVariableSecretsMigrationCandidate` fields {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `reasons` | [`[CiVariablePotentialSecretReason!]!`](#civariablepotentialsecretreason) | Reasons the variable looks like a secret. |
+| `variable` | [`CiProjectVariable!`](#ciprojectvariable) | CI/CD variable. |
+
+## `CiVariableSecretsMigrationCandidateConnection`
+
+Paginated collection of [`CiVariableSecretsMigrationCandidate`](#civariablesecretsmigrationcandidate). See [Standard connection fields](#standard-connection-fields) for the fields available on every connection.
+
+### `CiVariableSecretsMigrationCandidateConnection` extra fields {.no_toc}
+
+This connection has additional fields beyond the [standard connection fields](#standard-connection-fields).
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `count` | [`Int!`](scalars.md#int) | Total count of collection. Returns limit + 1 for counts greater than the limit.  <strong>Arguments for `count`:</strong> <dl><dt>`limit` ([`Int`](scalars.md#int))</dt><dd>Limit applied to the count query, returns limit + 1. When not provided, returns the exact count.</dd></dl> |
+
+## `CiVariablesSecretsMigration`
+
+CI/CD variables of a project that look like secrets, to suggest migrating them to its secrets manager.
+
+### `CiVariablesSecretsMigration` fields {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `potentialSecrets` | [`CiVariableSecretsMigrationCandidateConnection`](#civariablesecretsmigrationcandidateconnection) | Variables that look like secrets, whether or not they can be migrated. This field is a [connection](#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`. |
+
 ## `CleanupPolicyLastRunDetailedMetrics`
 
 Represents the metrics of the last run virtual registry cleanup policy.
@@ -6661,7 +6704,7 @@ Details of a tag within a container repository.
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| `destroyContainerRepositoryTag` | [`Boolean!`](scalars.md#boolean) | If `true`, the user can perform `destroy_container_image_tag` on this resource. |
+| `destroyContainerRepositoryTag` | [`Boolean!`](scalars.md#boolean) | If `true`, the user can perform `delete_container_repository_tag` on this resource. |
 
 ## `ContainerTagsExpirationPolicy`
 
@@ -8840,7 +8883,7 @@ Response for `DuoCodeSuggestions` aggregation engine.
 | `dimensions` | [`DuoCodeSuggestionsAggregationResponseDimensions`](#duocodesuggestionsaggregationresponsedimensions) | Aggregation dimensions. Every selected dimension will be used for aggregation. |
 | `rejectedCount` | [`Int`](scalars.md#int) | Number of rejected suggestions. |
 | `shownCount` | [`Int`](scalars.md#int) | Number of shown suggestions. |
-| `suggestionSizeSum` | [`Int`](scalars.md#int) | Total suggestions volume. |
+| `suggestionSizeSum` | [`Int`](scalars.md#int) | Total suggestions volume, optionally filtered by status.  <strong>Arguments for `suggestionSizeSum`:</strong> <dl><dt>`status` ([`[String!]`](scalars.md#string))</dt><dd>Only include suggestions with the given statuses (accepted, rejected, shown). Up to 1000 values.</dd></dl> |
 | `totalCount` | [`Int`](scalars.md#int) | Total number of suggestions. |
 | `usersCount` | [`Int`](scalars.md#int) | Number of unique users. |
 
@@ -12899,7 +12942,7 @@ Represents a member role.
 | ---- | ---- | ----------- |
 | `baseAccessLevel` | [`AccessLevel!`](#accesslevel) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 16.5.Base access level for the custom role. |
 | `createdAt` | [`Time!`](scalars.md#time) | Timestamp of when the member role was created. |
-| `dependentSecurityPolicies` | [`[ApprovalPolicy!]`](#approvalpolicy) | Array of security policies dependent on the custom role. |
+| `dependentSecurityPolicies` | [`[ApprovalPolicy!]`](#approvalpolicy) | Array of security policies dependent on the custom role. Returns `null` for an instance-level custom role when the request uses a fine-grained personal access token. |
 | `description` | [`String`](scalars.md#string) | Role description. |
 | `detailsPath` | [`String`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 17.4.URL path to the role details webpage. |
 | `editPath` | [`String!`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 16.11.Web UI path to edit the custom role. |
@@ -17691,6 +17734,7 @@ Representation of a project secrets manager.
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
+| `ciVariablesSecretsMigration` | [`CiVariablesSecretsMigration`](#civariablessecretsmigration) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.CI/CD variables of the project that look like secrets, to suggest migrating them to the secrets manager. Null unless the secrets manager is active and the user can manage CI/CD variables and create secrets, which the entitlement or read-only mode can prevent. Also null when OpenBao denies the user or cannot be reached. Returns `null` if the `secrets_manager_ci_variables_migration_phase1` feature flag is disabled. |
 | `project` | [`Project!`](#project) | Project the secrets manager belong to. |
 | `readOnly` | [`Boolean!`](scalars.md#boolean) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Whether the instance is in strict read-only mode (Geo secondary or maintenance mode). No secrets or permissions can be created, updated, or deleted while it is true. |
 | `status` | [`ProjectSecretsManagerStatus`](enums.md#projectsecretsmanagerstatus) | Status of the project secrets manager. |
@@ -22838,6 +22882,7 @@ Represents a decision recorded in the decision log of a work item.
 | `archivedAt` | [`Time`](scalars.md#time) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.5.Timestamp when the decision was archived. |
 | `author` | [`UserCore`](#usercore) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.User who raised the decision. |
 | `description` | [`String`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Context of the decision. |
+| `descriptionVersion` | [`DescriptionVersion`](#descriptionversion) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Version of the work item description saved when the decision was resolved. |
 | `discussionId` | [`DiscussionID`](scalars.md#discussionid) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Global ID of the originating discussion thread. |
 | `id` | [`WorkItemsDecisionID!`](scalars.md#workitemsdecisionid) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Global ID of the decision. |
 | `noteUrl` | [`String`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.URL of the comment that resolved the decision. |

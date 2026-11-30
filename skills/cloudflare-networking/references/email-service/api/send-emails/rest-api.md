@@ -52,6 +52,8 @@ For multiple recipients, CC/BCC, and named addresses, refer to [Specify recipien
 
 Send files by including base64-encoded content in the `attachments` array. The total message size must not exceed **25 MiB** (including attachments).
 
+Replace `<BASE64_FILE_CONTENT>` with the complete base64 encoding of your file. For example, run `base64 -w 0 invoice.pdf` on Linux or `base64 -i invoice.pdf` on macOS.
+
 ```bash
 curl "https://api.cloudflare.com/client/v4/accounts/{account_id}/email/sending/send" \
   --header "Authorization: Bearer <API_TOKEN>" \
@@ -63,7 +65,7 @@ curl "https://api.cloudflare.com/client/v4/accounts/{account_id}/email/sending/s
     "html": "<h1>Invoice attached</h1><p>Please find your invoice attached.</p>",
     "attachments": [
       {
-        "content": "JVBERi0xLjQKJeLjz9MK...",
+        "content": "<BASE64_FILE_CONTENT>",
         "filename": "invoice-12345.pdf",
         "type": "application/pdf",
         "disposition": "attachment"
@@ -150,18 +152,23 @@ The REST API returns the following error codes:
 | 400 | 10200 | `email.sending.error.email.too_big` | Email exceeds size limit |
 | 400 | 10201 | `email.sending.error.email.no_content_length` | Missing content length |
 | 400 | 10202 | `email.sending.error.email.invalid` | Invalid email content |
+| 400 | 10205 | `email.sending.error.email.recipient_suppressed` | Suppressed recipient (when **Drop suppressed recipients** is off, or all recipients are suppressed) or suppressed sender |
 | 401 | 10101 | `email.sending.error.authentication.unauthorized` | Missing or invalid API token |
 | 401 | 10103 | `email.sending.error.authentication.bad_token_type` | Wrong token type for this endpoint |
 | 403 | 10102 | `email.sending.error.authentication.forbidden` | Token lacks permission to send |
 | 403 | 10105 | `email.sending.error.authentication.not_entitled` | Account not entitled to use Email Sending |
 | 403 | 10203 | `email.sending.error.email.sending_disabled` | Sending disabled for this zone or account |
+| 403 | 10204 | `email.sending.error.email.sender_not_configured` | Sender domain is not configured for Email Sending |
 | 403 | 10207 | `email.sending.error.email.account_suspended` | Email Sending is paused for the account |
 | 403 | 10208 | `email.sending.error.email.recipient_plan_restricted` | Account plan allows only verified destination addresses |
 | 404 | 10000 | `email.sending.error.not_found` | Resource not found |
+| 409 | 10206 | `email.sending.error.email.sending_not_ready` | Email Sending setup is still in progress. No email was sent. Retry later. |
 | 429 | 10004 | `email.sending.error.throttled` | Rate limit exceeded |
 | 500 | 10002 | `email.sending.error.internal_server` | Internal server error |
 | 500 | 10003 | `email.sending.error.not_implemented` | Operation not implemented |
 | 503 | 10100 | `email.sending.error.authentication.upstream` | Authentication service temporarily unavailable |
+
+If a request returns HTTP `409` (`email.sending.error.email.sending_not_ready`), Email Sending setup for the domain is still in progress. No email was sent, so retry the request after setup completes.
 
 Workers binding vs REST API errors
 
@@ -183,5 +190,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/email-service/api/send-emails/rest-api/#page","headline":"REST API","description":"Email Sending REST API requests, responses, authentication, and errors.","url":"https://developers.cloudflare.com/email-service/api/send-emails/rest-api/","inLanguage":"en","image":"https://developers.cloudflare.com/email-service/api/send-emails/rest-api/og.png?v=a3dd3c9e3f6f70ef","dateModified":"2026-11-24","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/email-service/api/send-emails/rest-api/#page","headline":"REST API","description":"Email Sending REST API requests, responses, authentication, and errors.","url":"https://developers.cloudflare.com/email-service/api/send-emails/rest-api/","inLanguage":"en","image":"https://developers.cloudflare.com/email-service/api/send-emails/rest-api/og.png?v=a3dd3c9e3f6f70ef","dateModified":"2026-11-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

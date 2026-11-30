@@ -60,6 +60,7 @@ The following templates are available:
 | NIST 800-171 Rev. 3 CMMC | NIST SP 800-171 Revision 3 Cybersecurity Maturity Model Certification framework. |
 | NIST SP 800-218 | NIST Secure Software Development Framework (SSDF) v1.1. |
 | NIST 800-53 Revision 5 | NIST SP 800-53 Rev. 5 security and privacy controls for information systems. |
+| NIST AI RMF | NIST AI Risk Management Framework covering governance, mapping, measurement, and management of AI risk. |
 | SOC 2 | System and Organization Controls 2 framework with requirements mapped to COSO principles, covering vulnerability scanning, access controls, and change management. |
 | TISAX | Trusted Information Security Assessment Exchange framework for automotive industry information security requirements. |
 

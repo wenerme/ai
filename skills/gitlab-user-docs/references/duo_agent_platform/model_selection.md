@@ -33,6 +33,7 @@ This table lists the default model for each feature in the Agent Platform.
 | Security Review Flow | Claude Sonnet 4.6 Gemini Enterprise Agent Platform |
 | Business Logic Security Scan | Claude Sonnet 5.5 Gemini Enterprise Agent Platform |
 | Recommend Reviewers Flow | Claude Haiku 5.5 Gemini Enterprise Agent Platform |
+| Vulnerability Context Flow | Claude Sonnet 5.5 Gemini Enterprise Agent Platform |
 | GitLab Duo Developer | Claude Sonnet 5.5 Gemini Enterprise Agent Platform |
 | All other agents | Claude Sonnet 5.5 Gemini Enterprise Agent Platform |
 
@@ -104,56 +105,56 @@ For Code Review Flow, different models are available for each [review level](flo
 This table lists the models you can select for Agentic Chat and other features in the Agent Platform.
 For Code Review Flow, see the previous table.
 
-| Model                       | GitLab Duo Agentic Chat | Security Review Flow | Business Logic Security Scan | Recommend Reviewers Flow | All other agents |
-|-----------------------------|-------------------------|----------------------|------------------------------|--------------------------|------------------|
-| Claude Fable 5[^model-subject-limited] | Yes             | No           | No                   | No               | Yes      |
-| Claude Fable 5.1[^model-subject-limited] | Yes             | No           | No                   | No               | Yes      |
-| Claude Fable 5.2[^model-subject-limited] | Yes             | No           | No                   | No               | Yes      |
-| Claude Mythos 5.1[^model-subject-limited], [^mythos-availability] | No              | No           | Yes                  | No               | No       |
-| Claude Mythos 5.2[^model-subject-limited], [^mythos-availability] | No              | No           | Yes                  | No               | No       |
-| Claude Sonnet 4.6           | Yes             | Yes          | Yes                  | No               | Yes      |
-| Claude Sonnet 5             | Yes             | No           | Yes                  | Yes              | Yes      |
-| Claude Sonnet 5.5           | Yes             | No           | Yes                  | Yes              | Yes      |
-| Claude Haiku 4.5            | Yes             | No           | No                   | Yes              | Yes      |
-| Claude Haiku 5.5            | Yes             | No           | No                   | Yes              | Yes      |
-| Claude Opus 4.5             | Yes             | No           | No                   | No               | Yes      |
-| Claude Opus 4.6             | Yes             | No           | No                   | No               | Yes      |
-| Claude Opus 4.7             | Yes             | No           | No                   | No               | Yes      |
-| Claude Opus 4.8             | Yes             | No           | No                   | No               | Yes      |
-| Claude Opus 5               | Yes             | No           | No                   | No               | Yes      |
-| Claude Opus 5.5             | Yes             | Yes          | Yes                  | No               | Yes      |
-| Gemini 3.5 Flash            | Yes             | No           | No                   | No               | Yes      |
-| Gemini 3.6 Flash            | Yes             | No           | No                   | No               | Yes      |
-| Gemini 3.7 Flash            | Yes             | No           | No                   | No               | Yes      |
-| Gemini 3.8 Flash            | Yes             | No           | No                   | No               | Yes      |
-| Gemini 4 Argon              | Yes             | No           | No                   | No               | Yes      |
-| Gemini 4 Carbon             | Yes             | No           | No                   | No               | Yes      |
-| Gemini 4 Hydrogen           | Yes             | No           | No                   | No               | Yes      |
-| Gemini 4 Neon               | Yes             | No           | No                   | No               | Yes      |
-| GLM 5.3                     | Yes             | No           | No                   | No               | Yes      |
-| GPT-5                       | Yes             | No           | No                   | No               | Yes      |
-| GPT-5.1                     | Yes             | No           | No                   | No               | Yes      |
-| GPT-5.2                     | Yes             | Yes          | No                   | No               | Yes      |
-| GPT-5 Codex                 | Yes             | No           | No                   | No               | Yes      |
-| GPT-5.2 Codex               | Yes             | No           | No                   | No               | Yes      |
-| GPT-5.3 Codex               | Yes             | Yes          | No                   | No               | Yes      |
-| GPT-5 Mini                  | Yes             | No           | No                   | No               | Yes      |
-| GPT-5.4 Mini                | Yes             | No           | No                   | No               | Yes      |
-| GPT-5.4 Nano                | Yes             | No           | No                   | No               | Yes      |
-| GPT-5.5[^model-subject-limited]        | Yes             | No           | No                   | No               | Yes      |
-| GPT-5.6 Sol[^model-subject-limited]    | Yes             | No           | No                   | No               | Yes      |
-| GPT-5.6 Terra[^model-subject-limited]  | Yes             | No           | No                   | No               | Yes      |
-| GPT-5.6 Luna[^model-subject-limited]   | Yes             | No           | No                   | No               | Yes      |
-| GPT-6 Astra[^model-subject-limited]    | Yes             | No           | No                   | No               | Yes      |
-| GPT-6 Sol[^model-subject-limited]      | Yes             | No           | No                   | No               | Yes      |
-| GPT-6 Luna[^model-subject-limited]     | Yes             | No           | No                   | Yes              | Yes      |
-| GPT-6.1 Sol[^model-subject-limited]    | Yes             | No           | No                   | No               | Yes      |
-| GPT-6.1 Terra[^model-subject-limited]  | Yes             | No           | No                   | No               | Yes      |
-| GPT-6.2 Astra[^model-subject-limited]  | Yes             | No           | No                   | No               | Yes      |
-| GPT-6.2 Sol[^model-subject-limited]    | Yes             | No           | No                   | No               | Yes      |
-| Kimi K3                     | Yes             | No           | No                   | No               | Yes      |
-| Kimi K3.1 Pro               | Yes             | No           | No                   | No               | Yes      |
-| MiniMax M3                  | Yes             | No           | No                   | No               | Yes      |
+| Model                       | GitLab Duo Agentic Chat | Security Review Flow | Business Logic Security Scan | Recommend Reviewers Flow | Vulnerability Context Flow | All other agents |
+|-----------------------------|-------------------------|----------------------|------------------------------|--------------------------|----------------------------|------------------|
+| Claude Fable 5[^model-subject-limited] | Yes             | No           | No                   | No               | No                 | Yes      |
+| Claude Fable 5.1[^model-subject-limited] | Yes             | No           | No                   | No               | No                 | Yes      |
+| Claude Fable 5.2[^model-subject-limited] | Yes             | No           | No                   | No               | No                 | Yes      |
+| Claude Mythos 5.1[^model-subject-limited], [^mythos-availability] | No              | No           | Yes                  | No               | No                 | No       |
+| Claude Mythos 5.2[^model-subject-limited], [^mythos-availability] | No              | No           | Yes                  | No               | No                 | No       |
+| Claude Sonnet 4.6           | Yes             | Yes          | Yes                  | No               | Yes                | Yes      |
+| Claude Sonnet 5             | Yes             | No           | Yes                  | Yes              | No                 | Yes      |
+| Claude Sonnet 5.5           | Yes             | No           | Yes                  | Yes              | Yes                | Yes      |
+| Claude Haiku 4.5            | Yes             | No           | No                   | Yes              | No                 | Yes      |
+| Claude Haiku 5.5            | Yes             | No           | No                   | Yes              | Yes                | Yes      |
+| Claude Opus 4.5             | Yes             | No           | No                   | No               | No                 | Yes      |
+| Claude Opus 4.6             | Yes             | No           | No                   | No               | No                 | Yes      |
+| Claude Opus 4.7             | Yes             | No           | No                   | No               | No                 | Yes      |
+| Claude Opus 4.8             | Yes             | No           | No                   | No               | No                 | Yes      |
+| Claude Opus 5               | Yes             | No           | No                   | No               | No                 | Yes      |
+| Claude Opus 5.5             | Yes             | Yes          | Yes                  | No               | Yes                | Yes      |
+| Gemini 3.5 Flash            | Yes             | No           | No                   | No               | No                 | Yes      |
+| Gemini 3.6 Flash            | Yes             | No           | No                   | No               | No                 | Yes      |
+| Gemini 3.7 Flash            | Yes             | No           | No                   | No               | No                 | Yes      |
+| Gemini 3.8 Flash            | Yes             | No           | No                   | No               | No                 | Yes      |
+| Gemini 4 Argon              | Yes             | No           | No                   | No               | No                 | Yes      |
+| Gemini 4 Carbon             | Yes             | No           | No                   | No               | No                 | Yes      |
+| Gemini 4 Hydrogen           | Yes             | No           | No                   | No               | No                 | Yes      |
+| Gemini 4 Neon               | Yes             | No           | No                   | No               | No                 | Yes      |
+| GLM 5.3                     | Yes             | No           | No                   | No               | No                 | Yes      |
+| GPT-5                       | Yes             | No           | No                   | No               | No                 | Yes      |
+| GPT-5.1                     | Yes             | No           | No                   | No               | No                 | Yes      |
+| GPT-5.2                     | Yes             | Yes          | No                   | No               | No                 | Yes      |
+| GPT-5 Codex                 | Yes             | No           | No                   | No               | No                 | Yes      |
+| GPT-5.2 Codex               | Yes             | No           | No                   | No               | No                 | Yes      |
+| GPT-5.3 Codex               | Yes             | Yes          | No                   | No               | No                 | Yes      |
+| GPT-5 Mini                  | Yes             | No           | No                   | No               | No                 | Yes      |
+| GPT-5.4 Mini                | Yes             | No           | No                   | No               | No                 | Yes      |
+| GPT-5.4 Nano                | Yes             | No           | No                   | No               | No                 | Yes      |
+| GPT-5.5[^model-subject-limited]        | Yes             | No           | No                   | No               | No                 | Yes      |
+| GPT-5.6 Sol[^model-subject-limited]    | Yes             | No           | No                   | No               | No                 | Yes      |
+| GPT-5.6 Terra[^model-subject-limited]  | Yes             | No           | No                   | No               | No                 | Yes      |
+| GPT-5.6 Luna[^model-subject-limited]   | Yes             | No           | No                   | No               | No                 | Yes      |
+| GPT-6 Astra[^model-subject-limited]    | Yes             | No           | No                   | No               | No                 | Yes      |
+| GPT-6 Sol[^model-subject-limited]      | Yes             | No           | No                   | No               | No                 | Yes      |
+| GPT-6 Luna[^model-subject-limited]     | Yes             | No           | No                   | Yes              | No                 | Yes      |
+| GPT-6.1 Sol[^model-subject-limited]    | Yes             | No           | No                   | No               | No                 | Yes      |
+| GPT-6.1 Terra[^model-subject-limited]  | Yes             | No           | No                   | No               | No                 | Yes      |
+| GPT-6.2 Astra[^model-subject-limited]  | Yes             | No           | No                   | No               | No                 | Yes      |
+| GPT-6.2 Sol[^model-subject-limited]    | Yes             | No           | No                   | No               | No                 | Yes      |
+| Kimi K3                     | Yes             | No           | No                   | No               | No                 | Yes      |
+| Kimi K3.1 Pro               | Yes             | No           | No                   | No               | No                 | Yes      |
+| MiniMax M3                  | Yes             | No           | No                   | No               | No                 | Yes      |
 
 [^model-subject-limited]: This model is subject to [limited vendor-side data retention](../gitlab_duo/data_usage.md#data-retention).
 [^mythos-availability]: Available only for top-level groups that GitLab has enabled.
@@ -178,6 +179,7 @@ For Code Review Flow, see the previous table.
 - Ability to restrict GitLab Duo Agentic Chat to specific models [added](https://gitlab.com/groups/gitlab-org/-/work_items/22028) in GitLab 19.1.
 - Security Review Flow [added](https://gitlab.com/gitlab-org/gitlab/-/issues/603981) to model selection in GitLab 19.2.
 - Business Logic Security Scan [added](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/257092) to model selection in GitLab 19.5.
+- Vulnerability Context Flow [added](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272977) to model selection in GitLab 19.7.
 
 You can select a model to be the default model for a feature in a top-level group.
 The model that you select applies to that feature for all child groups and projects.

@@ -216,6 +216,7 @@ Required API token permissions
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
+- <code>Audit Logs Read</code>
 - <code>Account Settings Write</code>
 - <code>Account Settings Read</code>
 
@@ -312,6 +313,7 @@ Required API token permissions
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
+- <code>Audit Logs Read</code>
 - <code>Account Settings Write</code>
 - <code>Account Settings Read</code>
 

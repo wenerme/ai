@@ -43,7 +43,11 @@ export default {
 				text: "Disk usage on db-1 is above 90%.",
 			});
 		} catch (error) {
-			if (error.code === "E_RECIPIENT_PLAN_RESTRICTED") {
+			if (
+				error instanceof Error &&
+				"code" in error &&
+				error.code === "E_RECIPIENT_PLAN_RESTRICTED"
+			) {
 				return new Response("Recipient is not a verified destination address", {
 					status: 403,
 				});
@@ -69,7 +73,11 @@ export default {
 				text: "Disk usage on db-1 is above 90%.",
 			});
 		} catch (error) {
-			if (error.code === "E_RECIPIENT_PLAN_RESTRICTED") {
+			if (
+				error instanceof Error &&
+				"code" in error &&
+				error.code === "E_RECIPIENT_PLAN_RESTRICTED"
+			) {
 				return new Response("Recipient is not a verified destination address", {
 					status: 403,
 				});
@@ -138,7 +146,7 @@ You can now manage Email Routing rules that route emails to Workers from your Wr
   "name": "invoice-handler",
   "main": "src/index.ts",
   // Set this to today's date
-  "compatibility_date": "2026-11-25",
+  "compatibility_date": "2026-11-30",
   "addresses": [
     "invoice@yourdomain.com"
   ]
@@ -149,7 +157,7 @@ You can now manage Email Routing rules that route emails to Workers from your Wr
 name = "invoice-handler"
 main = "src/index.ts"
 # Set this to today's date
-compatibility_date = "2026-11-25"
+compatibility_date = "2026-11-30"
 addresses = ["invoice@yourdomain.com"]
 ```
 

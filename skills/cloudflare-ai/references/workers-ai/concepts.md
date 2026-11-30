@@ -18,6 +18,7 @@ image: https://developers.cloudflare.com/workers-ai/concepts/og.png?v=5c9dbce3f6
 # Concepts
 
 - [Extraction models](https://developers.cloudflare.com/workers-ai/concepts/extraction-models/)
+- [Decision models](https://developers.cloudflare.com/workers-ai/concepts/decision-models/)
 
 Was this helpful?
 

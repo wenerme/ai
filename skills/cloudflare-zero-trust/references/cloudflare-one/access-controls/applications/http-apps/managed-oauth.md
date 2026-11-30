@@ -43,6 +43,12 @@ If you run your own OAuth server behind an Access application and rely on your o
    Required API token permissions</summary>
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+   - <code>Individual Access App Read</code>
+   - <code>Individual Access App Admin</code>
+   - <code>Access: Apps Write</code>
+   - <code>Access: Apps Read</code>
+   - <code>Zero Trust Read</code>
+   - <code>Zero Trust Write</code>
    - <code>Access: Apps and Policies Write</code>
    - <code>Access: Apps and Policies Read</code></details>
 
@@ -61,6 +67,9 @@ At least one of the following <a href="https://developers.cloudflare.com/fundame
    Required API token permissions</summary>
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+   - <code>Individual Access App Admin</code>
+   - <code>Access: Apps Write</code>
+   - <code>Zero Trust Write</code>
    - <code>Access: Apps and Policies Write</code></details>
 
    *Update an Access applicationbash*
@@ -97,6 +106,12 @@ Do not enable Managed OAuth for third-party MCP server code that already handles
    Required API token permissions</summary>
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+   - <code>Individual Access App Read</code>
+   - <code>Individual Access App Admin</code>
+   - <code>Access: Apps Write</code>
+   - <code>Access: Apps Read</code>
+   - <code>Zero Trust Read</code>
+   - <code>Zero Trust Write</code>
    - <code>Access: Apps and Policies Write</code>
    - <code>Access: Apps and Policies Read</code></details>
 
@@ -115,6 +130,9 @@ At least one of the following <a href="https://developers.cloudflare.com/fundame
    Required API token permissions</summary>
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+   - <code>Individual Access App Admin</code>
+   - <code>Access: Apps Write</code>
+   - <code>Zero Trust Write</code>
    - <code>Access: Apps and Policies Write</code></details>
 
    *Update an Access applicationbash*
@@ -149,6 +167,12 @@ Managed OAuth is available on [MCP server portals](https://developers.cloudflare
    Required API token permissions</summary>
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+   - <code>Individual Access App Read</code>
+   - <code>Individual Access App Admin</code>
+   - <code>Access: Apps Write</code>
+   - <code>Access: Apps Read</code>
+   - <code>Zero Trust Read</code>
+   - <code>Zero Trust Write</code>
    - <code>Access: Apps and Policies Write</code>
    - <code>Access: Apps and Policies Read</code></details>
 
@@ -167,6 +191,9 @@ At least one of the following <a href="https://developers.cloudflare.com/fundame
    Required API token permissions</summary>
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+   - <code>Individual Access App Admin</code>
+   - <code>Access: Apps Write</code>
+   - <code>Zero Trust Write</code>
    - <code>Access: Apps and Policies Write</code></details>
 
    *Update an Access applicationbash*
@@ -221,6 +248,12 @@ Configure these settings via the `oauth_configuration` object on the [Access app
    Required API token permissions</summary>
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+   - <code>Individual Access App Read</code>
+   - <code>Individual Access App Admin</code>
+   - <code>Access: Apps Write</code>
+   - <code>Access: Apps Read</code>
+   - <code>Zero Trust Read</code>
+   - <code>Zero Trust Write</code>
    - <code>Access: Apps and Policies Write</code>
    - <code>Access: Apps and Policies Read</code></details>
 
@@ -239,6 +272,9 @@ At least one of the following <a href="https://developers.cloudflare.com/fundame
    Required API token permissions</summary>
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+   - <code>Individual Access App Admin</code>
+   - <code>Access: Apps Write</code>
+   - <code>Zero Trust Write</code>
    - <code>Access: Apps and Policies Write</code></details>
 
    *Update an Access applicationbash*

@@ -192,10 +192,7 @@ In this example, if the job name is `test` and the SHA checksum is `abc123`, the
 - Status: Beta
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/262094) as a [beta](../../../../policy/development_stages_support.md#beta) in GitLab 19.6 [with a feature flag](../../../../administration/feature_flags/_index.md) named `dap_reference_repository`. Disabled by default.
-
-> [!flag]
-> The availability of this feature is controlled by a feature flag.
-> For more information, see the history.
+- Feature flag `dap_reference_repository` [removed](https://gitlab.com/gitlab-org/gitlab/-/work_items/638379) in GitLab 19.7.
 
 The runner clones your whole repository at the start of every flow.
 For a large repository, this clone can take most of the time before the flow starts.

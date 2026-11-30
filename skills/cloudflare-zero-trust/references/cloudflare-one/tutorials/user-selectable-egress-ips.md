@@ -158,7 +158,12 @@ Next, assign your dedicated egress IPs to each virtual network using Gateway egr
 6. Select **Create policy**.
 7. Repeat Steps 1-6 to create a separate egress policy for each virtual network you created.
 
-1) Add a Gateway egress policy that matches the corresponding virtual network. For example:
+1) Add a Gateway egress policy that matches the corresponding virtual network. For example:<details><summary>
+
+   Required API token permissions</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+   - <code>Zero Trust Write</code></details>
 
    *Create a Zero Trust Gateway rulebash*
 

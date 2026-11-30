@@ -547,13 +547,7 @@ You could think about `developer` and `user` messages like a function and its ar
 
 ## Version prompts in code
 
-Store production prompts in your application code instead of creating reusable prompt objects. Code-managed prompts let you use typed inputs, code review, tests, and your normal deployment process to change model behavior.
-
-OpenAI is deprecating reusable prompt objects in the API. Prompt creation will
-  be de-emphasized beginning June 3, 2026, and `v1/prompts` is scheduled to shut
-  down on November 30, 2026. See the [deprecations
-  page](https://developers.openai.com/api/docs/deprecations#2026-06-03-reusable-prompts) for the current
-  timeline.
+Store production prompts in your application code. Code-managed prompts let you use typed inputs, code review, tests, and your normal deployment process to change model behavior.
 
 For new prompt-engineering work:
 

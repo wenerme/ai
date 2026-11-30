@@ -2,56 +2,16 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-The OpenAI Platform offers a suite of evaluation tools to help you ensure your agents perform consistently and accurately.
+Use traces to diagnose failures in individual runs. Turn those failures into repeatable tests so you can detect regressions when you change a prompt, tool, or workflow.
 
-Use this page as the decision point for the evaluation surfaces that matter most for agent workflows.
+## Inspect a trace
 
-## Start with traces when you are still debugging behavior
+Use [tracing with the Agents SDK](https://developers.openai.com/api/docs/guides/agents/integrations-observability#tracing) to record model calls, tool calls, guardrails, and handoffs. When a run fails, check where the behavior diverged from what you expected. For example, check whether the agent called the right tool, passed the right arguments, or requested approval before taking an action.
 
-Trace grading is the fastest way to identify workflow-level issues. A trace captures the end-to-end record of model calls, tool calls, guardrails, and handoffs for one run. Graders let you score those traces with structured criteria so you can find regressions and failure modes at scale.
+## Build a repeatable evaluation
 
-Use trace grading when you want to answer questions like:
+1. Select representative inputs and include cases where you observed failures.
+1. Define checks for the final response and for important intermediate actions, such as a tool call or handoff.
+1. Run the same cases before and after a change. Inspect the traces for regressions to identify which step needs attention.
 
-- Did the agent pick the right tool?
-- Did a handoff happen when it should have?
-- Did the workflow violate an instruction or safety policy?
-- Did a prompt or routing change improve the end-to-end behavior?
-
-### Trace-grading workflow
-
-1. Open **Logs** > **Traces** in the dashboard.
-2. Inspect a representative workflow trace from an SDK-based app, or from an existing Agent Builder workflow during the transition window.
-3. Create a grader and run it against the selected traces.
-4. Use the results to refine prompts, tool surfaces, routing logic, or guardrails.
-
-For code-first SDK workflows, start with [Integrations and observability](https://developers.openai.com/api/docs/guides/agents/integrations-observability#tracing) to get high-signal traces before you formalize graders.
-
-## Move to datasets and eval runs when you need repeatability
-
-Once you know what “good” looks like, move from individual traces to repeatable datasets and eval runs. This is the right step when you want to benchmark changes, compare prompts, or run larger-scale evaluations over time.
-
-If you need advanced features such as evaluation against external models, evaluation APIs, or larger-scale batch evaluation, use [Evals](https://developers.openai.com/api/docs/guides/evals) alongside datasets.
-
-## Related evaluation surfaces
-
-[Getting started with evals: Datasets](https://developers.openai.com/api/docs/guides/evaluation-getting-started)
-
-Operate a flywheel of continuous improvement using evaluations.
-
-
-
-[Working with evals](https://developers.openai.com/api/docs/guides/evals)
-
-Evaluate against external models, interact with evals via API, and more.
-
-
-
-[Prompt optimizer](https://developers.openai.com/api/docs/guides/prompt-optimizer)
-
-Use your dataset to automatically improve your prompts.
-
-
-
-[Cookbook: Building resilient prompts with evals](https://developers.openai.com/cookbook/examples/evaluation/building_resilient_prompts_using_an_evaluation_flywheel)
-
-Operate a flywheel of continuous improvement using evaluations.
+[Get started with Promptfoo](https://developers.openai.com/api/docs/guides/promptfoo-codex) to set up test cases and assertions. For more on designing evaluation criteria and test sets, see the [evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices).

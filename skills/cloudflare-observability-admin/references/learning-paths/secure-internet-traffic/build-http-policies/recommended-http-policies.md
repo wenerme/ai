@@ -29,6 +29,20 @@ Bypass HTTP inspection for applications that use embedded certificates. This wil
 | --- | --- | --- | --- |
 | Application | in | *Do Not Inspect* | Do Not Inspect |
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
+
 *Create a Zero Trust Gateway rulebash*
 
 ```bash
@@ -69,6 +83,20 @@ Bypass HTTPS inspection for Android applications (such as Google Drive) that use
 | --- | --- | --- | --- | --- |
 | Application | in | *Google Drive* | And | Do Not Inspect |
 | Passed Device Posture Checks | in | *OS Version Android (OS version)* |  | |
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
 
 *Create a Zero Trust Gateway rulebash*
 
@@ -113,6 +141,20 @@ Bypass HTTP inspection for a custom list of domains identified as incompatible w
 | Domain | in list | *DomainInspectionBypass* | Or | Do Not Inspect |
 | Domain | in list | *Known Domains* |  | |
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
+
 *Create a Zero Trust Gateway rulebash*
 
 ```bash
@@ -152,6 +194,20 @@ Block [security categories](https://developers.cloudflare.com/cloudflare-one/tra
 | Selector | Operator | Value | Action |
 | --- | --- | --- | --- |
 | Security Categories | in | *All security risks* | Block |
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
 
 *Create a Zero Trust Gateway rulebash*
 
@@ -194,6 +250,20 @@ After your test is complete, we recommend you change the action to Block to mini
 | Selector | Operator | Value | Action |
 | --- | --- | --- | --- |
 | Content Categories | in | *Questionable Content*, *Security Risks*, *Miscellaneous*, *Adult Themes*, *Gambling* | Block |
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
 
 *Create a Zero Trust Gateway rulebash*
 
@@ -241,6 +311,20 @@ Block specific domains or hosts that are malicious or pose a threat to your orga
 | Host | in list | *Host Blocklist* | Or | |
 | Host | matches regex | `.*example\.com` |  | |
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
+
 *Create a Zero Trust Gateway rulebash*
 
 ```bash
@@ -280,6 +364,20 @@ Block unauthorized applications to limit your users' access to certain web-based
 | Selector | Operator | Value | Action |
 | --- | --- | --- | --- |
 | Application | in | *Artificial Intelligence* | Block |
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
 
 *Create a Zero Trust Gateway rulebash*
 
@@ -327,6 +425,20 @@ Security teams often need to perform threat analysis or malware testing that cou
 | --- | --- | --- | --- |
 | User Group Names | in | *Privileged Users* | Isolate |
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
+
 *Create a Zero Trust Gateway rulebash*
 
 ```bash
@@ -367,6 +479,20 @@ Restrict access for users included in an identity provider (IdP) user group for 
 | --- | --- | --- | --- | --- |
 | Destination IP | not in list | *Quarantined-Users-IPAllowlist* | And | Block |
 | User Group Names | in | *Quarantined Users* |  | |
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
 
 *Create a Zero Trust Gateway rulebash*
 
@@ -410,6 +536,20 @@ Isolate high risk domains or create a custom list of known risky domains to avoi
 | --- | --- | --- | --- | --- |
 | Content Categories | in | *New Domains*, *Newly Seen Domains* | Or | Isolate |
 | Domain | in list | *Domain Isolation* |  | |
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
 
 *Create a Zero Trust Gateway rulebash*
 
