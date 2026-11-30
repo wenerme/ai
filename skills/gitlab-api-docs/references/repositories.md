@@ -1014,6 +1014,7 @@ However, until that issue has been completed, the expected version header format
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/182220) in GitLab 17.10. Guarded behind the
   [`project_repositories_health`](https://gitlab.com/gitlab-org/gitlab/-/issues/521115) feature flag.
 - New fields [added](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/191263) in GitLab 18.1.
+- [Generally available](https://gitlab.com/gitlab-org/gitlab/-/work_items/521115) in GitLab 18.7. Feature flag `project_repositories_health` removed.
 
 Get statistics related to the health of a project repository.
 

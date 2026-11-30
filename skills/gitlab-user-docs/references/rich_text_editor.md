@@ -145,6 +145,20 @@ To insert a diagram:
 
 [A mermaid diagram preview in rich text editor with LR syntax creating a left to right flowchart]
 
+## Add alt text to images and media
+
+Alt text describes images and media for people who use assistive technology, like a screen reader.
+For guidance on how to make your content accessible, see
+[Markdown and accessibility](markdown.md#markdown-and-accessibility).
+
+To add or edit the alt text of an image, video, or audio file:
+
+1. In the text box, select the image, video, or audio file.
+1. Select , ,
+   or  ().
+1. In , enter a description.
+1. Select .
+
 ## Embed external content
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/231412) as an [experiment](../policy/development_stages_support.md#experiment) in GitLab 19.0 [with a feature flag](../administration/feature_flags/_index.md) named `allow_iframes_in_markdown`. Disabled by default.

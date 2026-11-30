@@ -54,6 +54,14 @@ At least one of the following <a href="https://developers.cloudflare.com/fundame
 - <code>Workers Tail Read</code>
 - <code>Workers Scripts Write</code>
 - <code>Workers Scripts Read</code>
+- <code>Workers Admin</code>
+- <code>Workers Editor</code>
+- <code>Workers Content Read-Only</code>
+- <code>Workers Metadata Read-Only</code>
+- <code>Workers Namespace Admin</code>
+- <code>Workers Namespace Editor</code>
+- <code>Workers Namespace Content Read-Only</code>
+- <code>Workers Namespace Metadata Read-Only</code>
 
 </details>
 
@@ -80,6 +88,10 @@ Required API token permissions
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
 - <code>Workers Scripts Write</code>
+- <code>Workers Admin</code>
+- <code>Workers Editor</code>
+- <code>Workers Namespace Admin</code>
+- <code>Workers Namespace Editor</code>
 
 </details>
 
@@ -106,6 +118,10 @@ Required API token permissions
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
 - <code>Workers Scripts Write</code>
+- <code>Workers Admin</code>
+- <code>Workers Editor</code>
+- <code>Workers Namespace Admin</code>
+- <code>Workers Namespace Editor</code>
 
 </details>
 
@@ -132,6 +148,9 @@ Required API token permissions
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
 - <code>Workers Scripts Write</code>
+- <code>Workers Admin</code>
+- <code>Workers Namespace Admin</code>
+- <code>Workers Namespace Editor</code>
 
 </details>
 
@@ -160,6 +179,14 @@ At least one of the following <a href="https://developers.cloudflare.com/fundame
 - <code>Workers Tail Read</code>
 - <code>Workers Scripts Write</code>
 - <code>Workers Scripts Read</code>
+- <code>Workers Admin</code>
+- <code>Workers Editor</code>
+- <code>Workers Content Read-Only</code>
+- <code>Workers Metadata Read-Only</code>
+- <code>Workers Namespace Admin</code>
+- <code>Workers Namespace Editor</code>
+- <code>Workers Namespace Content Read-Only</code>
+- <code>Workers Namespace Metadata Read-Only</code>
 
 </details>
 
@@ -186,6 +213,9 @@ Required API token permissions
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
 - <code>Workers Scripts Write</code>
+- <code>Workers Admin</code>
+- <code>Workers Namespace Admin</code>
+- <code>Workers Namespace Editor</code>
 
 </details>
 

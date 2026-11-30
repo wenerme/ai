@@ -2,12 +2,9 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-Use this guide to export an existing Agent Builder workflow as Agents SDK code.
-You can use the export to recreate the workflow as a ChatGPT Workspace Agent or
-continue with the Agents SDK in your application.
+Agent Builder shut down on November 30, 2026. Use your exported Agents SDK code to run the workflow in your application or recreate the workflow as a ChatGPT Workspace Agent.
 
-This process does not convert your workflow graph or guarantee that every
-behavior transfers unchanged.
+If you don't have an export, use the workflow requirements and configuration you have to rebuild the agent. Validate the migrated behavior before using it in production.
 
 ## Choose a migration path
 
@@ -15,45 +12,37 @@ behavior transfers unchanged.
 - **ChatGPT Workspace Agents**: Best for building agents through natural
   language and sharing them with teams.
 
-## Before you migrate
 
-You need access to the workflow in
-[Agent Builder](https://developers.openai.com/api/docs/guides/agent-builder).
 
-## Export your workflow
 
-1. Open your workflow in Agent Builder.
-1. Select **Code** in the top navigation.
-1. Select **Agents SDK** in the code dialog.
-1. Select **TypeScript** or **Python**, then copy the complete export.
+## Start with an export or your workflow requirements
 
-![Agent Builder Code dialog with Agents SDK selected](https://developers.openai.com/images/platform/guides/agent-builder/agents-sdk-export.png)
+If you saved the TypeScript or Python code from the Agent Builder **Code** dialog, run it with the Agents SDK or use it to describe the workflow to a workspace agent. If you're rebuilding from notes or tests, [map the original nodes to application behavior](https://developers.openai.com/api/docs/guides/node-reference#recreate-nodes-in-application-code). Record what each branch should do, including what happens when a tool fails or a user declines an action.
+
+If the workflow needs a long-running session with OpenAI managing the Codex harness, you can also [build it with the Agents API](https://developers.openai.com/api/docs/guides/agents-api/quickstart). Start a new implementation from those requirements. The exported code targets the Agents SDK.
 
 ## Option 1: Continue with the Agents SDK
 
-Use this option when you want to run the exported workflow in an application
-you build and deploy.
+Use this option to run the workflow in an application you build and deploy.
 
-Copy the TypeScript or Python export into your application, install and
-configure the matching Agents SDK, and test the workflow in your runtime. For
-guidance on configuring and running the export, see the
-[Agents SDK overview](https://developers.openai.com/api/docs/guides/agents) and
-[quickstart](https://developers.openai.com/api/docs/guides/agents/quickstart).
-Validate your application's configuration and behavior before deploying it.
+Install the matching [Agents SDK](https://developers.openai.com/api/docs/guides/agents/quickstart) and copy the TypeScript or Python export into your application. If you're rebuilding the workflow, [define the agents and tools](https://developers.openai.com/api/docs/guides/agents/define-agents) and [recreate the orchestration](https://developers.openai.com/api/docs/guides/agents/orchestration) in code. Test the workflow with your application's configuration before deploying it.
 
-## Option 2: Create a workspace agent from the export
+
+
+
+## Option 2: Create a workspace agent
 
 To use this option, you need a ChatGPT Business, Enterprise, or Edu workspace
 with access to [workspace agents](https://chatgpt.com/agents) and permission to
 create agents.
 
 In ChatGPT, [create a workspace agent](https://chatgpt.com/agents/studio/new).
-Paste your exported code into the chat with this prompt:
+Paste your exported code or workflow requirements into the chat with this prompt:
 
 ```text
 Please help me convert this workflow into an agent:
 
-<paste your exported code here>
+<paste your exported code or workflow requirements here>
 ```
 
 Review any behavior that the builder identifies as requiring changes before you
@@ -64,7 +53,7 @@ continue.
 Some workflow behavior may need manual recreation. Review control flow,
 triggers, tools, and permissions as you test the migrated agent.
 
-Before creating the agent:
+For a workspace agent, test it in ChatGPT before publishing it.
 
 1. Review the generated instructions and configured capabilities.
 1. Configure any required apps, tools, skills, authentication, and connection
@@ -75,8 +64,7 @@ Before creating the agent:
    behavior.
 1. Select **Create** only after you have validated the migrated agent.
 
-Follow the same safety practices you used for your workflow, especially when
-the agent can access private data or take actions through connected tools.
+For an SDK or API implementation, run the same cases in your application. Verify which tools ran, what data they received, and whether a rejected action had any side effects. [Review the safeguards at each step](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals#protect-data-across-workflow-steps).
 
 ## Limitations
 
@@ -89,8 +77,8 @@ the agent can access private data or take actions through connected tools.
 
 ## Related resources
 
-- [Agent Builder](https://developers.openai.com/api/docs/guides/agent-builder)
-- [Safety in building agents](https://developers.openai.com/api/docs/guides/agent-builder-safety)
-- [Agents SDK overview](https://developers.openai.com/api/docs/guides/agents)
+- [Guardrails and approvals](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals)
+- [Custom ChatKit integration](https://developers.openai.com/api/docs/guides/custom-chatkit)
+- [Compare agent runtimes](https://developers.openai.com/api/docs/guides/agents)
 - [Agents SDK quickstart](https://developers.openai.com/api/docs/guides/agents/quickstart)
 - [Build workspace agents in ChatGPT for repeatable work](https://developers.openai.com/cookbook/articles/chatgpt-agents-sales-meeting-prep)

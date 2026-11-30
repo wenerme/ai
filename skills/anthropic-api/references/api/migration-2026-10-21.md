@@ -161,9 +161,12 @@ The `group_type` query parameter on the rate-limit list endpoints and the `works
 
 Affects you if your code reads `workspace_id` on API keys.
 
-In `2023-06-01`, an API key’s `workspace_id` is the ID of the workspace the key is bound to, or `null` for a key bound to the Default Workspace and for a key that isn’t bound to one workspace (an all-workspaces key).
+In `2023-06-01`, an API key’s `workspace_id` is the ID of the workspace the key is scoped to. It’s `null` for a key scoped to the default workspace and for a key scoped to the organization.
 
-In `2026-10-21`, `workspace_id` is removed. Read `scope` instead: for a key bound to a workspace, including the Default Workspace, `scope.workspace_id` is that workspace’s real ID, and an all-workspaces key has a `scope` of `{"type": "organization"}`, with no `workspace_id`.
+In `2026-10-21`, `workspace_id` is removed. Read `scope` instead:
+
+* For a key scoped to a workspace, including the default workspace, `scope.workspace_id` is that workspace’s real ID.
+* A key scoped to the organization has a `scope` of `{"type": "organization"}`, with no `workspace_id`.
 
 If your code treated a `null` `workspace_id` as the Default Workspace, compare `scope.workspace_id` with your Default Workspace’s ID instead. To find that ID, call [List Workspaces](https://platform.claude.com/docs/en/api/organization/workspaces/list) with `include_default=true` and take the workspace named `"Default"`.
 
@@ -874,7 +877,7 @@ Authorization: Bearer <key>
 
 <Tabs exclude="shell:cURL">
   <Tab title="CLI">
-    If `--base-url` or `ANTHROPIC_BASE_URL` points `ant` at a proxy or gateway that reads `X-Api-Key`, change it to read the key from `Authorization`. `ant` has no flag or environment variable for adding a header of your own, so it can’t send `X-Api-Key`.
+    If `--base-url` or `ANTHROPIC_BASE_URL` points `ant` at a proxy or gateway that reads `X-Api-Key`, change it to read the key from `Authorization`. If you can’t change it, see [Custom headers](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/using#custom-headers).
   </Tab>
 
   <Tab title="Python">

@@ -2,11 +2,12 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-Graders are a way to evaluate your model's performance against reference answers. Our [graders API](https://developers.openai.com/api/reference/resources/graders) is a way to test your graders, experiment with results, and improve your evaluation framework to get the results you want.
+Graders measure your model's performance against reference answers. Use the [fine-tuning graders API](https://developers.openai.com/api/reference/resources/fine_tuning/subresources/alpha/subresources/graders) to test graders for supported fine-tuning workflows.
 
-OpenAI is deprecating graders as part of the evals and fine-tuning workflows
-  they support. See the [deprecations page](https://developers.openai.com/api/docs/deprecations) for the
-  current transition timelines.
+Graders for hosted Evals shut down on November 30, 2026. For application
+  evaluations, [use Promptfoo](https://developers.openai.com/api/docs/guides/promptfoo-codex). For
+  fine-tuning graders, see the [fine-tuning
+  timeline](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
 
 ## Overview
 
@@ -19,7 +20,7 @@ Graders are specified in JSON format, and there are several types:
 - [Score model grader](#score-model-graders)
 - [Python code execution](#python-graders)
 
-Use this guide to learn about each grader type and see starter examples. To get started with evals, see the [Evals guide](https://developers.openai.com/api/docs/guides/evals).
+Use this guide to learn about each grader type and see starter examples.
 
 ## Templating
 
@@ -31,7 +32,7 @@ All nested variables can be accessed with JSON path like syntax.
 
 ### Item namespace
 
-The item namespace will be populated with variables from the input data source for evals. For example, if a row contains the following
+The `item` namespace contains fields from your input data. Consider this row.
 
 ```json
 {
@@ -39,11 +40,11 @@ The item namespace will be populated with variables from the input data source f
 }
 ```
 
-This can be used within the grader as `{{ item.reference_answer }}`.
+Use `{{ item.reference_answer }}` to access the reference answer in your grader.
 
 ### Sample namespace
 
-The sample namespace will be populated with variables from the model sampling step during evals. The following variables are included
+The `sample` namespace contains the following model output fields.
 
 - `output_text`, the model output content as a string.
 - `output_json`, the model output content as a JSON object, only if `response_format` is included in the sample.
@@ -87,7 +88,7 @@ This is useful for open-ended text responses. For example, if your dataset conta
     "input": string,
     "reference": string,
     "pass_threshold": number,
-    "evaluation_metric": "fuzzy_match" | "bleu" | "gleu" | "meteor" | "cosine" | "rouge_1" | "rouge_2" | "rouge_3" | "rouge_4" | "rouge_5" | "rouge_l"
+    "evaluation_metric": "fuzzy_match" | "bleu" | "gleu" | "meteor" | "rouge_1" | "rouge_2" | "rouge_3" | "rouge_4" | "rouge_5" | "rouge_l"
 }
 ```
 
@@ -97,7 +98,6 @@ Operations supported for `string-similarity-grader` are:
 - `bleu`: Computes the BLEU score between input and reference
 - `gleu`: Computes the Google BLEU score between input and reference
 - `meteor`: Computes the METEOR score between input and reference
-- `cosine`: Computes Cosine similarity between embedded input and reference, using `text-embedding-3-large`. Only available for evals.
 - `rouge-*`: Computes the ROUGE score between input and reference
 
 ## Model graders
@@ -322,7 +322,7 @@ The first argument supplied to the grading function will be a dictionary populat
 }
 ```
 
-The second argument supplied is a dictionary populated with input grading context. For evals, this will include keys from the data source.
+The second argument is a dictionary of fields from the input data.
 
 ```json
 {

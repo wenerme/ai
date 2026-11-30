@@ -45,7 +45,7 @@ After the Secrets Manager is enabled, you can [create secrets](#define-a-secret)
 
 #### Enable with GitLab Credits
 
-- **Enable with GitLab Credits** option [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/254349) in GitLab 19.4.
+-  option [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/254349) in GitLab 19.4.
 
 Prerequisites:
 
@@ -53,10 +53,10 @@ Prerequisites:
 
 To enable GitLab Secrets Manager with GitLab Credits:
 
-1. In the top bar, select **Search or go to** and find your top-level group.
-1. In the left sidebar, select **Secure** > **Secrets manager**.
-1. Select **Enable with GitLab Credits**.
-1. In the confirmation dialog, select **Enable GitLab Secrets Manager**.
+1. In the top bar, select  and find your top-level group.
+1. In the left sidebar, select  > .
+1. Select .
+1. In the confirmation dialog, select .
 
 If your subscription has no GitLab Credits available, the subscription owner must first purchase a monthly commitment
 or accept on-demand billing in the Customers Portal.
@@ -71,7 +71,7 @@ accept the usage billing terms before the trial ends.
 ### For GitLab Self-Managed
 
 Only an administrator can enable or disable the Secrets Manager, and the setting applies to the whole instance.
-Until the Secrets Manager is enabled, the **Secrets manager** item does not appear in the left sidebar.
+Until the Secrets Manager is enabled, the  item does not appear in the left sidebar.
 
 When you enable GitLab Secrets Manager for the instance, all groups and projects on the instance can use the Secrets Manager.
 
@@ -99,25 +99,25 @@ Prerequisites:
 
 To enable GitLab Secrets Manager with GitLab Credits:
 
-1. In the upper-right corner, select **Admin**.
-1. In the left sidebar, select **Settings** > **General**.
-1. Expand **GitLab Secrets Manager**.
-1. Select **Enable with GitLab Credits**.
-1. In the confirmation dialog, select **Enable GitLab Secrets Manager**.
+1. In the upper-right corner, select .
+1. In the left sidebar, select  > .
+1. Expand .
+1. Select .
+1. In the confirmation dialog, select .
 
 #### Enable with an offline license
 
-Offline instances cannot start a trial or use **Enable with GitLab Credits**.
-Instead, you turn on the **Secrets Manager** toggle.
+Offline instances cannot start a trial or use .
+Instead, you turn on the  toggle.
 
 Your offline license must include GitLab Secrets Manager.
 
 To enable GitLab Secrets Manager:
 
-1. In the upper-right corner, select **Admin**.
-1. In the left sidebar, select **Settings** > **General**.
-1. Expand **GitLab Secrets Manager**.
-1. Turn on the **Secrets Manager** toggle.
+1. In the upper-right corner, select .
+1. In the left sidebar, select  > .
+1. Expand .
+1. Turn on the  toggle.
 
 If your license does not include GitLab Secrets Manager, the toggle is disabled and the section shows an alert.
 Contact the subscription owner to purchase a license.
@@ -131,24 +131,24 @@ Secrets defined for a project can only be accessed by pipelines from the same pr
 Secrets defined for a group can only be accessed by pipelines in a project directly under the group
 or in its subgroup hierarchy.
 
-1. In the top bar, select **Search or go to** and find your project or group.
-1. Select **Secure** > **Secrets manager**.
-1. Select **New secret** and fill in the details:
-   - **Name**: Must be unique in the project or group where it's created, 255 characters or fewer, and contain only letters,
+1. In the top bar, select  and find your project or group.
+1. Select  > .
+1. Select  and fill in the details:
+   - : Must be unique in the project or group where it's created, 255 characters or fewer, and contain only letters,
      digits, and underscores (`_`). You cannot change the name after you create the secret.
-   - **Value**: Must be 10 KB (10,000 bytes) or less.
-   - **Description**: Maximum of 200 characters.
-   - **Environments**: Can be:
-     - **All (default)** (`*`)
+   - : Must be 10 KB (10,000 bytes) or less.
+   - : Maximum of 200 characters.
+   - : Can be:
+     -  (`*`)
      - A specific [environment](../../environments/_index.md#types-of-environments).
      - A [wildcard environment](../../environments/_index.md#limit-the-environment-scope-of-a-cicd-variable).
-   - **Branches**: Option only exists in project settings. Can be:
+   - : Option only exists in project settings. Can be:
      - A specific branch.
      - A wildcard branch (must have the `*` character).
-   - **Protected Branches**: Option only exists in group settings. Optional. Export secrets to pipelines running on protected branches only.
-   - **Rotation reminder period**: Optional. Send an email reminder to rotate the secret after the set number of days.
+   - : Option only exists in group settings. Optional. Export secrets to pipelines running on protected branches only.
+   - : Optional. Send an email reminder to rotate the secret after the set number of days.
      Minimum 7 days.
-1. Select **Add secret**.
+1. Select .
 
 [By default](../../../administration/instance_limits.md#secrets-manager-limits),
 you can store a maximum of 100 secrets per project, and 500 per group. Secrets in a subgroup or
@@ -277,15 +277,15 @@ Prerequisites:
 
 To update the secrets permissions for a project:
 
-1. In the top bar, select **Search or go to** and find your project.
-1. In the left sidebar, select **Settings** > **General**.
-1. Expand **Visibility, project features, permissions**.
-1. Under **GitLab Secrets Manager**, in the **User permissions** section:
-   - Select **Add** to add permissions rules for specific users or roles.
+1. In the top bar, select  and find your project.
+1. In the left sidebar, select  > .
+1. Expand .
+1. Under , in the  section:
+   - Select  to add permissions rules for specific users or roles.
    - You can set permission scopes to read metadata, read value, delete, create, and update secrets.
      You can select the update scope without the create scope, so a user can change
      existing secrets but cannot add new ones.
-   - Optional. Set an **Access expiration date** to make the permissions expire.
+   - Optional. Set an  to make the permissions expire.
 
 For secrets managers enabled in GitLab 19.4 and later, users with the Maintainer role for the project have the
 read metadata, create, and update permissions by default.
@@ -298,7 +298,7 @@ Users with the Owner role can remove or change these default permissions.
 
 ### For a group
 
-- Top-level group setting [moved](https://gitlab.com/gitlab-org/gitlab/-/issues/605581) from **Settings** > **General** to **Settings** > **Secure** in GitLab 19.4
+- Top-level group setting [moved](https://gitlab.com/gitlab-org/gitlab/-/issues/605581) from  >  to  >  in GitLab 19.4
 - Write permission [updated](https://gitlab.com/gitlab-org/gitlab/-/work_items/630995) to separate create and update permissions in GitLab 19.6.
 - Update permission without create permission [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/270110) in GitLab 19.7.
 
@@ -310,16 +310,16 @@ Prerequisites:
 
 To update the secrets permissions for a group:
 
-1. In the top bar, select **Search or go to** and find your group.
+1. In the top bar, select  and find your group.
 1. In the left sidebar:
-   - In a top-level group, select **Settings** > **Secure**.
-   - In a subgroup, select **Settings** > **General** and expand **Permissions and group features**.
-1. Under **GitLab Secrets Manager**, in the **User permissions** section:
-   - Select **Add** to add permissions rules for specific users or roles.
+   - In a top-level group, select  > .
+   - In a subgroup, select  >  and expand .
+1. Under , in the  section:
+   - Select  to add permissions rules for specific users or roles.
    - You can set permission scopes to read metadata, read value, delete, create, and update secrets.
      You can select the update scope without the create scope, so a user can change
      existing secrets but cannot add new ones.
-   - Optional. Set an **Access expiration date** to make the permissions expire.
+   - Optional. Set an  to make the permissions expire.
 
 Users with the Owner role for the group always have permissions to perform all operations in the Secrets Manager.
 
@@ -357,10 +357,10 @@ Prerequisites:
 
 To disable GitLab Secrets Manager:
 
-1. In the top bar, select **Search or go to** and find your top-level group.
-1. In the left sidebar, select **Settings** > **Secure**.
-1. In the **GitLab Secrets Manager** section, turn off the toggle.
-1. In the confirmation dialog, select **Disable**.
+1. In the top bar, select  and find your top-level group.
+1. In the left sidebar, select  > .
+1. In the  section, turn off the toggle.
+1. In the confirmation dialog, select .
 
 To enable the Secrets Manager again, turn the toggle back on.
 
@@ -375,11 +375,11 @@ Prerequisites:
 
 To disable GitLab Secrets Manager:
 
-1. In the upper-right corner, select **Admin**.
-1. In the left sidebar, select **Settings** > **General**.
-1. Expand **GitLab Secrets Manager**.
-1. Turn off the **Secrets Manager** toggle.
-1. In the confirmation dialog, select **Disable**.
+1. In the upper-right corner, select .
+1. In the left sidebar, select  > .
+1. Expand .
+1. Turn off the  toggle.
+1. In the confirmation dialog, select .
 
 ## Related topics
 

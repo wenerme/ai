@@ -197,13 +197,15 @@ Try a different search term, or clear your filters.
 
 [**Network Interconnect** Faster, more reliable, and more secure than connecting over the Internet](https://developers.cloudflare.com/network-interconnect/)
 
+[**Network Quality** Measure the quality of connections between your end users or devices and the Cloudflare network](https://developers.cloudflare.com/network-quality/)
+
 [N**Network visibility** Record and analyze raw network traffic with packet captures to diagnose connectivity and security issues](https://developers.cloudflare.com/cloudflare-one/insights/network-visibility/)
 
 [**Notifications** Define what you want to be notified about and how](https://developers.cloudflare.com/notifications/)
 
 [O**OAuth documentation** Create and integrate with Cloudflare using OAuth](https://developers.cloudflare.com/fundamentals/oauth/)
 
-[**Pages** Build full-stack, serverless applications globally with minimal configuration](https://developers.cloudflare.com/pages/)
+[**Pages** Configure and manage Cloudflare Pages projects. For new static and full-stack applications, use Cloudflare Workers.](https://developers.cloudflare.com/pages/)
 
 [P**Posture checks** Require a managed or healthy device before granting access, using Cloudflare One Client and third-party signals](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/)
 

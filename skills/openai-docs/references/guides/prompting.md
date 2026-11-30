@@ -24,14 +24,6 @@ Prompting is both an art and a science. OpenAI has some strategies and API desig
 
 Treat prompts as application code. Store prompt content in named modules, build dynamic sections with typed function arguments, and review prompt changes in the same pull requests as the product behavior they support.
 
-OpenAI is deprecating reusable prompt objects in the API. Prompt creation will
-  be de-emphasized beginning June 3, 2026, and `v1/prompts` is scheduled to shut
-  down on November 30, 2026. See the [deprecations
-  page](https://developers.openai.com/api/docs/deprecations#2026-06-03-reusable-prompts) for the current
-  timeline.
-
-For new work, don't create reusable prompt objects. Instead:
-
 - Keep each production prompt in a code-managed, versioned helper such as `prompts/supportReply.ts`.
 - Replace prompt variables with typed function parameters or validated input objects.
 - Pass generated messages directly to the [Responses API](https://developers.openai.com/api/docs/guides/text?api-mode=responses) through `input` and `instructions`.

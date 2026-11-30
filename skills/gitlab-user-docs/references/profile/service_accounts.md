@@ -94,6 +94,10 @@ Prerequisites:
   - Be an administrator for the instance.
   - Have the Maintainer or Owner role in a project.
 
+GitLab also creates service accounts automatically, for example when you turn on a flow in the
+GitLab Duo Agent Platform or create a
+[scheduled automation](../duo_agent_platform/automations/_index.md#service-account-for-scheduled-automations).
+
 ## View and manage service accounts
 
 - Introduced for GitLab.com in GitLab 17.11

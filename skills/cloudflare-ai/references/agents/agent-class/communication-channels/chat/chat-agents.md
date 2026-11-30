@@ -323,7 +323,7 @@ export class ChatAgent extends AIChatAgent {
 ```ts
 export class ChatAgent extends AIChatAgent {
 	async onChatMessage(_onFinish, options) {
-		const { timezone, userId } = options?.body ?? {};
+		const { timezone, locale } = options?.body ?? {};
 		// Use these values in your LLM call or business logic
 
 		// options.requestId — unique identifier for this chat request,
@@ -343,6 +343,12 @@ export class ChatAgent extends AIChatAgent {
 ### `this.messages`
 
 The current conversation history, loaded from SQLite. This is an array of `UIMessage` objects from the AI SDK. Messages are automatically persisted after each interaction.
+
+Client-supplied history
+
+On a chat submission, `AIChatAgent` saves the history the client sends before it calls `onChatMessage()`. Setting `syncMessagesToServer: false` keeps `setMessages()` local, but it does not prevent the client from submitting history.
+
+Treat `options.body` as untrusted input, not as proof of identity. [Authenticate the caller and check access to the specific conversation](https://developers.cloudflare.com/agents/runtime/routing/authentication/) before your Worker forwards HTTP requests or WebSocket upgrades.
 
 ### `maxPersistedMessages`
 
@@ -1478,7 +1484,7 @@ const { messages, sendMessage } = useAgentChat({
 	agent,
 	body: {
 		timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-		userId: currentUser.id,
+		locale: navigator.language,
 	},
 });
 ```
@@ -1488,7 +1494,7 @@ const { messages, sendMessage } = useAgentChat({
 	agent,
 	body: {
 		timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-		userId: currentUser.id,
+		locale: navigator.language,
 	},
 });
 ```
@@ -1497,14 +1503,14 @@ For dynamic values, use a function:
 
 ```js
 body: () => ({
-	token: getAuthToken(),
+	locale: navigator.language,
 	timestamp: Date.now(),
 });
 ```
 
 ```ts
 body: () => ({
-	token: getAuthToken(),
+	locale: navigator.language,
 	timestamp: Date.now(),
 });
 ```
@@ -1514,7 +1520,7 @@ Access these fields on the server:
 ```js
 export class ChatAgent extends AIChatAgent {
 	async onChatMessage(_onFinish, options) {
-		const { timezone, userId } = options?.body ?? {};
+		const { timezone, locale } = options?.body ?? {};
 		// ...
 	}
 }
@@ -1523,7 +1529,7 @@ export class ChatAgent extends AIChatAgent {
 ```ts
 export class ChatAgent extends AIChatAgent {
 	async onChatMessage(_onFinish, options) {
-		const { timezone, userId } = options?.body ?? {};
+		const { timezone, locale } = options?.body ?? {};
 		// ...
 	}
 }
@@ -2427,5 +2433,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/agent-class/communication-channels/chat/chat-agents/#page","headline":"Chat agents","description":"Build AI chat interfaces with AIChatAgent and useAgentChat, including message persistence, streaming, and tool support.","url":"https://developers.cloudflare.com/agents/agent-class/communication-channels/chat/chat-agents/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/agent-class/communication-channels/chat/chat-agents/og.png?v=7e7ad14729f7160e","dateModified":"2026-10-27","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/agent-class/communication-channels/chat/chat-agents/#page","headline":"Chat agents","description":"Build AI chat interfaces with AIChatAgent and useAgentChat, including message persistence, streaming, and tool support.","url":"https://developers.cloudflare.com/agents/agent-class/communication-channels/chat/chat-agents/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/agent-class/communication-channels/chat/chat-agents/og.png?v=7e7ad14729f7160e","dateModified":"2026-11-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

@@ -529,6 +529,7 @@ convert the information to XML. An example SAML response is shown here.
 ### Customize SAML session timeout
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/262074) in GitLab 18.2 [with a feature flag](../../../administration/feature_flags/_index.md) named `saml_timeout_supplied_by_idp_override`.
+- [Generally available](https://gitlab.com/gitlab-org/gitlab/-/work_items/553931) in GitLab 18.3. Feature flag `saml_timeout_supplied_by_idp_override` removed.
 
 By default, GitLab ends SAML sessions after 24 hours. You can customize this duration with
 the `SessionNotOnOrAfter` attribute in the SAML2 AuthnStatement. This attribute contains an

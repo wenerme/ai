@@ -55,6 +55,54 @@ Caution
 
 Custom Vitest `environment`s or `runner`s are not supported when using the Workers Vitest integration.
 
+## Use explicit test bindings
+
+Use explicit bindings when tests need fixed values across developer machines and CI. For example, a local `.dev.vars` file can supply an API token that is absent in CI, causing a test to pass locally and fail in CI. A self-contained test configuration keeps those local credentials out of the suite.
+
+Tests using `wrangler` load `.dev.vars` entries, or `.env` values if no `.dev.vars` file exists. Secrets declared in `secrets.required` can also come from shell environment variables. Tests using `config: true` can resolve declared secrets from local `.dev.vars` or `.env` files or from shell environment variables. Values in `miniflare.bindings` override matching names but leave other loaded bindings in place.
+
+Omit both `config` and `wrangler` to skip Worker configuration files and local secret loading:
+
+*vitest.config.jsjs*
+
+```js
+import { cloudflareTest } from "@cloudflare/vitest-plugin";
+import { defineConfig } from "vitest/config";
+
+export default defineConfig({
+	plugins: [
+		cloudflareTest({
+			main: "./src/index.ts",
+			miniflare: {
+				compatibilityDate: "2026-11-30",
+				bindings: { API_TOKEN: "synthetic-test-value" },
+			},
+		}),
+	],
+});
+```
+
+*vitest.config.tsts*
+
+```ts
+import { cloudflareTest } from "@cloudflare/vitest-plugin";
+import { defineConfig } from "vitest/config";
+
+export default defineConfig({
+	plugins: [
+		cloudflareTest({
+			main: "./src/index.ts",
+			miniflare: {
+				compatibilityDate: "2026-11-30",
+				bindings: { API_TOKEN: "synthetic-test-value" },
+			},
+		}),
+	],
+});
+```
+
+Declare the compatibility settings and any storage, service, or Durable Object bindings that the suite needs in the same test configuration. For example, add `compatibilityFlags: ["nodejs_compat"]` under `miniflare` if your tests need Node.js compatibility.
+
 ## APIs
 
 The following APIs are exported from the `@cloudflare/vitest-plugin` package.
@@ -229,5 +277,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/testing/vitest-integration/configuration/#page","headline":"Configuration","description":"Vitest configuration specific to the Workers integration.","url":"https://developers.cloudflare.com/workers/testing/vitest-integration/configuration/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/testing/vitest-integration/configuration/og.png?v=757cd9bbad5852dd","dateModified":"2026-11-18","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/testing/vitest-integration/configuration/#page","headline":"Configuration","description":"Vitest configuration specific to the Workers integration.","url":"https://developers.cloudflare.com/workers/testing/vitest-integration/configuration/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/testing/vitest-integration/configuration/og.png?v=757cd9bbad5852dd","dateModified":"2026-11-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

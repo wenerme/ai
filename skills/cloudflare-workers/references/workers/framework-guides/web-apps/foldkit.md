@@ -17,6 +17,12 @@ image: https://developers.cloudflare.com/workers/framework-guides/web-apps/foldk
 
 # Foldkit
 
+Effect UI preview
+
+This guide applies to Foldkit 0.x. Its frontend successor, [Effect UI ↗︎](https://ui.effect.website/), is in public preview.
+
+See how the [Effect UI launch site deploys to Workers ↗︎](https://github.com/Effect-TS/ui/blob/main/examples/launch).
+
 [Foldkit ↗︎](https://foldkit.dev/) supports single-page applications (SPA), static site generation (SSG), and server-side rendering (SSR). Each mode uses [Workers Assets](https://developers.cloudflare.com/workers/static-assets/) to serve browser files. SSR also runs a Worker `fetch` handler.
 
 You need Node.js 22.22.2 or newer and a Cloudflare account.
@@ -57,7 +63,7 @@ The SPA build writes `index.html` and browser assets to `dist`. The `single-page
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "my-foldkit-app",
   // Set this to today's date
-  "compatibility_date": "2026-11-25",
+  "compatibility_date": "2026-11-30",
   "assets": {
     "directory": "./dist",
     "not_found_handling": "single-page-application"
@@ -68,7 +74,7 @@ The SPA build writes `index.html` and browser assets to `dist`. The `single-page
 ```toml
 name = "my-foldkit-app"
 # Set this to today's date
-compatibility_date = "2026-11-25"
+compatibility_date = "2026-11-30"
 
 [assets]
 directory = "./dist"
@@ -84,7 +90,7 @@ The SSG build uses a server bundle to prerender routes, then writes HTML and bro
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "my-foldkit-app",
   // Set this to today's date
-  "compatibility_date": "2026-11-25",
+  "compatibility_date": "2026-11-30",
   "assets": {
     "directory": "./dist/client"
   }
@@ -94,7 +100,7 @@ The SSG build uses a server bundle to prerender routes, then writes HTML and bro
 ```toml
 name = "my-foldkit-app"
 # Set this to today's date
-compatibility_date = "2026-11-25"
+compatibility_date = "2026-11-30"
 
 [assets]
 directory = "./dist/client"
@@ -110,7 +116,7 @@ The SSR build writes a Web `fetch` handler to `dist/server/fetch.js` and browser
   "name": "my-foldkit-app",
   "main": "./dist/server/fetch.js",
   // Set this to today's date
-  "compatibility_date": "2026-11-25",
+  "compatibility_date": "2026-11-30",
   "assets": {
     "directory": "./dist/client"
   }
@@ -121,7 +127,7 @@ The SSR build writes a Web `fetch` handler to `dist/server/fetch.js` and browser
 name = "my-foldkit-app"
 main = "./dist/server/fetch.js"
 # Set this to today's date
-compatibility_date = "2026-11-25"
+compatibility_date = "2026-11-30"
 
 [assets]
 directory = "./dist/client"
@@ -175,5 +181,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/framework-guides/web-apps/foldkit/#page","headline":"Foldkit","description":"Deploy a Foldkit single-page, statically generated, or server-rendered application to Cloudflare Workers.","url":"https://developers.cloudflare.com/workers/framework-guides/web-apps/foldkit/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/framework-guides/web-apps/foldkit/og.png?v=aec8c202932ddb85","dateModified":"2026-11-12","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["full-stack"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/framework-guides/web-apps/foldkit/#page","headline":"Foldkit","description":"Deploy a Foldkit single-page, statically generated, or server-rendered application to Cloudflare Workers.","url":"https://developers.cloudflare.com/workers/framework-guides/web-apps/foldkit/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/framework-guides/web-apps/foldkit/og.png?v=aec8c202932ddb85","dateModified":"2026-11-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["full-stack"]}
 ```

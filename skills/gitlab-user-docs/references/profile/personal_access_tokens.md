@@ -456,7 +456,7 @@ Prerequisites:
 - You must [add at least one public SSH key](../ssh.md#add-an-ssh-key-to-your-gitlab-account)
   to your account, with a **Usage type** of **Signing** or **Authentication & Signing**.
   - Your SSH key type must be RSA.
-- You must have installed and configured the [GitLab CLI](../../editor_extensions/gitlab_cli/_index.md)
+- You must have installed and configured the [GitLab CLI](https://docs.gitlab.com/cli/)
   for your GitLab account.
 
 To require DPoP on all calls to the REST and GraphQL APIs:
@@ -466,7 +466,7 @@ To require DPoP on all calls to the REST and GraphQL APIs:
 1. In the left sidebar, select **Access** > **Personal access tokens**.
 1. Go to the **Use Demonstrating Proof of Possession (DPoP)** section, and select **Enable DPoP**.
 1. Select **Save changes**.
-1. To generate a DPoP header with the [GitLab CLI](../../editor_extensions/gitlab_cli/_index.md),
+1. To generate a DPoP header with the [GitLab CLI](https://docs.gitlab.com/cli/),
    run this command in your terminal. Replace `<your_access_token>` with your access token, and `~/.ssh/id_rsa`
    with the location of your private key:
 

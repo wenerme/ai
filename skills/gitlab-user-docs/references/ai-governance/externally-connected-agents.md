@@ -42,7 +42,7 @@ Sessions in folders without such a remote are not sent.
 ## Prerequisites
 
 - GitLab Premium or Ultimate with GitLab Duo Agent Platform for the top-level group.
-- [`glab`](../../editor_extensions/gitlab_cli/_index.md), signed in to your GitLab instance.
+- [`glab`](https://docs.gitlab.com/cli/), signed in to your GitLab instance.
   The version you need depends on the agent and the command name:
   - 1.122.0 or later for Claude Code, Cursor, and Codex.
   - 1.125.0 or later for OpenCode, with OpenCode 1.4 or later.
@@ -325,4 +325,4 @@ Sessions already sent to GitLab stay on the dashboard.
 
 - [AI Governance Dashboard](governance-dashboard.md)
 - [Audit AI events](ai-audit-events.md)
-- [GitLab CLI](../../editor_extensions/gitlab_cli/_index.md)
+- [GitLab CLI](https://docs.gitlab.com/cli/)

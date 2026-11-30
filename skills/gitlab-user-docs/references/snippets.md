@@ -16,7 +16,7 @@ You can create and manage your snippets with:
 
 - The GitLab user interface.
 - The [GitLab for VS Code extension](../editor_extensions/visual_studio_code/projects.md#create-a-snippet).
-- The [`glab` CLI](../editor_extensions/gitlab_cli/_index.md).
+- The [`glab` CLI](https://docs.gitlab.com/cli/).
 
 [A code snippet showing sample content in GitLab.]
 

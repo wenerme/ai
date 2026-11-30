@@ -118,6 +118,7 @@ Required API token permissions
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
+- <code>Observability Write</code>
 - <code>Notifications Write</code>
 - <code>Account Settings Write</code>
 

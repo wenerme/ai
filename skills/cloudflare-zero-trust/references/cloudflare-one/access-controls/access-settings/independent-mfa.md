@@ -49,7 +49,12 @@ Before you can [enforce independent MFA on applications and policies](https://de
    Required API token permissions</summary>
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+   - <code>Access: Organizations Write</code>
+   - <code>Access: Organizations Revoke</code>
+   - <code>Access: Organizations Read</code>
    - <code>Access: Organizations, Identity Providers, and Groups Revoke</code>
+   - <code>Zero Trust Read</code>
+   - <code>Zero Trust Write</code>
    - <code>Access: Organizations, Identity Providers, and Groups Write</code>
    - <code>Access: Organizations, Identity Providers, and Groups Read</code></details>
 
@@ -68,6 +73,8 @@ At least one of the following <a href="https://developers.cloudflare.com/fundame
    Required API token permissions</summary>
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+   - <code>Access: Organizations Write</code>
+   - <code>Zero Trust Write</code>
    - <code>Access: Organizations, Identity Providers, and Groups Write</code></details>
 
    *Update your Zero Trust organizationbash*
@@ -164,6 +171,20 @@ AAGUIDs are managed using [Lists](https://developers.cloudflare.com/cloudflare-o
 
 Send a `POST` request to create the list:
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
+
 *Create Zero Trust listbash*
 
 ```bash
@@ -203,7 +224,12 @@ After you save, only authenticators whose AAGUIDs appear in the list can be enro
    Required API token permissions</summary>
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+   - <code>Access: Organizations Write</code>
+   - <code>Access: Organizations Revoke</code>
+   - <code>Access: Organizations Read</code>
    - <code>Access: Organizations, Identity Providers, and Groups Revoke</code>
+   - <code>Zero Trust Read</code>
+   - <code>Zero Trust Write</code>
    - <code>Access: Organizations, Identity Providers, and Groups Write</code>
    - <code>Access: Organizations, Identity Providers, and Groups Read</code></details>
 
@@ -222,6 +248,8 @@ At least one of the following <a href="https://developers.cloudflare.com/fundame
    Required API token permissions</summary>
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+   - <code>Access: Organizations Write</code>
+   - <code>Zero Trust Write</code>
    - <code>Access: Organizations, Identity Providers, and Groups Write</code></details>
 
    *Update your Zero Trust organizationbash*
@@ -284,7 +312,12 @@ Access ignores AMR values that do not map to a supported authenticator type (for
    Required API token permissions</summary>
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+   - <code>Access: Organizations Write</code>
+   - <code>Access: Organizations Revoke</code>
+   - <code>Access: Organizations Read</code>
    - <code>Access: Organizations, Identity Providers, and Groups Revoke</code>
+   - <code>Zero Trust Read</code>
+   - <code>Zero Trust Write</code>
    - <code>Access: Organizations, Identity Providers, and Groups Write</code>
    - <code>Access: Organizations, Identity Providers, and Groups Read</code></details>
 
@@ -303,6 +336,8 @@ At least one of the following <a href="https://developers.cloudflare.com/fundame
    Required API token permissions</summary>
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+   - <code>Access: Organizations Write</code>
+   - <code>Zero Trust Write</code>
    - <code>Access: Organizations, Identity Providers, and Groups Write</code></details>
 
    *Update your Zero Trust organizationbash*
@@ -362,7 +397,12 @@ If you get an error updating MFA settings, ensure that you have removed custom M
    Required API token permissions</summary>
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+   - <code>Access: Organizations Write</code>
+   - <code>Access: Organizations Revoke</code>
+   - <code>Access: Organizations Read</code>
    - <code>Access: Organizations, Identity Providers, and Groups Revoke</code>
+   - <code>Zero Trust Read</code>
+   - <code>Zero Trust Write</code>
    - <code>Access: Organizations, Identity Providers, and Groups Write</code>
    - <code>Access: Organizations, Identity Providers, and Groups Read</code></details>
 
@@ -381,6 +421,8 @@ At least one of the following <a href="https://developers.cloudflare.com/fundame
    Required API token permissions</summary>
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+   - <code>Access: Organizations Write</code>
+   - <code>Zero Trust Write</code>
    - <code>Access: Organizations, Identity Providers, and Groups Write</code></details>
 
    *Update your Zero Trust organizationbash*
@@ -630,6 +672,22 @@ If a user is locked out or you need to revoke an authenticator for security reas
 The user can no longer use the deleted authenticator for MFA challenges. If no usable authenticators remain, they must enroll another one before completing an independent MFA challenge.
 
 Send a `DELETE` request to remove a specific authenticator:
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Access: Users Write</code>
+- <code>Zero Trust Write</code>
+- <code>Access: Organizations, Identity Providers, and Groups Write</code>
+
+</details>
 
 *Delete a user's authenticatorbash*
 

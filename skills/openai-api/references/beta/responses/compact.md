@@ -10965,6 +10965,10 @@ Content type: `application/json`
 
             - `"program"`
 
+  - `safety_identifier: string or null`
+
+    A stable identifier that was used for safety monitoring and abuse detection.
+
   - `usage: BetaResponseUsage`
 
     Token accounting for the compaction pass, including cached, reasoning, and total tokens.
@@ -11021,10 +11025,6 @@ Content type: `application/json`
       - `"enabled"`
 
       - `"disabled"`
-
-  - `safety_identifier: optional string or null`
-
-    A stable identifier that was used for safety monitoring and abuse detection.
 
   - `service_tier: optional string`
 

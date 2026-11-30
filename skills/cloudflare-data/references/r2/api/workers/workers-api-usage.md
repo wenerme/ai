@@ -130,7 +130,6 @@ export default class extends WorkerEntrypoint<Env> {
       case "GET": {
         const object = await this.env.MY_BUCKET.get(key, {
           onlyIf: request.headers,
-          range: request.headers,
         });
 
         if (object === null) {
@@ -180,7 +179,6 @@ export default {
       case "GET": {
         const object = await env.MY_BUCKET.get(key, {
           onlyIf: request.headers,
-          range: request.headers,
         });
 
         if (object === null) {
@@ -235,7 +233,6 @@ class Default(WorkerEntrypoint):
 			obj = await self.env.MY_BUCKET.get(
 				key,
 				onlyIf=request.headers,
-				range=request.headers,
 			)
 
 			if obj is None:
@@ -263,6 +260,145 @@ Prevent potential errors when accessing request.body
 The body of a [Request ↗︎](https://developer.mozilla.org/en-US/docs/Web/API/Request) can only be accessed once. If you previously used `request.formData()` in the same request, you may encounter a TypeError when attempting to access `request.body`.
 
 To avoid errors, create a clone of the Request object with `request.clone()` for each subsequent attempt to access a Request's body. Keep in mind that Workers have a [memory limit of 128 MB per Worker](https://developers.cloudflare.com/workers/platform/limits/#memory) and loading particularly large files into a Worker's memory multiple times may reach this limit. To ensure memory usage does not reach this limit, consider using [Streams](https://developers.cloudflare.com/workers/runtime-apis/streams/).
+
+### Handle range requests
+
+Pass `request.headers` as the `range` option to let R2 parse a single HTTP byte range. Use the returned `offset` and `length` to build the `Content-Range` header for a `206 Partial Content` response. This example returns `200 OK` whenever it sends the whole object, including for a range that covers the whole object. It ignores `Range` whenever the request includes `If-Range`.
+
+If R2 cannot satisfy the range, `get()` throws an error whose message ends with `(10039)`. Call `head()` only for this error to look up the object size, then return `416 Range Not Satisfiable` with `Content-Range: bytes */<size>`. For more information, refer to [Error codes](https://developers.cloudflare.com/r2/api/error-codes/) and [Ranged reads](https://developers.cloudflare.com/r2/api/workers/workers-api-reference/#ranged-reads).
+
+*src/index.jsjs*
+
+```js
+export default {
+	async fetch(request, env) {
+		if (request.method !== "GET") {
+			return new Response("Method Not Allowed", {
+				status: 405,
+				headers: { Allow: "GET" },
+			});
+		}
+
+		const url = new URL(request.url);
+		const key = url.pathname.slice(1);
+		const rangeHeaders = request.headers.has("If-Range")
+			? undefined
+			: request.headers;
+
+		let object;
+		try {
+			object = await env.MY_BUCKET.get(key, { range: rangeHeaders });
+		} catch (error) {
+			if (error instanceof Error && error.message.endsWith("(10039)")) {
+				const head = await env.MY_BUCKET.head(key);
+				if (head === null) {
+					return new Response("Object Not Found", { status: 404 });
+				}
+				return new Response("Range Not Satisfiable", {
+					status: 416,
+					headers: {
+						"Content-Range": `bytes */${head.size}`,
+					},
+				});
+			}
+			throw error;
+		}
+
+		if (object === null) {
+			return new Response("Object Not Found", { status: 404 });
+		}
+
+		const headers = new Headers();
+		object.writeHttpMetadata(headers);
+		headers.set("etag", object.httpEtag);
+		headers.set("Accept-Ranges", "bytes");
+
+		const range = object.range;
+		if (
+			range &&
+			"offset" in range &&
+			typeof range.offset === "number" &&
+			typeof range.length === "number" &&
+			range.length > 0 &&
+			range.length < object.size
+		) {
+			const end = range.offset + range.length - 1;
+			headers.set(
+				"Content-Range",
+				`bytes ${range.offset}-${end}/${object.size}`,
+			);
+			return new Response(object.body, { status: 206, headers });
+		}
+
+		return new Response(object.body, { headers });
+	},
+};
+```
+
+*src/index.tsts*
+
+```ts
+export default {
+	async fetch(request: Request, env: Env): Promise<Response> {
+		if (request.method !== "GET") {
+			return new Response("Method Not Allowed", {
+				status: 405,
+				headers: { Allow: "GET" },
+			});
+		}
+
+		const url = new URL(request.url);
+		const key = url.pathname.slice(1);
+		const rangeHeaders = request.headers.has("If-Range")
+			? undefined
+			: request.headers;
+
+		let object: R2ObjectBody | null;
+		try {
+			object = await env.MY_BUCKET.get(key, { range: rangeHeaders });
+		} catch (error) {
+			if (error instanceof Error && error.message.endsWith("(10039)")) {
+				const head = await env.MY_BUCKET.head(key);
+				if (head === null) {
+					return new Response("Object Not Found", { status: 404 });
+				}
+				return new Response("Range Not Satisfiable", {
+					status: 416,
+					headers: {
+						"Content-Range": `bytes */${head.size}`,
+					},
+				});
+			}
+			throw error;
+		}
+
+		if (object === null) {
+			return new Response("Object Not Found", { status: 404 });
+		}
+
+		const headers = new Headers();
+		object.writeHttpMetadata(headers);
+		headers.set("etag", object.httpEtag);
+		headers.set("Accept-Ranges", "bytes");
+
+		const range = object.range;
+		if (
+			range &&
+			"offset" in range &&
+			typeof range.offset === "number" &&
+			typeof range.length === "number" &&
+			range.length > 0 &&
+			range.length < object.size
+		) {
+			const end = range.offset + range.length - 1;
+			headers.set("Content-Range", `bytes ${range.offset}-${end}/${object.size}`);
+			return new Response(object.body, { status: 206, headers });
+		}
+
+		return new Response(object.body, { headers });
+	},
+} satisfies ExportedHandler<Env>;
+```
 
 ## 5. Bucket access and privacy
 
@@ -420,5 +556,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/r2/api/workers/workers-api-usage/#page","headline":"Use R2 from Workers","description":"Bind an R2 bucket to a Worker and perform read, write, and list operations.","url":"https://developers.cloudflare.com/r2/api/workers/workers-api-usage/","inLanguage":"en","image":"https://developers.cloudflare.com/r2/api/workers/workers-api-usage/og.png?v=f165a52a3dcb3a35","dateModified":"2026-11-17","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/r2/api/workers/workers-api-usage/#page","headline":"Use R2 from Workers","description":"Bind an R2 bucket to a Worker and perform read, write, and list operations.","url":"https://developers.cloudflare.com/r2/api/workers/workers-api-usage/","inLanguage":"en","image":"https://developers.cloudflare.com/r2/api/workers/workers-api-usage/og.png?v=f165a52a3dcb3a35","dateModified":"2026-11-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

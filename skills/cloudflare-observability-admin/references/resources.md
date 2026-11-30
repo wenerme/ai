@@ -101,8 +101,6 @@ Products
 
 [**Point to R2 bucket with a custom domain** This tutorial will instruct you how to configure an origin rule and a DNS record to point to an R2 bucket configured with a custom domain.](https://developers.cloudflare.com/rules/origin-rules/tutorials/point-to-r2-bucket-with-custom-domain/)
 
-[**Migrating from Vercel to Pages** In this tutorial, you will learn how to deploy your Vercel application to Cloudflare Pages.](https://developers.cloudflare.com/pages/migrations/migrating-from-vercel/)
-
 [**Using D1 Read Replication for your e-commerce website** D1 Read Replication is a feature that allows you to replicate your D1 database to multiple regions. This is useful for your e-commerce website, as it reduces read latencies and improves read throughput.](https://developers.cloudflare.com/d1/tutorials/using-read-replication-for-e-com/)
 
 [**Transform user-uploaded images before uploading to R2** Set up bindings to connect Images, R2, and Assets to your Worker](https://developers.cloudflare.com/images/tutorials/optimize-user-uploaded-image/)
@@ -347,8 +345,6 @@ Products
 
 [**Create an HTML form** This tutorial will briefly touch upon the basics of HTML forms. This tutorial will make heavy use of Cloudflare Pages and its Workers integration.](https://developers.cloudflare.com/pages/tutorials/forms/)
 
-[**Migrating from Netlify to Pages** Learn how to migrate from Netlify to Cloudflare. This guide includes instructions for migrating redirects and headers.](https://developers.cloudflare.com/pages/migrations/migrating-from-netlify/)
-
 [**Connect through Cloudflare Access using kubectl** Connecting to Cloudflare's network using kubectl. Create a Zero Trust policy for your machine. Create an outbound-only connection between your machine and Cloudflared's network.](https://developers.cloudflare.com/cloudflare-one/tutorials/kubectl/)
 
 [**Postman** Learn how to configure Postman to interact with R2.](https://developers.cloudflare.com/r2/tutorials/postman/)
@@ -370,8 +366,6 @@ Products
 [**Require U2F with Okta** This tutorial covers how to Integrate Cloudflare Access with Okta. It also covers the steps to set up Cloudflare Access and integrate Okta with Zero Trust.](https://developers.cloudflare.com/cloudflare-one/tutorials/okta-u2f/)
 
 [**Certificate signing requests (CSRs) — Cloudflare for SaaS** Cloudflare for SaaS allows you to generate a Certificate Signing Request (CSR) A CSR contains information about your domain, common name, and Subject Alternative Names.](https://developers.cloudflare.com/cloudflare-for-platforms/cloudflare-for-saas/security/certificate-management/custom-certificates/certificate-signing-requests/)
-
-[**Migrating from Workers Sites to Pages** Learn how to migrate from Workers Sites to Cloudflare Pages.](https://developers.cloudflare.com/pages/migrations/migrating-from-workers/)
 
 [**DNS in Google Sheets** Look up DNS records directly inside Google Sheets using Cloudflare's 1.1.1.1 DNS resolver and a custom Google Apps Script function.](https://developers.cloudflare.com/1.1.1.1/additional-options/dns-in-google-sheets/)
 

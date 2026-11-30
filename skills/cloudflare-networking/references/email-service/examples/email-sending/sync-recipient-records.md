@@ -72,7 +72,7 @@ Bind the KV namespace and register the Worker as the queue consumer:
   "main": "src/index.ts",
   "upload_source_maps": true,
   // Set this to today's date
-  "compatibility_date": "2026-11-25",
+  "compatibility_date": "2026-11-30",
   "kv_namespaces": [
     {
       "binding": "RECIPIENTS",
@@ -97,7 +97,7 @@ name = "recipient-record-sync"
 main = "src/index.ts"
 upload_source_maps = true
 # Set this to today's date
-compatibility_date = "2026-11-25"
+compatibility_date = "2026-11-30"
 
 [[kv_namespaces]]
 binding = "RECIPIENTS"
@@ -226,7 +226,13 @@ async function removeRecipient(
 }
 ```
 
-Deleting a missing KV key succeeds. This makes repeated event delivery safe.
+This example deletes keys from KV directly, which works for one-way opt-out lists where removed addresses are not re-added.
+
+Re-opt-in and duplicate delivery
+
+Cloudflare Queues uses [at-least-once delivery](https://developers.cloudflare.com/queues/reference/delivery-guarantees/), so a consumer can receive the same event more than once. If your application lets a recipient opt in again after a bounce or complaint (refer to [Suppression lists](https://developers.cloudflare.com/email-service/concepts/suppressions/)), an unconditional `RECIPIENTS.delete()` can remove the newly opted-in record when a queue message replays or a delayed complaint arrives for an earlier email.
+
+For re-opt-in workflows, use a strongly consistent store such as [D1](https://developers.cloudflare.com/d1/) or [Durable Objects](https://developers.cloudflare.com/durable-objects/) instead of unconditional KV deletes. Track processed `payload.eventId` values to deduplicate replays, and correlate `payload.messageId` (and `metadata.eventTimestamp`) against the time the recipient opted in before removing eligibility.
 
 The handler acknowledges each successful message. Failed operations move to the [dead letter queue](https://developers.cloudflare.com/queues/configuration/dead-letter-queues/) after three retries.
 
@@ -266,5 +272,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/email-service/examples/email-sending/sync-recipient-records/#page","headline":"Sync recipient records","description":"Remove recipients after hard bounces and spam complaints.","url":"https://developers.cloudflare.com/email-service/examples/email-sending/sync-recipient-records/","inLanguage":"en","image":"https://developers.cloudflare.com/email-service/examples/email-sending/sync-recipient-records/og.png?v=d551728e3df5df76","dateModified":"2026-10-15","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/email-service/examples/email-sending/sync-recipient-records/#page","headline":"Sync recipient records","description":"Remove recipients after hard bounces and spam complaints.","url":"https://developers.cloudflare.com/email-service/examples/email-sending/sync-recipient-records/","inLanguage":"en","image":"https://developers.cloudflare.com/email-service/examples/email-sending/sync-recipient-records/og.png?v=d551728e3df5df76","dateModified":"2026-11-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

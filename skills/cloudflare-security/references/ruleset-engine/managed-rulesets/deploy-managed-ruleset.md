@@ -174,6 +174,10 @@ The following example deploys the [Cloudflare Managed Ruleset](https://developer
    Required API token permissions</summary>
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+   - <code>Account Custom Error Rules Write</code>
+   - <code>Account Custom Error Rules Read</code>
+   - <code>Account Custom Pages Write</code>
+   - <code>Account Custom Pages Read</code>
    - <code>Account WAF Write</code>
    - <code>Account WAF Read</code>
    - <code>Account Rulesets Read</code>
@@ -215,6 +219,8 @@ At least one of the following <a href="https://developers.cloudflare.com/fundame
    Required API token permissions</summary>
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+   - <code>Account Custom Error Rules Write</code>
+   - <code>Account Custom Pages Write</code>
    - <code>Account WAF Write</code>
    - <code>Account Rulesets Write</code></details>
 
@@ -278,6 +284,8 @@ At least one of the following <a href="https://developers.cloudflare.com/fundame
    Required API token permissions</summary>
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+   - <code>Account Custom Error Rules Write</code>
+   - <code>Account Custom Pages Write</code>
    - <code>Account WAF Write</code>
    - <code>Account Rulesets Write</code></details>
 

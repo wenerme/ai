@@ -99,7 +99,7 @@ malicious. Because `enforcement_type` is `warn`, nothing is blocked.
 
 ## Install a package through the firewall
 
-The [GitLab CLI](../../../editor_extensions/gitlab_cli/_index.md) sends each package to GitLab,
+The [GitLab CLI](https://docs.gitlab.com/cli/) sends each package to GitLab,
 which evaluates it against your policies. Install and authenticate the CLI first.
 
 Clone the project the policy applies to, then install its dependencies with `glab df` in front

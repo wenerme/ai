@@ -62,8 +62,15 @@ following when implementing a merge request approval policy:
   - Projects with inconsistent scanner configurations between branches.
 - The pipeline must produce artifacts for all enabled scanners, for both the source and target
   branches. If not, there's no basis for comparison and so the policy can't be evaluated reliably.
-  See [Missing security scans](#missing-security-scans) for more information.
+  For more information, see [missing security scans](#missing-security-scans).
   You should use a scan execution policy to enforce this requirement.
+- If security scanning jobs depend on CI/CD variables to configure analyzer images or other
+  settings, those variables must not be marked as
+  [protected](../../../ci/variables/_index.md#protect-a-cicd-variable) if the jobs run in merge
+  request pipelines from non-protected feature branches. Protected variables are not available in
+  these pipelines, which can cause jobs to silently fall back to default values, fail, or produce
+  incomplete scan results. For more information, see
+  [avoid marking image variables as protected](../dependency_scanning/dependency_scanning_sbom/_index.md#avoid-marking-image-variables-as-protected).
 - Policy evaluation depends on a successful and completed merge base pipeline. If the merge base
   pipeline is skipped, merge requests with the merge base pipeline are blocked.
 - Security scanners specified in a policy must be configured and enabled in the projects on which
@@ -1087,6 +1094,8 @@ For merge request approval policies that are scoped to newly detected findings (
 - A merge request approval policy is created to block critical SAST findings. If a SAST finding for CVE-1234 is approved, future merge requests with the same violation will not require approval in the project.
 
 When using `new_needs_triage` and `new_dismissed` vulnerability states, the policy will block MRs for any findings matching policy rules if they are new and not yet triaged, even if they have been dismissed. If you want to ignore vulnerabilities newly detected and then dismissed within the merge request, you may use only the `new_needs_triage` status.
+
+Secret detection vulnerabilities are not resolved when the secret is removed from the code. If a pipeline on the source or target branch still reports the secret, for example, in a historic scan that includes the commit that added it, a rule that includes pre-existing states, like `detected`, requires approval. To require approval only for secrets that a merge request introduces, use only newly detected states (`new_needs_triage` or `new_dismissed`). Alternatively, [resolve the vulnerability](../secret_detection/pipeline/_index.md#remediate-a-leaked-secret) after you revoke or rotate the secret. If a later default branch pipeline reports the secret again, the vulnerability changes back to **Needs triage** and the rule requires approval again.
 
 When using license approval policies, the combination of project, component (dependency), and license is considered in the evaluation. If a license is approved as an exception, future merge requests don't require approval for the same combination of project, component (dependency), and license. The component's version is not considered in this case. If a previously approved package is updated to a new version, approvers will not need to re-approve. For example:
 

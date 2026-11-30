@@ -11683,7 +11683,10 @@ the `background` parameter set to `true` can be cancelled.
   - `prompt: optional BetaResponsePrompt or null`
 
     Reference to a prompt template and its variables.
-    [Learn more](/api/docs/guides/text?api-mode=responses#version-prompts-in-code).
+
+    This field is deprecated in favor of
+    [prompts in application code](/api/docs/guides/prompting/migrate-from-prompt-object).
+    OpenAI scheduled the shutdown of saved prompts for November 30, 2026.
 
     - `id: string`
 
@@ -23205,6 +23208,10 @@ Content type: `application/json`
 
             - `"program"`
 
+  - `safety_identifier: string or null`
+
+    A stable identifier that was used for safety monitoring and abuse detection.
+
   - `usage: BetaResponseUsage`
 
     Token accounting for the compaction pass, including cached, reasoning, and total tokens.
@@ -23261,10 +23268,6 @@ Content type: `application/json`
       - `"enabled"`
 
       - `"disabled"`
-
-  - `safety_identifier: optional string or null`
-
-    A stable identifier that was used for safety monitoring and abuse detection.
 
   - `service_tier: optional string`
 
@@ -29283,7 +29286,10 @@ Content type: `application/json`
 - `prompt: optional BetaResponsePrompt or null`
 
   Reference to a prompt template and its variables.
-  [Learn more](/api/docs/guides/text?api-mode=responses#version-prompts-in-code).
+
+  This field is deprecated in favor of
+  [prompts in application code](/api/docs/guides/prompting/migrate-from-prompt-object).
+  OpenAI scheduled the shutdown of saved prompts for November 30, 2026.
 
   - `id: string`
 
@@ -42576,7 +42582,10 @@ Content type: `application/json`
   - `prompt: optional BetaResponsePrompt or null`
 
     Reference to a prompt template and its variables.
-    [Learn more](/api/docs/guides/text?api-mode=responses#version-prompts-in-code).
+
+    This field is deprecated in favor of
+    [prompts in application code](/api/docs/guides/prompting/migrate-from-prompt-object).
+    OpenAI scheduled the shutdown of saved prompts for November 30, 2026.
 
     - `id: string`
 
@@ -55775,7 +55784,10 @@ Retrieves a model response with the given ID.
   - `prompt: optional BetaResponsePrompt or null`
 
     Reference to a prompt template and its variables.
-    [Learn more](/api/docs/guides/text?api-mode=responses#version-prompts-in-code).
+
+    This field is deprecated in favor of
+    [prompts in application code](/api/docs/guides/prompting/migrate-from-prompt-object).
+    OpenAI scheduled the shutdown of saved prompts for November 30, 2026.
 
     - `id: string`
 
@@ -61527,6 +61539,10 @@ curl https://api.openai.com/v1/responses/resp_123 \
 
             - `"program"`
 
+  - `safety_identifier: string or null`
+
+    A stable identifier that was used for safety monitoring and abuse detection.
+
   - `usage: BetaResponseUsage`
 
     Token accounting for the compaction pass, including cached, reasoning, and total tokens.
@@ -61583,10 +61599,6 @@ curl https://api.openai.com/v1/responses/resp_123 \
       - `"enabled"`
 
       - `"disabled"`
-
-  - `safety_identifier: optional string or null`
-
-    A stable identifier that was used for safety monitoring and abuse detection.
 
   - `service_tier: optional string`
 
@@ -74219,7 +74231,10 @@ curl https://api.openai.com/v1/responses/resp_123 \
   - `prompt: optional BetaResponsePrompt or null`
 
     Reference to a prompt template and its variables.
-    [Learn more](/api/docs/guides/text?api-mode=responses#version-prompts-in-code).
+
+    This field is deprecated in favor of
+    [prompts in application code](/api/docs/guides/prompting/migrate-from-prompt-object).
+    OpenAI scheduled the shutdown of saved prompts for November 30, 2026.
 
     - `id: string`
 
@@ -86684,7 +86699,10 @@ curl https://api.openai.com/v1/responses/resp_123 \
     - `prompt: optional BetaResponsePrompt or null`
 
       Reference to a prompt template and its variables.
-      [Learn more](/api/docs/guides/text?api-mode=responses#version-prompts-in-code).
+
+      This field is deprecated in favor of
+      [prompts in application code](/api/docs/guides/prompting/migrate-from-prompt-object).
+      OpenAI scheduled the shutdown of saved prompts for November 30, 2026.
 
       - `id: string`
 
@@ -99614,7 +99632,10 @@ curl https://api.openai.com/v1/responses/resp_123 \
     - `prompt: optional BetaResponsePrompt or null`
 
       Reference to a prompt template and its variables.
-      [Learn more](/api/docs/guides/text?api-mode=responses#version-prompts-in-code).
+
+      This field is deprecated in favor of
+      [prompts in application code](/api/docs/guides/prompting/migrate-from-prompt-object).
+      OpenAI scheduled the shutdown of saved prompts for November 30, 2026.
 
       - `id: string`
 
@@ -112015,7 +112036,10 @@ curl https://api.openai.com/v1/responses/resp_123 \
     - `prompt: optional BetaResponsePrompt or null`
 
       Reference to a prompt template and its variables.
-      [Learn more](/api/docs/guides/text?api-mode=responses#version-prompts-in-code).
+
+      This field is deprecated in favor of
+      [prompts in application code](/api/docs/guides/prompting/migrate-from-prompt-object).
+      OpenAI scheduled the shutdown of saved prompts for November 30, 2026.
 
       - `id: string`
 
@@ -124669,7 +124693,10 @@ curl https://api.openai.com/v1/responses/resp_123 \
     - `prompt: optional BetaResponsePrompt or null`
 
       Reference to a prompt template and its variables.
-      [Learn more](/api/docs/guides/text?api-mode=responses#version-prompts-in-code).
+
+      This field is deprecated in favor of
+      [prompts in application code](/api/docs/guides/prompting/migrate-from-prompt-object).
+      OpenAI scheduled the shutdown of saved prompts for November 30, 2026.
 
       - `id: string`
 
@@ -136883,7 +136910,10 @@ curl https://api.openai.com/v1/responses/resp_123 \
     - `prompt: optional BetaResponsePrompt or null`
 
       Reference to a prompt template and its variables.
-      [Learn more](/api/docs/guides/text?api-mode=responses#version-prompts-in-code).
+
+      This field is deprecated in favor of
+      [prompts in application code](/api/docs/guides/prompting/migrate-from-prompt-object).
+      OpenAI scheduled the shutdown of saved prompts for November 30, 2026.
 
       - `id: string`
 
@@ -165173,7 +165203,10 @@ curl https://api.openai.com/v1/responses/resp_123 \
 - `BetaResponsePrompt object { id, variables, version }`
 
   Reference to a prompt template and its variables.
-  [Learn more](/api/docs/guides/text?api-mode=responses#version-prompts-in-code).
+
+  This field is deprecated in favor of
+  [prompts in application code](/api/docs/guides/prompting/migrate-from-prompt-object).
+  OpenAI scheduled the shutdown of saved prompts for November 30, 2026.
 
   - `id: string`
 
@@ -176998,7 +177031,10 @@ curl https://api.openai.com/v1/responses/resp_123 \
     - `prompt: optional BetaResponsePrompt or null`
 
       Reference to a prompt template and its variables.
-      [Learn more](/api/docs/guides/text?api-mode=responses#version-prompts-in-code).
+
+      This field is deprecated in favor of
+      [prompts in application code](/api/docs/guides/prompting/migrate-from-prompt-object).
+      OpenAI scheduled the shutdown of saved prompts for November 30, 2026.
 
       - `id: string`
 
@@ -191496,7 +191532,10 @@ curl https://api.openai.com/v1/responses/resp_123 \
       - `prompt: optional BetaResponsePrompt or null`
 
         Reference to a prompt template and its variables.
-        [Learn more](/api/docs/guides/text?api-mode=responses#version-prompts-in-code).
+
+        This field is deprecated in favor of
+        [prompts in application code](/api/docs/guides/prompting/migrate-from-prompt-object).
+        OpenAI scheduled the shutdown of saved prompts for November 30, 2026.
 
         - `id: string`
 
@@ -200298,7 +200337,10 @@ curl https://api.openai.com/v1/responses/resp_123 \
     - `prompt: optional BetaResponsePrompt or null`
 
       Reference to a prompt template and its variables.
-      [Learn more](/api/docs/guides/text?api-mode=responses#version-prompts-in-code).
+
+      This field is deprecated in favor of
+      [prompts in application code](/api/docs/guides/prompting/migrate-from-prompt-object).
+      OpenAI scheduled the shutdown of saved prompts for November 30, 2026.
 
       - `id: string`
 
@@ -224112,6 +224154,20 @@ Returns an object with `object` set to `response.input_tokens` and an `input_tok
 ### Body Parameters
 
 Content type: `application/json`
+
+- `access_programs: optional object { cyber }`
+
+  Access-program settings to use when counting input tokens.
+
+  - `cyber: optional "standard" or "daybreak_blue" or "daybreak_red"`
+
+    The Cyber mode to use when counting input tokens. Use the same mode as your generation request. Supported values are `standard`, `daybreak_blue`, and `daybreak_red`. If omitted, counting uses Standard and does not automatically select a Daybreak mode from the model or workspace access. Selecting a mode for counting does not authorize generation or grant access to that mode. A generation request independently applies its model and access requirements.
+
+    - `"standard"`
+
+    - `"daybreak_blue"`
+
+    - `"daybreak_red"`
 
 - `conversation: optional string or BetaResponseConversationParam or null`
 

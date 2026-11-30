@@ -400,6 +400,143 @@ When you use headless mode, the GitLab Duo CLI:
 - Does not maintain context from previous conversations.
   A new workflow starts every time you execute the `run` command.
 
+## Use the GitLab Duo CLI in an ACP client
+
+- Status: Experiment
+
+- [Introduced](https://gitlab.com/gitlab-org/editor-extensions/gitlab-lsp/-/releases/v9.7.0) as an [experiment](../../policy/development_stages_support.md#experiment) in GitLab Duo CLI 9.7.0, during the GitLab 19.3 release. Hidden behind the `GITLAB_DUO_ACP` environment variable.
+- `GITLAB_DUO_ACP` environment variable [removed](https://gitlab.com/gitlab-org/editor-extensions/gitlab-lsp/-/releases/v10.5.0) in GitLab Duo CLI 10.5.0, during the GitLab 19.7 release.
+
+Use `duo acp` to run the GitLab Duo CLI as an agent in an editor or other client that supports the
+[Agent Client Protocol (ACP)](https://agentclientprotocol.com/).
+The client starts the GitLab Duo CLI and shows the conversation in its own interface.
+The client offers build mode, which can read and modify files, and plan mode, which is read-only.
+Auto mode is not available.
+
+Prerequisites:
+
+- The GitLab Duo CLI 10.5.0 or later,
+  [installed as a standalone tool](set_up.md#without-the-gitlab-cli) so that the `duo` command is available.
+- A client that supports ACP, for example Zed or a JetBrains IDE.
+- Credentials for GitLab, from the GitLab CLI, a `GITLAB_TOKEN` variable, or the standalone GitLab Duo CLI.
+
+To add the GitLab Duo CLI to your client:
+
+1. Get the absolute path to the `duo` command:
+
+   - On macOS and Linux, run `command -v duo`.
+   - On Windows, run `(Get-Command duo).Source` in PowerShell.
+     In the JSON file, escape each backslash in the path with another backslash.
+
+1. In your client, add `duo acp` as a custom agent. Use the entry that matches your client:
+
+
+
+
+### JetBrains
+
+   Add an entry to the `agent_servers` object in the `acp.json` file.
+   For where the file is, see the [JetBrains documentation](https://www.jetbrains.com/help/ai-assistant/acp.html).
+
+   ```json
+   {
+     "agent_servers": {
+       "GitLab Duo": {
+         "command": "/path/to/duo",
+         "args": ["acp"],
+         "env": {}
+       }
+     }
+   }
+   ```
+
+
+
+
+### Zed
+
+   Add an entry to the `agent_servers` object in your Zed settings.
+   For where the file is, see the [Zed documentation](https://zed.dev/docs/ai/external-agents).
+
+   ```json
+   {
+     "agent_servers": {
+       "GitLab Duo": {
+         "type": "custom",
+         "command": "/path/to/duo",
+         "args": ["acp"],
+         "env": {}
+       }
+     }
+   }
+   ```
+
+
+
+
+
+1. In your client, select  as the agent and enter a prompt.
+   In JetBrains IDEs 2026.3, the first time you select the agent, choose .
+   The GitLab Duo CLI does not ask for credentials, so
+   [set them up](#authenticate-the-gitlab-duo-cli) first.
+
+### Authenticate the GitLab Duo CLI
+
+You cannot enter credentials in the client.
+The GitLab Duo CLI uses credentials from these sources:
+
+- The GitLab CLI. In a terminal, run `glab auth login`.
+  The GitLab Duo CLI reads the credentials through the GitLab CLI,
+  so `glab` must be on the `PATH` of the client.
+- The `GITLAB_HOST` and `GITLAB_TOKEN` variables. Add them to the `env` object of the entry.
+  For more information, see [configure with environment variables](set_up.md#configure-with-environment-variables).
+  The client stores the token in its configuration file in plain text.
+  After you change the token, restart the agent.
+- The token saved when you [authenticated the standalone GitLab Duo CLI](set_up.md#authenticate).
+
+If more than one source has credentials, the GitLab Duo CLI uses `GITLAB_TOKEN` first,
+then the saved token, then the GitLab CLI.
+
+If the GitLab Duo CLI finds no credentials, the client shows an error with instructions.
+After you run `glab auth login`, try again.
+
+### Tool approval options
+
+When GitLab Duo needs to use a tool, the client prompts you to approve it.
+The options are , , and .
+ appears only if your administrator turned on the setting
+for your group or instance.
+
+### Turn off telemetry
+
+The GitLab Duo CLI sends [anonymous usage data](settings.md#settings-panel) to improve GitLab Duo.
+To turn off telemetry for `duo acp`, use one of these methods:
+
+- In the [settings file](settings.md#file-location), set `telemetry.enabled` to `false`:
+
+  ```json
+  {
+    "telemetry": {
+      "enabled": false
+    }
+  }
+  ```
+
+- In the `env` object of the entry, set `DUO_WORKFLOW_TELEMETRY_ENABLED` to `false`:
+
+  ```json
+  "env": {
+    "DUO_WORKFLOW_TELEMETRY_ENABLED": "false"
+  }
+  ```
+
+The GitLab Duo CLI reads these values when it starts.
+After you change them, restart the agent or the client.
+
+A managed settings file that sets `telemetry.enabled` overrides both methods.
+`DUO_WORKFLOW_TELEMETRY_ENABLED=true` in the client environment overrides the settings file.
+For more information, see [settings precedence](settings.md#settings-precedence).
+
 ## Provide images as context
 
 - [Introduced](https://gitlab.com/gitlab-org/editor-extensions/gitlab-lsp/-/releases/v9.27.0) in GitLab Duo CLI 9.27.0, during the GitLab 19.5 release, [with a feature flag](../../administration/feature_flags/_index.md) named `dap_tool_image_input`. Disabled by default.

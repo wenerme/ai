@@ -9,7 +9,7 @@ After following the [ChatKit quickstart](https://developers.openai.com/api/docs/
 At a high level, customize the theme by passing in an options object. If you followed the [ChatKit quickstart](https://developers.openai.com/api/docs/guides/chatkit) to embed ChatKit in your frontend, use the React syntax below.
 
 - **React**: Pass options to `useChatKit({...})`
-- **Advanced integrations**: Set options with `chatkit.setOptions({...})`
+- **Web Component**: Set options with `chatkit.setOptions({...})`
 
 In both integration types, the shape of the options object is the same.
 
@@ -42,12 +42,6 @@ Play with an interactive demo to learn by doing.
 [Samples on GitHub](https://github.com/openai/openai-chatkit-advanced-samples)
 
 See working examples of ChatKit and get inspired.
-
-
-
-[Starter app repo](https://github.com/openai/openai-chatkit-starter-app)
-
-Clone a repo to start with a fully working template.
 
 
 
@@ -149,8 +143,7 @@ const options: Partial<ChatKitOptions> = {
 ## Enable file attachments
 
 Attachments are disabled by default. To enable them, add attachments configuration.
-Unless you are doing a custom backend, you must use the `hosted` upload strategy.
-See the Python SDK docs for more information on other upload strategies work with a custom backend.
+Choose an upload strategy that your backend supports. See the [ChatKit Python server guide](https://openai.github.io/chatkit-python/server).
 
 You can also control the number, size, and types of files that users can attach to messages.
 
@@ -264,7 +257,7 @@ const options: Partial<ChatKitOptions> = {
 
 ## Toggle UI regions and features
 
-Disable major UI regions and features if you need more customization over the options available in the header and want to implement your own instead. Disabling history can be useful when the concept of threads and history doesn't make sense for your use case—e.g., in a support chatbot.
+Disable major UI regions and features if you need more customization over the options available in the header and want to implement your own instead. Disabling history can be useful when the concept of threads and history doesn't make sense for your use case, for example, in a customer support chat.
 
 Show or hide UI regions
 

@@ -32,6 +32,20 @@ Restrict access for users included in an identity provider (IdP) user group for 
 | SNI Domain | not in list | *Quarantined-Users-DomainAllowlist* | And | |
 | User Group Names | in | *Quarantined Users* |  | |
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
+
 *Create a Zero Trust Gateway rulebash*
 
 ```bash
@@ -79,6 +93,20 @@ Restrict access for users included in an identity provider (IdP) user group for 
 | SNI Domain | not in list | *Posture-Fail-DomainAllowlist* | And | |
 | Passed Device Posture Checks | not in | *Windows 10 or higher (OS version)* |  | |
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
+
 *Create a Zero Trust Gateway rulebash*
 
 ```bash
@@ -123,6 +151,20 @@ Allow HTTPS access for user groups. For example, the following policy gives fina
 | --- | --- | --- | --- | --- |
 | Destination IP | in list | *Finance Servers* | And | Allow |
 | User Group Names | in | *Finance Users* |  | |
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
 
 *Create a Zero Trust Gateway rulebash*
 
@@ -169,6 +211,20 @@ You can implement this policy by either creating custom blocklists or by using b
 | Destination IP | in list | *IP Blocklist* | Or | Block |
 | SNI | in list | *Host Blocklist* | Or | |
 | SNI Domain | in list | *Domain Blocklist* |  | |
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
 
 *Create a Zero Trust Gateway rulebash*
 
@@ -219,6 +275,20 @@ Optionally, you can include a selector to filter by source IP or IdP group.
 | Detected Protocol | is | *SSH* | And | |
 | User Group Names | in | *SSH-Allowed-Users* |  | |
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
+
 *Create a Zero Trust Gateway rulebash*
 
 ```bash
@@ -262,6 +332,20 @@ Block all non-web traffic towards the Internet. By using the **Detected Protocol
 | Destination IP | not in list | *InternalNetwork* | And | Block |
 | Detected Protocol | not in | *HTTP*, *HTTP2* |  | |
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
+
 *Create a Zero Trust Gateway rulebash*
 
 ```bash
@@ -301,6 +385,20 @@ Implicitly deny all of your internal IP ranges included in a list. We recommend 
 | Selector | Operator | Value | Action |
 | --- | --- | --- | --- |
 | Destination IP | in list | *Internal Network IPs* | Block |
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
 
 *Create a Zero Trust Gateway rulebash*
 
@@ -344,6 +442,20 @@ In the following example, you can use a list of [device serial numbers](https://
 | --- | --- | --- | --- | --- |
 | SNI Domain | is | `internalapp.com` | And | Block |
 | Passed Device Posture Checks | not in | *Device serial numbers* |  | |
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
 
 *Create a Zero Trust Gateway rulebash*
 

@@ -31,6 +31,8 @@ Model ID
 
 Clef-omni is a multimodal decision model built on a 30B-parameter mixture-of-experts (3B active) backbone. It turns a state and a schema of typed questions into decisions, reads the state as text, JSON, images, audio, or video, and returns a probability for every allowed option of every question.
 
+Learn how question types, probabilities, and confidence work in [Decision models](https://developers.cloudflare.com/workers-ai/concepts/decision-models/).
+
 | Model Info | |
 | --- | --- |
 | Context Window [↗](https://developers.cloudflare.com/workers-ai/platform/glossary/) | 64,000 tokens |

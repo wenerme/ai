@@ -66,6 +66,7 @@ To unban a user:
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/461339) in GitLab 17.1 [with a feature flag](../../administration/feature_flags/_index.md) named `group_remove_dormant_members`. Disabled by default.
 - [Released](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/178851) as a [beta](../../policy/development_stages_support.md#beta) feature in GitLab 17.9.
+- Feature flag `group_remove_dormant_members` [removed](https://gitlab.com/gitlab-org/gitlab/-/work_items/461567) in GitLab 18.0.
 
 Prerequisites:
 

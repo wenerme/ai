@@ -248,6 +248,19 @@ When rendered, the example looks similar to:
 
 [GitLab logo]
 
+## Embedded content
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275644) in GitLab 19.7.
+
+To embed content, add the `<iframe>` embed code from the provider on a `#+html` line:
+
+```org
+#+html: <iframe width="560" height="315" src="https://www.youtube.com/embed/12yWKw1AdKY"></iframe>
+```
+
+The content must come from an allowed embed provider.
+For more information, see [embedded content](markdown.md#embedded-content).
+
 ## Horizontal rules
 
 Five or more consecutive hyphens (`-`) create a horizontal rule:

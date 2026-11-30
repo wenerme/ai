@@ -6,6 +6,9 @@
 
 Cancel an ongoing evaluation run.
 
+Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.
+[Migrate to Promptfoo](/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
+
 ### Path Parameters
 
 - `eval_id: string`
@@ -2530,6 +2533,9 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
 **post** `/evals/{eval_id}/runs`
 
 Kicks off a new run for a given evaluation, specifying the data source, and what model configuration to use to test. The datasource will be validated against the schema specified in the config of the evaluation.
+
+Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.
+[Migrate to Promptfoo](/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
 
 ### Path Parameters
 
@@ -7213,6 +7219,9 @@ curl https://api.openai.com/v1/evals/eval_67e579652b548190aaa83ada4b125f47/runs 
 
 Delete an eval run.
 
+Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.
+[Migrate to Promptfoo](/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
+
 ### Path Parameters
 
 - `eval_id: string`
@@ -7255,6 +7264,9 @@ curl https://api.openai.com/v1/evals/eval_123abc/runs/evalrun_abc456 \
 **get** `/evals/{eval_id}/runs`
 
 Get a list of runs for an evaluation.
+
+Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.
+[Migrate to Promptfoo](/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
 
 ### Path Parameters
 
@@ -9764,6 +9776,9 @@ curl https://api.openai.com/v1/evals/egroup_67abd54d9b0081909a86353f6fb9317a/run
 **get** `/evals/{eval_id}/runs/{run_id}`
 
 Get an evaluation run by ID.
+
+Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.
+[Migrate to Promptfoo](/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
 
 ### Path Parameters
 
@@ -22380,6 +22395,9 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
 
 Get a list of output items for an evaluation run.
 
+Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.
+[Migrate to Promptfoo](/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
+
 ### Path Parameters
 
 - `eval_id: string`
@@ -22672,6 +22690,9 @@ curl https://api.openai.com/v1/evals/egroup_67abd54d9b0081909a86353f6fb9317a/run
 **get** `/evals/{eval_id}/runs/{run_id}/output_items/{output_item_id}`
 
 Get an evaluation run output item by ID.
+
+Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.
+[Migrate to Promptfoo](/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
 
 ### Path Parameters
 

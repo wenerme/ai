@@ -1,7 +1,7 @@
 ---
 title: Documentation
 url: https://platform.claude.com/docs/en/home
-description: Claude API Documentation
+description: Claude API documentation
 ---
 
 <HomePage>
@@ -249,8 +249,8 @@ with Claude"
             Quickstart
           </HomeJourneyLink>
 
-          <HomeJourneyLink icon="lock" href="https://platform.claude.com/settings/keys">
-            Get API key in Claude Console
+          <HomeJourneyLink icon="lock" href="https://platform.claude.com/docs/en/manage-claude/authentication">
+            Connect to the API
           </HomeJourneyLink>
 
           <HomeJourneyLink icon="settings" href="https://platform.claude.com/docs/en/models/overview">
@@ -331,8 +331,8 @@ with Claude"
         </HomeJourneyStep>
 
         <HomeJourneyStep title="Operate">
-          <HomeJourneyLink icon="settings" href="https://platform.claude.com/docs/en/manage-claude/workspaces">
-            Workspaces and admin
+          <HomeJourneyLink icon="settings" href="https://platform.claude.com/docs/en/manage-claude/administering-claude">
+            Administering Claude
           </HomeJourneyLink>
 
           <HomeJourneyLink icon="lock" href="https://platform.claude.com/settings/keys">
@@ -355,8 +355,8 @@ with Claude"
             Quickstart
           </HomeJourneyLink>
 
-          <HomeJourneyLink icon="lock" href="https://platform.claude.com/settings/keys">
-            Get API key in Claude Console
+          <HomeJourneyLink icon="lock" href="https://platform.claude.com/docs/en/manage-claude/authentication">
+            Connect to the API
           </HomeJourneyLink>
 
           <HomeJourneyLink icon="message" href="https://platform.claude.com/docs/en/managed-agents/onboarding">
@@ -389,8 +389,8 @@ with Claude"
         </HomeJourneyStep>
 
         <HomeJourneyStep title="Operate">
-          <HomeJourneyLink icon="settings" href="https://platform.claude.com/docs/en/manage-claude/workspaces">
-            Workspaces and admin
+          <HomeJourneyLink icon="settings" href="https://platform.claude.com/docs/en/manage-claude/administering-claude">
+            Administering Claude
           </HomeJourneyLink>
 
           <HomeJourneyLink icon="lock" href="https://platform.claude.com/settings/keys">
@@ -408,7 +408,7 @@ with Claude"
   <HomeSection>
     <HomeSectionHeader label="Models" title="The Claude model family" description="Choose the right model for your use case." />
 
-    * [Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/overview) (`claude-fable-5-1`) — New — *For demanding reasoning and long-horizon agentic work* — Most capable · Research · Multi-day tasks
+    * [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview) (`claude-fable-5-2`) — New — *For demanding reasoning and long-horizon agentic work* — Most capable · Research · Multi-day tasks
     * [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview) (`claude-opus-5-5`) — New — *For long-running agentic coding and knowledge work* — Complex projects · Agents · Coding
     * [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview) (`claude-sonnet-5-5`) — New — *The best combination of speed and intelligence* — Everyday tasks · Writing · Cost-efficient
     * [Claude Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/overview) (`claude-haiku-5-5`) — New — *For high-volume, latency-sensitive tasks such as classification, extraction, and routing* — Fastest · Lowest cost · High volume

@@ -168,13 +168,15 @@ wrangler kv key get --binding MY_KV "my-key" --remote
 
 ### Deprecated commands and configurations removed
 
-All previously deprecated features in [Wrangler v2](https://developers.cloudflare.com/workers/wrangler/deprecations/#wrangler-v2) and in [Wrangler v3](https://developers.cloudflare.com/workers/wrangler/deprecations/#wrangler-v3) are now removed. Additionally, the following features that were deprecated during the Wrangler v3 release are also now removed:
+Wrangler v4 removes features deprecated in [Wrangler v2](https://developers.cloudflare.com/workers/wrangler/deprecations/#wrangler-v2) and [Wrangler v3](https://developers.cloudflare.com/workers/wrangler/deprecations/#wrangler-v3). Review these removals before upgrading:
 
 - Legacy Assets (using `wrangler dev/deploy --legacy-assets` or the `legacy_assets` config file property). Instead, we recommend you [migrate to Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/).
 - Legacy Node.js compatibility (using `wrangler dev/deploy --node-compat` or the `node_compat` config file property). Instead, use the [`nodejs_compat` compatibility flag](https://developers.cloudflare.com/workers/runtime-apis/nodejs/). This includes the functionality from legacy `node_compat` polyfills and natively implemented Node.js APIs.
 - `wrangler version`. Instead, use `wrangler --version` to check the current version of Wrangler.
 - `getBindingsProxy()` (via `import { getBindingsProxy } from "wrangler"`). Instead, use the [`getPlatformProxy()` API](https://developers.cloudflare.com/workers/wrangler/api/#getplatformproxy), which takes exactly the same arguments.
 - `usage_model`. This no longer has any effect, after the [rollout of Workers Standard Pricing ↗︎](https://blog.cloudflare.com/workers-pricing-scale-to-zero/).
+- Top-level `type` (for example, `type = "javascript"`). Wrangler v3 already ignored this key. Remove it. The [`main`](https://developers.cloudflare.com/workers/wrangler/configuration/#inheritable-keys) key specifies the entry point, and Wrangler infers the Worker format from your code.
+- Top-level `zone_id` and `env.<name>.zone_id`. Wrangler v3 already ignored these keys when deploying string routes. Remove them and keep string routes if Cloudflare can resolve their zones automatically. To specify a zone ID explicitly, use an object with `pattern` and `zone_id` in [`route` or `routes`](https://developers.cloudflare.com/workers/wrangler/configuration/#routes).
 
 <details>
 
@@ -193,6 +195,8 @@ grep -E "(legacy_assets|node_compat|usage_model)\s*=" wrangler.toml
 # For JSON files
 grep -E "\"(legacy_assets|node_compat|usage_model)\"" wrangler.json wrangler.jsonc
 ```
+
+Also look for <code>type</code> at the top level and <code>zone_id</code> at the top level or directly within a named environment. Do not remove <code>type</code> from module rules or <code>zone_id</code> from individual route objects.
 
 **Check your commands and scripts** for deprecated flags:
 
@@ -213,6 +217,8 @@ grep -rE "getBindingsProxy" --include="*.js" --include="*.ts" --include="*.mjs" 
 | <code>legacy_assets</code> config or <code>--legacy-assets</code> flag | <a href="https://developers.cloudflare.com/workers/static-assets/">Migrate to Workers Static Assets</a> |
 | <code>node_compat</code> config or <code>--node-compat</code> flag | Use the <a href="https://developers.cloudflare.com/workers/runtime-apis/nodejs/"><code>nodejs_compat</code> compatibility flag</a> |
 | <code>usage_model</code> config | Remove it (no longer has any effect) |
+| Top-level <code>type</code> | Remove it. Wrangler infers the format from your code. |
+| Top-level <code>zone_id</code> or <code>env.&lt;name&gt;.zone_id</code> | Remove it. If you need an explicit zone ID, set it on the <a href="https://developers.cloudflare.com/workers/wrangler/configuration/#routes">route object</a>. |
 | <code>wrangler version</code> command | Use <code>wrangler --version</code> |
 | <code>getBindingsProxy()</code> import | Use <a href="https://developers.cloudflare.com/workers/wrangler/api/#getplatformproxy"><code>getPlatformProxy()</code></a> (same arguments) |
 | <code>wrangler publish</code> command | Use <code>wrangler deploy</code> |
@@ -230,5 +236,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/wrangler/migration/update-v3-to-v4/#page","headline":"Migrate from Wrangler v3 to v4","description":"Upgrade Wrangler from v3 to v4, including breaking changes, updated Node.js requirements, and new defaults.","url":"https://developers.cloudflare.com/workers/wrangler/migration/update-v3-to-v4/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/wrangler/migration/update-v3-to-v4/og.png?v=221f250adede3d31","dateModified":"2026-04-23","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/wrangler/migration/update-v3-to-v4/#page","headline":"Migrate from Wrangler v3 to v4","description":"Upgrade Wrangler from v3 to v4, including breaking changes, updated Node.js requirements, and new defaults.","url":"https://developers.cloudflare.com/workers/wrangler/migration/update-v3-to-v4/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/wrangler/migration/update-v3-to-v4/og.png?v=221f250adede3d31","dateModified":"2026-11-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

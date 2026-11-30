@@ -107,7 +107,6 @@ Exact provider configuration, provider lifecycle management, and transport helpe
 Model choice is only part of the runtime contract.
 
 - Use `modelSettings` in TypeScript or `model_settings` in Python for tuning such as reasoning effort, verbosity, and tool behavior.
-- Use `prompt` when you want a stored prompt configuration to control the run instead of embedding the full system prompt in code.
 - Some SDK features depend on the OpenAI Responses path rather than older compatibility surfaces, so check the SDK docs when you need advanced tool-loading or transport features.
 
 Keep the model contract close to the agent definition when it's intrinsic to that specialist. Move it to a workflow-level default only when a group of agents should share the same runtime choice.
@@ -126,8 +125,3 @@ Keep model choices aligned with the responsibilities of each specialist.
   [Running agents](https://developers.openai.com/api/docs/guides/agents/running-agents)
 
 See how transport and model choices affect the runtime loop.
-
-
-  [External models](https://developers.openai.com/api/docs/guides/external-models)
-
-Compare broader provider options when a mixed-model stack matters.

@@ -220,6 +220,19 @@ If you parse stack traces, for example in a [Tail Worker](https://developers.clo
 
 WebAssembly that your code compiles from bytes, for example with `new WebAssembly.Module(bytes)`, keeps the hash name, as do WebAssembly bindings in Workers that use the service worker syntax.
 
+### UDP ingress
+
+| **Default as of** | 2026-11-26 |
+| --- | --- |
+| **Flag to enable** | `udp_ingress` |
+| **Flag to disable** | `no_udp_ingress` |
+
+This flag lets your Worker receive User Datagram Protocol (UDP) flows in its `connect()` handler. Use `socket.protocol` to distinguish UDP sockets (`"udp"`) from TCP sockets (`"tcp"`).
+
+Each chunk on a UDP socket is one `Datagram`. Read its bytes with `datagram.data`, or wrap a `Uint8Array` with `new Datagram(bytes)` to send it.
+
+If your Worker uses `experimental` for UDP ingress on an earlier compatibility date, add `udp_ingress` to keep receiving flows.
+
 ### Report Node.js 24 as `process.version`
 
 | **Default as of** | 2026-11-24 |

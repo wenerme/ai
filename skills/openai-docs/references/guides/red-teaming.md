@@ -21,4 +21,4 @@ OpenAI Red Teaming is available for enterprise customers that need a managed off
 
 ## Red teaming and evals
 
-Use [evals](https://developers.openai.com/api/docs/guides/evals) to measure whether an AI system behaves as intended. Use red teaming to probe how that system behaves under adversarial, abusive, or unexpected inputs. Mature evaluation programs often use both.
+Use [evals](https://developers.openai.com/api/docs/guides/evaluation-best-practices) to measure whether an AI system behaves as intended. Use red teaming to probe how that system behaves under adversarial, abusive, or unexpected inputs. Mature evaluation programs often use both.

@@ -30,6 +30,12 @@ For more information, see
 glab dependency-firewall maven <mvn args> [flags]
 ```
 
+## Aliases
+
+```plaintext
+mvn
+```
+
 ## Examples
 
 ```console

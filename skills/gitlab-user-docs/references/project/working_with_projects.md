@@ -278,7 +278,7 @@ If you haven't uploaded an avatar to your project settings, GitLab looks for a f
 Prerequisites:
 
 - You must have the Maintainer or Owner role for the project.
-- Your file must be 200 KB or smaller. The ideal image size is 192 x 192 pixels.
+- Your file must be 200 KiB or smaller. The ideal image size is 192 x 192 pixels.
 - The file must be named `logo` with the extension `.png`, `.jpg`, or `.gif`. For example, `logo.gif`.
 
 To add a logo file to use as your project avatar:
@@ -291,7 +291,7 @@ To add a logo file to use as your project avatar:
 Prerequisites:
 
 - You must have the Maintainer or Owner role for the project.
-- Your file must be 200 KB or smaller. The ideal image size is 192 x 192 pixels.
+- Your file must be 200 KiB or smaller. The ideal image size is 192 x 192 pixels.
 - The image must be one of the following file types:
   - `.avif`
   - `.bmp`

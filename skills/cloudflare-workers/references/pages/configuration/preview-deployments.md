@@ -17,7 +17,7 @@ image: https://developers.cloudflare.com/pages/configuration/preview-deployments
 
 # Preview deployments
 
-Preview deployments allow you to preview new versions of your project without deploying it to production. To view preview deployments:
+Preview deployments allow you to preview new versions of your project without deploying it to production. For previewing projects on Cloudflare Workers, refer to [Worker Previews](https://developers.cloudflare.com/workers/previews/). To view preview deployments:
 
 1. In the Cloudflare dashboard, go to the **Workers & Pages** page. [Go to **Workers & Pages** ↗](https://dash.cloudflare.com/?to=/:account/workers-and-pages)
 2. Select your project and find the deployment you would like to view.
@@ -72,7 +72,7 @@ Branch name aliases are lowercased and non-alphanumeric characters are replaced 
 
 To view branch aliases within your Pages project, select **View build** for any preview deployment. **Deployment details** will display all aliases associated with that deployment.
 
-You can attach a Preview alias to a custom domain by [adding a custom domain to a branch ↗︎](https://developers.cloudflare.com/pages/how-to/custom-branch-aliases/).
+You can attach a Preview alias to a custom domain by [adding a custom domain to a branch](https://developers.cloudflare.com/pages/how-to/custom-branch-aliases/).
 
 ## Delete preview deployments
 
@@ -90,7 +90,7 @@ The latest deployment for a branch cannot be deleted.
 
 ## Preview indexing by search engines
 
-To maintain a healthy SEO profile, it's vital to prevent search engines from finding duplicate content across the web. Because preview deployments are designed to be an exact replica of your production environment, they inherently create this exact situation. Cloudflare Pages by default ensures your search rankings are not harmed by these temporary previews.
+To maintain a healthy SEO profile, it is important to prevent search engines from finding duplicate content across the web. Because preview deployments are designed to be an exact replica of your production environment, they inherently create this exact situation. Cloudflare Pages by default ensures your search rankings are not harmed by these temporary previews.
 
 ### X-Robots-Tag: noindex on Preview Deployments
 
@@ -113,5 +113,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/pages/configuration/preview-deployments/#page","headline":"Preview deployments","description":"Preview new versions of your Cloudflare Pages project with unique URLs before deploying to production.","url":"https://developers.cloudflare.com/pages/configuration/preview-deployments/","inLanguage":"en","image":"https://developers.cloudflare.com/pages/configuration/preview-deployments/og.png?v=5a1bbef1d8b1cd4b","dateModified":"2026-11-19","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/pages/configuration/preview-deployments/#page","headline":"Preview deployments","description":"Preview new versions of your Cloudflare Pages project with unique URLs before deploying to production.","url":"https://developers.cloudflare.com/pages/configuration/preview-deployments/","inLanguage":"en","image":"https://developers.cloudflare.com/pages/configuration/preview-deployments/og.png?v=5a1bbef1d8b1cd4b","dateModified":"2026-11-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

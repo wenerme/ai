@@ -68,6 +68,8 @@ Required API token permissions
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
 - <code>Access: Audit Logs Read</code>
+- <code>Zero Trust Read</code>
+- <code>Zero Trust Write</code>
 
 </details>
 

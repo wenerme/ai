@@ -323,6 +323,157 @@ A query shows  when:
 To read a query that does not fit, select .
 Query text is limited to 1,000 characters.
 
+### Create an active session history report
+
+- Status: Experiment
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/608101) as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.
+
+Create a report of the load on the main database for a time range.
+Read the report in a terminal or save it to a file to share, for example, with GitLab Support.
+
+The report contains what the  tab shows
+for the time range and what limits the data at the time you create the report.
+The report says whether:
+
+- Sampling is turned on, including when `pg_ash` took the last sample.
+- The samples include the sessions of all database users.
+- Query text is available.
+
+Prerequisites:
+
+- `pg_ash` installed.
+
+To create a report of the last hour, run the following task:
+
+### Linux package (Omnibus)
+
+```shell
+sudo gitlab-rake gitlab:db:pg_ash:report
+```
+
+### Helm chart (Kubernetes)
+
+```shell
+kubectl exec <toolbox-pod-name> -- gitlab-rake gitlab:db:pg_ash:report
+```
+
+### Docker
+
+```shell
+sudo docker exec <container-name> gitlab-rake gitlab:db:pg_ash:report
+```
+
+### Self-compiled (source)
+
+```shell
+sudo -u git -H bundle exec rake gitlab:db:pg_ash:report RAILS_ENV=production
+```
+
+To change the report, add these variables after the name of the task:
+
+| Variable     | Description |
+|--------------|-------------|
+| `FROM`       | Start of the time range. Format is ISO 8601 (`YYYY-MM-DDTHH:MM:SSZ`). |
+| `TO`         | End of the time range. Format is ISO 8601 (`YYYY-MM-DDTHH:MM:SSZ`). |
+| `QUERY_TEXT` | `false` to leave query text out of the report. Default is `true`. |
+
+For example, to save a report of two hours to a file for a Linux package installation,
+run the following task:
+
+```shell
+sudo gitlab-rake gitlab:db:pg_ash:report FROM=2026-01-31T14:00:00Z TO=2026-01-31T16:00:00Z > ash_report.txt
+```
+
+The task writes only the report to standard output and
+messages that are not part of the report to standard error.
+Apart from query text, the report does not contain
+user names, client addresses, or host names.
+
+A read of active session history or query text that takes too long is canceled.
+The task exits with status `1` when:
+
+- Part of the report cannot be read.
+  That part is listed under `Errors`.
+- A variable is not valid.
+- The time range starts after the newest minute summary of `pg_ash`.
+
+The task exits with status `0` when `pg_ash` is not installed or GitLab cannot read its version.
+
+The report shows the timeline in at most 61 rows.
+For a time range longer than 61 minutes, the report groups the minutes into rows.
+Each row shows the average and the busiest minute of its group.
+When `pg_ash` reads hourly summaries for the time range, each row is an hour.
+
+#### Sample output
+
+```plaintext
+Active session history report
+Generated at 2026-11-23T10:52:17Z
+GitLab 19.7.0, PostgreSQL 17.8, pg_ash 2.0-beta1, main database
+
+Time range (UTC)
+  Requested  2026-11-23T06:30:00Z to 2026-11-23T07:30:00Z
+  Read       2026-11-23T06:29:00Z to 2026-11-23T07:30:00Z
+  Covered    2026-11-23T06:29:00Z to 2026-11-23T07:30:00Z from rollup_1m
+
+Data quality (when the report was created)
+  Sampling turned on           yes
+  All sessions sampled         yes
+  Query text available         yes
+  sample_interval              PT5S
+  last_sample_ts               2026-11-23 10:52:15+00
+  missed_samples               2
+  skipped_samples              3
+  insert_errors                0
+  consecutive_rotate_failures  0
+  raw_retention_start          2026-10-27 09:46:00+00
+  rollup_1m_oldest             2026-11-05 17:24:00+00
+  rollup_1m_newest             2026-11-23 10:41:00+00
+  last_rollup_1m_ts            2026-11-23 10:42:00+00
+
+Load by wait event type (average active sessions)
+  Wait event type  Average  Peak   p99    Share
+  ---------------  -------  -----  -----  ------
+  Lock             3.60     11.83  11.78  74.35%
+  Timeout          0.86     2.83   2.83   17.88%
+  CPU*             0.36     1.75   1.63   7.40%
+  IO               0.01     0.08   0.08   0.23%
+  Client           0.00     0.25   0.18   0.08%
+  IPC              0.00     0.17   0.12   0.06%
+
+Top queries
+  Query ID              Average  Peak   p99    Share   Query
+  --------------------  -------  -----  -----  ------  --------------------------------------------------------------------------------
+  -5437515161187323548  0.55     1.83   1.78   11.36%  SELECT count(*), pg_sleep($1) FROM builds WHERE id < $2
+  2819966809402733923   0.32     1.17   1.17   6.69%   not available
+  -8054442623989310696  0.31     1.25   1.23   6.50%   not available
+  ...
+  not attributed        3.14     10.17  10.12  64.92%
+
+Timeline (average active sessions)
+  Start (UTC)           Total  Lock   Timeout  CPU*  IO    Client  IPC
+  --------------------  -----  -----  -------  ----  ----  ------  ----
+  2026-11-23T06:29:00Z  6.42   4.67   1.33     0.42  0.00  0.00    0.00
+  2026-11-23T06:30:00Z  7.66   5.83   1.33     0.50  0.00  0.00    0.00
+  2026-11-23T06:31:00Z  6.92   5.25   1.25     0.42  0.00  0.00    0.00
+  ...
+  31 of 61 minutes have samples. The others are not listed.
+
+Notes
+  - Load is in average active sessions: the average number of sessions that were running or waiting at
+    the same time.
+  - "not attributed" is load that pg_ash could not attribute to a query, such as queries that wait for a
+    table lock. In Top queries, it is also the load of queries that were not among the top queries of a
+    minute.
+  - A query is "not available" when pg_stat_statements has no text for it, when its statement type is
+    not shown, or when Errors lists query_text.
+  - A minute without samples counts as no load, so no load does not prove that the database was idle.
+  - Only the main database on the primary is covered. Load on read replicas is not included.
+
+Read from the database in 0.05 seconds
+```
+
 ### Rollup and retention
 
 While sampling is on, Sidekiq cron jobs summarize and remove old samples:

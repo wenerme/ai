@@ -43,6 +43,8 @@ To view the automations for a project:
 1. Select  or .
    These options appear only when the project has at least one automation.
 
+To view an automation's recent runs and sessions, select the automation's name.
+
 ## Event-based automations
 
 An event-based automation runs a flow or external agent when an event occurs.

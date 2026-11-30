@@ -73,6 +73,20 @@ You should only use one control method per prefix at any given time. Mixing mult
 
 Create a [POST request](https://developers.cloudflare.com/api/resources/addressing/subresources/prefixes/subresources/bgp_prefixes/methods/create/) to add a BGP prefix. For example:
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>IP Prefixes: Write</code>
+
+</details>
+
 *Create BGP Prefixbash*
 
 ```bash

@@ -141,7 +141,12 @@ Authorization endpoint
 
 To create an authorization endpoint:
 
-1. Use <a href="https://developers.cloudflare.com/api/resources/zero_trust/subresources/gateway/subresources/proxy_endpoints/methods/create/">Create a Proxy Endpoint</a> with the following call:
+1. Use <a href="https://developers.cloudflare.com/api/resources/zero_trust/subresources/gateway/subresources/proxy_endpoints/methods/create/">Create a Proxy Endpoint</a> with the following call:<details><summary>
+
+   Required API token permissions</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+   - <code>Zero Trust Write</code></details>
 
    *Create a proxy endpointbash*
 
@@ -185,6 +190,9 @@ To create an authorization endpoint:
    Required API token permissions</summary>
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+   - <code>Individual Access App Admin</code>
+   - <code>Access: Apps Write</code>
+   - <code>Zero Trust Write</code>
    - <code>Access: Apps and Policies Write</code></details>
 
    *Add an Access applicationbash*
@@ -222,7 +230,12 @@ Source IP endpoint
 
 To create a source IP endpoint:
 
-1. Use <a href="https://developers.cloudflare.com/api/resources/zero_trust/subresources/gateway/subresources/proxy_endpoints/methods/create/">Create A Proxy Endpoint</a> with the following call:
+1. Use <a href="https://developers.cloudflare.com/api/resources/zero_trust/subresources/gateway/subresources/proxy_endpoints/methods/create/">Create A Proxy Endpoint</a> with the following call:<details><summary>
+
+   Required API token permissions</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+   - <code>Zero Trust Write</code></details>
 
    *Create a proxy endpointbash*
 
@@ -416,7 +429,13 @@ To get the domain of a proxy endpoint:
 2. Choose the proxy endpoint. Select **Edit**.
 3. In **Proxy Endpoint**, copy the domain.
 
-1) Use the [List proxy endpoints](https://developers.cloudflare.com/api/resources/zero_trust/subresources/gateway/subresources/proxy_endpoints/methods/list/) operation to get a list of your proxy endpoints and their details. For example:
+1) Use the [List proxy endpoints](https://developers.cloudflare.com/api/resources/zero_trust/subresources/gateway/subresources/proxy_endpoints/methods/list/) operation to get a list of your proxy endpoints and their details. For example:<details><summary>
+
+   Required API token permissions</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+   - <code>Zero Trust Read</code>
+   - <code>Zero Trust Write</code></details>
 
    *List proxy endpointsbash*
 

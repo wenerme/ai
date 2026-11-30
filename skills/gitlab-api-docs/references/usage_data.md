@@ -63,6 +63,7 @@ For more information, see [issue 467544](https://gitlab.com/gitlab-org/gitlab/-/
 Exports all metric definitions as a single YAML file, similar to the [Metrics Dictionary](https://metrics.gitlab.com/), for easier importing.
 
 This endpoint has a [rate limit](../rate_limits/non_configurable.md) for each IP address.
+Caches can store responses for up to one hour, so after an upgrade, the export might not include new metric definitions right away.
 
 ```plaintext
 GET /usage_data/metric_definitions

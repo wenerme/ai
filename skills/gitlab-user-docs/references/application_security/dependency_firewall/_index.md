@@ -19,7 +19,7 @@ Block packages with disallowed licenses, high vulnerability risk, or malicious c
 > are charged, and GitLab gives notice first.
 
 Use the dependency firewall to control which packages your developers and CI/CD jobs install.
-Run your package manager through the [GitLab CLI](../../../editor_extensions/gitlab_cli/_index.md)
+Run your package manager through the [GitLab CLI](https://docs.gitlab.com/cli/)
 with `glab dependency-firewall`, or its shorter alias `glab df`. GitLab checks each package
 against your dependency firewall policies before the package reaches your machine. Policies
 match packages by license, vulnerability risk, and malicious code.

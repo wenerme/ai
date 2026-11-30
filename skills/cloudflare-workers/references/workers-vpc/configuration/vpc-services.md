@@ -216,6 +216,20 @@ npx wrangler vpc service create private-api \
   --cert-verification-mode verify_full
 ```
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Connectivity Directory Admin</code>
+
+</details>
+
 *Create Workers VPC connectivity servicebash*
 
 ```bash

@@ -38,14 +38,11 @@ The table below shows the available permissions, which preset roles include them
 | Model capabilities     | Make requests to chat completions, audio, embeddings, and images                     | `Request`               | `Request`              | `Request`                 | `Request`                  |                            | ✓                    |
 | Assistants             | Create and retrieve Assistants                                                       | `Read`, `Write`         | `Read`, `Write`        | `Read`, `Write`           | `Read`, `Write`            | `Read`                     | ✓                    |
 | Threads                | Create and retrieve Threads/Messages/Runs                                            | `Read`, `Write`         | `Read`, `Write`        | `Read`, `Write`           | `Read`, `Write`            | `Read`                     | ✓                    |
-| Evals                  | Create, retrieve, and delete Evals                                                   | `Read`, `Write`         | `Read`, `Write`        | `Read`, `Write`           | `Read`, `Write`            | `Read`                     | ✓                    |
 | Fine-tuning            | Create and retrieve fine tuning jobs                                                 | `Read`, `Write`         | `Read`, `Write`        | `Read`, `Write`           | `Read`, `Write`            | `Read`                     | ✓                    |
 | Files                  | Create and retrieve files                                                            | `Read`, `Write`         | `Read`, `Write`        | `Read`, `Write`           | `Read`, `Write`            | `Read`                     | ✓                    |
 | Vector Stores          | Create and retrieve vector stores                                                    | `Read`, `Write`         | `Read`, `Write`        | `Read`, `Write`           | `Read`, `Write`            |                            | ✓                    |
 | Responses API          | Create responses                                                                     | `Read`, `Write`         | `Read`, `Write`        | `Read`, `Write`           | `Read`, `Write`            |                            | ✓                    |
-| Prompts                | Create and retrieve prompts to use as context for Responses API and Realtime API     | `Read`, `Write`         | `Read`, `Write`        | `Read`, `Write`           | `Read`, `Write`            | `Read`                     | ✓                    |
 | Webhooks               | Create and view webhooks in your project                                             | `Read`, `Write`         | `Read`                 | `Read`, `Write`           | `Read`, `Write`            | `Read`                     | ✓                    |
-| Datasets               | Create and retrieve Datasets                                                         | `Read`, `Write`         | `Read`, `Write`        | `Read`, `Write`           | `Read`, `Write`            | `Read`                     | ✓                    |
 | Apps                   | Create, manage, and submit apps for review in the Dashboard                          | `Read`, `Write`         |                        |                           |                            |                            | ✓                    |
 | Tunnels                | Inspect, use, and manage organization-scoped tunnels                                 | `Read`, `Use`, `Manage` |                        |                           |                            |                            | ✓                    |
 | Project API Keys       | Permission for a user to manage their own API keys                                   | `Read`, `Write`         | `Read`, `Write`        | `Read`, `Write`           | `Read`, `Write`            | `Read`                     | ✓                    |
@@ -53,7 +50,6 @@ The table below shows the available permissions, which preset roles include them
 | Batch                  | Create and manage batch jobs                                                         | `Read`, `Write`         | `Read`, `Write`        | `Read`, `Write`           | `Read`, `Write`            | `Read`                     |                      |
 | Service Accounts       | View and manage project service accounts                                             | `Read`, `Write`         |                        | `Read`, `Write`           |                            |                            |                      |
 | Voices                 | Create and retrieve voices                                                           | `Read`, `Write`         | `Read`, `Write`        | `Read`, `Write`           | `Read`, `Write`            | `Read`                     |                      |
-| Agent Builder          | Create and manage agents and workflows in Agent Builder                              | `Read`, `Write`         | `Read`                 | `Read`, `Write`           | `Read`, `Write`            | `Read`                     | ✓                    |
 
 
 
@@ -76,7 +72,7 @@ Allow up to **30 minutes** for role changes and group sync to propagate.
 
 2. **Create custom roles**
    Start from least privilege. For example:
-   - _Model Tester_: Models Read, Model Capabilities Request, Evals
+   - _Model Tester_: Models Read, Model Capabilities Request
    - _Model Engineer_: Model Capabilities Request, Files Read/Write, Fine-tuning
    - _App Publisher_: Apps Read, Apps Write
 

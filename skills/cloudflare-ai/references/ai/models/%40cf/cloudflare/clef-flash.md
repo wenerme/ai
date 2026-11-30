@@ -31,6 +31,8 @@ Model ID
 
 Clef-flash is a fast 9B multimodal decision model that turns a state and a schema of typed questions into decisions. It reads the state as text, JSON, images, or video, and returns a probability for every allowed option of every question.
 
+Learn how question types, probabilities, and confidence work in [Decision models](https://developers.cloudflare.com/workers-ai/concepts/decision-models/).
+
 | Model Info | |
 | --- | --- |
 | Context Window [↗](https://developers.cloudflare.com/workers-ai/platform/glossary/) | 24,576 tokens |

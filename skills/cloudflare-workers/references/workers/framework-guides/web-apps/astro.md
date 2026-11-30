@@ -167,7 +167,7 @@ If your Astro project is entirely pre-rendered, follow these steps:
    {
    	"name": "my-astro-app",
    	// Set this to today's date
-   	"compatibility_date": "2026-11-25",
+   	"compatibility_date": "2026-11-30",
    	"assets": {
    		"directory": "./dist"
    	}
@@ -177,7 +177,7 @@ If your Astro project is entirely pre-rendered, follow these steps:
    ```toml
    name = "my-astro-app"
    # Set this to today's date
-   compatibility_date = "2026-11-25"
+   compatibility_date = "2026-11-30"
 
    [assets]
    directory = "./dist"
@@ -267,7 +267,7 @@ This command installs the Cloudflare adapter and makes the appropriate changes t
        "upload_source_maps": true,
    	// Update to today's date
    	// Set this to today's date
-   	"compatibility_date": "2026-11-25",
+   	"compatibility_date": "2026-11-30",
    	"assets": {
    		"binding": "ASSETS",
    		"directory": "./dist"
@@ -283,7 +283,7 @@ This command installs the Cloudflare adapter and makes the appropriate changes t
    main = "./dist/_worker.js/index.js"
    upload_source_maps = true
    # Set this to today's date
-   compatibility_date = "2026-11-25"
+   compatibility_date = "2026-11-30"
 
    [assets]
    binding = "ASSETS"
@@ -341,7 +341,24 @@ You cannot use bindings if you're using Astro to generate a purely static site.
 
 With bindings, your Astro application can be fully integrated with the Cloudflare Developer Platform, giving you access to compute, storage, AI and more. Refer to the [bindings overview](https://developers.cloudflare.com/workers/runtime-apis/bindings/) for more information on what's available and how to configure them.
 
-The [Astro docs ↗︎](https://docs.astro.build/en/guides/integrations-guide/cloudflare/#cloudflare-runtime) provide information about how you can access them in your `locals`.
+With Astro 6 and `@astrojs/cloudflare` v13 or later, import `env` from `cloudflare:workers` to access bindings in server-rendered pages and endpoints. Refer to the [Astro docs ↗︎](https://docs.astro.build/en/guides/integrations-guide/cloudflare/#cloudflare-runtime) for more on accessing the Workers runtime.
+
+To follow this example, [add a KV binding](https://developers.cloudflare.com/kv/concepts/kv-namespaces/#bind-your-kv-namespace-in-configuration) named `MY_KV`. Run `wrangler types` to regenerate your binding types after updating your Wrangler configuration.
+
+*src/pages/index.astroastro*
+
+```astro
+---
+import { env } from "cloudflare:workers";
+
+export const prerender = false;
+const message = await env.MY_KV.get("message");
+---
+
+<p>{message ?? "No message stored."}</p>
+```
+
+If you are migrating from an earlier version that uses `Astro.locals.runtime.env`, refer to the [Astro migration guide ↗︎](https://docs.astro.build/en/guides/integrations-guide/cloudflare/#removed-astrolocalsruntime-api).
 
 ## Sessions
 
@@ -400,5 +417,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/framework-guides/web-apps/astro/#page","headline":"Astro","description":"Create an Astro application and deploy it to Cloudflare Workers with Workers Assets.","url":"https://developers.cloudflare.com/workers/framework-guides/web-apps/astro/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/framework-guides/web-apps/astro/og.png?v=071f5478c0a61a9e","dateModified":"2026-11-05","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["ssg","full-stack","Astro"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/framework-guides/web-apps/astro/#page","headline":"Astro","description":"Create an Astro application and deploy it to Cloudflare Workers with Workers Assets.","url":"https://developers.cloudflare.com/workers/framework-guides/web-apps/astro/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/framework-guides/web-apps/astro/og.png?v=071f5478c0a61a9e","dateModified":"2026-11-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["ssg","full-stack","Astro"]}
 ```

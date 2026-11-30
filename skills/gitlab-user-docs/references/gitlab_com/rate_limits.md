@@ -15,11 +15,14 @@ of the instance controls. If you do not use GitLab.com, see
 ## Rate limits by plan
 
 > [!note]
-> The limits in this section are proposed and are not in effect yet. The limits in
-> [current rate limits](#current-rate-limits) apply today and continue to apply after these
-> changes take effect. GitLab announces specific dates in advance. Before a limit is enforced,
-> GitLab runs scheduled brownout windows, when the new limit is briefly active so you can see how
-> the new limit affects your workloads.
+> The Free limits and the limit for unauthenticated traffic are in effect.
+> The Premium and Ultimate limits, and the limits for a top-level group, are proposed and are not in
+> effect yet.
+> The limits in [current rate limits](#current-rate-limits) also apply today and continue to apply
+> after these changes take effect.
+> GitLab announces specific dates in advance.
+> Before a limit is enforced, GitLab runs scheduled brownout windows, when the new limit is briefly
+> active so you can see how the new limit affects your workloads.
 
 Rate limits are becoming tier-aware. Instead of a single number for everyone, limits reflect your
 plan and apply for each user and for each top-level group. Authenticated requests receive your
@@ -183,6 +186,8 @@ the burst limit is also 2,000 requests each minute, so the two limits are the sa
 | Raw endpoint traffic for a project, commit, or file path                                                      | 300 requests each minute        |
 | Unauthenticated raw endpoint traffic for a project                                                            | 800 requests each minute        |
 | Unauthenticated traffic from an IP address                                                                    | 500 requests each minute        |
+| Requests with an expired OAuth access token, for each token                                                   | 60 requests each hour           |
+| Requests with expired OAuth access tokens from an IP address                                                  | 1,200 requests each hour        |
 | Authenticated API traffic for a user                                                                          | 2,000 requests each minute      |
 | Authenticated non-API HTTP traffic for a user                                                                 | 1,000 requests each minute      |
 | Authenticated Git HTTPS traffic for a user                                                                    | 10,000 requests each minute     |
@@ -240,6 +245,25 @@ More details are available on the rate limits for
 
 GitLab can rate-limit requests at several layers. These limits are the most
 restrictive for each IP address.
+
+### Expired OAuth access tokens
+
+An API request with an expired OAuth 2.0 access token does not count
+against the unauthenticated limit of 60 requests each hour.
+GitLab responds with `401 Unauthorized`, so your client can refresh the access token.
+
+These requests have their own limits:
+
+- 60 requests each hour for each expired access token.
+- 1,200 requests each hour from an IP address, for all expired access tokens.
+
+These limits also apply to requests to `/oauth/userinfo`, and to `/oauth/token/info`,
+which [retrieves the token information](../../api/oauth2.md#retrieve-the-token-information).
+When a client exceeds a limit, GitLab responds with `429 Too Many Requests`
+instead of `401 Unauthorized`.
+
+Requests that do not count against the unauthenticated limit, such as requests that register
+a runner, do not count against these limits either.
 
 ## Virtual registry rate limits
 

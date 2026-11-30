@@ -251,6 +251,12 @@ To authenticate using a single header:
    Required API token permissions</summary>
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+   - <code>Individual Access App Read</code>
+   - <code>Individual Access App Admin</code>
+   - <code>Access: Apps Write</code>
+   - <code>Access: Apps Read</code>
+   - <code>Zero Trust Read</code>
+   - <code>Zero Trust Write</code>
    - <code>Access: Apps and Policies Write</code>
    - <code>Access: Apps and Policies Read</code></details>
 
@@ -269,6 +275,9 @@ At least one of the following <a href="https://developers.cloudflare.com/fundame
    Required API token permissions</summary>
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+   - <code>Individual Access App Admin</code>
+   - <code>Access: Apps Write</code>
+   - <code>Zero Trust Write</code>
    - <code>Access: Apps and Policies Write</code></details>
 
    *Update an Access applicationbash*
@@ -403,7 +412,9 @@ Required API token permissions
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
+- <code>Individual Access Service Token Admin</code>
 - <code>Access: Service Tokens Write</code>
+- <code>Zero Trust Write</code>
 
 </details>
 
@@ -427,7 +438,9 @@ Required API token permissions
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
+- <code>Individual Access Service Token Admin</code>
 - <code>Access: Service Tokens Write</code>
+- <code>Zero Trust Write</code>
 
 </details>
 
@@ -516,7 +529,9 @@ Required API token permissions
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
+- <code>Individual Access Service Token Admin</code>
 - <code>Access: Service Tokens Write</code>
+- <code>Zero Trust Write</code>
 
 </details>
 
@@ -553,7 +568,9 @@ Required API token permissions
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
+- <code>Individual Access Service Token Admin</code>
 - <code>Access: Service Tokens Write</code>
+- <code>Zero Trust Write</code>
 
 </details>
 

@@ -83,10 +83,7 @@ To look up a project's hash path using a Rails console:
 
 #### From hashed path to project name
 
-Administrators can look up a project's name from its hashed relative path using:
-
-- A Rails console.
-- The `config` file in the `*.git` directory.
+Administrators can look up a project's name from its hashed relative path using a Rails console.
 
 To look up a project's name using the Rails console:
 

@@ -67,6 +67,8 @@ Required API token permissions
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
+- <code>DLS: Write</code>
+- <code>DLS: Read</code>
 - <code>DNS Read</code>
 - <code>DNS Write</code>
 
@@ -120,6 +122,7 @@ Required API token permissions
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
+- <code>DLS: Write</code>
 - <code>DNS Write</code>
 
 </details>
@@ -171,6 +174,8 @@ Required API token permissions
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
+- <code>DLS: Write</code>
+- <code>DLS: Read</code>
 - <code>DNS Read</code>
 - <code>DNS Write</code>
 
@@ -221,6 +226,8 @@ Required API token permissions
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
+- <code>DLS: Write</code>
+- <code>DLS: Read</code>
 - <code>DNS Read</code>
 - <code>DNS Write</code>
 
@@ -269,6 +276,7 @@ Required API token permissions
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
+- <code>DLS: Write</code>
 - <code>DNS Write</code>
 
 </details>
@@ -319,6 +327,7 @@ Required API token permissions
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
+- <code>DLS: Write</code>
 - <code>DNS Write</code>
 
 </details>

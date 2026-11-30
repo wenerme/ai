@@ -155,7 +155,7 @@ The examples in this document all use the project-level prefix.
 
 | Attribute | Type   | Required | Description |
 | --------- | ------ | -------- | ----------- |
-| `id`      | string | yes      | The group ID or full group path. |
+| `id`      | string | yes      | The group ID or full group path. Encode `/` in a nested path as `%2F`. |
 
 ### Project-level
 

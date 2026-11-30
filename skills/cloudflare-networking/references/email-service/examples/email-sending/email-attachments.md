@@ -105,7 +105,7 @@ async function sendInvoiceWithPDF(
 		attachments: [
 			{
 				filename: `invoice-${invoiceData.number}.pdf`,
-				content: new TextEncoder().encode(pdfContent).buffer,
+				content: pdfContent,
 				type: "application/pdf",
 				disposition: "attachment",
 			},
@@ -117,42 +117,77 @@ async function sendInvoiceWithPDF(
 	);
 }
 
-function generateInvoicePDF(invoiceData: any): string {
-	// Simple PDF generation (in practice, use a proper PDF library)
-	const pdfContent = `%PDF-1.4
-1 0 obj<< /Type /Catalog /Pages 2 0 R >>endobj
-2 0 obj<< /Type /Pages /Kids [3 0 R] /Count 1 >>endobj
-3 0 obj<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>endobj
-4 0 obj<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>endobj
-5 0 obj<< /Length 200 >>stream
-BT
-/F1 24 Tf
-50 700 Td
-(INVOICE #${invoiceData.number}) Tj
-0 -50 Td
-/F1 12 Tf
-(Customer: ${invoiceData.customerName}) Tj
-0 -20 Td
-(Date: ${new Date(invoiceData.date).toLocaleDateString()}) Tj
-0 -20 Td
-(Amount: $${invoiceData.total}) Tj
-ET
-endstream
-endobj
-xref
-0 6
-0000000000 65535 f
-0000000010 00000 n
-0000000053 00000 n
-0000000100 00000 n
-0000000200 00000 n
-0000000300 00000 n
-trailer<< /Size 6 /Root 1 0 R >>
-startxref
-400
-%%EOF`;
+function escapePDFString(value: unknown): string {
+	return String(value)
+		.replace(/\\/g, "\\\\")
+		.replace(/\(/g, "\\(")
+		.replace(/\)/g, "\\)")
+		.replace(/\r/g, "\\r")
+		.replace(/\n/g, "\\n");
+}
 
-	return pdfContent;
+function generateInvoicePDF(invoiceData: any): ArrayBuffer {
+	// Minimal PDF 1.4 generator (in practice, use a proper PDF library)
+	const encoder = new TextEncoder();
+	const stream = [
+		"BT",
+		"/F1 24 Tf",
+		"50 700 Td",
+		`(INVOICE #${escapePDFString(invoiceData.number)}) Tj`,
+		"0 -50 Td",
+		"/F1 12 Tf",
+		`(Customer: ${escapePDFString(invoiceData.customerName)}) Tj`,
+		"0 -20 Td",
+		`(Date: ${escapePDFString(new Date(invoiceData.date).toLocaleDateString())}) Tj`,
+		"0 -20 Td",
+		`(Amount: $${escapePDFString(invoiceData.total)}) Tj`,
+		"ET",
+	].join("\n");
+
+	const streamLength = encoder.encode(stream).byteLength;
+	const objects = [
+		"1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n",
+		"2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n",
+		"3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n",
+		"4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n",
+		`5 0 obj\n<< /Length ${streamLength} >>\nstream\n${stream}\nendstream\nendobj\n`,
+	];
+
+	const chunks: Uint8Array[] = [];
+	let byteOffset = 0;
+
+	const append = (text: string): void => {
+		const bytes = encoder.encode(text);
+		chunks.push(bytes);
+		byteOffset += bytes.byteLength;
+	};
+
+	append("%PDF-1.4\n");
+
+	const offsets: number[] = [];
+	for (const object of objects) {
+		offsets.push(byteOffset);
+		append(object);
+	}
+
+	const xrefOffset = byteOffset;
+	append(`xref\n0 ${objects.length + 1}\n`);
+	append("0000000000 65535 f \n");
+	for (const offset of offsets) {
+		append(`${String(offset).padStart(10, "0")} 00000 n \n`);
+	}
+	append(
+		`trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF\n`,
+	);
+
+	const pdf = new Uint8Array(byteOffset);
+	let position = 0;
+	for (const chunk of chunks) {
+		pdf.set(chunk, position);
+		position += chunk.byteLength;
+	}
+
+	return pdf.buffer;
 }
 ```
 
@@ -423,5 +458,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/email-service/examples/email-sending/email-attachments/#page","headline":"Email attachments","description":"Handle different types of email attachments including PDFs, inline images, and file uploads with validation and encoding.","url":"https://developers.cloudflare.com/email-service/examples/email-sending/email-attachments/","inLanguage":"en","image":"https://developers.cloudflare.com/email-service/examples/email-sending/email-attachments/og.png?v=55b81084399408df","dateModified":"2026-10-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/email-service/examples/email-sending/email-attachments/#page","headline":"Email attachments","description":"Handle different types of email attachments including PDFs, inline images, and file uploads with validation and encoding.","url":"https://developers.cloudflare.com/email-service/examples/email-sending/email-attachments/","inLanguage":"en","image":"https://developers.cloudflare.com/email-service/examples/email-sending/email-attachments/og.png?v=55b81084399408df","dateModified":"2026-11-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

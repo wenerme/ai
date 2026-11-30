@@ -29,7 +29,7 @@ Version 0.13.0 rearchitects the integration around a Vite plugin model. This cha
 - Bare Node.js specifiers such as `node:url` now resolve in test files.
 - `nodejs_compat_v2` and Node.js module flags are enabled automatically during tests, matching production behavior.
 - The `provide` data channel is no longer limited to \~8 KB. It now uses WebSocket messages.
-- Storage is isolated per test file instead of per test, consistent with standard Vitest behavior.
+- By default, local storage is isolated per test file instead of per test, consistent with standard Vitest behavior.
 - The Vitest UI works correctly with Workers tests.
 
 This guide covers migrating an existing project from v0.12.x to v0.13.x.
@@ -139,7 +139,15 @@ export default defineConfig({
 
 ### Remove `isolatedStorage` and `singleWorker`
 
-The `isolatedStorage` and `singleWorker` options have been removed. Storage isolation is now per test file, matching Vitest's own isolation model. The codemod copies your existing `test.poolOptions.workers` options into `cloudflareTest()`, so if you previously set either option, remove it from the `cloudflareTest()` call. To make test files share the same storage instead, pass the `--max-workers=1 --no-isolate` flags to the Vitest command in your `package.json`.
+The codemod copies your `test.poolOptions.workers` options into `cloudflareTest()`. After running it, remove `isolatedStorage` and `singleWorker`. The integration ignores both options at runtime, and TypeScript reports them as unknown properties when you specify them directly in a type-checked `cloudflareTest()` options object literal.
+
+By default, storage isolation follows Vitest's per-file model. To share local storage across test files, pass `--max-workers=1 --no-isolate` to the Vitest command in your `package.json`.
+
+Breaking change: per-test to per-file storage isolation
+
+In Vitest 3 (`@cloudflare/vitest-pool-workers` v0.12.x), `isolatedStorage: true` automatically rolled back storage after every individual `test()` or `it()` block. In Vitest 4 (v0.13.0 and later), tests within the same file share local KV, R2, D1, Durable Object, and Cache API state. Leaving `isolatedStorage: true` in place does not restore per-test rollback.
+
+If tests in the same file affect each other after migrating, refer to [Clean up state between tests in the same file](https://developers.cloudflare.com/workers/testing/vitest-integration/isolation-and-concurrency/#clean-up-state-between-tests-in-the-same-file).
 
 ## Update your test files
 
@@ -175,7 +183,7 @@ Migrate my @cloudflare/vitest-pool-workers tests from v0.12.x to v0.13.x (Vitest
 1. Run the codemod to update vitest.config.ts: `npx jscodeshift -t https://unpkg.com/@cloudflare/vitest-pool-workers/dist/codemods/vitest-v3-to-v4.mjs --parser=ts vitest.config.ts`
 2. Replace all `import { env, SELF } from "cloudflare:test"` with `import { env, exports } from "cloudflare:workers"`. Replace uses of `SELF.fetch()` with `exports.default.fetch()`.
 3. Remove all uses of `fetchMock` imported from `cloudflare:test`. Replace with direct mocks on `globalThis.fetch`, or with MSW if the project already uses it.
-4. Remove the `isolatedStorage` and `singleWorker` options from the `cloudflareTest()` configuration in vitest.config.ts (the codemod copies them over from the old config). If tests relied on shared storage across files, add `--max-workers=1 --no-isolate` to the Vitest command in package.json.
+4. Remove `isolatedStorage` and `singleWorker` from `cloudflareTest()` in `vitest.config.ts`. If tests relied on per-test rollback or shared storage across files, follow the guidance in [Remove `isolatedStorage` and `singleWorker`](#remove-isolatedstorage-and-singleworker).
 5. Update any test files affected by upstream Vitest 4 breaking changes. Refer to the migration guide at https://vitest.dev/guide/migration#vitest-4 for the full list of changes.
 ```
 
@@ -187,6 +195,7 @@ For breaking changes in Vitest 4 itself that may affect your tests, refer to the
 
 - [Write your first test](https://developers.cloudflare.com/workers/testing/vitest-integration/write-your-first-test/) - Write unit and integration tests for Workers.
 - [Configuration](https://developers.cloudflare.com/workers/testing/vitest-integration/configuration/) - Reference for the `cloudflareTest()` plugin options.
+- [Isolation and concurrency](https://developers.cloudflare.com/workers/testing/vitest-integration/isolation-and-concurrency/) - Understand per-file storage isolation and intra-file cleanup patterns.
 
 Was this helpful?
 
@@ -197,5 +206,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/testing/vitest-integration/migration-guides/migrate-from-vitest-3-to-vitest-4/#page","headline":"Migrate from Vitest 3 to Vitest 4","description":"Migrate the Workers Vitest integration from v0.12.x (Vitest 3) to v0.13.x (Vitest 4), covering configuration and test file changes.","url":"https://developers.cloudflare.com/workers/testing/vitest-integration/migration-guides/migrate-from-vitest-3-to-vitest-4/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/testing/vitest-integration/migration-guides/migrate-from-vitest-3-to-vitest-4/og.png?v=9cc6331cd697eaa2","dateModified":"2026-08-20","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/testing/vitest-integration/migration-guides/migrate-from-vitest-3-to-vitest-4/#page","headline":"Migrate from Vitest 3 to Vitest 4","description":"Migrate the Workers Vitest integration from v0.12.x (Vitest 3) to v0.13.x (Vitest 4), covering configuration and test file changes.","url":"https://developers.cloudflare.com/workers/testing/vitest-integration/migration-guides/migrate-from-vitest-3-to-vitest-4/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/testing/vitest-integration/migration-guides/migrate-from-vitest-3-to-vitest-4/og.png?v=9cc6331cd697eaa2","dateModified":"2026-11-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

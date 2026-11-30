@@ -465,6 +465,32 @@ To select a model:
   1. If you use the [classic layout](#change-the-layout-in-your-ide), select the **Chat** tab.
   1. Select a model from the dropdown list.
 
+### Select an effort level
+
+- Offering: GitLab.com, GitLab Self-Managed
+- Status: Experiment
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/634592) as an [experiment](../../policy/development_stages_support.md#experiment) in GitLab 19.7 [with a flag](../../administration/feature_flags/_index.md) named `duo_chat_effort_selection`. Disabled by default.
+
+> [!flag]
+> The availability of this feature is controlled by a feature flag.
+> For more information, see the history.
+
+Some models let you choose how much reasoning effort they spend on a request.
+Higher effort can give better answers to hard problems, but it takes longer and uses more credits.
+
+Chat remembers the level you chose for each model.
+If you switch to a model that does not offer that level, the effort is set back to **Default**.
+
+To select an effort level:
+
+1. In the model picker, select **Effort**.
+   If the selected model offers no effort levels, **Effort** is unavailable.
+1. Select **Default** to use the model's default level, or select a level.
+   The levels are the ones the model's provider supports, from lowest to highest.
+
+The effort level applies to the current conversation from your next message.
+
 ## Select an agent
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/562708) in GitLab 18.4.
@@ -638,11 +664,6 @@ so the total for one message can be higher than five.
 
 To stop web search from reaching specific domains, [block domains for web search](#block-domains-for-web-search).
 
-If web search is not allowed for your group or instance, the **Web search** toggle is turned off
-and you cannot change the toggle. A note at the bottom of the menu tells you who can allow web search.
-On GitLab.com, the toggle and note show only in projects and groups that you are a member of
-and that belong to a top-level group. For example, they do not show in your personal namespace.
-
 ### Allow web search for a group
 
 On GitLab.com, allow web search for a top-level group so users in the group can use web search
@@ -749,6 +770,12 @@ To turn web search on or off:
 1. In GitLab, open a new or existing Chat conversation.
 1. In the Chat message box, select **Add or enable** ().
 1. Turn the **Web search** toggle on or off.
+
+If web search is not allowed, the **Web search** toggle is turned off and you cannot change it.
+A note at the bottom of the menu tells you who can allow web search.
+
+On GitLab.com, the toggle and note show only in projects and groups that you are a member of and
+that are in a top-level group. They do not show in your personal namespace.
 
 ### Search services
 

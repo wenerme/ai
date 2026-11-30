@@ -68,7 +68,14 @@ Create a policy on Application B (the downstream application that will receive f
    Required API token permissions</summary>
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+   - <code>Individual Access App Read</code>
+   - <code>Individual Access App Admin</code>
+   - <code>Access: Apps Write</code>
+   - <code>Access: Apps Revoke</code>
+   - <code>Access: Apps Read</code>
    - <code>Access: Apps and Policies Revoke</code>
+   - <code>Zero Trust Read</code>
+   - <code>Zero Trust Write</code>
    - <code>Access: Apps and Policies Write</code>
    - <code>Access: Apps and Policies Read</code></details>
 
@@ -97,6 +104,9 @@ At least one of the following <a href="https://developers.cloudflare.com/fundame
    Required API token permissions</summary>
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+   - <code>Individual Access Policy Admin</code>
+   - <code>Access: Policies Write</code>
+   - <code>Zero Trust Write</code>
    - <code>Access: Apps and Policies Write</code></details>
 
    *Create an Access reusable policybash*
@@ -184,7 +194,14 @@ Create a policy on the self-hosted application (Application B):
    Required API token permissions</summary>
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+   - <code>Individual Access App Read</code>
+   - <code>Individual Access App Admin</code>
+   - <code>Access: Apps Write</code>
+   - <code>Access: Apps Revoke</code>
+   - <code>Access: Apps Read</code>
    - <code>Access: Apps and Policies Revoke</code>
+   - <code>Zero Trust Read</code>
+   - <code>Zero Trust Write</code>
    - <code>Access: Apps and Policies Write</code>
    - <code>Access: Apps and Policies Read</code></details>
 
@@ -213,6 +230,9 @@ At least one of the following <a href="https://developers.cloudflare.com/fundame
    Required API token permissions</summary>
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+   - <code>Individual Access Policy Admin</code>
+   - <code>Access: Policies Write</code>
+   - <code>Zero Trust Write</code>
    - <code>Access: Apps and Policies Write</code></details>
 
    *Create an Access reusable policybash*

@@ -1,19 +1,18 @@
-# Advanced integrations with ChatKit
+# Run ChatKit on your own server
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-When you need full control—custom authentication, data residency, on‑prem deployment, or bespoke agent orchestration—you can run ChatKit on your own infrastructure. Use OpenAI's advanced self‑hosted option to use your own server and customized ChatKit.
+Run a ChatKit server to authenticate users, store conversations, and connect the ChatKit UI to the agent that handles each message.
 
-Agent Builder-hosted ChatKit workflows are in a transition window. For new
-  ChatKit apps, build on your own server-side agent implementation with the
-  ChatKit SDKs and the Agents SDK. See [ChatKit transition guidance
-  →](https://developers.openai.com/api/docs/guides/chatkit)
+If your ChatKit app used an Agent Builder workflow, [migrate the
+  workflow](https://developers.openai.com/api/docs/guides/agent-builder/migrate-from-agent-builder) before
+  connecting your frontend to the new server.
 
 ## Run ChatKit on your own infrastructure
 
-At a high level, an advanced ChatKit integration is a process of building your own ChatKit server and adding widgets to build out your chat surface. You'll use OpenAI APIs and your ChatKit server to build a custom chat powered by OpenAI models.
+The frontend sends messages to your ChatKit endpoint. Your server checks the user's access, runs the agent, and streams its response back to the chat.
 
-![OpenAI-hosted ChatKit](https://cdn.openai.com/API/docs/images/self-hosted.png)
+![Self-hosted ChatKit](https://cdn.openai.com/API/docs/images/self-hosted.png)
 
 ## Set up your ChatKit server
 
@@ -244,21 +243,4 @@ chatkit.addEventListener("chatkit.log", (event) => {
 
 ### Options reference
 
-| Option          | Type                       | Description                                                | Default        |
-| --------------- | -------------------------- | ---------------------------------------------------------- | -------------- |
-| `apiURL`        | `string`                   | Endpoint that implements the ChatKit server protocol.      | _required_     |
-| `fetch`         | `typeof fetch`             | Override fetch calls (for custom headers or auth).         | `window.fetch` |
-| `theme`         | `"light" \| "dark"`        | UI theme.                                                  | `"light"`      |
-| `initialThread` | `string \| null`           | Thread to open on mount; `null` shows the new thread view. | `null`         |
-| `clientTools`   | `Record<string, Function>` | Client-executed tools exposed to the model.                |                |
-| `header`        | `object \| boolean`        | Header configuration or `false` to hide the header.        | `true`         |
-| `newThreadView` | `object`                   | Customize greeting text and starter prompts.               |                |
-| `messages`      | `object`                   | Configure message features (feedback, annotations, etc.).  |                |
-| `composer`      | `object`                   | Control attachments, entity tags, and placeholder text.    |                |
-| `entities`      | `object`                   | Callbacks for entity lookup, click handling, and previews. |                |
-
-### Plain-text aliases
-
-- "light" | "dark"
-- string | null
-- object | boolean
+Set `api.url` and `api.domainKey` in the options you pass to `useChatKit`. If your server requires a custom authentication header, supply `api.fetch`. See [CustomApiConfig](https://openai.github.io/chatkit-js/api/openai/chatkit/type-aliases/customapiconfig/) for the connection settings and [ChatKitOptions](https://openai.github.io/chatkit-js/api/openai/chatkit/type-aliases/chatkitoptions/) for theming, tools, and UI options.

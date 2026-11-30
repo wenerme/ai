@@ -562,6 +562,14 @@ on the primary site to give the secondary site time to catch up:
    1. [Run an integrity check](../../raketasks/check.md) to verify the integrity
       of CI artifacts, LFS objects, and uploads in file storage.
 
+To wait for database replication, the Geo log cursor, and data replication and
+verification from the command line, run `sudo gitlab-rake gitlab:geo:wait_until_replicated_and_verified`
+on the secondary site.
+The task fails if `gitlab:geo:check` reports database replication as not working.
+For an unplanned failover, skip this task and promote the secondary site directly.
+To continue a planned failover past the database replication check, set `GEO_SKIP_REPLICATION_CHECK=1`.
+The task still waits for the Geo log cursor and for data replication and verification.
+
 At this point, your secondary site contains an up-to-date copy of everything the
 primary site has, ensuring no data loss when you fail over.
 

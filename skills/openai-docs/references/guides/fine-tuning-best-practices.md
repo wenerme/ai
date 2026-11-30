@@ -198,9 +198,9 @@ Another option if you're not seeing strong fine-tuning results is to go back and
 
 ### Training vs. testing datasets
 
-After collecting your examples, split the dataset into training and test portions. The training set is for fine-tuning jobs, and the test set is for [evals](https://developers.openai.com/api/docs/guides/evals).
+After collecting your examples, split the dataset into training and test portions. The training set is for fine-tuning jobs, and the test set is for [evals](https://developers.openai.com/api/docs/guides/evaluation-best-practices).
 
-When you submit a fine-tuning job with both training and test files, we'll provide statistics on both during the course of training. These statistics give you signal on how much the model's improving. Constructing a test set early on helps you [evaluate the model after training](https://developers.openai.com/api/docs/guides/evals) by comparing with the test set benchmark.
+When you submit a fine-tuning job with both training and test files, we'll provide statistics on both during the course of training. These statistics give you signal on how much the model's improving. Constructing a test set early on helps you [evaluate the model after training](https://developers.openai.com/api/docs/guides/evaluation-best-practices) by comparing with the test set benchmark.
 
 ### Crafting prompts for training data
 

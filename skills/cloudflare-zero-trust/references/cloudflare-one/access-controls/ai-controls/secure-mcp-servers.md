@@ -163,6 +163,9 @@ The Worker will be deployed to your `*.workers.dev` subdomain at `mcp-server-cf-
    Required API token permissions</summary>
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+   - <code>Individual Access App Admin</code>
+   - <code>Access: Apps Write</code>
+   - <code>Zero Trust Write</code>
    - <code>Access: Apps and Policies Write</code></details>
 
    *Add an Access applicationbash*

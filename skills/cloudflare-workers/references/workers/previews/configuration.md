@@ -136,6 +136,7 @@ Use this table to determine where each setting belongs.
 | [Storage and data bindings](https://developers.cloudflare.com/workers/previews/resources/#resource-bindings) | Add the same binding name, pointed at a Preview-safe resource. Examples: KV, D1, R2, Hyperdrive, Vectorize, Analytics Engine, Pipelines, and Secrets Store. |
 | [D1 migrations](https://developers.cloudflare.com/workers/previews/resources/#d1-migrations) | Configure a shared staging database on the base branch. To isolate one branch, update both its Preview binding and migration configuration to use a different database. Apply migrations to the database used by the branch before deploying its Preview. |
 | [Workflows](https://developers.cloudflare.com/workers/previews/resources/#workflows) | Add a binding to an existing Workflow. Previews do not create a Workflow when you change the Workflow name. |
+| [Service bindings](https://developers.cloudflare.com/workers/previews/resources/#service-bindings) | Add `previews.services`, pointed at a dedicated non-production Worker such as `api-staging`. Service bindings always call a deployed Worker and cannot target another Worker's Preview. |
 | Queue producers | Add `previews.queues.producers`, pointed at a Preview-safe queue. |
 | `define` | Add `previews.define`. Top-level values are not inherited. |
 | `tail_consumers` | Add `previews.tail_consumers`. Top-level Tail Worker destinations are not inherited. |
@@ -148,7 +149,7 @@ If your Worker uses only top-level settings, include an empty `previews` block:
 ```jsonc
 {
   // Set this to today's date
-  "compatibility_date": "2026-11-25",
+  "compatibility_date": "2026-11-30",
   "assets": {
     "directory": "./public"
   },
@@ -158,7 +159,7 @@ If your Worker uses only top-level settings, include an empty `previews` block:
 
 ```toml
 # Set this to today's date
-compatibility_date = "2026-11-25"
+compatibility_date = "2026-11-30"
 previews = { }
 
 [assets]
@@ -167,7 +168,7 @@ directory = "./public"
 
 Do not add Queue consumers, Cron Triggers, or production routes to `previews`. These do not target Previews. For Preview hostnames, refer to [Custom domains](https://developers.cloudflare.com/workers/previews/custom-domains/).
 
-Service bindings from a Preview call the bound Worker's production deployment. For more limitations, refer to [Limitations](https://developers.cloudflare.com/workers/previews/resources/#limitations).
+Service bindings from a Preview always call a deployed Worker and cannot target another Worker's Preview. Point `previews.services` at a dedicated non-production Worker to avoid reading or writing production data. For details and workarounds, refer to [Service bindings](https://developers.cloudflare.com/workers/previews/resources/#service-bindings) and [Limitations](https://developers.cloudflare.com/workers/previews/resources/#limitations).
 
 ## Dashboard configuration
 
@@ -188,5 +189,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/previews/configuration/#page","headline":"Configuration","description":"Configure variables, secrets, and bindings for Previews — as a Base configuration for new Previews or scoped to one branch.","url":"https://developers.cloudflare.com/workers/previews/configuration/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/previews/configuration/og.png?v=757cd9bbad5852dd","dateModified":"2026-09-22","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/previews/configuration/#page","headline":"Configuration","description":"Configure variables, secrets, and bindings for Previews — as a Base configuration for new Previews or scoped to one branch.","url":"https://developers.cloudflare.com/workers/previews/configuration/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/previews/configuration/og.png?v=757cd9bbad5852dd","dateModified":"2026-11-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

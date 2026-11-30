@@ -69,6 +69,20 @@ If the target IP does not appear in the dropdown, go to **Networking** > **Route
 
 Make a `POST` request to the [Infrastructure Access Targets](https://developers.cloudflare.com/api/resources/zero_trust/subresources/access/subresources/infrastructure/subresources/targets/methods/create/) endpoint:
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
+
 *Create new targetbash*
 
 ```bash
@@ -325,6 +339,9 @@ Required API token permissions
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
+- <code>Individual Access Policy Admin</code>
+- <code>Access: Policies Write</code>
+- <code>Zero Trust Write</code>
 - <code>Access: Apps and Policies Write</code>
 
 </details>

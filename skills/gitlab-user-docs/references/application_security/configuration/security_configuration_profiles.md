@@ -18,7 +18,8 @@ With profiles, you can apply the same scanner settings to multiple projects at o
 <i class="fa-youtube-play" aria-hidden="true"></i>
 For an overview, see [Introducing security configuration profiles](https://www.youtube.com/watch?v=QbnLGzTEqGI).
 
-When you apply a profile to a group, it is applied to each individual project within that group. Profiles are not attached to the group itself, and there is no inheritance between profiles or subgroups.
+When you apply a profile to a group, GitLab applies it to each project in the group and its subgroups.
+Profiles are not attached to the group itself, so projects that you add to the group later do not get the profile.
 
 You can use two kinds of profiles:
 
@@ -51,7 +52,6 @@ To see which projects each scanner covers, view the
 ## Apply profiles
 
 You can apply any default or custom profile to subgroups and projects.
-When you apply a profile to a subgroup, it applies to every project or subgroup.
 
 Prerequisites:
 
@@ -103,7 +103,8 @@ To save time, you can apply security profiles to multiple projects and subgroups
 
 To disable a scanner for the selected projects, select **Disable for all**.
 
-For the profile to run, first meet the [automated triage and remediation profile prerequisites](#automated-triage-and-remediation-profile).
+An automated triage and remediation profile runs only after you meet the
+[automated triage and remediation profile prerequisites](#automated-triage-and-remediation-profile).
 
 To apply an automated triage and remediation profile to multiple projects and subgroups:
 
@@ -153,7 +154,7 @@ To apply an automated triage and remediation profile:
    - To pick the projects, select **Choose projects and a profile** > **Start advanced setup**.
      Select the projects, then choose a profile.
 1. On the **Review capabilities** step, check which capabilities can run.
-   Capabilities under **Won't run yet** are turned off for the top-level group.
+   Capabilities under **Off for** `<top-level group name>` are turned off for that group.
    You can still apply the profile, but those capabilities don't run until they are
    [turned on for the top-level group](../../duo_agent_platform/flows/foundational_flows/_index.md#turn-foundational-flows-on-or-off).
 1. Review the configuration, then select **Apply configuration**.
@@ -209,6 +210,7 @@ By default, the profile replaces any other profile of the same scan type on ever
 To change this behavior, set the `mode` argument of the `securityScanProfileAttach` mutation to a
 [`SecurityScanProfileAttachMode`](../../../api/graphql/reference/enums.md#securityscanprofileattachmode) value.
 For example, to apply a profile only to projects that don't have one yet, use `FILL_PROFILE_GAPS`.
+To also skip projects that already have scan coverage for the profile's scan type, use `FILL_SCAN_GAPS`.
 
 In `FILL_SCAN_GAPS` mode, a project has scan coverage for a scan type when it has an
 [`analyzerStatuses`](../../../api/graphql/reference/objects.md#analyzerprojectstatustype) entry for
@@ -294,10 +296,10 @@ and run. You can also create a profile and configure it yourself.
 
 > [!note]
 > A project can have both the dependency scanning auto-remediation profile and a triage and
-> remediation profile attached at the same time. In that situation, GitLab only uses the profile that
+> remediation profile attached at the same time. In that situation, GitLab uses only the profile that
 > was applied first. The configuration for the other profile is ignored.
 >
-> Most of these flows are AI-powered and consume [GitLab Credits](../../../subscriptions/gitlab_credits.md).
+> Most of these flows are AI-native and consume [GitLab Credits](../../../subscriptions/gitlab_credits.md).
 > Consumption scales with the number of findings.
 
 Prerequisites:
@@ -440,7 +442,7 @@ You can create secret detection, SAST, and dependency scanning profiles in the U
 
 Prerequisites:
 
-- The Maintainer or Security Manager role for the top-level group.
+- The Security Manager, Maintainer, or Owner role for the top-level group.
 
 To create a custom profile in the UI:
 
@@ -493,7 +495,7 @@ For more information about each setting, see [secret detection](../secret_detect
 | `logOptions` | **Log options** | Options passed to `git log` to control the commit range scanned. | `SECRET_DETECTION_LOG_OPTIONS` |
 | `excludedPaths` | **Paths to exclude** | Glob paths excluded from the scan. | `SECRET_DETECTION_EXCLUDED_PATHS` |
 | `rulesetGitReference` | **Ruleset Git reference** | Git reference of the remote ruleset configuration to use. | `SECRET_DETECTION_RULESET_GIT_REFERENCE` |
-| `runnerTags` | **Runner tags** | Runner tags for the jobs the profile adds to pipelines. Overrides [`default:tags`](../../../ci/yaml/_index.md#default). | None. Sets the job [`tags`](../../../ci/yaml/_index.md#tags) keyword. |
+| `runnerTags` | **Runner tags** | Runner tags for the jobs the profile adds to pipelines. Overrides [`default:tags`](../../../ci/yaml/_index.md#default). Up to 20 tags, each up to 255 characters. Tags cannot contain commas or CI/CD variables. | None. Sets the job [`tags`](../../../ci/yaml/_index.md#tags) keyword. |
 
 For example, to create a secret detection profile with a customized merge request pipeline trigger:
 
@@ -540,7 +542,7 @@ For more information about each setting, see [SAST](../sast/_index.md).
 | `excludedPaths` | **Paths to exclude** | Glob paths excluded from the scan. | `SAST_EXCLUDED_PATHS` |
 | `advancedSastPartialScan` | **Advanced SAST partial scanning** (Enabled, Disabled) | Controls [diff-based scanning](../sast/gitlab_advanced_sast.md) for GitLab Advanced SAST. Set to `DIFFERENTIAL` or `DISABLED`. | `ADVANCED_SAST_PARTIAL_SCAN` |
 | `gitlabAdvSastIncrScan` | **Advanced SAST incremental scanning** | Whether [incremental scanning](../sast/gitlab_advanced_sast.md) is enabled for GitLab Advanced SAST. | `GITLAB_ADV_SAST_INCR_SCAN` |
-| `runnerTags` | **Runner tags** | Runner tags for the jobs the profile adds to pipelines. Overrides [`default:tags`](../../../ci/yaml/_index.md#default). | None. Sets the job [`tags`](../../../ci/yaml/_index.md#tags) keyword. |
+| `runnerTags` | **Runner tags** | Runner tags for the jobs the profile adds to pipelines. Overrides [`default:tags`](../../../ci/yaml/_index.md#default). Up to 20 tags, each up to 255 characters. Tags cannot contain commas or CI/CD variables. | None. Sets the job [`tags`](../../../ci/yaml/_index.md#tags) keyword. |
 
 For example, to create a SAST profile with a customized merge request pipeline trigger:
 
@@ -606,7 +608,7 @@ For more information about each setting, see [dependency scanning](../dependency
 | `pipIndexUrl` | **pip index URL** | Base URL of the Python Package Index. | `PIP_INDEX_URL` |
 | `pipExtraIndexUrl` | **pip extra index URLs** | Additional URLs of Python package indexes to use in addition to `pipIndexUrl`. | `PIP_EXTRA_INDEX_URL` |
 | `searchIgnoreHiddenDirs` | **Ignore hidden directories** | Whether to ignore hidden directories when the analyzer searches for supported files. | `SEARCH_IGNORE_HIDDEN_DIRS` |
-| `runnerTags` | **Runner tags** | Runner tags for the jobs the profile adds to pipelines. Overrides [`default:tags`](../../../ci/yaml/_index.md#default). | None. Sets the job [`tags`](../../../ci/yaml/_index.md#tags) keyword. |
+| `runnerTags` | **Runner tags** | Runner tags for the jobs the profile adds to pipelines. Overrides [`default:tags`](../../../ci/yaml/_index.md#default). Up to 20 tags, each up to 255 characters. Tags cannot contain commas or CI/CD variables. | None. Sets the job [`tags`](../../../ci/yaml/_index.md#tags) keyword. |
 
 For example, to create a dependency scanning profile with a customized merge request pipeline trigger:
 
@@ -650,8 +652,5 @@ This can occur when a project uses legacy settings while also being assigned a n
 
 To resolve this issue:
 
-1. Check the **Security Configuration** page for the most accurate current profile state.
+1. Check the **Security configuration** page for the most accurate current profile state.
 1. If needed, remove legacy scanner configurations from your `.gitlab-ci.yml` file to rely solely on the profile-based configuration.
-
-> [!note]
-> The inventory tooltip is being refined to reflect the combined status of both legacy and profile-based settings.

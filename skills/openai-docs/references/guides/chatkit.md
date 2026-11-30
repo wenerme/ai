@@ -2,59 +2,116 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-ChatKit is the best way to build agentic chat experiences. Whether you’re building an internal knowledge base assistant, HR onboarding helper, research companion, shopping or scheduling assistant, troubleshooting bot, financial planning advisor, or support agent, ChatKit provides a customizable chat embed to handle all user experience details.
-
-Use ChatKit's embeddable UI widgets, customizable prompts, tool‑invocation support, file attachments, and chain‑of‑thought visualizations to build agents without reinventing the chat UI.
+ChatKit provides an embeddable chat UI for your agent. It supports file attachments, interactive widgets, and tool calls.
 
 ## Overview
 
-Choose between two ChatKit paths:
+Run ChatKit on your own infrastructure with the [custom server integration](https://developers.openai.com/api/docs/guides/custom-chatkit). Use the ChatKit Python SDK to connect it to a server-side agent, including one built with the [Agents SDK](https://developers.openai.com/api/docs/guides/agents).
 
-- **Custom server integration**. Run ChatKit on your own infrastructure. Use the ChatKit Python SDK and connect to any agentic service, including one built with the [Agents SDK](https://developers.openai.com/api/docs/guides/agents). Use widgets to build the frontend.
-- **Existing Agent Builder-hosted integration**. If you already use ChatKit with an Agent Builder workflow, you can keep using that hosted workflow during the Agent Builder transition window.
-
-OpenAI is deprecating Agent Builder. Existing users can continue using it
-  during the transition window, and the product is scheduled to shut down on
-  November 30, 2026. ChatKit is still available. For new work or migration
-  planning, use [advanced ChatKit integrations](https://developers.openai.com/api/docs/guides/custom-chatkit)
-  with your own server-side agent implementation, and see [Migrate from Agent
-  Builder](https://developers.openai.com/api/docs/guides/agent-builder/migrate-from-agent-builder) for Agent
-  Builder transition guidance.
+Agent Builder shut down on November 30, 2026. ChatKit remains available. If
+  your ChatKit app uses an Agent Builder workflow ID, see [Migrate from Agent
+  Builder](https://developers.openai.com/api/docs/guides/agent-builder/migrate-from-agent-builder) and move
+  the app to a [custom server integration](https://developers.openai.com/api/docs/guides/custom-chatkit).
 
 ## Get started with ChatKit
 
 - **[Custom server integration](https://developers.openai.com/api/docs/guides/custom-chatkit)**: Use any server and the ChatKit SDKs to build your own custom ChatKit user experience
-- **[Existing hosted workflow](#embed-chatkit-in-your-frontend)**: Connect ChatKit to an existing Agent Builder workflow during the transition window
 
 ## Embed ChatKit in your frontend
 
-Use this path only if you already have an Agent Builder workflow that backs your ChatKit implementation. For new ChatKit apps, or when migrating before Agent Builder shuts down, use the [advanced integration](https://developers.openai.com/api/docs/guides/custom-chatkit) to connect ChatKit to your own server-side agent implementation.
+Use the [custom server integration](https://developers.openai.com/api/docs/guides/custom-chatkit) to connect the ChatKit UI to your backend. Authenticate each user on your server and restrict access to their threads and files.
 
-At a high level, setting up ChatKit with an existing hosted workflow is a three-step process. Open your existing workflow while Agent Builder remains available. Then set up ChatKit and add features to build your chat experience.
+1. In your project directory, install the ChatKit React bindings:
+
+   Install the ChatKit React bindings
+
+```bash
+npm install @openai/chatkit-react
+```
+
+
+2. Add the ChatKit JS script to your page. Drop this snippet into your page’s `<head>` or wherever you load scripts, and the browser will fetch and run ChatKit for you.
+
+   index.html
+
+```html
+<script
+src="https://cdn.platform.openai.com/deployments/chatkit/chatkit.js"
+async
+></script>
+```
+
+
+3. Import `ChatKit` and `useChatKit` from `@openai/chatkit-react`. In your React component, call `useChatKit` with `api.url` set to the endpoint your server exposes (for example, `/chatkit`). Set `api.domainKey` to a nonempty development value on localhost. For production, [register your frontend domain](https://platform.openai.com/settings/organization/security/domain-allowlist) and use the public domain key issued for it. Keep your OpenAI API key on the server.
+4. Pass the hook's `control` to the `ChatKit` component, give the component a visible height, and send a message. Check that your endpoint receives the request and the reply appears in the chat. See the [React component in the customer support example](https://github.com/openai/openai-chatkit-advanced-samples/blob/9729a1c05411f10bd02c2a0780b23c443d5415d6/examples/customer-support/frontend/src/components/ChatKitPanel.tsx#L66-L125).
+
+To try a complete integration, follow the [customer support quickstart](https://github.com/openai/openai-chatkit-advanced-samples/tree/main/examples/customer-support#quickstart-overview). Install `uv` and set `OPENAI_API_KEY` in the terminal that runs the backend. From `examples/customer-support`, install the example's dependencies with `npm install`, then run `npm start`. The React app proxies requests to the Python server at `/support/chatkit`. Ask the agent about your seat assignment to verify the connection.
+
+## Customize ChatKit
+
+See the [custom theming](https://developers.openai.com/api/docs/guides/chatkit-themes), [widgets](https://developers.openai.com/api/docs/guides/chatkit-widgets), and [actions](https://developers.openai.com/api/docs/guides/chatkit-actions) docs to learn more about how ChatKit works. Or explore the following resources to test your chat, iterate on prompts, and add widgets and tools.
+
+### Build your implementation
+
+[ChatKit docs on GitHub](https://openai.github.io/chatkit-python)
+
+Learn to handle authentication, add theming and customization, and more.
+
+
+[ChatKit Python SDK](https://github.com/openai/chatkit-python)
+
+Add server-side storage, access control, tools, and other backend functionality.
 
 
 
-![OpenAI-hosted
-ChatKit](https://cdn.openai.com/API/docs/images/openai-hosted.png)
+[ChatKit JS SDK](https://github.com/openai/chatkit-js)
 
-### 1. Use an existing hosted workflow
+Check out the ChatKit JS repo.
 
-Open your existing workflow in [Agent Builder](https://developers.openai.com/api/docs/guides/agent-builder). You'll get a workflow ID. For transition planning, see [Migrate from Agent Builder](https://developers.openai.com/api/docs/guides/agent-builder/migrate-from-agent-builder).
 
-The chat embedded in your frontend will point to the workflow you select.
 
-### 2. Set up ChatKit in your product
+### Explore ChatKit UI
 
-To set up ChatKit, you'll create a ChatKit session and a server endpoint, pass in your workflow ID, exchange the client secret, and add a script to embed ChatKit on your site.
+[chatkit.world](https://chatkit.world)
 
-**Important Security Note:** When creating a ChatKit session, you must pass in a `user` parameter, which should be unique for each individual end user. Your server must
-authenticate your application's users and pass a unique identifier for them in this parameter.
+Play with an interactive demo of ChatKit.
 
-1. On your server, generate a client token.
 
-   Create a ChatKit session through the OpenAI API and return its client secret. The Python and Ruby examples include an authenticated HTTP endpoint; the TypeScript, Go, and Java examples provide the session-creation helper for your endpoint:
 
-   Server: create a ChatKit session
+[Widget builder](https://widgets.chatkit.studio)
+
+Browse available widgets.
+
+
+
+[ChatKit playground](https://chatkit.studio/playground)
+
+Play with an interactive demo to learn by doing.
+
+
+
+### See working examples
+
+[Samples on GitHub](https://github.com/openai/openai-chatkit-advanced-samples)
+
+See working examples of ChatKit and get inspired.
+
+
+
+## Next steps
+
+Use [workflow evaluations](https://developers.openai.com/api/docs/guides/agent-evals) to test your agent before deploying changes.
+
+## Migrate an existing hosted integration
+
+If you previously used Agent Builder, look for a workflow ID in your server's session request and a client secret exchange in your frontend. Replace that integration with a connection to your own ChatKit endpoint. Configure authentication and thread storage on the new server, then test a new conversation and reopen it as the same user.
+
+<details>
+<summary>Historical examples of an Agent Builder integration</summary>
+
+Use these examples only to locate the hosted session dependency in existing code. The Java example used the Maven dependency `com.openai:openai-java:4.105.0`. The Go example used the module installed with `go get github.com/openai/openai-go/v3@v3.106.0`.
+
+Legacy server request with an Agent Builder workflow ID
 
 ```typescript
 export default async function getChatKitSessionToken(deviceId: string) {
@@ -260,42 +317,7 @@ server.start
 ```
 
 
-   For Ruby, install WEBrick with `gem install webrick`.
-
-   For Go, run `go get github.com/openai/openai-go/v3@v3.105.0`. For Java, add the Maven dependency `com.openai:openai-java:4.105.0`.
-
-   Set `OPENAI_API_KEY` and use your workflow ID. For the Python and Ruby services, also set `CHATKIT_AUTHENTICATED_USERS`. The latter value is a JSON map from your application's bearer tokens to stable user IDs. In production, replace this environment-backed map with your application's authentication or session lookup.
-
-2. Return the client secret from your server endpoint to your frontend.
-
-   The client secret is the credential that your ChatKit frontend uses to open or refresh the chat session. You don't store it; you immediately hand it off to the ChatKit client library.
-
-   See the [chatkit-js repo](https://github.com/openai/chatkit-js) on GitHub.
-
-3. In your project directory, install the ChatKit React bindings:
-
-   Install the ChatKit React bindings
-
-```bash
-npm install @openai/chatkit-react
-```
-
-
-4. Add the ChatKit JS script to your page. Drop this snippet into your page’s `<head>` or wherever you load scripts, and the browser will fetch and run ChatKit for you.
-
-   index.html
-
-```html
-<script
-src="https://cdn.platform.openai.com/deployments/chatkit/chatkit.js"
-async
-></script>
-```
-
-
-5. Render ChatKit in your UI. Pass the React `MyChat` component a `getAppAuthToken` function that returns the current user's bearer token. If you use the TypeScript tab, make the same function available in the snippet's scope. This code sends that credential to your server, fetches the client secret, and mounts a live chat widget connected to your workflow.
-
-   Your frontend code
+Legacy frontend client secret exchange
 
 ```typescript
 const chatkit = document.getElementById("my-chat");
@@ -357,64 +379,4 @@ import { ChatKit, useChatKit } from '@openai/chatkit-react';
    }
 ```
 
-
-### 3. Build and iterate
-
-See the [custom theming](https://developers.openai.com/api/docs/guides/chatkit-themes), [widgets](https://developers.openai.com/api/docs/guides/chatkit-widgets), and [actions](https://developers.openai.com/api/docs/guides/chatkit-actions) docs to learn more about how ChatKit works. Or explore the following resources to test your chat, iterate on prompts, and add widgets and tools.
-
-#### Build your implementation
-
-[ChatKit docs on GitHub](https://openai.github.io/chatkit-python)
-
-Learn to handle authentication, add theming and customization, and more.
-
-
-[ChatKit Python SDK](https://github.com/openai/chatkit-python)
-
-Add server-side storage, access control, tools, and other backend functionality.
-
-
-
-[ChatKit JS SDK](https://github.com/openai/chatkit-js)
-
-Check out the ChatKit JS repo.
-
-
-
-#### Explore ChatKit UI
-
-[chatkit.world](https://chatkit.world)
-
-Play with an interactive demo of ChatKit.
-
-
-
-[Widget builder](https://widgets.chatkit.studio)
-
-Browse available widgets.
-
-
-
-[ChatKit playground](https://chatkit.studio/playground)
-
-Play with an interactive demo to learn by doing.
-
-
-
-#### See working examples
-
-[Samples on GitHub](https://github.com/openai/openai-chatkit-advanced-samples)
-
-See working examples of ChatKit and get inspired.
-
-
-
-[Starter app repo](https://github.com/openai/openai-chatkit-starter-app)
-
-Clone a repo to start with a fully working template.
-
-
-
-## Next steps
-
-When you're happy with your ChatKit implementation, learn how to optimize it with [evals](https://developers.openai.com/api/docs/guides/agent-evals). For new ChatKit apps, or to move an existing ChatKit app off an Agent Builder-hosted workflow, see the [advanced integration docs](https://developers.openai.com/api/docs/guides/custom-chatkit).
+</details>

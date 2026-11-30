@@ -93,6 +93,20 @@ If the target IP does not appear in the dropdown, go to **Networking** > **Route
 
 Make a `POST` request to the [Infrastructure Access Targets](https://developers.cloudflare.com/api/resources/zero_trust/subresources/access/subresources/infrastructure/subresources/targets/methods/create/) endpoint:
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
+
 *Create new targetbash*
 
 ```bash
@@ -190,6 +204,9 @@ Required API token permissions
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
+- <code>Individual Access App Admin</code>
+- <code>Access: Apps Write</code>
+- <code>Zero Trust Write</code>
 - <code>Access: Apps and Policies Write</code>
 
 </details>
@@ -375,6 +392,7 @@ Required API token permissions
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
 - <code>Access: SSH Auditing Write</code>
+- <code>Zero Trust Write</code>
 
 </details>
 
@@ -400,6 +418,8 @@ At least one of the following <a href="https://developers.cloudflare.com/fundame
 
 - <code>Access: SSH Auditing Write</code>
 - <code>Access: SSH Auditing Read</code>
+- <code>Zero Trust Read</code>
+- <code>Zero Trust Write</code>
 
 </details>
 
@@ -557,6 +577,20 @@ To turn off SSH command logging, delete your uploaded public key:
 Cloudflare will stop logging SSH commands to your targets.
 
 To delete the SSH encryption public key using the [API](https://developers.cloudflare.com/api/resources/zero_trust/subresources/gateway/subresources/audit_ssh_settings/methods/update/):
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
 
 *Update Zero Trust SSH settingsbash*
 

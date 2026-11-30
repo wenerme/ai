@@ -34,6 +34,8 @@ Calling the provider directly? Use the provider's model name instead, including 
 
 Jev 1.13 is TypeSafe's structured evaluation model. It evaluates one state against typed Noul, Choice, and Score questions and returns calibrated answers with probabilities and confidence. Image inputs are beta and dreamer-ready, not recommended for production.
 
+Learn how question types, probabilities, and confidence work in [Decision models](https://developers.cloudflare.com/workers-ai/concepts/decision-models/).
+
 | Model Info | |
 | --- | --- |
 | Context Window [↗](https://developers.cloudflare.com/workers-ai/platform/glossary/) | 32,000 tokens |

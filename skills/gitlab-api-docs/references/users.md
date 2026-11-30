@@ -1034,7 +1034,7 @@ Uploads an avatar for yourself.
 Prerequisites:
 
 - You must be authenticated.
-- Your file must be 200 KB or smaller. The ideal image size is 192 x 192 pixels.
+- Your file must be 200 KiB or smaller. The ideal image size is 192 x 192 pixels.
 - The image must be one of the following file types:
   - `.avif`
   - `.bmp`

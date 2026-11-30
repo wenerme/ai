@@ -67,7 +67,7 @@ Supervised fine-tuning has four major parts:
   better than a base model.
   
 
-  [Set up evals →](https://developers.openai.com/api/docs/guides/evals)
+  [Set up evals →](https://developers.openai.com/api/docs/guides/evaluation-best-practices)
 
 ## Build your dataset
 
@@ -77,7 +77,7 @@ Build a robust, representative dataset to get useful results from a fine-tuned m
 
 - The minimum number of examples you can provide for fine-tuning is 10
 - We see improvements from fine-tuning on 50–100 examples, but the right number for you varies greatly and depends on the use case
-- We recommend starting with 50 well-crafted demonstrations and [evaluating the results](https://developers.openai.com/api/docs/guides/evals)
+- We recommend starting with 50 well-crafted demonstrations and [evaluating the results](https://developers.openai.com/api/docs/guides/evaluation-best-practices)
 
 If performance improves with 50 good examples, try adding examples to see further results. If 50 examples have no impact, rethink your task or prompt before adding training data.
 
@@ -85,7 +85,7 @@ If performance improves with 50 good examples, try adding examples to see furthe
 
 - Whatever prompts and outputs you expect in your application, as realistic as possible
 - Specific, clear questions and answers
-- Use historical data, expert data, logged data, or [other types of collected data](https://developers.openai.com/api/docs/guides/evals)
+- Use historical data, expert data, logged data, or [other types of collected data](https://developers.openai.com/api/docs/guides/evaluation-best-practices)
 
 ### Formatting your data
 
@@ -367,9 +367,9 @@ Use the approaches below to check how your fine-tuned model performs. Adjust you
 
 ### Compare to evals
 
-To see if your fine-tuned model performs better than the original base model, [use evals](https://developers.openai.com/api/docs/guides/evals). Before running your fine-tuning job, carve out data from the same training dataset you collected in step 1. This holdout data acts as a control group when you use it for evals. Make sure the training and holdout data have roughly the same diversity of user input types and model responses.
+To see if your fine-tuned model performs better than the original base model, [use evals](https://developers.openai.com/api/docs/guides/evaluation-best-practices). Before running your fine-tuning job, carve out data from the same training dataset you collected in step 1. This holdout data acts as a control group when you use it for evals. Make sure the training and holdout data have roughly the same diversity of user input types and model responses.
 
-[Learn more about running evals](https://developers.openai.com/api/docs/guides/evals).
+[Learn more about running evals](https://developers.openai.com/api/docs/guides/evaluation-best-practices).
 
 ### Monitor the status
 

@@ -40,8 +40,14 @@ Required API token permissions
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
+- <code>Account Custom Error Rules Write</code>
+- <code>Account Custom Error Rules Read</code>
 - <code>Response Compression Write</code>
 - <code>Response Compression Read</code>
+- <code>Account Custom Pages Write</code>
+- <code>Account Custom Pages Read</code>
+- <code>Custom Pages Write</code>
+- <code>Custom Pages Read</code>
 - <code>Config Settings Write</code>
 - <code>Config Settings Read</code>
 - <code>Dynamic URL Redirects Write</code>
@@ -174,7 +180,10 @@ Required API token permissions
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
+- <code>Account Custom Error Rules Write</code>
 - <code>Response Compression Write</code>
+- <code>Account Custom Pages Write</code>
+- <code>Custom Pages Write</code>
 - <code>Config Settings Write</code>
 - <code>Dynamic URL Redirects Write</code>
 - <code>Cache Settings Write</code>

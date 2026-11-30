@@ -176,20 +176,167 @@ guide](/docs/files#prompt-guide).
 
 ## Long context optimizations  {% id="long-context-optimizations" %}
 
-The primary optimization when working with long context and the Gemini
-models is to use [context
-caching](/docs/caching). Beyond the previous
-impossibility of processing lots of tokens in a single request, the other main
-constraint was the cost. If you have a "chat with your data" app where a user
-uploads 10 PDFs, a video, and some work documents, you would historically have
-to work with a more complex retrieval augmented generation (RAG) tool /
-framework in order to process these requests and pay a significant amount for
-tokens moved into the context window. Now, you can cache the files the user
-uploads and pay to store them on a per hour basis. The input / output cost per
-request with Gemini Flash for example is ~4x less than the standard
-input / output cost, so if
-the user chats with their data enough, it becomes a huge cost saving for you as
-the developer.
+The primary optimization for long-context workloads is
+[context caching](/docs/caching). When an application repeatedly queries large
+PDFs, codebases, or videos, resending those tokens on every turn raises input
+costs.
+
+On Gemini 4 models, [implicit caching](/docs/caching#implicit-caching) activates
+once a shared prompt prefix reaches 4,096 tokens. Matching prefixes receive a
+95% input token discount with no storage fees and no cache lifecycle code.
+Upload reusable files once with the [Files API](/docs/files), place them before
+your variable query text, and keep their order fixed across turns. For more
+guidance on caching uploaded media, see
+[Files API and multimodal context](/docs/caching#files-api).
+
+The following example uploads two PDFs once and places them in a fixed order
+before each question. Check `usage.total_cached_tokens` on the second call to
+verify the cache hit:
+
+{% tabs %}
+  {% tab label="Python" %}
+  ```python
+  from google import genai
+  
+  client = genai.Client()
+  
+  # Upload reusable files once with the Files API.
+  manual = client.files.upload(file="manual.pdf")
+  appendix = client.files.upload(file="appendix.pdf")
+  
+  # Keep the system instruction and file order fixed across turns.
+  system_instruction = "Answer questions concisely using only the uploaded documents."
+  shared_files = [
+      {"type": "document", "uri": manual.uri, "mime_type": manual.mime_type},
+      {"type": "document", "uri": appendix.uri, "mime_type": appendix.mime_type},
+  ]
+  
+  for question in [
+      "Summarize the refund policy.",
+      "List the regional SLA terms in the appendix.",
+  ]:
+      interaction = client.interactions.create(
+          model="gemini-4-neon",
+          system_instruction=system_instruction,
+          input=[*shared_files, {"type": "text", "text": question}],
+      )
+      print("Answer:", interaction.output_text)
+      print("Cached tokens:", interaction.usage.total_cached_tokens or 0)
+  ```
+
+  {% /tab %}
+
+  {% tab label="JavaScript" %}
+  ```javascript
+  import { GoogleGenAI } from "@google/genai";
+  
+  const ai = new GoogleGenAI({});
+  
+  async function main() {
+    // Upload reusable files once with the Files API.
+    const manual = await ai.files.upload({
+      file: "manual.pdf",
+      config: { mimeType: "application/pdf" },
+    });
+    const appendix = await ai.files.upload({
+      file: "appendix.pdf",
+      config: { mimeType: "application/pdf" },
+    });
+  
+    // Keep the system instruction and file order fixed across turns.
+    const systemInstruction =
+      "Answer questions concisely using only the uploaded documents.";
+    const sharedFiles = [
+      { type: "document", uri: manual.uri, mime_type: manual.mimeType },
+      { type: "document", uri: appendix.uri, mime_type: appendix.mimeType },
+    ];
+  
+    const questions = [
+      "Summarize the refund policy.",
+      "List the regional SLA terms in the appendix.",
+    ];
+  
+    for (const question of questions) {
+      const interaction = await ai.interactions.create({
+        model: "gemini-4-neon",
+        system_instruction: systemInstruction,
+        input: [...sharedFiles, { type: "text", text: question }],
+      });
+      console.log("Answer:", interaction.output_text);
+      console.log("Cached tokens:", interaction.usage?.total_cached_tokens ?? 0);
+    }
+  }
+  
+  await main();
+  ```
+
+  {% /tab %}
+
+  {% tab label="REST" %}
+  ```bash
+  upload_pdf() {
+    local path="$1"
+    local num_bytes
+    num_bytes=$(wc -c < "$path" | tr -d ' ')
+  
+    local upload_url
+    upload_url=$(jq -n --arg name "$path" '{file: {display_name: $name}}' \
+      | curl -s -D - -o /dev/null -X POST "https://generativelanguage.googleapis.com/upload/v1beta/files" \
+          -H "x-goog-api-key: $GEMINI_API_KEY" \
+          -H "X-Goog-Upload-Protocol: resumable" \
+          -H "X-Goog-Upload-Command: start" \
+          -H "X-Goog-Upload-Header-Content-Length: $num_bytes" \
+          -H "X-Goog-Upload-Header-Content-Type: application/pdf" \
+          -H "Content-Type: application/json" \
+          -d @- \
+      | grep -i '^x-goog-upload-url:' | awk '{print $2}' | tr -d '\r')
+  
+    curl -s -X POST "$upload_url" \
+      -H "Content-Length: $num_bytes" \
+      -H "X-Goog-Upload-Offset: 0" \
+      -H "X-Goog-Upload-Command: upload, finalize" \
+      --data-binary "@$path" | jq -r '.file.uri'
+  }
+  
+  # Upload reusable files once with the Files API.
+  MANUAL_URI=$(upload_pdf "manual.pdf")
+  APPENDIX_URI=$(upload_pdf "appendix.pdf")
+  SYSTEM_INSTRUCTION="Answer questions concisely using only the uploaded documents."
+  
+  # Keep the system instruction and file order fixed before each variable query.
+  for QUESTION in \
+    "Summarize the refund policy." \
+    "List the regional SLA terms in the appendix."
+  do
+    jq -n \
+      --arg sys "$SYSTEM_INSTRUCTION" \
+      --arg manual "$MANUAL_URI" \
+      --arg appendix "$APPENDIX_URI" \
+      --arg q "$QUESTION" \
+      '{
+        model: "gemini-4-neon",
+        system_instruction: $sys,
+        input: [
+          { type: "document", uri: $manual, mime_type: "application/pdf" },
+          { type: "document", uri: $appendix, mime_type: "application/pdf" },
+          { type: "text", text: $q }
+        ]
+      }' \
+    | curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+        -H "x-goog-api-key: $GEMINI_API_KEY" \
+        -H "Content-Type: application/json" \
+        -d @- \
+    | jq '{cached_tokens: (.usage.total_cached_tokens // 0)}'
+  done
+  ```
+
+  {% /tab %}
+
+{% /tabs %}
+
+Gemini 3 and Gemini 2.5 models also support
+[explicit caching](/docs/caching?generate-content=true#explicit-caching) on
+`generateContent` if you need a custom TTL with prorated storage billing.
 
 ## Long context limitations  {% id="long-context-limitations" %}
 

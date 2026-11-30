@@ -12,7 +12,6 @@ Use agent configuration for decisions that are intrinsic to that specialist:
 | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
 | `name`                                                                                                            | Human-readable identity in traces and tool/handoff surfaces | This page                                                                                |
 | `instructions`                                                                                                    | The job, constraints, and style for that agent              | This page                                                                                |
-| `prompt`                                                                                                          | Stored prompt configuration for Responses-based runs        | [Models and providers](https://developers.openai.com/api/docs/guides/agents/models)                                   |
 | `model` and model settings                                                                                        | Choosing the model and tuning behavior                      | [Models and providers](https://developers.openai.com/api/docs/guides/agents/models)                                   |
 | `tools`                                                                                                           | Capabilities the agent can call directly                    | [Using tools](https://developers.openai.com/api/docs/guides/tools#usage-in-the-agents-sdk)                            |
 | `handoffDescription` in TypeScript or `handoff_description` in Python | Hinting when another agent should delegate here             | [Orchestration and handoffs](https://developers.openai.com/api/docs/guides/agents/orchestration)                      |
@@ -131,8 +130,6 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-
-Use `prompt` when you want to reference a stored prompt configuration from the Responses API instead of embedding the entire system prompt in code.
 
 ## Keep local context separate from model context
 

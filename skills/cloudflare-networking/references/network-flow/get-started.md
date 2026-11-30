@@ -105,8 +105,7 @@ At least one of the following <a href="https://developers.cloudflare.com/fundame
    ```bash
    curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/mnm/vpc-flows/token" \
    	--request POST \
-   	--header "X-Auth-Email: $CLOUDFLARE_EMAIL" \
-   	--header "X-Auth-Key: $CLOUDFLARE_API_KEY"
+   	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
    ```
 
 2. In your AWS Firehose stream configuration, set the `HTTP Headers - X-Amz-Firehose-Access-Key` to the authorization token generated in the previous step.

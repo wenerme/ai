@@ -4,7 +4,13 @@ The following tools are available to custom agents.
 
 ## Tools available in the Web UI and IDE
 
+- GitLab API Get and GitLab GraphQL tools [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/213625) in GitLab 18.7.
+- GitLab API Get and GitLab GraphQL tools [hidden](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/217025) from the **Tools** dropdown list in GitLab 18.8 [with a feature flag](../../../administration/feature_flags/_index.md) named `use_generic_gitlab_api_tools`. Disabled by default.
 - Get Previous Session Context tool [renamed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/254136) to Get Session Context in GitLab 19.4.
+
+> [!flag]
+> The availability of the GitLab API Get and GitLab GraphQL tools in the **Tools** dropdown list is controlled by a feature flag.
+> For more information, see the history.
 
 | Name | Tool | Description |
 |------|------|-------------|
@@ -46,17 +52,17 @@ The following tools are available to custom agents.
 | Get Repository File | `get_repository_file` | Get the contents of a file from a remote repository. |
 | Get Repository Files | `get_repository_files` | Get the contents of multiple files from a repository in a single call. |
 | Get Security Finding Details | `get_security_finding_details` | Get the details of a potential vulnerability by its ID and the ID of the pipeline scan that identified it. |
-| Get Session Context | `get_session_context` | Get context from a running or finished session. |
+| Get Session Context | `get_session_context` | Get context from a running or finished session. You cannot select this tool for custom agents. |
 | Get Vulnerability Details | `get_vulnerability_details` | Get the following information about a vulnerability specified by ID: basic vulnerability information, location details, CVE enrichment data, detection pipeline information, and detailed vulnerability report data. |
 | Get Wiki Page | `get_wiki_page` | Get a wiki page from a project or group, including all its comments. |
 | Get Work Item | `get_work_item` | Get a work item from a group or project. |
 | Get Work Item Notes | `get_work_item_notes` | Get all notes for a work item. |
 | Get Work Item Statuses | `get_work_item_statuses` | Get the available work item statuses for a group or project. |
-| GitLab API Get | `gitlab_api_get` | Make read-only GET requests to any REST API endpoint. |
+| GitLab API Get | `gitlab_api_get` | Make read-only GET requests to any REST API endpoint. You can select this tool for custom agents only when the `use_generic_gitlab_api_tools` feature flag is enabled. For more information, see the history. |
 | GitLab Blob Search | `gitlab_blob_search` | Search for the contents of files in a group, project, or instance. To search across a group or in an instance, you must turn on either [advanced](../../../integration/advanced_search/elasticsearch.md#enable-code-search-with-advanced-search) or [exact code](../../../integration/zoekt/_index.md#enable-exact-code-search) search.  |
 | GitLab Commit Search | `gitlab_commit_search` | Search for commits in a project or group. |
 | GitLab Documentation Search | `gitlab_documentation_search` | Search the GitLab documentation for information. |
-| GitLab GraphQL | `gitlab_graphql` | Execute read-only GraphQL queries against the GraphQL API. |
+| GitLab GraphQL | `gitlab_graphql` | Execute read-only GraphQL queries against the GraphQL API. You can select this tool for custom agents only when the `use_generic_gitlab_api_tools` feature flag is enabled. For more information, see the history. |
 | GitLab Group Project Search | `gitlab_group_project_search` | Search for projects in a group. |
 | GitLab Issue Search | `gitlab_issue_search` | Search for issues in a project or group. |
 | GitLab Merge Request Search | `gitlab_merge_request_search` | Search for merge requests in a project or group. |

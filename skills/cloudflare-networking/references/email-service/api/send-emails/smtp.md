@@ -73,7 +73,7 @@ The sender domain (`welcome@yourdomain.com`) must be onboarded for [Email Sendin
 
 ## Authentication
 
-Cloudflare's SMTP endpoint supports two SASL mechanisms, both defined by [RFC 4954 ↗︎](https://datatracker.ietf.org/doc/html/rfc4954):
+Cloudflare's SMTP endpoint supports two SASL mechanisms through the SMTP `AUTH` extension defined by [RFC 4954 ↗︎](https://datatracker.ietf.org/doc/html/rfc4954). Each mechanism has its own specification:
 
 - `AUTH PLAIN` — preferred. Single round trip, [RFC 4616 ↗︎](https://datatracker.ietf.org/doc/html/rfc4616).
 - `AUTH LOGIN` — legacy [draft-murchison-sasl-login ↗︎](https://datatracker.ietf.org/doc/html/draft-murchison-sasl-login-00). Supported for compatibility with older clients.
@@ -98,7 +98,7 @@ $ openssl s_client -quiet -connect smtp.mx.cloudflare.net:465 -crlf
 > EHLO client.example.com
 250-mx.cloudflare.net greets client.example.com
 250-AUTH PLAIN LOGIN
-250-SIZE 5242880
+250-SIZE 26214400
 250-8BITMIME
 250 ENHANCEDSTATUSCODES
 > AUTH PLAIN AGFwaV90b2tlbgBpd0RQLi5oZWw=
@@ -152,7 +152,8 @@ Cloudflare's SMTP server returns standard [RFC 5321 ↗︎](https://datatracker.
 | `250` | `EHLO`, `MAIL FROM`, `RCPT TO`, or `DATA` completed successfully. |
 | `354` | Ready to receive the message body — terminate with `<CR><LF>.<CR><LF>`. |
 | `421` | Service temporarily unavailable. Retry later. |
-| `451 4.3.0` | Local error — the message was accepted but deferred. Retry later. |
+| `451 4.0.0` | Temporary delivery failure — Cloudflare did not accept or queue the message. The sending client must retry later. |
+| `451 4.3.0` | Temporary local error — Cloudflare did not accept or queue the message. The sending client must retry later. |
 | `451 4.7.1` | Sending rate or daily sending limit exceeded. Retry later. |
 | `452 4.5.3` | Too many recipients in this session. Open a new session for the rest. |
 | `500` / `501` | Syntax error in command or arguments. |
@@ -162,6 +163,8 @@ Cloudflare's SMTP server returns standard [RFC 5321 ↗︎](https://datatracker.
 | `550 5.7.1` | Sender or recipient denied. Refer to [Troubleshooting](#troubleshooting). |
 | `552 5.3.4` | Message exceeds the 25 MiB `SIZE` limit. |
 | `554` | Transaction failed — content rejected by policy, or `DATA` sent after a refused recipient. |
+
+Only a `250 2.0.0 Ok` reply after `DATA` confirms that Cloudflare accepted and queued the message. Any `4xx` reply leaves delivery responsibility with the sending client.
 
 ## Suppressed recipients
 
@@ -227,5 +230,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/email-service/api/send-emails/smtp/#page","headline":"SMTP","description":"Email Service SMTP endpoint, authentication, limits, responses, and errors.","url":"https://developers.cloudflare.com/email-service/api/send-emails/smtp/","inLanguage":"en","image":"https://developers.cloudflare.com/email-service/api/send-emails/smtp/og.png?v=13757de7404f5225","dateModified":"2026-11-24","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/email-service/api/send-emails/smtp/#page","headline":"SMTP","description":"Email Service SMTP endpoint, authentication, limits, responses, and errors.","url":"https://developers.cloudflare.com/email-service/api/send-emails/smtp/","inLanguage":"en","image":"https://developers.cloudflare.com/email-service/api/send-emails/smtp/og.png?v=13757de7404f5225","dateModified":"2026-11-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

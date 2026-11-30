@@ -39,6 +39,9 @@ Required API token permissions
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
+- <code>Individual Access Policy Admin</code>
+- <code>Access: Policies Write</code>
+- <code>Zero Trust Write</code>
 - <code>Access: Apps and Policies Write</code>
 
 </details>
@@ -113,6 +116,8 @@ Required API token permissions
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
+- <code>Access: Groups Write</code>
+- <code>Zero Trust Write</code>
 - <code>Access: Organizations, Identity Providers, and Groups Write</code>
 
 </details>
@@ -193,6 +198,9 @@ Required API token permissions
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
+- <code>Individual Access Policy Admin</code>
+- <code>Access: Policies Write</code>
+- <code>Zero Trust Write</code>
 - <code>Access: Apps and Policies Write</code>
 
 </details>
@@ -309,6 +317,9 @@ Required API token permissions
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
+- <code>Individual Access Policy Admin</code>
+- <code>Access: Policies Write</code>
+- <code>Zero Trust Write</code>
 - <code>Access: Apps and Policies Write</code>
 
 </details>
@@ -420,6 +431,9 @@ Required API token permissions
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
+- <code>Individual Access Policy Admin</code>
+- <code>Access: Policies Write</code>
+- <code>Zero Trust Write</code>
 - <code>Access: Apps and Policies Write</code>
 
 </details>
@@ -534,6 +548,9 @@ Required API token permissions
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
+- <code>Individual Access Policy Admin</code>
+- <code>Access: Policies Write</code>
+- <code>Zero Trust Write</code>
 - <code>Access: Apps and Policies Write</code>
 
 </details>
@@ -634,6 +651,20 @@ Before creating this policy, you must turn on [Clientless Web Isolation](https:/
 
 First, enable Clientless Web Isolation on your account if you have not already:
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
+
 *Patch Zero Trust account configurationbash*
 
 ```bash
@@ -661,6 +692,9 @@ Required API token permissions
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
+- <code>Individual Access Policy Admin</code>
+- <code>Access: Policies Write</code>
+- <code>Zero Trust Write</code>
 - <code>Access: Apps and Policies Write</code>
 
 </details>
@@ -806,6 +840,9 @@ Required API token permissions
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
+- <code>Individual Access Policy Admin</code>
+- <code>Access: Policies Write</code>
+- <code>Zero Trust Write</code>
 - <code>Access: Apps and Policies Write</code>
 
 </details>
@@ -895,6 +932,9 @@ Required API token permissions
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
+- <code>Individual Access Policy Admin</code>
+- <code>Access: Policies Write</code>
+- <code>Zero Trust Write</code>
 - <code>Access: Apps and Policies Write</code>
 
 </details>
@@ -986,6 +1026,9 @@ Required API token permissions
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
+- <code>Individual Access Policy Admin</code>
+- <code>Access: Policies Write</code>
+- <code>Zero Trust Write</code>
 - <code>Access: Apps and Policies Write</code>
 
 </details>
@@ -1078,6 +1121,9 @@ Required API token permissions
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
+- <code>Individual Access Policy Admin</code>
+- <code>Access: Policies Write</code>
+- <code>Zero Trust Write</code>
 - <code>Access: Apps and Policies Write</code>
 
 </details>
@@ -1146,6 +1192,9 @@ Required API token permissions
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
+- <code>Individual Access Policy Admin</code>
+- <code>Access: Policies Write</code>
+- <code>Zero Trust Write</code>
 - <code>Access: Apps and Policies Write</code>
 
 </details>
@@ -1216,6 +1265,9 @@ Required API token permissions
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
+- <code>Individual Access Policy Admin</code>
+- <code>Access: Policies Write</code>
+- <code>Zero Trust Write</code>
 - <code>Access: Apps and Policies Write</code>
 
 </details>
@@ -1323,6 +1375,9 @@ Required API token permissions
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
+- <code>Individual Access Policy Admin</code>
+- <code>Access: Policies Write</code>
+- <code>Zero Trust Write</code>
 - <code>Access: Apps and Policies Write</code>
 
 </details>

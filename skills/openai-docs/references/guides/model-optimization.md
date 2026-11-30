@@ -4,13 +4,13 @@
 
 LLM output is non-deterministic, and model behavior changes between model snapshots and families. Developers must constantly measure and tune the performance of LLM applications to ensure they're getting the best results. In this guide, we explore the techniques and OpenAI platform tools you can use to ensure high quality outputs from the model.
 
-This guide covers evals and fine-tuning workflows that are being moved into
-  legacy documentation. See the [deprecations page](https://developers.openai.com/api/docs/deprecations) for
-  the current timelines for the affected platform surfaces.
+See the [fine-tuning
+  timeline](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning) for
+  details about fine-tuning availability.
 
 
 
-  - **[Evals](https://developers.openai.com/api/docs/guides/evals)**: Systematically measure performance.
+  - **[Evals](https://developers.openai.com/api/docs/guides/evaluation-best-practices)**: Systematically measure performance.
 - **[Prompt engineering](https://developers.openai.com/api/docs/guides/text?api-mode=responses#prompt-engineering)**: Give context, instructions, and goals.
 - **[Fine-tuning](https://developers.openai.com/api/docs/guides/supervised-fine-tuning)**: Train models to excel at a task.
 
@@ -20,7 +20,7 @@ This guide covers evals and fine-tuning workflows that are being moved into
 
 Optimizing model output requires a combination of **evals**, **prompt engineering**, and **fine-tuning**, creating a flywheel of feedback that leads to better prompts and better training data for fine-tuning. The optimization process usually goes something like this.
 
-1. Write [evals](https://developers.openai.com/api/docs/guides/evals) that measure model output, establishing a baseline for performance and accuracy.
+1. Write [evals](https://developers.openai.com/api/docs/guides/evaluation-best-practices) that measure model output, establishing a baseline for performance and accuracy.
 1. [Prompt the model](https://developers.openai.com/api/docs/guides/text) for output, providing relevant context data and instructions.
 1. For some use cases, it may be desirable to [fine-tune](#fine-tune-a-model) a model for a specific task.
 1. Run evals using test data that is representative of real world inputs. Measure the performance of your prompt and fine-tuned model.
@@ -31,11 +31,9 @@ Here's an overview of the major steps, and how to do them using the OpenAI platf
 
 ## Build evals
 
-In the OpenAI platform, you can [build and run evals](https://developers.openai.com/api/docs/guides/evals) either via API or in the [dashboard](https://platform.openai.com/evaluations). You might even consider writing evals _before_ you start writing prompts, taking an approach akin to behavior-driven development (BDD).
+[Build and run evals with Promptfoo](https://developers.openai.com/api/docs/guides/promptfoo-codex) to establish a baseline before changing your prompts. Use test inputs like those you expect in production, and define assertions for the outputs you want.
 
-Run your evals against test inputs like you expect to see in production. Using one of several available [graders](https://developers.openai.com/api/docs/guides/graders), measure the results of a prompt against your test data set.
-
-[Learn about evals](https://developers.openai.com/api/docs/guides/evals)
+[Learn about evals](https://developers.openai.com/api/docs/guides/evaluation-best-practices)
 
 Run tests on your model outputs to ensure you're getting the right results.
 

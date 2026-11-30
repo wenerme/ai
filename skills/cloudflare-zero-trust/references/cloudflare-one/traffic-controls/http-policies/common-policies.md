@@ -39,6 +39,20 @@ Block all subdomains that use a host.
 
 In the following API examples, `filters: ["http"]` indicates that this is an HTTP (Layer 7) policy.
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
+
 *Create a Zero Trust Gateway rulebash*
 
 ```bash
@@ -67,6 +81,20 @@ Block a section of a site without blocking the entire site. For example, you can
 | --- | --- | --- | --- |
 | URL | matches regex | `/r/gaming` | Block |
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
+
 *Create a Zero Trust Gateway rulebash*
 
 ```bash
@@ -94,6 +122,20 @@ Block content categories which go against your organization's acceptable use pol
 | Selector | Operator | Value | Action |
 | --- | --- | --- | --- |
 | Content Categories | in | *Questionable Content*, *Security Risks*, *Miscellaneous*, *Adult Themes*, *Gambling* | Block |
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
 
 *Create a Zero Trust Gateway rulebash*
 
@@ -143,6 +185,20 @@ To minimize the risk of [shadow IT](https://www.cloudflare.com/learning/access-m
 | --- | --- | --- | --- |
 | Application | in | *Artificial Intelligence* | Block |
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
+
 *Create a Zero Trust Gateway rulebash*
 
 ```bash
@@ -188,6 +244,20 @@ Configure access on a per user or group basis by adding [identity-based conditio
 | Application | in | *Salesforce* | And | Block |
 | User Group Names | in | *Contractors* |  | |
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
+
 *Create a Zero Trust Gateway rulebash*
 
 ```bash
@@ -217,6 +287,20 @@ Gateway [evaluates Do Not Inspect policies first](https://developers.cloudflare.
 | Selector | Operator | Value | Action |
 | --- | --- | --- | --- |
 | Application | in | *Do Not Inspect* | Do Not Inspect |
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
 
 *Create a Zero Trust Gateway rulebash*
 
@@ -254,6 +338,20 @@ Perform an [OS version check](https://developers.cloudflare.com/cloudflare-one/r
 | --- | --- | --- | --- |
 | Passed Device Posture Checks | in | *Minimum OS version* | Allow |
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
+
 *Create a Zero Trust Gateway rulebash*
 
 ```bash
@@ -286,6 +384,20 @@ Since the file path will be different for each operating system, you can configu
 | --- | --- | --- | --- | --- |
 | Passed Device Posture Checks | in | *macOS File Check* | Or | Allow |
 | Passed Device Posture Checks | in | *Linux File Check* |  | |
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
 
 *Create a Zero Trust Gateway rulebash*
 
@@ -325,6 +437,20 @@ When accessing origin servers with certificates not signed by a public certifica
 | --- | --- | --- | --- |
 | Domain | in | `internal.example.com` | Do Not Inspect |
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
+
 *Create a Zero Trust Gateway rulebash*
 
 ```bash
@@ -353,6 +479,20 @@ Block the upload or download of files based on their type.
 | --- | --- | --- | --- | --- |
 | Upload File Types | in | *Microsoft Office Word Document (docx)* | And | Block |
 | Download File Types | in | *PDF (pdf)* |  | |
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
 
 *Create a Zero Trust Gateway rulebash*
 
@@ -391,6 +531,20 @@ Isolate applications if their approval status is *Unreviewed* or *In review*.
 | Application Status | is | *Unreviewed* | Or | Isolate |
 | Application Status | is | *In review* |  | |
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
+
 *Create a Zero Trust Gateway rulebash*
 
 ```bash
@@ -418,6 +572,20 @@ Block applications if their approval status is *Unapproved*.
 | Selector | Operator | Value | Action |
 | --- | --- | --- | --- |
 | Application Status | is | *Unapproved* | Block |
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
 
 *Create a Zero Trust Gateway rulebash*
 
@@ -452,6 +620,20 @@ Block file downloads from Google Drive.
 | Application | in | *Google Drive* | And | Block |
 | URL Path & Query | matches regex | `.*(e=download\|export).*` |  | |
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
+
 *Create a Zero Trust Gateway rulebash*
 
 ```bash
@@ -482,6 +664,20 @@ Block file uploads from Google Drive.
 | Upload Mime Type | matches regex | `.*` | And | |
 | Host | is not | `drivefrontend-pa.clients6.google.com` |  | |
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
+
 *Create a Zero Trust Gateway rulebash*
 
 ```bash
@@ -510,6 +706,20 @@ Block file downloads from Gmail.
 | --- | --- | --- | --- | --- |
 | Host | is | `mail-attachment.googleusercontent.com` | And | Block |
 | URL Path & Query | is | `/attachment/u/0` |  | |
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
 
 *Create a Zero Trust Gateway rulebash*
 
@@ -541,6 +751,20 @@ When translating a website, Google Translate proxies webpages with the `translat
 | --- | --- | --- | --- |
 | Domain | matches regex | `^(.+\.)?translate\.goog$` | Block |
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
+
 *Create a Zero Trust Gateway rulebash*
 
 ```bash
@@ -568,6 +792,20 @@ Gateway does not inspect or log [WebSocket ↗︎](https://datatracker.ietf.org/
 | Selector | Operator | Value | Action |
 | --- | --- | --- | --- |
 | HTTP Response | is | *101 SWITCHING\_PROTOCOLS* | Allow |
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
 
 *Create a Zero Trust Gateway rulebash*
 

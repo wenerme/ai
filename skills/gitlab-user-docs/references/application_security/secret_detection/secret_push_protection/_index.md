@@ -128,7 +128,22 @@ Secret push protection does not check a file in a commit when:
 - [Generally available](https://gitlab.com/gitlab-org/gitlab/-/issues/525627) in GitLab 17.11. Feature flag `spp_scan_diffs` removed.
 - Feature flag `secret_checks_for_web_requests` [removed](https://gitlab.com/gitlab-org/gitlab/-/issues/525629) in GitLab 18.0.
 
-Secret push protection scans only the diffs of commits pushed over HTTP(S) and SSH.
+Secret push protection scans only the diffs of commits that you push over HTTP(S) and SSH,
+or that you create in GitLab when you perform the following actions:
+
+- Commit changes in the [Web Editor](../../../project/repository/web_editor.md)
+  or the [Web IDE](../../../project/web_ide/_index.md#commit-changes).
+- [Apply suggestions](../../../project/merge_requests/reviews/suggestions.md#apply-suggestions) in a merge request.
+- Create a commit with the [commits API](../../../../api/commits.md#create-a-commit),
+  the [repository files API](../../../../api/repository_files.md),
+  or the [GraphQL API](../../../../api/graphql/reference/mutations.md#commitcreate).
+- Cherry-pick [all changes from a merge request](../../../project/merge_requests/cherry_pick_changes.md#cherry-pick-all-changes-from-a-merge-request)
+  or [a single commit](../../../project/merge_requests/cherry_pick_changes.md#cherry-pick-a-single-commit),
+  in the UI or with the [commits API](../../../../api/commits.md#cherry-pick-a-commit).
+- [Rebase a merge request](../../../project/merge_requests/conflicts.md#rebase).
+- [Resolve merge conflicts in the UI](../../../project/merge_requests/conflicts.md#conflicts-you-can-resolve-in-the-user-interface).
+- [Attach patches to an email that creates a merge request](../../../project/merge_requests/creating_merge_requests.md#add-attachments-when-creating-a-merge-request-by-email).
+
 If a secret is already present in a file and not part of the changes, it is not detected.
 
 ## Audit events

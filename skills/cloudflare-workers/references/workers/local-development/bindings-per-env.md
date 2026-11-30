@@ -19,32 +19,34 @@ image: https://developers.cloudflare.com/workers/local-development/bindings-per-
 
 ## Local development
 
-**Local simulations**: During local development, your Worker code always executes locally and bindings connect to locally simulated resources [by default](https://developers.cloudflare.com/workers/local-development/#remote-bindings). This is supported in [`wrangler dev`](https://developers.cloudflare.com/workers/wrangler/commands/general/#dev) and the [Cloudflare Vite plugin](https://developers.cloudflare.com/workers/vite-plugin/).
+**Local support**: During local development, your Worker code runs locally. Bindings use local resources by default where they support them. You can use local bindings in [`wrangler dev`](https://developers.cloudflare.com/workers/wrangler/commands/general/#dev) and the [Cloudflare Vite plugin](https://developers.cloudflare.com/workers/vite-plugin/).
 
-**Remote binding connections:**: Allows you to connect to remote resources on a [per-binding basis](https://developers.cloudflare.com/workers/local-development/#remote-bindings). This is supported in [`wrangler dev`](https://developers.cloudflare.com/workers/wrangler/commands/general/#dev) and the [Cloudflare Vite plugin](https://developers.cloudflare.com/workers/vite-plugin/).
+**Remote binding connections**: Allows you to connect to remote resources on a [per-binding basis](https://developers.cloudflare.com/workers/local-development/#remote-bindings). This is supported in [`wrangler dev`](https://developers.cloudflare.com/workers/wrangler/commands/general/#dev) and the [Cloudflare Vite plugin](https://developers.cloudflare.com/workers/vite-plugin/).
 
-| Binding | Local simulations | Remote binding connections |
+| Binding | Local support | Remote binding connections |
 | --- | --- | --- |
 | **AI** | ❌ | ✅ |
 | **Assets** | ✅ | ❌ |
 | **Analytics Engine** | ✅ | ✅ |
-| **Browser Run** | ✅ | ✅ |
+| **Browser Run** | ✅ <sup>[1](#user-content-fn-1)</sup> | ✅ |
 | **D1** | ✅ | ✅ |
-| **Durable Objects** | ✅ | ❌ <sup>[1](#user-content-fn-1)</sup> |
+| **Durable Objects** | ✅ | ❌ <sup>[2](#user-content-fn-2)</sup> |
 | **Containers** | ✅ | ❌ |
-| **Email Bindings** | ✅ | ✅ |
+| **Email Bindings** | ✅ <sup>[3](#user-content-fn-3)</sup> | ✅ |
 | **Flagship** | ✅ | ✅ |
-| **Hyperdrive** | ✅ | ❌ |
-| **Images** | ✅ | ✅ |
+| **Hyperdrive** | ✅ <sup>[4](#user-content-fn-5)</sup> | ✅ |
+| **Images** | ✅ <sup>[5](#user-content-fn-4)</sup> | ✅ |
 | **KV** | ✅ | ✅ |
 | **Media Transformations** | ❌ | ✅ |
 | **mTLS** | ❌ | ✅ |
-| **Queues** | ✅ | ✅ |
+| **Queues** | ✅ | ❌ <sup>[6](#user-content-fn-6)</sup> |
 | **R2** | ✅ | ✅ |
 | **Rate Limiting** | ✅ | ❌ |
 | **Service Bindings (multiple Workers)** | ✅ | ✅ |
 | **Vectorize** | ❌ | ✅ |
-| **Workflows** | ✅ | ❌ |
+| **Workflows** | ✅ | ❌ <sup>[2](#user-content-fn-2)</sup> |
+
+For automated tests that need to run offline without Cloudflare credentials, refer to [Offline and local binding support](https://developers.cloudflare.com/workers/testing/vitest-integration/#offline-and-local-binding-support).
 
 ## Remote development
 
@@ -77,7 +79,12 @@ Supported only in [`wrangler dev --remote`](https://developers.cloudflare.com/wo
 
 ## Footnotes
 
-1. Refer to [Using remote resources with Durable Objects and Workflows](https://developers.cloudflare.com/workers/local-development/#using-remote-resources-with-durable-objects-and-workflows) for recommended workarounds. [↩](#user-content-fnref-1)
+1. Local development runs Puppeteer, Playwright, Chrome DevTools Protocol (CDP), and `.quickAction()` calls against local Chrome with [limited feature support](https://developers.cloudflare.com/browser-run/faq/#does-local-development-support-all-browser-run-features). Wrangler downloads Chrome on first use if it is not already cached. Set `remote: true` to use Cloudflare's managed Browser Run service. [↩](#user-content-fnref-1)
+2. Refer to [Using remote resources with Durable Objects and Workflows](https://developers.cloudflare.com/workers/local-development/#using-remote-resources-with-durable-objects-and-workflows) for recommended workarounds. [↩](#user-content-fnref-2) [↩<sup>2</sup>](#user-content-fnref-2-2)
+3. Local simulation logs outgoing emails and saves message content and attachments to local files without delivering them. Refer to [Test email sending locally](https://developers.cloudflare.com/email-service/observability/local-development/sending/). [↩](#user-content-fnref-3)
+4. Set `localConnectionString` to connect directly to a database without Hyperdrive. Set `remote: true` to use your deployed configuration. Refer to [Hyperdrive local development](https://developers.cloudflare.com/hyperdrive/configuration/local-development/). [↩](#user-content-fnref-5)
+5. Local simulation supports [image metadata and a subset of transformations](https://developers.cloudflare.com/images/optimization/binding/#interact-with-your-images-binding-locally). Set `remote: true` for the full Images API. [↩](#user-content-fnref-4)
+6. `remote: true` does not make Queue producer bindings send to deployed queues in local development. Messages stay in the [local Queues environment](https://developers.cloudflare.com/queues/configuration/local-development/). [↩](#user-content-fnref-6)
 
 Was this helpful?
 
@@ -88,5 +95,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"WebPage","@id":"https://developers.cloudflare.com/workers/local-development/bindings-per-env/#page","headline":"Supported bindings per development mode","description":"Supported bindings per development mode","url":"https://developers.cloudflare.com/workers/local-development/bindings-per-env/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/local-development/bindings-per-env/og.png?v=2340d9abe6ad6ebf","dateModified":"2026-06-25","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"WebPage","@id":"https://developers.cloudflare.com/workers/local-development/bindings-per-env/#page","headline":"Supported bindings per development mode","description":"Supported bindings per development mode","url":"https://developers.cloudflare.com/workers/local-development/bindings-per-env/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/local-development/bindings-per-env/og.png?v=2340d9abe6ad6ebf","dateModified":"2026-11-28","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

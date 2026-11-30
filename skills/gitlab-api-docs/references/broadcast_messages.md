@@ -6,6 +6,7 @@ Manage broadcast messages with user role targeting, path filtering, and customiz
 - Offering: GitLab Self-Managed, GitLab Dedicated
 
 - `target_access_levels` [introduced](https://gitlab.com/gitlab-org/growth/team-tasks/-/issues/461) in GitLab 14.8 [with a feature flag](../administration/feature_flags/_index.md) named `role_targeted_broadcast_messages`. Disabled by default.
+- `target_access_levels` [generally available](https://gitlab.com/gitlab-org/gitlab/-/work_items/399200) in GitLab 16.0. Feature flag `role_targeted_broadcast_messages` removed.
 - `theme` [introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/498900) in GitLab 17.6.
 
 Use this API to interact with banners and notifications displayed in the UI. For more information, see [broadcast messages](../administration/broadcast_messages.md).

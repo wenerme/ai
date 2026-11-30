@@ -181,6 +181,89 @@ migration, though the producing job name changes from
 `gemnasium-dependency_scanning` (and its Maven and Python variants) to
 `dependency-scanning`.
 
+## Gradual migration in large shared-CI environments
+
+Large organizations that manage many projects through shared CI/CD templates might not be able to
+migrate all projects to SBOM-based dependency scanning at once. In these environments, you can run
+the legacy Gemnasium-based template and the v2 SBOM-based template side by side, migrating projects
+gradually.
+
+### Dual-template pattern
+
+Create separate shared include files for legacy and v2 dependency scanning, then have each project
+opt into the appropriate one:
+
+- A shared include for legacy Gemnasium projects that continues to use
+  `Jobs/Dependency-Scanning.latest.gitlab-ci.yml`.
+- A separate shared include for SBOM-based projects that uses
+  `Jobs/Dependency-Scanning.v2.gitlab-ci.yml`.
+
+For example, in a group-level CI/CD configuration repository:
+
+```yaml
+# templates/dependency-scanning-legacy.yml
+# Legacy Gemnasium-based dependency scanning.
+# Used by projects that have not yet migrated to SBOM-based scanning.
+include:
+  - template: Jobs/Dependency-Scanning.latest.gitlab-ci.yml
+  - local: ci/security-images.yml
+```
+
+```yaml
+# templates/dependency-scanning-v2.yml
+# SBOM-based dependency scanning.
+# Used by projects that have migrated to the v2 template.
+include:
+  - template: Jobs/Dependency-Scanning.v2.gitlab-ci.yml
+  - local: ci/security-images.yml
+```
+
+Both shared include files include `ci/security-images.yml`, which sets the registry
+for the analyzer images:
+
+```yaml
+# ci/security-images.yml
+variables:
+  SECURE_ANALYZERS_PREFIX: "my-registry.example.com/gitlab/security-products"
+```
+
+Set `SECURE_ANALYZERS_PREFIX` in this file, not `DS_ANALYZER_IMAGE`.
+Both templates set `DS_ANALYZER_IMAGE` at the job level, so a global value in a shared include
+file does not override it.
+Include `ci/security-images.yml` after the template, so that its value takes precedence over the
+template's default.
+For more information, see
+[variable precedence in the v2 template](dependency_scanning_sbom/_index.md#variable-precedence-in-the-v2-template).
+
+Then, in each project's CI/CD configuration, include only the relevant shared file:
+
+```yaml
+# Project that has migrated to SBOM-based scanning
+include:
+  - project: 'my-group/ci-templates'
+    file: 'templates/dependency-scanning-v2.yml'
+```
+
+```yaml
+# Project still using legacy Gemnasium scanning
+include:
+  - project: 'my-group/ci-templates'
+    file: 'templates/dependency-scanning-legacy.yml'
+```
+
+This pattern allows you to:
+
+- Migrate projects one at a time without disrupting other projects.
+- Set the analyzer registry (`SECURE_ANALYZERS_PREFIX`) in one shared file, instead of in each
+  project.
+- Keep legacy Gemnasium jobs untouched for projects that are not yet ready to migrate.
+
+> [!note]
+> Do not include both `Jobs/Dependency-Scanning.latest.gitlab-ci.yml` and
+> `Jobs/Dependency-Scanning.v2.gitlab-ci.yml` in the same project pipeline. The v2 template
+> redefines the `dependency-scanning` job, and including both templates can cause unexpected
+> behavior such as image override conflicts. Use one template per project.
+
 ## Migrate to dependency scanning using SBOM
 
 How you migrate depends on how dependency scanning is enabled in your projects.

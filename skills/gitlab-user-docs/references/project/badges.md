@@ -323,7 +323,7 @@ https://gitlab.example.com/%{project_path}/-/badges/custom.svg?value_color=red
 
 #### Key color
 
-Customize the background color on the left side by adding the `value_color=color` parameter to the URL:
+Customize the background color on the left side by adding the `key_color=color` parameter to the URL:
 
 Colors can be passed as:
 

@@ -103,7 +103,8 @@ To create an agent:
    For example, for the agent to create issues automatically, select **Create issue**.
 
    > [!note]
-   > Some tools require the IDE extension and are not available in the GitLab UI.
+   > Some tools require the IDE extension and are not available in the GitLab UI,
+   > and some tools do not appear in the **Tools** dropdown list.
    > For more information, see the list of [agent tools](tools.md).
 1. Select **Create agent**.
 
@@ -127,7 +128,8 @@ To create an agent:
    For example, for the agent to create issues automatically, select **Create issue**.
 
    > [!note]
-   > Some tools require the IDE extension and are not available in the GitLab UI.
+   > Some tools require the IDE extension and are not available in the GitLab UI,
+   > and some tools do not appear in the **Tools** dropdown list.
    > For more information, see the list of [agent tools](tools.md).
 1. Select **Create agent**.
 

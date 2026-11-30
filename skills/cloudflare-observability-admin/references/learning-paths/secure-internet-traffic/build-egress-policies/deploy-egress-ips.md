@@ -45,6 +45,20 @@ We recommend building baseline egress policies that can cover a majority of your
 | --- | --- |
 | `203.0.113.0` | `2001:db8::/32` |
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
+
 *Create a Zero Trust Gateway rulebash*
 
 ```bash

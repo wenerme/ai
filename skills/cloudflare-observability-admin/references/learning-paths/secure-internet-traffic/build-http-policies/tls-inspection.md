@@ -102,7 +102,12 @@ For example, if users are issued a corporate-managed iPhone with limited permiss
 | Passed Device Posture | in | *iOS 17 or higher (OS version)* | And | Do Not Inspect |
 | Passed Device Posture | in | *iPhone Serial Numbers (Serial number)* |  | |
 
-1. Create a list of device serial numbers that you do not want to inspect.
+1. Create a list of device serial numbers that you do not want to inspect.<details><summary>
+
+   Required API token permissions</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+   - <code>Zero Trust Write</code></details>
 
    *Create Zero Trust listbash*
 
@@ -125,6 +130,20 @@ For example, if users are issued a corporate-managed iPhone with limited permiss
    ```
 
 2. Create a Do Not Inspect policy that checks the device against the list of serial numbers.
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
 
 *Create a Zero Trust Gateway rulebash*
 
@@ -151,6 +170,20 @@ If you filter your network-connected devices with IPsec/GRE tunnels, Cloudflare 
 | Selector | Operator | Value | Action |
 | --- | --- | --- | --- |
 | Source Internal IP | in | `203.0.113.0/24` | Do Not Inspect |
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
 
 *Create a Zero Trust Gateway rulebash*
 

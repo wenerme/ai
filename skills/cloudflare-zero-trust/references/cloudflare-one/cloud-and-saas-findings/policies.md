@@ -72,6 +72,7 @@ Required API token permissions
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
+- <code>CASB Write</code>
 - <code>Zero Trust Write</code>
 
 </details>
@@ -217,6 +218,7 @@ Required API token permissions
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
+- <code>CASB Write</code>
 - <code>Zero Trust Write</code>
 
 </details>
@@ -255,6 +257,7 @@ Required API token permissions
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
+- <code>CASB Write</code>
 - <code>Zero Trust Write</code>
 
 </details>

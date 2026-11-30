@@ -12,8 +12,8 @@ structured output, tools, function calling, agents, and background execution.
 
 The Interactions API is available through the
 [Python](https://github.com/googleapis/python-genai) and
-[JavaScript](https://github.com/googleapis/js-genai) SDKs, as well as through
-REST.
+[JavaScript](https://github.com/googleapis/js-genai) SDKs, REST, and the
+[Gemini API CLI](/docs/cli).
 
 {% callout type="info" %}
   Building with an AI coding agent? Copy this setup prompt into your agent, or
@@ -225,6 +225,9 @@ Install the SDK and generate text with a single API call.
   curl -fsSL https://raw.githubusercontent.com/google-gemini/gemini-api-cli/main/scripts/install.sh | bash
   gemini-api generate "Explain how AI works in a few words"
   ```
+
+  Install on Windows or with Go and configure authentication in the [Gemini API
+    CLI](/docs/cli) guide.
 
   {% /tab %}
 
@@ -3146,4 +3149,6 @@ guide](/docs/background-execution).
     planning and synthesis.
 -   [Structured output](/docs/structured-output): JSON schemas, enums, and
     recursive type definitions.
+-   [Gemini API CLI](/docs/cli): Generate text and media, analyze files, and run
+    managed agents from the shell with no project dependencies.
 

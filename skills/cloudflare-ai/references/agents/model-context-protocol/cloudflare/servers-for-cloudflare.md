@@ -27,13 +27,15 @@ Connect to each server's Streamable HTTP endpoint at `/mcp`. The servers support
 
 The [Cloudflare API MCP server ↗︎](https://github.com/cloudflare/mcp) at `https://mcp.cloudflare.com/mcp` is the only MCP server you need to work with Cloudflare. It provides access to the entire [Cloudflare API](https://developers.cloudflare.com/api/) — over 2,500 endpoints across DNS, Workers, R2, Zero Trust, and every other product — and to the Cloudflare developer documentation.
 
-The server provides the `search()` and `execute()` tools to find and call API endpoints, and the `docs()` tool to search Cloudflare developer documentation.
+In default Code Mode, use `search` and `execute` to discover and call API endpoints, `docs` to search Cloudflare developer documentation, and `whoami` to identify the connected user or account.
+
+To report a bug, feature request, or workaround to Cloudflare, use the [`submit_feedback` tool](https://developers.cloudflare.com/cf/agent-feedback/#send-with-the-cloudflare-api-mcp-server).
 
 It uses [the search-and-execute Code Mode pattern](https://developers.cloudflare.com/agents/model-context-protocol/guides/build-codemode-mcp-server/#publish-a-large-api-with-search-and-execute), a technique where the model writes JavaScript against a typed representation of the OpenAPI spec and the Cloudflare API client, rather than loading individual tool definitions for each endpoint. The generated code runs inside an isolated [Dynamic Worker](https://developers.cloudflare.com/dynamic-workers/) sandbox.
 
 This approach uses approximately 1,000 tokens regardless of how many API endpoints exist. An equivalent MCP server that exposed every endpoint as a native tool would consume over 1 million tokens — more than the entire context window of most foundation models.
 
-| Approach | Tools | Token cost |
+| Approach | API tools | Token cost |
 | --- | --- | --- |
 | Native MCP (full schemas) | 2,594 | \~1,170,000 |
 | Native MCP (required params only) | 2,594 | \~244,000 |
@@ -95,6 +97,41 @@ Clone the [cloudflare/skills ↗︎](https://github.com/cloudflare/skills) repos
 | OpenAI Codex | `~/.codex/skills/` | [OpenAI Codex skills ↗︎](https://developers.openai.com/codex/skills/) |
 | Pi | `~/.pi/agent/skills/` | [Pi coding agent skills ↗︎](https://github.com/badlogic/pi-mono/tree/main/packages/coding-agent#skills) |
 
+### Available tools
+
+`search` and `execute` are separate MCP tools, not methods on a shared `cloudflare` object. Each takes a JSON object with a `code` string containing a JavaScript async arrow function (for example, `async () => ...`). For multi-account sessions, `execute` also accepts an optional `account_id` argument that binds `accountId` inside the sandbox.
+
+The default Code Mode connection (`https://mcp.cloudflare.com/mcp`) provides the following tools:
+
+| Tool | Purpose | Example arguments |
+| --- | --- | --- |
+| `search` | Discovers endpoints and schemas in the local OpenAPI `spec`. Makes no API calls. | `{"code":"async () => spec.paths['/accounts'].get.summary"}` |
+| `execute` | Calls the Cloudflare API through `cloudflare.request()` using the connection credentials. | `{"code":"async () => (await cloudflare.request({ method: 'GET', path: '/accounts' })).result"}` |
+| `docs` | Searches Cloudflare developer documentation. | `{"query":"List Cloudflare accounts"}` |
+| `whoami` | Returns an opaque profile `id` and, if available, a display `email` or `name`. | `{}` |
+
+If your MCP client runs its own Code Mode layer and needs a tool for each API operation instead of `search` and `execute`, connect to `https://mcp.cloudflare.com/mcp?codemode=false`. Both `docs` and `whoami` stay available in that mode. When enabled on the server, `submit_feedback` is also available in both modes to send feedback about Cloudflare products or the MCP server.
+
+### Troubleshooting
+
+#### `cloudflare is not defined` in `search`
+
+**Cause:** `search` runs JavaScript against the local OpenAPI `spec` in a sandbox without network access. It does not expose `cloudflare`.
+
+**Fix:** Use `search` to look up paths and schemas in `spec.paths`, then call the endpoint with `cloudflare.request()` inside `execute`. Do not reconnect or add permissions to resolve this error.
+
+#### Cloudflare API HTTP `401` (`code 1000`) from token verification
+
+**Cause:** `GET /user/tokens/verify` ([Verify user token](https://developers.cloudflare.com/api/resources/user/subresources/tokens/methods/verify/)) and `GET /accounts/{account_id}/tokens/verify` ([Verify account token](https://developers.cloudflare.com/api/resources/accounts/subresources/tokens/methods/verify/)) verify Cloudflare API tokens, not OAuth grants. With OAuth, calling either endpoint always returns HTTP `401` (`code 1000`) even when the MCP connection works. Calling the wrong verification endpoint for a user or account API token — or passing a mismatched `account_id` — returns the same error. The tool error may suggest reconnecting or checking token expiry even when your connection is healthy.
+
+**Fix:** Do not reconnect for this error. Check identity and access based on how you connected. The MCP server attaches your credentials to API calls, so you do not need to paste tokens into chat.
+
+- **Connected identity (OAuth or API token):** Call `whoami` to get the connected profile. It returns `user:<USER_ID>` (and `email`, if available) for OAuth and user API tokens, or `account:<ACCOUNT_ID>` (and `name`, if available) for account API tokens. Do not pass this profile `id` in API paths — use `GET /accounts` in `execute` for raw account IDs, or the pre-bound `accountId` variable for single-account sessions. Neither `whoami` nor token verification lists your effective permissions.
+- **OAuth access:** Skip token verification. OAuth connections start with baseline `user:read` and `account:read` scopes, so `GET /accounts` lists visible account IDs but does not confirm access to other operations. Call the read endpoint you need in `execute` to check access to that operation.
+- **API tokens:** Match the verification endpoint to the token type shown by `whoami`: in `execute`, call `GET /user/tokens/verify` for a user token ( `user:`) or `GET /accounts/{account_id}/tokens/verify` for an account token ( `account:`).
+
+If the MCP server can identify a missing OAuth scope and the call is safe to retry, it can return an `insufficient_scope` challenge. If your client supports [scope challenge handling ↗︎](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization#scope-challenge-handling), approve the prompt to grant that scope. If no prompt appears, check the tool error or HTTP `403` (`insufficient_scope`) response for the required scope, then reconnect and grant that scope (or choose a broader access preset on the consent screen). If the operation does not support OAuth, use an API token with the required permission.
+
 ## Product-specific MCP servers
 
 The following product-specific MCP servers are available for targeted use cases. These are **optional** — the [Cloudflare API MCP server](#cloudflare-api-mcp-server) already covers the full Cloudflare API. Most people should just use the main Cloudflare API MCP server.
@@ -119,5 +156,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/#page","headline":"Cloudflare's own MCP servers","description":"Connect to Cloudflare's managed remote MCP servers to read configurations, manage services, and automate actions across your account.","url":"https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/og.png?v=2698c333db6912a5","dateModified":"2026-10-27","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["MCP"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/#page","headline":"Cloudflare's own MCP servers","description":"Connect to Cloudflare's managed remote MCP servers to read configurations, manage services, and automate actions across your account.","url":"https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/og.png?v=2698c333db6912a5","dateModified":"2026-11-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["MCP"]}
 ```

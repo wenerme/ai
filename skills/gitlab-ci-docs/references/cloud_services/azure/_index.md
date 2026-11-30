@@ -236,3 +236,17 @@ If you receive the error `ERROR: AADSTS700212: No matching federated identity re
 you should verify that your CI/CD job uses the correct `aud` value.
 
 The `aud` value should match the audience used to [create the federated identity credentials](#create-entra-id-federated-identity-credentials).
+
+### Error: `Expression is not supported for applications in this cloud`
+
+If you create a federated identity credential that uses `claimsMatchingExpression`
+and receive an error similar to
+`Rule exception: Expression is not supported for applications in this cloud 'Public' using issuer '<issuer>'`,
+Microsoft Entra ID does not support flexible federated identity credentials for your GitLab issuer URL.
+By default, the issuer URL is your GitLab instance URL.
+
+For the list of supported issuer URLs, see
+[issuer URLs, supported claims, and operators by platform](https://learn.microsoft.com/en-us/entra/workload-id/workload-identities-flexible-federated-identity-credentials#issuer-urls-supported-claims-and-operators-by-platform).
+
+If your issuer URL is not supported, [create a federated identity credential](#create-entra-id-federated-identity-credentials)
+for each branch or tag instead.
