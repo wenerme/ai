@@ -752,6 +752,187 @@ func greetCaller(client openai.Client, callID string) error {
 }
 ```
 
+```java
+import com.openai.client.OpenAIClient;
+import com.openai.core.ClientOptions;
+import com.openai.core.http.Headers;
+import com.openai.helpers.RealtimeConnection;
+import com.openai.helpers.RealtimeWebSocketOptions;
+import com.openai.models.realtime.*;
+import com.openai.models.realtime.calls.CallAcceptParams;
+import com.openai.models.webhooks.WebhookVerificationParams;
+import com.sun.net.httpserver.HttpExchange;
+import com.sun.net.httpserver.HttpServer;
+import java.net.InetSocketAddress;
+import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.concurrent.*;
+
+public final class RealtimeSipRealtimeApiWebhookExample {
+
+  public static void serve(OpenAIClient client, ClientOptions options, String secret)
+      throws Exception {
+    HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 8000), 0);
+    ExecutorService requests = Executors.newFixedThreadPool(8);
+    ExecutorService calls = Executors.newFixedThreadPool(8);
+    ExecutorService greetings = Executors.newFixedThreadPool(8);
+    // Persist accepted call IDs in production for deduplication across restarts.
+    Map<String, CompletableFuture<Void>> accepted = new HashMap<>();
+    server.setExecutor(requests);
+    server.createContext(
+        "/webhook",
+        exchange -> {
+          try (exchange) {
+            if (!exchange.getRequestURI().getPath().equals("/webhook")) {
+              reply(exchange, 404, "Not found");
+              return;
+            }
+            if (!exchange.getRequestMethod().equals("POST")) {
+              reply(exchange, 405, "Method not allowed");
+              return;
+            }
+            com.openai.models.webhooks.UnwrapWebhookEvent event;
+            try {
+              String contentType = exchange.getRequestHeaders().getFirst("Content-Type");
+              if (contentType == null
+                  || !contentType.split(";", 2)[0].trim().equalsIgnoreCase("application/json"))
+                throw new IllegalArgumentException("Expected JSON");
+              byte[] rawBody = exchange.getRequestBody().readNBytes(1024 * 1024 + 1);
+              if (rawBody.length > 1024 * 1024)
+                throw new IllegalArgumentException("Webhook too large");
+              var headers = Headers.builder();
+              exchange.getRequestHeaders().forEach((name, values) -> headers.put(name, values));
+              event =
+                  client
+                      .webhooks()
+                      .unwrap(
+                          WebhookVerificationParams.builder()
+                              .payload(rawBody)
+                              .headers(headers.build())
+                              .secret(secret)
+                              .build());
+            } catch (Exception error) {
+              reply(exchange, 400, "Invalid webhook");
+              return;
+            }
+            if (event.realtimeCallIncoming().isEmpty()) {
+              reply(exchange, 200, "OK");
+              return;
+            }
+            String callID = event.realtimeCallIncoming().orElseThrow().data().callId();
+            CompletableFuture<Void> attempt;
+            synchronized (accepted) {
+              attempt = accepted.get(callID);
+              if (attempt == null) {
+                if (accepted.size() >= 10000) {
+                  reply(exchange, 503, "Call capacity reached");
+                  return;
+                }
+                attempt = new CompletableFuture<>();
+                accepted.put(callID, attempt);
+                CompletableFuture<Void> pending = attempt;
+                calls.execute(
+                    () -> {
+                      try {
+                        client
+                            .realtime()
+                            .calls()
+                            .accept(
+                                callID,
+                                CallAcceptParams.builder()
+                                    .realtimeSessionCreateRequest(
+                                        RealtimeSessionCreateRequest.builder()
+                                            .model("gpt-realtime-2.1")
+                                            .instructions("You are a helpful support agent.")
+                                            .build())
+                                    .build());
+                      } catch (Exception error) {
+                        synchronized (accepted) {
+                          accepted.remove(callID, pending);
+                        }
+                        pending.completeExceptionally(error);
+                        return;
+                      }
+                      pending.complete(null);
+                      try {
+                        greetings.execute(
+                            () -> {
+                              try {
+                                greetCaller(callID, options);
+                              } catch (Exception error) {
+                                System.err.println("Call greeting failed");
+                              }
+                            });
+                      } catch (RejectedExecutionException error) {
+                        System.err.println("Call greeting failed");
+                      }
+                    });
+              }
+            }
+            try {
+              attempt.get(120, TimeUnit.SECONDS);
+              reply(exchange, 200, "OK");
+            } catch (Exception error) {
+              reply(exchange, 502, "Could not accept call");
+            }
+          }
+        });
+    Runtime.getRuntime()
+        .addShutdownHook(
+            new Thread(
+                () -> {
+                  server.stop(0);
+                  requests.shutdownNow();
+                  calls.shutdownNow();
+                  greetings.shutdownNow();
+                  client.close();
+                  options.close();
+                }));
+    server.start();
+    System.out.println("SIP webhook listening on port 8000");
+  }
+
+  static void greetCaller(String callID, ClientOptions options) throws Exception {
+    try (var connection =
+        RealtimeConnection.connect(
+            options, RealtimeWebSocketOptions.builder().callId(callID).build())) {
+      connection.send(
+          RealtimeClientEvent.ofResponseCreate(
+              ResponseCreateEvent.builder()
+                  .response(
+                      RealtimeResponseCreateParams.builder()
+                          .instructions("Thank the caller and ask how you can help.")
+                          .addOutputModality(RealtimeResponseCreateParams.OutputModality.AUDIO)
+                          .build())
+                  .build()));
+      long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(120);
+      while (true) {
+        var event =
+            connection
+                .receiveAsync()
+                .get(Math.max(0, deadline - System.nanoTime()), TimeUnit.NANOSECONDS);
+        if (event.error().isPresent()) throw new IllegalStateException("Realtime greeting failed");
+        if (event.responseDone().isPresent()) {
+          var response = event.responseDone().orElseThrow().response();
+          if (!response.status().filter(RealtimeResponse.Status.COMPLETED::equals).isPresent())
+            throw new IllegalStateException("Greeting did not complete");
+          System.out.println("Call greeting completed");
+          return;
+        }
+      }
+    }
+  }
+
+  static void reply(HttpExchange exchange, int status, String text) throws java.io.IOException {
+    byte[] body = text.getBytes(StandardCharsets.UTF_8);
+    exchange.getResponseHeaders().set("Content-Type", "text/plain; charset=utf-8");
+    exchange.sendResponseHeaders(status, body.length);
+    exchange.getResponseBody().write(body);
+  }
+}
+```
+
 ```ruby
 require "openai"
 require "webrick"

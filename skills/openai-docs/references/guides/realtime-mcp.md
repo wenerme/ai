@@ -1083,6 +1083,55 @@ while (true) {
 }
 ```
 
+```csharp
+using System.Diagnostics.CodeAnalysis;
+using System.Text;
+using System.Text.Json;
+using OpenAI.Realtime;
+#pragma warning disable OPENAI002
+
+namespace OpenAI.Docs.Examples.RealtimeListenForMcpEvents;
+
+internal static class RealtimeListenForMcpEvents
+{
+    public static void LogMcpEvent(RealtimeServerUpdate update)
+    {
+        switch (update)
+        {
+            case RealtimeServerUpdateMcpListToolsInProgress listing:
+                Console.WriteLine($"Listing MCP tools for item: {listing.ItemId}");
+                break;
+            case RealtimeServerUpdateMcpListToolsCompleted listing:
+                Console.WriteLine($"MCP tool listing complete for item: {listing.ItemId}");
+                break;
+            case RealtimeServerUpdateConversationItemDone done
+                when done.Item is RealtimeMcpToolDefinitionListItem list:
+                string toolNames = string.Join(", ", list.ToolDefinitions.Select(tool => tool.Name));
+                Console.WriteLine($"MCP tools ready on {list.ServerLabel}: {toolNames}");
+                break;
+            case RealtimeServerUpdateResponseMcpCallArgumentsDone arguments:
+                Console.WriteLine($"Final MCP call arguments: {arguments.ToolArguments}");
+                break;
+            case RealtimeServerUpdateResponseMcpCallInProgress running:
+                Console.WriteLine($"Running MCP tool for item: {running.ItemId}");
+                break;
+            case RealtimeServerUpdateResponseMcpCallCompleted completed:
+                Console.WriteLine($"MCP tool call completed: {completed.ItemId}");
+                break;
+            case RealtimeServerUpdateResponseOutputItemDone done when done.Item is RealtimeMcpToolCallItem item:
+                Console.WriteLine($"MCP output from {item.ServerLabel}.{item.ToolName}: {item.ToolOutput}");
+                break;
+            case RealtimeServerUpdateResponseOutputItemDone done when done.Item is RealtimeMessageItem message:
+                Console.WriteLine("Assistant: " + string.Concat(message.Content
+                    .OfType<RealtimeOutputTextMessageContentPart>().Select(part => part.Text)));
+                break;
+        }
+    }
+
+}
+#pragma warning restore OPENAI002
+```
+
 ```ruby
 completed_events = {}
 expected_calls = []

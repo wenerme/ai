@@ -40,6 +40,74 @@ await session.connect({
 });
 ```
 
+```python
+import asyncio
+import os
+
+from agents.realtime import RealtimeAgent, RealtimeRunner, RealtimeSessionEvent
+
+
+def ephemeral_key() -> str:
+    try:
+        key = os.environ["OPENAI_REALTIME_EPHEMERAL_KEY"].strip()
+    except KeyError:
+        raise ValueError(
+            "Set OPENAI_REALTIME_EPHEMERAL_KEY from your server."
+        ) from None
+    if not key:
+        raise ValueError("Set OPENAI_REALTIME_EPHEMERAL_KEY from your server.")
+    return key
+
+
+def configuration_accepted(
+    event: RealtimeSessionEvent, model_name: str, instructions: str
+) -> bool:
+    if event.type == "error":
+        raise RuntimeError("Realtime session configuration failed.")
+    if event.type != "raw_model_event" or event.data.type != "raw_server_event":
+        return False
+    # Agents wraps the raw server dictionary in two typed event envelopes.
+    server_event = event.data.data
+    if (
+        not isinstance(server_event, dict)
+        or server_event.get("type") != "session.updated"
+    ):
+        return False
+    accepted = server_event.get("session")
+    return (
+        isinstance(accepted, dict)
+        and accepted.get("model") == model_name
+        and accepted.get("instructions") == instructions
+    )
+
+
+async def main() -> None:
+    # Obtain a short-lived client secret from your server before running this file.
+    key = ephemeral_key()
+    model_name = "gpt-realtime-2.1"
+    instructions = "You are a helpful voice assistant."
+    agent = RealtimeAgent(name="Assistant", instructions=instructions)
+    runner = RealtimeRunner(
+        agent,
+        config={"model_settings": {"model_name": model_name}, "tracing_disabled": True},
+    )
+
+    # The server transport uses WebSocket with Bearer authentication.
+    # Close after configuration acknowledgment; this example captures no audio.
+    async with asyncio.timeout(20):
+        async with await runner.run(model_config={"api_key": key}) as session:
+            async for event in session:
+                if configuration_accepted(event, model_name, instructions):
+                    return
+            raise RuntimeError(
+                "Realtime session closed before configuration acceptance."
+            )
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
+```
+
 
 From there, attach tools, handoffs, and guardrails to the `RealtimeAgent` the same way you would attach them to a text agent. Keep audio transport concerns in the session layer, and keep business logic in the agent definition.
 

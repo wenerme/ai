@@ -790,6 +790,147 @@ func newChatHandler(client openai.Client) http.Handler {
 }
 ```
 
+```java
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.openai.client.OpenAIClient;
+import com.openai.core.ObjectMappers;
+import com.openai.models.conversations.ConversationCreateParams;
+import com.openai.models.responses.ResponseCreateParams;
+import com.openai.models.responses.ResponsePrompt;
+import com.openai.models.responses.ResponseStatus;
+import com.sun.net.httpserver.HttpExchange;
+import com.sun.net.httpserver.HttpServer;
+import java.io.IOException;
+import java.net.InetSocketAddress;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.Executors;
+import java.util.stream.Collectors;
+
+public final class AssistantsMigrationResponsesChatAppExample {
+  private AssistantsMigrationResponsesChatAppExample() {}
+
+  // Replace this illustrative ID with a stored prompt configured in your project.
+  private static final String PROMPT_ID = "pmpt_123";
+  private static final int MAX_REQUEST_BYTES = 65_536;
+
+  private static final class Session {
+    private String conversationId;
+  }
+
+  public static void serve(OpenAIClient client) throws IOException {
+    // This process-local map preserves a separate conversation for each session.
+    var sessions = new ConcurrentHashMap<String, Session>();
+    // Authenticate users and authorize session ownership before public deployment.
+    var server = HttpServer.create(new InetSocketAddress("127.0.0.1", 8000), 0);
+    var executor = Executors.newFixedThreadPool(8);
+    server.setExecutor(executor);
+    server.createContext("/messages", exchange -> handleMessage(exchange, client, sessions));
+    Runtime.getRuntime()
+        .addShutdownHook(
+            new Thread(
+                () -> {
+                  server.stop(1);
+                  executor.shutdownNow();
+                  client.close();
+                }));
+    server.start();
+  }
+
+  private static void handleMessage(
+      HttpExchange exchange, OpenAIClient client, ConcurrentHashMap<String, Session> sessions)
+      throws IOException {
+    try (exchange) {
+      if (!exchange.getRequestURI().getPath().equals("/messages")) {
+        sendJson(exchange, 404, Map.of("error", "Not found."));
+        return;
+      }
+      if (!exchange.getRequestMethod().equals("POST")) {
+        exchange.getResponseHeaders().set("Allow", "POST");
+        sendJson(exchange, 405, Map.of("error", "Method not allowed."));
+        return;
+      }
+      byte[] body = exchange.getRequestBody().readNBytes(MAX_REQUEST_BYTES + 1);
+      if (body.length > MAX_REQUEST_BYTES) {
+        sendJson(exchange, 413, Map.of("error", "Request body too large."));
+        return;
+      }
+      JsonNode request;
+      try {
+        request = ObjectMappers.jsonMapper().readTree(body);
+      } catch (JsonProcessingException error) {
+        sendJson(exchange, 400, Map.of("error", "Request body must be valid JSON."));
+        return;
+      }
+      if (request == null
+          || !request.isObject()
+          || !nonBlankText(request.get("content"))
+          || !nonBlankText(request.get("session_id"))) {
+        sendJson(
+            exchange, 400, Map.of("error", "content and session_id must be non-empty strings."));
+        return;
+      }
+      String content = request.get("content").textValue();
+      String sessionId = request.get("session_id").textValue();
+      String answer;
+      try {
+        Session session = sessions.computeIfAbsent(sessionId, ignored -> new Session());
+        // Serialize turns within each session, including its initial conversation creation.
+        synchronized (session) {
+          if (session.conversationId == null) {
+            session.conversationId =
+                client.conversations().create(ConversationCreateParams.builder().build()).id();
+          }
+          var result =
+              client
+                  .responses()
+                  .create(
+                      ResponseCreateParams.builder()
+                          .prompt(ResponsePrompt.builder().id(PROMPT_ID).build())
+                          // A string input is a user message in the Responses API.
+                          .input(content)
+                          .conversation(session.conversationId)
+                          .build());
+          if (!result.status().filter(ResponseStatus.COMPLETED::equals).isPresent()) {
+            throw new IllegalStateException("The response did not complete.");
+          }
+          answer =
+              result.output().stream()
+                  .flatMap(item -> item.message().stream())
+                  .flatMap(message -> message.content().stream())
+                  .flatMap(part -> part.outputText().stream())
+                  .map(text -> text.text())
+                  .collect(Collectors.joining());
+          if (answer.isBlank()) {
+            throw new IllegalStateException("The response contained no answer text.");
+          }
+        }
+      } catch (RuntimeException error) {
+        System.err.println(
+            "Could not generate a chat response: " + error.getClass().getSimpleName());
+        sendJson(exchange, 502, Map.of("error", "Could not generate a chat response."));
+        return;
+      }
+      sendJson(exchange, 200, Map.of("content", answer));
+    }
+  }
+
+  private static boolean nonBlankText(JsonNode value) {
+    return value != null && value.isTextual() && !value.textValue().isBlank();
+  }
+
+  private static void sendJson(HttpExchange exchange, int status, Map<String, String> value)
+      throws IOException {
+    byte[] body = ObjectMappers.jsonMapper().writeValueAsBytes(value);
+    exchange.getResponseHeaders().set("Content-Type", "application/json; charset=utf-8");
+    exchange.getResponseHeaders().set("Cache-Control", "no-store");
+    exchange.sendResponseHeaders(status, body.length);
+    exchange.getResponseBody().write(body);
+  }
+}
+```
+
 ```typescript
 // Replace the illustrative IDs and URLs below with your own resource values.
 import express from "express";

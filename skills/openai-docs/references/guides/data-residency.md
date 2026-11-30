@@ -188,6 +188,50 @@ func main() {
 }
 ```
 
+```java
+import com.openai.client.OpenAIClient;
+import com.openai.core.ClientOptions;
+import com.openai.core.DataResidency;
+import com.openai.models.responses.Response;
+import com.openai.models.responses.ResponseCreateParams;
+import java.util.Optional;
+import java.util.stream.Collectors;
+
+public final class DataResidencyPerRequestRegionalProcessingExample {
+  static void euOptions(ClientOptions.Builder options, String euKey) {
+    options
+        .dataResidency(DataResidency.EU)
+        .apiKey(euKey)
+        .organization(Optional.empty())
+        .project(Optional.empty());
+  }
+
+  static String outputText(Response response) {
+    return response.output().stream()
+        .filter(item -> item.isMessage())
+        .flatMap(item -> item.asMessage().content().stream())
+        .filter(content -> content.isOutputText())
+        .map(content -> content.asOutputText().text())
+        .collect(Collectors.joining());
+  }
+
+  public static void run(OpenAIClient client, String euKey) {
+    var params = ResponseCreateParams.builder().model("gpt-6.1-terra").input("Reply with OK.").build();
+    System.out.println(outputText(client.responses().create(params)));
+    System.out.println(
+        outputText(
+            client
+                .withOptions(options -> options.dataResidency(DataResidency.US))
+                .responses()
+                .create(params)));
+    // EU processing requires an EU-project key and no inherited global scope.
+    System.out.println(
+        outputText(
+            client.withOptions(options -> euOptions(options, euKey)).responses().create(params)));
+  }
+}
+```
+
 ```ruby
 require "openai"
 

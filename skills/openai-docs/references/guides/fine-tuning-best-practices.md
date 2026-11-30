@@ -59,7 +59,7 @@ You can set the hyperparameters as shown below:
 
 Setting hyperparameters
 
-```javascript
+```typescript
 const fineTune = await openai.fineTuning.jobs.create({
   training_file: "file-abc123",
   model: "gpt-4o-mini-2024-07-18",
@@ -147,6 +147,33 @@ var job =
                 .build());
 
 System.out.println(job.id());
+```
+
+```csharp
+using System;
+using System.Threading.Tasks;
+using OpenAI.FineTuning;
+#pragma warning disable OPENAI001
+
+string key = Environment.GetEnvironmentVariable("OPENAI_API_KEY")
+    ?? throw new InvalidOperationException("Set OPENAI_API_KEY.");
+FineTuningClient client = new(key);
+
+// Use the ID of an already uploaded, valid supervised training file.
+string fileId = "file-abc123";
+FineTuningOptions options = new()
+{
+    TrainingMethod = FineTuningTrainingMethod.CreateSupervised(epochCount: 2),
+};
+
+FineTuningJob job = await client.FineTuneAsync(
+    "gpt-4.1-mini-2025-04-14",
+    fileId,
+    waitUntilCompleted: false,
+    options: options
+);
+Console.WriteLine(job.JobId);
+// Keep this ID to monitor or cancel the job. The training file remains yours.
 ```
 
 ```ruby

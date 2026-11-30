@@ -689,7 +689,7 @@ namespace OpenAI.Docs.Examples.Embeddings.LoadSavedEmbeddingsSample;
 internal static class LoadSavedEmbeddings
 {
 
-internal static List<double[]> LoadVectors()
+    internal static List<double[]> LoadVectors()
     {
         // Use the CSV saved by the review-embedding example.
         List<double[]> vectors = [];
@@ -4354,7 +4354,7 @@ namespace OpenAI.Docs.Examples.Embeddings.AverageUserAndProductEmbeddingsSample;
 internal static class AverageUserAndProductEmbeddings
 {
 
-// The included illustrative CSV has been retaining Score, UserId and ProductId
+    // The included illustrative CSV has been retaining Score, UserId and ProductId
     // beside each corresponding ada_embedding. The basic embedding producer has
     // been writing only combined and ada_embedding to a different output file.
     // Real-data preparation has been preserving these review fields when attaching

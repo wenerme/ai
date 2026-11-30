@@ -140,6 +140,129 @@ func main() {
 }
 ```
 
+```java
+import com.openai.client.OpenAIClient;
+import com.openai.client.okhttp.OpenAIOkHttpClient;
+import com.openai.models.responses.ResponseCreateParams;
+import java.util.stream.Collectors;
+
+public final class GoogleCloudCreateResponseFromEnvironment {
+  private GoogleCloudCreateResponseFromEnvironment() {}
+
+  public static void main(String[] args) {
+    String accessToken = System.getenv("GOOGLE_CLOUD_ACCESS_TOKEN");
+    if (accessToken == null || accessToken.isBlank()) {
+      throw new IllegalArgumentException("Set GOOGLE_CLOUD_ACCESS_TOKEN");
+    }
+    // Replace this illustrative value with your approved Google Cloud project ID.
+    String projectId = "your-project-id";
+    OpenAIClient client =
+        OpenAIOkHttpClient.builder()
+            .apiKey(accessToken)
+            .baseUrl(
+                "https://aiplatform.googleapis.com/v1/projects/"
+                    + projectId
+                    + "/locations/global/publishers/openai/v1")
+            .build();
+    try {
+      var response =
+          client
+              .responses()
+              .create(
+                  ResponseCreateParams.builder()
+                      .model("gpt-6-luna")
+                      .input("Write a one-sentence bedtime story about a unicorn.")
+                      .store(false)
+                      .build());
+      String text =
+          response.output().stream()
+              .flatMap(item -> item.message().stream())
+              .flatMap(message -> message.content().stream())
+              .flatMap(content -> content.outputText().stream())
+              .map(outputText -> outputText.text())
+              .collect(Collectors.joining());
+      System.out.println(text);
+    } finally {
+      client.close();
+    }
+  }
+}
+```
+
+```csharp
+using System;
+using System.ClientModel;
+using System.Text;
+using System.Threading.Tasks;
+using OpenAI.Responses;
+#pragma warning disable OPENAI001
+
+string? accessToken = Environment.GetEnvironmentVariable("GOOGLE_CLOUD_ACCESS_TOKEN");
+if (string.IsNullOrWhiteSpace(accessToken))
+{
+    throw new InvalidOperationException("Set GOOGLE_CLOUD_ACCESS_TOKEN");
+}
+
+// Replace this illustrative value with your approved Google Cloud project ID.
+string projectId = "your-project-id";
+ResponsesClient client = new(
+    new ApiKeyCredential(accessToken),
+    new ResponsesClientOptions
+    {
+        Endpoint = new Uri(
+            $"https://aiplatform.googleapis.com/v1/projects/{projectId}/locations/global/publishers/openai/v1"
+        )
+    }
+);
+
+CreateResponseOptions options = new()
+{
+    Model = "gpt-6-luna",
+    StoredOutputEnabled = false
+};
+options.InputItems.Add(
+    ResponseItem.CreateUserMessageItem("Write a one-sentence bedtime story about a unicorn.")
+);
+
+ResponseResult response = await client.CreateResponseAsync(options);
+StringBuilder text = new();
+foreach (ResponseItem item in response.OutputItems)
+{
+    if (item is MessageResponseItem message)
+    {
+        foreach (ResponseContentPart content in message.Content)
+        {
+            if (content.Kind == ResponseContentPartKind.OutputText)
+            {
+                text.Append(content.Text);
+            }
+        }
+    }
+}
+Console.WriteLine(text.ToString());
+```
+
+```ruby
+require "openai"
+
+access_token = ENV.fetch("GOOGLE_CLOUD_ACCESS_TOKEN")
+raise ArgumentError, "GOOGLE_CLOUD_ACCESS_TOKEN must not be blank" if access_token.strip.empty?
+
+# Replace this illustrative value with your approved Google Cloud project ID.
+project_id = "your-project-id"
+client = OpenAI::Client.new(
+  api_key: access_token,
+  base_url: "https://aiplatform.googleapis.com/v1/projects/#{project_id}/locations/global/publishers/openai/v1"
+)
+
+response = client.responses.create(
+  model: "gpt-6-luna",
+  input: "Write a one-sentence bedtime story about a unicorn.",
+  store: false
+)
+puts response.output_text
+```
+
 
 To get access tokens through Google’s authentication library instead of exporting them in your terminal, follow Google’s [getting-started guide](https://github.com/GoogleCloudPlatform/vertex-ai-samples/blob/main/notebooks/official/generative_ai/openai_gpt_intro.ipynb), which explains how to use Application Default Credentials (ADC) and troubleshoot API errors.
 

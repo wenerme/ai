@@ -669,6 +669,178 @@ func main() {
 }
 ```
 
+```java
+import com.fasterxml.jackson.databind.JsonNode;
+import com.openai.client.OpenAIClient;
+import com.openai.core.JsonValue;
+import com.openai.core.ObjectMappers;
+import com.openai.models.beta.responses.BetaEasyInputMessage;
+import com.openai.models.beta.responses.BetaFunctionTool;
+import com.openai.models.beta.responses.BetaResponseInputItem;
+import com.openai.models.beta.responses.BetaResponseOutputItem;
+import com.openai.models.beta.responses.BetaResponseStreamEvent;
+import com.openai.models.beta.responses.ResponseCreateParams;
+import java.io.PrintStream;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+
+public final class ResponsesMultiAgentHttpStreamingExample {
+  static final String ROOT = "/root";
+  static final String COMPARISON = "Compare proposal alpha and proposal beta.";
+  static final String INSTRUCTIONS =
+      "Use separate subagents to look up each proposal. After spawning them, "
+          + "finish your own turn without calling wait_agent so the HTTP caller can "
+          + "supply their get_proposal results. When those results are present in "
+          + "the conversation, compare the subagents' findings and give the final answer.";
+
+  static List<BetaResponseInputItem> initialHistory() {
+    List<BetaResponseInputItem> history = new ArrayList<>();
+    history.add(
+        BetaResponseInputItem.ofBetaEasyInputMessage(
+            BetaEasyInputMessage.builder()
+                .role(BetaEasyInputMessage.Role.USER)
+                .content(COMPARISON)
+                .build()));
+    return history;
+  }
+
+  static ResponseCreateParams request(List<BetaResponseInputItem> history) {
+    var parameters =
+        BetaFunctionTool.Parameters.builder()
+            .putAdditionalProperty("type", JsonValue.from("object"))
+            .putAdditionalProperty(
+                "properties",
+                JsonValue.from(
+                    Map.of("proposal", Map.of("type", "string", "enum", List.of("alpha", "beta")))))
+            .putAdditionalProperty("required", JsonValue.from(List.of("proposal")))
+            .putAdditionalProperty("additionalProperties", JsonValue.from(false))
+            .build();
+    return ResponseCreateParams.builder()
+        .model("gpt-6.2-sol")
+        .instructions(INSTRUCTIONS)
+        .inputOfBetaResponse(history)
+        .addTool(
+            BetaFunctionTool.builder()
+                .name("get_proposal")
+                .description("Return details for a proposal that the agents should compare.")
+                .parameters(parameters)
+                .strict(true)
+                .build())
+        .store(false)
+        .multiAgent(
+            ResponseCreateParams.MultiAgent.builder()
+                .enabled(true)
+                .maxConcurrentSubagents(3L)
+                .build())
+        .addBeta(ResponseCreateParams.Beta.RESPONSES_MULTI_AGENT_V1)
+        .build();
+  }
+
+  static String processToolCall(String name, String arguments) throws Exception {
+    if (!name.equals("get_proposal")) {
+      throw new IllegalArgumentException("Unknown tool " + name);
+    }
+    JsonNode proposal = ObjectMappers.jsonMapper().readTree(arguments).path("proposal");
+    if (!proposal.isTextual()) {
+      throw new IllegalArgumentException("Expected an alpha or beta proposal");
+    }
+    Map<String, Object> result =
+        switch (proposal.textValue()) {
+          case "alpha" -> Map.of("estimated_weeks", 6, "risk", "medium");
+          case "beta" -> Map.of("estimated_weeks", 8, "risk", "low");
+          default -> throw new IllegalArgumentException("Unknown proposal " + proposal.textValue());
+        };
+    return ObjectMappers.jsonMapper().writeValueAsString(result);
+  }
+
+  static List<BetaResponseOutputItem> consume(
+      Iterator<BetaResponseStreamEvent> events, PrintStream output, PrintStream diagnostics) {
+    List<BetaResponseOutputItem> completedOutput = null;
+    Map<String, String> itemAgents = new HashMap<>();
+    while (events.hasNext()) {
+      var event = events.next();
+      if (event.isResponseOutputItemAdded()) {
+        var added = event.asResponseOutputItemAdded();
+        JsonNode item = ObjectMappers.jsonMapper().valueToTree(added.item());
+        itemAgents.put(
+            item.path("id").asText(),
+            added
+                .agent()
+                .map(agent -> agent.agentName())
+                .orElseGet(() -> item.path("agent").path("agent_name").asText(ROOT)));
+      } else if (event.isResponseOutputTextDelta()) {
+        var delta = event.asResponseOutputTextDelta();
+        String agent =
+            delta
+                .agent()
+                .map(owner -> owner.agentName())
+                .orElseGet(() -> itemAgents.getOrDefault(delta.itemId(), ROOT));
+        if (agent.equals(ROOT)) {
+          output.print(delta.delta());
+          output.flush();
+        } else {
+          diagnostics.print("[" + agent + "] " + delta.delta());
+          diagnostics.flush();
+        }
+      } else if (event.isResponseCompleted()) {
+        if (completedOutput != null) {
+          throw new IllegalStateException("Stream completed more than once");
+        }
+        var response = event.asResponseCompleted().response();
+        completedOutput = response.output();
+        diagnostics.println("\nUsage " + response.usage());
+      } else if (event.isError() || event.isResponseFailed() || event.isResponseIncomplete()) {
+        throw new IllegalStateException("Response stream failed or did not complete");
+      }
+    }
+    if (completedOutput == null) {
+      throw new IllegalStateException("Stream ended before the response completed");
+    }
+    return completedOutput;
+  }
+
+  static boolean appendCompletedOutput(
+      List<BetaResponseInputItem> history, List<BetaResponseOutputItem> output) throws Exception {
+    // Convert through the SDK mapper to retain every hosted item and its agent metadata.
+    // The pinned Beta input model supports encrypted agent-message content.
+    for (var item : output) {
+      history.add(ObjectMappers.jsonMapper().convertValue(item, BetaResponseInputItem.class));
+    }
+    boolean pending = false;
+    for (var item : output) {
+      if (item.isFunctionCall()) {
+        var call = item.asFunctionCall();
+        history.add(
+            BetaResponseInputItem.ofFunctionCallOutput(
+                BetaResponseInputItem.FunctionCallOutput.builder()
+                    .callId(call.callId())
+                    .output(processToolCall(call.name(), call.arguments()))
+                    .build()));
+        pending = true;
+      }
+    }
+    return pending;
+  }
+
+  public static void run(OpenAIClient client) throws Exception {
+    List<BetaResponseInputItem> history = initialHistory();
+    while (true) {
+      List<BetaResponseOutputItem> output;
+      try (var stream = client.beta().responses().createStreaming(request(history))) {
+        output = consume(stream.stream().iterator(), System.out, System.err);
+      }
+      // Replay the authoritative completed output before any application tool results.
+      if (!appendCompletedOutput(history, output)) {
+        break;
+      }
+    }
+  }
+}
+```
+
 ```ruby
 require "openai"
 require "json"

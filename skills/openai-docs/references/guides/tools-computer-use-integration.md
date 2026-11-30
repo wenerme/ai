@@ -908,7 +908,7 @@ static byte[] dockerExec(
   command.add(executable);
   command.addAll(arguments);
 
-var process =
+  var process =
       new ProcessBuilder(command).redirectError(ProcessBuilder.Redirect.INHERIT).start();
   process.getOutputStream().close();
   try (var output = process.getInputStream()) {
@@ -4829,6 +4829,106 @@ def computer_use_loop(target, response):
                 }
             ],
         )
+```
+
+```go
+import (
+	"context"
+	"encoding/base64"
+	"errors"
+	"fmt"
+	"strings"
+
+	"github.com/openai/openai-go/v3"
+	"github.com/openai/openai-go/v3/responses"
+)
+
+// validateComputerResponse checks the whole response before any action can run.
+func validateComputerResponse(response *responses.Response) error {
+	if response == nil || response.Status != "completed" {
+		return errors.New("computer response did not complete")
+	}
+	if response.ID == "" || len(response.Output) == 0 {
+		return errors.New("computer response omitted its ID or output")
+	}
+	calls := 0
+	seen := map[string]bool{}
+	for _, item := range response.Output {
+		switch item.Type {
+		case "computer_call":
+			calls++
+			call := item.AsComputerCall()
+			if call.Status != "completed" {
+				return errors.New("computer call did not complete")
+			}
+			if len(call.PendingSafetyChecks) != 0 {
+				return fmt.Errorf("computer call %s requires safety review", call.CallID)
+			}
+			if len(call.Actions) == 0 {
+				return fmt.Errorf("expected batched actions for %s", call.CallID)
+			}
+			if call.CallID == "" || seen[call.CallID] {
+				return errors.New("computer call omitted or repeated call_id")
+			}
+			seen[call.CallID] = true
+		case "message":
+			if item.AsMessage().Status != "completed" {
+				return errors.New("computer response message did not complete")
+			}
+		case "reasoning":
+			// Reasoning can accompany calls or a completed final message.
+		default:
+			return fmt.Errorf("unexpected computer response output type: %s", item.Type)
+		}
+	}
+	if calls == 0 && strings.TrimSpace(response.OutputText()) == "" {
+		return errors.New("computer response omitted completed final text")
+	}
+	return nil
+}
+
+// computerUseLoop executes only in a trusted, isolated desktop owned by the caller.
+// Pending safety checks require a separate explicit approval flow; this loop stops on them.
+func computerUseLoop(ctx context.Context, client *openai.Client, vm *VM, response *responses.Response) (*responses.Response, error) {
+	for {
+		if err := validateComputerResponse(response); err != nil {
+			return nil, err
+		}
+		outputs := responses.ResponseInputParam{}
+		for _, item := range response.Output {
+			if item.Type != "computer_call" {
+				continue
+			}
+			call := item.AsComputerCall()
+			if err := handleComputerActions(vm, call.Actions); err != nil {
+				return nil, err
+			}
+			screenshot, err := captureScreenshot(vm)
+			if err != nil {
+				return nil, err
+			}
+			// Use the SDK extra-field support for detail until it has a typed property.
+			output := responses.ResponseComputerToolCallOutputScreenshotParam{
+				ImageURL: openai.String("data:image/png;base64," + base64.StdEncoding.EncodeToString(screenshot)),
+			}
+			output.SetExtraFields(map[string]any{"detail": "original"})
+			outputs = append(outputs, responses.ResponseInputItemParamOfComputerCallOutput(call.CallID, output))
+		}
+		if len(outputs) == 0 {
+			return response, nil
+		}
+		next, err := client.Responses.New(ctx, responses.ResponseNewParams{
+			Model:              "gpt-6.2-sol",
+			Tools:              []responses.ToolUnionParam{{OfComputer: &responses.ComputerToolParam{}}},
+			PreviousResponseID: openai.String(response.ID),
+			Input:              responses.ResponseNewParamsInputUnion{OfInputItemList: outputs},
+		})
+		if err != nil {
+			return nil, err
+		}
+		response = next
+	}
+}
 ```
 
 ```java

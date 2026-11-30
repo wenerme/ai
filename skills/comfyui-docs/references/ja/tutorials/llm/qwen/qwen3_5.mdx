@@ -1,13 +1,13 @@
 ---
 title: "Qwen3.5: ComfyUI マルチモーダルLLMによる画像キャプション"
 description: "ComfyUI の組み込み TextGenerate ノードで Alibaba Cloud のオープンなマルチモーダル LLM「Qwen3.5」を実行し、画像キャプション、リバースプロンプトエンジニアリング、視覚的質問応答を行えます。"
-translationSourceHash: 37805a0b
+translationSourceHash: 276ce640
 translationFrom: tutorials/llm/qwen/qwen3_5.mdx
 translationBlockHashes:
-  "_intro": cc4cef60
+  "_intro": dce26d1c
   "Use Cases": 01910a1e
   "Available workflow": 767cf795
-  "Model Download": 835bbbd0
+  "Model Download": 31216293
 ---
 
 **Qwen3.5** は Alibaba Cloud のオープンソースマルチモーダル大規模言語モデルで、Qwen 3.0 シリーズに画像理解機能を追加したものです。テキスト生成と、画像キャプション作成やリバースプロンプトエンジニアリングなどの画像ベースのタスクの両方をサポートします。
@@ -18,7 +18,7 @@ translationBlockHashes:
 - **画像キャプション作成** — 画像を説明し、詳細なキャプションを生成
 - **リバースプロンプトエンジニアリング** — 参照画像からプロンプトと生成パラメータを抽出
 - **ComfyUI ネイティブ** — 組み込みの `TextGenerate` ノードを使用、カスタムノード不要
-- **軽量** — 4B パラメータモデル、コンシューマー GPU に適切
+- **軽量** — ワークフローは w4a8 に量子化した 9B モデルを実行、ディスク上 7.3 GB でコンシューマー GPU でも動作
 
 ## 使用例
 
@@ -75,15 +75,18 @@ Qwen3.5 モデルを使用して入力画像を分析し、説明的なテキス
 
 ## モデルのダウンロード
 
-Qwen3.5 モデルは ComfyUI でテキストエンコーダーとして読み込まれます。ハードウェアに合わせて適切なバージョンを選択してください：
+Qwen3.5 モデルは ComfyUI でテキストエンコーダーとして読み込まれます。ワークフローは 9B w4a8 ファイルを読み込みます。ダウンロード後に別のサイズへ切り替えられます。
 
-    軽量版、約 4.5 GB。低 VRAM 環境や高速ダウンロードに最適。
+    ワークフローが読み込むモデル。7.34 GB。
   
 
-    サイズと品質のバランス型。ほとんどのコンシューマー GPU に推奨。
+    より高忠実、9.75 GB。ダウンロード後、ローダーの `clip_name` をこのファイルに変更してください。
   
 
-    最大版、約 19 GB。より高品質な出力、より多くの VRAM が必要。
+    最小、4.55 GB、低 VRAM 環境向け。ダウンロード後、ローダーの `clip_name` をこのファイルに変更してください。
+  
+
+    すべての Qwen3.5 モデルウェイトを閲覧。
   
 
 ダウンロードした `.safetensors` ファイルを以下の場所に配置：
@@ -92,5 +95,5 @@ Qwen3.5 モデルは ComfyUI でテキストエンコーダーとして読み込
 📂 ComfyUI/
 ├── 📂 models/
 │   └── 📂 text_encoders/
-│       └── qwen3.5_4b_bf16.safetensors   # または 2b / 9b バージョン
+│       └── qwen3.5_9b_w4a8_gptq.safetensors
 ```

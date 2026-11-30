@@ -1,12 +1,12 @@
 ---
 title: "Gemma 4: ComfyUI 멀티모달 LLM과 TextGenerate 노드"
 description: "TextGenerate 노드로 ComfyUI에서 Google Gemma 4를 실행해 텍스트 생성, 이미지 이해, 오디오 전사를 지원합니다."
-translationSourceHash: e17f6d7d
+translationSourceHash: 04dfbb1c
 translationFrom: tutorials/llm/gemma4/gemma4.mdx
 translationBlockHashes:
   "_intro": e283d42e
   "Available workflow": a5a260f2
-  "Model Download": 8eb8dbb8
+  "Model Download": 48375d9e
 ---
 
 **Gemma 4**는 Google DeepMind에서 개발한 경량 오픈 LLM의 최신 세대로, 텍스트 생성, 이미지 이해, 비디오 분석, 오디오 전사 및 구조화된 도구 사용을 위해 만들어졌습니다. ComfyUI에서는 기본 **텍스트 생성** 모델로 네이티브 지원됩니다.
@@ -79,14 +79,14 @@ translationBlockHashes:
 
 ## 모델 다운로드
 
-Gemma 4 모델은 ComfyUI에서 텍스트 인코더로 로드됩니다. 관련 모델 파일을 다운로드하여 올바른 디렉토리에 저장하세요:
+Gemma 4 모델은 ComfyUI에서 텍스트 인코더로 로드됩니다. E4B int8 파일을 다운로드하고, VRAM이 부족하면 더 작은 E2B 파일을 사용하세요:
 
   
-    빠르고 가벼움. 소비자용 GPU에 권장됩니다.
+    워크플로가 로드하는 모델입니다. 8.09 GB.
   
 
   
-    균형 잡힌 성능. 워크플로의 기본 모델입니다.
+    더 작고 빠름, 5.2 GB. 다운로드 후 로더의 `clip_name`을 이 파일로 변경하세요.
   
 
   
@@ -99,5 +99,5 @@ Gemma 4 모델은 ComfyUI에서 텍스트 인코더로 로드됩니다. 관련 �
 📂 ComfyUI/
 ├── 📂 models/
 │   └── 📂 text_encoders/
-│       └── gemma4_e4b_it_fp8_scaled.safetensors
+│       └── gemma4_e4b_it_int8_convrot.safetensors
 ```

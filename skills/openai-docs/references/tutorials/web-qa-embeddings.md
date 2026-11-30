@@ -1487,7 +1487,7 @@ namespace OpenAI.Docs.Examples.TutorialCrawlWebsiteEmbeddings.RemoveNewlines;
 internal static class RemoveNewlinesSample
 {
 
-internal static void ShowExample()
+    internal static void ShowExample()
     {
         Console.WriteLine(RemoveNewlines("first\nsecond"));
     }
@@ -3254,7 +3254,7 @@ namespace OpenAI.Docs.Examples.TutorialCrawlWebsiteEmbeddings.LoadEmbeddings;
 internal static class LoadEmbeddingsSample
 {
 
-internal static double[] LoadEmbeddings()
+    internal static double[] LoadEmbeddings()
     {
         // Run the embedding producer first; this program never invents missing input.
         List<double[]> vectors = ReadColumn("processed/embeddings.csv", "embeddings")

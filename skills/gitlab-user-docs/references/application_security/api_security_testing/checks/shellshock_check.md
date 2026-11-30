@@ -10,5 +10,5 @@ Shellshock vulnerability takes advantage of a bug in BASH, in which BASH incorre
 
 ## Links
 
-- [OWASP](https://owasp.org/Top10/A03_2021-Injection/)
+- [OWASP](https://top10.owasp.org/A03_2021-Injection/)
 - [CWE](https://cwe.mitre.org/data/definitions/78.html)

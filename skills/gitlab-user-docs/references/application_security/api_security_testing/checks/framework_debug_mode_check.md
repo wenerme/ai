@@ -10,6 +10,6 @@ The Flask or ASP.NET framework was identified with debug mode enabled. This allo
 
 ## Links
 
-- [OWASP](https://owasp.org/Top10/A05_2021-Security_Misconfiguration/)
+- [OWASP](https://top10.owasp.org/A05_2021-Security_Misconfiguration/)
 - [CWE-23: Relative Path Traversal](https://cwe.mitre.org/data/definitions/23.html)
 - [CWE-285: Improper Authorization](https://cwe.mitre.org/data/definitions/285.html)

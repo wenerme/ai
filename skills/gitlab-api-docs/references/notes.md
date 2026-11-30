@@ -186,6 +186,11 @@ curl --header "PRIVATE-TOKEN: <your_access_token>" \
 
 Creates a note for a specified project issue.
 
+When [quick actions](../user/project/quick_actions.md) in the note return messages,
+the `201 Created` response includes a `summary` array.
+This endpoint does not apply some quick actions, such as `/status`.
+For these quick actions, `summary` includes an error message.
+
 ```plaintext
 POST /projects/:id/issues/:issue_iid/notes
 ```

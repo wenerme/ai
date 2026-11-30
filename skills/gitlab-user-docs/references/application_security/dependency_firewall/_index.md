@@ -479,6 +479,9 @@ Use the dependency firewall dashboard to see how your policies affect the packag
 install. The dashboard counts the packages the firewall blocked or warned on over a time period.
 It also lists each active policy rule with its mode and how often it was triggered.
 
+GitLab deletes the record of a package 90 days after the firewall last blocked or warned on it.
+Dashboard counts are not affected, because they cover at most the last 30 days.
+
 Prerequisites:
 
 - The dependency firewall turned on for your group or instance.

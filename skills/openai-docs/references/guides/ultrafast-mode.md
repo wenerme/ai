@@ -344,6 +344,51 @@ client.responses().create(params).output().stream()
     .forEach(text -> System.out.println(text.text()));
 ```
 
+```csharp
+using System;
+using System.Threading.Tasks;
+using OpenAI.Responses;
+#pragma warning disable OPENAI001
+
+string key = Environment.GetEnvironmentVariable("OPENAI_API_KEY")
+    ?? throw new InvalidOperationException("Set OPENAI_API_KEY.");
+ResponsesClient client = new(key);
+
+CreateResponseOptions options = new()
+{
+    Model = "gpt-6-astra",
+    ServiceTier = new ResponseServiceTier("ultrafast"),
+};
+options.InputItems.Add(
+    ResponseItem.CreateUserMessageItem("Explain why the sky is blue in one sentence.")
+);
+
+ResponseResult response = await client.CreateResponseAsync(options);
+bool hasText = false;
+foreach (ResponseItem outputItem in response.OutputItems)
+{
+    if (outputItem is MessageResponseItem message)
+    {
+        foreach (ResponseContentPart content in message.Content)
+        {
+            if (content.Kind == ResponseContentPartKind.OutputText)
+            {
+                hasText |= !string.IsNullOrWhiteSpace(content.Text);
+                Console.WriteLine(content.Text);
+            }
+            else if (content.Kind == ResponseContentPartKind.Refusal)
+            {
+                throw new InvalidOperationException(content.Refusal);
+            }
+        }
+    }
+}
+if (!hasText)
+{
+    throw new InvalidOperationException("The response contained no output text.");
+}
+```
+
 ```ruby
 require "openai"
 

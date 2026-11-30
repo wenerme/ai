@@ -12,5 +12,5 @@ In the case of this failure, one or more files and/or folders are accessible tha
 
 ## Links
 
-- [OWASP](https://owasp.org/Top10/A01_2021-Broken_Access_Control/)
+- [OWASP](https://top10.owasp.org/A01_2021-Broken_Access_Control/)
 - [CWE](https://cwe.mitre.org/data/definitions/200.html)

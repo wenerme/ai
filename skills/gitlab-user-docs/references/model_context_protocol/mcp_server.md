@@ -917,6 +917,36 @@ On GitLab Self-Managed and GitLab Dedicated, an administrator sets a single MCP 
 the instance. For more information, see
 [authenticated MCP server request rate limit](../../administration/settings/user_and_ip_rate_limits.md#enable-authenticated-mcp-server-request-rate-limit).
 
+### Security tool limits
+
+- Tier: Ultimate
+- Offering: GitLab.com, GitLab Self-Managed, GitLab Dedicated
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267785) in GitLab 19.7 [with a feature flag](../../administration/feature_flags/_index.md) named `mcp_security_rate_limits`. Disabled by default.
+
+> [!flag]
+> The availability of this feature is controlled by a feature flag. For more information, see the history.
+
+Calls to the tools in the [`code_security`](mcp_server_tools.md#tools-by-toolset) toolset are
+limited for each user:
+
+| Tools                                          | Limit each minute |
+| ---------------------------------------------- | ----------------- |
+| `list_vulnerabilities` and `get_vulnerability` | 60                |
+| `save_vulnerability` and `attach_scan_profile` | 20                |
+
+Each limit is one allowance for each user across all projects and groups.
+For example, calls to `list_vulnerabilities` for two different projects count toward the same limit.
+Calls to `save_vulnerability` through its aliases, such as `dismiss_vulnerability`, count toward
+the limit for `save_vulnerability`.
+
+These limits apply in addition to the MCP server limits, and you cannot configure them.
+When you exceed a limit, the tool returns a `rate_limited` tool result, not an HTTP `429` response.
+The result names the limit you reached, `mcp_security_read` or `mcp_security_write`.
+
+Users in the [throttle user allowlist](../../administration/settings/user_and_ip_rate_limits.md#allow-specific-users-to-bypass-authenticated-request-rate-limiting)
+are not limited.
+
 ## Supported MCP protocol versions
 
 The GitLab MCP server negotiates the protocol version in the `initialize` request.

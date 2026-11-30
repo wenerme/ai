@@ -361,9 +361,9 @@
   },
   "desktop.md": {
     "url": "https://code.claude.com/docs/en/desktop",
-    "lastModified": "Sun, 29 Nov 2026 17:46:42 GMT",
-    "size": 242164,
-    "updatedAt": "2026-11-29T18:41:11.598Z"
+    "lastModified": "Mon, 30 Nov 2026 04:47:46 GMT",
+    "size": 245308,
+    "updatedAt": "2026-11-30T07:48:16.444Z"
   },
   "desktop-ios-simulator.md": {
     "url": "https://code.claude.com/docs/en/desktop-ios-simulator",
@@ -385,9 +385,9 @@
   },
   "desktop-scheduled-tasks.md": {
     "url": "https://code.claude.com/docs/en/desktop-scheduled-tasks",
-    "lastModified": "Sun, 29 Nov 2026 01:30:40 GMT",
-    "size": 16537,
-    "updatedAt": "2026-11-29T07:00:15.116Z"
+    "lastModified": "Mon, 30 Nov 2026 04:47:52 GMT",
+    "size": 16841,
+    "updatedAt": "2026-11-30T07:48:17.761Z"
   },
   "desktop-wsl.md": {
     "url": "https://code.claude.com/docs/en/desktop-wsl",
@@ -823,9 +823,9 @@
   },
   "settings-reference.md": {
     "url": "https://code.claude.com/docs/en/settings-reference",
-    "lastModified": "Sun, 29 Nov 2026 01:28:56 GMT",
-    "size": 463373,
-    "updatedAt": "2026-11-29T07:00:48.964Z"
+    "lastModified": "Mon, 30 Nov 2026 04:47:44 GMT",
+    "size": 464036,
+    "updatedAt": "2026-11-30T07:48:52.694Z"
   },
   "setup.md": {
     "url": "https://code.claude.com/docs/en/setup",

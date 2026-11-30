@@ -393,6 +393,54 @@ async function updateSession(callID: string): Promise<void> {
 }
 ```
 
+```python
+import argparse
+import asyncio
+
+from openai import AsyncOpenAI
+
+
+async def update_session(call_id: str) -> None:
+    # Ownership must be established by the application that created the call.
+    # An arbitrary caller-supplied ID is not evidence of ownership.
+    if not call_id or any(c.isspace() or c in "/?#" for c in call_id):
+        raise ValueError("Supply the ID of your application's existing active call")
+
+    async with AsyncOpenAI() as client:
+        # call_id attaches to the existing call without selecting a new model.
+        async with client.realtime.connect(
+            call_id=call_id, max_retries=0
+        ) as connection:
+            async with asyncio.timeout(120):
+                created = await connection.recv()
+                if (
+                    created.type != "session.created"
+                    or created.session.type != "realtime"
+                    or not created.session.id
+                ):
+                    raise RuntimeError("Expected the attached call's session")
+                session_id = created.session.id
+                await connection.session.update(
+                    session={
+                        "type": "realtime",
+                        "instructions": "Be extra nice today!",
+                    }
+                )
+                while True:
+                    event = await connection.recv()
+                    if event.type == "error":
+                        raise RuntimeError(f"Realtime API error: {event.error}")
+                    if event.type == "session.updated":
+                        if (
+                            event.session.type != "realtime"
+                            or event.session.id != session_id
+                            or event.session.instructions != "Be extra nice today!"
+                        ):
+                            raise RuntimeError("Session update was not applied")
+                        print("session.updated")
+                        return
+```
+
 ```go
 func updateSession(ctx context.Context, client openai.Client, callID string) error {
 	conn, err := client.Realtime.Connect(ctx, realtime.RealtimeConnectionOptions{}, option.WithQuery("call_id", callID))
