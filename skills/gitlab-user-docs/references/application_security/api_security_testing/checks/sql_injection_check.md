@@ -37,5 +37,5 @@ distinction between the control and data planes.
 
 ## Links
 
-- [OWASP](https://owasp.org/Top10/A03_2021-Injection/)
+- [OWASP](https://top10.owasp.org/A03_2021-Injection/)
 - [CWE](https://cwe.mitre.org/data/definitions/930.html)

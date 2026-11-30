@@ -265,4 +265,4 @@ identify recurring problems with CI pipeline efficiency.
 
 - [CI expert agent](../../topics/build_your_application/ci_expert_agent.md)
 - [CI/CD analytics](../../user/analytics/ci_cd_analytics.md)
-- [Building dashboards for operational visibility](https://aws.amazon.com/builders-library/building-dashboards-for-operational-visibility/)
+- [Building dashboards for operational visibility](https://builder.aws.com/content/3Ev2iw3R3ahQOM8BT4OUR0WP51z/building-dashboards-for-operational-visibility)

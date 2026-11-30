@@ -563,6 +563,394 @@ response = client.responses.create(
 print(response.output_text)
 ```
 
+```go
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+	"flag"
+	"fmt"
+	"io"
+	"net/http"
+	"net/url"
+	"os"
+	"strings"
+	"time"
+
+	"github.com/openai/openai-go/v3"
+	"github.com/openai/openai-go/v3/auth"
+	"github.com/openai/openai-go/v3/option"
+	"github.com/openai/openai-go/v3/responses"
+	"github.com/oracle/oci-go-sdk/v65/common"
+	ociauth "github.com/oracle/oci-go-sdk/v65/common/auth"
+)
+
+// oracleTokenProvider supplies the subject JWT; the OpenAI SDK owns the
+// subsequent OpenAI token exchange, caching, and refresh.
+type oracleTokenProvider struct {
+	endpoint string
+	signer   common.HTTPRequestSigner
+	client   *http.Client
+}
+
+func (p *oracleTokenProvider) TokenType() auth.SubjectTokenType {
+	return auth.SubjectTokenTypeJWT
+}
+
+func (p *oracleTokenProvider) GetToken(ctx context.Context, _ auth.HTTPDoer) (string, error) {
+	ctx, cancel := context.WithTimeout(ctx, 30*time.Second)
+	defer cancel()
+	form := url.Values{
+		"grant_type":           {"urn:ietf:params:oauth:grant-type:token-exchange"},
+		"scope":                {"urn:opc:idm:__myscopes__"},
+		"requested_token_type": {"urn:ietf:params:oauth:token-type:access_token"},
+	}
+	request, err := http.NewRequestWithContext(ctx, http.MethodPost, p.endpoint, strings.NewReader(form.Encode()))
+	if err != nil {
+		return "", errors.New("could not create Oracle token request")
+	}
+	request.Header.Set("Content-Type", "application/x-www-form-urlencoded;charset=utf-8")
+	if err := p.signer.Sign(request); err != nil {
+		return "", errors.New("could not sign Oracle token request")
+	}
+	response, err := p.client.Do(request)
+	if err != nil {
+		// Avoid including a signed request or a credential-bearing response in errors.
+		return "", errors.New("Oracle token request failed")
+	}
+	defer response.Body.Close()
+	if response.StatusCode != http.StatusOK {
+		return "", fmt.Errorf("Oracle token request failed: HTTP %d", response.StatusCode)
+	}
+	const maximumResponseBytes = 1 << 20
+	body, err := io.ReadAll(io.LimitReader(response.Body, maximumResponseBytes+1))
+	if err != nil {
+		return "", errors.New("could not read Oracle token response")
+	}
+	if len(body) > maximumResponseBytes {
+		return "", errors.New("Oracle token response exceeded 1 MiB")
+	}
+	var result struct {
+		AccessToken string `json:"access_token"`
+	}
+	if err := json.Unmarshal(body, &result); err != nil {
+		return "", errors.New("Oracle token response was not valid JSON")
+	}
+	if strings.TrimSpace(result.AccessToken) == "" {
+		return "", errors.New("Oracle did not return an access token")
+	}
+	return result.AccessToken, nil
+}
+
+func identityDomainEndpoint(raw string) (string, error) {
+	domain, err := url.Parse(raw)
+	if err != nil || domain.Scheme != "https" || domain.Hostname() == "" ||
+		domain.User != nil || domain.Opaque != "" ||
+		(domain.Path != "" && domain.Path != "/") || domain.RawPath != "" ||
+		domain.RawQuery != "" || domain.ForceQuery || strings.Contains(raw, "#") {
+		return "", errors.New("identity-domain-url must be an HTTPS identity-domain origin")
+	}
+	domain.Path = "/oauth2/v1/token"
+	return domain.String(), nil
+}
+
+func run() error {
+	// These identifiers and the domain origin are configuration, not credentials.
+	flags := flag.NewFlagSet("oracle-workload-identity-sdk", flag.ContinueOnError)
+	identityProvider := flags.String("identity-provider-id", os.Getenv("OPENAI_IDENTITY_PROVIDER_ID"), "OpenAI identity provider ID")
+	serviceAccount := flags.String("service-account-id", os.Getenv("OPENAI_SERVICE_ACCOUNT_ID"), "OpenAI service account ID")
+	domain := flags.String("identity-domain-url", os.Getenv("OCI_IDENTITY_DOMAIN_URL"), "OCI HTTPS identity-domain origin")
+	if err := flags.Parse(os.Args[1:]); err != nil {
+		return err
+	}
+	if flags.NArg() != 0 {
+		return errors.New("unexpected positional arguments")
+	}
+	identityProviderID := strings.TrimSpace(*identityProvider)
+	serviceAccountID := strings.TrimSpace(*serviceAccount)
+	if identityProviderID == "" || serviceAccountID == "" {
+		return errors.New("provide --identity-provider-id and --service-account-id")
+	}
+	endpoint, err := identityDomainEndpoint(*domain)
+	if err != nil {
+		return err
+	}
+	// Run on an OCI instance with an instance principal authorized for the domain.
+	principal, err := ociauth.InstancePrincipalConfigurationProvider()
+	if err != nil {
+		return errors.New("could not initialize OCI instance-principal authentication")
+	}
+	oracleClient := &http.Client{
+		Timeout: 30 * time.Second,
+		CheckRedirect: func(*http.Request, []*http.Request) error {
+			return errors.New("Oracle token requests must not follow redirects")
+		},
+	}
+	defer oracleClient.CloseIdleConnections()
+	provider := &oracleTokenProvider{
+		endpoint: endpoint,
+		signer:   common.DefaultRequestSigner(principal),
+		client:   oracleClient,
+	}
+	client := openai.NewClient(
+		option.WithAPIKey(""),
+		option.WithWorkloadIdentity(auth.WorkloadIdentity{
+			IdentityProviderID: identityProviderID,
+			ServiceAccountID:   serviceAccountID,
+			Provider:           provider,
+		}),
+	)
+	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
+	defer cancel()
+	response, err := client.Responses.New(ctx, responses.ResponseNewParams{
+		Model: "gpt-6.1-terra",
+		Input: responses.ResponseNewParamsInputUnion{
+			OfString: openai.String("Say hello from Oracle Cloud Infrastructure workload identity federation."),
+		},
+	})
+	if err != nil {
+		return err
+	}
+	fmt.Println(response.OutputText())
+	return nil
+}
+
+func main() {
+	if err := run(); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+}
+```
+
+```java
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.json.JsonMapper;
+import com.openai.auth.SubjectTokenProvider;
+import com.openai.auth.SubjectTokenType;
+import com.openai.auth.WorkloadIdentity;
+import com.openai.client.okhttp.OpenAIOkHttpClient;
+import com.openai.models.responses.Response;
+import com.openai.models.responses.ResponseCreateParams;
+import com.oracle.bmc.auth.InstancePrincipalsAuthenticationDetailsProvider;
+import com.oracle.bmc.http.signing.DefaultRequestSigner;
+import com.oracle.bmc.http.signing.RequestSigner;
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.URI;
+import java.net.URISyntaxException;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+import java.time.Duration;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.concurrent.CompletableFuture;
+import java.util.stream.Collectors;
+import okhttp3.MediaType;
+import okhttp3.OkHttpClient;
+import okhttp3.Request;
+import okhttp3.RequestBody;
+
+public final class WorkloadIdentityFederationOracleWorkloadIdentitySdkExample {
+  static final String CONTENT_TYPE = "application/x-www-form-urlencoded;charset=utf-8";
+  static final int MAXIMUM_RESPONSE_BYTES = 1 << 20;
+
+  static URI identityDomainEndpoint(String raw) {
+    try {
+      URI domain = new URI(raw);
+      if (!"https".equalsIgnoreCase(domain.getScheme())
+          || domain.getHost() == null
+          || domain.getRawUserInfo() != null
+          || domain.isOpaque()
+          || !(domain.getRawPath().isEmpty() || domain.getRawPath().equals("/"))
+          || domain.getRawQuery() != null
+          || domain.getRawFragment() != null
+          || domain.getPort() == 0
+          || domain.getPort() > 65535) {
+        throw new IllegalArgumentException();
+      }
+      return new URI(
+          "https", null, domain.getHost(), domain.getPort(), "/oauth2/v1/token", null, null);
+    } catch (URISyntaxException | IllegalArgumentException | NullPointerException error) {
+      throw new IllegalArgumentException(
+          "OCI_IDENTITY_DOMAIN_URL must be an HTTPS identity-domain origin");
+    }
+  }
+
+  static String tokenExchangeBody() {
+    return List.of(
+            Map.entry("grant_type", "urn:ietf:params:oauth:grant-type:token-exchange"),
+            Map.entry("scope", "urn:opc:idm:__myscopes__"),
+            Map.entry("requested_token_type", "urn:ietf:params:oauth:token-type:access_token"))
+        .stream()
+        .map(
+            entry ->
+                URLEncoder.encode(entry.getKey(), StandardCharsets.UTF_8)
+                    + "="
+                    + URLEncoder.encode(entry.getValue(), StandardCharsets.UTF_8))
+        .collect(Collectors.joining("&"));
+  }
+
+  static String readSubjectToken(InputStream input, JsonMapper json) {
+    byte[] body;
+    try {
+      body = input.readNBytes(MAXIMUM_RESPONSE_BYTES + 1);
+    } catch (IOException error) {
+      throw new IllegalStateException("Could not read Oracle token response");
+    }
+    if (body.length > MAXIMUM_RESPONSE_BYTES) {
+      throw new IllegalStateException("Oracle token response exceeded 1 MiB");
+    }
+    JsonNode parsed;
+    try {
+      parsed = json.readTree(body);
+    } catch (IOException | RuntimeException error) {
+      throw new IllegalStateException("Oracle token response was not valid JSON");
+    }
+    JsonNode token = parsed == null ? null : parsed.get("access_token");
+    if (token == null || !token.isTextual() || token.textValue().isBlank()) {
+      throw new IllegalStateException("Oracle did not return an access token");
+    }
+    return token.textValue();
+  }
+
+  // The OCI SDK signs the subject-token request. The OpenAI SDK owns its own
+  // subsequent token exchange, caching and refresh through SubjectTokenProvider.
+  static final class OracleSubjectTokenProvider implements SubjectTokenProvider, AutoCloseable {
+    private final URI endpoint;
+    private final RequestSigner signer;
+    private final OkHttpClient oracleClient;
+
+    OracleSubjectTokenProvider(URI endpoint, RequestSigner signer) {
+      this.endpoint = endpoint;
+      this.signer = signer;
+      oracleClient =
+          new OkHttpClient.Builder()
+              .callTimeout(Duration.ofSeconds(30))
+              .connectTimeout(Duration.ofSeconds(30))
+              .readTimeout(Duration.ofSeconds(30))
+              .followRedirects(false)
+              .followSslRedirects(false)
+              .retryOnConnectionFailure(false)
+              .build();
+    }
+
+    @Override
+    public SubjectTokenType tokenType() {
+      return SubjectTokenType.JWT;
+    }
+
+    @Override
+    public String getToken(com.openai.core.http.HttpClient unused, JsonMapper json) {
+      String form = tokenExchangeBody();
+      Map<String, String> signedHeaders;
+      try {
+        signedHeaders =
+            signer.signRequest(
+                endpoint, "POST", Map.of("content-type", List.of(CONTENT_TYPE)), form);
+      } catch (RuntimeException error) {
+        throw new IllegalStateException("Could not sign Oracle token request");
+      }
+      var request =
+          new Request.Builder()
+              .url(endpoint.toString())
+              .header("Content-Type", CONTENT_TYPE)
+              .post(
+                  RequestBody.create(
+                      form.getBytes(StandardCharsets.UTF_8), MediaType.get(CONTENT_TYPE)));
+      // Include the exact Authorization and other headers returned by the OCI signer.
+      signedHeaders.forEach(request::header);
+      try (var response = oracleClient.newCall(request.build()).execute()) {
+        if (response.code() != 200) {
+          throw new IllegalStateException("Oracle token request failed HTTP " + response.code());
+        }
+        if (response.body() == null) {
+          throw new IllegalStateException("Oracle did not return a token response");
+        }
+        return readSubjectToken(response.body().byteStream(), json);
+      } catch (IOException error) {
+        // Signed requests and credential-bearing response bodies stay out of errors.
+        throw new IllegalStateException("Oracle token request failed");
+      }
+    }
+
+    @Override
+    public CompletableFuture<String> getTokenAsync(
+        com.openai.core.http.HttpClient client, JsonMapper json) {
+      return CompletableFuture.supplyAsync(() -> getToken(client, json));
+    }
+
+    @Override
+    public void close() {
+      oracleClient.dispatcher().executorService().shutdown();
+      oracleClient.connectionPool().evictAll();
+    }
+  }
+
+  static String outputText(Response response) {
+    return response.output().stream()
+        .filter(item -> item.isMessage())
+        .flatMap(item -> item.asMessage().content().stream())
+        .filter(content -> content.isOutputText())
+        .map(content -> content.asOutputText().text())
+        .collect(Collectors.joining());
+  }
+
+  public static void main(String[] args) {
+    String identityProviderId = System.getenv("OPENAI_IDENTITY_PROVIDER_ID");
+    String serviceAccountId = System.getenv("OPENAI_SERVICE_ACCOUNT_ID");
+    if (identityProviderId == null
+        || identityProviderId.isBlank()
+        || serviceAccountId == null
+        || serviceAccountId.isBlank()) {
+      throw new IllegalArgumentException(
+          "Set OPENAI_IDENTITY_PROVIDER_ID and OPENAI_SERVICE_ACCOUNT_ID");
+    }
+    URI endpoint = identityDomainEndpoint(System.getenv("OCI_IDENTITY_DOMAIN_URL"));
+    // Run on an OCI compute instance with an authorized instance principal.
+    RequestSigner signer;
+    try {
+      var principal = InstancePrincipalsAuthenticationDetailsProvider.builder().build();
+      signer = DefaultRequestSigner.createRequestSigner(principal);
+    } catch (RuntimeException error) {
+      throw new IllegalStateException("Could not initialize OCI instance-principal authentication");
+    }
+    try (var provider = new OracleSubjectTokenProvider(endpoint, signer)) {
+      var client =
+          OpenAIOkHttpClient.builder()
+              .fromEnv()
+              .apiKey(Optional.empty())
+              .workloadIdentity(
+                  WorkloadIdentity.builder()
+                      .identityProviderId(identityProviderId)
+                      .serviceAccountId(serviceAccountId)
+                      .provider(provider)
+                      .build())
+              .timeout(Duration.ofMinutes(2))
+              .build();
+      try {
+        var response =
+            client
+                .responses()
+                .create(
+                    ResponseCreateParams.builder()
+                        .model("gpt-6.1-terra")
+                        .input(
+                            "Say hello from Oracle Cloud Infrastructure workload identity"
+                                + " federation.")
+                        .build());
+        System.out.println(outputText(response));
+      } finally {
+        client.close();
+      }
+    }
+  }
+}
+```
+
 ```ruby
 require "json"
 require "net/http"

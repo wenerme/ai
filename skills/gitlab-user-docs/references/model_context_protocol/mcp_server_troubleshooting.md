@@ -101,6 +101,9 @@ If you got an HTTP `429 Too Many Requests` response instead, see [`429 Too Many 
 You might get a tool result with `isError: true`, even though the MCP server itself returned `200 OK`.
 This happens when a tool call hits a rate limit on the underlying GitLab API endpoint it calls, for
 example the search rate limit when a search tool runs.
+It also happens when you exceed a limit on the tool itself, such as the
+[security tool limits](mcp_server.md#security-tool-limits), which apply only when the
+`mcp_security_rate_limits` feature flag is enabled.
 
 The MCP server does not return `429 Too Many Requests` for this case. Instead, it follows the Model
 Context Protocol specification, which classifies API failures as tool execution errors reported in

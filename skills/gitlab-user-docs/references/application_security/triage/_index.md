@@ -33,7 +33,7 @@ Depending on your industry or geographical location, compliance with a framework
 required by law. If not, you should use a respected risk assessment framework, for example:
 
 - [SANS Institute Vulnerability Management Framework](https://www.sans.org/blog/the-vulnerability-assessment-framework)
-- [OWASP Threat and Safeguard Matrix (TaSM)](https://owasp.org/www-project-threat-and-safeguard-matrix/)
+- [OWASP Threat and Safeguard Matrix (TaSM)](https://owasp.org/projects/threat-and-safeguard-matrix-tasm)
 
 If available, use the
 [Security Analyst Agent](../security_analyst_agent.md)

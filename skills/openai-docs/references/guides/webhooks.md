@@ -96,6 +96,247 @@ if __name__ == "__main__":
     app.run(port=8000)
 ```
 
+```go
+package main
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"io"
+	"log"
+	"net/http"
+	"os"
+	"os/signal"
+	"syscall"
+	"time"
+
+	"github.com/openai/openai-go/v3"
+	"github.com/openai/openai-go/v3/option"
+	"github.com/openai/openai-go/v3/responses"
+)
+
+func webhookHandler(client *openai.Client) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/webhook" {
+			http.NotFound(w, r)
+			return
+		}
+		if r.Method != http.MethodPost {
+			w.Header().Set("Allow", http.MethodPost)
+			http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
+			return
+		}
+		r.Body = http.MaxBytesReader(w, r.Body, 1024*1024)
+		defer r.Body.Close()
+		body, err := io.ReadAll(r.Body)
+		if err != nil {
+			var tooLarge *http.MaxBytesError
+			if errors.As(err, &tooLarge) {
+				http.Error(w, "Body too large", http.StatusRequestEntityTooLarge)
+			} else {
+				http.Error(w, "Cannot read body", http.StatusBadRequest)
+			}
+			return
+		}
+		// Unwrap verifies the unchanged bytes and signature headers before decoding JSON.
+		event, err := client.Webhooks.Unwrap(body, r.Header)
+		if err != nil {
+			log.Printf("Webhook verification or decoding failed: %v", err)
+			http.Error(w, "Invalid webhook", http.StatusBadRequest)
+			return
+		}
+		if event.Type == "response.completed" {
+			responseID := event.Data.ID
+			if responseID == "" {
+				http.Error(w, "Missing response ID", http.StatusBadRequest)
+				return
+			}
+			ctx, cancel := context.WithTimeout(r.Context(), 10*time.Second)
+			defer cancel()
+			response, err := client.Responses.Get(ctx, responseID, responses.ResponseGetParams{})
+			if err != nil {
+				log.Printf("Response retrieval failed for %s: %v", responseID, err)
+				http.Error(w, "Response retrieval failed", http.StatusInternalServerError)
+				return
+			}
+			// Join output_text parts from message items, preserving their order.
+			var output string
+			for _, item := range response.Output {
+				if item.Type != "message" {
+					continue
+				}
+				for _, content := range item.Content {
+					if content.Type == "output_text" {
+						output += content.Text
+					}
+				}
+			}
+			fmt.Println("Response output:", output)
+		}
+		// Deliveries may repeat. Persist webhook IDs before side effects in a real app.
+		w.WriteHeader(http.StatusOK)
+	})
+}
+
+func run() error {
+	secret := os.Getenv("OPENAI_WEBHOOK_SECRET")
+	if secret == "" || os.Getenv("OPENAI_API_KEY") == "" {
+		return errors.New("set OPENAI_API_KEY and OPENAI_WEBHOOK_SECRET")
+	}
+	client := openai.NewClient(option.WithWebhookSecret(secret), option.WithMaxRetries(0))
+	server := &http.Server{
+		Addr: "127.0.0.1:8000", Handler: webhookHandler(&client),
+		ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 15 * time.Second,
+		WriteTimeout: 30 * time.Second, IdleTimeout: 30 * time.Second,
+		MaxHeaderBytes: 32 * 1024,
+	}
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+	stopped := make(chan error, 1)
+	go func() {
+		<-ctx.Done()
+		shutdown, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+		defer cancel()
+		stopped <- server.Shutdown(shutdown)
+	}()
+	log.Println("Webhook server is running on http://127.0.0.1:8000/webhook")
+	err := server.ListenAndServe()
+	stop()
+	shutdownErr := <-stopped
+	if err != nil && !errors.Is(err, http.ErrServerClosed) {
+		return err
+	}
+	if shutdownErr != nil {
+		_ = server.Close()
+	}
+	return shutdownErr
+}
+
+func main() {
+	if err := run(); err != nil {
+		log.Fatal(err)
+	}
+}
+```
+
+```java
+import com.openai.client.OpenAIClient;
+import com.openai.client.okhttp.OpenAIOkHttpClient;
+import com.openai.core.http.Headers;
+import com.openai.errors.InvalidWebhookSignatureException;
+import com.openai.errors.OpenAIInvalidDataException;
+import com.openai.models.webhooks.WebhookVerificationParams;
+import com.sun.net.httpserver.HttpHandler;
+import com.sun.net.httpserver.HttpServer;
+import java.net.InetSocketAddress;
+import java.time.DateTimeException;
+import java.time.Duration;
+import java.util.Objects;
+
+public final class WebhookServerVerificationExample {
+  public static void main(String[] args) throws java.io.IOException {
+    String secret = System.getenv("OPENAI_WEBHOOK_SECRET");
+    if (secret == null || secret.isBlank()) {
+      throw new IllegalStateException("Set OPENAI_WEBHOOK_SECRET before starting the server.");
+    }
+    OpenAIClient client =
+        OpenAIOkHttpClient.builder()
+            .fromEnv()
+            .webhookSecret(secret)
+            .timeout(Duration.ofSeconds(30))
+            .build();
+    HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 8000), 0);
+    server.createContext("/webhook", handler(client));
+    Runtime.getRuntime()
+        .addShutdownHook(
+            new Thread(
+                () -> {
+                  server.stop(2);
+                  client.close();
+                }));
+    server.start();
+    System.err.println("Webhook server is running on http://127.0.0.1:8000/webhook");
+  }
+
+  // Java 17; OpenAI Java SDK 4.105.0. Register this handler at /webhook in your HTTP app.
+  // Supply a client configured from OPENAI_API_KEY and OPENAI_WEBHOOK_SECRET, with a
+  // bounded request timeout. Configure a reachable HTTPS webhook destination in your project.
+  // Pass the original request body without JSON middleware or other transformations.
+  public static HttpHandler handler(OpenAIClient client) {
+    Objects.requireNonNull(client, "client");
+    return exchange -> {
+      try {
+        if (!"/webhook".equals(exchange.getRequestURI().getPath())) {
+          exchange.sendResponseHeaders(404, -1);
+          return;
+        }
+        if (!"POST".equals(exchange.getRequestMethod())) {
+          exchange.getResponseHeaders().set("Allow", "POST");
+          exchange.sendResponseHeaders(405, -1);
+          return;
+        }
+        byte[] body = exchange.getRequestBody().readNBytes(1024 * 1024 + 1);
+        if (body.length > 1024 * 1024) {
+          exchange.sendResponseHeaders(400, -1);
+          return;
+        }
+        String responseId = null;
+        try {
+          Headers headers = Headers.builder().putAll(exchange.getRequestHeaders()).build();
+          // unwrap checks the signature and timestamp (five-minute tolerance) before JSON parsing.
+          var event =
+              client
+                  .webhooks()
+                  .unwrap(
+                      WebhookVerificationParams.builder().payload(body).headers(headers).build());
+          if (event.isResponseCompleted()) {
+            responseId = event.asResponseCompleted().data().id();
+            if (responseId.isBlank()) {
+              exchange.sendResponseHeaders(400, -1);
+              return;
+            }
+          }
+        } catch (InvalidWebhookSignatureException
+            | OpenAIInvalidDataException
+            | IllegalArgumentException
+            | DateTimeException error) {
+          // Reject bad signatures, missing headers, invalid timestamps, and malformed event data.
+          // Never log the signing secret, raw delivery, headers, or exception details.
+          exchange.sendResponseHeaders(400, -1);
+          return;
+        }
+        if (responseId != null) {
+          try {
+            var response = client.responses().retrieve(responseId);
+            StringBuilder output = new StringBuilder();
+            for (var item : response.output()) {
+              if (item.isMessage()) {
+                for (var content : item.asMessage().content()) {
+                  if (content.isOutputText()) {
+                    output.append(content.asOutputText().text());
+                  }
+                }
+              }
+            }
+            // This intentionally prints model output; use private application logs.
+            System.out.println("Response output: " + output);
+          } catch (RuntimeException error) {
+            // A failed retrieval must remain retryable rather than being acknowledged as success.
+            exchange.sendResponseHeaders(500, -1);
+            return;
+          }
+        }
+        // Deliveries may repeat. Add durable event-ID deduplication before production side effects.
+        exchange.sendResponseHeaders(200, -1);
+      } finally {
+        exchange.close();
+      }
+    };
+  }
+}
+```
+
 ```ruby
 require "openai"
 require "webrick"

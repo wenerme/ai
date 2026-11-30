@@ -385,6 +385,8 @@ time to reduce load.
 
 ### When a scheduled run fails
 
+- Email when your group or instance runs out of GitLab Credits [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/641250) in GitLab 19.7.
+
 When a scheduled run fails, GitLab emails the users with the Owner or Maintainer role for the project.
 If the project has no users with these roles, GitLab emails the users with the Owner or Maintainer role for the group.
 A run fails if, for example, the service account is missing from the project, is inactive,
@@ -400,8 +402,13 @@ GitLab skips a scheduled run, and does not count a failure, when:
 - Experiment and beta features are turned off for the group or instance.
 - Scheduled automations are turned off for the project, group, or instance.
 - Flow execution is turned off.
-- The namespace has no GitLab Credits left.
+- The group or instance has no GitLab Credits left.
 - The project is archived or scheduled for deletion.
+
+When your group or instance has no GitLab Credits left, GitLab skips scheduled runs and emails
+users with the Owner or Maintainer role for the project. Each user gets one email each time
+this happens, instead of one for each skipped run. The email names one of the affected projects.
+Scheduled runs start again when credits are available.
 
 When GitLab deactivates the schedule, it also turns off the automation.
 To resume the schedule, fix the cause that the deactivation email describes, then

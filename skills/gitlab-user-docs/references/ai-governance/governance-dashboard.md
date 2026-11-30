@@ -55,6 +55,8 @@ Prerequisites:
   Without it, the **Total number of tool calls** tile, the tool call cards, and the audit event count
   on the **Recent agent sessions** card show no data.
 
+For a click-through demo, see [AI Governance Dashboard](https://click-through-demo-generator-v-2-d63870.gitlab.io/demos/ai-governance/).
+
 ## View the dashboard
 
 1. In the top bar, select **Search or go to** and find your top-level group.

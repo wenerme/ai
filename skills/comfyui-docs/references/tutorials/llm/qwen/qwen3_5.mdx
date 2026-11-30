@@ -11,7 +11,7 @@ description: "Run Qwen3.5, Alibaba Cloud's open multimodal LLM, in ComfyUI with 
 - **Image captioning**: can describe images and generate detailed captions
 - **Reverse prompt engineering**: extract prompts and generation parameters from reference images
 - **ComfyUI native**: works with the built-in `TextGenerate` node, no custom nodes needed
-- **Lightweight**: 4B parameter model, suitable for consumer GPUs
+- **Lightweight**: the workflow runs a 9B model quantized to w4a8, 7.3 GB on disk, so it fits a consumer GPU
 
 ## Use Cases
 
@@ -68,15 +68,18 @@ This workflow demonstrates the **text generation and image understanding** capab
 
 ## Model Download
 
-Qwen3.5 models are loaded as text encoders in ComfyUI. Choose the variant that best suits your hardware:
+Qwen3.5 models are loaded as text encoders in ComfyUI. The workflow loads the 9B w4a8 file; you can switch to another size after downloading it.
 
-    Lightweight, ~4.5 GB. Best for low VRAM setups and fast downloads.
+    The model the workflow loads. 7.34 GB.
   
 
-    Balanced size and quality. Recommended for most consumer GPUs.
+    Higher fidelity, 9.75 GB. Set the loader's `clip_name` to it after downloading.
   
 
-    Largest variant, ~19 GB. Higher quality output, requires more VRAM.
+    Smallest, 4.55 GB, for low VRAM setups. Set the loader's `clip_name` to it after downloading.
+  
+
+    Browse all Qwen3.5 model weights.
   
 
 Place the downloaded `.safetensors` file in:
@@ -85,5 +88,5 @@ Place the downloaded `.safetensors` file in:
 📂 ComfyUI/
 ├── 📂 models/
 │   └── 📂 text_encoders/
-│       └── qwen3.5_4b_bf16.safetensors   # or 2b / 9b variant
+│       └── qwen3.5_9b_w4a8_gptq.safetensors
 ```

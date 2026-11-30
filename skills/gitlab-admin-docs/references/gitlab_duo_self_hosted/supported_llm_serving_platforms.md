@@ -526,7 +526,7 @@ For more information, see [Amazon Bedrock Guardrails](https://docs.aws.amazon.co
 - [Introduced](https://gitlab.com/groups/gitlab-org/-/work_items/22787) as a [beta](../../policy/development_stages_support.md#beta) in GitLab 19.3.
 - GPT-5 and later models [added](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/merge_requests/6956) as supported models on September 16, 2026.
 
-[Amazon Bedrock Mantle](https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-mantle.html) is an
+[Amazon Bedrock Mantle](https://docs.aws.amazon.com/bedrock/latest/userguide/inference-responses-api.html) is an
 OpenAI API-compatible inference service from AWS.
 Configure Amazon Bedrock Mantle with the API platform like other OpenAI-compatible endpoints.
 

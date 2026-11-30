@@ -723,7 +723,7 @@ namespace OpenAI.Docs.Examples.Psp;
 internal static class RecoverRecordExample
 {
 
-private static readonly UTF8Encoding Utf8 = new(false, true);
+    private static readonly UTF8Encoding Utf8 = new(false, true);
 
     // Supply the already decrypted capsule and trusted original registration.
     // Keep the RSA private key in the cloud. Return the exact recovered UTF-8 text.

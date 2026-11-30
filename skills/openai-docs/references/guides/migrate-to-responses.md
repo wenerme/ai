@@ -2126,6 +2126,74 @@ client.chat().completions().create(params).choices().stream()
     .forEach(System.out::println);
 ```
 
+```csharp
+using System.Text.Json;
+using OpenAI.Chat;
+#pragma warning disable OPENAI001, CS0618
+
+string key = Environment.GetEnvironmentVariable("OPENAI_API_KEY")
+    ?? throw new InvalidOperationException("Set OPENAI_API_KEY before running this sample.");
+string model = "gpt-5.6-terra";
+ChatClient client = new(model, key);
+
+ChatCompletionOptions options = new()
+{
+    ReasoningEffortLevel = ChatReasoningEffortLevel.None,
+};
+// The migration guide shows the legacy functions API, without executing web search.
+options.Functions.Add(
+    new ChatFunction("web_search")
+    {
+        FunctionDescription = "Search the web for information",
+        FunctionParameters = BinaryData.FromString(
+            """
+            {
+                "type": "object",
+                "properties": {
+                    "query": { "type": "string" }
+                },
+                "required": ["query"]
+            }
+            """
+        )
+    }
+);
+
+ChatCompletion completion = await client.CompleteChatAsync(
+    [
+        new SystemChatMessage("You are a helpful assistant."),
+        new UserChatMessage("Who is the current president of France?"),
+    ],
+    options
+);
+
+if (completion.FunctionCall is ChatFunctionCall call)
+{
+    if (call.FunctionName != "web_search")
+    {
+        throw new InvalidOperationException("Received an unexpected function call.");
+    }
+    using JsonDocument arguments = JsonDocument.Parse(call.FunctionArguments);
+    if (arguments.RootElement.ValueKind != JsonValueKind.Object
+        || !arguments.RootElement.TryGetProperty("query", out JsonElement query)
+        || query.ValueKind != JsonValueKind.String)
+    {
+        throw new InvalidDataException("web_search requires a string query argument.");
+    }
+    Console.WriteLine($"{call.FunctionName}({arguments.RootElement.GetRawText()})");
+}
+if (!string.IsNullOrEmpty(completion.Refusal))
+{
+    throw new InvalidOperationException(completion.Refusal);
+}
+foreach (ChatMessageContentPart part in completion.Content)
+{
+    Console.WriteLine(part.Text);
+}
+
+#pragma warning restore OPENAI001, CS0618
+```
+
 ```ruby
 require "openai"
 

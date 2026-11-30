@@ -61,7 +61,7 @@ Replace `OPENAI_WEBHOOK_SECRET` with the signing secret returned by OpenAI, then
 
 Check Worker health
 
-```javascript
+```typescript
 // Replace the illustrative IDs and URLs below with your own resource values.
 
 const response = await fetch(
@@ -127,6 +127,21 @@ if (response.statusCode() / 100 != 2)
 System.out.println(response.body());
 ```
 
+```csharp
+using System;
+using System.Net.Http;
+using System.Threading.Tasks;
+
+// Replace this illustrative URL with the URL of your deployed worker.
+string workerUrl = "https://worker.example.com";
+using HttpClient client = new(new HttpClientHandler { AllowAutoRedirect = false });
+using HttpResponseMessage response = await client.GetAsync(
+    new Uri($"{workerUrl.TrimEnd('/')}/health")
+);
+response.EnsureSuccessStatusCode();
+Console.WriteLine(await response.Content.ReadAsStringAsync());
+```
+
 ```ruby
 # Replace the illustrative IDs and URLs below with your own resource values.
 require "uri"
@@ -169,7 +184,7 @@ When the application no longer needs the sandbox, call the reference Worker's au
 
 Clean up the Worker sandbox
 
-```javascript
+```typescript
 // Replace the illustrative IDs and URLs below with your own resource values.
 
 const response = await fetch("https://worker.example.com/executors/sess_123", {
@@ -251,6 +266,30 @@ var response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandler
 if (response.statusCode() / 100 != 2)
   throw new IllegalStateException("Request failed: " + response.statusCode());
 System.out.println(response.body());
+```
+
+```csharp
+using System;
+using System.Net.Http;
+using System.Net.Http.Headers;
+using System.Threading.Tasks;
+
+// Replace these illustrative values with your worker and an executor you own.
+string workerUrl = "https://worker.example.com";
+string executorId = "sess_123";
+string secret = Environment.GetEnvironmentVariable("EXECUTOR_CLIENT_SECRET")
+    ?? throw new InvalidOperationException("Set EXECUTOR_CLIENT_SECRET.");
+ArgumentException.ThrowIfNullOrWhiteSpace(secret);
+
+Uri endpoint = new(
+    $"{workerUrl.TrimEnd('/')}/executors/{Uri.EscapeDataString(executorId)}"
+);
+using HttpClient client = new(new HttpClientHandler { AllowAutoRedirect = false });
+using HttpRequestMessage request = new(HttpMethod.Delete, endpoint);
+request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", secret);
+using HttpResponseMessage response = await client.SendAsync(request);
+response.EnsureSuccessStatusCode();
+Console.WriteLine(await response.Content.ReadAsStringAsync());
 ```
 
 ```ruby

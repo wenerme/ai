@@ -1,12 +1,12 @@
 ---
 title: "Gemma 4: ComfyUI のマルチモーダル LLM と TextGenerate"
 description: "TextGenerate ノードを使って ComfyUI で Google Gemma 4 を実行し、テキスト生成、画像の理解、音声文字起こしを行えます。"
-translationSourceHash: e17f6d7d
+translationSourceHash: 04dfbb1c
 translationFrom: tutorials/llm/gemma4/gemma4.mdx
 translationBlockHashes:
   "_intro": e283d42e
   "Available workflow": a5a260f2
-  "Model Download": 8eb8dbb8
+  "Model Download": 48375d9e
 ---
 
 **Gemma 4** は Google DeepMind による最新世代の軽量オープン LLM で、テキスト生成、画像理解、ビデオ分析、オーディオの文字起こし、構造化されたツール使用のために設計されています。ComfyUI ではデフォルトの **Text Generation** モデルとしてネイティブにサポートされています。
@@ -79,12 +79,12 @@ translationBlockHashes:
 
 ## モデルのダウンロード
 
-Gemma 4 モデルは ComfyUI ではテキストエンコーダー（text encoder）として読み込まれます。該当するモデルファイルをダウンロードし、正しいディレクトリに配置してください：
+ワークフローは `models/text_encoders/` から Gemma 4 のテキストエンコーダーを読み込みます。E4B int8 ファイルをダウンロードしてください。VRAM が不足している場合は、より小さい E2B ファイルを使います：
 
-    高速・軽量、コンシューマー GPU に最適。
+    ワークフローが読み込むモデル。8.09 GB。
   
 
-    バランスの取れた性能。ワークフローのデフォルトモデル。
+    より小さく高速、5.2 GB。ダウンロード後、ローダーの `clip_name` をこのファイルに変更してください。
   
 
     すべての Gemma 4 モデルウェイトを閲覧。
@@ -96,5 +96,5 @@ Gemma 4 モデルは ComfyUI ではテキストエンコーダー（text encoder
 📂 ComfyUI/
 ├── 📂 models/
 │   └── 📂 text_encoders/
-│       └── gemma4_e4b_it_fp8_scaled.safetensors
+│       └── gemma4_e4b_it_int8_convrot.safetensors
 ```

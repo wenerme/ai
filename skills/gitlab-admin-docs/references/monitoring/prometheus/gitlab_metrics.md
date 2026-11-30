@@ -493,6 +493,18 @@ a first failure that happens after the next scrape.
 | `search_zoekt_rollout_no_available_nodes_total` | Counter | 19.7 | **None** | Total number of Zoekt rollout runs that needed to add or remove a namespace replica but found no available node and planned no changes. A node is available when it is online and has unclaimed storage. On GitLab.com, a node that GitLab recently evicted indices from is also unavailable until the node has no indices pending removal, for at most 12 hours. Namespaces without a replica get no exact code search until a node is available. If nodes are offline, bring them back online. If every online node is out of unclaimed storage, add Zoekt nodes. Nodes that are unavailable only because of a recent eviction become available again without action. |
 | `search_zoekt_replica_time_to_ready_seconds` | Histogram | 19.7 | **None** | Seconds from a namespace's enablement for Zoekt to its replica first becoming ready, recorded once per replica. A replica that becomes ready again after returning to pending is not recorded. A replica created more than 3 days after enablement is not recorded either, because it replaces an earlier replica, for example after node eviction. |
 
+### Semantic code search SLI metrics
+
+These SLIs track the semantic code search API endpoint and count only requests that run a search.
+For more information, see [Application SLIs](../../../development/application_slis/_index.md).
+
+| Metric | Type | Since | Labels | Description |
+|:-------|:-----|------:|:-------|:------------|
+| `gitlab_sli_semantic_code_search_apdex_success_total` | Counter | 19.7 | `feature_category` | Total number of semantic code searches that met the 5-second latency target |
+| `gitlab_sli_semantic_code_search_apdex_total` | Counter | 19.7 | `feature_category` | Total number of semantic code search Apdex measurements |
+| `gitlab_sli_semantic_code_search_error_total` | Counter | 19.7 | `feature_category` | Total number of semantic code searches that failed |
+| `gitlab_sli_semantic_code_search_total` | Counter | 19.7 | `feature_category` | Total number of semantic code search error-rate measurements. Divide `gitlab_sli_semantic_code_search_error_total` by `gitlab_sli_semantic_code_search_total` to get an error ratio |
+
 ### Audit event streaming SLI metrics
 
 These SLIs track the NATS audit event streaming pipeline.
@@ -1141,6 +1153,7 @@ configuration option in `gitlab.yml`. These metrics are served from the
 | `sidekiq_redis_requests_total`                           | Counter   | 13.1  | `queue`, `boundary`, `external_dependencies`, `feature_category`, `job_status`, `urgency` | Redis requests during a Sidekiq job execution |
 | `sidekiq_running_jobs`                                   | Gauge     | 12.2  | `queue`, `boundary`, `external_dependencies`, `feature_category`, `urgency`               | Number of Sidekiq jobs running |
 | `sidekiq_throttling_events_total`                        | Counter   | 18.3  | `worker`, `strategy`                                                                      | Total number of Sidekiq throttling events |
+| `sidekiq_throttling_pool_verdict`                        | Gauge     | 19.7  | `database`, `pool`                                                                        | Latest PgBouncer pool saturation verdict for Sidekiq throttling: `1` when the pool is saturated, `0` when it is healthy, `-1` when no signal is available |
 | `sidekiq_watchdog_running_jobs_total`                    | Counter   | 15.9  | `worker_class`                                                                            | Current running jobs when RSS limit was reached |
 
 ## Database load balancing metrics

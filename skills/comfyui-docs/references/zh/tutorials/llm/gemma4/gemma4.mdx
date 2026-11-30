@@ -1,12 +1,12 @@
 ---
 title: "Gemma 4：ComfyUI 多模态 LLM 与 TextGenerate 节点"
 description: "通过 TextGenerate 节点在 ComfyUI 中运行 Google Gemma 4，支持文本生成、图像理解和音频转录。"
-translationSourceHash: e17f6d7d
+translationSourceHash: 04dfbb1c
 translationFrom: tutorials/llm/gemma4/gemma4.mdx
 translationBlockHashes:
   "_intro": e283d42e
   "Available workflow": a5a260f2
-  "Model Download": 8eb8dbb8
+  "Model Download": 48375d9e
 ---
 
 **Gemma 4** 是 Google DeepMind 推出的新一代轻量级开源 LLM，专为文本生成、图像理解、视频分析、音频转写和结构化工具调用而构建。在 ComfyUI 中，它作为默认的 **文本生成（Text Generation）** 模型获得原生支持。
@@ -79,12 +79,12 @@ translationBlockHashes:
 
 ## 模型下载
 
-Gemma 4 模型在 ComfyUI 中以文本编码器（text encoder）形式加载。下载对应的模型文件并放入正确的目录：
+工作流从 `models/text_encoders/` 加载 Gemma 4 文本编码器。下载 E4B int8 文件；显存不足时改用更小的 E2B 文件：
 
-    快速轻量，推荐消费级 GPU 使用。
+    工作流加载的模型。8.09 GB。
   
 
-    性能均衡，工作流默认使用此模型。
+    体积更小、速度更快，5.2 GB。下载后将加载器的 `clip_name` 改为该文件。
   
 
     浏览所有 Gemma 4 模型权重。
@@ -96,5 +96,5 @@ Gemma 4 模型在 ComfyUI 中以文本编码器（text encoder）形式加载。
 📂 ComfyUI/
 ├── 📂 models/
 │   └── 📂 text_encoders/
-│       └── gemma4_e4b_it_fp8_scaled.safetensors
+│       └── gemma4_e4b_it_int8_convrot.safetensors
 ```

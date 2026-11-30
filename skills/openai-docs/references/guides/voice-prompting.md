@@ -1583,6 +1583,88 @@ static void update(RealtimeConnection connection, RealtimeSessionCreateRequest s
 }
 ```
 
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Text.Json.Nodes;
+using System.Threading;
+using System.Threading.Tasks;
+using OpenAI.Realtime;
+#pragma warning disable OPENAI002
+
+namespace OpenAI.Docs.Examples.RealtimePromptingTools;
+
+internal static class RealtimePromptingTools
+{
+    public const string DefaultModel = "gpt-realtime-1.5";
+
+    public static RealtimeConversationSessionOptions CreateSessionOptions()
+    {
+        RealtimeConversationSessionOptions options = new()
+        {
+            Tools =
+            {
+                new RealtimeFunctionTool("lookup_account")
+                {
+                    FunctionDescription = """
+                        Retrieve a customer account using either an email or phone number to enable verification and account-specific actions.
+                        
+                        Preamble sample phrases:
+                        - For security, I’ll pull up your account using the email on file.
+                        - Let me look up your account by {email} now.
+                        - I’m fetching the account linked to {phone} to verify access.
+                        - One moment—I’m opening your account details.
+                        """,
+                    FunctionParameters = BinaryData.FromString("""
+                    {
+                        "type": "object",
+                        "properties": {
+                            "email": {
+                                "type": "string"
+                            },
+                            "phone": {
+                                "type": "string"
+                            }
+                        },
+                        "additionalProperties": false
+                    }
+                    """)
+                },
+                new RealtimeFunctionTool("check_outage")
+                {
+                    FunctionDescription = """
+                        Check for network outages affecting a given service address and return status and ETA if applicable.
+                        
+                        Preamble sample phrases:
+                        - I’ll check for any outages at {service_address} right now.
+                        - Let me look up network status for your area.
+                        - I’m checking whether there’s an active outage impacting your address.
+                        - One sec—verifying service status and any posted ETA.
+                        """,
+                    FunctionParameters = BinaryData.FromString("""
+                    {
+                        "type": "object",
+                        "properties": {
+                            "service_address": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "service_address"
+                        ],
+                        "additionalProperties": false
+                    }
+                    """)
+                }
+            }
+        };
+        return options;
+    }
+
+}
+#pragma warning restore OPENAI002
+```
+
 ```ruby
 tools = [
   {
@@ -2417,6 +2499,130 @@ static RealtimeSessionCreateRequest buildSession(State state) {
           .build());
   return session.build();
 }
+```
+
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Text.Json.Nodes;
+using System.Threading;
+using System.Threading.Tasks;
+using OpenAI.Realtime;
+#pragma warning disable OPENAI002
+
+namespace OpenAI.Docs.Examples.RealtimePromptingStates;
+
+internal static class RealtimePromptingStates
+{
+    public enum State { Verify, Resolve }
+
+    private static readonly string[] RequiredStateFields = ["next_state"];
+
+    private static readonly Dictionary<State, string[]> Transitions =
+        new Dictionary<State, string[]>
+        {
+            [State.Verify] = ["resolve"],
+            [State.Resolve] = []
+        };
+
+    public static RealtimeConversationSessionOptions BuildSession(State state)
+    {
+        string name = state == State.Verify ? "verify" : "resolve";
+        string[] allowed = Transitions[state];
+        string readable = allowed.Length == 0 ? "no further states (terminal)" : string.Join(", ", allowed);
+        RealtimeConversationSessionOptions options = state switch
+        {
+            State.Verify => new RealtimeConversationSessionOptions
+            {
+                Instructions = """
+                    # Role & Objective
+                    Verify identity to access the account.
+                    
+                    # Conversation (Verify)
+                    - Ask for the email or phone on the account.
+                    - Read back digits one-by-one (e.g., '4-1-5… Is that correct?').
+                    Exit when: Account ID is returned.
+                    When exit is satisfied: call set_conversation_state(next_state="resolve").
+                    """,
+                Tools =
+                {
+                    new RealtimeFunctionTool("lookup_account")
+                    {
+                        FunctionDescription = "Fetch account by email or phone.",
+                        FunctionParameters = BinaryData.FromString("""
+                        {
+                            "type": "object",
+                            "properties": {
+                                "email_or_phone": {
+                                    "type": "string"
+                                }
+                            },
+                            "required": [
+                                "email_or_phone"
+                            ]
+                        }
+                        """)
+                    }
+                }
+            },
+            State.Resolve => new RealtimeConversationSessionOptions
+            {
+                Instructions = """
+                    # Role & Objective
+                    Apply a fix by booking a technician.
+                    
+                    # Conversation (Resolve)
+                    - Offer two windows: '10–12 ET' or '2–4 ET'.
+                    - Book the chosen window.
+                    Exit when: Appointment is confirmed.
+                    When exit is satisfied: end the call politely.
+                    """,
+                Tools =
+                {
+                    new RealtimeFunctionTool("schedule_technician")
+                    {
+                        FunctionDescription = "Book a technician visit.",
+                        FunctionParameters = BinaryData.FromString("""
+                        {
+                            "type": "object",
+                            "properties": {
+                                "account_id": {
+                                    "type": "string"
+                                },
+                                "window": {
+                                    "type": "string",
+                                    "enum": [
+                                        "10-12 ET",
+                                        "14-16 ET"
+                                    ]
+                                }
+                            },
+                            "required": [
+                                "account_id",
+                                "window"
+                            ]
+                        }
+                        """)
+                    }
+                }
+            },
+            _ => throw new ArgumentOutOfRangeException(nameof(state))
+        };
+        options.Tools.Add(new RealtimeFunctionTool("set_conversation_state")
+        {
+            FunctionDescription = $"Switch the conversation phase. Current: '{name}'. You may switch only to: {readable}. Call this AFTER exit criteria are satisfied.",
+            FunctionParameters = BinaryData.FromObjectAsJson(new
+            {
+                type = "object",
+                properties = new { next_state = new { type = "string", @enum = allowed } },
+                required = RequiredStateFields
+            })
+        });
+        return options;
+    }
+
+}
+#pragma warning restore OPENAI002
 ```
 
 ```ruby

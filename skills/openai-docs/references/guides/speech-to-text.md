@@ -897,7 +897,7 @@ try (var song = AudioSystem.getAudioInputStream(Path.of("good_morning.wav").toFi
     AudioSystem.write(
         firstTenMinutes, AudioFileFormat.Type.WAVE, Path.of("good_morning_10.wav").toFile());
 
-}
+  }
 }
 ```
 
@@ -941,7 +941,7 @@ internal static class SpeechToTextLongerInputs
             });
             Console.WriteLine(durations);
 
-}
+        }
         finally
         {
             File.Delete(temporaryPath);

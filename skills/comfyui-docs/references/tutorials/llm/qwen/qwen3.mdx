@@ -10,7 +10,7 @@ description: "Run Qwen3 4B Thinking in ComfyUI through the built-in TextGenerate
 - **Strong reasoning**: Qwen3-4B-Thinking supports step-by-step chain-of-thought reasoning
 - **Text generation focused**: optimized for structured text output, analysis, and coding tasks
 - **ComfyUI native**: works with the built-in `TextGenerate` node, no custom nodes needed
-- **Lightweight**: shares the same text encoder format as Qwen3.5, available in 2B, 4B, and 9B variants to fit different hardware
+- **Lightweight**: one 4B text encoder, 7.5 GB on disk, fits a consumer GPU
 
 ## Use Cases
 
@@ -54,15 +54,9 @@ This workflow demonstrates the core **text generation** capabilities of Qwen 3.0
 
 ## Model Download
 
-Qwen 3.0 models are loaded as text encoders in ComfyUI. The model files are shared with Qwen3.5. Download the variant that best fits your hardware:
+Qwen 3.0 loads the 4B model as a text encoder in ComfyUI. Qwen 3.0 supports only this size.
 
-    Lightweight, ~4.5 GB. Best for low VRAM setups and fast downloads.
-  
-
-    Balanced size and quality. Recommended for most consumer GPUs.
-  
-
-    Largest variant, ~19 GB. Higher quality output, requires more VRAM.
+    The model the workflow loads. 7.49 GB.
   
 
 Place the downloaded `.safetensors` file in:
@@ -71,5 +65,5 @@ Place the downloaded `.safetensors` file in:
 📂 ComfyUI/
 ├── 📂 models/
 │   └── 📂 text_encoders/
-│       └── qwen3.5_4b_bf16.safetensors   # or 2b / 9b variant
+│       └── qwen_3_4b.safetensors
 ```

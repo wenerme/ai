@@ -201,6 +201,168 @@ app.post("/session", async (req, res) => {
 app.listen(3000);
 ```
 
+```python
+import json
+import os
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import parse_qs, urlsplit
+
+import requests
+
+ORIGIN = "http://127.0.0.1:3000"
+SESSION = {
+    "type": "realtime",
+    "model": "gpt-realtime-2.1",
+    "audio": {"output": {"voice": "marin"}},
+}
+
+
+def signaling_query(path: str) -> dict[str, str]:
+    target = urlsplit(path)
+    if target.path != "/session" or target.scheme or target.netloc or target.fragment:
+        raise ValueError("Invalid signaling path")
+    query = parse_qs(target.query, keep_blank_values=True)
+    if set(query) - {"dcid"}:
+        raise ValueError("Unknown query parameter")
+    values = query.get("dcid", [])
+    if values and (
+        len(values) != 1
+        or not values[0].isascii()
+        or not values[0].isdecimal()
+        or not 0 <= int(values[0]) <= 65534
+    ):
+        raise ValueError("Invalid data-channel ID")
+    return {"dcid": values[0]} if values else {}
+
+
+def main() -> None:
+    key = os.environ["OPENAI_API_KEY"]
+    if not key.strip():
+        raise ValueError("OPENAI_API_KEY must not be empty")
+
+    # This is an HTTP signaling example, not a browser media implementation.
+    # Authenticate application users before public deployment and derive their
+    # hashed safety IDs. Keep this credential server-side; use HTTPS publicly.
+    class SessionHandler(BaseHTTPRequestHandler):
+        def setup(self) -> None:
+            super().setup()
+            self.connection.settimeout(30)
+
+        def reply(
+            self,
+            status: int,
+            body: bytes,
+            content_type: str,
+            location: str | None = None,
+        ) -> None:
+            self.send_response(status)
+            self.send_header("Content-Type", content_type)
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Connection", "close")
+            if location:
+                self.send_header("Location", location)
+            if status == 405:
+                self.send_header("Allow", "POST")
+            self.end_headers()
+            if self.command != "HEAD":
+                self.wfile.write(body)
+            self.close_connection = True
+
+        def do_POST(self) -> None:
+            try:
+                path = urlsplit(self.path).path
+            except ValueError:
+                self.reply(
+                    400, b'{"error":"Invalid signaling request"}', "application/json"
+                )
+                return
+            if path != "/session":
+                self.reply(404, b'{"error":"Not found"}', "application/json")
+                return
+            if self.headers.get("Origin", ORIGIN) != ORIGIN:
+                self.reply(403, b'{"error":"Origin not allowed"}', "application/json")
+                return
+            if self.headers.get_content_type() not in ("application/sdp", "text/plain"):
+                self.reply(415, b'{"error":"Expected SDP"}', "application/json")
+                return
+            try:
+                query = signaling_query(self.path)
+                lengths = self.headers.get_all("Content-Length", [])
+                if len(lengths) != 1 or self.headers.get("Transfer-Encoding"):
+                    raise ValueError("A single Content-Length is required")
+                length = int(lengths[0])
+                if not 0 < length <= 1024 * 1024:
+                    raise ValueError("Invalid SDP length")
+                self.connection.settimeout(30)
+                offer = self.rfile.read(length)
+                if (
+                    len(offer) != length
+                    or offer.decode("utf-8").splitlines()[0] != "v=0"
+                ):
+                    raise ValueError("Invalid SDP offer")
+            except (ValueError, OSError):
+                self.reply(
+                    400, b'{"error":"Invalid signaling request"}', "application/json"
+                )
+                return
+            try:
+                # requests generates multipart boundaries; SDP bytes remain intact.
+                with requests.post(
+                    "https://api.openai.com/v1/realtime/calls",
+                    params=query,
+                    headers={
+                        "Authorization": f"Bearer {key}",
+                        "OpenAI-Safety-Identifier": "hashed-user-id",
+                        "Accept": "application/sdp",
+                    },
+                    files={
+                        "sdp": (None, offer, "application/sdp"),
+                        "session": (None, json.dumps(SESSION), "application/json"),
+                    },
+                    timeout=(10, 60),
+                    allow_redirects=False,
+                ) as upstream:
+                    status = upstream.status_code
+                    body = upstream.content
+                    content_type = (
+                        "application/sdp"
+                        if 200 <= status < 300
+                        else upstream.headers.get("Content-Type", "text/plain")
+                    )
+                    location = upstream.headers.get("Location")
+            except requests.RequestException:
+                self.reply(
+                    502, b'{"error":"Failed to create session"}', "application/json"
+                )
+                return
+            self.reply(status, body, content_type, location)
+
+        def method_not_allowed(self) -> None:
+            self.reply(405, b'{"error":"Method not allowed"}', "application/json")
+
+        do_GET = method_not_allowed
+        do_PUT = method_not_allowed
+        do_PATCH = method_not_allowed
+        do_DELETE = method_not_allowed
+        do_HEAD = method_not_allowed
+        do_OPTIONS = method_not_allowed
+
+        def log_message(self, format: str, *args: object) -> None:
+            return  # Do not log signaling bodies or upstream errors.
+
+    with ThreadingHTTPServer(("127.0.0.1", 3000), SessionHandler) as server:
+        server.daemon_threads = False
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            return  # Close the listening socket and wait for handler threads.
+
+
+if __name__ == "__main__":
+    main()
+```
+
 ```go
 func handler(client openai.Client) http.Handler {
 	mux := http.NewServeMux()

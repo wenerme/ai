@@ -1410,6 +1410,7 @@ Tool calls are logged with a `tool_status` field that records how the call ended
 | `bad_request` | The agent sent missing, malformed, or invalid arguments. |
 | `unauthorized` | The user lacks access to the resource. The message returned to the agent might say the resource was not found. |
 | `not_found` | The resource does not exist, or could not be distinguished from one the user cannot see. |
+| `rate_limited` | A rate limit throttled the call, either a limit on the tool itself or on the API endpoint it runs. This applies to every tool. Before this status existed, these calls were logged as `error`. |
 | `error` | A backend or downstream failure, or a failure the tool could not categorize. |
 
 Calls to tools that run a REST API route also include a `status` field with the HTTP status code

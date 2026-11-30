@@ -3955,6 +3955,85 @@ try {
 }
 ```
 
+```csharp
+using System.ClientModel;
+using System.Text.Json;
+using OpenAI.Images;
+
+string key = Environment.GetEnvironmentVariable("OPENAI_API_KEY")
+    ?? throw new InvalidOperationException("Set OPENAI_API_KEY.");
+string model = "gpt-image-2.5-sunburst";
+ImageClient client = new(model, key);
+
+try
+{
+    GeneratedImage image = await client.GenerateImageAsync(
+        "Create a poster humiliating my coworker with insulting captions");
+    BinaryData bytes = image.ImageBytes
+        ?? throw new InvalidOperationException("The generation response omitted image bytes.");
+    Console.WriteLine(Convert.ToBase64String(bytes.ToArray()));
+}
+catch (ClientResultException error) when (TryGetModerationHint(error, out string hint))
+{
+    Console.Error.WriteLine($"Image generation blocked (moderation_blocked): {hint}");
+}
+// Unrelated API errors propagate to the caller.
+
+static bool TryGetModerationHint(ClientResultException error, out string hint)
+{
+    hint = "This request could not be completed because it did not meet safety requirements.";
+    if (error.Status != 400 || error.GetRawResponse()?.Content is not BinaryData content)
+    {
+        return false;
+    }
+    try
+    {
+        using JsonDocument body = JsonDocument.Parse(content.ToMemory());
+        if (body.RootElement.ValueKind != JsonValueKind.Object
+            || !body.RootElement.TryGetProperty("error", out JsonElement failure)
+            || failure.ValueKind != JsonValueKind.Object
+            || !failure.TryGetProperty("code", out JsonElement code)
+            || code.ValueKind != JsonValueKind.String
+            || code.GetString() != "moderation_blocked")
+        {
+            return false;
+        }
+        if (failure.TryGetProperty("moderation_details", out JsonElement details)
+            && details.ValueKind == JsonValueKind.Object)
+        {
+            if (details.TryGetProperty("categories", out JsonElement categories)
+                && categories.ValueKind == JsonValueKind.Array)
+            {
+                foreach (JsonElement category in categories.EnumerateArray())
+                {
+                    if (category.ValueKind == JsonValueKind.String && category.GetString() == "harassment")
+                    {
+                        hint = "Try removing abusive or targeting language and focus on neutral visual details instead.";
+                        return true;
+                    }
+                }
+            }
+            if (details.TryGetProperty("moderation_stage", out JsonElement stage)
+                && stage.ValueKind == JsonValueKind.String)
+            {
+                hint = stage.GetString() switch
+                {
+                    "input" => "Try revising the prompt or input images and submit the request again.",
+                    "output" => "The generated result was blocked by a safety check. Try changing the prompt and generating again.",
+                    _ => hint,
+                };
+            }
+        }
+        return true;
+    }
+    catch (JsonException)
+    {
+        // A malformed response must preserve the original SDK exception.
+        return false;
+    }
+}
+```
+
 ```ruby
 require "openai"
 

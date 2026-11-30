@@ -26,7 +26,7 @@ You should conduct vulnerability analysis according to a risk assessment framewo
 already using a risk assessment framework, consider the following:
 
 - [SANS Institute Vulnerability Management Framework](https://www.sans.org/blog/the-vulnerability-assessment-framework/)
-- [OWASP Threat and Safeguard Matrix (TaSM)](https://owasp.org/www-project-threat-and-safeguard-matrix/)
+- [OWASP Threat and Safeguard Matrix (TaSM)](https://owasp.org/projects/threat-and-safeguard-matrix-tasm)
 
 If available, use the
 [Security Analyst Agent](../security_analyst_agent.md)

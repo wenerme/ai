@@ -455,6 +455,23 @@ try (HttpResponse content = client.files().content(fileId)) {
 }
 ```
 
+```csharp
+using OpenAI.Files;
+
+string key = Environment.GetEnvironmentVariable("OPENAI_API_KEY")
+    ?? throw new InvalidOperationException("Set OPENAI_API_KEY before running this sample.");
+OpenAIFileClient client = new(key);
+
+// Replace with the output_file_id from your completed batch.
+string fileId = "file-xyz123";
+BinaryData content = await client.DownloadFileAsync(fileId);
+if (content.ToMemory().IsEmpty)
+{
+    throw new InvalidDataException("The batch output file is empty.");
+}
+await File.WriteAllBytesAsync("batch_output.jsonl", content.ToArray());
+```
+
 ```ruby
 require "openai"
 

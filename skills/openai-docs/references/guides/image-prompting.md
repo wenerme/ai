@@ -1592,6 +1592,72 @@ try (var image = Files.newInputStream(Path.of("input_images/shampoo.webp"))) {
 }
 ```
 
+```csharp
+using OpenAI.Images;
+#pragma warning disable OPENAI001
+
+await GenerateAssetsAsync("gpt-image-2.6-flare");
+
+// Call with an image model that supports transparent PNG generation and edits.
+static async Task GenerateAssetsAsync(string model)
+{
+    string key = Environment.GetEnvironmentVariable("OPENAI_API_KEY")
+        ?? throw new InvalidOperationException("Set OPENAI_API_KEY.");
+    ImageClient client = new(model, key);
+
+    const string logoPrompt = """
+        Create an original, non-infringing logo for a company called Field & Flour, a local bakery.
+        The logo should feel warm, simple, and timeless. Use clean, vector-like shapes, a strong silhouette, and balanced negative space.
+        Favor simplicity over detail so it reads clearly at small and large sizes. Flat design, minimal strokes, no gradients unless essential.
+        Fully transparent background. Deliver a single centered logo with generous padding, clean alpha edges, and no solid backdrop, scenery, checkerboard, or watermark.
+        """;
+    GeneratedImageCollection logos = await client.GenerateImagesAsync(
+        logoPrompt,
+        imageCount: 4,
+        new ImageGenerationOptions
+        {
+            Size = GeneratedImageSize.W1024xH1536,
+            Quality = GeneratedImageQuality.MediumQuality,
+            Background = GeneratedImageBackground.Transparent,
+            OutputFileFormat = GeneratedImageFileFormat.Png,
+        });
+    if (logos.Count != 4)
+    {
+        throw new InvalidOperationException("Expected four logo candidates.");
+    }
+    for (int index = 0; index < logos.Count; index++)
+    {
+        BinaryData bytes = logos[index].ImageBytes
+            ?? throw new InvalidOperationException("The logo response omitted image bytes.");
+        await File.WriteAllBytesAsync($"logo-generation-{index + 1}.png", bytes.ToArray());
+    }
+
+    const string cutoutPrompt = """
+        Extract the product from the input image and isolate it on a fully transparent background.
+        Output: centered product, crisp silhouette, no halos/fringing.
+        Preserve product geometry and label legibility exactly.
+        Add only light polishing. Do not add a solid backdrop, checkerboard, scenery, or shadow.
+        Do not restyle the product; remove the background and preserve clean alpha transparency.
+        """;
+    // Supply the original WebP bytes; do not transcode this input.
+    using FileStream image = File.OpenRead("input_images/shampoo.webp");
+    GeneratedImage cutout = await client.GenerateImageEditAsync(
+        image,
+        "shampoo.webp",
+        cutoutPrompt,
+        new ImageEditOptions
+        {
+            Size = GeneratedImageSize.W1024xH1536,
+            Quality = GeneratedImageQuality.MediumQuality,
+            Background = GeneratedImageBackground.Transparent,
+            OutputFileFormat = GeneratedImageFileFormat.Png,
+        });
+    BinaryData cutoutBytes = cutout.ImageBytes
+        ?? throw new InvalidOperationException("The cutout response omitted image bytes.");
+    await File.WriteAllBytesAsync("extract-product.png", cutoutBytes.ToArray());
+}
+```
+
 ```ruby
 require "base64"
 require "openai"
@@ -3249,7 +3315,7 @@ try (var image = Files.newInputStream(Path.of("input_images/shampoo.webp"))) {
 using OpenAI.Images;
 #pragma warning disable OPENAI001
 
-string prompt = """
+        string prompt = """
 
 Create an original, non-infringing logo for a company called Field & Flour, a local bakery.
 The logo should feel warm, simple, and timeless. Use clean, vector-like shapes, a strong silhouette, and balanced negative space.

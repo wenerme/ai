@@ -1,13 +1,13 @@
 ---
 title: "Qwen3.5：ComfyUI 多模态大模型图像描述"
 description: "在 ComfyUI 中使用内置 TextGenerate 节点运行阿里云开源多模态大模型 Qwen3.5，完成图像描述、反向提示词工程和视觉问答。"
-translationSourceHash: 37805a0b
+translationSourceHash: 276ce640
 translationFrom: tutorials/llm/qwen/qwen3_5.mdx
 translationBlockHashes:
-  "_intro": cc4cef60
+  "_intro": dce26d1c
   "Use Cases": 01910a1e
   "Available workflow": 767cf795
-  "Model Download": 835bbbd0
+  "Model Download": 31216293
 ---
 
 **Qwen3.5** 是一个开源多模态大语言模型，来自阿里巴巴云，在 Qwen 3.0 系列的基础上增加了图像理解能力。它同时支持文本生成和基于图像的任务，如图像描述和反向提示词工程。
@@ -18,7 +18,7 @@ translationBlockHashes:
 - **图像描述** — 能够描述图像并生成详细说明
 - **反向提示词工程** — 从参考图像中提取提示词和生成参数
 - **ComfyUI 原生支持** — 使用内置 `TextGenerate` 节点，无需自定义节点
-- **轻量级** — 4B 参数模型，适合消费级 GPU
+- **轻量级** — 工作流运行量化为 w4a8 的 9B 模型，磁盘占用 7.3 GB，消费级 GPU 即可运行
 
 ## 使用场景
 
@@ -75,15 +75,18 @@ Qwen3.5 在需要将视觉理解与文本生成结合的 ComfyUI 场景中表现
 
 ## 模型下载
 
-Qwen3.5 模型以文本编码器的形式加载到 ComfyUI 中。根据你的硬件选择合适的版本：
+Qwen3.5 模型在 ComfyUI 中以文本编码器形式加载。工作流加载 9B w4a8 文件；下载后可换成其他尺寸。
 
-    轻量版，约 4.5 GB。适合低显存环境和快速下载。
+    工作流加载的模型。7.34 GB。
   
 
-    大小和质量均衡。推荐大多数消费级 GPU。
+    保真度更高，9.75 GB。下载后将加载器的 `clip_name` 改为该文件。
   
 
-    最大版本，约 19 GB。输出质量更高，需要更多显存。
+    体积最小，4.55 GB，适合低显存环境。下载后将加载器的 `clip_name` 改为该文件。
+  
+
+    浏览所有 Qwen3.5 模型权重。
   
 
 将下载的 `.safetensors` 文件放入：
@@ -92,5 +95,5 @@ Qwen3.5 模型以文本编码器的形式加载到 ComfyUI 中。根据你的硬
 📂 ComfyUI/
 ├── 📂 models/
 │   └── 📂 text_encoders/
-│       └── qwen3.5_4b_bf16.safetensors   # 或 2b / 9b 版本
+│       └── qwen3.5_9b_w4a8_gptq.safetensors
 ```

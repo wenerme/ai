@@ -36,5 +36,5 @@ to view another user's account or perform a fraudulent transaction.
 
 ## Links
 
-- [OWASP](https://owasp.org/Top10/A07_2021-Identification_and_Authentication_Failures/)
+- [OWASP](https://top10.owasp.org/A07_2021-Identification_and_Authentication_Failures/)
 - [CWE](https://cwe.mitre.org/data/definitions/930.html)

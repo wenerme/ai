@@ -635,6 +635,87 @@ While the model response is being generated, the server will emit a number of li
   </tr>
 </table>
 
+<details id="python-sdk-connection">
+<summary>Send text and read a response in Python</summary>
+
+Install `openai[realtime]` and set `OPENAI_API_KEY`. Add `from openai import AsyncOpenAI`. In an async function, open `async with AsyncOpenAI() as client:` and nest `async with client.realtime.connect(model={JSON.stringify(RECOMMENDED_MODEL_REFERENCES.latestRealtimeVoiceModel.slug)}) as connection:` inside it. Run these snippets inside the connection block, using one event reader.
+
+Add a user message to the conversation.
+
+Send a conversation event
+
+```python
+await connection.conversation.item.create(
+    item={
+        "type": "message",
+        "role": "user",
+        "content": [{"type": "input_text", "text": "Hello!"}],
+    }
+)
+```
+
+
+To request a text reply too, use the following snippet instead. Choose one of these two send operations.
+
+Send text and request a response
+
+```python
+await connection.conversation.item.create(
+    item={
+        "type": "message",
+        "role": "user",
+        "content": [{"type": "input_text", "text": "Hello!"}],
+    }
+)
+
+await connection.response.create(
+    response={"output_modalities": ["text"]}
+)
+```
+
+
+Use this loop only to read a single text response.
+
+Receive one text response
+
+```python
+import json
+
+response_id = None
+while True:
+    event = await connection.recv()
+    # Emit each received object as one JSON line, in wire order.
+    print(json.dumps(event.to_dict()))
+    if event.type == "error":
+        raise RuntimeError(f"Realtime API error: {event.error}")
+    if event.type == "response.created":
+        if response_id is not None or not event.response.id:
+            raise RuntimeError("Invalid response creation receipt")
+        response_id = event.response.id
+    if event.type == "response.done":
+        response = event.response
+        if (
+            not response_id
+            or response.id != response_id
+            or response.status != "completed"
+            or not response.output
+            or not any(
+                item.type == "message"
+                and item.role == "assistant"
+                and any(
+                    part.type == "output_text" and part.text
+                    for part in item.content
+                )
+                for item in response.output
+            )
+        ):
+            raise RuntimeError("Expected a completed text response")
+        return
+```
+
+
+</details>
+
 ## Audio inputs and outputs
 
 One of the most powerful features of the Realtime API is voice-to-voice interaction with the model, without an intermediate text-to-speech or speech-to-text step. This enables lower latency for voice interfaces, and gives the model more data to work with around the tone and inflection of voice input.
@@ -1125,6 +1206,53 @@ raise "Connection closed before the audio item was acknowledged" unless receipt
 ```
 
 
+<details>
+<summary>Send an audio file in Python</summary>
+
+Use the [Python connection setup](#python-sdk-connection). Configure `session.audio.input.format` as 24 kHz PCM, as described above. Install `numpy` and `soundfile`. Replace `fixtures/audio.wav` with a 24 kHz mono WAV file.
+
+Send an audio file
+
+```python
+import base64
+from pathlib import Path
+
+import numpy as np
+import soundfile as sf
+
+def float_to_pcm16(samples) -> bytes:
+    if samples.ndim != 1 or not samples.size or not np.isfinite(samples).all():
+        raise ValueError("Expected nonempty finite mono audio samples")
+    # Scale by 32768 to preserve decoded PCM16 samples, then clip positive full scale.
+    scaled = np.rint(np.clip(samples.astype(np.float64), -1, 1) * 32768)
+    return np.clip(scaled, -32768, 32767).astype("<i2").tobytes()
+
+def decode_audio(path: Path) -> bytes:
+    samples, sample_rate = sf.read(path, dtype="float32", always_2d=True)
+    if sample_rate != 24000 or samples.shape[1] != 1:
+        raise ValueError("Expected 24 kHz mono audio")
+    return float_to_pcm16(samples[:, 0])
+
+audio = base64.b64encode(decode_audio(Path("fixtures/audio.wav"))).decode("ascii")
+
+await connection.conversation.item.create(
+    item={
+        "type": "message",
+        "role": "user",
+        "content": [{"type": "input_audio", "audio": audio}],
+    }
+)
+
+await connection.response.create(
+    response={"output_modalities": ["audio"]}
+)
+```
+
+
+Read and play the requested audio response with the WebSocket output steps below.
+
+</details>
+
 ### Working with audio output from a WebSocket
 
 **To play output audio back on a client device like a web browser, we recommend using WebRTC rather than WebSockets**. WebRTC will be more robust sending media to client devices over uncertain network conditions.
@@ -1255,6 +1383,33 @@ const event = {
 
 // WebRTC data channel and WebSocket both have .send()
 dataChannel.send(JSON.stringify(event));
+```
+
+```python
+import base64
+import io
+from pathlib import Path
+
+from PIL import Image
+
+def image_data_url(path: Path) -> str:
+    image_bytes = path.read_bytes()
+    with Image.open(io.BytesIO(image_bytes)) as image:
+        mime = {"PNG": "image/png", "JPEG": "image/jpeg"}.get(image.format)
+        if mime is None:
+            raise ValueError("Expected a PNG or JPEG image")
+        image.verify()
+    return f"data:{mime};base64,{base64.b64encode(image_bytes).decode('ascii')}"
+
+image_url = image_data_url(Path("image.png"))
+
+await connection.conversation.item.create(
+    item={
+        "type": "message",
+        "role": "user",
+        "content": [{"type": "input_image", "image_url": image_url}],
+    }
+)
 ```
 
 ```go
@@ -2014,6 +2169,33 @@ Here's an example client event payload for a `session.update` that configures a 
 
 The `description` fields for the function and the parameters help the model choose whether or not to call the function, and what data to include in each parameter. If the model receives input that indicates the user wants their horoscope, it will call this function with a `sign` parameter.
 
+<details>
+<summary>Configure a weather tool in Python</summary>
+
+Use the [Python connection setup](#python-sdk-connection). Replace the session's tool list with `get_weather` as an alternative to the horoscope example. Use a weather prompt and its `location` argument throughout this flow.
+
+Define a weather tool
+
+```python
+tool = {
+    "type": "function",
+    "name": "get_weather",
+    "description": "Get the current weather",
+    "parameters": {
+        "type": "object",
+        "required": ["location"],
+        "properties": {"location": {"type": "string"}},
+    },
+}
+
+await connection.session.update(
+    session={"type": "realtime", "tools": [tool]}
+)
+```
+
+
+</details>
+
 ### Detect when the model wants to call a function
 
 Based on inputs to the model, the model may decide to call a function in order to generate the best response. Let's say our application adds the following conversation item with a [`conversation.item.create`](https://developers.openai.com/api/reference/resources/realtime) event and then creates a response:
@@ -2081,6 +2263,86 @@ In the JSON emitted by the server, we can detect that the model wants to call a 
 
 Given this information, we can execute code in our application to generate the horoscope, and then provide that information back to the model so it can generate a response.
 
+<details>
+<summary>Read function-call events in Python</summary>
+
+Reuse the [Python connection setup](#python-sdk-connection). For the weather flow, write one `async for event in connection:` reader and use these helpers inside it. Select each helper by checking `event.type`.
+
+For `response.function_call_arguments.delta`, call `argument_delta_event(event)`. Wait for completed arguments before parsing the JSON or calling your function.
+
+Inspect an argument delta
+
+```python
+from openai.types.realtime import ResponseFunctionCallArgumentsDeltaEvent
+
+def argument_delta_event(
+    event: ResponseFunctionCallArgumentsDeltaEvent,
+) -> dict[str, object]:
+    return {
+        "event_id": event.event_id,
+        "type": event.type,
+        "response_id": event.response_id,
+        "item_id": event.item_id,
+        "output_index": event.output_index,
+        "call_id": event.call_id,
+        "delta": event.delta,
+    }
+```
+
+
+For `response.function_call_arguments.done`, call `argument_done_event(event)`. Parse and validate the complete `arguments` string before calling your function.
+
+Inspect completed arguments
+
+```python
+from openai.types.realtime import ResponseFunctionCallArgumentsDoneEvent
+
+def argument_done_event(
+    event: ResponseFunctionCallArgumentsDoneEvent,
+) -> dict[str, object]:
+    return {
+        "event_id": event.event_id,
+        "type": event.type,
+        "response_id": event.response_id,
+        "item_id": event.item_id,
+        "output_index": event.output_index,
+        "call_id": event.call_id,
+        "name": event.name,
+        "arguments": event.arguments,
+    }
+```
+
+
+For `conversation.item.done`, check `event.item.type == "function_call"` and call `function_call_message_event(event)`. Keep its `call_id` for the result.
+
+Inspect a completed function item
+
+```python
+from openai.types.realtime import ConversationItemDone
+
+def function_call_message_event(event: ConversationItemDone) -> dict[str, object]:
+    if event.item.type != "function_call":
+        raise ValueError("Expected a function-call conversation item")
+    return {
+        "event_id": event.event_id,
+        "type": event.type,
+        "previous_item_id": event.previous_item_id,
+        "item": {
+            "id": event.item.id,
+            "type": event.item.type,
+            "status": event.item.status,
+            "name": event.item.name,
+            "call_id": event.item.call_id,
+            "arguments": event.item.arguments,
+        },
+    }
+```
+
+
+On `response.done`, handle a completed `function_call` in `event.response.output` by returning its result as shown below. Keep reading through the follow-up response.
+
+</details>
+
 ### Provide the results of a function call to the model
 
 Upon receiving a response from the model with arguments to a function call, your application can execute code that satisfies the function call. This could be anything you want, like talking to external APIs or accessing databases.
@@ -2109,6 +2371,42 @@ Once we have added the conversation item containing our function call results, w
   "type": "response.create"
 }
 ```
+
+<details>
+<summary>Return a tool result in Python</summary>
+
+Reuse the connection from the [Python setup](#python-sdk-connection) and the weather flow above. Keep `call_id = event.item.call_id` from the completed `function_call` item. Wait for that response's `response.done`. Replace the illustrative `result` with your function's output, return it once, then request a text response with further tool calls disabled.
+
+Return the result, then request a response
+
+```python
+import json
+
+# On an existing gpt-realtime-2.1 connection, use the completed call's call_id.
+# 1. Prepare the result of your application's tool.
+# Illustrative application data, not a live weather-service reading.
+# A production application supplies its authorized weather lookup here.
+result = {"temperature": 21}
+output = json.dumps(result, separators=(",", ":"))
+
+await connection.conversation.item.create(
+    item={
+        "type": "function_call_output",
+        "call_id": call_id,
+        "output": output,
+    }
+)
+
+# 2. Request a text response after returning the tool result.
+await connection.response.create(
+    response={"output_modalities": ["text"], "tool_choice": "none"}
+)
+```
+
+
+Keep the weather flow's single `async for event in connection:` reader running through the follow-up text response.
+
+</details>
 
 ## Error handling
 
@@ -2141,6 +2439,26 @@ This unsuccessful event sent from the client will emit an error event like the f
   }
 }
 ```
+
+<details>
+<summary>Handle an error event in Python</summary>
+
+Add this handler to the event reader from the [Python setup](#python-sdk-connection). Run it when `event.type == "error"`. Compare `event.error.event_id` with the ID on your client event to trace the failed request.
+
+Inspect error details
+
+```python
+error = event.error
+
+# Optional fields may be null or absent in the server event.
+details = error.to_dict()
+for key in ("type", "code", "message", "param", "event_id"):
+    value = details.get(key, "undefined")
+    print(key, "null" if value is None else value)
+```
+
+
+</details>
 
 ## Interruption and Truncation
 

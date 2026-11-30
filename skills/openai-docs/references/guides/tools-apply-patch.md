@@ -157,6 +157,58 @@ client.responses().create(params).output().stream()
     .forEach(System.out::println);
 ```
 
+```csharp
+using System.ClientModel.Primitives;
+using OpenAI.Responses;
+#pragma warning disable OPENAI001
+
+string key = Environment.GetEnvironmentVariable("OPENAI_API_KEY")
+    ?? throw new InvalidOperationException("Set OPENAI_API_KEY.");
+ResponsesClient client = new(key);
+
+// Include the current files so the model can produce applicable updates.
+// An agent can instead use tools to inspect its workspace.
+string fileContext = """
+The user has the following files:
+<BEGIN_FILES>
+===== lib/fib.py
+def fib(n):
+    if n <= 1:
+        return n
+    return fib(n - 1) + fib(n - 2)
+
+===== run.py
+from lib.fib import fib
+
+print(fib(42))
+<END_FILES>
+
+Rename fib() to fibonacci() in lib/fib.py and update run.py to use the new name.
+""";
+
+CreateResponseOptions options = new() { Model = "gpt-6.2-astra" };
+options.InputItems.Add(ResponseItem.CreateUserMessageItem(fileContext));
+options.Tools.Add(ResponseTool.CreateApplyPatchTool());
+ResponseResult response = await client.CreateResponseAsync(options);
+
+if (!response.OutputItems.Any(item => item is ApplyPatchCallItem))
+{
+    string text = response.GetOutputText();
+    if (!string.IsNullOrWhiteSpace(text))
+        Console.WriteLine(text);
+}
+foreach (ResponseItem item in response.OutputItems)
+{
+    if (item is ApplyPatchCallItem patch)
+    {
+        // Preserve the SDK's wire representation, including call_id and operation.
+        Console.WriteLine(ModelReaderWriter.Write(patch).ToString());
+    }
+}
+
+#pragma warning restore OPENAI001
+```
+
 ```ruby
 require "openai"
 
@@ -340,6 +392,118 @@ client.responses().create(params).output().stream()
     .flatMap(message -> message.content().stream())
     .flatMap(content -> content.outputText().stream())
     .forEach(text -> System.out.println(text.text()));
+```
+
+```csharp
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using OpenAI.Responses;
+#pragma warning disable OPENAI001
+
+// Replace these illustrative values with the authenticated application's context.
+await ReturnAppliedPatchAsync("user_123", "resp_123", "apc_123");
+
+static CreateResponseOptions CreateOwnedResultOptions(
+    AppliedPatchResult result,
+    string authenticatedUserId,
+    string requestedResponseId,
+    string requestedCallId
+)
+{
+    // The caller obtains identity from authentication, never from the receipt or request body.
+    if (string.IsNullOrWhiteSpace(authenticatedUserId)
+        || string.IsNullOrWhiteSpace(result.OwnerId)
+        || !string.Equals(result.OwnerId, authenticatedUserId, StringComparison.Ordinal)
+        || string.IsNullOrWhiteSpace(result.PreviousResponseId)
+        || !string.Equals(result.PreviousResponseId, requestedResponseId, StringComparison.Ordinal)
+        || string.IsNullOrWhiteSpace(result.CallId)
+        || !string.Equals(result.CallId, requestedCallId, StringComparison.Ordinal)
+        || result.Status != "completed"
+        || string.IsNullOrWhiteSpace(result.Output))
+    {
+        throw new InvalidDataException("An owned, completed patch result with matching IDs is required.");
+    }
+
+    CreateResponseOptions options = new()
+    {
+        Model = "gpt-6.2-astra",
+        PreviousResponseId = result.PreviousResponseId,
+    };
+    options.Tools.Add(ResponseTool.CreateApplyPatchTool());
+    ApplyPatchCallOutputItem output = ResponseItem.CreateApplyPatchCallOutputItem(
+        result.CallId, ApplyPatchCallOutputStatus.Completed);
+    output.Output = result.Output;
+    options.InputItems.Add(output);
+    return options;
+}
+
+static async Task ReturnAppliedPatchAsync(
+    string authenticatedUserId,
+    string requestedResponseId,
+    string requestedCallId
+)
+{
+    // A trusted application executor creates this private result after applying the patch.
+    // Do not load a client-uploaded receipt or derive the authenticated identity from it.
+    AppliedPatchResult result = JsonSerializer.Deserialize<AppliedPatchResult>(
+        await File.ReadAllTextAsync("applied-patch.json"))
+        ?? throw new InvalidDataException("Missing application-owned patch result.");
+    CreateResponseOptions options = CreateOwnedResultOptions(
+        result, authenticatedUserId, requestedResponseId, requestedCallId);
+
+    string key = Environment.GetEnvironmentVariable("OPENAI_API_KEY")
+        ?? throw new InvalidOperationException("Set OPENAI_API_KEY.");
+    ResponsesClient client = new(key);
+
+    ResponseResult response = await client.CreateResponseAsync(options);
+    for (int turn = 0; ; turn++)
+    {
+        ApplyPatchCallItem[] calls = response.OutputItems.OfType<ApplyPatchCallItem>().ToArray();
+        if (calls.Length == 0)
+        {
+            break;
+        }
+        if (turn == 8)
+        {
+            throw new InvalidOperationException("Patch workflow exceeded eight tool turns.");
+        }
+        // A completed receipt authorizes only its original call. New calls need
+        // separate application approval and execution; never invent success.
+        options = new() { Model = "gpt-6.2-astra", PreviousResponseId = response.Id };
+        options.Tools.Add(ResponseTool.CreateApplyPatchTool());
+        foreach (ApplyPatchCallItem call in calls)
+        {
+            ApplyPatchCallOutputItem rejected = ResponseItem.CreateApplyPatchCallOutputItem(
+                call.CallId, ApplyPatchCallOutputStatus.Failed);
+            rejected.Output = "This additional patch has not been approved or executed.";
+            options.InputItems.Add(rejected);
+        }
+        response = await client.CreateResponseAsync(options);
+    }
+    foreach (ResponseItem item in response.OutputItems)
+    {
+        if (item is MessageResponseItem message)
+        {
+            foreach (ResponseContentPart content in message.Content)
+            {
+                if (content.Kind == ResponseContentPartKind.OutputText)
+                {
+                    Console.WriteLine(content.Text);
+                }
+            }
+        }
+    }
+}
+
+internal sealed record AppliedPatchResult(
+    [property: JsonPropertyName("owner_id")] string OwnerId,
+    [property: JsonPropertyName("previous_response_id")] string PreviousResponseId,
+    [property: JsonPropertyName("call_id")] string CallId,
+    [property: JsonPropertyName("status")] string Status,
+    [property: JsonPropertyName("output")] string Output
+);
+
+#pragma warning restore OPENAI001
 ```
 
 ```ruby

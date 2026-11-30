@@ -646,7 +646,7 @@ import org.eclipse.jetty.server.*;
 
 
 
-var client = OpenAIOkHttpClient.fromEnv();
+    var client = OpenAIOkHttpClient.fromEnv();
     String vectorStoreId = "vs_123";
     var mapper = new JacksonMcpJsonMapper(JsonMapper.builder().build());
     var transport =

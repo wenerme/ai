@@ -15,11 +15,13 @@ such as fixing bugs, writing code, or resolving vulnerabilities.
 - Requirement for a composite identity service account when `start_workflow` is `true` [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/601901) in GitLab 19.4 [with a feature flag](../administration/feature_flags/_index.md) named `enforce_composite_identity_for_api_started_workflows`. Disabled by default.
 - `callback_hook_id` and `client_reference` attributes [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/249147) in GitLab 19.4 [with a feature flag](../administration/feature_flags/_index.md) named `duo_flow_callback_hooks`. Disabled by default.
 - Endpoint [generally available](https://gitlab.com/gitlab-org/gitlab/-/work_items/607860) in GitLab 19.5.
+- `409 Conflict` for a SAST vulnerability resolution that is already in progress [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/274422) in GitLab 19.7 [with a feature flag](../administration/feature_flags/_index.md) named `prevent_duplicate_sast_vulnerability_resolutions`. Disabled by default.
 
 > [!flag]
 > The requirement for a composite identity service account is controlled by a feature flag.
 > The availability of the `callback_hook_id` and `client_reference` attributes is controlled by a
-> separate feature flag. For more information, see the history.
+> separate feature flag. The refusal of a SAST vulnerability resolution that is already in progress
+> is controlled by another feature flag. For more information, see the history.
 
 Triggers and starts a new flow.
 
@@ -124,6 +126,26 @@ If `start_workflow` is `true` and the target project has an empty repository, Gi
 {
   "message": "Repository is empty",
   "reason": "repository_empty"
+}
+```
+
+If the `prevent_duplicate_sast_vulnerability_resolutions` feature flag is enabled, the flow resolves
+a SAST vulnerability (`resolve_sast_vulnerability/v1`), and a resolution of that vulnerability is
+already in progress, GitLab returns [`409 Conflict`](rest/troubleshooting.md#status-codes) and
+does not start the flow. A resolution is in progress when a session for it is `created` or
+`running`, or when the vulnerability has an open merge request from a resolution. The `reason` is
+one of:
+
+- `resolution_in_progress`: A session is resolving the vulnerability, or another request is
+  starting one.
+- `resolution_merge_request_open`: The vulnerability has an open merge request from a resolution.
+
+When you can view the session or merge request, the `message` includes its URL:
+
+```json
+{
+  "message": "A session that resolves this vulnerability is already running. Wait for it to finish before you start another resolution. Session: https://gitlab.example.com/my-group/my-project/-/automate/agent-sessions/42",
+  "reason": "resolution_in_progress"
 }
 ```
 
@@ -254,7 +276,9 @@ from the beginning. The original flow is not modified and keeps its `failed` or 
 
 Only project-level flows with a `failed` or `stopped` status can be restarted. Restarting a
 flow with any other status, or a group-level flow, returns `403 Forbidden`. Restarting the same flow again while a restart is still
-in progress returns `409 Conflict`.
+in progress returns `409 Conflict`. If the `prevent_duplicate_sast_vulnerability_resolutions` feature flag
+is enabled, restarting a SAST vulnerability resolution while another resolution of the vulnerability is
+in progress also returns `409 Conflict`, as described in [Trigger a flow](#trigger-a-flow).
 
 ```plaintext
 POST /ai/duo_workflows/workflows/:workflow_id/restart
