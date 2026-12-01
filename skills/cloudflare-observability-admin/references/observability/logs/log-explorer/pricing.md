@@ -27,7 +27,7 @@ Log Explorer is available as a paid add-on for any Application Services or Zero 
 
 ## Billable usage
 
-Billing is strictly consumption-based, calculated by the GBs ingested and stored.
+Billing is strictly consumption-based, calculated by the GBs ingested and stored. Ingestion is measured on the uncompressed size of each record.
 
 ### Attack traffic
 
@@ -41,9 +41,11 @@ Logs generated from Layer 7 (L7) DDoS attack traffic are not ingested by default
 
 To estimate your usage, review your request volumes in **Analytics** for specific Cloudflare log datasets.
 
+For `http_requests`, count Worker subrequests as well as visitor requests. A Worker's `fetch()` to your origin is logged as a separate record. For a zone that runs Workers, the number of ingested records can exceed the number of visitor requests. For more information, refer to [Worker subrequests](https://developers.cloudflare.com/logs/faq/worker-subrequests/).
+
 ### Record size by dataset
 
-The following table provides average and maximum record sizes for each dataset to help you estimate potential storage needs:
+The following table provides average and maximum record sizes for each dataset to help you estimate potential storage needs. Record size depends on the fields you select. To ingest smaller records, [remove fields you do not need](https://developers.cloudflare.com/observability/logs/log-explorer/manage-datasets/#configure-fields-and-filters).
 
 | Dataset | Average Record Size | Maximum Record Size |
 | --- | --- | --- |
@@ -52,7 +54,7 @@ The following table provides average and maximum record sizes for each dataset t
 | `firewall_events` | 1.36 kB | 47.2 kB |
 | `audit_logs_v2` | 1.73 kB | 28.5 kB |
 | `zaraz_events` | 7.30 kB | 11.7 kB |
-| `http_requests` | 1.56 kB | 9.76 kB |
+| `http_requests` | 3.25 kB | 9.76 kB |
 | `gateway_dns` | 1.44 kB | 6.23 kB |
 | `dex_application_tests` | 3.29 kB | 5.67 kB |
 | `casb_findings` | 2.67 kB | 3.80 kB |
@@ -116,5 +118,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/observability/logs/log-explorer/pricing/#page","headline":"Pricing and managing usage","description":"Understand Log Explorer billing and usage.","url":"https://developers.cloudflare.com/observability/logs/log-explorer/pricing/","inLanguage":"en","image":"https://developers.cloudflare.com/observability/logs/log-explorer/pricing/og.png?v=f9f78a676d93cc7a","dateModified":"2026-10-15","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/observability/logs/log-explorer/pricing/#page","headline":"Pricing and managing usage","description":"Understand Log Explorer billing and usage.","url":"https://developers.cloudflare.com/observability/logs/log-explorer/pricing/","inLanguage":"en","image":"https://developers.cloudflare.com/observability/logs/log-explorer/pricing/og.png?v=f9f78a676d93cc7a","dateModified":"2026-12-01","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

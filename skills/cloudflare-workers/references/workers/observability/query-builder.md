@@ -198,6 +198,33 @@ We can expand a single invocation to view the relevant logs, and continue to deb
 
 ![Viewing the logs for a single Invocation](https://developers.cloudflare.com/cdn-cgi/image/onerror=redirect,width=2112,height=566,format=webp/_astro/wobs_invocation_logs_122.Bno9WyO1.png)
 
+## Limits
+
+| Description | Limit |
+| --- | --- |
+| Maximum time range | 7 days |
+| Maximum events returned per request | 2,000 |
+| API requests<sup>1</sup> | 1,200 per 5 minutes |
+| Data read per account<sup>2</sup> | 500 GB per 60 seconds |
+
+<sup>1</sup> Queries sent through the REST API count toward the [global Cloudflare API rate limit](https://developers.cloudflare.com/fundamentals/api/reference/limits/).
+
+<sup>2</sup> Data read is the amount of data a query scans to find matching events, not the amount it returns. The API reports it in `result.statistics.bytes_read`. The limit covers queries from both the dashboard and the API.
+
+Requests over the API or data read limit return HTTP `429` with a `Retry-After` header.
+
+## Query performance
+
+Queries run faster when they scan less data:
+
+- Use a shorter time range. This has the largest effect.
+- Select a single dataset.
+- Filter on `$metadata.service`, which is the Worker name, or the bucket name for R2.
+- Use Equals where you can. Includes, Regex, and [Search](#search) compare text in every event in the time range.
+- To count or summarize events, use a [visualization](#visualization) with [Group By](#group-by) instead of retrieving the events themselves.
+
+If you query the API on a schedule to copy events into another system, check whether you can [export](https://developers.cloudflare.com/observability/export/) the data to a destination instead. Export is not available for every dataset. Refer to [supported telemetry](https://developers.cloudflare.com/observability/export/opentelemetry/#supported-telemetry) for what you can export today.
+
 Was this helpful?
 
 YesNo
@@ -207,5 +234,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/observability/query-builder/#page","headline":"Query Builder","description":"Write structured queries to investigate and visualize your telemetry data.","url":"https://developers.cloudflare.com/workers/observability/query-builder/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/observability/query-builder/og.png?v=5bd66159bbb69501","dateModified":"2026-10-02","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/observability/query-builder/#page","headline":"Query Builder","description":"Write structured queries to investigate and visualize your telemetry data.","url":"https://developers.cloudflare.com/workers/observability/query-builder/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/observability/query-builder/og.png?v=5bd66159bbb69501","dateModified":"2026-12-01","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

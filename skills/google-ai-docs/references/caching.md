@@ -155,7 +155,9 @@ Implicit caching is enabled by default on all Gemini 2.5 and newer models. When 
 
 Gemini 4, Gemini 3.8 Flash, and Gemini 3.6 Flash apply their full discount across Standard, Flex, Batch, and Priority tiers. On Gemini 3.1 Pro Preview, Gemini 2.5 Flash, and Gemini 2.5 Pro, the 90% discount applies to Standard and Priority tiers. On Flex and Batch tiers, those models bill cache hits at the Standard cached rate (80% off Flex and Batch input). For per-million-token rates across tiers, see [Pricing](/docs/pricing).
 
-Implicit cache entries stay in memory (RAM), not on disk, and remain isolated to your project. Each entry has a best-effort time to live (TTL) of up to 24 hours. The server reclaims memory under load and may evict entries sooner. Send requests with shared prefixes close together in time.
+Implicit caching is opportunistic and offers no guaranteed retention window or cost savings. Independent stateless requests that share an identical prefix (such as system instructions, tool definitions, and reference documents followed by different user messages) can share an implicit cache entry on Gemini 4 without extending a full earlier request.
+
+Implicit cache entries stay in memory (RAM), not on disk, and remain isolated to your project. Each entry has a best-effort time to live (TTL) of up to 24 hours, and the server evicts entries dynamically based on capacity and request routing. Because eviction is not predictable, sending priming or periodic keep-alive requests does not guarantee that a prefix stays cached. Send requests with shared prefixes close together in time.
 
 In-memory caching works with [zero data retention (ZDR)](/docs/zdr) because cached prefixes are never stored at rest. On the Interactions API, setting `store=False` opts out of server-side conversation storage while still using implicit caching.
 
@@ -972,11 +974,11 @@ If `total_cached_tokens` is `0` or lower than expected, check these five causes 
 
 ## Limitations  {% id="limitations" %}
 
-* Best-effort retention: Implicit caches live in memory with a 24-hour maximum TTL and no cost-saving guarantee. Entries can evict earlier under load.
+* Best-effort retention: Implicit caches live in memory with a 24-hour maximum TTL and no cost-saving guarantee. Entries can evict earlier based on capacity and request routing, and priming or periodic keep-alive requests do not guarantee retention.
 * Minimum token floor: Requests need at least 4,096 input tokens on Gemini 4 and Gemini 3 models, or 2,048 tokens on Gemini 2.5 models.
-* Trailing 2,050-token window on Gemini 4: When a multi-turn follow-up adds fewer than 2,050 tokens, Gemini reprocesses the last 2,050 tokens of the prior turn at standard input rates.
+* Trailing 2,050-token window on Gemini 4: Every request recomputes at least a trailing 2,050-token window at standard input rates. When a multi-turn follow-up adds fewer than 2,050 tokens, Gemini reprocesses the last 2,050 tokens of the prior turn at standard input rates.
 * No explicit caches on Gemini 4 or the Interactions API: To create explicit cache objects with custom TTLs, use Gemini 3 or Gemini 2.5 models on `generateContent`.
-* Standard quotas apply: Cached tokens still count toward your model's rate limits and context window size.
+* Standard quotas apply: Cached tokens count 1:1 toward standard tokens per minute (TPM) limits and context window size, and count at the discounted cached token rate toward [spend-based rate limits](/docs/rate-limits#spend-rate-limits).
 
 ## What's next  {% id="whats-next" %}
 

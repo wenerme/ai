@@ -403,6 +403,10 @@ reduces latency and bandwidth.
   The Files API is available at no cost in all regions where the Gemini API
   is available. Uploaded files are stored for 48 hours.
 
+  When you upload a file with the Files API, it is initially in a
+  `PROCESSING` state. Wait until the file state changes to `ACTIVE` before you
+  reference it in a model request.
+
 {% /callout %}
 
 ### Large documents from URLs  {% id="large-pdfs-urls" %}
@@ -415,6 +419,7 @@ Use the Files API to upload and process large documents from URLs:
   from google import genai
   import io
   import httpx
+  import time
   
   client = genai.Client()
   
@@ -427,6 +432,14 @@ Use the Files API to upload and process large documents from URLs:
     config=dict(
       mime_type='application/pdf')
   )
+  
+  while sample_doc.state.name == "PROCESSING":
+      print("Processing document...")
+      time.sleep(5)
+      sample_doc = client.files.get(name=sample_doc.name)
+  
+  if sample_doc.state.name != "ACTIVE":
+      raise Exception(f"File processing failed: {sample_doc.state.name}")
   
   prompt = "Summarize this document"
   
@@ -464,15 +477,14 @@ Use the Files API to upload and process large documents from URLs:
   
       let getFile = await ai.files.get({ name: file.name || "" });
       while (getFile.state === 'PROCESSING') {
-          getFile = await ai.files.get({ name: file.name || "" });
           console.log(`current file status: ${getFile.state}`);
           console.log('File is still processing, retrying in 5 seconds');
-  
           await new Promise((resolve) => {
               setTimeout(resolve, 5000);
           });
+          getFile = await ai.files.get({ name: file.name || "" });
       }
-      if (file.state === 'FAILED') {
+      if (getFile.state === 'FAILED') {
           throw new Error('File processing failed.');
       }
   
@@ -506,6 +518,7 @@ Use the Files API to upload and process large documents from URLs:
   import com.google.genai.gaos.models.interactions.TextContent;
   import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
   import com.google.genai.types.File;
+  import com.google.genai.types.FileState;
   import com.google.genai.types.UploadFileConfig;
   import java.net.URI;
   import java.net.http.HttpClient;
@@ -524,6 +537,17 @@ Use the Files API to upload and process large documents from URLs:
   File sampleDoc =
       client.files.upload(
           pdfBytes, UploadFileConfig.builder().mimeType("application/pdf").build());
+  
+  while (sampleDoc.state().isPresent()
+      && sampleDoc.state().get().knownEnum() == FileState.Known.PROCESSING) {
+    System.out.println("Processing document...");
+    Thread.sleep(5000);
+    sampleDoc = client.files.get(sampleDoc.name().get(), null);
+  }
+  if (sampleDoc.state().isPresent()
+      && sampleDoc.state().get().knownEnum() != FileState.Known.ACTIVE) {
+    throw new RuntimeException("File processing failed: " + sampleDoc.state().get());
+  }
   
   String prompt = "Summarize this document";
   
@@ -560,6 +584,7 @@ Use the Files API to upload and process large documents from URLs:
       "io"
       "log"
       "net/http"
+      "time"
   
       "google.golang.org/genai"
       "google.golang.org/genai/interactions/models/interactions"
@@ -589,6 +614,18 @@ Use the Files API to upload and process large documents from URLs:
       })
       if err != nil {
           log.Fatal(err)
+      }
+  
+      for sampleDoc.State == genai.FileStateProcessing {
+          fmt.Println("Processing document...")
+          time.Sleep(5 * time.Second)
+          sampleDoc, err = client.Files.Get(ctx, sampleDoc.Name, nil)
+          if err != nil {
+              log.Fatal(err)
+          }
+      }
+      if sampleDoc.State != genai.FileStateActive {
+          log.Fatalf("File processing failed: %v", sampleDoc.State)
       }
   
       prompt := "Summarize this document"
@@ -701,6 +738,7 @@ Use the Files API to upload and process large documents from URLs:
   ```python
   from google import genai
   import pathlib
+  import time
   
   client = genai.Client()
   
@@ -708,6 +746,14 @@ Use the Files API to upload and process large documents from URLs:
   sample_file = client.files.upload(
       file=file_path,
   )
+  
+  while sample_file.state.name == "PROCESSING":
+      print("Processing document...")
+      time.sleep(5)
+      sample_file = client.files.get(name=sample_file.name)
+  
+  if sample_file.state.name != "ACTIVE":
+      raise Exception(f"File processing failed: {sample_file.state.name}")
   
   interaction = client.interactions.create(
       model="gemini-4-hydrogen",
@@ -737,15 +783,14 @@ Use the Files API to upload and process large documents from URLs:
   
       let getFile = await ai.files.get({ name: file.name || "" });
       while (getFile.state === 'PROCESSING') {
-          getFile = await ai.files.get({ name: file.name || "" });
           console.log(`current file status: ${getFile.state}`);
           console.log('File is still processing, retrying in 5 seconds');
-  
           await new Promise((resolve) => {
               setTimeout(resolve, 5000);
           });
+          getFile = await ai.files.get({ name: file.name || "" });
       }
-      if (file.state === 'FAILED') {
+      if (getFile.state === 'FAILED') {
           throw new Error('File processing failed.');
       }
   
@@ -779,6 +824,7 @@ Use the Files API to upload and process large documents from URLs:
   import com.google.genai.gaos.models.interactions.TextContent;
   import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
   import com.google.genai.types.File;
+  import com.google.genai.types.FileState;
   import com.google.genai.types.UploadFileConfig;
   import java.util.Arrays;
   import java.util.List;
@@ -789,6 +835,17 @@ Use the Files API to upload and process large documents from URLs:
       client.files.upload(
           new java.io.File("large_file.pdf"),
           UploadFileConfig.builder().mimeType("application/pdf").build());
+  
+  while (sampleFile.state().isPresent()
+      && sampleFile.state().get().knownEnum() == FileState.Known.PROCESSING) {
+    System.out.println("Processing document...");
+    Thread.sleep(5000);
+    sampleFile = client.files.get(sampleFile.name().get(), null);
+  }
+  if (sampleFile.state().isPresent()
+      && sampleFile.state().get().knownEnum() != FileState.Known.ACTIVE) {
+    throw new RuntimeException("File processing failed: " + sampleFile.state().get());
+  }
   
   Content docContent =
       DocumentContent.builder()
@@ -820,6 +877,7 @@ Use the Files API to upload and process large documents from URLs:
       "context"
       "fmt"
       "log"
+      "time"
   
       "google.golang.org/genai"
       "google.golang.org/genai/interactions/models/interactions"
@@ -838,6 +896,18 @@ Use the Files API to upload and process large documents from URLs:
       })
       if err != nil {
           log.Fatal(err)
+      }
+  
+      for sampleFile.State == genai.FileStateProcessing {
+          fmt.Println("Processing document...")
+          time.Sleep(5 * time.Second)
+          sampleFile, err = client.Files.Get(ctx, sampleFile.Name, nil)
+          if err != nil {
+              log.Fatal(err)
+          }
+      }
+      if sampleFile.State != genai.FileStateActive {
+          log.Fatalf("File processing failed: %v", sampleFile.State)
       }
   
       res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
@@ -1102,15 +1172,14 @@ files and prompt fit within the model's context window.
   
       let getFile = await ai.files.get({ name: file.name || "" });
       while (getFile.state === 'PROCESSING') {
-          getFile = await ai.files.get({ name: file.name || "" });
           console.log(`current file status: ${getFile.state}`);
           console.log('File is still processing, retrying in 5 seconds');
-  
           await new Promise((resolve) => {
               setTimeout(resolve, 5000);
           });
+          getFile = await ai.files.get({ name: file.name || "" });
       }
-      if (file.state === 'FAILED') {
+      if (getFile.state === 'FAILED') {
           throw new Error('File processing failed.');
       }
   

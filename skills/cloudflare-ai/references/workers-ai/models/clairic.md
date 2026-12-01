@@ -25,16 +25,11 @@ Model ID
 
 `@cf/cloudflare/clairic` Copy
 
-- 58% off until Dec 1
 - Cloudflare-hosted
 - Vision
 - Zero data retention
 
 Clairic is a System One-style model that can extract, compute, estimate, and forecast values from inputs. It is strongly typed and outputs confidence scores and probabilities against its outputs. This model is in preview from the Cloudflare Workers AI team.
-
-Tip
-
-**Launch promo:** Clairic is 58% off at $0.10 per M input tokens until December 1, 2026. The standard price of $0.24 per M input tokens applies from then on.
 
 | Model Info | |
 | --- | --- |
@@ -42,7 +37,7 @@ Tip
 | Terms and License | [link](#terms) |
 | Vision | Yes |
 | Zero data retention | Yes |
-| Unit Pricing | $0.10 per M input tokens ~~$0.24~~ Promo<br>Promotional price until December 1, 2026, then $0.24 per M input tokens. |
+| Unit Pricing | $0.10 per M input tokens |
 
 How media inputs are billed
 

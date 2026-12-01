@@ -728,6 +728,28 @@ static double calculateInputCost(
 }
 ```
 
+```csharp
+using System.ClientModel.Primitives;
+using OpenAI.Responses;
+#pragma warning disable OPENAI001
+
+double CalculateInputCost(ResponseTokenUsage usage, double inputPricePerMillion,
+    double cacheInputMultiplier = 0.1, double cacheWriteMultiplier = 1.25)
+{
+    int cached = usage.InputTokenDetails.CachedTokenCount;
+    int written = usage.InputTokenDetails.CacheWriteTokenCount;
+    int ordinary = usage.InputTokenCount - cached - written;
+    return (ordinary + cached * cacheInputMultiplier + written * cacheWriteMultiplier)
+        * inputPricePerMillion / 1_000_000;
+}
+ResponseTokenUsage usage = ModelReaderWriter.Read<ResponseTokenUsage>(BinaryData.FromString("""
+    {"input_tokens":2400,"input_tokens_details":{"cached_tokens":1600,"cache_write_tokens":400},
+     "output_tokens":0,"output_tokens_details":{"reasoning_tokens":0},"total_tokens":2400}
+    """))!;
+Console.WriteLine(CalculateInputCost(usage, 1.0));
+Console.WriteLine(CalculateInputCost(usage, 2.0, 0.25, 1.0));
+```
+
 ```ruby
 def calculate_input_cost(
   usage,

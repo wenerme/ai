@@ -102,7 +102,7 @@ using OpenAI.Responses;
 string key = Environment.GetEnvironmentVariable("OPENAI_API_KEY")!;
 ResponsesClient client = new(key);
 
-var responses = client.CreateResponseStreamingAsync(
+await using var responses = await client.CreateResponseStreamingAsync(
     "gpt-6.2-astra",
     "Say 'double bubble bath' ten times fast."
 );

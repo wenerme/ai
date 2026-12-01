@@ -5,7 +5,7 @@ description: "Browse Opper model IDs, capabilities, context windows, and pricing
 
 # [Opper logo]Opper
 
-Access 56 Opper models through Mastra's model router. Authentication is handled automatically using the `OPPER_API_KEY` environment variable.
+Access 54 Opper models through Mastra's model router. Authentication is handled automatically using the `OPPER_API_KEY` environment variable.
 
 Learn more in the [Opper documentation](https://opper.ai/models).
 
@@ -134,18 +134,6 @@ for await (const chunk of stream) {
     "maxOutput": 128000,
     "inputCost": 5.5,
     "outputCost": 27.5
-  },
-  {
-    "model": "opper/claude-sonnet-4-5",
-    "imageInput": true,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 200000,
-    "maxOutput": 64000,
-    "inputCost": 3.3,
-    "outputCost": 16.5
   },
   {
     "model": "opper/claude-sonnet-4-6",
@@ -635,7 +623,7 @@ for await (const chunk of stream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 262144,
-    "maxOutput": 32768,
+    "maxOutput": 131072,
     "inputCost": 0.5811,
     "outputCost": 3
   },

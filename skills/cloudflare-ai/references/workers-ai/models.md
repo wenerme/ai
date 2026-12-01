@@ -106,8 +106,8 @@ Compare
 
 [Pinned![Cloudflare logo](https://developers.cloudflare.com/_astro/cloudflare.DP8rkHys.svg)<h3>clairic</h3>CloudflareText Generation Clairic is a System One-style model that can extract, compute, estimate, and forecast values from inputs. It is strongly typed and outputs confidence scores and probabilities against its outputs. This model is in preview from the Cloudflare Workers AI team.](https://developers.cloudflare.com/workers-ai/models/clairic/)
 
-- 58% off until Dec 1
-- +3
+- Cloudflare-hosted
+- +2
 
 Compare
 

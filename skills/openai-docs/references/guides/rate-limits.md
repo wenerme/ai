@@ -207,7 +207,7 @@ This approach has many benefits:
 
 Note that unsuccessful requests contribute to your per-minute limit, so continuously resending a request won’t work.
 
-The following examples retry a `gpt-6-luna` request to the [Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create). Each wrapper limits attempts and disables the SDK’s built-in retries.
+The following examples retry a `gpt-6-luna` request to the [Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create). Each wrapper limits attempts and disables built-in SDK retries.
 
 The Python examples below demonstrate fallback backoff. They don't inspect `Retry-After`: before using them, add handling for valid server hints so the wrappers don't retry sooner than requested. Disable SDK retries or account for them in your application's retry limits.
 
@@ -229,6 +229,14 @@ The Python example uses [Tenacity](https://tenacity.readthedocs.io/), a third-pa
 
 
 The Go example uses [`github.com/avast/retry-go/v4`](https://github.com/avast/retry-go). It limits the request to six attempts and honors `Retry-After` within a one-minute delay budget. If a server delay exceeds the one-minute budget or a quota error occurs, the function returns to the caller.
+
+
+
+
+
+
+
+Add `dev.failsafe:failsafe:3.3.2` alongside the OpenAI Java SDK. This example uses `Failsafe` to limit requests to six attempts, disables SDK retries, and honors `Retry-After` within a one-minute delay budget. The example stops retrying if it encounters a quota error or a server delay longer than one minute.
 
 
 
@@ -388,6 +396,96 @@ func main() {
 }
 ```
 
+```java
+import com.openai.client.okhttp.OpenAIOkHttpClient;
+import com.openai.errors.RateLimitException;
+import com.openai.models.Reasoning;
+import com.openai.models.ReasoningEffort;
+import com.openai.models.responses.Response;
+import com.openai.models.responses.ResponseCreateParams;
+import com.openai.models.responses.ResponseStatus;
+import dev.failsafe.Failsafe;
+import dev.failsafe.RetryPolicy;
+import java.time.Duration;
+import java.time.Instant;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Set;
+import java.util.concurrent.ThreadLocalRandom;
+
+// Invalid hints use fallback backoff; valid hints above the budget stop retries.
+private static long serverDelayMillis(Throwable failure) {
+  if (!(failure instanceof RateLimitException error)) return 0;
+  var values = error.headers().values("Retry-After");
+  if (values.size() != 1) return 0;
+  String hint = values.get(0).trim();
+  double seconds;
+  try {
+    seconds = Double.parseDouble(hint);
+  } catch (NumberFormatException invalidNumber) {
+    try {
+      seconds =
+          Duration.between(
+                      Instant.now(),
+                      ZonedDateTime.parse(hint, DateTimeFormatter.RFC_1123_DATE_TIME).toInstant())
+                  .toMillis()
+              / 1000.0;
+    } catch (RuntimeException invalidDate) {
+      return 0;
+    }
+  }
+  if (Double.isNaN(seconds) || seconds < 0) return 0;
+  if (seconds > 60) return 60_001;
+  return (long) Math.ceil(seconds * 1000);
+}
+
+private static boolean retryable(Throwable failure) {
+  return failure instanceof RateLimitException error
+      && !Set.of("insufficient_quota", "billing_hard_limit_reached")
+          .contains(error.code().orElse(""))
+      && serverDelayMillis(error) <= 60_000;
+}
+
+public static void main(String[] args) {
+  // Six 30-second requests plus five delays of at most one minute stay within eight minutes.
+  var client =
+      OpenAIOkHttpClient.builder()
+          .fromEnv()
+          .maxRetries(0)
+          .timeout(Duration.ofSeconds(30))
+          .build();
+  var params =
+      ResponseCreateParams.builder()
+          .model("gpt-6-luna")
+          .input("Say hello in one sentence.")
+          .reasoning(Reasoning.builder().effort(ReasoningEffort.LOW).build())
+          .maxOutputTokens(2048)
+          .build();
+  var policy =
+      RetryPolicy.<Response>builder()
+          .handleIf(failure -> retryable(failure))
+          .withMaxAttempts(6)
+          .withMaxDuration(Duration.ofMinutes(8))
+          .withDelayFn(
+              context -> {
+                long ceiling =
+                    Math.min(60_000, 1000L << Math.min(context.getAttemptCount() - 1, 6));
+                long fallback = ThreadLocalRandom.current().nextLong(ceiling + 1);
+                return Duration.ofMillis(
+                    Math.max(fallback, serverDelayMillis(context.getLastException())));
+              })
+          .build();
+  Response response = Failsafe.with(policy).get(() -> client.responses().create(params));
+  if (!response.status().orElseThrow().equals(ResponseStatus.COMPLETED))
+    throw new IllegalStateException("Response did not complete");
+  response.output().stream()
+      .flatMap(item -> item.message().stream())
+      .flatMap(message -> message.content().stream())
+      .flatMap(content -> content.outputText().stream())
+      .forEach(text -> System.out.println(text.text()));
+}
+```
+
 ```ruby
 require "openai"
 require "retriable"
@@ -429,6 +527,14 @@ The Python example uses [backoff](https://pypi.org/project/backoff/), which prov
 
 
 The Go example uses [`github.com/cenkalti/backoff/v5`](https://github.com/cenkalti/backoff). It limits the request to six attempts, honors `Retry-After` within a one-minute delay budget, and returns permanent errors without retrying.
+
+
+
+
+
+
+
+Add `io.github.resilience4j:resilience4j-retry:2.2.0` alongside the OpenAI Java SDK. This example uses Resilience4j to limit requests to six attempts, disables SDK retries, and honors `Retry-After` within a one-minute delay budget. The example stops retrying if it encounters a quota error or a server delay longer than one minute.
 
 
 
@@ -586,6 +692,95 @@ func main() {
 		panic("Response did not complete")
 	}
 	fmt.Println(response.OutputText())
+}
+```
+
+```java
+import com.openai.client.okhttp.OpenAIOkHttpClient;
+import com.openai.errors.RateLimitException;
+import com.openai.models.Reasoning;
+import com.openai.models.ReasoningEffort;
+import com.openai.models.responses.Response;
+import com.openai.models.responses.ResponseCreateParams;
+import com.openai.models.responses.ResponseStatus;
+import io.github.resilience4j.core.IntervalFunction;
+import io.github.resilience4j.retry.Retry;
+import io.github.resilience4j.retry.RetryConfig;
+import java.time.Duration;
+import java.time.Instant;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Set;
+
+// Invalid hints use fallback backoff; valid hints above the budget stop retries.
+private static long serverDelayMillis(Throwable failure) {
+  if (!(failure instanceof RateLimitException error)) return 0;
+  var values = error.headers().values("Retry-After");
+  if (values.size() != 1) return 0;
+  String hint = values.get(0).trim();
+  double seconds;
+  try {
+    seconds = Double.parseDouble(hint);
+  } catch (NumberFormatException invalidNumber) {
+    try {
+      seconds =
+          Duration.between(
+                      Instant.now(),
+                      ZonedDateTime.parse(hint, DateTimeFormatter.RFC_1123_DATE_TIME).toInstant())
+                  .toMillis()
+              / 1000.0;
+    } catch (RuntimeException invalidDate) {
+      return 0;
+    }
+  }
+  if (Double.isNaN(seconds) || seconds < 0) return 0;
+  if (seconds > 60) return 60_001;
+  return (long) Math.ceil(seconds * 1000);
+}
+
+private static boolean retryable(Throwable failure) {
+  return failure instanceof RateLimitException error
+      && !Set.of("insufficient_quota", "billing_hard_limit_reached")
+          .contains(error.code().orElse(""))
+      && serverDelayMillis(error) <= 60_000;
+}
+
+public static void main(String[] args) {
+  // Six 30-second requests plus five delays of at most one minute stay within eight minutes.
+  var client =
+      OpenAIOkHttpClient.builder()
+          .fromEnv()
+          .maxRetries(0)
+          .timeout(Duration.ofSeconds(30))
+          .build();
+  var params =
+      ResponseCreateParams.builder()
+          .model("gpt-6-luna")
+          .input("Say hello in one sentence.")
+          .reasoning(Reasoning.builder().effort(ReasoningEffort.LOW).build())
+          .maxOutputTokens(2048)
+          .build();
+  var fallback = IntervalFunction.ofExponentialRandomBackoff(1000, 2.0, 0.5, 40_000);
+  var config =
+      RetryConfig.<Response>custom()
+          .maxAttempts(6)
+          .retryOnException(failure -> retryable(failure))
+          .intervalBiFunction(
+              (attempt, outcome) ->
+                  Math.max(
+                      Math.min(60_000, fallback.apply(attempt)),
+                      outcome.isLeft() ? serverDelayMillis(outcome.getLeft()) : 0))
+          .build();
+  var retry = Retry.of("openai-rate-limit", config);
+  Response response =
+      Retry.decorateSupplier(retry, () -> client.responses().create(params)).get();
+  if (!response.status().orElseThrow().equals(ResponseStatus.COMPLETED))
+    throw new IllegalStateException("Response did not complete");
+  response.output().stream()
+      .flatMap(item -> item.message().stream())
+      .flatMap(message -> message.content().stream())
+      .flatMap(content -> content.outputText().stream())
+      .forEach(text -> System.out.println(text.text()));
 }
 ```
 
@@ -828,10 +1023,20 @@ func main() {
 import com.openai.client.okhttp.OpenAIOkHttpClient;
 import com.openai.errors.RateLimitException;
 import com.openai.models.responses.*;
+import java.time.Duration;
+import java.time.Instant;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Supplier;
 
-var client = OpenAIOkHttpClient.builder().fromEnv().maxRetries(0).build();
+var client =
+    OpenAIOkHttpClient.builder()
+        .fromEnv()
+        .maxRetries(0)
+        .timeout(Duration.ofSeconds(30))
+        .build();
 var params =
     ResponseCreateParams.builder()
         .model("gpt-6-luna")
@@ -843,24 +1048,64 @@ var params =
         .maxOutputTokens(2048)
         .build();
 var response =
-    retryWithExponentialBackoff(() -> client.responses().create(params), 1000, 2, true, 10);
+    retryWithExponentialBackoff(() -> client.responses().create(params), 1000, 2, true, 5);
+if (!response.status().orElseThrow().equals(ResponseStatus.COMPLETED))
+  throw new IllegalStateException("Response did not complete");
 response.output().stream()
     .flatMap(item -> item.message().stream())
     .flatMap(message -> message.content().stream())
     .flatMap(content -> content.outputText().stream())
     .forEach(text -> System.out.println(text.text()));
 
+// Invalid hints use fallback backoff; valid hints above the budget stop retries.
+private static long serverDelayMillis(Throwable failure) {
+  if (!(failure instanceof RateLimitException error)) return 0;
+  var values = error.headers().values("Retry-After");
+  if (values.size() != 1) return 0;
+  String hint = values.get(0).trim();
+  double seconds;
+  try {
+    seconds = Double.parseDouble(hint);
+  } catch (NumberFormatException invalidNumber) {
+    try {
+      seconds =
+          Duration.between(
+                      Instant.now(),
+                      ZonedDateTime.parse(hint, DateTimeFormatter.RFC_1123_DATE_TIME).toInstant())
+                  .toMillis()
+              / 1000.0;
+    } catch (RuntimeException invalidDate) {
+      return 0;
+    }
+  }
+  if (Double.isNaN(seconds) || seconds < 0) return 0;
+  if (seconds > 60) return 60_001;
+  return (long) Math.ceil(seconds * 1000);
+}
+
 static <T> T retryWithExponentialBackoff(
     Supplier<T> operation, long initialDelayMs, double base, boolean jitter, int maxRetries)
     throws InterruptedException {
+  if (initialDelayMs < 1
+      || initialDelayMs > 60_000
+      || !Double.isFinite(base)
+      || base < 1
+      || maxRetries < 0
+      || maxRetries > 5) throw new IllegalArgumentException("Invalid retry budget");
   double delay = initialDelayMs;
   for (int retries = 0; ; retries++) {
     try {
       return operation.get();
     } catch (RateLimitException error) {
-      if (retries >= maxRetries) throw error;
-      delay *= base * (1 + (jitter ? ThreadLocalRandom.current().nextDouble() : 0));
-      Thread.sleep((long) delay);
+      long serverDelay = serverDelayMillis(error);
+      if (retries >= maxRetries
+          || serverDelay > 60_000
+          || Set.of("insufficient_quota", "billing_hard_limit_reached")
+              .contains(error.code().orElse(""))) throw error;
+      long fallback =
+          jitter ? ThreadLocalRandom.current().nextLong((long) delay + 1) : (long) delay;
+      Thread.sleep(Math.max(fallback, serverDelay));
+      delay = Math.min(60_000, delay * base);
     }
   }
 }

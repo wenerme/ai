@@ -5,7 +5,7 @@ description: "Browse QiHang model IDs, capabilities, context windows, and pricin
 
 # [QiHang logo]QiHang
 
-Access 9 QiHang models through Mastra's model router. Authentication is handled automatically using the `QIHANG_API_KEY` environment variable.
+Access 5 QiHang models through Mastra's model router. Authentication is handled automatically using the `QIHANG_API_KEY` environment variable.
 
 Learn more in the [QiHang documentation](https://www.qhaigc.net/docs).
 
@@ -136,7 +136,7 @@ const agent = new Agent({
   model: ({ requestContext }) => {
     const useAdvanced = requestContext.task === "complex";
     return useAdvanced
-      ? "qihang-ai/gpt-5.2-codex"
+      ? "qihang-ai/gpt-5-mini"
       : "qihang-ai/claude-haiku-4-5-20251001";
   }
 });

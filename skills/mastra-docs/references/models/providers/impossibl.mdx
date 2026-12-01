@@ -5,7 +5,7 @@ description: "Browse Impossibl model IDs, capabilities, context windows, and pri
 
 # [Impossibl logo]Impossibl
 
-Access 76 Impossibl models through Mastra's model router. Authentication is handled automatically using the `IMPOSSIBL_API_KEY` environment variable.
+Access 67 Impossibl models through Mastra's model router. Authentication is handled automatically using the `IMPOSSIBL_API_KEY` environment variable.
 
 Learn more in the [Impossibl documentation](https://impossibl.com/docs/models).
 
@@ -280,30 +280,6 @@ for await (const chunk of stream) {
     "outputCost": 15
   },
   {
-    "model": "impossibl/openai/gpt-3.5-turbo",
-    "imageInput": false,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": false,
-    "reasoning": false,
-    "contextWindow": 16385,
-    "maxOutput": 4096,
-    "inputCost": 0.5,
-    "outputCost": 1.5
-  },
-  {
-    "model": "impossibl/openai/gpt-4-turbo",
-    "imageInput": true,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": false,
-    "contextWindow": 128000,
-    "maxOutput": 4096,
-    "inputCost": 10,
-    "outputCost": 30
-  },
-  {
     "model": "impossibl/openai/gpt-4.1",
     "imageInput": true,
     "audioInput": false,
@@ -326,18 +302,6 @@ for await (const chunk of stream) {
     "maxOutput": 32768,
     "inputCost": 0.4,
     "outputCost": 1.6
-  },
-  {
-    "model": "impossibl/openai/gpt-4.1-nano",
-    "imageInput": true,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": false,
-    "contextWindow": 1047576,
-    "maxOutput": 32768,
-    "inputCost": 0.1,
-    "outputCost": 0.4
   },
   {
     "model": "impossibl/openai/gpt-4o",
@@ -604,18 +568,6 @@ for await (const chunk of stream) {
     "outputCost": 12
   },
   {
-    "model": "impossibl/openai/o1",
-    "imageInput": true,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 200000,
-    "maxOutput": 100000,
-    "inputCost": 15,
-    "outputCost": 60
-  },
-  {
     "model": "impossibl/openai/o3",
     "imageInput": true,
     "audioInput": false,
@@ -626,30 +578,6 @@ for await (const chunk of stream) {
     "maxOutput": 100000,
     "inputCost": 2,
     "outputCost": 8
-  },
-  {
-    "model": "impossibl/openai/o3-mini",
-    "imageInput": false,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 200000,
-    "maxOutput": 100000,
-    "inputCost": 1.1,
-    "outputCost": 4.4
-  },
-  {
-    "model": "impossibl/openai/o4-mini",
-    "imageInput": true,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 200000,
-    "maxOutput": 100000,
-    "inputCost": 1.1,
-    "outputCost": 4.4
   },
   {
     "model": "impossibl/qwen/qwen3.6-flash",
@@ -746,30 +674,6 @@ for await (const chunk of stream) {
     "maxOutput": 500000,
     "inputCost": 2,
     "outputCost": 6
-  },
-  {
-    "model": "impossibl/xai/grok-build-0.1",
-    "imageInput": true,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 256000,
-    "maxOutput": 256000,
-    "inputCost": 1,
-    "outputCost": 2
-  },
-  {
-    "model": "impossibl/xiaomi/mimo-v2.5",
-    "imageInput": true,
-    "audioInput": true,
-    "videoInput": true,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 1048576,
-    "maxOutput": 131072,
-    "inputCost": 0.14,
-    "outputCost": 0.28
   },
   {
     "model": "impossibl/zai/glm-4.5",

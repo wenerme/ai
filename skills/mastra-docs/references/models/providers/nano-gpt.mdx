@@ -1420,18 +1420,6 @@ for await (const chunk of stream) {
     "outputCost": 15
   },
   {
-    "model": "nano-gpt/gemini-2.5-flash",
-    "imageInput": true,
-    "audioInput": true,
-    "videoInput": true,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 1048576,
-    "maxOutput": 65536,
-    "inputCost": 0.3,
-    "outputCost": 2.5
-  },
-  {
     "model": "nano-gpt/gemini-2.5-flash-lite",
     "imageInput": true,
     "audioInput": true,
@@ -1534,7 +1522,7 @@ for await (const chunk of stream) {
     "videoInput": false,
     "toolUsage": true,
     "reasoning": true,
-    "contextWindow": 262144,
+    "contextWindow": 131072,
     "maxOutput": 32768,
     "inputCost": 0.12,
     "outputCost": 0.38
@@ -1546,7 +1534,7 @@ for await (const chunk of stream) {
     "videoInput": false,
     "toolUsage": true,
     "reasoning": true,
-    "contextWindow": 262144,
+    "contextWindow": 131072,
     "maxOutput": 32768,
     "inputCost": 0.12,
     "outputCost": 0.38
@@ -1558,7 +1546,7 @@ for await (const chunk of stream) {
     "videoInput": false,
     "toolUsage": true,
     "reasoning": true,
-    "contextWindow": 262144,
+    "contextWindow": 131072,
     "maxOutput": 32768,
     "inputCost": 0.12,
     "outputCost": 0.38
@@ -1570,7 +1558,7 @@ for await (const chunk of stream) {
     "videoInput": false,
     "toolUsage": true,
     "reasoning": false,
-    "contextWindow": 262144,
+    "contextWindow": 131072,
     "maxOutput": 32768,
     "inputCost": 0.12,
     "outputCost": 0.38
@@ -1582,7 +1570,7 @@ for await (const chunk of stream) {
     "videoInput": false,
     "toolUsage": true,
     "reasoning": true,
-    "contextWindow": 262144,
+    "contextWindow": 131072,
     "maxOutput": 32768,
     "inputCost": 0.12,
     "outputCost": 0.38
@@ -1594,7 +1582,7 @@ for await (const chunk of stream) {
     "videoInput": false,
     "toolUsage": true,
     "reasoning": true,
-    "contextWindow": 262144,
+    "contextWindow": 131072,
     "maxOutput": 32768,
     "inputCost": 0.12,
     "outputCost": 0.38
@@ -1606,7 +1594,7 @@ for await (const chunk of stream) {
     "videoInput": false,
     "toolUsage": true,
     "reasoning": true,
-    "contextWindow": 262144,
+    "contextWindow": 131072,
     "maxOutput": 32768,
     "inputCost": 0.12,
     "outputCost": 0.38
@@ -1618,7 +1606,7 @@ for await (const chunk of stream) {
     "videoInput": false,
     "toolUsage": true,
     "reasoning": true,
-    "contextWindow": 262144,
+    "contextWindow": 131072,
     "maxOutput": 32768,
     "inputCost": 0.12,
     "outputCost": 0.38
@@ -1630,7 +1618,7 @@ for await (const chunk of stream) {
     "videoInput": false,
     "toolUsage": true,
     "reasoning": true,
-    "contextWindow": 262144,
+    "contextWindow": 131072,
     "maxOutput": 32768,
     "inputCost": 0.12,
     "outputCost": 0.38
@@ -1642,7 +1630,7 @@ for await (const chunk of stream) {
     "videoInput": false,
     "toolUsage": true,
     "reasoning": true,
-    "contextWindow": 262144,
+    "contextWindow": 131072,
     "maxOutput": 32768,
     "inputCost": 0.12,
     "outputCost": 0.38
@@ -2266,7 +2254,7 @@ for await (const chunk of stream) {
     "videoInput": false,
     "toolUsage": true,
     "reasoning": true,
-    "contextWindow": 262144,
+    "contextWindow": 131072,
     "maxOutput": 32768,
     "inputCost": 0.1056,
     "outputCost": 0.3344
@@ -2354,6 +2342,30 @@ for await (const chunk of stream) {
     "maxOutput": 235929,
     "inputCost": 1,
     "outputCost": 3
+  },
+  {
+    "model": "nano-gpt/hemmingway/hemmingway-1",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 262144,
+    "maxOutput": 32768,
+    "inputCost": 0.72,
+    "outputCost": 2.7
+  },
+  {
+    "model": "nano-gpt/hemmingway/hemmingway-1.5",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 262144,
+    "maxOutput": 32768,
+    "inputCost": 0.72,
+    "outputCost": 2.7
   },
   {
     "model": "nano-gpt/hermes-high",
@@ -2666,18 +2678,6 @@ for await (const chunk of stream) {
     "maxOutput": 943718,
     "inputCost": 0.315,
     "outputCost": 1.05
-  },
-  {
-    "model": "nano-gpt/jiunsong/supergemma4-26b-uncensored",
-    "imageInput": true,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": false,
-    "contextWindow": 256000,
-    "maxOutput": 8192,
-    "inputCost": 0.1625,
-    "outputCost": 0.5
   },
   {
     "model": "nano-gpt/kitani/clover-2",
@@ -6682,7 +6682,7 @@ for await (const chunk of stream) {
     "videoInput": false,
     "toolUsage": true,
     "reasoning": true,
-    "contextWindow": 1000000,
+    "contextWindow": 1048576,
     "maxOutput": 131072,
     "inputCost": 0.422,
     "outputCost": 2.11
@@ -6718,7 +6718,7 @@ for await (const chunk of stream) {
     "videoInput": false,
     "toolUsage": true,
     "reasoning": true,
-    "contextWindow": 1000000,
+    "contextWindow": 1048576,
     "maxOutput": 131072,
     "inputCost": 0.422,
     "outputCost": 2.11

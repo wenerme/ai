@@ -1180,7 +1180,8 @@ string key = Environment.GetEnvironmentVariable("OPENAI_API_KEY")!;
 string model = "gpt-transcribe";
 AudioClient client = new(model, key);
 
-await foreach (StreamingAudioTranscriptionUpdate update in client.TranscribeAudioStreamingAsync("speech.wav"))
+await using var stream = await client.TranscribeAudioStreamingAsync("speech.wav");
+await foreach (StreamingAudioTranscriptionUpdate update in stream)
 {
     if (update is StreamingAudioTranscriptionTextDeltaUpdate delta)
     {

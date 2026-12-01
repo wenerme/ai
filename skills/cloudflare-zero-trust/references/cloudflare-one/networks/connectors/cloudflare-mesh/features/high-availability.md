@@ -102,30 +102,21 @@ printf 'net.ipv4.ip_forward = 1\nnet.ipv6.conf.all.forwarding = 1\nnet.ipv6.conf
 sudo sysctl --system
 ```
 
+These commands install the <code>cloudflare-mesh</code> package, which contains the Cloudflare One Client daemon and command-line tools without the graphical user interface (GUI). It is available in version 2026.9 and later. If you need the GUI as well, install the <code>cloudflare-warp</code> package instead. For instructions, refer to <a href="https://developers.cloudflare.com/mesh/guides/run-mesh-on-linux/#1-install-the-client">Run Mesh on Linux</a>.
+
 ```sh
 curl -fsSL https://pkg.cloudflareclient.com/pubkey.gpg | sudo gpg --yes --dearmor -o /usr/share/keyrings/cloudflare-warp-archive-keyring.gpg &&
 echo "deb [signed-by=/usr/share/keyrings/cloudflare-warp-archive-keyring.gpg] https://pkg.cloudflareclient.com/ $(. /etc/os-release && echo $VERSION_CODENAME) main" | sudo tee /etc/apt/sources.list.d/cloudflare-client.list &&
-sudo apt-get update -qq && sudo apt-get install -y -qq cloudflare-warp
+sudo apt-get update -qq && sudo apt-get install -y -qq cloudflare-mesh
 ```
 
 ```sh
 sudo warp-cli --accept-tos connector new <TOKEN> && sudo warp-cli --accept-tos connect
 ```
 
-On RHEL 9 and later, enable the Extra Packages for Enterprise Linux (EPEL) repository before installing <code>cloudflare-warp</code>. EPEL provides dependencies required by the Cloudflare One Client UI. Turn on CodeReady Builder, then install the EPEL release package for your RHEL version:
-
-```sh
-sudo subscription-manager repos --enable codeready-builder-for-rhel-$(rpm -E %rhel)-$(arch)-rpms &&
-sudo dnf install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-$(rpm -E %rhel).noarch.rpm
-```
-
-On Rocky Linux, AlmaLinux, and other RHEL-compatible distributions, run <code>sudo dnf config-manager --set-enabled crb &amp;&amp; sudo dnf install -y epel-release</code> instead. For details, refer to <a href="https://developers.cloudflare.com/mesh/guides/run-mesh-on-linux/#rhel">Run Mesh on Linux</a>.
-
-Then install the package:
-
 ```sh
 curl -fsSL https://pkg.cloudflareclient.com/cloudflare-warp-ascii.repo | sudo tee /etc/yum.repos.d/cloudflare-warp.repo &&
-sudo dnf install -y cloudflare-warp
+sudo dnf install -y cloudflare-mesh
 ```
 
 ```sh
@@ -151,30 +142,21 @@ sudo warp-cli --accept-tos connector new <TOKEN> && sudo warp-cli --accept-tos c
    sudo sysctl --system
    ```
 
+   These commands install the `cloudflare-mesh` package, which contains the Cloudflare One Client daemon and command-line tools without the graphical user interface (GUI). It is available in version 2026.9 and later. If you need the GUI as well, install the `cloudflare-warp` package instead. For instructions, refer to [Run Mesh on Linux](https://developers.cloudflare.com/mesh/guides/run-mesh-on-linux/#1-install-the-client).
+
    ```sh
    curl -fsSL https://pkg.cloudflareclient.com/pubkey.gpg | sudo gpg --yes --dearmor -o /usr/share/keyrings/cloudflare-warp-archive-keyring.gpg &&
    echo "deb [signed-by=/usr/share/keyrings/cloudflare-warp-archive-keyring.gpg] https://pkg.cloudflareclient.com/ $(. /etc/os-release && echo $VERSION_CODENAME) main" | sudo tee /etc/apt/sources.list.d/cloudflare-client.list &&
-   sudo apt-get update -qq && sudo apt-get install -y -qq cloudflare-warp
+   sudo apt-get update -qq && sudo apt-get install -y -qq cloudflare-mesh
    ```
 
    ```sh
    sudo warp-cli --accept-tos connector new <TOKEN> && sudo warp-cli --accept-tos connect
    ```
 
-   On RHEL 9 and later, enable the Extra Packages for Enterprise Linux (EPEL) repository before installing `cloudflare-warp`. EPEL provides dependencies required by the Cloudflare One Client UI. Turn on CodeReady Builder, then install the EPEL release package for your RHEL version:
-
-   ```sh
-   sudo subscription-manager repos --enable codeready-builder-for-rhel-$(rpm -E %rhel)-$(arch)-rpms &&
-   sudo dnf install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-$(rpm -E %rhel).noarch.rpm
-   ```
-
-   On Rocky Linux, AlmaLinux, and other RHEL-compatible distributions, run `sudo dnf config-manager --set-enabled crb && sudo dnf install -y epel-release` instead. For details, refer to [Run Mesh on Linux](https://developers.cloudflare.com/mesh/guides/run-mesh-on-linux/#rhel).
-
-   Then install the package:
-
    ```sh
    curl -fsSL https://pkg.cloudflareclient.com/cloudflare-warp-ascii.repo | sudo tee /etc/yum.repos.d/cloudflare-warp.repo &&
-   sudo dnf install -y cloudflare-warp
+   sudo dnf install -y cloudflare-mesh
    ```
 
    ```sh

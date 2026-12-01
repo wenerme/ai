@@ -326,6 +326,36 @@ if (answer.isRefusal()) {
 }
 ```
 
+```csharp
+using OpenAI.Decisions;
+#pragma warning disable OPENAI001
+
+string key = Environment.GetEnvironmentVariable("OPENAI_API_KEY")!;
+DecisionsClient client = new(key);
+
+string imageBase64 = Convert.ToBase64String(await File.ReadAllBytesAsync("product.png"));
+DecisionCreationOptions options = new(
+    [new DecisionsUserMessageItem([new DecisionsInputTextContentPart("Inspect the product in this photo."),
+        new DecisionsInputImageContentPart($"data:image/png;base64,{imageBase64}")])],
+    "gpt-6-luna",
+    [new DecisionsPredicateQuestion(
+    [new DecisionsInputTextInstructionsPart(
+        "Does the product have visible damage, such as a crack, tear, or dent? " +
+        "Ignore shadows and damage to the packaging.")]) { Name = "visible_damage" }]);
+DecisionResource decision = await client.CreateDecisionAsync(options);
+switch (decision.Answers[0])
+{
+    case DecisionsRefusalAnswer refusal:
+        Console.WriteLine($"Refused: {refusal.Name}");
+        break;
+    case DecisionsPredicateAnswer answer:
+        Console.WriteLine($"Visible damage probability: {answer.Probability}");
+        break;
+    default:
+        throw new InvalidOperationException("Unexpected decision answer.");
+}
+```
+
 ```ruby
 require "base64"
 require "openai"
@@ -642,6 +672,39 @@ if (answer.isRefusal()) {
 }
 ```
 
+```csharp
+using OpenAI.Decisions;
+#pragma warning disable OPENAI001
+
+string key = Environment.GetEnvironmentVariable("OPENAI_API_KEY")!;
+DecisionsClient client = new(key);
+
+DecisionCreationOptions options = new(
+    [new DecisionsUserMessageItem([new DecisionsInputTextContentPart("I was charged twice for my order.")])],
+    "gpt-6-luna",
+    [new DecisionsChoiceQuestion(
+    [
+        new("billing") { Description = "Payments, invoices, and refunds." },
+        new("technical") { Description = "Problems using the product." },
+        new("shipping") { Description = "Delivery and tracking." },
+        new("other") { Description = "Requests outside these categories." }
+    ],
+    [new DecisionsInputTextInstructionsPart("Which department should handle this complaint?")])
+    { Name = "department" }]);
+DecisionResource decision = await client.CreateDecisionAsync(options);
+switch (decision.Answers[0])
+{
+    case DecisionsRefusalAnswer refusal:
+        Console.WriteLine($"Refused: {refusal.Name}");
+        break;
+    case DecisionsChoiceAnswer answer:
+        Console.WriteLine($"Department: {answer.Choice.StringValue} (confidence: {answer.Confidence})");
+        break;
+    default:
+        throw new InvalidOperationException("Unexpected decision answer.");
+}
+```
+
 ```ruby
 require "openai"
 
@@ -900,6 +963,37 @@ if (answer.isRefusal()) {
   System.out.println(score.score());
   System.out.println(score.probabilities());
   System.out.println(score.confidence());
+}
+```
+
+```csharp
+using OpenAI.Decisions;
+#pragma warning disable OPENAI001
+
+string key = Environment.GetEnvironmentVariable("OPENAI_API_KEY")!;
+DecisionsClient client = new(key);
+
+DecisionCreationOptions options = new(
+    [new DecisionsUserMessageItem([new DecisionsInputTextContentPart("Export fails in Safari but works in Chrome.")])],
+    "gpt-6-luna",
+    [new DecisionsScoreQuestion(
+    [new DecisionsInputTextInstructionsPart("How severe is this issue?")],
+    [
+        new("Cosmetic") { Description = "Appearance only; no lost functionality." },
+        new("Workaround available") { Description = "A task fails, but another way works." },
+        new("Fully blocked") { Description = "A task fails with no workaround." }
+    ]) { Name = "severity" }]);
+DecisionResource decision = await client.CreateDecisionAsync(options);
+switch (decision.Answers[0])
+{
+    case DecisionsRefusalAnswer refusal:
+        Console.WriteLine($"Refused: {refusal.Name}");
+        break;
+    case DecisionsScoreAnswer answer:
+        Console.WriteLine($"Severity: {answer.Score} (confidence: {answer.Confidence})");
+        break;
+    default:
+        throw new InvalidOperationException("Unexpected decision answer.");
 }
 ```
 

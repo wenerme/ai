@@ -19,7 +19,7 @@ image: https://developers.cloudflare.com/kv/reference/kv-commands/og.png?v=df5b1
 
 Note
 
-In `cf`, `cf kv` commands act on your remote Cloudflare KV namespaces by default and identify namespaces by `--namespace-id` (there is no `--binding` shortcut). Pass `--local` on key and metadata commands to target local development state instead. Refer to the [Workers KV guide](https://developers.cloudflare.com/kv/get-started/) to get started.
+In `cf`, `cf kv` commands act on your remote Cloudflare KV namespaces by default and identify namespaces by `--namespace-id` (there is no `--binding` shortcut). Pass `--local` on `cf kv keys` commands to target local development state instead (`cf kv metadata get` targets the remote API). Refer to the [Workers KV guide](https://developers.cloudflare.com/kv/get-started/) to get started.
 
 ## `kv namespaces`
 
@@ -274,7 +274,7 @@ cf kv keys bulk-delete [options]
 
 ## `kv metadata`
 
-Read key metadata without fetching the key's value.
+Read key metadata without fetching the key's value. `cf kv metadata get` targets the remote Cloudflare API.
 
 ### `kv metadata get`
 

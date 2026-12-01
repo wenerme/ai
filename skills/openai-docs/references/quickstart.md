@@ -187,7 +187,7 @@ OpenAI provides an API helper for the Java programming language. You can include
 <dependency>
   <groupId>com.openai</groupId>
   <artifactId>openai-java</artifactId>
-  <version>4.111.0</version>
+  <version>4.115.0</version>
 </dependency>
 ```
 
@@ -2075,7 +2075,7 @@ using OpenAI.Responses;
 string key = Environment.GetEnvironmentVariable("OPENAI_API_KEY")!;
 ResponsesClient client = new(key);
 
-var responses = client.CreateResponseStreamingAsync(
+await using var responses = await client.CreateResponseStreamingAsync(
     "gpt-6.2-astra",
     "Say 'double bubble bath' ten times fast."
 );

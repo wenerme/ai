@@ -5,7 +5,7 @@ description: "Browse Inco model IDs, capabilities, context windows, and pricing.
 
 # [Inco logo]Inco
 
-Access 7 Inco models through Mastra's model router. Authentication is handled automatically using the `INCO_API_KEY` environment variable.
+Access 3 Inco models through Mastra's model router. Authentication is handled automatically using the `INCO_API_KEY` environment variable.
 
 Learn more in the [Inco documentation](https://platform.inco.ai/docs).
 
@@ -74,54 +74,6 @@ for await (const chunk of stream) {
     "maxOutput": 131072,
     "inputCost": 0.3,
     "outputCost": 1
-  },
-  {
-    "model": "inco/glm-5.3:fast",
-    "imageInput": false,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 1000000,
-    "maxOutput": 131072,
-    "inputCost": 2.8,
-    "outputCost": 8.8
-  },
-  {
-    "model": "inco/kimi-k3:fast",
-    "imageInput": true,
-    "audioInput": false,
-    "videoInput": true,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 1048576,
-    "maxOutput": 1048576,
-    "inputCost": 6,
-    "outputCost": 30
-  },
-  {
-    "model": "inco/minimax-m3",
-    "imageInput": true,
-    "audioInput": false,
-    "videoInput": true,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 1048576,
-    "maxOutput": 512000,
-    "inputCost": 0.3,
-    "outputCost": 1.2
-  },
-  {
-    "model": "inco/minimax-m3:fast",
-    "imageInput": true,
-    "audioInput": false,
-    "videoInput": true,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 1048576,
-    "maxOutput": 512000,
-    "inputCost": 0.6,
-    "outputCost": 2.4
   }
 ]}
 />
@@ -160,7 +112,7 @@ const agent = new Agent({
   model: ({ requestContext }) => {
     const useAdvanced = requestContext.task === "complex";
     return useAdvanced
-      ? "inco/minimax-m3:fast"
+      ? "inco/glm-5.3-flash:fast"
       : "inco/deepseek-v4.1-flash:fast";
   }
 });

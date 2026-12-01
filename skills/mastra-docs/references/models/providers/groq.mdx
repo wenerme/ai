@@ -5,7 +5,7 @@ description: "Browse Groq model IDs, capabilities, context windows, and pricing.
 
 # [Groq logo]Groq
 
-Access 14 Groq models through Mastra's model router. Authentication is handled automatically using the `GROQ_API_KEY` environment variable.
+Access 13 Groq models through Mastra's model router. Authentication is handled automatically using the `GROQ_API_KEY` environment variable.
 
 Learn more in the [Groq documentation](https://console.groq.com/docs/models).
 
@@ -106,8 +106,8 @@ for await (const chunk of stream) {
     "reasoning": true,
     "contextWindow": 131072,
     "maxOutput": 65536,
-    "inputCost": 0.15,
-    "outputCost": 0.6
+    "inputCost": 0.33,
+    "outputCost": 0.71
   },
   {
     "model": "groq/openai/gpt-oss-20b",
@@ -118,8 +118,8 @@ for await (const chunk of stream) {
     "reasoning": true,
     "contextWindow": 131072,
     "maxOutput": 65536,
-    "inputCost": 0.075,
-    "outputCost": 0.3
+    "inputCost": 0.17,
+    "outputCost": 0.36
   },
   {
     "model": "groq/openai/gpt-oss-safeguard-20b",
@@ -130,8 +130,8 @@ for await (const chunk of stream) {
     "reasoning": true,
     "contextWindow": 131072,
     "maxOutput": 65536,
-    "inputCost": 0.075,
-    "outputCost": 0.3
+    "inputCost": 0.17,
+    "outputCost": 0.36
   },
   {
     "model": "groq/qwen/qwen3.8-27b",

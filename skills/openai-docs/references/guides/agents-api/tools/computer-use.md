@@ -936,7 +936,7 @@ begin
       item = event.item
       if item.is_a?(OpenAI::Beta::AgentOutputItem::ComputerUseCall)
         output = item.output
-        if output&.type.to_s == "computer_screenshot"
+        if output && output.type.to_s == "computer_screenshot"
           prefix = "data:image/jpeg;base64,"
           if output.image_url.start_with?(prefix)
             last_screenshot.replace(Base64.strict_decode64(output.image_url.delete_prefix(prefix)))

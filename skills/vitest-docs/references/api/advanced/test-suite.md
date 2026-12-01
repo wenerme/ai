@@ -215,7 +215,7 @@ Note that suite metadata will be inherited by tests since Vitest 4.1.
 function logs(): ReadonlyArray<UserConsoleLog>
 ```
 
-Console logs recorded during test collection of this suite. For example:
+Console logs ([`UserConsoleLog`](/api/advanced/test-case#logs)) recorded during test collection of this suite. For example:
 
 ```ts
 describe('suite', () => {

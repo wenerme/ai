@@ -4234,6 +4234,72 @@ func main() {
 }
 ```
 
+```java
+import com.openai.client.OpenAIClient;
+import com.openai.client.okhttp.OpenAIOkHttpClient;
+import com.openai.core.JsonValue;
+import com.openai.errors.BadRequestException;
+import com.openai.models.responses.ResponseCreateParams;
+import com.openai.models.responses.ResponseFormatTextJsonSchemaConfig;
+import com.openai.models.responses.ResponseTextConfig;
+import java.util.List;
+import java.util.Map;
+
+// A union can be nested in an object, but cannot be the root schema.
+var variants =
+    List.of(
+        Map.of(
+            "type",
+            "object",
+            "properties",
+            Map.of(
+                "status", Map.of("type", "string", "enum", List.of("success")),
+                "value", Map.of("type", "string")),
+            "required",
+            List.of("status", "value"),
+            "additionalProperties",
+            false),
+        Map.of(
+            "type",
+            "object",
+            "properties",
+            Map.of(
+                "status", Map.of("type", "string", "enum", List.of("error")),
+                "error", Map.of("type", "string")),
+            "required",
+            List.of("status", "error"),
+            "additionalProperties",
+            false));
+var schema =
+    ResponseFormatTextJsonSchemaConfig.Schema.builder()
+        .putAdditionalProperty("anyOf", JsonValue.from(variants))
+        .build();
+
+try {
+  client
+      .responses()
+      .create(
+          ResponseCreateParams.builder()
+              .model("gpt-6.2-astra")
+              .input("Return a successful result.")
+              .store(false)
+              .text(
+                  ResponseTextConfig.builder()
+                      .format(
+                          ResponseFormatTextJsonSchemaConfig.builder()
+                              .name("result")
+                              .strict(true)
+                              .schema(schema)
+                              .build())
+                      .build())
+              .build());
+  throw new IllegalStateException("Expected the API to reject the root union");
+} catch (BadRequestException error) {
+  if (!error.code().orElse("").equals("invalid_json_schema")) throw error;
+  System.out.println("{\"status\":400,\"code\":\"invalid_json_schema\"}");
+}
+```
+
 ```ruby
 require "openai"
 require "json"

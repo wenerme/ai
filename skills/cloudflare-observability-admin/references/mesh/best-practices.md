@@ -21,7 +21,7 @@ Operational guidance for managing Cloudflare Mesh deployments — updating the c
 
 ## Update a Mesh node
 
-Updating a Mesh node means updating the `cloudflare-warp` package on the Linux host. The node briefly disconnects during the update, which interrupts traffic routed through it. If you have [high availability](https://developers.cloudflare.com/mesh/features/high-availability/) enabled, traffic fails over to a standby replica automatically.
+Updating a Mesh node means updating the `cloudflare-mesh` package on the Linux host. If the node runs the `cloudflare-warp` package, such as a node you set up before version 2026.9, replace `cloudflare-mesh` with `cloudflare-warp` in the following commands. The node briefly disconnects during the update, which interrupts traffic routed through it. If you have [high availability](https://developers.cloudflare.com/mesh/features/high-availability/) enabled, traffic fails over to a standby replica automatically.
 
 1. Check the current version:
 
@@ -32,7 +32,7 @@ Updating a Mesh node means updating the `cloudflare-warp` package on the Linux h
 2. Update the package:
 
    ```sh
-   sudo apt-get update && sudo apt-get install --only-upgrade cloudflare-warp
+   sudo apt-get update && sudo apt-get install --only-upgrade cloudflare-mesh
    ```
 
 1) Check the current version:
@@ -44,7 +44,7 @@ Updating a Mesh node means updating the `cloudflare-warp` package on the Linux h
 2) Update the package:
 
    ```sh
-   sudo yum update cloudflare-warp
+   sudo yum update cloudflare-mesh
    ```
 
 3. Verify the node has reconnected:
