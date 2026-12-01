@@ -5,7 +5,7 @@ description: "Browse Regolo AI model IDs, capabilities, context windows, and pri
 
 # [Regolo AI logo]Regolo AI
 
-Access 18 Regolo AI models through Mastra's model router. Authentication is handled automatically using the `REGOLO_API_KEY` environment variable.
+Access 15 Regolo AI models through Mastra's model router. Authentication is handled automatically using the `REGOLO_API_KEY` environment variable.
 
 Learn more in the [Regolo AI documentation](https://docs.regolo.ai/).
 
@@ -50,18 +50,6 @@ for await (const chunk of stream) {
     "maxOutput": 30000,
     "inputCost": 0.46,
     "outputCost": 2.42
-  },
-  {
-    "model": "regolo-ai/brick-complexity-pro",
-    "imageInput": true,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": false,
-    "contextWindow": 100000,
-    "maxOutput": 15000,
-    "inputCost": 0.12,
-    "outputCost": 0.46
   },
   {
     "model": "regolo-ai/brick-v1-beta",

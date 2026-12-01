@@ -1371,7 +1371,9 @@ def crawl(full_url)
       page_name = prefix + suffix
     end
     response.value
-    text = Nokogiri::HTML.parse(response.body).text
+    document = Nokogiri::HTML.parse(response.body)
+    document.css("script, style").remove
+    text = document.text
     File.write(File.join(directory, "#{page_name}.txt"), text)
     get_domain_hyperlinks(local_domain, url).each do |link|
       queue << link if seen.add?(link)

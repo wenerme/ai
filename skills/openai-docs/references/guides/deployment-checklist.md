@@ -1539,6 +1539,41 @@ client
     .forEach(text -> System.out.println(text.text()));
 ```
 
+```csharp
+using OpenAI.Responses;
+#pragma warning disable OPENAI001
+
+string key = Environment.GetEnvironmentVariable("OPENAI_API_KEY")!;
+ResponsesClient client = new(key);
+
+List<ResponseItem> history = [ResponseItem.CreateUserMessageItem(
+    "Investigate why invoice INV-1043 has mismatched tax totals.")];
+CreateResponseOptions firstOptions = new("gpt-6.2-astra", history)
+{
+    StoredOutputEnabled = false,
+    ReasoningOptions = new()
+    {
+        ReasoningEffortLevel = ResponseReasoningEffortLevel.Medium,
+        Context = ResponseReasoningContext.CurrentTurn
+    }
+};
+ResponseResult first = await client.CreateResponseAsync(firstOptions);
+history.AddRange(first.OutputItems);
+history.Add(ResponseItem.CreateUserMessageItem(
+    "Now write the customer-facing explanation in plain English."));
+CreateResponseOptions secondOptions = new("gpt-6.2-astra", history)
+{
+    StoredOutputEnabled = false,
+    ReasoningOptions = new()
+    {
+        ReasoningEffortLevel = ResponseReasoningEffortLevel.Medium,
+        Context = ResponseReasoningContext.AllTurns
+    }
+};
+ResponseResult second = await client.CreateResponseAsync(secondOptions);
+Console.WriteLine(second.GetOutputText());
+```
+
 ```ruby
 require "openai"
 
@@ -1871,7 +1906,7 @@ The Python sample uses `pip install "openai[realtime]>=3.8.0"`.
 The TypeScript sample uses `npm install openai@^7.10.0 ws`.
 The Ruby sample uses `gem install openai async-websocket`.
 
-For Go, run `go get github.com/openai/openai-go/v3@v3.105.0`.
+For Go, run `go get github.com/openai/openai-go/v3@v3.109.0`.
 For Java, add the Maven dependency `com.openai:openai-java:4.105.0`.
 These Go and Java SDK versions provide native Responses WebSocket support.
 

@@ -5,7 +5,7 @@ description: "Browse InferAll model IDs, capabilities, and context windows. Lear
 
 # [InferAll logo]InferAll
 
-Access 6 InferAll models through Mastra's model router. Authentication is handled automatically using the `INFERALL_API_KEY` environment variable.
+Access 4 InferAll models through Mastra's model router. Authentication is handled automatically using the `INFERALL_API_KEY` environment variable.
 
 Learn more in the [InferAll documentation](https://inferall.ai/docs).
 
@@ -72,30 +72,6 @@ for await (const chunk of stream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 8192,
-    "inputCost": null,
-    "outputCost": null
-  },
-  {
-    "model": "inferall/openai/gpt-oss-20b",
-    "imageInput": false,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 131072,
-    "maxOutput": 131072,
-    "inputCost": null,
-    "outputCost": null
-  },
-  {
-    "model": "inferall/z-ai/glm-5.3",
-    "imageInput": false,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 1000000,
-    "maxOutput": 131072,
     "inputCost": null,
     "outputCost": null
   },

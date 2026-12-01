@@ -795,6 +795,8 @@ bool completed = false;
 
 void HandleUpdate(StreamingResponseUpdate update)
 {
+    // Keepalive counters are connection-local, not stored-event cursors.
+    if (update.Kind.ToString() == "keepalive") return;
     lastSequenceNumber = update.SequenceNumber;
     switch (update)
     {
@@ -818,9 +820,8 @@ void HandleUpdate(StreamingResponseUpdate update)
 
 try
 {
-    await foreach (
-        StreamingResponseUpdate update in client.CreateResponseStreamingAsync(options)
-    )
+    await using var stream = await client.CreateResponseStreamingAsync(options);
+    await foreach (StreamingResponseUpdate update in stream)
     {
         HandleUpdate(update);
     }
@@ -843,7 +844,8 @@ if (!completed)
         StartingAfter = lastSequenceNumber,
         StreamingEnabled = true,
     };
-    await foreach (StreamingResponseUpdate update in client.GetResponseStreamingAsync(resumeOptions))
+    await using var resumedStream = await client.GetResponseStreamingAsync(resumeOptions);
+    await foreach (StreamingResponseUpdate update in resumedStream)
     {
         HandleUpdate(update);
     }

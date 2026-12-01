@@ -542,6 +542,15 @@ if err != nil {
 grader := openai.PythonGraderParam{Name: "word_overlap", Source: string(source)}
 ```
 
+```java
+// Java packages the source; the hosted grader executes it in Python.
+var grader =
+    PythonGrader.builder()
+        .name("word_overlap")
+        .source(Files.readString(Path.of("grader.py")))
+        .build();
+```
+
 ```ruby
 # The grader executes in the service's Python runtime; Ruby packages its source.
 grader = {

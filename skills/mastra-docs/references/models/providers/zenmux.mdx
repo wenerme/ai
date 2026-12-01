@@ -5,7 +5,7 @@ description: "Browse ZenMux model IDs, capabilities, context windows, and pricin
 
 # [ZenMux logo]ZenMux
 
-Access 110 ZenMux models through Mastra's model router. Authentication is handled automatically using the `ZENMUX_API_KEY` environment variable.
+Access 99 ZenMux models through Mastra's model router. Authentication is handled automatically using the `ZENMUX_API_KEY` environment variable.
 
 Learn more in the [ZenMux documentation](https://docs.zenmux.ai).
 
@@ -74,18 +74,6 @@ for await (const chunk of stream) {
     "maxOutput": 64000,
     "inputCost": 1,
     "outputCost": 5
-  },
-  {
-    "model": "zenmux/anthropic/claude-opus-4.1",
-    "imageInput": true,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 200000,
-    "maxOutput": 32000,
-    "inputCost": 15,
-    "outputCost": 75
   },
   {
     "model": "zenmux/anthropic/claude-opus-4.5",
@@ -182,18 +170,6 @@ for await (const chunk of stream) {
     "maxOutput": 64000,
     "inputCost": 2,
     "outputCost": 10
-  },
-  {
-    "model": "zenmux/baidu/ernie-5.0-thinking-preview",
-    "imageInput": true,
-    "audioInput": false,
-    "videoInput": true,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 128000,
-    "maxOutput": 64000,
-    "inputCost": 0.84,
-    "outputCost": 3.37
   },
   {
     "model": "zenmux/bytedance/doubao-seed-1.8",
@@ -340,18 +316,6 @@ for await (const chunk of stream) {
     "outputCost": 0.4
   },
   {
-    "model": "zenmux/google/gemini-2.5-pro",
-    "imageInput": true,
-    "audioInput": true,
-    "videoInput": true,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 1048000,
-    "maxOutput": 65535,
-    "inputCost": 1.25,
-    "outputCost": 10
-  },
-  {
     "model": "zenmux/google/gemini-3-flash-preview",
     "imageInput": true,
     "audioInput": true,
@@ -398,18 +362,6 @@ for await (const chunk of stream) {
     "maxOutput": 65536,
     "inputCost": 1.5,
     "outputCost": 9
-  },
-  {
-    "model": "zenmux/inclusionai/ring-2.6-1t",
-    "imageInput": false,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 262000,
-    "maxOutput": 65000,
-    "inputCost": 0.1318155,
-    "outputCost": 1.0984625
   },
   {
     "model": "zenmux/minimax/minimax-m2",
@@ -952,18 +904,6 @@ for await (const chunk of stream) {
     "outputCost": 6
   },
   {
-    "model": "zenmux/x-ai/grok-build-0.1",
-    "imageInput": true,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": false,
-    "contextWindow": 256000,
-    "maxOutput": 256000,
-    "inputCost": 1,
-    "outputCost": 2
-  },
-  {
     "model": "zenmux/x-ai/grok-imagine-image-2.0",
     "imageInput": true,
     "audioInput": false,
@@ -1214,18 +1154,6 @@ for await (const chunk of stream) {
     "maxOutput": 128000,
     "inputCost": 0.726,
     "outputCost": 3.1946
-  },
-  {
-    "model": "zenmux/z-ai/glm-image",
-    "imageInput": false,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": false,
-    "reasoning": false,
-    "contextWindow": 10240,
-    "maxOutput": null,
-    "inputCost": null,
-    "outputCost": null
   }
 ]}
 />
@@ -1264,7 +1192,7 @@ const agent = new Agent({
   model: ({ requestContext }) => {
     const useAdvanced = requestContext.task === "complex";
     return useAdvanced
-      ? "zenmux/z-ai/glm-image"
+      ? "zenmux/z-ai/glm-5v-turbo"
       : "zenmux/anthropic/claude-fable-5";
   }
 });

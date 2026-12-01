@@ -98,10 +98,10 @@ Models used in ChatGPT, not recommended for API use.
 Includes models that have already shut down.
 
 - [GPT-Image-2](/api/docs/models/gpt-image-2.md): Deprecated. State-of-the-art image generation model
-- [GPT Image 1.5](/api/docs/models/gpt-image-1.5.md): Deprecated. Our previous image generation model
-- [chatgpt-image-latest](/api/docs/models/chatgpt-image-latest.md): Deprecated. Previous image model used in ChatGPT.
+- [GPT Image 1.5](/api/docs/models/gpt-image-1.5.md): Shut down. Retired image generation model
+- [chatgpt-image-latest](/api/docs/models/chatgpt-image-latest.md): Shut down. Retired image generation model
 - [GPT Image 1](/api/docs/models/gpt-image-1.md): Shut down. Retired image generation model
-- [GPT Image 1 mini](/api/docs/models/gpt-image-1-mini.md): Deprecated. A cost-efficient version of GPT Image 1
+- [GPT Image 1 mini](/api/docs/models/gpt-image-1-mini.md): Shut down. Retired image generation model
 - [GPT-Realtime](/api/docs/models/gpt-realtime.md): Deprecated. Model capable of realtime text and audio inputs and outputs
 - [GPT-Audio](/api/docs/models/gpt-audio.md): Deprecated. For audio inputs and outputs with Chat Completions API
 - [GPT-4o Transcribe](/api/docs/models/gpt-4o-transcribe.md): Deprecated. Speech-to-text model powered by GPT-4o

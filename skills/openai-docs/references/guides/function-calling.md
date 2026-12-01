@@ -1417,7 +1417,8 @@ BinaryData schema = BinaryData.FromString("""
 CreateResponseOptions options = new(model, [ResponseItem.CreateUserMessageItem("What's the weather like in Paris today?")]);
 options.StreamingEnabled = true;
 options.Tools.Add(ResponseTool.CreateFunctionTool("get_weather", schema, true, "Get current temperature for a given location."));
-await foreach (StreamingResponseUpdate update in client.CreateResponseStreamingAsync(options))
+await using var stream = await client.CreateResponseStreamingAsync(options);
+await foreach (StreamingResponseUpdate update in stream)
 {
     Console.WriteLine(ModelReaderWriter.Write(update));
 }
@@ -1658,7 +1659,8 @@ CreateResponseOptions options = new(model, [ResponseItem.CreateUserMessageItem("
 options.StreamingEnabled = true;
 options.Tools.Add(ResponseTool.CreateFunctionTool("get_weather", schema, true, "Get current temperature for a given location."));
 JsonObject calls = new();
-await foreach (StreamingResponseUpdate update in client.CreateResponseStreamingAsync(options))
+await using var stream = await client.CreateResponseStreamingAsync(options);
+await foreach (StreamingResponseUpdate update in stream)
 {
     if (update is StreamingResponseOutputItemAddedUpdate added && added.Item is FunctionCallResponseItem)
     {

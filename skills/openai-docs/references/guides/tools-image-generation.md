@@ -2,7 +2,7 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-The image generation tool allows you to generate images using a text prompt, and optionally image inputs. It uses GPT Image models, including `gpt-image-2.5-sunburst`, `gpt-image-2.5-flare`, `gpt-image-2`, `gpt-image-1.5`, and `gpt-image-1-mini`, and automatically optimizes text inputs for improved performance.
+The image generation tool generates images from a text prompt and optional input images. It automatically optimizes your prompt and supports GPT Image models including `gpt-image-2.5-sunburst`, `gpt-image-2.5-flare`, and `gpt-image-2`.
 
 Set the `image_generation` tool's `model` to `gpt-image-2.5-sunburst` for precise editing, or `gpt-image-2.5-flare` for fast, high-quality image generation. Use a supported mainline model in the top-level Responses `model` field.
 
@@ -1105,7 +1105,8 @@ CreateResponseOptions options = new() { Model = "gpt-6.2-astra", StreamingEnable
 options.InputItems.Add(ResponseItem.CreateUserMessageItem("Draw a gorgeous image of a river made of white owl feathers, snaking its way through a serene winter landscape"));
 options.Tools.Add(new ImageGenerationTool { Model = "gpt-image-2.5-sunburst", PartialImageCount = 2 });
 bool completed = false;
-await foreach (StreamingResponseUpdate update in client.CreateResponseStreamingAsync(options))
+await using var stream = await client.CreateResponseStreamingAsync(options);
+await foreach (StreamingResponseUpdate update in stream)
 {
     if (update is StreamingResponseImageGenerationCallPartialImageUpdate partial)
         await File.WriteAllBytesAsync($"river-partial-{partial.PartialImageIndex}.png", partial.PartialImageBytes.ToArray());

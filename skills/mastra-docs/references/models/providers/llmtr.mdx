@@ -5,7 +5,7 @@ description: "Browse LLMTR model IDs, capabilities, context windows, and pricing
 
 # [LLMTR logo]LLMTR
 
-Access 32 LLMTR models through Mastra's model router. Authentication is handled automatically using the `LLMTR_API_KEY` environment variable.
+Access 23 LLMTR models through Mastra's model router. Authentication is handled automatically using the `LLMTR_API_KEY` environment variable.
 
 Learn more in the [LLMTR documentation](https://llmtr.com/docs).
 
@@ -110,18 +110,6 @@ for await (const chunk of stream) {
     "maxOutput": 32768,
     "inputCost": 2,
     "outputCost": 8
-  },
-  {
-    "model": "llmtr/poolside/laguna-xs-2.1",
-    "imageInput": false,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 262144,
-    "maxOutput": 32768,
-    "inputCost": null,
-    "outputCost": null
   },
   {
     "model": "llmtr/publicai/apertus-70b-instruct",
@@ -314,30 +302,6 @@ for await (const chunk of stream) {
     "maxOutput": 40960,
     "inputCost": 0.1,
     "outputCost": 0.5
-  },
-  {
-    "model": "llmtr/upstage/solar-pro2",
-    "imageInput": false,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 65536,
-    "maxOutput": 8192,
-    "inputCost": 0.15,
-    "outputCost": 0.6
-  },
-  {
-    "model": "llmtr/upstage/solar-pro3",
-    "imageInput": false,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 131072,
-    "maxOutput": 8192,
-    "inputCost": 0.15,
-    "outputCost": 0.6
   },
   {
     "model": "llmtr/upstage/solar-pro4",

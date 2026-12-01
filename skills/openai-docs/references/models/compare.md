@@ -6,6 +6,6 @@
 
 | Model | Context window | Max output | Supported endpoints |
 | --- | ---: | ---: | --- |
-| [GPT-6.2 Astra](/api/docs/models/gpt-6.2-astra.md) | 1,050,000 | 128,000 | Chat Completions, Responses, Batch |
-| [GPT-6.2 Sol](/api/docs/models/gpt-6.2-sol.md) | 1,050,000 | 128,000 | Chat Completions, Responses, Batch |
-| [GPT-6 Luna](/api/docs/models/gpt-6-luna.md) | 1,050,000 | 128,000 | Chat Completions, Responses, Batch |
+| [GPT-6.2 Astra](/api/docs/models/gpt-6.2-astra.md) · **Latest** · State-of-the-art intelligence | 1,050,000 | 128,000 | Chat Completions, Responses, Batch |
+| [GPT-6.2 Sol](/api/docs/models/gpt-6.2-sol.md) · **Latest** · Price-performance balance | 1,050,000 | 128,000 | Chat Completions, Responses, Batch |
+| [GPT-6 Luna](/api/docs/models/gpt-6-luna.md) · **Latest** · Cost efficiency | 1,050,000 | 128,000 | Chat Completions, Responses, Batch |

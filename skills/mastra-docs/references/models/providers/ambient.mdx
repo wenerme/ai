@@ -5,7 +5,7 @@ description: "Browse Ambient model IDs, capabilities, context windows, and prici
 
 # [Ambient logo]Ambient
 
-Access 12 Ambient models through Mastra's model router. Authentication is handled automatically using the `AMBIENT_API_KEY` environment variable.
+Access 8 Ambient models through Mastra's model router. Authentication is handled automatically using the `AMBIENT_API_KEY` environment variable.
 
 Learn more in the [Ambient documentation](https://ambient.xyz).
 
@@ -50,18 +50,6 @@ for await (const chunk of stream) {
     "maxOutput": 202752,
     "inputCost": 0.045,
     "outputCost": 0.25
-  },
-  {
-    "model": "ambient/ambient/small",
-    "imageInput": false,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": false,
-    "contextWindow": 101072,
-    "maxOutput": 101072,
-    "inputCost": 0.001,
-    "outputCost": 0.001
   },
   {
     "model": "ambient/deepseek/deepseek-v4.1-flash-1017",
@@ -146,30 +134,6 @@ for await (const chunk of stream) {
     "maxOutput": 8192,
     "inputCost": 0.32,
     "outputCost": 3.2
-  },
-  {
-    "model": "ambient/unsloth/qwen3.8-27b-gguf",
-    "imageInput": false,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": false,
-    "contextWindow": 101072,
-    "maxOutput": 101072,
-    "inputCost": 0.001,
-    "outputCost": 0.001
-  },
-  {
-    "model": "ambient/z-ai/glm-5.2",
-    "imageInput": false,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 202752,
-    "maxOutput": 202752,
-    "inputCost": 0.6,
-    "outputCost": 2
   }
 ]}
 />
@@ -208,7 +172,7 @@ const agent = new Agent({
   model: ({ requestContext }) => {
     const useAdvanced = requestContext.task === "complex";
     return useAdvanced
-      ? "ambient/zai-org/GLM-5.2-FP8"
+      ? "ambient/qwen/qwen3.8-27b"
       : "ambient/ambient/large";
   }
 });

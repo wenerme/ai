@@ -24,7 +24,7 @@ This example explicitly requests two subagents in the user input. Each reviews o
 
 Compare release notes
 
-```javascript
+```typescript
 import OpenAI from "openai";
 
 const client = new OpenAI();
@@ -193,6 +193,14 @@ curl --no-buffer --fail-with-body https://api.openai.com/v1/agents/sessions \
 
 With `environment.type: "none"`, include the initial `input` in the create request. Setting `stream: true` also streams the first turn. See [Session events and items](https://developers.openai.com/api/docs/guides/agents-api/sessions/events) for stream handling and recovery.
 
+### Request a model for each subagent
+
+`agent.model` sets the main agent's model. To request a model for a subagent, name the task and the model ID in `agent.instructions`. For example:
+
+> Use `gpt-6.2-sol` for subagents that summarize release notes. Use `gpt-6.2-astra` for subagents that review migration steps.
+
+Use models available to your project. The main agent can choose a different model. Listing models in the instructions doesn't enforce an allowlist.
+
 ### Concurrency settings
 
 `max_concurrent_subagents` limits how many subagents can run at once. The default is `6`, excluding the coordinator. Set a positive integer when delegation is enabled.
@@ -207,7 +215,7 @@ This example creates a session for work in your own environment:
 
 Enable delegation with your own environment
 
-```javascript
+```typescript
 const result = await client.beta.agents.sessions.create({
   agent: {
     model: "gpt-6-astra",
@@ -355,7 +363,7 @@ Given a command item and its session ID, retrieve the command's turn to identify
 
 Identify the agent that ran a command
 
-```javascript
+```typescript
 // Use the saved session ID and command execution item from your application.
 const turn = await client.beta.agents.sessions.turns.retrieve(
   command.turn_id,

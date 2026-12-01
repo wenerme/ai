@@ -337,16 +337,17 @@ require "json"
 parts = ENV.fetch("TOKEN", "").split(".", -1)
 raise "Expected a compact JWT with three segments" unless parts.length == 3
 
-unless parts[1].match?(/\A[A-Za-z0-9_-]+\z/) && parts[1].length % 4 != 1
+encoded_payload = parts.fetch(1)
+unless encoded_payload.match?(/\A[A-Za-z0-9_-]+\z/) && encoded_payload.length % 4 != 1
   raise "JWT payload is not valid Base64URL"
 end
 
 begin
-  payload = Base64.urlsafe_decode64(parts[1].ljust((parts[1].length + 3) & ~3, "="))
+  payload = Base64.urlsafe_decode64(encoded_payload.ljust((encoded_payload.length + 3) & ~3, "="))
 rescue ArgumentError
   raise "JWT payload is not valid Base64URL"
 end
-unless Base64.urlsafe_encode64(payload, padding: false) == parts[1]
+unless Base64.urlsafe_encode64(payload, padding: false) == encoded_payload
   raise "JWT payload is not valid Base64URL"
 end
 
@@ -459,7 +460,7 @@ const client = new OpenAI({
 });
 
 const response = await client.responses.create({
-  model: "gpt-5.6-terra",
+  model: "gpt-6.1-terra",
   input: "Say hello from Kubernetes workload identity federation.",
 });
 
@@ -495,7 +496,7 @@ client = OpenAI(
 )
 
 response = client.responses.create(
-    model="gpt-5.6-terra",
+    model="gpt-6.1-terra",
     input="Say hello from Kubernetes workload identity federation.",
 )
 
@@ -641,7 +642,7 @@ public final class KubernetesWorkloadIdentityExample {
 
     ResponseCreateParams params =
         ResponseCreateParams.builder()
-            .model("gpt-5.6-terra")
+            .model("gpt-6.1-terra")
             .input("Say hello from Kubernetes workload identity federation.")
             .build();
 
@@ -699,7 +700,7 @@ workload_identity = OpenAI::Auth::WorkloadIdentity.new(
 client = OpenAI::Client.new(workload_identity: workload_identity)
 
 response = client.responses.create(
-  model: "gpt-5.6-terra",
+  model: "gpt-6.1-terra",
   input: "Say hello from Kubernetes workload identity federation."
 )
 
