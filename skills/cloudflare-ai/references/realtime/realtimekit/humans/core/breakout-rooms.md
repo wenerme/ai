@@ -201,7 +201,7 @@ let hasPermissionToSwitchToParentMeeting = permissions.canSwitchToParentMeeting
 ```
 
 ```tsx
-const [meeting] = useRealtimeKitClient();
+const { meeting } = useRealtimeKitMeeting();
 
 // Check if any breakout rooms are currently active
 const areBreakoutRoomsActive = meeting?.connectedMeetings.isActive;

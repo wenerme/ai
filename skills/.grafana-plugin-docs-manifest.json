@@ -381,8 +381,8 @@
   },
   "grafana-bigquery-datasource/configure.md": {
     "url": "https://grafana.com/docs/plugins/grafana-bigquery-datasource/latest/configure.md",
-    "size": 31280,
-    "updatedAt": "2026-10-28T00:53:23.185Z"
+    "size": 33470,
+    "updatedAt": "2026-12-02T21:28:26.712Z"
   },
   "grafana-bigquery-datasource/index.md": {
     "url": "https://grafana.com/docs/plugins/grafana-bigquery-datasource/latest.md",
@@ -2031,13 +2031,13 @@
   },
   "grafana-servicecenter-app/create-a-service.md": {
     "url": "https://grafana.com/docs/plugins/grafana-servicecenter-app/latest/create-a-service.md",
-    "size": 7155,
-    "updatedAt": "2026-11-19T19:11:59.930Z"
+    "size": 7409,
+    "updatedAt": "2026-12-02T21:29:23.423Z"
   },
   "grafana-servicecenter-app/discover-services.md": {
     "url": "https://grafana.com/docs/plugins/grafana-servicecenter-app/latest/discover-services.md",
-    "size": 19332,
-    "updatedAt": "2026-11-19T19:12:00.088Z"
+    "size": 19656,
+    "updatedAt": "2026-12-02T21:29:23.606Z"
   },
   "grafana-servicecenter-app/escalate-to-irm.md": {
     "url": "https://grafana.com/docs/plugins/grafana-servicecenter-app/latest/escalate-to-irm.md",
@@ -2046,8 +2046,8 @@
   },
   "grafana-servicecenter-app/find-and-organize-services.md": {
     "url": "https://grafana.com/docs/plugins/grafana-servicecenter-app/latest/find-and-organize-services.md",
-    "size": 4100,
-    "updatedAt": "2026-10-28T00:54:19.580Z"
+    "size": 4126,
+    "updatedAt": "2026-12-02T21:29:23.951Z"
   },
   "grafana-servicecenter-app/index.md": {
     "url": "https://grafana.com/docs/plugins/grafana-servicecenter-app/latest.md",
@@ -2061,8 +2061,8 @@
   },
   "grafana-servicecenter-app/provision-with-terraform.md": {
     "url": "https://grafana.com/docs/plugins/grafana-servicecenter-app/latest/provision-with-terraform.md",
-    "size": 9401,
-    "updatedAt": "2026-10-28T00:54:20.050Z"
+    "size": 9698,
+    "updatedAt": "2026-12-02T21:29:24.471Z"
   },
   "grafana-servicenow-datasource/alerting.md": {
     "url": "https://grafana.com/docs/plugins/grafana-servicenow-datasource/latest/alerting.md",

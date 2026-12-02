@@ -20,6 +20,7 @@ image: https://developers.cloudflare.com/ddos-protection/advanced-ddos-systems/o
 Refer to the following pages for more information on Cloudflare's Advanced DDoS systems:
 
 - [General settings](https://developers.cloudflare.com/ddos-protection/advanced-ddos-systems/overview/)
+- [Programmable Flow Protection](https://developers.cloudflare.com/ddos-protection/advanced-ddos-systems/programmable-flow-protection/)
 - [Concepts](https://developers.cloudflare.com/ddos-protection/advanced-ddos-systems/concepts/)
 - [How to](https://developers.cloudflare.com/ddos-protection/advanced-ddos-systems/how-to/)
 - [API configuration](https://developers.cloudflare.com/ddos-protection/advanced-ddos-systems/api/)

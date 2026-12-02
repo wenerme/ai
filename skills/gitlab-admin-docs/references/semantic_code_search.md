@@ -267,8 +267,8 @@ curl --request DELETE \
 ### Replay the dead queue
 
 To move dead queue items back into a processing queue for another attempt,
-use the `queue` parameter to specify the target.
-Valid values are `retry_queue`, `second_retry_queue`, `third_retry_queue`,
+set `source_queue` to `dead_queue` and use `target_queue` to specify the target queue.
+Valid target queues are `retry_queue`, `second_retry_queue`, `third_retry_queue`,
 `fourth_retry_queue`, `code`, and `code_backfill`.
 
 To run items through the full retry chain again, use `retry_queue`:
@@ -276,7 +276,8 @@ To run items through the full retry chain again, use `retry_queue`:
 ```shell
 curl --request POST \
   --header "PRIVATE-TOKEN: <your_token>" \
-  --data "queue=retry_queue" \
+  --data "source_queue=dead_queue" \
+  --data "target_queue=retry_queue" \
   "https://gitlab.example.com/api/v4/admin/active_context/dead_queue/replay"
 ```
 
@@ -285,6 +286,7 @@ To add items to the main code queue, use `code`:
 ```shell
 curl --request POST \
   --header "PRIVATE-TOKEN: <your_token>" \
-  --data "queue=code" \
+  --data "source_queue=dead_queue" \
+  --data "target_queue=code" \
   "https://gitlab.example.com/api/v4/admin/active_context/dead_queue/replay"
 ```

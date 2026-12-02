@@ -560,14 +560,14 @@ After configuring TLS, verify that the connections are working correctly:
 1. Verify that Redis is listening on the TLS port (6380 by default):
 
    ```shell
-   sudo netstat -tlnp | grep redis
+   sudo ss -tlnp | grep redis
    ```
 
    You should see Redis listening on both the standard port (6379) and the TLS port (6380).
 1. Verify that Sentinel is listening on the TLS port (26380 by default):
 
    ```shell
-   sudo netstat -tlnp | grep sentinel
+   sudo ss -tlnp | grep sentinel
    ```
 
    You should see Sentinel listening on both the standard port (26379) and the TLS port (26380).

@@ -1,13 +1,13 @@
 ---
 title: "Ming Image 0.2 Design: ComfyUI에서 RGBA 텍스트 기반 이미지 생성"
 description: "inclusionAI의 6B 오픈 웨이트 모델인 Ming Image 0.2 Design을 사용해 ComfyUI에서 읽기 쉬운 텍스트와 투명 배경이 있는 디자인 레이아웃을 생성하세요"
-translationSourceHash: e129f0ef
+translationSourceHash: e9e7e365
 translationFrom: tutorials/image/ming-image/ming-image-0-1-design.mdx
 translationBlockHashes:
   "_intro": 7e28688e
   "What Ming Image 0.2 Design is good at": 27ac8c7c
   "Example outputs": 661fd531
-  "Ming Image 0.2 Design text-to-image workflow": f6e64109
+  "Ming Image 0.2 Design text-to-image workflow": 0970f0ab
   "Prompt guide": 5b55fa83
   "Get started": a8b3d0a4
 ---
@@ -48,7 +48,7 @@ translationBlockHashes:
 
 ### 워크플로 실행 단계
 
-1. 해당 노드 하단의 **Enter subgraph** 버튼으로 **Text to Image (Ming Image 0.2 Design)** 서브그래프에 들어갑니다
+1. 해당 노드 하단의 **서브그래프 진입** 버튼으로 **Text to Image (Ming Image 0.2 Design)** 서브그래프에 들어갑니다
 2. `prompt` 필드에 프롬프트를 작성합니다. 레이아웃을 섹션별로 설명하고, 렌더링하려는 문구는 따옴표 안에 넣습니다
 3. `ResolutionSelector` 노드로 캔버스를 선택합니다. 2048 x 2048이 품질이 가장 좋고, 1024 x 1024는 더 빠릅니다
 4. 프롬프트 인핸서를 켜 두면 Qwen3.8-27B가 프롬프트를 확장하고, `enable_PE`를 끄면 입력한 텍스트가 그대로 전달됩니다
@@ -58,7 +58,7 @@ translationBlockHashes:
 ### 모델 다운로드
 
   
-    Ming Image 0.2 Design용 diffusion model(템플릿에서 로드됨).
+    Ming Image 0.2 Design용 diffusion 모델(템플릿에서 로드됨).
   
   
     Ming Image 0.2 Design용 텍스트 인코더(템플릿에서 로드됨).
@@ -84,7 +84,7 @@ translationBlockHashes:
 │       └── ming_image_vae_bf16.safetensors
 ```
 
-같은 저장소에서는 bf16 diffusion model인 [ming_image_0.2_design_bf16.safetensors](https://huggingface.co/Comfy-Org/Ming-Image/resolve/main/diffusion_models/ming_image_0.2_design_bf16.safetensors)와 w4a8 텍스트 인코더인 [ming_image_0.2_ling_mini_2.0_w4a8.safetensors](https://huggingface.co/Comfy-Org/Ming-Image/resolve/main/text_encoders/ming_image_0.2_ling_mini_2.0_w4a8.safetensors)도 제공합니다.
+같은 저장소에서는 bf16 diffusion 모델인 [ming_image_0.2_design_bf16.safetensors](https://huggingface.co/Comfy-Org/Ming-Image/resolve/main/diffusion_models/ming_image_0.2_design_bf16.safetensors)와 w4a8 텍스트 인코더인 [ming_image_0.2_ling_mini_2.0_w4a8.safetensors](https://huggingface.co/Comfy-Org/Ming-Image/resolve/main/text_encoders/ming_image_0.2_ling_mini_2.0_w4a8.safetensors)도 제공합니다.
 
 ### 설정 비교
 

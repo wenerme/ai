@@ -54,6 +54,32 @@ Upload these files to the matching `LoadImage` nodes:
 
 ![Nano Banana Pro example](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/api_nano_banana_pro.png)
 
+## Sprite sheet generator workflow
+
+Turn a single character sprite into four 4-frame pixel art animations: idle, walk, jump, and attack. Nano Banana Pro generates each animation as a 2x2 grid sprite sheet on a chroma-key green background, then the workflow crops the grid into individual frames and composites a looping animation from them. One run gives you the sheets, the individual frames, and the animations.
+
+  
+    Open in Comfy Cloud
+  
+  
+    Download JSON or search &quot;Sprite Sheet Generator&quot; in Template Library
+  
+
+<video controls className="w-full aspect-video" src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/thumbnail/templates-sprite_sheet.mp4"></video>
+
+**Input materials**
+
+Upload these files to the matching `LoadImage` nodes:
+
+  
+    `LoadImage` node 1 · the character sprite to animate
+  
+  
+    `LoadImage` node 76 · the 2x2 grid layout reference
+  
+
+The workflow calls Nano Banana Pro four times, once per animation, and each call runs at 2K. Replace the loaded sprite with your own character, and edit the four prompts to change the art style or the actions.
+
 ## Which model should you pick?
 
 | Model | Best for |

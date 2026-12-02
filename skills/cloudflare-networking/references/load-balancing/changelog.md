@@ -19,6 +19,26 @@ image: https://developers.cloudflare.com/load-balancing/changelog/og.png?v=7393c
 
 [Subscribe to RSS](https://developers.cloudflare.com/changelog/rss/load-balancing.xml)
 
+## 2026-11-30
+
+
+**Load balancing analytics available with Customer Metadata Boundary set to EU**
+
+[Load balancing analytics](https://developers.cloudflare.com/load-balancing/reference/load-balancing-analytics/) are now available for accounts with [Customer Metadata Boundary](https://developers.cloudflare.com/data-localization/metadata-boundary/) set to `EU`.
+
+Previously, load balancing analytics were only available in the US region, so the **Load Balancing Analytics** views were empty for accounts with Customer Metadata Boundary set to `EU`. Request analytics and endpoint health events for these accounts are now stored in, and served from, the EU.
+
+For accounts with Customer Metadata Boundary set to `EU`:
+
+- **Request analytics** are available in the dashboard and the API. **Overview** and **Latency** in **Traffic** > **Load Balancing Analytics** are populated, and the `loadBalancingRequestsAdaptive` and `loadBalancingRequestsAdaptiveGroups` datasets are available in the [GraphQL Analytics API](https://developers.cloudflare.com/analytics/graphql-api/).
+- **Health events** are available in the dashboard and the API. The **Logs** view in **Traffic** > **Load Balancing Analytics** is populated, and the account-scoped [`lbHealthEvents` and `lbHealthEntitiesGroups`](https://developers.cloudflare.com/load-balancing/reference/load-balancing-analytics/#health-events) datasets are available in the GraphQL Analytics API.
+
+Analytics for time ranges before this change might be incomplete or unavailable for these accounts.
+
+Accounts with Customer Metadata Boundary set to `US`, and accounts without Customer Metadata Boundary, are unaffected.
+
+For more details, refer to [Load Balancing with the Data Localization Suite](https://developers.cloudflare.com/data-localization/how-to/load-balancing/#customer-metadata-boundary).
+
 ## 2026-11-04
 
 

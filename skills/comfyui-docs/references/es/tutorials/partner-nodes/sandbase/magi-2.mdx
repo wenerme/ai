@@ -1,0 +1,87 @@
+---
+title: "MAGI-2 en ComfyUI: de texto, imagen y referencias a video"
+description: "Ejecuta MAGI-2 en ComfyUI para generar video 1080p de hasta 30 segundos con audio nativo desde texto, fotogramas o referencias."
+translationSourceHash: fa49d42c
+translationFrom: tutorials/partner-nodes/sandbase/magi-2.mdx
+translationBlockHashes:
+  "_intro": 4b5629d0
+  "What MAGI-2 is good at": 7ebc9756
+  "Text to video": dc84bfba
+  "Image to video": befd2565
+  "Reference to video": 53c102fb
+---
+
+MAGI-2 es el modelo de video de Sand.ai, disponible en ComfyUI como tres Nodos asociados. Cada ejecución devuelve un clip de 1080p de 4 a 30 segundos con audio nativo, así que el diálogo, el foley y la banda sonora llegan junto con la imagen.
+
+## En qué destaca MAGI-2
+
+- **Seguimiento de instrucciones**: las escenas abarrotadas, varios sujetos y los planos largos mantienen la disposición que describes
+- **Audio nativo**: el sonido se genera en la misma pasada que el video, sin un paso de audio aparte
+- **Fotograma inicial y final**: anima hacia un fotograma final elegido, no solo desde un fotograma inicial
+- **Consistencia de referencia**: mantén un personaje, una ubicación, un movimiento de cámara o una voz entre planos
+
+## Texto a video
+
+Genera un clip solo con un prompt.
+
+[Flujo de trabajo de texto a video de MAGI-2]
+
+  
+    Open in Comfy Cloud
+  
+  
+    Descarga el JSON o busca "MAGI-2: Text to Video" en la Biblioteca de plantillas
+  
+
+1. Escribe el prompt. Describe la escena, la acción y el sonido que quieres
+2. Configura `duration` (de 4 a 30 segundos) y `aspect_ratio` (16:9, 9:16, 1:1, 4:3, 3:4 o 21:9)
+3. Deja `generate_audio` activado para obtener sonido con el video
+4. Haz clic en **Run**
+
+La resolución de salida es 1080p. Cambiar la semilla vuelve a ejecutar el nodo, pero los resultados varían incluso con la misma semilla.
+
+## Imagen a video
+
+Anima un primer fotograma, opcionalmente hacia un fotograma final.
+
+[Flujo de trabajo de imagen a video con MAGI-2]
+
+  
+    Abrir en Comfy Cloud
+  
+  
+    Descarga el JSON o busca "MAGI-2: Image to Video" en la Biblioteca de plantillas
+  
+
+  Obtén el primer fotograma de ejemplo para este flujo de trabajo.
+
+1. Carga el primer fotograma en la entrada `first_frame`. Conecta `last_frame` solo cuando quieras un fotograma final fijo
+2. Describe el movimiento en el prompt
+3. Deja `aspect_ratio` en `auto` para coincidir con el primer fotograma, o elige una relación. MAGI-2 ajusta los fotogramas a la relación que elijas
+4. Haz clic en **Run**
+
+## Referencia a video
+
+Guía el clip con medios de referencia para que los personajes, las locaciones, los movimientos de cámara y las voces se mantengan consistentes.
+
+[Flujo de trabajo de referencia a video de MAGI-2]
+
+  
+    Open in Comfy Cloud
+  
+  
+    Descarga el JSON o busca "MAGI-2: Reference to Video" en la Biblioteca de plantillas
+  
+
+  
+    Referencia de personaje usada por el prompt del ejemplo.
+  
+  
+    Referencia de locación usada por el prompt del ejemplo.
+  
+
+1. Conecta imágenes, videos o clips de audio de referencia. El nodo acepta 10 imágenes, 5 videos y 5 clips de audio
+2. Referéncialos en el prompt como `@Image1`, `@Video1` y `@Audio1`. La numeración se reinicia por tipo y sigue el orden de entrada
+3. Establece `duration` y `aspect_ratio`, luego haz clic en **Run**
+
+Las referencias tienen límites: los videos deben durar al menos 2 segundos, cada tipo se recorta a 30 segundos en total y el audio de menos de 2 segundos se rellena con silencio.

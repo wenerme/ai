@@ -1,7 +1,7 @@
 ---
 title: "ElevenLabs 文本转音效"
 description: "在 ComfyUI 中使用 ElevenLabs，根据文字描述生成音效、环境音频和拟音。"
-translationSourceHash: 324b40ec
+translationSourceHash: befcfed5
 translationFrom: tutorials/partner-nodes/elevenlabs/text-to-sound-effects.mdx
 ---
 
@@ -12,6 +12,15 @@ translationFrom: tutorials/partner-nodes/elevenlabs/text-to-sound-effects.mdx
 - **文本提示音效生成**：描述声音，即可获得音频
 - **环境氛围**：生成背景氛围和室内环境声
 - **拟音效果**：为视频和游戏制作创建自定义音效
+
+## 节点设置
+
+- **text**：英文描述，最多 450 个字符。其他语言的提示词常会被直接朗读，而不是生成音效
+- **model**：`eleven_sfx_v3` 或 `eleven_sfx_v2`。内置模板使用 `eleven_sfx_v2`
+- **duration**：0.5 到 30 秒，默认 5 秒
+- **loop**：生成可平滑循环的音效
+- **prompt_influence**：0 到 1，默认 0.3。数值越高越贴合提示词
+- **output_format**：`mp3_44100_192` 或 `opus_48000_192`
 
 ## 可用工作流
 

@@ -17,7 +17,7 @@ image: https://developers.cloudflare.com/realtime/realtimekit/humans/ui-kit/api-
 
 # rtk-screenshare-view
 
-A component which plays a participant's screenshared video. It also allows for placement of other components similar to `rtk-participant-tile`. This component will not render anything if the participant hasn't start screensharing.
+Displays a participant's shared screen. For a local share, shows which joined participants are not currently viewing it. Set the `disableScreenshareVisibilityTracking` override to turn this status off.
 
 ## Properties
 
@@ -25,8 +25,10 @@ A component which plays a participant's screenshared video. It also allows for p
 | --- | --- | --- | --- | --- |
 | `hideFullScreenButton` | `boolean` | ✅ | - | Hide full screen button |
 | `iconPack` | `IconPack` | ❌ | `defaultIconPack` | Icon pack |
+| `maxVisibleViewerAvatars` | `number` | ✅ | - | Maximum number of pending viewer avatars shown before the overflow count |
 | `meeting` | `Meeting` | ✅ | - | Meeting object |
 | `nameTagPosition` | `\| 'bottom-left' \| 'bottom-right' \| 'bottom-center' \| 'top-left' \| 'top-right' \| 'top-center'` | ✅ | - | Position of name tag |
+| `overrides` | `Overrides` | ❌ | `defaultOverrides` | UI Kit Overrides |
 | `participant` | `Peer` | ✅ | - | Participant object |
 | `size` | `Size` | ✅ | - | Size |
 | `t` | `RtkI18n` | ❌ | `useLanguage()` | Language |
@@ -67,5 +69,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"WebPage","@id":"https://developers.cloudflare.com/realtime/realtimekit/humans/ui-kit/api-reference/core/rtk-screenshare-view/#page","headline":"rtk-screenshare-view","description":"API reference for rtk-screenshare-view component (Web Components (HTML) Library)","url":"https://developers.cloudflare.com/realtime/realtimekit/humans/ui-kit/api-reference/core/rtk-screenshare-view/","inLanguage":"en","image":"https://developers.cloudflare.com/realtime/realtimekit/humans/ui-kit/api-reference/core/rtk-screenshare-view/og.png?v=973ed3336700bbc3","dateModified":"2026-10-19","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"WebPage","@id":"https://developers.cloudflare.com/realtime/realtimekit/humans/ui-kit/api-reference/core/rtk-screenshare-view/#page","headline":"rtk-screenshare-view","description":"API reference for rtk-screenshare-view component (Web Components (HTML) Library)","url":"https://developers.cloudflare.com/realtime/realtimekit/humans/ui-kit/api-reference/core/rtk-screenshare-view/","inLanguage":"en","image":"https://developers.cloudflare.com/realtime/realtimekit/humans/ui-kit/api-reference/core/rtk-screenshare-view/og.png?v=973ed3336700bbc3","dateModified":"2026-12-02","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

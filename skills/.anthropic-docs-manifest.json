@@ -242,14 +242,14 @@
   "anthropic-docs/build-with-claude/preserved-thinking.md": {
     "url": "https://platform.claude.com/docs/en/build-with-claude/preserved-thinking",
     "skill": "anthropic-docs",
-    "size": 14992,
-    "updatedAt": "2026-11-21T06:51:01.979Z"
+    "size": 15409,
+    "updatedAt": "2026-12-02T21:17:42.071Z"
   },
   "anthropic-docs/build-with-claude/preserved-thinking/prefix-checks.md": {
     "url": "https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks",
     "skill": "anthropic-docs",
-    "size": 25193,
-    "updatedAt": "2026-12-02T07:51:26.865Z"
+    "size": 25578,
+    "updatedAt": "2026-12-02T21:17:42.431Z"
   },
   "anthropic-docs/build-with-claude/preserved-thinking/change-tools-or-instructions.md": {
     "url": "https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/change-tools-or-instructions",
@@ -5954,7 +5954,7 @@
   "anthropic-docs/managed-agents/amazon-bedrock.md": {
     "url": "https://platform.claude.com/docs/en/managed-agents/amazon-bedrock",
     "skill": "anthropic-docs",
-    "size": 8753,
-    "updatedAt": "2026-12-02T07:56:17.969Z"
+    "size": 8914,
+    "updatedAt": "2026-12-02T21:23:24.958Z"
   }
 }

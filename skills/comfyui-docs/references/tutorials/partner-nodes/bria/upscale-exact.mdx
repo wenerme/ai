@@ -1,0 +1,34 @@
+---
+title: "Bria Upscale Exact in ComfyUI: 4x Image Upscale"
+description: "Upscale an image up to 4x with the Bria Upscale Exact partner node in ComfyUI, keeping the original detail with a 70-megapixel output cap."
+---
+
+Bria Upscale Exact enlarges an image by a factor you choose, from 1x to 4x, and rebuilds fine texture and hard edges along the way. It does not regenerate the picture, so the enlarged frame stays faithful to the source. There is no text prompt: the node reconstructs detail, it does not draw new content.
+
+## Bria Upscale Exact {#utility_bria_upscale_exact}
+
+The template upscales a 512x512 product photo 4x to 2048x2048 and puts the input and the result side by side in an **Image Compare** node.
+
+[Bria Upscale Exact workflow preview]
+
+  
+    Download JSON or search &quot;Image Upscale: Bria Upscale Exact&quot; in Template Library
+  
+
+**Input material**
+
+  
+    Load into the `LoadImage` node. A 512x512 source, upscaled 4x in the template
+  
+
+<div style={{display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '1rem', alignItems: 'start'}}>
+  [Input image]
+  [Bria Upscale Exact output]
+</div>
+
+## What to know
+
+- **Factor**: `upscale_factor` takes any value from 1.0 to 4.0 in steps of 0.1 and multiplies both sides. The output is capped at 70 megapixels.
+- **Over the cap**: with `auto_downscale` off, an image that would exceed the cap stops with an error naming the largest supported factor. Turn it on to let the node pick that factor, or to shrink an input over 16,777,216 pixels (4096x4096) first.
+- **Input limits**: at least 256x256, at most 16,777,216 pixels (4096x4096), and an aspect ratio of at most 15.9:1.
+- **Seed**: only changes the fine detail the model adds. The same seed and the same image give the same result.

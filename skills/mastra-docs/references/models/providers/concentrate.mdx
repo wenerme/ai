@@ -5,7 +5,7 @@ description: "Browse Concentrate model IDs, capabilities, context windows, and p
 
 # [Concentrate logo]Concentrate
 
-Access 158 Concentrate models through Mastra's model router. Authentication is handled automatically using the `CONCENTRATE_API_KEY` environment variable.
+Access 159 Concentrate models through Mastra's model router. Authentication is handled automatically using the `CONCENTRATE_API_KEY` environment variable.
 
 Learn more in the [Concentrate documentation](https://concentrate.ai/docs).
 
@@ -688,6 +688,18 @@ for await (const chunk of stream) {
     "outputCost": 1.25
   },
   {
+    "model": "concentrate/glm-5.4",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1000000,
+    "maxOutput": 131072,
+    "inputCost": 1.4,
+    "outputCost": 4.4
+  },
+  {
     "model": "concentrate/gpt-4.1",
     "imageInput": true,
     "audioInput": false,
@@ -828,8 +840,8 @@ for await (const chunk of stream) {
     "reasoning": true,
     "contextWindow": 1050000,
     "maxOutput": 128000,
-    "inputCost": 4,
-    "outputCost": 20
+    "inputCost": 5,
+    "outputCost": 30
   },
   {
     "model": "concentrate/gpt-5.6-terra",

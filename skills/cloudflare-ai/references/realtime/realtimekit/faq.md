@@ -384,6 +384,22 @@ Higher video frame rates increase bandwidth usage and may impact the video feed 
 
 </details>
 
+<details>
+
+<summary>
+
+Can I change an end user's camera feed quality in the middle of a meeting, without turning the camera off and on?
+
+</summary>
+
+Yes.
+
+In the Web Core SDK, call <code>meeting.self.updateVideoConstraints()</code> with the new width, height, and frame rate. The SDK applies the new values. The camera stays on.
+
+For a code example, refer to <a href="https://developers.cloudflare.com/realtime/realtimekit/humans/core/local-participant/#update-media-constraints">Update Media Constraints</a>.
+
+</details>
+
 ### Microphone
 
 <details>
@@ -424,6 +440,22 @@ Higher screen share frame rates increase bandwidth usage and may impact the vide
 
 <summary>
 
+Can I change the screen share quality while an end user is already sharing their screen?
+
+</summary>
+
+Yes.
+
+In the Web Core SDK, call <code>meeting.self.updateScreenshareConstraints()</code> with the new width, height, and frame rate. The SDK applies the new values. The screen share does not stop.
+
+For a code example, refer to <a href="https://developers.cloudflare.com/realtime/realtimekit/humans/core/local-participant/#update-media-constraints">Update Media Constraints</a>.
+
+</details>
+
+<details>
+
+<summary>
+
 What do I need to do to enable screen sharing with the iOS SDK?
 
 </summary>
@@ -431,6 +463,134 @@ What do I need to do to enable screen sharing with the iOS SDK?
 The iOS platform requires the use of a <a href="https://developer.apple.com/documentation/replaykit/rpbroadcastsamplehandler">Broadcast Upload Extension ↗︎</a> that you will need to include in your apps.
 
 You can find more detailed steps for it on its <a href="https://developers.cloudflare.com/realtime/realtimekit/humans/core/ios-screen-sharing/">dedicated page</a>.
+
+</details>
+
+### Codecs
+
+<details>
+
+<summary>
+
+Which audio and video codecs does RealtimeKit support?
+
+</summary>
+
+The Web SDK can send video in these codecs: VP8, VP9, H.264, H.265, and AV1. It can send audio in these codecs: Opus, G.711 A-law (PCMA), and G.711 μ-law (PCMU).
+
+Not all browsers and devices support all of these codecs. You can use a codec only if every user in the meeting has a browser and a device that support it.
+
+For the complete list, and to decide which codec to use, refer to <a href="https://developers.cloudflare.com/realtime/realtimekit/best-practices/codec-support/">Codec support</a>.
+
+</details>
+
+<details>
+
+<summary>
+
+Which codecs does RealtimeKit use by default?
+
+</summary>
+
+By default, all RealtimeKit SDKs on web and mobile use VP8 for video and Opus for audio. Almost every browser and device supports these two codecs.
+
+Newer codecs need less data for the same quality, but many devices do not support them. For more information, refer to <a href="https://developers.cloudflare.com/realtime/realtimekit/best-practices/codec-support/">Codec support</a>.
+
+</details>
+
+<details>
+
+<summary>
+
+How can I switch to a different codec, such as VP9 or AV1?
+
+</summary>
+
+In the Web SDK, pass <code>mediaProducerConfiguration</code> in the <code>defaults</code> option when you initialize the SDK. Before you do this, check that the browser supports the codec. If the browser cannot send the codec that you choose, initialization fails.
+
+Change the codec only if you are sure that every browser and device in your meetings supports the new codec. For example, your app has minimum browser and device requirements, or you know your users' devices in advance. Every participant and the recorder must support the codec. If a participant does not support the codec, that participant does not receive the video. If you are not sure, use the default codecs.
+
+For more information, refer to <a href="https://developers.cloudflare.com/realtime/realtimekit/best-practices/codec-support/#choose-a-codec">Choose a codec</a>.
+
+</details>
+
+### Picture in Picture
+
+<details>
+
+<summary>
+
+Does RealtimeKit support Picture-in-Picture?
+
+</summary>
+
+Yes, in the Web SDKs. The Web Core SDK can show the participants, the screen shares, and the livestream of a meeting in a Picture-in-Picture window. This is a small window that always stays in front of other windows.
+
+Picture-in-Picture works in Chromium-based browsers, such as Google Chrome and Microsoft Edge. It does not work in Firefox or Safari. RealtimeKit plans to add support for Firefox and Safari in a future release. The mobile SDKs do not support Picture-in-Picture. To check whether a browser supports Picture-in-Picture, call <code>meeting.participants.pip.isSupported()</code>.
+
+To start Picture-in-Picture, refer to <a href="https://developers.cloudflare.com/realtime/realtimekit/humans/core/picture-in-picture/">Picture-in-Picture</a>.
+
+</details>
+
+<details>
+
+<summary>
+
+Why is my Picture-in-Picture window empty?
+
+</summary>
+
+The window is empty because it has no videos to show. The SDK does not find the videos on your page automatically. Your app must tell the SDK which video elements to show.
+
+To fix this, register your video elements with <code>registerVideoElement()</code> and <code>registerScreenshareVideoElement()</code>. You can also add the video elements with <code>meeting.participants.pip.addSource()</code>. If you use the UI Kit, the meeting component, the participant tile component, and the screen share view component do this automatically.
+
+For more information, refer to <a href="https://developers.cloudflare.com/realtime/realtimekit/humans/core/picture-in-picture/#choose-what-picture-in-picture-shows">Choose what Picture-in-Picture shows</a>.
+
+</details>
+
+<details>
+
+<summary>
+
+Why does the Picture-in-Picture window not open when I call enable()?
+
+</summary>
+
+There are three common reasons:
+
+- The browser does not support Picture-in-Picture. Check <code>meeting.participants.pip.isSupported()</code>.
+- Your app did not call <code>meeting.participants.pip.init()</code> before <code>enable()</code>.
+- Your app did not call <code>enable()</code> after a user action, such as a click. A browser opens a Picture-in-Picture window only after a user action.
+
+For more information, refer to <a href="https://developers.cloudflare.com/realtime/realtimekit/humans/core/picture-in-picture/#start-picture-in-picture">Start Picture-in-Picture</a>.
+
+</details>
+
+<details>
+
+<summary>
+
+Can I add my own buttons or other elements to the Picture-in-Picture window?
+
+</summary>
+
+No. RealtimeKit uses the video Picture-in-Picture feature of the browser. This feature shows one video only. It cannot show HTML content. The window has only the controls that the browser provides, such as microphone, camera, and hang up.
+
+You can choose which participants and screen shares the window shows. You can also show icons for a pin, a raised hand, and a reaction. For more information, refer to <a href="https://developers.cloudflare.com/realtime/realtimekit/humans/core/picture-in-picture/#how-picture-in-picture-works">How Picture-in-Picture works</a>.
+
+</details>
+
+<details>
+
+<summary>
+
+Why does the Picture-in-Picture video look blurry when I make the window bigger?
+
+</summary>
+
+The Picture-in-Picture video has a fixed resolution. If the window is larger than this resolution, the browser stretches the video, and the video is not clear.
+
+To fix this, pass a higher resolution to <code>meeting.participants.pip.init()</code>. A higher resolution needs more processing power. For more information, refer to <a href="https://developers.cloudflare.com/realtime/realtimekit/humans/core/picture-in-picture/#choose-a-resolution">Choose a resolution</a>.
 
 </details>
 
@@ -631,5 +791,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"WebPage","@id":"https://developers.cloudflare.com/realtime/realtimekit/faq/#page","headline":"FAQ","description":"Frequently asked questions about RealtimeKit meetings, recordings, and SDK usage.","url":"https://developers.cloudflare.com/realtime/realtimekit/faq/","inLanguage":"en","image":"https://developers.cloudflare.com/realtime/realtimekit/faq/og.png?v=786a2d2ed91c9b96","dateModified":"2026-10-28","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"WebPage","@id":"https://developers.cloudflare.com/realtime/realtimekit/faq/#page","headline":"FAQ","description":"Frequently asked questions about RealtimeKit meetings, recordings, and SDK usage.","url":"https://developers.cloudflare.com/realtime/realtimekit/faq/","inLanguage":"en","image":"https://developers.cloudflare.com/realtime/realtimekit/faq/og.png?v=786a2d2ed91c9b96","dateModified":"2026-12-02","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

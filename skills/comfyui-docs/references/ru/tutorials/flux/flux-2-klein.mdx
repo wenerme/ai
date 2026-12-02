@@ -1,0 +1,260 @@
+---
+title: "FLUX.2 Klein в ComfyUI: быстрый текст в изображение и редактирование"
+description: "FLUX.2 Klein 4B в ComfyUI: генерация из текста в изображение и редактирование по референсам. Дистиллированный вариант работает около секунды."
+translationSourceHash: a004bfbc
+translationFrom: tutorials/flux/flux-2-klein.mdx
+translationBlockHashes:
+  "_intro": 980a68e5
+  "About FLUX.2 [klein]": 556eac08
+  "FLUX.2 Klein 4B Workflows": 8c6778ec
+  "FLUX.2 Klein 4B Model Downloads": f8158c6b
+  "FLUX.2 Klein 9B Workflows": 5f0b5dfd
+  "FLUX.2 Klein 9B Model Downloads": 0407c874
+---
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/Y9foxm9OYEU?si=FeueXTTBoIkydjk7" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+## О FLUX.2 [klein]
+
+FLUX.2 [Klein] - самая быстрая модель семейства FLUX, объединяющая текст в изображение и редактирование изображений в одной компактной архитектуре. Она создана для интерактивных рабочих процессов, мгновенных превью и приложений, критичных к задержке: дистиллированные варианты обеспечивают сквозной вывод примерно за одну секунду, сохраняя высокое качество при редактировании по одному и нескольким референсам.
+
+**Основные особенности модели:**
+- Два типа с 4B параметров: Base (недистиллированная) для максимальной гибкости и тонкой настройки; Distilled (4 шага) для решений, где главное - скорость
+- Производительность: дистиллированная ~1.2 с (5090) · 8.4GB VRAM; базовая ~17 с (5090) · 9.2GB VRAM
+- Поддержка редактирования: преобразование стиля, семантические правки, замена и удаление объектов, композиция по нескольким референсам, итеративное редактирование
+
+## Рабочие процессы FLUX.2 Klein 4B
+
+### FLUX.2 [Klein] 4B: текст в изображение {#image_flux2_klein_text_to_image}
+
+[Предпросмотр рабочего процесса FLUX.2 Klein 4B текст в изображение]
+
+  
+    Запустите этот рабочий процесс в Comfy Cloud
+  
+  
+    Скачайте рабочий процесс текст в изображение для FLUX.2 Klein 4B.
+  
+
+**Пример результата**
+
+![Пример текст в изображение для FLUX.2 Klein 4B](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/image_flux2_klein_text_to_image.png)
+
+#### Сравнение настроек
+
+Сетка ниже показывает один и тот же промпт и seed при разных значениях CFG и разном числе шагов, при этом сэмплер и scheduler зафиксированы как euler и Flux2Scheduler. Изображение в рамке использует настройки шаблона по умолчанию. Читайте по строке, чтобы увидеть, что меняет CFG, и по столбцу, чтобы увидеть, что меняет большее число шагов.
+
+[FLUX.2 Klein 4B при CFG от 1 до 10 и четырёх значениях числа шагов, с euler и Flux2Scheduler. Настройка шаблона по умолчанию выделена рамкой.]
+
+Полная сетка в Comfy Hub содержит все комбинации CFG, числа шагов, сэмплера и scheduler. Выберите, какие две настройки расположить по строкам и столбцам, задайте две другие, затем нажмите на изображение, чтобы увидеть его крупнее или сравнить два изображения рядом. Перетащите любое изображение в ComfyUI, чтобы загрузить его рабочий процесс с этими настройками.
+
+  4,800 изображений этого рабочего процесса в Comfy Hub, один промпт и один seed.
+
+### FLUX.2 [Klein] 4B: редактирование изображений {#image_flux2_klein_image_edit_4b_base}
+
+[Предварительный просмотр базового рабочего процесса редактирования изображений FLUX.2 Klein 4B]
+
+  
+    Запустить этот рабочий процесс в Comfy Cloud
+  
+  
+    Скачать рабочий процесс редактирования изображений на базовой модели 4B.
+  
+
+**Входные материалы**
+
+Загрузите эти файлы в соответствующие узлы `LoadImage`:
+
+  
+    Узел `LoadImage` 76 · `robed_women.png`
+  
+  
+    Узел `LoadImage` 81 · `pink_tone_chair.png`
+  
+
+<div style={{display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '1rem', alignItems: 'start'}}>
+  [robed_women.png]
+  [pink_tone_chair.png]
+</div>
+
+**Пример результата**
+
+![Пример базового рабочего процесса редактирования изображений FLUX.2 Klein 4B](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/thumbnail/image_flux2_klein_image_edit_4b_base.png)
+
+### FLUX.2 [Klein] 4B Distilled: редактирование изображения {#image_flux2_klein_image_edit_4b_distilled}
+
+[Предпросмотр рабочего процесса редактирования изображения FLUX.2 Klein 4B distilled]
+
+  
+    Запустите этот рабочий процесс в Comfy Cloud
+  
+  
+    Скачайте быстрый рабочий процесс редактирования изображений 4B distilled.
+  
+
+**Входные материалы**
+
+Загрузите эти файлы в соответствующие узлы `LoadImage`:
+
+  
+    узел `LoadImage` 76 · `handbag_white.png`
+  
+  
+    узел `LoadImage` 81 · `comfy_logo_blue.png`
+  
+
+<div style={{display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '1rem', alignItems: 'start'}}>
+  [handbag_white.png]
+  [comfy_logo_blue.png]
+</div>
+
+**Пример результата**
+
+![Пример редактирования изображения FLUX.2 Klein 4B distilled](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/image_flux2_klein_image_edit_4b_distilled.png)
+
+## Загрузка моделей FLUX.2 Klein 4B
+
+    Текстовый энкодер для моделей 4B.
+  
+
+    Модель диффузии (4B base).
+  
+
+    Модель диффузии (4B distilled).
+  
+
+    VAE для моделей 4B.
+  
+
+**Куда сохранить модели 4B**
+
+```
+📂 ComfyUI/
+├── 📂 models/
+│   ├── 📂 text_encoders/
+│   │      └── qwen_3_4b.safetensors
+│   ├── 📂 diffusion_models/
+│   │      ├── flux-2-klein-base-4b-fp8.safetensors
+│   │      └── flux-2-klein-4b-fp8.safetensors
+│   └── 📂 vae/
+│          └── flux2-vae.safetensors
+```
+
+## Рабочие процессы FLUX.2 Klein 9B
+
+### FLUX.2 [Klein] 9B: текст в изображение {#image_flux2_text_to_image_9b}
+
+[Предпросмотр рабочего процесса текст в изображение FLUX.2 Klein 9B]
+
+  
+    Запустите этот рабочий процесс в Comfy Cloud
+  
+  
+    Скачайте рабочий процесс текст в изображение для FLUX.2 Klein 9B.
+  
+
+**Пример результата**
+
+![Пример текст в изображение FLUX.2 Klein 9B](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/image_flux2_text_to_image_9b.png)
+
+#### Сравнение настроек
+
+На сетке ниже показаны один и тот же промпт и seed при разных значениях CFG и разном числе шагов, а сэмплер и scheduler зафиксированы на euler и Flux2Scheduler. Изображение в рамке использует настройки шаблона по умолчанию. Читайте по строке, чтобы увидеть, что меняет CFG, и по столбцу, чтобы увидеть, что меняет большее число шагов.
+
+[FLUX.2 Klein 9B при CFG от 1 до 10 и четырёх значениях числа шагов, с euler и Flux2Scheduler. Настройки шаблона по умолчанию обведены рамкой.]
+
+Полная сетка на Comfy Hub содержит все комбинации CFG, числа шагов, сэмплера и scheduler. Выберите, какие две настройки расположить по строкам и столбцам, задайте две другие, затем нажмите на изображение, чтобы рассмотреть его крупнее или сравнить два изображения рядом. Перетащите любое изображение в ComfyUI, чтобы загрузить его рабочий процесс с этими настройками.
+
+  4,800 изображений этого рабочего процесса на Comfy Hub, один промпт и seed.
+
+### FLUX.2 [Klein] 9B: редактирование изображений {#image_flux2_klein_image_edit_9b_base}
+
+[Превью базового рабочего процесса редактирования изображений FLUX.2 Klein 9B]
+
+  
+    Запустить этот рабочий процесс в Comfy Cloud
+  
+  
+    Скачать рабочий процесс редактирования изображений с использованием базовой модели 9B.
+  
+
+**Входные материалы**
+
+Загрузите эти файлы в соответствующие узлы `LoadImage`:
+
+  
+    Узел `LoadImage` 76 · `car_interior_white.jpeg`
+  
+  
+    Узел `LoadImage` 81 · `comfy_logo_blue.png`
+  
+
+<div style={{display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '1rem', alignItems: 'start'}}>
+  [car_interior_white.jpeg]
+  [comfy_logo_blue.png]
+</div>
+
+**Пример результата**
+
+![Пример редактирования изображения базовой моделью FLUX.2 Klein 9B](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/thumbnail/image_flux2_klein_image_edit_9b_base.png)
+
+### FLUX.2 [Klein] 9B Distilled: редактирование изображений {#image_flux2_klein_image_edit_9b_distilled}
+
+[Предпросмотр рабочего процесса редактирования изображений FLUX.2 Klein 9B distilled]
+
+  
+    Запустите этот рабочий процесс в Comfy Cloud
+  
+  
+    Скачайте быстрый рабочий процесс редактирования изображений 9B distilled.
+  
+
+**Входные материалы**
+
+Загрузите эти файлы в соответствующие узлы `LoadImage`:
+
+  
+    Узел `LoadImage` 76 · `bold_outfit_woman.jpeg`
+  
+  
+    Узел `LoadImage` 121 · `handbag_white.png`
+  
+
+<div style={{display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '1rem', alignItems: 'start'}}>
+  [bold_outfit_woman.jpeg]
+  [handbag_white.png]
+</div>
+
+**Пример результата**
+
+![Пример редактирования изображения FLUX.2 Klein 9B distilled](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/image_flux2_klein_image_edit_9b_distilled.png)
+
+## Загрузка моделей FLUX.2 Klein 9B
+
+Для моделей диффузии откройте репозиторий BFL, примите соглашение и только после этого скачивайте модели.
+
+    Модель диффузии (9B base).
+  
+
+    Модель диффузии (9B distilled).
+  
+
+    Текстовый энкодер для моделей 9B.
+  
+
+    VAE для моделей 9B.
+  
+
+**Куда сохранить модели 9B**
+
+```
+📂 ComfyUI/
+├── 📂 models/
+│   ├── 📂 diffusion_models/
+│   │      ├── flux-2-klein-9b-fp8.safetensors
+│   │      └── flux-2-klein-base-9b-fp8.safetensors
+│   ├── 📂 text_encoders/
+│   │      └── qwen_3_8b_fp8mixed.safetensors
+│   └── 📂 vae/
+│          └── flux2-vae.safetensors
+```

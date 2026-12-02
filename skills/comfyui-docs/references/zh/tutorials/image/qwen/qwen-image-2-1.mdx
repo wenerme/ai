@@ -1,11 +1,11 @@
 ---
 title: "Qwen-Image-2.1：ComfyUI 文生图、图像编辑与 2K 输出"
 description: "Qwen-Image-2.1 用同一套权重完成文生图与指令式图像编辑，在 ComfyUI 中支持原生 2K 输出、Alpha 透明度通道，以及最多 16 张参考图。"
-translationSourceHash: 13a6434f
+translationSourceHash: 5fd03e57
 translationFrom: tutorials/image/qwen/qwen-image-2-1.mdx
 translationBlockHashes:
   "_intro": 1aac4055
-  "Qwen-Image-2.1 workflow": a421d119
+  "Qwen-Image-2.1 workflow": 31bd8028
   "Model links": 07d7c7b3
   "Workflow settings": 1f64eacd
   "VAE decoding artifacts": 8c94f042
@@ -31,30 +31,30 @@ translationBlockHashes:
 
 ## Qwen-Image-2.1 工作流
 
-### Qwen Image 2.1 文本到图像 {#image_qwen_image_2_1_t2i}
+### Qwen Image 2.1 文生图 {#image_qwen_image_2_1_t2i}
 
-根据您选择的宽高比和百万像素目标，从文本提示生成图像。
+根据你选择的宽高比和百万像素目标，从文本提示生成图像。
 
-[Qwen-Image-2.1 文本到图像工作流预览]
+[Qwen-Image-2.1 文生图工作流预览]
 
   
-    下载 JSON 或在模板库中搜索 “Qwen-Image-2.1”
+    下载 JSON，或在模板库中搜索“Qwen-Image-2.1”
   
   
-    零设置在线运行 ComfyUI
+    无需任何设置，在线运行 ComfyUI
   
 
 **示例输出**
 
-![Qwen-Image-2.1 文本到图像示例输出](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/image_qwen_image_2_1_t2i.png)
+![Qwen-Image-2.1 文生图示例输出](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/image_qwen_image_2_1_t2i.png)
 
 #### 对比设置
 
-下方网格展示了同一提示词和种子在不同 CFG 值和步数下的结果，采样器和调度器固定为 euler 和 simple。带框的图像使用模板的默认设置。横向看一行可以看到 CFG 带来的变化，纵向看一列可以看到增加步数带来的变化。
+下方网格展示了同一提示词和种子在不同 CFG 值和步数下的结果，采样器和调度器固定为 euler 和 simple。带框的图像使用模板的默认设置。横向看一行可以了解 CFG 带来的变化，纵向看一列可以了解增加步数带来的变化。
 
 [Qwen Image 2.1 在 CFG 1 到 10 和四种步数下的结果，使用 euler 和 simple。模板默认设置已用框标出。]
 
-Comfy Hub 上的完整网格包含 CFG、步数、采样器和调度器的所有组合。选择用作行和列的两个设置，设定另外两个，然后点击图像放大查看，或将两张图并排对比。将任意图像拖入 ComfyUI 即可加载使用这些设置的工作流。
+Comfy Hub 上的完整网格包含 CFG、步数、采样器和调度器的所有组合。选择用作行和列的两个设置，设定另外两个，然后点击图像放大查看，或将两张图并排对比。将任意图像拖入 ComfyUI，即可加载使用这些设置的工作流。
 
   Comfy Hub 上此工作流的 4,320 张图像，使用同一提示词和种子。
 
@@ -96,10 +96,10 @@ Comfy Hub 上的完整网格包含 CFG、步数、采样器和调度器的所有
 [Qwen-Image-2.1 移除背景工作流预览]
 
   
-    下载 JSON 或在模板库中搜索 “Qwen-Image-2.1”
+    下载 JSON 或在模板库中搜索“Qwen-Image-2.1”
   
   
-    零设置在线运行 ComfyUI
+    零配置在线运行 ComfyUI
   
 
 **输入材料**
@@ -110,15 +110,15 @@ Comfy Hub 上的完整网格包含 CFG、步数、采样器和调度器的所有
 
 ### Qwen Image 2.1 Turbo：文本到图像 {#image_qwen_image_2_1_turbo_t2i}
 
-使用 Qwen Image 2.1 Turbo 从文本提示词生成图像。它是同一模型的蒸馏 checkpoint，只需 8 步采样，而不是基础模型的 25 步。输出尺寸同样由**分辨率选择器**节点决定，可选的提示词增强行为与基础工作流一致。
+使用 Qwen Image 2.1 Turbo 从文本提示词生成图像。它是同一模型的蒸馏 checkpoint，只需 8 步采样，而不是 25 步。输出尺寸同样由**分辨率选择器**节点决定，可选的提示词增强器行为与基础工作流一致。
 
 [Qwen Image 2.1 Turbo 文生图工作流预览]
 
   
-    下载 JSON 或在模板库中搜索 “Qwen Image 2.1 Turbo”
+    下载 JSON 或在模板库中搜索“Qwen Image 2.1 Turbo”
   
   
-    零设置在线运行 ComfyUI
+    无需设置即可在线运行 ComfyUI
   
 
 **示例输出**
@@ -132,7 +132,7 @@ Comfy Hub 上的完整网格包含 CFG、步数、采样器和调度器的所有
 [Qwen Image 2.1 Turbo 图像编辑工作流预览]
 
   
-    下载 JSON 或在模板库中搜索 “Qwen Image 2.1 Turbo”
+    下载 JSON，或在模板库中搜索 “Qwen Image 2.1 Turbo”
   
   
     零设置在线运行 ComfyUI

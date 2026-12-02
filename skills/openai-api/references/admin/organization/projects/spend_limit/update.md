@@ -76,7 +76,7 @@ Content type: `application/json`
 
       - `string`
 
-      - `"inactive" or "enforcing"`
+      - `APIKeySpendLimitEnforcementStatus = "inactive" or "enforcing"`
 
         Whether the hard spend limit is currently enforcing.
 

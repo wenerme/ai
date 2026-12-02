@@ -309,10 +309,13 @@ const isAudioEnabled = meeting.self.audioEnabled;
 ```
 
 ```jsx
-import { useRealtimeKitClient } from "@cloudflare/realtimekit-react";
+import {
+	useRealtimeKitMeeting,
+	useRealtimeKitSelector,
+} from "@cloudflare/realtimekit-react";
 
 function AudioControls() {
-	const [meeting] = useRealtimeKitClient();
+	const { meeting } = useRealtimeKitMeeting();
 	const audioEnabled = useRealtimeKitSelector((m) => m.self.audioEnabled);
 
 	const toggleAudio = async () => {
@@ -353,13 +356,13 @@ let isAudioEnabled = meeting.localUser.audioEnabled
 
 ```jsx
 import {
-	useRealtimeKitClient,
+	useRealtimeKitMeeting,
 	useRealtimeKitSelector,
 } from "@cloudflare/realtimekit-react-native";
 import { TouchableHighlight, Text } from "react-native";
 
 function AudioControls() {
-	const [meeting] = useRealtimeKitClient();
+	const { meeting } = useRealtimeKitMeeting();
 	const audioEnabled = useRealtimeKitSelector((m) => m.self.audioEnabled);
 
 	const toggleAudio = async () => {
@@ -395,7 +398,7 @@ const isVideoEnabled = meeting.self.videoEnabled;
 
 ```jsx
 function VideoControls() {
-	const [meeting] = useRealtimeKitClient();
+	const { meeting } = useRealtimeKitMeeting();
 	const videoEnabled = useRealtimeKitSelector((m) => m.self.videoEnabled);
 
 	const toggleVideo = async () => {
@@ -438,7 +441,7 @@ let isVideoEnabled = meeting.localUser.videoEnabled
 
 ```jsx
 function VideoControls() {
-	const [meeting] = useRealtimeKitClient();
+	const { meeting } = useRealtimeKitMeeting();
 	const videoEnabled = useRealtimeKitSelector((m) => m.self.videoEnabled);
 
 	const toggleVideo = async () => {
@@ -474,7 +477,7 @@ const isScreenShareEnabled = meeting.self.screenShareEnabled;
 
 ```jsx
 function ScreenShareControls() {
-	const [meeting] = useRealtimeKitClient();
+	const { meeting } = useRealtimeKitMeeting();
 	const screenShareEnabled = useRealtimeKitSelector(
 		(m) => m.self.screenShareEnabled,
 	);
@@ -528,7 +531,7 @@ Refer to [iOS screen sharing](https://developers.cloudflare.com/realtime/realtim
 
 ```jsx
 function ScreenShareControls() {
-	const [meeting] = useRealtimeKitClient();
+	const { meeting } = useRealtimeKitMeeting();
 	const screenShareEnabled = useRealtimeKitSelector(
 		(m) => m.self.screenShareEnabled,
 	);
@@ -619,11 +622,11 @@ const currentDevices = meeting.self.getCurrentDevices();
 ```
 
 ```jsx
-import { useRealtimeKitClient } from "@cloudflare/realtimekit-react";
+import { useRealtimeKitMeeting } from "@cloudflare/realtimekit-react";
 import { useState, useEffect } from "react";
 
 function DeviceSelector() {
-	const [meeting] = useRealtimeKitClient();
+	const { meeting } = useRealtimeKitMeeting();
 	const [audioDevices, setAudioDevices] = useState([]);
 	const [videoDevices, setVideoDevices] = useState([]);
 
@@ -701,12 +704,12 @@ let selectedVideoDevice = meeting.localUser.getSelectedVideoDevice()
 ```
 
 ```jsx
-import { useRealtimeKitClient } from "@cloudflare/realtimekit-react-native";
+import { useRealtimeKitMeeting } from "@cloudflare/realtimekit-react-native";
 import { useState, useEffect } from "react";
 import { FlatList, TouchableHighlight, Text, View } from "react-native";
 
 function DeviceSelector() {
-	const [meeting] = useRealtimeKitClient();
+	const { meeting } = useRealtimeKitMeeting();
 	const [audioDevices, setAudioDevices] = useState([]);
 	const [videoDevices, setVideoDevices] = useState([]);
 
@@ -849,13 +852,13 @@ Create custom video element implementations:
 
 ```jsx
 import {
-	useRealtimeKitClient,
+	useRealtimeKitMeeting,
 	useRealtimeKitSelector,
 } from "@cloudflare/realtimekit-react";
 import { useEffect, useRef } from "react";
 
 function LocalVideoCustom() {
-	const [meeting] = useRealtimeKitClient();
+	const { meeting } = useRealtimeKitMeeting();
 	const videoEnabled = useRealtimeKitSelector((m) => m.self.videoEnabled);
 	const videoTrack = useRealtimeKitSelector((m) => m.self.videoTrack);
 	const videoRef = useRef(null);
@@ -1946,9 +1949,33 @@ extension MeetingViewModel: RtkSelfEventListener {
 
 Pin or unpin yourself in the meeting (requires appropriate permissions):
 
-Web SDK does not currently support pinning the local participant.
+```js
+// Pin yourself
+await meeting.self.pin();
 
-Web SDK does not currently support pinning the local participant.
+// Unpin yourself
+await meeting.self.unpin();
+
+// Check if pinned
+const isPinned = meeting.self.isPinned;
+```
+
+```jsx
+function PinControls() {
+	const { meeting } = useRealtimeKitMeeting();
+	const isPinned = useRealtimeKitSelector((m) => m.self.isPinned);
+
+	const togglePin = async () => {
+		if (isPinned) {
+			await meeting.self.unpin();
+		} else {
+			await meeting.self.pin();
+		}
+	};
+
+	return <button onClick={togglePin}>{isPinned ? "Unpin" : "Pin"}</button>;
+}
+```
 
 Android SDK does not currently support pinning the local participant.
 
@@ -1978,9 +2005,69 @@ const isPinned = meeting.self.isPinned;
 
 Update video or screenshare resolution at runtime:
 
-Web SDK does not currently expose runtime constraint updates for local participant.
+### Update video constraints
 
-Web SDK does not currently expose runtime constraint updates for local participant.
+Update the camera resolution and frame rate while the camera is turned on:
+
+```js
+await meeting.self.updateVideoConstraints({
+	width: { ideal: 1920 },
+	height: { ideal: 1080 },
+	frameRate: { ideal: 30 },
+});
+```
+
+### Update screen share constraints
+
+Update the screen share resolution and frame rate while the screen share is on:
+
+```js
+await meeting.self.updateScreenshareConstraints({
+	width: { ideal: 1920 },
+	height: { ideal: 1080 },
+	frameRate: { ideal: 15 },
+});
+```
+
+### Update video constraints
+
+Update the camera resolution and frame rate while the camera is turned on:
+
+```jsx
+function CameraQualityButton() {
+	const { meeting } = useRealtimeKitMeeting();
+
+	const setFullHd = async () => {
+		await meeting.self.updateVideoConstraints({
+			width: { ideal: 1920 },
+			height: { ideal: 1080 },
+			frameRate: { ideal: 30 },
+		});
+	};
+
+	return <button onClick={setFullHd}>Use 1080p</button>;
+}
+```
+
+### Update screen share constraints
+
+Update the screen share resolution and frame rate while the screen share is on:
+
+```jsx
+function ScreenShareQualityButton() {
+	const { meeting } = useRealtimeKitMeeting();
+
+	const setFullHd = async () => {
+		await meeting.self.updateScreenshareConstraints({
+			width: { ideal: 1920 },
+			height: { ideal: 1080 },
+			frameRate: { ideal: 15 },
+		});
+	};
+
+	return <button onClick={setFullHd}>Share in 1080p</button>;
+}
+```
 
 Android SDK does not currently expose runtime constraint updates.
 
@@ -2017,5 +2104,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"WebPage","@id":"https://developers.cloudflare.com/realtime/realtimekit/humans/core/local-participant/#page","headline":"Local Participant","description":"Manage local user media devices, audio, video, and screenshare in RealtimeKit meetings.","url":"https://developers.cloudflare.com/realtime/realtimekit/humans/core/local-participant/","inLanguage":"en","image":"https://developers.cloudflare.com/realtime/realtimekit/humans/core/local-participant/og.png?v=56c759aeac12b2a9","dateModified":"2026-10-19","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"WebPage","@id":"https://developers.cloudflare.com/realtime/realtimekit/humans/core/local-participant/#page","headline":"Local Participant","description":"Manage local user media devices, audio, video, and screenshare in RealtimeKit meetings.","url":"https://developers.cloudflare.com/realtime/realtimekit/humans/core/local-participant/","inLanguage":"en","image":"https://developers.cloudflare.com/realtime/realtimekit/humans/core/local-participant/og.png?v=56c759aeac12b2a9","dateModified":"2026-12-02","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

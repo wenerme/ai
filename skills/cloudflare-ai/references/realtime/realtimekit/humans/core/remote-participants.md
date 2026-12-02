@@ -336,6 +336,14 @@ const waitlistedParticipants = useRealtimeKitSelector(
 
 ## View Modes
 
+The view mode decides which participants are in `meeting.participants.active`. RealtimeKit supports three view modes:
+
+- **`ACTIVE_GRID` mode** - The SDK selects the participants. It checks who is speaking. This is the default mode.
+- **`PAGINATED` mode** - The SDK divides the participants into pages. Use `setPage()` to choose the page.
+- **`MANUAL` mode** - Your app chooses the participants with `subscribe()` and `unsubscribe()`.
+
+For more information about each view mode, refer to [View modes](https://developers.cloudflare.com/realtime/realtimekit/humans/core/view-modes/).
+
 The view mode indicates whether participants are populated in `ACTIVE_GRID` mode or `PAGINATED` mode.
 
 - **`ACTIVE_GRID` mode** - Participants are automatically replaced in `meeting.participants.active` based on who is speaking or who has their video turned on
@@ -349,20 +357,26 @@ await meeting.participants.setViewMode("PAGINATED");
 
 // Set the view mode to active grid
 await meeting.participants.setViewMode("ACTIVE_GRID");
+
+// Set the view mode to manual
+await meeting.participants.setViewMode("MANUAL");
 ```
 
-Use the `useRealtimeKitClient` hook to access the meeting object:
+Use the `useRealtimeKitMeeting` hook to access the meeting object:
 
 ```jsx
-import { useRealtimeKitClient } from "@cloudflare/realtimekit-react";
+import { useRealtimeKitMeeting } from "@cloudflare/realtimekit-react";
 
-const [meeting] = useRealtimeKitClient();
+const { meeting } = useRealtimeKitMeeting();
 
 // Set the view mode to paginated
 await meeting.participants.setViewMode("PAGINATED");
 
 // Set the view mode to active grid
 await meeting.participants.setViewMode("ACTIVE_GRID");
+
+// Set the view mode to manual
+await meeting.participants.setViewMode("MANUAL");
 ```
 
 Android SDK uses active grid mode by default on page 0. If you switch to the next page, it automatically switches to paginated mode.
@@ -385,9 +399,9 @@ await meeting.participants.setPage(2);
 ```
 
 ```jsx
-import { useRealtimeKitClient } from "@cloudflare/realtimekit-react";
+import { useRealtimeKitMeeting } from "@cloudflare/realtimekit-react";
 
-const [meeting] = useRealtimeKitClient();
+const { meeting } = useRealtimeKitMeeting();
 
 // Switch to second page
 await meeting.participants.setPage(2);
@@ -449,9 +463,9 @@ participant.kick();
 ```
 
 ```jsx
-import { useRealtimeKitClient } from "@cloudflare/realtimekit-react";
+import { useRealtimeKitMeeting } from "@cloudflare/realtimekit-react";
 
-const [meeting] = useRealtimeKitClient();
+const { meeting } = useRealtimeKitMeeting();
 const participant = meeting.participants.joined.get(participantId);
 
 // Disable a participant's video stream
@@ -518,9 +532,9 @@ await meeting.participants.acceptWaitingRoomRequest(participantId);
 ```
 
 ```jsx
-import { useRealtimeKitClient } from "@cloudflare/realtimekit-react";
+import { useRealtimeKitMeeting } from "@cloudflare/realtimekit-react";
 
-const [meeting] = useRealtimeKitClient();
+const { meeting } = useRealtimeKitMeeting();
 
 await meeting.participants.acceptWaitingRoomRequest(participantId);
 ```
@@ -544,9 +558,9 @@ await meeting.participants.rejectWaitingRoomRequest(participantId);
 ```
 
 ```jsx
-import { useRealtimeKitClient } from "@cloudflare/realtimekit-react";
+import { useRealtimeKitMeeting } from "@cloudflare/realtimekit-react";
 
-const [meeting] = useRealtimeKitClient();
+const { meeting } = useRealtimeKitMeeting();
 
 await meeting.participants.rejectWaitingRoomRequest(participantId);
 ```
@@ -578,9 +592,9 @@ await participant.unpin();
 ```
 
 ```jsx
-import { useRealtimeKitClient } from "@cloudflare/realtimekit-react";
+import { useRealtimeKitMeeting } from "@cloudflare/realtimekit-react";
 
-const [meeting] = useRealtimeKitClient();
+const { meeting } = useRealtimeKitMeeting();
 const participant = meeting.participants.joined.get(participantId);
 
 // Pin a participant
@@ -622,67 +636,6 @@ await participant.pin();
 await participant.unpin();
 ```
 
-### Update participant permissions
-
-The host can modify the permissions for a participant. Permissions for a participant are defined by their preset.
-
-Note
-
-When the host updates the permissions for a participant, the preset is not modified and the permission changes are limited to the duration of the meeting.
-
-Updating participant permissions is not available on this platform.
-
-First, find the participant(s) you want to update.
-
-```js
-const participantIds = meeting.participants.joined
-	.toArray()
-	.filter((e) => e.name.startsWith("John"))
-	.map((p) => p.id);
-```
-
-Use the `updatePermissions` method to modify the permissions for the participant.
-
-```js
-// Allow file upload permissions in public chat
-const newPermissions = {
-	chat: {
-		public: {
-			files: true,
-		},
-	},
-};
-
-meeting.participants.updatePermissions(participantIds, newPermissions);
-```
-
-The following permissions can be modified:
-
-```typescript
-interface UpdatedPermissions {
-	polls?: {
-		canCreate?: boolean;
-		canVote?: boolean;
-	};
-	plugins?: {
-		canClose?: boolean;
-		canStart?: boolean;
-	};
-	chat?: {
-		public?: {
-			canSend?: boolean;
-			text?: boolean;
-			files?: boolean;
-		};
-		private?: {
-			canSend?: boolean;
-			text?: boolean;
-			files?: boolean;
-		};
-	};
-}
-```
-
 ## Display participant videos
 
 To play a participant's video track on a `<video>` element:
@@ -717,9 +670,9 @@ participant.deregisterVideoElement(videoElement);
 To play a participant's video track on a `<video>` element:
 
 ```jsx
-import { useRealtimeKitClient } from "@cloudflare/realtimekit-react";
+import { useRealtimeKitMeeting } from "@cloudflare/realtimekit-react";
 
-const [meeting] = useRealtimeKitClient();
+const { meeting } = useRealtimeKitMeeting();
 
 // Get the video element
 const videoElement = document.getElementById("participant-video");
@@ -795,5 +748,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"WebPage","@id":"https://developers.cloudflare.com/realtime/realtimekit/humans/core/remote-participants/#page","headline":"Remote Participants","description":"Access participant data, display videos, and handle events for remote participants in RealtimeKit.","url":"https://developers.cloudflare.com/realtime/realtimekit/humans/core/remote-participants/","inLanguage":"en","image":"https://developers.cloudflare.com/realtime/realtimekit/humans/core/remote-participants/og.png?v=56dbd553429232da","dateModified":"2026-10-19","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"WebPage","@id":"https://developers.cloudflare.com/realtime/realtimekit/humans/core/remote-participants/#page","headline":"Remote Participants","description":"Access participant data, display videos, and handle events for remote participants in RealtimeKit.","url":"https://developers.cloudflare.com/realtime/realtimekit/humans/core/remote-participants/","inLanguage":"en","image":"https://developers.cloudflare.com/realtime/realtimekit/humans/core/remote-participants/og.png?v=56dbd553429232da","dateModified":"2026-12-02","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

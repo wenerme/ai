@@ -1,0 +1,82 @@
+---
+title: "Установить ComfyUI вручную (Windows, macOS, Linux)"
+description: "Ручная установка ComfyUI в Windows, macOS или Linux: виртуальное окружение, клонирование репозитория, зависимости для GPU и запуск."
+translationSourceHash: 062a9112
+translationFrom: installation/manual_install.mdx
+translationBlockHashes:
+  "_intro": 61faae8e
+  "Create a virtual environment": 5eb1c645
+  "Clone the ComfyUI code repository": 9cf6c41a
+  "Install GPU and ComfyUI dependencies": 43c8b909
+  "How to update ComfyUI": 8f0d9365
+  "FAQ": 71de4f2d
+---
+
+Установка ComfyUI в основном состоит из нескольких шагов:
+1. Создать виртуальное окружение (чтобы не загрязнять системное окружение Python)
+2. Клонировать репозиторий с кодом ComfyUI
+3. Установить зависимости
+4. Запустить ComfyUI
+
+Также можно обратиться к [ComfyUI CLI](/ru/comfy-cli/getting-started), чтобы установить ComfyUI. Это инструмент командной строки, который позволяет легко установить ComfyUI и управлять его зависимостями.
+
+## Создать виртуальное окружение
+
+    Независимые виртуальные окружения необходимы, поскольку зависимости ComfyUI могут конфликтовать с другими зависимостями в системе, а также это позволяет не засорять системное окружение Python.
+
+<Conda />
+
+## Клонирование репозитория с кодом ComfyUI
+
+Убедитесь, что в вашей системе установлен [Git](https://git-scm.com/downloads). Сначала откройте терминал (командную строку), затем склонируйте репозиторий с кодом.
+
+Если вы не установили Microsoft Visual C++ Redistributable, установите его [здесь.](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170)
+
+Откройте приложение Terminal.
+
+Откройте [приложение Terminal](https://support.apple.com/guide/terminal/open-or-quit-terminal-apd5265185d-f365-44cb-8b09-71a064a42125/mac).
+
+```bash
+git clone https://github.com/Comfy-Org/ComfyUI.git
+```
+
+## Установить зависимости GPU и ComfyUI
+
+    
+   <InstallGpuDependencies />
+    
+    
+    <PipInstall />
+    
+    
+    <RunComfy />
+    
+
+Для расширенной настройки сервера (пользовательский порт, доступ по локальной сети, режимы VRAM и другое) см. [справочник по флагам запуска](/ru/development/comfyui-server/startup-flags).
+
+## Как обновить ComfyUI
+
+    
+    С помощью командной строки перейдите в каталог установки ComfyUI, затем получите последнюю версию кода.
+    ```bash
+    cd <installation path>/ComfyUI
+    git pull
+    ```
+    
+    
+    С помощью командной строки перейдите в каталог установки ComfyUI, затем установите зависимости.
+    
+    Необходимо убедиться, что текущая среда Python является виртуальной средой ComfyUI, иначе зависимости будут установлены в системную среду Python, что приведёт к её загрязнению.
+    
+    ```bash
+        pip install -r requirements.txt
+    ```
+    
+
+## Часто задаваемые вопросы
+
+<DockerNotice />
+
+### Как остановить ComfyUI или выйти из него
+
+Нажмите **Ctrl+C** в окне терминала, где запущен ComfyUI, или просто закройте окно терминала.

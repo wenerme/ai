@@ -30,11 +30,33 @@ Content type: `application/json`
 
   `minimum: 1`, `maximum: 31536000`
 
+- `spend_limit: optional object { currency, interval, threshold_amount }  or null`
+
+  The monthly hard spend limit to set on the API key.
+
+  - `currency: "USD" (default: "USD")`
+
+    The currency for the threshold amount. Currently, only `USD` is supported.
+
+    - `"USD"`
+
+  - `interval: "month" (default: "month")`
+
+    The time interval for evaluating spend against the threshold. Currently, only `month` is supported.
+
+    - `"month"`
+
+  - `threshold_amount: integer`
+
+    The monthly hard spend limit amount, in USD cents.
+
+    `minimum: 1`
+
 ### Returns
 
 - `id: string`
 
-- `api_key: object { id, created_at, name, 3 more }  or null`
+- `api_key: object { id, created_at, name, 4 more }  or null`
 
   - `id: string`
 
@@ -57,6 +79,38 @@ Content type: `application/json`
     The Unix timestamp (in seconds) when the API key expires, or null if it does not expire.
 
     `format: unixtime`
+
+  - `spend_limit: optional ProjectAPIKeySpendLimit or null`
+
+    Represents a hard spend limit configured for a project API key.
+
+    - `currency: "USD" (default: "USD")`
+
+      The currency for the threshold amount. Currently, only `USD` is supported.
+
+      - `"USD"`
+
+    - `enforcement: object { status }`
+
+      The current enforcement state of the hard spend limit.
+
+      - `status: "inactive" or "enforcing"`
+
+        The status is `enforcing` while the spend limit is blocking requests made with this API key, and `inactive` otherwise.
+
+        - `"inactive"`
+
+        - `"enforcing"`
+
+    - `interval: "month" (default: "month")`
+
+      The time interval for evaluating spend against the threshold. Currently, only `month` is supported.
+
+      - `"month"`
+
+    - `threshold_amount: integer`
+
+      The monthly hard spend limit amount, in USD cents.
 
 - `created_at: integer`
 
@@ -455,7 +509,7 @@ curl -X POST https://api.openai.com/v1/organization/projects/proj_abc/service_ac
 
   - `id: string`
 
-  - `api_key: object { id, created_at, name, 3 more }  or null`
+  - `api_key: object { id, created_at, name, 4 more }  or null`
 
     - `id: string`
 
@@ -478,6 +532,38 @@ curl -X POST https://api.openai.com/v1/organization/projects/proj_abc/service_ac
       The Unix timestamp (in seconds) when the API key expires, or null if it does not expire.
 
       `format: unixtime`
+
+    - `spend_limit: optional ProjectAPIKeySpendLimit or null`
+
+      Represents a hard spend limit configured for a project API key.
+
+      - `currency: "USD" (default: "USD")`
+
+        The currency for the threshold amount. Currently, only `USD` is supported.
+
+        - `"USD"`
+
+      - `enforcement: object { status }`
+
+        The current enforcement state of the hard spend limit.
+
+        - `status: "inactive" or "enforcing"`
+
+          The status is `enforcing` while the spend limit is blocking requests made with this API key, and `inactive` otherwise.
+
+          - `"inactive"`
+
+          - `"enforcing"`
+
+      - `interval: "month" (default: "month")`
+
+        The time interval for evaluating spend against the threshold. Currently, only `month` is supported.
+
+        - `"month"`
+
+      - `threshold_amount: integer`
+
+        The monthly hard spend limit amount, in USD cents.
 
   - `created_at: integer`
 
@@ -545,6 +631,28 @@ Content type: `application/json`
 
   API key scopes.
 
+- `spend_limit: optional object { currency, interval, threshold_amount }  or null`
+
+  The monthly hard spend limit for the new API key.
+
+  - `currency: "USD" (default: "USD")`
+
+    The currency for the threshold amount. Currently, only `USD` is supported.
+
+    - `"USD"`
+
+  - `interval: "month" (default: "month")`
+
+    The time interval for evaluating spend against the threshold. Currently, only `month` is supported.
+
+    - `"month"`
+
+  - `threshold_amount: integer`
+
+    The monthly hard spend limit amount, in USD cents.
+
+    `minimum: 1`
+
 ### Returns
 
 - `id: string`
@@ -577,6 +685,38 @@ Content type: `application/json`
 
   `format: unixtime`
 
+- `spend_limit: optional ProjectAPIKeySpendLimit or null`
+
+  The hard spend limit for this API key, or null if no limit is configured.
+
+  - `currency: "USD" (default: "USD")`
+
+    The currency for the threshold amount. Currently, only `USD` is supported.
+
+    - `"USD"`
+
+  - `enforcement: object { status }`
+
+    The current enforcement state of the hard spend limit.
+
+    - `status: "inactive" or "enforcing"`
+
+      The status is `enforcing` while the spend limit is blocking requests made with this API key, and `inactive` otherwise.
+
+      - `"inactive"`
+
+      - `"enforcing"`
+
+  - `interval: "month" (default: "month")`
+
+    The time interval for evaluating spend against the threshold. Currently, only `month` is supported.
+
+    - `"month"`
+
+  - `threshold_amount: integer`
+
+    The monthly hard spend limit amount, in USD cents.
+
 ### Example
 
 ```http
@@ -605,7 +745,7 @@ curl -X POST https://api.openai.com/v1/organization/projects/proj_abc/service_ac
 
 ### API Key Create Response
 
-- `APIKeyCreateResponse object { id, created_at, name, 3 more }`
+- `APIKeyCreateResponse object { id, created_at, name, 4 more }`
 
   - `id: string`
 
@@ -636,3 +776,35 @@ curl -X POST https://api.openai.com/v1/organization/projects/proj_abc/service_ac
     The Unix timestamp (in seconds) when the API key expires, or null if it does not expire.
 
     `format: unixtime`
+
+  - `spend_limit: optional ProjectAPIKeySpendLimit or null`
+
+    The hard spend limit for this API key, or null if no limit is configured.
+
+    - `currency: "USD" (default: "USD")`
+
+      The currency for the threshold amount. Currently, only `USD` is supported.
+
+      - `"USD"`
+
+    - `enforcement: object { status }`
+
+      The current enforcement state of the hard spend limit.
+
+      - `status: "inactive" or "enforcing"`
+
+        The status is `enforcing` while the spend limit is blocking requests made with this API key, and `inactive` otherwise.
+
+        - `"inactive"`
+
+        - `"enforcing"`
+
+    - `interval: "month" (default: "month")`
+
+      The time interval for evaluating spend against the threshold. Currently, only `month` is supported.
+
+      - `"month"`
+
+    - `threshold_amount: integer`
+
+      The monthly hard spend limit amount, in USD cents.

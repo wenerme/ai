@@ -17,14 +17,18 @@ image: https://developers.cloudflare.com/email-service/configuration/mta-sts/og.
 
 # Configure MTA-STS
 
-MTA Strict Transport Security ([MTA-STS ↗︎](https://datatracker.ietf.org/doc/html/rfc8461)) was introduced by email service providers including Microsoft, Google and Yahoo as a solution to protect against downgrade and man-in-the-middle attacks in SMTP sessions, as well as solving the lack of security-first communication standards in email.
+MTA Strict Transport Security ([MTA-STS ↗︎](https://datatracker.ietf.org/doc/html/rfc8461)) was introduced by email service providers including Microsoft, Google, and Yahoo as a solution to protect against downgrade and on-path attacks in SMTP sessions, as well as solving the lack of security-first communication standards in email.
 
-Suppose that `example.com` is your domain and uses Email Service. Here is how you can enable MTA-STS for it.
+Suppose that `example.com` is your domain and uses Email Service. The Cloudflare-managed setup uses a `CNAME` to `_mta-sts.mx.cloudflare.net` and the `mta-sts-proxy` Worker, which serves `mode: enforce` immediately.
+
+Test before enforcing
+
+A misconfigured policy in `enforce` mode causes legitimate inbound mail to be rejected. When rolling out MTA-STS on an existing domain, follow [Start in testing mode](#start-in-testing-mode) and monitor [TLS-RPT ↗︎](https://datatracker.ietf.org/doc/html/rfc8460) reports before switching to `mode: enforce`.
 
 ## Add the `_mta-sts` DNS record
 
 1. In the Cloudflare dashboard, go to the **Records** page. [Go to **Records** ↗](https://dash.cloudflare.com/?to=/:account/:zone/dns/records)
-2. Create a new CNAME record with the name `_mta-sts` that points to Cloudflare's record `_mta-sts.mx.cloudflare.net`. Make sure to disable the proxy mode.![MTA-STS CNAME record](https://developers.cloudflare.com/cdn-cgi/image/onerror=redirect,width=1862,height=304,format=webp/_astro/mta-sts-record.DbwO-t_X.png)
+2. Create a new `CNAME` record with the name `_mta-sts` that points to Cloudflare's record `_mta-sts.mx.cloudflare.net`. Turn off proxy mode.![MTA-STS CNAME record](https://developers.cloudflare.com/cdn-cgi/image/onerror=redirect,width=1862,height=304,format=webp/_astro/mta-sts-record.DbwO-t_X.png)
 3. Confirm that the record was created:
 
    ```sh
@@ -36,35 +40,102 @@ Suppose that `example.com` is your domain and uses Email Service. Here is how yo
    _mta-sts.mx.cloudflare.net. 300 IN  TXT "v=STSv1; id=20230615T153000;"
    ```
 
-   This tells the other end client that is trying to connect to us that we support MTA-STS.
+   This tells sending mail servers that `example.com` supports MTA-STS.
 
 ## Serve the policy file
 
-Next you need an HTTPS endpoint at `mta-sts.example.com` to serve your policy file. This file defines the mail servers in the domain that use MTA-STS. The reason why HTTPS is used here instead of DNS is because not everyone uses DNSSEC yet, so we want to avoid another MITM attack vector.
+Next, you need an HTTPS endpoint at `mta-sts.example.com` to serve your policy file. This file defines the mail servers in the domain that use MTA-STS. HTTPS is used here instead of DNS because not everyone uses DNSSEC yet, which avoids another on-path attack vector.
 
-To do this you need to deploy a Worker that allows email clients to pull Cloudflare's Email Service policy file using the "well-known" URI convention.
+To serve Cloudflare's shared `mode: enforce` policy file using the well-known URI convention, deploy the MTA-STS proxy Worker:
 
 1. Deploy the MTA-STS proxy Worker to your account:
 
    [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/cloudflare/docs-examples/tree/main/workers/mta-sts-proxy)
 
-   This Worker proxies `https://mta-sts.mx.cloudflare.net/.well-known/mta-sts.txt` to your own domain.
-2. After deploying it, go to the Worker configuration, then **Settings** > **Domains & Routes** > **+Add**. Type the subdomain `mta-sts.example.com`.![MTA-STS Worker Custom Domain](https://developers.cloudflare.com/cdn-cgi/image/onerror=redirect,width=1999,height=1148,format=webp/_astro/mta-sts-domain.UfZmAoBe.png) You can then confirm that your policy file is working with the following:
+   This Worker proxies `https://mta-sts.mx.cloudflare.net/.well-known/mta-sts.txt`, which always returns `mode: enforce`.
+2. After deploying it, go to the Worker configuration, then **Settings** > **Domains & Routes** > **+Add**. Type the subdomain `mta-sts.example.com`.![MTA-STS Worker Custom Domain](https://developers.cloudflare.com/cdn-cgi/image/onerror=redirect,width=1999,height=1148,format=webp/_astro/mta-sts-domain.UfZmAoBe.png) Confirm that your policy file is working:
 
    ```sh
    curl https://mta-sts.example.com/.well-known/mta-sts.txt
    ```
 
-   ```sh
+   ```txt
    version: STSv1
    mode: enforce
    mx: *.mx.cloudflare.net
    max_age: 86400
    ```
 
-   This says that you domain `example.com` enforces MTA-STS. Capable email clients will only deliver email to this domain over a secure connection to the specified MX servers. If no secure connection can be established the email will not be delivered. Test before enforcing
+   This says that your domain `example.com` enforces MTA-STS. Capable email clients deliver email to this domain only over a secure connection to the specified MX servers. If no secure connection can be established, the email is not delivered.
 
-   A misconfigured policy in `enforce` mode causes legitimate inbound mail to be rejected. When rolling out MTA-STS on an existing domain, start with `mode: testing` and monitor [TLS-RPT ↗︎](https://datatracker.ietf.org/doc/html/rfc8460) reports for a few weeks before switching to `enforce`.
+## Start in testing mode
+
+For an existing domain, serve your own policy file with `mode: testing` and publish your own `_mta-sts` `TXT` record before enforcing MTA-STS.
+
+1. Deploy a Worker that serves a `text/plain` policy with `mode: testing` at `/.well-known/mta-sts.txt`, then attach `mta-sts.example.com` under **Settings** > **Domains & Routes** > **+Add**:
+
+   ```js
+   const POLICY = [
+   	"version: STSv1",
+   	"mode: testing",
+   	"mx: *.mx.cloudflare.net",
+   	"max_age: 86400",
+   ].join("\n");
+
+   export default {
+   	async fetch(request) {
+   		const url = new URL(request.url);
+   		if (url.pathname !== "/.well-known/mta-sts.txt") {
+   			return new Response("Not found", { status: 404 });
+   		}
+
+   		return new Response(`${POLICY}\n`, {
+   			headers: { "content-type": "text/plain; charset=utf-8" },
+   		});
+   	},
+   };
+   ```
+
+   ```ts
+   const POLICY = [
+   	"version: STSv1",
+   	"mode: testing",
+   	"mx: *.mx.cloudflare.net",
+   	"max_age: 86400",
+   ].join("\n");
+
+   export default {
+   	async fetch(request): Promise<Response> {
+   		const url = new URL(request.url);
+   		if (url.pathname !== "/.well-known/mta-sts.txt") {
+   			return new Response("Not found", { status: 404 });
+   		}
+
+   		return new Response(`${POLICY}\n`, {
+   			headers: { "content-type": "text/plain; charset=utf-8" },
+   		});
+   	},
+   } satisfies ExportedHandler;
+   ```
+
+2. In **DNS** > **Records**, create a `TXT` record named `_mta-sts` instead of a `CNAME` to `_mta-sts.mx.cloudflare.net`:
+
+   ```txt
+   v=STSv1; id=20260115T000000
+   ```
+
+   Replace `20260115T000000` with your own alphanumeric timestamp.
+3. Verify the policy file and DNS record:
+
+   ```sh
+   dig TXT _mta-sts.example.com +short
+   curl https://mta-sts.example.com/.well-known/mta-sts.txt
+   ```
+
+4. Monitor [TLS-RPT ↗︎](https://datatracker.ietf.org/doc/html/rfc8460) reports for a few weeks to confirm that inbound mail delivers over TLS without errors.
+5. Transition to `mode: enforce` using one of these options:
+   - **Switch to the Cloudflare-managed policy**: Replace your testing Worker with the `mta-sts-proxy` Worker from [Serve the policy file](#serve-the-policy-file), then replace your `_mta-sts` `TXT` record with an unproxied `CNAME` pointing to `_mta-sts.mx.cloudflare.net`. Ensure the new `id` differs from your testing `id` so senders fetch the updated policy per [RFC 8461 ↗︎](https://datatracker.ietf.org/doc/html/rfc8461#section-3.1).
+   - **Keep your custom Worker**: Change `mode: testing` to `mode: enforce` in your Worker, then update the `id=` value in your `_mta-sts` `TXT` record to a new value so sending servers refresh the cached policy per [RFC 8461 ↗︎](https://datatracker.ietf.org/doc/html/rfc8461#section-3.1).
 
 Email Service also supports MTA-STS upstream, which greatly improves security when forwarding your emails to service providers like Gmail, Microsoft, and others.
 
@@ -83,5 +154,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/email-service/configuration/mta-sts/#page","headline":"Configure MTA-STS","description":"Enable MTA Strict Transport Security for your Email Service domain to protect against downgrade attacks.","url":"https://developers.cloudflare.com/email-service/configuration/mta-sts/","inLanguage":"en","image":"https://developers.cloudflare.com/email-service/configuration/mta-sts/og.png?v=f1302ed23fb280a9","dateModified":"2026-11-24","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/email-service/configuration/mta-sts/#page","headline":"Configure MTA-STS","description":"Enable MTA Strict Transport Security for your Email Service domain to protect against downgrade attacks.","url":"https://developers.cloudflare.com/email-service/configuration/mta-sts/","inLanguage":"en","image":"https://developers.cloudflare.com/email-service/configuration/mta-sts/og.png?v=f1302ed23fb280a9","dateModified":"2026-12-02","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

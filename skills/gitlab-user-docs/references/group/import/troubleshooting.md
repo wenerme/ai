@@ -143,7 +143,10 @@ This error indicates a problem transferring from the source instance. To solve t
 ## Mismatched group or project path names
 
 If a source group or project path doesn't conform to [naming rules](../../reserved_names.md#rules-for-usernames-project-and-group-names-and-slugs), the path is normalized to
-ensure it is valid. For example, `Destination-Project-Path` is normalized to `destination-project-path`.
+ensure it is valid. For example, `_My-Project_` is normalized to `My-Project`.
+
+In GitLab 19.6 and earlier, the path is also converted to lowercase, even when it is valid.
+For example, `Destination-Project-Path` is normalized to `destination-project-path`.
 
 ## Error: `command exited with error code 15 and Unable to save [FILTERED] into [FILTERED]`
 

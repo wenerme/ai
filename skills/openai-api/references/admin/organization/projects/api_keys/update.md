@@ -2,11 +2,12 @@
 
 **post** `/organization/projects/{project_id}/api_keys/{api_key_id}`
 
-Updates the scopes and/or expiration of an existing API key in the project, including a
-service-account-owned key. Requires permission to write project API keys.
+Updates the scopes, expiration, or monthly hard spend limit of an existing
+project API key, including keys owned by service accounts. Requires
+permission to write project API keys.
 
-Provide at least one of `scopes` or `expires_in_seconds`. Omitted fields stay
-unchanged; neither field accepts `null`. Both changes are saved together.
+Provide at least one of `scopes`, `expires_in_seconds`, or `spend_limit`.
+Omitted fields stay unchanged. Set `spend_limit` to `null` to remove the limit.
 
 `scopes` replaces the key's scope restrictions using the same scope identifiers
 as the dashboard. An empty array means All permissions, subject to the owner's
@@ -44,9 +45,31 @@ Content type: `application/json`
 
   Replace the API key scope restrictions. Omit to leave scopes unchanged. An empty array removes key restrictions (All permissions), subject to the owner's effective permissions. Use ["api.all.read"] for read-only access. Scopes do not change the owner's roles or grant administrative permissions.
 
+- `spend_limit: optional object { currency, interval, threshold_amount }  or null`
+
+  The monthly hard spend limit for this API key. Set to `null` to remove the limit.
+
+  - `currency: "USD" (default: "USD")`
+
+    The currency for the threshold amount. Currently, only `USD` is supported.
+
+    - `"USD"`
+
+  - `interval: "month" (default: "month")`
+
+    The time interval for evaluating spend against the threshold. Currently, only `month` is supported.
+
+    - `"month"`
+
+  - `threshold_amount: integer`
+
+    The monthly hard spend limit amount, in USD cents.
+
+    `minimum: 1`
+
 ### Returns
 
-- `ProjectAPIKey object { id, created_at, last_used_at, 6 more }`
+- `ProjectAPIKey object { id, created_at, last_used_at, 7 more }`
 
   Represents an individual API key in a project.
 
@@ -151,6 +174,38 @@ Content type: `application/json`
     The Unix timestamp (in seconds) when the API key expires, or null if it does not expire.
 
     `format: unixtime`
+
+  - `spend_limit: optional ProjectAPIKeySpendLimit or null`
+
+    Represents a hard spend limit configured for a project API key.
+
+    - `currency: "USD" (default: "USD")`
+
+      The currency for the threshold amount. Currently, only `USD` is supported.
+
+      - `"USD"`
+
+    - `enforcement: object { status }`
+
+      The current enforcement state of the hard spend limit.
+
+      - `status: "inactive" or "enforcing"`
+
+        The status is `enforcing` while the spend limit is blocking requests made with this API key, and `inactive` otherwise.
+
+        - `"inactive"`
+
+        - `"enforcing"`
+
+    - `interval: "month" (default: "month")`
+
+      The time interval for evaluating spend against the threshold. Currently, only `month` is supported.
+
+      - `"month"`
+
+    - `threshold_amount: integer`
+
+      The monthly hard spend limit amount, in USD cents.
 
 ### Example
 

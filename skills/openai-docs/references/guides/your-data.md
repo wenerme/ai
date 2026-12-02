@@ -141,7 +141,8 @@ The Decisions API is eligible for HIPAA use under an executed OpenAI Business As
 
 #### `/v1/images`
 
-- Image generation is Zero Data Retention compatible when using `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, `gpt-image-2.5-flare-2026-09-08`, and `gpt-image-2`.
+- On projects with Zero Data Retention (ZDR) enabled, `gpt-image-2.6-sunburst` and `gpt-image-2.6-flare` support ZDR for both image generation (`/v1/images/generations`) and image editing (`/v1/images/edits`).
+- Image generation also supports ZDR with `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, `gpt-image-2.5-flare-2026-09-08`, and `gpt-image-2`.
 
 #### `/v1/files`
 

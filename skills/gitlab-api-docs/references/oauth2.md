@@ -387,6 +387,35 @@ At this point, the device authentication flow is complete. The returned `access_
 
 A sample application that implements the client side device flow can be found at: <https://gitlab.com/johnwparent/git-auth-over-https>.
 
+### Scopes for applications with fine-grained permissions
+
+- Tier: Free, Premium, Ultimate
+- Offering: GitLab.com, GitLab Self-Managed
+
+An application can [declare fine-grained permissions](../integration/oauth_provider.md#fine-grained-permissions-for-oauth-applications).
+For these applications, the authorization code flow and the device authorization grant flow
+issue tokens with only the `granular` scope:
+
+- In the authorization code flow, GitLab ignores the `scope` that the client requests.
+- In the device authorization grant flow, the client must request a `scope` that the
+  application has, such as `granular`. GitLab issues the token with only the `granular` scope
+  after the user approves the device.
+
+A request with the token succeeds only when the declared permissions allow the action
+and the user can perform that action.
+
+For example, the token response contains:
+
+```json
+{
+    "access_token": "TOKEN",
+    "token_type": "Bearer",
+    "expires_in": 7200,
+    "scope": "granular",
+    "created_at": 1593096829
+}
+```
+
 ## Access GitLab API with `access token`
 
 The `access token` allows you to make requests to the API on behalf of a user.

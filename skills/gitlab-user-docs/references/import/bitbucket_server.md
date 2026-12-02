@@ -19,6 +19,7 @@ The Bitbucket Server importer imports a subset of items from Bitbucket Server.
 | Repository description                                                        | Yes |
 | Git repository data                                                           | Yes |
 | Pull requests, including comments, user mentions, reviewers, and merge events | Yes |
+| Pull request approvals[^approvals-from-activity]                              | Yes |
 | LFS objects                                                                   | Yes |
 | Comments on code[^doesn-allow-comments]                                                  | Yes |
 | Threads[^multiple-threading-levels]                                                           | Yes |
@@ -26,9 +27,12 @@ The Bitbucket Server importer imports a subset of items from Bitbucket Server.
 | Attachments in Markdown                                                       | No |
 | Task lists                                                                    | No |
 | Emoji reactions                                                               | No |
-| Pull request approvals                                                        | No |
 | Approval rules for pull requests                                              | No |
 
+[^approvals-from-activity]: Approvals are imported with an `approved this merge request` system note,
+    and the approver is added as a reviewer.
+    Approvals that were later removed in Bitbucket Server are still imported.
+    The  status isn't imported.
 [^doesn-allow-comments]: GitLab doesn't allow comments on arbitrary lines of code. Any out-of-bounds Bitbucket comments are inserted as
     comments in the merge request.
 [^multiple-threading-levels]: Multiple threading levels are collapsed into one thread and quotes are added as part of the original comment.

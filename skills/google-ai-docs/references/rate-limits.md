@@ -106,6 +106,88 @@ your rate limits will automatically update.
 
 Specified rate limits are not guaranteed and actual capacity may vary.
 
+### Gemini 4 Live rate limits  {% id="gemini-4-live" %}
+
+The following standard interactive rate limits apply to
+[`gemini-4-live`](/docs/models/gemini-4-live) on the
+[Gemini Live API](/docs/live-api):
+
+{% table %}
+  * Usage tier
+  * Requests per minute (RPM)
+  * Tokens per minute (TPM)
+  * Requests per day (RPD)
+
+  ---
+
+  * Free
+  * Not set
+  * 65,000
+  * Not set
+
+  ---
+
+  * Tier 1
+  * Not set
+  * 250,000
+  * Not set
+
+  ---
+
+  * Tier 2
+  * Not set
+  * 600,000
+  * Not set
+
+  ---
+
+  * Tier 3
+  * Not set
+  * 15,000,000
+  * Not set
+{% /table %}
+
+### Gemini 4 Live Translate rate limits  {% id="gemini-4-live-translate" %}
+
+The following standard interactive rate limits apply to
+[`gemini-4-live-translate`](/docs/models/gemini-4-live-translate) on the
+[Gemini Live API](/docs/live-api/live-translate):
+
+{% table %}
+  * Usage tier
+  * Requests per minute (RPM)
+  * Tokens per minute (TPM)
+  * Requests per day (RPD)
+
+  ---
+
+  * Free
+  * Not set
+  * 20,000
+  * Not set
+
+  ---
+
+  * Tier 1
+  * Not set
+  * 100,000
+  * Not set
+
+  ---
+
+  * Tier 2
+  * Not set
+  * 1,000,000
+  * Not set
+
+  ---
+
+  * Tier 3
+  * Not set
+  * 5,000,000
+  * Not set
+{% /table %}
+
 ### Gemini Omni Flash rate limits  {% id="gemini-omni-flash-rate-limits" %}
 
 The following standard interactive rate limits apply to

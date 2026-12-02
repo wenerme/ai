@@ -158,14 +158,14 @@
   "google-ai-docs/pricing.md": {
     "url": "https://ai.google.dev/gemini-api/docs/pricing",
     "skill": "google-ai-docs",
-    "size": 108782,
-    "updatedAt": "2026-12-02T08:00:02.733Z"
+    "size": 111839,
+    "updatedAt": "2026-12-02T21:26:58.468Z"
   },
   "google-ai-docs/rate-limits.md": {
     "url": "https://ai.google.dev/gemini-api/docs/rate-limits",
     "skill": "google-ai-docs",
-    "size": 12445,
-    "updatedAt": "2026-12-02T08:00:04.003Z"
+    "size": 13597,
+    "updatedAt": "2026-12-02T21:26:59.762Z"
   },
   "google-ai-docs/openai.md": {
     "url": "https://ai.google.dev/gemini-api/docs/openai",

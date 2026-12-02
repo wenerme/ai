@@ -20,6 +20,7 @@ For a list of all tools, see [GitLab MCP server tools](mcp_server_tools.md).
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/630771) to accept more than one `include` facet per call in GitLab 19.6.
 - [Removed](https://gitlab.com/gitlab-org/gitlab/-/work_items/633053) the `mr_page_size` and `mr_pagination_cursor` parameters in favor of `related_merge_requests_first` and `related_merge_requests_after` in GitLab 19.7.
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275547) to return work item details in a `features` object instead of a `widgets` list in GitLab 19.7.
+- Agent plan `content` [added](https://gitlab.com/gitlab-org/gitlab/-/work_items/633796) in GitLab 19.7 [with a feature flag](../../administration/feature_flags/_index.md) named `workplan`. Disabled by default.
 
 Retrieves a single work item (issue, epic, task, incident, objective, or key result) with its
 type, dates, assignees, labels, milestone, and parent. Optionally includes its notes, its
@@ -57,6 +58,11 @@ It paginates forward only with the `discussions_*` parameters, and a discussion
 is never split across pages.
 
 The `related_merge_requests` facet is empty for group work items such as epics.
+
+On GitLab Premium and Ultimate, when the `workplan` feature flag is enabled and you can edit the
+work item, the `agentPlan` feature in the response contains the Markdown `content` of the agent
+plan and its readiness score. Otherwise, `agentPlan` is `null`. `content` is `null` when the work
+item has no agent plan. Tools that list work items do not return agent plan content.
 
 Example:
 
@@ -233,8 +239,8 @@ one. Send only the fields you intend to set, and omit the rest. The tool names
 | `clear_weight`     | boolean           | No       | Update only. Removes the weight. Takes precedence over `weight`. Premium and Ultimate only. |
 | `status_id`        | string            | No       | Global ID of the status to set. Premium and Ultimate only. |
 | `is_fixed`         | boolean           | No       | Whether start and due dates are fixed. When `false`, dates roll up from child items and `start_date` and `due_date` are ignored. Premium and Ultimate only. |
-| `agent_plan`       | string            | No       | Markdown content of the agent plan. Premium and Ultimate only. Requires the workplan feature. |
-| `readiness_score`  | integer           | No       | Readiness score of the agent plan, from 0 to 100. Premium and Ultimate only. Requires the workplan feature. |
+| `agent_plan`       | string            | No       | Markdown content of the agent plan. Premium and Ultimate only. Requires the `workplan` feature flag. |
+| `readiness_score`  | integer           | No       | Readiness score of the agent plan, from 0 to 100. Premium and Ultimate only. Requires the `workplan` feature flag. |
 
 Example:
 

@@ -1886,6 +1886,76 @@ Revokes a user's Artifact Registry role on a resource. Names no role: a user hol
 | ---- | ---- | ----------- |
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
 
+## `artifactRegistryRpmSigningKeyCreate`
+
+- Status: Experiment
+
+- Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.
+
+Generates an RPM signing key in the Artifact Registry namespace of the organization. The first key of the namespace becomes its default. Returns a top-level error with `retry_after` in its extensions when Artifact Registry is busy generating other keys. A namespace lookup that fails because Artifact Registry is unavailable returns the same error without `retry_after`. Not available if the `artifact_registry_ui` or `artifact_registry_go_debian_rpm` feature flag is disabled.
+
+**Input type:** `ArtifactRegistryRpmSigningKeyCreateInput`
+
+### `artifactRegistryRpmSigningKeyCreate` arguments {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `algorithm` | [`ArtifactRegistryRpmSigningKeyAlgorithm`](enums.md#artifactregistryrpmsigningkeyalgorithm) | Algorithm of the key. Defaults to `RSA3072` in Artifact Registry. |
+| `name` | [`String!`](scalars.md#string) | Name of the key, 1 to 64 characters from `a-z`, `0-9`, `-` and `_`, unique among the RPM keys of the namespace. Cannot be changed after creation. |
+
+### `artifactRegistryRpmSigningKeyCreate` fields {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
+| `signingKey` | [`ArtifactRegistryRpmSigningKey`](objects.md#artifactregistryrpmsigningkey) | Signing key created. Null when the creation was not applied. |
+
+## `artifactRegistryRpmSigningKeyDelete`
+
+- Status: Experiment
+
+- Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.
+
+Permanently deletes an RPM signing key of the Artifact Registry namespace of the organization. Refused while a repository selects the key, including a deleted repository not yet purged, and while the key is the default and other keys exist. Deleting an already-absent key still succeeds, with `deleted` false. Not available if the `artifact_registry_ui` or `artifact_registry_go_debian_rpm` feature flag is disabled.
+
+**Input type:** `ArtifactRegistryRpmSigningKeyDeleteInput`
+
+### `artifactRegistryRpmSigningKeyDelete` arguments {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `id` | [`ID!`](scalars.md#id) | ID of the signing key in Artifact Registry. Not a GitLab global ID. |
+
+### `artifactRegistryRpmSigningKeyDelete` fields {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `deleted` | [`Boolean`](scalars.md#boolean) | Whether Artifact Registry deleted a key. Only meaningful when `errors` is empty. False when Artifact Registry answered not found: the key was already absent, or Artifact Registry did not resolve the namespace or the caller cannot read it. False does not mean the key is gone. |
+| `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
+
+## `artifactRegistryRpmSigningKeySetDefault`
+
+- Status: Experiment
+
+- Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.
+
+Makes an RPM signing key the default of the Artifact Registry namespace of the organization. The previous default stops being the default. Repositories keep the keys they selected. Not available if the `artifact_registry_ui` or `artifact_registry_go_debian_rpm` feature flag is disabled.
+
+**Input type:** `ArtifactRegistryRpmSigningKeySetDefaultInput`
+
+### `artifactRegistryRpmSigningKeySetDefault` arguments {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `id` | [`ID!`](scalars.md#id) | ID of the signing key in Artifact Registry. Not a GitLab global ID. |
+
+### `artifactRegistryRpmSigningKeySetDefault` fields {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
+| `signingKey` | [`ArtifactRegistryRpmSigningKey`](objects.md#artifactregistryrpmsigningkey) | Signing key, now the default. Null when the change was not applied. |
+
 ## `artifactRegistryUpstreamRepositoryDissociate`
 
 - Status: Experiment
@@ -16508,6 +16578,28 @@ Reorders a work item.
 | ---- | ---- | ----------- |
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
 | `workItem` | [`WorkItem`](objects.md#workitem) | Work item after mutation. |
+
+## `workforceSyncCreate`
+
+- Status: Experiment
+
+- Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.
+
+Starts a sync of the workforce hierarchy of a group from its Workday integration. A sync that is already queued or running runs once more after it finishes. Available only on GitLab.com, and only if the `workday_integration` feature flag is enabled. Ultimate only.
+
+**Input type:** `WorkforceSyncCreateInput`
+
+### `workforceSyncCreate` arguments {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `groupPath` | [`ID!`](scalars.md#id) | Full path of the top-level group to sync. |
+
+### `workforceSyncCreate` fields {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
 
 ## `workspaceCreate`
 

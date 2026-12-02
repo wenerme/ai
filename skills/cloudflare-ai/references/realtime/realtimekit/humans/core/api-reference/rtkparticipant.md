@@ -28,6 +28,8 @@ const participantsNamedJohn = meeting.participants.active.toArray()
 
 - [RTKParticipant](#module_RTKParticipant)
   - [.id](#module_RTKParticipant+id)
+  - [.peerIdBeforeReconnect](#module_RTKParticipant+peerIdBeforeReconnect)
+  - [.replacedByPeerId](#module_RTKParticipant+replacedByPeerId)
   - [.userId](#module_RTKParticipant+userId)
   - [.name](#module_RTKParticipant+name)
   - [.picture](#module_RTKParticipant+picture)
@@ -52,10 +54,24 @@ const participantsNamedJohn = meeting.participants.active.toArray()
   - [.disableVideo()](#module_RTKParticipant+disableVideo)
   - [.registerVideoElement(videoElem)](#module_RTKParticipant+registerVideoElement)
   - [.deregisterVideoElement(\[videoElem\])](#module_RTKParticipant+deregisterVideoElement)
+  - [.registerScreenshareVideoElement(videoElem)](#module_RTKParticipant+registerScreenshareVideoElement)
+  - [.deregisterScreenshareVideoElement(videoElem)](#module_RTKParticipant+deregisterScreenshareVideoElement)
 
 ### participant.id
 
 The peer ID of the participant. The participants are indexed by this ID in the participant map.
+
+**Kind**: instance property of [`RTKParticipant`](#module_RTKParticipant)
+
+### participant.peerIdBeforeReconnect
+
+The peer ID this participant used before reconnecting, when available.
+
+**Kind**: instance property of [`RTKParticipant`](#module_RTKParticipant)
+
+### participant.replacedByPeerId
+
+The peer ID that replaced this participant after they reconnected, when available.
 
 **Kind**: instance property of [`RTKParticipant`](#module_RTKParticipant)
 
@@ -193,6 +209,8 @@ Disables video for this participant. Requires the permission to disable video fo
 
 ### participant.registerVideoElement(videoElem)
 
+Plays the participant's video in the video element and keeps it updated. A video element that is already registered in the meeting is ignored.
+
 **Kind**: instance method of [`RTKParticipant`](#module_RTKParticipant)
 
 | Param | Type |
@@ -201,11 +219,33 @@ Disables video for this participant. Requires the permission to disable video fo
 
 ### participant.deregisterVideoElement(\[videoElem])
 
+Stops rendering the participant's video onto the video element. Does nothing unless a registered video element is passed.
+
 **Kind**: instance method of [`RTKParticipant`](#module_RTKParticipant)
 
 | Param | Type |
 | --- | --- |
 | \[videoElem] | `HTMLVideoElement` |
+
+### participant.registerScreenshareVideoElement(videoElem)
+
+Plays the participant's screenshare in the video element and keeps it updated. The element is also shown in Picture-in-Picture, above the participant videos. A video element that is already registered in the meeting is ignored.
+
+**Kind**: instance method of [`RTKParticipant`](#module_RTKParticipant)
+
+| Param | Type |
+| --- | --- |
+| videoElem | `HTMLVideoElement` |
+
+### participant.deregisterScreenshareVideoElement(videoElem)
+
+Stops updating the video element and removes it from Picture-in-Picture. Does nothing unless a registered video element is passed.
+
+**Kind**: instance method of [`RTKParticipant`](#module_RTKParticipant)
+
+| Param | Type |
+| --- | --- |
+| videoElem | `HTMLVideoElement` |
 
 Was this helpful?
 
@@ -216,5 +256,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/realtime/realtimekit/humans/core/api-reference/rtkparticipant/#page","headline":"RTKParticipant","url":"https://developers.cloudflare.com/realtime/realtimekit/humans/core/api-reference/rtkparticipant/","inLanguage":"en","image":"https://developers.cloudflare.com/realtime/realtimekit/humans/core/api-reference/rtkparticipant/og.png?v=a0b6cad539205d2f","dateModified":"2026-10-19","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/realtime/realtimekit/humans/core/api-reference/rtkparticipant/#page","headline":"RTKParticipant","url":"https://developers.cloudflare.com/realtime/realtimekit/humans/core/api-reference/rtkparticipant/","inLanguage":"en","image":"https://developers.cloudflare.com/realtime/realtimekit/humans/core/api-reference/rtkparticipant/og.png?v=a0b6cad539205d2f","dateModified":"2026-12-02","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

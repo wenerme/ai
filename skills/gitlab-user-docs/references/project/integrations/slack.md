@@ -156,7 +156,7 @@ The following triggers are available for Slack notifications:
 | **Issue**                                                                 | A work item is created, closed, or reopened. |
 | **Incident**                                                              | An incident is created, closed, or reopened. |
 | **Confidential issue**                                                    | A confidential work item is created, closed, or reopened. |
-| **Merge request**                                                         | A merge request is created, merged, approved, closed, or reopened. |
+| **Merge request**                                                         | A merge request is created, merged, approved, closed, or reopened, or its [reviewers change](#trigger-notifications-for-reviewer-changes). |
 | **Note**                                                                  | A comment is added. |
 | **Confidential note**                                                     | An internal note or comment on a confidential work item is added. |
 | **Tag push**                                                              | A new tag is pushed to the repository or removed. |
@@ -181,6 +181,24 @@ To trigger a [notification event](#triggers-for-slack-notifications) for a group
 
 Notifications are triggered only if all direct group members have permission to view the resource
 (for example, merge request) where the mention is made. A notification will only be sent to at most 3 groups per event.
+
+## Trigger notifications for reviewer changes
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/517047) in GitLab 19.5 [with a feature flag](../../../administration/feature_flags/_index.md) named `chat_notify_reviewer_change`. Disabled by default.
+
+> [!flag]
+> The availability of this feature is controlled by a feature flag.
+> For more information, see the history.
+
+To receive these notifications, turn on the **Merge request** [trigger](#triggers-for-slack-notifications).
+GitLab sends a notification when someone:
+
+- Requests a review from a user, or requests a review again.
+- Removes a reviewer.
+- Removes all reviewers.
+
+Except when someone removes all reviewers, the notification names the affected reviewers.
+Other changes to a merge request, like a new title or description, do not send a notification.
 
 ## Troubleshooting
 

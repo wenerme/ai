@@ -71,6 +71,8 @@ The **Incidents** and **IRM** sections of the [Service Center view](https://graf
 > Note
 >
 > Links that open another app with a filtered view, such as **See all alerts** in the **Alerting** section, filter by the service identifier only. Resources that match only an additional identifier appear in Service Center, but not in the linked view.
+>
+> The exception is **See all IRM Insights**, which also filters by additional identifiers with the key `service_name`. The IRM insights page can’t filter by other label keys, so for those identifiers the IRM panel shows more data than the linked page.
 
 To find services by additional identifier, use **Filter by identifier** in the service list. For more information, refer to [Find and organize services](https://grafana.com/docs/grafana-cloud/alerting-and-irm/service-center/find-and-organize-services/#search-and-filter-the-service-list).
 

@@ -145,6 +145,7 @@ The following API resources are available in the project context:
 | [Vulnerability archive export](vulnerability_archive_exports.md)               | `/security/projects/:id/vulnerability_archive_exports` |
 | [Vulnerability exports](vulnerability_exports.md)                              | `/projects/:id/vulnerability_exports` |
 | [Vulnerability findings](vulnerability_findings.md)                            | `/projects/:id/vulnerability_findings` |
+| [Work items](https://api.gitlab.com/rest/#tag/work-items)                      | `/projects/:id/-/work_items` (also available for groups and standalone) |
 
 ## Group resources
 
@@ -207,6 +208,7 @@ The following API resources are available in the group context:
 | [Secrets Manager](secrets_manager.md)                          | `/groups/:id/secrets_manager/access_token` (also available for projects) |
 | [Service accounts](service_accounts.md)                        | `/groups/:id/service_accounts` (also available for projects and standalone) |
 | [Virtual registries cleanup policies](virtual_registries_cleanup_policies.md) | `/groups/:id/-/virtual_registries/cleanup/policy` |
+| [Work items](https://api.gitlab.com/rest/#tag/work-items)      | `/groups/:id/-/work_items` (also available for projects and standalone) |
 
 ## Standalone resources
 
@@ -291,6 +293,7 @@ The following API resources are available outside of project and group contexts 
 | [User tokens](user_tokens.md)                                                                | `/users/:user_id/personal_access_tokens` |
 | [Users](users.md)                                                                            | `/users` |
 | [Web commits](web_commits.md)                                                                | `/web_commits/public_key` |
+| [Work items](https://api.gitlab.com/rest/#tag/work-items)                                    | `/namespaces/:id/-/work_items` (also available for groups and projects) |
 
 ## Template resources
 

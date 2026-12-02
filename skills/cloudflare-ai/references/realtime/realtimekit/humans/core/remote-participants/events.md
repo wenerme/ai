@@ -33,7 +33,7 @@ These events allow you to monitor changes to the grid.
 
 ### View mode change
 
-Triggered when the view mode changes between `ACTIVE_GRID` and `PAGINATED`.
+Triggered when the view mode changes to `ACTIVE_GRID`, `PAGINATED`, or `MANUAL`. For more information, refer to [View modes](https://developers.cloudflare.com/realtime/realtimekit/humans/core/view-modes/).
 
 ```js
 meeting.participants.on(
@@ -44,7 +44,7 @@ meeting.participants.on(
 );
 ```
 
-Triggered when the view mode changes between `ACTIVE_GRID` and `PAGINATED`.
+Triggered when the view mode changes to `ACTIVE_GRID`, `PAGINATED`, or `MANUAL`. For more information, refer to [View modes](https://developers.cloudflare.com/realtime/realtimekit/humans/core/view-modes/).
 
 ```jsx
 const viewMode = useRealtimeKitSelector((m) => m.participants.viewMode);
@@ -736,11 +736,11 @@ meeting.participants.joined.on(
 ```
 
 ```jsx
-import { useRealtimeKitClient } from "@cloudflare/realtimekit-react";
+import { useRealtimeKitMeeting } from "@cloudflare/realtimekit-react";
 import { useEffect } from "react";
 
 function ParticipantAudioListener({ participantId }) {
-	const [meeting] = useRealtimeKitClient();
+	const { meeting } = useRealtimeKitMeeting();
 
 	useEffect(() => {
 		if (!meeting) return;
@@ -811,11 +811,11 @@ meeting.addParticipantEventListener(self)
 ```
 
 ```tsx
-import { useRealtimeKitClient } from "@cloudflare/realtimekit-react-native";
+import { useRealtimeKitMeeting } from "@cloudflare/realtimekit-react-native";
 import { useEffect } from "react";
 
 function ParticipantAudioListener({ participantId }) {
-	const [meeting] = useRealtimeKitClient();
+	const { meeting } = useRealtimeKitMeeting();
 
 	useEffect(() => {
 		if (!meeting) return;
@@ -856,5 +856,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/realtime/realtimekit/humans/core/remote-participants/events/#page","headline":"Events","description":"Events emitted by RealtimeKit participants for join, leave, pin, and grid changes.","url":"https://developers.cloudflare.com/realtime/realtimekit/humans/core/remote-participants/events/","inLanguage":"en","image":"https://developers.cloudflare.com/realtime/realtimekit/humans/core/remote-participants/events/og.png?v=dcd0b2d5addfa5ab","dateModified":"2026-10-19","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/realtime/realtimekit/humans/core/remote-participants/events/#page","headline":"Events","description":"Events emitted by RealtimeKit participants for join, leave, pin, and grid changes.","url":"https://developers.cloudflare.com/realtime/realtimekit/humans/core/remote-participants/events/","inLanguage":"en","image":"https://developers.cloudflare.com/realtime/realtimekit/humans/core/remote-participants/events/og.png?v=dcd0b2d5addfa5ab","dateModified":"2026-12-02","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

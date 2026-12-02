@@ -30,6 +30,17 @@ A new GA release for the Windows Cloudflare One Client is now available on the [
 
 This hotfix resolves a regression specific to client versions 2026.7.1343.0 - 2026.9.3927.0 on Windows, where the in-app captive portal login window did not appear after a captive portal was detected, and selecting Open login page had no effect.
 
+## 2026-12-01
+
+[Cloudflare Network Firewall](https://developers.cloudflare.com/cloudflare-network-firewall/) [Magic Transit](https://developers.cloudflare.com/magic-transit/) [Cloudflare WAN](https://developers.cloudflare.com/cloudflare-wan/)
+
+
+**Rate limiting supported in Unified Routing**
+
+[Cloudflare Advanced Network Firewall](https://developers.cloudflare.com/cloudflare-network-firewall/) rate limiting is now supported for accounts using [Unified Routing](https://developers.cloudflare.com/cloudflare-wan/reference/traffic-steering/#unified-routing) mode. This feature requires a Cloudflare Advanced Network Firewall subscription.
+
+For the full list of current beta limitations, refer to [Traffic steering beta limitations](https://developers.cloudflare.com/cloudflare-wan/reference/traffic-steering/#check-feature-availability-before-upgrading).
+
 ## 2026-11-30
 
 [Cloudflare One Client](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/)
@@ -223,6 +234,28 @@ This release includes the following highlights:
 
 For Zero Trust documentation, see: https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/
  For Consumer documentation, see: https://developers.cloudflare.com/warp-client/
+
+## 2026-11-30
+
+[Load Balancing](https://developers.cloudflare.com/load-balancing/) [Data Localization Suite](https://developers.cloudflare.com/data-localization/)
+
+
+**Load balancing analytics available with Customer Metadata Boundary set to EU**
+
+[Load balancing analytics](https://developers.cloudflare.com/load-balancing/reference/load-balancing-analytics/) are now available for accounts with [Customer Metadata Boundary](https://developers.cloudflare.com/data-localization/metadata-boundary/) set to `EU`.
+
+Previously, load balancing analytics were only available in the US region, so the **Load Balancing Analytics** views were empty for accounts with Customer Metadata Boundary set to `EU`. Request analytics and endpoint health events for these accounts are now stored in, and served from, the EU.
+
+For accounts with Customer Metadata Boundary set to `EU`:
+
+- **Request analytics** are available in the dashboard and the API. **Overview** and **Latency** in **Traffic** > **Load Balancing Analytics** are populated, and the `loadBalancingRequestsAdaptive` and `loadBalancingRequestsAdaptiveGroups` datasets are available in the [GraphQL Analytics API](https://developers.cloudflare.com/analytics/graphql-api/).
+- **Health events** are available in the dashboard and the API. The **Logs** view in **Traffic** > **Load Balancing Analytics** is populated, and the account-scoped [`lbHealthEvents` and `lbHealthEntitiesGroups`](https://developers.cloudflare.com/load-balancing/reference/load-balancing-analytics/#health-events) datasets are available in the GraphQL Analytics API.
+
+Analytics for time ranges before this change might be incomplete or unavailable for these accounts.
+
+Accounts with Customer Metadata Boundary set to `US`, and accounts without Customer Metadata Boundary, are unaffected.
+
+For more details, refer to [Load Balancing with the Data Localization Suite](https://developers.cloudflare.com/data-localization/how-to/load-balancing/#customer-metadata-boundary).
 
 ## 2026-11-25
 

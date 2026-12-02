@@ -7,7 +7,7 @@ keywords: Ultralytics, YOLO, YOLO26, YOLO11, object detection, image segmentatio
 
 <div align="center">
 
-<a href="https://www.ultralytics.com/yolo/yolo27" target="_blank">[Ultralytics YOLO banner]</a>
+<a href="https://www.ultralytics.com/vlm" target="_blank">[Ultralytics VLM banner]</a>
 
 </div>
 

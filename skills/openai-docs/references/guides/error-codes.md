@@ -19,6 +19,7 @@ This guide includes an overview on error codes you might see from both the [API]
 | 429 - Slow down                                              | **Type:** `rate_limit_error` <br /> **Code:** `slow_down` <br /> **Cause:** Your request rate increased too quickly. <br /> **Solution:** Follow the `Retry-After` header when it's present, reduce your request rate, and increase it gradually.                                                 |
 | 429 - Organization spend limit reached                       | **Code:** `organization_spend_limit_exceeded` <br /> **Cause:** Your organization reached its enforced spend limit. <br /> **Solution:** Increase or remove your [organization spend limit](https://platform.openai.com/settings/organization/limits).                                            |
 | 429 - Project spend limit reached                            | **Code:** `project_spend_limit_exceeded` <br /> **Cause:** Your project reached its enforced spend limit. <br /> **Solution:** Increase or remove the spend limit in your [project settings](https://platform.openai.com/settings/).                                                              |
+| 429 - API key spend limit reached                            | **Code:** `api_key_spend_limit_exceeded` <br /> **Cause:** Your project API key reached its monthly hard spend limit. <br /> **Solution:** Increase or remove the key's limit in [API key settings](https://platform.openai.com/settings/organization/api-keys), or wait for the monthly reset.   |
 | 429 - Organization usage limit reached                       | **Code:** `organization_usage_limit_exceeded` <br /> **Cause:** Your organization reached its OpenAI-assigned usage limit. <br /> **Solution:** Request a higher [approved usage limit](https://platform.openai.com/settings/organization/limits) or [contact support](https://help.openai.com/). |
 | 500 - The server had an error while processing your request  | **Cause:** Issue on our servers. <br /> **Solution:** Retry your request after a brief wait and contact us if the issue persists. Check the [status page](https://status.openai.com/).                                                                                                            |
 | 503 - Model temporarily overloaded                           | **Type:** `service_unavailable_error` <br /> **Code:** `server_is_overloaded` <br /> **Cause:** The requested model is temporarily overloaded. <br /> **Solution:** Follow the `Retry-After` header when it's present, then retry your request.                                                   |
@@ -203,10 +204,23 @@ To restore API access, increase or remove the limit in your [project settings](h
 
 
 
+### 429 - API key spend limit reached
+
+
+The `api_key_spend_limit_exceeded` error indicates that the project API key used for the request reached its monthly hard [spend limit](https://developers.openai.com/api/docs/guides/spend-limits). Other API keys can continue unless a project or organization limit is also reached.
+
+To restore API access, increase or remove the key's limit in [API key settings](https://platform.openai.com/settings/organization/api-keys), or ask an organization owner for help. Otherwise, access resumes after the monthly limit resets.
+
+
+
+
+
+
+
 ### 429 - Organization usage limit reached
 
 
-The `organization_usage_limit_exceeded` error indicates that your organization reached its OpenAI-assigned monthly [usage limit](https://developers.openai.com/api/docs/guides/rate-limits#usage-tiers). This limit is separate from organization and project spend limits that you configure.
+The `organization_usage_limit_exceeded` error indicates that your organization reached its OpenAI-assigned monthly [usage limit](https://developers.openai.com/api/docs/guides/rate-limits#usage-tiers). This limit is separate from organization, project, and API key spend limits that you configure.
 
 To restore API access, request a higher [approved usage limit](https://platform.openai.com/settings/organization/limits) or [contact support](https://help.openai.com/).
 

@@ -46,6 +46,12 @@ Use the flag for your package manager:
   and `npmAlwaysAuth` in `~/.yarnrc.yml`, for Yarn 2 and later. Set
   an `npmRegistryServer` that matches `--registry`. Rewriting the
   file can change its formatting, like indentation, blank lines, and line endings.
+- `--go`: writes a `machine` entry for the registry's host
+  and port in `~/.netrc`, or `NETRC`, replacing any earlier
+  entry for it. The registry must use `https`, because the go
+  command sends credentials only over HTTPS. You still need to set
+  `GOPROXY` to the registry, `GONOPROXY=none`, and
+  `GONOSUMDB` to your private module path prefixes.
 - `--sbt`: writes a `credentials +=` line in
   `~/.sbt/1.0/credentials.sbt`, which sbt 1.x reads, and the
   same line in `2/credentials.sbt` in the sbt 2.x global base,
@@ -70,17 +76,36 @@ Use the flag for your package manager:
   so run it as root. Root needs its own GitLab credential, because
   `sudo` resets `HOME` and drops `GITLAB_TOKEN`. Run
   `sudo glab auth login` first, or pass
-  `sudo --preserve-env=GITLAB_TOKEN`. `--registry` is the
+  `sudo --preserve-env=GITLAB_TOKEN,GITLAB_HOST`. `glab`
+  sends `GITLAB_TOKEN` only to the default host, so set
+  `GITLAB_HOST` to your GitLab host unless it is GitLab.com.
+  `--registry` is the
   https URL of the Debian repository,
-  which ends in `/{namespace}/debian/{repository}`. On a
-  terminal, the command prints the `.sources` entry to add. You choose its suite and
+  which ends in `/{namespace}/debian/{repository}`. The command
+  also downloads the repository's public keys from `key.asc` into
+  `/etc/apt/keyrings/{repository}.asc`. Before it writes them, it
+  checks every key against the fingerprints of the repository's
+  selected signing keys. It reads those fingerprints from the Artifact
+  Registry API, which needs the `read_repository` permission. To
+  skip the read, pass each fingerprint the Artifact Registry UI shows
+  with `--key-fingerprint`. Each run downloads the keys again.
+  With fingerprints from the API, a key rotation needs no extra step.
+  With `--key-fingerprint`, the flags must name exactly the keys
+  `key.asc` serves, so every run fails the key check during a
+  rotation until you change them: add the new key's fingerprint when
+  `key.asc` starts to serve it, and remove the old one when it
+  stops. The same goes for the flags in the timer or cron line. When
+  the keyring already exists, a failed key check is a warning: the
+  command keeps the old keyring and still succeeds. On a terminal, the
+  command prints the `.sources` entry to add. You choose its suite and
   component. The files are named after the repository only, so one
   machine can use one repository of each name: logging in to a second
   repository with the same name, in another namespace or on another
   host, replaces the first one's files. It also prints
   a systemd service and timer that re-run the command every third of
   `--duration` and after a resume from suspend, and retry a
-  failed run after 30 seconds. The retry needs systemd 244 or later.
+  failed run after 30 seconds, at most five starts in each interval.
+  The retry needs systemd 244 or later.
   The timer cannot see
   this login's `GITLAB_TOKEN` or a token in the keyring. It
   reads a token from glab's configuration file, which
@@ -101,8 +126,20 @@ Token lifetime:
 - `--docker` exchanges a fresh token on every pull or push,
   so `--duration` does not apply.
 - `--dnf` always requests a 12-hour token, so
-  `--duration` does not apply. Nothing refreshes it: run the
-  command again before it expires.
+  `--duration` does not apply. On a host running systemd, it
+  installs `glab-dnf-{repository}.timer`, which
+  refreshes the token every 4 hours, and updates the key file when
+  the repository's keys change, as in a key rotation. The timer
+  runs this `glab` as root with the same configuration
+  directory, so keep both where they are. It refuses either one if a
+  user other than root could change it, because that user would get
+  root. It does not see proxy or CA variables, such as
+  `HTTPS_PROXY`, from the shell you log in from: set the
+  `proxy` and `ca_cert` keys in glab's configuration
+  instead. Login runs the timer's service once and fails if that
+  refresh fails. Pass `--no-refresh-timer` to skip the timer,
+  for example in a container, or to remove one an earlier login
+  installed, and run the command again before the token expires.
 - Every other flag writes one token, and nothing refreshes it. Run
   the command again before `--duration` elapses, or, for
   `--apt`, install the systemd timer it prints. The default
@@ -128,7 +165,7 @@ Registry and alias selection:
   wrong token and the error only surfaces on the next pull.
 - `--registry-alias` applies to `--maven` and
   `--gradle` only, because `--npm`, `--sbt`,
-  and `--yarn` key their entries on `--registry`
+  `--go`, and `--yarn` key their entries on `--registry`
   itself.
   For `--gradle`, use an alias that is a valid identifier
   in your build script: the default is derived from the registry
@@ -168,8 +205,11 @@ glab artifact-registry login --yarn --registry https://ar.example.com --duration
 # Configure sbt to authenticate against a registry for two hours
 glab artifact-registry login --sbt --registry https://ar.example.com --duration 2h
 
+# Configure Go to authenticate against a Go repository for two hours
+glab artifact-registry login --go --registry https://ar.example.com/acme/go/modules --duration 2h
+
 # Configure apt to authenticate against a Debian repository for two hours
-sudo --preserve-env=GITLAB_TOKEN glab artifact-registry login --apt --registry https://ar.example.com/acme/debian/apt-internal --duration 2h
+sudo --preserve-env=GITLAB_TOKEN,GITLAB_HOST glab artifact-registry login --apt --registry https://ar.example.com/acme/debian/apt-internal --duration 2h
 
 # Configure Maven through a settings.xml passed to mvn with -s
 glab artifact-registry login --maven --registry https://ar.example.com --config-file ~/.m2/ci-settings.xml
@@ -185,24 +225,29 @@ npm_config_userconfig: the .npmrc written by --npm. Defaults to ~/.npmrc.
 SBT_CONFIG_HOME: the sbt 2.x global base; --sbt writes 2/credentials.sbt in it. Defaults to $XDG_CONFIG_HOME/sbt, else ~/.config/sbt. On Windows, the sbt.bat of sbt 2.x overrides it with %LOCALAPPDATA%\sbt. --sbt skips a blank or relative value of this variable and the next two.
 XDG_CONFIG_HOME: used by --sbt for the sbt 2.x base when SBT_CONFIG_HOME is unset. Not read on Windows.
 LOCALAPPDATA: on Windows, used by --sbt in place of XDG_CONFIG_HOME, and for the base the sbt.bat of sbt 2.x passes.
+NETRC: the file written by --go. Defaults to ~/.netrc, or on Windows an existing ~/_netrc.
+GLAB_CONFIG_DIR: the configuration directory the --dnf refresh timer reads. --dnf writes the one in effect at login into the timer's service.
 ```
 
 ## Options
 
 ```plaintext
-      --apt                     Configure apt to authenticate against a Debian repository. Linux only. Writes /etc/apt/auth.conf.d/{repository}.conf, so run it as root.
-      --config-file string      File to write (Maven/sbt only). Defaults to ~/.m2/settings.xml for --maven and the sbt 1.x and 2.x global bases for --sbt, where it replaces every file --sbt writes.
-      --dnf                     Configure dnf for an RPM repository. Writes under /etc/yum.repos.d, /etc/dnf/vars, and /etc/pki/rpm-gpg, so it needs root.
-      --docker                  Configure Docker to authenticate against the registry. Writes to $DOCKER_CONFIG, or ~/.docker when it is unset.
-      --duration duration       How long the exchanged token should remain valid. Ignored for --docker and --dnf. (default 15m0s)
-      --gradle                  Configure Gradle to authenticate against the registry. Writes to ~/.gradle/gradle.properties.
-      --hostname string         GitLab hostname to request the token from. Defaults to the configured GitLab instance.
-      --maven                   Configure Maven to authenticate against the registry. Writes to ~/.m2/settings.xml.
-      --npm                     Configure npm to authenticate against the registry. Writes to ~/.npmrc.
-      --registry string         Registry to authenticate against. For --docker, a bare hostname; for --dnf, the repository URL; for others, typically a URL.
-      --registry-alias string   Alias/ID to register the registry under (Maven/Gradle only). Defaults to a name derived from --registry.
-      --sbt                     Configure sbt to authenticate against the registry. Writes credentials.sbt to the sbt 1.x and 2.x global bases.
-      --yarn                    Configure Yarn 2 or later to authenticate against the registry. Writes to ~/.yarnrc.yml. For Yarn 1, use --npm.
+      --apt                           Configure apt to authenticate against a Debian repository. Linux only. Writes /etc/apt/auth.conf.d/{repository}.conf and /etc/apt/keyrings/{repository}.asc, so run it as root.
+      --config-file string            File to write (Maven/sbt only). Defaults to ~/.m2/settings.xml for --maven and the sbt 1.x and 2.x global bases for --sbt, where it replaces every file --sbt writes.
+      --dnf                           Configure dnf for an RPM repository. Writes under /etc/yum.repos.d, /etc/dnf/vars, /etc/pki/rpm-gpg, and, for its refresh timer, /etc/systemd/system, so it needs root.
+      --docker                        Configure Docker to authenticate against the registry. Writes to $DOCKER_CONFIG, or ~/.docker when it is unset.
+      --duration duration             How long the exchanged token should remain valid. Ignored for --docker and --dnf. (default 15m0s)
+      --go                            Configure Go to authenticate against the registry. Writes to $NETRC, or ~/.netrc when it is unset (an existing ~/_netrc on Windows).
+      --gradle                        Configure Gradle to authenticate against the registry. Writes to ~/.gradle/gradle.properties.
+      --hostname string               GitLab hostname to request the token from. Defaults to the configured GitLab instance.
+      --key-fingerprint stringArray   Fingerprint of a repository signing key to trust (apt only). Repeat for each selected key. Skips reading the fingerprints from the Artifact Registry API, which needs read_repository.
+      --maven                         Configure Maven to authenticate against the registry. Writes to ~/.m2/settings.xml.
+      --no-refresh-timer              With --dnf, do not install the systemd timer that refreshes the token, and remove one an earlier login installed.
+      --npm                           Configure npm to authenticate against the registry. Writes to ~/.npmrc.
+      --registry string               Registry to authenticate against. For --docker, a bare hostname; for --dnf, the repository URL; for others, typically a URL.
+      --registry-alias string         Alias/ID to register the registry under (Maven/Gradle only). Defaults to a name derived from --registry.
+      --sbt                           Configure sbt to authenticate against the registry. Writes credentials.sbt to the sbt 1.x and 2.x global bases.
+      --yarn                          Configure Yarn 2 or later to authenticate against the registry. Writes to ~/.yarnrc.yml. For Yarn 1, use --npm.
 ```
 
 ## Options inherited from parent commands

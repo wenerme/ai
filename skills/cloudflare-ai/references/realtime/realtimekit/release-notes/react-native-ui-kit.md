@@ -19,6 +19,18 @@ image: https://developers.cloudflare.com/realtime/realtimekit/release-notes/reac
 
 [Subscribe to RSS](https://developers.cloudflare.com/realtime/realtimekit/release-notes/react-native-ui-kit/index.xml)
 
+## 2026-12-02
+
+**RealtimeKit React Native UI Kit 2.0.1**
+
+**Compatibility:** Works best with RealtimeKit React Native Core 2.1.0 or later.
+
+**Fixes**
+
+- Fixed long participant names overflowing name tags and displacing controls in the participants list.
+- Fixed `activeTabUpdate` listeners remaining attached after the highlighted grid unmounts.
+- Fixed participant video streams leaking when tracks change or video views unmount.
+
 ## 2026-07-08
 
 **RealtimeKit React Native UI Kit 2.0.0**

@@ -43,8 +43,9 @@ terraform {
 }
 
 provider "grafana" {
-  url  = "<grafana-url>"
-  auth = "<auth-token>"
+  url      = "<grafana-url>"
+  auth     = "<auth-token>"
+  stack_id = "<stack-id>"
 }
 ```
 
@@ -52,6 +53,9 @@ Replace the following placeholders:
 
 - `<grafana-url>` with the URL of your Grafana instance.
 - `<auth-token>` with the service account token you created.
+- `<stack-id>` with the numeric ID of your Grafana Cloud stack.
+
+The `stack_id` is required to provision services in your Grafana Cloud stack. Alternatively, set the `GRAFANA_STACK_ID` environment variable instead of configuring `stack_id` in the provider block.
 
 For other authentication options, refer to the [provider authentication documentation](https://registry.terraform.io/providers/grafana/grafana/latest/docs#authentication).
 

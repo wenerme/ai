@@ -1,22 +1,21 @@
 ---
 title: "Find and organize services | Grafana Plugins documentation"
-description: "Use the Service Center home page and service list to find services, filter them by team or identifier, star the services you care about, and share filtered views."
+description: "Use the Service Center service list to find services, filter them by team or identifier, star the services you care about, and share filtered views."
 ---
 
 > For a curated documentation index, see [llms.txt](/llms.txt). For the complete documentation index, see [llms-full.txt](/llms-full.txt).
 
 # Find and organize services
 
-As your service catalog grows, use the Service Center home page and service list to get to the services you care about. You can search and filter the list, star services, return to services you viewed recently, and share a filtered view with your team.
+As your service catalog grows, use the Service Center service list to get to the services you care about. You can search and filter the list, star services, return to services you viewed recently, and share a filtered view with your team.
 
-## Start from the home page
+## Start from the service list
 
-When you navigate to **Alerts &amp; IRM** &gt; **Service Center**, Service Center opens on the **Home** page. The home page links to the main ways to work with services:
+When you navigate to **Alerts &amp; IRM** &gt; **Service Center**, Service Center opens on the **Services** page, which lists your services. If you haven’t created any services yet, the page shows the main ways to get started:
 
-- **View services**: Open the service list.
-- **Create a service**: [Create a single service](https://grafana.com/docs/grafana-cloud/alerting-and-irm/service-center/create-a-service/). This card appears only if you have the Editor or Admin role.
 - **Discover services**: [Find and create services](https://grafana.com/docs/grafana-cloud/alerting-and-irm/service-center/discover-services/) from the labels on your SLOs, alerts, dashboards, incidents, and synthetic checks.
-- **Import from Backstage**: [Import services](https://grafana.com/docs/grafana-cloud/alerting-and-irm/service-center/create-a-service/#import-services-from-backstage) from your Backstage software catalog.
+- **Create service**: [Create a single service](https://grafana.com/docs/grafana-cloud/alerting-and-irm/service-center/create-a-service/). This button appears only if you have the Editor or Admin role.
+- **Import from Backstage**: [Import services from your Backstage catalog](https://grafana.com/docs/grafana-cloud/alerting-and-irm/service-center/create-a-service/#import-services-from-backstage) and keep them synchronized with Service Center.
 
 ## Search and filter the service list
 

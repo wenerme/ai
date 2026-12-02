@@ -5,7 +5,7 @@ description: "Browse LLM Gateway model IDs, capabilities, context windows, and p
 
 # [LLM Gateway logo]LLM Gateway
 
-Access 515 LLM Gateway models through Mastra's model router. Authentication is handled automatically using the `LLMGATEWAY_API_KEY` environment variable.
+Access 519 LLM Gateway models through Mastra's model router. Authentication is handled automatically using the `LLMGATEWAY_API_KEY` environment variable.
 
 Learn more in the [LLM Gateway documentation](https://llmgateway.io/docs).
 
@@ -1768,6 +1768,18 @@ for await (const chunk of stream) {
     "outputCost": 0.5
   },
   {
+    "model": "llmgateway-providers/baidu/glm-5.4",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": true,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 131072,
+    "inputCost": 1.4,
+    "outputCost": 4.4
+  },
+  {
     "model": "llmgateway-providers/baidu/kimi-k3",
     "imageInput": true,
     "audioInput": false,
@@ -2584,6 +2596,18 @@ for await (const chunk of stream) {
     "outputCost": 0.5
   },
   {
+    "model": "llmgateway-providers/fireworks/hy4-flash",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 524288,
+    "maxOutput": 131072,
+    "inputCost": 0.07,
+    "outputCost": 0.281
+  },
+  {
     "model": "llmgateway-providers/fireworks/kimi-k3",
     "imageInput": true,
     "audioInput": false,
@@ -3108,8 +3132,8 @@ for await (const chunk of stream) {
     "reasoning": true,
     "contextWindow": 131072,
     "maxOutput": 32766,
-    "inputCost": 0.15,
-    "outputCost": 0.75
+    "inputCost": 0.33,
+    "outputCost": 0.71
   },
   {
     "model": "llmgateway-providers/groq/gpt-oss-20b",
@@ -3120,8 +3144,8 @@ for await (const chunk of stream) {
     "reasoning": true,
     "contextWindow": 131072,
     "maxOutput": 32766,
-    "inputCost": 0.1,
-    "outputCost": 0.5
+    "inputCost": 0.17,
+    "outputCost": 0.36
   },
   {
     "model": "llmgateway-providers/inference.net/deepseek-v4-flash",
@@ -5020,6 +5044,18 @@ for await (const chunk of stream) {
     "outputCost": 0.25
   },
   {
+    "model": "llmgateway-providers/scx-ai-gp/glm-5.4",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": true,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1000000,
+    "maxOutput": 128000,
+    "inputCost": 1.4,
+    "outputCost": 4.4
+  },
+  {
     "model": "llmgateway-providers/scx-ai-gp/kimi-k2.7-code",
     "imageInput": true,
     "audioInput": false,
@@ -6182,6 +6218,18 @@ for await (const chunk of stream) {
     "maxOutput": 131072,
     "inputCost": 0.37,
     "outputCost": 1.25
+  },
+  {
+    "model": "llmgateway-providers/zai/glm-5.4",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": true,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1000000,
+    "maxOutput": 131072,
+    "inputCost": 1.4,
+    "outputCost": 4.4
   }
 ]}
 />
@@ -6220,7 +6268,7 @@ const agent = new Agent({
   model: ({ requestContext }) => {
     const useAdvanced = requestContext.task === "complex";
     return useAdvanced
-      ? "llmgateway-providers/zai/glm-5.3-flashx"
+      ? "llmgateway-providers/zai/glm-5.4"
       : "llmgateway-providers/alibaba/deepseek-v4-flash-0731";
   }
 });
