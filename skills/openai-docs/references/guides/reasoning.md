@@ -445,7 +445,9 @@ CreateResponseOptions options = new()
     },
 };
 options.InputItems.Add(
-    ResponseItem.CreateUserMessageItem("Write a bash script that transposes a matrix.")
+    ResponseItem.CreateUserMessageItem(
+        "Write a bash script that takes a matrix represented as a string with "
+        + "format '[1,2],[3,4],[5,6]' and prints the transpose in the same format.")
 );
 
 ResponseResult response = await client.CreateResponseAsync(options);

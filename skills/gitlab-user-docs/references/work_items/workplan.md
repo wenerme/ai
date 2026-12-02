@@ -225,10 +225,12 @@ To regenerate a workplan:
    - Next to , select the down arrow () > .
    - Select .
      Then, in the panel, select  () > .
+1. In the confirmation dialog, select .
 1. If GitLab Duo asks questions, answer them in the comment threads on the work item.
    Then, in the Implementation widget, select .
 
-GitLab Duo replaces the existing workplan with the new version.
+GitLab Duo replaces the existing workplan, including any edits, with the new version.
+This action cannot be undone.
 
 ## Resolve all questions from GitLab Duo
 
@@ -243,9 +245,11 @@ Prerequisites:
 
 To resolve all questions:
 
-1. On the work item, in the Implementation widget, select the vertical ellipsis
+1. On the work item, in the Implementation widget, select
    () > .
 1. To continue the generation, select .
+   If you cannot start GitLab Duo flows, the Implementation widget shows a message instead.
+   Someone who can start GitLab Duo flows must continue the generation.
 
 ## Delete a workplan
 

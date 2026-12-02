@@ -8,11 +8,15 @@ Creates a webhook endpoint for the authenticated project.
 
 Content type: `application/json`
 
-- `event_types: array of "batch.completed" or "batch.failed" or "batch.expired" or 24 more`
+- `event_types: array of "health.alert.triggered" or "health.alert.resolved" or "batch.completed" or 26 more`
 
   The event types that trigger deliveries to this endpoint.
 
   `minItems: 1`
+
+  - `"health.alert.triggered"`
+
+  - `"health.alert.resolved"`
 
   - `"batch.completed"`
 
@@ -134,7 +138,7 @@ curl https://api.openai.com/v1/webhook_endpoints \
     -H "Authorization: Bearer $OPENAI_API_KEY" \
     -d '{
           "event_types": [
-            "batch.completed"
+            "health.alert.triggered"
           ],
           "name": "x",
           "url": "https://"

@@ -4,14 +4,10 @@
 
 Vision fine-tuning uses image inputs for [supervised fine-tuning](https://developers.openai.com/api/docs/guides/supervised-fine-tuning) to improve the model's understanding of image inputs. This guide will take you through this subset of SFT, and outline some of the important considerations for fine-tuning with image inputs.
 
-OpenAI is winding down the fine-tuning platform. The platform is no longer
-  accessible to new users, but existing users of the fine-tuning platform will
-  be able to create training jobs for the coming months.
-  
-
-  All fine-tuned models will remain available for inference until their base
-  models are [deprecated](https://developers.openai.com/api/docs/deprecations). The full timeline is
-  [here](https://developers.openai.com/api/docs/deprecations).
+Eligible existing customers can train on `gpt-4o-2024-08-06` until [December
+  15, 2026](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
+  The base model and its fine-tuned versions shut down on [January 14,
+  2027](https://developers.openai.com/api/docs/deprecations#2026-10-14-gpt-4-series-model-deprecations).
 
 
 
@@ -187,14 +183,6 @@ While these evaluations cover a broad range of safety categories, conduct your o
 
 ## Next steps
 
-Now that you know the basics of vision fine-tuning, explore these other methods as well.
-
 [Supervised fine-tuning](https://developers.openai.com/api/docs/guides/supervised-fine-tuning)
 
 Fine-tune a model by providing correct outputs for sample inputs.
-
-
-
-[Direct preference optimization](https://developers.openai.com/api/docs/guides/direct-preference-optimization)
-
-Fine-tune a model using direct preference optimization (DPO).

@@ -4,14 +4,10 @@
 
 If you're not getting strong results with a fine-tuned model, consider the following iterations on your process.
 
-OpenAI is winding down the fine-tuning platform. The platform is no longer
-  accessible to new users, but existing users of the fine-tuning platform will
-  be able to create training jobs for the coming months.
-  
-
-  All fine-tuned models will remain available for inference until their base
-  models are [deprecated](https://developers.openai.com/api/docs/deprecations). The full timeline is
-  [here](https://developers.openai.com/api/docs/deprecations).
+Eligible existing customers can create training jobs until [December 15,
+  2026](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning), unless
+  the base model shuts down earlier. Fine-tuned models remain available for
+  inference until their base model shuts down.
 
 ### Iterating on data quality
 
@@ -223,13 +219,12 @@ Use the optional `weight` key (value set to either 0 or 1) to disable fine-tunin
 
 ### Token limits
 
-Token limits depend on model. Here's an overview of the maximum allowed context lengths:
+For eligible fine-tuning customers, the training and inference limits depend on the base model:
 
 | Model                     | Inference context length | Examples context length |
 | ------------------------- | ------------------------ | ----------------------- |
 | `gpt-4.1-2025-04-14`      | 128,000 tokens           | 65,536 tokens           |
 | `gpt-4.1-mini-2025-04-14` | 128,000 tokens           | 65,536 tokens           |
-| `gpt-4.1-nano-2025-04-14` | 128,000 tokens           | 65,536 tokens           |
 | `gpt-4o-2024-08-06`       | 128,000 tokens           | 65,536 tokens           |
 | `gpt-4o-mini-2024-07-18`  | 128,000 tokens           | 65,536 tokens           |
 

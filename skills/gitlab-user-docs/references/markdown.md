@@ -1259,11 +1259,20 @@ This example only works when [rendered in GitLab](https://gitlab.com/gitlab-org/
 You can also use the `img` HTML tag instead of Markdown and set its `height` and
 `width` attributes.
 
-When you paste a higher resolution PNG image into a Markdown text box [in GitLab 17.1 and later](https://gitlab.com/gitlab-org/gitlab/-/issues/419913),
-dimensions are always appended. The dimensions are automatically adjusted to
-accommodate for retina (and other higher-resolution) displays. For instance,
-a 144ppi image is resized to 50% of its dimensions, whereas a 96ppi image is
-resized to 75% of its dimensions.
+When you paste, drag, or attach an image or video in a Markdown text box, GitLab appends its dimensions [in GitLab 18.6 and later](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/210676).
+If the browser cannot read the dimensions from the file, GitLab does not append them.
+
+GitLab adjusts the appended dimensions in these cases:
+
+- A PNG image with a pixel density higher than 72ppi is resized to
+  accommodate for retina (and other higher-resolution) displays.
+  For instance, a 144ppi image is resized to 50% of its dimensions,
+  whereas a 96ppi image is resized to 75% of its dimensions.
+  This resizing applies [in GitLab 17.1 and later](https://gitlab.com/gitlab-org/gitlab/-/issues/419913).
+- Any other file with a name that ends in `@2x`, like `screenshot@2x.png`,
+  is resized to 50% of its dimensions.
+- Dimensions greater than 900 pixels wide or 600 pixels high are reduced to fit.
+  The aspect ratio does not change.
 
 When selected, images open in an overlay scaled to either 100% or the largest size that fits in the window.
 

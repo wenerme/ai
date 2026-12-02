@@ -408,7 +408,7 @@ Retrieves the current state of a managed agent session. See [managing sessions](
 
       - `async: boolean`
 
-        Whether context is compacted in the background. Defaults to false.
+        Always false. Context compaction is blocking.
 
     - `experimental: optional object { time_awareness }`
 

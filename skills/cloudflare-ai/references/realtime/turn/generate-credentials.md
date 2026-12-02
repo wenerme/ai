@@ -17,22 +17,109 @@ image: https://developers.cloudflare.com/realtime/turn/generate-credentials/og.p
 
 # Generate Credentials
 
-Cloudflare will issue TURN keys, but these keys cannot be used as credentials with `turn.cloudflare.com`. To use TURN, you need to create credentials with a expiring TTL value.
+To connect to Cloudflare TURN, clients need short-lived credentials: a username and password that expire after a time you set. Your back-end service generates these credentials with a TURN key, which stays on your server.
+
+## How it works
+
+1. You create a TURN key once. It stays on your server.
+2. When a user needs TURN, your server uses the key to generate credentials for that user.
+3. Your server sends the credentials to the user's browser or app.
+4. The browser or app uses the credentials to connect to `turn.cloudflare.com`.
+5. The credentials expire after the TTL you set. The key stays valid until you delete it.
+
+Clients never receive the TURN key. If someone copies credentials from a browser, they stop working when they expire or when you [revoke them](#revoke-credentials). One key can generate any number of credentials.
+
+### Values on this page
+
+- **Cloudflare API token**: Creates the TURN key with the API. You do not need it if you create the key in the dashboard or with the Cloudflare CLI.
+- **TURN key ID and secret**: The `uid` and `secret` returned when you create a TURN key. Your server uses them to generate credentials. The examples on this page store them as `TURN_KEY_ID` and `TURN_KEY_API_TOKEN`.
+- **Credentials**: The `username` and `credential` in the `iceServers` response. The browser or app uses them to connect to TURN. `credential` is the password.
 
 ## Create a TURN key
 
-To create a TURN credential, you first need to create a TURN key using [Dashboard ↗︎](https://dash.cloudflare.com/?to=/:account/calls), or the [API](https://developers.cloudflare.com/api/resources/calls/subresources/turn/methods/create/).
+Run the following command with the [Cloudflare CLI](https://developers.cloudflare.com/cf/):
 
-You should keep your TURN key on the server side (don't share it with the browser/app). A TURN key is a long-term secret that allows you to generate unlimited, shorter lived TURN credentials for TURN clients.
+npmyarnpnpm
 
-With a TURN key you can:
+```
+npx cf realtime turn keys create --name production
+```
 
-- Generate TURN credentials that expire
-- Revoke previously issued TURN credentials
+```
+yarn cf realtime turn keys create --name production
+```
+
+```
+pnpm cf realtime turn keys create --name production
+```
+
+The output includes the key ID as `uid` and the key secret as `secret`:
+
+```json
+{
+  "uid": "2b9c5ee75e3a45f034f2a9d688661035",
+  "name": "production",
+  "secret": "1343cc60164de434e91fb662a6303594af2626442877167f2d84be7ba4fde842",
+  "created": "2026-12-01T19:43:29.973241Z",
+  "modified": "2026-12-01T19:43:29.973241Z"
+}
+```
+
+Send a `POST` request to the [Create TURN key](https://developers.cloudflare.com/api/resources/calls/subresources/turn/methods/create/) endpoint, using a Cloudflare API token with the **Realtime** > **Realtime Admin** permission:
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Realtime Admin</code>
+- <code>Realtime</code>
+- <code>Calls Write</code>
+
+</details>
+
+*Create a TURN keybash*
+
+```bash
+curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/calls/turn_keys" \
+	--request POST \
+	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+	--json '{
+		"name": "production"
+	}'
+```
+
+The response includes the key ID as `uid` and the key secret as `secret`:
+
+```json
+{
+  "result": {
+    "uid": "2b9c5ee75e3a45f034f2a9d688661035",
+    "name": "production",
+    "secret": "1343cc60164de434e91fb662a6303594af2626442877167f2d84be7ba4fde842",
+    "created": "2026-12-01T19:43:29.973241Z",
+    "modified": "2026-12-01T19:43:29.973241Z"
+  },
+  "success": true,
+  "errors": [],
+  "messages": []
+}
+```
+
+1. In the Cloudflare dashboard, go to **Realtime** > **TURN Server**. [Go to **TURN Server** ↗](https://dash.cloudflare.com/?to=/:account/realtime/turn)
+2. Create a TURN key.
+3. Save the key ID and secret. The secret is only shown when you create the key.
+
+Store the key ID as `TURN_KEY_ID` and the secret as `TURN_KEY_API_TOKEN`, for example as [Worker secrets](https://developers.cloudflare.com/workers/configuration/secrets/). The secret is only returned when you create the key. To get a new secret, create a new key.
 
 ## Create credentials
 
-You should generate short-lived credentials for each TURN user. In order to create credentials, you should have a back-end service that uses your TURN Token ID and API token to generate credentials. It will make an API call like this:
+Generate short-lived credentials for each TURN user. Your back-end service uses the TURN key ID and secret to make an API call like this:
 
 ```bash
 curl https://rtc.live.cloudflare.com/v1/turn/keys/$TURN_KEY_ID/credentials/generate-ice-servers \
@@ -46,60 +133,181 @@ The **201 (Created)** response below can then be passed on to your front-end app
 ```json
 {
   "iceServers": [
-		{
-			"urls": [
-				"stun:stun.cloudflare.com:3478"
-			]
-		},
-		{
-			"urls": [
-				"turn:turn.cloudflare.com:3478?transport=udp",
-				"turn:turn.cloudflare.com:443?transport=udp",
-				"turn:turn.cloudflare.com:3478?transport=tcp",
-				"turn:turn.cloudflare.com:80?transport=tcp",
-				"turns:turn.cloudflare.com:5349?transport=tcp",
-				"turns:turn.cloudflare.com:443?transport=tcp"
-			],
-			"username": "bc91b63e2b5d759f8eb9f3b58062439e0a0e15893d76317d833265ad08d6631099ce7c7087caabb31ad3e1c386424e3e",
-			"credential": "ebd71f1d3edbc2b0edae3cd5a6d82284aeb5c3b8fdaa9b8e3bf9cec683e0d45fe9f5b44e5145db3300f06c250a15b4a0"
-		}
-	]
+    {
+      "urls": [
+        "stun:stun.cloudflare.com:3478",
+        "stun:stun.cloudflare.com:443"
+      ]
+    },
+    {
+      "urls": [
+        "turn:turn.cloudflare.com:3478?transport=udp",
+        "turn:turn.cloudflare.com:3478?transport=tcp",
+        "turns:turn.cloudflare.com:5349?transport=tcp",
+        "turn:turn.cloudflare.com:443?transport=udp",
+        "turn:turn.cloudflare.com:80?transport=tcp",
+        "turns:turn.cloudflare.com:443?transport=tcp"
+      ],
+      "username": "bc91b63e2b5d759f8eb9f3b58062439e0a0e15893d76317d833265ad08d6631099ce7c7087caabb31ad3e1c386424e3e",
+      "credential": "ebd71f1d3edbc2b0edae3cd5a6d82284aeb5c3b8fdaa9b8e3bf9cec683e0d45fe9f5b44e5145db3300f06c250a15b4a0"
+    }
+  ]
 }
+```
+
+The response includes STUN and TURN servers. TURN is listed on ports 3478 and 5349, and also on ports 443 and 80 for networks that block those ports.
+
+Pass the `iceServers` array from the response to `RTCPeerConnection`:
+
+```js
+// credentials is the parsed JSON response.
+const myPeerConnection = new RTCPeerConnection({
+  iceServers: credentials.iceServers,
+});
 ```
 
 Note
 
-The list of returned URLs contains URLs with the primary and alternate ports. The alternate port 53 is known to be blocked by web browsers, and the TURN URL will time out if used in browsers. If you are using trickle ICE, this will not cause issues. Without trickle ICE you might want to filter out the URL with port 53 to avoid waiting for a timeout.
-
-Use `iceServers` as follows when instantiating the `RTCPeerConnection`:
-
-```js
-const myPeerConnection = new RTCPeerConnection({
-  iceServers: [
-    {
-      urls: [
-				"stun:stun.cloudflare.com:3478"
-			]
-		},
-		{
-			urls: [
-				"turn:turn.cloudflare.com:3478?transport=udp",
-				"turn:turn.cloudflare.com:443?transport=udp",
-				"turn:turn.cloudflare.com:3478?transport=tcp",
-				"turn:turn.cloudflare.com:80?transport=tcp",
-				"turns:turn.cloudflare.com:5349?transport=tcp",
-				"turns:turn.cloudflare.com:443?transport=tcp"
-      ],
-			"username": "bc91b63e2b5d759f8eb9f3b58062439e0a0e15893d76317d833265ad08d6631099ce7c7087caabb31ad3e1c386424e3e",
-			"credential": "ebd71f1d3edbc2b0edae3cd5a6d82284aeb5c3b8fdaa9b8e3bf9cec683e0d45fe9f5b44e5145db3300f06c250a15b4a0"
-    },
-  ],
-});
-```
+The older `credentials/generate` endpoint returns `iceServers` as a single object instead of an array. It lists one STUN URL and TURN on ports 3478 and 5349 only. If you use it, pass it as `iceServers: [response.iceServers]`. For new integrations, use `credentials/generate-ice-servers`.
 
 The `ttl` value can be adjusted to expire the short lived key in a certain amount of time. This value should be larger than the time you'd expect the users to use the TURN service. For example, if you're using TURN for a video conferencing app, the value should be set to the longest video call you'd expect to happen in the app.
 
 When using short-lived TURN credentials with WebRTC, credentials can be refreshed during a WebRTC session using the `RTCPeerConnection` [`setConfiguration()` ↗︎](https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/setConfiguration) API.
+
+### Generate credentials in a Worker
+
+For example, a Worker can return credentials to your app from a `/turn-credentials` route:
+
+*src/index.jsjs*
+
+```js
+export default {
+	async fetch(request, env) {
+		const url = new URL(request.url);
+		if (url.pathname !== "/turn-credentials") {
+			return new Response("Not found", { status: 404 });
+		}
+
+		// Check that the request comes from a signed-in user before
+		// issuing credentials. Otherwise anyone can use your TURN key.
+
+		const response = await fetch(
+			`https://rtc.live.cloudflare.com/v1/turn/keys/${env.TURN_KEY_ID}/credentials/generate-ice-servers`,
+			{
+				method: "POST",
+				headers: {
+					Authorization: `Bearer ${env.TURN_KEY_API_TOKEN}`,
+					"Content-Type": "application/json",
+				},
+				body: JSON.stringify({ ttl: 86400 }),
+			},
+		);
+
+		if (!response.ok) {
+			return new Response("Failed to generate TURN credentials", {
+				status: 502,
+			});
+		}
+
+		// The response is { iceServers: [...] }, ready for RTCPeerConnection.
+		return Response.json(await response.json());
+	},
+};
+```
+
+*src/index.tsts*
+
+```ts
+interface Env {
+	TURN_KEY_ID: string;
+	TURN_KEY_API_TOKEN: string;
+}
+
+export default {
+	async fetch(request, env): Promise<Response> {
+		const url = new URL(request.url);
+		if (url.pathname !== "/turn-credentials") {
+			return new Response("Not found", { status: 404 });
+		}
+
+		// Check that the request comes from a signed-in user before
+		// issuing credentials. Otherwise anyone can use your TURN key.
+
+		const response = await fetch(
+			`https://rtc.live.cloudflare.com/v1/turn/keys/${env.TURN_KEY_ID}/credentials/generate-ice-servers`,
+			{
+				method: "POST",
+				headers: {
+					Authorization: `Bearer ${env.TURN_KEY_API_TOKEN}`,
+					"Content-Type": "application/json",
+				},
+				body: JSON.stringify({ ttl: 86400 }),
+			},
+		);
+
+		if (!response.ok) {
+			return new Response("Failed to generate TURN credentials", {
+				status: 502,
+			});
+		}
+
+		// The response is { iceServers: [...] }, ready for RTCPeerConnection.
+		return Response.json(await response.json());
+	},
+} satisfies ExportedHandler<Env>;
+```
+
+Add the TURN key ID and secret as [secrets](https://developers.cloudflare.com/workers/configuration/secrets/):
+
+npmyarnpnpm
+
+```
+npx wrangler secret put TURN_KEY_ID
+```
+
+```
+yarn wrangler secret put TURN_KEY_ID
+```
+
+```
+pnpm wrangler secret put TURN_KEY_ID
+```
+
+npmyarnpnpm
+
+```
+npx wrangler secret put TURN_KEY_API_TOKEN
+```
+
+```
+yarn wrangler secret put TURN_KEY_API_TOKEN
+```
+
+```
+pnpm wrangler secret put TURN_KEY_API_TOKEN
+```
+
+### Check that TURN works
+
+To check that your credentials work, open your Worker's `/turn-credentials` URL in a browser, then run the following in the browser console:
+
+```js
+const response = await fetch("/turn-credentials");
+const { iceServers } = await response.json();
+
+const pc = new RTCPeerConnection({ iceServers, iceTransportPolicy: "relay" });
+pc.createDataChannel("test");
+pc.onicecandidate = (event) => {
+	if (event.candidate?.type === "relay") {
+		console.log("TURN works:", event.candidate.address);
+	}
+};
+await pc.setLocalDescription(await pc.createOffer());
+```
+
+`iceTransportPolicy: "relay"` makes the browser use only TURN. Lines can take a few seconds to appear. Each `TURN works` line means the browser connected to Cloudflare TURN with your credentials and was given a relay address. If no lines appear, check the response from `/turn-credentials`.
+
+Networks that proxy or inspect traffic on ports `80` and `443`, such as some corporate VPNs, can block TURN on those ports. Test from the network your users are on.
 
 ## Revoke credentials
 
@@ -122,5 +330,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/realtime/turn/generate-credentials/#page","headline":"Generate Credentials","description":"Create TURN keys and generate short-lived credentials for Cloudflare Realtime TURN clients.","url":"https://developers.cloudflare.com/realtime/turn/generate-credentials/","inLanguage":"en","image":"https://developers.cloudflare.com/realtime/turn/generate-credentials/og.png?v=72a4a1117526c7b8","dateModified":"2026-09-25","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/realtime/turn/generate-credentials/#page","headline":"Generate Credentials","description":"Create TURN keys and generate short-lived credentials for Cloudflare Realtime TURN clients.","url":"https://developers.cloudflare.com/realtime/turn/generate-credentials/","inLanguage":"en","image":"https://developers.cloudflare.com/realtime/turn/generate-credentials/og.png?v=72a4a1117526c7b8","dateModified":"2026-12-01","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

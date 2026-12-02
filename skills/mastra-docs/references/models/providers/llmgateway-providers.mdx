@@ -5,7 +5,7 @@ description: "Browse LLM Gateway model IDs, capabilities, context windows, and p
 
 # [LLM Gateway logo]LLM Gateway
 
-Access 514 LLM Gateway models through Mastra's model router. Authentication is handled automatically using the `LLMGATEWAY_API_KEY` environment variable.
+Access 515 LLM Gateway models through Mastra's model router. Authentication is handled automatically using the `LLMGATEWAY_API_KEY` environment variable.
 
 Learn more in the [LLM Gateway documentation](https://llmgateway.io/docs).
 
@@ -866,6 +866,18 @@ for await (const chunk of stream) {
     "maxOutput": 128000,
     "inputCost": 2,
     "outputCost": 10
+  },
+  {
+    "model": "llmgateway-providers/aws-bedrock/ergo-1.0",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1000000,
+    "maxOutput": 131072,
+    "inputCost": 1,
+    "outputCost": 3
   },
   {
     "model": "llmgateway-providers/aws-bedrock/grok-4-3",
@@ -1859,7 +1871,7 @@ for await (const chunk of stream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1000000,
-    "maxOutput": 384000,
+    "maxOutput": 393216,
     "inputCost": 0.374,
     "outputCost": 1.122
   },
@@ -1883,7 +1895,7 @@ for await (const chunk of stream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1000000,
-    "maxOutput": 384000,
+    "maxOutput": 393216,
     "inputCost": 0.15,
     "outputCost": 0.6
   },
@@ -1895,7 +1907,7 @@ for await (const chunk of stream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1000000,
-    "maxOutput": 1000000,
+    "maxOutput": 393216,
     "inputCost": 0.15,
     "outputCost": 0.6
   },
@@ -1919,7 +1931,7 @@ for await (const chunk of stream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1000000,
-    "maxOutput": 131072,
+    "maxOutput": 943717,
     "inputCost": 0.84,
     "outputCost": 2.64
   },
@@ -1931,7 +1943,7 @@ for await (const chunk of stream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1000000,
-    "maxOutput": 131072,
+    "maxOutput": 943717,
     "inputCost": 0.15,
     "outputCost": 0.5
   },
@@ -2051,7 +2063,7 @@ for await (const chunk of stream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1000000,
-    "maxOutput": 384000,
+    "maxOutput": 393216,
     "inputCost": 0.1,
     "outputCost": 0.2
   },
@@ -2087,7 +2099,7 @@ for await (const chunk of stream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1048576,
-    "maxOutput": 131072,
+    "maxOutput": 943717,
     "inputCost": 0.1,
     "outputCost": 0.25
   },
@@ -2471,7 +2483,7 @@ for await (const chunk of stream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1048576,
-    "maxOutput": 384000,
+    "maxOutput": 393216,
     "inputCost": 0.138,
     "outputCost": 0.552
   },
@@ -2483,7 +2495,7 @@ for await (const chunk of stream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1048576,
-    "maxOutput": 1048576,
+    "maxOutput": 393216,
     "inputCost": 0.138,
     "outputCost": 0.552
   },
@@ -2495,7 +2507,7 @@ for await (const chunk of stream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1048576,
-    "maxOutput": 131072,
+    "maxOutput": 943717,
     "inputCost": 0.45,
     "outputCost": 1.8
   },
@@ -2507,7 +2519,7 @@ for await (const chunk of stream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1048576,
-    "maxOutput": 131072,
+    "maxOutput": 943717,
     "inputCost": 0.09,
     "outputCost": 0.315
   },
@@ -2651,7 +2663,7 @@ for await (const chunk of stream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1048576,
-    "maxOutput": 384000,
+    "maxOutput": 393216,
     "inputCost": 0.1261,
     "outputCost": 0.2522
   },
@@ -2663,7 +2675,7 @@ for await (const chunk of stream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1048576,
-    "maxOutput": 384000,
+    "maxOutput": 393216,
     "inputCost": 0.1261,
     "outputCost": 0.2522
   },
@@ -2675,7 +2687,7 @@ for await (const chunk of stream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1048576,
-    "maxOutput": 384000,
+    "maxOutput": 393216,
     "inputCost": 0.0776,
     "outputCost": 0.58685
   },
@@ -2687,7 +2699,7 @@ for await (const chunk of stream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1048576,
-    "maxOutput": 1048576,
+    "maxOutput": 393216,
     "inputCost": 0.0776,
     "outputCost": 0.58685
   },
@@ -2723,7 +2735,7 @@ for await (const chunk of stream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1048576,
-    "maxOutput": 131072,
+    "maxOutput": 943717,
     "inputCost": 0.08536,
     "outputCost": 0.2425
   },
@@ -2759,7 +2771,7 @@ for await (const chunk of stream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1048576,
-    "maxOutput": 512000,
+    "maxOutput": 1048576,
     "inputCost": 0.1455,
     "outputCost": 0.582
   },
@@ -2844,8 +2856,8 @@ for await (const chunk of stream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 1048576,
-    "inputCost": 2,
-    "outputCost": 10
+    "inputCost": 4,
+    "outputCost": 20
   },
   {
     "model": "llmgateway-providers/google-ai-studio/gemini-4-carbon",
@@ -2856,8 +2868,8 @@ for await (const chunk of stream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 1048576,
-    "inputCost": 2,
-    "outputCost": 10
+    "inputCost": 4,
+    "outputCost": 20
   },
   {
     "model": "llmgateway-providers/google-ai-studio/gemini-4-hydrogen",
@@ -3000,8 +3012,8 @@ for await (const chunk of stream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 1048576,
-    "inputCost": 2,
-    "outputCost": 10
+    "inputCost": 4,
+    "outputCost": 20
   },
   {
     "model": "llmgateway-providers/google-vertex/gemini-4-carbon",
@@ -3012,8 +3024,8 @@ for await (const chunk of stream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 1048576,
-    "inputCost": 2,
-    "outputCost": 10
+    "inputCost": 4,
+    "outputCost": 20
   },
   {
     "model": "llmgateway-providers/google-vertex/gemini-4-hydrogen",
@@ -3239,7 +3251,7 @@ for await (const chunk of stream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1000000,
-    "maxOutput": 384000,
+    "maxOutput": 393216,
     "inputCost": 0.135,
     "outputCost": 0.54
   },
@@ -4739,7 +4751,7 @@ for await (const chunk of stream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1048576,
-    "maxOutput": 384000,
+    "maxOutput": 393216,
     "inputCost": 0.15,
     "outputCost": 0.6
   },
@@ -4751,7 +4763,7 @@ for await (const chunk of stream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1048576,
-    "maxOutput": 1048576,
+    "maxOutput": 393216,
     "inputCost": 0.15,
     "outputCost": 0.6
   },
@@ -4763,7 +4775,7 @@ for await (const chunk of stream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1048576,
-    "maxOutput": 1048576,
+    "maxOutput": 393216,
     "inputCost": 0.15,
     "outputCost": 0.6
   },
@@ -4775,7 +4787,7 @@ for await (const chunk of stream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 262144,
-    "maxOutput": 65536,
+    "maxOutput": 32768,
     "inputCost": 0.102,
     "outputCost": 0.297
   },
@@ -4895,7 +4907,7 @@ for await (const chunk of stream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1048576,
-    "maxOutput": 384000,
+    "maxOutput": 393216,
     "inputCost": 0.2,
     "outputCost": 0.8
   },
@@ -4907,7 +4919,7 @@ for await (const chunk of stream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1048576,
-    "maxOutput": 1048576,
+    "maxOutput": 393216,
     "inputCost": 0.2,
     "outputCost": 0.8
   },
@@ -4919,7 +4931,7 @@ for await (const chunk of stream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1000000,
-    "maxOutput": 384000,
+    "maxOutput": 393216,
     "inputCost": 0.15,
     "outputCost": 0.6
   },
@@ -4931,7 +4943,7 @@ for await (const chunk of stream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1050000,
-    "maxOutput": 384000,
+    "maxOutput": 393216,
     "inputCost": 0.135,
     "outputCost": 0.54
   },
@@ -4943,7 +4955,7 @@ for await (const chunk of stream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1050000,
-    "maxOutput": 1050000,
+    "maxOutput": 393216,
     "inputCost": 0.135,
     "outputCost": 0.54
   },
@@ -5075,7 +5087,7 @@ for await (const chunk of stream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1000000,
-    "maxOutput": 262144,
+    "maxOutput": 131072,
     "inputCost": 1.45,
     "outputCost": 4.25
   },
@@ -5099,7 +5111,7 @@ for await (const chunk of stream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 196608,
-    "maxOutput": 196608,
+    "maxOutput": 131100,
     "inputCost": 0.48,
     "outputCost": 1.79
   },

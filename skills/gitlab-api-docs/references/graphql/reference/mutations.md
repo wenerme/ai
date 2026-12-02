@@ -1033,7 +1033,8 @@ Updates or creates settings for AI features.
 | `eventTypes` | [`[Int!]`](scalars.md#int) | Event types that triggers the AI flow. |
 | `filter` | [`JSON`](scalars.md#json) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.0.Filter conditions for the AI flow trigger. |
 | `goals` | [`JSON`](scalars.md#json) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.5.Goals for the AI flow trigger, keyed by event type. |
-| `projectPath` | [`ID!`](scalars.md#id) | Full path of the project the AI flow trigger is associated with. |
+| `groupPath` | [`ID`](scalars.md#id) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Full path of the group the AI flow trigger is associated with. `aiCatalogItemConsumerId` must be the group's `INHERITANCE` item configuration. Exactly one of `projectPath` or `groupPath` is required. |
+| `projectPath` | [`ID`](scalars.md#id) | Full path of the project the AI flow trigger is associated with. Exactly one of `projectPath` or `groupPath` is required. |
 | `readyMergeRequestsOnFinish` | [`Boolean`](scalars.md#boolean) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.Indicates whether merge requests created by a session that a work item event of the AI flow trigger started are marked as ready when the session finishes. Applies only when the DAP Software Factory is available for the project (the `dap_software_factory` feature flag is enabled for the project or its top-level group, GitLab Duo features are turned on, and the AI Catalog is available), the `ai_flow_trigger_chaining` feature flag is enabled, and only to work items in a project. Requires the `work_item` event type. The work item filter must match all its rules, and have one top-level `action` rule `in` `["status_changed"]` and one top-level `status.name` rule `in` a list of status names. |
 | `statusOnFinish` | [`String`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.Name of the work item status to set when a session that a work item event of the AI flow trigger started finishes. Applies only when the DAP Software Factory is available for the project (the `dap_software_factory` feature flag is enabled for the project or its top-level group, GitLab Duo features are turned on, and the AI Catalog is available), the `ai_flow_trigger_chaining` feature flag is enabled, and only to work items in a project. Requires the `work_item` event type. The work item filter must match all its rules, and have one top-level `action` rule `in` `["status_changed"]` and one top-level `status.name` rule `in` a list of status names. |
 | `userId` | [`UserID`](scalars.md#userid) | Service account for the AI flow trigger. |
@@ -9498,6 +9499,7 @@ Update attributes of a merge request.
 | ---- | ---- | ----------- |
 | `description` | [`String`](scalars.md#string) | Description of the merge request (Markdown rendered as HTML for caching). |
 | `iid` | [`String!`](scalars.md#string) | IID of the merge request to mutate. |
+| `lockVersion` | [`Int`](scalars.md#int) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Value of `lockVersion` when the object was last read. If its title or description changed after that, updates that change the title or description fail and return the current object. If omitted, no check is performed. |
 | `mergeAfter` | [`Time`](scalars.md#time) | Date and time after which the merge request can be merged. To remove the merge schedule, set `mergeAfter` and `mergeBefore` to `null`. |
 | `mergeBefore` | [`Time`](scalars.md#time) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.Date and time before which the merge request can be merged. Set to `null` to remove the end time. |
 | `overrideRequestedChanges` | [`Boolean`](scalars.md#boolean) | Override all requested changes. Can only be set by users who have permissionto merge this merge request. |
@@ -13102,6 +13104,34 @@ Enable/disable secret detection validity checks for the given project.
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
 | `validityChecksEnabled` | [`Boolean`](scalars.md#boolean) | Whether the feature is enabled. |
 
+## `spendProfileCreate`
+
+- Status: Experiment
+
+- Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.
+
+Creates a spend profile. With `isDefault: true`, creates the default spend profile, which applies to users who are not in any other spend profile. Available only when the `spend_profiles_graphql_api` feature flag is enabled. When disabled, returns a `Resource not available` error.
+
+**Input type:** `SpendProfileCreateInput`
+
+### `spendProfileCreate` arguments {.no_toc}
+
+| Name | Type | Description | Default |
+| ---- | ---- | ----------- | ------- |
+| `isDefault` | [`Boolean`](scalars.md#boolean) | Indicates whether to create the default spend profile. Cannot be changed later. | `false` |
+| `name` | [`String!`](scalars.md#string) | Name of the spend profile. Must be unique in the subscription or instance. |  |
+| `namespacePath` | [`String`](scalars.md#string) | Path of the top-level group. Required on GitLab.com unless `organizationId` is given. Omit on GitLab Self-Managed and GitLab Dedicated. |  |
+| `organizationId` | [`OrganizationsOrganizationID`](scalars.md#organizationsorganizationid) | Global ID of the organization. GitLab.com only. |  |
+| `sharedCap` | [`Float`](scalars.md#float) | Cap on the credits the members of the spend profile use together. |  |
+| `sharedCapEnabled` | [`Boolean!`](scalars.md#boolean) | Indicates whether the shared cap is enabled. |  |
+
+### `spendProfileCreate` fields {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
+| `spendProfile` | [`GitlabSubscriptionSpendProfile`](objects.md#gitlabsubscriptionspendprofile) | Spend profile after the mutation. |
+
 ## `starProject`
 
 - Status: Experiment
@@ -14205,6 +14235,7 @@ returned.
 | `healthStatus` | [`HealthStatus`](enums.md#healthstatus) | Desired health status. |
 | `iid` | [`String!`](scalars.md#string) | IID of the issue to mutate. |
 | `labelIds` | [`[ID!]`](scalars.md#id) | IDs of labels to be set. Replaces existing issue labels. |
+| `lockVersion` | [`Int`](scalars.md#int) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Value of `lockVersion` when the object was last read. If its title or description changed after that, updates that change the title or description fail and return the current object. If omitted, no check is performed. |
 | `locked` | [`Boolean`](scalars.md#boolean) | Indicates discussion is locked on the issue. |
 | `milestoneId` | [`ID`](scalars.md#id) | ID of the milestone to assign to the issue. Accepts either a global ID, for example `"gid://gitlab/Milestone/42"`, or a numeric ID, for example `"42"`. On update milestone will be removed if set to null. |
 | `projectPath` | [`ID!`](scalars.md#id) | Project the issue to mutate is in. |
@@ -16143,6 +16174,29 @@ Updates a saved view.
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
 | `savedView` | [`WorkItemSavedViewType`](objects.md#workitemsavedviewtype) | Updated saved view. |
 
+## `workItemSendToSoftwareFactory`
+
+- Status: Experiment
+
+- Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.
+
+Sends a work item to the Software Factory. Enables AI planning for the work item, then sets the triage status of `.gitlab-dap-factory.yml` on the default branch of the project. Once enabled, AI planning cannot be disabled. Available only when the `dap_software_factory` feature flag is enabled for the project or its top-level group.
+
+**Input type:** `WorkItemSendToSoftwareFactoryInput`
+
+### `workItemSendToSoftwareFactory` arguments {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `id` | [`WorkItemID!`](scalars.md#workitemid) | Global ID of the work item. |
+
+### `workItemSendToSoftwareFactory` fields {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
+| `workItem` | [`WorkItem`](objects.md#workitem) | Work item after mutation. |
+
 ## `workItemSettingsUpdate`
 
 - Status: Experiment
@@ -16267,6 +16321,7 @@ Updates a work item by Global ID.
 | `id` | [`WorkItemID!`](scalars.md#workitemid) | Global ID of the work item. |
 | `iterationWidget` | [`WorkItemWidgetIterationInput`](input_objects.md#workitemwidgetiterationinput) | Input for iteration widget. |
 | `labelsWidget` | [`WorkItemWidgetLabelsUpdateInput`](input_objects.md#workitemwidgetlabelsupdateinput) | Input for labels widget. |
+| `lockVersion` | [`Int`](scalars.md#int) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Value of `lockVersion` when the object was last read. If its title or description changed after that, updates that change the title or description fail and return the current object. If omitted, no check is performed. |
 | `milestoneWidget` | [`WorkItemWidgetMilestoneInput`](input_objects.md#workitemwidgetmilestoneinput) | Input for milestone widget. |
 | `moveAfterId` | [`WorkItemID`](scalars.md#workitemid) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.2.Global ID of a work item that should be placed after the work item. |
 | `moveBeforeId` | [`WorkItemID`](scalars.md#workitemid) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.2.Global ID of a work item that should be placed before the work item. |

@@ -29,10 +29,8 @@ Models for image generation and editing.
 Models for realtime, speech, and audio workflows.
 
 - [GPT-Live-1.1](/api/docs/models/gpt-live-1.1.md): Full-duplex voice model for multilingual conversations.
-- [GPT-Live-1](/api/docs/models/gpt-live-1.md): Our premier model for natural, expressive voice conversations with smooth interruption handling.
 - [GPT-Realtime-2.1](/api/docs/models/gpt-realtime-2.1.md): Reasoning model with tool use
 - [GPT-Realtime-2.1 mini](/api/docs/models/gpt-realtime-2.1-mini.md): Reasoning model with tool use
-- [GPT-Realtime-2](/api/docs/models/gpt-realtime-2.md): Reasoning model with tool use
 - [GPT-Realtime-Translate](/api/docs/models/gpt-realtime-translate.md): Streaming speech-to-speech translation model
 - [GPT-Live-Transcribe](/api/docs/models/gpt-live-transcribe.md): Low-latency speech-to-text model for realtime transcription
 - [GPT-Realtime-Whisper](/api/docs/models/gpt-realtime-whisper.md): Streaming speech-to-text model for realtime transcription
@@ -102,6 +100,8 @@ Includes models that have already shut down.
 - [chatgpt-image-latest](/api/docs/models/chatgpt-image-latest.md): Shut down. Retired image generation model
 - [GPT Image 1](/api/docs/models/gpt-image-1.md): Shut down. Retired image generation model
 - [GPT Image 1 mini](/api/docs/models/gpt-image-1-mini.md): Shut down. Retired image generation model
+- [GPT-Live-1](/api/docs/models/gpt-live-1.md): Deprecated. Full-duplex voice model for natural conversations with smooth interruption handling.
+- [GPT-Realtime-2](/api/docs/models/gpt-realtime-2.md): Deprecated. Reasoning model with tool use
 - [GPT-Realtime](/api/docs/models/gpt-realtime.md): Deprecated. Model capable of realtime text and audio inputs and outputs
 - [GPT-Audio](/api/docs/models/gpt-audio.md): Deprecated. For audio inputs and outputs with Chat Completions API
 - [GPT-4o Transcribe](/api/docs/models/gpt-4o-transcribe.md): Deprecated. Speech-to-text model powered by GPT-4o

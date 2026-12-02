@@ -72,7 +72,7 @@ To check if the [group](../../../api/group_relations_export.md#retrieve-the-stat
 successfully exported, run the following command:
 
 ```shell
-curl --request GET --location "https://example.gitlab.com/api/v4/projects/:ID/export_relations/status" \
+curl --request GET --location "https://gitlab.example.com/api/v4/projects/:ID/export_relations/status" \
 --header "PRIVATE-TOKEN: <your_access_token>"
 ```
 
@@ -115,7 +115,7 @@ relations are being exported successfully.
 For example, to trigger the export of a specific project, run the following command:
 
 ```shell
-curl --request POST --location "https://example.gitlab.com/api/v4/projects/:ID/export_relations" \
+curl --request POST --location "https://gitlab.example.com/api/v4/projects/:ID/export_relations" \
 --header "PRIVATE-TOKEN: <your_access_token>" \
 --form 'batched="true"'
 ```

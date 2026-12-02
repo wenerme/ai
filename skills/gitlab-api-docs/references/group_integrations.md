@@ -2075,6 +2075,10 @@ Parameters:
 
 Disable the Workday integration for a top-level group. Integration settings are reset.
 
+When you disable the integration, GitLab keeps the imported people, workforce units, memberships,
+and sync defects. To remove this data, in the group, select **Settings** > **Integrations** > **Workday**,
+then select **Reset**. You can also permanently delete the group.
+
 ```plaintext
 DELETE /groups/:id/integrations/workday
 ```

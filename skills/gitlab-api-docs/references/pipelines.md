@@ -358,16 +358,24 @@ Example of response
 
 ## Retrieve pipeline variables
 
+- `page` and `per_page` attributes [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273989) in GitLab 19.7.
+
 Retrieves the [pipeline variables](../ci/variables/_index.md#use-pipeline-variables) of a pipeline.
 
 ```plaintext
 GET /projects/:id/pipelines/:pipeline_id/variables
 ```
 
+By default, the response contains all variables.
+To paginate the results, set the `page` or `per_page`
+[pagination](rest/_index.md#offset-based-pagination) parameter.
+
 | Attribute     | Type           | Required | Description |
 |---------------|----------------|----------|-------------|
 | `id`          | integer or string | Yes      | The ID or [URL-encoded path of the project](rest/_index.md#namespaced-paths) |
 | `pipeline_id` | integer        | Yes      | The ID of a pipeline |
+| `page`        | integer        | No       | Page number of results to retrieve. |
+| `per_page`    | integer        | No       | Number of items to list per page. |
 
 If the pipeline variables file is missing from storage, returns [`404`](rest/troubleshooting.md#status-codes).
 

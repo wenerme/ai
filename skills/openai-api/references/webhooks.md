@@ -10,11 +10,15 @@ Creates a webhook endpoint for the authenticated project.
 
 Content type: `application/json`
 
-- `event_types: array of "batch.completed" or "batch.failed" or "batch.expired" or 24 more`
+- `event_types: array of "health.alert.triggered" or "health.alert.resolved" or "batch.completed" or 26 more`
 
   The event types that trigger deliveries to this endpoint.
 
   `minItems: 1`
+
+  - `"health.alert.triggered"`
+
+  - `"health.alert.resolved"`
 
   - `"batch.completed"`
 
@@ -136,7 +140,7 @@ curl https://api.openai.com/v1/webhook_endpoints \
     -H "Authorization: Bearer $OPENAI_API_KEY" \
     -d '{
           "event_types": [
-            "batch.completed"
+            "health.alert.triggered"
           ],
           "name": "x",
           "url": "https://"
@@ -509,9 +513,13 @@ Sends a sample event to a webhook endpoint for the authenticated project.
 
 Content type: `application/json`
 
-- `event_type: "batch.completed" or "batch.failed" or "batch.expired" or 24 more`
+- `event_type: "health.alert.triggered" or "health.alert.resolved" or "batch.completed" or 26 more`
 
   The event type to send as a sample delivery.
+
+  - `"health.alert.triggered"`
+
+  - `"health.alert.resolved"`
 
   - `"batch.completed"`
 
@@ -602,7 +610,7 @@ curl https://api.openai.com/v1/webhook_endpoints/$WEBHOOK_ENDPOINT_ID/test \
     -H 'Content-Type: application/json' \
     -H "Authorization: Bearer $OPENAI_API_KEY" \
     -d '{
-          "event_type": "batch.completed"
+          "event_type": "health.alert.triggered"
         }'
 ```
 
@@ -640,11 +648,15 @@ Updates a webhook endpoint for the authenticated project.
 
 Content type: `application/json`
 
-- `event_types: optional array of "batch.completed" or "batch.failed" or "batch.expired" or 24 more`
+- `event_types: optional array of "health.alert.triggered" or "health.alert.resolved" or "batch.completed" or 26 more`
 
   The complete set of event types that should trigger deliveries.
 
   `minItems: 1`
+
+  - `"health.alert.triggered"`
+
+  - `"health.alert.resolved"`
 
   - `"batch.completed"`
 
@@ -1561,6 +1573,78 @@ curl https://api.openai.com/v1/webhook_endpoints/$WEBHOOK_ENDPOINT_ID \
 
     - `"event"`
 
+### Health Alert Resolved Webhook Event
+
+- `HealthAlertResolvedWebhookEvent object { id, created_at, data, 2 more }`
+
+  Sent when a health alert is resolved. Retrieve the notification using `data.id` and an organization Admin API key.
+
+  - `id: string`
+
+    The unique ID of the event.
+
+  - `created_at: integer`
+
+    The Unix timestamp (in seconds) of when the event was created.
+
+    `format: unixtime`
+
+  - `data: object { id }`
+
+    Event data payload.
+
+    - `id: string`
+
+      The ID of the immutable health alert notification.
+
+  - `object: "event"`
+
+    The object of the event. Always `event`.
+
+    - `"event"`
+
+  - `type: "health.alert.resolved"`
+
+    The type of the event. Always `health.alert.resolved`.
+
+    - `"health.alert.resolved"`
+
+### Health Alert Triggered Webhook Event
+
+- `HealthAlertTriggeredWebhookEvent object { id, created_at, data, 2 more }`
+
+  Sent when a health alert is triggered. Retrieve the notification using `data.id` and an organization Admin API key.
+
+  - `id: string`
+
+    The unique ID of the event.
+
+  - `created_at: integer`
+
+    The Unix timestamp (in seconds) of when the event was created.
+
+    `format: unixtime`
+
+  - `data: object { id }`
+
+    Event data payload.
+
+    - `id: string`
+
+      The ID of the immutable health alert notification.
+
+  - `object: "event"`
+
+    The object of the event. Always `event`.
+
+    - `"event"`
+
+  - `type: "health.alert.triggered"`
+
+    The type of the event. Always `health.alert.triggered`.
+
+    - `"health.alert.triggered"`
+
 ### Live Call Incoming Webhook Event
 
 - `LiveCallIncomingWebhookEvent object { id, created_at, data, 2 more }`
@@ -2112,7 +2196,7 @@ curl https://api.openai.com/v1/webhook_endpoints/$WEBHOOK_ENDPOINT_ID \
 
 ### Unwrap Webhook Event
 
-- `UnwrapWebhookEvent = AgentEnvironmentExpiredWebhookEvent or AgentEnvironmentFailedWebhookEvent or AgentEnvironmentReadyWebhookEvent or 28 more`
+- `UnwrapWebhookEvent = AgentEnvironmentExpiredWebhookEvent or AgentEnvironmentFailedWebhookEvent or AgentEnvironmentReadyWebhookEvent or 30 more`
 
   Sent when an agent environment expires and can no longer resume from a snapshot.
 
@@ -2839,6 +2923,74 @@ curl https://api.openai.com/v1/webhook_endpoints/$WEBHOOK_ENDPOINT_ID \
       The object of the event. Always `event`.
 
       - `"event"`
+
+  - `HealthAlertResolvedWebhookEvent object { id, created_at, data, 2 more }`
+
+    Sent when a health alert is resolved. Retrieve the notification using `data.id` and an organization Admin API key.
+
+    - `id: string`
+
+      The unique ID of the event.
+
+    - `created_at: integer`
+
+      The Unix timestamp (in seconds) of when the event was created.
+
+      `format: unixtime`
+
+    - `data: object { id }`
+
+      Event data payload.
+
+      - `id: string`
+
+        The ID of the immutable health alert notification.
+
+    - `object: "event"`
+
+      The object of the event. Always `event`.
+
+      - `"event"`
+
+    - `type: "health.alert.resolved"`
+
+      The type of the event. Always `health.alert.resolved`.
+
+      - `"health.alert.resolved"`
+
+  - `HealthAlertTriggeredWebhookEvent object { id, created_at, data, 2 more }`
+
+    Sent when a health alert is triggered. Retrieve the notification using `data.id` and an organization Admin API key.
+
+    - `id: string`
+
+      The unique ID of the event.
+
+    - `created_at: integer`
+
+      The Unix timestamp (in seconds) of when the event was created.
+
+      `format: unixtime`
+
+    - `data: object { id }`
+
+      Event data payload.
+
+      - `id: string`
+
+        The ID of the immutable health alert notification.
+
+    - `object: "event"`
+
+      The object of the event. Always `event`.
+
+      - `"event"`
+
+    - `type: "health.alert.triggered"`
+
+      The type of the event. Always `health.alert.triggered`.
+
+      - `"health.alert.triggered"`
 
   - `LiveCallIncomingWebhookEvent object { id, created_at, data, 2 more }`
 

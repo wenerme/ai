@@ -319,6 +319,7 @@ You can use GitLab compliance controls or external controls for framework requir
 ### GitLab compliance controls
 
 - In GitLab 18.7 and later, [security scanner controls no longer require a successful pipeline](https://gitlab.com/gitlab-org/gitlab/-/work_items/579849).
+- `default_branch_name_matches` control [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271306) in GitLab 19.7.
 
 GitLab compliance controls can be used in GitLab compliance frameworks. Controls are checks against the configuration or
 behavior of projects that are assigned to a compliance framework.
@@ -348,6 +349,7 @@ Combine GitLab compliance controls to help you meet
 | Committers approved merge request is forbidden           | `merge_request_prevent_committers_approval`                | Ensures that users who have [committed to a merge request cannot approve it](../../project/merge_requests/approvals/_index.md). |
 | Container scanning running                               | `scanner_container_scanning_running`                       | Ensures that [container scanning](../../application_security/container_scanning/_index.md) is configured and running in the project's default branch pipeline. |
 | DAST running                                             | `scanner_dast_running`                                     | Ensures that [dynamic application security testing (DAST)](../../application_security/dast/_index.md) is configured and running in the project's default branch pipeline. |
+| Default branch name matches                              | `default_branch_name_matches`                              | Ensures that the project's [default branch](../../project/repository/branches/default.md) name matches the name in the requirement. |
 | Default branch protected                                 | `default_branch_protected`                                 | Ensures that the default branch has [protection rules](../../project/repository/branches/protected.md) enabled. |
 | Default branch protected from direct push                | `default_branch_protected_from_direct_push`                | [Prevents direct pushes to the default branch](../../project/repository/branches/protected.md). |
 | Default branch users can merge                           | `default_branch_users_can_merge`                           | Controls [whether users can merge changes to the default branch](../../project/repository/branches/protected.md). |
@@ -431,7 +433,8 @@ To add an external control when creating or editing a framework:
 1. Select **Add an external control**.
 1. In the fields edit **External Control Name**, **External URL** and **`HMAC` shared secret**.
 1. Optional. Turn off the **Ping enabled** toggle to control whether GitLab sends notifications to the external service during compliance scans.
-1. Select **Save changes to the framework** to save the requirement.
+1. Select **Create requirement**.
+1. To save the requirement, select **Create framework** or **Update framework**.
 
 #### Ping enabled setting
 
@@ -634,7 +637,9 @@ To add a requirement when creating or editing a framework:
 1. In the dialog add **Name** and **Description**.
 1. Select **Add a GitLab control** to add more controls.
 1. In the control dropdown list search and select a control.
-1. Select **Save changes to the framework** to save the requirement.
+1. Optional. If you select **Default branch name matches**, in , enter one branch name. Wildcards aren't supported. The default is `main`.
+1. Select **Create requirement**.
+1. To save the requirement, select **Create framework** or **Update framework**.
 
 ### Edit requirements
 
@@ -649,7 +654,8 @@ To edit a requirement when creating or editing a framework:
 1. Select **Add a GitLab control** to add more controls.
 1. In the control dropdown list search and select a control.
 1. Select  to remove a control.
-1. Select **Save changes to the framework** to save the requirement.
+1. Select **Edit requirement**.
+1. To save your changes, select **Create framework** or **Update framework**.
 
 ## Troubleshooting
 

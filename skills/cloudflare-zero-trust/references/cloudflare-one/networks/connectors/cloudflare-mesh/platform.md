@@ -36,7 +36,7 @@ A host with fewer resources delivers less throughput. At this time, a host with 
 
 To compare throughput across connectors, refer to [Connector selection](https://developers.cloudflare.com/cloudflare-one/networks/connectors/choose-a-connector/#throughput).
 
-For deployment recommendations and interoperability constraints, refer to [Best practices](https://developers.cloudflare.com/mesh/best-practices/).
+For deployment recommendations and compatibility constraints, refer to [Best practices](https://developers.cloudflare.com/mesh/best-practices/).
 
 Was this helpful?
 

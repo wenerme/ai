@@ -463,11 +463,13 @@ Files.write(
 ```
 
 ```csharp
+using System.ClientModel;
 using OpenAI.Responses;
 #pragma warning disable OPENAI001
 
 string key = Environment.GetEnvironmentVariable("OPENAI_API_KEY")!;
-ResponsesClient client = new(key);
+ResponsesClientOptions clientOptions = new() { NetworkTimeout = TimeSpan.FromMinutes(5) };
+ResponsesClient client = new(new ApiKeyCredential(key), clientOptions);
 
 CreateResponseOptions options = new() { Model = "gpt-6.2-astra" };
 options.Tools.Add(ResponseTool.CreateImageGenerationTool(model: "gpt-image-2.5-sunburst"));

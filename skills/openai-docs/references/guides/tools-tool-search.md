@@ -418,9 +418,16 @@ import { toResponseInputItems } from "openai/lib/responses/ResponseInputItems";
 
 const client = new OpenAI();
 
+const input: OpenAI.Responses.ResponseInput = [
+  {
+    role: "user",
+    content: "Find the shipping ETA tool first, then use it for order_42.",
+  },
+];
+
 const firstResponse = await client.responses.create({
   model: "gpt-6.2-astra",
-  input: "Find the shipping ETA tool first, then use it for order_42.",
+  input,
   tools: [
     {
       type: "tool_search",
@@ -479,6 +486,7 @@ const searchOutput: OpenAI.Responses.ResponseInputItem = {
 const secondResponse = await client.responses.create({
   model: "gpt-6.2-astra",
   input: [
+    ...input,
     ...toResponseInputItems(firstResponse.output),
     // highlight-start:subtle
     searchOutput,

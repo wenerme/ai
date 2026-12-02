@@ -1934,6 +1934,8 @@ Return a valid schema for the described JSON.
 You must also make sure:
 - all fields in an object are set as required
 - I REPEAT, ALL FIELDS MUST BE MARKED AS REQUIRED
+- each type must be one string; express nullable values with anyOf instead of a type array
+- use only keywords allowed by the meta-schema; do not add format constraints
 - all objects must have additionalProperties set to false
     - because of this, some cases like "attributes" or "metadata" properties that would normally allow additional properties should instead have a fixed set of properties
 - all objects must have properties defined
@@ -2185,6 +2187,8 @@ Return a valid schema for the described JSON.
 You must also make sure:
 - all fields in an object are set as required
 - I REPEAT, ALL FIELDS MUST BE MARKED AS REQUIRED
+- each type must be one string; express nullable values with anyOf instead of a type array
+- use only keywords allowed by the meta-schema; do not add format constraints
 - all objects must have additionalProperties set to false
     - because of this, some cases like "attributes" or "metadata" properties that would normally allow additional properties should instead have a fixed set of properties
 - all objects must have properties defined
@@ -2410,6 +2414,8 @@ func run() error {
 		"You must also make sure:\n" +
 		"- all fields in an object are set as required\n" +
 		"- I REPEAT, ALL FIELDS MUST BE MARKED AS REQUIRED\n" +
+		"- each type must be one string; express nullable values with anyOf instead of a type array\n" +
+		"- use only keywords allowed by the meta-schema; do not add format constraints\n" +
 		"- all objects must have additionalProperties set to false\n" +
 		"    - because of this, some cases like \"attributes\" or \"metadata\" properties that would normally allow additional properties should instead have a fixed set of properties\n" +
 		"- all objects must have properties defined\n" +
@@ -2802,6 +2808,8 @@ String metaPrompt =
     You must also make sure:
     - all fields in an object are set as required
     - I REPEAT, ALL FIELDS MUST BE MARKED AS REQUIRED
+    - each type must be one string; express nullable values with anyOf instead of a type array
+    - use only keywords allowed by the meta-schema; do not add format constraints
     - all objects must have additionalProperties set to false
         - because of this, some cases like "attributes" or "metadata" properties that would normally allow additional properties should instead have a fixed set of properties
     - all objects must have properties defined
@@ -3057,6 +3065,8 @@ string metaPrompt = """"
     You must also make sure:
     - all fields in an object are set as required
     - I REPEAT, ALL FIELDS MUST BE MARKED AS REQUIRED
+    - each type must be one string; express nullable values with anyOf instead of a type array
+    - use only keywords allowed by the meta-schema; do not add format constraints
     - all objects must have additionalProperties set to false
         - because of this, some cases like "attributes" or "metadata" properties that would normally allow additional properties should instead have a fixed set of properties
     - all objects must have properties defined
@@ -3501,6 +3511,8 @@ META_PROMPT = <<~PROMPT.strip
   You must also make sure:
   - all fields in an object are set as required
   - I REPEAT, ALL FIELDS MUST BE MARKED AS REQUIRED
+  - each type must be one string; express nullable values with anyOf instead of a type array
+  - use only keywords allowed by the meta-schema; do not add format constraints
   - all objects must have additionalProperties set to false
       - because of this, some cases like "attributes" or "metadata" properties that would normally allow additional properties should instead have a fixed set of properties
   - all objects must have properties defined

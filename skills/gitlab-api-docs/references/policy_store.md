@@ -12,6 +12,7 @@ REST API to manage security policies stored in the policy store for organization
   - `environment_advanced` and `deployment_promoted` triggers [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/252841) in GitLab 19.4.
   - `set_setting` action [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/630210) in GitLab 19.6.
   - `project.before_settings_update`, `project.after_create`, and `project.after_transfer` triggers and the `[].kind` trigger attribute [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/634898) in GitLab 19.6.
+  - `ai_agent.before_tool_call` trigger and `ask_user` action [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643202) in GitLab 19.7.
 - Policy endpoints:
   - [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/604367) to persist policies to the database in GitLab 19.4.
   - `policy_rego` response attribute [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/616505) in GitLab 19.4.
@@ -88,7 +89,8 @@ Example response:
   { "id": "deployment_promoted", "name": "Deployment promoted", "kind": "gate" },
   { "id": "project.before_settings_update", "name": "Project settings change requested", "kind": "gate" },
   { "id": "project.after_create", "name": "Project created", "kind": "event" },
-  { "id": "project.after_transfer", "name": "Project transferred", "kind": "event" }
+  { "id": "project.after_transfer", "name": "Project transferred", "kind": "event" },
+  { "id": "ai_agent.before_tool_call", "name": "AI agent tool call requested", "kind": "gate" }
 ]
 ```
 
@@ -122,7 +124,8 @@ Example response:
   { "id": "block", "name": "Block" },
   { "id": "require_approval", "name": "Require approval" },
   { "id": "set_setting", "name": "Set project setting" },
-  { "id": "log_audit_trail", "name": "Log audit trail" }
+  { "id": "log_audit_trail", "name": "Log audit trail" },
+  { "id": "ask_user", "name": "Ask user" }
 ]
 ```
 
@@ -178,7 +181,7 @@ GitLab deduplicates and sorts the IDs, so authoring order does not change the co
 | `compliance_frameworks` | array | IDs of compliance frameworks the project must carry. Takes a list directly, rather than `including` and `excluding`. |
 | `exposure` | object | `including` and `excluding` lists of exposure security attribute IDs. |
 | `groups` | object | `including` and `excluding` lists of group IDs. |
-| `match_mode` | string | Either `all` or `any`. With `all`, every criterion must match. With `any`, one match is enough. Any other value is treated as `all`. |
+| `match_mode` | string | Either `all` or `any`. With `all`, every criterion must match. With `any`, one match is enough. Any other value returns `400 Bad Request`. |
 | `projects` | object | `including` and `excluding` lists of project IDs. `excluding` also accepts `{"type": "personal"}` and `{"type": "archived"}`, which exclude every project of that kind. |
 
 For example:
@@ -194,16 +197,19 @@ For example:
 
 A value GitLab cannot read as an ID returns `400 Bad Request`.
 That covers a value that is not a number, and a number outside the range 1 to 9223372036854775807.
+Numeric strings such as `"42"` are coerced to integers before validation.
+Each ID list accepts at most 100 entries.
+A list that exceeds this limit returns `400 Bad Request`.
 
-Three cases are accepted and worth knowing, because each one scopes the policy differently
+These edge cases are worth knowing, because each one scopes the policy differently
 from what you might expect:
 
 - An `including` list that names no IDs matches nothing for that criterion. Under
   `match_mode: all` the policy then applies to no project. Under `match_mode: any` another
   criterion can still match.
 - An `excluding` list that names no IDs excludes nothing.
-- A criterion GitLab does not recognize has no effect. If it was the only criterion supplied,
-  the policy applies to every project.
+- An unrecognized criterion key returns `400 Bad Request`.
+  Only the keys listed in the table above are accepted.
 
 ### Rule and action attributes
 
@@ -245,6 +251,19 @@ The request returns `400 Bad Request` when a rule names no expected value for a 
 when two rules expect different values for one path, for example
 `rules name no expected value for project.settings.squash_option`.
 An update that adds a `set_setting` action checks the stored rules the same way.
+
+An `ask_user` action requires the `ai_agent.before_tool_call` trigger.
+On any other trigger, the request returns `400 Bad Request`, for example
+`action type ask_user requires trigger_type ai_agent.before_tool_call`.
+The `ai_agent.before_tool_call` trigger accepts only `block` and `ask_user` actions.
+Any other action returns `400 Bad Request`, for example
+`action type set_setting cannot be used with trigger_type ai_agent.before_tool_call`.
+A policy on the `ai_agent.before_tool_call` trigger must be in `enforce` mode,
+because a tool call policy in any other mode neither blocks nor asks.
+Because `mode` defaults to `warn`, set `mode` to `enforce` when you create one.
+A policy in another mode, or an update that changes `mode` or moves a policy onto this trigger
+in another mode, returns `400 Bad Request`,
+for example `trigger_type ai_agent.before_tool_call requires mode enforce`.
 
 Send `rules` and `actions` as JSON with a `Content-Type: application/json` header.
 A form-encoded body can carry both arrays, but every value in one arrives as a string, so a
@@ -367,7 +386,7 @@ If successful, returns [`200 OK`](rest/troubleshooting.md#status-codes) and an a
 [policy attributes](#response-attributes).
 On GitLab.com, a request to the default organization without `namespace_ids` returns
 `400 Bad Request` when `trigger_type` is `project.before_settings_update`, `project.after_create`,
-or `project.after_transfer`, because these triggers carry the group hierarchy.
+`project.after_transfer`, or `ai_agent.before_tool_call`, because these triggers carry the group hierarchy.
 
 Example request:
 
@@ -474,7 +493,7 @@ Supported attributes:
 | `actions`         | array   | No       | Actions the policy takes. For the entry attributes, see [Rule and action attributes](#rule-and-action-attributes). Up to 5 entries. Each entry must serialize to at most 4096 bytes. |
 | `description`     | string  | No       | Description of the policy. Maximum 4096 characters. |
 | `lifecycle_state` | string  | No       | Either `active` or `disabled`. Defaults to `active`. |
-| `mode`            | string  | No       | One of `audit`, `warn`, or `enforce`. Defaults to `warn`. |
+| `mode`            | string  | No       | One of `audit`, `warn`, or `enforce`. Defaults to `warn`. Must be `enforce` for the `ai_agent.before_tool_call` trigger. |
 | `policy_scope`    | object  | No       | Structured scope of the policy, which GitLab compiles into `scope_rego`. For its attributes, see [Policy scope attributes](#policy-scope-attributes). Cannot be combined with a non-empty `scope_rego`. Rejected when it compiles to more than 4096 characters of Rego. |
 | `scope_rego`      | string  | No       | Scope of the policy, written directly as a Rego program. GitLab stores it as you wrote it. Maximum 4096 characters. A non-empty value cannot be combined with `policy_scope`. An empty value has the same effect as omitting it. A value that does not parse as Rego returns `400 Bad Request`. |
 
@@ -563,7 +582,7 @@ Supported attributes:
 | `policy_scope`    | object  | No       | Structured scope of the policy, which GitLab compiles into `scope_rego`. For its attributes, see [Policy scope attributes](#policy-scope-attributes). Cannot be combined with a non-empty `scope_rego`. Rejected when it compiles to more than 4096 characters of Rego. |
 | `rules`           | array   | No       | Rules of the policy. For the entry attributes, see [Rule and action attributes](#rule-and-action-attributes). Replaces the stored rules, up to 5 entries. Each entry must serialize to at most 4096 bytes. Rejected when the entries compile to a Rego module larger than 65536 bytes. That module is returned as `policy_rego`. |
 | `scope_rego`      | string  | No       | Scope of the policy, written directly as a Rego program. GitLab stores it as you wrote it. Maximum 4096 characters. Send an empty value to retire an authored program and recompile from `policy_scope`. A value that does not parse as Rego returns `400 Bad Request`. |
-| `trigger_type`    | string  | No       | Trigger the policy responds to. One of the IDs returned by [List all triggers](#list-all-triggers). For a policy that belongs to a group, must be `project.before_settings_update`, `project.after_create`, or `project.after_transfer`, because only these triggers carry the group hierarchy. |
+| `trigger_type`    | string  | No       | Trigger the policy responds to. One of the IDs returned by [List all triggers](#list-all-triggers). For a policy that belongs to a group, must be `project.before_settings_update`, `project.after_create`, `project.after_transfer`, or `ai_agent.before_tool_call`, because only these triggers carry the group hierarchy. |
 
 When you rename a policy, GitLab must recompile a generated `scope_rego`, because the policy
 name appears in the generated program.
@@ -786,11 +805,11 @@ Supported attributes:
 | `id`              | integer or string | Yes      | ID or [URL-encoded path](rest/_index.md#namespaced-paths) of the group. |
 | `name`            | string            | Yes      | Name of the policy. Maximum 255 characters. Must be unique in the organization. |
 | `rules`           | array             | Yes      | Rules of the policy. For the entry attributes, see [Rule and action attributes](#rule-and-action-attributes). At least one entry is required, up to 5. Each entry must serialize to at most 4096 bytes. Rejected when the entries compile to a Rego module larger than 65536 bytes. That module is returned as `policy_rego`. |
-| `trigger_type`    | string            | Yes      | Trigger the policy responds to. One of the IDs returned by [List all triggers](#list-all-triggers). Must be `project.before_settings_update`, `project.after_create`, or `project.after_transfer`, because only these triggers carry the group hierarchy. |
+| `trigger_type`    | string            | Yes      | Trigger the policy responds to. One of the IDs returned by [List all triggers](#list-all-triggers). Must be `project.before_settings_update`, `project.after_create`, `project.after_transfer`, or `ai_agent.before_tool_call`, because only these triggers carry the group hierarchy. |
 | `actions`         | array             | No       | Actions the policy takes. For the entry attributes, see [Rule and action attributes](#rule-and-action-attributes). Up to 5 entries. Each entry must serialize to at most 4096 bytes. |
 | `description`     | string            | No       | Description of the policy. Maximum 4096 characters. |
 | `lifecycle_state` | string            | No       | Either `active` or `disabled`. Defaults to `active`. |
-| `mode`            | string            | No       | One of `audit`, `warn`, or `enforce`. Defaults to `warn`. |
+| `mode`            | string            | No       | One of `audit`, `warn`, or `enforce`. Defaults to `warn`. Must be `enforce` for the `ai_agent.before_tool_call` trigger. |
 | `policy_scope`    | object            | No       | Structured scope of the policy, which GitLab compiles into `scope_rego`. For its attributes, see [Policy scope attributes](#policy-scope-attributes). Cannot be combined with a non-empty `scope_rego`. Rejected when it compiles to more than 4096 characters of Rego. |
 | `scope_rego`      | string            | No       | Scope of the policy, written directly as a Rego program. GitLab stores it as you wrote it. Maximum 4096 characters. A non-empty value cannot be combined with `policy_scope`. An empty value has the same effect as omitting it. A value that does not parse as Rego returns `400 Bad Request`. |
 
@@ -876,7 +895,7 @@ Supported attributes:
 | `policy_scope`    | object            | No       | Structured scope of the policy, which GitLab compiles into `scope_rego`. For its attributes, see [Policy scope attributes](#policy-scope-attributes). Cannot be combined with a non-empty `scope_rego`. Rejected when it compiles to more than 4096 characters of Rego. |
 | `rules`           | array             | No       | Rules of the policy. For the entry attributes, see [Rule and action attributes](#rule-and-action-attributes). Replaces the stored rules, up to 5 entries. Each entry must serialize to at most 4096 bytes. Rejected when the entries compile to a Rego module larger than 65536 bytes. That module is returned as `policy_rego`. |
 | `scope_rego`      | string            | No       | Scope of the policy, written directly as a Rego program. GitLab stores it as you wrote it. Maximum 4096 characters. Send an empty value to retire an authored program and recompile from `policy_scope`. A value that does not parse as Rego returns `400 Bad Request`. |
-| `trigger_type`    | string            | No       | Trigger the policy responds to. One of the IDs returned by [List all triggers](#list-all-triggers). Must be `project.before_settings_update`, `project.after_create`, or `project.after_transfer`, because only these triggers carry the group hierarchy. |
+| `trigger_type`    | string            | No       | Trigger the policy responds to. One of the IDs returned by [List all triggers](#list-all-triggers). Must be `project.before_settings_update`, `project.after_create`, `project.after_transfer`, or `ai_agent.before_tool_call`, because only these triggers carry the group hierarchy. |
 
 When you rename a policy, GitLab must recompile a generated `scope_rego`, because the policy
 name appears in the generated program.

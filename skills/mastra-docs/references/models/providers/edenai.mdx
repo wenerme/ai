@@ -5,7 +5,7 @@ description: "Browse Eden AI model IDs, capabilities, context windows, and prici
 
 # [Eden AI logo]Eden AI
 
-Access 258 Eden AI models through Mastra's model router. Authentication is handled automatically using the `EDENAI_API_KEY` environment variable.
+Access 259 Eden AI models through Mastra's model router. Authentication is handled automatically using the `EDENAI_API_KEY` environment variable.
 
 Learn more in the [Eden AI documentation](https://docs.edenai.co).
 
@@ -1180,6 +1180,18 @@ for await (const chunk of stream) {
     "outputCost": 0.07
   },
   {
+    "model": "edenai/glm-5.3-flashx",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": true,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 131072,
+    "inputCost": 0.37,
+    "outputCost": 1.25
+  },
+  {
     "model": "edenai/glm-5.3-flashx-legal",
     "imageInput": true,
     "audioInput": false,
@@ -2004,8 +2016,8 @@ for await (const chunk of stream) {
     "reasoning": true,
     "contextWindow": 262144,
     "maxOutput": 262144,
-    "inputCost": 0.65364,
-    "outputCost": 3.268202
+    "inputCost": 0.65442,
+    "outputCost": 3.272101
   },
   {
     "model": "edenai/kimi-k2.7-code",
@@ -2316,8 +2328,8 @@ for await (const chunk of stream) {
     "reasoning": false,
     "contextWindow": 100000,
     "maxOutput": 100000,
-    "inputCost": 0.32682,
-    "outputCost": 0.43576
+    "inputCost": 0.32721,
+    "outputCost": 0.43628
   },
   {
     "model": "edenai/ministral-3b-2512",
@@ -2856,8 +2868,8 @@ for await (const chunk of stream) {
     "reasoning": false,
     "contextWindow": 262144,
     "maxOutput": 65536,
-    "inputCost": 0.16341,
-    "outputCost": 0.87152
+    "inputCost": 0.163605,
+    "outputCost": 0.87256
   },
   {
     "model": "edenai/qwen3-max",
@@ -2926,7 +2938,7 @@ for await (const chunk of stream) {
     "videoInput": true,
     "toolUsage": true,
     "reasoning": true,
-    "contextWindow": 1000000,
+    "contextWindow": 1048576,
     "maxOutput": 131072,
     "inputCost": 0.09,
     "outputCost": 0.44

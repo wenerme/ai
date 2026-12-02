@@ -46,7 +46,6 @@ Often uses human-generated "ground truth" responses to show the model how it sho
 <td>
 `gpt-4.1-2025-04-14`
 `gpt-4.1-mini-2025-04-14`
-`gpt-4.1-nano-2025-04-14`
 </td>
 </tr>
 
@@ -519,7 +518,7 @@ Query the API for checkpoints
 1. Find the `fine_tuned_model_checkpoint` field for the name of the model checkpoint.
 1. Use this model just like you would the final fine-tuned model.
 
-The checkpoint object contains `metrics` data to help you determine the usefulness of this model. As an example, the response looks like this:
+The checkpoint object contains `metrics` data to help you determine the usefulness of this model. This historical response shows a checkpoint from a retired base model:
 
 ```json
 {
@@ -596,14 +595,6 @@ While these evaluations cover a broad range of safety categories, conduct your o
 
 ## Next steps
 
-Now that you know the basics of supervised fine-tuning, explore these other methods as well.
-
 [Vision fine-tuning](https://developers.openai.com/api/docs/guides/vision-fine-tuning)
 
 Learn to fine-tune for computer vision with image inputs.
-
-
-
-[Direct preference optimization](https://developers.openai.com/api/docs/guides/direct-preference-optimization)
-
-Fine-tune a model using direct preference optimization (DPO).

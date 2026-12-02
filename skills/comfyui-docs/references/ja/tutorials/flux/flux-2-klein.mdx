@@ -1,14 +1,14 @@
 ---
 title: "FLUX.2 Klein: ComfyUI 高速なテキスト画像生成と編集"
 description: "ComfyUI で FLUX.2 Klein 4B を使い、テキストからの画像生成と複数参照画像による編集を行えます。蒸留版は推論が約1秒で、対話的なワークフローに向きます。"
-translationSourceHash: 98542515
+translationSourceHash: a004bfbc
 translationFrom: tutorials/flux/flux-2-klein.mdx
 translationBlockHashes:
   "_intro": 980a68e5
   "About FLUX.2 [klein]": 556eac08
-  "FLUX.2 Klein 4B Workflows": 8095f2bc
+  "FLUX.2 Klein 4B Workflows": 8c6778ec
   "FLUX.2 Klein 4B Model Downloads": f8158c6b
-  "FLUX.2 Klein 9B Workflows": 99d18075
+  "FLUX.2 Klein 9B Workflows": 5f0b5dfd
   "FLUX.2 Klein 9B Model Downloads": 0407c874
 ---
 
@@ -23,42 +23,42 @@ FLUX.2 [Klein] は、FLUX ファミリーの中で現時点で（2026年1月15�
 - パフォーマンス：蒸留版は約1.2秒（RTX 5090）・VRAM 8.4GB、Base版は約17秒（RTX 5090）・VRAM 9.2GB
 - 編集機能：スタイル変換、セマンティック編集、オブジェクトの置換／削除、複数参照による合成、反復的な編集
 
-## FLUX.2 Klein 4B のワークフロー
+## FLUX.2 Klein 4B ワークフロー
 
 ### FLUX.2 [Klein] 4B: テキストから画像へ {#image_flux2_klein_text_to_image}
 
-[FLUX.2 Klein 4B のテキストから画像への生成ワークフローのプレビュー]
+[FLUX.2 Klein 4B テキストから画像へのワークフローのプレビュー]
 
   
-    このワークフローを Comfy Cloud で直接開きます
+    このワークフローを Comfy Cloud で実行します
   
   
-    FLUX.2 Klein 4B 用のテキストから画像への生成ワークフローの JSON をダウンロードします。
+    FLUX.2 Klein 4B のテキストから画像へのワークフローをダウンロードします。
   
 
 **出力例**
 
-![FLUX.2 Klein 4B のテキストから画像への生成の出力例](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/image_flux2_klein_text_to_image.png)
+![FLUX.2 Klein 4B テキストから画像への出力例](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/image_flux2_klein_text_to_image.png)
 
-#### 設定を比較する
+#### 設定の比較
 
-下のグリッドは、同じプロンプトとシードで CFG の値とステップ数を変えた結果です。サンプラーとスケジューラーは euler と Flux2Scheduler に固定しています。枠で囲んだ画像がテンプレートのデフォルト設定です。行を横に見ると CFG による変化が、列を縦に見るとステップ数を増やしたときの変化がわかります。
+下のグリッドは、サンプラーとスケジューラーを euler と Flux2Scheduler に固定したまま、同じプロンプトとシードで CFG 値とステップ数を変えた結果を示しています。枠線で囲まれた画像はテンプレートのデフォルト設定です。行に沿って読むと CFG を変えたときの違いが、列に沿って読むとステップ数を増やしたときの違いがわかります。
 
-[FLUX.2 Klein 4B、CFG 1〜10 と 4 つのステップ数、euler と Flux2Scheduler。テンプレートのデフォルトを枠で囲んでいます。]
+[CFG 1〜10 と4つのステップ数における FLUX.2 Klein 4B（euler と Flux2Scheduler を使用）。テンプレートのデフォルト設定は枠線で囲まれています。]
 
-Comfy Hub の完全なグリッドには、CFG、ステップ数、サンプラー、スケジューラーのすべての組み合わせがあります。行と列に並べる 2 つの設定を選び、残りの 2 つを指定してから、画像をクリックして拡大したり、2 枚を並べて比較したりできます。画像を ComfyUI にドラッグすると、その設定のワークフローを読み込めます。
+Comfy Hub の完全なグリッドには、CFG、ステップ数、サンプラー、スケジューラーのすべての組み合わせが含まれています。どの2つの設定を行と列に配置するかを選び、残りの2つを設定してから、画像をクリックすると拡大表示したり、2枚を並べて比較したりできます。任意の画像を ComfyUI にドラッグすると、その設定のワークフローを読み込めます。
 
-  Comfy Hub にあるこのワークフローの画像 4,800 枚（同じプロンプトとシード）。
+  Comfy Hub 上のこのワークフローの4,800枚の画像。プロンプトとシードは1つです。
 
 ### FLUX.2 [Klein] 4B: 画像編集 {#image_flux2_klein_image_edit_4b_base}
 
-[FLUX.2 Klein 4B の画像編集 Base ワークフローのプレビュー]
+[FLUX.2 Klein 4B 画像編集ベースワークフローのプレビュー]
 
   
-    このワークフローを Comfy Cloud で直接開きます
+    このワークフローを Comfy Cloud で実行します
   
   
-    4B Base モデルを使用した画像編集ワークフローの JSON をダウンロードします。
+    4B ベースモデルを使用した画像編集ワークフローをダウンロードします。
   
 
 **入力素材**
@@ -79,22 +79,22 @@ Comfy Hub の完全なグリッドには、CFG、ステップ数、サンプラ�
 
 **出力例**
 
-![FLUX.2 Klein 4B の画像編集 Base の出力例](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/thumbnail/image_flux2_klein_image_edit_4b_base.png)
+![FLUX.2 Klein 4B 画像編集ベースの例](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/thumbnail/image_flux2_klein_image_edit_4b_base.png)
 
-### FLUX.2 [Klein] 4B: 画像編集 Distilled {#image_flux2_klein_image_edit_4b_distilled}
+### FLUX.2 [Klein] 4B Distilled: 画像編集 {#image_flux2_klein_image_edit_4b_distilled}
 
-[FLUX.2 Klein 4B の画像編集 Distilled ワークフローのプレビュー]
+[FLUX.2 Klein 4B 画像編集 distilled ワークフローのプレビュー]
 
   
-    このワークフローを Comfy Cloud で直接開きます
+    このワークフローを Comfy Cloud で実行します
   
   
-    4B 蒸留版による高速な画像編集ワークフローの JSON をダウンロードします。
+    高速な distilled 4B 画像編集ワークフローをダウンロードします。
   
 
 **入力素材**
 
-これらのファイルを対応する `LoadImage` ノードにアップロードします:
+以下のファイルを対応する `LoadImage` ノードにアップロードしてください:
 
   
     `LoadImage` ノード 76 · `handbag_white.png`
@@ -110,7 +110,7 @@ Comfy Hub の完全なグリッドには、CFG、ステップ数、サンプラ�
 
 **出力例**
 
-![FLUX.2 Klein 4B の画像編集 Distilled の出力例](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/image_flux2_klein_image_edit_4b_distilled.png)
+![FLUX.2 Klein 4B 画像編集 distilled の出力例](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/image_flux2_klein_image_edit_4b_distilled.png)
 
 ## FLUX.2 Klein 4B モデルのダウンロード
 
@@ -140,42 +140,42 @@ Comfy Hub の完全なグリッドには、CFG、ステップ数、サンプラ�
 │          └── flux2-vae.safetensors
 ```
 
-## FLUX.2 Klein 9B のワークフロー
+## FLUX.2 Klein 9B ワークフロー
 
 ### FLUX.2 [Klein] 9B: テキストから画像へ {#image_flux2_text_to_image_9b}
 
-[FLUX.2 Klein 9B のテキストから画像への生成ワークフローのプレビュー]
+[FLUX.2 Klein 9B テキストから画像へのワークフローのプレビュー]
 
   
-    このワークフローを Comfy Cloud で直接開きます
+    このワークフローを Comfy Cloud で実行する
   
   
-    FLUX.2 Klein 9B 用のテキストから画像への生成ワークフローの JSON をダウンロードします。
+    FLUX.2 Klein 9B のテキストから画像へのワークフローをダウンロードします。
   
 
 **出力例**
 
-![FLUX.2 Klein 9B のテキストから画像への生成の出力例](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/image_flux2_text_to_image_9b.png)
+![FLUX.2 Klein 9B テキストから画像への例](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/image_flux2_text_to_image_9b.png)
 
-#### 設定を比較する
+#### 設定の比較
 
-下のグリッドは、同じプロンプトとシードで CFG の値とステップ数を変えた結果です。サンプラーとスケジューラーは euler と Flux2Scheduler に固定しています。枠で囲んだ画像がテンプレートのデフォルト設定です。行を横に見ると CFG による変化が、列を縦に見るとステップ数を増やしたときの変化がわかります。
+以下のグリッドは、同じプロンプトとシードを異なる CFG 値とステップ数で生成した結果です。サンプラーとスケジューラーは euler と Flux2Scheduler に固定しています。枠線で囲まれた画像はテンプレートのデフォルト設定を使用しています。行を横にたどると CFG の変化が、列を縦にたどるとステップ数が増えたときの変化がわかります。
 
-[FLUX.2 Klein 9B、CFG 1〜10 と 4 つのステップ数、euler と Flux2Scheduler。テンプレートのデフォルトを枠で囲んでいます。]
+[CFG 1〜10 と4種類のステップ数における FLUX.2 Klein 9B。サンプラーは euler、スケジューラーは Flux2Scheduler。テンプレートのデフォルトが枠線で示されています。]
 
-Comfy Hub の完全なグリッドには、CFG、ステップ数、サンプラー、スケジューラーのすべての組み合わせがあります。行と列に並べる 2 つの設定を選び、残りの 2 つを指定してから、画像をクリックして拡大したり、2 枚を並べて比較したりできます。画像を ComfyUI にドラッグすると、その設定のワークフローを読み込めます。
+Comfy Hub の完全なグリッドには、CFG、ステップ数、サンプラー、スケジューラーのすべての組み合わせが含まれています。行と列に配置する2つの設定を選び、残りの2つを設定してから、画像をクリックすると拡大表示したり、2枚を並べて比較したりできます。画像を ComfyUI にドラッグすると、その設定のワークフローを読み込めます。
 
-  Comfy Hub にあるこのワークフローの画像 4,800 枚（同じプロンプトとシード）。
+  Comfy Hub にあるこのワークフローの 4,800 枚の画像。すべて同じプロンプトとシードです。
 
 ### FLUX.2 [Klein] 9B: 画像編集 {#image_flux2_klein_image_edit_9b_base}
 
-[FLUX.2 Klein 9B の画像編集 Base ワークフローのプレビュー]
+[FLUX.2 Klein 9B 画像編集ベースワークフローのプレビュー]
 
   
-    このワークフローを Comfy Cloud で直接開きます
+    このワークフローを Comfy Cloud で実行する
   
   
-    9B Base モデルを使用した画像編集ワークフローの JSON をダウンロードします。
+    9B ベースモデルを使用した画像編集ワークフローをダウンロードします。
   
 
 **入力素材**
@@ -196,22 +196,22 @@ Comfy Hub の完全なグリッドには、CFG、ステップ数、サンプラ�
 
 **出力例**
 
-![FLUX.2 Klein 9B の画像編集 Base の出力例](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/thumbnail/image_flux2_klein_image_edit_9b_base.png)
+![FLUX.2 Klein 9B 画像編集ベースの出力例](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/thumbnail/image_flux2_klein_image_edit_9b_base.png)
 
-### FLUX.2 [Klein] 9B: 画像編集 Distilled {#image_flux2_klein_image_edit_9b_distilled}
+### FLUX.2 [Klein] 9B Distilled: 画像編集 {#image_flux2_klein_image_edit_9b_distilled}
 
-[FLUX.2 Klein 9B の画像編集 Distilled ワークフローのプレビュー]
+[FLUX.2 Klein 9B image edit distilled ワークフローのプレビュー]
 
   
-    このワークフローを Comfy Cloud で直接開きます
+    このワークフローを Comfy Cloud で実行
   
   
-    9B 蒸留版による高速な画像編集ワークフローの JSON をダウンロードします。
+    高速な distilled 9B 画像編集ワークフローをダウンロードします。
   
 
 **入力素材**
 
-これらのファイルを対応する `LoadImage` ノードにアップロードします:
+以下のファイルを対応する `LoadImage` ノードにアップロードしてください:
 
   
     `LoadImage` ノード 76 · `bold_outfit_woman.jpeg`
@@ -227,7 +227,7 @@ Comfy Hub の完全なグリッドには、CFG、ステップ数、サンプラ�
 
 **出力例**
 
-![FLUX.2 Klein 9B の画像編集 Distilled の出力例](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/image_flux2_klein_image_edit_9b_distilled.png)
+![FLUX.2 Klein 9B image edit distilled の例](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/image_flux2_klein_image_edit_9b_distilled.png)
 
 ## FLUX.2 Klein 9B モデルのダウンロード
 

@@ -368,7 +368,11 @@ GitLab Duo in Slack works in the following places:
 GitLab Duo does not run in channels or direct messages shared with external organizations through Slack Connect.
 An answer in these conversations could show people outside your organization content that only you can access.
 
-In direct messages, GitLab Duo uses the earlier messages in the conversation as context.
+As context, GitLab Duo uses the thread you make your request in and recent messages
+from the same channel or direct message, including private channels.
+If you let GitLab Duo read public Slack channels, it can also read other conversations,
+but only in public channels.
+To ask about a conversation GitLab Duo cannot read, paste the messages into your request.
 
 Direct messages require the `assistant:write`, `im:history`, and
 `mpim:history` [permissions](#gitlab-for-slack-app-permissions). If the GitLab for Slack app

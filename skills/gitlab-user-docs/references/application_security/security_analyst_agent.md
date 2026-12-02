@@ -42,7 +42,7 @@ Prerequisites:
 To use the Security Analyst Agent in the GitLab UI:
 
 1. In the top bar, select **Search or go to** and find your project.
-1. On the GitLab Duo sidebar, select **Add new chat** ().
+1. On the GitLab Duo sidebar, select **New GitLab Duo Chat** ().
 1. From the dropdown list, select **Security Analyst**.
 
    A Chat conversation opens in the GitLab Duo sidebar on the right side of your screen.

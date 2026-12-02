@@ -144,11 +144,32 @@ import com.openai.client.okhttp.OpenAIOkHttpClient;
 import com.openai.models.responses.ApplyPatchTool;
 import com.openai.models.responses.ResponseCreateParams;
 
+// Include the current files so the model can produce applicable updates.
+// An agent can instead use tools to inspect its workspace.
+String fileContext =
+    """
+    The user has the following files:
+    <BEGIN_FILES>
+    ===== lib/fib.py
+    def fib(n):
+        if n <= 1:
+            return n
+        return fib(n - 1) + fib(n - 2)
+
+    ===== run.py
+    from lib.fib import fib
+
+    print(fib(42))
+    <END_FILES>
+
+    Rename fib() to fibonacci() in lib/fib.py and update run.py to use the new name.
+    """
+        .strip();
+
 ResponseCreateParams params =
     ResponseCreateParams.builder()
         .model("gpt-6.2-astra")
-        .input(
-            "Rename fib() to fibonacci() in lib/fib.py and update run.py to use the new name.")
+        .input(fileContext)
         .addTool(ApplyPatchTool.builder().build())
         .build();
 

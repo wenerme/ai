@@ -484,7 +484,6 @@ def process_tool_call(name: str, arguments: str) -> str:
 
 while True:
     output_items = []
-    pending_calls = []
     item_agents: dict[int, str] = {}
 
     completed = False
@@ -513,12 +512,9 @@ while True:
                     render_to_user(event.delta)
                 else:
                     log_subagent_text(agent, event.delta)
-            elif event.type == "response.output_item.done":
-                output_items.append(event.item)
-                if event.item.type == "function_call":
-                    # Handle function calls from both the root agent and subagents.
-                    pending_calls.append(event.item)
             elif event.type == "response.completed":
+                # Replay finalized reasoning and hosted items from the complete output.
+                output_items = event.response.output
                 print(f"\nUsage: {event.response.usage}", file=sys.stderr)
                 completed = True
             elif event.type in {
@@ -532,6 +528,7 @@ while True:
         raise RuntimeError("Stream ended without a completed response")
 
     history.extend(output_items)
+    pending_calls = [item for item in output_items if item.type == "function_call"]
 
     for call in pending_calls:
         history.append(
@@ -597,13 +594,10 @@ func run(ctx context.Context) error {
 				} else {
 					fmt.Fprintf(os.Stderr, "[%s] %s", agent, event.Delta)
 				}
-			case "response.output_item.done":
-				outputs = append(outputs, event.Item)
-				if event.Item.Type == "function_call" {
-					calls = append(calls, event.Item.AsFunctionCall())
-				}
 			case "response.completed":
 				completed = true
+				// Replay the complete output, including finalized reasoning and hosted items.
+				outputs = event.Response.Output
 				usage, err := json.Marshal(event.Response.Usage)
 				if err != nil {
 					stream.Close()
@@ -625,6 +619,9 @@ func run(ctx context.Context) error {
 		}
 		// Keep every agent's output, including attribution and encrypted reasoning.
 		for _, item := range outputs {
+			if item.Type == "function_call" {
+				calls = append(calls, item.AsFunctionCall())
+			}
 			var input openai.BetaResponseInputItemUnionParam
 			if item.Type == "message" {
 				// Select the output-message variant to retain agent attribution.
@@ -889,7 +886,6 @@ history = [
 
 loop do
   output_items = []
-  pending_calls = []
   item_agents = {}
   state = { completed: false }
   stream = client.beta.responses.stream_raw(
@@ -916,10 +912,9 @@ loop do
           $stderr.print("[#{agent}] #{event.delta}")
           $stderr.flush
         end
-      when OpenAI::Models::Beta::BetaResponseOutputItemDoneEvent
-        output_items << event.item
-        pending_calls << event.item if event.item.is_a?(OpenAI::Models::Beta::BetaResponseFunctionToolCall)
       when OpenAI::Models::Beta::BetaResponseCompletedEvent
+        # Replay finalized reasoning and hosted items from the complete output.
+        output_items.replace(event.response.output)
         state[:completed] = true
         warn("\nUsage: #{event.response.usage.to_json}")
       when OpenAI::Models::Beta::BetaResponseErrorEvent,
@@ -935,6 +930,7 @@ loop do
 
   # Preserve every output item, including subagent calls, for the next turn.
   history.concat(output_items)
+  pending_calls = output_items.grep(OpenAI::Models::Beta::BetaResponseFunctionToolCall)
   pending_calls.each do |call|
     raise "Unknown tool: #{call.name}" unless call.name == "get_proposal"
 

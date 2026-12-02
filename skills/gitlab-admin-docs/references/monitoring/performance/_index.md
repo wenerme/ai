@@ -242,7 +242,15 @@ The tab shows:
   and the average and peak number of active sessions.
   `CPU*` counts sessions that were active without a wait event.
   These sessions were running on the CPU, or in a part of PostgreSQL that does not report wait events.
-- : The queries that caused the most load, across all wait event types.
+  `Client` counts sessions that PostgreSQL reported as waiting for the application,
+  which include sessions that were idle in a transaction.
+  `pg_ash` does not sample sessions that are idle outside a transaction,
+  so idle connections (for example, in a connection pool) do not count toward `Client`.
+  `IdleTx` counts only the sessions that PostgreSQL reported as idle in a transaction
+  without a wait event.
+- : The queries that caused the most load across all wait event types.
+  Like the queries behind a wait event type, this list has up to 10 rows,
+  so the shares can add up to less than 100%.
 
 When a time range starts before the oldest minute summary in `pg_ash`,
 for example on the first day after you install it, `pg_ash` reads hourly summaries instead:
@@ -296,6 +304,10 @@ To see the queries, choose a time range that starts later, or wait.
 `pg_ash` records the query ID that PostgreSQL reports for each active session.
 PostgreSQL computes query IDs when `compute_query_id` is `on`,
 or when it is `auto` and the `pg_stat_statements` library is loaded.
+For a session that is idle in a transaction,
+PostgreSQL reports the last statement that the session ran, such as `BEGIN`.
+The session is not running that statement while it's idle.
+
 Load without a query ID shows as .
 This load includes queries that are waiting for a table lock,
 because PostgreSQL usually assigns a query ID only after a query gets its table locks.
@@ -333,7 +345,15 @@ Create a report of the load on the main database for a time range.
 Read the report in a terminal or save it to a file to share, for example, with GitLab Support.
 
 The report contains what the  tab shows
-for the time range and what limits the data at the time you create the report.
+for the time range and the following:
+
+- The queries behind up to three wait event types with the most load,
+  for the two consecutive minutes with the most load in the time range you ask for.
+  `pg_ash` has these queries only while it has the raw samples of those minutes,
+  so create the report soon after an incident.
+  When `pg_ash` reads hourly summaries for the time range, the report does not have these queries.
+- What limits the data at the time you create the report.
+
 The report says whether:
 
 - Sampling is turned on, including when `pg_ash` took the last sample.
@@ -460,9 +480,27 @@ Timeline (average active sessions)
   ...
   31 of 61 minutes have samples. The others are not listed.
 
+Queries in the busiest minutes
+  2026-11-23T06:56:00Z to 2026-11-23T06:58:00Z (UTC), 15.16 average active sessions
+  Lock
+    Query ID              Average  Peak   p99   Share   Query
+    --------------------  -------  -----  ----  ------  -------------------------------------------------------------------------
+    7412279102881225187   1.04     1.08   1.08  9.03%   ALTER TABLE builds ADD COLUMN IF NOT EXISTS status_reason text DEFAULT $1
+    -3725720620571416769  0.58     0.67   0.67  5.05%   ALTER TABLE builds DROP COLUMN IF EXISTS status_reason
+    7728640994882223737   0.33     0.50   0.50  2.89%   not available
+    not attributed        9.58     10.00  9.99  83.03%
+  Timeout
+    Query ID              Average  Peak  p99   Share   Query
+    --------------------  -------  ----  ----  ------  -------------------------------------------------------
+    -5437515161187323548  1.67     1.67  1.67  64.52%  SELECT count(*), pg_sleep($1) FROM builds WHERE id < $2
+    -8054442623989310696  0.92     1.17  1.16  35.48%  not available
+  ...
+
 Notes
   - Load is in average active sessions: the average number of sessions that were running or waiting at
     the same time.
+  - Share is the share of the load in the covered period. In Queries in the busiest minutes, it is the
+    share of the load of that wait event type in those minutes.
   - "not attributed" is load that pg_ash could not attribute to a query, such as queries that wait for a
     table lock. In Top queries, it is also the load of queries that were not among the top queries of a
     minute.
@@ -471,7 +509,7 @@ Notes
   - A minute without samples counts as no load, so no load does not prove that the database was idle.
   - Only the main database on the primary is covered. Load on read replicas is not included.
 
-Read from the database in 0.05 seconds
+Read from the database in 0.28 seconds
 ```
 
 ### Rollup and retention

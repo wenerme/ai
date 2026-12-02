@@ -14,9 +14,13 @@ Sends a sample event to a webhook endpoint for the authenticated project.
 
 Content type: `application/json`
 
-- `event_type: "batch.completed" or "batch.failed" or "batch.expired" or 24 more`
+- `event_type: "health.alert.triggered" or "health.alert.resolved" or "batch.completed" or 26 more`
 
   The event type to send as a sample delivery.
+
+  - `"health.alert.triggered"`
+
+  - `"health.alert.resolved"`
 
   - `"batch.completed"`
 
@@ -107,7 +111,7 @@ curl https://api.openai.com/v1/webhook_endpoints/$WEBHOOK_ENDPOINT_ID/test \
     -H 'Content-Type: application/json' \
     -H "Authorization: Bearer $OPENAI_API_KEY" \
     -d '{
-          "event_type": "batch.completed"
+          "event_type": "health.alert.triggered"
         }'
 ```
 

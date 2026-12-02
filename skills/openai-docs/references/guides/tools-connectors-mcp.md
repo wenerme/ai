@@ -866,7 +866,8 @@ import com.openai.models.responses.Tool;
 ResponseCreateParams params =
     ResponseCreateParams.builder()
         .model("gpt-6.2-astra")
-        .input("What transport protocols does the 2025-03-26 version of the MCP spec support?")
+        .input(
+            "What transport protocols does the 2025-03-26 version of the MCP spec (modelcontextprotocol/modelcontextprotocol) support?")
         .addTool(
             Tool.Mcp.builder()
                 .serverLabel("deepwiki")
@@ -928,7 +929,7 @@ client = OpenAI::Client.new
 
 response = client.responses.create(
   model: "gpt-6.2-astra",
-  input: "What transport protocols does the 2025-03-26 version of the MCP spec support?",
+  input: "What transport protocols does the 2025-03-26 version of the MCP spec (modelcontextprotocol/modelcontextprotocol) support?",
   tools: [
     {
       type: :mcp,

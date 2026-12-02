@@ -336,11 +336,11 @@ Content type: `application/json`
 
   - `compaction: optional object { async }  or null`
 
-    Context compaction settings. Omit to keep the current settings. A supplied object replaces the settings; null or an empty object uses blocking compaction.
+    Context compaction settings.
 
     - `async: optional boolean or null`
 
-      Whether to compact context in the background. Omission or null defaults to false. Set to true to enable background compaction. Background compaction may increase token usage.
+      Accepted for compatibility and ignored. Context compaction is always blocking.
 
   - `experimental: optional object { time_awareness }  (default: {})`
 
@@ -1284,7 +1284,7 @@ Content type: `application/json`
 
       - `async: boolean`
 
-        Whether context is compacted in the background. Defaults to false.
+        Always false. Context compaction is blocking.
 
     - `experimental: optional object { time_awareness }`
 

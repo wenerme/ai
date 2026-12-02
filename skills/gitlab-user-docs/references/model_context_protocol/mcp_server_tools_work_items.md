@@ -19,11 +19,12 @@ For a list of all tools, see [GitLab MCP server tools](mcp_server_tools.md).
 - `discussions` facet [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/597686) in GitLab 19.5.
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/630771) to accept more than one `include` facet per call in GitLab 19.6.
 - [Removed](https://gitlab.com/gitlab-org/gitlab/-/work_items/633053) the `mr_page_size` and `mr_pagination_cursor` parameters in favor of `related_merge_requests_first` and `related_merge_requests_after` in GitLab 19.7.
+- [Changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275547) to return work item details in a `features` object instead of a `widgets` list in GitLab 19.7.
 
 Retrieves a single work item (issue, epic, task, incident, objective, or key result) with its
 type, dates, assignees, labels, milestone, and parent. Optionally includes its notes, its
-discussions, or the merge requests related to it. Widgets the work item type does not support
-are omitted.
+discussions, or the merge requests related to it. Features the work item type does not support
+are `null`.
 
 | Parameter                       | Type    | Required | Description |
 |---------------------------------|---------|----------|-------------|
@@ -31,7 +32,7 @@ are omitted.
 | `group_id`                      | string  | No       | ID or path of the group. Required if `url` and `project_id` are missing. |
 | `project_id`                    | string  | No       | ID or path of the project. Required if `url` and `group_id` are missing. |
 | `work_item_iid`                 | integer | No       | Internal ID of the work item. Required if `url` is missing. |
-| `include`                       | array   | No       | Associated data to return. Any of `notes`, `discussions`, or `related_merge_requests`. You can request several facets in one call. For the newest notes, use `notes_last` without `notes_first` or `notes_after`. |
+| `include`                       | array   | No       | Associated data to return. Any of `notes`, `discussions`, or `related_merge_requests`. You can request several facets in one call. `notes` and `discussions` cannot be combined. For the newest notes, use `notes_last` without `notes_first` or `notes_after`. |
 | `notes_first`                   | integer | No       | Number of notes to return after the cursor (forward pagination). Default 100, maximum 100. |
 | `notes_after`                   | string  | No       | Cursor for forward pagination of notes. Use `pageInfo.endCursor` from a previous response. |
 | `notes_last`                    | integer | No       | Number of notes to return before the cursor (backward pagination). Default 100, maximum 100. |
@@ -141,6 +142,7 @@ Mark work item 42 in project gitlab-org/gitlab as blocked by work item 40
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/227911) in GitLab 18.11.
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/631461) to accept a numeric `saved_view_id` and return display settings in GitLab 19.6.
+- [Changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275547) to return work item details in a `features` object instead of a `widgets` list in GitLab 19.7.
 
 Retrieves a saved view and its list of work items from a namespace. The tool applies the
 filters and the sort order in the saved view to the returned work items. The output also

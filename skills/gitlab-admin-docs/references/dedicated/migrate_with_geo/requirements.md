@@ -74,8 +74,12 @@ GitLab Dedicated must reach a PostgreSQL read replica of your source database.
 You provide two replicas, one for the production path and one for the pre-production path, because Geo
 synchronizes to a GitLab Dedicated pre-production tenant and a production tenant in parallel.
 
+Until its cutover, each tenant uses its read replica as its database.
+Geo replicates your repositories and object storage, but not the database.
+During the cutover, GitLab copies the database from the replica to GitLab Dedicated.
+
 Each replica must be reachable from GitLab Dedicated over the migration connectivity, and must stream
-from a healthy source.
+from a healthy source until its cutover.
 
 How you provide the replicas depends on where your source database runs.
 If your source is in AWS, the public

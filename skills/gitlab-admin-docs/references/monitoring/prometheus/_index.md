@@ -381,12 +381,34 @@ Below are some sample Prometheus queries that can be used.
 Grafana allows you to import Prometheus performance metrics as a data source,
 and render the metrics as graphs and dashboards, which is helpful with visualization.
 
-To add a Prometheus dashboard for a single server GitLab setup:
+Prerequisites:
+
+- Your own Grafana instance that you manage.
+- If you use the Prometheus bundled with the Linux package and Grafana runs on a different server:
+  - [Change the address Prometheus listens on](#changing-the-port-and-address-prometheus-listens-on).
+  - Use a firewall to allow connections to the Prometheus port only from your Grafana server.
+    Prometheus doesn't authenticate users.
+
+To add Prometheus as a data source:
 
 1. Create a new data source in Grafana.
 1. For **Type**, select `Prometheus`.
 1. Name your data source (such as GitLab).
-1. In **Prometheus server URL**, add your Prometheus listen address.
+1. In **Prometheus server URL**, enter the URL of the server that runs Prometheus.
+   Prometheus serves HTTP by default, so use `http://`.
+   For example:
+
+   - If Grafana runs on the same server as Prometheus, use `http://localhost:9090`.
+     If you set `prometheus['listen_address']` to a specific IP address, use that address instead.
+     For example, `http://192.168.0.10:9090`.
+   - If Grafana runs on a different server than a single-node GitLab instance, use the hostname
+     or IP address of the GitLab server.
+     For example, `http://gitlab.example.com:9090`.
+   - If you use a standalone monitoring node, use the address of the monitoring node.
+     For example, `http://10.0.0.1:9090`.
+   - If you use an external Prometheus server, use the address of that server.
+     For example, `http://192.168.0.1:9090`.
+
 1. Set the **HTTP method** to `GET`.
 1. Save and test your configuration to verify that it works.
 

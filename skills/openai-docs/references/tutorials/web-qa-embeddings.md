@@ -893,45 +893,64 @@ def crawl(url):
     while queue:
         # Get the next URL from the queue
         url = queue.pop()
-        print(url)  # for debugging and to see the progress
+        requested = url
+        for redirects in range(6):
+            response = requests.get(url, timeout=10, allow_redirects=False)
+            if response.status_code not in {301, 302, 303, 307, 308}:
+                break
+            location = response.headers.get("Location", "")
+            target, _ = urldefrag(urljoin(url, location))
+            parsed_target = urlparse(target)
+            if (
+                not location
+                or parsed_target.scheme not in {"http", "https"}
+                or parsed_target.netloc != local_domain
+            ):
+                break
+            if redirects == 5:
+                raise ValueError("Too many redirects")
+            url = target
+        if url != requested and url in seen:
+            continue
+        seen.add(url)
+        if response.status_code != 200 or not response.headers.get(
+            "Content-Type", ""
+        ).startswith("text/html"):
+            continue
+        url = response.url
+        print(url)
+        soup = BeautifulSoup(response.text, "html.parser")
+        for element in soup(["script", "style"]):
+            element.decompose()
+        text = soup.get_text()
 
-        # Save text from the url to a <url>.txt file
+        # Include the full URL digest so nested paths and query variants cannot collide.
         parsed_page = urlparse(url)
-        page_name = (local_domain + parsed_page.path).replace("/", "_")
-        if parsed_page.query:
-            # Parsed URL domains and paths cannot contain the fragment separator '#'.
-            suffix = "#" + sha256(url.encode("utf-8")).hexdigest()
-            # Keep the filename, including its extension, within 255 bytes.
-            prefix_bytes = 255 - len(suffix) - len(".txt")
-            name_prefix = page_name.encode("utf-8")[:prefix_bytes]
-            page_name = name_prefix.decode("utf-8", errors="ignore") + suffix
+        prefix = (local_domain + parsed_page.path).replace("/", "_")
+        suffix = "#" + sha256(url.encode("utf-8")).hexdigest()
+        prefix = prefix.encode("utf-8")[: 255 - len(suffix) - len(".txt")].decode(
+            "utf-8", errors="ignore"
+        )
         with open(
-            "text/" + local_domain + "/" + page_name + ".txt",
+            "text/" + local_domain + "/" + prefix + suffix + ".txt",
             "w",
             encoding="UTF-8",
         ) as f:
-            # Get the text from the URL using BeautifulSoup
-            response = requests.get(url, timeout=10)
-            response.raise_for_status()
-            soup = BeautifulSoup(response.text, "html.parser")
-
-            # Get the text but remove the tags
-            text = soup.get_text()
-
-            # If the crawler gets to a page that requires JavaScript, it will stop the crawl
-            if "You need to enable JavaScript to run this app." in text:
-                print(
-                    "Unable to parse page " + url + " due to JavaScript being required"
-                )
-
-            # Otherwise, write the text to the file in the text directory
             f.write(text)
 
-        # Get the hyperlinks from the URL and add them to the queue
-        for link in get_domain_hyperlinks(local_domain, url):
-            if link not in seen:
-                queue.append(link)
-                seen.add(link)
+        for anchor in soup.find_all("a", href=True):
+            link = anchor["href"]
+            if not link or link.startswith("#"):
+                continue
+            candidate, _ = urldefrag(urljoin(url, link))
+            parsed_link = urlparse(candidate)
+            if (
+                parsed_link.scheme in {"http", "https"}
+                and parsed_link.netloc == local_domain
+                and candidate not in seen
+            ):
+                queue.append(candidate)
+                seen.add(candidate)
 
 
 crawl(full_url)
@@ -1180,10 +1199,28 @@ static void crawl(URI initial) throws Exception {
   seen.add(start);
   while (!queue.isEmpty()) {
     URI url = queue.removeLast();
-    var response =
-        HTTP.send(
-            HttpRequest.newBuilder(url).timeout(Duration.ofSeconds(10)).GET().build(),
-            HttpResponse.BodyHandlers.ofString());
+    URI requested = url;
+    HttpResponse<String> response;
+    for (int redirects = 0; ; redirects++) {
+      response =
+          HTTP.send(
+              HttpRequest.newBuilder(url).timeout(Duration.ofSeconds(10)).GET().build(),
+              HttpResponse.BodyHandlers.ofString());
+      if (!Set.of(301, 302, 303, 307, 308).contains(response.statusCode())) break;
+      String location = response.headers().firstValue("location").orElse("");
+      if (location.isEmpty()) break;
+      URI next =
+          location.startsWith("?")
+              ? URI.create(url.toString().split("[?#]", 2)[0] + location)
+              : url.resolve(location);
+      next = URI.create(next.toString().split("#", 2)[0]);
+      // Follow redirects only within the original HTTP(S) authority.
+      if (!("http".equals(next.getScheme()) || "https".equals(next.getScheme()))
+          || !domain.equals(next.getRawAuthority())) break;
+      if (redirects == 5) throw new java.io.IOException("Too many redirects");
+      url = next;
+    }
+    if (!url.equals(requested) && !seen.add(url)) continue;
     if (response.statusCode() != 200
         || !response
             .headers()
@@ -1362,21 +1399,31 @@ def crawl(full_url)
     next if uri.to_s != url && !seen.add?(uri.to_s)
 
     url = uri.to_s
+    next unless response.is_a?(Net::HTTPSuccess) && response.content_type == "text/html"
+
     puts url
 
     page_name = (local_domain + uri.path).tr("/", "_")
-    if uri.query
-      suffix = "##{Digest::SHA256.hexdigest(url)}"
-      prefix = page_name.byteslice(0, 255 - suffix.bytesize - ".txt".bytesize).to_s.scrub("")
-      page_name = prefix + suffix
-    end
-    response.value
+    suffix = "##{Digest::SHA256.hexdigest(url)}"
+    prefix = page_name.byteslice(0, 255 - suffix.bytesize - ".txt".bytesize).to_s.scrub("")
+    page_name = prefix + suffix
     document = Nokogiri::HTML.parse(response.body)
     document.css("script, style").remove
     text = document.text
     File.write(File.join(directory, "#{page_name}.txt"), text)
-    get_domain_hyperlinks(local_domain, url).each do |link|
-      queue << link if seen.add?(link)
+    document.css("a[href]").each do |anchor|
+      link = anchor["href"].to_s
+      next if link.empty? || link.start_with?("#")
+
+      begin
+        candidate = URI.join(url, link)
+        candidate.fragment = nil
+        if candidate.is_a?(URI::HTTP) && candidate.authority == local_domain
+          queue << candidate.to_s if seen.add?(candidate.to_s)
+        end
+      rescue URI::InvalidURIError
+        next
+      end
     end
   end
 end
@@ -1560,22 +1607,23 @@ await writeFile(
 from pathlib import Path
 
 import pandas as pd
+import re
 
 # Create a list to store the text files
 texts = []
 
 # Get all the text files in the text directory
-for file in os.listdir("text/" + domain + "/"):
+for file in sorted(os.listdir("text/" + domain + "/")):
     # Open the file and read the text
     with open("text/" + domain + "/" + file, "r", encoding="UTF-8") as f:
         text = f.read()
 
-        page_name = Path(file).stem
+        page_name = re.sub(r"#[a-f0-9]{64}$", "", Path(file).stem)
         domain_prefix = f"{domain}_"
-        if page_name.startswith(domain_prefix):
-            page_name = page_name[len(domain_prefix) :]
-        elif page_name == domain:
+        if page_name in {domain, domain_prefix}:
             page_name = "index"
+        elif page_name.startswith(domain_prefix):
+            page_name = page_name[len(domain_prefix) :]
 
         # Replace -, _, and #update with spaces.
         texts.append(
@@ -1830,7 +1878,7 @@ def remove_newlines(texts)
 end
 
 rows = Dir.children(directory).sort.map do |file|
-  page_name = File.basename(file, ".txt")
+  page_name = File.basename(file, ".txt").sub(/#[a-f0-9]{64}\z/, "")
   page_name = [local_domain, "#{local_domain}_"].include?(page_name) ? "index" : page_name.delete_prefix("#{local_domain}_")
   title = page_name.tr("-_", "  ").gsub("#update", "")
   text = remove_newlines([File.read(File.join(directory, file))]).fetch(0)
@@ -3011,19 +3059,19 @@ try (var chunks =
             .print(Files.newBufferedWriter(Path.of("processed/embeddings.csv")))) {
   for (var chunk : chunks) {
     String text = chunk.get("text");
-    int tokens = Integer.parseInt(chunk.get("n_tokens"));
-    var embedding =
+    var response =
         client
             .embeddings()
             .create(
                 EmbeddingCreateParams.builder()
                     .model("text-embedding-3-small")
                     .input(text)
-                    .build())
-            .data()
-            .get(0)
-            .embedding();
-    csv.printRecord(text, tokens, new ObjectMapper().writeValueAsString(embedding));
+                    .build());
+    var embedding = response.data().get(0).embedding();
+    csv.printRecord(
+        text,
+        response.usage().promptTokens(),
+        new ObjectMapper().writeValueAsString(embedding));
   }
 }
 ```

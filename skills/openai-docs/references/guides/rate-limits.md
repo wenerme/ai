@@ -321,8 +321,8 @@ def response_with_backoff(**kwargs):
 response = response_with_backoff(
     model="gpt-6-luna",
     input="Say hello in one sentence.",
-    reasoning={"effort": "none"},
-    max_output_tokens=64,
+    reasoning={"effort": "low"},
+    max_output_tokens=2048,
 )
 print(response.output_text)
 ```
@@ -611,8 +611,8 @@ def response_with_backoff(**kwargs):
 response = response_with_backoff(
     model="gpt-6-luna",
     input="Say hello in one sentence.",
-    reasoning={"effort": "none"},
-    max_output_tokens=64,
+    reasoning={"effort": "low"},
+    max_output_tokens=2048,
 )
 print(response.output_text)
 ```
@@ -929,8 +929,8 @@ def response_with_backoff(**kwargs):
 response = response_with_backoff(
     model="gpt-6-luna",
     input="Say hello in one sentence.",
-    reasoning={"effort": "none"},
-    max_output_tokens=64,
+    reasoning={"effort": "low"},
+    max_output_tokens=2048,
 )
 print(response.output_text)
 ```

@@ -10,6 +10,10 @@ keywords: Ultralytics, ExecuTorch, YOLO, model export, PyTorch, edge AI, mobile 
 
     This page is sourced from [https://github.com/ultralytics/ultralytics/blob/main/ultralytics/utils/export/executorch.py](https://github.com/ultralytics/ultralytics/blob/main/ultralytics/utils/export/executorch.py). Have an improvement or example to add? Open a [Pull Request](https://docs.ultralytics.com/help/contributing) — thank you! 🙏
 
+## ::: ultralytics.utils.export.executorch._FP16Model
+
+<hr>
+
 ## ::: ultralytics.utils.export.executorch.executorch_wrapper
 
 <hr>

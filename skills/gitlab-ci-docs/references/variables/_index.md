@@ -220,6 +220,34 @@ To add an instance variable:
 
 Alternatively, instance variables can be added [by using the API](../../api/instance_level_ci_variables.md).
 
+### Project and group variable limits
+
+- Value size limits [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267953) in GitLab 19.7 [with feature flags](../../administration/feature_flags/_index.md) named `ci_project_variable_limits` and `ci_group_variable_limits`. Enabled by default. Disabled on GitLab.com.
+
+> [!flag]
+> The availability of this feature is controlled by a feature flag.
+> For more information, see the history.
+
+Project and group variables have a
+[count limit](../../administration/cicd/limits.md#group-and-project-cicd-variable-limits),
+and values are bound by the [shared size limits](../../administration/cicd/limits.md#limit-cicd-variable-values).
+
+| Limit                           | GitLab.com | Default (GitLab Self-Managed and GitLab Dedicated) |
+|---------------------------------|------------|----------------------------------------------------|
+| Variables per project           | 8,000      | 8,000                                              |
+| Variables per group             | 30,000     | 30,000                                             |
+| Value size                      | 128 KiB    | Not set                                            |
+| Value size, file type variables | 1 MiB      | Not set                                            |
+
+GitLab checks the count limit when you add a variable, and the size limits when
+you change a variable value or type. When a limit is exceeded, the variable is
+not saved and GitLab returns an error. For a size limit, the error names the variable.
+
+Existing data is not affected. A project or group that already holds more
+variables than the limit keeps working and can still be edited, and a variable
+whose stored value is already over the size limit keeps working until someone
+changes it.
+
 ## CI/CD variable security
 
 Code pushed to the `.gitlab-ci.yml` file could compromise your variables. Variables could

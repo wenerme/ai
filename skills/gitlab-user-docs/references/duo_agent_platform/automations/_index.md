@@ -543,14 +543,15 @@ Events that use the default show **Uses default instructions**.
 
 ### Write instructions
 
-The instructions go in front of the information that the event supplies. The instructions never
-replace that information. Do not repeat that information in the instructions.
+The instructions go in front of the information that GitLab supplies for the event.
+Do not repeat that information in the instructions.
 
 The flow also receives:
 
 - For a mention event, the comment that the person wrote.
 - For every other event, a short context block. The block gives the web address of the merge
-  request, work item, or project. The block also gives the action that occurred.
+  request, work item, pipeline, or project. The block also gives the action that occurred for some
+  merge request and work item events.
 - For a schedule, a context block with the web address of the project.
 
 > [!warning]

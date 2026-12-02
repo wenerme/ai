@@ -149,7 +149,7 @@ For the arguments shared by all formats, see the [Export mode documentation](../
 - **Inputs and outputs**: the input and the outputs stay `float32` in all four precisions, so inference code written for the FP32 model runs a quantized model exported with the same `nms` layout unchanged.
 - **`'w8a32'`**: dynamic-range quantization. It needs no calibration data and supports the [NMS-free head](#output-format) with `nms=False`, and it is the precision of the official mobile models behind the CPU and GPU columns in [Measured Performance](#measured-performance).
 - **`8` and `'w8a16'`**: static quantization. The export calibrates on every full batch of the `val` split of `data`, or of the split you set with `split`, and warns below 300 images. Use `fraction` to limit the number of images.
-- **Head outputs with `quantize=8`**: for detect, segment, classify, pose, and OBB models the output layers of the head and the operations that decode them stay in floating point, because INT8 clips class scores and coarsens box coordinates. `'w8a16'` quantizes these layers too, with 16-bit activations.
+- **Head outputs with `quantize=8`**: for detect, segment, depth, classify, pose, and OBB models the output layers of the head and the operations that decode them stay in floating point, because INT8 clips class scores and depth values and coarsens box coordinates. Depth models also keep the upsampling and additions between the convolutions of the head in floating point. `'w8a16'` quantizes these layers too, with 16-bit activations.
 - **NMS-free head**: `quantize=8` and `'w8a16'` exports of a YOLO26 or YOLOv10 model use the one-to-many head and return raw predictions that need NMS, also with `nms=False`.
 - **FP16**: there is no FP16 export. LiteRT GPU delegates run an FP32 model in [half precision](https://www.ultralytics.com/glossary/half-precision) by default, so `quantize=16` is not needed and raises an error.
 
@@ -408,7 +408,7 @@ For the Android deployment workflow and NPU limitations, see the [MediaTek Dimen
 
 ## About LiteRT
 
-LiteRT, short for Lite Runtime, continues TensorFlow Lite under a new name and runs the same `.tflite` model format. It executes models on the CPU with XNNPACK and on GPUs and NPUs through hardware delegates, and LiteRT.js brings the same file to [browsers and Node.js](https://www.ultralytics.com/blog/export-ultralytics-yolo-with-litert-for-edge-and-browser-deployment). For the full reference, see the [LiteRT documentation](https://developers.google.com/edge/litert/overview).
+LiteRT, short for Lite Runtime, continues TensorFlow Lite under a new name and runs the same `.tflite` model format. It executes models on the CPU with XNNPACK and on GPUs and NPUs through hardware delegates, and LiteRT.js brings the same file to [web browsers](https://www.ultralytics.com/blog/export-ultralytics-yolo-with-litert-for-edge-and-browser-deployment). For the full reference, see the [LiteRT documentation](https://developers.google.com/edge/litert/overview).
 
 <p align="center">
   [LiteRT edge deployment framework]
@@ -429,7 +429,7 @@ LiteRT, short for Lite Runtime, continues TensorFlow Lite under a new name and r
 
 ### What is the difference between LiteRT, TFLite, and TF.js?
 
-LiteRT is the new name of TensorFlow Lite, with the same `.tflite` model format. In Ultralytics, `format="litert"` replaces two earlier export formats: `tflite` for mobile, embedded, and edge devices, and `tfjs` for browsers and Node.js, where LiteRT.js now runs the same `.tflite` file. Both earlier values still export a LiteRT file with a deprecation warning. The [TFLite](tflite.md) and [TF.js](tfjs.md) pages describe the earlier formats.
+LiteRT is the new name of TensorFlow Lite, with the same `.tflite` model format. In Ultralytics, `format="litert"` replaces two earlier export formats: `tflite` for mobile, embedded, and edge devices, and `tfjs` for browsers and Node.js. LiteRT.js runs the same `.tflite` file in the browser, but [not in Node.js](tfjs.md#does-litertjs-run-ultralytics-yolo26-models-in-nodejs). Both earlier values still export a LiteRT file with a deprecation warning. The [TFLite](tflite.md) and [TF.js](tfjs.md) pages describe the earlier formats.
 
 ### Which quantization should I use for a LiteRT model?
 
@@ -441,7 +441,7 @@ No. The export runs only on Linux x86-64 and on macOS with Apple silicon. Export
 
 ### Can I run a YOLO26 LiteRT model in a web browser?
 
-Yes. [LiteRT.js](https://developers.google.com/edge/litert/web) runs the exported `.tflite` file in a browser or in Node.js with WebGPU or WASM, so there is no separate browser export. The [@ultralytics/yolo npm package](https://www.npmjs.com/package/@ultralytics/yolo) wraps it with webcam and single-image inference for the detect, segment, semantic, depth, classify, pose, and OBB tasks.
+Yes. [LiteRT.js](https://developers.google.com/edge/litert/web) runs the exported `.tflite` file in a browser with WebGPU or WASM, so there is no separate browser export. The [@ultralytics/yolo npm package](https://www.npmjs.com/package/@ultralytics/yolo) wraps it with webcam and single-image inference for the detect, segment, semantic, depth, classify, pose, and OBB tasks.
 
 ### How do I run a YOLO26 LiteRT model in an Android app?
 

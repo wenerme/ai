@@ -120,8 +120,7 @@ For more information, see [interact with GitLab Duo](../../../../project/merge_r
 - Status: Beta
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/254981) as a [beta](../../../../../policy/development_stages_support.md#beta) in GitLab 19.5 [with a feature flag](../../../../../administration/feature_flags/_index.md) named `duo_code_review_decisions`. Disabled by default.
-- [Enabled on GitLab.com](https://gitlab.com/gitlab-org/gitlab/-/work_items/631086) in GitLab 19.6.
-- [Enabled on GitLab Self-Managed and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/270328) in GitLab 19.6.
+- [Enabled on GitLab.com, GitLab Self-Managed, and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/work_items/631086) in GitLab 19.6.
 - Requirement for experiment and beta features [added](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267657) in GitLab 19.6.
 
 > [!flag]
@@ -131,18 +130,21 @@ For more information, see [interact with GitLab Duo](../../../../project/merge_r
 GitLab Duo can approve or request changes on a merge request based on its review findings:
 
 - When GitLab Duo finds nothing to comment on, it approves the merge request.
-  An approval from GitLab Duo does not count toward required approvals.
-  If the merge request changes while GitLab Duo reviews the merge request, GitLab Duo does not approve.
-  To get an approval for the latest changes, request a new review.
-
-- When GitLab Duo finds something to comment on, it requests changes. If a user's request for
-  changes blocks a merge request on your project, a request from GitLab Duo has the same effect.
-  The request for changes remains until GitLab Duo approves in a follow-up review, or a user
-  [bypasses the request for changes](../../../../project/merge_requests/reviews/_index.md#bypass-a-request-for-changes).
+  - An approval from GitLab Duo does not count toward required approvals.
+  - If the merge request changes while GitLab Duo reviews it, GitLab Duo does not approve.
+    To get an approval for the latest changes, request a new review.
+- When GitLab Duo finds something to comment on, it requests changes.
+  - If a user's request for changes blocks a merge request on your project, a request from GitLab Duo has the same effect.
+  - The request for changes remains until GitLab Duo approves in a follow-up review, or a user
+    [bypasses the request for changes](../../../../project/merge_requests/reviews/_index.md#bypass-a-request-for-changes).
 
 Provide feedback on this feature in [issue 634068](https://gitlab.com/gitlab-org/gitlab/-/work_items/634068).
 
-You can turn on this setting for a project, a group, or an instance.
+When experiment and beta features are turned on, GitLab Duo approvals and requests for changes are on by default.
+You can turn them off for a project or a group.
+
+Subgroups and projects inherit this setting from their parent group.
+After you change this setting for a subgroup or project, it no longer inherits from the parent group, even if you change it back.
 
 ### Project
 
@@ -151,11 +153,11 @@ Prerequisites:
 - The Maintainer or Owner role for the project.
 - [Experiment and beta features](../../../turn_on_off.md#turn-on-beta-and-experimental-features) turned on.
 
-To turn on GitLab Duo approvals and requests for changes for a project:
+To change this setting for a project:
 
 1. In the top bar, select **Search or go to** and find your project.
 1. In the left sidebar, select **Settings** > **Merge requests**.
-1. In the **GitLab Duo Code Review** section, select **GitLab Duo can approve and request changes**.
+1. In the **GitLab Duo Code Review** section, select or clear **GitLab Duo can approve and request changes**.
 1. Select **Save changes**.
 
 ### Group
@@ -165,31 +167,13 @@ Prerequisites:
 - The Owner role for the group.
 - [Experiment and beta features](../../../turn_on_off.md#turn-on-beta-and-experimental-features) turned on.
 
-To turn on GitLab Duo approvals and requests for changes for a group:
+To change this setting for a group:
 
 1. In the top bar, select **Search or go to** and find your group.
 1. In the left sidebar, select **Settings** > **General**.
 1. Expand the **Merge requests** section.
-1. In the **GitLab Duo Code Review** section, select **GitLab Duo can approve and request changes**.
+1. In the **GitLab Duo Code Review** section, select or clear **GitLab Duo can approve and request changes**.
 1. Select **Save changes**.
-
-Settings cascade from group to project. More specific settings override broader ones.
-
-### Instance
-
-Prerequisites:
-
-- Administrator access
-- [Experiment and beta features](../../../turn_on_off.md#turn-on-beta-and-experimental-features) turned on.
-
-To turn on GitLab Duo approvals and requests for changes for an instance:
-
-1. In the upper-right corner, select **Admin**.
-1. In the left sidebar, select **Settings** > **General**.
-1. In the **GitLab Duo Code Review** section, select **GitLab Duo can approve and request changes**.
-1. Select **Save changes**.
-
-Settings cascade from instance to group to project. More specific settings override broader ones.
 
 ## Follow-up reviews
 
@@ -502,6 +486,9 @@ new one.
 
 **Start a new review on push** is turned on by default. You can turn it off for a project or group.
 
+Subgroups and projects inherit this setting from their parent group.
+After you change this setting for a subgroup or project, it no longer inherits from the parent group, even if you change it back.
+
 ### Project
 
 Prerequisites:
@@ -530,8 +517,6 @@ To change this setting for a group:
 1. Expand the **Merge requests** section.
 1. In the **GitLab Duo Code Review** section, select or clear **Start a new review on push**.
 1. Select **Save changes**.
-
-Settings cascade from group to project. More specific settings override broader ones.
 
 ### Exclude merge requests for a project
 

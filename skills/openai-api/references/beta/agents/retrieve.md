@@ -434,7 +434,7 @@ Retrieves a reusable agent by ID. See [agent configuration](/api/docs/guides/age
 
     - `async: boolean`
 
-      Whether context is compacted in the background. Defaults to false.
+      Always false. Context compaction is blocking.
 
   - `experimental: optional object { time_awareness }`
 

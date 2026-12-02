@@ -1085,6 +1085,7 @@ If successful, returns [`200 OK`](rest/troubleshooting.md#status-codes). Other p
 | `labels.text_color`                                         | string   | If `with_labels_details` is `true`, the text color for the label. |
 | `latest_build_finished_at`                                  | datetime | Timestamp of when the latest build for the merge request finished. |
 | `latest_build_started_at`                                   | datetime | Timestamp of when the latest build for the merge request started. |
+| `lock_version`                                              | integer  | Version of the merge request's title and description, incremented when either changes. Use with the `lock_version` attribute when you [update a merge request](#update-a-merge-request). [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/639799) in GitLab 19.7. |
 | `merge_after`                                               | dateTime | If set, timestamp after which the merge request can be merged. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/510992) in GitLab 17.8. |
 | `merge_commit_sha`                                          | string   | If set, the SHA of the merge request commit. Returns `null` until merged. |
 | `merge_error`                                               | string   | If set, the error message shown when a merge fails. To check mergeability, use `detailed_merge_status` instead. |
@@ -2746,6 +2747,7 @@ For important notes on response data, see [single merge request response notes](
 ## Update a merge request
 
 - Rate limit [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/270214) in GitLab 19.7 [with a feature flag](../administration/feature_flags/_index.md) named `merge_requests_update_rate_limit`. Disabled by default.
+- `lock_version` attribute [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/639799) in GitLab 19.7.
 
 > [!flag]
 > The availability of the rate limit is controlled by a feature flag. For more information, see the history.
@@ -2774,6 +2776,7 @@ PUT /projects/:id/merge_requests/:merge_request_iid
 | `description`              | string            | No       | Description of the merge request. Limited to 1,048,576 characters. |
 | `discussion_locked`        | boolean           | No       | Flag indicating if the merge request's discussion is locked. Only project members can add, edit, or resolve comments to locked discussions. |
 | `labels`                   | string            | No       | Comma-separated label names for a merge request. Set to an empty string to unassign all labels. If a label does not already exist, this creates a new project label and assigns it to the merge request. |
+| `lock_version`             | integer           | No       | The `lock_version` of the merge request when you last retrieved it. If the title or description changed after that, requests that change the title or description return `409 Conflict`. If not provided, the update is applied without this check. |
 | `merge_after`              | string            | No       | Date after which the merge request can be merged. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/510992) in GitLab 17.8. |
 | `milestone_id`             | integer           | No       | The global ID of a milestone to assign the merge request to. Set to `0` or provide an empty value to unassign a milestone. Mutually exclusive with `milestone`. |
 | `milestone`                | string            | No       | The title of a project or ancestor-group milestone to assign the merge request to. Matched exactly (case-sensitive). Mutually exclusive with `milestone_id`. |
@@ -2785,7 +2788,12 @@ PUT /projects/:id/merge_requests/:merge_request_iid
 | `target_branch`            | string            | No       | The target branch. Ignored if the merge request is merged. |
 | `title`                    | string            | No       | Title of MR. |
 
-Must include at least one non-required attribute.
+Must include at least one non-required attribute other than `lock_version`.
+
+The `lock_version` protects only the title and description. It increments only when one of them
+changes, so changes to other attributes, like labels or reviewers, don't cause conflicts.
+If you receive a `409 Conflict`, retrieve the merge request again and retry the update with the
+new `lock_version`. Label and state changes in the same request might already be applied.
 
 Example response:
 

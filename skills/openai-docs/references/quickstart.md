@@ -187,7 +187,7 @@ OpenAI provides an API helper for the Java programming language. You can include
 <dependency>
   <groupId>com.openai</groupId>
   <artifactId>openai-java</artifactId>
-  <version>4.115.0</version>
+  <version>${apiReferencePackageVersions.java}</version>
 </dependency>
 ```
 

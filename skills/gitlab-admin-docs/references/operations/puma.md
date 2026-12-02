@@ -20,13 +20,25 @@ To stop uncontrolled memory growth, the GitLab Rails application runs a supervis
 that automatically restarts workers if they exceed a given resident set size (RSS) threshold
 for a certain amount of time.
 
-GitLab sets a default of `1500Mb` for the memory limit. To override the default value,
-set `per_worker_max_memory_mb` to the new RSS limit in megabytes:
+GitLab sets a default of `1500` MB for the memory limit.
+
+The RSS of a worker includes memory that the worker shares with the Puma primary process.
+An idle worker already has an RSS close to that of the primary process.
+If you set the memory limit below this value, GitLab restarts workers every few minutes,
+regardless of load.
+
+To check the RSS of each Puma worker in kilobytes, run:
+
+```shell
+ps -eo rss,args | grep '[p]uma: cluster worker'
+```
+
+To override the default value, set `per_worker_max_memory_mb` to the new RSS limit in megabytes:
 
 1. Edit `/etc/gitlab/gitlab.rb`:
 
    ```ruby
-   puma['per_worker_max_memory_mb'] = 1200 # 1.2 GB
+   puma['per_worker_max_memory_mb'] = 2000 # 2 GB
    ```
 
 1. Reconfigure GitLab:
@@ -46,6 +58,9 @@ Worker count is calculated automatically as the minimum of:
   physical core count.
 - The number of workers that fit in available RAM, reserving 1.5 GB for
   other processes and allowing approximately 1 GB per Puma worker.
+
+The 1 GB is an estimate of the memory that each additional worker uses on its own.
+The RSS of a worker is higher, because it also counts memory shared with the primary process.
 
 If the automatically produced result is less than two, the worker count is set to 2 workers, which is
 required for the web editor.

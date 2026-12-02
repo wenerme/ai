@@ -30,6 +30,7 @@ from the export prefix:
 - `<export_prefix>/metadata.json.gz`
 - `<export_prefix>/<entity_prefix>/<relation>.<extension>`
 - `<export_prefix>/<entity_prefix>/<relation>/batch_<number>.<extension>`
+- `<export_prefix>/<entity_prefix>/metadata/<relation>.json`
 
 For example, `2026-04-16_19-39-00_export_dJtnb3CV/project_1/repository.tar.gz`.
 
@@ -172,7 +173,8 @@ To migrate a group or project:
 1. If the destination instance cannot access the export bucket, move the export files to a bucket
    the destination can access.
 1. On the destination instance, [create an offline transfer import](https://api.gitlab.com/rest/#gitlab/tag/offline-transfers/POST/api/v4/offline_imports) from the bucket and export prefix.
-1. Monitor the import with the [group and project migration by direct transfer API](../../../api/bulk_imports.md#retrieve-a-group-or-project-migration).
+1. Monitor the import status with the [list offline transfer imports API](https://api.gitlab.com/rest/#gitlab/tag/offline-transfers/GET/api/v4/offline_imports).
+   To check the progress of each group and project, use the [list group or project migration entities API](../../../api/bulk_imports.md#list-group-or-project-migration-entities).
 
 ## Import an entire export
 
@@ -217,7 +219,8 @@ Only top-level groups are imported:
 - If every top-level group collides with an existing destination path, the import fails.
 - If the export contains no top-level groups, the import fails.
 
-Monitor the import with the [group and project migration by direct transfer API](../../../api/bulk_imports.md#retrieve-a-group-or-project-migration).
+Monitor the import status with the [list offline transfer imports API](https://api.gitlab.com/rest/#gitlab/tag/offline-transfers/GET/api/v4/offline_imports).
+To check the progress of each group and project, use the [list group or project migration entities API](../../../api/bulk_imports.md#list-group-or-project-migration-entities).
 
 ## Rate limits
 

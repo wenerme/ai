@@ -23,7 +23,7 @@ is deprecated, removed, or not found. Choose an available model from the catalog
 
 Task TypesCapabilitiesProvidersAuthorsNewest first
 
-We found 319 modelsClear filters
+We found 322 modelsClear filters
 
 ## Compare models
 
@@ -285,6 +285,12 @@ Compare
 Compare
 
 [![Black Forest Labs logo](https://developers.cloudflare.com/_astro/blackforestlabs.Ccs-Y4-D.svg)<h3>flux-3-video</h3>Black Forest LabsText-to-Video FLUX 3 Video is Black Forest Labs' video generation model. It generates video from a text prompt (t2v), animates one or more reference images (i2v), or continues an existing clip (v2v), with synchronized audio, up to fhd resolution, and 5-20 second durations.](https://developers.cloudflare.com/ai/models/black-forest-labs/flux-3-video/)
+
+- Third-party
+
+Compare
+
+[![Black Forest Labs logo](https://developers.cloudflare.com/_astro/blackforestlabs.Ccs-Y4-D.svg)<h3>flux-fill-pro</h3>Black Forest LabsImage-to-Image FLUX.1 Fill \[pro\] is Black Forest Labs' professional inpainting and outpainting model. It repaints only the masked part of an image from a text prompt, blending seamlessly with the rest, and can also fill transparent areas or extend an image past its borders.](https://developers.cloudflare.com/ai/models/black-forest-labs/flux-fill-pro/)
 
 - Third-party
 
@@ -577,6 +583,13 @@ Compare
 Compare
 
 [![Google logo](https://developers.cloudflare.com/_astro/google.DyXKPTPP.svg)<h3>gemini-4-hydrogen</h3>GoogleText Generation Gemini 4 Hydrogen brings Gemini 4 agent and coding quality at Flash speed.](https://developers.cloudflare.com/ai/models/google/gemini-4-hydrogen/)
+
+- Third-party
+- +1
+
+Compare
+
+[![Google logo](https://developers.cloudflare.com/_astro/google.DyXKPTPP.svg)<h3>gemini-4-neon</h3>GoogleText Generation Gemini 4 Neon is a Gemini 4 model from Google for reasoning, coding and agentic work.](https://developers.cloudflare.com/ai/models/google/gemini-4-neon/)
 
 - Third-party
 - +1
@@ -1624,6 +1637,12 @@ Compare
 Compare
 
 [x<h3>mimo-v2.6-pro</h3>xiaomiText Generation Xiaomi MiMo-V2.6-Pro is a reasoning model served by PrimaLabs. It thinks before it answers, supports tool calling and prompt caching, and has a context window of about 1M tokens through an OpenAI-compatible Chat Completions API.](https://developers.cloudflare.com/ai/models/xiaomi/mimo-v2.6-pro/)
+
+- Third-party
+
+Compare
+
+[z<h3>glm-5.3</h3>z-aiText Generation GLM-5.3 from Z.ai, available through Cloudflare Workers AI and Subconscious.](https://developers.cloudflare.com/ai/models/z-ai/glm-5.3/)
 
 - Third-party
 

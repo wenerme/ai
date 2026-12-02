@@ -17,6 +17,9 @@ During the migration, two GitLab Dedicated tenants, a pre-production tenant and 
 tenant, connect to your single source instance.
 You provide the two database read replicas and the AWS connectivity on your side,
 and both tenants use that same path.
+Until its cutover, each tenant uses one of the read replicas as its database, and Geo replicates your
+repositories and object storage.
+The database is copied to GitLab Dedicated only during the cutover.
 
 ```mermaid
 flowchart TB
@@ -121,6 +124,8 @@ data volume.
 
 After connectivity is in place and your instance is configured as a Geo primary site, replication to the
 GitLab Dedicated secondary site begins.
+Geo replicates your repositories and object storage.
+It does not replicate the database: each tenant reads it from its read replica until the cutover.
 
 Your source instance continues to serve users throughout.
 No downtime occurs during replication.
@@ -220,7 +225,7 @@ The cutover runs in the following sequence:
 
 1. You put your source instance into maintenance mode, which stops new data from being written.
 1. Replication finishes the remaining items.
-1. GitLab copies your source database to the GitLab Dedicated database.
+1. GitLab copies your database from the read replica to the GitLab Dedicated database.
    The duration depends on database volume and is measured during the pre-production rehearsal.
 1. GitLab reconfigures the tenant and promotes it to the primary site.
 1. If you use a [custom domain](../configure_instance/network_security.md#custom-domains), you update

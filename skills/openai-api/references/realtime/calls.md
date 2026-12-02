@@ -71,7 +71,7 @@ Content type: `application/json`
 
           - `"audio/pcma"`
 
-    - `noise_reduction: optional object { strength, type }`
+    - `noise_reduction: optional object { strength, type }  or null (default: null)`
 
       When you supply a `noise_reduction` object, you must set `type` to `near_field` or `far_field`.
       Set `noise_reduction` to `null` to turn off input audio noise reduction.
@@ -997,7 +997,7 @@ Content type: `multipart/form-data`
 
             - `"audio/pcma"`
 
-      - `noise_reduction: optional object { strength, type }`
+      - `noise_reduction: optional object { strength, type }  or null (default: null)`
 
         When you supply a `noise_reduction` object, you must set `type` to `near_field` or `far_field`.
         Set `noise_reduction` to `null` to turn off input audio noise reduction.

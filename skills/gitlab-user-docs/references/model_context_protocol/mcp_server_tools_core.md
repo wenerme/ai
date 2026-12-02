@@ -10,7 +10,7 @@ Reference for the GitLab MCP server core tools.
 
 These tools are part of the `core` [toolset](mcp_server.md#select-tool-groups-toolsets).
 Use them to get and create projects, get users and groups, and list projects, groups, project members, to-do items, contribution events, and milestones.
-You can also add comments, search GitLab, search labels, search code semantically, and read GitLab Pages content.
+You can also mark to-do items done, add comments, search GitLab, search labels, search code semantically, and read GitLab Pages content.
 
 For a list of all tools, see [GitLab MCP server tools](mcp_server_tools.md).
 
@@ -238,6 +238,29 @@ Example:
 
 ```plaintext
 Which merge requests am I asked to review?
+```
+
+## `save_todo`
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/598281) in GitLab 19.7.
+
+Marks one of your [to-do items](../todos.md) as done.
+To find the ID of a to-do item, use [`list_todos`](#list_todos).
+If a fine-grained token can mark a to-do item done but cannot read it,
+the tool reports success and lists the missing read permission.
+
+| Parameter | Type    | Required | Description |
+|-----------|---------|----------|-------------|
+| `todo_id` | integer | Yes      | Numeric ID of the to-do item. |
+| `action`  | string  | Yes      | Action to perform on the to-do item: `mark_done`. |
+
+The response returns the to-do item's numeric `id`, its `action` (why the to-do item was created,
+for example `mentioned`), `state`, and `targetUrl`.
+
+Example:
+
+```plaintext
+Mark as done the to-do items for merge requests I have already reviewed.
 ```
 
 ## `list_user_events`

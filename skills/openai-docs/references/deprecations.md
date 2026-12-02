@@ -54,13 +54,15 @@ See [feature and endpoint deprecations](#feature-and-endpoint-deprecations) for 
 | **Apr 1, 2027**  | `gpt-5.3-codex`                                          | Deprecated | `gpt-6.2-sol`                                              | Oct 1, 2026  |
 | **Apr 1, 2027**  | `gpt-5.4-nano`, `gpt-5.4-nano-2026-03-17`                                                                             | Deprecated | `gpt-6-luna`                                               | Oct 1, 2026  |
 | **Apr 1, 2027**  | `gpt-5.1`, `gpt-5.1-2025-11-13`                                                                                       | Deprecated | `gpt-6.2-sol`                                              | Oct 1, 2026  |
+| **Jun 1, 2027**  | `gpt-realtime-2`                                                          | Deprecated | `gpt-realtime-2.1`                                         | Dec 1, 2026  |
+| **Jun 1, 2027**  | `gpt-live-1`                                                                  | Deprecated | `gpt-live-1.1`                                             | Dec 1, 2026  |
 
 
 
 
 Fine-tuned versions of the models listed above follow the same shutdown schedule as their underlying base models.
 
-For speech migrations, see the [Realtime API guide](https://developers.openai.com/api/docs/guides/realtime) and the [transcription guide](https://developers.openai.com/api/docs/guides/transcription).
+For speech migrations, see the [Realtime API guide](https://developers.openai.com/api/docs/guides/realtime), the [GPT-Live guide](https://developers.openai.com/api/docs/guides/live), and the [transcription guide](https://developers.openai.com/api/docs/guides/transcription).
 
 ## Feature and endpoint deprecations
 

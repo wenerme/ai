@@ -863,11 +863,13 @@ Files.write(
 ```
 
 ```csharp
+using System.ClientModel;
 using OpenAI.Responses;
 #pragma warning disable OPENAI001
 
 string key = Environment.GetEnvironmentVariable("OPENAI_API_KEY")!;
-ResponsesClient client = new(key);
+ResponsesClientOptions clientOptions = new() { NetworkTimeout = TimeSpan.FromMinutes(5) };
+ResponsesClient client = new(new ApiKeyCredential(key), clientOptions);
 
 CreateResponseOptions options = new() { Model = "gpt-6.2-astra" };
 options.Tools.Add(ResponseTool.CreateImageGenerationTool(model: "gpt-image-2.5-sunburst"));
@@ -3404,7 +3406,7 @@ execFileSync("ffmpeg", [
   "-i",
   "mask.png",
   "-filter_complex",
-  "[0:v]format=rgb24[color];[color][1:v]alphamerge",
+  "[0:v]scale=iw:ih:sws_dither=none,format=gray,split[color][alpha];[color]format=rgb24[rgb];[rgb][alpha]alphamerge",
   "-frames:v",
   "1",
   "mask_alpha.png",
@@ -3416,7 +3418,12 @@ from PIL import Image
 from io import BytesIO
 
 # 1. Load your black & white mask as a grayscale image
-mask = Image.open("mask.png").convert("L")
+mask = Image.open("mask.png")
+# Scale 16-bit grayscale to eight bits before converting to RGBA.
+if mask.mode in {"I", "I;16", "I;16B", "I;16L"}:
+    mask = mask.point(lambda value: value / 256).convert("L")
+else:
+    mask = mask.convert("L")
 
 # 2. Convert it to RGBA so it has space for an alpha channel
 mask_rgba = mask.convert("RGBA")
@@ -3542,7 +3549,7 @@ internal static class AddAlphaChannel
         // FFmpeg's different gray16-to-RGBA rounding. Ignore the input alpha.
         string normalization = pixelFormat switch
         {
-            "gray16be" or "gray16le" => "format=gray,",
+            "gray16be" or "gray16le" => "scale=iw:ih:sws_dither=none,format=gray,",
             "gray" or "ya8" or "pal8" or "monob" or "monow"
                 or "rgb24" or "bgr24" or "rgba" or "bgra" or "argb" or "abgr"
                 or "rgb0" or "bgr0" or "0rgb" or "0bgr" or "rgb8" or "bgr8"

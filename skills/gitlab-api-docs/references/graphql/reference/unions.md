@@ -14,6 +14,7 @@ An AI catalog item, which is either a custom or foundational item.
 - [`AiCatalogAgent`](objects.md#aicatalogagent)
 - [`AiCatalogFlow`](objects.md#aicatalogflow)
 - [`AiCatalogSkill`](objects.md#aicatalogskill)
+- [`AiCatalogSoftwareFactory`](objects.md#aicatalogsoftwarefactory)
 - [`AiCatalogThirdPartyFlow`](objects.md#aicatalogthirdpartyflow)
 - [`AiFoundationalChatAgent`](objects.md#aifoundationalchatagent)
 

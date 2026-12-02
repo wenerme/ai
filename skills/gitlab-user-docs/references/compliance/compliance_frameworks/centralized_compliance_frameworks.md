@@ -72,7 +72,8 @@ You can define specific requirements and controls for each compliance framework:
 1. Add one or more controls:
    - **GitLab controls**: Pre-defined checks for GitLab features and settings.
    - **External controls**: Integration with third-party compliance tools.
-1. Select **Save changes to the framework**.
+1. Select **Create requirement**.
+1. To save the requirement, select **Create framework** or **Update framework**.
 
 For more information about available controls, see [GitLab compliance controls](_index.md#gitlab-compliance-controls)
 and details of [supported compliance standards](compliance_standards.md).

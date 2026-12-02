@@ -137,8 +137,8 @@ Kubernetes (KAS) URL.
 
 You must add your GitLab Dedicated license after the cutover.
 
-During the migration, your database carries the license from your GitLab Self-Managed instance,
-because GitLab replicates license information with the rest of the database.
+GitLab copies your database from the read replica during the cutover.
+The copy carries the license from your GitLab Self-Managed instance.
 That license does not cover your GitLab Dedicated subscription.
 
 Your license contact receives the activation code for GitLab Dedicated and must activate it on the

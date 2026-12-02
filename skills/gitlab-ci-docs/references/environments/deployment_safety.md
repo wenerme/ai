@@ -91,8 +91,22 @@ job after you create pipeline B, pipeline B's manual deploy job is blocked as ou
 
 ### Job retries for rollback deployments
 
+- Preventing retries of unsuccessful outdated deployment jobs [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273140) in GitLab 19.7 [with a feature flag](../../administration/feature_flags/_index.md) named `ci_prevent_unsuccessful_outdated_deployment_retries`. Disabled by default.
+
+> [!flag]
+> The availability of this feature is controlled by a feature flag.
+> For more information, see the history.
+
 You might need to quickly roll back to a stable, outdated deployment.
 By default, pipeline job retries for [deployment rollback](deployments.md#deployment-rollback) are enabled.
+When the `ci_prevent_unsuccessful_outdated_deployment_retries` feature flag is enabled,
+rollback by retry applies only to deployment jobs that succeeded.
+GitLab prevents retries of outdated deployment jobs that failed, were canceled, or were skipped.
+
+If a retry is blocked, you can recover in one of these ways:
+
+- Roll back the environment. Go to  > , select the environment, then select  next to a previously successful deployment.
+- Run a new pipeline from the earlier commit.
 
 To disable pipeline retries, clear the  checkbox. You should disable pipeline retries in sensitive projects.
 
