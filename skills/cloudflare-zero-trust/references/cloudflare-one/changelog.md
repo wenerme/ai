@@ -19,6 +19,17 @@ image: https://developers.cloudflare.com/cloudflare-one/changelog/og.png?v=dd431
 
 [Subscribe to RSS](https://developers.cloudflare.com/changelog/rss/cloudflare-one.xml)
 
+## 2026-12-01
+
+[Cloudflare One Client](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/)
+
+
+**Cloudflare One Client for Windows (version 2026.9.4083.0)**
+
+A new GA release for the Windows Cloudflare One Client is now available on the [stable releases downloads page](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/download/).
+
+This hotfix resolves a regression specific to client versions 2026.7.1343.0 - 2026.9.3927.0 on Windows, where the in-app captive portal login window did not appear after a captive portal was detected, and selecting Open login page had no effect.
+
 ## 2026-11-30
 
 [Cloudflare One Client](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/)

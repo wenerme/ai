@@ -1391,25 +1391,33 @@ The log file is located at:
 
 ## `mcp.log`
 
-- Tier: Premium, Ultimate
+- Tier: Free, Premium, Ultimate
 - Offering: GitLab.com, GitLab Self-Managed, GitLab Dedicated
 
-- Logging of GitLab Duo session creation over MCP [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/630113) in GitLab 19.5.
+The `mcp.log` file logs information related to the
+[GitLab MCP server](../../user/model_context_protocol/mcp_server.md).
+
+This log is located in the following locations:
+
+- The `/var/log/gitlab/gitlab-rails/mcp.log` file on Linux package installations.
+- The `/home/git/gitlab/log/mcp.log` file on self-compiled installations.
+- On the Webservice pods under the `subcomponent="mcp"` key on Helm chart installations.
+
+### Tool call fields
+
 - `gitaly_calls` and `gitaly_duration_s` fields for tool calls [added](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271952) in GitLab 19.7.
 
-The `mcp.log` file logs information related to the
-[GitLab MCP server](../../user/model_context_protocol/mcp_server.md). Logging includes
-MCP server availability denials, with a `denial_reason` field that explains why a request was
-refused.
+Each tool call logs one line with `event_name` set to `tools_call`, `message` set to
+`MCP tool call`, and `ai_component` set to `mcp_server`.
 
-Tool calls are logged with a `tool_status` field that records how the call ended:
+The line has a `tool_status` field that records how the call ended:
 
 | `tool_status` | Field description |
 | --- | --- |
 | `ok` | The tool ran successfully. |
-| `bad_request` | The agent sent missing, malformed, or invalid arguments. |
-| `unauthorized` | The user lacks access to the resource. The message returned to the agent might say the resource was not found. |
-| `not_found` | The resource does not exist, or could not be distinguished from one the user cannot see. |
+| `bad_request` | The agent sent missing, malformed, or invalid arguments or tool requirements, or requested an unknown or invalid tool version. GitLab also uses it when the call names too many projects or groups to check tool governance rules. |
+| `unauthorized` | The user lacks access to the resource, or a [tool governance](../../user/ai-governance/tool-governance.md) rule denied the tool. GitLab also uses it when it refuses the GitLab Duo session that the token is bound to. The message returned to the agent might say the resource was not found. |
+| `not_found` | The tool or the resource does not exist, or the resource could not be distinguished from one the user cannot see. |
 | `rate_limited` | A rate limit throttled the call, either a limit on the tool itself or on the API endpoint it runs. This applies to every tool. Before this status existed, these calls were logged as `error`. |
 | `error` | A backend or downstream failure, or a failure the tool could not categorize. |
 
@@ -1419,15 +1427,29 @@ categories, `status` is the exact HTTP status code. The route runs inside the MC
 no `api_json.log` line of its own. The MCP request is logged once in `api_json.log` as a `POST`
 to `/api/:version/mcp`.
 
-When a tool raises an unexpected exception, it is reported to the error tracking service.
-`error_type` is recorded only for unknown tool names, with `not_found`.
+GitLab records `error_type` when it rejects the call before the tool runs, or when the tool
+raises an exception that it does not handle.
+The value is the full class name of the exception, for example `API::Mcp::Handlers::CallTool::ToolDeniedError`.
+The following errors set `error_type`:
+
+- An unknown tool.
+- An unknown or invalid tool version, or invalid tool requirements.
+- A call that names too many projects or groups for GitLab to check tool governance rules.
+- A denial by a tool governance rule.
+- A refused GitLab Duo session.
+- An exception that the tool does not handle.
+
+Tools handle most invalid arguments and unexpected exceptions themselves, and return an error response.
+These calls have `tool_status` set to `bad_request` or `error`, and no `error_type`.
+GitLab reports unexpected exceptions to the error tracking service, whether or not the tool handles them.
 
 Tool calls also record a `gl_root_namespace_id` field with the ID of the top-level namespace
 of the project or group that the tool call targets. The field is empty if the tool does not target
 a project or group. The field is also empty if GitLab cannot find the project or group that the
 tool call names, for example because it does not exist or the lookup failed.
+GitLab Community Edition always leaves the field empty.
 
-The `initialize` and `tool_call` lines include `mcp_client_name` and `mcp_client_version` fields when the
+The `initialize` and `tools_call` lines include `mcp_client_name` and `mcp_client_version` fields when the
 MCP client identifies itself. The values come from the `clientInfo` in the request `_meta`, or from
 the first product token of the `User-Agent` header, for example `Cursor/1.0.0`. The `initialize`
 line also has `declared_client_name` and `declared_client_version` fields from the `clientInfo` in
@@ -1438,13 +1460,13 @@ Calls to tools that run one of several underlying tools, such as `search` or `sa
 also include a `dispatched_tool_name` field. It records which underlying tool handled the call,
 for example `gitlab_search_in_project`.
 
-When a tool runs database queries, the `tool_call` line includes database fields that count only
+When a tool runs database queries, the `tools_call` line includes database fields that count only
 the queries the tool ran. Queries for authentication and tool lookup are not included.
 The fields have the same names as in `api_json.log`, for example `db_count`, `db_main_count`, and
 `db_main_duration_s`. `db_duration_s` is the total query time across all databases.
 Fields whose value did not change are left out. The `*_txn_max_duration_s` fields are always
-left out, because they hold the longest transaction in the whole request. Calls to unknown tools
-and calls denied by tool rules have no database fields.
+left out, because they hold the longest transaction in the whole request.
+Calls that GitLab rejects before the tool runs have no database fields.
 
 Tools that read from Gitaly, such as tools for files, diffs, commits, and merge conflicts,
 add the following fields:
@@ -1452,28 +1474,196 @@ add the following fields:
 - `gitaly_calls`, which is the number of Gitaly calls the tool made.
 - `gitaly_duration_s`, which is the total time in seconds.
 
-The fields have the same names as in `api_json.log`. Both fields are absent when:
+The fields have the same names as in `api_json.log`.
+Both fields are absent when:
 
 - The tool made no Gitaly calls.
-- The tool is unknown.
-- Calls by the tool were denied by tool rules.
+- GitLab rejects the call before the tool runs.
 
-For tool calls from a GitLab Duo Agent Platform session, the `tool_call` line has a `meta.duo_workflow_id`
+For tool calls from a GitLab Duo Agent Platform session, the `tools_call` line has a `meta.duo_workflow_id`
 field with the session ID. Workhorse reports this value, and GitLab does not verify it.
 
-When a GitLab Duo session is created through the MCP server, a line with `event_name` set to
-`duo_session_created` is logged. This line has `source_type` set to `mcp`.
+The `tools_call` line also has these fields:
+
+| Field | Value |
+| --- | --- |
+| `tool_name` | The tool name the client called. GitLab first removes the prefix that the `X-Gitlab-Mcp-Server-Tool-Name-Prefix` header sets. |
+| `canonical_tool_name` | The tool that the alias resolves to. Present only when `tool_name` is an alias. |
+| `tool_version` | The version of the tool that GitLab selected for the call. Empty when GitLab cannot find the tool or the requested version. |
+| `requested_tool_version` | The version the client pinned in `_meta["com.gitlab/tool_requirements"]`. GitLab truncates the value to 255 characters. |
+| `request_id` | The JSON-RPC request `id`. |
+| `duration_s` | How long the tool ran, in seconds. For a call that GitLab rejects before the tool runs, how long GitLab took to reject it. |
+| `argument_keys` | The names of the arguments the client sent. This field does not contain the values. |
+| `normalized_arguments` | A list of the changes GitLab made to arguments that use an older format. Each change has the form `from->to`, for example `["id:gid->work_item_iid"]`. Present only when GitLab changes an argument. |
+| `gl_user_id` | The ID of the user who made the call. |
+
+### Expanded logging
+
+- Tier: Premium, Ultimate
+- Offering: GitLab.com, GitLab Self-Managed
+
+Expanded logging adds the argument values and error messages of a tool call to its `tools_call` line.
+
+Prerequisites:
+
+- On GitLab Self-Managed, an administrator must turn on expanded logging for the instance.
+  The steps are in the next topic.
+- On GitLab.com, the top-level group of the project or group that the call targets must
+  [share usage data with GitLab](../../user/gitlab_duo/data_usage.md#share-group-usage-data-with-gitlab).
+
+On GitLab.com, GitLab can also turn on expanded logging for a user.
+
+The `tools_call` line has the following fields when expanded logging is on:
+
+- `arguments`: The argument names and values.
+- `error_message`: The error message.
+  GitLab logs it for the same errors that set `error_type`.
+
+In `arguments`, GitLab replaces a value with `[FILTERED]` when the argument name is on a built-in list
+of sensitive names.
+For example, the list matches:
+
+- Names that contain `password`, `secret`, `search`, or `content`.
+- Names that end in `token` or `key`.
+- The names `title`, `description`, `body`, `query`, `note`, `text`, `message`, and `output`.
+
+The list matches names only, including the names of nested keys.
+GitLab logs the values of arguments with other names, even when a value contains sensitive data.
+
+The `arguments` field shows the arguments after GitLab changes arguments that use an older format.
+For a tool that runs one of several underlying tools, the field shows the arguments that GitLab
+passed to the underlying tool.
+The names can differ from `argument_keys`.
+
+#### Turn on expanded logging on GitLab Self-Managed
+
+Turn on expanded logging to add argument values and error messages to `tools_call` lines.
+The  setting applies to the whole instance.
+The setting also turns on expanded logging for other AI features, for example prompts and responses in `llm.log`.
+
+Prerequisites:
+
+- Administrator access.
+
+To turn on expanded logging:
+
+1. In the upper-right corner, select .
+1. In the left sidebar, select .
+1. Select .
+1. Under , select the  checkbox.
+1. Select .
+
+### Request and session events
+
+In addition to `tools_call` lines, the MCP server logs these events.
+
+#### Access denied
+
+When the MCP server is not available to a user, GitLab logs a line with `event_name` set to
+`permission_denied`, `message` set to `MCP server not available`, and `ai_component` set to `mcp_server`.
+GitLab then rejects the request.
+The line has these fields:
+
+| Field | Value |
+| --- | --- |
+| `denial_reason` | Why GitLab rejected the request. `instance_setting_disabled` on GitLab Self-Managed and GitLab Dedicated, when the MCP server is turned off for the instance. `no_enabled_namespace` on GitLab.com, when none of the user's top-level groups has the MCP server turned on. |
+| `gl_user_id` | The ID of the user who made the request. |
+
+#### Initialize
+
+When GitLab accepts an `initialize` request, it logs a line with `event_name` set to `initialize`,
+`message` set to `MCP initialize`, and `ai_component` set to `mcp_server`.
+GitLab does not log a line when it rejects the request, for example for a missing or unsupported protocol version.
+In addition to the `mcp_client_name`, `mcp_client_version`, `declared_client_name`, and
+`declared_client_version` fields, the line has these fields:
+
+| Field | Value |
+| --- | --- |
+| `requested_protocol_version` | The MCP protocol version that the client requested. |
+| `protocol_version` | The MCP protocol version that GitLab answered with. |
+| `server_instructions_sent` | The boolean `true` when GitLab sent server instructions to the client, otherwise `false`. |
+| `gl_user_id` | The ID of the user who made the request. |
+
+#### Tool list
+
+When a client lists the available tools, GitLab logs a line with `event_name` set to `tools_list`,
+`message` set to `MCP tools list`, and `ai_component` set to `mcp_server`.
+The line has these fields:
+
+| Field | Value |
+| --- | --- |
+| `tool_count` | The number of tools returned to the client. |
+| `gl_user_id` | The ID of the user who made the request. |
+| `toolset_source` | How the client chose tool groups. `default` when the `X-Gitlab-Enabled-Mcp-Server-Toolsets` header is empty or missing, `all` when the header includes `all`, and `explicit` in all other cases. |
+| `requested_toolsets` | The names of the requested tool groups, sorted and separated by commas. Present only when `toolset_source` is `explicit`. |
+| `tools_header_present` | The string `true` when the `X-Gitlab-Enabled-Mcp-Server-Tools` header names at least one tool, otherwise `false`. |
+
+When `toolset_source` is `default` and `tools_header_present` is `true`, GitLab returns only the
+tools that the `X-Gitlab-Enabled-Mcp-Server-Tools` header names.
+
+Expanded logging does not add fields to this line.
+If the `X-Gitlab-Enabled-Mcp-Server-Tools` header names tools that GitLab does not recognize, GitLab also logs a warning with `message` set to
+`Unknown MCP tool names in allowed_tools`, and the unrecognized names in a `names` field.
+GitLab does not recognize Orbit tool names unless the request selects the `orbit` tool group.
+
+#### GitLab Duo session refused
+
+- Tier: Premium, Ultimate
+- Offering: GitLab.com, GitLab Self-Managed, GitLab Dedicated
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/266252) in GitLab 19.6 [with a feature flag](../feature_flags/_index.md) named `duo_mcp_server_governance_rule_enforcement`. Enabled by default.
+
+> [!flag]
+> The availability of this feature is controlled by a feature flag.
+> For more information, see the history.
+
+GitLab logs this event for a token bound to a GitLab Duo session that GitLab cannot resolve or read.
+GitLab checks the session even when no tool governance rules are set:
+
+- For a tool call, when the call targets a project or group that the user can read.
+- For a tool list, when the `X-Gitlab-Namespace-Id` header names a group or project that the user can read,
+  or when the user has a
+  [default GitLab Duo namespace](../../user/profile/preferences.md#set-a-default-gitlab-duo-namespace).
+
+The line has `event_name` set to `session_refused`, `message` set to `MCP session refused`,
+and `ai_component` set to `mcp_server`.
+The line has these fields:
+
+| Field | Value |
+| --- | --- |
+| `duo_workflow_id` | The ID of the session the token is bound to. Empty when `refusal_reason` is `invalid_workflow_scope`. |
+| `refusal_reason` | Why GitLab refused the session. |
+| `gl_user_id` | The ID of the user who made the request. |
+
+`refusal_reason` has one of these values:
+
+| `refusal_reason` | Meaning |
+| --- | --- |
+| `invalid_workflow_scope` | GitLab cannot read one session ID from the token, because the token has more than one session scope or the scope is malformed. |
+| `workflow_not_found` | No session has the ID in the token. |
+| `workflow_not_readable` | The session exists, but the user cannot view it. |
+
+After GitLab refuses the session:
+
+- A tool call fails with `tool_status` set to `unauthorized`, and `error_type` set to
+  `EE::API::Mcp::Handlers::CallTool::SessionRefusedError`.
+- A tool list returns no tools.
+
+#### GitLab Duo session created
+
+- Tier: Premium, Ultimate
+- Offering: GitLab.com, GitLab Self-Managed, GitLab Dedicated
+
+- Logging of GitLab Duo session creation over MCP [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/630113) in GitLab 19.5.
+
+When a GitLab Duo session is created through the MCP server, GitLab logs a line with `event_name` set to
+`duo_session_created`, `message` set to `Duo session created over MCP`, and `ai_component` set to `mcp_server`.
+This line has `source_type` set to `mcp`.
 The `duo_workflow_id` field holds the session ID. The `mcp_client_name` and `mcp_client_version`
 fields hold the MCP client that created the session, when the client identifies itself.
 The line also shows which flow or agent the session runs, in the fields `item_type`, `flow_name`,
 `component_name`, `custom_item_id`, `item_version`, and `item_schema_version`.
 Fields that do not apply are left out.
-
-The log file is located at:
-
-- In the `/var/log/gitlab/gitlab-rails/mcp.log` file on Linux package installations.
-- In the `/home/git/gitlab/log/mcp.log` file on self-compiled installations.
-- On the Webservice pods under the `subcomponent="mcp"` key on Helm chart installations.
 
 ## `epic_work_item_sync.log`
 

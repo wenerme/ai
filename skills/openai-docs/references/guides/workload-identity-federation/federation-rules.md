@@ -205,15 +205,17 @@ only when you no longer need it.
 
 ## Limits
 
-| Resource                                | Limit               |
-| --------------------------------------- | ------------------- |
-| Non-archived providers per organization | 50                  |
-| Non-archived rules per provider         | 50                  |
-| Exact claims per rule                   | 32                  |
-| Accepted audiences per rule             | 32 unique values    |
-| Subject length                          | 4,096 bytes         |
-| Exact-claim map or CEL condition        | 16 KiB              |
-| Access token lifetime                   | 60 to 3,600 seconds |
+| Resource                                          | Limit               |
+| ------------------------------------------------- | ------------------- |
+| Non-archived providers per tenant or organization | 1,000 (default)     |
+| Non-archived rules per provider                   | 1,000 (default)     |
+| Exact claims per rule                             | 32                  |
+| Accepted audiences per rule                       | 32 unique values    |
+| Subject length                                    | 4,096 bytes         |
+| Exact-claim map or CEL condition                  | 16 KiB              |
+| Access token lifetime                             | 60 to 3,600 seconds |
+
+Workspace-managed providers count toward their tenant’s provider quota.
 
 Create separate providers for trust boundaries that need independent issuer,
 key, replay, or lifecycle controls. Create separate rules under one provider

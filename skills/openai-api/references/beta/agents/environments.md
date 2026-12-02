@@ -1316,7 +1316,7 @@ curl https://api.openai.com/v1/agents/environments/$ENVIRONMENT_ID \
 
 **post** `/agents/environments/{environment_id}/files`
 
-Copies inline bytes or a Files API file into a connected execution environment, replacing an existing regular file at the same path. Upload between turns and wait for success before starting the next turn. See [environment files](/api/docs/guides/agents-api/environments/files).
+Writes inline bytes or a Files API file, replacing an existing regular file at the same path. Uploading wakes a suspended session-owned sandbox that supports restore. Early in that restore, uploads can return success once their files are durably saved. Later uploads wait for the sandbox to connect. Upload between turns and wait for all uploads to succeed before sending input. The next turn waits for all accepted files to be installed. If installation fails after a successful upload, the session fails and its error identifies the file. See [environment files](/api/docs/guides/agents-api/environments/files).
 
 ### Path Parameters
 
@@ -1382,7 +1382,7 @@ Content type: `application/json`
 
 - `EnvironmentFile object { environment_id, object, path, size_bytes }`
 
-  A live file in an execution environment.
+  A file accepted for or present in an execution environment.
 
   - `environment_id: string`
 
@@ -1554,7 +1554,7 @@ curl https://api.openai.com/v1/agents/environments/$ENVIRONMENT_ID/files \
 
 - `EnvironmentFile object { environment_id, object, path, size_bytes }`
 
-  A live file in an execution environment.
+  A file accepted for or present in an execution environment.
 
   - `environment_id: string`
 

@@ -5,7 +5,7 @@ description: "Browse Z.AI model IDs, capabilities, context windows, and pricing.
 
 # [Z.AI logo]Z.AI
 
-Access 20 Z.AI models through Mastra's model router. Authentication is handled automatically using the `ZHIPU_API_KEY` environment variable.
+Access 21 Z.AI models through Mastra's model router. Authentication is handled automatically using the `ZHIPU_API_KEY` environment variable.
 
 Learn more in the [Z.AI documentation](https://docs.z.ai/guides/overview/pricing).
 
@@ -106,7 +106,7 @@ for await (const chunk of stream) {
     "videoInput": false,
     "toolUsage": true,
     "reasoning": true,
-    "contextWindow": 204800,
+    "contextWindow": 202752,
     "maxOutput": 131072,
     "inputCost": 0.6,
     "outputCost": 2.2
@@ -118,7 +118,7 @@ for await (const chunk of stream) {
     "videoInput": true,
     "toolUsage": true,
     "reasoning": true,
-    "contextWindow": 128000,
+    "contextWindow": 131072,
     "maxOutput": 32768,
     "inputCost": 0.3,
     "outputCost": 0.9
@@ -130,7 +130,7 @@ for await (const chunk of stream) {
     "videoInput": true,
     "toolUsage": true,
     "reasoning": true,
-    "contextWindow": 128000,
+    "contextWindow": 131072,
     "maxOutput": 32768,
     "inputCost": null,
     "outputCost": null
@@ -142,7 +142,7 @@ for await (const chunk of stream) {
     "videoInput": false,
     "toolUsage": true,
     "reasoning": true,
-    "contextWindow": 204800,
+    "contextWindow": 202752,
     "maxOutput": 131072,
     "inputCost": 0.6,
     "outputCost": 2.2
@@ -154,7 +154,7 @@ for await (const chunk of stream) {
     "videoInput": false,
     "toolUsage": true,
     "reasoning": true,
-    "contextWindow": 200000,
+    "contextWindow": 202752,
     "maxOutput": 131072,
     "inputCost": null,
     "outputCost": null
@@ -166,7 +166,7 @@ for await (const chunk of stream) {
     "videoInput": false,
     "toolUsage": true,
     "reasoning": true,
-    "contextWindow": 200000,
+    "contextWindow": 202752,
     "maxOutput": 131072,
     "inputCost": 0.07,
     "outputCost": 0.4
@@ -178,7 +178,7 @@ for await (const chunk of stream) {
     "videoInput": false,
     "toolUsage": true,
     "reasoning": true,
-    "contextWindow": 204800,
+    "contextWindow": 202752,
     "maxOutput": 131072,
     "inputCost": 1,
     "outputCost": 3.2
@@ -190,7 +190,7 @@ for await (const chunk of stream) {
     "videoInput": false,
     "toolUsage": true,
     "reasoning": true,
-    "contextWindow": 200000,
+    "contextWindow": 202752,
     "maxOutput": 131072,
     "inputCost": 1.2,
     "outputCost": 4
@@ -202,7 +202,7 @@ for await (const chunk of stream) {
     "videoInput": false,
     "toolUsage": true,
     "reasoning": true,
-    "contextWindow": 200000,
+    "contextWindow": 202752,
     "maxOutput": 131072,
     "inputCost": 1.4,
     "outputCost": 4.4
@@ -268,13 +268,25 @@ for await (const chunk of stream) {
     "outputCost": 1.25
   },
   {
+    "model": "zai/glm-5.4",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": true,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1000000,
+    "maxOutput": 131072,
+    "inputCost": 1.4,
+    "outputCost": 4.4
+  },
+  {
     "model": "zai/glm-5v-turbo",
     "imageInput": true,
     "audioInput": false,
     "videoInput": true,
     "toolUsage": true,
     "reasoning": true,
-    "contextWindow": 200000,
+    "contextWindow": 202752,
     "maxOutput": 131072,
     "inputCost": 1.2,
     "outputCost": 4

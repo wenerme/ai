@@ -13,6 +13,12 @@ To remove the read-only state of a namespace and its projects, you can:
 - [Start a free trial](https://gitlab.com/-/trial_registrations/new), which includes an unlimited number of members.
 - [Purchase a paid tier](https://about.gitlab.com/pricing/).
 
+If your organization has a Premium or Ultimate subscription but your namespace
+is read-only, the namespace might be on the Free tier instead of your
+organization's subscription.
+To resolve this issue, see
+[include a group in an organization's subscription](free_user_limit.md#include-a-group-in-an-organizations-subscription).
+
 ### Restricted actions
 
 When a namespace is in a read-only state, you cannot execute the actions listed in the following table.

@@ -14,11 +14,15 @@ Updates a webhook endpoint for the authenticated project.
 
 Content type: `application/json`
 
-- `event_types: optional array of "batch.completed" or "batch.failed" or "batch.expired" or 24 more`
+- `event_types: optional array of "health.alert.triggered" or "health.alert.resolved" or "batch.completed" or 26 more`
 
   The complete set of event types that should trigger deliveries.
 
   `minItems: 1`
+
+  - `"health.alert.triggered"`
+
+  - `"health.alert.resolved"`
 
   - `"batch.completed"`
 

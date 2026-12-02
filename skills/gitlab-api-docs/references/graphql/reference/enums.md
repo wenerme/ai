@@ -201,6 +201,7 @@ Possible item types for AI items.
 | `FLOW` | Flow. |
 | `FOUNDATIONAL_AGENT` | Foundational agent. |
 | `SKILL` | Skill. |
+| `SOFTWARE_FACTORY` | Software factory. |
 | `THIRD_PARTY_FLOW` | Third party flow. |
 
 ## `AiCatalogItemVerificationLevel`
@@ -386,7 +387,6 @@ AI features that can be configured through the Duo self-hosted feature settings.
 | `REVIEW_MERGE_REQUEST_DAP` | Review merge request dap feature setting. |
 | `REVIEW_MERGE_REQUEST_DAP_STANDARD` | Review merge request dap standard feature setting. |
 | `RISK_ASSESSMENT` | Risk assessment feature setting. |
-| `RISK_CLASSIFICATION` | Risk classification feature setting. |
 | `SAST_VULNERABILITY_FP_DETECTION` | Sast vulnerability fp detection feature setting. |
 | `SAST_VULNERABILITY_RESOLUTION` | Sast vulnerability resolution feature setting. |
 | `SECRET_VULNERABILITY_FP_DETECTION` | Secret vulnerability fp detection feature setting. |
@@ -594,7 +594,6 @@ AI features that can be configured through the Model Selection feature settings.
 | `REVIEW_MERGE_REQUEST_DAP` | Review merge request dap feature setting. |
 | `REVIEW_MERGE_REQUEST_DAP_STANDARD` | Review merge request dap standard feature setting. |
 | `RISK_ASSESSMENT` | Risk assessment feature setting. |
-| `RISK_CLASSIFICATION` | Risk classification feature setting. |
 | `SAST_VULNERABILITY_FP_DETECTION` | Sast vulnerability fp detection feature setting. |
 | `SAST_VULNERABILITY_RESOLUTION` | Sast vulnerability resolution feature setting. |
 | `SECRET_VULNERABILITY_FP_DETECTION` | Secret vulnerability fp detection feature setting. |
@@ -3288,6 +3287,7 @@ Trigger that started a policy evaluation.
 
 | Value | Description |
 | ----- | ----------- |
+| `AI_AGENT_BEFORE_TOOL_CALL` | Evaluation was triggered by the `ai_agent.before_tool_call` operation. |
 | `DEPLOYMENT_PROMOTED` | Evaluation was triggered by the `deployment_promoted` operation. |
 | `DEPLOYMENT_REQUESTED` | Evaluation was triggered by the `deployment_requested` operation. |
 | `ENVIRONMENT_ADVANCED` | Evaluation was triggered by the `environment_advanced` operation. |
@@ -4245,41 +4245,38 @@ State of a review of a GitLab merge request.
 | `UNAPPROVED` | Merge request reviewer removed their approval of the changes. |
 | `UNREVIEWED` | Awaiting review from merge request reviewer. |
 
+## `MergeRequestRiskAreaResultStatus`
+
+Merge request risk assessment outcome for an area.
+
+| Value | Description |
+| ----- | ----------- |
+| `ASSESSED` | Area was assessed. |
+| `SKIPPED` | Area was skipped because the area definition is not valid. |
+
 ## `MergeRequestRiskAssessmentStatus`
 
 Status of a merge request risk assessment.
 
 | Value | Description |
 | ----- | ----------- |
-| `COMPLETE` | Assessment has completed. |
+| `COMPLETED` | Assessment has completed. |
 | `FAILED` | Assessment could not be completed. |
-| `PENDING` | Waiting to be assessed. |
-| `QUEUED` | Queued for (re)assessment. |
-| `SCORING` | Assessment result received, waiting for its score. |
+| `RUNNING` | Assessment is running. |
 
-## `MergeRequestRiskConfidenceTier`
+## `MergeRequestRiskCriteriaLayer`
 
-Confidence tier derived from a merge request risk confidence score.
+Layer that defines merge request risk assessment criteria.
 
 | Value | Description |
 | ----- | ----------- |
-| `HIGH` | High confidence. |
-| `LOW` | Low confidence. |
-| `MEDIUM` | Medium confidence. |
-| `VERY_HIGH` | Very high confidence. |
+| `GROUP` | Group criteria. |
+| `INSTANCE` | Instance criteria. |
+| `PROJECT` | Project criteria. |
 
-## `MergeRequestRiskContributionKind`
+## `MergeRequestRiskLevel`
 
-What made a contribution to a merge request risk score.
-
-| Value | Description |
-| ----- | ----------- |
-| `DOMAIN` | Risk domain the classification flagged as touched. |
-| `SIGNAL` | Signal measured from the merge request. |
-
-## `MergeRequestRiskTier`
-
-Risk tier derived from a merge request risk score.
+Risk level of a merge request or of an area it touches.
 
 | Value | Description |
 | ----- | ----------- |

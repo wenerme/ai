@@ -81,8 +81,7 @@ run when its triggers fire. Each entry then also includes:
     `last_run` does not include sessions that its triggers started, so `null` does not mean
     the trigger never ran.
 
-`triggers` is `null` if you or your token do not have permission to view the entry's triggers.
-For an entry inherited from the top-level group, those are the group's triggers.
+`triggers` is `null` if you or your token do not have permission to view triggers in the project.
 Foundational chat agents have no triggers.
 
 Examples:

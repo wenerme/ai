@@ -6,7 +6,9 @@
 Value stream analytics calculates the duration of every stage of your software development process.
 You can measure how much time it takes to go from an idea to production by tracking merge request or issue events.
 
-You can configure value stream analytics for groups and projects.
+You can configure value stream analytics for a group and its projects.
+
+Value stream analytics is available only for group namespaces. It cannot be configured for personal namespaces.
 
 Use value stream analytics to identify:
 
@@ -42,26 +44,27 @@ Value stream analytics includes the following lifecycle metrics:
 - **Cycle time**: Median time between when an issue is first [referenced in the commit message](../../project/issues/crosslinking_issues.md#from-commit-messages) of a merge request and when that referenced issue is closed. You must include `#` followed by the issue number (for example, `#123`) in the commit message, otherwise no data is displayed. Cycle time is typically shorter than lead time because the merge request is created after the first commit.
 - **New issues**: Number of new issues created.
 - **Deploys**: Total number of deployments to production.
+- **Deployment frequency**: Average number of deployments to production per day.
+
+In GitLab Premium and Ultimate, **Deploys** and **Deployment frequency** are calculated with
+DORA data and count only successful deployments to
+environments in the `production` tier. In GitLab Free, they count all successful deployments
+in the project.
 
 ### DORA metrics
 
 - Tier: Ultimate
 - Offering: GitLab.com, GitLab Self-Managed, GitLab Dedicated
 
-Value stream analytics includes the following [DORA](../../analytics/dora_metrics.md) metrics:
+In addition to deployment frequency, value stream analytics includes the following
+[DORA](../../analytics/dora_metrics.md) metrics:
 
-- Deployment frequency
 - Lead time for changes
 - Time to restore service
 - Change failure rate
 
 DORA metrics are calculated based on data from the
 [DORA API](../../../api/dora/metrics.md).
-
-If you have a GitLab Premium or Ultimate subscription:
-
-- The number of successful deployments is calculated with DORA data.
-- The data is filtered based on environment and environment tier.
 
 ## Value streams
 
@@ -559,7 +562,7 @@ Value stream analytics offers features for projects and groups, with availabilit
 | Stage time chart                                     | Yes                                                                                           | Yes                             | No                   |
 | Total time chart                                     | Yes                                                                                           | Yes                             | No                   |
 | Task by type chart                                   | Yes                                                                                           | No                              | No                   |
-| DORA Metrics                                         | Yes                                                                                           | Yes                             | No                   |
+| DORA metrics                                         | Yes Ultimate only                                                                             | Yes Ultimate only               | No                   |
 | Cycle time and lead time summary (Lifecycle metrics) | Yes                                                                                           | Yes                             | No                   |
 | New issues, commits, and deploys (Lifecycle metrics) | Yes Excluding commits                                                                        | Yes                             | Yes                  |
 | Uses aggregated backend                              | Yes                                                                                           | Yes                             | No                   |

@@ -195,7 +195,7 @@ Unified Routing is generally available and is our recommended routing mode for a
 | Routing fabric | Uses separate routing systems for Zero Trust and WAN routes. | Uses one routing fabric across all supported connection types. |
 | Route selection | Applies longest-prefix match within each routing system. For cross-system traffic, a Zero Trust route can take precedence over a more specific WAN route. | Applies longest-prefix match across supported connection types. When prefix lengths match, Zero Trust routes take precedence. |
 | Cloudflare service source IPs | Uses public Cloudflare source IPs for traffic sent to private networks. | Uses a dedicated, non-Internet-routable private source range. You can configure the IPv4 range. |
-| Cloudflare Mesh and Cloudflare WAN | Does not support traffic between Mesh and WAN connections. | Supports Mesh and WAN connections in the same account. |
+| Cloudflare Mesh and Cloudflare WAN | Does not support Mesh and WAN connections in the same account. | Supports Mesh and WAN connections in the same account. |
 | Load Balancing with WAN origins | Supported. Traffic uses public Cloudflare source IPs. | Generally available. Traffic uses dedicated private Cloudflare source IPs. |
 | BGP over CNI | Closed beta and not available to new customers. | Closed beta and not available to new customers. |
 | IPv6 | Beta for Magic Transit only. | Beta for Cloudflare WAN and Magic Transit. |
@@ -210,7 +210,7 @@ The following features require Unified Routing.
 | [BGP over IPsec and GRE](#release-status) | Generally available. |
 | [Cloudflare source IPs](https://developers.cloudflare.com/cloudflare-wan/configuration/how-to/configure-cloudflare-source-ips/) | Generally available. |
 | [Custom Cloudflare One Client device subnets](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/device-ips/) with Cloudflare WAN | Generally available. |
-| [Cloudflare Mesh](https://developers.cloudflare.com/mesh/) and Cloudflare WAN interoperability | Generally available. |
+| [Cloudflare Mesh](https://developers.cloudflare.com/mesh/) and Cloudflare WAN compatibility | Generally available. |
 
 #### Check feature availability before upgrading
 
@@ -282,7 +282,7 @@ For scenarios with overlapping IP space across sites, [Automatic Return Routing]
 
 ### Legacy Routing mode
 
-For accounts using Legacy Routing, route selection depends on the traffic source.
+For accounts using Legacy Routing, route selection depends on the traffic source. Accounts on Legacy Routing do not support Cloudflare Mesh when Cloudflare WAN is enabled.
 
 #### Cloudflare One Client to private network
 
@@ -312,7 +312,7 @@ If you need consistent longest-prefix-match across all scenarios, follow [How to
 
 Legacy Routing uses two routing components:
 
-- **Zero Trust routing** (handles Cloudflare One Client, Cloudflare Tunnel, and Cloudflare Mesh)
+- **Zero Trust routing** (handles Cloudflare One Client and Cloudflare Tunnel)
 - **WAN routing** (handles IPsec, GRE, and CNI)
 
 Cross-system traffic follows the same rules as [site-to-site traffic with Gateway](#site-to-site-traffic-with-gateway). A more specific Zero Trust route works correctly; a more specific WAN route is not guaranteed to be selected.
@@ -614,5 +614,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-wan/reference/traffic-steering/#page","headline":"Traffic steering","description":"Cloudflare WAN uses a static configuration to route traffic through anycast tunnels using the Generic Routing Encapsulation (GRE) and Internet Protocol Security (IPsec) protocols from Cloudflare's global network to your network.","url":"https://developers.cloudflare.com/cloudflare-wan/reference/traffic-steering/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-wan/reference/traffic-steering/og.png?v=eceef563a603fdd0","dateModified":"2026-11-19","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-wan/reference/traffic-steering/#page","headline":"Traffic steering","description":"Cloudflare WAN uses a static configuration to route traffic through anycast tunnels using the Generic Routing Encapsulation (GRE) and Internet Protocol Security (IPsec) protocols from Cloudflare's global network to your network.","url":"https://developers.cloudflare.com/cloudflare-wan/reference/traffic-steering/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-wan/reference/traffic-steering/og.png?v=eceef563a603fdd0","dateModified":"2026-12-01","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

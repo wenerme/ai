@@ -5,8 +5,9 @@ Migrate from GitLab Self-Managed to GitLab Dedicated with Geo.
 - Tier: Ultimate
 - Offering: GitLab Dedicated
 
-Geo replicates your GitLab Self-Managed instance to GitLab Dedicated,
-then promotes it to your primary site.
+Geo replicates the repositories and object storage of your GitLab Self-Managed instance
+to GitLab Dedicated.
+During the cutover, GitLab copies your database, then promotes the tenant to your primary site.
 This method migrates the most complete set of data, including repositories, database records,
 and object storage contents.
 

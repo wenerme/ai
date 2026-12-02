@@ -29,7 +29,7 @@ R2 has three datasets:
 | --- | --- | --- |
 | Operations | `r2OperationsAdaptiveGroups` | This dataset consists of the operations taken on a bucket within an account. |
 | Storage | `r2StorageAdaptiveGroups` | This dataset consists of the storage of a bucket within an account. |
-| Bandwidth | `r2BandwidthUsageAdaptiveGroups` | Dataset contains uploaded and downloaded bytes for buckets within an account. |
+| Bandwidth | `r2BandwidthUsageAdaptiveGroups` | Dataset contains uploaded and downloaded bytes for buckets within an account, and the account bandwidth limit. |
 
 Metrics can be queried for a maximum range of 31 days. These datasets require an `accountTag` filter with your Cloudflare account ID.
 
@@ -83,6 +83,12 @@ The following fields can be summed:
 | --- | --- |
 | `bytesDownload` | Downloaded bytes. |
 | `bytesUpload` | Uploaded bytes. |
+
+The following field can be queried with `max`:
+
+| Field | Description |
+| --- | --- |
+| `bandwidthLimitBitsPerSecond` | Your account's [bandwidth limit](https://developers.cloudflare.com/r2/platform/limits/#bandwidth) in bits per second, as recorded on transfers in the queried time range. The limit applies separately to uploads and downloads. Because the value comes from transfer records, it is returned only for time ranges that contain transfers of 100 KiB or larger. |
 
 ## View via the dashboard
 
@@ -174,7 +180,7 @@ query R2StorageExample(
 
 ### Bandwidth
 
-To query hourly uploads and downloads for a bucket. Results contain byte totals, not transfer rates, and excluded transfers smaller than 100 KiB.
+To query hourly uploads and downloads for a bucket, along with your account bandwidth limit. Byte results contain totals, not transfer rates, and exclude transfers smaller than 100 KiB.
 
 ```graphql
 query R2BandwidthExample(
@@ -198,6 +204,9 @@ query R2BandwidthExample(
 					bytesUpload
 					bytesDownload
 				}
+				max {
+					bandwidthLimitBitsPerSecond
+				}
 				dimensions {
 					datetimeHour
 				}
@@ -216,5 +225,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/r2/platform/metrics-analytics/#page","headline":"Metrics and analytics","description":"View R2 storage, operations, and bandwidth usage metrics.","url":"https://developers.cloudflare.com/r2/platform/metrics-analytics/","inLanguage":"en","image":"https://developers.cloudflare.com/r2/platform/metrics-analytics/og.png?v=90986384f3b9366a","dateModified":"2026-09-24","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/r2/platform/metrics-analytics/#page","headline":"Metrics and analytics","description":"View R2 storage, operations, and bandwidth usage metrics.","url":"https://developers.cloudflare.com/r2/platform/metrics-analytics/","inLanguage":"en","image":"https://developers.cloudflare.com/r2/platform/metrics-analytics/og.png?v=90986384f3b9366a","dateModified":"2026-12-01","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

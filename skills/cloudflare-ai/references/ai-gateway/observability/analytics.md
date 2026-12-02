@@ -29,9 +29,11 @@ Your AI Gateway dashboard shows metrics on requests, tokens, caching, errors, an
 
 To view analytics in the dashboard:
 
-1. Log into the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com) and select your account.
-2. Go to **AI** > **AI Gateway**.
-3. Make sure you have your gateway selected.
+1. In the Cloudflare dashboard, go to the **AI Gateway** page. [Go to **AI Gateway** ↗](https://dash.cloudflare.com/?to=/:account/ai/ai-gateway)
+2. Select your gateway.
+3. Select **Analytics**.
+
+The **Overview** tab shows the last 30 days until you select another time range.
 
 You can use GraphQL to query your usage data outside of the AI Gateway dashboard. To run this request, save a [Cloudflare API token](https://developers.cloudflare.com/analytics/graphql-api/getting-started/authentication/api-token-auth/) with the Account Analytics Read permission in the `CLOUDFLARE_API_TOKEN` environment variable, and replace `<ACCOUNT_ID>` with your account ID. Set `start` and `end` to a range of up to 32 days within the last 62 days.
 

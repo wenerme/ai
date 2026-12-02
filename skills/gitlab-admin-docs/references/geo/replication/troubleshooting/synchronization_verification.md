@@ -571,8 +571,8 @@ This failure happens when repositories contain invalid submodule URLs in their `
 The problem is in the repository's commit history. Submodule URLs in `.gitmodules` files contain
 invalid formats, using `:` instead of `/` in the path:
 
-- Invalid: `https://example.gitlab.com:group/project.git`
-- Valid: `https://example.gitlab.com/group/project.git`
+- Invalid: `https://gitlab.example.com:group/project.git`
+- Valid: `https://gitlab.example.com/group/project.git`
 
 **Why this breaks Geo synchronization:**
 
@@ -601,7 +601,7 @@ specific to GitLab Geo or Gitaly. For more information, see
    - Use `git fsck`: Clone the repository, then run `git fsck` to confirm the issue:
 
      ```shell
-     git clone https://example.gitlab.com/group/project.git
+     git clone https://gitlab.example.com/group/project.git
      cd project
      git fsck
      ```
@@ -610,7 +610,7 @@ specific to GitLab Geo or Gitaly. For more information, see
 
      ```plaintext
      Checking object directories: 100% (256/256), done.
-     error in blob <SHA>: gitmodulesUrl: disallowed submodule url: https://example.gitlab.com:group/project.git
+     error in blob <SHA>: gitmodulesUrl: disallowed submodule url: https://gitlab.example.com:group/project.git
      Checking objects: 100% (12/12), done.
      ```
 
@@ -627,7 +627,7 @@ specific to GitLab Geo or Gitaly. For more information, see
 
    Check the state of `.gitmodules` files in each affected repository
 
-   If the `.gitmodules` still contains invalid URLs like `https://example.gitlab.com:foo/bar.git` instead of `https://example.gitlab.com/foo/bar.git`, the customer needs to:
+   If the `.gitmodules` still contains invalid URLs like `https://gitlab.example.com:foo/bar.git` instead of `https://gitlab.example.com/foo/bar.git`, the customer needs to:
 
    - Fix the URLs in the `.gitmodules` file
    - Push a commit with valid URLs

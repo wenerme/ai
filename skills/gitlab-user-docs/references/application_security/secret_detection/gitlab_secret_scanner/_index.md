@@ -1,4 +1,4 @@
-# GitLab Secret Scanning for Source Code
+# GitLab Secret Scanning
 
 - Tier: Ultimate
 - Offering: GitLab.com, GitLab Self-Managed, GitLab Dedicated
@@ -7,12 +7,12 @@
 - Introduced as an [experiment](../../../../policy/development_stages_support.md) in GitLab 19.0.
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/240774) from experiment to beta in GitLab 19.3.
 
-GitLab Secret Scanning for Source Code is an alternative analyzer for
+GitLab Secret Scanning is an alternative analyzer for
 [pipeline secret detection](../pipeline/_index.md). It runs in the same `secret_detection` CI/CD job
 as the default analyzer, but provides additional capabilities, including detection of generic
 secrets and false positive reduction.
 
-## How GitLab Secret Scanning for Source Code differs
+## How GitLab Secret Scanning differs
 
 The analyzer uses a proprietary scan engine developed by GitLab. Instead of relying on
 traditional pattern matching techniques, it uses heuristics to detect unstructured secrets and passwords beyond the
@@ -57,7 +57,7 @@ secret_detection:
 
 ### Run the analyzer for the first time
 
-The first time you run GitLab Secret Scanning for Source Code, you should run a historic scan. The
+The first time you run GitLab Secret Scanning, you should run a historic scan. The
 analyzer scans all commits and updates the vulnerability report with the most recent findings,
 including taking over existing findings from [pipeline secret detection](../pipeline/_index.md).
 
@@ -125,7 +125,7 @@ Lower confidence levels report more secrets, but also more false positives.
 
 ## Customize rules
 
-You can apply scan customizations to GitLab Secret Scanning for Source Code with a
+You can apply scan customizations to GitLab Secret Scanning with a
 `.gitlab/secret-detection-ruleset.toml` file in your repository. To create this file, see
 [create a ruleset configuration file](../pipeline/configure.md#create-a-ruleset-configuration-file).
 
@@ -189,30 +189,29 @@ stay ignored.
 
 ## Migrate from the default analyzer
 
-GitLab Secret Scanning for Source Code replaces the default analyzer in the `secret_detection` job.
-When the `SECRET_DETECTION_ENABLE_GSS` CI/CD variable is set to `true`, only GitLab Secret Scanning
-for Source Code runs.
+GitLab Secret Scanning replaces the default analyzer in the `secret_detection` job.
+When the `SECRET_DETECTION_ENABLE_GSS` CI/CD variable is set to `true`, only GitLab Secret Scanning runs.
 
 To migrate from the default analyzer:
 
-1. [Turn on GitLab Secret Scanning for Source Code](#turn-on-the-analyzer) on a feature branch.
+1. [Turn on GitLab Secret Scanning](#turn-on-the-analyzer) on a feature branch.
 1. Run a pipeline and compare the findings against a scan that uses the default analyzer.
 1. Review your ruleset customizations. For the available options, see [customize rules](#customize-rules).
 1. When you're satisfied with the results, turn on the analyzer on your default branch.
 
 ### Existing findings after migration
 
-When you turn on GitLab Secret Scanning for Source Code on your default branch, secrets that both
+When you turn on GitLab Secret Scanning on your default branch, secrets that both
 analyzers detect are taken over by the analyzer. It matches these findings to the vulnerabilities
 previously reported by the default analyzer. Their existing vulnerability records carry over instead
 of being reported again as new findings.
 
-Findings that the default analyzer previously reported but GitLab Secret Scanning for Source Code
+Findings that the default analyzer previously reported but GitLab Secret Scanning
 does not detect remain unchanged.
 
 ## FIPS-enabled images
 
-While GitLab Secret Scanning for Source Code is in beta, no FIPS-enabled image is published for it.
+While GitLab Secret Scanning is in beta, no FIPS-enabled image is published for it.
 If you set the `SECRET_DETECTION_IMAGE_SUFFIX` CI/CD variable to `-fips`, the `secret_detection` job
 fails because it cannot pull the image.
 

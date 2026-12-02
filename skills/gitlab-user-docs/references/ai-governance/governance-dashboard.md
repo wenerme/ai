@@ -2,7 +2,7 @@
 
 Monitor AI agent sessions, audit logs, and developer exposure across your organization from a central dashboard.
 
-- Tier: Ultimate
+- Tier: Premium, Ultimate
 - Offering: GitLab.com, GitLab Self-Managed, GitLab Dedicated
 - Status: Limited availability
 

@@ -41,7 +41,7 @@ The following table lists the current pinned versions:
 | `npm`                                 | Bundled with Node.js 24                                 |
 | `@gitlab/duo-cli`                     | 10.5.0                                                  |
 | `glab` (GitLab CLI)                   | 1.133.0                                                 |
-| `oras` (OCI registry client)          | 1.2.2 (GitHub release, SHA-256 pinned)                  |
+| `oras` (OCI registry client)          | 1.4.0 (GitHub release, SHA-256 pinned)                  |
 | `@anthropic-ai/sandbox-runtime` (SRT) | 0.0.83 (via npm)                                        |
 | `bwrap` (bubblewrap)                  | AlmaLinux 9 EPEL (plain binary, root-based sandboxing)  |
 | `socat`                               | AlmaLinux 9 EPEL                                        |
@@ -96,7 +96,7 @@ Docker image with your preferred version:
 
 ```Docker
 # Install srt sandboxing with cache clearing and verification
-ARG SANDBOX_RUNTIME_VERSION=0.0.77
+ARG SANDBOX_RUNTIME_VERSION=0.0.83
 RUN npm cache clean --force && \
     npm install -g @anthropic-ai/sandbox-runtime@${SANDBOX_RUNTIME_VERSION} && \
     test -s "$(npm root -g)/@anthropic-ai/sandbox-runtime/package.json" && \
@@ -184,7 +184,7 @@ To configure flows for an offline environment:
 1. Build a custom image that includes the binary:
 
    ```dockerfile
-   FROM registry.gitlab.com/gitlab-org/duo-workflow/default-docker-image/workflow-generic-image:v0.2.0
+   FROM registry.gitlab.com/gitlab-org/duo-workflow/default-docker-image/workflow-generic-image:v0.4.4
    COPY duo-linux-x64 /usr/local/bin/duo
    RUN chmod +x /usr/local/bin/duo
    ```
@@ -334,7 +334,7 @@ The following table lists the current pinned versions:
 | `npm`                                 | Bundled with Node.js 24                                    |
 | `@gitlab/duo-cli`                     | 10.5.0                                                     |
 | `glab` (GitLab CLI)                   | 1.133.0                                                    |
-| `oras` (OCI registry client)          | 1.2.2 (GitHub release, SHA-256 pinned)                     |
+| `oras` (OCI registry client)          | 1.4.0 (GitHub release, SHA-256 pinned)                     |
 | `@anthropic-ai/sandbox-runtime` (SRT) | 0.0.83 (via npm)                                           |
 | `bwrap` (bubblewrap)                  | AlmaLinux 9 EPEL (plain binary, userns-based sandboxing)   |
 | `socat`                               | AlmaLinux 9 EPEL                                           |

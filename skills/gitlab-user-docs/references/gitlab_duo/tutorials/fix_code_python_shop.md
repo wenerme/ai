@@ -57,7 +57,7 @@ Depending on your subscription add-on, you can use Chat in the GitLab UI, the We
 #### Use Chat in the GitLab UI
 
 1. In the top bar, select **Search or go to** and find your project.
-1. On the GitLab Duo sidebar, select **Add new chat** ().
+1. On the GitLab Duo sidebar, select **New GitLab Duo Chat** ().
 1. From the dropdown list, select an agent.
 
    A Chat conversation opens in the GitLab Duo sidebar on the right side of your screen.

@@ -26,6 +26,8 @@ You can use:
 - Claude Sonnet 5.5 [added](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/merge_requests/7129) as a supported model on September 28, 2026.
 - Claude Haiku 5.5 [added](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/merge_requests/7364) as a supported model on October 7, 2026.
 - Nemotron 3 Ultra [added](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/260904) as a supported model on October 8, 2026.
+- GPT-5.5, GPT-5.6 Luna, GPT-5.6 Terra, GPT-5.6 Sol, GPT-6 Luna, GPT-6.1 Terra, GPT-6.2 Sol, and GPT-6.2 Astra [added](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276721) as supported models on December 2, 2026.
+- GPT-4 Turbo, GPT-4o, GPT-4o-mini, GPT-5, GPT-5 Codex, and GPT-5 Mini [removed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276721) as supported models on December 2, 2026.
 
 GitLab-supported models offer different levels of functionality for GitLab Duo features,
 depending on the specific model and feature combination.
@@ -52,14 +54,16 @@ Any models supported on GitLab.com should also work on GitLab Duo Self-Hosted.
 | Claude 5 | [Claude Haiku 5.5](https://www.anthropic.com/claude-haiku-5-5) | Claude |  Full functionality |  Full functionality |  Full functionality |  Full functionality |
 | GLM | [GLM-5.1-FP8](https://huggingface.co/zai-org/GLM-5.1-FP8) | General |  Limited functionality |  Limited functionality |  Full functionality |  Full functionality |
 | GLM | [GLM-5.3](https://huggingface.co/zai-org/GLM-5.3) | General |  Limited functionality |  Limited functionality |  Full functionality |  Full functionality |
-| GPT | [GPT-4 Turbo](https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/models?tabs=python-secure#gpt-4) | GPT |  Full functionality |  Full functionality |  Partial functionality |  Limited functionality |
-| GPT | [GPT-4o](https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/models?tabs=python-secure#gpt-4o-and-gpt-4-turbo) | GPT |  Full functionality |  Full functionality |  Full functionality |  Limited functionality |
-| GPT | [GPT-4o-mini](https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/models?tabs=python-secure#gpt-4o-and-gpt-4-turbo) | GPT |  Full functionality |  Full functionality |  Partial functionality |  Limited functionality |
-| GPT | [GPT-5](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure?view=foundry-classic&pivots=azure-openai&tabs=global-standard-aoai%2Cglobal-standard#gpt-5) | GPT |  Full functionality |  Full functionality |  Full functionality |  Full functionality |
-| GPT | [GPT-5 Codex](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure?view=foundry-classic&pivots=azure-openai&tabs=global-standard-aoai%2Cglobal-standard#gpt-5) | GPT |  Full functionality |  Full functionality |  Full functionality |  Full functionality |
-| GPT | [GPT-5 Mini](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure?view=foundry-classic&pivots=azure-openai&tabs=global-standard-aoai%2Cglobal-standard#gpt-5) | GPT |  Full functionality |  Full functionality |  Full functionality |  Partial functionality |
 | GPT | [GPT-5.1](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure?view=foundry-classic&pivots=azure-openai&tabs=global-standard-aoai%2Cglobal-standard#gpt-51) | GPT |  Full functionality |  Full functionality |  Full functionality |  Full functionality |
 | GPT | [GPT-5.2](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure?view=foundry-classic&pivots=azure-openai&tabs=global-standard-aoai%2Cglobal-standard#gpt-52) | GPT |  Full functionality |  Full functionality |  Full functionality |  Full functionality |
+| GPT | [GPT-5.5](https://developers.openai.com/api/docs/models/gpt-5.5) | GPT |  Full functionality |  Full functionality |  Full functionality |  Full functionality |
+| GPT | [GPT-5.6 Luna](https://developers.openai.com/api/docs/models/gpt-5.6-luna) | GPT |  Full functionality |  Full functionality |  Full functionality |  Full functionality |
+| GPT | [GPT-5.6 Terra](https://developers.openai.com/api/docs/models/gpt-5.6-terra) | GPT |  Full functionality |  Full functionality |  Full functionality |  Full functionality |
+| GPT | [GPT-5.6 Sol](https://developers.openai.com/api/docs/models/gpt-5.6-sol) | GPT |  Full functionality |  Full functionality |  Full functionality |  Full functionality |
+| GPT | [GPT-6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna) | GPT |  Full functionality |  Full functionality |  Full functionality |  Full functionality |
+| GPT | [GPT-6.1 Terra](https://developers.openai.com/api/docs/models/gpt-6.1-terra) | GPT |  Full functionality |  Full functionality |  Full functionality |  Full functionality |
+| GPT | [GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol) | GPT |  Full functionality |  Full functionality |  Full functionality |  Full functionality |
+| GPT | [GPT-6.2 Astra](https://developers.openai.com/api/docs/models/gpt-6.2-astra) | GPT |  Full functionality |  Full functionality |  Full functionality |  Full functionality |
 | GPT | [GPT-oss-120B](https://huggingface.co/openai/gpt-oss-120b) | GPT |  Full functionality |  Full functionality |  Full functionality |  Limited functionality |
 | Kimi | [Kimi-K2.5](https://huggingface.co/moonshotai/Kimi-K2.5) | General |  Limited functionality |  Limited functionality |  Partial functionality |  Partial functionality |
 | Kimi | [Kimi-K2.6](https://huggingface.co/moonshotai/Kimi-K2.6) | General |  Limited functionality |  Limited functionality |  Partial functionality |  Full functionality |

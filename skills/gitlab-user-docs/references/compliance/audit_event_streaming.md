@@ -48,6 +48,10 @@ Instead, GitLab sends audit events in batches to:
   is enabled for the group.
 
 A batch can contain events of different types, and can contain a single event.
+A request to an HTTP destination can be up to 25 MB, so make sure your endpoint accepts
+requests of that size.
+If your endpoint rejects a request because of its size, for example with HTTP `413`,
+the events in that request are not delivered.
 
 If a delivery to a destination fails, GitLab redelivers the whole batch,
 which can duplicate every event in it.

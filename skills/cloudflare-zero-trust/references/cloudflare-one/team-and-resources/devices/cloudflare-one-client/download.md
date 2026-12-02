@@ -49,6 +49,32 @@ Latest release
 
 </summary>
 
+**Version:** Windows 2026.9.4083.0**Date:** 2026-12-01**Size:** 68.6 MB
+
+<a href="https://downloads.cloudflareclient.com/v1/download/windows/version/2026.9.4083.0">Download</a>
+
+#### Release notes
+
+This hotfix resolves a regression specific to client versions 2026.7.1343.0 - 2026.9.3927.0 on Windows, where the in-app captive portal login window did not appear after a captive portal was detected, and selecting Open login page had no effect.
+
+</details>
+
+<details>
+
+<summary>
+
+Previous version history (18)
+
+</summary>
+
+<details>
+
+<summary>
+
+Windows 2026.9.3927.0
+
+</summary>
+
 **Version:** Windows 2026.9.3927.0**Date:** 2026-11-30**Size:** 68.6 MB
 
 <a href="https://downloads.cloudflareclient.com/v1/download/windows/version/2026.9.3927.0">Download</a>
@@ -122,14 +148,6 @@ This release includes the following highlights:
 For Zero Trust documentation, see: <a href="https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/">https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/</a><br> For Consumer documentation, see: <a href="https://developers.cloudflare.com/warp-client/">https://developers.cloudflare.com/warp-client/</a>
 
 </details>
-
-<details>
-
-<summary>
-
-Previous version history (17)
-
-</summary>
 
 <details>
 

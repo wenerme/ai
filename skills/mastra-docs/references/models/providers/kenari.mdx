@@ -5,7 +5,7 @@ description: "Browse Kenari model IDs, capabilities, context windows, and pricin
 
 # [Kenari logo]Kenari
 
-Access 86 Kenari models through Mastra's model router. Authentication is handled automatically using the `KENARI_API_KEY` environment variable.
+Access 85 Kenari models through Mastra's model router. Authentication is handled automatically using the `KENARI_API_KEY` environment variable.
 
 Learn more in the [Kenari documentation](https://kenari.id/docs).
 
@@ -168,8 +168,8 @@ for await (const chunk of stream) {
     "reasoning": true,
     "contextWindow": 1000000,
     "maxOutput": 384000,
-    "inputCost": 0.1857,
-    "outputCost": 0.3429
+    "inputCost": 0.0464,
+    "outputCost": 0.0857
   },
   {
     "model": "kenari/deepseek-v4-flash",
@@ -298,7 +298,7 @@ for await (const chunk of stream) {
     "videoInput": true,
     "toolUsage": true,
     "reasoning": true,
-    "contextWindow": 128000,
+    "contextWindow": 131072,
     "maxOutput": 32768,
     "inputCost": null,
     "outputCost": null
@@ -310,7 +310,7 @@ for await (const chunk of stream) {
     "videoInput": false,
     "toolUsage": true,
     "reasoning": true,
-    "contextWindow": 200000,
+    "contextWindow": 202752,
     "maxOutput": 131072,
     "inputCost": null,
     "outputCost": null
@@ -736,18 +736,6 @@ for await (const chunk of stream) {
     "outputCost": 8
   },
   {
-    "model": "kenari/longcat-2-5:free",
-    "imageInput": true,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 1000000,
-    "maxOutput": 262144,
-    "inputCost": null,
-    "outputCost": null
-  },
-  {
     "model": "kenari/lyria-3-5",
     "imageInput": true,
     "audioInput": false,
@@ -1018,7 +1006,7 @@ for await (const chunk of stream) {
     "videoInput": true,
     "toolUsage": true,
     "reasoning": true,
-    "contextWindow": 1000000,
+    "contextWindow": 262144,
     "maxOutput": 65536,
     "inputCost": 1.14,
     "outputCost": 2.86

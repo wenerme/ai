@@ -552,7 +552,7 @@ Retrieves a delivery record for a project-owned automation.
 
                   - `async: boolean`
 
-                    Whether context is compacted in the background. Defaults to false.
+                    Always false. Context compaction is blocking.
 
                 - `experimental: optional object { time_awareness }`
 

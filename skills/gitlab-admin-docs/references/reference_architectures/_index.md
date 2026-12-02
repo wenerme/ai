@@ -306,17 +306,8 @@ However, it is still an additional layer and might add some support complexities
 
 ### Unsupported designs
 
-While we try to have a good range of support for GitLab environment designs, certain approaches don't work effectively. The following sections detail these unsupported approaches.
-
-#### Stateful components in Kubernetes
-
-[Running stateful components in Kubernetes, such as Postgres and Redis, is not supported](https://docs.gitlab.com/charts/installation/#configure-the-helm-chart-to-use-external-stateful-data).
-
-You can use other supported cloud provider services, unless specifically called out as unsupported.
-
-Individual Gitaly nodes can be deployed on Kubernetes and are generally available. This provides a non-HA solution where each repository is stored on a single node. For context on Gitaly deployment options and limitations, see [Gitaly on Kubernetes](../gitaly/kubernetes.md#context).
-
-For reference architectures that deploy Gitaly in Kubernetes as part of a fully cloud-native setup, see [Cloud Native reference architectures](cloud_native.md).
+While we try to have a good range of support for GitLab environment designs, certain approaches don't work effectively.
+The following section details an unsupported approach.
 
 #### Deploying one environment over multiple regions
 

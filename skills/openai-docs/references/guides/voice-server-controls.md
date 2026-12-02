@@ -412,14 +412,7 @@ async def update_session(call_id: str) -> None:
             call_id=call_id, max_retries=0
         ) as connection:
             async with asyncio.timeout(120):
-                created = await connection.recv()
-                if (
-                    created.type != "session.created"
-                    or created.session.type != "realtime"
-                    or not created.session.id
-                ):
-                    raise RuntimeError("Expected the attached call's session")
-                session_id = created.session.id
+                session_id = None
                 await connection.session.update(
                     session={
                         "type": "realtime",
@@ -430,10 +423,18 @@ async def update_session(call_id: str) -> None:
                     event = await connection.recv()
                     if event.type == "error":
                         raise RuntimeError(f"Realtime API error: {event.error}")
+                    if event.type == "session.created":
+                        if event.session.type != "realtime" or not event.session.id:
+                            raise RuntimeError("Expected the attached call's session")
+                        session_id = event.session.id
                     if event.type == "session.updated":
                         if (
                             event.session.type != "realtime"
-                            or event.session.id != session_id
+                            or not event.session.id
+                            or (
+                                session_id is not None
+                                and event.session.id != session_id
+                            )
                             or event.session.instructions != "Be extra nice today!"
                         ):
                             raise RuntimeError("Session update was not applied")

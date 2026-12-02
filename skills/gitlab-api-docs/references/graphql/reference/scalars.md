@@ -1196,6 +1196,12 @@ A `MergeRequestsExternalStatusCheckID` is a global ID. It is encoded as a string
 
 An example `MergeRequestsExternalStatusCheckID` is: `"gid://gitlab/MergeRequests::ExternalStatusCheck/1"`.
 
+## `MergeRequestsRiskAssessmentID`
+
+A `MergeRequestsRiskAssessmentID` is a global ID. It is encoded as a string.
+
+An example `MergeRequestsRiskAssessmentID` is: `"gid://gitlab/MergeRequests::RiskAssessment/1"`.
+
 ## `MergeRequestsSavedViewID`
 
 A `MergeRequestsSavedViewID` is a global ID. It is encoded as a string.

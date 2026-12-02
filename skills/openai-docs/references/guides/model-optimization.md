@@ -2,32 +2,20 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-LLM output is non-deterministic, and model behavior changes between model snapshots and families. Developers must constantly measure and tune the performance of LLM applications to ensure they're getting the best results. In this guide, we explore the techniques and OpenAI platform tools you can use to ensure high quality outputs from the model.
-
-See the [fine-tuning
-  timeline](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning) for
-  details about fine-tuning availability.
+Model outputs can change when you update your prompt or switch model snapshots. Use representative inputs to measure quality, then improve the prompt and test it again.
 
 
 
-  - **[Evals](https://developers.openai.com/api/docs/guides/evaluation-best-practices)**: Systematically measure performance.
+  - **[Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices)**: Systematically measure performance.
 - **[Prompt engineering](https://developers.openai.com/api/docs/guides/text?api-mode=responses#prompt-engineering)**: Give context, instructions, and goals.
-- **[Fine-tuning](https://developers.openai.com/api/docs/guides/supervised-fine-tuning)**: Train models to excel at a task.
 
 
 
 ## Model optimization workflow
 
-Optimizing model output requires a combination of **evals**, **prompt engineering**, and **fine-tuning**, creating a flywheel of feedback that leads to better prompts and better training data for fine-tuning. The optimization process usually goes something like this.
-
-1. Write [evals](https://developers.openai.com/api/docs/guides/evaluation-best-practices) that measure model output, establishing a baseline for performance and accuracy.
-1. [Prompt the model](https://developers.openai.com/api/docs/guides/text) for output, providing relevant context data and instructions.
-1. For some use cases, it may be desirable to [fine-tune](#fine-tune-a-model) a model for a specific task.
-1. Run evals using test data that is representative of real world inputs. Measure the performance of your prompt and fine-tuned model.
-1. Tweak your prompt or fine-tuning dataset based on eval feedback.
-1. Repeat the loop continuously to improve your model results.
-
-Here's an overview of the major steps, and how to do them using the OpenAI platform.
+1. Choose examples that reflect your production workload and define what a good response looks like.
+1. Write a prompt and run it against those examples to establish a baseline.
+1. Change the instructions or context, then compare the results on held-out examples.
 
 ## Build evals
 
@@ -55,14 +43,10 @@ Learn the basics of writing good prompts for the model.
 
 ## Fine-tune a model
 
-OpenAI is winding down the fine-tuning platform. The platform is no longer
-  accessible to new users, but existing users of the fine-tuning platform will
-  be able to create training jobs for the coming months.
-  
-
-  All fine-tuned models will remain available for inference until their base
-  models are [deprecated](https://developers.openai.com/api/docs/deprecations). The full timeline is
-  [here](https://developers.openai.com/api/docs/deprecations).
+[Eligible existing
+  customers](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning)
+  can create new training jobs until December 15, 2026, provided the base model
+  is still available. Inference ends when the base model shuts down.
 
 OpenAI models are already pre-trained to perform across a broad range of subjects and tasks. Fine-tuning lets you take an OpenAI base model, provide the kinds of inputs and outputs you expect in your application, and get a model that excels in the tasks you'll use it for.
 
@@ -77,7 +61,7 @@ Visit our [pricing page](https://openai.com/api/pricing) to learn more about how
 
 ### Fine-tuning methods
 
-These are the fine-tuning methods supported in the OpenAI platform today.
+These methods remain available to eligible customers during the wind-down.
 
 
 
@@ -109,7 +93,7 @@ Often uses human-generated "ground truth" responses to show the model how it sho
 <td>
 `gpt-4.1-2025-04-14`
 `gpt-4.1-mini-2025-04-14`
-`gpt-4.1-nano-2025-04-14`
+
 </td>
 </tr>
 
@@ -127,10 +111,7 @@ Often uses human-generated "ground truth" responses to show the model how it sho
 </tr>
 
 <tr>
-  <td>
-    [Direct preference optimization
-    (DPO)](https://developers.openai.com/api/docs/guides/direct-preference-optimization)
-  </td>
+  <td>Direct preference optimization (DPO)</td>
   <td>
     Provide both a correct and incorrect example response for a prompt. Indicate
     the correct response to help the model perform better.
@@ -139,9 +120,7 @@ Often uses human-generated "ground truth" responses to show the model how it sho
     - Summarizing text, focusing on the right things - Generating chat messages
     with the right tone and style
   </td>
-  <td>
-    `gpt-4.1-2025-04-14` `gpt-4.1-mini-2025-04-14` `gpt-4.1-nano-2025-04-14`
-  </td>
+  <td>`gpt-4.1-2025-04-14` `gpt-4.1-mini-2025-04-14`</td>
 </tr>
 
 </tbody>
@@ -158,7 +137,7 @@ In the OpenAI platform, you can create fine-tuned models either in the [dashboar
 1. Create a fine-tuning job using one of the methods above, depending on your goals—this begins the fine-tuning training process
 1. Evaluate the results
 
-Get started with [supervised fine-tuning](https://developers.openai.com/api/docs/guides/supervised-fine-tuning), [vision fine-tuning](https://developers.openai.com/api/docs/guides/vision-fine-tuning), or [direct preference optimization](https://developers.openai.com/api/docs/guides/direct-preference-optimization).
+See the [supervised fine-tuning](https://developers.openai.com/api/docs/guides/supervised-fine-tuning) and [vision fine-tuning](https://developers.openai.com/api/docs/guides/vision-fine-tuning) guides for eligible projects.
 
 ## Learn from experts
 

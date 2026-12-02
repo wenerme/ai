@@ -731,6 +731,8 @@ The `timestamp_granularities[]` parameter is only supported for `whisper-1`.
 
 The Transcriptions API accepts files up to 25 MB. For larger recordings, use a compressed audio format or split the file into chunks of 25 MB or less. Avoid splitting in the middle of a sentence, which can remove context and reduce accuracy.
 
+The examples below retain the first ten minutes of a WAV recording. Duration alone does not guarantee a file under 25 MB. Check the output size before uploading; compress it or use a shorter interval if necessary.
+
 
 
 
@@ -766,7 +768,7 @@ Install `ffmpeg` and `ffprobe` and ensure both commands are on your `PATH`. Save
 
 
 
-The Java example uses audio streams for uncompressed WAV files. It writes a single chunk containing at most ten minutes of audio and totaling less than 25 MB, so stereo recordings or recordings with higher sample rates produce shorter chunks.
+The Java example uses audio streams for uncompressed WAV files. It retains the first ten minutes without changing the sample rate, channels, or PCM samples.
 
 
 
@@ -888,9 +890,9 @@ try (var song = AudioSystem.getAudioInputStream(Path.of("good_morning.wav").toFi
   var format = song.getFormat();
   if (format.getFrameSize() <= 0 || format.getFrameRate() <= 0)
     throw new IllegalArgumentException("WAV must have a known frame size and rate");
-  // Keep headroom below the 25 MB upload limit, including WAV headers.
-  long byteLimitedFrames = (24_000_000L - 1024) / format.getFrameSize();
-  long frames = Math.min(byteLimitedFrames, (long) (600 * format.getFrameRate()));
+  // Retain ten minutes without changing the PCM samples or encoding.
+  // Check upload size separately; duration alone does not bound file size.
+  long frames = (long) (600 * format.getFrameRate());
   if (song.getFrameLength() != AudioSystem.NOT_SPECIFIED)
     frames = Math.min(frames, song.getFrameLength());
   try (var firstTenMinutes = new AudioInputStream(song, format, frames)) {
@@ -1397,7 +1399,7 @@ curl --request POST \
 ```
 
 
-While it increases reliability, this technique is limited to 224 tokens, so your list of SKUs needs to be relatively small for this to be a scalable solution.
+While it increases reliability, this technique is limited to 224 tokens, so your list of product identifiers needs to be relatively small for this to be a scalable solution.
 
 
 

@@ -120,7 +120,7 @@ If no `reasoning_effort` is specified, Gemini uses the model's
 default [level or budget](/docs/thinking#thinking-levels).
 
 If you want to disable thinking, you can set `reasoning_effort` to `"none"` for
-2.5 models. Reasoning cannot be turned off for Gemini 2.5 Pro, Gemini 3, or Gemini 4 models.
+2.5 models. Reasoning cannot be turned off for Gemini 3 or Gemini 4 models.
 
 {% tabs %}
   {% tab filename="sample.py" label="Python" %}

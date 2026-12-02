@@ -142,6 +142,7 @@ cannot be changed at the project level.
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/260242) in GitLab 19.6 [with a feature flag](../../administration/feature_flags/_index.md) named `mcp_session_audit_events`. Disabled by default.
 - [Enabled on GitLab.com, GitLab Self-Managed, and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269526) in GitLab 19.6.
+- [Changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/270253) to require AI Governance for the namespace that receives the events in GitLab 19.7.
 
 > [!flag]
 > The availability of this feature is controlled by a feature flag.
@@ -155,6 +156,12 @@ The server records the events, so you don't need to add tracking to the client.
 
 Prerequisites:
 
+- [AI Governance](externally-connected-agents.md#turn-on-ai-governance) must be turned on for the group,
+  project, or namespace that [receives the events](#which-group-receives-the-events).
+  It is off by default, and GitLab records nothing without it, including calls that
+  [Always Deny](tool-governance.md#always-deny-enforcement) blocks.
+  On GitLab.com, a personal namespace has no group on which to turn AI Governance on,
+  so GitLab records nothing for the calls that a personal namespace receives.
 - For events to appear in the **Audit events** tab, [AI audit event storage](#enable-ai-audit-event-storage)
   must be turned on for the group or project that receives them.
 
@@ -196,6 +203,15 @@ This choice decides which group's AI audit events and event streams receive the 
   This also applies to calls that don't name a project or group.
   The owners of the project or group that the call targeted don't see these events.
 
+AI Governance must be turned on for the namespace that receives the event, including when that
+namespace is the fallback. A call from a non-member, and a call that names no project or group,
+both go to the user's default GitLab Duo namespace or personal namespace, so:
+
+- On GitLab.com, GitLab doesn't record these calls when they go to a personal namespace.
+  It records them when the default GitLab Duo namespace is a group that has AI Governance turned on.
+- On GitLab Self-Managed and GitLab Dedicated, GitLab records these calls only if AI Governance
+  is turned on for that namespace, which the namespace can inherit from a parent group or the instance settings.
+
 ### Event details
 
 Each event has the following fields in its `details` object, unless noted.
@@ -207,7 +223,7 @@ because a scheduled job records it outside any client request.
 |-------|-------------|
 | `mcp_server` | Always `core`, which identifies the GitLab MCP server. |
 | `agent_initiated` | Always `true`. |
-| `agent_name` | The agent, based on the name of the OAuth application: `claude-code`, `opencode`, `cursor`, `codex`, or `unknown`. Calls that don't use an OAuth application, such as calls authenticated with a personal access token, are `unknown`. GitLab does not verify the application name that a client declares, so use this field for attribution only, not for authorization. |
+| `agent_name` | The agent, based on the name of the OAuth application: `claude-code`, `claude-ai` (Claude.ai connector), `opencode`, `cursor`, `codex`, or `unknown`. Calls that don't use an OAuth application, such as calls authenticated with a personal access token, are `unknown`. GitLab does not verify the application name that a client declares, so use this field for attribution only, not for authorization. |
 | `oauth_application_id` and `oauth_application_name` | The OAuth application the client used, with the name exactly as stored. Omitted for calls authenticated with a personal access token. |
 | `tool_name` | The tool the client called. |
 | `dispatched_tool_name` | The tool that the called tool routed the call to. For example, `save_merge_request` can route to `update_merge_request`. Omitted when the tool does not route. |

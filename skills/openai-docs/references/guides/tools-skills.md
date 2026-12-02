@@ -87,7 +87,7 @@ To mount skills in a hosted shell environment, attach them via `tools[].environm
 Use skills in hosted shell
 
 ```bash
-curl -L 'https://api.openai.com/v1/responses' \
+curl --fail-with-body --silent --show-error https://api.openai.com/v1/responses \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $OPENAI_API_KEY" \
   -d '{
@@ -98,14 +98,14 @@ curl -L 'https://api.openai.com/v1/responses' \
         "environment": {
           "type": "container_auto",
           "skills": [
-            { "type": "skill_reference", "skill_id": "<skill_id>" },
             { "type": "skill_reference", "skill_id": "<skill_id>", "version": "2" }
           ]
         }
       }
     ],
     "input": "Use the skills to add 144 and 377, then compute triangle area with base 9 height 13."
-  }'
+  }' |
+  jq -er '[.output[]? | select(.type == "message") | .content[]? | select(.type == "output_text") | .text] | join("")'
 ```
 
 ```typescript
@@ -121,7 +121,6 @@ const response = await client.responses.create({
       environment: {
         type: "container_auto",
         skills: [
-          { type: "skill_reference", skill_id: "<skill_id>" },
           { type: "skill_reference", skill_id: "<skill_id>", version: "2" },
         ],
       },
@@ -143,7 +142,6 @@ response = client.responses.create(
             "environment": {
                 "type": "container_auto",
                 "skills": [
-                    {"type": "skill_reference", "skill_id": "<skill_id>"},
                     {
                         "type": "skill_reference",
                         "skill_id": "<skill_id>",
@@ -175,7 +173,6 @@ func main() {
 	tool := responses.ToolUnionParam{OfShell: &responses.FunctionShellToolParam{
 		Environment: responses.FunctionShellToolEnvironmentUnionParam{OfContainerAuto: &responses.ContainerAutoParam{
 			Skills: []responses.ContainerAutoSkillUnionParam{
-				{OfSkillReference: &responses.SkillReferenceParam{SkillID: "<skill_id>"}},
 				{OfSkillReference: &responses.SkillReferenceParam{SkillID: "<skill_id>", Version: openai.String("2")}},
 			},
 		}},
@@ -220,7 +217,6 @@ ResponseCreateParams params =
                             "container_auto",
                             "skills",
                             List.of(
-                                Map.of("type", "skill_reference", "skill_id", skillId),
                                 Map.of(
                                     "type", "skill_reference",
                                     "skill_id", skillId,
@@ -247,10 +243,6 @@ response = client.responses.create(
       environment: {
         type: :container_auto,
         skills: [
-          {
-            type: :skill_reference,
-            skill_id: "<skill_id>"
-          },
           {
             type: :skill_reference,
             skill_id: "<skill_id>",

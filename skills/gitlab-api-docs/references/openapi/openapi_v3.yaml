@@ -4423,6 +4423,16 @@ paths:
         schema:
           type: integer
         in: path
+      - name: event_type
+        required: false
+        description: Type of event to list. `mailbox_message` events are listed only
+          when requested.
+        schema:
+          type: string
+          enum:
+          - mailbox_message
+          nullable: true
+        in: query
   "/api/v4/ai/duo_workflows/workflows/{id}/events/{event_id}":
     put:
       operationId: putApiV4AiDuoWorkflowsWorkflowsIdEventsEventId
@@ -5911,7 +5921,7 @@ paths:
         example: true
       - name: updated_before
         required: false
-        description: 'Return milestones updated before the specified datetime. Format:
+        description: 'Return iterations updated before the specified datetime. Format:
           ISO 8601 YYYY-MM-DDTHH:MM:SSZ'
         schema:
           type: string
@@ -5921,7 +5931,7 @@ paths:
         example: '2023-02-28T21:22:12Z'
       - name: updated_after
         required: false
-        description: 'Return milestones updated after the specified datetime. Format:
+        description: 'Return iterations updated after the specified datetime. Format:
           ISO 8601 YYYY-MM-DDTHH:MM:SSZ'
         schema:
           type: string
@@ -6044,7 +6054,7 @@ paths:
         example: true
       - name: updated_before
         required: false
-        description: 'Return milestones updated before the specified datetime. Format:
+        description: 'Return iterations updated before the specified datetime. Format:
           ISO 8601 YYYY-MM-DDTHH:MM:SSZ'
         schema:
           type: string
@@ -6054,7 +6064,7 @@ paths:
         example: '2023-02-28T21:22:12Z'
       - name: updated_after
         required: false
-        description: 'Return milestones updated after the specified datetime. Format:
+        description: 'Return iterations updated after the specified datetime. Format:
           ISO 8601 YYYY-MM-DDTHH:MM:SSZ'
         schema:
           type: string
@@ -8575,8 +8585,12 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesApprovalSettings"
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
         '404':
-          description: Not Found
+          description: Not found
         '400':
           description: Bad Request
       parameters:
@@ -8603,10 +8617,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesApprovalSettings"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -13143,7 +13161,10 @@ paths:
       operationId: getApiV4GroupsIdEpics
       summary: List all group epics
       description: Lists all epics for a specified group and its subgroups. Responses
-        are paginated and return 20 results by default.
+        are paginated and return 20 results by default. `references.relative` is relative
+        to the group the epic is requested from. When the epic is requested from its
+        origin group, `relative` has the same format as `short`. When the epic is
+        requested across groups, `relative` has the same format as `full`.
       tags:
       - Epics
       responses:
@@ -13346,7 +13367,8 @@ paths:
         example: 20
       - name: not
         required: false
-        description: Return epics that do not match the specified parameters.
+        description: Return epics that do not match the specified parameters. Accepts
+          `author_id`, `author_username`, and `labels`.
         schema:
           type: object
           nullable: true
@@ -13387,7 +13409,10 @@ paths:
       operationId: getApiV4GroupsIdDashEpics
       summary: List all group epics
       description: Lists all epics for a specified group and its subgroups. Responses
-        are paginated and return 20 results by default.
+        are paginated and return 20 results by default. `references.relative` is relative
+        to the group the epic is requested from. When the epic is requested from its
+        origin group, `relative` has the same format as `short`. When the epic is
+        requested across groups, `relative` has the same format as `full`.
       tags:
       - Epics
       responses:
@@ -13590,7 +13615,8 @@ paths:
         example: 20
       - name: not
         required: false
-        description: Return epics that do not match the specified parameters.
+        description: Return epics that do not match the specified parameters. Accepts
+          `author_id`, `author_username`, and `labels`.
         schema:
           type: object
           nullable: true
@@ -13700,7 +13726,10 @@ paths:
     post:
       operationId: postApiV4GroupsIdDashEpics
       summary: Create a new epic
-      description: Creates a new epic
+      description: Creates a new epic. `start_date` and `end_date` are composite values
+        and should not be set directly. They are deprecated aliases for `start_date_fixed`
+        and `due_date_fixed`. To set the dates, use `start_date_is_fixed`, `start_date_fixed`,
+        `due_date_is_fixed`, and `due_date_fixed`.
       tags:
       - Epics
       responses:
@@ -13776,7 +13805,8 @@ paths:
     delete:
       operationId: deleteApiV4GroupsIdDashEpicsEpicIid
       summary: Destroy an epic
-      description: Deletes an epic
+      description: Deletes an epic. Child epics are not deleted. They are detached
+        from the deleted epic.
       tags:
       - Epics
       responses:
@@ -14094,7 +14124,14 @@ paths:
       operationId: postApiV4GroupsIdDashEpicsEpicIidIssuesIssueId
       summary: Add an issue to an epic
       description: Adds a specified issue to an epic. If the issue already belongs
-        to another epic, it is removed from the original epic.
+        to another epic, it is removed from the original epic. Each request adds one
+        child item. This endpoint shares a rate limit of 300 child items added every
+        minute for each user with the other ways of adding child items. An administrator
+        can change this limit with the `work_item_hierarchy_add_children_limit` application
+        setting. When the limit is reached, `429 Too Many Requests` is returned. The
+        rate limit is behind a feature flag named `work_item_hierarchy_add_children_limits`,
+        disabled by default. The `assignee` field in the response is deprecated. Use
+        `assignees` instead.
       tags:
       - Epics
       responses:
@@ -14112,6 +14149,8 @@ paths:
           description: No matching issue found
         '409':
           description: Issue already assigned
+        '429':
+          description: Too Many Requests
         '400':
           description: Bad Request
       parameters:
@@ -14146,7 +14185,8 @@ paths:
     delete:
       operationId: deleteApiV4GroupsIdDashEpicsEpicIidIssuesEpicIssueId
       summary: Remove an issue from the epic
-      description: Removes an issue from the epic. Does not delete the issue.
+      description: Removes an issue from the epic. Does not delete the issue. The
+        `assignee` field in the response is deprecated. Use `assignees` instead.
       tags:
       - Epics
       responses:
@@ -14199,7 +14239,8 @@ paths:
       summary: List all issues for an epic
       description: Lists all issues assigned to a specified epic that are available
         to the authenticated user. Responses are paginated and return 20 results by
-        default.
+        default. The `assignee` field in the response is deprecated. Use `assignees`
+        instead.
       tags:
       - Epics
       responses:
@@ -14263,7 +14304,8 @@ paths:
       summary: List all issues for an epic
       description: Lists all issues assigned to a specified epic that are available
         to the authenticated user. Responses are paginated and return 20 results by
-        default.
+        default. The `assignee` field in the response is deprecated. Use `assignees`
+        instead.
       tags:
       - Epics
       responses:
@@ -15005,8 +15047,12 @@ paths:
                 type: array
                 items:
                   "$ref": "#/components/schemas/APIEntitiesGroupApprovalRule"
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
         '404':
-          description: Not Found
+          description: Not found
         '400':
           description: Bad Request
       parameters:
@@ -15053,10 +15099,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesGroupApprovalRule"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -15091,10 +15141,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesGroupApprovalRule"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -21463,7 +21517,11 @@ paths:
       summary: List all to-do items
       description: Lists all to-do items. When no filter is applied, it returns all
         pending to-do items for the current user. Different filters allow the user
-        to refine the request.
+        to refine the request. This endpoint is rate-limited for each user. The default
+        is 300 requests every minute, configurable with the `todos_list_api_limit`
+        application setting. Set the limit to `0` to turn it off. After you reach
+        the limit, you receive `429 Too Many Requests`. The rate limit is behind the
+        `todos_list_api_rate_limit` feature flag.
       tags:
       - To-dos
       responses:
@@ -21591,7 +21649,8 @@ paths:
     post:
       operationId: postApiV4TodosIdMarkAsDone
       summary: Mark a to-do item as done
-      description: Marks a to-do item for the current user as done.
+      description: Marks a to-do item for the current user as done. The to-do item
+        marked as done is returned in the response.
       tags:
       - To-dos
       responses:
@@ -21949,7 +22008,8 @@ paths:
       operationId: postApiV4ProjectsIdMergeRequestsSubscribableIdSubscribe
       summary: Subscribe to a merge request
       description: Subscribes the currently authenticated user to a specified merge
-        request. They will receive notifications on changes to this item.
+        request. They will receive notifications on changes to this item. If the user
+        is already subscribed, returns `304 Not Modified`.
       tags:
       - Resource subscriptions
       responses:
@@ -21989,7 +22049,7 @@ paths:
       summary: Unsubscribe to a merge request
       description: Unsubscribes the currently authenticated user from a specified
         merge request. They will no longer receive notifications on changes to this
-        item.
+        item. If the user is not subscribed, returns `304 Not Modified`.
       tags:
       - Resource subscriptions
       responses:
@@ -22028,7 +22088,8 @@ paths:
       operationId: postApiV4ProjectsIdIssuesSubscribableIdSubscribe
       summary: Subscribe to an issue
       description: Subscribes the currently authenticated user to a specified issue.
-        They will receive notifications on changes to this item.
+        They will receive notifications on changes to this item. If the user is already
+        subscribed, returns `304 Not Modified`.
       tags:
       - Resource subscriptions
       responses:
@@ -22068,6 +22129,7 @@ paths:
       summary: Unsubscribe to an issue
       description: Unsubscribes the currently authenticated user from a specified
         issue. They will no longer receive notifications on changes to this item.
+        If the user is not subscribed, returns `304 Not Modified`.
       tags:
       - Resource subscriptions
       responses:
@@ -22106,7 +22168,8 @@ paths:
       operationId: postApiV4ProjectsIdLabelsSubscribableIdSubscribe
       summary: Subscribe to a project label
       description: Subscribes the currently authenticated user to a specified project
-        label. They will receive notifications on changes to this item.
+        label. They will receive notifications on changes to this item. If the user
+        is already subscribed, returns `304 Not Modified`.
       tags:
       - Resource subscriptions
       responses:
@@ -22146,7 +22209,7 @@ paths:
       summary: Unsubscribe to a project label
       description: Unsubscribes the currently authenticated user from a specified
         project label. They will no longer receive notifications on changes to this
-        item.
+        item. If the user is not subscribed, returns `304 Not Modified`.
       tags:
       - Resource subscriptions
       responses:
@@ -22185,7 +22248,8 @@ paths:
       operationId: postApiV4GroupsIdLabelsSubscribableIdSubscribe
       summary: Subscribe to a group label
       description: Subscribes the currently authenticated user to a specified group
-        label. They will receive notifications on changes to this item.
+        label. They will receive notifications on changes to this item. If the user
+        is already subscribed, returns `304 Not Modified`.
       tags:
       - Resource subscriptions
       responses:
@@ -22225,7 +22289,7 @@ paths:
       summary: Unsubscribe to a group label
       description: Unsubscribes the currently authenticated user from a specified
         group label. They will no longer receive notifications on changes to this
-        item.
+        item. If the user is not subscribed, returns `304 Not Modified`.
       tags:
       - Resource subscriptions
       responses:
@@ -22277,7 +22341,11 @@ paths:
                 items:
                   "$ref": "#/components/schemas/APIEntitiesSnippetsRepositoryStorageMove"
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
       parameters:
       - name: page
         required: false
@@ -22309,7 +22377,11 @@ paths:
         '202':
           description: Accepted
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
       requestBody:
         required: true
         content:
@@ -22330,8 +22402,12 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesSnippetsRepositoryStorageMove"
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
         '404':
-          description: Not Found
+          description: Not found
         '400':
           description: Bad Request
       parameters:
@@ -22359,10 +22435,14 @@ paths:
                 type: array
                 items:
                   "$ref": "#/components/schemas/APIEntitiesSnippetsRepositoryStorageMove"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -22401,10 +22481,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesSnippetsRepositoryStorageMove"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -22432,8 +22516,12 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesSnippetsRepositoryStorageMove"
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
         '404':
-          description: Not Found
+          description: Not found
         '400':
           description: Bad Request
       parameters:
@@ -23820,7 +23908,11 @@ paths:
                 items:
                   "$ref": "#/components/schemas/APIEntitiesProjectsRepositoryStorageMove"
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
       parameters:
       - name: page
         required: false
@@ -23851,7 +23943,11 @@ paths:
         '202':
           description: Accepted
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
       requestBody:
         required: true
         content:
@@ -23872,8 +23968,12 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesProjectsRepositoryStorageMove"
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
         '404':
-          description: Not Found
+          description: Not found
         '400':
           description: Bad Request
       parameters:
@@ -23899,10 +23999,14 @@ paths:
                 type: array
                 items:
                   "$ref": "#/components/schemas/APIEntitiesProjectsRepositoryStorageMove"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -23943,10 +24047,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesProjectsRepositoryStorageMove"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -23976,8 +24084,12 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesProjectsRepositoryStorageMove"
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
         '404':
-          description: Not Found
+          description: Not found
         '400':
           description: Bad Request
       parameters:
@@ -24050,21 +24162,25 @@ paths:
         explode: false
       - name: title
         required: false
-        description: The title of the milestones
+        description: Return only the milestones that have the given `title`. The match
+          is case-sensitive.
         schema:
           type: string
           nullable: true
         in: query
       - name: search
         required: false
-        description: The search criteria for the title or description of the milestone
+        description: The search criteria for the title or description of the milestone.
+          The match is case-insensitive.
         schema:
           type: string
           nullable: true
         in: query
       - name: search_title
         required: false
-        description: The search criteria for the title of the milestone
+        description: The search criteria for the title of the milestone. The match
+          is case-insensitive. To search for multiple terms, separate them with an
+          escaped space, either `+` or `%20`. Results must match all terms.
         schema:
           type: string
           nullable: true
@@ -24274,7 +24390,8 @@ paths:
       operationId: deleteApiV4ProjectsIdMilestonesMilestoneId
       summary: Delete a project milestone
       description: Deletes a specified project milestone. Only for users with the
-        Planner, Reporter, Developer, Maintainer, or Owner role for the project.
+        Planner, Reporter, Security Manager, Developer, Maintainer, or Owner role
+        for the project.
       tags:
       - Milestones
       responses:
@@ -26962,21 +27079,25 @@ paths:
         explode: false
       - name: title
         required: false
-        description: The title of the milestones
+        description: Return only the milestones that have the given `title`. The match
+          is case-sensitive.
         schema:
           type: string
           nullable: true
         in: query
       - name: search
         required: false
-        description: The search criteria for the title or description of the milestone
+        description: The search criteria for the title or description of the milestone.
+          The match is case-insensitive.
         schema:
           type: string
           nullable: true
         in: query
       - name: search_title
         required: false
-        description: The search criteria for the title of the milestone
+        description: The search criteria for the title of the milestone. The match
+          is case-insensitive. To search for multiple terms, separate them with an
+          escaped space, either `+` or `%20`. Results must match all terms.
         schema:
           type: string
           nullable: true
@@ -27186,7 +27307,9 @@ paths:
     delete:
       operationId: deleteApiV4GroupsIdMilestonesMilestoneId
       summary: Delete a group milestone
-      description: Deletes the specified group milestone.
+      description: Deletes the specified group milestone. Only for users with the
+        Planner, Reporter, Security Manager, Developer, Maintainer, or Owner role
+        for the group.
       tags:
       - Milestones
       responses:
@@ -27213,7 +27336,8 @@ paths:
     get:
       operationId: getApiV4GroupsIdMilestonesMilestoneIdIssues
       summary: List all issues assigned to a single milestone
-      description: Lists all issues assigned to a specified group milestone.
+      description: Lists all issues assigned to a specified group milestone. Does
+        not return issues from subgroups.
       tags:
       - Milestones
       responses:
@@ -27626,7 +27750,12 @@ paths:
     delete:
       operationId: deleteApiV4ProjectsIdLabelsName
       summary: Delete a project label
-      description: Deletes a specified label from a project.
+      description: Deletes a specified label from a project. This endpoint has a rate
+        limit of 500 requests per minute for each user by default. The limit is shared
+        with deleting group labels and with deleting labels in the UI. Administrators
+        can change the limit with the `label_delete_limit` application setting. Exceeding
+        the limit returns `429 Too Many Requests`. The rate limit is behind a feature
+        flag named `label_delete_rate_limit`, disabled by default.
       tags:
       - Labels
       responses:
@@ -27636,10 +27765,16 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesProjectLabel"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Label is locked and was not removed
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Label Not Found
+        '429':
+          description: Too Many Requests
       parameters:
       - name: id
         required: true
@@ -27853,7 +27988,7 @@ paths:
       operationId: putApiV4GroupsIdLabels
       summary: Update a group label
       description: Updates an existing group label. At least one parameter is required
-        to update the group label.
+        to update the group label. Deprecated. Use PUT /groups/:id/labels/:name instead.
       tags:
       - Labels
       responses:
@@ -27867,6 +28002,7 @@ paths:
           description: Not Found
         '400':
           description: Bad Request
+      deprecated: true
       parameters:
       - name: id
         required: true
@@ -27883,7 +28019,8 @@ paths:
     delete:
       operationId: deleteApiV4GroupsIdLabels
       summary: Delete a group label
-      description: Deletes a specified group label.
+      description: Deletes a specified group label. Deprecated. Use DELETE /groups/:id/labels/:name
+        instead.
       tags:
       - Labels
       responses:
@@ -27897,6 +28034,7 @@ paths:
           description: Not Found
         '400':
           description: Bad Request
+      deprecated: true
       parameters:
       - name: id
         required: true
@@ -28009,7 +28147,12 @@ paths:
     delete:
       operationId: deleteApiV4GroupsIdLabelsName
       summary: Delete a group label
-      description: Deletes a specified group label.
+      description: Deletes a specified group label. This endpoint has a rate limit
+        of 500 requests per minute for each user by default. The limit is shared with
+        deleting project labels and with deleting labels in the UI. Administrators
+        can change the limit with the `label_delete_limit` application setting. Exceeding
+        the limit returns `429 Too Many Requests`. The rate limit is behind a feature
+        flag named `label_delete_rate_limit`, disabled by default.
       tags:
       - Labels
       responses:
@@ -28019,10 +28162,16 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesGroupLabel"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Label is locked and was not removed
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Label Not Found
+        '429':
+          description: Too Many Requests
       parameters:
       - name: id
         required: true
@@ -28091,7 +28240,8 @@ paths:
     post:
       operationId: postApiV4GroupsIdBoardsBoardIdLists
       summary: Create a group issue board list
-      description: Creates a group issue board list for a specified board.
+      description: Creates a group issue board list for a specified board. For status
+        lists, the response includes a `status` object.
       tags:
       - Boards
       responses:
@@ -30314,7 +30464,8 @@ paths:
     post:
       operationId: postApiV4ProjectsIdBoardsBoardIdLists
       summary: Create an issue board list
-      description: Creates an issue board list.
+      description: Creates an issue board list. For status lists, the response includes
+        a `status` object.
       tags:
       - Boards
       responses:
@@ -30435,7 +30586,9 @@ paths:
     delete:
       operationId: deleteApiV4ProjectsIdBoardsBoardIdListsListId
       summary: Delete a list from an issue board
-      description: Deletes a specified list from an issue board.
+      description: Deletes a specified list from an issue board. Only for administrators
+        and users with the Planner, Reporter, Security Manager, Developer, Maintainer,
+        or Owner role for the project.
       tags:
       - Boards
       responses:
@@ -30964,7 +31117,8 @@ paths:
     put:
       operationId: putApiV4GroupsIdWikisSlug
       summary: Update a wiki page for a group
-      description: Updates a specified wiki page for a group.
+      description: Updates a specified wiki page for a group. At least one of `content`,
+        `title`, or `format` is required.
       tags:
       - Wikis
       responses:
@@ -31189,7 +31343,8 @@ paths:
     put:
       operationId: putApiV4ProjectsIdWikisSlug
       summary: Update a wiki page for a project
-      description: Updates a specified wiki page for a project.
+      description: Updates a specified wiki page for a project. At least one of `content`,
+        `title`, or `format` is required.
       tags:
       - Wikis
       responses:
@@ -46525,7 +46680,7 @@ paths:
       operationId: postApiV4OfflineExports
       summary: Start a new offline transfer export
       description: Initiates a new offline transfer export. For more information,
-        see https://docs.gitlab.com/user/group/import/offline_transfer_migrations/
+        see https://docs.gitlab.com/user/import/gitlab_instances/offline-transfer-migrations/
       tags:
       - Offline transfers
       responses:
@@ -46552,7 +46707,7 @@ paths:
     get:
       operationId: getApiV4OfflineExports
       summary: List all offline transfer exports
-      description: Lists all offline transfer exports. For more information, see https://docs.gitlab.com/user/group/import/offline_transfer_migrations/
+      description: Lists all offline transfer exports. For more information, see https://docs.gitlab.com/user/import/gitlab_instances/offline-transfer-migrations/
       tags:
       - Offline transfers
       responses:
@@ -46619,7 +46774,7 @@ paths:
       operationId: getApiV4OfflineExportsId
       summary: Get offline transfer export details
       description: Retrieves details of an offline transfer export. For more information,
-        see https://docs.gitlab.com/user/group/import/offline_transfer_migrations/
+        see https://docs.gitlab.com/user/import/gitlab_instances/offline-transfer-migrations/
       tags:
       - Offline transfers
       responses:
@@ -46645,7 +46800,7 @@ paths:
       operationId: postApiV4OfflineImports
       summary: Start a new offline transfer import
       description: Initiates a new offline transfer import from object storage. For
-        more information, see https://docs.gitlab.com/user/group/import/offline_transfer_migrations/
+        more information, see https://docs.gitlab.com/user/import/gitlab_instances/offline-transfer-migrations/
       tags:
       - Offline transfers
       responses:
@@ -46671,6 +46826,74 @@ paths:
           application/json:
             schema:
               "$ref": "#/components/schemas/postApiV4OfflineImportsRequest"
+    get:
+      operationId: getApiV4OfflineImports
+      summary: List all offline transfer imports
+      description: Lists the offline transfer imports started by the authenticated
+        user. For more information, see https://docs.gitlab.com/user/import/gitlab_instances/offline-transfer-migrations/
+      tags:
+      - Offline transfers
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  "$ref": "#/components/schemas/APIEntitiesImportOfflineImport"
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
+      parameters:
+      - name: page
+        required: false
+        description: Page number of results to retrieve.
+        schema:
+          type: integer
+          nullable: true
+          default: 1
+        in: query
+        example: 1
+      - name: per_page
+        required: false
+        description: Number of items to list per page.
+        schema:
+          type: integer
+          nullable: true
+          default: 20
+        in: query
+        example: 20
+      - name: sort
+        required: false
+        description: Sort results in ascending or descending order by creation date.
+        schema:
+          type: string
+          enum:
+          - asc
+          - desc
+          nullable: true
+          default: desc
+        in: query
+      - name: status
+        required: false
+        description: Return offline transfer imports with the specified status.
+        schema:
+          type: string
+          enum:
+          - created
+          - started
+          - finished
+          - timeout
+          - failed
+          - canceled
+          nullable: true
+        in: query
   "/api/v4/projects/{id}/packages/nuget/index":
     get:
       operationId: getApiV4ProjectsIdPackagesNugetIndex
@@ -48676,6 +48899,19 @@ paths:
       description: Idempotently registers the calling user's device token for APNs
         push notifications. Re-registering an existing token refreshes its attributes;
         a token previously owned by another user is reassigned to the calling user.
+        Re-registering also refreshes the `last_seen_at` timestamp, so clients re-register
+        on every application start. When the token is already registered, attributes
+        omitted from the request keep their stored values. Each user can register
+        up to 20 devices. Subscriptions not seen for 90 days are removed automatically.
+        Every notification carries the user's pending to-do count as the app badge.
+        When a change to that count creates no to-do item (marking to-do items as
+        done or restoring them, snoozing them, or deleting their target), a badge-only
+        notification with no alert text and no sound is sent a few seconds later.
+        One badge-only notification is sent per user and change window. Badge-only
+        notifications were introduced in GitLab 19.6 and are behind a feature flag
+        named `mobile_push_badge_sync`, disabled by default. This endpoint is behind
+        a feature flag named `mobile_push_registration_api`, disabled by default.
+        This feature was introduced in GitLab 19.3.
       tags:
       - Mobile push subscriptions
       responses:
@@ -48701,7 +48937,19 @@ paths:
       operationId: deleteApiV4UserPushSubscriptions
       summary: Unregister a mobile device from push notifications
       description: Deletes every push subscription for the given device token, including
-        subscriptions that other users registered.
+        subscriptions that other users registered. For example, call this endpoint
+        when a user signs out. If a previous user's sign-out request did not reach
+        GitLab, this call also stops that user's notifications on the device. The
+        token is passed in the request body so it does not appear in access logs.
+        Returns `404 Not Found` when no subscription exists for the token. Every notification
+        carries the user's pending to-do count as the app badge. When a change to
+        that count creates no to-do item (marking to-do items as done or restoring
+        them, snoozing them, or deleting their target), a badge-only notification
+        with no alert text and no sound is sent a few seconds later. One badge-only
+        notification is sent per user and change window. Badge-only notifications
+        were introduced in GitLab 19.6 and are behind a feature flag named `mobile_push_badge_sync`,
+        disabled by default. This endpoint is behind a feature flag named `mobile_push_registration_api`,
+        disabled by default. This feature was introduced in GitLab 19.3.
       tags:
       - Mobile push subscriptions
       responses:
@@ -49208,10 +49456,16 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesApprovalState"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
+        '422':
+          description: Unprocessable entity
       deprecated: true
       parameters:
       - name: id
@@ -49377,8 +49631,10 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesMergeRequestApprovalState"
+        '403':
+          description: Forbidden
         '404':
-          description: Not Found
+          description: Not found
         '400':
           description: Bad Request
       parameters:
@@ -50647,7 +50903,8 @@ paths:
       summary: Retrieve time tracking stats for a merge request
       description: Retrieves time tracking stats for a specified merge request, including
         time estimate and time spent in seconds and human-readable format (for example,
-        `1h 30m`).
+        `1h 30m`). If the project is private, you need to provide credentials to authorize.
+        In most cases, you should authenticate with a personal access token.
       tags:
       - Merge requests
       responses:
@@ -54371,7 +54628,11 @@ paths:
       summary: Retrieve issues statistics for the currently authenticated user
       description: Retrieves statistics for issues accessible by the currently authenticated
         user. By default, returns only issues created by the current user. To get
-        all issues, set the `scope` attribute to `all`.
+        all issues, set the `scope` attribute to `all`. On GitLab.com, `scope=all`
+        returns `400 Bad Request`. To get statistics for all issues in a group or
+        project, use the group or project issues statistics endpoint. This restriction
+        is behind a feature flag named `restrict_global_issues_scope_all`, disabled
+        by default.
       tags:
       - Issues
       responses:
@@ -54382,11 +54643,10 @@ paths:
       parameters:
       - name: labels
         required: false
-        description: Comma-separated list of label names. `None` means no labels are
-          assigned. `Any` means at least one label is assigned. `No+Label` (deprecated)
-          means no labels are assigned. Set to an empty string to unassign all labels.
-          If a label does not already exist, this creates a new project label and
-          assigns it to the issue. Predefined names are case-insensitive.
+        description: Comma-separated list of label names. Issues must have all labels
+          to be returned. `None` lists all issues with no labels. `Any` lists all
+          issues with at least one label. `No+Label` (deprecated) lists all issues
+          with no labels. Predefined names are case-insensitive.
         schema:
           type: array
           items:
@@ -54523,7 +54783,11 @@ paths:
         in: query
       - name: not
         required: false
-        description: Return issues that do not match the specified parameters.
+        description: Return issues that do not match the specified parameters. Accepts
+          `assignee_id`, `assignee_username`, `author_id`, `author_username`, `iids`,
+          `iteration_id`, `iteration_title`, `labels`, `milestone`, `milestone_id`,
+          and `weight`. `iteration_id`, `iteration_title`, and `weight` are Premium
+          and Ultimate only.
         schema:
           type: object
           nullable: true
@@ -54628,7 +54892,9 @@ paths:
         in: query
       - name: scope
         required: false
-        description: Return issues for the given scope.
+        description: Return issues for the given scope. On GitLab.com, `all` returns
+          `400 Bad Request`. This restriction is behind a feature flag named `restrict_global_issues_scope_all`,
+          disabled by default.
         schema:
           type: string
           enum:
@@ -54657,7 +54923,9 @@ paths:
         in: query
       - name: weight
         required: false
-        description: The weight of the issue
+        description: Return issues with the specified weight. `None` returns issues
+          with no weight assigned. `Any` returns issues with a weight assigned. Premium
+          and Ultimate only.
         schema:
           oneOf:
           - type: integer
@@ -54679,8 +54947,9 @@ paths:
         in: query
       - name: health_status
         required: false
-        description: 'The health status of the issue. Must be one of: on_track, needs_attention,
-          at_risk, none, any'
+        description: The health status of the issue. `none` returns issues with no
+          health status assigned. `any` returns issues with a health status assigned.
+          Ultimate only.
         schema:
           type: string
           enum:
@@ -54718,7 +54987,10 @@ paths:
       summary: List all issues for the currently authenticated user
       description: Lists all issues accessible by the currently authenticated user.
         By default, returns only issues created by the current user. To list all issues,
-        use parameter `scope=all`.
+        use parameter `scope=all`. On GitLab.com, `scope=all` returns `400 Bad Request`.
+        To list all issues in a group or project, use the group or project issues
+        endpoint. This restriction is behind a feature flag named `restrict_global_issues_scope_all`,
+        disabled by default.
       tags:
       - Issues
       responses:
@@ -54827,11 +55099,10 @@ paths:
         in: query
       - name: labels
         required: false
-        description: Comma-separated list of label names. `None` means no labels are
-          assigned. `Any` means at least one label is assigned. `No+Label` (deprecated)
-          means no labels are assigned. Set to an empty string to unassign all labels.
-          If a label does not already exist, this creates a new project label and
-          assigns it to the issue. Predefined names are case-insensitive.
+        description: Comma-separated list of label names. Issues must have all labels
+          to be returned. `None` lists all issues with no labels. `Any` lists all
+          issues with at least one label. `No+Label` (deprecated) lists all issues
+          with no labels. Predefined names are case-insensitive.
         schema:
           type: array
           items:
@@ -54968,7 +55239,11 @@ paths:
         in: query
       - name: not
         required: false
-        description: Return issues that do not match the specified parameters.
+        description: Return issues that do not match the specified parameters. Accepts
+          `assignee_id`, `assignee_username`, `author_id`, `author_username`, `iids`,
+          `iteration_id`, `iteration_title`, `labels`, `milestone`, `milestone_id`,
+          and `weight`. `iteration_id`, `iteration_title`, and `weight` are Premium
+          and Ultimate only.
         schema:
           type: object
           nullable: true
@@ -55073,7 +55348,9 @@ paths:
         in: query
       - name: scope
         required: false
-        description: Return issues for the given scope.
+        description: Return issues for the given scope. On GitLab.com, `all` returns
+          `400 Bad Request`. This restriction is behind a feature flag named `restrict_global_issues_scope_all`,
+          disabled by default.
         schema:
           type: string
           enum:
@@ -55104,7 +55381,9 @@ paths:
         in: query
       - name: weight
         required: false
-        description: The weight of the issue
+        description: Return issues with the specified weight. `None` returns issues
+          with no weight assigned. `Any` returns issues with a weight assigned. Premium
+          and Ultimate only.
         schema:
           oneOf:
           - type: integer
@@ -55126,8 +55405,9 @@ paths:
         in: query
       - name: health_status
         required: false
-        description: 'The health status of the issue. Must be one of: on_track, needs_attention,
-          at_risk, none, any'
+        description: The health status of the issue. `none` returns issues with no
+          health status assigned. `any` returns issues with a health status assigned.
+          Ultimate only.
         schema:
           type: string
           enum:
@@ -55190,7 +55470,8 @@ paths:
     get:
       operationId: getApiV4IssuesId
       summary: Retrieve an issue
-      description: Retrieves a specified issue. Administrators only.
+      description: Retrieves a specified issue. Administrators only. In most cases,
+        you should authenticate with a personal access token.
       tags:
       - Issues
       responses:
@@ -55334,11 +55615,10 @@ paths:
         in: query
       - name: labels
         required: false
-        description: Comma-separated list of label names. `None` means no labels are
-          assigned. `Any` means at least one label is assigned. `No+Label` (deprecated)
-          means no labels are assigned. Set to an empty string to unassign all labels.
-          If a label does not already exist, this creates a new project label and
-          assigns it to the issue. Predefined names are case-insensitive.
+        description: Comma-separated list of label names. Issues must have all labels
+          to be returned. `None` lists all issues with no labels. `Any` lists all
+          issues with at least one label. `No+Label` (deprecated) lists all issues
+          with no labels. Predefined names are case-insensitive.
         schema:
           type: array
           items:
@@ -55475,7 +55755,11 @@ paths:
         in: query
       - name: not
         required: false
-        description: Return issues that do not match the specified parameters.
+        description: Return issues that do not match the specified parameters. Accepts
+          `assignee_id`, `assignee_username`, `author_id`, `author_username`, `iids`,
+          `iteration_id`, `iteration_title`, `labels`, `milestone`, `milestone_id`,
+          and `weight`. `iteration_id`, `iteration_title`, and `weight` are Premium
+          and Ultimate only.
         schema:
           type: object
           nullable: true
@@ -55580,7 +55864,7 @@ paths:
         in: query
       - name: scope
         required: false
-        description: Return issues for the given scope.
+        description: Return issues for the given scope. Default is `all`.
         schema:
           type: string
           enum:
@@ -55610,7 +55894,9 @@ paths:
         in: query
       - name: weight
         required: false
-        description: The weight of the issue
+        description: Return issues with the specified weight. `None` returns issues
+          with no weight assigned. `Any` returns issues with a weight assigned. Premium
+          and Ultimate only.
         schema:
           oneOf:
           - type: integer
@@ -55632,8 +55918,9 @@ paths:
         in: query
       - name: health_status
         required: false
-        description: 'The health status of the issue. Must be one of: on_track, needs_attention,
-          at_risk, none, any'
+        description: The health status of the issue. `none` returns issues with no
+          health status assigned. `any` returns issues with a health status assigned.
+          Ultimate only.
         schema:
           type: string
           enum:
@@ -55715,11 +56002,10 @@ paths:
         in: path
       - name: labels
         required: false
-        description: Comma-separated list of label names. `None` means no labels are
-          assigned. `Any` means at least one label is assigned. `No+Label` (deprecated)
-          means no labels are assigned. Set to an empty string to unassign all labels.
-          If a label does not already exist, this creates a new project label and
-          assigns it to the issue. Predefined names are case-insensitive.
+        description: Comma-separated list of label names. Issues must have all labels
+          to be returned. `None` lists all issues with no labels. `Any` lists all
+          issues with at least one label. `No+Label` (deprecated) lists all issues
+          with no labels. Predefined names are case-insensitive.
         schema:
           type: array
           items:
@@ -55856,7 +56142,11 @@ paths:
         in: query
       - name: not
         required: false
-        description: Return issues that do not match the specified parameters.
+        description: Return issues that do not match the specified parameters. Accepts
+          `assignee_id`, `assignee_username`, `author_id`, `author_username`, `iids`,
+          `iteration_id`, `iteration_title`, `labels`, `milestone`, `milestone_id`,
+          and `weight`. `iteration_id`, `iteration_title`, and `weight` are Premium
+          and Ultimate only.
         schema:
           type: object
           nullable: true
@@ -55961,7 +56251,7 @@ paths:
         in: query
       - name: scope
         required: false
-        description: Return issues for the given scope.
+        description: Return issues for the given scope. Default is `all`.
         schema:
           type: string
           enum:
@@ -55991,7 +56281,9 @@ paths:
         in: query
       - name: weight
         required: false
-        description: The weight of the issue
+        description: Return issues with the specified weight. `None` returns issues
+          with no weight assigned. `Any` returns issues with a weight assigned. Premium
+          and Ultimate only.
         schema:
           oneOf:
           - type: integer
@@ -56013,8 +56305,9 @@ paths:
         in: query
       - name: health_status
         required: false
-        description: 'The health status of the issue. Must be one of: on_track, needs_attention,
-          at_risk, none, any'
+        description: The health status of the issue. `none` returns issues with no
+          health status assigned. `any` returns issues with a health status assigned.
+          Ultimate only.
         schema:
           type: string
           enum:
@@ -56204,7 +56497,9 @@ paths:
       summary: Retrieve time tracking stats for an issue
       description: Retrieves time tracking stats for a specified issue, including
         time estimate and time spent in seconds and human-readable format (for example,
-        `1h 30m`).
+        `1h 30m`). If the project is private or the issue is confidential, you need
+        to provide credentials to authorize. In most cases, you should authenticate
+        with a personal access token.
       tags:
       - Issues
       responses:
@@ -56241,7 +56536,10 @@ paths:
       summary: List all project issues
       description: Lists all issues for a specified project. If the project is private,
         you need to provide credentials to authorize. In most cases, you should authenticate
-        with a personal access token.
+        with a personal access token. Supports offset-based and keyset-based pagination.
+        Keyset-based pagination is recommended for consecutive pages of results, and
+        is available only when `order_by` is `created_at`, `due_date`, `relative_position`,
+        `title`, or `updated_at`.
       tags:
       - Projects
       responses:
@@ -56360,11 +56658,10 @@ paths:
         in: query
       - name: labels
         required: false
-        description: Comma-separated list of label names. `None` means no labels are
-          assigned. `Any` means at least one label is assigned. `No+Label` (deprecated)
-          means no labels are assigned. Set to an empty string to unassign all labels.
-          If a label does not already exist, this creates a new project label and
-          assigns it to the issue. Predefined names are case-insensitive.
+        description: Comma-separated list of label names. Issues must have all labels
+          to be returned. `None` lists all issues with no labels. `Any` lists all
+          issues with at least one label. `No+Label` (deprecated) lists all issues
+          with no labels. Predefined names are case-insensitive.
         schema:
           type: array
           items:
@@ -56501,7 +56798,11 @@ paths:
         in: query
       - name: not
         required: false
-        description: Return issues that do not match the specified parameters.
+        description: Return issues that do not match the specified parameters. Accepts
+          `assignee_id`, `assignee_username`, `author_id`, `author_username`, `iids`,
+          `iteration_id`, `iteration_title`, `labels`, `milestone`, `milestone_id`,
+          and `weight`. `iteration_id`, `iteration_title`, and `weight` are Premium
+          and Ultimate only.
         schema:
           type: object
           nullable: true
@@ -56606,7 +56907,7 @@ paths:
         in: query
       - name: scope
         required: false
-        description: Return issues for the given scope.
+        description: Return issues for the given scope. Default is `all`.
         schema:
           type: string
           enum:
@@ -56636,7 +56937,9 @@ paths:
         in: query
       - name: weight
         required: false
-        description: The weight of the issue
+        description: Return issues with the specified weight. `None` returns issues
+          with no weight assigned. `Any` returns issues with a weight assigned. Premium
+          and Ultimate only.
         schema:
           oneOf:
           - type: integer
@@ -56658,8 +56961,9 @@ paths:
         in: query
       - name: health_status
         required: false
-        description: 'The health status of the issue. Must be one of: on_track, needs_attention,
-          at_risk, none, any'
+        description: The health status of the issue. `none` returns issues with no
+          health status assigned. `any` returns issues with a health status assigned.
+          Ultimate only.
         schema:
           type: string
           enum:
@@ -56719,7 +57023,8 @@ paths:
     post:
       operationId: postApiV4ProjectsIdIssues
       summary: Create an issue
-      description: Creates an issue for a specified project.
+      description: Creates an issue for a specified project. If the project has issues
+        turned off, `403 Forbidden` is returned.
       tags:
       - Projects
       responses:
@@ -56728,7 +57033,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIssue"
+                "$ref": "#/components/schemas/APIEntitiesIssueDetails"
         '404':
           description: Not Found
         '400':
@@ -56773,11 +57078,10 @@ paths:
         in: path
       - name: labels
         required: false
-        description: Comma-separated list of label names. `None` means no labels are
-          assigned. `Any` means at least one label is assigned. `No+Label` (deprecated)
-          means no labels are assigned. Set to an empty string to unassign all labels.
-          If a label does not already exist, this creates a new project label and
-          assigns it to the issue. Predefined names are case-insensitive.
+        description: Comma-separated list of label names. Issues must have all labels
+          to be returned. `None` lists all issues with no labels. `Any` lists all
+          issues with at least one label. `No+Label` (deprecated) lists all issues
+          with no labels. Predefined names are case-insensitive.
         schema:
           type: array
           items:
@@ -56914,7 +57218,11 @@ paths:
         in: query
       - name: not
         required: false
-        description: Return issues that do not match the specified parameters.
+        description: Return issues that do not match the specified parameters. Accepts
+          `assignee_id`, `assignee_username`, `author_id`, `author_username`, `iids`,
+          `iteration_id`, `iteration_title`, `labels`, `milestone`, `milestone_id`,
+          and `weight`. `iteration_id`, `iteration_title`, and `weight` are Premium
+          and Ultimate only.
         schema:
           type: object
           nullable: true
@@ -57019,7 +57327,7 @@ paths:
         in: query
       - name: scope
         required: false
-        description: Return issues for the given scope.
+        description: Return issues for the given scope. Default is `all`.
         schema:
           type: string
           enum:
@@ -57049,7 +57357,9 @@ paths:
         in: query
       - name: weight
         required: false
-        description: The weight of the issue
+        description: Return issues with the specified weight. `None` returns issues
+          with no weight assigned. `Any` returns issues with a weight assigned. Premium
+          and Ultimate only.
         schema:
           oneOf:
           - type: integer
@@ -57071,8 +57381,9 @@ paths:
         in: query
       - name: health_status
         required: false
-        description: 'The health status of the issue. Must be one of: on_track, needs_attention,
-          at_risk, none, any'
+        description: The health status of the issue. `none` returns issues with no
+          health status assigned. `any` returns issues with a health status assigned.
+          Ultimate only.
         schema:
           type: string
           enum:
@@ -57119,7 +57430,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIssue"
+                "$ref": "#/components/schemas/APIEntitiesIssueDetails"
         '404':
           description: Not Found
         '400':
@@ -57156,11 +57467,15 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesIssue"
-        '404':
-          description: Not Found
+                "$ref": "#/components/schemas/APIEntitiesIssueDetails"
         '400':
-          description: Bad Request
+          description: Bad request
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
+        '409':
+          description: Conflict
       parameters:
       - name: id
         required: true
@@ -57185,7 +57500,8 @@ paths:
     delete:
       operationId: deleteApiV4ProjectsIdIssuesIssueIid
       summary: Delete an issue
-      description: Deletes a specified issue.
+      description: Deletes a specified issue. Users with the Planner or Owner role
+        can delete any issue. Other project members can delete the issues they authored.
       tags:
       - Projects
       responses:
@@ -57453,7 +57769,8 @@ paths:
     get:
       operationId: getApiV4ProjectsIdIssuesIssueIidUserAgentDetail
       summary: Retrieve user agent details for an issue
-      description: Retrieves user agent details for an issue.
+      description: Retrieves the user agent string and IP address of the user who
+        created a specified issue. Used for spam tracking. Administrators only.
       tags:
       - Issues
       responses:
@@ -72593,13 +72910,13 @@ paths:
         schema:
           type: string
           enum:
-          - main
           - ci
-          - sec
-          - mr_diff
-          - pm
           - embedding
           - geo
+          - main
+          - mr_diff
+          - pm
+          - sec
           minLength: 1
         in: path
       - name: table_size
@@ -80089,7 +80406,9 @@ paths:
     get:
       operationId: getApiV4ProjectsIdPipelinesPipelineIdVariables
       summary: List all pipeline variables
-      description: Lists all pipeline variables for a specified pipeline.
+      description: Lists all pipeline variables for a specified pipeline. Returns
+        all variables in one response unless the `page` or `per_page` pagination parameter
+        is set.
       tags:
       - Pipelines
       responses:
@@ -80124,6 +80443,22 @@ paths:
           type: integer
         in: path
         example: 18
+      - name: page
+        required: false
+        description: Page number of results to retrieve.
+        schema:
+          type: integer
+          nullable: true
+        in: query
+        example: 1
+      - name: per_page
+        required: false
+        description: Number of items to list per page.
+        schema:
+          type: integer
+          nullable: true
+        in: query
+        example: 20
   "/api/v4/projects/{id}/pipelines/{pipeline_id}/test_report":
     get:
       operationId: getApiV4ProjectsIdPipelinesPipelineIdTestReport
@@ -88622,13 +88957,13 @@ paths:
         schema:
           type: string
           enum:
-          - main
           - ci
-          - sec
-          - mr_diff
-          - pm
           - embedding
           - geo
+          - main
+          - mr_diff
+          - pm
+          - sec
           nullable: true
           default: main
         in: query
@@ -89002,7 +89337,7 @@ paths:
                 items:
                   "$ref": "#/components/schemas/APIEntitiesSystemBroadcastMessage"
         '400':
-          description: Bad Request
+          description: Bad request
       parameters:
       - name: page
         required: false
@@ -89038,7 +89373,11 @@ paths:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesSystemBroadcastMessage"
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
       requestBody:
         required: true
         content:
@@ -89059,10 +89398,10 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesSystemBroadcastMessage"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -89085,10 +89424,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesSystemBroadcastMessage"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -89115,10 +89458,16 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesSystemBroadcastMessage"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
+        '412':
+          description: Precondition failed
       parameters:
       - name: id
         required: true
@@ -89157,13 +89506,13 @@ paths:
         schema:
           type: string
           enum:
-          - main
           - ci
-          - sec
-          - mr_diff
-          - pm
           - embedding
           - geo
+          - main
+          - mr_diff
+          - pm
+          - sec
           nullable: true
           default: main
         in: query
@@ -89209,13 +89558,13 @@ paths:
         schema:
           type: string
           enum:
-          - main
           - ci
-          - sec
-          - mr_diff
-          - pm
           - embedding
           - geo
+          - main
+          - mr_diff
+          - pm
+          - sec
           nullable: true
           default: main
         in: query
@@ -89329,13 +89678,13 @@ paths:
         schema:
           type: string
           enum:
-          - main
           - ci
-          - sec
-          - mr_diff
-          - pm
           - embedding
           - geo
+          - main
+          - mr_diff
+          - pm
+          - sec
           nullable: true
           default: main
         in: query
@@ -89371,13 +89720,13 @@ paths:
         schema:
           type: string
           enum:
-          - main
           - ci
-          - sec
-          - mr_diff
-          - pm
           - embedding
           - geo
+          - main
+          - mr_diff
+          - pm
+          - sec
           nullable: true
           default: main
         in: query
@@ -91006,45 +91355,69 @@ components:
       properties:
         id:
           type: integer
+          description: ID of the milestone.
           format: int64
         iid:
           type: integer
+          description: Internal ID of the milestone in the project or group.
           format: int64
         project_id:
           type: integer
+          description: ID of the project the milestone belongs to. Returned only for
+            project milestones.
           format: int64
         group_id:
-          type: string
+          type: integer
+          description: ID of the group the milestone belongs to. Returned only for
+            group milestones.
+          format: int64
         title:
           type: string
+          description: Name of the milestone.
         description:
           type: string
+          description: Description of the milestone. `null` if it has none.
         state:
           type: string
+          description: State of the milestone, `active` or `closed`.
         created_at:
           type: string
+          description: Date and time when the milestone was created.
+          format: date-time
         updated_at:
           type: string
+          description: Date and time when the milestone was last updated.
+          format: date-time
         due_date:
           type: string
+          description: Due date of the milestone. `null` if it has none.
+          format: date
         start_date:
           type: string
+          description: Start date of the milestone. `null` if it has none.
+          format: date
         expired:
           type: boolean
+          description: If `true`, the milestone has expired.
         web_url:
           type: string
+          description: Web URL of the milestone.
     APIEntitiesAnalyticsCodeReviewMergeRequest:
       type: object
       properties:
         id:
           type: integer
+          description: ID of the issue or merge request.
           format: int64
           example: 84
         iid:
           type: integer
+          description: Internal ID of the issue or merge request in the project.
           example: 14
         project_id:
           type: integer
+          description: ID of the project that contains the issue or merge request.
+            For a merge request, the target project.
           format: int64
           example: 4
         title:
@@ -91053,16 +91426,21 @@ components:
           example: Test MR 1580978354
         description:
           type: string
+          description: Description of the issue or merge request.
           example: Repellendus impedit et vel velit dignissimos.
         state:
           type: string
+          description: State of the issue or merge request. Issues can be `opened`
+            or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.
           example: closed
         created_at:
           type: string
+          description: Timestamp of when the issue or merge request was created.
           format: date-time
           example: '2022-08-17T12:46:35.053Z'
         updated_at:
           type: string
+          description: Timestamp of when the issue or merge request was last updated.
           format: date-time
           example: '2022-11-14T17:22:01.470Z'
         web_url:
@@ -91241,7 +91619,8 @@ components:
         project_creation_level:
           type: string
         auto_devops_enabled:
-          type: string
+          type: boolean
+          nullable: true
         subgroup_creation_level:
           type: string
         emails_disabled:
@@ -91251,7 +91630,8 @@ components:
         show_diff_preview_in_email:
           type: boolean
         mentions_disabled:
-          type: string
+          type: boolean
+          nullable: true
         lfs_enabled:
           type: boolean
         archived:
@@ -91283,7 +91663,9 @@ components:
         created_at:
           type: string
         parent_id:
-          type: string
+          type: integer
+          format: int64
+          nullable: true
         organization_id:
           type: integer
           format: int64
@@ -91299,23 +91681,23 @@ components:
           type: object
           properties:
             storage_size:
-              type: string
+              type: integer
             repository_size:
-              type: string
+              type: integer
             wiki_size:
-              type: string
+              type: integer
             lfs_objects_size:
-              type: string
+              type: integer
             job_artifacts_size:
-              type: string
+              type: integer
             pipeline_artifacts_size:
-              type: string
+              type: integer
             packages_size:
-              type: string
+              type: integer
             snippets_size:
-              type: string
+              type: integer
             uploads_size:
-              type: string
+              type: integer
         marked_for_deletion_on:
           type: string
         root_storage_statistics:
@@ -91326,7 +91708,8 @@ components:
         ldap_cn:
           type: string
         ldap_access:
-          type: string
+          type: integer
+          nullable: true
         ldap_group_links:
           type: array
           items:
@@ -91336,7 +91719,8 @@ components:
           items:
             "$ref": "#/components/schemas/APIEntitiesSamlGroupLink"
         file_template_project_id:
-          type: string
+          type: integer
+          format: int64
         wiki_access_level:
           type: string
         repository_storage:
@@ -91362,18 +91746,18 @@ components:
           description: If `true`, the Code Suggestions enabled setting is enforced
             for all subgroups. Premium and Ultimate only.
         auto_duo_code_review_enabled:
-          type: string
+          type: boolean
         duo_code_review_level_allowed:
           type: boolean
         duo_code_review_default_level:
           type: string
           example: lite
         duo_code_review_decisions_enabled:
-          type: string
+          type: boolean
         web_based_commit_signing_enabled:
-          type: string
+          type: boolean
         allow_personal_snippets:
-          type: string
+          type: boolean
         duo_namespace_access_rules:
           type: array
           items:
@@ -91502,75 +91886,99 @@ components:
       properties:
         time_estimate:
           type: integer
+          description: Estimated time to complete, in seconds.
           example: 12600
         total_time_spent:
           type: integer
+          description: Total time spent, in seconds.
           example: 3600
         human_time_estimate:
           type: string
+          description: Human-readable `time_estimate`, like `3h 30m`.
           example: 3h 30m
         human_total_time_spent:
           type: string
+          description: Human-readable `total_time_spent`, like `3h 30m`.
           example: 1h
     APIEntitiesTaskCompletionStatus:
       type: object
       properties:
         count:
           type: integer
+          description: Total number of task list items in the description. `0` if
+            there are none.
           example: 5
         completed_count:
           type: integer
+          description: Number of completed task list items in the description. `0`
+            if there are none.
           example: 3
     APIEntitiesVulnerabilityRelatedIssue:
       type: object
       properties:
         id:
           type: integer
+          description: ID of the issue or merge request.
           format: int64
           example: 84
         iid:
           type: integer
+          description: Internal ID of the issue or merge request in the project.
           example: 14
         project_id:
           type: integer
+          description: ID of the project that contains the issue or merge request.
+            For a merge request, the target project.
           format: int64
           example: 4
         title:
           type: string
+          description: Title of the issue or merge request.
           example: Impedit et ut et dolores vero provident ullam est
         description:
           type: string
+          description: Description of the issue or merge request.
           example: Repellendus impedit et vel velit dignissimos.
         state:
           type: string
+          description: State of the issue or merge request. Issues can be `opened`
+            or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.
           example: closed
         created_at:
           type: string
+          description: Timestamp of when the issue or merge request was created.
           format: date-time
           example: '2022-08-17T12:46:35.053Z'
         updated_at:
           type: string
+          description: Timestamp of when the issue or merge request was last updated.
           format: date-time
           example: '2022-11-14T17:22:01.470Z'
         closed_at:
           type: string
+          description: Timestamp of when the issue was closed.
           format: date-time
           example: '2022-11-15T08:30:55.232Z'
         closed_by:
+          description: User who closed the issue.
           "$ref": "#/components/schemas/APIEntitiesUserBasic"
         labels:
           type: array
+          description: Labels of the issue.
           example:
           - bug
           items:
             type: string
         milestone:
+          description: Milestone of the issue.
           "$ref": "#/components/schemas/APIEntitiesMilestone"
         assignees:
           type: array
+          description: Users assigned to the issue.
           items:
             "$ref": "#/components/schemas/APIEntitiesUserBasic"
         author:
+          description: User who created the issue.
           "$ref": "#/components/schemas/APIEntitiesUserBasic"
         type:
           type: string
@@ -91584,42 +91992,57 @@ components:
           - TICKET
           example: ISSUE
         assignee:
+          description: First assignee of the issue. Deprecated. Use `assignees` instead.
           "$ref": "#/components/schemas/APIEntitiesUserBasic"
         user_notes_count:
           type: integer
+          description: Number of user notes on the issue.
         merge_requests_count:
           type: integer
+          description: Number of merge requests that close the issue on merge.
         upvotes:
           type: integer
+          description: Number of upvotes the issue has received.
         downvotes:
           type: integer
+          description: Number of downvotes the issue has received.
         start_date:
           type: string
           format: date
           example: '2022-11-18'
         due_date:
           type: string
+          description: Due date of the issue.
           format: date
           example: '2022-11-20'
         confidential:
           type: boolean
+          description: Whether the issue is confidential.
         discussion_locked:
           type: boolean
+          description: Whether comments on the issue are locked to members only.
         issue_type:
           type: string
+          description: Type of the issue. Can be `issue`, `incident`, `test_case`,
+            `requirement`, `task`, or `ticket`.
           example: issue
         web_url:
           type: string
+          description: Web URL of the issue.
           example: http://example.com/example/example/issues/14
         time_stats:
+          description: Time statistics for the issue.
           "$ref": "#/components/schemas/APIEntitiesIssuableTimeStats"
         task_completion_status:
+          description: Task completion status of the issue. Includes `count` and `completed_count`.
           "$ref": "#/components/schemas/APIEntitiesTaskCompletionStatus"
         weight:
           type: integer
+          description: Weight of the issue. Premium and Ultimate only.
           example: 5
         blocking_issues_count:
           type: integer
+          description: Number of issues the issue is blocking.
           example: 2
         vulnerability_link_id:
           type: integer
@@ -91731,51 +92154,67 @@ components:
       properties:
         id:
           type: integer
+          description: ID of the issue or merge request.
           format: int64
           example: 84
         iid:
           type: integer
+          description: Internal ID of the issue or merge request in the project.
           example: 14
         project_id:
           type: integer
+          description: ID of the project that contains the issue or merge request.
+            For a merge request, the target project.
           format: int64
           example: 4
         title:
           type: string
+          description: Title of the issue or merge request.
           example: Impedit et ut et dolores vero provident ullam est
         description:
           type: string
+          description: Description of the issue or merge request.
           example: Repellendus impedit et vel velit dignissimos.
         state:
           type: string
+          description: State of the issue or merge request. Issues can be `opened`
+            or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.
           example: closed
         created_at:
           type: string
+          description: Timestamp of when the issue or merge request was created.
           format: date-time
           example: '2022-08-17T12:46:35.053Z'
         updated_at:
           type: string
+          description: Timestamp of when the issue or merge request was last updated.
           format: date-time
           example: '2022-11-14T17:22:01.470Z'
         closed_at:
           type: string
+          description: Timestamp of when the issue was closed.
           format: date-time
           example: '2022-11-15T08:30:55.232Z'
         closed_by:
+          description: User who closed the issue.
           "$ref": "#/components/schemas/APIEntitiesUserBasic"
         labels:
           type: array
+          description: Labels of the issue.
           example:
           - bug
           items:
             type: string
         milestone:
+          description: Milestone of the issue.
           "$ref": "#/components/schemas/APIEntitiesMilestone"
         assignees:
           type: array
+          description: Users assigned to the issue.
           items:
             "$ref": "#/components/schemas/APIEntitiesUserBasic"
         author:
+          description: User who created the issue.
           "$ref": "#/components/schemas/APIEntitiesUserBasic"
         type:
           type: string
@@ -91789,42 +92228,57 @@ components:
           - TICKET
           example: ISSUE
         assignee:
+          description: First assignee of the issue. Deprecated. Use `assignees` instead.
           "$ref": "#/components/schemas/APIEntitiesUserBasic"
         user_notes_count:
           type: integer
+          description: Number of user notes on the issue.
         merge_requests_count:
           type: integer
+          description: Number of merge requests that close the issue on merge.
         upvotes:
           type: integer
+          description: Number of upvotes the issue has received.
         downvotes:
           type: integer
+          description: Number of downvotes the issue has received.
         start_date:
           type: string
           format: date
           example: '2022-11-18'
         due_date:
           type: string
+          description: Due date of the issue.
           format: date
           example: '2022-11-20'
         confidential:
           type: boolean
+          description: Whether the issue is confidential.
         discussion_locked:
           type: boolean
+          description: Whether comments on the issue are locked to members only.
         issue_type:
           type: string
+          description: Type of the issue. Can be `issue`, `incident`, `test_case`,
+            `requirement`, `task`, or `ticket`.
           example: issue
         web_url:
           type: string
+          description: Web URL of the issue.
           example: http://example.com/example/example/issues/14
         time_stats:
+          description: Time statistics for the issue.
           "$ref": "#/components/schemas/APIEntitiesIssuableTimeStats"
         task_completion_status:
+          description: Task completion status of the issue. Includes `count` and `completed_count`.
           "$ref": "#/components/schemas/APIEntitiesTaskCompletionStatus"
         weight:
           type: integer
+          description: Weight of the issue. Premium and Ultimate only.
           example: 5
         blocking_issues_count:
           type: integer
+          description: Number of issues the issue is blocking.
           example: 2
     APIEntitiesVulnerabilityIssueLink:
       type: object
@@ -91959,11 +92413,13 @@ components:
       type: object
       properties:
         id:
-          type: string
+          type: integer
+          format: int64
         created_at:
           type: string
         project_id:
-          type: string
+          type: integer
+          format: int64
         author:
           "$ref": "#/components/schemas/UserEntity"
         comment_details:
@@ -91989,7 +92445,7 @@ components:
         issue_url:
           type: string
         merge_request_iid:
-          type: string
+          type: integer
         merge_request_path:
           type: string
         category:
@@ -92104,7 +92560,7 @@ components:
       type: object
       properties:
         merge_request_iid:
-          type: string
+          type: integer
         merge_request_path:
           type: string
         state:
@@ -92239,7 +92695,8 @@ components:
           type: object
           properties:
             iid:
-              type: string
+              type: integer
+              nullable: true
         ai_resolution_enabled:
           type: string
         matches_auto_dismiss_policy:
@@ -92586,42 +93043,60 @@ components:
       properties:
         short:
           type: string
+          description: Shortest possible reference, like `!123` for a merge request.
+            When fetched from its own project or group, identical to `relative`.
           example: "&6"
         relative:
           type: string
+          description: Reference relative to the requested project or group, like
+            `!123` in the same project or `other-project!123` in another project of
+            the same group.
           example: "&6"
         full:
           type: string
+          description: Complete reference, including the full project or group path,
+            like `gitlab-org/gitlab!123`. When requested across groups or projects,
+            identical to `relative`.
           example: test&6
     APIEntitiesMergeRequestBasic:
       type: object
       properties:
         id:
           type: integer
+          description: ID of the issue or merge request.
           format: int64
           example: 84
         iid:
           type: integer
+          description: Internal ID of the issue or merge request in the project.
           example: 14
         project_id:
           type: integer
+          description: ID of the project that contains the issue or merge request.
+            For a merge request, the target project.
           format: int64
           example: 4
         title:
           type: string
+          description: Title of the issue or merge request.
           example: Impedit et ut et dolores vero provident ullam est
         description:
           type: string
+          description: Description of the issue or merge request.
           example: Repellendus impedit et vel velit dignissimos.
         state:
           type: string
+          description: State of the issue or merge request. Issues can be `opened`
+            or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.
           example: closed
         created_at:
           type: string
+          description: Timestamp of when the issue or merge request was created.
           format: date-time
           example: '2022-08-17T12:46:35.053Z'
         updated_at:
           type: string
+          description: Timestamp of when the issue or merge request was last updated.
           format: date-time
           example: '2022-11-14T17:22:01.470Z'
         merged_by:
@@ -93230,13 +93705,17 @@ components:
       properties:
         id:
           type: integer
+          description: ID of the issue or merge request.
           format: int64
           example: 84
         iid:
           type: integer
+          description: Internal ID of the issue or merge request in the project.
           example: 14
         project_id:
           type: integer
+          description: ID of the project that contains the issue or merge request.
+            For a merge request, the target project.
           format: int64
           example: 4
         title:
@@ -93245,16 +93724,21 @@ components:
           example: Test MR 1580978354
         description:
           type: string
+          description: Description of the issue or merge request.
           example: Repellendus impedit et vel velit dignissimos.
         state:
           type: string
+          description: State of the issue or merge request. Issues can be `opened`
+            or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.
           example: closed
         created_at:
           type: string
+          description: Timestamp of when the issue or merge request was created.
           format: date-time
           example: '2022-08-17T12:46:35.053Z'
         updated_at:
           type: string
+          description: Timestamp of when the issue or merge request was last updated.
           format: date-time
           example: '2022-11-14T17:22:01.470Z'
         web_url:
@@ -96768,15 +97252,17 @@ components:
       type: object
       properties:
         id:
-          type: string
+          type: integer
+          format: int64
         iid:
-          type: string
+          type: integer
         title:
           type: string
         url:
           type: string
         group_id:
-          type: string
+          type: integer
+          format: int64
         human_readable_end_date:
           type: string
         human_readable_timestamp:
@@ -96786,51 +97272,67 @@ components:
       properties:
         id:
           type: integer
+          description: ID of the issue or merge request.
           format: int64
           example: 84
         iid:
           type: integer
+          description: Internal ID of the issue or merge request in the project.
           example: 14
         project_id:
           type: integer
+          description: ID of the project that contains the issue or merge request.
+            For a merge request, the target project.
           format: int64
           example: 4
         title:
           type: string
+          description: Title of the issue or merge request.
           example: Impedit et ut et dolores vero provident ullam est
         description:
           type: string
+          description: Description of the issue or merge request.
           example: Repellendus impedit et vel velit dignissimos.
         state:
           type: string
+          description: State of the issue or merge request. Issues can be `opened`
+            or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.
           example: closed
         created_at:
           type: string
+          description: Timestamp of when the issue or merge request was created.
           format: date-time
           example: '2022-08-17T12:46:35.053Z'
         updated_at:
           type: string
+          description: Timestamp of when the issue or merge request was last updated.
           format: date-time
           example: '2022-11-14T17:22:01.470Z'
         closed_at:
           type: string
+          description: Timestamp of when the issue was closed.
           format: date-time
           example: '2022-11-15T08:30:55.232Z'
         closed_by:
+          description: User who closed the issue.
           "$ref": "#/components/schemas/APIEntitiesUserBasic"
         labels:
           type: array
+          description: Labels of the issue.
           example:
           - bug
           items:
             type: string
         milestone:
+          description: Milestone of the issue.
           "$ref": "#/components/schemas/APIEntitiesMilestone"
         assignees:
           type: array
+          description: Users assigned to the issue.
           items:
             "$ref": "#/components/schemas/APIEntitiesUserBasic"
         author:
+          description: User who created the issue.
           "$ref": "#/components/schemas/APIEntitiesUserBasic"
         type:
           type: string
@@ -96844,42 +97346,57 @@ components:
           - TICKET
           example: ISSUE
         assignee:
+          description: First assignee of the issue. Deprecated. Use `assignees` instead.
           "$ref": "#/components/schemas/APIEntitiesUserBasic"
         user_notes_count:
           type: integer
+          description: Number of user notes on the issue.
         merge_requests_count:
           type: integer
+          description: Number of merge requests that close the issue on merge.
         upvotes:
           type: integer
+          description: Number of upvotes the issue has received.
         downvotes:
           type: integer
+          description: Number of downvotes the issue has received.
         start_date:
           type: string
           format: date
           example: '2022-11-18'
         due_date:
           type: string
+          description: Due date of the issue.
           format: date
           example: '2022-11-20'
         confidential:
           type: boolean
+          description: Whether the issue is confidential.
         discussion_locked:
           type: boolean
+          description: Whether comments on the issue are locked to members only.
         issue_type:
           type: string
+          description: Type of the issue. Can be `issue`, `incident`, `test_case`,
+            `requirement`, `task`, or `ticket`.
           example: issue
         web_url:
           type: string
+          description: Web URL of the issue.
           example: http://example.com/example/example/issues/14
         time_stats:
+          description: Time statistics for the issue.
           "$ref": "#/components/schemas/APIEntitiesIssuableTimeStats"
         task_completion_status:
+          description: Task completion status of the issue. Includes `count` and `completed_count`.
           "$ref": "#/components/schemas/APIEntitiesTaskCompletionStatus"
         weight:
           type: integer
+          description: Weight of the issue. Premium and Ultimate only.
           example: 5
         blocking_issues_count:
           type: integer
+          description: Number of issues the issue is blocking.
           example: 2
         has_tasks:
           type: boolean
@@ -96933,13 +97450,18 @@ components:
           type: string
           example: user@example.com
         epic_iid:
-          type: string
+          type: integer
+          description: IID of the epic the issue belongs to. Deprecated. Use `iid`
+            of the `epic` attribute instead. Premium and Ultimate only.
         epic:
+          description: Epic the issue belongs to. Premium and Ultimate only.
           "$ref": "#/components/schemas/EpicBaseEntity"
         iteration:
+          description: Iteration the issue is assigned to. Premium and Ultimate only.
           "$ref": "#/components/schemas/APIEntitiesIteration"
         health_status:
           type: string
+          description: Health status of the issue. Ultimate only.
         epic_issue_id:
           type: integer
           description: ID of the epic-issue relation
@@ -97268,30 +97790,40 @@ components:
       properties:
         id:
           type: integer
+          description: ID of the issue or merge request.
           format: int64
           example: 84
         iid:
           type: integer
+          description: Internal ID of the issue or merge request in the project.
           example: 14
         project_id:
           type: integer
+          description: ID of the project that contains the issue or merge request.
+            For a merge request, the target project.
           format: int64
           example: 4
         title:
           type: string
+          description: Title of the issue or merge request.
           example: Impedit et ut et dolores vero provident ullam est
         description:
           type: string
+          description: Description of the issue or merge request.
           example: Repellendus impedit et vel velit dignissimos.
         state:
           type: string
+          description: State of the issue or merge request. Issues can be `opened`
+            or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.
           example: closed
         created_at:
           type: string
+          description: Timestamp of when the issue or merge request was created.
           format: date-time
           example: '2022-08-17T12:46:35.053Z'
         updated_at:
           type: string
+          description: Timestamp of when the issue or merge request was last updated.
           format: date-time
           example: '2022-11-14T17:22:01.470Z'
         merged_by:
@@ -97574,6 +98106,12 @@ components:
           type: boolean
           description: If `true`, the merge request is the author's first contribution
             to the project.
+        lock_version:
+          type: integer
+          description: Version of the title and description, incremented when either
+            changes. Pass it as `lock_version` when updating the merge request to
+            detect concurrent title or description edits.
+          example: 3
         user:
           type: object
           properties:
@@ -98375,14 +98913,18 @@ components:
           "$ref": "#/components/schemas/APIEntitiesBasicGroupDetails"
         milestone:
           type: object
+          description: Milestone scope of the board. Premium and Ultimate only.
         assignee:
+          description: Assignee scope of the board. Premium and Ultimate only.
           "$ref": "#/components/schemas/APIEntitiesUserBasic"
         labels:
           type: array
+          description: Label scope of the board. Premium and Ultimate only.
           items:
             "$ref": "#/components/schemas/APIEntitiesLabelBasic"
         weight:
           type: integer
+          description: Weight scope of the board. Premium and Ultimate only.
           example: 0
     APIEntitiesMlMlflowKeyValue:
       type: object
@@ -99003,11 +99545,12 @@ components:
           items:
             "$ref": "#/components/schemas/APIEntitiesScimIdentity"
         is_admin:
-          type: string
+          type: boolean
         note:
           type: string
         namespace_id:
-          type: string
+          type: integer
+          format: int64
         provisioned_by_project_id:
           type: integer
           description: ID of the project that provisioned the user. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/248245)
@@ -99028,7 +99571,9 @@ components:
           description: ID of the group that provisioned the user. Premium and Ultimate
             only.
         enterprise_group_id:
-          type: string
+          type: integer
+          format: int64
+          nullable: true
         enterprise_group_associated_at:
           type: string
     APIEntitiesDeployKey:
@@ -99151,7 +99696,8 @@ components:
       type: object
       properties:
         source_id:
-          type: string
+          type: integer
+          format: int64
         source_name:
           type: string
         source_type:
@@ -99566,51 +100112,67 @@ components:
       properties:
         id:
           type: integer
+          description: ID of the issue or merge request.
           format: int64
           example: 84
         iid:
           type: integer
+          description: Internal ID of the issue or merge request in the project.
           example: 14
         project_id:
           type: integer
+          description: ID of the project that contains the issue or merge request.
+            For a merge request, the target project.
           format: int64
           example: 4
         title:
           type: string
+          description: Title of the issue or merge request.
           example: Impedit et ut et dolores vero provident ullam est
         description:
           type: string
+          description: Description of the issue or merge request.
           example: Repellendus impedit et vel velit dignissimos.
         state:
           type: string
+          description: State of the issue or merge request. Issues can be `opened`
+            or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.
           example: closed
         created_at:
           type: string
+          description: Timestamp of when the issue or merge request was created.
           format: date-time
           example: '2022-08-17T12:46:35.053Z'
         updated_at:
           type: string
+          description: Timestamp of when the issue or merge request was last updated.
           format: date-time
           example: '2022-11-14T17:22:01.470Z'
         closed_at:
           type: string
+          description: Timestamp of when the issue was closed.
           format: date-time
           example: '2022-11-15T08:30:55.232Z'
         closed_by:
+          description: User who closed the issue.
           "$ref": "#/components/schemas/APIEntitiesUserBasic"
         labels:
           type: array
+          description: Labels of the issue.
           example:
           - bug
           items:
             type: string
         milestone:
+          description: Milestone of the issue.
           "$ref": "#/components/schemas/APIEntitiesMilestone"
         assignees:
           type: array
+          description: Users assigned to the issue.
           items:
             "$ref": "#/components/schemas/APIEntitiesUserBasic"
         author:
+          description: User who created the issue.
           "$ref": "#/components/schemas/APIEntitiesUserBasic"
         type:
           type: string
@@ -99624,42 +100186,57 @@ components:
           - TICKET
           example: ISSUE
         assignee:
+          description: First assignee of the issue. Deprecated. Use `assignees` instead.
           "$ref": "#/components/schemas/APIEntitiesUserBasic"
         user_notes_count:
           type: integer
+          description: Number of user notes on the issue.
         merge_requests_count:
           type: integer
+          description: Number of merge requests that close the issue on merge.
         upvotes:
           type: integer
+          description: Number of upvotes the issue has received.
         downvotes:
           type: integer
+          description: Number of downvotes the issue has received.
         start_date:
           type: string
           format: date
           example: '2022-11-18'
         due_date:
           type: string
+          description: Due date of the issue.
           format: date
           example: '2022-11-20'
         confidential:
           type: boolean
+          description: Whether the issue is confidential.
         discussion_locked:
           type: boolean
+          description: Whether comments on the issue are locked to members only.
         issue_type:
           type: string
+          description: Type of the issue. Can be `issue`, `incident`, `test_case`,
+            `requirement`, `task`, or `ticket`.
           example: issue
         web_url:
           type: string
+          description: Web URL of the issue.
           example: http://example.com/example/example/issues/14
         time_stats:
+          description: Time statistics for the issue.
           "$ref": "#/components/schemas/APIEntitiesIssuableTimeStats"
         task_completion_status:
+          description: Task completion status of the issue. Includes `count` and `completed_count`.
           "$ref": "#/components/schemas/APIEntitiesTaskCompletionStatus"
         weight:
           type: integer
+          description: Weight of the issue. Premium and Ultimate only.
           example: 5
         blocking_issues_count:
           type: integer
+          description: Number of issues the issue is blocking.
           example: 2
         has_tasks:
           type: boolean
@@ -99713,13 +100290,18 @@ components:
           type: string
           example: user@example.com
         epic_iid:
-          type: string
+          type: integer
+          description: IID of the epic the issue belongs to. Deprecated. Use `iid`
+            of the `epic` attribute instead. Premium and Ultimate only.
         epic:
+          description: Epic the issue belongs to. Premium and Ultimate only.
           "$ref": "#/components/schemas/EpicBaseEntity"
         iteration:
+          description: Iteration the issue is assigned to. Premium and Ultimate only.
           "$ref": "#/components/schemas/APIEntitiesIteration"
         health_status:
           type: string
+          description: Health status of the issue. Ultimate only.
     APIEntitiesProjectLabel:
       type: object
       properties:
@@ -102873,51 +103455,67 @@ components:
       properties:
         id:
           type: integer
+          description: ID of the issue or merge request.
           format: int64
           example: 84
         iid:
           type: integer
+          description: Internal ID of the issue or merge request in the project.
           example: 14
         project_id:
           type: integer
+          description: ID of the project that contains the issue or merge request.
+            For a merge request, the target project.
           format: int64
           example: 4
         title:
           type: string
+          description: Title of the issue or merge request.
           example: Impedit et ut et dolores vero provident ullam est
         description:
           type: string
+          description: Description of the issue or merge request.
           example: Repellendus impedit et vel velit dignissimos.
         state:
           type: string
+          description: State of the issue or merge request. Issues can be `opened`
+            or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.
           example: closed
         created_at:
           type: string
+          description: Timestamp of when the issue or merge request was created.
           format: date-time
           example: '2022-08-17T12:46:35.053Z'
         updated_at:
           type: string
+          description: Timestamp of when the issue or merge request was last updated.
           format: date-time
           example: '2022-11-14T17:22:01.470Z'
         closed_at:
           type: string
+          description: Timestamp of when the issue was closed.
           format: date-time
           example: '2022-11-15T08:30:55.232Z'
         closed_by:
+          description: User who closed the issue.
           "$ref": "#/components/schemas/APIEntitiesUserBasic"
         labels:
           type: array
+          description: Labels of the issue.
           example:
           - bug
           items:
             type: string
         milestone:
+          description: Milestone of the issue.
           "$ref": "#/components/schemas/APIEntitiesMilestone"
         assignees:
           type: array
+          description: Users assigned to the issue.
           items:
             "$ref": "#/components/schemas/APIEntitiesUserBasic"
         author:
+          description: User who created the issue.
           "$ref": "#/components/schemas/APIEntitiesUserBasic"
         type:
           type: string
@@ -102925,42 +103523,57 @@ components:
             "OBJECTIVE", "KEY_RESULT", "EPIC", "TICKET"]
           example: TASK
         assignee:
+          description: First assignee of the issue. Deprecated. Use `assignees` instead.
           "$ref": "#/components/schemas/APIEntitiesUserBasic"
         user_notes_count:
           type: integer
+          description: Number of user notes on the issue.
         merge_requests_count:
           type: integer
+          description: Number of merge requests that close the issue on merge.
         upvotes:
           type: integer
+          description: Number of upvotes the issue has received.
         downvotes:
           type: integer
+          description: Number of downvotes the issue has received.
         start_date:
           type: string
           format: date
           example: '2022-11-18'
         due_date:
           type: string
+          description: Due date of the issue.
           format: date
           example: '2022-11-20'
         confidential:
           type: boolean
+          description: Whether the issue is confidential.
         discussion_locked:
           type: boolean
+          description: Whether comments on the issue are locked to members only.
         issue_type:
           type: string
+          description: Type of the issue. Can be `issue`, `incident`, `test_case`,
+            `requirement`, `task`, or `ticket`.
           example: issue
         web_url:
           type: string
+          description: Web URL of the issue.
           example: http://example.com/example/example/issues/14
         time_stats:
+          description: Time statistics for the issue.
           "$ref": "#/components/schemas/APIEntitiesIssuableTimeStats"
         task_completion_status:
+          description: Task completion status of the issue. Includes `count` and `completed_count`.
           "$ref": "#/components/schemas/APIEntitiesTaskCompletionStatus"
         weight:
           type: integer
+          description: Weight of the issue. Premium and Ultimate only.
           example: 5
         blocking_issues_count:
           type: integer
+          description: Number of issues the issue is blocking.
           example: 2
         has_tasks:
           type: boolean
@@ -103014,13 +103627,18 @@ components:
           type: string
           example: user@example.com
         epic_iid:
-          type: string
+          type: integer
+          description: IID of the epic the issue belongs to. Deprecated. Use `iid`
+            of the `epic` attribute instead. Premium and Ultimate only.
         epic:
+          description: Epic the issue belongs to. Premium and Ultimate only.
           "$ref": "#/components/schemas/EpicBaseEntity"
         iteration:
+          description: Iteration the issue is assigned to. Premium and Ultimate only.
           "$ref": "#/components/schemas/APIEntitiesIteration"
         health_status:
           type: string
+          description: Health status of the issue. Ultimate only.
     APIEntitiesResourceMilestoneEvent:
       type: object
       properties:
@@ -103523,33 +104141,53 @@ components:
       properties:
         id:
           type: integer
+          description: ID of the milestone.
           format: int64
         iid:
           type: integer
+          description: Internal ID of the milestone in the project or group.
           format: int64
         project_id:
           type: integer
+          description: ID of the project the milestone belongs to. Returned only for
+            project milestones.
           format: int64
         group_id:
-          type: string
+          type: integer
+          description: ID of the group the milestone belongs to. Returned only for
+            group milestones.
+          format: int64
         title:
           type: string
+          description: Name of the milestone.
         description:
           type: string
+          description: Description of the milestone. `null` if it has none.
         state:
           type: string
+          description: State of the milestone, `active` or `closed`.
         created_at:
           type: string
+          description: Date and time when the milestone was created.
+          format: date-time
         updated_at:
           type: string
+          description: Date and time when the milestone was last updated.
+          format: date-time
         due_date:
           type: string
+          description: Due date of the milestone. `null` if it has none.
+          format: date
         start_date:
           type: string
+          description: Start date of the milestone. `null` if it has none.
+          format: date
         expired:
           type: boolean
+          description: If `true`, the milestone has expired.
         web_url:
           type: string
+          description: Web URL of the milestone.
         issue_stats:
           type: object
           properties:
@@ -104468,9 +105106,9 @@ components:
           description: If `true`, merge requests require an associated Jira issue.
             Ultimate only.
         auto_duo_code_review_enabled:
-          type: string
+          type: boolean
         duo_code_review_decisions_enabled:
-          type: string
+          type: boolean
         duo_code_review_level_allowed:
           type: boolean
         duo_code_review_default_level:
@@ -104502,9 +105140,9 @@ components:
           description: If `true`, GitLab Duo SAST false positive detection is enabled.
             Ultimate only.
         duo_secret_detection_fp_enabled:
-          type: string
+          type: boolean
         duo_dependency_bump_breaking_changes_enabled:
-          type: string
+          type: boolean
         duo_sast_vr_workflow_enabled:
           type: boolean
           description: If `true`, the GitLab Duo SAST vulnerability resolution workflow
@@ -105233,9 +105871,9 @@ components:
           description: If `true`, merge requests require an associated Jira issue.
             Ultimate only.
         auto_duo_code_review_enabled:
-          type: string
+          type: boolean
         duo_code_review_decisions_enabled:
-          type: string
+          type: boolean
         duo_code_review_level_allowed:
           type: boolean
         duo_code_review_default_level:
@@ -105267,9 +105905,9 @@ components:
           description: If `true`, GitLab Duo SAST false positive detection is enabled.
             Ultimate only.
         duo_secret_detection_fp_enabled:
-          type: string
+          type: boolean
         duo_dependency_bump_breaking_changes_enabled:
-          type: string
+          type: boolean
         duo_sast_vr_workflow_enabled:
           type: boolean
           description: If `true`, the GitLab Duo SAST vulnerability resolution workflow
@@ -106015,9 +106653,9 @@ components:
           description: If `true`, merge requests require an associated Jira issue.
             Ultimate only.
         auto_duo_code_review_enabled:
-          type: string
+          type: boolean
         duo_code_review_decisions_enabled:
-          type: string
+          type: boolean
         duo_code_review_level_allowed:
           type: boolean
         duo_code_review_default_level:
@@ -106049,9 +106687,9 @@ components:
           description: If `true`, GitLab Duo SAST false positive detection is enabled.
             Ultimate only.
         duo_secret_detection_fp_enabled:
-          type: string
+          type: boolean
         duo_dependency_bump_breaking_changes_enabled:
-          type: string
+          type: boolean
         duo_sast_vr_workflow_enabled:
           type: boolean
           description: If `true`, the GitLab Duo SAST vulnerability resolution workflow
@@ -106790,9 +107428,9 @@ components:
           description: If `true`, merge requests require an associated Jira issue.
             Ultimate only.
         auto_duo_code_review_enabled:
-          type: string
+          type: boolean
         duo_code_review_decisions_enabled:
-          type: string
+          type: boolean
         duo_code_review_level_allowed:
           type: boolean
         duo_code_review_default_level:
@@ -106824,9 +107462,9 @@ components:
           description: If `true`, GitLab Duo SAST false positive detection is enabled.
             Ultimate only.
         duo_secret_detection_fp_enabled:
-          type: string
+          type: boolean
         duo_dependency_bump_breaking_changes_enabled:
-          type: string
+          type: boolean
         duo_sast_vr_workflow_enabled:
           type: boolean
           description: If `true`, the GitLab Duo SAST vulnerability resolution workflow
@@ -107778,7 +108416,8 @@ components:
       type: object
       properties:
         cluster_id:
-          type: string
+          type: integer
+          format: int64
         status_name:
           type: string
         gcp_project_id:
@@ -107795,7 +108434,8 @@ components:
       type: object
       properties:
         id:
-          type: string
+          type: integer
+          format: int64
         name:
           type: string
         created_at:
@@ -107803,9 +108443,9 @@ components:
         domain:
           type: string
         enabled:
-          type: string
+          type: boolean
         managed:
-          type: string
+          type: boolean
         provider_type:
           type: string
         platform_type:
@@ -107815,7 +108455,7 @@ components:
         cluster_type:
           type: string
         namespace_per_environment:
-          type: string
+          type: boolean
         user:
           "$ref": "#/components/schemas/APIEntitiesUserBasic"
         platform_kubernetes:
@@ -107828,7 +108468,8 @@ components:
       type: object
       properties:
         id:
-          type: string
+          type: integer
+          format: int64
         name:
           type: string
         created_at:
@@ -107836,9 +108477,9 @@ components:
         domain:
           type: string
         enabled:
-          type: string
+          type: boolean
         managed:
-          type: string
+          type: boolean
         provider_type:
           type: string
         platform_type:
@@ -107848,7 +108489,7 @@ components:
         cluster_type:
           type: string
         namespace_per_environment:
-          type: string
+          type: boolean
         user:
           "$ref": "#/components/schemas/APIEntitiesUserBasic"
         platform_kubernetes:
@@ -108246,6 +108887,40 @@ components:
         has_failures:
           type: boolean
           example: false
+    APIEntitiesImportOfflineImport:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          example: 1
+        status:
+          type: string
+          enum:
+          - created
+          - started
+          - finished
+          - timeout
+          - failed
+          - canceled
+          example: finished
+        created_at:
+          type: string
+          format: date-time
+          example: '2012-05-28T04:42:42-07:00'
+        updated_at:
+          type: string
+          format: date-time
+          example: '2012-05-28T04:42:42-07:00'
+        has_failures:
+          type: boolean
+          example: false
+        bucket:
+          type: string
+          example: gitlab-exports
+        export_prefix:
+          type: string
+          example: 2012-05-28_04-42-42_export_ab12cd34
     APIEntitiesNugetServiceIndex:
       type: object
       properties:
@@ -108876,30 +109551,40 @@ components:
       properties:
         id:
           type: integer
+          description: ID of the issue or merge request.
           format: int64
           example: 84
         iid:
           type: integer
+          description: Internal ID of the issue or merge request in the project.
           example: 14
         project_id:
           type: integer
+          description: ID of the project that contains the issue or merge request.
+            For a merge request, the target project.
           format: int64
           example: 4
         title:
           type: string
+          description: Title of the issue or merge request.
           example: Impedit et ut et dolores vero provident ullam est
         description:
           type: string
+          description: Description of the issue or merge request.
           example: Repellendus impedit et vel velit dignissimos.
         state:
           type: string
+          description: State of the issue or merge request. Issues can be `opened`
+            or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.
           example: closed
         created_at:
           type: string
+          description: Timestamp of when the issue or merge request was created.
           format: date-time
           example: '2022-08-17T12:46:35.053Z'
         updated_at:
           type: string
+          description: Timestamp of when the issue or merge request was last updated.
           format: date-time
           example: '2022-11-14T17:22:01.470Z'
         merge_status:
@@ -109044,30 +109729,40 @@ components:
       properties:
         id:
           type: integer
+          description: ID of the issue or merge request.
           format: int64
           example: 84
         iid:
           type: integer
+          description: Internal ID of the issue or merge request in the project.
           example: 14
         project_id:
           type: integer
+          description: ID of the project that contains the issue or merge request.
+            For a merge request, the target project.
           format: int64
           example: 4
         title:
           type: string
+          description: Title of the issue or merge request.
           example: Impedit et ut et dolores vero provident ullam est
         description:
           type: string
+          description: Description of the issue or merge request.
           example: Repellendus impedit et vel velit dignissimos.
         state:
           type: string
+          description: State of the issue or merge request. Issues can be `opened`
+            or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.
           example: closed
         created_at:
           type: string
+          description: Timestamp of when the issue or merge request was created.
           format: date-time
           example: '2022-08-17T12:46:35.053Z'
         updated_at:
           type: string
+          description: Timestamp of when the issue or merge request was last updated.
           format: date-time
           example: '2022-11-14T17:22:01.470Z'
         merge_status:
@@ -109322,30 +110017,40 @@ components:
       properties:
         id:
           type: integer
+          description: ID of the issue or merge request.
           format: int64
           example: 84
         iid:
           type: integer
+          description: Internal ID of the issue or merge request in the project.
           example: 14
         project_id:
           type: integer
+          description: ID of the project that contains the issue or merge request.
+            For a merge request, the target project.
           format: int64
           example: 4
         title:
           type: string
+          description: Title of the issue or merge request.
           example: Impedit et ut et dolores vero provident ullam est
         description:
           type: string
+          description: Description of the issue or merge request.
           example: Repellendus impedit et vel velit dignissimos.
         state:
           type: string
+          description: State of the issue or merge request. Issues can be `opened`
+            or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.
           example: closed
         created_at:
           type: string
+          description: Timestamp of when the issue or merge request was created.
           format: date-time
           example: '2022-08-17T12:46:35.053Z'
         updated_at:
           type: string
+          description: Timestamp of when the issue or merge request was last updated.
           format: date-time
           example: '2022-11-14T17:22:01.470Z'
         merged_by:
@@ -109628,6 +110333,12 @@ components:
           type: boolean
           description: If `true`, the merge request is the author's first contribution
             to the project.
+        lock_version:
+          type: integer
+          description: Version of the title and description, incremented when either
+            changes. Pass it as `lock_version` when updating the merge request to
+            detect concurrent title or description edits.
+          example: 3
         user:
           type: object
           properties:
@@ -109715,9 +110426,10 @@ components:
         email:
           type: string
         is_using_seat:
-          type: string
+          type: boolean
+          nullable: true
         override:
-          type: string
+          type: boolean
         membership_state:
           type: string
         member_role:
@@ -109937,79 +110649,72 @@ components:
         user:
           description: User associated with the key.
           "$ref": "#/components/schemas/APIEntitiesUserPublic"
-    APIEntitiesIssuableMetricImage:
+    APIEntitiesIssueDetails:
       type: object
       properties:
         id:
           type: integer
-          format: int64
-          example: 1
-        created_at:
-          type: string
-          format: date-time
-          example: '2022-01-31T15:10:45.080Z'
-        filename:
-          type: string
-          example: image.png
-        file_path:
-          type: string
-          example: "/uploads/-/system/issuable_metric_image/file/1/image.png"
-        url:
-          type: string
-          example: https://gitlab.example.com/example
-        url_text:
-          type: string
-          example: Example URL
-    APIEntitiesRelatedIssue:
-      type: object
-      properties:
-        id:
-          type: integer
+          description: ID of the issue or merge request.
           format: int64
           example: 84
         iid:
           type: integer
+          description: Internal ID of the issue or merge request in the project.
           example: 14
         project_id:
           type: integer
+          description: ID of the project that contains the issue or merge request.
+            For a merge request, the target project.
           format: int64
           example: 4
         title:
           type: string
+          description: Title of the issue or merge request.
           example: Impedit et ut et dolores vero provident ullam est
         description:
           type: string
+          description: Description of the issue or merge request.
           example: Repellendus impedit et vel velit dignissimos.
         state:
           type: string
+          description: State of the issue or merge request. Issues can be `opened`
+            or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.
           example: closed
         created_at:
           type: string
+          description: Timestamp of when the issue or merge request was created.
           format: date-time
           example: '2022-08-17T12:46:35.053Z'
         updated_at:
           type: string
+          description: Timestamp of when the issue or merge request was last updated.
           format: date-time
           example: '2022-11-14T17:22:01.470Z'
         closed_at:
           type: string
+          description: Timestamp of when the issue was closed.
           format: date-time
           example: '2022-11-15T08:30:55.232Z'
         closed_by:
+          description: User who closed the issue.
           "$ref": "#/components/schemas/APIEntitiesUserBasic"
         labels:
           type: array
+          description: Labels of the issue.
           example:
           - bug
           items:
             type: string
         milestone:
+          description: Milestone of the issue.
           "$ref": "#/components/schemas/APIEntitiesMilestone"
         assignees:
           type: array
+          description: Users assigned to the issue.
           items:
             "$ref": "#/components/schemas/APIEntitiesUserBasic"
         author:
+          description: User who created the issue.
           "$ref": "#/components/schemas/APIEntitiesUserBasic"
         type:
           type: string
@@ -110023,42 +110728,57 @@ components:
           - TICKET
           example: ISSUE
         assignee:
+          description: First assignee of the issue. Deprecated. Use `assignees` instead.
           "$ref": "#/components/schemas/APIEntitiesUserBasic"
         user_notes_count:
           type: integer
+          description: Number of user notes on the issue.
         merge_requests_count:
           type: integer
+          description: Number of merge requests that close the issue on merge.
         upvotes:
           type: integer
+          description: Number of upvotes the issue has received.
         downvotes:
           type: integer
+          description: Number of downvotes the issue has received.
         start_date:
           type: string
           format: date
           example: '2022-11-18'
         due_date:
           type: string
+          description: Due date of the issue.
           format: date
           example: '2022-11-20'
         confidential:
           type: boolean
+          description: Whether the issue is confidential.
         discussion_locked:
           type: boolean
+          description: Whether comments on the issue are locked to members only.
         issue_type:
           type: string
+          description: Type of the issue. Can be `issue`, `incident`, `test_case`,
+            `requirement`, `task`, or `ticket`.
           example: issue
         web_url:
           type: string
+          description: Web URL of the issue.
           example: http://example.com/example/example/issues/14
         time_stats:
+          description: Time statistics for the issue.
           "$ref": "#/components/schemas/APIEntitiesIssuableTimeStats"
         task_completion_status:
+          description: Task completion status of the issue. Includes `count` and `completed_count`.
           "$ref": "#/components/schemas/APIEntitiesTaskCompletionStatus"
         weight:
           type: integer
+          description: Weight of the issue. Premium and Ultimate only.
           example: 5
         blocking_issues_count:
           type: integer
+          description: Number of issues the issue is blocking.
           example: 2
         has_tasks:
           type: boolean
@@ -110112,13 +110832,242 @@ components:
           type: string
           example: user@example.com
         epic_iid:
-          type: string
+          type: integer
+          description: IID of the epic the issue belongs to. Deprecated. Use `iid`
+            of the `epic` attribute instead. Premium and Ultimate only.
         epic:
+          description: Epic the issue belongs to. Premium and Ultimate only.
           "$ref": "#/components/schemas/EpicBaseEntity"
         iteration:
+          description: Iteration the issue is assigned to. Premium and Ultimate only.
           "$ref": "#/components/schemas/APIEntitiesIteration"
         health_status:
           type: string
+          description: Health status of the issue. Ultimate only.
+        lock_version:
+          type: integer
+          description: Version of the title and description, incremented when either
+            changes. Pass it as `lock_version` when updating the issue to detect concurrent
+            title or description edits.
+          example: 3
+    APIEntitiesIssuableMetricImage:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          example: 1
+        created_at:
+          type: string
+          format: date-time
+          example: '2022-01-31T15:10:45.080Z'
+        filename:
+          type: string
+          example: image.png
+        file_path:
+          type: string
+          example: "/uploads/-/system/issuable_metric_image/file/1/image.png"
+        url:
+          type: string
+          example: https://gitlab.example.com/example
+        url_text:
+          type: string
+          example: Example URL
+    APIEntitiesRelatedIssue:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: ID of the issue or merge request.
+          format: int64
+          example: 84
+        iid:
+          type: integer
+          description: Internal ID of the issue or merge request in the project.
+          example: 14
+        project_id:
+          type: integer
+          description: ID of the project that contains the issue or merge request.
+            For a merge request, the target project.
+          format: int64
+          example: 4
+        title:
+          type: string
+          description: Title of the issue or merge request.
+          example: Impedit et ut et dolores vero provident ullam est
+        description:
+          type: string
+          description: Description of the issue or merge request.
+          example: Repellendus impedit et vel velit dignissimos.
+        state:
+          type: string
+          description: State of the issue or merge request. Issues can be `opened`
+            or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.
+          example: closed
+        created_at:
+          type: string
+          description: Timestamp of when the issue or merge request was created.
+          format: date-time
+          example: '2022-08-17T12:46:35.053Z'
+        updated_at:
+          type: string
+          description: Timestamp of when the issue or merge request was last updated.
+          format: date-time
+          example: '2022-11-14T17:22:01.470Z'
+        closed_at:
+          type: string
+          description: Timestamp of when the issue was closed.
+          format: date-time
+          example: '2022-11-15T08:30:55.232Z'
+        closed_by:
+          description: User who closed the issue.
+          "$ref": "#/components/schemas/APIEntitiesUserBasic"
+        labels:
+          type: array
+          description: Labels of the issue.
+          example:
+          - bug
+          items:
+            type: string
+        milestone:
+          description: Milestone of the issue.
+          "$ref": "#/components/schemas/APIEntitiesMilestone"
+        assignees:
+          type: array
+          description: Users assigned to the issue.
+          items:
+            "$ref": "#/components/schemas/APIEntitiesUserBasic"
+        author:
+          description: User who created the issue.
+          "$ref": "#/components/schemas/APIEntitiesUserBasic"
+        type:
+          type: string
+          description: The type of the issue.
+          enum:
+          - ISSUE
+          - INCIDENT
+          - TEST_CASE
+          - REQUIREMENT
+          - TASK
+          - TICKET
+          example: ISSUE
+        assignee:
+          description: First assignee of the issue. Deprecated. Use `assignees` instead.
+          "$ref": "#/components/schemas/APIEntitiesUserBasic"
+        user_notes_count:
+          type: integer
+          description: Number of user notes on the issue.
+        merge_requests_count:
+          type: integer
+          description: Number of merge requests that close the issue on merge.
+        upvotes:
+          type: integer
+          description: Number of upvotes the issue has received.
+        downvotes:
+          type: integer
+          description: Number of downvotes the issue has received.
+        start_date:
+          type: string
+          format: date
+          example: '2022-11-18'
+        due_date:
+          type: string
+          description: Due date of the issue.
+          format: date
+          example: '2022-11-20'
+        confidential:
+          type: boolean
+          description: Whether the issue is confidential.
+        discussion_locked:
+          type: boolean
+          description: Whether comments on the issue are locked to members only.
+        issue_type:
+          type: string
+          description: Type of the issue. Can be `issue`, `incident`, `test_case`,
+            `requirement`, `task`, or `ticket`.
+          example: issue
+        web_url:
+          type: string
+          description: Web URL of the issue.
+          example: http://example.com/example/example/issues/14
+        time_stats:
+          description: Time statistics for the issue.
+          "$ref": "#/components/schemas/APIEntitiesIssuableTimeStats"
+        task_completion_status:
+          description: Task completion status of the issue. Includes `count` and `completed_count`.
+          "$ref": "#/components/schemas/APIEntitiesTaskCompletionStatus"
+        weight:
+          type: integer
+          description: Weight of the issue. Premium and Ultimate only.
+          example: 5
+        blocking_issues_count:
+          type: integer
+          description: Number of issues the issue is blocking.
+          example: 2
+        has_tasks:
+          type: boolean
+          example: true
+        task_status:
+          type: string
+          example: 2 of 4 tasks completed
+        _links:
+          type: object
+          properties:
+            self:
+              type: string
+              example: http://example.com/api/v4/projects/1/issues/2
+            notes:
+              type: string
+              example: http://example.com/api/v4/projects/1/issues/2/notes
+            award_emoji:
+              type: string
+              example: http://example.com/api/v4/projects/1/issues/2/award_emoji
+            project:
+              type: string
+              example: http://example.com/api/v4/projects/1
+            closed_as_duplicate_of:
+              type: string
+              example: http://example.com/api/v4/projects/1/issues/75
+        references:
+          "$ref": "#/components/schemas/APIEntitiesIssuableReferences"
+        severity:
+          type: string
+          description: The severity of the issue.
+          enum:
+          - UNKNOWN
+          - LOW
+          - MEDIUM
+          - HIGH
+          - CRITICAL
+        subscribed:
+          type: boolean
+          example: false
+        moved_to_id:
+          type: integer
+          format: int64
+          example: 1
+        imported:
+          type: boolean
+          example: false
+        imported_from:
+          type: string
+          example: github
+        service_desk_reply_to:
+          type: string
+          example: user@example.com
+        epic_iid:
+          type: integer
+          description: IID of the epic the issue belongs to. Deprecated. Use `iid`
+            of the `epic` attribute instead. Premium and Ultimate only.
+        epic:
+          description: Epic the issue belongs to. Premium and Ultimate only.
+          "$ref": "#/components/schemas/EpicBaseEntity"
+        iteration:
+          description: Iteration the issue is assigned to. Premium and Ultimate only.
+          "$ref": "#/components/schemas/APIEntitiesIteration"
+        health_status:
+          type: string
+          description: Health status of the issue. Ultimate only.
         issue_link_id:
           type: integer
           format: int64
@@ -110139,14 +111088,20 @@ components:
       properties:
         id:
           type: integer
+          description: ID of the issue link. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/585093)
+            in GitLab 18.9.
           format: int64
           example: 1
         source_issue:
+          description: Source issue of the relationship.
           "$ref": "#/components/schemas/APIEntitiesIssueBasic"
         target_issue:
+          description: Target issue of the relationship.
           "$ref": "#/components/schemas/APIEntitiesIssueBasic"
         link_type:
           type: string
+          description: Type of the relationship. Possible values are `relates_to`,
+            `blocks` and `is_blocked_by`.
           example: relates_to
     APIEntitiesInvitation:
       type: object
@@ -110487,7 +111442,8 @@ components:
       type: object
       properties:
         id:
-          type: string
+          type: integer
+          format: int64
         name:
           type: string
         created_at:
@@ -110495,9 +111451,9 @@ components:
         domain:
           type: string
         enabled:
-          type: string
+          type: boolean
         managed:
-          type: string
+          type: boolean
         provider_type:
           type: string
         platform_type:
@@ -110507,7 +111463,7 @@ components:
         cluster_type:
           type: string
         namespace_per_environment:
-          type: string
+          type: boolean
         user:
           "$ref": "#/components/schemas/APIEntitiesUserBasic"
         platform_kubernetes:
@@ -113160,7 +114116,8 @@ components:
         project_creation_level:
           type: string
         auto_devops_enabled:
-          type: string
+          type: boolean
+          nullable: true
         subgroup_creation_level:
           type: string
         emails_disabled:
@@ -113170,7 +114127,8 @@ components:
         show_diff_preview_in_email:
           type: boolean
         mentions_disabled:
-          type: string
+          type: boolean
+          nullable: true
         lfs_enabled:
           type: boolean
         archived:
@@ -113202,7 +114160,9 @@ components:
         created_at:
           type: string
         parent_id:
-          type: string
+          type: integer
+          format: int64
+          nullable: true
         organization_id:
           type: integer
           format: int64
@@ -113218,23 +114178,23 @@ components:
           type: object
           properties:
             storage_size:
-              type: string
+              type: integer
             repository_size:
-              type: string
+              type: integer
             wiki_size:
-              type: string
+              type: integer
             lfs_objects_size:
-              type: string
+              type: integer
             job_artifacts_size:
-              type: string
+              type: integer
             pipeline_artifacts_size:
-              type: string
+              type: integer
             packages_size:
-              type: string
+              type: integer
             snippets_size:
-              type: string
+              type: integer
             uploads_size:
-              type: string
+              type: integer
         marked_for_deletion_on:
           type: string
         root_storage_statistics:
@@ -113245,7 +114205,8 @@ components:
         ldap_cn:
           type: string
         ldap_access:
-          type: string
+          type: integer
+          nullable: true
         ldap_group_links:
           type: array
           items:
@@ -113255,7 +114216,8 @@ components:
           items:
             "$ref": "#/components/schemas/APIEntitiesSamlGroupLink"
         file_template_project_id:
-          type: string
+          type: integer
+          format: int64
         wiki_access_level:
           type: string
         repository_storage:
@@ -113281,18 +114243,18 @@ components:
           description: If `true`, the Code Suggestions enabled setting is enforced
             for all subgroups. Premium and Ultimate only.
         auto_duo_code_review_enabled:
-          type: string
+          type: boolean
         duo_code_review_level_allowed:
           type: boolean
         duo_code_review_default_level:
           type: string
           example: lite
         duo_code_review_decisions_enabled:
-          type: string
+          type: boolean
         web_based_commit_signing_enabled:
-          type: string
+          type: boolean
         allow_personal_snippets:
-          type: string
+          type: boolean
         duo_namespace_access_rules:
           type: array
           items:
@@ -113337,13 +114299,17 @@ components:
           items:
             "$ref": "#/components/schemas/APIEntitiesProject"
         shared_runners_minutes_limit:
-          type: string
+          type: integer
+          nullable: true
         extra_shared_runners_minutes_limit:
-          type: string
+          type: integer
+          nullable: true
         prevent_forking_outside_group:
-          type: string
+          type: boolean
+          nullable: true
         service_access_tokens_expiration_enforced:
-          type: string
+          type: boolean
+          nullable: true
         experiment_features_enabled:
           type: boolean
           description: If `true`, experimental and beta AI features are enabled for
@@ -113357,21 +114323,26 @@ components:
         lock_duo_remote_flows_enabled:
           type: boolean
         membership_lock:
-          type: string
+          type: boolean
         ip_restriction_ranges:
           type: string
         allowed_email_domains_list:
           type: string
         only_allow_merge_if_pipeline_succeeds:
-          type: string
+          type: boolean
+          nullable: true
         allow_merge_on_skipped_pipeline:
-          type: string
+          type: boolean
+          nullable: true
         only_allow_merge_if_all_discussions_are_resolved:
-          type: string
+          type: boolean
+          nullable: true
         unique_project_download_limit:
-          type: string
+          type: integer
+          nullable: true
         unique_project_download_limit_interval_in_seconds:
-          type: string
+          type: integer
+          nullable: true
         unique_project_download_limit_allowlist:
           type: array
           items:
@@ -113381,7 +114352,8 @@ components:
           items:
             type: integer
         auto_ban_user_on_excessive_projects_download:
-          type: string
+          type: boolean
+          nullable: true
     APIEntitiesSshCertificate:
       type: object
       properties:
@@ -120267,7 +121239,7 @@ components:
       properties:
         name:
           type: string
-          description: Name of the board.
+          description: Name of the board. Maximum 255 characters.
           nullable: true
       required:
       - name
@@ -120276,7 +121248,7 @@ components:
       properties:
         name:
           type: string
-          description: Name of the board.
+          description: Name of the board. Maximum 255 characters.
           nullable: true
         hide_backlog_list:
           type: boolean
@@ -120293,15 +121265,17 @@ components:
           nullable: true
         milestone_id:
           type: integer
-          description: The ID of a milestone to associate with board
+          description: The ID of a milestone to associate with board. Premium and
+            Ultimate only.
           nullable: true
         labels:
           type: string
-          description: Comma-separated list of label names
+          description: Comma-separated list of label names to scope the board to.
+            Premium and Ultimate only.
           nullable: true
         weight:
           type: integer
-          description: The weight of the board
+          description: The weight to scope the board to. Premium and Ultimate only.
           nullable: true
     postApiV4ProjectsIdMlMlflowApi20MlflowRegisteredModelsCreateRequest:
       type: object
@@ -124777,7 +125751,7 @@ components:
         subscriptions_payment_form_per_hour_limit:
           type: integer
           description: 'Maximum number of payment form requests per hour per authenticated
-            user, or per IP address during identity verification. Default: `20`. Set
+            user, or per IP address during identity verification. Default: `35`. Set
             to `0` to disable the rate limit.'
           nullable: true
         subscriptions_validate_payment_method_per_hour_limit:
@@ -127000,11 +127974,11 @@ components:
           nullable: true
         archived:
           type: boolean
-          description: Whether the label is archived
+          description: Whether the label is archived. Default is `false`.
           nullable: true
         priority:
           type: integer
-          description: The priority of the label
+          description: The priority of the label. Must be `0` or greater.
           nullable: true
       required:
       - name
@@ -127047,8 +128021,9 @@ components:
           nullable: true
         priority:
           type: integer
-          description: The priority of the label. At least one of `new_name`, `color`,
-            `description`, `priority`, `archived` must be provided.
+          description: The priority of the label. Must be `0` or greater, or `null`
+            to remove the priority. At least one of `new_name`, `color`, `description`,
+            `priority`, `archived` must be provided.
           nullable: true
     putApiV4ProjectsIdLabelsNameRequest:
       type: object
@@ -127078,8 +128053,9 @@ components:
           nullable: true
         priority:
           type: integer
-          description: The priority of the label. At least one of `new_name`, `color`,
-            `description`, `priority`, `archived` must be provided.
+          description: The priority of the label. Must be `0` or greater, or `null`
+            to remove the priority. At least one of `new_name`, `color`, `description`,
+            `priority`, `archived` must be provided.
           nullable: true
     putApiV4ProjectsIdLabelsPromoteRequest:
       type: object
@@ -127108,7 +128084,7 @@ components:
           nullable: true
         archived:
           type: boolean
-          description: Whether the label is archived
+          description: Whether the label is archived. Default is `false`.
           nullable: true
       required:
       - name
@@ -127185,8 +128161,9 @@ components:
           nullable: true
         milestone_id:
           type: integer
-          description: The ID of an existing milestone. Exactly one of `label_id`,
-            `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.
+          description: The ID of an existing milestone. Premium and Ultimate only.
+            Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`,
+            `status_id` must be provided.
           nullable: true
         iteration_id:
           type: integer
@@ -127201,9 +128178,10 @@ components:
           nullable: true
         status_id:
           type: integer
-          description: ID of the status. Premium and Ultimate only. Exactly one of
-            `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id`
-            must be provided.
+          description: ID of the status. If the top-level group uses custom statuses,
+            use the ID of a custom status. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/557140)
+            in GitLab 19.6. Exactly one of `label_id`, `milestone_id`, `iteration_id`,
+            `assignee_id`, `status_id` must be provided.
           nullable: true
     putApiV4GroupsIdBoardsBoardIdListsListIdRequest:
       type: object
@@ -127695,7 +128673,7 @@ components:
       properties:
         name:
           type: string
-          description: The board name
+          description: The board name. Maximum 255 characters.
           nullable: true
       required:
       - name
@@ -127704,7 +128682,7 @@ components:
       properties:
         name:
           type: string
-          description: Name of the board.
+          description: Name of the board. Maximum 255 characters.
           nullable: true
         hide_backlog_list:
           type: boolean
@@ -127721,15 +128699,17 @@ components:
           nullable: true
         milestone_id:
           type: integer
-          description: The ID of a milestone to associate with board
+          description: The ID of a milestone to associate with board. Premium and
+            Ultimate only.
           nullable: true
         labels:
           type: string
-          description: Comma-separated list of label names
+          description: Comma-separated list of label names to scope the board to.
+            Premium and Ultimate only.
           nullable: true
         weight:
           type: integer
-          description: The weight of the board
+          description: The weight to scope the board to. Premium and Ultimate only.
           nullable: true
     postApiV4ProjectsIdBoardsBoardIdListsRequest:
       type: object
@@ -127741,8 +128721,9 @@ components:
           nullable: true
         milestone_id:
           type: integer
-          description: The ID of an existing milestone. Exactly one of `label_id`,
-            `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.
+          description: The ID of an existing milestone. Premium and Ultimate only.
+            Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`,
+            `status_id` must be provided.
           nullable: true
         iteration_id:
           type: integer
@@ -127757,9 +128738,10 @@ components:
           nullable: true
         status_id:
           type: integer
-          description: ID of the status. Premium and Ultimate only. Exactly one of
-            `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id`
-            must be provided.
+          description: ID of the status. If the top-level group uses custom statuses,
+            use the ID of a custom status. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/557140)
+            in GitLab 19.6. Exactly one of `label_id`, `milestone_id`, `iteration_id`,
+            `assignee_id`, `status_id` must be provided.
           nullable: true
     putApiV4ProjectsIdBoardsBoardIdListsListIdRequest:
       type: object
@@ -127862,7 +128844,8 @@ components:
           nullable: true
         branch:
           type: string
-          description: The name of the branch
+          description: The name of the branch. Defaults to the wiki repository default
+            branch.
           nullable: true
       required:
       - file
@@ -127942,7 +128925,8 @@ components:
           nullable: true
         branch:
           type: string
-          description: The name of the branch
+          description: The name of the branch. Defaults to the wiki repository default
+            branch.
           nullable: true
       required:
       - file
@@ -135337,7 +136321,7 @@ components:
           enum:
           - ios
           - macos
-          description: The device platform
+          description: The device platform. New registrations default to `ios`.
           nullable: true
         apns_environment:
           type: string
@@ -135368,7 +136352,9 @@ components:
           enum:
           - full
           - id_only
-          description: Whether notifications carry the full content or only identifiers
+          description: Whether notifications carry the full content or only identifiers.
+            `full` sends notification content in the push payload. `id_only` sends
+            only record identifiers. New registrations default to `full`.
           nullable: true
         content_key:
           type: string
@@ -135635,6 +136621,13 @@ components:
             `allow_collaboration`, `allow_maintainer_to_push`, `squash`, `target_branch`,
             `title`, `state_event`, `discussion_locked`, `merge_after` must be provided.
           nullable: true
+        lock_version:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+          description: The `lock_version` of the merge request when it was last read.
+            If the title or description changed after that, updates that change the
+            title or description return `409 Conflict`. If omitted, no check is performed.
         assignee_id:
           type: integer
           description: ID of the user to assign to the merge request. Set to `0` or
@@ -136101,7 +137094,9 @@ components:
           nullable: true
         discussion_to_resolve:
           type: string
-          description: ID of a discussion to resolve. Use in combination with `merge_request_to_resolve_discussions_of`.
+          description: ID of a discussion to resolve. This fills the issue with a
+            default description and marks the discussion as resolved. Use in combination
+            with `merge_request_to_resolve_discussions_of`.
           nullable: true
         iid:
           type: integer
@@ -136128,12 +137123,15 @@ components:
         milestone_id:
           type: integer
           description: Global ID of a milestone to assign to the issue. Set to `0`
-            or leave empty to unassign the milestone. Mutually exclusive with `milestone`.
+            or leave empty to unassign the milestone. To find the ID, retrieve an
+            issue that has the milestone assigned and use its `milestone.id` value.
+            Mutually exclusive with `milestone`.
           nullable: true
         milestone:
           type: string
           description: The title of a project or ancestor-group milestone to assign
-            the issue to. Mutually exclusive with `milestone_id`.
+            the issue to. The title is matched exactly and is case-sensitive. Mutually
+            exclusive with `milestone_id`.
           nullable: true
           maxLength: 255
         labels:
@@ -136144,7 +137142,8 @@ components:
             are assigned. `Any` means at least one label is assigned. `No+Label` (deprecated)
             means no labels are assigned. Set to an empty string to unassign all labels.
             If a label does not already exist, this creates a new project label and
-            assigns it to the issue. Predefined names are case-insensitive.
+            assigns it to the issue. Predefined names are case-insensitive. An issue
+            cannot have more than 100 labels.
           nullable: true
         add_labels:
           type: array
@@ -136152,7 +137151,7 @@ components:
             type: string
           description: Comma-separated label names to add to the issue. If a label
             does not already exist, this creates a new project label and assigns it
-            to the issue.
+            to the issue. An issue cannot have more than 100 labels.
           nullable: true
         remove_labels:
           type: array
@@ -136172,7 +137171,8 @@ components:
           nullable: true
         confidential:
           type: boolean
-          description: If `true`, the issue is confidential.
+          description: If `true`, the issue is confidential. If not set, a new issue
+            is not confidential.
         discussion_locked:
           type: boolean
           description: If `true`, locks the issue's discussion so only project members
@@ -136188,7 +137188,7 @@ components:
           - task
           - ticket
           description: 'The type of the issue. Accepts: issue, incident, test_case,
-            requirement, task, ticket'
+            requirement, task, ticket. Default is `issue` for new issues.'
           nullable: true
         severity:
           type: string
@@ -136203,7 +137203,8 @@ components:
           nullable: true
         weight:
           type: integer
-          description: The weight of the issue
+          description: The weight of the issue. Must be `0` or greater. Premium and
+            Ultimate only.
           nullable: true
         epic_id:
           type: integer
@@ -136246,6 +137247,13 @@ components:
             `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`,
             `epic_id`, `epic_iid` must be provided.
           nullable: true
+        lock_version:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+          description: The `lock_version` of the issue when it was last read. If the
+            title or description changed after that, updates that change the title
+            or description return `409 Conflict`. If omitted, no check is performed.
         description:
           type: string
           description: Description of the issue. Limited to 1,048,576 characters.
@@ -136279,21 +137287,23 @@ components:
         milestone_id:
           type: integer
           description: Global ID of a milestone to assign to the issue. Set to `0`
-            or leave empty to unassign the milestone. Mutually exclusive with `milestone`.
-            At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`,
-            `description`, `discussion_locked`, `due_date`, `start_date`, `labels`,
-            `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`,
-            `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid`
-            must be provided.
+            or leave empty to unassign the milestone. To find the ID, retrieve an
+            issue that has the milestone assigned and use its `milestone.id` value.
+            Mutually exclusive with `milestone`. At least one of `assignee_id`, `assignee_ids`,
+            `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`,
+            `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`,
+            `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`,
+            `epic_id`, `epic_iid` must be provided.
           nullable: true
         milestone:
           type: string
           description: The title of a project or ancestor-group milestone to assign
-            the issue to. Mutually exclusive with `milestone_id`. At least one of
-            `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`,
-            `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`,
-            `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`,
-            `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.
+            the issue to. The title is matched exactly and is case-sensitive. Mutually
+            exclusive with `milestone_id`. At least one of `assignee_id`, `assignee_ids`,
+            `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`,
+            `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`,
+            `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`,
+            `epic_id`, `epic_iid` must be provided.
           nullable: true
           maxLength: 255
         labels:
@@ -136304,11 +137314,12 @@ components:
             are assigned. `Any` means at least one label is assigned. `No+Label` (deprecated)
             means no labels are assigned. Set to an empty string to unassign all labels.
             If a label does not already exist, this creates a new project label and
-            assigns it to the issue. Predefined names are case-insensitive. At least
-            one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`,
-            `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`,
-            `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`,
-            `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.
+            assigns it to the issue. Predefined names are case-insensitive. An issue
+            cannot have more than 100 labels. At least one of `assignee_id`, `assignee_ids`,
+            `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`,
+            `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`,
+            `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`,
+            `epic_id`, `epic_iid` must be provided.
           nullable: true
         add_labels:
           type: array
@@ -136316,11 +137327,11 @@ components:
             type: string
           description: Comma-separated label names to add to the issue. If a label
             does not already exist, this creates a new project label and assigns it
-            to the issue. At least one of `assignee_id`, `assignee_ids`, `confidential`,
-            `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`,
-            `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`,
-            `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`,
-            `epic_iid` must be provided.
+            to the issue. An issue cannot have more than 100 labels. At least one
+            of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`,
+            `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`,
+            `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`,
+            `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.
           nullable: true
         remove_labels:
           type: array
@@ -136353,11 +137364,12 @@ components:
           nullable: true
         confidential:
           type: boolean
-          description: If `true`, the issue is confidential. At least one of `assignee_id`,
-            `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`,
-            `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`,
-            `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`,
-            `epic_id`, `epic_iid` must be provided.
+          description: If `true`, the issue is confidential. If not set, a new issue
+            is not confidential. At least one of `assignee_id`, `assignee_ids`, `confidential`,
+            `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`,
+            `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`,
+            `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`,
+            `epic_iid` must be provided.
         discussion_locked:
           type: boolean
           description: If `true`, locks the issue's discussion so only project members
@@ -136377,11 +137389,11 @@ components:
           - task
           - ticket
           description: 'The type of the issue. Accepts: issue, incident, test_case,
-            requirement, task, ticket. At least one of `assignee_id`, `assignee_ids`,
-            `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`,
-            `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`,
-            `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`,
-            `epic_id`, `epic_iid` must be provided.'
+            requirement, task, ticket. Default is `issue` for new issues. At least
+            one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`,
+            `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`,
+            `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`,
+            `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.'
           nullable: true
         severity:
           type: string
@@ -136400,11 +137412,12 @@ components:
           nullable: true
         weight:
           type: integer
-          description: The weight of the issue. At least one of `assignee_id`, `assignee_ids`,
-            `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`,
-            `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`,
-            `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`,
-            `epic_id`, `epic_iid` must be provided.
+          description: The weight of the issue. Must be `0` or greater. Premium and
+            Ultimate only. At least one of `assignee_id`, `assignee_ids`, `confidential`,
+            `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`,
+            `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`,
+            `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`,
+            `epic_iid` must be provided.
           nullable: true
         epic_id:
           type: integer
@@ -149600,13 +150613,13 @@ components:
         database:
           type: string
           enum:
-          - main
           - ci
-          - sec
-          - mr_diff
-          - pm
           - embedding
           - geo
+          - main
+          - mr_diff
+          - pm
+          - sec
           description: Database name for which the migration is skipped.
           nullable: true
           default: main
@@ -149982,13 +150995,13 @@ components:
         database:
           type: string
           enum:
-          - main
           - ci
-          - sec
-          - mr_diff
-          - pm
           - embedding
           - geo
+          - main
+          - mr_diff
+          - pm
+          - sec
           description: Name of the database.
           nullable: true
           default: main
@@ -149998,13 +151011,13 @@ components:
         database:
           type: string
           enum:
-          - main
           - ci
-          - sec
-          - mr_diff
-          - pm
           - embedding
           - geo
+          - main
+          - mr_diff
+          - pm
+          - sec
           description: Name of the database.
           nullable: true
           default: main
@@ -150014,13 +151027,13 @@ components:
         database:
           type: string
           enum:
-          - main
           - ci
-          - sec
-          - mr_diff
-          - pm
           - embedding
           - geo
+          - main
+          - mr_diff
+          - pm
+          - sec
           description: Name of the database.
           nullable: true
           default: main
@@ -150030,13 +151043,13 @@ components:
         database:
           type: string
           enum:
-          - main
           - ci
-          - sec
-          - mr_diff
-          - pm
           - embedding
           - geo
+          - main
+          - mr_diff
+          - pm
+          - sec
           description: Name of the database.
           nullable: true
           default: main

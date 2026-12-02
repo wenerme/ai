@@ -12,6 +12,8 @@ and Grafana allows you to query the data to display graphs.
 Prerequisites:
 
 - Administrator access.
+- Your own Grafana instance with
+  [Prometheus configured as a data source](../prometheus/_index.md#prometheus-as-a-grafana-data-source).
 
 After setting up Grafana, you can enable a link to access it from the
 GitLab sidebar:

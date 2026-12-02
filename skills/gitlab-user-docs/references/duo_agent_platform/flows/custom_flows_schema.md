@@ -62,7 +62,7 @@ Context:
 <resource_type>: <resource_web_url>
 ```
 
-For merge request and work item events, the context block also includes the action.
+For merge request and work item events, the context block also includes the action, except for  and .
 
 If the flow doesn't pass `context:goal` to a component, it doesn't use the instructions.
 
@@ -138,7 +138,8 @@ MergeRequest: https://gitlab.example.com/my-group/my-project/-/merge_requests/10
 Use the URL to identify the resource. Don't use the resource type, because the same issue can appear as `Issue` or `WorkItem`, depending on the event.
 
 > [!warning]
-> When the feature flag is enabled, `context:goal` contains the resource type and URL instead of the IID.
+> When the feature flag is enabled, or the automation has instructions, `context:goal` contains
+> the resource type and URL instead of the IID.
 > To keep your custom flows working, update any that read `context:goal` as an IID.
 
 ### Merge request and work item events
@@ -182,7 +183,8 @@ Action: approved
 Use the URL to identify the resource. Don't use the resource type, because the same issue can appear as `Issue` or `WorkItem`, depending on the event.
 
 > [!warning]
-> When the feature flag is enabled, `context:goal` contains the resource type and URL instead of the IID.
+> When the feature flag is enabled, or the automation has instructions, `context:goal` contains
+> the resource type and URL instead of the IID.
 > To keep your custom flows working, update any that read `context:goal` as an IID.
 
 ### Pipeline events
@@ -190,6 +192,8 @@ Use the URL to identify the resource. Don't use the resource type, because the s
 When a pipeline event triggers the flow, the full
 [pipeline event webhook payload](../../project/integrations/webhook_events.md#pipeline-events)
 is passed as the goal.
+If the automation has instructions, the goal is the instructions followed by a context block
+with the pipeline URL, instead of the payload.
 
 ## Optional top-level properties
 

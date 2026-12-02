@@ -1118,7 +1118,16 @@ Example response:
 
 - `state` attribute [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/191169) in GitLab 18.2.
 
-Returns information about the merge request that originally introduced a specific commit.
+Lists all merge requests associated with a specified commit.
+A merge request is associated with a commit when one of the following is true:
+
+- The commit is in the latest diff version of the merge request.
+- The commit is the merge commit or squash commit of the merge request.
+- GitLab created the commit by rebasing the merge request before the merge.
+
+The response can include more than one merge request and does not identify which one first
+introduced the commit.
+To return only merged merge requests, set `state` to `merged`.
 
 ```plaintext
 GET /projects/:id/repository/commits/:sha/merge_requests

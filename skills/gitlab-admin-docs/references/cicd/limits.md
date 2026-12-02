@@ -999,6 +999,12 @@ is limited for the entire instance. These limits are checked each time a new var
 If a new variable would cause the total number of variables to exceed the respective limit,
 the new variable is not created.
 
+The size of each variable value is limited separately. These size limits are shared
+by every kind of CI/CD variable, and are set under [Limit CI/CD variable values](#limit-cicd-variable-values).
+For group and project variables, GitLab checks them each time a variable value or type
+changes. A variable whose stored value is already over the limit keeps working until
+someone changes it.
+
 To update the `default` plan of one of these limits, in the
 [GitLab Rails console](../operations/rails_console.md#starting-a-rails-console-session) run the following command:
 

@@ -398,6 +398,7 @@ function transcribeTurn(
   return new Promise((resolve, reject) => {
     let itemID: string | undefined;
     const completed = new Map<string, string>();
+    const pendingDeltas = new Map<string, string[]>();
     const failed = new Set<string>();
     const timer = setTimeout(
       () => finish(new Error("Transcription timed out")),
@@ -415,12 +416,22 @@ function transcribeTurn(
     const onClose = () =>
       finish(new Error("Connection closed before transcription"));
     const onEvent = (event: RealtimeServerEvent) => {
-      if (
-        event.type === "conversation.item.input_audio_transcription.delta" &&
-        event.item_id === itemID
-      )
-        console.error(`Partial transcript (${event.item_id}): ${event.delta}`);
-      if (event.type === "input_audio_buffer.committed") itemID = event.item_id;
+      if (event.type === "conversation.item.input_audio_transcription.delta") {
+        const delta = event.delta ?? "";
+        if (!itemID) {
+          const deltas = pendingDeltas.get(event.item_id) ?? [];
+          deltas.push(delta);
+          pendingDeltas.set(event.item_id, deltas);
+        } else if (event.item_id === itemID) {
+          console.error(`Partial transcript (${event.item_id}): ${delta}`);
+        }
+      }
+      if (event.type === "input_audio_buffer.committed") {
+        itemID = event.item_id;
+        for (const delta of pendingDeltas.get(itemID) ?? [])
+          console.error(`Partial transcript (${itemID}): ${delta}`);
+        pendingDeltas.clear();
+      }
       if (
         event.type === "conversation.item.input_audio_transcription.completed"
       )
@@ -567,6 +578,7 @@ func transcribeTurn(ctx context.Context, conn *realtime.RealtimeConnection, audi
 	}
 	// Match the final transcript to the committed item, not event arrival order.
 	var itemID string
+	pendingDeltas := make(map[string][]string)
 	for {
 		event, err := conn.Recv(ctx)
 		if err != nil {
@@ -575,9 +587,15 @@ func transcribeTurn(ctx context.Context, conn *realtime.RealtimeConnection, audi
 		switch event.Type {
 		case "input_audio_buffer.committed":
 			itemID = event.OfInputAudioBufferCommittedEvent.ItemID
+			for _, delta := range pendingDeltas[itemID] {
+				fmt.Fprintf(os.Stderr, "Partial transcript (%s): %s\n", itemID, delta)
+			}
+			clear(pendingDeltas)
 		case "conversation.item.input_audio_transcription.delta":
 			delta := event.OfConversationItemInputAudioTranscriptionDeltaEvent
-			if itemID != "" && delta.ItemID == itemID {
+			if itemID == "" {
+				pendingDeltas[delta.ItemID] = append(pendingDeltas[delta.ItemID], delta.Delta)
+			} else if delta.ItemID == itemID {
 				fmt.Fprintf(os.Stderr, "Partial transcript (%s): %s\n", delta.ItemID, delta.Delta)
 			}
 		case "conversation.item.input_audio_transcription.completed":
@@ -667,15 +685,25 @@ try (http;
       RealtimeClientEvent.ofInputAudioBufferCommit(
           InputAudioBufferCommitEvent.builder().build()));
   String itemId = null;
+  var pendingDeltas = new java.util.ArrayList<RealtimeServerEvent>();
   while (true) {
     var event = connection.receive();
     if (event.error().isPresent())
       throw new IllegalStateException(event.error().orElseThrow().toString());
-    if (event.inputAudioBufferCommitted().isPresent())
+    if (event.inputAudioBufferCommitted().isPresent()) {
       itemId = event.inputAudioBufferCommitted().orElseThrow().itemId();
+      for (var pending : pendingDeltas) {
+        var delta = pending.conversationItemInputAudioTranscriptionDelta().orElseThrow();
+        if (delta.itemId().equals(itemId))
+          System.err.println(
+              "Partial transcript (" + delta.itemId() + "): " + delta.delta().orElse(""));
+      }
+      pendingDeltas.clear();
+    }
     if (event.conversationItemInputAudioTranscriptionDelta().isPresent()) {
       var delta = event.conversationItemInputAudioTranscriptionDelta().orElseThrow();
-      if (delta.itemId().equals(itemId))
+      if (itemId == null) pendingDeltas.add(event);
+      else if (delta.itemId().equals(itemId))
         System.err.println(
             "Partial transcript (" + delta.itemId() + "): " + delta.delta().orElse(""));
     }
@@ -787,12 +815,21 @@ client.realtime.connect_transcription do |connection|
   end
   connection.input_audio_buffer.commit
   state = {}
+  pending_deltas = []
   completed = connection.find do |event|
     case event
     when OpenAI::Realtime::InputAudioBufferCommittedEvent
       state[:item_id] = event.item_id
+      pending_deltas.each do |delta|
+        warn "Partial transcript (#{delta.item_id}): #{delta.delta}" if delta.item_id == state[:item_id]
+      end
+      pending_deltas.clear
     when OpenAI::Realtime::ConversationItemInputAudioTranscriptionDeltaEvent
-      warn "Partial transcript (#{event.item_id}): #{event.delta}" if state[:item_id] && event.item_id == state[:item_id]
+      if state[:item_id].nil?
+        pending_deltas << event
+      elsif event.item_id == state[:item_id]
+        warn "Partial transcript (#{event.item_id}): #{event.delta}"
+      end
     when OpenAI::Realtime::ConversationItemInputAudioTranscriptionCompletedEvent
       if state[:item_id] && event.item_id == state[:item_id]
         puts "Final transcript: #{event.transcript}"

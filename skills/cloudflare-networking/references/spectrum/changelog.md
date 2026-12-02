@@ -19,6 +19,23 @@ image: https://developers.cloudflare.com/spectrum/changelog/og.png?v=5372b6d8d48
 
 [Subscribe to RSS](https://developers.cloudflare.com/changelog/rss/spectrum.xml)
 
+## 2026-11-24
+
+
+**Connect clients that require ALPN to Spectrum applications**
+
+Clients that require Application-Layer Protocol Negotiation (ALPN) can now connect to Spectrum applications that terminate TLS at the edge. ALPN lets a client and server agree on an application protocol during the TLS handshake. Some clients refuse to connect without it, such as gRPC clients (`h2`) and PostgreSQL clients using direct TLS (`postgresql`).
+
+To turn it on, list the protocols your origin speaks, in order of preference, in the application's **Edge ALPN protocols** setting in the dashboard, or in `edge_alpn_protocols` with the [Spectrum API](https://developers.cloudflare.com/api/resources/spectrum/subresources/apps/methods/update/) or the Cloudflare CLI:
+
+```json
+"edge_alpn_protocols": ["h2"]
+```
+
+Cloudflare then rejects clients that offer none of the listed protocols, or no ALPN at all, before any data reaches your origin. Applications that do not set `edge_alpn_protocols` keep their current behavior.
+
+For details and requirements, refer to [ALPN](https://developers.cloudflare.com/spectrum/reference/configuration-options/#alpn).
+
 ## 2026-11-19
 
 

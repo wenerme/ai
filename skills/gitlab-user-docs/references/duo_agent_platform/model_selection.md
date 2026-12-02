@@ -23,6 +23,7 @@ or GitLab [removes the model](#removed-models) from the feature.
 - Default LLM for GitLab Duo Agentic Chat, GitLab Duo Developer, and all other agents [updated](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/merge_requests/7346) to Claude Sonnet 5.5 Gemini Enterprise Agent Platform on October 7, 2026.
 - Default LLM for Recommend Reviewers Flow [updated](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/merge_requests/7370) to Claude Haiku 5.5 Gemini Enterprise Agent Platform on October 8, 2026.
 - Default LLM for Business Logic Security Scan [updated](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/merge_requests/7534) to Claude Sonnet 5.5 Gemini Enterprise Agent Platform on October 19, 2026.
+- Default LLM for Security Review Flow [updated](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/merge_requests/8324) from Claude Sonnet 4.6 Gemini Enterprise Agent Platform to Claude Sonnet 5.5 Gemini Enterprise Agent Platform on November 25, 2026.
 
 This table lists the default model for each feature in the Agent Platform.
 
@@ -30,7 +31,7 @@ This table lists the default model for each feature in the Agent Platform.
 |-------|--------------|
 | GitLab Duo Agentic Chat | Claude Sonnet 5.5 Gemini Enterprise Agent Platform |
 | Code Review Flow[^earlier-code-review], [^review-levels] | Claude Sonnet 5.5 Gemini Enterprise Agent Platform |
-| Security Review Flow | Claude Sonnet 4.6 Gemini Enterprise Agent Platform |
+| Security Review Flow | Claude Sonnet 5.5 Gemini Enterprise Agent Platform |
 | Business Logic Security Scan | Claude Sonnet 5.5 Gemini Enterprise Agent Platform |
 | Recommend Reviewers Flow | Claude Haiku 5.5 Gemini Enterprise Agent Platform |
 | Vulnerability Context Flow | Claude Sonnet 5.5 Gemini Enterprise Agent Platform |
@@ -101,6 +102,7 @@ For Code Review Flow, different models are available for each [review level](flo
 - Gemini 4 Carbon and Gemini 4 Hydrogen [added](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/merge_requests/8014) as supported models for GitLab Duo Agentic Chat and all other agents on November 12, 2026.
 - GPT-6.2 Astra and GPT-6.2 Sol [added](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/merge_requests/8107) as supported models for GitLab Duo Agentic Chat and all other agents on November 17, 2026.
 - Gemini 4 Neon [added](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/merge_requests/8174) as a supported model for GitLab Duo Agentic Chat and all other agents on November 19, 2026.
+- Claude Sonnet 5 and Claude Sonnet 5.5 [added](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/merge_requests/8227) as supported models for Security Review Flow on November 24, 2026.
 
 This table lists the models you can select for Agentic Chat and other features in the Agent Platform.
 For Code Review Flow, see the previous table.
@@ -113,8 +115,8 @@ For Code Review Flow, see the previous table.
 | Claude Mythos 5.1[^model-subject-limited], [^mythos-availability] | No              | No           | Yes                  | No               | No                 | No       |
 | Claude Mythos 5.2[^model-subject-limited], [^mythos-availability] | No              | No           | Yes                  | No               | No                 | No       |
 | Claude Sonnet 4.6           | Yes             | Yes          | Yes                  | No               | Yes                | Yes      |
-| Claude Sonnet 5             | Yes             | No           | Yes                  | Yes              | No                 | Yes      |
-| Claude Sonnet 5.5           | Yes             | No           | Yes                  | Yes              | Yes                | Yes      |
+| Claude Sonnet 5             | Yes             | Yes          | Yes                  | Yes              | No                 | Yes      |
+| Claude Sonnet 5.5           | Yes             | Yes          | Yes                  | Yes              | Yes                | Yes      |
 | Claude Haiku 4.5            | Yes             | No           | No                   | Yes              | No                 | Yes      |
 | Claude Haiku 5.5            | Yes             | No           | No                   | Yes              | Yes                | Yes      |
 | Claude Opus 4.5             | Yes             | No           | No                   | No               | No                 | Yes      |

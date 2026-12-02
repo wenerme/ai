@@ -84,6 +84,8 @@ Validity checks support the following secret types:
 - GitLab incoming email tokens
 - GitLab feed tokens (v2)
 - GitLab pipeline trigger tokens
+- GitLab feature flags client tokens
+- GitLab workspace tokens
 
 **External service tokens:**
 
@@ -159,7 +161,7 @@ Validity checks for AWS IAM access key IDs, Google Cloud API keys, and Postman A
 work with any secret detection analyzer.
 GitLab validates all other external service token types, including token types added in the
 future, only when
-[GitLab Secret Scanning for Source Code](../secret_detection/gitlab_secret_scanner/_index.md)
+[GitLab Secret Scanning](../secret_detection/gitlab_secret_scanner/_index.md)
 detects the secret.
 
 Beamer API tokens are verified with requests that count against the key owner's monthly Beamer API

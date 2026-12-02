@@ -150,10 +150,8 @@ Implicit caching is enabled by default on all Gemini 2.5 and newer models. When 
 | Gemini 3.8 Flash (`gemini-3.8-flash`) | 4,096 | 90% (all tiers) | None |
 | Gemini 3.6 Flash (`gemini-3.6-flash`) | 4,096 | 90% (all tiers) | None |
 | Gemini 3.1 Pro Preview (`gemini-3.1-pro-preview`) | 4,096 | 90% (Standard, Priority), 80% (Flex, Batch) | None |
-| Gemini 2.5 Flash (`gemini-2.5-flash`) | 2,048 | 90% (Standard, Priority), 80% (Flex, Batch) | None |
-| Gemini 2.5 Pro (`gemini-2.5-pro`) | 2,048 | 90% (Standard, Priority), 80% (Flex, Batch) | None |
 
-Gemini 4, Gemini 3.8 Flash, and Gemini 3.6 Flash apply their full discount across Standard, Flex, Batch, and Priority tiers. On Gemini 3.1 Pro Preview, Gemini 2.5 Flash, and Gemini 2.5 Pro, the 90% discount applies to Standard and Priority tiers. On Flex and Batch tiers, those models bill cache hits at the Standard cached rate (80% off Flex and Batch input). For per-million-token rates across tiers, see [Pricing](/docs/pricing).
+Gemini 4, Gemini 3.8 Flash, and Gemini 3.6 Flash apply their full discount across Standard, Flex, Batch, and Priority tiers. On Gemini 3.1 Pro Preview, the 90% discount applies to Standard and Priority tiers. On Flex and Batch tiers, Gemini 3.1 Pro Preview bills cache hits at the Standard cached rate (80% off Flex and Batch input). For per-million-token rates across tiers, see [Pricing](/docs/pricing).
 
 Implicit caching is opportunistic and offers no guaranteed retention window or cost savings. Independent stateless requests that share an identical prefix (such as system instructions, tool definitions, and reference documents followed by different user messages) can share an implicit cache entry on Gemini 4 without extending a full earlier request.
 

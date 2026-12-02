@@ -300,23 +300,8 @@ limits, separate from the non-batch API calls.
 
   ---
 
-  * Gemini 2.5 Pro
-  * 5,000,000
-
-  ---
-
   * Gemini 2.5 Pro TTS
   * 25,000
-
-  ---
-
-  * Gemini 2.5 Flash
-  * 3,000,000
-
-  ---
-
-  * Gemini 2.5 Flash Preview
-  * 3,000,000
 
   ---
 
@@ -433,23 +418,8 @@ limits, separate from the non-batch API calls.
 
   ---
 
-  * Gemini 2.5 Pro
-  * 500,000,000
-
-  ---
-
   * Gemini 2.5 Pro TTS
   * 100,000
-
-  ---
-
-  * Gemini 2.5 Flash
-  * 400,000,000
-
-  ---
-
-  * Gemini 2.5 Flash Preview
-  * 400,000,000
 
   ---
 
@@ -566,23 +536,8 @@ limits, separate from the non-batch API calls.
 
   ---
 
-  * Gemini 2.5 Pro
-  * 1,000,000,000
-
-  ---
-
   * Gemini 2.5 Pro TTS
   * 1,000,000
-
-  ---
-
-  * Gemini 2.5 Flash
-  * 1,000,000,000
-
-  ---
-
-  * Gemini 2.5 Flash Preview
-  * 1,000,000,000
 
   ---
 

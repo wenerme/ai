@@ -3353,7 +3353,7 @@ Use Bearer Auth (header Authorization).
 
           - `"audio/pcma"`
 
-    - `noise_reduction: optional object { strength, type }`
+    - `noise_reduction: optional object { strength, type }  or null (default: null)`
 
       When you supply a `noise_reduction` object, you must set `type` to `near_field` or `far_field`.
       Set `noise_reduction` to `null` to turn off input audio noise reduction.
@@ -3646,7 +3646,7 @@ Use Bearer Auth (header Authorization).
 
         - `"audio/pcma"`
 
-  - `noise_reduction: optional object { strength, type }`
+  - `noise_reduction: optional object { strength, type }  or null (default: null)`
 
     When you supply a `noise_reduction` object, you must set `type` to `near_field` or `far_field`.
     Set `noise_reduction` to `null` to turn off input audio noise reduction.
@@ -5670,7 +5670,7 @@ Use Bearer Auth (header Authorization).
 
               The format of the input audio.
 
-            - `noise_reduction: optional object { strength, type }`
+            - `noise_reduction: optional object { strength, type }  or null (default: null)`
 
               When you supply a `noise_reduction` object, you must set `type` to `near_field` or `far_field`.
               Set `noise_reduction` to `null` to turn off input audio noise reduction.
@@ -6313,7 +6313,7 @@ Use Bearer Auth (header Authorization).
 
               The PCM audio format. Only a 24kHz sample rate is supported.
 
-            - `noise_reduction: optional object { strength, type }`
+            - `noise_reduction: optional object { strength, type }  or null (default: null)`
 
               Configuration for input audio noise reduction. This can be set to `null` to turn off.
               Noise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.
@@ -12655,7 +12655,7 @@ Use Bearer Auth (header Authorization).
 
             - `"audio/pcma"`
 
-      - `noise_reduction: optional object { strength, type }`
+      - `noise_reduction: optional object { strength, type }  or null (default: null)`
 
         When you supply a `noise_reduction` object, you must set `type` to `near_field` or `far_field`.
         Set `noise_reduction` to `null` to turn off input audio noise reduction.
@@ -14023,7 +14023,7 @@ Use Bearer Auth (header Authorization).
 
           - `"audio/pcma"`
 
-    - `noise_reduction: optional object { strength, type }`
+    - `noise_reduction: optional object { strength, type }  or null (default: null)`
 
       Configuration for input audio noise reduction. This can be set to `null` to turn off.
       Noise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.
@@ -14257,7 +14257,7 @@ Use Bearer Auth (header Authorization).
 
         - `"audio/pcma"`
 
-  - `noise_reduction: optional object { strength, type }`
+  - `noise_reduction: optional object { strength, type }  or null (default: null)`
 
     Configuration for input audio noise reduction. This can be set to `null` to turn off.
     Noise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.
@@ -14605,7 +14605,7 @@ Use Bearer Auth (header Authorization).
 
             - `"audio/pcma"`
 
-      - `noise_reduction: optional object { strength, type }`
+      - `noise_reduction: optional object { strength, type }  or null (default: null)`
 
         Configuration for input audio noise reduction. This can be set to `null` to turn off.
         Noise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.
@@ -20916,7 +20916,7 @@ Use Bearer Auth (header Authorization).
 
                 - `"audio/pcma"`
 
-          - `noise_reduction: optional object { strength, type }`
+          - `noise_reduction: optional object { strength, type }  or null (default: null)`
 
             When you supply a `noise_reduction` object, you must set `type` to `near_field` or `far_field`.
             Set `noise_reduction` to `null` to turn off input audio noise reduction.
@@ -21778,7 +21778,7 @@ Use Bearer Auth (header Authorization).
 
             The PCM audio format. Only a 24kHz sample rate is supported.
 
-          - `noise_reduction: optional object { strength, type }`
+          - `noise_reduction: optional object { strength, type }  or null (default: null)`
 
             Configuration for input audio noise reduction. This can be set to `null` to turn off.
             Noise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.
@@ -23308,7 +23308,7 @@ Content type: `application/json`
 
           - `"audio/pcma"`
 
-    - `noise_reduction: optional object { strength, type }`
+    - `noise_reduction: optional object { strength, type }  or null (default: null)`
 
       When you supply a `noise_reduction` object, you must set `type` to `near_field` or `far_field`.
       Set `noise_reduction` to `null` to turn off input audio noise reduction.
@@ -24234,7 +24234,7 @@ Content type: `multipart/form-data`
 
             - `"audio/pcma"`
 
-      - `noise_reduction: optional object { strength, type }`
+      - `noise_reduction: optional object { strength, type }  or null (default: null)`
 
         When you supply a `noise_reduction` object, you must set `type` to `near_field` or `far_field`.
         Set `noise_reduction` to `null` to turn off input audio noise reduction.
@@ -25312,7 +25312,7 @@ Content type: `application/json`
 
               - `"audio/pcma"`
 
-        - `noise_reduction: optional object { strength, type }`
+        - `noise_reduction: optional object { strength, type }  or null (default: null)`
 
           When you supply a `noise_reduction` object, you must set `type` to `near_field` or `far_field`.
           Set `noise_reduction` to `null` to turn off input audio noise reduction.
@@ -26174,7 +26174,7 @@ Content type: `application/json`
 
           The PCM audio format. Only a 24kHz sample rate is supported.
 
-        - `noise_reduction: optional object { strength, type }`
+        - `noise_reduction: optional object { strength, type }  or null (default: null)`
 
           Configuration for input audio noise reduction. This can be set to `null` to turn off.
           Noise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.

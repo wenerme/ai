@@ -198,10 +198,10 @@ gitaly['configuration'] = {
     hierarchy_root: 'gitaly',
     memory_bytes: 64424509440, # 60 GB
     cpu_shares: 1024,
-    cpu_quota_us: 400000 # 4 cores
+    cpu_quota_us: 400000, # 4 cores
     repositories: {
       count: 1000,
-      memory_bytes: 32212254720, # 20 GB
+      memory_bytes: 32212254720, # 30 GB
       cpu_shares: 512,
       cpu_quota_us: 200000, # 2 cores
       max_cgroups_per_repo: 2

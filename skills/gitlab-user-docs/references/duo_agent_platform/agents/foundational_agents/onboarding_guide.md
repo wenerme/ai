@@ -31,7 +31,7 @@ Before you can use the Onboarding Agent:
 ## Use the Onboarding Agent
 
 1. In the top bar, select **Search or go to** and find your project or group.
-1. On the GitLab Duo sidebar, select **Add new chat** ().
+1. On the GitLab Duo sidebar, select **New GitLab Duo Chat** ().
 1. From the dropdown list, select **Onboarding Agent**.
 
    A Chat conversation opens in the GitLab Duo sidebar on the right side of your screen.

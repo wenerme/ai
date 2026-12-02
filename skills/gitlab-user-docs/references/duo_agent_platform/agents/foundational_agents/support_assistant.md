@@ -28,7 +28,7 @@ Prerequisites:
 To use the Support Assistant:
 
 1. In the top bar, select **Search or go to** and find your project.
-1. In the GitLab Duo sidebar, select **Add new chat**
+1. In the GitLab Duo sidebar, select **New GitLab Duo Chat**
    ().
 1. From the dropdown list, select **Support Assistant**.
 

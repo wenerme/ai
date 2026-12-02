@@ -867,6 +867,8 @@ property:
 
 ## Retrieve a project issue
 
+- `lock_version` response attribute [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/639799) in GitLab 19.7.
+
 Retrieves a specified issue for a project.
 
 If the project is private or the issue is confidential, you need to provide credentials to authorize.
@@ -946,6 +948,7 @@ Example response:
    "created_at" : "2016-01-04T15:31:46.176Z",
    "closed_at" : null,
    "closed_by" : null,
+   "lock_version": 3,
    "subscribed": false,
    "user_notes_count": 1,
    "due_date": null,
@@ -1202,6 +1205,7 @@ For more information, see [content creation rate limits](../rate_limits/content_
 ## Update an issue
 
 - Rate limit [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268180) in GitLab 19.6 [with a feature flag](../administration/feature_flags/_index.md) named `work_item_update_rate_limit`. Disabled by default.
+- `lock_version` request and response attributes [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/639799) in GitLab 19.7.
 
 > [!flag]
 > The availability of the rate limit is controlled by a feature flag. For more information, see the history.
@@ -1251,6 +1255,7 @@ Supported attributes:
 | `epic_iid`     | integer | No | IID of the epic to add the issue to. Valid values are greater than or equal to 0. (deprecated, [scheduled for removal](https://gitlab.com/gitlab-org/gitlab/-/issues/35157) in API version 5). Premium and Ultimate only. |
 | `issue_type`   | string  | No       | Updates the type of issue. One of `issue`, `incident`, or `test_case`. |
 | `labels`       | string  | No       | Comma-separated label names for an issue. Set to an empty string to unassign all labels. If a label does not already exist, this creates a new project label and assigns it to the issue. The number of labels on an issue is limited. For more information, see [maximum number of labels on a work item](../administration/instance_limits.md#maximum-number-of-labels-on-a-work-item). |
+| `lock_version` | integer | No       | The `lock_version` of the issue when you last retrieved it. If the title or description changed after that, requests that change the title or description return `409 Conflict`. If not provided, the update is applied without this check. |
 | `milestone_id` | integer | No       | The global ID of a milestone to assign the issue to. Set to `0` or provide an empty value to unassign a milestone. Mutually exclusive with `milestone`.|
 | `milestone`    | string  | No       | The title of a project or ancestor-group milestone to assign the issue to. Matched exactly (case-sensitive). Mutually exclusive with `milestone_id`. |
 | `remove_labels`| string  | No       | Comma-separated label names to remove from an issue.                                                       |
@@ -1261,6 +1266,11 @@ Supported attributes:
 | `updated_at`   | string  | No       | When the issue was updated. Date time string, ISO 8601 formatted, for example `2016-03-11T03:45:40Z` (requires administrator or project owner rights). Empty string or null values are not accepted.|
 | `weight`       | integer | No       | The weight of the issue. Valid values are greater than or equal to 0. Premium and Ultimate only.           |
 {.sortable}
+
+The `lock_version` protects only the title and description. It increments only when one of them
+changes, so changes to other attributes, like labels or assignees, don't cause conflicts.
+If you receive a `409 Conflict`, retrieve the issue again and retry the update with the new
+`lock_version`. Label and state changes in the same request might already be applied.
 
 Example request:
 

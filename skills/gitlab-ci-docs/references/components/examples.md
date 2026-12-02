@@ -442,7 +442,7 @@ The CI/CD template migration involves the following steps:
    - Initialize the Go modules. Modify the URL for your CI/CD component path.
 
      ```shell
-     go mod init example.gitlab.com/components/golang
+     go mod init gitlab.example.com/components/golang
      ```
 
    - Create a `main.go` file with a main function, printing `Hello, CI/CD component` for example.

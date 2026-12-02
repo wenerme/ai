@@ -1031,7 +1031,7 @@ Released [o3-pro](https://developers.openai.com/api/docs/models/o3-pro), a versi
 
 Feature · API: v1/fine_tuning
 
-Added fine-tuning support with [direct preference optimization](https://developers.openai.com/api/docs/guides/direct-preference-optimization) for the models `gpt-4.1-2025-04-14`, `gpt-4.1-mini-2025-04-14`, and `gpt-4.1-nano-2025-04-14`.
+Added fine-tuning support with [direct preference optimization](https://developers.openai.com/api/docs/guides/model-optimization#fine-tuning-methods) for the models `gpt-4.1-2025-04-14`, `gpt-4.1-mini-2025-04-14`, and `gpt-4.1-nano-2025-04-14`.
 
 ### Jun 3
 
@@ -1183,7 +1183,7 @@ Added [`reasoning_effort` parameter](https://developers.openai.com/api/reference
 
 Added [`developer` message role](https://developers.openai.com/api/reference/resources/chat#chat-create-messages) for o1 model. Note that o1-preview and o1-mini do not support system or developer messages.
 
-Launched Preference Fine-tuning using [Direct Preference Optimization (DPO)](https://developers.openai.com/api/docs/guides/direct-preference-optimization).
+Launched Preference Fine-tuning using [Direct Preference Optimization (DPO)](https://developers.openai.com/api/docs/guides/model-optimization#fine-tuning-methods).
 
 Launched beta SDKs for Go and Java. [Learn more](https://developers.openai.com/api/docs/libraries).
 

@@ -81,7 +81,7 @@ Prerequisites:
 To use Chat in the GitLab UI:
 
 1. In the top bar, select **Search or go to** and find your project.
-1. On the GitLab Duo sidebar, select either **Add new chat** ()
+1. On the GitLab Duo sidebar, select either **New GitLab Duo Chat** ()
    or **Current GitLab Duo Chat** ().
 
    If you have selected a new chat, from the dropdown list, select an agent.
@@ -352,7 +352,7 @@ Your conversations synchronize across GitLab Duo Chat in the GitLab UI and your 
 1. Create a new Chat conversation:
    - In the GitLab UI, you can do either of the following:
      - To create a new conversation with a specific agent:
-       1. On the GitLab Duo sidebar, select **Add new chat** ().
+       1. On the GitLab Duo sidebar, select **New GitLab Duo Chat** ().
        1. From the dropdown list, select an agent.
      - To create a new conversation with the same agent as the existing conversation,
        in the message box, type `/new` and press <kbd>Enter</kbd> or select **Send**.
