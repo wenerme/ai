@@ -178,15 +178,34 @@ If this file is very large, GitLab SSH fast lookup can cause the bottleneck to b
 thus decreasing performance even further. Consider disabling
 [`UsePAM` in your `sshd_config`](https://linux.die.net/man/5/sshd_config) to avoid reading `/var/log/btmp` altogether.
 
-Running `strace` and `lsof` on a running `sshd: git` process returns debugging information.
-To get an `strace` on an in-progress Git over SSH connection for IP `x.x.x.x`, run:
+Running `strace` and `lsof` on the `git@notty` SSH process of a connection returns debugging information.
+To debug an in-progress Git over SSH connection from IP address `<client_ip_address>`:
 
-```plaintext
-sudo strace -s 10000 -p $(sudo netstat -tp | grep x.x.x.x | egrep 'ssh.*: git' | sed -e 's/.*ESTABLISHED *//' -e 's#/.*##')
-```
+1. Find the process IDs for the connection:
 
-Or get an `lsof` for a running Git over SSH process:
+   ```shell
+   sudo ss -tpn dst <client_ip_address>
+   ```
 
-```plaintext
-sudo lsof -p $(sudo netstat -tp | egrep 'ssh.*: git' | head -1 | sed -e 's/.*ESTABLISHED *//' -e 's#/.*##')
-```
+   The `Process` column lists two process IDs, for example
+   `users:(("sshd",pid=2828,fd=4),("sshd",pid=2809,fd=4))`.
+
+   In OpenSSH 9.8 and later, the process name is `sshd-session` instead of `sshd`.
+
+1. Find the process ID of the `git` user's session:
+
+   ```shell
+   ps -o pid,user,args -p <pid>,<pid>
+   ```
+
+   Use the process with `git@notty` in the `COMMAND` column, for example `sshd: git@notty` or
+   `sshd-session: git@notty`.
+
+   The other process is the `[priv]` process, owned by `root`.
+
+1. Run `strace` or `lsof` on that process ID:
+
+   ```shell
+   sudo strace -s 10000 -p <pid>
+   sudo lsof -p <pid>
+   ```

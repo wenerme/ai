@@ -61,6 +61,9 @@ hf buckets create my-bucket --private
 
 # Create a bucket under an organization
 hf buckets create my-org/shared-bucket
+
+# Create a bucket in a specific storage region (us or eu)
+hf buckets create my-org/shared-bucket --region eu
 ```
 
 ### From Python
@@ -76,7 +79,12 @@ create_bucket("my-bucket", private=True)
 
 # Create a bucket under an organization
 create_bucket("my-org/shared-bucket")
+
+# Create a bucket in a specific storage region ("us" or "eu")
+create_bucket("my-org/shared-bucket", region="eu")
 ```
+
+Without `--region` (`region` in Python), new buckets use the namespace's default [storage region](./storage-regions) (US by default). Choosing `us` or `eu` requires a [Team or Enterprise](https://huggingface.co/enterprise) plan.
 
 ### Changing visibility
 

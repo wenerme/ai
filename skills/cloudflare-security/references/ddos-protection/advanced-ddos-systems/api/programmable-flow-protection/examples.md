@@ -17,17 +17,17 @@ image: https://developers.cloudflare.com/ddos-protection/advanced-ddos-systems/a
 
 # Common API calls
 
-The following sections contain example requests for common API calls. For a list of available API endpoints, refer to [Endpoints](https://developers.cloudflare.com/ddos-protection/advanced-ddos-systems/api/programmable-flow-protection/#endpoints).
+The following sections contain example requests for common API calls. The examples read your [account ID](https://developers.cloudflare.com/fundamentals/account/find-account-and-zone-ids/) and [API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) from the `ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` environment variables, and the IDs of programs and rules from the `PROGRAM_ID` and `RULE_ID` environment variables. For a list of available API endpoints, refer to [Endpoints](https://developers.cloudflare.com/ddos-protection/advanced-ddos-systems/api/programmable-flow-protection/#endpoints).
 
 ## List all programs
 
-This example fetches all Programmable Flow Protection programs in the account.
+This example fetches all Programmable Flow Protection programs in the account. The `active` and `rules_count` fields are only accurate in list responses.
 
 *Requestbash*
 
 ```bash
-curl "https://api.cloudflare.com/client/v4/accounts/{account_id}/magic/programmable_flow_protection/configs/programs" \
---header "Authorization: Bearer <API_TOKEN>"
+curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/magic/programmable_flow_protection/configs/programs" \
+--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
 ```
 
 *Responsejson*
@@ -38,29 +38,38 @@ curl "https://api.cloudflare.com/client/v4/accounts/{account_id}/magic/programma
     {
       "id": "<PROGRAM_ID>",
       "name": "rate-limiter",
-      "status": "success",
+      "state": "success",
       "version": 1,
+      "active": true,
+      "rules_count": 1,
       "created_on": "<TIMESTAMP>",
       "modified_on": "<TIMESTAMP>"
     }
   ],
   "success": true,
   "errors": [],
-  "messages": []
+  "messages": [],
+  "result_info": {
+    "page": 1,
+    "per_page": 25,
+    "count": 1,
+    "total_count": 1,
+    "total_pages": 1
+  }
 }
 ```
 
 ## Upload a program
 
-This example uploads a new eBPF program written in C. The program source code is sent as the request body with `Content-Type: text/plain`.
+This example uploads a new program written in C. The request body is the program source code. Cloudflare compiles and verifies the program before it responds.
 
-Include the optional `X-Program-Name` header to specify a human-readable program name. If omitted, the API generates a UUID as the program name.
+Include the optional `X-Program-Name` header to specify a program name of up to 64 bytes. The name must be unique in the account. If omitted, the API uses the program ID as the program name.
 
 *Requestbash*
 
 ```bash
-curl "https://api.cloudflare.com/client/v4/accounts/{account_id}/magic/programmable_flow_protection/configs/programs" \
---header "Authorization: Bearer <API_TOKEN>" \
+curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/magic/programmable_flow_protection/configs/programs" \
+--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
 --header "Content-Type: text/plain" \
 --header "X-Program-Name: my-rate-limiter" \
 --data-binary "@/path/to/program.c"
@@ -73,7 +82,7 @@ curl "https://api.cloudflare.com/client/v4/accounts/{account_id}/magic/programma
   "result": {
     "id": "<PROGRAM_ID>",
     "name": "my-rate-limiter",
-    "status": "success",
+    "state": "success",
     "version": 1,
     "created_on": "<TIMESTAMP>",
     "modified_on": "<TIMESTAMP>"
@@ -84,34 +93,45 @@ curl "https://api.cloudflare.com/client/v4/accounts/{account_id}/magic/programma
 }
 ```
 
-If the program fails compilation or verification, the API returns a detailed error message:
+If the program does not compile or verify, the request still succeeds. The `state` field is `failed_compiler` or `failed_verifier`, and the `err_msg` field contains the compiler or verifier output:
 
-*Example error responsejson*
+*Response for a program that fails verificationjson*
 
 ```json
 {
-  "result": null,
-  "success": false,
-  "errors": [
-    {
-      "code": 1001,
-      "message": "Program verification failed: invalid memory access at line 42"
-    }
-  ],
+  "result": {
+    "id": "<PROGRAM_ID>",
+    "name": "my-rate-limiter",
+    "state": "failed_verifier",
+    "err_msg": "eBPF verification failed with error: exit status 1\nstdout: \nstderr: error: program failed verification: 41: Upper bound must be at most packet_size (valid_access(r1.offset-1, width=1) for read)\n",
+    "version": 1,
+    "created_on": "<TIMESTAMP>",
+    "modified_on": "<TIMESTAMP>"
+  },
+  "success": true,
+  "errors": [],
   "messages": []
 }
 ```
 
+For help with these errors, refer to [Troubleshooting](https://developers.cloudflare.com/ddos-protection/advanced-ddos-systems/programmable-flow-protection/troubleshooting/).
+
 ## Update a program
 
-This example updates an existing program with new source code. Each update creates a new version under the same program ID. Rules using the program remain pinned to their existing `program_version`. If the new program fails compilation or verification, the update fails and the existing version remains active.
+This example updates an existing program with new source code. Each update creates a new version under the same program ID. To also rename the program, include the `X-Program-Name` header. To only rename the program, send the header with an empty request body.
+
+Caution
+
+If the new version passes verification, every rule that uses the program switches to the new version immediately. For details, refer to [Program versions](https://developers.cloudflare.com/ddos-protection/advanced-ddos-systems/api/programmable-flow-protection/#program-versions).
+
+If the new version does not compile or verify and a rule uses the program, the request fails with error `1012` and the program does not change.
 
 *Requestbash*
 
 ```bash
 curl --request PATCH \
-"https://api.cloudflare.com/client/v4/accounts/{account_id}/magic/programmable_flow_protection/configs/programs/{program_id}" \
---header "Authorization: Bearer <API_TOKEN>" \
+"https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/magic/programmable_flow_protection/configs/programs/$PROGRAM_ID" \
+--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
 --header "Content-Type: text/plain" \
 --data-binary "@/path/to/updated-program.c"
 ```
@@ -122,8 +142,8 @@ curl --request PATCH \
 {
   "result": {
     "id": "<PROGRAM_ID>",
-    "name": "program",
-    "status": "success",
+    "name": "my-rate-limiter",
+    "state": "success",
     "version": 2,
     "created_on": "<TIMESTAMP>",
     "modified_on": "<TIMESTAMP>"
@@ -136,14 +156,14 @@ curl --request PATCH \
 
 ## Delete a program
 
-This example deletes a program. You cannot delete a program that is currently referenced by an active rule.
+This example deletes a program. You cannot delete a program that a rule uses, in any mode. Delete the rules or change their program first.
 
 *Requestbash*
 
 ```bash
 curl --request DELETE \
-"https://api.cloudflare.com/client/v4/accounts/{account_id}/magic/programmable_flow_protection/configs/programs/{program_id}" \
---header "Authorization: Bearer <API_TOKEN>"
+"https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/magic/programmable_flow_protection/configs/programs/$PROGRAM_ID" \
+--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
 ```
 
 *Responsejson*
@@ -164,8 +184,8 @@ This example fetches all Programmable Flow Protection rules in the account.
 *Requestbash*
 
 ```bash
-curl "https://api.cloudflare.com/client/v4/accounts/{account_id}/magic/programmable_flow_protection/configs/rules" \
---header "Authorization: Bearer <API_TOKEN>"
+curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/magic/programmable_flow_protection/configs/rules" \
+--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
 ```
 
 *Responsejson*
@@ -180,32 +200,40 @@ curl "https://api.cloudflare.com/client/v4/accounts/{account_id}/magic/programma
       "scope": "global",
       "name": "global",
       "mode": "enabled",
-      "expression": "",
+      "expression": "true",
       "created_on": "<TIMESTAMP>",
       "modified_on": "<TIMESTAMP>"
     }
   ],
   "success": true,
   "errors": [],
-  "messages": []
+  "messages": [],
+  "result_info": {
+    "page": 1,
+    "per_page": 25,
+    "count": 1,
+    "total_count": 1,
+    "total_pages": 1
+  }
 }
 ```
 
 ## Create a rule
 
-This example creates a Programmable Flow Protection rule with a global scope in monitoring mode.
+This example creates a Programmable Flow Protection rule with a global scope in monitoring mode. The expression `true` runs the program on all UDP packets. The `expression` field is required.
 
 *Requestbash*
 
 ```bash
-curl "https://api.cloudflare.com/client/v4/accounts/{account_id}/magic/programmable_flow_protection/configs/rules" \
---header "Authorization: Bearer <API_TOKEN>" \
+curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/magic/programmable_flow_protection/configs/rules" \
+--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
 --header "Content-Type: application/json" \
 --data '{
   "program_id": "<PROGRAM_ID>",
   "scope": "global",
   "name": "global",
-  "mode": "monitoring"
+  "mode": "monitoring",
+  "expression": "true"
 }'
 ```
 
@@ -220,7 +248,7 @@ curl "https://api.cloudflare.com/client/v4/accounts/{account_id}/magic/programma
     "scope": "global",
     "name": "global",
     "mode": "monitoring",
-    "expression": "",
+    "expression": "true",
     "created_on": "<TIMESTAMP>",
     "modified_on": "<TIMESTAMP>"
   },
@@ -234,13 +262,13 @@ Refer to [JSON objects](https://developers.cloudflare.com/ddos-protection/advanc
 
 ## Create a rule with regional scope
 
-This example creates a rule scoped to the Western Europe region with an expression filter.
+This example creates a rule scoped to the Western Europe region, with an expression that only matches traffic to one prefix.
 
 *Requestbash*
 
 ```bash
-curl "https://api.cloudflare.com/client/v4/accounts/{account_id}/magic/programmable_flow_protection/configs/rules" \
---header "Authorization: Bearer <API_TOKEN>" \
+curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/magic/programmable_flow_protection/configs/rules" \
+--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
 --header "Content-Type: application/json" \
 --data '{
   "program_id": "<PROGRAM_ID>",
@@ -276,14 +304,16 @@ Refer to [JSON objects](https://developers.cloudflare.com/ddos-protection/advanc
 
 ## Update a rule
 
-This example updates an existing rule's mode and pins it to version `2` of its program. If you omit `program_version`, the rule remains pinned to its existing version.
+You can update the `program_id`, `program_version`, `mode`, and `expression` fields of a rule. You cannot change the `scope` and `name` fields. To change them, create a new rule and delete the old one.
+
+This example switches an existing rule to enabled mode and sets it to version `2` of its program. If you omit `program_version`, the rule keeps its current version, unless you change `program_id`.
 
 *Requestbash*
 
 ```bash
 curl --request PATCH \
-"https://api.cloudflare.com/client/v4/accounts/{account_id}/magic/programmable_flow_protection/configs/rules/{rule_id}" \
---header "Authorization: Bearer <API_TOKEN>" \
+"https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/magic/programmable_flow_protection/configs/rules/$RULE_ID" \
+--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
 --header "Content-Type: application/json" \
 --data '{
   "mode": "enabled",
@@ -302,7 +332,7 @@ curl --request PATCH \
     "scope": "global",
     "name": "global",
     "mode": "enabled",
-    "expression": "",
+    "expression": "true",
     "created_on": "<TIMESTAMP>",
     "modified_on": "<TIMESTAMP>"
   },
@@ -310,6 +340,20 @@ curl --request PATCH \
   "errors": [],
   "messages": []
 }
+```
+
+To change the program of a rule, send the new `program_id`. The rule runs the current version of the new program, unless you also send `program_version`. Changing the program or program version of a rule resets the [state](https://developers.cloudflare.com/ddos-protection/advanced-ddos-systems/programmable-flow-protection/concepts/#state) of the rule.
+
+*Requestbash*
+
+```bash
+curl --request PATCH \
+"https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/magic/programmable_flow_protection/configs/rules/$RULE_ID" \
+--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+--header "Content-Type: application/json" \
+--data '{
+  "program_id": "<NEW_PROGRAM_ID>"
+}'
 ```
 
 Refer to [JSON objects](https://developers.cloudflare.com/ddos-protection/advanced-ddos-systems/api/programmable-flow-protection/json-objects/) for more information on the fields in the JSON body.
@@ -322,8 +366,8 @@ This example deletes an existing rule.
 
 ```bash
 curl --request DELETE \
-"https://api.cloudflare.com/client/v4/accounts/{account_id}/magic/programmable_flow_protection/configs/rules/{rule_id}" \
---header "Authorization: Bearer <API_TOKEN>"
+"https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/magic/programmable_flow_protection/configs/rules/$RULE_ID" \
+--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
 ```
 
 *Responsejson*
@@ -339,36 +383,31 @@ curl --request DELETE \
 
 ## Debug a program with PCAP
 
-This example runs a program against a PCAP file for debugging. The API returns an annotated PCAP file with the program verdict for each packet.
+This example runs the current version of a program against a packet capture. The response is a capture file in pcapng format, with the program verdict for each packet in a packet comment.
 
-The request body must contain the PCAP file in binary format. The API automatically detects the IP header offset based on the input PCAP. To override automatic detection, use the optional `ip_offset` query parameter to specify the number of bytes the IP header is offset by in each packet (for example, `14` for Ethernet frames).
+The `Content-Type` header must be `application/vnd.tcpdump.pcap`. The API detects the offset of the IP header for Ethernet, Linux cooked capture (SLL and SLL2), and raw IP captures. For other link types, set the `ip_offset` query parameter to the number of bytes before the IP header, from `0` to `255`.
 
 *Requestbash*
 
 ```bash
-curl "https://api.cloudflare.com/client/v4/accounts/{account_id}/magic/programmable_flow_protection/configs/programs/{program_id}/pcap" \
---header "Authorization: Bearer <API_TOKEN>" \
+curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/magic/programmable_flow_protection/configs/programs/$PROGRAM_ID/pcap" \
+--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
 --header "Content-Type: application/vnd.tcpdump.pcap" \
 --data-binary "@/path/to/input.pcap" \
---output output.pcap
+--output output.pcapng
 ```
 
-The output PCAP file contains the same packets as the input file, but with annotations on each packet. The Packet Comment annotation may contain:
-
-- Program return value: `CF_EBPF_PASS` or `CF_EBPF_DROP`
-- `Ignored`: if the incoming packet is not UDP
-- `Analytics tag`: the custom network analytics tag set by the program on this packet, if any
-- `Challenge packet`: the challenge packet emitted from the program back to the client, if any
+For the packet comments in the response, and the differences between the debug environment and Cloudflare's network, refer to [Debug with a packet capture](https://developers.cloudflare.com/ddos-protection/advanced-ddos-systems/programmable-flow-protection/test-programs/#debug-with-a-packet-capture).
 
 ## Get parameters
 
-This example fetches the account's parameter maps.
+This example fetches the account's parameter maps. Parameter maps must be enabled for your account.
 
 *Requestbash*
 
 ```bash
-curl "https://api.cloudflare.com/client/v4/accounts/{account_id}/magic/programmable_flow_protection/configs/parameters" \
---header "Authorization: Bearer <API_TOKEN>"
+curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/magic/programmable_flow_protection/configs/parameters" \
+--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
 ```
 
 *Responsejson*
@@ -403,8 +442,8 @@ This example replaces all of the account's parameter maps with a single IPv4 map
 
 ```bash
 curl --request PUT \
-"https://api.cloudflare.com/client/v4/accounts/{account_id}/magic/programmable_flow_protection/configs/parameters" \
---header "Authorization: Bearer <API_TOKEN>" \
+"https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/magic/programmable_flow_protection/configs/parameters" \
+--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
 --header "Content-Type: application/json" \
 --data '{
   "params": {
@@ -430,8 +469,8 @@ This example uses an IPv6 map with `u16` values.
 
 ```bash
 curl --request PUT \
-"https://api.cloudflare.com/client/v4/accounts/{account_id}/magic/programmable_flow_protection/configs/parameters" \
---header "Authorization: Bearer <API_TOKEN>" \
+"https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/magic/programmable_flow_protection/configs/parameters" \
+--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
 --header "Content-Type: application/json" \
 --data '{
   "params": {
@@ -457,8 +496,8 @@ This example writes `u64` values above `9007199254740991` as strings so that JSO
 
 ```bash
 curl --request PUT \
-"https://api.cloudflare.com/client/v4/accounts/{account_id}/magic/programmable_flow_protection/configs/parameters" \
---header "Authorization: Bearer <API_TOKEN>" \
+"https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/magic/programmable_flow_protection/configs/parameters" \
+--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
 --header "Content-Type: application/json" \
 --data '{
   "params": {
@@ -484,8 +523,8 @@ This example removes all of the account's parameter maps.
 
 ```bash
 curl --request PUT \
-"https://api.cloudflare.com/client/v4/accounts/{account_id}/magic/programmable_flow_protection/configs/parameters" \
---header "Authorization: Bearer <API_TOKEN>" \
+"https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/magic/programmable_flow_protection/configs/parameters" \
+--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
 --header "Content-Type: application/json" \
 --data '{
   "params": {}
@@ -501,5 +540,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ddos-protection/advanced-ddos-systems/api/programmable-flow-protection/examples/#page","headline":"Common API calls","description":"Example API requests for managing Programmable Flow Protection programs, rules, and parameter maps.","url":"https://developers.cloudflare.com/ddos-protection/advanced-ddos-systems/api/programmable-flow-protection/examples/","inLanguage":"en","image":"https://developers.cloudflare.com/ddos-protection/advanced-ddos-systems/api/programmable-flow-protection/examples/og.png?v=ed25b9329656ba65","dateModified":"2026-11-09","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["REST API"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ddos-protection/advanced-ddos-systems/api/programmable-flow-protection/examples/#page","headline":"Common API calls","description":"Example API requests for managing Programmable Flow Protection programs, rules, and parameter maps.","url":"https://developers.cloudflare.com/ddos-protection/advanced-ddos-systems/api/programmable-flow-protection/examples/","inLanguage":"en","image":"https://developers.cloudflare.com/ddos-protection/advanced-ddos-systems/api/programmable-flow-protection/examples/og.png?v=ed25b9329656ba65","dateModified":"2026-12-02","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["REST API"]}
 ```

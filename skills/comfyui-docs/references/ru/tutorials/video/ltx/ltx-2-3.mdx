@@ -1,0 +1,534 @@
+---
+title: "LTX-2.3 в ComfyUI: рабочие процессы для видео и аудио"
+description: "Используйте LTX-2.3 в ComfyUI: рабочие процессы для текста в видео, изображения в видео, FLF2V, видео по аудио, управления IC-LoRA и персонализации ID-LoRA."
+translationSourceHash: a1ba82c9
+translationFrom: tutorials/video/ltx/ltx-2-3.mdx
+translationBlockHashes:
+  "_intro": 2afce33d
+  "Key features": 3ddea9bd
+  "Getting started": 8bd36b77
+  "Choosing a template workflow": b1568fc8
+  "ComfyUI Native Workflows": 0a450aa5
+  "Prompting tips": f92227b7
+  "Resources": 3f045765
+---
+
+[LTX-2.3](https://huggingface.co/Lightricks/LTX-2.3) — последняя эволюция открытой модели генерации аудио и видео от Lightricks, которая теперь нативно поддерживается в ComfyUI. Развивая LTX-2, этот релиз приносит значительные улучшения качества мелких деталей, портретного видео, аудио, согласованности при генерации из изображения в видео, понимания промптов и рендеринга текста.
+
+В ComfyUI входят шесть нативных рабочих процессов для LTX-2.3, каждый из которых рассчитан на определённый режим генерации:
+
+- **Text-to-Video** (T2V): генерируйте видео по текстовым промптам
+- **Image-to-Video** (I2V): генерируйте видео по входному изображению
+- **FLF2V**: интерполируйте между начальным и конечным изображением
+- **Image-Audio-to-Video** (IA2V): генерируйте видео с синхронизацией губ по изображению и аудио
+- **IC-LoRA Union Control**: управляйте генерацией видео с помощью карт глубины, позы или контуров
+- **ID-LoRA**: генерируйте персонализированные видео с синхронизированным аудио по референсному изображению и аудиоклипу
+
+## Ключевые возможности
+
+- **Более мелкие детали**: новое латентное пространство и обновлённый VAE для более резких текстур, более чистых рёбер и более точной визуализации
+- **Поддержка портретной ориентации 9:16**: значительно улучшено качество вертикальных портретных видео
+- **Улучшенное аудио**: более чистый звук с уменьшенным шумом и улучшенной передачей диалогов
+- **Улучшенное преобразование изображения в видео**: более стабильное движение и меньше артефактов
+- **Более точное понимание промптов**: улучшенный текстовый энкодер для более точной интерпретации
+- **Нативная поддержка ComfyUI**: все рабочие процессы встроены, пользовательские узлы не требуются
+
+## Начало работы
+
+LTX-2.3 поддерживается в ComfyUI нативно. Чтобы начать:
+
+1. Обновите ComfyUI до последней версии
+2. Перейдите в **Библиотека шаблонов** > **Видео** и выберите любой рабочий процесс LTX-2.3
+3. Следуйте инструкциям во всплывающем окне, чтобы скачать модели и запустить рабочий процесс
+
+## Выбрать шаблонный рабочий процесс
+
+В **Template Library** > **Video** доступно шесть нативных шаблонов LTX-2.3 (это примеры, а не полный список).
+
+  
+    Текстовые промпты с улучшенным пониманием промптов и отрисовкой текста.
+  
+  
+    Анимация статичного изображения с более плавным движением.
+  
+  
+    Интерполяция между начальным и конечным изображением.
+  
+  
+    Видео с синхронизацией губ по изображению и аудиоклипу.
+  
+  
+    Управление с помощью видео глубины, позы, контуров или других направляющих.
+  
+  
+    Персонализированное видео с синхронизированным аудио по референсному изображению и голосу.
+  
+
+## Нативные рабочие процессы ComfyUI
+
+### LTX-2.3: текст в видео {#video_ltx2_3_t2v}
+
+Генерируйте видео из текстовых промптов с улучшенным пониманием промптов и рендерингом текста.
+
+<video controls className="w-full aspect-video" src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/video_ltx2_3_t2v.mp4"></video>
+
+[Предпросмотр рабочего процесса LTX-2.3: текст в видео]
+
+  
+    Открыть в Comfy Cloud
+  
+  
+    Скачайте JSON или найдите «LTX-2.3 T2V» в Библиотеке шаблонов
+  
+
+#### Загрузки моделей
+
+  
+    Поместите в <code>ComfyUI/models/checkpoints/</code>
+  
+  
+    Поместите в <code>ComfyUI/models/loras/</code>
+  
+  
+    Поместите в <code>ComfyUI/models/loras/</code>
+  
+  
+    Поместите в <code>ComfyUI/models/text_encoders/</code>
+  
+  
+    Поместите в <code>ComfyUI/models/latent_upscale_models/</code>
+  
+
+#### Хранение моделей
+
+```
+ComfyUI/
+├── 📂 models/
+│   ├── 📂 checkpoints/
+│   │   └── ltx-2.3-22b-dev-fp8.safetensors
+│   ├── 📂 loras/
+│   │   ├── ltx_2.3_22b_distilled_1.1_lora_dynamic_fro09_avg_rank_111_bf16.safetensors
+│   │   └── gemma-3-12b-it-abliterated_lora_rank64_bf16.safetensors
+│   ├── 📂 text_encoders/
+│   │   └── gemma_3_12B_it_fp4_mixed.safetensors
+│   └── 📂 latent_upscale_models/
+│       └── ltx-2.3-spatial-upscaler-x2-1.1.safetensors
+```
+
+#### Советы по составлению промптов
+
+1. **Основные действия**: описывайте события и действия по мере их развития во времени
+2. **Визуальные детали**: опишите все визуальные детали, которые вы хотите видеть в видео
+3. **Аудио**: опишите звуки и диалоги, необходимые для сцены
+
+---
+
+### LTX-2.3: изображение в видео {#video_ltx2_3_i2v}
+
+Генерируйте видео из входного изображения с улучшенной согласованностью движения.
+
+<video controls className="w-full aspect-video" src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/video_ltx2_3_i2v.mp4"></video>
+
+[Предпросмотр рабочего процесса LTX-2.3: изображение в видео]
+
+  
+    Открыть в Comfy Cloud
+  
+  
+    Скачайте JSON или найдите «LTX-2.3 I2V» в Библиотеке шаблонов
+  
+
+  
+    Скачайте стандартное входное изображение или используйте собственное.
+  
+
+#### Загрузки моделей
+
+Рабочий процесс I2V использует тот же набор моделей, что и текст в видео.
+
+  
+    Поместите в <code>ComfyUI/models/checkpoints/</code>
+  
+  
+    Поместите в <code>ComfyUI/models/loras/</code>
+  
+  
+    Поместите в <code>ComfyUI/models/loras/</code>
+  
+  
+    Поместите в <code>ComfyUI/models/text_encoders/</code>
+  
+  
+    Поместите в <code>ComfyUI/models/latent_upscale_models/</code>
+  
+
+#### Хранение моделей
+
+```
+ComfyUI/
+├── 📂 models/
+│   ├── 📂 checkpoints/
+│   │   └── ltx-2.3-22b-dev-fp8.safetensors
+│   ├── 📂 loras/
+│   │   ├── ltx_2.3_22b_distilled_1.1_lora_dynamic_fro09_avg_rank_111_bf16.safetensors
+│   │   └── gemma-3-12b-it-abliterated_lora_rank64_bf16.safetensors
+│   ├── 📂 text_encoders/
+│   │   └── gemma_3_12B_it_fp4_mixed.safetensors
+│   └── 📂 latent_upscale_models/
+│       └── ltx-2.3-spatial-upscaler-x2-1.1.safetensors
+```
+
+---
+
+### LTX-2.3: видео из первого и последнего кадра {#video_ltx2_3_flf2v}
+
+Интерполируйте между начальным и конечным изображением, чтобы получить плавный переход в видео.
+
+<video controls className="w-full aspect-video" src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/video_ltx2_3_flf2v.mp4"></video>
+
+[Предпросмотр рабочего процесса LTX-2.3 «первый и последний кадры в видео»]
+
+  
+    Открыть в Comfy Cloud
+  
+  
+    Скачайте JSON или найдите «LTX-2.3 FLF2V» в Библиотеке шаблонов
+  
+
+  
+    Первый кадр видео.
+  
+  
+    Последний кадр видео.
+  
+
+#### Загрузки моделей
+
+В рабочем процессе FLF2V используется distilled-чекпойнт вместо чекпойнта dev.
+
+  
+    Поместите в <code>ComfyUI/models/checkpoints/</code>
+  
+  
+    Поместите в <code>ComfyUI/models/text_encoders/</code>
+  
+
+#### Хранение моделей
+
+```
+ComfyUI/
+├── 📂 models/
+│   ├── 📂 checkpoints/
+│   │   └── ltx-2.3-22b-distilled-fp8.safetensors
+│   └── 📂 text_encoders/
+│       └── gemma_3_12B_it_fp4_mixed.safetensors
+```
+
+---
+
+### LTX-2.3: изображение и аудио в видео {#video_ltx2_3_ia2v}
+
+Загрузите изображение и аудиофайл, чтобы сгенерировать видео с синхронизацией движения губ.
+
+<video controls className="w-full aspect-video" src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/video_ltx2_3_ia2v.mp4"></video>
+
+[Предпросмотр рабочего процесса LTX-2.3 «Изображение и аудио в видео»]
+
+  
+    Открыть в Comfy Cloud
+  
+  
+    Скачать JSON или найти «LTX-2.3 IA2V» в библиотеке шаблонов
+  
+
+  
+    Референсное изображение говорящего персонажа.
+  
+  
+    Аудиодорожка для синхронизации губ.
+  
+
+#### Загрузки моделей
+
+Рабочий процесс IA2V использует тот же набор моделей, что и рабочий процесс «текст в видео».
+
+  
+    Поместите в <code>ComfyUI/models/checkpoints/</code>
+  
+  
+    Поместите в <code>ComfyUI/models/loras/</code>
+  
+  
+    Поместите в <code>ComfyUI/models/loras/</code>
+  
+  
+    Поместите в <code>ComfyUI/models/text_encoders/</code>
+  
+  
+    Поместите в <code>ComfyUI/models/latent_upscale_models/</code>
+  
+
+#### Хранение моделей
+
+```
+ComfyUI/
+├── 📂 models/
+│   ├── 📂 checkpoints/
+│   │   └── ltx-2.3-22b-dev-fp8.safetensors
+│   ├── 📂 loras/
+│   │   ├── ltx_2.3_22b_distilled_1.1_lora_dynamic_fro09_avg_rank_111_bf16.safetensors
+│   │   └── gemma-3-12b-it-abliterated_lora_rank64_bf16.safetensors
+│   ├── 📂 text_encoders/
+│   │   └── gemma_3_12B_it_fp4_mixed.safetensors
+│   └── 📂 latent_upscale_models/
+│       └── ltx-2.3-spatial-upscaler-x2-1.1.safetensors
+```
+
+---
+
+### LTX-2.3 IC-LoRA Union Control {#video_ltx2_3_ic_lora}
+
+Генерируйте видео LTX-2.3 с помощью IC-LoRA, используя выровненные управляющие входы, такие как карты глубины, поза или рёбра. IC-LoRA это in-context LoRA, обученная поверх LTX-2.3 и применяющая структурное управление на основе референсного видео. Она принимает управляющие сигналы от различных предобработчиков, включая карты глубины, рёбра Canny и скелеты поз. В этом рабочем процессе используется подграф для модульной обработки.
+
+![Превью LTX-2.3 IC-LoRA](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/video_ltx2_3_ic_lora-1.webp)
+
+  
+    Открыть в Comfy Cloud
+  
+  
+    Скачайте JSON или найдите «LTX-2.3 IC-LoRA» в библиотеке шаблонов
+  
+
+  В этом рабочем процессе для модульной обработки используется узел подграфа. Обратитесь к документации по подграфам, чтобы узнать, как настроить и расширить рабочий процесс.
+
+**Входные материалы**
+
+  
+    Видео-драйвер для извлечения управляющего сигнала.
+  
+  
+    Референсное изображение для стиля и содержимого.
+  
+
+#### Загрузки моделей
+
+  
+    Поместите в <code>ComfyUI/models/checkpoints/</code>
+  
+  
+    Поместите в <code>ComfyUI/models/loras/</code>
+  
+  
+    Поместите в <code>ComfyUI/models/loras/</code>
+  
+  
+    Поместите в <code>ComfyUI/models/text_encoders/</code>
+  
+  
+    Поместите в <code>ComfyUI/models/geometry_estimation/</code>
+  
+
+#### Хранение моделей
+
+```
+ComfyUI/
+├── 📂 models/
+│   ├── 📂 checkpoints/
+│   │   └── ltx-2.3-22b-distilled-fp8.safetensors
+│   ├── 📂 loras/
+│   │   ├── ltx-2.3-22b-ic-lora-union-control-ref0.5.safetensors
+│   │   └── gemma-3-12b-it-abliterated_lora_rank64_bf16.safetensors
+│   ├── 📂 text_encoders/
+│   │   └── gemma_3_12B_it_fp4_mixed.safetensors
+│   └── 📂 geometry_estimation/
+│       └── moge_2_vitl_normal_fp16.safetensors
+```
+
+---
+
+### Редактирование видео с помощью IC-LoRA
+
+Веса IC-LoRA не ограничиваются управлением генерацией. Библиотека шаблонов содержит готовые рабочие процессы LTX-2.3 IC-LoRA для редактирования существующего видео, и каждый из них запускается в Comfy Cloud или локально в ComfyUI. Чекпойнты IC-LoRA от сообщества, обученные на основе LTX-2.3 (например, семейство [LTX2.3-ICEdit-Insight](https://huggingface.co/joyfox/LTX2.3-ICEdit-Insight)), также совместимы с нативной моделью LTX-2.3.
+
+#### Удалить субтитры из видео
+
+Удалите субтитры, подписи, водяные знаки и другие текстовые наложения с видео:
+
+[Превью рабочего процесса LTX-2.3 Remove Subtitles]
+
+  
+    Открыть в Comfy Cloud
+  
+  
+    Скачать JSON или найти «Remove Subtitles» в Библиотеке шаблонов
+  
+
+Входные материалы
+
+Скачайте этот пример входного видео, чтобы попробовать рабочий процесс:
+
+  
+    Скачать пример входного видео
+  
+
+#### Удалить объект из видео
+
+Удалите конкретный объект с переднего плана видео, описав его в промпте:
+
+[Превью рабочего процесса LTX-2.3 Remove Object]
+
+  
+    Открыть в Comfy Cloud
+  
+  
+    Скачать JSON или найти «Remove Object» в Библиотеке шаблонов
+  
+
+Входные материалы
+
+Скачайте этот пример входного видео, чтобы попробовать рабочий процесс:
+
+  
+    Скачать пример входного видео
+  
+
+#### Восстановить архивную запись
+
+Восстановите старые или повреждённые архивные записи:
+
+[Превью рабочего процесса LTX-2.3 Restore Archival Footage]
+
+  
+    Открыть в Comfy Cloud
+  
+  
+    Скачать JSON или найти «Restore Archival» в Библиотеке шаблонов
+  
+
+Входные материалы
+
+Скачайте этот пример входного видео, чтобы попробовать рабочий процесс:
+
+  
+    Скачать пример входного видео
+  
+
+#### Видео-аутпейнтинг
+
+Расширьте видео в любом направлении с помощью IC-LoRA LTX-2.3 Video Outpainting:
+
+[Превью рабочего процесса LTX-2.3 Video Outpainting]
+
+  
+    Открыть в Comfy Cloud
+  
+  
+    Скачать JSON или найти «Video Outpainting» в Библиотеке шаблонов
+  
+
+Входные материалы
+
+Скачайте этот пример входного видео, чтобы попробовать рабочий процесс:
+
+  
+    Скачать пример входного видео
+  
+
+#### Бегающие глаза
+
+Примените LoRA Googlyeyes для LTX-2.3 к входному видео, чтобы у всех в кадре появились бегающие глаза:
+
+[Превью рабочего процесса LTX-2.3 Googly Eyes]
+
+  
+    Открыть в Comfy Cloud
+  
+  
+    Скачать JSON или найти «Googly Eyes» в библиотеке шаблонов
+  
+
+Входные материалы
+
+Скачайте пример входного видео, чтобы попробовать рабочий процесс:
+
+  
+    Скачать пример входного видео
+  
+
+Для IC-LoRA сообщества поместите редактирующий LoRA в `ComfyUI/models/loras/` и загрузите его с помощью загрузчика LoRA вместе с чекпойнтом LTX-2.3, затем запустите рабочий процесс, используя ваше видео в качестве входных данных и промпт, например:
+
+```text
+Remove subtitles, captions, and related text occlusions from the video, restoring a clean and natural underlying image.
+```
+
+---
+
+### LTX-2.3 ID LoRA {#video_ltx2_3_id_lora}
+
+Генерируйте персонализированные видео с синхронизированным аудио по текстовому промпту, референсному изображению и короткому аудиофрагменту. Использует ID-LoRA для адаптации внешнего вида и голоса человека в одной генеративной модели.
+
+<video controls className="w-full aspect-video" src="https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/video_ltx2_3_id_lora.mp4"></video>
+
+[Предпросмотр рабочего процесса LTX-2.3 ID LoRA]
+
+  
+    Открыть в Comfy Cloud
+  
+  
+    Скачайте JSON или найдите «LTX-2.3 ID-LoRA» в библиотеке шаблонов
+  
+
+  
+    Референсное изображение для внешнего вида персонажа.
+  
+  
+    Аудиофрагмент для клонирования голоса и синхронизации губ.
+  
+
+#### Загрузки моделей
+
+  
+    Поместите в <code>ComfyUI/models/checkpoints/</code>
+  
+  
+    Поместите в <code>ComfyUI/models/loras/</code>
+  
+  
+    Поместите в <code>ComfyUI/models/loras/</code>
+  
+  
+    Поместите в <code>ComfyUI/models/text_encoders/</code>
+  
+  
+    Поместите в <code>ComfyUI/models/latent_upscale_models/</code>
+  
+
+#### Хранение моделей
+
+```
+ComfyUI/
+├── 📂 models/
+│   ├── 📂 checkpoints/
+│   │   └── ltx-2.3-22b-dev-fp8.safetensors
+│   ├── 📂 loras/
+│   │   ├── ltx_2.3_22b_distilled_1.1_lora_dynamic_fro09_avg_rank_111_bf16.safetensors
+│   │   └── ltx-2.3-id-lora-talkvid-3k.safetensors
+│   ├── 📂 text_encoders/
+│   │   └── gemma_3_12B_it_fp4_mixed.safetensors
+│   └── 📂 latent_upscale_models/
+│       └── ltx-2.3-spatial-upscaler-x2-1.1.safetensors
+```
+## Советы по составлению промптов
+
+При написании промптов для LTX-2.3 сосредоточьтесь на подробных, хронологических описаниях действий и сцен:
+
+1. **Основные действия**: описывайте события и действия по мере их развития во времени
+2. **Визуальные детали**: описывайте все визуальные детали, которые должны появиться в видео
+3. **Аудио**: описывайте звуки и диалоги, необходимые для сцены
+
+## Ресурсы
+
+- [Модель на Hugging Face](https://huggingface.co/Lightricks/LTX-2.3)
+- [Репозиторий на GitHub](https://github.com/Lightricks/LTX-2)
+- [ComfyUI-LTXVideo](https://github.com/Lightricks/ComfyUI-LTXVideo/)
+- [Модель IC-LoRA](https://huggingface.co/Lightricks/LTX-2.3-22b-IC-LoRA-Union-Control)

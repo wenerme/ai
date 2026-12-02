@@ -1,0 +1,83 @@
+---
+title: "LTX-Video 0.9.5 в ComfyUI: T2V, I2V и управление кадрами"
+description: "Запустите LTX-Video 0.9.5 в ComfyUI: видео из текста и изображения, управление кадрами по начальному и конечному изображениям, скачивание модели и настройка."
+translationSourceHash: b4e3cee7
+translationFrom: tutorials/video/ltxv.mdx
+translationBlockHashes:
+  "_intro": 354083fd
+  "Multi Frame Control": 0fe2f937
+  "Image to Video": 1072ef32
+  "Text to Video": 664fc166
+  "Requirements": 4d0884e2
+---
+
+[LTX-Video](https://huggingface.co/Lightricks/LTX-Video) представляет собой очень эффективную видеомодель от Lightricks. Главное при работе с ней: давать модели длинные подробные промпты.
+
+## Многокадровое управление
+
+Позволяет управлять видео с помощью серии изображений. Вы можете скачать входные изображения: [начальный кадр](https://raw.githubusercontent.com/Comfy-Org/example_workflows/refs/heads/main/ltxv/multi-frame/house1.png) и [конечный кадр](https://raw.githubusercontent.com/Comfy-Org/example_workflows/refs/heads/main/ltxv/multi-frame/house2.png).
+
+[Многокадровое управление LTX-Video]
+
+Перетащите видео прямо в ComfyUI, чтобы запустить рабочий процесс.
+
+## Видео из изображения
+
+### LTXV Image to Video {#ltxv_image_to_video}
+
+Генерируйте видео из статичных изображений.
+
+[Предпросмотр рабочего процесса LTXV Image to Video]
+
+  
+    Открыть в Comfy Cloud
+  
+  
+    Скачайте JSON или найдите «LTXV Image to Video» в библиотеке шаблонов
+  
+
+**Входные материалы**
+
+Загрузите этот файл в соответствующий узел `LoadImage`:
+
+  
+    Узел `LoadImage` 78 · `ltxv_image_to_video_input_image.jpg`
+  
+
+<div style={{display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '1rem', alignItems: 'start'}}>
+  [ltxv_image_to_video_input_image.jpg]
+</div>
+
+Перетащите видео прямо в ComfyUI, чтобы запустить рабочий процесс.
+
+## Текст в видео
+
+### LTXV Text to Video {#ltxv_text_to_video}
+
+Генерируйте видео по текстовым промптам.
+
+[Предпросмотр рабочего процесса LTXV Text to Video]
+
+  
+    Открыть в Comfy Cloud
+  
+  
+    Скачать JSON или найдите «LTXV Text to Video» в Библиотеке шаблонов
+  
+
+Перетащите видео прямо в ComfyUI, чтобы запустить рабочий процесс.
+
+## Требования
+
+Скачайте следующие модели и поместите их в указанные ниже папки:
+
+  Скачайте и поместите в ComfyUI/models/checkpoints/
+
+  Скачайте и поместите в ComfyUI/models/text_encoders/
+
+```
+├── checkpoints/
+│   └── ltx-video-2b-v0.9.5.safetensors
+└── text_encoders/
+    └── t5xxl_fp16.safetensors
+```

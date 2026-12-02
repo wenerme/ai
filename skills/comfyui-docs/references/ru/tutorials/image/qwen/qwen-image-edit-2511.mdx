@@ -1,0 +1,165 @@
+---
+title: "Qwen-Image-Edit-2511 в ComfyUI: согласованное редактирование изображений"
+description: "Редактируйте изображения в ComfyUI с Qwen-Image-Edit-2511: устойчивость персонажей и групп, встроенные LoRA и замена материалов."
+translationSourceHash: 4824ce99
+translationFrom: tutorials/image/qwen/qwen-image-edit-2511.mdx
+---
+
+**Qwen-Image-Edit-2511** это улучшенная версия Qwen-Image-Edit-2509 с рядом доработок, среди которых заметно более высокая согласованность. Модель переносит уникальные возможности Qwen-Image по рендерингу текста на задачи редактирования, обеспечивая точную правку текста и одновременную работу со смыслом и внешним видом.
+
+**Ключевые улучшения в Qwen-Image-Edit-2511**:
+- **Уменьшение дрейфа изображения**: повышена стабильность при операциях редактирования
+- **Повышенная согласованность персонажей**: лучше сохраняются черты и визуальные характеристики при творческих правках
+- **Согласованность нескольких людей**: точное объединение изображений нескольких людей в цельные групповые кадры
+- **Встроенные возможности LoRA**: популярные LoRA сообщества включены прямо в базовую модель
+- **Улучшенная генерация промышленного дизайна**: лучше поддерживаются серийный дизайн промышленных изделий и замена материалов
+- **Усиленное геометрическое рассуждение**: прямая генерация вспомогательных линий построения для дизайна и разметки
+
+**Официальные ссылки**:
+- [Репозиторий GitHub](https://github.com/QwenLM/Qwen-Image)
+- [Hugging Face](https://huggingface.co/Qwen/Qwen-Image-Edit-2511)
+- [ModelScope](https://modelscope.cn/models/Qwen/Qwen-Image-Edit-2511)
+- [Технический отчёт](https://qianwen-res.oss-cn-beijing.aliyuncs.com/Qwen-Image/Qwen_Image.pdf)
+- [Блог](https://qwen.ai/blog?id=qwen-image-edit-2511)
+
+## Пример нативного рабочего процесса Qwen-Image-Edit-2511 в ComfyUI
+
+### Qwen Image Edit 2511: замена материалов {#image_qwen_image_edit_2511}
+
+Заменяйте материалы объектов (например, мебели), комбинируя референсные изображения с помощью Qwen-Image-Edit-2511.
+
+[Превью рабочего процесса Qwen-Image-Edit-2511]
+
+  
+    Открыть в Comfy Cloud
+  
+  
+    Скачайте JSON или найдите &quot;Qwen-Image-Edit-2511&quot; в Библиотеке шаблонов
+  
+
+**Входные материалы**
+
+Загрузите эти файлы в соответствующие узлы `LoadImage`:
+
+  
+    Узел `LoadImage` 41 · `leather_sofa.png`
+  
+  
+    Узел `LoadImage` 83 · `texture_fur.png`
+  
+
+<div style={{display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '1rem', alignItems: 'start'}}>
+  [leather_sofa.png]
+  [texture_fur.png]
+</div>
+
+**Пример результата**
+
+<div style={{display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '1rem', alignItems: 'start'}}>
+  [Входное изображение]
+  [Пример результата Qwen-Image-Edit-2511]
+</div>
+
+### 1. Файл рабочего процесса
+
+После обновления ComfyUI файл рабочего процесса можно найти в шаблонах или загрузить, перетащив превью рабочего процесса выше в окно ComfyUI.
+
+### 2. Загрузка моделей
+
+**Текстовые энкодеры**
+
+- [qwen_2.5_vl_7b_fp8_scaled.safetensors](https://huggingface.co/Comfy-Org/HunyuanVideo_1.5_repackaged/blob/main/split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors)
+
+**LoRA (необязательно, для ускорения за 4 шага через Lightning)**
+
+- [Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors](https://huggingface.co/lightx2v/Qwen-Image-Edit-2511-Lightning/blob/main/Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors)
+
+**Диффузионные модели**
+
+- [qwen_image_edit_2511_bf16.safetensors](https://huggingface.co/Comfy-Org/Qwen-Image-Edit_ComfyUI/blob/main/split_files/diffusion_models/qwen_image_edit_2511_bf16.safetensors)
+
+**VAE**
+
+- [qwen_image_vae.safetensors](https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/blob/main/split_files/vae/qwen_image_vae.safetensors)
+
+**Расположение моделей**
+
+```
+📂 ComfyUI/
+├── 📂 models/
+│   ├── 📂 text_encoders/
+│   │      └── qwen_2.5_vl_7b_fp8_scaled.safetensors
+│   ├── 📂 loras/
+│   │      └── Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors
+│   ├── 📂 diffusion_models/
+│   │      └── qwen_image_edit_2511_bf16.safetensors
+│   └── 📂 vae/
+│          └── qwen_image_vae.safetensors
+```
+
+### Qwen-Image-Edit-2511: несколько ракурсов с узлом 3D-камеры {#template_qwen_multiangle_app}
+
+Загрузите одно фото, облетите объект 3D-камерой, и Qwen-Image-Edit-2511 отрисует этот же объект с выбранного ракурса. Шаблон соединяет модель редактирования с LoRA для нескольких ракурсов, поэтому один входной кадр можно переснять с любого ракурса.
+
+[Превью рабочего процесса Qwen-Image-Edit-2511: несколько ракурсов]
+
+  
+    Открыть в Comfy Cloud
+  
+  
+    Скачайте JSON или найдите &quot;Generate Multiple Angles with 3D Camera Node&quot; в Библиотеке шаблонов
+  
+
+**Входной материал**
+
+Загрузите этот файл в узел `LoadImage`:
+
+  
+    `LoadImage` node 1
+  
+
+#### Управление углами камеры
+
+Узел **Compose Camera Angle Prompt** добавляет 3D-вьюпорт над полями углов. Выберите точку обзора во вьюпорте, и узел запишет описание кадра, например `front view eye-level shot medium shot`, в промпт рабочего процесса, так что вводить его вручную не нужно. Поля углов обновляются вслед за перемещением.
+
+- **Camera / Object**: режим **Camera** перемещает камеру вокруг объекта, режим **Object** смотрит через объектив и поворачивает сам объект.
+- **Horizontal angle, Vertical angle, Shot size**: именованные позиции: восемь положений по кругу от `Front` до `Front left`, четыре возвышения от `Low angle` до `High angle` и три размера кадра от `Wide shot` до `Close-up`. Перетаскивание в 3D-вьюпорте задаёт те же значения.
+- **Preview**: добавляет окно «картинка в картинке» с содержимым кадра камеры.
+
+Подключите изображение к необязательному входу изображения узла, чтобы показывать его на передней грани объекта: так левая и правая стороны остаются очевидными при облёте.
+
+Режим Turbo (`enable_turbo_mode`, элемент управления на узле подграфа) включён по умолчанию: 4 шага, CFG 1 и 4-шаговая Lightning LoRA. Отключите его, чтобы получить проход на 40 шагов с CFG 4 без Lightning LoRA.
+
+**Загрузка моделей для этого рабочего процесса**
+
+  
+    Разместите в <code>ComfyUI/models/diffusion_models/</code>
+  
+  
+    Разместите в <code>ComfyUI/models/text_encoders/</code>
+  
+  
+    Разместите в <code>ComfyUI/models/vae/</code>
+  
+  
+    qwen-image-edit-2511-multiple-angles-lora.safetensors размещается в <code>ComfyUI/models/loras/</code>
+  
+  
+    Разместите в <code>ComfyUI/models/loras/</code>
+  
+
+**Расположение моделей**
+
+```
+📂 ComfyUI/
+├── 📂 models/
+│   ├── 📂 diffusion_models/
+│   │   └── qwen_image_edit_2511_int8_convrot.safetensors
+│   ├── 📂 text_encoders/
+│   │   └── qwen_2.5_vl_7b_fp8_scaled.safetensors
+│   ├── 📂 vae/
+│   │   └── qwen_image_vae.safetensors
+│   └── 📂 loras/
+│       ├── qwen-image-edit-2511-multiple-angles-lora.safetensors
+│       └── Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors
+```

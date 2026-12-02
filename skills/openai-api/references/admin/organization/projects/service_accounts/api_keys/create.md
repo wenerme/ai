@@ -32,6 +32,28 @@ Content type: `application/json`
 
   API key scopes.
 
+- `spend_limit: optional object { currency, interval, threshold_amount }  or null`
+
+  The monthly hard spend limit for the new API key.
+
+  - `currency: "USD" (default: "USD")`
+
+    The currency for the threshold amount. Currently, only `USD` is supported.
+
+    - `"USD"`
+
+  - `interval: "month" (default: "month")`
+
+    The time interval for evaluating spend against the threshold. Currently, only `month` is supported.
+
+    - `"month"`
+
+  - `threshold_amount: integer`
+
+    The monthly hard spend limit amount, in USD cents.
+
+    `minimum: 1`
+
 ### Returns
 
 - `id: string`
@@ -63,6 +85,38 @@ Content type: `application/json`
   The Unix timestamp (in seconds) when the API key expires, or null if it does not expire.
 
   `format: unixtime`
+
+- `spend_limit: optional ProjectAPIKeySpendLimit or null`
+
+  The hard spend limit for this API key, or null if no limit is configured.
+
+  - `currency: "USD" (default: "USD")`
+
+    The currency for the threshold amount. Currently, only `USD` is supported.
+
+    - `"USD"`
+
+  - `enforcement: object { status }`
+
+    The current enforcement state of the hard spend limit.
+
+    - `status: "inactive" or "enforcing"`
+
+      The status is `enforcing` while the spend limit is blocking requests made with this API key, and `inactive` otherwise.
+
+      - `"inactive"`
+
+      - `"enforcing"`
+
+  - `interval: "month" (default: "month")`
+
+    The time interval for evaluating spend against the threshold. Currently, only `month` is supported.
+
+    - `"month"`
+
+  - `threshold_amount: integer`
+
+    The monthly hard spend limit amount, in USD cents.
 
 ### Example
 

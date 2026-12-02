@@ -246,7 +246,7 @@ If you want to add a new secret detection rule, you can [propose new detection r
 | GitLab pipeline trigger token in a trigger URL    | gitlab_pipeline_trigger_token_in_url          | Yes | No | Yes | Yes | Both |
 | GitLab runner authentication token                | gitlab_runner_auth_token                      | Yes | Yes | Yes | Yes | Both |
 | GitLab runner authentication token (routable)     | gitlab_runner_auth_token_routable             | Yes | Yes | Yes | Yes | Both |
-| GitLab runner controller token                    | gitlab_runner_controller_token                | Yes | No | Yes | No | None |
+| GitLab runner controller token                    | gitlab_runner_controller_token                | Yes | No | Yes | Yes | Both |
 | GitLab runner registration token                  | gitlab_runner_registration_token              | Yes | No | Yes | No | None |
 | GitLab SCIM OAuth token                           | gitlab_scim_oauth_token                       | Yes | Yes | No | Yes | Both |
 | GitLab session cookie                             | gitlab_session_cookie                         | Yes | No | No | No | None |

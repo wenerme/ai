@@ -342,7 +342,7 @@ Query text is limited to 1,000 characters.
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/608101) as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.
 
 Create a report of the load on the main database for a time range.
-Read the report in a terminal or save it to a file to share, for example, with GitLab Support.
+Read the report in a terminal or save it as a JSON file to attach to a support ticket.
 
 The report contains what the  tab shows
 for the time range and the following:
@@ -364,7 +364,7 @@ Prerequisites:
 
 - `pg_ash` installed.
 
-To create a report of the last hour, run the following task:
+To create a report of the last hour as text, run the following task:
 
 ### Linux package (Omnibus)
 
@@ -396,13 +396,14 @@ To change the report, add these variables after the name of the task:
 |--------------|-------------|
 | `FROM`       | Start of the time range. Format is ISO 8601 (`YYYY-MM-DDTHH:MM:SSZ`). |
 | `TO`         | End of the time range. Format is ISO 8601 (`YYYY-MM-DDTHH:MM:SSZ`). |
+| `FORMAT`     | `json` to create a JSON document. Default is `text`. |
 | `QUERY_TEXT` | `false` to leave query text out of the report. Default is `true`. |
 
-For example, to save a report of two hours to a file for a Linux package installation,
+For example, to save a report of two hours as a JSON file for a Linux package installation,
 run the following task:
 
 ```shell
-sudo gitlab-rake gitlab:db:pg_ash:report FROM=2026-01-31T14:00:00Z TO=2026-01-31T16:00:00Z > ash_report.txt
+sudo gitlab-rake gitlab:db:pg_ash:report FROM=2026-01-31T14:00:00Z TO=2026-01-31T16:00:00Z FORMAT=json > ash_report.json
 ```
 
 The task writes only the report to standard output and
@@ -414,18 +415,50 @@ A read of active session history or query text that takes too long is canceled.
 The task exits with status `1` when:
 
 - Part of the report cannot be read.
-  That part is listed under `Errors`.
+  That part is listed under `Errors` or under `errors` in a JSON document.
 - A variable is not valid.
 - The time range starts after the newest minute summary of `pg_ash`.
 
 The task exits with status `0` when `pg_ash` is not installed or GitLab cannot read its version.
 
-The report shows the timeline in at most 61 rows.
+The text report shows the timeline in at most 61 rows.
 For a time range longer than 61 minutes, the report groups the minutes into rows.
 Each row shows the average and the busiest minute of its group.
-When `pg_ash` reads hourly summaries for the time range, each row is an hour.
+To get every minute that has samples, use `FORMAT=json`.
+When `pg_ash` reads hourly summaries for the time range, each row is an hour in both formats.
 
-#### Sample output
+A JSON document has the following fields.
+The `legend` field explains the sections and values.
+
+| Field                      | Description |
+|----------------------------|-------------|
+| `schema_version`           | Version of the format. |
+| `generated_at`             | When the report was created. |
+| `gitlab_version`           | Version of GitLab. |
+| `postgresql_version`       | Version of PostgreSQL. |
+| `pg_ash_version`           | Installed version of `pg_ash`. |
+| `supported_pg_ash_version` | Version of `pg_ash` that this version of GitLab reads. |
+| `database`                 | Database that the report describes. |
+| `installed`                | Whether `pg_ash` is installed. |
+| `supported`                | Whether this version of GitLab reads the installed version of `pg_ash`. Absent when `pg_ash` is not installed. |
+| `message`                  | Why the document has no data. Present when `pg_ash` is not installed or not supported. |
+| `window`                   | Time range you asked for, time range the report read, and period that `pg_ash` covered. |
+| `data_quality`             | What limits the data, with warnings. |
+| `errors`                   | Parts of the report that could not be read. |
+| `read_duration_s`          | Seconds that each part took to read. |
+| `legend`                   | Explanation of the fields and values. |
+| `limits`                   | Most rows in each list, most characters of query text, and whether query text is included. |
+| `total_avg_aas`            | Load in the time range. |
+| `wait_event_types`         | Load in the time range by wait event type. |
+| `top_queries`              | Queries with the most load in the time range. |
+| `busiest_period`           | Busiest minutes in the time range, their load, and the queries behind it. |
+| `timeline`                 | Load by wait event type for each minute that has samples, or each hour when `pg_ash` reads hourly summaries. |
+
+The format can change while the feature is an experiment.
+Fields can be added at any time.
+The `schema_version` field changes when a field is removed or its meaning changes.
+
+#### Sample output as text
 
 ```plaintext
 Active session history report

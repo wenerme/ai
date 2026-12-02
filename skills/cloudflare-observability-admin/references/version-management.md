@@ -176,6 +176,20 @@ Image Transformations
 
 <summary>
 
+IP Access Rules
+
+</summary>
+
+- <a href="https://developers.cloudflare.com/waf/tools/ip-access-rules/">IP Access Rules</a> do not support Version Management.
+- Only IP Access Rules in **Version Zero** take effect, regardless of the version deployed to an environment.
+- To adjust IP Access Rules for the zone, configure them in **Version Zero**.
+
+</details>
+
+<details>
+
+<summary>
+
 Network Error Logging
 
 </summary>

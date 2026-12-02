@@ -22,6 +22,7 @@ View tutorials to help you get started with Cloudflare Network Firewall (formerl
 | Name | Last Updated | Difficulty |
 | --- | --- | --- |
 | [GraphQL Analytics](https://developers.cloudflare.com/cloudflare-network-firewall/tutorials/graphql-analytics/) | 5 years ago | Medium |
+| [Connect offices with Cloudflare WAN](https://developers.cloudflare.com/reference-architecture/implementation-guides/connect-offices-with-cloudflare-wan/) |  | Intermediate |
 
 Was this helpful?
 

@@ -1,0 +1,46 @@
+---
+title: "Обзор API Comfy Router"
+description: "Как работает API Comfy Router: один маршрут на каждый ID модели, а также руководства по моделям, схемам, очереди, ошибкам и счетам."
+translationSourceHash: cb493feb
+translationFrom: development/comfy-router/api.mdx
+---
+
+Выберите модель, изучите её схему и вызовите `POST /v2/models/{provider}/{model}`. Маршрут и аутентификация одинаковы для всех моделей. Каждая модель принимает собственное нативное тело запроса и возвращает собственный нативный результат.
+
+## Руководства
+
+  
+    Выведите каталог, пролистайте его и прочитайте запись одной модели.
+  
+  
+    Получите входную и выходную схему модели и прочитайте её результат.
+  
+  
+    Отправьте запуск сейчас, а затем опрашивайте, забирайте результат или отменяйте его позже.
+  
+  
+    Читайте ответы с ошибками и повторяйте запрос без повторного списания средств.
+  
+  
+    За что списываются средства, оплата при отказе по политике и сверка использования.
+  
+
+## Примеры для отдельных моделей
+
+- [Google Gemini](/ru/development/comfy-router/models/google/gemini/code)
+- [Nano Banana 2](/ru/development/comfy-router/models/google/nano-banana-2/code)
+- [Nano Banana 2 Lite](/ru/development/comfy-router/models/google/nano-banana-2-lite/code)
+- [Nano Banana Pro](/ru/development/comfy-router/models/google/nano-banana-pro/code)
+- [FLUX 1.1 Pro Ultra](/ru/development/comfy-router/models/black-forest-labs/flux-1-1-pro-ultra-image/code)
+- [FLUX Kontext](/ru/development/comfy-router/models/black-forest-labs/flux-1-kontext/code)
+- [FLUX Video Upscale](/ru/development/comfy-router/models/black-forest-labs/flux-video-upscale/code)
+- [FLUX 3 Video](/ru/development/comfy-router/models/black-forest-labs/flux-3-video/code)
+- [Ideogram 4](/ru/development/comfy-router/models/ideogram/ideogram-v4/code)
+
+## Далее
+
+- [Быстрый старт](/ru/development/comfy-router/quickstart): установка, вызов и сохранение изображения.
+- [Модели](/ru/development/comfy-router/models): просмотрите каталог и изучите примеры запросов для конкретных моделей.
+- [Заголовки](/ru/development/comfy-router/headers): аутентификация, идемпотентность, идентификаторы запросов и темп повторных попыток.
+- [Справочник API](/ru/development/comfy-router/reference): параметры эндпоинтов, схемы и коды ответов.
+- [Голос в реальном времени](/ru/development/comfy-router/realtime): откройте сессию Grok Voice через WebSocket с оплатой по секундам.

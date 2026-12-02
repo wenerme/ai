@@ -1192,6 +1192,15 @@ Artifact Registry role that can be assigned to a user.
 | `ARTIFACT_MANAGER` | Manage artifacts and repository configuration. |
 | `ARTIFACT_VIEWER` | Consume artifacts and browse the registry. |
 
+## `ArtifactRegistryRpmSigningKeyAlgorithm`
+
+Algorithm of an Artifact Registry RPM signing key.
+
+| Value | Description |
+| ----- | ----------- |
+| `RSA3072` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.RSA with a 3072-bit key. |
+| `RSA4096` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.RSA with a 4096-bit key. |
+
 ## `ArtifactRegistryTrialNotEligibleReason`
 
 Reason an organization cannot start an Artifact Registry trial.
@@ -6940,6 +6949,22 @@ Status of the readiness score evaluation for a work item.
 | `FAILED` | Indicates the flow failed after the plan was written, before a score was saved. |
 | `NOT_EVALUATED` | Indicates there is no score and the flow is not running, or it is running but has not written its plan yet. |
 
+## `WorkItemAiSessionBuildState`
+
+Build state of a work item, derived from its Developer flow sessions and their merge requests.
+
+| Value | Description |
+| ----- | ----------- |
+| `AWAITING_INPUT` | Indicates a session is waiting for user input. |
+| `CANCELED` | Indicates the latest session was stopped, or every merge request the sessions created was closed. |
+| `DEVELOPING` | Indicates a session is implementing the work item. |
+| `FAILED` | Indicates the latest session failed. |
+| `IN_REVIEW` | Indicates every open merge request the sessions created has reviewers. |
+| `MERGED` | Indicates every merge request the sessions created that was not closed is merged. |
+| `NEEDS_ATTENTION` | Indicates the sessions finished without creating a merge request. |
+| `READY_FOR_REVIEW` | Indicates an open merge request the sessions created has no reviewers. |
+| `UPDATING` | Indicates an update implementation session is running, or a session is updating an open merge request it started from. |
+
 ## `WorkItemAvailabilityAction`
 
 Action to apply to work item type availability.
@@ -7193,6 +7218,16 @@ The environment of a workflow.
 | `EXTERNAL` | External environment. |
 | `IDE` | Deprecated in GitLab 18.6. Renamed. Use `CHAT` instead. |
 | `WEB` | Deprecated in GitLab 18.6. Renamed. Use `AMBIENT` instead. |
+
+## `WorkforceLastSyncStatus`
+
+Result of the latest workforce hierarchy sync.
+
+| Value | Description |
+| ----- | ----------- |
+| `FAILED` | Latest sync failed. |
+| `NEVER_RUN` | No sync has finished yet. |
+| `SUCCESS` | Latest sync succeeded. |
 
 ## `WorkforceSyncDefectReason`
 

@@ -47,28 +47,52 @@ Configure your Wrangler file:
 ```jsonc
 {
 	"name": "email-routing-worker",
+	"main": "src/index.js",
 	// Set this to today's date
-	"compatibility_date": "2026-11-25",
+	"compatibility_date": "2026-12-02",
 }
 ```
 
 ```toml
 name = "email-routing-worker"
+main = "src/index.js"
 # Set this to today's date
-compatibility_date = "2026-11-25"
+compatibility_date = "2026-12-02"
 ```
 
 ## Basic routing worker
 
+Install [`postal-mime` ↗︎](https://www.npmjs.com/package/postal-mime) to parse incoming email messages:
+
+npmyarnpnpmbun
+
+```
+npm i postal-mime
+```
+
+```
+yarn add postal-mime
+```
+
+```
+pnpm add postal-mime
+```
+
+```
+bun add postal-mime
+```
+
+Save the following Worker code to `src/index.js`:
+
+*src/index.jsjavascript*
+
 ```javascript
-import * as PostalMime from "postal-mime";
+import PostalMime from "postal-mime";
 
 export default {
 	async email(message, env, ctx) {
 		// Parse the raw email message
-		const parser = new PostalMime.default();
-		const rawEmail = new Response(message.raw);
-		const email = await parser.parse(await rawEmail.arrayBuffer());
+		const email = await PostalMime.parse(message.raw);
 
 		console.log("Received email:", {
 			from: message.from,
@@ -117,36 +141,18 @@ Message-ID: <6114391943504294873000@ZSH-GHOSTTY>
 Hi there'
 ```
 
-The console shows the parsed email structure:
+The request returns `Worker successfully processed email`, and the Wrangler console logs the Worker output and simulated forwarding action:
 
-```json
-{
-	"headers": [
-		{
-			"key": "received",
-			"value": "from smtp.example.com (127.0.0.1) by cloudflare-email.com (unknown) id 4fwwffRXOpyR for <recipient@example.com>; Tue, 27 Aug 2024 15:50:20 +0000"
-		},
-		{ "key": "from", "value": "\"John\" <sender@example.com>" },
-		{ "key": "reply-to", "value": "sender@example.com" },
-		{ "key": "to", "value": "recipient@example.com" },
-		{ "key": "subject", "value": "Testing Email Workers Local Dev" },
-		{ "key": "content-type", "value": "text/html; charset=\"windows-1252\"" },
-		{ "key": "x-mailer", "value": "Curl" },
-		{ "key": "date", "value": "Tue, 27 Aug 2024 08:49:44 -0700" },
-		{
-			"key": "message-id",
-			"value": "<6114391943504294873000@ZSH-GHOSTTY>"
-		}
-	],
-	"from": { "address": "sender@example.com", "name": "John" },
-	"to": [{ "address": "recipient@example.com", "name": "" }],
-	"replyTo": [{ "address": "sender@example.com", "name": "" }],
-	"subject": "Testing Email Workers Local Dev",
-	"messageId": "<6114391943504294873000@ZSH-GHOSTTY>",
-	"date": "2024-08-27T15:49:44.000Z",
-	"html": "Hi there\n",
-	"attachments": []
+```txt
+Received email: {
+  from: 'sender@example.com',
+  to: 'recipient@example.com',
+  subject: 'Testing Email Workers Local Dev',
+  text: undefined,
+  html: 'Hi there\n'
 }
+[wrangler:info] Email handler forwarded message with
+  rcptTo: general@example.com
 ```
 
 ## Next steps
@@ -163,5 +169,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/email-service/observability/local-development/routing/#page","headline":"Test email routing locally","description":"Test Email Service routing Workers locally with simulated incoming emails.","url":"https://developers.cloudflare.com/email-service/observability/local-development/routing/","inLanguage":"en","image":"https://developers.cloudflare.com/email-service/observability/local-development/routing/og.png?v=17d6ff7e7dfc8640","dateModified":"2026-10-15","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/email-service/observability/local-development/routing/#page","headline":"Test email routing locally","description":"Test Email Service routing Workers locally with simulated incoming emails.","url":"https://developers.cloudflare.com/email-service/observability/local-development/routing/","inLanguage":"en","image":"https://developers.cloudflare.com/email-service/observability/local-development/routing/og.png?v=17d6ff7e7dfc8640","dateModified":"2026-12-02","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

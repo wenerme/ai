@@ -11,6 +11,7 @@ Business logic scanning uses an AI agent, the Business Logic Security Analyzer (
 - [Available on GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/262270) for instances that GitLab enables in GitLab 19.6.
 - [Available on GitLab Self-Managed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269040) in GitLab 19.6.
 - [Enabled on GitLab.com and GitLab Self-Managed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/270207) in GitLab 19.6. Feature flags `bl_security_analyzer` and `agentic_analyzer_security_ingestion` enabled by default.
+- Claude Fable 5.2 [added](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/merge_requests/8189) as a supported model on December 1, 2026.
 
 > [!flag]
 > The availability of this feature is controlled by a feature flag.
@@ -233,6 +234,11 @@ The scan reads these variables from the project's CI/CD settings when it starts.
   To change it,
   [select a model for a feature](../../duo_agent_platform/model_selection.md#select-a-model-for-a-feature).
   Claude Mythos models are available only for top-level groups that GitLab has enabled.
+  Claude Fable 5.2 is available without enablement, but it is subject to
+  [limited vendor-side data retention](../../gitlab_duo/data_usage.md#data-retention).
+  If you have a zero data retention requirement, use Claude Sonnet 5.5.
+  Claude Fable 5.2 uses more credits per call than Claude Sonnet 5.5.
+  For details, see [credit multipliers](../../../subscriptions/gitlab_credits.md#credit-multipliers).
 - On GitLab Self-Managed and GitLab Dedicated, the scan uses the model set for the instance.
   To change it,
   [select a model for the instance](../../../administration/gitlab_duo/model_selection.md#select-a-model-for-the-instance).

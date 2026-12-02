@@ -262,7 +262,7 @@ import {
 	useRealtimeKitClient,
 } from "@cloudflare/realtimekit-react";
 import {
-	RtkUIProvider,
+	RtkUiProvider,
 	defaultLanguage,
 	useLanguage,
 } from "@cloudflare/realtimekit-react-ui";
@@ -287,9 +287,9 @@ function App() {
 
 	return (
 		<RealtimeKitProvider value={meeting}>
-			<RtkUIProvider meeting={meeting} t={myLanguagePack}>
+			<RtkUiProvider meeting={meeting} t={myLanguagePack}>
 				{/* Your custom UI components */}
-			</RtkUIProvider>
+			</RtkUiProvider>
 		</RealtimeKitProvider>
 	);
 }
@@ -422,6 +422,10 @@ Here is the complete default language pack offered by RealtimeKit:
   "screenshare.min_preview": "Minimize Preview",
   "screenshare.max_preview": "Expand Preview",
   "screenshare.shared": "Your screen is being shared.",
+  "screenshare.visibility.none": "No one is viewing your screen.",
+  "screenshare.visibility.all": "Everyone is viewing your screen.",
+  "screenshare.visibility.not_viewing": "Not currently viewing:",
+  "screenshare.visibility.more": "More participants",
   "screenshare.start": "Share Screen",
   "screenshare.share_different_screen": "Share Different Screen",
   "screenshare.menu": "Screen Sharing",
@@ -703,8 +707,17 @@ Here is the complete default language pack offered by RealtimeKit:
   "transcript.off": "Turn off Transcripts",
   "transcript.on": "Turn on Transcripts",
   "settings.notification_sound": "Notification sound",
+  "mic_toggle.audio_devices": "Audio devices",
+  "camera_toggle.video_devices": "Video devices",
+  "camera_toggle.mirror_video": "Mirror my preview",
   "settings.microphone_input": "Microphone",
   "settings.speaker_output": "Speaker",
+  "not_found_microphone": "No microphone found",
+  "not_found_speaker": "No speaker found",
+  "not_found_camera": "No camera found",
+  "device_selector_permission_needed_microphone": "Microphone permission needed",
+  "device_selector_permission_needed_speaker": "Speaker permission needed",
+  "device_selector_permission_needed_camera": "Camera permission needed",
   "settings.mirror_video": "Mirror my Video",
   "settings.camera_off": "Camera is off",
   "dialog.close": "Close dialog",
@@ -717,6 +730,8 @@ Here is the complete default language pack offered by RealtimeKit:
   "notifications.request_to_join_rejected": "Request to join rejected",
   "notifications.accept": "Accept",
   "notifications.new_poll_created_by": "New poll created by",
+  "notifications.chat_message_edited": "edited a message",
+  "notifications.chat_message_deleted": "deleted a message",
   "notifications.connected_to": "Connected to",
   "notifications.plugin_switched_to": "Plugin switched to",
   "notifications.remote_control_requested": "has requested for remote control",
@@ -823,5 +838,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/realtime/realtimekit/humans/ui-kit/meeting-locale/#page","headline":"Meeting Locale","description":"Customize text and localize the RealtimeKit UI Kit meeting interface for different languages.","url":"https://developers.cloudflare.com/realtime/realtimekit/humans/ui-kit/meeting-locale/","inLanguage":"en","image":"https://developers.cloudflare.com/realtime/realtimekit/humans/ui-kit/meeting-locale/og.png?v=8f80148548031940","dateModified":"2026-10-19","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/realtime/realtimekit/humans/ui-kit/meeting-locale/#page","headline":"Meeting Locale","description":"Customize text and localize the RealtimeKit UI Kit meeting interface for different languages.","url":"https://developers.cloudflare.com/realtime/realtimekit/humans/ui-kit/meeting-locale/","inLanguage":"en","image":"https://developers.cloudflare.com/realtime/realtimekit/humans/ui-kit/meeting-locale/og.png?v=8f80148548031940","dateModified":"2026-12-02","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

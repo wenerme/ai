@@ -851,6 +851,12 @@ For instance and user applications, you can also use the
 [REST API](../../api/applications.md#create-an-application) to create the application.
 No REST API exists for group-owned applications, so you must use the group UI.
 
+To limit the tokens of a group-owned or instance-wide application to specific permissions,
+[declare fine-grained permissions](../../integration/oauth_provider.md#fine-grained-permissions-for-oauth-applications)
+when you create the application.
+Tokens from the application can use the GitLab MCP server only when the user permissions
+include the **MCP tool** resource with the **Execute** permission.
+
 > [!note]
 > The redirect URI registered on the OAuth application must exactly match the redirect URI
 > your MCP client sends during the OAuth flow.

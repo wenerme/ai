@@ -134,10 +134,12 @@ For `object_attributes.action`, use one of the following values for each scope:
   `unapproval`, or `merge`
 - `issue`: `open`, `close`, or `reopen`
 
-Merge request `update` events send a notification only for review requests, which are behind
-a [feature flag](../administration/feature_flags/_index.md) named `chat_notify_reviewer_change`.
-Disabled by default.
-When that flag is enabled, excluding `update` on `merge_request` also excludes review requests.
+Merge request `update` events send a notification only when
+[reviewers change](../user/project/integrations/gitlab_slack_application.md#trigger-notifications-for-reviewer-changes).
+These notifications are behind a [feature flag](../administration/feature_flags/_index.md)
+named `chat_notify_reviewer_change`. Disabled by default.
+When that flag is enabled, excluding `update` on `merge_request` also excludes
+reviewer change notifications.
 
 Empty values (`null`, `""`, `[]`) are not allowed.
 Email fields and label fields are not filterable.
@@ -1900,6 +1902,8 @@ GET /groups/:id/integrations/squash-tm
 
 ### Set up Telegram
 
+- `disable_link_previews` parameter [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/638505) in GitLab 19.7.
+
 Set up the Telegram integration for a group.
 
 ```plaintext
@@ -1917,6 +1921,7 @@ Parameters:
 | `notify_only_broken_pipelines` | boolean | no | Send notifications for broken pipelines. |
 | `notify_only_when_pipeline_status_changes` | boolean | no | Send notifications only when the pipeline status for the ref changes. |
 | `branches_to_be_notified` | string | no | Branches to send notifications for. Valid options are `all`, `default`, `protected`, and `default_and_protected`. The default value is `default`. |
+| `disable_link_previews` | boolean | no | Send notifications without link previews. |
 | `push_events` | boolean | yes | Enable notifications for push events. |
 | `issues_events` | boolean | yes | Enable notifications for issue events. |
 | `confidential_issues_events` | boolean | yes | Enable notifications for confidential issue events. |

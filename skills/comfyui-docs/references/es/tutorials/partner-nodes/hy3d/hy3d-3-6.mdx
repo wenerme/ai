@@ -1,0 +1,80 @@
+---
+title: "Hy3D 3.6 en ComfyUI: texto, imagen y multivista a 3D"
+description: "Genera modelos 3D texturizados con los nodos asociados Hy3D 3.6 de Tencent en ComfyUI desde texto, una imagen o hasta 4 vistas, con mapas PBR y texturas 8K."
+translationSourceHash: d61463e9
+translationFrom: tutorials/partner-nodes/hy3d/hy3d-3-6.mdx
+translationBlockHashes:
+  "_intro": 7687c20b
+  "Hy3D 3.6: Text to Model {#api_hunyuan3d_3_6_text_to_model}": fd905b39
+  "Hy3D 3.6: Image to Model {#api_hunyuan3d_3_6_image_to_model}": f1dad9cc
+  "Hy3D 3.6: Multiview to Model {#api_hunyuan3d_3_6_multiview_to_model}": 151202dc
+  "What to know": eca88870
+---
+
+Hy3D 3.6 es el modelo de generación 3D de Tencent, disponible en ComfyUI a través de los Nodos asociados. Construye una malla a partir de un prompt de texto, una sola imagen de vista frontal o hasta cuatro vistas: `Normal` devuelve una malla con textura y `Geometry` una sin textura. Cada ejecución devuelve una malla GLB. Con `generate_type` en `Normal` también devuelve un archivo OBJ y los mapas de textura como imágenes separadas. El OBJ no incluye el archivo de material, así que no lleva la textura.
+
+## Hy3D 3.6: Texto a modelo {#api_hunyuan3d_3_6_text_to_model}
+
+Describe el objeto en `prompt` y el nodo construye la malla. La plantilla escribe una descripción detallada del objeto y guarda el GLB, el OBJ con texturas y los mapas de textura.
+
+[Vista previa del flujo de trabajo Hy3D 3.6: Texto a modelo]
+
+  
+    Abrir en Comfy Cloud
+  
+  
+    Descarga el JSON o busca "Hy3D 3.6: Text to Model" en la Biblioteca de plantillas
+  
+
+## Hy3D 3.6: de imagen a modelo {#api_hunyuan3d_3_6_image_to_model}
+
+Crea un modelo a partir de una imagen de vista frontal. Conectar también `image_left`, `image_right` o `image_back` es opcional: más ángulos cubren el objeto de forma más completa.
+
+[Vista previa del flujo de trabajo Hy3D 3.6: de imagen a modelo]
+
+  
+    Abrir en Comfy Cloud
+  
+  
+    Descarga el JSON o busca "Hy3D 3.6: Image to Model" en la Biblioteca de plantillas
+  
+
+**Material de entrada**
+
+  
+    Carga la imagen en el nodo `LoadImage`. Es la vista frontal del objeto
+  
+
+## Hy3D 3.6: Multivista a modelo {#api_hunyuan3d_3_6_multiview_to_model}
+
+Cuatro vistas del mismo objeto dan la forma más completa, incluidas las zonas hundidas y ocultas que una sola vista frontal no puede ver.
+
+[Vista previa del flujo de trabajo Hy3D 3.6: Multivista a modelo]
+
+  
+    Abrir en Comfy Cloud
+  
+  
+    Descarga el JSON o busca "Hy3D 3.6: Multiview to Model" en la Biblioteca de plantillas
+  
+
+**Materiales de entrada**
+
+  
+    `image`, la vista frontal
+  
+  
+    `image_left`
+  
+  
+    `image_right`
+  
+  
+    `image_back`
+  
+
+## Qué debes saber
+
+- **Con textura o sin textura**: `generate_type` establecido en `Normal` devuelve una malla con textura. `Geometry` devuelve un GLB sin textura y se ejecuta más rápido.
+- **Opciones de textura**: con `Normal`, `texture_resolution` define 2k, 4k u 8k. `pbr` también devuelve mapas de metal, rugosidad y normales. `bake_lighting` quema el sombreado en la textura; déjalo desactivado para que el modelo se vuelva a iluminar correctamente en otra aplicación 3D.
+- **Número de caras**: `face_count` es un objetivo aproximado de 1000 a 2,000,000. El resultado puede diferir del número que establezcas.

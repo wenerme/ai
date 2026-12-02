@@ -22,6 +22,11 @@ For the maximum number of destinations and the rate limit on creating and updati
 GitLab can stream a single event more than once to the same destination. Use the `id` key in the payload to deduplicate
 incoming data.
 
+For Google Cloud Logging destinations, each log entry's `insertId` is the event `id`. If the event was created
+in the last day, the entry's `timestamp` is the time the event was created, and Cloud Logging uses these fields
+to remove duplicate entries from query results. Older events get the time Cloud Logging received them, and are
+not deduplicated. Logs exported from Cloud Logging, for example to BigQuery, can still contain duplicates.
+
 Audit events are sent using the POST request method protocol supported by HTTP.
 
 > [!warning]

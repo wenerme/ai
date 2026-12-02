@@ -489,6 +489,8 @@ Products
 
 [**Enterprise AI Vibe Coding Platform** Reference architecture for building a governed enterprise AI vibe coding platform on Cloudflare.](https://developers.cloudflare.com/reference-architecture/diagrams/ai/enterprise-ai-vibe-coding-platform/)
 
+[**Connect offices with Cloudflare WAN** Connect office networks to Cloudflare WAN with IPsec or GRE tunnels, Cloudflare One Appliance, or Cloudflare Network Interconnect, then configure routing, Sites, health monitoring, and security policies.](https://developers.cloudflare.com/reference-architecture/implementation-guides/connect-offices-with-cloudflare-wan/)
+
 [**Demonstrate an identity-gated edge with Tunnel** Run a minimal Tunnel and Access demonstration with a protected handler, browser positive controls, correlated logs, and explicit verification limits.](https://developers.cloudflare.com/reference-architecture/implementation-guides/identity-gated-edge/)
 
 [**When to use Snippets vs Workers** This guide helps you determine when to use Snippets or Workers on Cloudflare's global network.](https://developers.cloudflare.com/rules/snippets/when-to-use/)

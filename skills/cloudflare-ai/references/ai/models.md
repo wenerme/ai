@@ -23,7 +23,7 @@ is deprecated, removed, or not found. Choose an available model from the catalog
 
 Task TypesCapabilitiesProvidersAuthorsNewest first
 
-We found 322 modelsClear filters
+We found 324 modelsClear filters
 
 ## Compare models
 
@@ -794,6 +794,12 @@ Compare
 
 Compare
 
+[l<h3>audio-to-video</h3>lightricksImage-to-Video LTX Audio-to-Video turns a voice, song or music track into a video that moves to it. Give it a portrait and it lip-syncs the face to the audio; add a prompt and camera move to direct the scene. Powered by LTX-2.3 Pro, up to 4K, and as long as the audio (up to 20 seconds).](https://developers.cloudflare.com/ai/models/lightricks/audio-to-video/)
+
+- Third-party
+
+Compare
+
 [l<h3>ltx-2-3-fast</h3>lightricksText-to-Video Lightricks LTX-2.3 Fast is a low-cost video generation model for text-to-video and image-to-video, with synchronized audio, first-to-last frame control, portrait and landscape output up to 4K, and clips up to 20 seconds.](https://developers.cloudflare.com/ai/models/lightricks/ltx-2-3-fast/)
 
 - Third-party
@@ -807,6 +813,12 @@ Compare
 Compare
 
 [l<h3>ltx-2-5-fast</h3>lightricksText-to-Video Lightricks LTX-2.5 Fast is a fast video generation model for text-to-video and image-to-video workflows, with synchronized audio, configurable duration, resolution, and frame rate.](https://developers.cloudflare.com/ai/models/lightricks/ltx-2-5-fast/)
+
+- Third-party
+
+Compare
+
+[l<h3>ltx-2-retake</h3>lightricksvideo-to-video LTX-2 Retake re-generates a chosen section of an existing video from a text prompt: the picture, the soundtrack, or both, while the rest of the clip stays as it was. Powered by LTX-2.3 Pro, with 1080p landscape or portrait output.](https://developers.cloudflare.com/ai/models/lightricks/ltx-2-retake/)
 
 - Third-party
 

@@ -89,6 +89,8 @@ Each service that you create from the **Entity graph** tab has the following con
 - **Additional identifiers**: Up to three of `workload`, `service`, and `job`, when they’re consistent across the service’s deployments. Resources that carry these labels match the service.
 - **Annotations**: Record where the service came from: `servicemodel.ext.grafana.com/discovery-source` set to `knowledge-graph`, `servicemodel.ext.grafana.com/kg-entity-name` set to the graph name, and `servicemodel.ext.grafana.com/kg-observed-scopes` set to the scopes where the service was observed.
 
+To check later where a service came from, open the service and click **See details**. The **Discovery** section shows **Entity graph** and the graph name.
+
 Services created from the entity graph don’t have a description, team, attributes, or dependencies. The **Team label** column is for reference only. Service Center doesn’t assign that team as the service owner. To show on-call information and [respond to service issues from Service Center](https://grafana.com/docs/grafana-cloud/alerting-and-irm/service-center/escalate-to-irm/), edit each service and assign a team.
 
 ### Troubleshoot discovery from the entity graph
@@ -152,9 +154,7 @@ The list doesn’t include values that already belong to a service. A value belo
 
 To open **Discover services** and choose the label key, follow these steps:
 
-1. Navigate to **Alerts &amp; IRM** &gt; **Service Center** &gt; **Home** and click **Discover services**.
-
-   If your stack already has services, you can also click **Discover services** on the **Services** page.
+1. Navigate to **Alerts &amp; IRM** &gt; **Service Center** and click **Discover services**.
 2. If the **Entity graph** tab is open, click **Existing resources**.
 3. In **Label key**, select the label that identifies services on your resources, or type a custom key.
 
@@ -219,6 +219,9 @@ Each service that you create from the **Existing resources** tab has the followi
 - **Name**: The generated name, or the name you entered.
 - **Service identifier**: The label value, converted to a valid identifier. Service Center converts uppercase letters to lowercase, replaces any character other than a letter, number, or dash with a dash, and shortens the result to 63 characters. For example, `Payment_Gateway` becomes `payment-gateway`.
 - **Additional identifier**: The label key you selected and the original label value, for example `service_name` = `Payment_Gateway`. Resources that use the original value still match the service.
+- **Annotation**: `servicemodel.ext.grafana.com/discovery-source` set to `telemetry-sources`, which records that the service came from discovery.
+
+To check later where a service came from, open the service and click **See details**. The **Discovery** section shows **Existing resources**.
 
 The **Service identifier** can’t be changed after the service is created.
 

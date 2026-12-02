@@ -71,6 +71,7 @@ each hour from an IP address:
   [redirects to a GitLab Self-Managed or GitLab Dedicated instance](../../administration/settings/jira_cloud_app.md#gitlabcom-handling-of-branch-creation)
 - Requests from the [GitLab for Slack app](../project/integrations/gitlab_slack_application.md)
 - Requests that [trigger a pipeline with a pipeline trigger token](../../ci/triggers/_index.md)
+- Webhook deliveries that GitHub sends to a project with GitHub continuous sync enabled
 - [Alerts](../../operations/incident_management/integrations.md) that monitoring tools send to an
   alert integration endpoint
 

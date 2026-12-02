@@ -315,7 +315,7 @@ The following guide assumes that:
    ```
 
 1. Now that the PostgreSQL server is set up to accept remote connections, run
-   `netstat -plnt | grep 5432` to ensure that PostgreSQL is listening on port
+   `ss -plnt | grep 5432` to ensure that PostgreSQL is listening on port
    `5432` to the primary site's private address.
 1. A certificate was automatically generated when GitLab was reconfigured. This
    is used automatically to protect your PostgreSQL traffic from

@@ -85,7 +85,7 @@ Get a project's hard spend limit.
 
       - `string`
 
-      - `"inactive" or "enforcing"`
+      - `APIKeySpendLimitEnforcementStatus = "inactive" or "enforcing"`
 
         Whether the hard spend limit is currently enforcing.
 
@@ -227,7 +227,7 @@ Content type: `application/json`
 
       - `string`
 
-      - `"inactive" or "enforcing"`
+      - `APIKeySpendLimitEnforcementStatus = "inactive" or "enforcing"`
 
         Whether the hard spend limit is currently enforcing.
 
@@ -326,7 +326,7 @@ curl -X POST https://api.openai.com/v1/organization/projects/proj_abc/spend_limi
 
       - `string`
 
-      - `"inactive" or "enforcing"`
+      - `APIKeySpendLimitEnforcementStatus = "inactive" or "enforcing"`
 
         Whether the hard spend limit is currently enforcing.
 

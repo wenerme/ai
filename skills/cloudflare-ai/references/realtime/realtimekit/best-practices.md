@@ -19,6 +19,7 @@ image: https://developers.cloudflare.com/realtime/realtimekit/best-practices/og.
 
 - [Video resolution and simulcast](https://developers.cloudflare.com/realtime/realtimekit/best-practices/video-and-simulcast/)
 - [Content hints](https://developers.cloudflare.com/realtime/realtimekit/best-practices/content-hints/)
+- [Codec support](https://developers.cloudflare.com/realtime/realtimekit/best-practices/codec-support/)
 
 Was this helpful?
 

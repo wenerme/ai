@@ -19,17 +19,15 @@ image: https://developers.cloudflare.com/waf/change-log/scheduled-changes/og.png
 
 [Subscribe to RSS](https://developers.cloudflare.com/changelog/rss/waf.xml)
 
-## 2026-11-24
+## 2026-12-01
 
 
-**WAF Release - Scheduled changes for 2026-12-01**
+**WAF Release - Scheduled changes for 2026-12-08**
 
 | Announcement Date | Release Date | Release Behavior | Legacy Rule ID | Rule ID | Description | Comments |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2026-10-12 | 2026-12-01 | Log | N/A | ...5ea9966d | Broken Access Control - Directory Traversal (Beta) | This rule will be merged into the original rule "Broken Access Control - Directory Traversal" (ID: ...cb14ded8). |
-| 2026-11-03 | 2026-12-01 | Log | N/A | ...7178209b | Generic Rules - Dangerous File Upload | This is a new detection. |
-| 2026-11-24 | 2026-12-01 | Log | N/A | ...8c710a44 | Magento - Template Injection - CVE: [CVE-2026-103849 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-103849) | This is a new detection. |
-| 2026-11-24 | 2026-12-01 | Log | N/A | ...ba332ed3 | PHP - Code Injection #3 | This is a new detection. |
+| 2026-12-01 | 2026-12-08 | Log | N/A | ...c85ea8a1 | Microsoft ASP.NET - Deserialization - CVE: [CVE-2026-131914 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-131914) | This is a new detection. |
+| 2026-12-01 | 2026-12-08 | Log | N/A | ...6f1885f2 | Atlassian - Arbitrary File Access - CVE: [CVE-2026-21589 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-21589) - Beta | This rule will be merged into the original rule "Atlassian - Arbitrary File Access - CVE: [CVE-2026-21589 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-21589)" (ID: ...e919cd31). |
 
 For other WAF updates, refer to the [changelog](https://developers.cloudflare.com/waf/change-log/changelog/).
 

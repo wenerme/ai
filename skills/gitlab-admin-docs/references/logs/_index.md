@@ -261,10 +261,6 @@ search request. The same value is sent as the `property` of the `perform_search`
 returned it. Requests that log no `meta.search.request_id` emitted no `perform_search`
 event.
 
-> [!flag]
-> The availability of `meta.search.request_id` is controlled by the `search_relevancy_join_key`
-> feature flag. This flag is disabled by default.
-
 Requests that read or write secrets with the [GitLab Secrets Manager](../../ci/secrets/secrets_manager/_index.md)
 additionally log `openbao_calls` and `openbao_duration_s`, which correspond to:
 

@@ -4,17 +4,17 @@ Capture the intent, approach, and steps for a unit of work in a structured workp
 
 - Tier: Premium, Ultimate
 - Offering: GitLab.com, GitLab Self-Managed
-- Status: Experiment
+- Status: Beta
 
-- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/240718) in GitLab 19.0 [with a feature flag](../../administration/feature_flags/_index.md) named `workplan`. Disabled by default.
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/240718) as an [experiment](../../policy/development_stages_support.md#experiment) in GitLab 19.0 [with a feature flag](../../administration/feature_flags/_index.md) named `workplan`. Disabled by default.
 - Workplan widget [changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/250010) in GitLab 19.4.
 - **View** and **Implement** workplan actions in the GitLab Duo Agentic Chat empty state [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/252727) in GitLab 19.4.
 - Workplan actions in the GitLab Duo Agentic Chat empty state [removed](https://gitlab.com/gitlab-org/gitlab/-/work_items/626672) in GitLab 19.5.
+- [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/643046) from experiment to [beta](../../policy/development_stages_support.md#beta) in GitLab 19.7.
 
 > [!flag]
 > The availability of this feature is controlled by a feature flag.
 > For more information, see the history.
-> This feature is available for testing, but not ready for production use.
 
 A workplan is a structured Markdown document attached to a work item. It captures the intent,
 approach, and steps for a unit of work.
@@ -38,6 +38,8 @@ The widget has the following sections:
 - : The status of the workplan.
 - : The readiness level of the work item,
   or the status of its evaluation. It appears after the work item has a workplan.
+- : The status of the implementation.
+  It appears after GitLab Duo starts to implement the workplan.
 
 The workplan status is one of the following:
 
@@ -69,6 +71,8 @@ Prerequisites:
   foundational flows must also be turned on for the instance.
 - The  and  settings turned on
   for the project.
+- [Beta and experimental features turned on](../duo_agent_platform/turn_on_off.md#turn-on-beta-and-experimental-features)
+  for the top-level group. On GitLab Self-Managed, they must be turned on for the instance.
 
 For the steps to change these settings, see
 [turn foundational flows on or off](../duo_agent_platform/flows/foundational_flows/_index.md#turn-foundational-flows-on-or-off).
@@ -275,7 +279,6 @@ This action cannot be undone.
 > [!flag]
 > The availability of this feature is controlled by a feature flag.
 > For more information, see the history.
-> This feature is available for testing, but not ready for production use.
 
 Readiness shows how ready a work item is for GitLab Duo to
 [implement](#implement-a-workplan-with-gitlab-duo).
@@ -325,7 +328,6 @@ description and to the workplan steps.
 > [!flag]
 > The availability of this feature is controlled by a feature flag.
 > For more information, see the history.
-> This feature is available for testing, but not ready for production use.
 
 The decision log is a record of the decisions made about a work item. It keeps the reason for
 each decision next to the work item, so the history is not lost in chat or in comment threads.
@@ -380,6 +382,96 @@ To implement a workplan with GitLab Duo, use one of the following methods:
 - Open the workplan, then implement it from the panel:
   1. On the work item, in the Implementation widget, select .
   1. In the panel, select .
+
+While an implementation is in progress or complete,
+does not appear, so you cannot start a second implementation at the same time.
+
+### Implementation status
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/638199) in GitLab 19.7 [with a feature flag](../../administration/feature_flags/_index.md) named `workplan`. Disabled by default.
+
+> [!flag]
+> The availability of this feature is controlled by a feature flag.
+> For more information, see the history.
+
+After you implement a workplan with GitLab Duo, the Implementation widget shows the
+implementation status.
+
+In the  section, the status is one of the following:
+
+- : The implementation has started and is not complete.
+- : The implementation session failed.
+- : The implementation session was stopped,
+  or all merge requests from the implementation were closed.
+- : All merge requests from the implementation are merged.
+- : GitLab Duo regenerates the workplan.
+  When GitLab Duo needs your input, the status changes to .
+
+The  section shows the status of the implementation:
+
+- : GitLab Duo writes the code for a new merge request.
+- : GitLab Duo updates an open merge request.
+- : GitLab Duo needs your input in the session to continue.
+- : The session ended without a merge request.
+  To find out why, view the session.
+- : At least one open merge request has no reviewers.
+- : All open merge requests have reviewers.
+- : All merge requests are merged.
+
+The  section does not appear when the implementation fails or is canceled.
+
+To view the session for an implementation that is in progress or needs attention,
+in the  section, select  ().
+When the implementation fails, or GitLab Duo regenerates the workplan, the icon appears
+next to the status in the  section.
+
+When GitLab Duo has created merge requests, the  section links to them,
+except when the status is  or :
+
+- For one merge request, select .
+- For more than one merge request, select the number of merge requests to go to the
+   section of the work item.
+
+While an implementation is in progress or complete, the readiness level is hidden.
+When the implementation is canceled, the readiness level and
+ appear again.
+When the implementation fails, the readiness level appears again, and
+ appears only if you cannot restart the failed session.
+
+When the implementation is complete, you cannot regenerate the workplan.
+
+### Update an implementation
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/638203) in GitLab 19.7 [with a feature flag](../../administration/feature_flags/_index.md) named `workplan`. Disabled by default.
+
+> [!flag]
+> The availability of this feature is controlled by a feature flag.
+> For more information, see the history.
+
+After you change the workplan, GitLab Duo can update the merge requests from the implementation.
+GitLab Duo pushes the changes to the source branches of the open merge requests.
+If a change affects a merged merge request, GitLab Duo opens a new merge request.
+
+Prerequisites:
+
+- The Developer, Maintainer, or Owner role for the project.
+- GitLab Duo Agent Platform remote flows turned on.
+- [Developer Flow](../project/merge_requests/developer.md) turned on for the top-level
+  group and the project. For more information, see
+  [turn foundational flows on or off](../duo_agent_platform/flows/foundational_flows/_index.md#turn-foundational-flows-on-or-off).
+- A  status of
+  or .
+- No GitLab Duo session running for the work item.
+- Changes to the workplan after the latest implementation session started.
+
+To update an implementation:
+
+1. On the work item, in the Implementation widget, next to the  section,
+   select the vertical ellipsis ().
+1. Select .
+
+While GitLab Duo updates the merge requests, the  status is
+.
 
 ### Implement a work item without a workplan
 

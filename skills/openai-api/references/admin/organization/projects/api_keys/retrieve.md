@@ -16,7 +16,7 @@ Retrieves an API key in the project.
 
 ### Returns
 
-- `ProjectAPIKey object { id, created_at, last_used_at, 6 more }`
+- `ProjectAPIKey object { id, created_at, last_used_at, 7 more }`
 
   Represents an individual API key in a project.
 
@@ -121,6 +121,38 @@ Retrieves an API key in the project.
     The Unix timestamp (in seconds) when the API key expires, or null if it does not expire.
 
     `format: unixtime`
+
+  - `spend_limit: optional ProjectAPIKeySpendLimit or null`
+
+    Represents a hard spend limit configured for a project API key.
+
+    - `currency: "USD" (default: "USD")`
+
+      The currency for the threshold amount. Currently, only `USD` is supported.
+
+      - `"USD"`
+
+    - `enforcement: object { status }`
+
+      The current enforcement state of the hard spend limit.
+
+      - `status: "inactive" or "enforcing"`
+
+        The status is `enforcing` while the spend limit is blocking requests made with this API key, and `inactive` otherwise.
+
+        - `"inactive"`
+
+        - `"enforcing"`
+
+    - `interval: "month" (default: "month")`
+
+      The time interval for evaluating spend against the threshold. Currently, only `month` is supported.
+
+      - `"month"`
+
+    - `threshold_amount: integer`
+
+      The monthly hard spend limit amount, in USD cents.
 
 ### Example
 

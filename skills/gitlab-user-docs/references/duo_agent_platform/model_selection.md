@@ -103,6 +103,7 @@ For Code Review Flow, different models are available for each [review level](flo
 - GPT-6.2 Astra and GPT-6.2 Sol [added](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/merge_requests/8107) as supported models for GitLab Duo Agentic Chat and all other agents on November 17, 2026.
 - Gemini 4 Neon [added](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/merge_requests/8174) as a supported model for GitLab Duo Agentic Chat and all other agents on November 19, 2026.
 - Claude Sonnet 5 and Claude Sonnet 5.5 [added](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/merge_requests/8227) as supported models for Security Review Flow on November 24, 2026.
+- GPT-5 Mini [deprecated](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/merge_requests/5888) as a supported model for GitLab Duo Agentic Chat and all other agents on June 16, 2026 and [removed](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/merge_requests/8542) on December 2, 2026.
 
 This table lists the models you can select for Agentic Chat and other features in the Agent Platform.
 For Code Review Flow, see the previous table.
@@ -111,7 +112,7 @@ For Code Review Flow, see the previous table.
 |-----------------------------|-------------------------|----------------------|------------------------------|--------------------------|----------------------------|------------------|
 | Claude Fable 5[^model-subject-limited] | Yes             | No           | No                   | No               | No                 | Yes      |
 | Claude Fable 5.1[^model-subject-limited] | Yes             | No           | No                   | No               | No                 | Yes      |
-| Claude Fable 5.2[^model-subject-limited] | Yes             | No           | No                   | No               | No                 | Yes      |
+| Claude Fable 5.2[^model-subject-limited] | Yes             | No           | Yes                  | No               | No                 | Yes      |
 | Claude Mythos 5.1[^model-subject-limited], [^mythos-availability] | No              | No           | Yes                  | No               | No                 | No       |
 | Claude Mythos 5.2[^model-subject-limited], [^mythos-availability] | No              | No           | Yes                  | No               | No                 | No       |
 | Claude Sonnet 4.6           | Yes             | Yes          | Yes                  | No               | Yes                | Yes      |
@@ -140,7 +141,6 @@ For Code Review Flow, see the previous table.
 | GPT-5 Codex                 | Yes             | No           | No                   | No               | No                 | Yes      |
 | GPT-5.2 Codex               | Yes             | No           | No                   | No               | No                 | Yes      |
 | GPT-5.3 Codex               | Yes             | Yes          | No                   | No               | No                 | Yes      |
-| GPT-5 Mini                  | Yes             | No           | No                   | No               | No                 | Yes      |
 | GPT-5.4 Mini                | Yes             | No           | No                   | No               | No                 | Yes      |
 | GPT-5.4 Nano                | Yes             | No           | No                   | No               | No                 | Yes      |
 | GPT-5.5[^model-subject-limited]        | Yes             | No           | No                   | No               | No                 | Yes      |

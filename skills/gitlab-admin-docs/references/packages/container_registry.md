@@ -1180,6 +1180,9 @@ else
 
     project.container_repositories.each do |repository|
       repository.tags.each do |tag|
+        # tag.layers is nil if the registry does not return a manifest for the tag
+        next if tag.layers.nil?
+
         tag.layers.each do |layer|
           project_layers[layer.digest] ||= layer.size
         end

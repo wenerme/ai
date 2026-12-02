@@ -314,10 +314,13 @@ To turn GitLab Duo off, select **Turn off GitLab Duo**, then select **Turn off G
 
 ### Use GitLab Duo in Slack
 
+- Access to other conversations in public channels [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/627432) in GitLab 19.6 [with a feature flag](../../../administration/feature_flags/_index.md) named `slack_duo_mcp_server`. Disabled by default.
+- Access to other conversations in public channels [enabled on GitLab.com](https://gitlab.com/gitlab-org/gitlab/-/work_items/638482) in GitLab 19.7.
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/641673) in GitLab 19.7 [with a feature flag](../../../administration/feature_flags/_index.md) named `duo_interactive_flow_authorization` to require at least the Guest role, instead of the Developer role. Disabled by default.
 
 > [!flag]
-> The availability of the Guest role requirement is controlled by a feature flag.
+> The availability of the Guest role requirement and of access to other conversations
+> in public channels is controlled by feature flags.
 > For more information, see the history.
 
 Each user must connect their own GitLab account the first time they mention GitLab Duo.
@@ -350,7 +353,8 @@ To use GitLab Duo in Slack:
 When you connect your GitLab account:
 
 - GitLab links your Slack identity to your own GitLab account.
-- GitLab might ask you to let GitLab Duo read public Slack channels, so it can use conversation context in its answers.
+- GitLab might ask you to let GitLab Duo read public Slack channels.
+  If GitLab asks, your request runs only after you allow access.
 - GitLab Duo acts on your behalf, using only your own GitLab and Slack permissions.
 - GitLab does not share your data with other users in the channel.
 
@@ -370,8 +374,7 @@ An answer in these conversations could show people outside your organization con
 
 As context, GitLab Duo uses the thread you make your request in and recent messages
 from the same channel or direct message, including private channels.
-If you let GitLab Duo read public Slack channels, it can also read other conversations,
-but only in public channels.
+GitLab Duo can also read other conversations, but only in public channels.
 To ask about a conversation GitLab Duo cannot read, paste the messages into your request.
 
 Direct messages require the `assistant:write`, `im:history`, and
@@ -515,7 +518,7 @@ The following GitLab events can trigger notifications in Slack:
 | Push                                                                  | A push is made to the repository. |
 | Issue                                                                 | A work item is created, closed, or reopened. |
 | Confidential issue                                                    | A confidential work item is created, closed, or reopened. |
-| Merge request                                                         | A merge request is created, merged, approved, closed, or reopened. |
+| Merge request                                                         | A merge request is created, merged, approved, closed, or reopened, or its [reviewers change](#trigger-notifications-for-reviewer-changes). |
 | Note                                                                  | A comment is added. |
 | Confidential note                                                     | An internal note or comment on a confidential work item is added. |
 | Tag push                                                              | A tag is pushed to the repository or removed. |
@@ -537,3 +540,21 @@ To trigger a [notification event](#notification-events) for a group mention, use
 
 - Issue and merge request descriptions
 - Comments on issues, merge requests, and commits
+
+### Trigger notifications for reviewer changes
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/517047) in GitLab 19.5 [with a feature flag](../../../administration/feature_flags/_index.md) named `chat_notify_reviewer_change`. Disabled by default.
+
+> [!flag]
+> The availability of this feature is controlled by a feature flag.
+> For more information, see the history.
+
+To receive these notifications, turn on the **Merge request** [notification event](#notification-events).
+GitLab sends a notification when someone:
+
+- Requests a review from a user, or requests a review again.
+- Removes a reviewer.
+- Removes all reviewers.
+
+Except when someone removes all reviewers, the notification names the affected reviewers.
+Other changes to a merge request, like a new title or description, do not send a notification.

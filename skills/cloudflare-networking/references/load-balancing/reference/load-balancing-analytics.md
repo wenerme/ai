@@ -27,6 +27,10 @@ Note
 
 Load balancing analytics are only available to customers on paid plans (Pro, Business, and Enterprise).
 
+Data Localization Suite
+
+If your account uses [Customer Metadata Boundary](https://developers.cloudflare.com/data-localization/metadata-boundary/) set to `US` or `EU`, load balancing analytics are stored in, and served from, that region. Refer to [Load Balancing with the Data Localization Suite](https://developers.cloudflare.com/data-localization/how-to/load-balancing/#customer-metadata-boundary) for details.
+
 ## Dashboard Analytics
 
 ### Overview metrics
@@ -148,11 +152,22 @@ In this example:
 
 To access logs in the dashboard, go to **Traffic** > **Load Balancing Analytics**.
 
+To query health events programmatically, use the [GraphQL Analytics API](#health-events).
+
 ## GraphQL Analytics
 
 For more flexibility, get load balancing metrics directly from the [GraphQL Analytics API](https://developers.cloudflare.com/analytics/graphql-api/).
 
-Get started with a sample query:
+Load balancing analytics are available in the following datasets:
+
+| Dataset | Scope | Description |
+| --- | --- | --- |
+| `loadBalancingRequestsAdaptive` | Zone | Load balancing requests, with the pools considered and selected for each. |
+| `loadBalancingRequestsAdaptiveGroups` | Zone | Aggregated load balancing requests. |
+| `lbHealthEvents` | Account | Pool and endpoint health status changes. |
+| `lbHealthEntitiesGroups` | Account | Pools and endpoints that reported health events in a time range. |
+
+### Requests
 
 <details>
 
@@ -305,6 +320,164 @@ query RequestsPerDataCenter($zoneTag: string, $start: Time, $end: Time) {
 
 </details>
 
+### Health events
+
+Health events record status changes for your pools and endpoints. They are the same events shown in the dashboard **Logs** view.
+
+The `lbHealthEvents` and `lbHealthEntitiesGroups` datasets are account-scoped, so query them with `accounts` and your account ID instead of `zones`. A single query can cover up to seven days, within the last 90 days.
+
+Each event has a `scope`:
+
+- `global`: A change in the pool or endpoint health status used across all regions.
+- `regional`: A change in the health status for a single region, shown in `region`.
+
+<details>
+
+<summary>
+
+Health events for a pool
+
+</summary>
+
+This query lists recent health status changes for a pool, including the health of each endpoint and the reason for any failures.
+
+*Querygraphql*
+
+```graphql
+query HealthEventsForPool($accountTag: string, $start: Time, $end: Time) {
+	viewer {
+		accounts(filter: { accountTag: $accountTag }) {
+			lbHealthEvents(
+				limit: 100
+				filter: {
+					datetime_geq: $start
+					datetime_leq: $end
+					poolName: "us-east"
+				}
+				orderBy: [datetime_DESC]
+			) {
+				datetime
+				scope
+				region
+				poolName
+				poolHealth
+				changedOriginName
+				changedOriginHealth
+				origins {
+					originName
+					health
+					failureReason
+					responseCode
+				}
+			}
+		}
+	}
+}
+```
+
+*Response (truncated)json*
+
+```json
+{
+    "data": {
+        "viewer": {
+            "accounts": [
+                {
+                    "lbHealthEvents": [
+                        {
+                            "changedOriginHealth": "critical",
+                            "changedOriginName": "origin-1",
+                            "datetime": "2026-11-18T14:32:10Z",
+                            "origins": [
+                                {
+                                    "failureReason": "httpTimeout",
+                                    "health": "critical",
+                                    "originName": "origin-1",
+                                    "responseCode": 0
+                                },
+                                {
+                                    "failureReason": "noFailure",
+                                    "health": "healthy",
+                                    "originName": "origin-2",
+                                    "responseCode": 200
+                                }
+                            ],
+                            "poolHealth": "degraded",
+                            "poolName": "us-east",
+                            "region": "GLOBAL",
+                            "scope": "global"
+                        },
+                        ...
+                    ]
+                }
+            ]
+        }
+    }
+}
+```
+
+</details>
+
+<details>
+
+<summary>
+
+Pools and endpoints with health events
+
+</summary>
+
+This query lists the pools and endpoints that reported health events in a time range, and the number of events for each.
+
+*Querygraphql*
+
+```graphql
+query HealthEntities($accountTag: string, $start: Time, $end: Time) {
+	viewer {
+		accounts(filter: { accountTag: $accountTag }) {
+			lbHealthEntitiesGroups(
+				limit: 100
+				filter: { datetime_geq: $start, datetime_leq: $end }
+			) {
+				count
+				dimensions {
+					poolId
+					poolName
+					originName
+				}
+			}
+		}
+	}
+}
+```
+
+*Response (truncated)json*
+
+```json
+{
+    "data": {
+        "viewer": {
+            "accounts": [
+                {
+                    "lbHealthEntitiesGroups": [
+                        {
+                            "count": 12,
+                            "dimensions": {
+                                "originName": "origin-1",
+                                "poolId": "17b5962d775c646f3f9725cbc7a53df4",
+                                "poolName": "us-east"
+                            }
+                        },
+                        ...
+                    ]
+                }
+            ]
+        }
+    }
+}
+```
+
+</details>
+
 Was this helpful?
 
 YesNo
@@ -314,5 +487,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/load-balancing/reference/load-balancing-analytics/#page","headline":"Analytics","description":"Use load balancing analytics to evaluate traffic flow, assess the health of endpoints, and review health changes over time.","url":"https://developers.cloudflare.com/load-balancing/reference/load-balancing-analytics/","inLanguage":"en","image":"https://developers.cloudflare.com/load-balancing/reference/load-balancing-analytics/og.png?v=d824503d2a06c1c5","dateModified":"2026-04-17","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Analytics","GraphQL"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/load-balancing/reference/load-balancing-analytics/#page","headline":"Analytics","description":"Use load balancing analytics to evaluate traffic flow, assess the health of endpoints, and review health changes over time.","url":"https://developers.cloudflare.com/load-balancing/reference/load-balancing-analytics/","inLanguage":"en","image":"https://developers.cloudflare.com/load-balancing/reference/load-balancing-analytics/og.png?v=d824503d2a06c1c5","dateModified":"2026-12-02","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Analytics","GraphQL"]}
 ```

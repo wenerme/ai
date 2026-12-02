@@ -301,6 +301,10 @@ You can pass the following options as `defaults` to alter default behavior.
 | **autoSwitchAudioDevice** | Automatically switch to a newly plugged microphone or speaker | `boolean` | false |
 | **isNonPreferredDevice** | Allows you to set specific devices as "not preferred" | `(device: MediaDeviceInfo) => boolean` | false |
 | **recording** | Allows you to configure recording settings | RecordingConfig | false |
+| **mediaProducerConfiguration** | Sets the codecs for the media that the participant sends. For Web Core 2.2.0 or later | `MediaProducerConfiguration` | false |
+| **pip** | Sets up Picture-in-Picture when you initialize the meeting. For Web Core 2.2.0 or later | `PipInitOptions & { autoInit?: boolean; autoEnable?: boolean }` | false |
+
+To choose codecs with `mediaProducerConfiguration`, refer to [Codec support](https://developers.cloudflare.com/realtime/realtimekit/best-practices/codec-support/). To set up Picture-in-Picture with `pip`, refer to [Picture-in-Picture](https://developers.cloudflare.com/realtime/realtimekit/humans/core/picture-in-picture/#set-up-picture-in-picture-during-meeting-initialization).
 
 Note
 
@@ -349,6 +353,22 @@ interface RecordingConfig {
 	};
 }
 
+type VideoCodecs = "VP8" | "VP9" | "H264" | "H265" | "AV1";
+type AudioCodecs = "OPUS" | "PCMA" | "PCMU";
+
+interface MediaProducerConfiguration {
+	video?: { codec?: VideoCodecs };
+	audio?: { codec?: AudioCodecs };
+	screenshareVideo?: { codec?: VideoCodecs };
+	screenshareAudio?: { codec?: AudioCodecs };
+}
+
+interface PipInitOptions {
+	width?: number;
+	height?: number;
+	maxParticipantsOnGrid?: number;
+}
+
 interface DefaultOptions {
 	video?: boolean;
 	audio?: boolean;
@@ -357,6 +377,8 @@ interface DefaultOptions {
 	isNonPreferredDevice?: (device: MediaDeviceInfo) => boolean;
 	autoSwitchAudioDevice?: boolean;
 	recording?: RecordingConfig;
+	mediaProducerConfiguration?: MediaProducerConfiguration;
+	pip?: PipInitOptions & { autoInit?: boolean; autoEnable?: boolean };
 }
 
 interface Overrides {
@@ -379,5 +401,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"WebPage","@id":"https://developers.cloudflare.com/realtime/realtimekit/humans/core/#page","headline":"Build using Core SDK","description":"Initialize and build with the RealtimeKit Core SDK for full control over video calls.","url":"https://developers.cloudflare.com/realtime/realtimekit/humans/core/","inLanguage":"en","image":"https://developers.cloudflare.com/realtime/realtimekit/humans/core/og.png?v=73b47178a9b7ca88","dateModified":"2026-11-16","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"WebPage","@id":"https://developers.cloudflare.com/realtime/realtimekit/humans/core/#page","headline":"Build using Core SDK","description":"Initialize and build with the RealtimeKit Core SDK for full control over video calls.","url":"https://developers.cloudflare.com/realtime/realtimekit/humans/core/","inLanguage":"en","image":"https://developers.cloudflare.com/realtime/realtimekit/humans/core/og.png?v=73b47178a9b7ca88","dateModified":"2026-12-02","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

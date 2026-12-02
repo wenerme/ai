@@ -34,6 +34,7 @@ To configure the bot in Telegram:
 ## Set up the Telegram integration in GitLab
 
 - **Hostname** [introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/461313) in GitLab 17.1.
+-  [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/638505) in GitLab 19.7.
 
 Prerequisites:
 
@@ -65,6 +66,8 @@ After you invite the bot to a Telegram channel, you can configure GitLab to send
      to receive notifications only when the pipeline status for the ref changes.
    - Optional. From the **Branches for which notifications are to be sent** dropdown list,
      select the branches you want to receive notifications for.
+   - Optional. Select the  checkbox
+     to send notifications without a preview of their links.
 1. Optional. Select **Test settings**.
 1. Select **Save changes**.
 

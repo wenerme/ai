@@ -2387,467 +2387,65 @@ Get costs details for the organization.
 
   - `end_time: integer`
 
-  - `object: "bucket"`
+  - `object: "bucket" (default: "bucket")`
 
     - `"bucket"`
 
-  - `results: array of OrganizationUsageCompletionsResult { input_tokens, num_model_requests, object, 22 more }  or OrganizationUsageEmbeddingsResult { input_tokens, num_model_requests, object, 4 more }  or OrganizationUsageModerationsResult { input_tokens, num_model_requests, object, 4 more }  or 8 more`
+  - `results: array of object { amount, line_item, object, 8 more }`
 
-    - `OrganizationUsageCompletionsResult object { input_tokens, num_model_requests, object, 22 more }`
+    - `amount: object { currency, value }`
 
-      The aggregated completions usage details of the specific time bucket.
+      - `currency: string`
 
-      - `input_tokens: integer`
+      - `value: number`
 
-        The aggregated number of input tokens used, including cached and cache-write tokens. This includes text, audio, and image tokens. For customers subscribed to Scale Tier, this includes Scale Tier tokens.
+    - `line_item: string or null`
 
-      - `num_model_requests: integer`
+    - `object: "organization.costs.result" (default: "organization.costs.result")`
 
-        The count of requests made to the model.
+      - `"organization.costs.result"`
 
-      - `object: "organization.usage.completions.result"`
+    - `project_id: string or null`
 
-        - `"organization.usage.completions.result"`
+    - `api_key_id: optional string or null`
 
-      - `output_tokens: integer`
+    - `api_source: optional string or null`
 
-        The aggregated number of output tokens used across text, audio, and image outputs. For customers subscribed to Scale Tier, this includes Scale Tier tokens.
+      API source (agents_api or unlabeled) when grouped by api_source; otherwise null. Unlabeled includes records without published source attribution.
 
-      - `api_key_id: optional string or null`
+    - `model: optional string or null`
 
-        When `group_by=api_key_id`, this field provides the API key ID of the grouped usage result.
+      The model associated with the billed product, including purchased capacity. This may differ from the model ID used in a request, including fine-tuned model IDs. Null when line_item is null or a model association is unavailable or not applicable.
 
-      - `api_source: optional "agents_api" or "unlabeled" or null`
+    - `quantity: optional number or null`
 
-        When grouped by `api_source`, `agents_api` identifies attributed Agents API activity and `unlabeled` includes all records without published source attribution, including historical and unknown origins. Unlabeled does not imply direct API usage. Without source grouping, this field is null.
+    - `quantity_unit: optional string or "tokens" or "1000_tokens" or "duration_seconds" or 5 more or null`
 
-        - `"agents_api"`
+      - `string`
 
-        - `"unlabeled"`
+      - `"tokens" or "1000_tokens" or "duration_seconds" or 5 more`
 
-      - `batch: optional boolean or null`
+        - `"tokens"`
 
-        When `group_by=batch`, this field tells whether the grouped usage result is batch or not.
+        - `"1000_tokens"`
 
-      - `input_audio_tokens: optional integer`
+        - `"duration_seconds"`
 
-        The aggregated number of uncached audio input tokens used.
+        - `"duration_minutes"`
 
-      - `input_cache_write_12h_tokens: optional integer`
+        - `"duration_hours"`
 
-        The aggregated number of input tokens written to the cache with a 12-hour retention period.
+        - `"gibibyte_hours"`
 
-      - `input_cache_write_30m_tokens: optional integer or null`
+        - `"images"`
 
-        The aggregated number of input tokens written to the cache with a 30-minute retention period. May be absent or null for older responses.
+        - `"characters"`
 
-      - `input_cache_write_tokens: optional integer`
+    - `token_type: optional string or null`
 
-        The aggregated number of input tokens written to the cache across 30-minute and 12-hour retention periods.
+      The billed token category: `input`, `output`, `input_cached`, `input_cache_write_30m`, `input_cache_write_12h`, or `total`. For inference charges, `input` excludes separately billed cache reads and writes. For Scale Tier purchases, these categories describe purchased capacity. Null when line_item is null or when the category is unknown or inapplicable. Additional values may be introduced in the future.
 
-      - `input_cached_audio_tokens: optional integer`
-
-        The aggregated number of cached audio input tokens used.
-
-      - `input_cached_image_tokens: optional integer`
-
-        The aggregated number of cached image input tokens used.
-
-      - `input_cached_text_tokens: optional integer`
-
-        The aggregated number of cached text input tokens used.
-
-      - `input_cached_tokens: optional integer`
-
-        The aggregated number of cached input tokens used across text, audio, and image inputs. For customers subscribed to Scale Tier, this includes Scale Tier tokens.
-
-      - `input_image_tokens: optional integer`
-
-        The aggregated number of uncached image input tokens used.
-
-      - `input_text_tokens: optional integer`
-
-        The aggregated number of uncached text input tokens used, excluding cache-write tokens.
-
-      - `input_uncached_tokens: optional integer`
-
-        The aggregated number of uncached input tokens used across text, audio, and image inputs, excluding cache-write tokens.
-
-      - `model: optional string or null`
-
-        When `group_by=model`, this field provides the model name of the grouped usage result.
-
-      - `output_audio_tokens: optional integer`
-
-        The aggregated number of audio output tokens used.
-
-      - `output_image_tokens: optional integer`
-
-        The aggregated number of image output tokens used.
-
-      - `output_text_tokens: optional integer`
-
-        The aggregated number of text output tokens used.
-
-      - `project_id: optional string or null`
-
-        When `group_by=project_id`, this field provides the project ID of the grouped usage result.
-
-      - `service_tier: optional string or null`
-
-        When `group_by=service_tier`, this field provides the service tier of the grouped usage result.
-
-      - `user_id: optional string or null`
-
-        When `group_by=user_id`, this field provides the user ID of the grouped usage result.
-
-    - `OrganizationUsageEmbeddingsResult object { input_tokens, num_model_requests, object, 4 more }`
-
-      The aggregated embeddings usage details of the specific time bucket.
-
-      - `input_tokens: integer`
-
-        The aggregated number of input tokens used.
-
-      - `num_model_requests: integer`
-
-        The count of requests made to the model.
-
-      - `object: "organization.usage.embeddings.result"`
-
-        - `"organization.usage.embeddings.result"`
-
-      - `api_key_id: optional string or null`
-
-        When `group_by=api_key_id`, this field provides the API key ID of the grouped usage result.
-
-      - `model: optional string or null`
-
-        When `group_by=model`, this field provides the model name of the grouped usage result.
-
-      - `project_id: optional string or null`
-
-        When `group_by=project_id`, this field provides the project ID of the grouped usage result.
-
-      - `user_id: optional string or null`
-
-        When `group_by=user_id`, this field provides the user ID of the grouped usage result.
-
-    - `OrganizationUsageModerationsResult object { input_tokens, num_model_requests, object, 4 more }`
-
-      The aggregated moderations usage details of the specific time bucket.
-
-      - `input_tokens: integer`
-
-        The aggregated number of input tokens used.
-
-      - `num_model_requests: integer`
-
-        The count of requests made to the model.
-
-      - `object: "organization.usage.moderations.result"`
-
-        - `"organization.usage.moderations.result"`
-
-      - `api_key_id: optional string or null`
-
-        When `group_by=api_key_id`, this field provides the API key ID of the grouped usage result.
-
-      - `model: optional string or null`
-
-        When `group_by=model`, this field provides the model name of the grouped usage result.
-
-      - `project_id: optional string or null`
-
-        When `group_by=project_id`, this field provides the project ID of the grouped usage result.
-
-      - `user_id: optional string or null`
-
-        When `group_by=user_id`, this field provides the user ID of the grouped usage result.
-
-    - `OrganizationUsageImagesResult object { images, num_model_requests, object, 6 more }`
-
-      The aggregated images usage details of the specific time bucket.
-
-      - `images: integer`
-
-        The number of images processed.
-
-      - `num_model_requests: integer`
-
-        The count of requests made to the model.
-
-      - `object: "organization.usage.images.result"`
-
-        - `"organization.usage.images.result"`
-
-      - `api_key_id: optional string or null`
-
-        When `group_by=api_key_id`, this field provides the API key ID of the grouped usage result.
-
-      - `model: optional string or null`
-
-        When `group_by=model`, this field provides the model name of the grouped usage result.
-
-      - `project_id: optional string or null`
-
-        When `group_by=project_id`, this field provides the project ID of the grouped usage result.
-
-      - `size: optional string or null`
-
-        When `group_by=size`, this field provides the image size of the grouped usage result.
-
-      - `source: optional string or null`
-
-        When `group_by=source`, this field provides the source of the grouped usage result, possible values are `image.generation`, `image.edit`, `image.variation`.
-
-      - `user_id: optional string or null`
-
-        When `group_by=user_id`, this field provides the user ID of the grouped usage result.
-
-    - `OrganizationUsageAudioSpeechesResult object { characters, num_model_requests, object, 4 more }`
-
-      The aggregated audio speeches usage details of the specific time bucket.
-
-      - `characters: integer`
-
-        The number of characters processed.
-
-      - `num_model_requests: integer`
-
-        The count of requests made to the model.
-
-      - `object: "organization.usage.audio_speeches.result"`
-
-        - `"organization.usage.audio_speeches.result"`
-
-      - `api_key_id: optional string or null`
-
-        When `group_by=api_key_id`, this field provides the API key ID of the grouped usage result.
-
-      - `model: optional string or null`
-
-        When `group_by=model`, this field provides the model name of the grouped usage result.
-
-      - `project_id: optional string or null`
-
-        When `group_by=project_id`, this field provides the project ID of the grouped usage result.
-
-      - `user_id: optional string or null`
-
-        When `group_by=user_id`, this field provides the user ID of the grouped usage result.
-
-    - `OrganizationUsageAudioTranscriptionsResult object { num_model_requests, object, seconds, 4 more }`
-
-      The aggregated audio transcriptions usage details of the specific time bucket.
-
-      - `num_model_requests: integer`
-
-        The count of requests made to the model.
-
-      - `object: "organization.usage.audio_transcriptions.result"`
-
-        - `"organization.usage.audio_transcriptions.result"`
-
-      - `seconds: integer`
-
-        The number of seconds processed.
-
-        `format: int64`
-
-      - `api_key_id: optional string or null`
-
-        When `group_by=api_key_id`, this field provides the API key ID of the grouped usage result.
-
-      - `model: optional string or null`
-
-        When `group_by=model`, this field provides the model name of the grouped usage result.
-
-      - `project_id: optional string or null`
-
-        When `group_by=project_id`, this field provides the project ID of the grouped usage result.
-
-      - `user_id: optional string or null`
-
-        When `group_by=user_id`, this field provides the user ID of the grouped usage result.
-
-    - `OrganizationUsageVectorStoresResult object { object, usage_bytes, project_id }`
-
-      The aggregated vector stores usage details of the specific time bucket.
-
-      - `object: "organization.usage.vector_stores.result"`
-
-        - `"organization.usage.vector_stores.result"`
-
-      - `usage_bytes: integer`
-
-        The vector stores usage in bytes.
-
-      - `project_id: optional string or null`
-
-        When `group_by=project_id`, this field provides the project ID of the grouped usage result.
-
-    - `OrganizationUsageCodeInterpreterSessionsResult object { num_sessions, object, project_id }`
-
-      The aggregated code interpreter sessions usage details of the specific time bucket.
-
-      - `num_sessions: integer`
-
-        The number of code interpreter sessions.
-
-      - `object: "organization.usage.code_interpreter_sessions.result"`
-
-        - `"organization.usage.code_interpreter_sessions.result"`
-
-      - `project_id: optional string or null`
-
-        When `group_by=project_id`, this field provides the project ID of the grouped usage result.
-
-    - `OrganizationUsageFileSearchesResult object { num_requests, object, api_key_id, 3 more }`
-
-      The aggregated file search calls usage details of the specific time bucket.
-
-      - `num_requests: integer`
-
-        The count of file search calls.
-
-      - `object: "organization.usage.file_searches.result"`
-
-        - `"organization.usage.file_searches.result"`
-
-      - `api_key_id: optional string or null`
-
-        When `group_by=api_key_id`, this field provides the API key ID of the grouped usage result.
-
-      - `project_id: optional string or null`
-
-        When `group_by=project_id`, this field provides the project ID of the grouped usage result.
-
-      - `user_id: optional string or null`
-
-        When `group_by=user_id`, this field provides the user ID of the grouped usage result.
-
-      - `vector_store_id: optional string or null`
-
-        When `group_by=vector_store_id`, this field provides the vector store ID of the grouped usage result.
-
-    - `OrganizationUsageWebSearchesResult object { num_model_requests, num_requests, object, 6 more }`
-
-      The aggregated web search calls usage details of the specific time bucket.
-
-      - `num_model_requests: integer`
-
-        The count of model requests.
-
-      - `num_requests: integer`
-
-        The count of web search calls.
-
-      - `object: "organization.usage.web_searches.result"`
-
-        - `"organization.usage.web_searches.result"`
-
-      - `api_key_id: optional string or null`
-
-        When `group_by=api_key_id`, this field provides the API key ID of the grouped usage result.
-
-      - `api_source: optional "agents_api" or "unlabeled" or null`
-
-        When grouped by `api_source`, `agents_api` identifies attributed Agents API activity and `unlabeled` includes all records without published source attribution, including historical and unknown origins. Unlabeled does not imply direct API usage. Without source grouping, this field is null.
-
-        - `"agents_api"`
-
-        - `"unlabeled"`
-
-      - `context_level: optional string or null`
-
-        When `group_by=context_level`, this field provides the search context size of the grouped usage result.
-
-      - `model: optional string or null`
-
-        When `group_by=model`, this field provides the model name of the grouped usage result.
-
-      - `project_id: optional string or null`
-
-        When `group_by=project_id`, this field provides the project ID of the grouped usage result.
-
-      - `user_id: optional string or null`
-
-        When `group_by=user_id`, this field provides the user ID of the grouped usage result.
-
-    - `OrganizationCostsResult object { object, amount, api_key_id, 6 more }`
-
-      The aggregated costs details of the specific time bucket.
-
-      - `object: "organization.costs.result"`
-
-        - `"organization.costs.result"`
-
-      - `amount: optional object { currency, value }`
-
-        The monetary value in its associated currency.
-
-        - `currency: optional string`
-
-          Lowercase ISO-4217 currency e.g. "usd"
-
-        - `value: optional number`
-
-          The numeric value of the cost.
-
-      - `api_key_id: optional string or null`
-
-        When `group_by=api_key_id`, this field provides the API Key ID of the grouped costs result.
-
-      - `api_source: optional "agents_api" or "unlabeled" or null`
-
-        When grouped by `api_source`, `agents_api` identifies attributed Agents API activity and `unlabeled` includes all records without published source attribution, including historical and unknown origins. Unlabeled does not imply direct API usage. Without source grouping, this field is null.
-
-        - `"agents_api"`
-
-        - `"unlabeled"`
-
-      - `line_item: optional string or null`
-
-        When `group_by=line_item`, this field provides the line item of the grouped costs result.
-
-      - `project_id: optional string or null`
-
-        When `group_by=project_id`, this field provides the project ID of the grouped costs result.
-
-      - `quantity: optional number or null`
-
-        When `group_by=line_item`, this field provides the quantity of the grouped costs result.
-
-      - `quantity_unit: optional CostQuantityUnit or null`
-
-        The unit of the `quantity` value. If no single supported unit applies to the result, this field is `null`.
-
-        - `string`
-
-        - `"tokens" or "1000_tokens" or "duration_seconds" or 5 more`
-
-          The unit of the `quantity` value. If no single supported unit applies to the result, this field is `null`.
-
-          - `"tokens"`
-
-          - `"1000_tokens"`
-
-          - `"duration_seconds"`
-
-          - `"duration_minutes"`
-
-          - `"duration_hours"`
-
-          - `"gibibyte_hours"`
-
-          - `"images"`
-
-          - `"characters"`
-
-      - `user_id: optional string or null`
-
-        When `group_by=user_id`, this field provides the user ID of the grouped costs result.
+    - `user_id: optional string or null`
 
   - `start_time: integer`
 
@@ -2855,11 +2453,94 @@ Get costs details for the organization.
 
 - `next_page: string or null`
 
-- `object: "page"`
+- `object: "page" (default: "page")`
 
   - `"page"`
 
 ### Example
+
+```http
+curl "https://api.openai.com/v1/organization/costs?start_time=0" \
+    -H "Authorization: Bearer $OPENAI_ADMIN_KEY"
+```
+
+#### 200 — Example
+
+```json
+{
+  "data": [
+    {
+      "end_time": 0,
+      "object": "bucket",
+      "results": [
+        {
+          "amount": {
+            "currency": "currency",
+            "value": 0
+          },
+          "line_item": "line_item",
+          "object": "organization.costs.result",
+          "project_id": "project_id",
+          "api_key_id": "api_key_id",
+          "api_source": "api_source",
+          "model": "model",
+          "quantity": 0,
+          "quantity_unit": "tokens",
+          "token_type": "token_type",
+          "user_id": "user_id"
+        }
+      ],
+      "start_time": 0
+    }
+  ],
+  "has_more": true,
+  "next_page": "next_page",
+  "object": "page"
+}
+```
+
+### Costs by line item
+
+```http
+curl "https://api.openai.com/v1/organization/costs?start_time=1730419200&limit=1&group_by=line_item" \
+  -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
+  -H "Content-Type: application/json"
+```
+
+#### Response example
+
+```json
+{
+    "object": "page",
+    "data": [
+        {
+            "object": "bucket",
+            "start_time": 1730419200,
+            "end_time": 1730505600,
+            "results": [
+                {
+                    "object": "organization.costs.result",
+                    "amount": {
+                        "value": 0.06,
+                        "currency": "usd"
+                    },
+                    "line_item": "gpt-6.2-astra, input_tokens",
+                    "model": "gpt-6.2-astra",
+                    "token_type": "input",
+                    "project_id": null,
+                    "api_key_id": null,
+                    "quantity": 10000,
+                    "quantity_unit": "tokens"
+                }
+            ]
+        }
+    ],
+    "has_more": false,
+    "next_page": null
+}
+```
+
+### Total costs
 
 ```http
 curl "https://api.openai.com/v1/organization/costs?start_time=1730419200&limit=1" \
@@ -2885,6 +2566,8 @@ curl "https://api.openai.com/v1/organization/costs?start_time=1730419200&limit=1
                         "currency": "usd"
                     },
                     "line_item": null,
+                    "model": null,
+                    "token_type": null,
                     "project_id": null,
                     "api_key_id": null,
                     "quantity": null,
@@ -8598,483 +8281,71 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
 ### Usage Costs Response
 
-- `UsageCostsResponse object { data, has_more, next_page, object }`
+- `UsageCostsResponse object { end_time, object, results, start_time }`
 
-  - `data: array of object { end_time, object, results, start_time }`
+  - `end_time: integer`
 
-    - `end_time: integer`
+  - `object: "bucket" (default: "bucket")`
 
-    - `object: "bucket"`
+    - `"bucket"`
 
-      - `"bucket"`
+  - `results: array of object { amount, line_item, object, 8 more }`
 
-    - `results: array of OrganizationUsageCompletionsResult { input_tokens, num_model_requests, object, 22 more }  or OrganizationUsageEmbeddingsResult { input_tokens, num_model_requests, object, 4 more }  or OrganizationUsageModerationsResult { input_tokens, num_model_requests, object, 4 more }  or 8 more`
+    - `amount: object { currency, value }`
 
-      - `OrganizationUsageCompletionsResult object { input_tokens, num_model_requests, object, 22 more }`
+      - `currency: string`
 
-        The aggregated completions usage details of the specific time bucket.
+      - `value: number`
 
-        - `input_tokens: integer`
+    - `line_item: string or null`
 
-          The aggregated number of input tokens used, including cached and cache-write tokens. This includes text, audio, and image tokens. For customers subscribed to Scale Tier, this includes Scale Tier tokens.
+    - `object: "organization.costs.result" (default: "organization.costs.result")`
 
-        - `num_model_requests: integer`
+      - `"organization.costs.result"`
 
-          The count of requests made to the model.
+    - `project_id: string or null`
 
-        - `object: "organization.usage.completions.result"`
+    - `api_key_id: optional string or null`
 
-          - `"organization.usage.completions.result"`
+    - `api_source: optional string or null`
 
-        - `output_tokens: integer`
+      API source (agents_api or unlabeled) when grouped by api_source; otherwise null. Unlabeled includes records without published source attribution.
 
-          The aggregated number of output tokens used across text, audio, and image outputs. For customers subscribed to Scale Tier, this includes Scale Tier tokens.
+    - `model: optional string or null`
 
-        - `api_key_id: optional string or null`
+      The model associated with the billed product, including purchased capacity. This may differ from the model ID used in a request, including fine-tuned model IDs. Null when line_item is null or a model association is unavailable or not applicable.
 
-          When `group_by=api_key_id`, this field provides the API key ID of the grouped usage result.
+    - `quantity: optional number or null`
 
-        - `api_source: optional "agents_api" or "unlabeled" or null`
+    - `quantity_unit: optional string or "tokens" or "1000_tokens" or "duration_seconds" or 5 more or null`
 
-          When grouped by `api_source`, `agents_api` identifies attributed Agents API activity and `unlabeled` includes all records without published source attribution, including historical and unknown origins. Unlabeled does not imply direct API usage. Without source grouping, this field is null.
+      - `string`
 
-          - `"agents_api"`
+      - `"tokens" or "1000_tokens" or "duration_seconds" or 5 more`
 
-          - `"unlabeled"`
+        - `"tokens"`
 
-        - `batch: optional boolean or null`
+        - `"1000_tokens"`
 
-          When `group_by=batch`, this field tells whether the grouped usage result is batch or not.
+        - `"duration_seconds"`
 
-        - `input_audio_tokens: optional integer`
+        - `"duration_minutes"`
 
-          The aggregated number of uncached audio input tokens used.
+        - `"duration_hours"`
 
-        - `input_cache_write_12h_tokens: optional integer`
+        - `"gibibyte_hours"`
 
-          The aggregated number of input tokens written to the cache with a 12-hour retention period.
+        - `"images"`
 
-        - `input_cache_write_30m_tokens: optional integer or null`
+        - `"characters"`
 
-          The aggregated number of input tokens written to the cache with a 30-minute retention period. May be absent or null for older responses.
+    - `token_type: optional string or null`
 
-        - `input_cache_write_tokens: optional integer`
+      The billed token category: `input`, `output`, `input_cached`, `input_cache_write_30m`, `input_cache_write_12h`, or `total`. For inference charges, `input` excludes separately billed cache reads and writes. For Scale Tier purchases, these categories describe purchased capacity. Null when line_item is null or when the category is unknown or inapplicable. Additional values may be introduced in the future.
 
-          The aggregated number of input tokens written to the cache across 30-minute and 12-hour retention periods.
+    - `user_id: optional string or null`
 
-        - `input_cached_audio_tokens: optional integer`
-
-          The aggregated number of cached audio input tokens used.
-
-        - `input_cached_image_tokens: optional integer`
-
-          The aggregated number of cached image input tokens used.
-
-        - `input_cached_text_tokens: optional integer`
-
-          The aggregated number of cached text input tokens used.
-
-        - `input_cached_tokens: optional integer`
-
-          The aggregated number of cached input tokens used across text, audio, and image inputs. For customers subscribed to Scale Tier, this includes Scale Tier tokens.
-
-        - `input_image_tokens: optional integer`
-
-          The aggregated number of uncached image input tokens used.
-
-        - `input_text_tokens: optional integer`
-
-          The aggregated number of uncached text input tokens used, excluding cache-write tokens.
-
-        - `input_uncached_tokens: optional integer`
-
-          The aggregated number of uncached input tokens used across text, audio, and image inputs, excluding cache-write tokens.
-
-        - `model: optional string or null`
-
-          When `group_by=model`, this field provides the model name of the grouped usage result.
-
-        - `output_audio_tokens: optional integer`
-
-          The aggregated number of audio output tokens used.
-
-        - `output_image_tokens: optional integer`
-
-          The aggregated number of image output tokens used.
-
-        - `output_text_tokens: optional integer`
-
-          The aggregated number of text output tokens used.
-
-        - `project_id: optional string or null`
-
-          When `group_by=project_id`, this field provides the project ID of the grouped usage result.
-
-        - `service_tier: optional string or null`
-
-          When `group_by=service_tier`, this field provides the service tier of the grouped usage result.
-
-        - `user_id: optional string or null`
-
-          When `group_by=user_id`, this field provides the user ID of the grouped usage result.
-
-      - `OrganizationUsageEmbeddingsResult object { input_tokens, num_model_requests, object, 4 more }`
-
-        The aggregated embeddings usage details of the specific time bucket.
-
-        - `input_tokens: integer`
-
-          The aggregated number of input tokens used.
-
-        - `num_model_requests: integer`
-
-          The count of requests made to the model.
-
-        - `object: "organization.usage.embeddings.result"`
-
-          - `"organization.usage.embeddings.result"`
-
-        - `api_key_id: optional string or null`
-
-          When `group_by=api_key_id`, this field provides the API key ID of the grouped usage result.
-
-        - `model: optional string or null`
-
-          When `group_by=model`, this field provides the model name of the grouped usage result.
-
-        - `project_id: optional string or null`
-
-          When `group_by=project_id`, this field provides the project ID of the grouped usage result.
-
-        - `user_id: optional string or null`
-
-          When `group_by=user_id`, this field provides the user ID of the grouped usage result.
-
-      - `OrganizationUsageModerationsResult object { input_tokens, num_model_requests, object, 4 more }`
-
-        The aggregated moderations usage details of the specific time bucket.
-
-        - `input_tokens: integer`
-
-          The aggregated number of input tokens used.
-
-        - `num_model_requests: integer`
-
-          The count of requests made to the model.
-
-        - `object: "organization.usage.moderations.result"`
-
-          - `"organization.usage.moderations.result"`
-
-        - `api_key_id: optional string or null`
-
-          When `group_by=api_key_id`, this field provides the API key ID of the grouped usage result.
-
-        - `model: optional string or null`
-
-          When `group_by=model`, this field provides the model name of the grouped usage result.
-
-        - `project_id: optional string or null`
-
-          When `group_by=project_id`, this field provides the project ID of the grouped usage result.
-
-        - `user_id: optional string or null`
-
-          When `group_by=user_id`, this field provides the user ID of the grouped usage result.
-
-      - `OrganizationUsageImagesResult object { images, num_model_requests, object, 6 more }`
-
-        The aggregated images usage details of the specific time bucket.
-
-        - `images: integer`
-
-          The number of images processed.
-
-        - `num_model_requests: integer`
-
-          The count of requests made to the model.
-
-        - `object: "organization.usage.images.result"`
-
-          - `"organization.usage.images.result"`
-
-        - `api_key_id: optional string or null`
-
-          When `group_by=api_key_id`, this field provides the API key ID of the grouped usage result.
-
-        - `model: optional string or null`
-
-          When `group_by=model`, this field provides the model name of the grouped usage result.
-
-        - `project_id: optional string or null`
-
-          When `group_by=project_id`, this field provides the project ID of the grouped usage result.
-
-        - `size: optional string or null`
-
-          When `group_by=size`, this field provides the image size of the grouped usage result.
-
-        - `source: optional string or null`
-
-          When `group_by=source`, this field provides the source of the grouped usage result, possible values are `image.generation`, `image.edit`, `image.variation`.
-
-        - `user_id: optional string or null`
-
-          When `group_by=user_id`, this field provides the user ID of the grouped usage result.
-
-      - `OrganizationUsageAudioSpeechesResult object { characters, num_model_requests, object, 4 more }`
-
-        The aggregated audio speeches usage details of the specific time bucket.
-
-        - `characters: integer`
-
-          The number of characters processed.
-
-        - `num_model_requests: integer`
-
-          The count of requests made to the model.
-
-        - `object: "organization.usage.audio_speeches.result"`
-
-          - `"organization.usage.audio_speeches.result"`
-
-        - `api_key_id: optional string or null`
-
-          When `group_by=api_key_id`, this field provides the API key ID of the grouped usage result.
-
-        - `model: optional string or null`
-
-          When `group_by=model`, this field provides the model name of the grouped usage result.
-
-        - `project_id: optional string or null`
-
-          When `group_by=project_id`, this field provides the project ID of the grouped usage result.
-
-        - `user_id: optional string or null`
-
-          When `group_by=user_id`, this field provides the user ID of the grouped usage result.
-
-      - `OrganizationUsageAudioTranscriptionsResult object { num_model_requests, object, seconds, 4 more }`
-
-        The aggregated audio transcriptions usage details of the specific time bucket.
-
-        - `num_model_requests: integer`
-
-          The count of requests made to the model.
-
-        - `object: "organization.usage.audio_transcriptions.result"`
-
-          - `"organization.usage.audio_transcriptions.result"`
-
-        - `seconds: integer`
-
-          The number of seconds processed.
-
-          `format: int64`
-
-        - `api_key_id: optional string or null`
-
-          When `group_by=api_key_id`, this field provides the API key ID of the grouped usage result.
-
-        - `model: optional string or null`
-
-          When `group_by=model`, this field provides the model name of the grouped usage result.
-
-        - `project_id: optional string or null`
-
-          When `group_by=project_id`, this field provides the project ID of the grouped usage result.
-
-        - `user_id: optional string or null`
-
-          When `group_by=user_id`, this field provides the user ID of the grouped usage result.
-
-      - `OrganizationUsageVectorStoresResult object { object, usage_bytes, project_id }`
-
-        The aggregated vector stores usage details of the specific time bucket.
-
-        - `object: "organization.usage.vector_stores.result"`
-
-          - `"organization.usage.vector_stores.result"`
-
-        - `usage_bytes: integer`
-
-          The vector stores usage in bytes.
-
-        - `project_id: optional string or null`
-
-          When `group_by=project_id`, this field provides the project ID of the grouped usage result.
-
-      - `OrganizationUsageCodeInterpreterSessionsResult object { num_sessions, object, project_id }`
-
-        The aggregated code interpreter sessions usage details of the specific time bucket.
-
-        - `num_sessions: integer`
-
-          The number of code interpreter sessions.
-
-        - `object: "organization.usage.code_interpreter_sessions.result"`
-
-          - `"organization.usage.code_interpreter_sessions.result"`
-
-        - `project_id: optional string or null`
-
-          When `group_by=project_id`, this field provides the project ID of the grouped usage result.
-
-      - `OrganizationUsageFileSearchesResult object { num_requests, object, api_key_id, 3 more }`
-
-        The aggregated file search calls usage details of the specific time bucket.
-
-        - `num_requests: integer`
-
-          The count of file search calls.
-
-        - `object: "organization.usage.file_searches.result"`
-
-          - `"organization.usage.file_searches.result"`
-
-        - `api_key_id: optional string or null`
-
-          When `group_by=api_key_id`, this field provides the API key ID of the grouped usage result.
-
-        - `project_id: optional string or null`
-
-          When `group_by=project_id`, this field provides the project ID of the grouped usage result.
-
-        - `user_id: optional string or null`
-
-          When `group_by=user_id`, this field provides the user ID of the grouped usage result.
-
-        - `vector_store_id: optional string or null`
-
-          When `group_by=vector_store_id`, this field provides the vector store ID of the grouped usage result.
-
-      - `OrganizationUsageWebSearchesResult object { num_model_requests, num_requests, object, 6 more }`
-
-        The aggregated web search calls usage details of the specific time bucket.
-
-        - `num_model_requests: integer`
-
-          The count of model requests.
-
-        - `num_requests: integer`
-
-          The count of web search calls.
-
-        - `object: "organization.usage.web_searches.result"`
-
-          - `"organization.usage.web_searches.result"`
-
-        - `api_key_id: optional string or null`
-
-          When `group_by=api_key_id`, this field provides the API key ID of the grouped usage result.
-
-        - `api_source: optional "agents_api" or "unlabeled" or null`
-
-          When grouped by `api_source`, `agents_api` identifies attributed Agents API activity and `unlabeled` includes all records without published source attribution, including historical and unknown origins. Unlabeled does not imply direct API usage. Without source grouping, this field is null.
-
-          - `"agents_api"`
-
-          - `"unlabeled"`
-
-        - `context_level: optional string or null`
-
-          When `group_by=context_level`, this field provides the search context size of the grouped usage result.
-
-        - `model: optional string or null`
-
-          When `group_by=model`, this field provides the model name of the grouped usage result.
-
-        - `project_id: optional string or null`
-
-          When `group_by=project_id`, this field provides the project ID of the grouped usage result.
-
-        - `user_id: optional string or null`
-
-          When `group_by=user_id`, this field provides the user ID of the grouped usage result.
-
-      - `OrganizationCostsResult object { object, amount, api_key_id, 6 more }`
-
-        The aggregated costs details of the specific time bucket.
-
-        - `object: "organization.costs.result"`
-
-          - `"organization.costs.result"`
-
-        - `amount: optional object { currency, value }`
-
-          The monetary value in its associated currency.
-
-          - `currency: optional string`
-
-            Lowercase ISO-4217 currency e.g. "usd"
-
-          - `value: optional number`
-
-            The numeric value of the cost.
-
-        - `api_key_id: optional string or null`
-
-          When `group_by=api_key_id`, this field provides the API Key ID of the grouped costs result.
-
-        - `api_source: optional "agents_api" or "unlabeled" or null`
-
-          When grouped by `api_source`, `agents_api` identifies attributed Agents API activity and `unlabeled` includes all records without published source attribution, including historical and unknown origins. Unlabeled does not imply direct API usage. Without source grouping, this field is null.
-
-          - `"agents_api"`
-
-          - `"unlabeled"`
-
-        - `line_item: optional string or null`
-
-          When `group_by=line_item`, this field provides the line item of the grouped costs result.
-
-        - `project_id: optional string or null`
-
-          When `group_by=project_id`, this field provides the project ID of the grouped costs result.
-
-        - `quantity: optional number or null`
-
-          When `group_by=line_item`, this field provides the quantity of the grouped costs result.
-
-        - `quantity_unit: optional CostQuantityUnit or null`
-
-          The unit of the `quantity` value. If no single supported unit applies to the result, this field is `null`.
-
-          - `string`
-
-          - `"tokens" or "1000_tokens" or "duration_seconds" or 5 more`
-
-            The unit of the `quantity` value. If no single supported unit applies to the result, this field is `null`.
-
-            - `"tokens"`
-
-            - `"1000_tokens"`
-
-            - `"duration_seconds"`
-
-            - `"duration_minutes"`
-
-            - `"duration_hours"`
-
-            - `"gibibyte_hours"`
-
-            - `"images"`
-
-            - `"characters"`
-
-        - `user_id: optional string or null`
-
-          When `group_by=user_id`, this field provides the user ID of the grouped costs result.
-
-    - `start_time: integer`
-
-  - `has_more: boolean`
-
-  - `next_page: string or null`
-
-  - `object: "page"`
-
-    - `"page"`
+  - `start_time: integer`
 
 ### Usage Decisions Response
 
