@@ -48,7 +48,7 @@ Before you rely on a subdirectory file, protect your default branch and check [w
 
 ### When a subdirectory REVIEW\.md doesn't apply
 
-Code Review doesn't apply a `REVIEW.md` in or below a subdirectory with one of these names, whatever the subdirectory holds. A subdirectory name matches only as a whole, in any letter case and at any depth, so `Tests` matches and `integration-tests` doesn't:
+If a `REVIEW.md` is in or below a subdirectory named in this list, Code Review skips it. Each name matches a whole subdirectory name at any depth, ignoring case, so `Tests` matches and `integration-tests` doesn't:
 
 * **Tests**: `test`, `tests`, `__tests__`, `testdata`, `fixtures`, `__fixtures__`, `golden`, `corpus`, `snapshots`, `__snapshots__`
 * **Examples**: `example`, `examples`, `sample`, `samples`, `demo`, `demos`
@@ -226,7 +226,7 @@ For a ruleset to count, set it to restrict updates or to require pull requests w
 
 #### What a review reads for each branch setup
 
-Find your repository's situation in the first column of the table below.
+The following table shows which copy of `REVIEW.md` and which files a review reads for each branch protection setup.
 
 | Branch protection | Copy read | Files read |
 | :- | :- | :- |

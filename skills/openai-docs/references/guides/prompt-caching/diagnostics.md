@@ -6,6 +6,8 @@ Prompt cache diagnostics help explain why a request reused fewer tokens than exp
 
 Diagnostics are available in the Responses API for GPT-5.6 and later supported models. Use them to investigate individual requests, and use the [Prompt Caching Dashboard](https://platform.openai.com/usage?usage_section=prompt-caching) to monitor cache performance across your application.
 
+To receive notifications when the share of cached input tokens falls below a threshold, configure a [prompt cache hit rate alert](https://developers.openai.com/api/docs/guides/health-alerts#prompt-cache-hit-rate). Use diagnostics to investigate individual requests after identifying affected traffic.
+
 <a id="compare-with-an-earlier-response"></a>
 
 ## How it works

@@ -242,7 +242,7 @@ Lists turns by creation time and turn ID. The after cursor is exclusive in the s
 
   - `usage: TokenUsage or null`
 
-    Best-effort token usage for the turn, or null if unknown. Recorded usage may change.
+    Best-effort token usage for the turn, or null if unknown. A root turn includes usage from subagent turns attributed to it. A subagent turn reports its own usage. Recorded usage may change.
 
     - `input_tokens: integer`
 

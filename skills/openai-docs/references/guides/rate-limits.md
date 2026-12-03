@@ -33,6 +33,8 @@ Other important things worth noting:
 - Some model families have shared rate limits. Any models listed under a "shared limit" in your [organizations limit page](https://platform.openai.com/settings/organization/limits) share a rate limit between them. For example, if the listed shared TPM is 3.5M, all calls to any model in the given "shared limit" list will count towards that 3.5M.
 - Vector store ingestion is also rate limited per vector store ID. `/vector_stores/{vector_store_id}/files` and `/vector_stores/{vector_store_id}/file_batches` share a limit of 300 requests per minute for each vector store. For larger ingests, prefer `/vector_stores/{vector_store_id}/file_batches`.
 
+To receive notifications about sustained utilization near a request or token limit, configure an [approaching rate limit alert](https://developers.openai.com/api/docs/guides/health-alerts#approaching-rate-limit). These alerts monitor the enforced quota, including usage shared by multiple models.
+
 ## Usage tiers
 
 The three paid usage tiers are **Build**, **Launch**, and **Grow**. Your organization's usage tier upgrades automatically as its total credit purchases reach each threshold. Higher tiers generally provide higher rate limits across models.

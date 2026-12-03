@@ -1976,6 +1976,7 @@ Kind of reason a CI/CD variable looks like a secret.
 | ----- | ----------- |
 | `HIDDEN` | Variable is hidden. |
 | `MASKED` | Variable is masked but not hidden. |
+| `SECRET_DETECTION_RULE` | Variable matches a Secret Detection rule. |
 
 ## `CiVariableSort`
 
@@ -1992,6 +1993,16 @@ Values for sorting variables.
 | ----- | ----------- |
 | `ENV_VAR` | Env var type. |
 | `FILE` | File type. |
+
+## `CiVariablesSecretsMigrationScanStatus`
+
+Status of the Secret Detection scan of CI/CD variables.
+
+| Value | Description |
+| ----- | ----------- |
+| `FAILED` | Latest scan failed. Rule matches, if any, come from the last scan that finished. |
+| `FINISHED` | Scan finished. |
+| `SCANNING` | Results are not ready yet. |
 
 ## `CodeFlowNodeType`
 
@@ -2540,7 +2551,7 @@ Type of a dependency firewall policy rule.
 | ----- | ----------- |
 | `LICENSE` | Rule matching on package licenses. |
 | `MALICIOUS` | Rule matching on packages flagged as malicious. |
-| `PACKAGE_VERSION` | Rule matching on a package name and an exact version or version range. |
+| `PACKAGE_VERSION` | Rule matching on a package name and a version: exact, wildcard, or range. |
 | `RISK_SEVERITY` | Rule matching on vulnerability counts per severity level. |
 
 ## `DependencyProxyManifestStatus`

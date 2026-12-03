@@ -1322,7 +1322,7 @@ Streams live events for an agent session. See [session events](/api/docs/guides/
 
         - `consumed: integer or null`
 
-          Best-effort recorded spend floored to whole USD cents, or null when unavailable.
+          Best-effort recorded spend for the session, including its subagents, floored to whole USD cents. Null when unavailable.
 
           `minimum: 0`
 
@@ -1358,7 +1358,7 @@ Streams live events for an agent session. See [session events](/api/docs/guides/
 
       - `usage: TokenUsage or null`
 
-        Best-effort token usage for the session, or null if unknown. Recorded usage may change.
+        Best-effort token usage for the session, including its subagents, or null if unknown. Recorded usage may change.
 
         - `input_tokens: integer`
 
@@ -1664,7 +1664,7 @@ Streams live events for an agent session. See [session events](/api/docs/guides/
 
       - `usage: TokenUsage or null`
 
-        Best-effort token usage for the turn, or null if unknown. Recorded usage may change.
+        Best-effort token usage for the turn, or null if unknown. A root turn includes usage from subagent turns attributed to it. A subagent turn reports its own usage. Recorded usage may change.
 
       - `prompt_cache_options: optional object { ttl }  or null`
 
@@ -3303,6 +3303,10 @@ Streams live events for an agent session. See [session events](/api/docs/guides/
         - `"closed"`
 
           The subagent is closed.
+
+      - `usage: optional TokenUsage or null`
+
+        Best-effort token usage across this subagent's own turns, including turns after a resume. On list and retrieve, null means a subtotal is unavailable. Nested subagents have their own subtotals. Session usage already includes these tokens.
 
     - `type: "agent.session.subagent.created" (default: "agent.session.subagent.created")`
 

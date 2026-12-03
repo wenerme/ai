@@ -69,13 +69,13 @@ Doris has a default Compute Group mechanism: when a new BE node is added without
 **Bind to a specific Compute Group:**
 
 ```sql
-CREATE WORKLOAD GROUP group_a FOR compute_group_a PROPERTIES ('cpu_share'='1024');
+CREATE WORKLOAD GROUP group_a FOR compute_group_a PROPERTIES ('min_cpu_percent'='10%');
 ```
 
 **Without specifying a Compute Group (non-cloud mode only, binds to the default resource group):**
 
 ```sql
-CREATE WORKLOAD GROUP group_a PROPERTIES ('cpu_share'='1024');
+CREATE WORKLOAD GROUP group_a PROPERTIES ('min_cpu_percent'='10%');
 ```
 
 ### Drop a Workload Group
@@ -97,13 +97,13 @@ DROP WORKLOAD GROUP group_a;
 **Alter the properties of a Workload Group in a specific Compute Group:**
 
 ```sql
-ALTER WORKLOAD GROUP group_a FOR compute_group_a PROPERTIES ('cpu_share'='2048');
+ALTER WORKLOAD GROUP group_a FOR compute_group_a PROPERTIES ('min_cpu_percent'='20%');
 ```
 
 **Without specifying a Compute Group (non-cloud mode only, alters the Workload Group in the default resource group):**
 
 ```sql
-ALTER WORKLOAD GROUP group_a PROPERTIES ('cpu_share'='2048');
+ALTER WORKLOAD GROUP group_a PROPERTIES ('min_cpu_percent'='20%');
 ```
 
 > **note**: The `ALTER` statement is used only to modify the properties of a Workload Group. **It cannot modify the binding relationship between a Workload Group and a Compute Group.**

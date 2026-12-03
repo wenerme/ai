@@ -87,6 +87,7 @@ Validity checks support the following secret types:
 - GitLab feature flags client tokens
 - GitLab workspace tokens
 - GitLab Runner controller tokens
+- Routable GitLab Runner controller tokens
 
 **External service tokens:**
 

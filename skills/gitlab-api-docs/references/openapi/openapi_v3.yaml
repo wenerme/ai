@@ -4555,7 +4555,7 @@ paths:
           type: string
           nullable: true
         in: query
-        example: software_developer
+        example: developer/v1
       x-gitlab-lifecycle: experiment
   "/api/v4/ai/duo_workflows/ws":
     get:
@@ -12992,8 +12992,9 @@ paths:
     get:
       operationId: getApiV4NamespacesIdDashWorkItemsWorkItemIidFeatureFlags
       summary: List feature flags of a work item.
-      description: Get a paginated list of feature flags associated with a work item
-        in a namespace. Project and group namespaces are supported.
+      description: This feature was introduced in GitLab 19.3. Get a paginated list
+        of feature flags associated with a work item in a namespace. Project and group
+        namespaces are supported.
       tags:
       - Work items
       responses:
@@ -13018,7 +13019,7 @@ paths:
       parameters:
       - name: id
         required: true
-        description: The ID or URL-encoded full path of the namespace
+        description: ID or URL-encoded path of the namespace.
         schema:
           oneOf:
           - type: string
@@ -13056,8 +13057,8 @@ paths:
     get:
       operationId: getApiV4ProjectsIdDashWorkItemsWorkItemIidFeatureFlags
       summary: List feature flags of a work item in a project.
-      description: Get a paginated list of feature flags associated with a work item
-        in a project.
+      description: This feature was introduced in GitLab 19.3. Get a paginated list
+        of feature flags associated with a work item in a project.
       tags:
       - Work items
       responses:
@@ -13120,8 +13121,8 @@ paths:
     get:
       operationId: getApiV4GroupsIdDashWorkItemsWorkItemIidFeatureFlags
       summary: List feature flags of a work item in a group.
-      description: Get a paginated list of feature flags associated with a work item
-        in a group.
+      description: This feature was introduced in GitLab 19.3. Get a paginated list
+        of feature flags associated with a work item in a group.
       tags:
       - Work items
       responses:
@@ -31673,7 +31674,7 @@ paths:
   "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/email_participants":
     get:
       operationId: getApiV4NamespacesIdDashWorkItemsWorkItemIidEmailParticipants
-      summary: List email participants of a work item in a namespace.
+      summary: List email participants of a work item.
       description: This feature was introduced in GitLab 19.1. Get a paginated list
         of email participants for a work item in a namespace. Project and group namespaces
         are supported.
@@ -31701,7 +31702,7 @@ paths:
       parameters:
       - name: id
         required: true
-        description: The ID or URL-encoded full path of the namespace
+        description: ID or URL-encoded path of the namespace.
         schema:
           oneOf:
           - type: string
@@ -31915,7 +31916,7 @@ paths:
       parameters:
       - name: id
         required: true
-        description: The ID or URL-encoded full path of the namespace
+        description: ID or URL-encoded path of the namespace.
         schema:
           oneOf:
           - type: string
@@ -31982,7 +31983,7 @@ paths:
       parameters:
       - name: id
         required: true
-        description: The ID or URL-encoded full path of the namespace
+        description: ID or URL-encoded path of the namespace.
         schema:
           oneOf:
           - type: string
@@ -32036,7 +32037,7 @@ paths:
       parameters:
       - name: id
         required: true
-        description: The ID or URL-encoded full path of the namespace
+        description: ID or URL-encoded path of the namespace.
         schema:
           oneOf:
           - type: string
@@ -32089,7 +32090,7 @@ paths:
       parameters:
       - name: id
         required: true
-        description: The ID or URL-encoded full path of the namespace
+        description: ID or URL-encoded path of the namespace.
         schema:
           oneOf:
           - type: string
@@ -32146,7 +32147,7 @@ paths:
       parameters:
       - name: id
         required: true
-        description: The ID or URL-encoded full path of the namespace
+        description: ID or URL-encoded path of the namespace.
         schema:
           oneOf:
           - type: string
@@ -32768,7 +32769,7 @@ paths:
       parameters:
       - name: id
         required: true
-        description: The ID or URL-encoded full path of the namespace
+        description: ID or URL-encoded path of the namespace.
         schema:
           oneOf:
           - type: string
@@ -32827,7 +32828,7 @@ paths:
       x-gitlab-lifecycle: experiment
     post:
       operationId: postApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussions
-      summary: Create a discussion on a work item in a namespace.
+      summary: Create a discussion on a work item.
       description: This feature was introduced in GitLab 19.5. Create a new discussion
         thread on a work item in a namespace. Project and group namespaces are supported.
       tags:
@@ -32852,7 +32853,7 @@ paths:
       parameters:
       - name: id
         required: true
-        description: The ID or URL-encoded full path of the namespace
+        description: ID or URL-encoded path of the namespace.
         schema:
           oneOf:
           - type: string
@@ -32900,7 +32901,7 @@ paths:
       parameters:
       - name: id
         required: true
-        description: The ID or URL-encoded full path of the namespace
+        description: ID or URL-encoded path of the namespace.
         schema:
           oneOf:
           - type: string
@@ -32921,7 +32922,7 @@ paths:
       x-gitlab-lifecycle: experiment
     put:
       operationId: putApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionId
-      summary: Resolve or unresolve a discussion on a work item in a namespace.
+      summary: Resolve or unresolve a discussion on a work item.
       description: This feature was introduced in GitLab 19.5. Resolves or unresolves
         all resolvable notes in a discussion on a work item in a namespace. Project
         and group namespaces are supported.
@@ -32947,7 +32948,7 @@ paths:
       parameters:
       - name: id
         required: true
-        description: The ID or URL-encoded full path of the namespace
+        description: ID or URL-encoded path of the namespace.
         schema:
           oneOf:
           - type: string
@@ -33467,7 +33468,7 @@ paths:
       parameters:
       - name: id
         required: true
-        description: The ID or URL-encoded full path of the namespace
+        description: ID or URL-encoded path of the namespace.
         schema:
           oneOf:
           - type: string
@@ -33562,7 +33563,7 @@ paths:
       parameters:
       - name: id
         required: true
-        description: The ID or URL-encoded full path of the namespace
+        description: ID or URL-encoded path of the namespace.
         schema:
           oneOf:
           - type: string
@@ -33609,7 +33610,7 @@ paths:
       parameters:
       - name: id
         required: true
-        description: The ID or URL-encoded full path of the namespace
+        description: ID or URL-encoded path of the namespace.
         schema:
           oneOf:
           - type: string
@@ -33655,7 +33656,7 @@ paths:
       parameters:
       - name: id
         required: true
-        description: The ID or URL-encoded full path of the namespace
+        description: ID or URL-encoded path of the namespace.
         schema:
           oneOf:
           - type: string
@@ -33705,7 +33706,7 @@ paths:
       parameters:
       - name: id
         required: true
-        description: The ID or URL-encoded full path of the namespace
+        description: ID or URL-encoded path of the namespace.
         schema:
           oneOf:
           - type: string
@@ -34329,7 +34330,7 @@ paths:
       parameters:
       - name: id
         required: true
-        description: The ID or URL-encoded full path of the namespace
+        description: ID or URL-encoded path of the namespace.
         schema:
           oneOf:
           - type: string
@@ -34552,7 +34553,7 @@ paths:
       parameters:
       - name: id
         required: true
-        description: The ID or URL-encoded full path of the namespace
+        description: ID or URL-encoded path of the namespace.
         schema:
           oneOf:
           - type: string
@@ -34743,7 +34744,7 @@ paths:
       parameters:
       - name: id
         required: true
-        description: The ID or URL-encoded full path of the namespace
+        description: ID or URL-encoded path of the namespace.
         schema:
           oneOf:
           - type: string
@@ -34933,7 +34934,7 @@ paths:
       parameters:
       - name: id
         required: true
-        description: The ID or URL-encoded full path of the namespace
+        description: ID or URL-encoded path of the namespace.
         schema:
           oneOf:
           - type: string
@@ -35123,7 +35124,7 @@ paths:
       parameters:
       - name: id
         required: true
-        description: The ID or URL-encoded full path of the namespace
+        description: ID or URL-encoded path of the namespace.
         schema:
           oneOf:
           - type: string
@@ -35313,7 +35314,7 @@ paths:
       parameters:
       - name: id
         required: true
-        description: The ID or URL-encoded full path of the namespace
+        description: ID or URL-encoded path of the namespace.
         schema:
           oneOf:
           - type: string
@@ -35503,7 +35504,7 @@ paths:
       parameters:
       - name: id
         required: true
-        description: The ID or URL-encoded full path of the namespace
+        description: ID or URL-encoded path of the namespace.
         schema:
           oneOf:
           - type: string
@@ -35817,7 +35818,7 @@ paths:
       parameters:
       - name: id
         required: true
-        description: The ID or URL-encoded full path of the namespace
+        description: ID or URL-encoded path of the namespace.
         schema:
           oneOf:
           - type: string
@@ -35926,7 +35927,7 @@ paths:
       parameters:
       - name: id
         required: true
-        description: The ID or URL-encoded full path of the namespace
+        description: ID or URL-encoded path of the namespace.
         schema:
           oneOf:
           - type: string
@@ -35976,7 +35977,7 @@ paths:
       parameters:
       - name: id
         required: true
-        description: The ID or URL-encoded full path of the namespace
+        description: ID or URL-encoded path of the namespace.
         schema:
           oneOf:
           - type: string
@@ -36031,7 +36032,7 @@ paths:
       parameters:
       - name: id
         required: true
-        description: The ID or URL-encoded full path of the namespace
+        description: ID or URL-encoded path of the namespace.
         schema:
           oneOf:
           - type: string
@@ -36630,7 +36631,7 @@ paths:
       parameters:
       - name: id
         required: true
-        description: The ID or URL-encoded full path of the namespace
+        description: ID or URL-encoded path of the namespace.
         schema:
           oneOf:
           - type: string
@@ -36692,7 +36693,7 @@ paths:
       parameters:
       - name: id
         required: true
-        description: The ID or URL-encoded full path of the namespace
+        description: ID or URL-encoded path of the namespace.
         schema:
           oneOf:
           - type: string
@@ -36737,7 +36738,7 @@ paths:
       parameters:
       - name: id
         required: true
-        description: The ID or URL-encoded full path of the namespace
+        description: ID or URL-encoded path of the namespace.
         schema:
           oneOf:
           - type: string
@@ -37074,7 +37075,7 @@ paths:
       parameters:
       - name: id
         required: true
-        description: The ID or URL-encoded full path of the namespace
+        description: ID or URL-encoded path of the namespace.
         schema:
           oneOf:
           - type: string
@@ -37983,6 +37984,36 @@ paths:
           - missing
           nullable: true
         in: query
+      - name: progress_widget
+        required: false
+        description: Filter by progress. Only work items with a progress value are
+          returned. Useful only in Ultimate.
+        schema:
+          type: object
+          nullable: true
+        in: query
+      - name: progress_widget[greater_than_or_equal_to]
+        required: false
+        description: Minimum progress of the work item, inclusive. Must be between
+          0 and 100. At least one of `progress_widget[greater_than_or_equal_to]`,
+          `progress_widget[less_than_or_equal_to]` must be provided.
+        schema:
+          type: integer
+          minimum: 0
+          maximum: 100
+          nullable: true
+        in: query
+      - name: progress_widget[less_than_or_equal_to]
+        required: false
+        description: Maximum progress of the work item, inclusive. Must be between
+          0 and 100. At least one of `progress_widget[greater_than_or_equal_to]`,
+          `progress_widget[less_than_or_equal_to]` must be provided.
+        schema:
+          type: integer
+          minimum: 0
+          maximum: 100
+          nullable: true
+        in: query
       - name: order_by
         required: false
         description: 'Column to sort work items by. Default: created_at. Sorting by
@@ -38025,8 +38056,8 @@ paths:
         in: query
       - name: fields
         required: false
-        description: Comma-separated list of base fields to include., Defaults to
-          id, iid, global_id, title.
+        description: Comma-separated list of base fields to include. Defaults to id,
+          iid, global_id, title.
         schema:
           type: string
           nullable: true
@@ -38096,7 +38127,7 @@ paths:
       parameters:
       - name: id
         required: true
-        description: The ID or URL-encoded full path of the namespace
+        description: ID or URL-encoded path of the namespace.
         schema:
           oneOf:
           - type: string
@@ -39048,6 +39079,36 @@ paths:
           - missing
           nullable: true
         in: query
+      - name: progress_widget
+        required: false
+        description: Filter by progress. Only work items with a progress value are
+          returned. Useful only in Ultimate.
+        schema:
+          type: object
+          nullable: true
+        in: query
+      - name: progress_widget[greater_than_or_equal_to]
+        required: false
+        description: Minimum progress of the work item, inclusive. Must be between
+          0 and 100. At least one of `progress_widget[greater_than_or_equal_to]`,
+          `progress_widget[less_than_or_equal_to]` must be provided.
+        schema:
+          type: integer
+          minimum: 0
+          maximum: 100
+          nullable: true
+        in: query
+      - name: progress_widget[less_than_or_equal_to]
+        required: false
+        description: Maximum progress of the work item, inclusive. Must be between
+          0 and 100. At least one of `progress_widget[greater_than_or_equal_to]`,
+          `progress_widget[less_than_or_equal_to]` must be provided.
+        schema:
+          type: integer
+          minimum: 0
+          maximum: 100
+          nullable: true
+        in: query
       - name: order_by
         required: false
         description: 'Column to sort work items by. Default: created_at. Sorting by
@@ -39090,8 +39151,8 @@ paths:
         in: query
       - name: fields
         required: false
-        description: Comma-separated list of base fields to include., Defaults to
-          id, iid, global_id, title.
+        description: Comma-separated list of base fields to include. Defaults to id,
+          iid, global_id, title.
         schema:
           type: string
           nullable: true
@@ -40088,6 +40149,36 @@ paths:
           - missing
           nullable: true
         in: query
+      - name: progress_widget
+        required: false
+        description: Filter by progress. Only work items with a progress value are
+          returned. Useful only in Ultimate.
+        schema:
+          type: object
+          nullable: true
+        in: query
+      - name: progress_widget[greater_than_or_equal_to]
+        required: false
+        description: Minimum progress of the work item, inclusive. Must be between
+          0 and 100. At least one of `progress_widget[greater_than_or_equal_to]`,
+          `progress_widget[less_than_or_equal_to]` must be provided.
+        schema:
+          type: integer
+          minimum: 0
+          maximum: 100
+          nullable: true
+        in: query
+      - name: progress_widget[less_than_or_equal_to]
+        required: false
+        description: Maximum progress of the work item, inclusive. Must be between
+          0 and 100. At least one of `progress_widget[greater_than_or_equal_to]`,
+          `progress_widget[less_than_or_equal_to]` must be provided.
+        schema:
+          type: integer
+          minimum: 0
+          maximum: 100
+          nullable: true
+        in: query
       - name: order_by
         required: false
         description: 'Column to sort work items by. Default: created_at. Sorting by
@@ -40130,8 +40221,8 @@ paths:
         in: query
       - name: fields
         required: false
-        description: Comma-separated list of base fields to include., Defaults to
-          id, iid, global_id, title.
+        description: Comma-separated list of base fields to include. Defaults to id,
+          iid, global_id, title.
         schema:
           type: string
           nullable: true
@@ -57383,7 +57474,7 @@ paths:
       parameters:
       - name: id
         required: true
-        description: The ID or URL-encoded full path of the namespace
+        description: ID or URL-encoded path of the namespace.
         schema:
           oneOf:
           - type: string
@@ -57448,7 +57539,7 @@ paths:
       parameters:
       - name: id
         required: true
-        description: The ID or URL-encoded full path of the namespace
+        description: ID or URL-encoded path of the namespace.
         schema:
           oneOf:
           - type: string
@@ -57479,7 +57570,7 @@ paths:
       parameters:
       - name: id
         required: true
-        description: The ID or URL-encoded full path of the namespace
+        description: ID or URL-encoded path of the namespace.
         schema:
           oneOf:
           - type: string
@@ -57513,7 +57604,7 @@ paths:
       parameters:
       - name: id
         required: true
-        description: The ID or URL-encoded full path of the namespace
+        description: ID or URL-encoded path of the namespace.
         schema:
           oneOf:
           - type: string
@@ -103098,965 +103189,1445 @@ components:
       type: object
       properties:
         geo_node_id:
-          type: string
+          type: integer
+          format: int64
         projects_count:
-          type: string
+          type: integer
+          nullable: true
         container_repositories_replication_enabled:
-          type: string
+          type: boolean
+          nullable: true
         abuse_report_uploads_count:
-          type: string
+          type: integer
+          nullable: true
         abuse_report_uploads_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         abuse_report_uploads_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         abuse_report_uploads_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         abuse_report_uploads_synced_count:
-          type: string
+          type: integer
+          nullable: true
         abuse_report_uploads_failed_count:
-          type: string
+          type: integer
+          nullable: true
         abuse_report_uploads_registry_count:
-          type: string
+          type: integer
+          nullable: true
         abuse_report_uploads_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         abuse_report_uploads_verified_count:
-          type: string
+          type: integer
+          nullable: true
         abuse_report_uploads_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         abuse_report_uploads_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         achievement_uploads_count:
-          type: string
+          type: integer
+          nullable: true
         achievement_uploads_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         achievement_uploads_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         achievement_uploads_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         achievement_uploads_synced_count:
-          type: string
+          type: integer
+          nullable: true
         achievement_uploads_failed_count:
-          type: string
+          type: integer
+          nullable: true
         achievement_uploads_registry_count:
-          type: string
+          type: integer
+          nullable: true
         achievement_uploads_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         achievement_uploads_verified_count:
-          type: string
+          type: integer
+          nullable: true
         achievement_uploads_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         achievement_uploads_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         alert_management_metric_image_uploads_count:
-          type: string
+          type: integer
+          nullable: true
         alert_management_metric_image_uploads_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         alert_management_metric_image_uploads_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         alert_management_metric_image_uploads_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         alert_management_metric_image_uploads_synced_count:
-          type: string
+          type: integer
+          nullable: true
         alert_management_metric_image_uploads_failed_count:
-          type: string
+          type: integer
+          nullable: true
         alert_management_metric_image_uploads_registry_count:
-          type: string
+          type: integer
+          nullable: true
         alert_management_metric_image_uploads_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         alert_management_metric_image_uploads_verified_count:
-          type: string
+          type: integer
+          nullable: true
         alert_management_metric_image_uploads_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         alert_management_metric_image_uploads_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         appearance_uploads_count:
-          type: string
+          type: integer
+          nullable: true
         appearance_uploads_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         appearance_uploads_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         appearance_uploads_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         appearance_uploads_synced_count:
-          type: string
+          type: integer
+          nullable: true
         appearance_uploads_failed_count:
-          type: string
+          type: integer
+          nullable: true
         appearance_uploads_registry_count:
-          type: string
+          type: integer
+          nullable: true
         appearance_uploads_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         appearance_uploads_verified_count:
-          type: string
+          type: integer
+          nullable: true
         appearance_uploads_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         appearance_uploads_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         bulk_import_export_upload_uploads_count:
-          type: string
+          type: integer
+          nullable: true
         bulk_import_export_upload_uploads_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         bulk_import_export_upload_uploads_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         bulk_import_export_upload_uploads_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         bulk_import_export_upload_uploads_synced_count:
-          type: string
+          type: integer
+          nullable: true
         bulk_import_export_upload_uploads_failed_count:
-          type: string
+          type: integer
+          nullable: true
         bulk_import_export_upload_uploads_registry_count:
-          type: string
+          type: integer
+          nullable: true
         bulk_import_export_upload_uploads_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         bulk_import_export_upload_uploads_verified_count:
-          type: string
+          type: integer
+          nullable: true
         bulk_import_export_upload_uploads_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         bulk_import_export_upload_uploads_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         ci_secure_files_count:
-          type: string
+          type: integer
+          nullable: true
         ci_secure_files_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         ci_secure_files_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         ci_secure_files_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         ci_secure_files_synced_count:
-          type: string
+          type: integer
+          nullable: true
         ci_secure_files_failed_count:
-          type: string
+          type: integer
+          nullable: true
         ci_secure_files_registry_count:
-          type: string
+          type: integer
+          nullable: true
         ci_secure_files_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         ci_secure_files_verified_count:
-          type: string
+          type: integer
+          nullable: true
         ci_secure_files_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         ci_secure_files_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         container_repositories_count:
-          type: string
+          type: integer
+          nullable: true
         container_repositories_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         container_repositories_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         container_repositories_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         container_repositories_synced_count:
-          type: string
+          type: integer
+          nullable: true
         container_repositories_failed_count:
-          type: string
+          type: integer
+          nullable: true
         container_repositories_registry_count:
-          type: string
+          type: integer
+          nullable: true
         container_repositories_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         container_repositories_verified_count:
-          type: string
+          type: integer
+          nullable: true
         container_repositories_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         container_repositories_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         dependency_list_export_part_uploads_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_list_export_part_uploads_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_list_export_part_uploads_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_list_export_part_uploads_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_list_export_part_uploads_synced_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_list_export_part_uploads_failed_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_list_export_part_uploads_registry_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_list_export_part_uploads_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_list_export_part_uploads_verified_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_list_export_part_uploads_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_list_export_part_uploads_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         dependency_list_export_uploads_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_list_export_uploads_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_list_export_uploads_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_list_export_uploads_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_list_export_uploads_synced_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_list_export_uploads_failed_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_list_export_uploads_registry_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_list_export_uploads_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_list_export_uploads_verified_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_list_export_uploads_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_list_export_uploads_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         dependency_proxy_blobs_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_proxy_blobs_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_proxy_blobs_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_proxy_blobs_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_proxy_blobs_synced_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_proxy_blobs_failed_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_proxy_blobs_registry_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_proxy_blobs_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_proxy_blobs_verified_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_proxy_blobs_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_proxy_blobs_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         dependency_proxy_manifests_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_proxy_manifests_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_proxy_manifests_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_proxy_manifests_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_proxy_manifests_synced_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_proxy_manifests_failed_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_proxy_manifests_registry_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_proxy_manifests_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_proxy_manifests_verified_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_proxy_manifests_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_proxy_manifests_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         design_management_action_uploads_count:
-          type: string
+          type: integer
+          nullable: true
         design_management_action_uploads_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         design_management_action_uploads_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         design_management_action_uploads_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         design_management_action_uploads_synced_count:
-          type: string
+          type: integer
+          nullable: true
         design_management_action_uploads_failed_count:
-          type: string
+          type: integer
+          nullable: true
         design_management_action_uploads_registry_count:
-          type: string
+          type: integer
+          nullable: true
         design_management_action_uploads_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         design_management_action_uploads_verified_count:
-          type: string
+          type: integer
+          nullable: true
         design_management_action_uploads_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         design_management_action_uploads_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         design_management_repositories_count:
-          type: string
+          type: integer
+          nullable: true
         design_management_repositories_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         design_management_repositories_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         design_management_repositories_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         design_management_repositories_synced_count:
-          type: string
+          type: integer
+          nullable: true
         design_management_repositories_failed_count:
-          type: string
+          type: integer
+          nullable: true
         design_management_repositories_registry_count:
-          type: string
+          type: integer
+          nullable: true
         design_management_repositories_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         design_management_repositories_verified_count:
-          type: string
+          type: integer
+          nullable: true
         design_management_repositories_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         design_management_repositories_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         group_uploads_count:
-          type: string
+          type: integer
+          nullable: true
         group_uploads_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         group_uploads_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         group_uploads_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         group_uploads_synced_count:
-          type: string
+          type: integer
+          nullable: true
         group_uploads_failed_count:
-          type: string
+          type: integer
+          nullable: true
         group_uploads_registry_count:
-          type: string
+          type: integer
+          nullable: true
         group_uploads_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         group_uploads_verified_count:
-          type: string
+          type: integer
+          nullable: true
         group_uploads_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         group_uploads_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         group_wiki_repositories_count:
-          type: string
+          type: integer
+          nullable: true
         group_wiki_repositories_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         group_wiki_repositories_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         group_wiki_repositories_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         group_wiki_repositories_synced_count:
-          type: string
+          type: integer
+          nullable: true
         group_wiki_repositories_failed_count:
-          type: string
+          type: integer
+          nullable: true
         group_wiki_repositories_registry_count:
-          type: string
+          type: integer
+          nullable: true
         group_wiki_repositories_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         group_wiki_repositories_verified_count:
-          type: string
+          type: integer
+          nullable: true
         group_wiki_repositories_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         group_wiki_repositories_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         import_export_upload_uploads_count:
-          type: string
+          type: integer
+          nullable: true
         import_export_upload_uploads_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         import_export_upload_uploads_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         import_export_upload_uploads_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         import_export_upload_uploads_synced_count:
-          type: string
+          type: integer
+          nullable: true
         import_export_upload_uploads_failed_count:
-          type: string
+          type: integer
+          nullable: true
         import_export_upload_uploads_registry_count:
-          type: string
+          type: integer
+          nullable: true
         import_export_upload_uploads_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         import_export_upload_uploads_verified_count:
-          type: string
+          type: integer
+          nullable: true
         import_export_upload_uploads_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         import_export_upload_uploads_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         issuable_metric_image_uploads_count:
-          type: string
+          type: integer
+          nullable: true
         issuable_metric_image_uploads_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         issuable_metric_image_uploads_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         issuable_metric_image_uploads_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         issuable_metric_image_uploads_synced_count:
-          type: string
+          type: integer
+          nullable: true
         issuable_metric_image_uploads_failed_count:
-          type: string
+          type: integer
+          nullable: true
         issuable_metric_image_uploads_registry_count:
-          type: string
+          type: integer
+          nullable: true
         issuable_metric_image_uploads_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         issuable_metric_image_uploads_verified_count:
-          type: string
+          type: integer
+          nullable: true
         issuable_metric_image_uploads_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         issuable_metric_image_uploads_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         job_artifacts_count:
-          type: string
+          type: integer
+          nullable: true
         job_artifacts_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         job_artifacts_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         job_artifacts_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         job_artifacts_synced_count:
-          type: string
+          type: integer
+          nullable: true
         job_artifacts_failed_count:
-          type: string
+          type: integer
+          nullable: true
         job_artifacts_registry_count:
-          type: string
+          type: integer
+          nullable: true
         job_artifacts_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         job_artifacts_verified_count:
-          type: string
+          type: integer
+          nullable: true
         job_artifacts_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         job_artifacts_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         lfs_objects_count:
-          type: string
+          type: integer
+          nullable: true
         lfs_objects_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         lfs_objects_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         lfs_objects_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         lfs_objects_synced_count:
-          type: string
+          type: integer
+          nullable: true
         lfs_objects_failed_count:
-          type: string
+          type: integer
+          nullable: true
         lfs_objects_registry_count:
-          type: string
+          type: integer
+          nullable: true
         lfs_objects_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         lfs_objects_verified_count:
-          type: string
+          type: integer
+          nullable: true
         lfs_objects_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         lfs_objects_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         merge_request_diffs_count:
-          type: string
+          type: integer
+          nullable: true
         merge_request_diffs_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         merge_request_diffs_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         merge_request_diffs_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         merge_request_diffs_synced_count:
-          type: string
+          type: integer
+          nullable: true
         merge_request_diffs_failed_count:
-          type: string
+          type: integer
+          nullable: true
         merge_request_diffs_registry_count:
-          type: string
+          type: integer
+          nullable: true
         merge_request_diffs_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         merge_request_diffs_verified_count:
-          type: string
+          type: integer
+          nullable: true
         merge_request_diffs_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         merge_request_diffs_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         organization_detail_uploads_count:
-          type: string
+          type: integer
+          nullable: true
         organization_detail_uploads_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         organization_detail_uploads_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         organization_detail_uploads_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         organization_detail_uploads_synced_count:
-          type: string
+          type: integer
+          nullable: true
         organization_detail_uploads_failed_count:
-          type: string
+          type: integer
+          nullable: true
         organization_detail_uploads_registry_count:
-          type: string
+          type: integer
+          nullable: true
         organization_detail_uploads_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         organization_detail_uploads_verified_count:
-          type: string
+          type: integer
+          nullable: true
         organization_detail_uploads_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         organization_detail_uploads_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         package_files_count:
-          type: string
+          type: integer
+          nullable: true
         package_files_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         package_files_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         package_files_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         package_files_synced_count:
-          type: string
+          type: integer
+          nullable: true
         package_files_failed_count:
-          type: string
+          type: integer
+          nullable: true
         package_files_registry_count:
-          type: string
+          type: integer
+          nullable: true
         package_files_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         package_files_verified_count:
-          type: string
+          type: integer
+          nullable: true
         package_files_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         package_files_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         packages_debian_project_component_files_count:
-          type: string
+          type: integer
+          nullable: true
         packages_debian_project_component_files_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         packages_debian_project_component_files_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         packages_debian_project_component_files_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         packages_debian_project_component_files_synced_count:
-          type: string
+          type: integer
+          nullable: true
         packages_debian_project_component_files_failed_count:
-          type: string
+          type: integer
+          nullable: true
         packages_debian_project_component_files_registry_count:
-          type: string
+          type: integer
+          nullable: true
         packages_debian_project_component_files_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         packages_debian_project_component_files_verified_count:
-          type: string
+          type: integer
+          nullable: true
         packages_debian_project_component_files_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         packages_debian_project_component_files_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         packages_helm_metadata_caches_count:
-          type: string
+          type: integer
+          nullable: true
         packages_helm_metadata_caches_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         packages_helm_metadata_caches_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         packages_helm_metadata_caches_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         packages_helm_metadata_caches_synced_count:
-          type: string
+          type: integer
+          nullable: true
         packages_helm_metadata_caches_failed_count:
-          type: string
+          type: integer
+          nullable: true
         packages_helm_metadata_caches_registry_count:
-          type: string
+          type: integer
+          nullable: true
         packages_helm_metadata_caches_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         packages_helm_metadata_caches_verified_count:
-          type: string
+          type: integer
+          nullable: true
         packages_helm_metadata_caches_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         packages_helm_metadata_caches_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         packages_nuget_symbols_count:
-          type: string
+          type: integer
+          nullable: true
         packages_nuget_symbols_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         packages_nuget_symbols_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         packages_nuget_symbols_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         packages_nuget_symbols_synced_count:
-          type: string
+          type: integer
+          nullable: true
         packages_nuget_symbols_failed_count:
-          type: string
+          type: integer
+          nullable: true
         packages_nuget_symbols_registry_count:
-          type: string
+          type: integer
+          nullable: true
         packages_nuget_symbols_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         packages_nuget_symbols_verified_count:
-          type: string
+          type: integer
+          nullable: true
         packages_nuget_symbols_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         packages_nuget_symbols_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         pages_deployments_count:
-          type: string
+          type: integer
+          nullable: true
         pages_deployments_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         pages_deployments_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         pages_deployments_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         pages_deployments_synced_count:
-          type: string
+          type: integer
+          nullable: true
         pages_deployments_failed_count:
-          type: string
+          type: integer
+          nullable: true
         pages_deployments_registry_count:
-          type: string
+          type: integer
+          nullable: true
         pages_deployments_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         pages_deployments_verified_count:
-          type: string
+          type: integer
+          nullable: true
         pages_deployments_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         pages_deployments_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         personal_snippet_uploads_count:
-          type: string
+          type: integer
+          nullable: true
         personal_snippet_uploads_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         personal_snippet_uploads_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         personal_snippet_uploads_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         personal_snippet_uploads_synced_count:
-          type: string
+          type: integer
+          nullable: true
         personal_snippet_uploads_failed_count:
-          type: string
+          type: integer
+          nullable: true
         personal_snippet_uploads_registry_count:
-          type: string
+          type: integer
+          nullable: true
         personal_snippet_uploads_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         personal_snippet_uploads_verified_count:
-          type: string
+          type: integer
+          nullable: true
         personal_snippet_uploads_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         personal_snippet_uploads_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         pipeline_artifacts_count:
-          type: string
+          type: integer
+          nullable: true
         pipeline_artifacts_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         pipeline_artifacts_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         pipeline_artifacts_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         pipeline_artifacts_synced_count:
-          type: string
+          type: integer
+          nullable: true
         pipeline_artifacts_failed_count:
-          type: string
+          type: integer
+          nullable: true
         pipeline_artifacts_registry_count:
-          type: string
+          type: integer
+          nullable: true
         pipeline_artifacts_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         pipeline_artifacts_verified_count:
-          type: string
+          type: integer
+          nullable: true
         pipeline_artifacts_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         pipeline_artifacts_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         project_import_export_relation_export_upload_uploads_count:
-          type: string
+          type: integer
+          nullable: true
         project_import_export_relation_export_upload_uploads_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         project_import_export_relation_export_upload_uploads_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         project_import_export_relation_export_upload_uploads_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         project_import_export_relation_export_upload_uploads_synced_count:
-          type: string
+          type: integer
+          nullable: true
         project_import_export_relation_export_upload_uploads_failed_count:
-          type: string
+          type: integer
+          nullable: true
         project_import_export_relation_export_upload_uploads_registry_count:
-          type: string
+          type: integer
+          nullable: true
         project_import_export_relation_export_upload_uploads_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         project_import_export_relation_export_upload_uploads_verified_count:
-          type: string
+          type: integer
+          nullable: true
         project_import_export_relation_export_upload_uploads_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         project_import_export_relation_export_upload_uploads_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         project_repositories_count:
-          type: string
+          type: integer
+          nullable: true
         project_repositories_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         project_repositories_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         project_repositories_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         project_repositories_synced_count:
-          type: string
+          type: integer
+          nullable: true
         project_repositories_failed_count:
-          type: string
+          type: integer
+          nullable: true
         project_repositories_registry_count:
-          type: string
+          type: integer
+          nullable: true
         project_repositories_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         project_repositories_verified_count:
-          type: string
+          type: integer
+          nullable: true
         project_repositories_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         project_repositories_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         project_topic_uploads_count:
-          type: string
+          type: integer
+          nullable: true
         project_topic_uploads_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         project_topic_uploads_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         project_topic_uploads_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         project_topic_uploads_synced_count:
-          type: string
+          type: integer
+          nullable: true
         project_topic_uploads_failed_count:
-          type: string
+          type: integer
+          nullable: true
         project_topic_uploads_registry_count:
-          type: string
+          type: integer
+          nullable: true
         project_topic_uploads_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         project_topic_uploads_verified_count:
-          type: string
+          type: integer
+          nullable: true
         project_topic_uploads_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         project_topic_uploads_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         project_uploads_count:
-          type: string
+          type: integer
+          nullable: true
         project_uploads_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         project_uploads_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         project_uploads_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         project_uploads_synced_count:
-          type: string
+          type: integer
+          nullable: true
         project_uploads_failed_count:
-          type: string
+          type: integer
+          nullable: true
         project_uploads_registry_count:
-          type: string
+          type: integer
+          nullable: true
         project_uploads_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         project_uploads_verified_count:
-          type: string
+          type: integer
+          nullable: true
         project_uploads_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         project_uploads_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         project_wiki_repositories_count:
-          type: string
+          type: integer
+          nullable: true
         project_wiki_repositories_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         project_wiki_repositories_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         project_wiki_repositories_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         project_wiki_repositories_synced_count:
-          type: string
+          type: integer
+          nullable: true
         project_wiki_repositories_failed_count:
-          type: string
+          type: integer
+          nullable: true
         project_wiki_repositories_registry_count:
-          type: string
+          type: integer
+          nullable: true
         project_wiki_repositories_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         project_wiki_repositories_verified_count:
-          type: string
+          type: integer
+          nullable: true
         project_wiki_repositories_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         project_wiki_repositories_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         snippet_repositories_count:
-          type: string
+          type: integer
+          nullable: true
         snippet_repositories_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         snippet_repositories_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         snippet_repositories_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         snippet_repositories_synced_count:
-          type: string
+          type: integer
+          nullable: true
         snippet_repositories_failed_count:
-          type: string
+          type: integer
+          nullable: true
         snippet_repositories_registry_count:
-          type: string
+          type: integer
+          nullable: true
         snippet_repositories_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         snippet_repositories_verified_count:
-          type: string
+          type: integer
+          nullable: true
         snippet_repositories_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         snippet_repositories_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         supply_chain_attestations_count:
-          type: string
+          type: integer
+          nullable: true
         supply_chain_attestations_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         supply_chain_attestations_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         supply_chain_attestations_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         supply_chain_attestations_synced_count:
-          type: string
+          type: integer
+          nullable: true
         supply_chain_attestations_failed_count:
-          type: string
+          type: integer
+          nullable: true
         supply_chain_attestations_registry_count:
-          type: string
+          type: integer
+          nullable: true
         supply_chain_attestations_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         supply_chain_attestations_verified_count:
-          type: string
+          type: integer
+          nullable: true
         supply_chain_attestations_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         supply_chain_attestations_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         terraform_state_versions_count:
-          type: string
+          type: integer
+          nullable: true
         terraform_state_versions_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         terraform_state_versions_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         terraform_state_versions_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         terraform_state_versions_synced_count:
-          type: string
+          type: integer
+          nullable: true
         terraform_state_versions_failed_count:
-          type: string
+          type: integer
+          nullable: true
         terraform_state_versions_registry_count:
-          type: string
+          type: integer
+          nullable: true
         terraform_state_versions_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         terraform_state_versions_verified_count:
-          type: string
+          type: integer
+          nullable: true
         terraform_state_versions_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         terraform_state_versions_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         uploads_count:
-          type: string
+          type: integer
+          nullable: true
         uploads_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         uploads_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         uploads_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         uploads_synced_count:
-          type: string
+          type: integer
+          nullable: true
         uploads_failed_count:
-          type: string
+          type: integer
+          nullable: true
         uploads_registry_count:
-          type: string
+          type: integer
+          nullable: true
         uploads_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         uploads_verified_count:
-          type: string
+          type: integer
+          nullable: true
         uploads_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         uploads_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         user_permission_export_upload_uploads_count:
-          type: string
+          type: integer
+          nullable: true
         user_permission_export_upload_uploads_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         user_permission_export_upload_uploads_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         user_permission_export_upload_uploads_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         user_permission_export_upload_uploads_synced_count:
-          type: string
+          type: integer
+          nullable: true
         user_permission_export_upload_uploads_failed_count:
-          type: string
+          type: integer
+          nullable: true
         user_permission_export_upload_uploads_registry_count:
-          type: string
+          type: integer
+          nullable: true
         user_permission_export_upload_uploads_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         user_permission_export_upload_uploads_verified_count:
-          type: string
+          type: integer
+          nullable: true
         user_permission_export_upload_uploads_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         user_permission_export_upload_uploads_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         user_uploads_count:
-          type: string
+          type: integer
+          nullable: true
         user_uploads_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         user_uploads_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         user_uploads_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         user_uploads_synced_count:
-          type: string
+          type: integer
+          nullable: true
         user_uploads_failed_count:
-          type: string
+          type: integer
+          nullable: true
         user_uploads_registry_count:
-          type: string
+          type: integer
+          nullable: true
         user_uploads_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         user_uploads_verified_count:
-          type: string
+          type: integer
+          nullable: true
         user_uploads_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         user_uploads_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_archive_export_uploads_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_archive_export_uploads_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_archive_export_uploads_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_archive_export_uploads_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_archive_export_uploads_synced_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_archive_export_uploads_failed_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_archive_export_uploads_registry_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_archive_export_uploads_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_archive_export_uploads_verified_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_archive_export_uploads_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_archive_export_uploads_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_export_part_uploads_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_export_part_uploads_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_export_part_uploads_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_export_part_uploads_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_export_part_uploads_synced_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_export_part_uploads_failed_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_export_part_uploads_registry_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_export_part_uploads_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_export_part_uploads_verified_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_export_part_uploads_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_export_part_uploads_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_export_uploads_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_export_uploads_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_export_uploads_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_export_uploads_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_export_uploads_synced_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_export_uploads_failed_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_export_uploads_registry_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_export_uploads_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_export_uploads_verified_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_export_uploads_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_export_uploads_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_remediation_uploads_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_remediation_uploads_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_remediation_uploads_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_remediation_uploads_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_remediation_uploads_synced_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_remediation_uploads_failed_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_remediation_uploads_registry_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_remediation_uploads_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_remediation_uploads_verified_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_remediation_uploads_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_remediation_uploads_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         git_fetch_event_count_weekly:
-          type: string
+          type: integer
+          nullable: true
         git_push_event_count_weekly:
-          type: string
+          type: integer
+          nullable: true
         proxy_remote_requests_event_count_weekly:
-          type: string
+          type: integer
+          nullable: true
         proxy_local_requests_event_count_weekly:
-          type: string
+          type: integer
+          nullable: true
         repositories_checked_in_percentage:
           type: string
         replication_slots_used_in_percentage:
@@ -104273,37 +104844,50 @@ components:
           type: string
           example: 0.00%
         repositories_count:
-          type: string
+          type: integer
         replication_slots_count:
-          type: string
+          type: integer
+          nullable: true
         replication_slots_used_count:
-          type: string
+          type: integer
+          nullable: true
         healthy:
-          type: string
+          type: boolean
         health:
           type: string
         health_status:
           type: string
         missing_oauth_application:
-          type: string
+          type: boolean
         db_replication_lag_seconds:
-          type: string
+          type: integer
+          nullable: true
         replication_slots_max_retained_wal_bytes:
-          type: string
+          type: integer
+          nullable: true
         repositories_checked_count:
-          type: string
+          type: integer
+          nullable: true
         repositories_checked_failed_count:
-          type: string
+          type: integer
+          nullable: true
         last_event_id:
-          type: string
+          type: integer
+          format: int64
+          nullable: true
         last_event_timestamp:
-          type: string
+          type: integer
+          nullable: true
         cursor_last_event_id:
-          type: string
+          type: integer
+          format: int64
+          nullable: true
         cursor_last_event_timestamp:
-          type: string
+          type: integer
+          nullable: true
         last_successful_status_check_timestamp:
-          type: string
+          type: integer
+          nullable: true
         version:
           type: string
         revision:
@@ -104321,7 +104905,7 @@ components:
           items:
             "$ref": "#/components/schemas/StorageShardEntity"
         storage_shards_match:
-          type: string
+          type: boolean
         _links:
           type: object
           properties:
@@ -104365,6 +104949,8 @@ components:
           type: array
         minimum_reverification_interval:
           type: integer
+        blob_download_timeout:
+          type: integer
         checksum_mismatch_report_threshold:
           type: integer
         checksum_mismatch_self_heal_cooldown_minutes:
@@ -104390,965 +104976,1445 @@ components:
       type: object
       properties:
         geo_node_id:
-          type: string
+          type: integer
+          format: int64
         projects_count:
-          type: string
+          type: integer
+          nullable: true
         container_repositories_replication_enabled:
-          type: string
+          type: boolean
+          nullable: true
         abuse_report_uploads_count:
-          type: string
+          type: integer
+          nullable: true
         abuse_report_uploads_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         abuse_report_uploads_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         abuse_report_uploads_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         abuse_report_uploads_synced_count:
-          type: string
+          type: integer
+          nullable: true
         abuse_report_uploads_failed_count:
-          type: string
+          type: integer
+          nullable: true
         abuse_report_uploads_registry_count:
-          type: string
+          type: integer
+          nullable: true
         abuse_report_uploads_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         abuse_report_uploads_verified_count:
-          type: string
+          type: integer
+          nullable: true
         abuse_report_uploads_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         abuse_report_uploads_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         achievement_uploads_count:
-          type: string
+          type: integer
+          nullable: true
         achievement_uploads_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         achievement_uploads_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         achievement_uploads_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         achievement_uploads_synced_count:
-          type: string
+          type: integer
+          nullable: true
         achievement_uploads_failed_count:
-          type: string
+          type: integer
+          nullable: true
         achievement_uploads_registry_count:
-          type: string
+          type: integer
+          nullable: true
         achievement_uploads_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         achievement_uploads_verified_count:
-          type: string
+          type: integer
+          nullable: true
         achievement_uploads_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         achievement_uploads_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         alert_management_metric_image_uploads_count:
-          type: string
+          type: integer
+          nullable: true
         alert_management_metric_image_uploads_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         alert_management_metric_image_uploads_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         alert_management_metric_image_uploads_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         alert_management_metric_image_uploads_synced_count:
-          type: string
+          type: integer
+          nullable: true
         alert_management_metric_image_uploads_failed_count:
-          type: string
+          type: integer
+          nullable: true
         alert_management_metric_image_uploads_registry_count:
-          type: string
+          type: integer
+          nullable: true
         alert_management_metric_image_uploads_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         alert_management_metric_image_uploads_verified_count:
-          type: string
+          type: integer
+          nullable: true
         alert_management_metric_image_uploads_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         alert_management_metric_image_uploads_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         appearance_uploads_count:
-          type: string
+          type: integer
+          nullable: true
         appearance_uploads_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         appearance_uploads_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         appearance_uploads_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         appearance_uploads_synced_count:
-          type: string
+          type: integer
+          nullable: true
         appearance_uploads_failed_count:
-          type: string
+          type: integer
+          nullable: true
         appearance_uploads_registry_count:
-          type: string
+          type: integer
+          nullable: true
         appearance_uploads_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         appearance_uploads_verified_count:
-          type: string
+          type: integer
+          nullable: true
         appearance_uploads_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         appearance_uploads_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         bulk_import_export_upload_uploads_count:
-          type: string
+          type: integer
+          nullable: true
         bulk_import_export_upload_uploads_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         bulk_import_export_upload_uploads_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         bulk_import_export_upload_uploads_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         bulk_import_export_upload_uploads_synced_count:
-          type: string
+          type: integer
+          nullable: true
         bulk_import_export_upload_uploads_failed_count:
-          type: string
+          type: integer
+          nullable: true
         bulk_import_export_upload_uploads_registry_count:
-          type: string
+          type: integer
+          nullable: true
         bulk_import_export_upload_uploads_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         bulk_import_export_upload_uploads_verified_count:
-          type: string
+          type: integer
+          nullable: true
         bulk_import_export_upload_uploads_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         bulk_import_export_upload_uploads_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         ci_secure_files_count:
-          type: string
+          type: integer
+          nullable: true
         ci_secure_files_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         ci_secure_files_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         ci_secure_files_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         ci_secure_files_synced_count:
-          type: string
+          type: integer
+          nullable: true
         ci_secure_files_failed_count:
-          type: string
+          type: integer
+          nullable: true
         ci_secure_files_registry_count:
-          type: string
+          type: integer
+          nullable: true
         ci_secure_files_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         ci_secure_files_verified_count:
-          type: string
+          type: integer
+          nullable: true
         ci_secure_files_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         ci_secure_files_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         container_repositories_count:
-          type: string
+          type: integer
+          nullable: true
         container_repositories_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         container_repositories_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         container_repositories_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         container_repositories_synced_count:
-          type: string
+          type: integer
+          nullable: true
         container_repositories_failed_count:
-          type: string
+          type: integer
+          nullable: true
         container_repositories_registry_count:
-          type: string
+          type: integer
+          nullable: true
         container_repositories_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         container_repositories_verified_count:
-          type: string
+          type: integer
+          nullable: true
         container_repositories_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         container_repositories_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         dependency_list_export_part_uploads_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_list_export_part_uploads_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_list_export_part_uploads_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_list_export_part_uploads_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_list_export_part_uploads_synced_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_list_export_part_uploads_failed_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_list_export_part_uploads_registry_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_list_export_part_uploads_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_list_export_part_uploads_verified_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_list_export_part_uploads_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_list_export_part_uploads_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         dependency_list_export_uploads_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_list_export_uploads_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_list_export_uploads_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_list_export_uploads_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_list_export_uploads_synced_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_list_export_uploads_failed_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_list_export_uploads_registry_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_list_export_uploads_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_list_export_uploads_verified_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_list_export_uploads_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_list_export_uploads_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         dependency_proxy_blobs_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_proxy_blobs_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_proxy_blobs_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_proxy_blobs_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_proxy_blobs_synced_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_proxy_blobs_failed_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_proxy_blobs_registry_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_proxy_blobs_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_proxy_blobs_verified_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_proxy_blobs_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_proxy_blobs_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         dependency_proxy_manifests_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_proxy_manifests_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_proxy_manifests_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_proxy_manifests_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_proxy_manifests_synced_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_proxy_manifests_failed_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_proxy_manifests_registry_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_proxy_manifests_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_proxy_manifests_verified_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_proxy_manifests_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         dependency_proxy_manifests_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         design_management_action_uploads_count:
-          type: string
+          type: integer
+          nullable: true
         design_management_action_uploads_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         design_management_action_uploads_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         design_management_action_uploads_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         design_management_action_uploads_synced_count:
-          type: string
+          type: integer
+          nullable: true
         design_management_action_uploads_failed_count:
-          type: string
+          type: integer
+          nullable: true
         design_management_action_uploads_registry_count:
-          type: string
+          type: integer
+          nullable: true
         design_management_action_uploads_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         design_management_action_uploads_verified_count:
-          type: string
+          type: integer
+          nullable: true
         design_management_action_uploads_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         design_management_action_uploads_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         design_management_repositories_count:
-          type: string
+          type: integer
+          nullable: true
         design_management_repositories_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         design_management_repositories_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         design_management_repositories_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         design_management_repositories_synced_count:
-          type: string
+          type: integer
+          nullable: true
         design_management_repositories_failed_count:
-          type: string
+          type: integer
+          nullable: true
         design_management_repositories_registry_count:
-          type: string
+          type: integer
+          nullable: true
         design_management_repositories_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         design_management_repositories_verified_count:
-          type: string
+          type: integer
+          nullable: true
         design_management_repositories_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         design_management_repositories_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         group_uploads_count:
-          type: string
+          type: integer
+          nullable: true
         group_uploads_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         group_uploads_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         group_uploads_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         group_uploads_synced_count:
-          type: string
+          type: integer
+          nullable: true
         group_uploads_failed_count:
-          type: string
+          type: integer
+          nullable: true
         group_uploads_registry_count:
-          type: string
+          type: integer
+          nullable: true
         group_uploads_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         group_uploads_verified_count:
-          type: string
+          type: integer
+          nullable: true
         group_uploads_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         group_uploads_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         group_wiki_repositories_count:
-          type: string
+          type: integer
+          nullable: true
         group_wiki_repositories_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         group_wiki_repositories_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         group_wiki_repositories_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         group_wiki_repositories_synced_count:
-          type: string
+          type: integer
+          nullable: true
         group_wiki_repositories_failed_count:
-          type: string
+          type: integer
+          nullable: true
         group_wiki_repositories_registry_count:
-          type: string
+          type: integer
+          nullable: true
         group_wiki_repositories_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         group_wiki_repositories_verified_count:
-          type: string
+          type: integer
+          nullable: true
         group_wiki_repositories_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         group_wiki_repositories_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         import_export_upload_uploads_count:
-          type: string
+          type: integer
+          nullable: true
         import_export_upload_uploads_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         import_export_upload_uploads_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         import_export_upload_uploads_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         import_export_upload_uploads_synced_count:
-          type: string
+          type: integer
+          nullable: true
         import_export_upload_uploads_failed_count:
-          type: string
+          type: integer
+          nullable: true
         import_export_upload_uploads_registry_count:
-          type: string
+          type: integer
+          nullable: true
         import_export_upload_uploads_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         import_export_upload_uploads_verified_count:
-          type: string
+          type: integer
+          nullable: true
         import_export_upload_uploads_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         import_export_upload_uploads_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         issuable_metric_image_uploads_count:
-          type: string
+          type: integer
+          nullable: true
         issuable_metric_image_uploads_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         issuable_metric_image_uploads_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         issuable_metric_image_uploads_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         issuable_metric_image_uploads_synced_count:
-          type: string
+          type: integer
+          nullable: true
         issuable_metric_image_uploads_failed_count:
-          type: string
+          type: integer
+          nullable: true
         issuable_metric_image_uploads_registry_count:
-          type: string
+          type: integer
+          nullable: true
         issuable_metric_image_uploads_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         issuable_metric_image_uploads_verified_count:
-          type: string
+          type: integer
+          nullable: true
         issuable_metric_image_uploads_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         issuable_metric_image_uploads_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         job_artifacts_count:
-          type: string
+          type: integer
+          nullable: true
         job_artifacts_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         job_artifacts_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         job_artifacts_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         job_artifacts_synced_count:
-          type: string
+          type: integer
+          nullable: true
         job_artifacts_failed_count:
-          type: string
+          type: integer
+          nullable: true
         job_artifacts_registry_count:
-          type: string
+          type: integer
+          nullable: true
         job_artifacts_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         job_artifacts_verified_count:
-          type: string
+          type: integer
+          nullable: true
         job_artifacts_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         job_artifacts_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         lfs_objects_count:
-          type: string
+          type: integer
+          nullable: true
         lfs_objects_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         lfs_objects_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         lfs_objects_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         lfs_objects_synced_count:
-          type: string
+          type: integer
+          nullable: true
         lfs_objects_failed_count:
-          type: string
+          type: integer
+          nullable: true
         lfs_objects_registry_count:
-          type: string
+          type: integer
+          nullable: true
         lfs_objects_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         lfs_objects_verified_count:
-          type: string
+          type: integer
+          nullable: true
         lfs_objects_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         lfs_objects_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         merge_request_diffs_count:
-          type: string
+          type: integer
+          nullable: true
         merge_request_diffs_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         merge_request_diffs_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         merge_request_diffs_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         merge_request_diffs_synced_count:
-          type: string
+          type: integer
+          nullable: true
         merge_request_diffs_failed_count:
-          type: string
+          type: integer
+          nullable: true
         merge_request_diffs_registry_count:
-          type: string
+          type: integer
+          nullable: true
         merge_request_diffs_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         merge_request_diffs_verified_count:
-          type: string
+          type: integer
+          nullable: true
         merge_request_diffs_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         merge_request_diffs_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         organization_detail_uploads_count:
-          type: string
+          type: integer
+          nullable: true
         organization_detail_uploads_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         organization_detail_uploads_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         organization_detail_uploads_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         organization_detail_uploads_synced_count:
-          type: string
+          type: integer
+          nullable: true
         organization_detail_uploads_failed_count:
-          type: string
+          type: integer
+          nullable: true
         organization_detail_uploads_registry_count:
-          type: string
+          type: integer
+          nullable: true
         organization_detail_uploads_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         organization_detail_uploads_verified_count:
-          type: string
+          type: integer
+          nullable: true
         organization_detail_uploads_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         organization_detail_uploads_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         package_files_count:
-          type: string
+          type: integer
+          nullable: true
         package_files_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         package_files_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         package_files_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         package_files_synced_count:
-          type: string
+          type: integer
+          nullable: true
         package_files_failed_count:
-          type: string
+          type: integer
+          nullable: true
         package_files_registry_count:
-          type: string
+          type: integer
+          nullable: true
         package_files_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         package_files_verified_count:
-          type: string
+          type: integer
+          nullable: true
         package_files_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         package_files_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         packages_debian_project_component_files_count:
-          type: string
+          type: integer
+          nullable: true
         packages_debian_project_component_files_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         packages_debian_project_component_files_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         packages_debian_project_component_files_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         packages_debian_project_component_files_synced_count:
-          type: string
+          type: integer
+          nullable: true
         packages_debian_project_component_files_failed_count:
-          type: string
+          type: integer
+          nullable: true
         packages_debian_project_component_files_registry_count:
-          type: string
+          type: integer
+          nullable: true
         packages_debian_project_component_files_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         packages_debian_project_component_files_verified_count:
-          type: string
+          type: integer
+          nullable: true
         packages_debian_project_component_files_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         packages_debian_project_component_files_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         packages_helm_metadata_caches_count:
-          type: string
+          type: integer
+          nullable: true
         packages_helm_metadata_caches_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         packages_helm_metadata_caches_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         packages_helm_metadata_caches_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         packages_helm_metadata_caches_synced_count:
-          type: string
+          type: integer
+          nullable: true
         packages_helm_metadata_caches_failed_count:
-          type: string
+          type: integer
+          nullable: true
         packages_helm_metadata_caches_registry_count:
-          type: string
+          type: integer
+          nullable: true
         packages_helm_metadata_caches_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         packages_helm_metadata_caches_verified_count:
-          type: string
+          type: integer
+          nullable: true
         packages_helm_metadata_caches_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         packages_helm_metadata_caches_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         packages_nuget_symbols_count:
-          type: string
+          type: integer
+          nullable: true
         packages_nuget_symbols_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         packages_nuget_symbols_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         packages_nuget_symbols_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         packages_nuget_symbols_synced_count:
-          type: string
+          type: integer
+          nullable: true
         packages_nuget_symbols_failed_count:
-          type: string
+          type: integer
+          nullable: true
         packages_nuget_symbols_registry_count:
-          type: string
+          type: integer
+          nullable: true
         packages_nuget_symbols_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         packages_nuget_symbols_verified_count:
-          type: string
+          type: integer
+          nullable: true
         packages_nuget_symbols_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         packages_nuget_symbols_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         pages_deployments_count:
-          type: string
+          type: integer
+          nullable: true
         pages_deployments_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         pages_deployments_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         pages_deployments_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         pages_deployments_synced_count:
-          type: string
+          type: integer
+          nullable: true
         pages_deployments_failed_count:
-          type: string
+          type: integer
+          nullable: true
         pages_deployments_registry_count:
-          type: string
+          type: integer
+          nullable: true
         pages_deployments_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         pages_deployments_verified_count:
-          type: string
+          type: integer
+          nullable: true
         pages_deployments_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         pages_deployments_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         personal_snippet_uploads_count:
-          type: string
+          type: integer
+          nullable: true
         personal_snippet_uploads_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         personal_snippet_uploads_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         personal_snippet_uploads_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         personal_snippet_uploads_synced_count:
-          type: string
+          type: integer
+          nullable: true
         personal_snippet_uploads_failed_count:
-          type: string
+          type: integer
+          nullable: true
         personal_snippet_uploads_registry_count:
-          type: string
+          type: integer
+          nullable: true
         personal_snippet_uploads_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         personal_snippet_uploads_verified_count:
-          type: string
+          type: integer
+          nullable: true
         personal_snippet_uploads_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         personal_snippet_uploads_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         pipeline_artifacts_count:
-          type: string
+          type: integer
+          nullable: true
         pipeline_artifacts_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         pipeline_artifacts_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         pipeline_artifacts_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         pipeline_artifacts_synced_count:
-          type: string
+          type: integer
+          nullable: true
         pipeline_artifacts_failed_count:
-          type: string
+          type: integer
+          nullable: true
         pipeline_artifacts_registry_count:
-          type: string
+          type: integer
+          nullable: true
         pipeline_artifacts_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         pipeline_artifacts_verified_count:
-          type: string
+          type: integer
+          nullable: true
         pipeline_artifacts_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         pipeline_artifacts_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         project_import_export_relation_export_upload_uploads_count:
-          type: string
+          type: integer
+          nullable: true
         project_import_export_relation_export_upload_uploads_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         project_import_export_relation_export_upload_uploads_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         project_import_export_relation_export_upload_uploads_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         project_import_export_relation_export_upload_uploads_synced_count:
-          type: string
+          type: integer
+          nullable: true
         project_import_export_relation_export_upload_uploads_failed_count:
-          type: string
+          type: integer
+          nullable: true
         project_import_export_relation_export_upload_uploads_registry_count:
-          type: string
+          type: integer
+          nullable: true
         project_import_export_relation_export_upload_uploads_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         project_import_export_relation_export_upload_uploads_verified_count:
-          type: string
+          type: integer
+          nullable: true
         project_import_export_relation_export_upload_uploads_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         project_import_export_relation_export_upload_uploads_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         project_repositories_count:
-          type: string
+          type: integer
+          nullable: true
         project_repositories_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         project_repositories_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         project_repositories_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         project_repositories_synced_count:
-          type: string
+          type: integer
+          nullable: true
         project_repositories_failed_count:
-          type: string
+          type: integer
+          nullable: true
         project_repositories_registry_count:
-          type: string
+          type: integer
+          nullable: true
         project_repositories_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         project_repositories_verified_count:
-          type: string
+          type: integer
+          nullable: true
         project_repositories_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         project_repositories_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         project_topic_uploads_count:
-          type: string
+          type: integer
+          nullable: true
         project_topic_uploads_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         project_topic_uploads_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         project_topic_uploads_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         project_topic_uploads_synced_count:
-          type: string
+          type: integer
+          nullable: true
         project_topic_uploads_failed_count:
-          type: string
+          type: integer
+          nullable: true
         project_topic_uploads_registry_count:
-          type: string
+          type: integer
+          nullable: true
         project_topic_uploads_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         project_topic_uploads_verified_count:
-          type: string
+          type: integer
+          nullable: true
         project_topic_uploads_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         project_topic_uploads_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         project_uploads_count:
-          type: string
+          type: integer
+          nullable: true
         project_uploads_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         project_uploads_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         project_uploads_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         project_uploads_synced_count:
-          type: string
+          type: integer
+          nullable: true
         project_uploads_failed_count:
-          type: string
+          type: integer
+          nullable: true
         project_uploads_registry_count:
-          type: string
+          type: integer
+          nullable: true
         project_uploads_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         project_uploads_verified_count:
-          type: string
+          type: integer
+          nullable: true
         project_uploads_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         project_uploads_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         project_wiki_repositories_count:
-          type: string
+          type: integer
+          nullable: true
         project_wiki_repositories_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         project_wiki_repositories_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         project_wiki_repositories_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         project_wiki_repositories_synced_count:
-          type: string
+          type: integer
+          nullable: true
         project_wiki_repositories_failed_count:
-          type: string
+          type: integer
+          nullable: true
         project_wiki_repositories_registry_count:
-          type: string
+          type: integer
+          nullable: true
         project_wiki_repositories_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         project_wiki_repositories_verified_count:
-          type: string
+          type: integer
+          nullable: true
         project_wiki_repositories_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         project_wiki_repositories_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         snippet_repositories_count:
-          type: string
+          type: integer
+          nullable: true
         snippet_repositories_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         snippet_repositories_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         snippet_repositories_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         snippet_repositories_synced_count:
-          type: string
+          type: integer
+          nullable: true
         snippet_repositories_failed_count:
-          type: string
+          type: integer
+          nullable: true
         snippet_repositories_registry_count:
-          type: string
+          type: integer
+          nullable: true
         snippet_repositories_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         snippet_repositories_verified_count:
-          type: string
+          type: integer
+          nullable: true
         snippet_repositories_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         snippet_repositories_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         supply_chain_attestations_count:
-          type: string
+          type: integer
+          nullable: true
         supply_chain_attestations_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         supply_chain_attestations_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         supply_chain_attestations_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         supply_chain_attestations_synced_count:
-          type: string
+          type: integer
+          nullable: true
         supply_chain_attestations_failed_count:
-          type: string
+          type: integer
+          nullable: true
         supply_chain_attestations_registry_count:
-          type: string
+          type: integer
+          nullable: true
         supply_chain_attestations_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         supply_chain_attestations_verified_count:
-          type: string
+          type: integer
+          nullable: true
         supply_chain_attestations_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         supply_chain_attestations_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         terraform_state_versions_count:
-          type: string
+          type: integer
+          nullable: true
         terraform_state_versions_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         terraform_state_versions_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         terraform_state_versions_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         terraform_state_versions_synced_count:
-          type: string
+          type: integer
+          nullable: true
         terraform_state_versions_failed_count:
-          type: string
+          type: integer
+          nullable: true
         terraform_state_versions_registry_count:
-          type: string
+          type: integer
+          nullable: true
         terraform_state_versions_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         terraform_state_versions_verified_count:
-          type: string
+          type: integer
+          nullable: true
         terraform_state_versions_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         terraform_state_versions_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         uploads_count:
-          type: string
+          type: integer
+          nullable: true
         uploads_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         uploads_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         uploads_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         uploads_synced_count:
-          type: string
+          type: integer
+          nullable: true
         uploads_failed_count:
-          type: string
+          type: integer
+          nullable: true
         uploads_registry_count:
-          type: string
+          type: integer
+          nullable: true
         uploads_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         uploads_verified_count:
-          type: string
+          type: integer
+          nullable: true
         uploads_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         uploads_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         user_permission_export_upload_uploads_count:
-          type: string
+          type: integer
+          nullable: true
         user_permission_export_upload_uploads_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         user_permission_export_upload_uploads_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         user_permission_export_upload_uploads_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         user_permission_export_upload_uploads_synced_count:
-          type: string
+          type: integer
+          nullable: true
         user_permission_export_upload_uploads_failed_count:
-          type: string
+          type: integer
+          nullable: true
         user_permission_export_upload_uploads_registry_count:
-          type: string
+          type: integer
+          nullable: true
         user_permission_export_upload_uploads_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         user_permission_export_upload_uploads_verified_count:
-          type: string
+          type: integer
+          nullable: true
         user_permission_export_upload_uploads_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         user_permission_export_upload_uploads_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         user_uploads_count:
-          type: string
+          type: integer
+          nullable: true
         user_uploads_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         user_uploads_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         user_uploads_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         user_uploads_synced_count:
-          type: string
+          type: integer
+          nullable: true
         user_uploads_failed_count:
-          type: string
+          type: integer
+          nullable: true
         user_uploads_registry_count:
-          type: string
+          type: integer
+          nullable: true
         user_uploads_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         user_uploads_verified_count:
-          type: string
+          type: integer
+          nullable: true
         user_uploads_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         user_uploads_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_archive_export_uploads_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_archive_export_uploads_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_archive_export_uploads_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_archive_export_uploads_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_archive_export_uploads_synced_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_archive_export_uploads_failed_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_archive_export_uploads_registry_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_archive_export_uploads_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_archive_export_uploads_verified_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_archive_export_uploads_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_archive_export_uploads_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_export_part_uploads_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_export_part_uploads_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_export_part_uploads_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_export_part_uploads_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_export_part_uploads_synced_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_export_part_uploads_failed_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_export_part_uploads_registry_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_export_part_uploads_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_export_part_uploads_verified_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_export_part_uploads_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_export_part_uploads_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_export_uploads_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_export_uploads_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_export_uploads_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_export_uploads_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_export_uploads_synced_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_export_uploads_failed_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_export_uploads_registry_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_export_uploads_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_export_uploads_verified_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_export_uploads_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_export_uploads_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_remediation_uploads_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_remediation_uploads_checksum_total_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_remediation_uploads_checksummed_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_remediation_uploads_checksum_failed_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_remediation_uploads_synced_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_remediation_uploads_failed_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_remediation_uploads_registry_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_remediation_uploads_verification_total_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_remediation_uploads_verified_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_remediation_uploads_verification_failed_count:
-          type: string
+          type: integer
+          nullable: true
         vulnerability_remediation_uploads_oldest_unsynced_time:
-          type: string
+          type: integer
+          nullable: true
         git_fetch_event_count_weekly:
-          type: string
+          type: integer
+          nullable: true
         git_push_event_count_weekly:
-          type: string
+          type: integer
+          nullable: true
         proxy_remote_requests_event_count_weekly:
-          type: string
+          type: integer
+          nullable: true
         proxy_local_requests_event_count_weekly:
-          type: string
+          type: integer
+          nullable: true
         repositories_checked_in_percentage:
           type: string
         replication_slots_used_in_percentage:
@@ -105565,37 +106631,50 @@ components:
           type: string
           example: 0.00%
         repositories_count:
-          type: string
+          type: integer
         replication_slots_count:
-          type: string
+          type: integer
+          nullable: true
         replication_slots_used_count:
-          type: string
+          type: integer
+          nullable: true
         healthy:
-          type: string
+          type: boolean
         health:
           type: string
         health_status:
           type: string
         missing_oauth_application:
-          type: string
+          type: boolean
         db_replication_lag_seconds:
-          type: string
+          type: integer
+          nullable: true
         replication_slots_max_retained_wal_bytes:
-          type: string
+          type: integer
+          nullable: true
         repositories_checked_count:
-          type: string
+          type: integer
+          nullable: true
         repositories_checked_failed_count:
-          type: string
+          type: integer
+          nullable: true
         last_event_id:
-          type: string
+          type: integer
+          format: int64
+          nullable: true
         last_event_timestamp:
-          type: string
+          type: integer
+          nullable: true
         cursor_last_event_id:
-          type: string
+          type: integer
+          format: int64
+          nullable: true
         cursor_last_event_timestamp:
-          type: string
+          type: integer
+          nullable: true
         last_successful_status_check_timestamp:
-          type: string
+          type: integer
+          nullable: true
         version:
           type: string
         revision:
@@ -105613,7 +106692,7 @@ components:
           items:
             "$ref": "#/components/schemas/StorageShardEntity"
         storage_shards_match:
-          type: string
+          type: boolean
         _links:
           type: object
           properties:
@@ -111027,6 +112106,18 @@ components:
         ai_audit_events_storage_enabled:
           type: boolean
         lock_ai_audit_events_storage_enabled:
+          type: boolean
+        ai_governance_dap_dashboard_enabled:
+          type: boolean
+        lock_ai_governance_dap_dashboard_enabled:
+          type: boolean
+        ai_governance_external_agents_dashboard_enabled:
+          type: boolean
+        lock_ai_governance_external_agents_dashboard_enabled:
+          type: boolean
+        ai_governance_mcp_auditing_enabled:
+          type: boolean
+        lock_ai_governance_mcp_auditing_enabled:
           type: boolean
     APIEntitiesServiceAccount:
       type: object
@@ -125929,7 +127020,7 @@ components:
         workflow_definition:
           type: string
           description: Workflow type based on its capability.
-          example: software_developer
+          example: developer/v1
           nullable: true
         allow_agent_to_request_user:
           type: boolean
@@ -126229,7 +127320,7 @@ components:
         workflow_definition:
           type: string
           description: workflow type based on its capability
-          example: software_developer
+          example: developer/v1
           nullable: true
         root_namespace_id:
           type: string
@@ -126289,7 +127380,7 @@ components:
           type: string
           description: workflow type based on its capability. If `ai_catalog_item_consumer_id`
             is also set, `ai_catalog_item_consumer_id` takes precedence.
-          example: software_developer
+          example: developer/v1
           nullable: true
         allow_agent_to_request_user:
           type: boolean
@@ -136185,6 +137276,49 @@ components:
           description: 'If `true`, enforces the `ai_audit_events_storage_enabled`
             setting for all groups and projects. Default: `false`. Premium and Ultimate
             only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/635618)
+            in GitLab 19.7.'
+          nullable: true
+        ai_governance_dap_dashboard_enabled:
+          type: boolean
+          description: 'If `true`, turns on the AI Governance dashboard for GitLab
+            Duo Agent Platform for all groups and projects. Default: `false`. Changing
+            the value updates all groups and projects. Premium and Ultimate only.
+            [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/642466)
+            in GitLab 19.7.'
+          nullable: true
+        lock_ai_governance_dap_dashboard_enabled:
+          type: boolean
+          description: 'If `true`, enforces the `ai_governance_dap_dashboard_enabled`
+            setting for all groups and projects. Default: `false`. Premium and Ultimate
+            only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/642466)
+            in GitLab 19.7.'
+          nullable: true
+        ai_governance_external_agents_dashboard_enabled:
+          type: boolean
+          description: 'If `true`, turns on the AI Governance dashboard for external
+            agents for all groups and projects. Default: `false`. Changing the value
+            updates all groups and projects. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/642466)
+            in GitLab 19.7.'
+          nullable: true
+        lock_ai_governance_external_agents_dashboard_enabled:
+          type: boolean
+          description: 'If `true`, enforces the `ai_governance_external_agents_dashboard_enabled`
+            setting for all groups and projects. Default: `false`. Premium and Ultimate
+            only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/642466)
+            in GitLab 19.7.'
+          nullable: true
+        ai_governance_mcp_auditing_enabled:
+          type: boolean
+          description: 'If `true`, turns on MCP auditing for all groups and projects.
+            Default: `false`. Changing the value updates all groups and projects.
+            Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/642466)
+            in GitLab 19.7.'
+          nullable: true
+        lock_ai_governance_mcp_auditing_enabled:
+          type: boolean
+          description: 'If `true`, enforces the `ai_governance_mcp_auditing_enabled`
+            setting for all groups and projects. Default: `false`. Premium and Ultimate
+            only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/642466)
             in GitLab 19.7.'
           nullable: true
         duo_workflows_default_image_registry:
@@ -151126,26 +152260,29 @@ components:
           nullable: true
         jira_check_enabled:
           type: boolean
-          description: Verify Jira issues referenced in commit messages exist before
-            allowing the push.
+          description: Check commits against the selected rules before allowing the
+            push.
           nullable: true
         jira_exists_check_enabled:
           type: boolean
-          description: Verify the Jira issues referenced in commit messages exist
-            in Jira.
+          description: Require every commit message to reference a Jira issue that
+            exists in Jira.
           nullable: true
         jira_assignee_check_enabled:
           type: boolean
-          description: Verify the committer is the assignee of the Jira issues referenced
-            in commit messages.
+          description: Verify the commit author is the assignee of the referenced
+            Jira issue. Commits without an existing Jira issue, and unassigned issues,
+            pass this check.
           nullable: true
         jira_status_check_enabled:
           type: boolean
-          description: Verify the status of Jira issues referenced in commit messages.
+          description: Verify the referenced Jira issue has one of the allowed statuses.
+            Commits without an existing Jira issue pass this check.
           nullable: true
         jira_allowed_statuses_as_string:
           type: string
-          description: Comma-separated list of allowed Jira issue statuses.
+          description: Comma-separated list of allowed Jira issue statuses. Statuses
+            are case-sensitive.
           nullable: true
         comment_on_event_enabled:
           type: boolean
@@ -153617,26 +154754,29 @@ components:
           nullable: true
         jira_check_enabled:
           type: boolean
-          description: Verify Jira issues referenced in commit messages exist before
-            allowing the push.
+          description: Check commits against the selected rules before allowing the
+            push.
           nullable: true
         jira_exists_check_enabled:
           type: boolean
-          description: Verify the Jira issues referenced in commit messages exist
-            in Jira.
+          description: Require every commit message to reference a Jira issue that
+            exists in Jira.
           nullable: true
         jira_assignee_check_enabled:
           type: boolean
-          description: Verify the committer is the assignee of the Jira issues referenced
-            in commit messages.
+          description: Verify the commit author is the assignee of the referenced
+            Jira issue. Commits without an existing Jira issue, and unassigned issues,
+            pass this check.
           nullable: true
         jira_status_check_enabled:
           type: boolean
-          description: Verify the status of Jira issues referenced in commit messages.
+          description: Verify the referenced Jira issue has one of the allowed statuses.
+            Commits without an existing Jira issue pass this check.
           nullable: true
         jira_allowed_statuses_as_string:
           type: string
-          description: Comma-separated list of allowed Jira issue statuses.
+          description: Comma-separated list of allowed Jira issue statuses. Statuses
+            are case-sensitive.
           nullable: true
         comment_on_event_enabled:
           type: boolean
@@ -156108,26 +157248,29 @@ components:
           nullable: true
         jira_check_enabled:
           type: boolean
-          description: Verify Jira issues referenced in commit messages exist before
-            allowing the push.
+          description: Check commits against the selected rules before allowing the
+            push.
           nullable: true
         jira_exists_check_enabled:
           type: boolean
-          description: Verify the Jira issues referenced in commit messages exist
-            in Jira.
+          description: Require every commit message to reference a Jira issue that
+            exists in Jira.
           nullable: true
         jira_assignee_check_enabled:
           type: boolean
-          description: Verify the committer is the assignee of the Jira issues referenced
-            in commit messages.
+          description: Verify the commit author is the assignee of the referenced
+            Jira issue. Commits without an existing Jira issue, and unassigned issues,
+            pass this check.
           nullable: true
         jira_status_check_enabled:
           type: boolean
-          description: Verify the status of Jira issues referenced in commit messages.
+          description: Verify the referenced Jira issue has one of the allowed statuses.
+            Commits without an existing Jira issue pass this check.
           nullable: true
         jira_allowed_statuses_as_string:
           type: string
-          description: Comma-separated list of allowed Jira issue statuses.
+          description: Comma-separated list of allowed Jira issue statuses. Statuses
+            are case-sensitive.
           nullable: true
         comment_on_event_enabled:
           type: boolean
@@ -162127,6 +163270,48 @@ components:
           description: Indicates whether the AI Governance setting is enforced for
             all subgroups and projects. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/261994)
             in GitLab 19.6.
+          nullable: true
+        ai_governance_dap_dashboard_enabled:
+          type: boolean
+          description: Indicates whether the AI Governance dashboard for GitLab Duo
+            Agent Platform is turned on for the group, its subgroups, and its projects.
+            Default is `false`. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/642466)
+            in GitLab 19.7.
+          nullable: true
+        lock_ai_governance_dap_dashboard_enabled:
+          type: boolean
+          description: Indicates whether the `ai_governance_dap_dashboard_enabled`
+            setting is enforced for all subgroups and projects. Premium and Ultimate
+            only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/642466)
+            in GitLab 19.7.
+          nullable: true
+        ai_governance_external_agents_dashboard_enabled:
+          type: boolean
+          description: Indicates whether the AI Governance dashboard for external
+            agents is turned on for the group, its subgroups, and its projects. Default
+            is `false`. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/642466)
+            in GitLab 19.7.
+          nullable: true
+        lock_ai_governance_external_agents_dashboard_enabled:
+          type: boolean
+          description: Indicates whether the `ai_governance_external_agents_dashboard_enabled`
+            setting is enforced for all subgroups and projects. Premium and Ultimate
+            only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/642466)
+            in GitLab 19.7.
+          nullable: true
+        ai_governance_mcp_auditing_enabled:
+          type: boolean
+          description: Indicates whether MCP auditing is turned on for the group,
+            its subgroups, and its projects. Default is `false`. Premium and Ultimate
+            only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/642466)
+            in GitLab 19.7.
+          nullable: true
+        lock_ai_governance_mcp_auditing_enabled:
+          type: boolean
+          description: Indicates whether the `ai_governance_mcp_auditing_enabled`
+            setting is enforced for all subgroups and projects. Premium and Ultimate
+            only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/642466)
+            in GitLab 19.7.
           nullable: true
         web_based_commit_signing_enabled:
           type: boolean

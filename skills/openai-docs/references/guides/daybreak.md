@@ -4,9 +4,12 @@
 
 Set `access_programs.cyber` in a Responses API request to select [Daybreak Blue or Daybreak Red](https://help.openai.com/en/articles/20001258-trusted-access-for-cyber). Other [API cybersecurity safeguards](https://developers.openai.com/api/docs/guides/safety-checks/cybersecurity) still apply.
 
-After OpenAI approves your API organization for Daybreak, ask an API organization owner to enable the approved access level in a named (non-default) project. Default projects cannot enable Daybreak. Follow the [API project setup instructions](https://help.openai.com/en/articles/20001531-openai-daybreak-set-up-access-for-your-team#set-up-api-project-access).
+If OpenAI approved you for Daybreak Blue as an individual, [sign in to
+  Codex](https://developers.openai.com/codex/auth#sign-in-with-chatgpt) with your approved ChatGPT account.
+  Individual approval doesn't grant access to Blue with an API key, even in
+  Codex.
 
-Use an API key from that project for your requests.
+For API access, OpenAI must approve your API organization for Daybreak. Ask an organization owner to [enable the approved access level](https://help.openai.com/en/articles/20001531-openai-daybreak-set-up-access-for-your-team#set-up-api-project-access) in a named (non-default) project. Use an API key from that project.
 
 You can also [use Daybreak in the Agents API](https://developers.openai.com/api/docs/guides/agents-api/configuration#use-daybreak-in-a-session). Set `access_programs.cyber` when you create or update a session, not on individual messages. The request and response examples below use the Responses API.
 
@@ -159,7 +162,7 @@ For reduced refusals on `gpt-6.2-astra`, `gpt-6.2-sol`, `gpt-6.1-sol`,
 
 ## Send a request
 
-With Daybreak Blue approval, send `daybreak_blue` with an eligible model such as `gpt-6-sol`:
+In your approved API organization, choose a project with Daybreak Blue enabled. Use an API key from that project to send `daybreak_blue` with an eligible model such as `gpt-6-sol`.
 
 ```bash
 curl https://api.openai.com/v1/responses \

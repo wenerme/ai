@@ -100,6 +100,38 @@ By default, `gitlab-sshd` listens for:
 
 You can [configure different ports in the Helm chart](https://docs.gitlab.com/charts/charts/gitlab/gitlab-shell/#configuration).
 
+## Display SSH host key fingerprints
+
+- `ssh_host_keys_dir` [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/254234) in GitLab 19.7.
+
+By default, the instance configuration page (`/help/instance_configuration`) shows
+the fingerprints of the SSH host keys in `/etc/ssh`.
+If your SSH server uses host keys from a different directory, for example when
+`gitlab-sshd` serves Git over SSH, these fingerprints do not match the host keys
+that the SSH server serves.
+
+To display the correct host key fingerprints on a self-compiled installation:
+
+1. Edit `/home/git/gitlab/config/gitlab.yml` and set `ssh_host_keys_dir` to the
+   host key directory your SSH server uses:
+
+   ```yaml
+   production: &base
+     gitlab_shell:
+       ssh_host_keys_dir: <path_to_ssh_host_keys>
+   ```
+
+   The directory must contain the public key files, named `ssh_host_<algorithm>_key.pub`,
+   and the `git` user must have permission to read them.
+
+1. Save the file and [restart GitLab](../restart_gitlab.md#self-compiled-installations).
+1. To refresh the fingerprints, which GitLab caches for 24 hours, run the following command
+   in a [Rails console](rails_console.md):
+
+   ```ruby
+   Rails.cache.delete('instance_configuration')
+   ```
+
 ## Configure SSH algorithms
 
 - `public_key_algorithms` [introduced](https://gitlab.com/gitlab-org/omnibus-gitlab/-/merge_requests/7660) in GitLab 17.2.

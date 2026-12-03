@@ -4,7 +4,7 @@ agent:
   endpoint: "https://developers.cloudflare.com/.well-known/search?q={query}"
   method: "GET"
   documentation: "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"
-description: Review Cloud Workload Security Beta availability, resource limits, proxy deployment options, and traffic and certificate requirements.
+description: Review Cloud Workload Security Beta availability, supported cloud providers, resource limits, proxy deployment options, and traffic and certificate requirements.
 title: Platform
 image: https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/platform/og.png?v=d30c5ac81c9f6488
 ---
@@ -24,6 +24,47 @@ Cloud Workload Security (CWS) is available in Beta. Manage CWS resources in the 
 Your account must have a Zero Trust subscription. The Zero Trust Free plan is sufficient.
 
 You need permission to manage the resources you change. The proxy also needs a Cloudflare API credential for the same account. Refer to [API connection and authentication](https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/configuration/#api-connection-and-authentication) for API token and Global API Key setup.
+
+## Supported cloud providers
+
+CWS classifies and evaluates API requests to these cloud providers. Use the application name in workload and policy filters:
+
+| Cloud provider | `application.name` value |
+| --- | --- |
+| Cloudflare | `Cloudflare` |
+| Amazon Web Services (AWS) | `AWS` |
+| Google Cloud | `GCP` |
+
+Use **Visual Builder** to select available services and operations for each application. For filter examples, refer to [Configure policies](https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/guides/configure-policies/).
+
+### Google Cloud
+
+Google Cloud support requires `cws-proxy` 0.2.0 or later. To check the installed version, run `cws-proxy --version`. To upgrade, update the `cws-proxy` package with APT or DNF.
+
+Workload filters, policy filters, and Rego policies can use these fields for Google Cloud requests. In Rego, prefix each field with `input.`:
+
+| Field | Description |
+| --- | --- |
+| `application.gcp.project_id` | Project ID that the request names, such as `my-project`. |
+| `application.gcp.project_number` | Project number, such as `415104041262`, when the request names its project by number. A request sets either the project ID or the project number, not both. |
+| `application.gcp.location` | Zone, region, multi-region, or `global` scope that the request names, exactly as written. For example, `us-central1-a`, `us-central1`, or `global`. A zone is not converted to its region. |
+
+For example, this workload filter selects Google Cloud requests for one project:
+
+```txt
+application.name == "GCP" and application.gcp.project_id == "my-project"
+```
+
+These fields describe the resource that a request targets. They do not identify the caller. A field is absent when the request does not name that value or does not match a known operation.
+
+The proxy also applies these rules to Google Cloud requests:
+
+- **Batch requests**: The proxy evaluates each part of a `multipart/mixed` batch request as its own request, with its own project and location. If one part is blocked, the proxy blocks the whole batch. The proxy also blocks a batch that is malformed or larger than 10 MiB, regardless of the deployment's **Default mode**.
+- **Method override**: Google Cloud runs a `POST` request that carries the `X-HTTP-Method-Override` header as the method the header names. The proxy evaluates the request as that method, which `http.request.method` reports. The proxy blocks an override that it cannot interpret reliably, regardless of the deployment's **Default mode**.
+
+Upgrade proxies first
+
+Upgrade every proxy that uses a deployment to 0.2.0 or later before you use `application.gcp` fields in that deployment's workload or policy filters. Earlier versions cannot load a deployment configuration whose filters use these fields.
 
 ## Limits
 
@@ -134,5 +175,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/platform/#page","headline":"Platform","description":"Review Cloud Workload Security Beta availability, resource limits, proxy deployment options, and traffic and certificate requirements.","url":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/platform/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/platform/og.png?v=d30c5ac81c9f6488","dateModified":"2026-10-19","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/platform/#page","headline":"Platform","description":"Review Cloud Workload Security Beta availability, supported cloud providers, resource limits, proxy deployment options, and traffic and certificate requirements.","url":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/platform/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/platform/og.png?v=d30c5ac81c9f6488","dateModified":"2026-12-03","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

@@ -8,6 +8,8 @@ in the background.
 
 ## Changing the sync/verification concurrency values
 
+- Ability to set a blob download timeout in the GitLab UI [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/589634) in GitLab 19.7.
+
 On the primary site:
 
 1. In the upper-right corner, select **Admin**.
@@ -16,10 +18,11 @@ On the primary site:
 1. Under **Tuning settings**, there are several variables that can be tuned to
    improve the performance of Geo:
 
-   - Repository synchronization concurrency limit
-   - File synchronization concurrency limit
-   - Container repositories synchronization concurrency limit
-   - Verification concurrency limit
+   - Repository synchronization concurrency limit.
+   - File synchronization concurrency limit.
+   - Blob download timeout. Enter a whole number from 1 to 86400 seconds (24 hours). The default is 28800 seconds (8 hours).
+   - Container repositories synchronization concurrency limit.
+   - Verification concurrency limit.
 
 After you save, the secondary site can take up to 2 minutes, plus any database replication lag, to start using the new settings.
 

@@ -196,7 +196,8 @@ Log directory writable? ... yes
 Tmp directory writable? ... yes
 Init script exists? ... yes
 Init script up-to-date? ... yes
-Redis version >= 2.0.0? ... yes
+Redis instances ...
+All instances ... OK (Redis 7.2.4, as default)
 
 Checking GitLab ... Finished
 ```

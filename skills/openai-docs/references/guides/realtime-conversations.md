@@ -1853,7 +1853,9 @@ raise "Connection closed before the response completed" unless response_done
 
 You can also construct a custom context that the model will use to generate a response, outside the default/current conversation. This can be done using the `input` array on a [`response.create`](https://developers.openai.com/api/reference/resources/realtime) client event. You can use new inputs, or reference existing input items in the conversation by ID.
 
-Listen for out-of-band model response with custom context
+These examples send the same `response.create` protocol event with an existing item reference and a new message. Python and TypeScript send JSON directly; Go uses its typed response-input helpers, and Ruby uses its Realtime connection helper. Java and .NET use their managed SDK connections with generic JSON options because their typed item models do not include `item_reference`.
+
+Create an out-of-band response with custom context
 
 ```typescript
 const existingItemId = "item_pizza";
@@ -1950,6 +1952,131 @@ event = {
 }
 
 ws.send(json.dumps(event))
+```
+
+```go
+existingItemID := "item_pizza"
+if err := conn.Send(ctx, realtime.RealtimeClientEventParamOfConversationItemCreate(realtime.RealtimeConversationItemUserMessageParam{
+	ID: openai.String(existingItemID),
+	Content: []realtime.RealtimeConversationItemUserMessageContentParam{
+		{Type: "input_text", Text: openai.String("We are ordering pizza for dinner.")},
+	},
+})); err != nil {
+	return err
+}
+
+if err := conn.SendResponseCreate(ctx, realtime.ResponseCreateEventParam{
+	Response: realtime.RealtimeResponseCreateParams{
+		Conversation:     "none",
+		Metadata:         shared.Metadata{"topic": "pizza"},
+		OutputModalities: []string{"text"},
+	},
+}, []realtime.ResponseInput{
+	realtime.ResponseInputReference(existingItemID),
+	realtime.ResponseInputItem(realtime.ConversationItemUnionParam{
+		OfRealtimeUserMessageItem: &realtime.RealtimeConversationItemUserMessageParam{
+			Content: []realtime.RealtimeConversationItemUserMessageContentParam{
+				{Type: "input_text", Text: openai.String("Is it okay to put pineapple on pizza?")},
+			},
+		},
+	}),
+}); err != nil {
+	return err
+}
+```
+
+```java
+import com.openai.client.okhttp.OkHttpClient;
+import com.openai.core.ClientOptions;
+import com.openai.core.JsonMissing;
+import com.openai.core.JsonValue;
+import com.openai.helpers.RealtimeConnection;
+import com.openai.helpers.RealtimeWebSocketOptions;
+import com.openai.models.realtime.*;
+import java.util.List;
+import java.util.Map;
+
+String existingItemId = "item_pizza";
+connection.send(
+    RealtimeClientEvent.ofConversationItemCreate(
+        ConversationItemCreateEvent.builder()
+            .item(
+                RealtimeConversationItemUserMessage.builder()
+                    .object_(JsonMissing.of())
+                    .id(existingItemId)
+                    .addContent(
+                        RealtimeConversationItemUserMessage.Content.builder()
+                            .type(RealtimeConversationItemUserMessage.Content.Type.INPUT_TEXT)
+                            .text("We are ordering pizza for dinner.")
+                            .build())
+                    .build())
+            .build()));
+
+connection.send(
+    RealtimeClientEvent.ofResponseCreate(
+        ResponseCreateEvent.builder()
+            .response(
+                RealtimeResponseCreateParams.builder()
+                    .conversation("none")
+                    .metadata(
+                        RealtimeResponseCreateParams.Metadata.builder()
+                            .putAdditionalProperty("topic", JsonValue.from("pizza"))
+                            .build())
+                    .addOutputModality(RealtimeResponseCreateParams.OutputModality.TEXT)
+                    // The SDK has no typed item_reference variant. Supply protocol JSON.
+                    .putAdditionalProperty(
+                        "input",
+                        JsonValue.from(
+                            List.of(
+                                Map.of("type", "item_reference", "id", existingItemId),
+                                Map.of(
+                                    "type",
+                                    "message",
+                                    "role",
+                                    "user",
+                                    "content",
+                                    List.of(
+                                        Map.of(
+                                            "type",
+                                            "input_text",
+                                            "text",
+                                            "Is it okay to put pineapple on pizza?"))))))
+                    .build())
+            .build()));
+```
+
+```csharp
+using System.ClientModel.Primitives;
+using OpenAI.Realtime;
+
+#pragma warning disable OPENAI002
+
+string existingItemId = "item_pizza";
+RealtimeMessageItem item = RealtimeItem.CreateUserMessageItem("We are ordering pizza for dinner.");
+item.Id = existingItemId;
+await session.SendCommandAsync(new RealtimeClientCommandConversationItemCreate(item), timeout.Token);
+
+// The SDK has no typed item_reference variant. Send a protocol JSON command.
+await session.SendCommandAsync(BinaryData.FromObjectAsJson(new
+{
+    type = "response.create",
+    response = new
+    {
+        conversation = "none",
+        metadata = new { topic = "pizza" },
+        output_modalities = new List<string> { "text" },
+        input = new object[]
+        {
+            new { type = "item_reference", id = existingItemId },
+            new
+            {
+                type = "message",
+                role = "user",
+                content = new[] { new { type = "input_text", text = "Is it okay to put pineapple on pizza?" } }
+            }
+        }
+    }
+}), new RequestOptions { CancellationToken = timeout.Token });
 ```
 
 ```ruby

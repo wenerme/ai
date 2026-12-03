@@ -255,9 +255,16 @@ its comments, and any associated pipelines.
 
 To delete the source branch for a merge request:
 
-- When you create a merge request, by selecting **Delete source branch when merge request accepted**.
+- When you create a merge request, by selecting
 - When you merge a merge request, if you have the Maintainer role, by selecting **Delete source branch**.
 - When you close a merge request without merging, by selecting **Delete source branch**.
+
+When you create a merge request, GitLab hides the
+ checkbox when any of these conditions are true:
+
+- The source branch is [protected](../repository/branches/protected.md).
+- The source branch is the default branch.
+- You don't have permission to push code to the source project.
 
 An administrator can make this option the default in the project's settings.
 For merge requests from forks, GitLab reads the **Delete source branch** default from the fork, not the target project.

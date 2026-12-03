@@ -493,11 +493,12 @@ To turn scheduled automations on or off for a project:
 
 - Instructions for each condition [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/627896) in GitLab 19.5 [with a flag](../../../administration/feature_flags/_index.md) named `ai_flow_trigger_goals`. Disabled by default.
 - Generally available in GitLab 19.7. Feature flag `ai_flow_trigger_goals` removed.
-- Instructions for each event in the automation dialog [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/637503) in GitLab 19.7.
+- Instructions for each event in the automation dialog [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276575)
+  in GitLab 19.7. Available only for automations that already have different instructions for their events.
 
 Instructions are text that tells the flow what to do when the automation runs.
 By default, an automation has one set of instructions, which applies to every event and schedule
-in the automation. You can also [give an event its own instructions](#use-different-instructions-for-an-event).
+in the automation. Some automations have [different instructions for each event](#use-different-instructions-for-an-event).
 
 Prerequisites:
 
@@ -529,7 +530,16 @@ An event can have its own instructions. The flow uses them instead of the defaul
 when that event initiates the automation. Events without their own instructions, and schedules,
 use the default instructions.
 
-To give an event its own instructions:
+You can change the instructions for an event only if the automation already has
+different instructions for its events.
+Otherwise, to use different instructions for an event, create a separate automation for it.
+
+An automation that already has different instructions for its events opens with the
+**Use different instructions for some events** checkbox selected.
+The shared field is called **Default instructions**, and events that use it show
+**Uses default instructions**.
+
+To change the instructions for an event in an automation that already has them:
 
 1. In the top bar, select **Search or go to** and find your project.
 1. In the left sidebar, select **AI** > **Automations**.
@@ -538,8 +548,12 @@ To give an event its own instructions:
 1. In the **Instructions** field, enter the instructions for that event.
 1. Select **Save**, then select **Save changes**.
 
-After an event has its own instructions, the shared field is called **Default instructions**.
-Events that use the default show **Uses default instructions**.
+To use the same instructions for every event, clear the
+ checkbox,
+then select .
+The default instructions replace the instructions for each event.
+After you save, you can no longer add different instructions for events in that automation
+from the dialog. The checkbox doesn't appear again.
 
 ### Write instructions
 

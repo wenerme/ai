@@ -1278,7 +1278,18 @@ curl --request POST \
 
 ### Update a merge request thread note
 
+- Resolving the whole thread with `resolved` [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271652) in GitLab 19.7 [with a feature flag](../administration/feature_flags/_index.md) named `resolve_note_resolves_thread`. Disabled by default.
+- Resolving the whole thread with `resolved` [enabled on GitLab.com](https://gitlab.com/gitlab-org/gitlab/-/work_items/641137) in GitLab 19.7.
+
+> [!flag]
+> The availability of resolving the whole thread with `resolved` is controlled by a feature flag.
+> For more information, see the history.
+
 Updates or resolves a specified thread note for a merge request.
+
+When you set `resolved`, the request resolves or reopens the whole thread that contains the note, not only the note.
+To resolve the thread, you must have the Developer, Maintainer, or Owner role, or be the author of the thread or of the change being reviewed.
+Otherwise, the request returns `403 Forbidden`.
 
 ```plaintext
 PUT /projects/:id/merge_requests/:merge_request_iid/discussions/:discussion_id/notes/:note_id
@@ -1293,7 +1304,7 @@ Supported attributes:
 | `merge_request_iid` | integer           | Yes      | The IID of a merge request. |
 | `note_id`           | integer           | Yes      | The ID of a thread note. |
 | `body`              | string            | No       | The content of the note or reply. Exactly one of `body` or `resolved` must be set. |
-| `resolved`          | boolean           | No       | Resolve or reopen the note. Exactly one of `body` or `resolved` must be set. If `resolved` is sent with an empty value, the note is returned unchanged. |
+| `resolved`          | boolean           | No       | Resolve or reopen the thread that contains the note. Exactly one of `body` or `resolved` must be set. If `resolved` is sent with an empty value, the note is returned unchanged. |
 {.sortable}
 
 If successful, returns [`200 OK`](rest/troubleshooting.md#status-codes) and the updated note object.
@@ -1306,7 +1317,7 @@ curl --request PUT \
   --url "https://gitlab.example.com/api/v4/projects/5/merge_requests/11/discussions/<discussion_id>/notes/<note_id>?body=comment"
 ```
 
-Resolving a note:
+To resolve the thread that contains a note:
 
 ```shell
 curl --request PUT \

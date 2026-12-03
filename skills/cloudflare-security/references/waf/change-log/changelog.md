@@ -36,7 +36,7 @@ This release introduces new detections and updates to existing production rules 
 
 **Updated prompt logging for AI Security for Apps**
 
-To log prompt content for AI Security for Apps, configure [payload logging](https://developers.cloudflare.com/waf/payload-logging/configure-api/) and use a WAF custom rule that references a field with the `cf.llm.prompt` prefix.
+To log prompt content for AI Security for Apps, configure [payload logging](https://developers.cloudflare.com/waf/payload-logging/configuration/) and use a WAF custom rule that references a field with the `cf.llm.prompt` prefix.
 
 When a custom rule matches, payload logging stores the extracted prompt. If no prompt is extracted and analysis falls back to the full request body, payload logging stores the full request body.
 
@@ -151,7 +151,7 @@ For more examples, refer to [Terraform configuration examples](https://developer
 
 This release does not add payload logging support for rate limiting rules.
 
-Refer to [Configure payload logging via API](https://developers.cloudflare.com/waf/payload-logging/configure-api/) for configuration details.
+Refer to [Configure payload logging](https://developers.cloudflare.com/waf/payload-logging/configuration/) for configuration details.
 
 ## 2026-11-03
 

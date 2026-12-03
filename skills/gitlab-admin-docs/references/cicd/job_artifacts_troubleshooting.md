@@ -554,22 +554,38 @@ If a job artifact fails to upload due to the previous error when using consolida
 
 - Status code [changed](https://gitlab.com/gitlab-org/gitlab/-/issues/612866) from `400 Bad Request` to `409 Conflict` in GitLab 19.7.
 
-This error means that the job already has a stored artifact of the same type, and the uploaded file is different from it:
+This error means that the job already has a stored artifact of the same type, and the uploaded file is different from it.
+In GitLab Runner 19.7 and later, the runner does not retry the upload, and the job fails:
 
 ```plaintext
-WARNING: Uploading artifacts as "archive" to coordinator... POST https://gitlab.example.com/api/v4/jobs/<JOB_ID>/artifacts?artifact_format=zip&artifact_type=archive&expire_in=1+day: 409 Conflict (another artifact of the same type already exists)
+ERROR: Uploading artifacts as "archive" to coordinator... POST https://gitlab.example.com/api/v4/jobs/<JOB_ID>/artifacts: 409 Conflict (another artifact of the same type already exists)
+FATAL: GitLab already has a different file stored for this job and artifact type (409 Conflict)
 ```
+
+Earlier runner versions log the response as a `WARNING`, retry the upload, and then fail the job
+with `FATAL: upload failed with no response from coordinator`.
 
 If the uploaded file is identical to the stored artifact, GitLab returns `201 Created` instead.
 This error occurs when:
 
 - A job uploads a second artifact of the same type. For example, a job script uploads an artifact
   with the job token through the API, and the runner then uploads the job's `artifacts` as well.
-- The runner retries an upload whose response it did not receive. The runner creates the archive
-  again for the retry, and the new archive can differ from the stored one even when the files are the same.
+- The runner retries an upload whose response it did not receive.
+  The runner creates the archive again for the retry.
+  When the runner compresses several files at once, the new archive can differ
+  from the stored one even when the files are the same.
 
-To resolve this issue, upload only one artifact of each type for each job. If the error follows
-a retried upload, retry the job.
+To resolve this issue:
+
+- Upload only one artifact of each type for each job.
+- If the error follows a retried upload, retry the job.
+- To prevent the error on retried uploads, upgrade GitLab Runner to 19.4.6, 19.5.5, 19.6.2, or later.
+  By default, these versions compress artifact files one at a time.
+  A retry of unchanged files then creates the same archive as the stored one, and GitLab accepts it.
+  If you set [`FASTZIP_ARCHIVER_CONCURRENCY`](../../ci/runners/configure_runners.md#configure-fastzip-to-improve-performance)
+  to more than 1, also enable the `FF_USE_FASTZIP_STABLE_FILE_ORDER`
+  [runner feature flag](https://docs.gitlab.com/runner/configuration/feature-flags/)
+  in GitLab Runner 19.7 and later.
 
 ## Job artifacts fail to upload with `FATAL: invalid argument` when using Windows mount
 

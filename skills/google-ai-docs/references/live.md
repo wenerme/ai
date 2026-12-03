@@ -12,11 +12,7 @@ experience for your users.
 
 ![](https://www.gstatic.com/cloud-cms/995b16822e9fa0e87694e97e1da60e42.png)
 
-{% button href="https://aistudio.google.com/live" icon="mic" variant="primary" %}Try the Live API in Google AI Studio{% /button %}
-
-{% button href="https://github.com/google-gemini/gemini-live-api-examples" icon="code" variant="primary" %}Clone example apps from GitHub{% /button %}
-
-{% button href="/docs/coding-agents" icon="terminal" variant="primary" %}Use coding agent skills{% /button %}
+{% button href="https://aistudio.google.com/live?model=gemini-4-live" icon="mic" variant="primary" %}Try in AI Studio{% /button %} {% button href="https://github.com/google-gemini/gemini-live-api-examples" icon="code" variant="primary" %}Clone examples from GitHub{% /button %} {% button href="/docs/coding-agents" icon="terminal" variant="primary" %}Use coding agent skills{% /button %}
 
 ## Use cases  {% id="use-cases" %}
 

@@ -1586,11 +1586,7 @@ Example response:
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/227817) in GitLab 18.11 [with a feature flag](../administration/feature_flags/_index.md) named `semantic_code_search_rest_api`. Enabled by default.
 - Feature flag `semantic_code_search_rest_api` [removed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/240677) in GitLab 19.2.
-- [Changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272871) to return `202`, `429`, and `500` status codes for projects without embeddings in GitLab 19.7 [with a feature flag](../administration/feature_flags/_index.md) named `semantic_search_update_no_embeddings_status_codes`. Disabled by default.
-
-> [!flag]
-> The availability of the `202`, `429`, and `500` status codes for projects without embeddings is controlled by a feature flag.
-> For more information, see the history.
+- [Changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272871) to return `202`, `429`, and `500` status codes for projects without embeddings in GitLab 19.7.
 
 Search for code in a project based on meaning rather than keyword matching.
 
@@ -1652,9 +1648,6 @@ and a `message` attribute that describes the reason:
 | `422`       | The project is not indexed, the project is not eligible for indexing, or a previous indexing failed. Use another tool or context source. |
 | `429`       | The namespace has too many indexing requests. Try the request again later. |
 | `500`       | GitLab could not start initial indexing of the project. |
-
-When the `semantic_search_update_no_embeddings_status_codes` feature flag is disabled,
-all of these cases return `422`.
 
 Example response:
 

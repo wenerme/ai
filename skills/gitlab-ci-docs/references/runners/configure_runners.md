@@ -1279,7 +1279,7 @@ Then use any of the following environment variables.
 
 | Variable                        | Description |
 |---------------------------------|-------------|
-| `FASTZIP_ARCHIVER_CONCURRENCY`  | The number of files to be concurrently compressed. Default is 1 for artifacts and the number of CPUs available for caches. In GitLab Runner 19.6 and earlier, the default is the number of CPUs available for both. |
+| `FASTZIP_ARCHIVER_CONCURRENCY`  | The number of files to be concurrently compressed. Default is 1 for artifacts and the number of CPUs available for caches. In GitLab Runner 19.3 and earlier, 19.4.0 to 19.4.5, 19.5.0 to 19.5.4, and 19.6.0 to 19.6.1, the default is the number of CPUs available for both. |
 | `FASTZIP_ARCHIVER_BUFFER_SIZE`  | The buffer size allocated per concurrency for each file. Data exceeding this number moves to scratch space. Default is 2 MiB. |
 | `FASTZIP_EXTRACTOR_CONCURRENCY` | The number of files to be concurrently decompressed. Default is the number of CPUs available. |
 

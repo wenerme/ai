@@ -238,6 +238,7 @@ The connection settings match those provided by [fog-aws](https://github.com/fog
 | `use_iam_profile`                           | Set to `true` to use IAM profile instead of access keys. | `false` |
 | `aws_credentials_refresh_threshold_seconds` | Sets the [automatic refresh threshold](https://github.com/fog/fog-aws#controlling-credential-refresh-time-with-iam-authentication) in seconds when using temporary credentials in IAM. Must be an integer. | `15`[^refresh-threshold] |
 | `disable_imds_v2`                           | Force the use of IMDS v1 by disabling access to the IMDS v2 endpoint that retrieves `X-aws-ec2-metadata-token`. | `false` |
+| `max_put_chunk_size`                        | Part size in bytes for multipart uploads that GitLab Rails and Sidekiq make, for example Geo secondary sync, imports and exports, and object storage migrations. Files of this size or larger are uploaded in parts of this size, and each part is held in memory. Must be at least `5242880` (5 MiB). S3 allows at most 10,000 parts, so with the default, files larger than about 976 GiB cannot be uploaded. GitLab 19.7 changed the default from `5368709120` (5 GiB) to `104857600` (100 MiB). To restore the previous behavior, set `5368709120`. Uploads through Workhorse are not affected. | `104857600` (100 MiB) |
 
 [^refresh-threshold]: GitLab Pages deployments default to `900` when `use_iam_profile` is `true`.
     By default, GitLab Pages can serve a cached pre-signed URL for up to 11 minutes

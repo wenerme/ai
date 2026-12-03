@@ -222,6 +222,53 @@ console.log(conversation.id);
 
 
 
+#### Ruby
+
+The "before" example uses OpenAI Ruby SDK 0.127.0 and the retired Assistants API.
+Ruby SDK 1.0 removed these bindings. Use the "now" example with the current SDK.
+
+
+
+#### Before: Thread (Ruby SDK 0.127.0, retired)
+
+```ruby
+# Historical OpenAI Ruby SDK 0.127.0 example.
+# The Assistants API is retired; these bindings were removed in SDK 1.0.
+require "openai"
+
+client = OpenAI::Client.new
+thread = client.beta.threads.create(
+  messages: [
+    {
+      role: :user,
+      content: "What are the five Ds of dodgeball?"
+    }
+  ],
+  metadata: { user_id: "peter_le_fleur" }
+)
+puts(thread.id)
+```
+
+#### Now: Conversation (Ruby)
+
+```ruby
+require "openai"
+
+client = OpenAI::Client.new
+conversation = client.conversations.create(
+  items: [
+    {
+      role: :user,
+      content: "What are the five Ds of dodgeball?"
+    }
+  ],
+  metadata: { user_id: "peter_le_fleur" }
+)
+puts(conversation.id)
+```
+
+
+
 ### Response example
 
 
@@ -391,6 +438,51 @@ const response = await client.responses.create({
 });
 
 console.log(response.output_text);
+```
+
+
+
+#### Ruby
+
+The "before" example uses OpenAI Ruby SDK 0.127.0 and the retired Assistants API.
+Ruby SDK 1.0 removed these bindings. Use the "now" example with the current SDK.
+
+
+
+#### Before: Run (Ruby SDK 0.127.0, retired)
+
+```ruby
+# Historical OpenAI Ruby SDK 0.127.0 example.
+# The Assistants API is retired; these bindings were removed in SDK 1.0.
+require "openai"
+
+client = OpenAI::Client.new
+thread_id = "thread_abc123"
+run = client.beta.threads.runs.create(thread_id, assistant_id: "asst_abc123")
+while %i[queued in_progress].include?(run.status)
+  sleep(1)
+  run = client.beta.threads.runs.retrieve(run.id, thread_id: thread_id)
+end
+puts(run.id)
+```
+
+#### Now: Response (Ruby)
+
+```ruby
+require "openai"
+
+client = OpenAI::Client.new
+response = client.responses.create(
+  model: "gpt-6.2-astra",
+  input: [
+    {
+      role: :user,
+      content: "What are the five Ds of dodgeball?"
+    }
+  ],
+  conversation: "conv_abc123"
+)
+puts(response.output_text)
 ```
 
 

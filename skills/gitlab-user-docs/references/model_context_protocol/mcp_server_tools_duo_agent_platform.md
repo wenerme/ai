@@ -198,18 +198,21 @@ List my active Duo Agent Platform sessions in gitlab-org/gitlab
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/607634) in GitLab 19.4. `get_duo_workflow_status` is also accepted as an alias.
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/627561) to return the merge requests, work items and comments the session created, to vary the polling delay by status, and to report `status` with underscores (`input_required` rather than `input required`) to match `list_duo_sessions`, in GitLab 19.5.
+- [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/640820) to return the pipelines the session was started from in GitLab 19.7.
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/631690) to return why a failed session failed and a link to its CI job, in GitLab 19.5.
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/640198) to return the merge requests and work items the session was started from in GitLab 19.7.
 
 Checks the status of a GitLab Duo Agent Platform session. Running sessions include a suggested
 polling delay, which is longer while the session waits for its CI job to start, and shorter for a
 session that runs without a CI job. Finished sessions
-and completed chat turns include the latest agent answer. The merge requests and work items the
-session was started from are included as `source_merge_requests` and `source_work_items`. Each is an
-array, empty when the session has no source of that kind. Entries have `id` (the GraphQL global ID),
-`iid`, `title`, and `url`. If the source could not be read (for example, a timeout), both arrays are
-empty and `source_artifacts_unreadable` is `true`, so a caller can tell that apart from a session
-with no source.
+and completed chat turns include the latest agent answer. The merge requests, work items, and
+pipelines the session was started from are included as `source_merge_requests`, `source_work_items`,
+and `source_pipelines`. Each item is an array, empty when the session has no source of that kind.
+Merge request and work item entries have `id` (the GraphQL global ID), `iid`, `title`, and `url`.
+Pipeline entries have `id` (the numeric pipeline ID), `iid`, `status`, and `url`. The tool omits
+sources the caller cannot read. If the source artifact query fails (for example, due to a timeout),
+all three arrays are empty and `source_artifacts_unreadable` is `true`. This flag indicates that
+the source query failed, rather than that the session has no source.
 
 Any merge request, work item or comment
 the session created is included once it exists, as `created_merge_requests`, `created_work_items`
