@@ -19,6 +19,45 @@ image: https://developers.cloudflare.com/cloudflare-one/changelog/og.png?v=dd431
 
 [Subscribe to RSS](https://developers.cloudflare.com/changelog/rss/cloudflare-one.xml)
 
+## 2026-12-02
+
+[Cloud Workload Security](https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/)
+
+
+**Cloud Workload Security supports Google Cloud**
+
+[Cloud Workload Security (CWS)](https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/) now supports Google Cloud, in addition to Cloudflare and Amazon Web Services (AWS). Route Google Cloud API requests through the CWS proxy to apply policy guardrails before requests reach Google Cloud.
+
+You can use workload filters and policies to allow approved operations and, when enforcement is enabled, block requests that violate your rules. For example, apply stricter controls to production projects than to development projects.
+
+Use `application.name == "GCP"` in workload and policy filters to select Google Cloud requests. Target projects and locations with the `application.gcp.project_id`, `application.gcp.project_number`, and `application.gcp.location` fields. The proxy evaluates each part of a Google Cloud batch request as its own request.
+
+Google Cloud support requires version 0.2.0 or later of the CWS proxy. Upgrade your proxies before you use the new fields in filters.
+
+Starting in this version, the systemd service installed by the proxy's Linux packages writes logs to `/var/log/cws-proxy/` with daily rotation.
+
+For field descriptions and request handling, refer to [Supported cloud providers](https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/platform/#supported-cloud-providers).
+
+## 2026-12-02
+
+[Cloudflare WAN](https://developers.cloudflare.com/cloudflare-wan/) [Magic Transit](https://developers.cloudflare.com/magic-transit/) [Cloudflare One](https://developers.cloudflare.com/cloudflare-one/)
+
+
+**Control static route redistribution to BGP peers**
+
+Cloudflare WAN and Magic Transit accounts can now control whether Cloudflare advertises static WAN routes to BGP peers over IPsec and GRE tunnels.
+
+Static route redistribution is on by default, so existing BGP sessions keep their current behavior. When you turn it off, your BGP peers still receive routes learned from your other BGP peers and the prefixes in each tunnel's **Additional Advertised prefix list**.
+
+The setting applies to every BGP session over IPsec and GRE tunnels in your account. Changes apply without resetting BGP sessions.
+
+You can change the setting in the dashboard, under **Routes** > **BGP settings**, or through the API. The **BGP settings** tab replaces the **WAN configuration** tab and also contains the **CF Account ASN** setting.
+
+For configuration details, refer to:
+
+- [Configure route redistribution for Cloudflare WAN](https://developers.cloudflare.com/cloudflare-wan/configuration/how-to/configure-routes/#configure-route-redistribution)
+- [Configure route redistribution for Magic Transit](https://developers.cloudflare.com/magic-transit/how-to/configure-routes/#configure-route-redistribution)
+
 ## 2026-12-01
 
 [Cloudflare One Client](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/)

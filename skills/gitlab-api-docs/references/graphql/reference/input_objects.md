@@ -1103,6 +1103,15 @@ Representation of who is provided access to. For eg: User/Role/MemberRole.
 | `id` | [`Int!`](scalars.md#int) | ID of the principal. |
 | `type` | [`PrincipalType!`](enums.md#principaltype) | Type of the principal. |
 
+## `ProgressFilterInput`
+
+### `ProgressFilterInput` arguments {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `greaterThanOrEqualTo` | [`Int`](scalars.md#int) | Minimum progress of the work item, inclusive. Must be between 0 and 100. |
+| `lessThanOrEqualTo` | [`Int`](scalars.md#int) | Maximum progress of the work item, inclusive. Must be between 0 and 100. |
+
 ## `ProjectComplianceControlStatusInput`
 
 ### `ProjectComplianceControlStatusInput` arguments {.no_toc}

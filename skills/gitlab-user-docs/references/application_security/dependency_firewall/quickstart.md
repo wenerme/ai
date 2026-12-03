@@ -71,6 +71,7 @@ If your group does not have one, GitLab creates it when you save your first poli
 1. In **Dependency firewall policy**, select **Select policy**.
 
 1. The editor opens in rule mode, a form. To paste the policy instead, select **.yaml mode**.
+
 1. Replace the contents of the editor with the following policy:
 
    ```yaml
@@ -149,6 +150,7 @@ When the warnings match what you expect to block, change the policy to enforce t
 
 1. For **Enforcement mode**, select **Enforce**. In **.yaml mode**, set `enforcement_type` to
    `enforced`.
+
 1. Select **Configure with a merge request**, then review and merge it.
 
 Matching packages are now refused. The package manager receives a `403` response and the

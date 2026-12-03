@@ -49,6 +49,24 @@ Type: `object`
 
 String key-value pairs for a selection of HTTP headers on the associated request/response.
 
+## MatchedDlpProfileEntries
+
+Type: `array[string]`
+
+IDs of the DLP entries that matched the captured data. Includes entries from every matched profile, even profiles that the triggering rule does not reference.
+
+## MatchedDlpProfileEntryConfidences
+
+Type: `object`
+
+Maps each entry ID in MatchedDlpProfileEntries to the highest confidence label detected for it. One of *low* | *medium* | *high* | *match*. *match* means no confidence level applies to the entry.
+
+## MatchedDlpProfiles
+
+Type: `array[string]`
+
+IDs of the DLP profiles that matched the captured data. Includes every matched profile, even profiles that the triggering rule does not reference.
+
 ## Payload
 
 Type: `string`

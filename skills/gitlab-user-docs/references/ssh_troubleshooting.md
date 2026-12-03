@@ -94,7 +94,10 @@ SSH host keys are not available on this system. Please use ssh-keyscan command o
 To resolve this error:
 
 - On Helm chart (Kubernetes) deployments, update the `values.yaml` to set [`sshHostKeys.mount`](https://docs.gitlab.com/charts/charts/gitlab/webservice/) to `true` under the `webservice` section.
-- On GitLab Self-Managed instances, check the `/etc/ssh` directory for the host keys.
+- On GitLab Self-Managed instances, check that the host keys exist in the directory GitLab
+  reads them from.
+  This directory is `/etc/ssh` by default, or the directory set in
+  [`gitlab_shell.ssh_host_keys_dir`](../administration/operations/gitlab_sshd.md#display-ssh-host-key-fingerprints).
 
 ## General SSH troubleshooting
 

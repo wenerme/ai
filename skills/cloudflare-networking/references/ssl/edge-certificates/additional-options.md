@@ -28,6 +28,7 @@ Once you set up SSL/TLS on your application, you can adjust the following settin
 - [Automatic HTTPS Rewrites](https://developers.cloudflare.com/ssl/edge-certificates/additional-options/automatic-https-rewrites/)
 - [Total TLS](https://developers.cloudflare.com/ssl/edge-certificates/additional-options/total-tls/)
 - [Always Use HTTPS](https://developers.cloudflare.com/ssl/edge-certificates/additional-options/always-use-https/)
+- [OCSP stapling](https://developers.cloudflare.com/ssl/edge-certificates/additional-options/ocsp-stapling/)
 - [Opportunistic Encryption](https://developers.cloudflare.com/ssl/edge-certificates/additional-options/opportunistic-encryption/)
 
 Was this helpful?

@@ -135,6 +135,25 @@ logging:
 
 For log events, decision fields, and redaction guidance, refer to [Read proxy logs](https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/troubleshooting/#read-proxy-logs).
 
+### Package service logs
+
+Starting in `cws-proxy` 0.2.0, the systemd service installed by the DEB and RPM packages writes its logs to files instead of the systemd journal:
+
+| File | Content |
+| --- | --- |
+| `/var/log/cws-proxy/cws-proxy.log` | Standard output. Contains the proxy's log records, including request decisions. |
+| `/var/log/cws-proxy/cws-proxy.err.log` | Standard error. Contains startup output and errors written before structured logging starts. |
+
+The files belong to the `cws-proxy` user and group. Read them as `root` or as a member of the `cws-proxy` group:
+
+```sh
+sudo tail -f /var/log/cws-proxy/cws-proxy.log
+```
+
+The package installs a logrotate policy at `/etc/logrotate.d/cws-proxy`. It rotates non-empty log files daily on the host's logrotate schedule and keeps 14 compressed archives. To change rotation or retention, edit that file. Package upgrades preserve your changes.
+
+A proxy that you start from a terminal or another process manager writes logs to that process's standard output and standard error.
+
 ## TLS certificates and trust
 
 The `proxy.tls_interception` object requires all three settings:
@@ -303,5 +322,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/configuration/#page","headline":"Proxy configuration","description":"Configure Cloud Workload Security proxy authentication, logging, TLS certificates, upstream proxies, and memory or Redis caching.","url":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/configuration/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/configuration/og.png?v=73421f88b3dbd789","dateModified":"2026-10-19","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/configuration/#page","headline":"Proxy configuration","description":"Configure Cloud Workload Security proxy authentication, logging, TLS certificates, upstream proxies, and memory or Redis caching.","url":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/configuration/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/configuration/og.png?v=73421f88b3dbd789","dateModified":"2026-12-03","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

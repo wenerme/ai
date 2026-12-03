@@ -523,9 +523,14 @@ You can also [restore wiki page templates](#restore-a-page-template-to-a-previou
 - Sidebar [moved](https://gitlab.com/gitlab-org/gitlab/-/issues/569910) from the upper right to the upper left of the page in GitLab 18.6.
 - Floating sidebar toggle [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/221019) in GitLab 18.9 with a flag named `wiki_floating_sidebar_toggle`. Disabled by default.
 - Floating sidebar toggle [generally available](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/227437) in GitLab 18.11. Feature flag `wiki_floating_sidebar_toggle` removed.
+- Sort direction toggle in the sidebar [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276934) in GitLab 19.7.
 
 Wiki pages display a sidebar that contains a list of pages in the wiki,
 displayed as a nested tree, with sibling pages listed in alphabetical order.
+To reverse the order, at the top of the sidebar, select
+ ().
+GitLab saves this choice in your browser.
+If the wiki has a custom sidebar, the button appears only when the list of pages is shown.
 
 You can find a page by its title in the wiki using the search box in
 the sidebar. You can toggle the sidebar open or closed using

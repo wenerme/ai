@@ -174,12 +174,19 @@ Example response:
 
 - Introduced as an [experiment](../policy/development_stages_support.md) in GitLab 19.6.
 - In GitLab 19.7, the `id` response attribute was renamed to `user_id`, and the `order_by` value `id` was renamed to `user_id`.
+- Access for organization members [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/603284) in GitLab 19.7 with a [flag](../administration/feature_flags/_index.md) named `organization_members_read_users`. Disabled by default.
+
+> [!flag]
+> The availability of access for organization members is controlled by a feature flag.
+> For more information, see the history.
 
 Lists the users of an organization.
+Only instance and organization administrators see blocked, banned, and LDAP-blocked users.
 
 Prerequisites:
 
-- Instance or organization administrator access.
+- You must be an organization administrator or have instance administrator access.
+  When the `organization_members_read_users` feature flag is enabled, any member of the organization can also use this endpoint.
 
 ```plaintext
 GET /organizations/:id/users
@@ -203,7 +210,7 @@ response attributes:
 
 | Attribute      | Type    | Description |
 |----------------|---------|-------------|
-| `access_level` | string  | Access level of the user in the organization, either `default` or `owner`. Users with the `owner` access level are organization administrators. |
+| `access_level` | string  | Access level of the user in the organization, either `default` or `owner`. Users with the `owner` access level are organization administrators. Returned only to instance administrators, auditors, and organization administrators. |
 | `bot`          | boolean | If `true`, the user is a bot. |
 | `user_id`      | integer | ID of the user. |
 | `username`     | string  | Username of the user. |
@@ -283,12 +290,18 @@ Example response:
 ## Retrieve an organization user
 
 - Introduced as an [experiment](../policy/development_stages_support.md) in GitLab 19.7.
+- Access for organization members [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/603284) in GitLab 19.7 with a [flag](../administration/feature_flags/_index.md) named `organization_members_read_users`. Disabled by default.
+
+> [!flag]
+> The availability of access for organization members is controlled by a feature flag.
+> For more information, see the history.
 
 Retrieves a user of an organization.
 
 Prerequisites:
 
-- Instance or organization administrator access.
+- You must be an organization administrator or have instance administrator access.
+  When the `organization_members_read_users` feature flag is enabled, any member of the organization can also use this endpoint.
 
 ```plaintext
 GET /organizations/:id/users/:user_id
@@ -305,6 +318,7 @@ If successful, returns [`200 OK`](rest/troubleshooting.md#status-codes) and the
 attributes listed in [List organization users](#list-organization-users).
 
 Returns `404 Not Found` if the user does not exist or is not a member of the organization.
+Members who are not administrators also get `404 Not Found` for blocked, banned, and LDAP-blocked users.
 
 Example request:
 

@@ -10,7 +10,7 @@ To get the best performance from our models, we recommend avoiding changes to th
 
 ## What is a prefix change?
 
-A reasoning item’s prefix is the conversation history that comes before it. A prefix change modifies that earlier history—for example, by shortening a tool result, rewriting a developer message, or replacing older turns with a summary.
+A reasoning item’s prefix is the conversation history that comes before it. A prefix change modifies that earlier history—for example, shortening a tool result, rewriting a developer message, replacing older turns with a summary, or deleting a user or assistant message.
 
 ## How to update integrations to avoid prefix changes
 

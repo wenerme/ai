@@ -253,9 +253,13 @@ Prerequisites:
 To change the level for a single review:
 
 1. In the left sidebar, select  >  and find your merge request.
-1. In the right sidebar, under , find `@GitLabDuo` and select
-    ().
+1. In the right sidebar, under , next to `@GitLabDuo`, select the
+   dropdown list that shows the current review level.
 1. Select  or .
+
+To request another review at the last level, next to `@GitLabDuo`, select
+ or
+ ().
 
 You can also set the level with the [`/request_review`](../../../../project/quick_actions.md#request_review) quick action.
 In a comment, enter `/request_review @GitLabDuo -lite` or `/request_review @GitLabDuo -standard`.

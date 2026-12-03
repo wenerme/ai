@@ -998,7 +998,7 @@ Lists managed agent sessions using ID-based pagination and the requested sort or
 
     - `consumed: integer or null`
 
-      Best-effort recorded spend floored to whole USD cents, or null when unavailable.
+      Best-effort recorded spend for the session, including its subagents, floored to whole USD cents. Null when unavailable.
 
       `minimum: 0`
 
@@ -1034,7 +1034,7 @@ Lists managed agent sessions using ID-based pagination and the requested sort or
 
   - `usage: TokenUsage or null`
 
-    Best-effort token usage for the session, or null if unknown. Recorded usage may change.
+    Best-effort token usage for the session, including its subagents, or null if unknown. Recorded usage may change.
 
     - `input_tokens: integer`
 

@@ -4,9 +4,9 @@ agent:
   endpoint: "https://developers.cloudflare.com/.well-known/search?q={query}"
   method: "GET"
   documentation: "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"
-description: Configure payload logging for managed rules and custom rules using the API.
-title: Configure payload logging via API
-image: https://developers.cloudflare.com/waf/payload-logging/configure-api/og.png?v=0abab03ab64e167a
+description: Migrate or maintain a legacy payload logging key configured on an individual managed ruleset.
+title: Legacy Managed Rules payload logging
+image: https://developers.cloudflare.com/waf/payload-logging/configuration/managed-rules/og.png?v=fa6c34376eb5e6d9
 ---
 
 [Skip to content](#main-content)
@@ -15,69 +15,41 @@ image: https://developers.cloudflare.com/waf/payload-logging/configure-api/og.pn
 > Fetch the complete documentation index at: https://developers.cloudflare.com/waf/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-# Configure payload logging via API
+# Legacy Managed Rules payload logging
 
-Configure an account-level or zone-level public key to capture payloads for WAF managed rules and custom rules. You can also use the [Rulesets API](https://developers.cloudflare.com/ruleset-engine/rulesets-api/) to configure a key for a specific managed ruleset.
+Migration recommended
 
-## Configure an account-level key
+Managed ruleset payload logging is a legacy configuration. Cloudflare recommends migrating to an [account default or zone override](https://developers.cloudflare.com/waf/payload-logging/configuration/), which covers supported Managed Rules and Custom Rules matches.
 
-An account-level key applies to supported rule matches for every zone in the account that does not have a zone-level key.
+You can reuse your existing key pair. Configure the same public key at the account or zone level and continue using the corresponding private key. After you verify the new configuration, remove the ruleset-level key.
 
-Use the following operation with a base64-encoded, 32-byte X25519 public key:
+Ruleset-level payload logging remains supported for Managed Rules, but does not capture payloads for Custom Rules.
 
-*Set the payload logging keybash*
+To capture payloads for Custom Rules, configure an [account default or zone override](https://developers.cloudflare.com/waf/payload-logging/configuration/). These scopes also capture supported Managed Rules matches.
 
-```bash
-curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/firewall/payload_logging/key" \
-	--request PUT \
-	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
-	--json '{
-		"public_key": "Ycig/Zr/pZmklmFUN99nr+taURlYItL91g+NcHGYpB8="
-	}'
-```
+An account or zone key takes precedence over a managed ruleset key. Adding a higher-priority key does not delete the managed ruleset key. The ruleset key becomes effective again if no account or zone key applies.
 
-You can [generate a public key in the command line](https://developers.cloudflare.com/waf/payload-logging/command-line/generate-key-pair/).
+## Migrate to an account or zone key
 
-## Configure a zone-level key
+1. In the Cloudflare dashboard, go to **Payload logging**. [Go to **Payload logging** ↗](https://dash.cloudflare.com/?to=/:account/settings/configurations/payload-logging)
+2. Locate the managed ruleset key and copy its public key.
+3. Configure an [account default or zone override](https://developers.cloudflare.com/waf/payload-logging/configuration/dashboard/) with the same public key.
 
-A zone-level key applies to supported rule matches in the zone and takes precedence over the account-level key.
+   Keep using the corresponding private key that you previously stored. Cloudflare does not store private keys.
+4. After the new configuration captures a payload, confirm that the existing private key can [decrypt the payload](https://developers.cloudflare.com/waf/payload-logging/view/).
+5. On the **Payload logging** page, delete the managed ruleset key.
 
-An account-level or zone-level key also takes precedence over a key configured for a specific managed ruleset. The managed ruleset key remains stored and becomes effective again if no account-level or zone-level key applies.
+## Review or delete ruleset keys in the dashboard
 
-*Set the payload logging keybash*
+The **Payload logging** page displays existing ruleset-level keys. Select a zone to review keys on managed rulesets deployed to that zone.
 
-```bash
-curl "https://api.cloudflare.com/client/v4/zones/$ZONE_ID/firewall/payload_logging/key" \
-	--request PUT \
-	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
-	--json '{
-		"public_key": "Ycig/Zr/pZmklmFUN99nr+taURlYItL91g+NcHGYpB8="
-	}'
-```
+You can delete an existing ruleset-level key in the dashboard. You cannot create or replace a ruleset-level key there.
 
-## Delete an account-level or zone-level key
+[Go to **Payload logging** ↗](https://dash.cloudflare.com/?to=/:account/settings/configurations/payload-logging)
 
-Use the corresponding `DELETE` operation to remove a key. When you delete a zone-level key, the zone inherits the account-level key, if one is configured.
+## Configure a key via API
 
-*Delete the payload logging keybash*
-
-```bash
-curl "https://api.cloudflare.com/client/v4/zones/$ZONE_ID/firewall/payload_logging/key" \
-	--request DELETE \
-	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
-```
-
-*Delete the payload logging keybash*
-
-```bash
-curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/firewall/payload_logging/key" \
-	--request DELETE \
-	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
-```
-
-## Configure a managed ruleset key
-
-Use this legacy configuration method to apply a key only to a specific managed ruleset.
+Use the [Rulesets API](https://developers.cloudflare.com/ruleset-engine/rulesets-api/) to configure a key for an individual managed ruleset.
 
 ### Configure and enable payload logging
 
@@ -97,7 +69,7 @@ Use this legacy configuration method to apply a key only to a specific managed r
    }
    ```
 
-   Replace `<PUBLIC_KEY_VALUE>` with the public key you want to use for payload logging. You can generate a public key [in the command line](https://developers.cloudflare.com/waf/payload-logging/command-line/generate-key-pair/) or [in the Cloudflare dashboard](https://developers.cloudflare.com/waf/payload-logging/configure/).
+   Replace `<PUBLIC_KEY_VALUE>` with the public key you want to use for payload logging. You can [generate a public key in the command line](https://developers.cloudflare.com/waf/payload-logging/command-line/generate-key-pair/).
 
 Account-level configuration
 
@@ -194,9 +166,9 @@ For more information on deploying managed rulesets via API, refer to [Deploy a m
 
 ---
 
-### Disable payload logging for a managed ruleset
+### Delete a managed ruleset key
 
-To disable payload logging for a managed ruleset:
+To delete a payload logging key from a managed ruleset:
 
 1. Use the [Update a zone ruleset rule](https://developers.cloudflare.com/api/resources/rulesets/methods/update/) operation to update the rule deploying the managed ruleset (a rule with `"action": "execute"`).
 2. Modify the rule definition so that there is no `matched_data` object in `action_parameters`.
@@ -218,7 +190,7 @@ curl "https://api.cloudflare.com/client/v4/zones/$ZONE_ID/rulesets/$RULESET_ID/r
 	}'
 ```
 
-For details on obtaining the entry point ruleset ID and the ID of the rule to update, refer to [Configure and enable payload logging](https://developers.cloudflare.com/waf/payload-logging/configure-api/#configure-and-enable-payload-logging).
+For details on obtaining the entry point ruleset ID and the ID of the rule to update, refer to [Configure and enable payload logging](#configure-and-enable-payload-logging).
 
 Was this helpful?
 
@@ -229,5 +201,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/waf/payload-logging/configure-api/#page","headline":"Configure payload logging via API","description":"Configure payload logging for managed rules and custom rules using the API.","url":"https://developers.cloudflare.com/waf/payload-logging/configure-api/","inLanguage":"en","image":"https://developers.cloudflare.com/waf/payload-logging/configure-api/og.png?v=0abab03ab64e167a","dateModified":"2026-11-17","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Logging"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/waf/payload-logging/configuration/managed-rules/#page","headline":"Legacy Managed Rules payload logging","description":"Migrate or maintain a legacy payload logging key configured on an individual managed ruleset.","url":"https://developers.cloudflare.com/waf/payload-logging/configuration/managed-rules/","inLanguage":"en","image":"https://developers.cloudflare.com/waf/payload-logging/configuration/managed-rules/og.png?v=fa6c34376eb5e6d9","dateModified":"2026-12-03","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Logging"]}
 ```

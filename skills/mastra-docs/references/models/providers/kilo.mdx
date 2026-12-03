@@ -5,7 +5,7 @@ description: "Browse Kilo Gateway model IDs, capabilities, context windows, and 
 
 # [Kilo Gateway logo]Kilo Gateway
 
-Access 456 Kilo Gateway models through Mastra's model router. Authentication is handled automatically using the `KILO_API_KEY` environment variable.
+Access 460 Kilo Gateway models through Mastra's model router. Authentication is handled automatically using the `KILO_API_KEY` environment variable.
 
 Learn more in the [Kilo Gateway documentation](https://kilo.ai).
 
@@ -100,6 +100,18 @@ for await (const chunk of stream) {
     "outputCost": 1.2
   },
   {
+    "model": "kilo/~deepseek/deepseek-flash-latest:tee",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 943718,
+    "inputCost": 0.3,
+    "outputCost": 1.2
+  },
+  {
     "model": "kilo/~deepseek/deepseek-pro-latest",
     "imageInput": false,
     "audioInput": false,
@@ -108,8 +120,8 @@ for await (const chunk of stream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 393216,
-    "inputCost": 0.111,
-    "outputCost": 4.3
+    "inputCost": 0.2475,
+    "outputCost": 4.4
   },
   {
     "model": "kilo/~deepseek/deepseek-v4-flash-latest",
@@ -119,9 +131,9 @@ for await (const chunk of stream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1048576,
-    "maxOutput": 131072,
-    "inputCost": 0.0456,
-    "outputCost": 0.27
+    "maxOutput": 384000,
+    "inputCost": 0.13,
+    "outputCost": 0.23
   },
   {
     "model": "kilo/~google/gemini-carbon-latest",
@@ -288,6 +300,18 @@ for await (const chunk of stream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 131072,
+    "inputCost": 0.15,
+    "outputCost": 0.5
+  },
+  {
+    "model": "kilo/~z-ai/glm-flash-latest:tee",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": true,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 943718,
     "inputCost": 0.15,
     "outputCost": 0.5
   },
@@ -887,9 +911,9 @@ for await (const chunk of stream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 163840,
-    "maxOutput": 147456,
+    "maxOutput": 32768,
     "inputCost": 0.5,
-    "outputCost": 2.18
+    "outputCost": 2.15
   },
   {
     "model": "kilo/deepseek/deepseek-v3.1-terminus",
@@ -947,9 +971,9 @@ for await (const chunk of stream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1048576,
-    "maxOutput": 943718,
-    "inputCost": 0.12,
-    "outputCost": 0.17
+    "maxOutput": 393216,
+    "inputCost": 0.09,
+    "outputCost": 0.18
   },
   {
     "model": "kilo/deepseek/deepseek-v4-flash-0731",
@@ -960,8 +984,8 @@ for await (const chunk of stream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 943718,
-    "inputCost": 0.0456,
-    "outputCost": 0.27
+    "inputCost": 0.13,
+    "outputCost": 0.23
   },
   {
     "model": "kilo/deepseek/deepseek-v4-flash-vision-exp",
@@ -984,8 +1008,8 @@ for await (const chunk of stream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 393216,
-    "inputCost": 0.80458,
-    "outputCost": 1.5581
+    "inputCost": 0.888188,
+    "outputCost": 1.5082
   },
   {
     "model": "kilo/deepseek/deepseek-v4-pro-0813",
@@ -995,9 +1019,9 @@ for await (const chunk of stream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1048576,
-    "maxOutput": 943718,
-    "inputCost": 0.111,
-    "outputCost": 4.3
+    "maxOutput": 393216,
+    "inputCost": 0.2475,
+    "outputCost": 4.4
   },
   {
     "model": "kilo/deepseek/deepseek-v4.1-flash",
@@ -1046,6 +1070,18 @@ for await (const chunk of stream) {
     "maxOutput": 1048576,
     "inputCost": 1.2,
     "outputCost": 4.8
+  },
+  {
+    "model": "kilo/deepseek/deepseek-v4.1-flash-1017:tee",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 943718,
+    "inputCost": 0.3,
+    "outputCost": 1.2
   },
   {
     "model": "kilo/deepseek/deepseek-v4.1-flash-fast",
@@ -2050,8 +2086,8 @@ for await (const chunk of stream) {
     "videoInput": true,
     "toolUsage": true,
     "reasoning": true,
-    "contextWindow": 262144,
-    "maxOutput": 235929,
+    "contextWindow": 524288,
+    "maxOutput": 512000,
     "inputCost": 0.224,
     "outputCost": 0.88
   },
@@ -2063,7 +2099,7 @@ for await (const chunk of stream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1048576,
-    "maxOutput": 131072,
+    "maxOutput": 524288,
     "inputCost": 0.11,
     "outputCost": 0.44
   },
@@ -2380,18 +2416,6 @@ for await (const chunk of stream) {
     "outputCost": 2.3
   },
   {
-    "model": "kilo/moonshotai/kimi-k2-0905",
-    "imageInput": false,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": false,
-    "contextWindow": 262144,
-    "maxOutput": 98304,
-    "inputCost": 0.6,
-    "outputCost": 2.5
-  },
-  {
     "model": "kilo/moonshotai/kimi-k2.5",
     "imageInput": true,
     "audioInput": false,
@@ -2399,7 +2423,7 @@ for await (const chunk of stream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 262144,
-    "maxOutput": 131072,
+    "maxOutput": 235929,
     "inputCost": 0.6,
     "outputCost": 3
   },
@@ -3796,6 +3820,18 @@ for await (const chunk of stream) {
     "outputCost": 0.5
   },
   {
+    "model": "kilo/particle-ai/particle-1:free",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 943718,
+    "inputCost": null,
+    "outputCost": null
+  },
+  {
     "model": "kilo/particle/particle-1",
     "imageInput": true,
     "audioInput": false,
@@ -4259,7 +4295,7 @@ for await (const chunk of stream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 262144,
-    "maxOutput": 81920,
+    "maxOutput": 65536,
     "inputCost": 0.25,
     "outputCost": 2
   },
@@ -4444,7 +4480,7 @@ for await (const chunk of stream) {
     "outputCost": 2.5
   },
   {
-    "model": "kilo/recursive/flint-v1.0",
+    "model": "kilo/recursive/flint-v1.1",
     "imageInput": false,
     "audioInput": false,
     "videoInput": false,
@@ -4456,7 +4492,7 @@ for await (const chunk of stream) {
     "outputCost": null
   },
   {
-    "model": "kilo/recursive/flint-v1.0:free",
+    "model": "kilo/recursive/flint-v1.1:free",
     "imageInput": false,
     "audioInput": false,
     "videoInput": false,
@@ -4723,13 +4759,25 @@ for await (const chunk of stream) {
     "model": "kilo/stepfun/step-5-preview",
     "imageInput": true,
     "audioInput": false,
-    "videoInput": true,
+    "videoInput": false,
     "toolUsage": true,
     "reasoning": true,
-    "contextWindow": 262144,
-    "maxOutput": 32768,
+    "contextWindow": 1000000,
+    "maxOutput": 1000000,
     "inputCost": 1,
     "outputCost": 2.7
+  },
+  {
+    "model": "kilo/subquadratic/subq-savant-1.4",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 4194304,
+    "maxOutput": 4194304,
+    "inputCost": 0.1,
+    "outputCost": 0.5
   },
   {
     "model": "kilo/tencent/hy-mt2-1.8b",
@@ -4961,18 +5009,6 @@ for await (const chunk of stream) {
   },
   {
     "model": "kilo/upstage/solar-mini-4-5",
-    "imageInput": false,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 524288,
-    "maxOutput": 131072,
-    "inputCost": 0.1,
-    "outputCost": 0.4
-  },
-  {
-    "model": "kilo/upstage/solar-mini4",
     "imageInput": false,
     "audioInput": false,
     "videoInput": false,
@@ -5389,6 +5425,18 @@ for await (const chunk of stream) {
     "contextWindow": 1048576,
     "maxOutput": 943718,
     "inputCost": 0.15,
+    "outputCost": 0.5
+  },
+  {
+    "model": "kilo/z-ai/glm-5.3-flash:tee",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": true,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 943718,
+    "inputCost": 0.08,
     "outputCost": 0.5
   },
   {

@@ -97,6 +97,10 @@ Both the compressed and decompressed bodies must be at most 128 MiB. The decompr
 
 When using our API, it's important to understand and plan for [rate limits](https://developers.openai.com/api/docs/guides/rate-limits).
 
+### Monitor API health
+
+Use [Health alerts](https://developers.openai.com/api/docs/guides/health-alerts) to monitor error rates, prompt cache hit rates, rate limit utilization, and service tier spillover. Configure email or webhook notifications for the team responsible for the affected traffic, and review default spend alerts and API key expiration reminders in Alerts settings.
+
 ## Improving latencies
 
 Check out our most up-to-date guide on [latency

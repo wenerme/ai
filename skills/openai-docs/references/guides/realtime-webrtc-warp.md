@@ -145,7 +145,7 @@ Use the [unified WebRTC connection flow](https://developers.openai.com/api/docs/
 
 ### Configure your application server
 
-This application server supports standard WebRTC and WARP. The comment marked `WARP only` identifies the `dcid` forwarding needed for WARP:
+These protocol-level signaling examples support standard WebRTC and WARP. Python and TypeScript use HTTP requests directly. Go, Ruby, and Java use SDK call-creation methods with generic query options to forward `dcid`; these options are not typed WARP helpers. In every language, the server forwards the data-channel ID negotiated by the browser. Omitting `dcid` uses standard WebRTC signaling:
 
 ```typescript
 import express from "express";
@@ -411,6 +411,101 @@ func handler(client openai.Client) http.Handler {
 	})
 	return mux
 }
+```
+
+```java
+import com.openai.client.okhttp.OpenAIOkHttpClient;
+import com.openai.models.realtime.*;
+import com.openai.models.realtime.calls.CallCreateParams;
+import com.sun.net.httpserver.HttpServer;
+import java.net.InetSocketAddress;
+import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
+
+var client = OpenAIOkHttpClient.fromEnv();
+
+// Authenticate your application's users before exposing this server publicly.
+var server = HttpServer.create(new InetSocketAddress("127.0.0.1", 3000), 0);
+server.createContext(
+    "/session",
+    exchange -> {
+      int status = 200;
+      byte[] body;
+      exchange.getResponseHeaders().set("Content-Type", "application/sdp");
+      try {
+        if (!exchange.getRequestMethod().equals("POST")) {
+          status = 405;
+          body = "Method not allowed".getBytes(StandardCharsets.UTF_8);
+        } else {
+          byte[] offer = exchange.getRequestBody().readNBytes(1024 * 1024 + 1);
+          if (offer.length == 0 || offer.length > 1024 * 1024)
+            throw new IllegalArgumentException("SDP offer is too large");
+          var params =
+              CallCreateParams.builder()
+                  .sdp(new String(offer, StandardCharsets.UTF_8))
+                  .session(
+                      RealtimeSessionCreateRequest.builder()
+                          .model("gpt-realtime-2.1")
+                          .audio(
+                              RealtimeAudioConfig.builder()
+                                  .output(
+                                      RealtimeAudioConfigOutput.builder()
+                                          .voice("marin")
+                                          .build())
+                                  .build())
+                          .build())
+                  .putAdditionalHeader("OpenAI-Safety-Identifier", "hashed-user-id");
+
+          // WARP only: forward the browser's negotiated data-channel ID.
+          // The SDK has no typed dcid field; use its generic query parameter option.
+          String query = exchange.getRequestURI().getRawQuery();
+          boolean hasDcid = false;
+          if (query != null) {
+            for (String pair : query.split("&", -1)) {
+              String[] parts = pair.split("=", 2);
+              String name = URLDecoder.decode(parts[0], StandardCharsets.UTF_8);
+              if (!name.equals("dcid") || hasDcid || parts.length != 2)
+                throw new IllegalArgumentException("Invalid signaling query");
+              String dcid = URLDecoder.decode(parts[1], StandardCharsets.UTF_8);
+              if (!dcid.matches("[0-9]{1,5}") || Integer.parseInt(dcid) > 65534)
+                throw new IllegalArgumentException("Invalid data-channel ID");
+              params.putAdditionalQueryParam("dcid", dcid);
+              hasDcid = true;
+            }
+          }
+
+          try (var response =
+              client.realtime().calls().withRawResponse().create(params.build())) {
+            status = response.statusCode();
+            body = response.body().readAllBytes();
+            response.headers().values("Location").stream()
+                .findFirst()
+                .ifPresent(location -> exchange.getResponseHeaders().set("Location", location));
+          }
+        }
+      } catch (IllegalArgumentException error) {
+        status = 400;
+        body = "Invalid signaling request".getBytes(StandardCharsets.UTF_8);
+      } catch (RuntimeException error) {
+        status = 502;
+        body = "Could not create session".getBytes(StandardCharsets.UTF_8);
+      }
+      if (status >= 400) exchange.getResponseHeaders().set("Content-Type", "text/plain");
+      exchange.sendResponseHeaders(status, body.length);
+      try (var output = exchange.getResponseBody()) {
+        output.write(body);
+      } finally {
+        exchange.close();
+      }
+    });
+Runtime.getRuntime()
+    .addShutdownHook(
+        new Thread(
+            () -> {
+              server.stop(0);
+              client.close();
+            }));
+server.start();
 ```
 
 ```ruby

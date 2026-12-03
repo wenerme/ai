@@ -33,5 +33,6 @@ ar
 ## Subcommands
 
 - [`get-token`](get-token.md)
+- [`go-auth`](go-auth.md)
 - [`login`](login.md)
 - [`status`](status.md)

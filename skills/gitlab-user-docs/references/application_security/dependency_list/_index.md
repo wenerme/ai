@@ -22,7 +22,7 @@ The dependency list also shows dependencies from any
 [CycloneDX reports](../../../ci/yaml/artifacts_reports.md#artifactsreportscyclonedx) uploaded from the
 latest default branch pipeline.
 The CycloneDX reports must comply with [the CycloneDX specification](https://github.com/CycloneDX/specification) version `1.4`, `1.5`, or `1.6`.
-You can use the [CycloneDX Web Tool](https://cyclonedx.github.io/cyclonedx-web-tool/validate) to validate CycloneDX reports.
+You can use the [CycloneDX Web Tool](https://cyclonedx.github.io/cyclonedx-web-tool) to validate CycloneDX reports.
 
 > [!note]
 > Although this is not mandatory for populating the dependency list, the SBOM document must include and comply with the

@@ -94,10 +94,10 @@ To set up fast lookup with OpenSSH:
 1. Reload OpenSSH:
 
    ```shell
-   # Debian or Ubuntu installations
+   # Debian or Ubuntu
    sudo service ssh reload
 
-   # CentOS installations
+   # AlmaLinux, RHEL, Oracle Linux, Amazon Linux 2023, or SUSE
    sudo service sshd reload
    ```
 
@@ -149,7 +149,15 @@ This overview is brief. Refer to the previous instructions for more context.
 1. [Rebuild the `authorized_keys` file](../raketasks/maintenance.md#rebuild-authorized_keys-file).
 1. Remove the `AuthorizedKeysCommand` lines from `/etc/ssh/sshd_config` or from `/assets/sshd_config` if you are using Docker
    from a Linux package installation.
-1. Reload `sshd`: `sudo service sshd reload`.
+1. Reload OpenSSH:
+
+   ```shell
+   # Debian or Ubuntu
+   sudo service ssh reload
+
+   # AlmaLinux, RHEL, Oracle Linux, Amazon Linux 2023, or SUSE
+   sudo service sshd reload
+   ```
 
 ## SELinux support
 

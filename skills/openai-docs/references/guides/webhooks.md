@@ -8,6 +8,8 @@ To receive misalignment monitoring notifications for an API project, see [Receiv
 
 To receive organization-level warning and deactivation notices for safety identifiers, see [Safety enforcement notifications](https://developers.openai.com/api/docs/guides/safety-enforcement).
 
+To receive API health notifications, see [Receive health alert webhooks](https://developers.openai.com/api/docs/guides/health-alerts#receive-webhook-notifications). Health alert webhooks contain a notification ID; retrieving the measurement and affected traffic for [organization-owned](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/health/subresources/alerts/methods/retrieve) or [project-owned notifications](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/projects/subresources/health/subresources/alerts/methods/retrieve) requires an organization Admin API key.
+
 For Agents API sessions, see [Session webhooks](https://developers.openai.com/api/docs/guides/agents-api/sessions/webhooks) for session events and recovery patterns. Use the endpoint setup, signature verification, and delivery guidance on this page for the webhook receiver.
 
 [API reference for webhook events](https://developers.openai.com/api/reference/resources/webhooks)

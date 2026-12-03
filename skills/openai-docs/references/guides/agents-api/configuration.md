@@ -482,7 +482,7 @@ You cannot update `reasoning.summary`, `text`, `instructions`, or `multi_agent` 
 
 ## Use Daybreak in a session
 
-The Agents API supports Daybreak Blue and Daybreak Red. Use an API key from a project with access to both your [chosen model and its cyber access program](https://developers.openai.com/api/docs/guides/daybreak#choose-the-model-and-access-program).
+The Agents API supports Daybreak Blue and Daybreak Red. Your API organization needs [Daybreak approval](https://developers.openai.com/api/docs/guides/daybreak). Use an API key from a project in that organization with the required program enabled. The project must also have access to your [chosen model](https://developers.openai.com/api/docs/guides/daybreak#choose-the-model-and-access-program).
 
 When you [create a session](https://developers.openai.com/api/docs/guides/agents-api/quickstart?lang=cURL), include the fields for your program in the request body.
 

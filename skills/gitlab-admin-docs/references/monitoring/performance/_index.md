@@ -463,7 +463,7 @@ The `schema_version` field changes when a field is removed or its meaning change
 ```plaintext
 Active session history report
 Generated at 2026-11-23T10:52:17Z
-GitLab 19.7.0, PostgreSQL 17.8, pg_ash 2.0-beta1, main database
+GitLab 19.7.0, PostgreSQL 17.8, pg_ash 2.0-rc3, main database
 
 Time range (UTC)
   Requested  2026-11-23T06:30:00Z to 2026-11-23T07:30:00Z

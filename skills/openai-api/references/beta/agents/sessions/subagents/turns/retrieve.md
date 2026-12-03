@@ -226,7 +226,7 @@ Retrieves a turn belonging to this subagent. See [subagent workflows](/api/docs/
 
   - `usage: TokenUsage or null`
 
-    Best-effort token usage for the turn, or null if unknown. Recorded usage may change.
+    Best-effort token usage for the turn, or null if unknown. A root turn includes usage from subagent turns attributed to it. A subagent turn reports its own usage. Recorded usage may change.
 
     - `input_tokens: integer`
 

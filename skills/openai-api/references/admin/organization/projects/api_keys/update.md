@@ -69,7 +69,7 @@ Content type: `application/json`
 
 ### Returns
 
-- `ProjectAPIKey object { id, created_at, last_used_at, 7 more }`
+- `ProjectAPIKey object { id, created_at, last_used_at, 9 more }`
 
   Represents an individual API key in a project.
 
@@ -169,6 +169,18 @@ Content type: `application/json`
 
     The redacted value of the API key
 
+  - `status: "active" or "inactive"`
+
+    - `"active"`
+
+    - `"inactive"`
+
+  - `deleted_at: optional integer or null`
+
+    The Unix timestamp (in seconds) when the key was revoked, or null if unavailable.
+
+    `format: unixtime`
+
   - `expires_at: optional integer or null`
 
     The Unix timestamp (in seconds) when the API key expires, or null if it does not expire.
@@ -224,6 +236,8 @@ curl -X POST https://api.openai.com/v1/organization/projects/proj_abc/api_keys/k
     "redacted_value": "sk-abc...def",
     "name": "My API Key",
     "created_at": 1711471533,
+    "status": "active",
+    "deleted_at": null,
     "expires_at": 1711557933,
     "last_used_at": null,
     "id": "key_abc",

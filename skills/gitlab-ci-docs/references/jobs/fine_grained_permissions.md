@@ -312,4 +312,5 @@ these endpoints, and the permissions on an allowlist entry do not restrict that 
 | Initialize test balancing for a parallel job | `POST /job/test_balancing/initialize` |
 | Request the next batch of test splits for a parallel job | `POST /job/test_balancing/request` |
 | Evaluate a package against Dependency Firewall policies for a project | `POST /projects/:id/dependency_firewall/evaluate` |
+| Evaluate packages restored from the CI cache against Dependency Firewall policies | `POST /projects/:id/dependency_firewall/evaluate_cache` |
 | Issue a short-lived JWT for a single modular-service audience | `POST /token_exchange` |

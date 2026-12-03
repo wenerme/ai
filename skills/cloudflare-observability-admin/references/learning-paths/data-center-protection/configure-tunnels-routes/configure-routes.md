@@ -317,18 +317,27 @@ BGP peering is available when using the following on-ramps:
 
 The Magic Transit Virtual Network routing table is managed by the customer. You can select both the Cloudflare-side ASN (Autonomous System Number) and the ASN for your customer device. The customer device ASN can be 2-byte or 4-byte. [Public ASNs used for Magic Transit](https://developers.cloudflare.com/magic-transit/how-to/advertise-prefixes/#cloudflare-asn-vs-your-own-asn) are verified during the onboarding process.
 
-By default, each BGP peering session uses the same Cloudflare-side ASN to represent peering with the Magic Transit Virtual Network routing table. This ASN is called the **CF Account ASN** and is set to `13335`. You can configure this to a private 2-byte ASN (any value between `64512` and `65534`, such as `65000`).
+By default, each BGP peering session uses the same Cloudflare-side ASN to represent peering with the Magic Transit Virtual Network routing table. This ASN is called the **CF Account ASN** and is set to `13335`. You can change it to any ASN from `1` to `4294967294`, except `23456` (`AS_TRANS`) and `65535`. For example, you can use a private ASN such as `65000`.
 
-The CF Account ASN applies to all BGP sessions in your account, over both IPsec/GRE tunnels and CNI. It must be different from the customer device ASN on each tunnel.
+The CF Account ASN applies to all BGP sessions in your account, over both IPsec/GRE tunnels and CNI. It must be different from the customer device ASN on each tunnel and interconnect.
+
+Caution
+
+Changing the CF Account ASN restarts all BGP sessions in your account. Traffic over BGP-enabled tunnels and interconnects may be disrupted until the sessions re-establish.
 
 To set this ASN:
 
-1. Go to the Routes page. [Go to **Routes** ↗](https://dash.cloudflare.com/?to=/:account/magic-networks/routes)
-2. Select **WAN configuration**.
+1. Go to the **Routes** page. [Go to **Routes** ↗](https://dash.cloudflare.com/?to=/:account/magic-networks/routes)
+2. Select **BGP settings**.
 3. In **CF Account ASN**, enter Cloudflare's ASN.
 4. Select **Update**.
+5. If you changed the ASN, select **Change ASN** to confirm.
 
-Create a `PUT` request to update the BGP settings for your account. The following example sets the CF Account ASN to `65000`:
+Note
+
+You will need your [account ID](https://developers.cloudflare.com/fundamentals/account/find-account-and-zone-ids/) and [API token](https://developers.cloudflare.com/fundamentals/api/get-started/account-owned-tokens/) to use the API.
+
+Create a `PUT` request to update the BGP settings for your account. Fields you omit keep their current values, so this request does not change your route redistribution settings. The following example sets the CF Account ASN to `65000`:
 
 *Update BGP Settingsbash*
 
@@ -341,10 +350,112 @@ curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/magic/bgp/settin
 	}'
 ```
 
+```json
+{
+  "errors": [],
+  "messages": [],
+  "result": {
+    "cloudflare_asn": 65000,
+    "redistribute": {
+      "static:wan": true
+    },
+    "modified_on": "2026-01-01T00:00:00Z"
+  },
+  "success": true
+}
+```
+
+Cloudflare rejects the request if the new ASN matches the customer device ASN of any BGP-enabled tunnel or interconnect in your account.
+
 Magic Transit customers should also be aware of the following:
 
 - The Cloudflare side ASN will never be exposed in `AS_PATH` of anycast announcements from the Cloudflare edge. In those announcements, Cloudflare will always use the Cloudflare ASN of `13335` optionally prepended with a bring-your-own ASN as described in [Cloudflare ASN vs. your own ASN](https://developers.cloudflare.com/magic-transit/how-to/advertise-prefixes/#cloudflare-asn-vs-your-own-asn).
 - The customer device ASN can be a private ASN or the ASN they are using for Magic Transit anycast announcements at the edge: this has no impact on the ASN for the anycast announced prefix at the edge of the Cloudflare global network.
+
+### Configure route redistribution
+
+Route redistribution controls which types of routes Cloudflare advertises to your BGP peers. The settings apply to all BGP sessions over IPsec and GRE tunnels in your account.
+
+You can turn redistribution on or off for the following route types:
+
+| Route type | API field | Default |
+| --- | --- | --- |
+| Static WAN routes | `redistribute.static:wan` | On |
+
+If you turn off static route redistribution, BGP peers still receive routes learned from your other BGP peers and the prefixes in each tunnel's **Additional Advertised prefix list**. For more information, refer to [BGP route distribution and convergence](https://developers.cloudflare.com/magic-transit/reference/traffic-steering/#bgp-route-distribution-and-convergence).
+
+To turn redistribution on or off for a route type:
+
+1. Go to the **Routes** page. [Go to **Routes** ↗](https://dash.cloudflare.com/?to=/:account/magic-networks/routes)
+2. Select **BGP settings**.
+3. In **Route redistribution**, turn the route type on or off. For example, turn off **Static WAN routes**.
+4. Select **Save**.
+
+Note
+
+You will need your [account ID](https://developers.cloudflare.com/fundamentals/account/find-account-and-zone-ids/) and [API token](https://developers.cloudflare.com/fundamentals/api/get-started/account-owned-tokens/) to use the API.
+
+To check the current setting, create a `GET` request to retrieve the BGP settings for your account:
+
+*Get BGP Settingsbash*
+
+```bash
+curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/magic/bgp/settings" \
+	--request GET \
+	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
+```
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "result": {
+    "cloudflare_asn": 13335,
+    "redistribute": {
+      "static:wan": true
+    }
+  },
+  "success": true
+}
+```
+
+To turn off static route redistribution, create a `PUT` request that sets `static:wan` to `false`. Fields you omit keep their current values, so this request does not change your CF Account ASN:
+
+*Update BGP Settingsbash*
+
+```bash
+curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/magic/bgp/settings" \
+	--request PUT \
+	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+	--json '{
+		"redistribute": {
+				"static:wan": false
+		}
+	}'
+```
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "result": {
+    "cloudflare_asn": 13335,
+    "redistribute": {
+      "static:wan": false
+    },
+    "modified_on": "2026-01-01T00:00:00Z"
+  },
+  "success": true
+}
+```
+
+To turn static route redistribution back on, send the same request with `static:wan` set to `true`.
+
+Changes to route redistribution settings apply to established BGP sessions without resetting them. Cloudflare advertises or withdraws routes as needed. Prefixes in a tunnel's **Additional Advertised prefix list** are always advertised, regardless of this setting, and bypass [export filters](#filter-bgp-routes).
+
+Caution
+
+Cloudflare applies this setting after it selects the preferred route for each prefix. When static route redistribution is off, Cloudflare does not advertise a prefix whose preferred route is a static route, even if a BGP route for that prefix also exists. The preferred route is the route with the lowest priority value.
 
 ### Set up BGP peering
 
@@ -365,8 +476,8 @@ BGP over CNI is in closed beta and is not currently available to new customers. 
 
 [Go to **Routes** ↗](https://dash.cloudflare.com/?to=/:account/magic-networks/routes)
 
-2. Select **WAN configuration**.
-3. In **CF Account ASN**, enter Cloudflare's ASN, and select **Update**.
+2. Select **BGP settings**.
+3. In **CF Account ASN**, enter Cloudflare's ASN, and select **Update**. If you changed the ASN, select **Change ASN** to confirm.
 4. Go to **Interconnects**.
 
 [Go to **Interconnects** ↗](https://dash.cloudflare.com/?to=/:account/magic-networks/connections/cni-tunnels)
@@ -385,8 +496,8 @@ BGP over CNI is in closed beta and is not currently available to new customers. 
 
 [Go to **Routes** ↗](https://dash.cloudflare.com/?to=/:account/magic-networks/routes)
 
-2. Select **WAN configuration**.
-3. In **CF Account ASN**, enter Cloudflare's ASN, and select **Update**.
+2. Select **BGP settings**.
+3. In **CF Account ASN**, enter Cloudflare's ASN, and select **Update**. If you changed the ASN, select **Change ASN** to confirm.
 4. Go to **Connectors**.
 
 [Go to **Connectors** ↗](https://dash.cloudflare.com/?to=/:account/magic-networks/connections)
@@ -541,5 +652,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/learning-paths/data-center-protection/configure-tunnels-routes/configure-routes/#page","headline":"Configure routes","description":"Set up Magic Transit static routes.","url":"https://developers.cloudflare.com/learning-paths/data-center-protection/configure-tunnels-routes/configure-routes/","inLanguage":"en","image":"https://developers.cloudflare.com/learning-paths/data-center-protection/configure-tunnels-routes/configure-routes/og.png?v=34c013cf79952bfd","dateModified":"2026-10-15","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/learning-paths/data-center-protection/configure-tunnels-routes/configure-routes/#page","headline":"Configure routes","description":"Set up Magic Transit static routes.","url":"https://developers.cloudflare.com/learning-paths/data-center-protection/configure-tunnels-routes/configure-routes/","inLanguage":"en","image":"https://developers.cloudflare.com/learning-paths/data-center-protection/configure-tunnels-routes/configure-routes/og.png?v=34c013cf79952bfd","dateModified":"2026-12-03","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

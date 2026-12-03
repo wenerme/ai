@@ -38,11 +38,11 @@ AcceptEnv GIT_PROTOCOL
 When you have configured the SSH daemon, restart it for the change to take effect:
 
 ```shell
-# CentOS 6 / RHEL 6
-sudo service sshd restart
-
-# All other supported distributions
+# Debian or Ubuntu
 sudo systemctl restart ssh
+
+# AlmaLinux, RHEL, Oracle Linux, Amazon Linux 2023, or SUSE
+sudo systemctl restart sshd
 ```
 
 ## Instructions
