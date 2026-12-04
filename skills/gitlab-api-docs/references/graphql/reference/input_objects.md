@@ -165,6 +165,7 @@ Negated filter arguments for AI governance sessions.
 | ---- | ---- | ----------- |
 | `flowType` | [`String`](scalars.md#string) | Exclude sessions with the flow type. A flow type without a version, such as `code_review`, also excludes its versions, such as `code_review/v1`. |
 | `projectPath` | [`String`](scalars.md#string) | Exclude sessions belonging to the project full path. |
+| `triggerEventType` | [`AiGovernanceSessionTriggerEventType`](enums.md#aigovernancesessiontriggereventtype) | Exclude sessions started by the trigger event type. `NONE` excludes sessions with no recorded trigger event. |
 | `triggeredByUserId` | [`UserID`](scalars.md#userid) | Exclude sessions triggered by the user with the given global ID. |
 
 ## `AiResolveVulnerabilityInput`

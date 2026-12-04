@@ -15,7 +15,7 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-![Google logo](https://developers.cloudflare.com/_astro/google.DyXKPTPP.svg)
+![Google logo](https://examples.aig.cloudflare.com/provider-icons/google/brand-475df4ceb2e4354e.svg)![Google logo](https://examples.aig.cloudflare.com/provider-icons/google/brand-dark-553c4f8d640e5a3c.svg)
 
 # Gemini Omni 1.2 Flash
 
@@ -30,6 +30,7 @@ Use with the [Workers AI binding](https://developers.cloudflare.com/ai-gateway/u
 Calling the provider directly? Use the provider's model name instead, including with [provider-native endpoints](https://developers.cloudflare.com/ai-gateway/usage/providers/) or the provider's own SDK. For example, Anthropic's name for `anthropic/claude-opus-4.8` is `claude-opus-4-8`.
 
 - Third-party
+- Zero data retention
 
 Gemini Omni 1.2 Flash is Google's video generation and editing model with native audio. It turns text, images or video into 3 to 15 second clips at up to 4K, and supports conversational editing, video extension and first and last frame interpolation.
 
@@ -37,7 +38,15 @@ Gemini Omni 1.2 Flash is Google's video generation and editing model with native
 | --- | --- |
 | Terms and License | [link ↗](https://ai.google.dev/gemini-api/terms) |
 | More information | [link ↗](https://ai.google.dev/gemini-api/docs/models/gemini-omni-flash) |
-| Pricing | <ul><li>Input text (per 1M tokens)$1.50</li><li>Input image (per 1M tokens)$1.50</li><li>Input video (per 1M tokens)$1.50</li><li>Input audio (per 1M tokens)$1.50</li><li>Output text (per 1M tokens)$9.00</li><li>Reasoning (per 1M tokens)$9.00</li><li>Output video (per 1M tokens)$12.00</li></ul> |
+| Zero data retention | Yes |
+
+## Providers
+
+These providers serve this model, in order of preference. To choose providers for a request, use the provider ID with [multi-provider routing](https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/).
+
+| Provider | ID | Pricing |
+| --- | --- | --- |
+| ![](https://examples.aig.cloudflare.com/provider-icons/google/brand-475df4ceb2e4354e.svg)![](https://examples.aig.cloudflare.com/provider-icons/google/brand-dark-553c4f8d640e5a3c.svg) [Google ↗](https://ai.google/) | `google-ai-studio` | <ul><li>Input audio: $1.50 per 1M tokens</li><li>Input image: $1.50 per 1M tokens</li><li>Input text: $1.50 per 1M tokens</li><li>Input video: $1.50 per 1M tokens</li><li>Reasoning: $9.00 per 1M tokens</li><li>Output text: $9.00 per 1M tokens</li><li>Output video: $12.00 per 1M tokens</li></ul> |
 
 ## Usage
 

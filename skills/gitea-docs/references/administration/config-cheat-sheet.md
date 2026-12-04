@@ -1376,7 +1376,7 @@ IS_INPUT_FILE = false
 - ENABLED: **false** Enable markup support; set to **true** to enable this renderer.
 - FILE\_EXTENSIONS: **_empty_** List of file extensions that should be rendered by an external
    command. Multiple extensions needs a comma as splitter.
-- RENDER\_COMMAND: External command to render all matching extensions.
+- RENDER\_COMMAND: External command to render all matching extensions. The command can potentially render untrusted or malicious input, which might include arbitrary imports of other files depending on the format. Such option should be disabled if possible.
 - IS\_INPUT\_FILE: **false** Input is not a standard input but a file param followed `RENDER_COMMAND`.
 - RENDER_CONTENT_MODE: **sanitized** How the content will be rendered.
   - sanitized: Sanitize the content and render it inside current page, default to only allow a few HTML tags and attributes. Customized sanitizer rules can be defined in `[markup.sanitizer.*]`.

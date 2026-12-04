@@ -15,7 +15,7 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-![Moonshot AI logo](https://developers.cloudflare.com/_astro/moonshotai.DjWMkXUS.svg)
+![Moonshot AI logo](https://examples.aig.cloudflare.com/provider-icons/moonshotai/brand-95892ea8b2e60bbc.svg)![Moonshot AI logo](https://examples.aig.cloudflare.com/provider-icons/moonshotai/brand-dark-70fc573458915a94.svg)
 
 # Kimi K3
 
@@ -38,7 +38,17 @@ Kimi K3 is Moonshot's flagship 2.8 trillion-parameter model, built on Kimi Delta
 | Context Window [↗](https://developers.cloudflare.com/workers-ai/platform/glossary/) | 1,048,576 tokens |
 | More information | [link ↗](https://platform.kimi.ai/docs/guide/kimi-k3-quickstart) |
 | Request formats | Chat Completions |
-| Pricing | <ul><li>Input (per 1M tokens)$3.00</li><li>Cached input (per 1M tokens)$0.30</li><li>Output (per 1M tokens)$15.00</li></ul> |
+
+## Providers
+
+These providers serve this model, in order of preference. To choose providers for a request, use the provider ID with [multi-provider routing](https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/).
+
+| Provider | ID | Input | Cached input | Output |
+| --- | --- | --- | --- | --- |
+| ![](https://examples.aig.cloudflare.com/provider-icons/moonshotai/brand-95892ea8b2e60bbc.svg)![](https://examples.aig.cloudflare.com/provider-icons/moonshotai/brand-dark-70fc573458915a94.svg) [Moonshot AI ↗](https://www.moonshot.ai/) | `moonshot` | $3.00 | $0.30 | $15.00 |
+| ![](https://examples.aig.cloudflare.com/provider-icons/fireworks/brand-1f5202febb0f2cc1.svg)![](https://examples.aig.cloudflare.com/provider-icons/fireworks/brand-dark-4642d443e4427089.svg) [Fireworks ↗](https://fireworks.ai/) | `fireworks` | —No price listed | —No price listed | —No price listed |
+
+Token prices are in USD per 1M tokens.
 
 ## Usage
 

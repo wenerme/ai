@@ -24,8 +24,9 @@
 - **Merge request** trigger event type with the **Created** action [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/242698) in GitLab 19.4.
 
 > [!flag]
-> The availability of this feature is controlled by a feature flag and enabled for verified customers.
-> In order to enable external agents for your customer namespace or GitLab instance, contact GitLab support.
+> The availability of this feature is controlled by a feature flag.
+> The flag is enabled by default.
+> To create a custom external agent on GitLab Self-Managed, the `ai_catalog_create_third_party_flows` feature flag must also be enabled.
 
 GitLab Duo agents work in parallel to help you create code, research results,
 and perform tasks simultaneously.
@@ -83,8 +84,8 @@ The following integrations have been tested by GitLab and are available:
 Before you can create an agent and integrate it with an external AI model
 provider, you must meet the [prerequisites for the GitLab Duo Agent Platform](../_index.md#prerequisites).
 
-Managed external agents can use GitLab-managed credentials and can be enabled in groups
-without additional agent configuration necessary.
+Managed external agents can use GitLab-managed credentials and do not require additional agent configuration.
+You turn on each agent in the projects where you use it.
 
 Required steps to enable and use managed agents:
 
@@ -397,6 +398,9 @@ Enable an agent to trigger it from an issue, merge request, or discussion.
 
 When you enable an agent in a project, it is enabled in the top-level group for that project at the same time.
 
+To simultaneously enable a public agent in up to 100 projects,
+enable it from the AI Catalog.
+
 Prerequisites:
 
 - You must have the Maintainer or Owner role for the project.
@@ -427,7 +431,7 @@ To enable an external agent:
 1. In the upper-right corner, select **Enable**.
 1. Under **Select projects**, select the project you want to enable the agent in.
 
-   To turn on a public or restricted agent for multiple projects, select the relevant projects.
+   To turn on a public agent for multiple projects, select the relevant projects.
    You can select up to 100 projects.
 
 1. Under **Conditions**, review the [events](../automations/_index.md#event-types) that trigger the external agent.

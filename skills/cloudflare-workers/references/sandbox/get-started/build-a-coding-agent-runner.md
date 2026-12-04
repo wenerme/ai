@@ -59,7 +59,7 @@ For supported Node.js versions, refer to the <a href="https://developers.cloudfl
 
 </details>
 
-You must have Docker running locally when you run `wrangler deploy`. For most people, the best way to install Docker is to follow the [docs for installing Docker Desktop ↗︎](https://docs.docker.com/desktop/). Other tools like [Colima ↗︎](https://github.com/abiosoft/colima) may also work.
+You must have Docker running locally when you run `cf deploy` or `wrangler deploy`. For most people, the best way to install Docker is to follow the [docs for installing Docker Desktop ↗︎](https://docs.docker.com/desktop/). Other tools like [Colima ↗︎](https://github.com/abiosoft/colima) may also work.
 
 You can check that Docker is running properly by running the `docker info` command in your terminal. If Docker is running, the command will succeed. If Docker is not running, the `docker info` command will hang or return an error including the message "Cannot connect to the Docker daemon".
 
@@ -143,7 +143,7 @@ You also need:
    	"name": "sandbox-coding-agent",
    	"main": "src/index.ts",
    	// Set this to today's date
-   	"compatibility_date": "2026-11-25",
+   	"compatibility_date": "2026-12-04",
    	"compatibility_flags": ["nodejs_compat"],
    	"observability": {
    		"enabled": true,
@@ -190,7 +190,7 @@ You also need:
    name = "sandbox-coding-agent"
    main = "src/index.ts"
    # Set this to today's date
-   compatibility_date = "2026-11-25"
+   compatibility_date = "2026-12-04"
    compatibility_flags = [ "nodejs_compat" ]
    upload_source_maps = true
 

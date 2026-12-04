@@ -25,7 +25,8 @@ To get the token for a remotely-managed tunnel:
 
 1. In the Cloudflare dashboard, go to **Networking** > **Tunnels**. [Go to **Tunnels** ↗](https://dash.cloudflare.com/?to=/:account/tunnels)
 2. Select a tunnel to open its detail page.
-3. On the **Overview** tab, select **Add a replica** to reveal the installation command. Copy the command into a text editor (do not run the command). The token is the `eyJ...` string.
+3. On the **Overview** tab, go to the **Tunnel token** card. The token is masked by default.
+4. Copy the token. You can also reveal it to view the `eyJ...` string.
 
 Make a `GET` request to the [Cloudflare Tunnel token](https://developers.cloudflare.com/api/resources/zero_trust/subresources/tunnels/subresources/cloudflared/subresources/token/methods/get/) endpoint:
 
@@ -136,11 +137,12 @@ Cloudflare recommends rotating the tunnel token at a regular cadence to reduce t
 
 To rotate a tunnel token:
 
-1. Refresh the token on Cloudflare:
+1. Rotate the token on Cloudflare:
    1. In the Cloudflare dashboard, go to **Networking** > **Tunnels**. [Go to **Tunnels** ↗](https://dash.cloudflare.com/?to=/:account/tunnels)
    2. Select a tunnel to open its detail page.
-   3. On the **Overview** tab, select **Refresh token**.
-   4. Copy the `cloudflared` installation command for your operating system. This command contains the new token.
+   3. On the **Overview** tab, in the **Tunnel token** card, select **Rotate token**.
+   4. Select **Rotate token** to confirm.
+   5. Copy the new token from the dialog. The new token also replaces the old one in the **Tunnel token** card.
    1) Generate a random base64 string (minimum size 32 bytes) to use as a tunnel secret:
 
       ```sh
@@ -199,7 +201,7 @@ At least one of the following <a href="https://developers.cloudflare.com/fundame
 
    3) Copy the `token` value shown in the output.
 
-   After refreshing the token, `cloudflared` can no longer establish new connections to Cloudflare using the old token. However, existing connectors will remain active and the tunnel will continue serving traffic.
+   After you rotate the token, `cloudflared` can no longer establish new connections to Cloudflare using the old token. However, replicas that are already connected stay active, and the tunnel continues to serve traffic.
 2. On half of your `cloudflared` replicas, reinstall the `cloudflared` service with the new token. For example, on a Linux host:
 
    ```sh
@@ -221,43 +223,95 @@ The tunnel token is now fully rotated. The old token is no longer in use.
 
 ## Rotate a compromised token
 
-If your tunnel token is compromised, we recommend taking the following steps:
+If your tunnel token is compromised, rotate the token and disconnect every replica. Rotating stops the old token from opening new connections, and disconnecting removes connections that are already open, including unauthorized ones. Because the old token no longer works, disconnected replicas cannot reconnect until you reinstall them with the new token.
 
-1. Refresh the token using the dashboard or API. Refer to Step 1 of [Rotate a token without service disruption](#rotate-a-token-without-service-disruption).
-2. [Delete all connections](https://developers.cloudflare.com/api/resources/zero_trust/subresources/tunnels/subresources/connections/methods/delete/) between `cloudflared` and Cloudflare:<details><summary>
+Traffic through the tunnel stops until you reinstall your replicas, so have the new token ready to deploy.
 
-   Required API token permissions</summary>
+1. Rotate the token and disconnect all replicas:
+   1. In the Cloudflare dashboard, go to **Networking** > **Tunnels**. [Go to **Tunnels** ↗](https://dash.cloudflare.com/?to=/:account/tunnels)
+   2. Select a tunnel to open its detail page.
+   3. On the **Overview** tab, in the **Tunnel token** card, select **Rotate token**.
+   4. Select **Also disconnect existing replicas**.
+   5. Select **Rotate token** to confirm. The token is rotated first, and then every replica is disconnected.
+   6. Copy the new token from the dialog.
+   1) Rotate the token. Refer to Step 1 of [Rotate a token without service disruption](#rotate-a-token-without-service-disruption).
+   2) [Delete all connections](https://developers.cloudflare.com/api/resources/zero_trust/subresources/tunnels/subresources/cloudflared/subresources/connections/methods/delete/) between `cloudflared` and Cloudflare:<details><summary>
+
+      Required API token permissions</summary>
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
-   - <code>Cloudflare One Connectors Write</code>
-   - <code>Cloudflare One Connector: cloudflared Write</code>
-   - <code>Cloudflare Tunnel Write</code></details>
+      - <code>Cloudflare One Connectors Write</code>
+      - <code>Cloudflare One Connector: cloudflared Write</code>
+      - <code>Cloudflare Tunnel Write</code></details>
 
-   *Clean up Cloudflare Tunnel connectionsbash*
+      *Clean up Cloudflare Tunnel connectionsbash*
 
 
 
-   ```bash
-   curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/cfd_tunnel/$TUNNEL_ID/connections" \
-   	--request DELETE \
-   	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
-   ```
+      ```bash
+      curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/cfd_tunnel/$TUNNEL_ID/connections" \
+      	--request DELETE \
+      	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
+      ```
 
-   This will clean up any unauthorized connections and prevent users from connecting to your network.
-3. On each `cloudflared` replica, update `cloudflared` to use the new token. For example, on a Linux host:
+2. On each `cloudflared` replica, update `cloudflared` to use the new token. For example, on a Linux host:
 
    ```sh
-     sudo cloudflared service uninstall
+   sudo cloudflared service uninstall
    sudo cloudflared service install <NEW_TOKEN>
    ```
 
-4. Confirm that the service started correctly:
+3. Confirm that the service started correctly:
 
    ```sh
    sudo systemctl status cloudflared
    ```
 
 The tunnel token is now fully rotated. The old token is no longer in use.
+
+## Disconnect replicas
+
+You can disconnect one `cloudflared` replica, or every replica of a tunnel, without rotating the token. For example, you can disconnect a replica that you no longer recognize.
+
+A disconnected replica that still has the current token reconnects automatically. To keep a replica from reconnecting, [rotate a compromised token](#rotate-a-compromised-token) instead.
+
+1. In the Cloudflare dashboard, go to **Networking** > **Tunnels**. [Go to **Tunnels** ↗](https://dash.cloudflare.com/?to=/:account/tunnels)
+2. Select a tunnel to open its detail page.
+3. On the **Overview** tab, go to **Replicas**.
+4. Choose what to disconnect:
+   - To disconnect every replica, select **Disconnect all**.
+   - To disconnect one replica, select the disconnect button in its row.
+5. Select **Disconnect all** or **Disconnect** to confirm.
+
+Make a `DELETE` request to the [Cloudflare Tunnel connections](https://developers.cloudflare.com/api/resources/zero_trust/subresources/tunnels/subresources/cloudflared/subresources/connections/methods/delete/) endpoint. To disconnect one replica, set `client_id` to its connector ID. Without `client_id`, every replica is disconnected.
+
+The connector ID is the **Replica ID** in the dashboard, or the `id` of each replica returned by the [Cloudflare Tunnel connections](https://developers.cloudflare.com/api/resources/zero_trust/subresources/tunnels/subresources/cloudflared/subresources/connections/methods/get/) `GET` endpoint.
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Cloudflare One Connectors Write</code>
+- <code>Cloudflare One Connector: cloudflared Write</code>
+- <code>Cloudflare Tunnel Write</code>
+
+</details>
+
+*Clean up Cloudflare Tunnel connectionsbash*
+
+```bash
+curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/cfd_tunnel/$TUNNEL_ID/connections?client_id=1bedc50d-42b3-473c-b108-ff3d10c0d925" \
+	--request DELETE \
+	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
+```
+
+Disconnecting a replica requires the same permissions as rotating the tunnel token.
 
 ## Account-scoped roles
 
@@ -283,5 +337,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/remote-tunnel-permissions/#page","headline":"Tunnel permissions","description":"Manage tunnel tokens and control who can run your remotely-managed tunnels.","url":"https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/remote-tunnel-permissions/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/remote-tunnel-permissions/og.png?v=fe433415af9ca7aa","dateModified":"2026-06-23","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["CLI","Terraform"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/remote-tunnel-permissions/#page","headline":"Tunnel permissions","description":"Manage tunnel tokens and control who can run your remotely-managed tunnels.","url":"https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/remote-tunnel-permissions/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/remote-tunnel-permissions/og.png?v=fe433415af9ca7aa","dateModified":"2026-12-03","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["CLI","Terraform"]}
 ```

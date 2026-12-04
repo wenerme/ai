@@ -28,7 +28,7 @@ const response = await agent.generate("Hello!");
 
 // Stream a response
 const stream = await agent.stream("Tell me a story");
-for await (const chunk of stream) {
+for await (const chunk of stream.textStream) {
   console.log(chunk);
 }
 ```
@@ -2028,8 +2028,8 @@ for await (const chunk of stream) {
     "reasoning": true,
     "contextWindow": 262144,
     "maxOutput": 262144,
-    "inputCost": 0.65136,
-    "outputCost": 3.256799
+    "inputCost": 0.64962,
+    "outputCost": 3.2481
   },
   {
     "model": "edenai/kimi-k2.7-code",
@@ -2291,7 +2291,7 @@ for await (const chunk of stream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1048576,
-    "maxOutput": 512000,
+    "maxOutput": 524288,
     "inputCost": 0.28,
     "outputCost": 1.1
   },
@@ -2303,9 +2303,9 @@ for await (const chunk of stream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1048576,
-    "maxOutput": 512000,
-    "inputCost": 0.15,
-    "outputCost": 0.6
+    "maxOutput": 524288,
+    "inputCost": 0.075,
+    "outputCost": 0.3
   },
   {
     "model": "edenai/ministral-14b",
@@ -2340,8 +2340,8 @@ for await (const chunk of stream) {
     "reasoning": false,
     "contextWindow": 100000,
     "maxOutput": 100000,
-    "inputCost": 0.32568,
-    "outputCost": 0.43424
+    "inputCost": 0.32481,
+    "outputCost": 0.43308
   },
   {
     "model": "edenai/ministral-3b-2512",
@@ -2880,8 +2880,8 @@ for await (const chunk of stream) {
     "reasoning": false,
     "contextWindow": 262144,
     "maxOutput": 65536,
-    "inputCost": 0.16284,
-    "outputCost": 0.86848
+    "inputCost": 0.162405,
+    "outputCost": 0.86616
   },
   {
     "model": "edenai/qwen3-max",
@@ -3186,6 +3186,7 @@ import { Agent } from "@mastra/core/agent";
 const agent = new Agent({
   id: "custom-agent",
   name: "custom-agent",
+  instructions: "You are a helpful assistant",
   model: {
     url: "https://api.edenai.run/v3",
     id: "edenai/beam",
@@ -3205,8 +3206,9 @@ import { Agent } from "@mastra/core/agent";
 const agent = new Agent({
   id: "dynamic-agent",
   name: "Dynamic Agent",
+  instructions: "You are a helpful assistant",
   model: ({ requestContext }) => {
-    const useAdvanced = requestContext.task === "complex";
+    const useAdvanced = requestContext.get("task") === "complex";
     return useAdvanced
       ? "edenai/~kimi-latest"
       : "edenai/beam";

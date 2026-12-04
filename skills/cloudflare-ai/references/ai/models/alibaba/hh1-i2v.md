@@ -15,7 +15,7 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-![Alibaba logo](https://developers.cloudflare.com/_astro/alibaba.BK31NAJz.svg)
+![Alibaba logo](https://examples.aig.cloudflare.com/provider-icons/alibaba/brand-51a7c683e16a7f0f.svg)![Alibaba logo](https://examples.aig.cloudflare.com/provider-icons/alibaba/brand-dark-394de5dee134b075.svg)
 
 # HappyHorse 1.0 I2V
 
@@ -39,7 +39,14 @@ Alibaba's HappyHorse 1.0 image-to-video model. Animates a reference image with a
 | Terms and License | [link ↗](https://www.alibabacloud.com/help/en/legal) |
 | More information | [link ↗](https://modelstudio.console.alibabacloud.com/) |
 | Zero data retention | Yes |
-| Pricing | <ul><li>Default (per second)$0.28</li><li>@720p (per second)$0.14</li><li>@1080p (per second)$0.28</li></ul> |
+
+## Providers
+
+These providers serve this model, in order of preference. To choose providers for a request, use the provider ID with [multi-provider routing](https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/).
+
+| Provider | ID | Pricing |
+| --- | --- | --- |
+| ![](https://examples.aig.cloudflare.com/provider-icons/alibaba/brand-51a7c683e16a7f0f.svg)![](https://examples.aig.cloudflare.com/provider-icons/alibaba/brand-dark-394de5dee134b075.svg) [Alibaba ↗](https://www.alibabacloud.com/en/solutions/generative-ai) | `alibaba` | <ul><li>Default (per second): $0.28</li><li>@1080p (per second): $0.28</li><li>@720p (per second): $0.14</li></ul> |
 
 ## Usage
 

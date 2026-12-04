@@ -15,7 +15,7 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-![DeepSeek logo](https://developers.cloudflare.com/_astro/deepseek.CkzAgvN6.svg)
+![DeepSeek logo](https://examples.aig.cloudflare.com/provider-icons/deepseek/brand-6d09c070e1b529fe.svg)![DeepSeek logo](https://examples.aig.cloudflare.com/provider-icons/deepseek/brand-dark-b249645e0554d04c.svg)
 
 # deepseek-v4-flash-0731
 

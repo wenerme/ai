@@ -63,6 +63,20 @@ When you create a Mesh node through the dashboard, high availability is enabled 
 3. Follow the setup wizard. The node is created with HA enabled automatically.
 4. Select an installation method and follow the displayed instructions.
 
+[Install the Cloudflare CLI (`cf`) and sign in](https://developers.cloudflare.com/cf/get-started/). Install `jq` before running the commands.
+
+To create a node with high availability, add `--ha true`:
+
+```sh
+NODE_ID=$(cf mesh nodes create --name web-server --ha true | jq -r '.id')
+```
+
+Then get the node's token. Use this token to register replicas:
+
+```sh
+MESH_NODE_TOKEN=$(cf mesh nodes token get "$NODE_ID" | jq -r '.')
+```
+
 To create a node with high availability via the API, set `ha: true` in the request body:
 
 ```sh
@@ -128,12 +142,49 @@ sudo warp-cli --accept-tos connector new <TOKEN> && sudo warp-cli --accept-tos c
 1. Retrieve the node's token:
 
    ```sh
+   cf mesh nodes token get <NODE_ID> | jq -r '.'
+   ```
+
+   The output contains the token string.
+2. Install the client and register on a new Linux host:
+
+   IP forwarding is not required to reach the node by its Mesh IP. If the node will advertise [CIDR routes](https://developers.cloudflare.com/mesh/features/routes/), enable persistent forwarding before connecting it:
+
+   ```sh
+   printf 'net.ipv4.ip_forward = 1\nnet.ipv6.conf.all.forwarding = 1\nnet.ipv6.conf.all.accept_ra = 2\n' | sudo tee /etc/sysctl.d/99-zzz-cloudflare-warp-connector.conf &&
+   sudo sysctl --system
+   ```
+
+   These commands install the `cloudflare-mesh` package, which contains the Cloudflare One Client daemon and command-line tools without the graphical user interface (GUI). It is available in version 2026.9 and later. If you need the GUI as well, install the `cloudflare-warp` package instead. For instructions, refer to [Run Mesh on Linux](https://developers.cloudflare.com/mesh/guides/run-mesh-on-linux/#1-install-the-client).
+
+   ```sh
+   curl -fsSL https://pkg.cloudflareclient.com/pubkey.gpg | sudo gpg --yes --dearmor -o /usr/share/keyrings/cloudflare-warp-archive-keyring.gpg &&
+   echo "deb [signed-by=/usr/share/keyrings/cloudflare-warp-archive-keyring.gpg] https://pkg.cloudflareclient.com/ $(. /etc/os-release && echo $VERSION_CODENAME) main" | sudo tee /etc/apt/sources.list.d/cloudflare-client.list &&
+   sudo apt-get update -qq && sudo apt-get install -y -qq cloudflare-mesh
+   ```
+
+   ```sh
+   sudo warp-cli --accept-tos connector new <TOKEN> && sudo warp-cli --accept-tos connect
+   ```
+
+   ```sh
+   curl -fsSL https://pkg.cloudflareclient.com/cloudflare-warp-ascii.repo | sudo tee /etc/yum.repos.d/cloudflare-warp.repo &&
+   sudo dnf install -y cloudflare-mesh
+   ```
+
+   ```sh
+   sudo warp-cli --accept-tos connector new <TOKEN> && sudo warp-cli --accept-tos connect
+   ```
+
+1) Retrieve the node's token:
+
+   ```sh
    curl "https://api.cloudflare.com/client/v4/accounts/{account_id}/warp_connector/{node_id}/token" \
    	-H "Authorization: Bearer {api_token}"
    ```
 
    The response contains the token string.
-2. Install the client and register on a new Linux host:
+2) Install the client and register on a new Linux host:
 
    IP forwarding is not required to reach the node by its Mesh IP. If the node will advertise [CIDR routes](https://developers.cloudflare.com/mesh/features/routes/), enable persistent forwarding before connecting it:
 
@@ -176,6 +227,20 @@ The new replica will be in standby mode until the active replica disconnects.
    - Origin IP
    - Platform, version, and device name
    - Connected since timestamp
+
+To view all replicas and their HA status, run:
+
+```sh
+cf mesh nodes connections list --node-id <NODE_ID>
+```
+
+The output lists each replica with its `ha_status` (`active` or `passive`), connection details, and the Cloudflare data center it is connected to.
+
+To get the details of a single replica, pass its `id` as the connector ID:
+
+```sh
+cf mesh nodes connectors get <CONNECTOR_ID> --node-id <NODE_ID>
+```
 
 To view all replicas and their HA status, query the connections API endpoint:
 
@@ -229,6 +294,14 @@ In addition to automatic failover when the active replica disconnects, you can m
 5. In the confirmation dialog, select **Promote to active** to confirm.
 
 Traffic reroutes to the promoted replica immediately. The previous active replica switches to passive standby.
+
+To manually trigger failover, pass the connector ID of the replica you want to promote:
+
+```sh
+cf mesh nodes failover <NODE_ID> --connector-id <CONNECTOR_ID>
+```
+
+Get the connector ID from `cf mesh nodes connections list --node-id <NODE_ID>`. Use the `id` field of the replica you want to promote. To skip the confirmation prompt, add `--force`.
 
 To manually trigger failover, send a `PUT` request with the `client_id` of the replica you want to promote:
 

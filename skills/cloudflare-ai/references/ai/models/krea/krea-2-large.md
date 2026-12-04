@@ -15,11 +15,11 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-k
+![Krea logo](https://examples.aig.cloudflare.com/provider-icons/krea/brand-1fd22c2500ac1252.svg)![Krea logo](https://examples.aig.cloudflare.com/provider-icons/krea/brand-dark-520ce607fae69da9.svg)
 
 # Krea 2 Large
 
-Text-to-Image • krea
+Text-to-Image • Krea
 
 Model ID
 
@@ -39,7 +39,14 @@ More than 2x the size of Medium, with softer post-training. Outputs are rawer, m
 | Terms and License | [link ↗](https://www.krea.ai/terms) |
 | More information | [link ↗](https://docs.krea.ai/api-reference/krea/krea-2-large) |
 | Zero data retention | Yes |
-| Pricing | <ul><li>Per image$0.06</li></ul> |
+
+## Providers
+
+These providers serve this model, in order of preference. To choose providers for a request, use the provider ID with [multi-provider routing](https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/).
+
+| Provider | ID | Pricing |
+| --- | --- | --- |
+| ![](https://examples.aig.cloudflare.com/provider-icons/krea/brand-1fd22c2500ac1252.svg)![](https://examples.aig.cloudflare.com/provider-icons/krea/brand-dark-520ce607fae69da9.svg) [Krea ↗](https://www.krea.ai/) | `krea` | <ul><li>Per image: $0.06</li></ul> |
 
 ## Usage
 

@@ -44,11 +44,19 @@ bun add @cloudflare/pages-plugin-hcaptcha
 ```typescript
 import hCaptchaPlugin from "@cloudflare/pages-plugin-hcaptcha";
 
-export const onRequestPost: PagesFunction[] = [
-	hCaptchaPlugin({
-		secret: "0x0000000000000000000000000000000000000000",
-		sitekey: "10000000-ffff-ffff-ffff-000000000001",
-	}),
+interface Env {
+	HCAPTCHA_SECRET: string;
+	HCAPTCHA_SITEKEY: string;
+}
+
+export const onRequestPost: PagesFunction<Env>[] = [
+	(context) =>
+		hCaptchaPlugin({
+			// Store your production secret key as an encrypted Pages secret
+			// and your matching sitekey as an environment variable.
+			secret: context.env.HCAPTCHA_SECRET,
+			sitekey: context.env.HCAPTCHA_SITEKEY,
+		})(context),
 	async (context) => {
 		// Request has been validated as coming from a human
 
@@ -63,9 +71,9 @@ export const onRequestPost: PagesFunction[] = [
 
 This Plugin only exposes a single route. It will be available wherever it is mounted. In the above example, because it is mounted in `functions/register.ts`, it will validate requests to `/register`. The Plugin is mounted with a single object parameter with the following properties.
 
-[`secret` ↗︎](https://dashboard.hcaptcha.com/settings) (mandatory) and [`sitekey` ↗︎](https://dashboard.hcaptcha.com/sites) (optional) can both be found in your hCaptcha dashboard.
+[`secret` ↗︎](https://dashboard.hcaptcha.com/settings) (mandatory) and [`sitekey` ↗︎](https://dashboard.hcaptcha.com/sites) (optional) can both be found in your hCaptcha dashboard. Store `secret` as an encrypted [secret](https://developers.cloudflare.com/pages/functions/bindings/#secrets) in your Pages project.
 
-`response` and `remoteip` are optional strings. `response` the hCaptcha token to verify (defaults to extracting `h-captcha-response` from a `multipart/form-data` request). `remoteip` should be requester's IP address (defaults to the `CF-Connecting-IP` header of the request).
+`response` and `remoteip` are optional strings. `response` is the hCaptcha token to verify (defaults to extracting `h-captcha-response` from a `multipart/form-data` request). `remoteip` should be the requester's IP address (defaults to the `CF-Connecting-IP` header of the request).
 
 `onError` is an optional function which takes the Pages Function context object and returns a `Promise` of a `Response`. By default, it will return a human-readable error `Response`.
 
@@ -80,5 +88,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/pages/functions/plugins/hcaptcha/#page","headline":"hCaptcha","description":"Validate hCaptcha tokens in Pages Functions using the hCaptcha Pages Plugin.","url":"https://developers.cloudflare.com/pages/functions/plugins/hcaptcha/","inLanguage":"en","image":"https://developers.cloudflare.com/pages/functions/plugins/hcaptcha/og.png?v=3ec73e67fe510661","dateModified":"2026-04-21","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/pages/functions/plugins/hcaptcha/#page","headline":"hCaptcha","description":"Validate hCaptcha tokens in Pages Functions using the hCaptcha Pages Plugin.","url":"https://developers.cloudflare.com/pages/functions/plugins/hcaptcha/","inLanguage":"en","image":"https://developers.cloudflare.com/pages/functions/plugins/hcaptcha/og.png?v=3ec73e67fe510661","dateModified":"2026-12-03","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

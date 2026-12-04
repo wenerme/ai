@@ -21,7 +21,7 @@ Cloudflare Tunnel exposes logs, metrics, and diagnostic tools to help you monito
 
 ## Tunnel health
 
-You can check your tunnel connection status in the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/) by going to **Networking** > **Tunnels**, or by running `cloudflared tunnel list`.
+You can check your tunnel connection status in the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/) by going to **Networking** > **Tunnels**, by running `cf tunnels list --tun-types cfd_tunnel --is-deleted false` with the [Cloudflare CLI](https://developers.cloudflare.com/cf/), or by running `cloudflared tunnel list`. To filter by health with `cf`, add `--status healthy`, `--status degraded`, `--status down`, or `--status inactive`. To list a tunnel's active connections, run `cf tunnels connections list --tunnel-id <TUNNEL_ID>`.
 
 [Go to **Tunnels** ↗](https://dash.cloudflare.com/?to=/:account/tunnels)
 
@@ -130,6 +130,48 @@ Use the [`--logfile` flag](https://developers.cloudflare.com/tunnel/reference/ru
 
 You can stream real-time logs from a running tunnel without SSH access to the server.
 
+To stream tunnel logs from the dashboard:
+
+1. In the Cloudflare dashboard, go to **Networking** > **Tunnels** and select your tunnel. [Go to **Tunnels** ↗](https://dash.cloudflare.com/?to=/:account/tunnels)
+2. Go to the **Live logs** tab.
+3. Select **Live** to start streaming.
+
+#### View logs for a replica
+
+If you are running multiple `cloudflared` instances for the same tunnel (also known as [replicas](https://developers.cloudflare.com/tunnel/configuration/#replicas-and-high-availability)), logs from all connected replicas are streamed automatically and grouped by hostname, making it easy to identify which host machine produced each log entry.
+
+To filter the stream to specific replicas, select the **Filter** icon and expand the **Replicas** section. You can also filter by **Log Level** and **Event Type**.
+
+The [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/) runs `cloudflared tail` for you with your `cf` sign-in, so you do not need to authenticate `cloudflared`. If `cloudflared` is not installed, `cf` offers to download it.
+
+1. [Install `cf` and sign in](https://developers.cloudflare.com/cf/get-started/).
+2. Stream logs for a specific tunnel:
+
+   ```sh
+   cf tunnels tail <TUNNEL_ID>
+   ```
+
+3. If you are running multiple [replicas](https://developers.cloudflare.com/tunnel/configuration/#replicas-and-high-availability), you can specify which replica to stream logs from:
+
+   ```sh
+   cf tunnels tail <TUNNEL_ID> --connector-id <CONNECTOR_ID>
+   ```
+
+   To find the replica's connector ID, run `cf tunnels connections list --tunnel-id <TUNNEL_ID>`.
+4. To filter the logs, use the following flags:
+
+   | Flag | Values |
+   | --- | --- |
+   | `--event` | `cloudflared`, `http`, `tcp`, or `udp`. Can be repeated. |
+   | `--level` | `debug`, `info`, `warn`, or `error`. |
+   | `--sample` | A fraction greater than `0.0` and no greater than `1.0`. |
+
+   For example, to stream only HTTP errors:
+
+   ```sh
+   cf tunnels tail <TUNNEL_ID> --event http --level error
+   ```
+
 The `cloudflared` daemon can stream logs from any tunnel in your account to the local command line. `cloudflared` must be installed on both your local machine and the origin server.
 
 1. On your local machine, authenticate `cloudflared` to your Cloudflare account:
@@ -179,18 +221,6 @@ cloudflared tail --level debug <UUID>
 | <code>--sampling</code> | Sample a fraction of the total logs. | Number from <code>0.0</code> to <code>1.0</code> | <code>1.0</code> |
 
 </details>
-
-To stream tunnel logs from the dashboard:
-
-1. In the Cloudflare dashboard, go to **Networking** > **Tunnels** and select your tunnel. [Go to **Tunnels** ↗](https://dash.cloudflare.com/?to=/:account/tunnels)
-2. Go to the **Live logs** tab.
-3. Select **Live** to start streaming.
-
-#### View logs for a replica
-
-If you are running multiple `cloudflared` instances for the same tunnel (also known as [replicas](https://developers.cloudflare.com/tunnel/configuration/#replicas-and-high-availability)), logs from all connected replicas are streamed automatically and grouped by hostname, making it easy to identify which host machine produced each log entry.
-
-To filter the stream to specific replicas, select the **Filter** icon and expand the **Replicas** section. You can also filter by **Log Level** and **Event Type**.
 
 ### Network session logs
 
@@ -351,6 +381,35 @@ Cloudflare Tunnel generates diagnostic reports that collect data from a single `
 1. (Linux only) To include network diagnostics in the logs, allow the `cloudflared` user to create RAW and PACKET sockets without root permissions:
 
    ```sh
+   sudo setcap cap_net_raw+ep /usr/bin/traceroute
+   ```
+
+   If you do not set `cap_net_raw`, then traceroute data will be unavailable.
+2. Get diagnostic logs:
+
+   ```sh
+   cf tunnels diag
+   ```
+
+   If multiple instances of `cloudflared` are running on the same host, specify the [metrics server IP and port](#configure-a-custom-address) for the instance you want to diagnose. For example:
+
+   ```sh
+   cf tunnels diag --metrics 127.0.0.1:20241
+   ```
+
+   To collect logs from a Docker container or Kubernetes pod, add `--diag-container-id <CONTAINER>` or `--diag-pod-id <POD>`. To leave out a section of the report, add `--no-diag-logs`, `--no-diag-metrics`, `--no-diag-network`, `--no-diag-runtime`, or `--no-diag-system`.
+
+This command will output the status of each diagnostic task and place a `cloudflared-diag-YYYY-MM-DDThh-mm-ss.zip` file in your working directory.
+
+To check whether a local `cloudflared` instance is ready to serve traffic, query its `/ready` endpoint:
+
+```sh
+cf tunnels ready --metrics 127.0.0.1:20241
+```
+
+1. (Linux only) To include network diagnostics in the logs, allow the `cloudflared` user to create RAW and PACKET sockets without root permissions:
+
+   ```sh
    sudo setcap cap_net_raw+ep /usr/bin/traceroute && sudo setcap cap_net_raw+ep /usr/bin/traceroute
    ```
 
@@ -503,5 +562,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/tunnel/observability/#page","headline":"Observability","description":"Monitor tunnel health, connectors, and connection status.","url":"https://developers.cloudflare.com/tunnel/observability/","inLanguage":"en","image":"https://developers.cloudflare.com/tunnel/observability/og.png?v=b6362e17db073593","dateModified":"2026-10-02","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Logging"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/tunnel/observability/#page","headline":"Observability","description":"Monitor tunnel health, connectors, and connection status.","url":"https://developers.cloudflare.com/tunnel/observability/","inLanguage":"en","image":"https://developers.cloudflare.com/tunnel/observability/og.png?v=b6362e17db073593","dateModified":"2026-12-03","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Logging"]}
 ```

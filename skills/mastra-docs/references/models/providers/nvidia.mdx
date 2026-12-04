@@ -5,7 +5,7 @@ description: "Browse Nvidia model IDs, capabilities, and context windows. Learn 
 
 # [Nvidia logo]Nvidia
 
-Access 30 Nvidia models through Mastra's model router. Authentication is handled automatically using the `NVIDIA_API_KEY` environment variable.
+Access 31 Nvidia models through Mastra's model router. Authentication is handled automatically using the `NVIDIA_API_KEY` environment variable.
 
 Learn more in the [Nvidia documentation](https://docs.api.nvidia.com/nim/).
 
@@ -28,7 +28,7 @@ const response = await agent.generate("Hello!");
 
 // Stream a response
 const stream = await agent.stream("Tell me a story");
-for await (const chunk of stream) {
+for await (const chunk of stream.textStream) {
   console.log(chunk);
 }
 ```
@@ -388,6 +388,18 @@ for await (const chunk of stream) {
     "outputCost": null
   },
   {
+    "model": "nvidia/thinkingmachines/inkling-2-small",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 131072,
+    "inputCost": null,
+    "outputCost": null
+  },
+  {
     "model": "nvidia/z-ai/glm-5.3-flash",
     "imageInput": true,
     "audioInput": false,
@@ -414,6 +426,7 @@ import { Agent } from "@mastra/core/agent";
 const agent = new Agent({
   id: "custom-agent",
   name: "custom-agent",
+  instructions: "You are a helpful assistant",
   model: {
     url: "https://integrate.api.nvidia.com/v1",
     id: "nvidia/black-forest-labs/flux.1-dev",
@@ -433,8 +446,9 @@ import { Agent } from "@mastra/core/agent";
 const agent = new Agent({
   id: "dynamic-agent",
   name: "Dynamic Agent",
+  instructions: "You are a helpful assistant",
   model: ({ requestContext }) => {
-    const useAdvanced = requestContext.task === "complex";
+    const useAdvanced = requestContext.get("task") === "complex";
     return useAdvanced
       ? "nvidia/z-ai/glm-5.3-flash"
       : "nvidia/black-forest-labs/flux.1-dev";

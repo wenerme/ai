@@ -52,6 +52,10 @@ tags:
     When you rotate a token, GitLab links the new token to the previous one. These connected tokens form
     a token family. If a rotation request authenticates with a token that was already revoked, all active
     tokens in the same token family are revoked.
+
+    The `/admin/token` endpoints require administrator access to the instance. In requests to these
+    endpoints, personal, project, and group access tokens must begin with `glpat` or the current custom
+    prefix. A token that begins with a previous custom prefix fails.
   x-displayName: Access tokens
   externalDocs:
     url: https://docs.gitlab.com/api/personal_access_tokens/
@@ -336,7 +340,12 @@ tags:
   externalDocs:
     url: https://docs.gitlab.com/api/runners/
 - name: CI triggers
-  description: Use this API to [trigger pipelines](https://docs.gitlab.com/ci/triggers/).
+  description: |-
+    Use this API to [trigger pipelines](https://docs.gitlab.com/ci/triggers/).
+
+    Creating, updating, and deleting pipeline trigger tokens share a rate limit for each user
+    (`pipeline_trigger_management_limit_per_user` application setting). The rate limit is behind a
+    feature flag named `rate_limit_pipeline_trigger_management`, disabled by default.
   x-displayName: CI triggers
   externalDocs:
     url: https://docs.gitlab.com/api/pipeline_triggers/
@@ -375,6 +384,11 @@ tags:
 
     Instance endpoints require administrator access. Group and project endpoints require the Maintainer
     or Owner role.
+
+    To delete a cluster returned by the discovery endpoint, use the group or project cluster delete
+    endpoint for its type. Pass the cluster `id` as `cluster_id`, and the URL-encoded group or project
+    path as `id`. The path is the key the cluster is listed under in the discovery response, for example
+    `my-clusters-group/project1-with-cluster`.
   x-displayName: Clusters
   externalDocs:
     url: https://docs.gitlab.com/api/instance_clusters/
@@ -886,7 +900,13 @@ tags:
   externalDocs:
     url: https://docs.gitlab.com/api/pages_domains/
 - name: Group applications
-  description: Operations related to group applications.
+  description: |-
+    Use this API to manage OAuth applications owned by a group.
+
+    The `/groups/:id/applications` endpoints require the Owner role for the group.
+  x-displayName: Group applications
+  externalDocs:
+    url: https://docs.gitlab.com/api/group_applications/
 - name: Group credentials inventory
   description: |-
     Use this API to manage the credentials that members of a top-level group hold, including their
@@ -964,7 +984,9 @@ tags:
 
     Managing project webhooks requires administrator access or the Maintainer or Owner role for the
     project. Managing group webhooks requires administrator access or the Owner role for the group.
-    Managing system hooks requires administrator access.
+    Managing system hooks requires administrator access. Organization administrators who are not
+    instance administrators cannot use the system hook endpoints. They can manage system hooks in the
+    Organization Admin area.
 
     Each system hook belongs to one organization, and the `organization_id` attribute shows which one.
     System hook endpoints work only with the hooks of the current organization:
@@ -1685,6 +1707,10 @@ tags:
     - No branch or tag exists with that name.
 
     To resolve this issue, provide the full `ref`, for example `refs/heads/main` or `refs/tags/main`.
+
+    Creating, updating, and deleting pipeline schedules, and taking ownership of them, share a rate
+    limit for each user (`pipeline_schedule_management_limit_per_user` application setting). The rate
+    limit is behind a feature flag named `rate_limit_pipeline_schedule_management`, disabled by default.
   x-displayName: Pipeline schedules
   externalDocs:
     url: https://docs.gitlab.com/api/pipeline_schedules/
@@ -1757,6 +1783,27 @@ tags:
     > User contribution mapping is not supported when you import projects to a
     > [personal namespace](https://docs.gitlab.com/user/namespace/#types-of-namespaces). All
     > contributions are assigned to the personal namespace owner and cannot be reassigned.
+
+    When you import from GitHub with `continuous_sync`, GitLab keeps using the personal access token
+    after the import to update the project. The token cannot be refreshed, so updates stop when it
+    expires. Use a token with no expiration, or a long one. The token must also be able to create a
+    webhook on the GitHub repository, so that GitHub can send changes to GitLab:
+
+    - A classic token with the `repo` or `admin:repo_hook` scope.
+    - A fine-grained token with read and write access to webhooks. The GitHub importer supports only
+      classic tokens, so other import stages might fail with a fine-grained token. For a repository in
+      an organization, set the organization as the resource owner of the token. Otherwise, GitHub
+      returns `404` for every request.
+
+    If GitHub does not allow GitLab to create the webhook, the import still succeeds, and the project
+    stays connected to GitHub without a webhook. The import response and the import status do not
+    report the missing webhook. To check, view the webhooks in the GitHub repository settings. Changes
+    then reach GitLab when GitLab checks GitHub, about every
+    30 minutes, and in the final update when updates are stopped.
+
+    If GitHub keeps rejecting the token, for example because it expired or was revoked, GitLab
+    disconnects the project from GitHub. To reconnect it, restore GitHub updates with a new token. The
+    new token can belong to a different GitHub account, but it must read the same GitHub repository.
   x-displayName: Project import
   externalDocs:
     url: https://docs.gitlab.com/api/project_import_export/
@@ -2436,7 +2483,7 @@ tags:
     > The availability of these endpoints is controlled by the `work_item_rest_api` feature flag.
     > For more information, see the history.
     > These endpoints are available for testing, but not ready for production use.
-    > While the flag is disabled, every endpoint except the list endpoints returns `404 Not Found`.
+    > If the flag is disabled, every endpoint except the list endpoints returns `404 Not Found`.
 
     This API is an [experiment](https://docs.gitlab.com/policy/development_stages_support/#experiment).
     To share feedback, use [issue 639137](https://gitlab.com/gitlab-org/gitlab/-/work_items/639137).
@@ -2462,6 +2509,8 @@ tags:
       branches added in GitLab 19.4.
     - Endpoints to create and resolve discussions, and to manage the notes in a discussion, added in GitLab 19.5.
     - Endpoints to update and delete notes added in GitLab 19.6.
+    - [Enabled on GitLab.com, GitLab Self-Managed, and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/work_items/588874)
+      in GitLab 19.7.
   x-displayName: Work items
   externalDocs:
     url: https://docs.gitlab.com/user/work_items/
@@ -3136,8 +3185,9 @@ paths:
       operationId: postApiV4ChatCompletions
       summary: Generate a Chat response
       description: Generates a response for a GitLab Duo Chat question. Requests to
-        this endpoint are proxied to the AI Gateway. This feature was introduced in
-        GitLab 16.7.
+        this endpoint are proxied to the AI Gateway. The endpoint is behind a feature
+        flag named `access_rest_chat`, disabled by default. This feature was introduced
+        in GitLab 16.7.
       tags:
       - GitLab Duo
       responses:
@@ -3347,6 +3397,13 @@ paths:
         filtered by Duo context exclusion settings.
 
         Requires semantic code search to be enabled and indexed for the project namespace.
+
+        If the project is not indexed, no search results are returned. Instead, the response
+        has a status code and a `message` that describes the reason, for example
+        `Project '12' has no embeddings - initial indexing has been started, try again in a few minutes`.
+        The `202`, `429`, and `500` responses for a project that is not indexed are behind a
+        feature flag named `semantic_search_update_no_embeddings_status_codes`, disabled by
+        default. When the flag is disabled, all of these cases return `422`.
       tags:
       - Search
       responses:
@@ -4668,9 +4725,11 @@ paths:
         identity. This requirement is behind a feature flag named `enforce_composite_identity_for_api_started_workflows`,
         disabled by default. If the flow resolves a SAST vulnerability that already
         has a resolution in progress, returns `409 Conflict` with `reason` set to
-        `resolution_in_progress` or `resolution_merge_request_open`. This check is
-        behind a feature flag named `prevent_duplicate_sast_vulnerability_resolutions`,
-        enabled by default.
+        `resolution_in_progress` or `resolution_merge_request_open`. A resolution
+        is in progress when a session for it is `created` or `running`, or when the
+        vulnerability has an open merge request from a resolution. This check is behind
+        a feature flag named `prevent_duplicate_sast_vulnerability_resolutions`, enabled
+        by default.
       tags:
       - GitLab Duo workflows
       responses:
@@ -5395,6 +5454,11 @@ paths:
       description: Downloads a dependency list export. In CycloneDX exports, a component
         with an SPDX license expression, for example `MIT AND Zlib`, has the full
         expression in `licenses[].license.name`, and that entry has no `id` field.
+        For namespaced package types such as Maven and npm, the component group is
+        part of `name`, in the form `<group>/<name>`. To export `group` and `name`
+        as separate fields, create the export with `separate_component_group_and_name`
+        set to `true`. This option applies to the `sbom` and `cyclonedx_1_6_json`
+        export formats.
       tags:
       - Dependency management
       responses:
@@ -10170,9 +10234,27 @@ paths:
     put:
       operationId: putApiV4GroupsIdHooksHookIdUrlVariablesKey
       summary: Update a URL variable
-      description: Updates a URL variable for a specified webhook. Setting the value
-        does not replace a literal value in the existing webhook URL with the placeholder.
-        To use the variable, also update the webhook URL to include the `{key}` placeholder.
+      description: |
+        Updates a URL variable for a specified webhook. Setting the value does not replace a literal value in
+        the existing webhook URL with the placeholder. To use the variable, also update the webhook URL to
+        include the `{key}` placeholder.
+
+        To create a webhook that uses a URL variable, create the webhook with both the `url` attribute,
+        including the `{key}` placeholder, and the `url_variables` attribute. To add URL variables to an
+        existing webhook that has none, update the webhook with the same attributes.
+
+        When an update changes the resulting URL, including the value of a URL variable the URL references,
+        GitLab clears the custom headers. If the webhook has URL variables, GitLab also clears all URL
+        variables, even the ones in the request. In this case, if the URL still contains a placeholder, the
+        request returns `422 Unprocessable Entity`.
+
+        To change the URL or a URL variable value of a webhook that has URL variables:
+
+        1. Update the webhook with a `url` that has no placeholders.
+        1. Update the webhook with the new `url` and a `url_variables` entry for each placeholder. If the
+           webhook uses a secret token, include the `token` attribute, because changing the URL resets it.
+        1. If the webhook uses custom headers, update the webhook with the `custom_headers` attribute to set
+           them again.
       tags:
       - Hooks
       responses:
@@ -19248,7 +19330,9 @@ paths:
         pagination. By default, offset pagination is limited to 50,000 results. Use
         keyset pagination to retrieve more. Only administrators and auditors can use
         the `created_after`, `created_before`, `two_factor`, and `without_projects`
-        parameters. For other users, these parameters are ignored.
+        parameters. For other users, these parameters are ignored. The response does
+        not include the `current_sign_in_ip` and `last_sign_in_ip` fields. To get
+        them, use `GET /users/:id`.
       tags:
       - Users
       responses:
@@ -21249,7 +21333,7 @@ paths:
     put:
       operationId: putApiV4UserPreferences
       summary: Update your user preferences
-      description: Updates your user preferences.
+      description: Updates your user preferences. At least one attribute is required.
       tags:
       - Users
       responses:
@@ -21508,7 +21592,10 @@ paths:
       operationId: deleteApiV4UsersIdPhoneNumber
       summary: Delete the phone number of a user
       description: Deletes the phone number a user provided for identity verification.
-        Administrators only.
+        If phone number verification is required, the user must verify a phone number
+        again. This action creates a `phone_number_validation_deleted` audit event.
+        Administrators only. GitLab.com only. This feature was introduced in GitLab
+        19.7.
       tags:
       - Users
       responses:
@@ -24351,10 +24438,14 @@ paths:
                 type: array
                 items:
                   "$ref": "#/components/schemas/APIEntitiesMilestone"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -24524,10 +24615,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesMilestone"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -24557,10 +24652,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesMilestone"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -24589,10 +24688,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesMilestone"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -24625,8 +24728,12 @@ paths:
       responses:
         '204':
           description: No Content
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
         '404':
-          description: Not Found
+          description: Not found
         '400':
           description: Bad Request
       parameters:
@@ -24660,10 +24767,14 @@ paths:
                 type: array
                 items:
                   "$ref": "#/components/schemas/APIEntitiesIssueBasic"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -24713,10 +24824,14 @@ paths:
                 type: array
                 items:
                   "$ref": "#/components/schemas/APIEntitiesMergeRequestBasic"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -24762,10 +24877,14 @@ paths:
       responses:
         '201':
           description: Created
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -27270,10 +27389,12 @@ paths:
                 type: array
                 items:
                   "$ref": "#/components/schemas/APIEntitiesMilestone"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -27448,10 +27569,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesMilestone"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -27479,10 +27604,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesMilestone"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -27509,10 +27638,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesMilestone"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -27543,8 +27676,12 @@ paths:
       responses:
         '204':
           description: 204 No Content
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
         '404':
-          description: Not Found
+          description: Not found
         '400':
           description: Bad Request
       parameters:
@@ -27577,10 +27714,12 @@ paths:
                 type: array
                 items:
                   "$ref": "#/components/schemas/APIEntitiesIssueBasic"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -27628,10 +27767,12 @@ paths:
                 type: array
                 items:
                   "$ref": "#/components/schemas/APIEntitiesMergeRequestBasic"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -40378,7 +40519,9 @@ paths:
       operationId: getApiV4UsageDataQueries
       summary: List all Service Ping SQL queries
       description: Lists all raw SQL queries used to compute Service Ping. Administrators
-        only.
+        only. This feature was introduced in GitLab 13.11 with a feature flag named
+        `usage_data_queries_api`, disabled by default, and made generally available
+        in GitLab 19.5.
       tags:
       - Usage data
       responses:
@@ -40395,7 +40538,9 @@ paths:
       operationId: getApiV4UsageDataNonSqlMetrics
       summary: List all non-SQL metrics
       description: Lists all non-SQL metrics data used in the Service ping. Administrators
-        only.
+        only. This feature was introduced in GitLab 13.11 with a feature flag named
+        `usage_data_non_sql_metrics`, disabled by default, and made generally available
+        in GitLab 19.5.
       tags:
       - Usage data
       responses:
@@ -40486,6 +40631,11 @@ paths:
       summary: Download metric definitions
       description: Downloads all metric definitions as a single YAML file, similar
         to the [Metrics Dictionary](https://metrics.gitlab.com/), for easier importing.
+        This endpoint has a rate limit of 30 requests per minute for each IP address.
+        Until the `rate_limit_metric_definitions` feature flag is enabled, requests
+        over this limit are logged but not blocked. This feature flag is disabled
+        by default. Caches can store responses for up to one hour, so after an upgrade,
+        the export might not include new metric definitions right away.
       tags:
       - Metrics
       responses:
@@ -40690,7 +40840,15 @@ paths:
                 items:
                   "$ref": "#/components/schemas/APIEntitiesProjectsTopic"
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
+        '429':
+          description: Too many requests
       parameters:
       - name: search
         required: false
@@ -40747,7 +40905,13 @@ paths:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesProjectsTopic"
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       requestBody:
         required: true
         content:
@@ -40768,10 +40932,16 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesProjectsTopic"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
+        '429':
+          description: Too many requests
       parameters:
       - name: id
         required: true
@@ -40792,10 +40962,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesProjectsTopic"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -40819,10 +40993,16 @@ paths:
       responses:
         '204':
           description: Resource deleted
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
+        '412':
+          description: Precondition failed
       parameters:
       - name: id
         required: true
@@ -40847,7 +41027,13 @@ paths:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesProjectsTopic"
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       requestBody:
         required: true
         content:
@@ -42025,9 +42211,27 @@ paths:
     put:
       operationId: putApiV4HooksHookIdUrlVariablesKey
       summary: Update a URL variable
-      description: Updates a URL variable for a specified webhook. Setting the value
-        does not replace a literal value in the existing webhook URL with the placeholder.
-        To use the variable, also update the webhook URL to include the `{key}` placeholder.
+      description: |
+        Updates a URL variable for a specified webhook. Setting the value does not replace a literal value in
+        the existing webhook URL with the placeholder. To use the variable, also update the webhook URL to
+        include the `{key}` placeholder.
+
+        To create a webhook that uses a URL variable, create the webhook with both the `url` attribute,
+        including the `{key}` placeholder, and the `url_variables` attribute. To add URL variables to an
+        existing webhook that has none, update the webhook with the same attributes.
+
+        When an update changes the resulting URL, including the value of a URL variable the URL references,
+        GitLab clears the custom headers. If the webhook has URL variables, GitLab also clears all URL
+        variables, even the ones in the request. In this case, if the URL still contains a placeholder, the
+        request returns `422 Unprocessable Entity`.
+
+        To change the URL or a URL variable value of a webhook that has URL variables:
+
+        1. Update the webhook with a `url` that has no placeholders.
+        1. Update the webhook with the new `url` and a `url_variables` entry for each placeholder. If the
+           webhook uses a secret token, include the `token` attribute, because changing the URL resets it.
+        1. If the webhook uses custom headers, update the webhook with the `custom_headers` attribute to set
+           them again.
       tags:
       - Hooks
       responses:
@@ -42357,8 +42561,9 @@ paths:
       summary: List all signing certificates for a project
       description: Lists the unexpired certificate authority (CA) certificates of
         a project. GitLab uses these CAs to issue the certificates that sign attestations
-        with the LOCAL_CA attestation method. This feature was introduced in GitLab
-        19.6.
+        with the LOCAL_CA attestation method. GitLab never returns the CA private
+        key. To verify LOCAL_CA attestations, trust all returned certificates, including
+        inactive ones. This feature was introduced in GitLab 19.6.
       tags:
       - Attestations
       responses:
@@ -46569,7 +46774,10 @@ paths:
         is enabled, and only logged otherwise. When the `release_evidence_size_limit`
         feature flag is enabled, the response includes `warnings` if the release evidence
         would exceed the `release_evidence_max_size_bytes` application setting even
-        without its issues.
+        without its issues. The release is still created. For an upcoming release,
+        the warning says that no evidence is collected on the release date if the
+        release still exceeds the limit then. The `release_evidence_size_limit` feature
+        flag is disabled by default.
       tags:
       - Releases
       responses:
@@ -46851,7 +47059,8 @@ paths:
         setting). Requests over the limit are blocked when the `rate_limit_release_evidence_collections_per_user`
         feature flag is enabled, and only logged otherwise. When the `release_evidence_size_limit`
         feature flag is enabled, returns `422` if the evidence would exceed the `release_evidence_max_size_bytes`
-        application setting.
+        application setting. The `release_evidence_size_limit` feature flag is disabled
+        by default.
       tags:
       - Releases
       responses:
@@ -52032,9 +52241,27 @@ paths:
     put:
       operationId: putApiV4ProjectsIdHooksHookIdUrlVariablesKey
       summary: Update a URL variable
-      description: Updates a URL variable for a specified webhook. Setting the value
-        does not replace a literal value in the existing webhook URL with the placeholder.
-        To use the variable, also update the webhook URL to include the `{key}` placeholder.
+      description: |
+        Updates a URL variable for a specified webhook. Setting the value does not replace a literal value in
+        the existing webhook URL with the placeholder. To use the variable, also update the webhook URL to
+        include the `{key}` placeholder.
+
+        To create a webhook that uses a URL variable, create the webhook with both the `url` attribute,
+        including the `{key}` placeholder, and the `url_variables` attribute. To add URL variables to an
+        existing webhook that has none, update the webhook with the same attributes.
+
+        When an update changes the resulting URL, including the value of a URL variable the URL references,
+        GitLab clears the custom headers. If the webhook has URL variables, GitLab also clears all URL
+        variables, even the ones in the request. In this case, if the URL still contains a placeholder, the
+        request returns `422 Unprocessable Entity`.
+
+        To change the URL or a URL variable value of a webhook that has URL variables:
+
+        1. Update the webhook with a `url` that has no placeholders.
+        1. Update the webhook with the new `url` and a `url_variables` entry for each placeholder. If the
+           webhook uses a secret token, include the `token` attribute, because changing the URL resets it.
+        1. If the webhook uses custom headers, update the webhook with the `custom_headers` attribute to set
+           them again.
       tags:
       - Hooks
       responses:
@@ -55237,6 +55464,8 @@ paths:
           description: Forbidden
         '404':
           description: Not found
+        '429':
+          description: Too many requests
       parameters:
       - name: id
         required: true
@@ -55268,6 +55497,8 @@ paths:
           description: Forbidden
         '404':
           description: Not found
+        '429':
+          description: Too many requests
       parameters:
       - name: id
         required: true
@@ -55318,8 +55549,11 @@ paths:
     get:
       operationId: getApiV4OrganizationsIdUsers
       summary: List organization users
-      description: Lists the users of an organization. Uses keyset pagination. This
-        feature was introduced in GitLab 19.6.
+      description: Lists the users of an organization. Uses keyset pagination. You
+        must be an instance or organization administrator. When the `organization_members_read_users`
+        feature flag is enabled, any member of the organization can also use this
+        endpoint. The flag is disabled by default. This feature was introduced in
+        GitLab 19.6.
       tags:
       - Organizations
       responses:
@@ -55400,8 +55634,9 @@ paths:
     post:
       operationId: postApiV4OrganizationsIdUsers
       summary: Add a user to an organization
-      description: Adds a user to an organization, optionally as an owner. This feature
-        was introduced in GitLab 19.6.
+      description: Adds a user to an organization, optionally as an owner. You must
+        be an instance or organization administrator. This feature was introduced
+        in GitLab 19.6.
       tags:
       - Organizations
       responses:
@@ -55439,8 +55674,11 @@ paths:
     get:
       operationId: getApiV4OrganizationsIdUsersUserId
       summary: Get an organization user
-      description: Gets a single user of an organization. This feature was introduced
-        in GitLab 19.7.
+      description: Gets a single user of an organization. You must be an instance
+        or organization administrator. When the `organization_members_read_users`
+        feature flag is enabled, any member of the organization can also use this
+        endpoint. The flag is disabled by default. This feature was introduced in
+        GitLab 19.7.
       tags:
       - Organizations
       responses:
@@ -55478,7 +55716,8 @@ paths:
       operationId: putApiV4OrganizationsIdUsersUserId
       summary: Update an organization user
       description: Changes the access level of a user in an organization, for example
-        to promote them to owner. This feature was introduced in GitLab 19.6.
+        to promote them to owner. You must be an instance or organization administrator.
+        This feature was introduced in GitLab 19.6.
       tags:
       - Organizations
       responses:
@@ -55523,6 +55762,9 @@ paths:
       summary: Remove a user from an organization
       description: Removes a user from an organization, including their group and
         project memberships in it. The last owner of an organization cannot be removed.
+        A user cannot be removed from their home organization, which is the organization
+        they belong to by default, or from their only organization. You must be an
+        instance or organization administrator, unless you are removing yourself.
         This feature was introduced in GitLab 19.6.
       tags:
       - Organizations
@@ -55645,8 +55887,43 @@ paths:
           - started
           - finished
           - failed
+          - canceled
           nullable: true
         in: query
+  "/api/v4/offline_exports/{id}/cancel":
+    post:
+      operationId: postApiV4OfflineExportsIdCancel
+      summary: Cancel an offline transfer export
+      description: Cancels an offline transfer export created by the authenticated
+        user. Exports that already finished, failed, or were canceled keep their status.
+        Jobs already running may finish.
+      tags:
+      - Offline transfers
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/APIEntitiesImportOfflineExport"
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
+        '503':
+          description: Service unavailable
+        '400':
+          description: Bad Request
+      parameters:
+      - name: id
+        required: true
+        description: ID of the offline transfer export.
+        schema:
+          type: integer
+        in: path
+      x-gitlab-lifecycle: experiment
   "/api/v4/offline_exports/{id}":
     get:
       operationId: getApiV4OfflineExportsId
@@ -62284,7 +62561,14 @@ paths:
       summary: List all billable group members
       description: Lists all billable members of a specified top-level group. Includes
         members in any subgroups or projects. You must have the Owner role for the
-        group.
+        group. By default, this endpoint is rate-limited to 500 requests every minute,
+        2,500 every hour, and 20,000 every day for each user in each top-level group.
+        The limit is shared with other requests that calculate billable users. Administrators
+        can change the limits with the `billed_users_scan_per_minute_limit`, `billed_users_scan_per_hour_limit`,
+        and `billed_users_scan_per_day_limit` application settings. Exceeding the
+        limit returns `429 Too Many Requests` when the `enforce_billed_users_scan_rate_limits`
+        feature flag is enabled. The flag is disabled by default, and requests over
+        the limit are then logged but not blocked.
       tags:
       - Groups
       responses:
@@ -62466,7 +62750,8 @@ paths:
         Indirect memberships are the projects and groups that the user is a member
         of and that were invited to the requested top-level group. This operation
         works on top-level groups only. It does not work on subgroups. You must have
-        permission to administer members of the group.
+        permission to administer members of the group. This feature was introduced
+        in GitLab 16.11.
       tags:
       - Members
       responses:
@@ -62525,7 +62810,11 @@ paths:
         and projects. The user does not need to be a group member to qualify for removal.
         For example, if the user was added directly to a project in the group, you
         can still remove them using this operation. Removal is asynchronous and completes
-        in a few minutes.
+        in a few minutes. By default, this endpoint is rate-limited to 60 requests
+        every minute for each user in each group. Requests over the limit return `429
+        Too Many Requests`, and the user is not scheduled for removal. To remove the
+        remaining users, wait for the time in the `Retry-After` header, then retry
+        only the requests that returned `429`.
       tags:
       - Members
       responses:
@@ -74423,8 +74712,14 @@ paths:
         one. It must be able to read the GitHub repository the project was imported
         from. If the token cannot manage repository webhooks, GitHub updates are restored
         without a webhook and the response has a `warning`. Changes are then checked
-        on a schedule. This endpoint shares a rate limit with starting imports. Requires
-        the Maintainer role for the project.
+        on a schedule. GitLab records a `github_updates_restored` audit event for
+        the project. This endpoint shares a rate limit with starting imports from
+        the UI and with file-based project imports. By default, the limit is six requests
+        per minute for each user, and administrators can change it. Requires the Maintainer
+        role for the project. This endpoint is not behind a feature flag, but it applies
+        only to projects with GitHub updates, which depend on the `github_continuous_import`
+        feature flag. The flag is disabled by default. This feature was introduced
+        in GitLab 19.7.
       tags:
       - Project import
       responses:
@@ -76121,8 +76416,9 @@ paths:
     post:
       operationId: postApiV4GroupsIdApplications
       summary: Create a group application
-      description: Creates an OAuth application owned by the specified group. This
-        feature was introduced in GitLab 19.6
+      description: Creates an OAuth application owned by the specified group. The
+        `secret` value is returned only when the application is created. This feature
+        was introduced in GitLab 19.6
       tags:
       - Group applications
       responses:
@@ -76232,8 +76528,8 @@ paths:
         in: path
       - name: application_id
         required: true
-        description: ID of the application. Differs from the `application_id` in the
-          response.
+        description: ID of the application. Differs from the `application_id` field
+          in the response, which is the OAuth client ID.
         schema:
           type: integer
         in: path
@@ -76269,8 +76565,8 @@ paths:
         in: path
       - name: application_id
         required: true
-        description: ID of the application. Differs from the `application_id` in the
-          response.
+        description: ID of the application. Differs from the `application_id` field
+          in the response, which is the OAuth client ID.
         schema:
           type: integer
         in: path
@@ -76306,8 +76602,8 @@ paths:
         in: path
       - name: application_id
         required: true
-        description: ID of the application. Differs from the `application_id` in the
-          response.
+        description: ID of the application. Differs from the `application_id` field
+          in the response, which is the OAuth client ID.
         schema:
           type: integer
         in: path
@@ -78748,7 +79044,8 @@ paths:
         `409` until the environment is gone, and the rows deleted count toward a per-user
         rate limit (`environment_delete_rows_limit_per_user` application setting).
         Until the `rate_limit_environment_delete_rows` feature flag is enabled, requests
-        over this limit are logged but not blocked.'
+        over this limit are logged but not blocked. The `environment_delete_in_batches`
+        feature flag is disabled by default.'
       tags:
       - Environments
       responses:
@@ -89372,7 +89669,8 @@ paths:
         example: 18
       - name: page
         required: false
-        description: Page number of results to retrieve.
+        description: Page number of results to retrieve. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273989)
+          in GitLab 19.7.
         schema:
           type: integer
           nullable: true
@@ -89380,7 +89678,8 @@ paths:
         example: 1
       - name: per_page
         required: false
-        description: Number of items to list per page.
+        description: Number of items to list per page. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273989)
+          in GitLab 19.7.
         schema:
           type: integer
           nullable: true
@@ -90183,7 +90482,8 @@ paths:
       description: List all managers for a specified runner. Each request counts the
         runner's managers toward a per-user rate limit (`runner_manager_list_limit_per_user`
         application setting). Until the `ci_rate_limit_rest_runner_manager_list` feature
-        flag is enabled, requests over this limit are logged but not blocked.
+        flag is enabled, requests over this limit are logged but not blocked. This
+        feature flag is disabled by default.
       tags:
       - Runners
       responses:
@@ -90992,7 +91292,7 @@ paths:
           type: integer
         in: path
       requestBody:
-        required: true
+        required: false
         content:
           application/json:
             schema:
@@ -95418,10 +95718,14 @@ paths:
                 type: array
                 items:
                   "$ref": "#/components/schemas/APIEntitiesBadge"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -95467,10 +95771,16 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesBadge"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
+        '429':
+          description: Too many requests
       parameters:
       - name: id
         required: true
@@ -95499,10 +95809,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesBasicBadgeDetails"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -95538,10 +95852,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesBadge"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -95568,10 +95886,16 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesBadge"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
+        '429':
+          description: Too many requests
       parameters:
       - name: id
         required: true
@@ -95600,10 +95924,18 @@ paths:
       responses:
         '204':
           description: Resource deleted
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
+        '412':
+          description: Precondition failed
+        '429':
+          description: Too many requests
       parameters:
       - name: id
         required: true
@@ -95633,10 +95965,14 @@ paths:
                 type: array
                 items:
                   "$ref": "#/components/schemas/APIEntitiesBadge"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -95682,10 +96018,16 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesBadge"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
+        '429':
+          description: Too many requests
       parameters:
       - name: id
         required: true
@@ -95714,10 +96056,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesBasicBadgeDetails"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -95753,10 +96099,14 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesBadge"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
       parameters:
       - name: id
         required: true
@@ -95783,10 +96133,16 @@ paths:
             application/json:
               schema:
                 "$ref": "#/components/schemas/APIEntitiesBadge"
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
+        '429':
+          description: Too many requests
       parameters:
       - name: id
         required: true
@@ -95816,10 +96172,18 @@ paths:
       responses:
         '204':
           description: Resource deleted
-        '404':
-          description: Not Found
         '400':
-          description: Bad Request
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '404':
+          description: Not found
+        '412':
+          description: Precondition failed
+        '429':
+          description: Too many requests
       parameters:
       - name: id
         required: true
@@ -97392,7 +97756,9 @@ paths:
         GitLab creates the application and stores this set in one step. If GitLab
         rejects the set, it does not create the application. While an application
         has granular scopes, GitLab adds the `granular` scope to its `scopes`. The
-        granular_scopes parameter requires the granular_oauth_tokens feature flag.
+        `granular_scopes` parameter is behind a feature flag named `granular_oauth_tokens`,
+        disabled by default. The `granular_scopes` parameter was [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/631825)
+        in GitLab 19.6.
       tags:
       - Applications
       responses:
@@ -97750,7 +98116,12 @@ paths:
     post:
       operationId: postApiV4AdminToken
       summary: Get information about a token.
-      description: This feature was introduced in GitLab 17.5.
+      description: Retrieves information about a specified token. Supported token
+        types are personal access tokens, impersonation tokens, deploy tokens, feed
+        tokens, OAuth application secrets, cluster agent tokens, runner authentication
+        tokens, pipeline trigger tokens, CI/CD job tokens, feature flags client tokens,
+        GitLab session cookies, incoming email tokens, and SCIM access tokens. This
+        feature was introduced in GitLab 17.5.
       tags:
       - Access tokens
       responses:
@@ -97775,7 +98146,14 @@ paths:
     delete:
       operationId: deleteApiV4AdminToken
       summary: Revoke a token.
-      description: This feature was introduced in GitLab 17.7.
+      description: Revokes, resets, or deletes a specified token based on the token
+        type. Personal access tokens, impersonation tokens, project access tokens,
+        group access tokens, deploy tokens, cluster agent tokens, and pipeline trigger
+        tokens are revoked. Revoking pipeline trigger tokens is behind a feature flag
+        named `token_api_expire_pipeline_triggers`, disabled by default. SCIM access
+        tokens, feed tokens, runner authentication tokens, OAuth application secrets,
+        incoming email tokens, and feature flags client tokens are reset. GitLab session
+        cookies are deleted. This feature was introduced in GitLab 17.7.
       tags:
       - Access tokens
       responses:
@@ -97794,8 +98172,10 @@ paths:
       parameters:
       - name: token
         required: true
-        description: The token to revoke. To avoid exposing the token in the URL,
-          send it in the JSON request body instead of as a query parameter.
+        description: The token to revoke. Personal, project, and group access tokens
+          must begin with `glpat` or the current custom prefix. To avoid exposing
+          the token in the URL, send it in the JSON request body instead of as a query
+          parameter.
         schema:
           type: string
           nullable: true
@@ -99084,8 +99464,13 @@ paths:
         events per minute for each user. Each event counts toward the limit, so a
         `/track_events` request counts one unit for each event in the array. The rate
         limit is behind a feature flag named `rate_limit_track_internal_events`. Disabled
-        by default. Requires a personal access token with the `api` or `ai_workflows`
-        scope.
+        by default. A request that contains at least one AI usage event returns `429
+        Too Many Requests` when any write buffer for AI usage events reaches 80% of
+        its capacity. The response has a `Retry-After` header of 180 seconds. No event
+        in the request is recorded, so the whole request can be resent after the delay.
+        Requests without AI usage events are not affected. This rejection is behind
+        a feature flag named `ai_usage_events_buffer_admission`, disabled by default.
+        Requires a personal access token with the `api` or `ai_workflows` scope.
       tags:
       - Usage data
       responses:
@@ -101023,12 +101408,14 @@ components:
           format: int64
         title:
           type: string
+          description: Title of the vulnerability.
         description:
           type: string
         state:
           type: string
         severity:
           type: string
+          description: Severity of the vulnerability.
         report_type:
           type: string
         project:
@@ -104845,6 +105232,7 @@ components:
           example: 0.00%
         repositories_count:
           type: integer
+          nullable: true
         replication_slots_count:
           type: integer
           nullable: true
@@ -104864,6 +105252,7 @@ components:
           nullable: true
         replication_slots_max_retained_wal_bytes:
           type: integer
+          format: int64
           nullable: true
         repositories_checked_count:
           type: integer
@@ -104877,17 +105266,14 @@ components:
           nullable: true
         last_event_timestamp:
           type: integer
-          nullable: true
         cursor_last_event_id:
           type: integer
           format: int64
           nullable: true
         cursor_last_event_timestamp:
           type: integer
-          nullable: true
         last_successful_status_check_timestamp:
           type: integer
-          nullable: true
         version:
           type: string
         revision:
@@ -104896,6 +105282,8 @@ components:
           type: string
         namespaces:
           type: array
+          description: Namespaces selected for selective synchronization. Deprecated.
+            Use `selective_sync_type` instead.
           items:
             "$ref": "#/components/schemas/APIEntitiesNamespaceBasic"
         updated_at:
@@ -106632,6 +107020,7 @@ components:
           example: 0.00%
         repositories_count:
           type: integer
+          nullable: true
         replication_slots_count:
           type: integer
           nullable: true
@@ -106651,6 +107040,7 @@ components:
           nullable: true
         replication_slots_max_retained_wal_bytes:
           type: integer
+          format: int64
           nullable: true
         repositories_checked_count:
           type: integer
@@ -106664,17 +107054,14 @@ components:
           nullable: true
         last_event_timestamp:
           type: integer
-          nullable: true
         cursor_last_event_id:
           type: integer
           format: int64
           nullable: true
         cursor_last_event_timestamp:
           type: integer
-          nullable: true
         last_successful_status_check_timestamp:
           type: integer
-          nullable: true
         version:
           type: string
         revision:
@@ -106683,6 +107070,8 @@ components:
           type: string
         namespaces:
           type: array
+          description: Namespaces selected for selective synchronization. Deprecated.
+            Use `selective_sync_type` instead.
           items:
             "$ref": "#/components/schemas/APIEntitiesNamespaceBasic"
         updated_at:
@@ -107681,10 +108070,12 @@ components:
           example: push
         created_at:
           type: string
+          description: Timestamp when the pipeline was created.
           format: date-time
           example: '2015-12-24T15:51:21.880Z'
         updated_at:
           type: string
+          description: Timestamp when the pipeline was last updated.
           format: date-time
           example: '2015-12-24T17:54:31.198Z'
         web_url:
@@ -107693,25 +108084,32 @@ components:
           example: https://gitlab.example.com/gitlab-org/gitlab-foss/-/pipelines/61
         before_sha:
           type: string
+          description: SHA of the commit before the pipeline.
           example: a91957a858320c0e17f3a0eca7cfacbff50ea29a
         tag:
           type: boolean
+          description: If `true`, the pipeline runs on a Git tag.
           example: false
         yaml_errors:
           type: string
+          description: YAML configuration errors of the pipeline.
           example: 'widgets:build: needs ''widgets:test'''
         user:
+          description: User who triggered the pipeline.
           "$ref": "#/components/schemas/APIEntitiesUserBasic"
         started_at:
           type: string
+          description: Timestamp when the pipeline started running.
           format: date-time
           example: '2015-12-24T17:54:30.733Z'
         finished_at:
           type: string
+          description: Timestamp when the pipeline finished.
           format: date-time
           example: '2015-12-24T17:54:31.198Z'
         committed_at:
           type: string
+          description: Timestamp when the commit was made.
           format: date-time
           example: '2015-12-24T15:51:21.880Z'
         duration:
@@ -107724,9 +108122,11 @@ components:
           example: 63
         coverage:
           type: number
+          description: Test coverage percentage.
           format: float
           example: 98.29
         detailed_status:
+          description: Detailed status of the pipeline.
           "$ref": "#/components/schemas/DetailedStatusEntity"
         archived:
           type: boolean
@@ -109893,22 +110293,28 @@ components:
       properties:
         id:
           type: integer
+          description: ID of the application.
           format: int64
           example: 1
         application_id:
           type: string
+          description: OAuth client ID of the application. Differs from `id`.
           example: 5832fc6e14300a0d962240a8144466eef4ee93ef0d218477e55f11cf12fc3737
         application_name:
           type: string
+          description: Name of the application.
           example: MyApplication
         callback_url:
           type: string
+          description: Redirect URI of the application.
           example: https://redirect.uri
         confidential:
           type: boolean
+          description: If `true`, the application can securely store client credentials.
           example: true
         scopes:
           type: array
+          description: Scopes available to the application.
           example:
           - api
           - read_user
@@ -109920,6 +110326,8 @@ components:
             "$ref": "#/components/schemas/APIEntitiesGranularScope"
         secret:
           type: string
+          description: Client secret of the application. Returned only when the application
+            is created or its secret is renewed.
           example: ee1dd64b6adc89cf7e2c23099301ccc2c61b441064e9324d963c46902a85ec34
         warnings:
           type: array
@@ -109934,22 +110342,28 @@ components:
       properties:
         id:
           type: integer
+          description: ID of the application.
           format: int64
           example: 1
         application_id:
           type: string
+          description: OAuth client ID of the application. Differs from `id`.
           example: 5832fc6e14300a0d962240a8144466eef4ee93ef0d218477e55f11cf12fc3737
         application_name:
           type: string
+          description: Name of the application.
           example: MyApplication
         callback_url:
           type: string
+          description: Redirect URI of the application.
           example: https://redirect.uri
         confidential:
           type: boolean
+          description: If `true`, the application can securely store client credentials.
           example: true
         scopes:
           type: array
+          description: Scopes available to the application.
           example:
           - api
           - read_user
@@ -111136,6 +111550,12 @@ components:
           type: string
         release_writes_limit_per_user:
           type: string
+        repository_read_request_limit:
+          type: integer
+        repository_read_request_limit_unauthenticated:
+          type: integer
+        repository_read_request_limit_unauthenticated_per_namespace:
+          type: integer
         project_import_limit:
           type: string
         project_export_limit:
@@ -114249,7 +114669,7 @@ components:
         active:
           type: boolean
           description: If true, GitLab uses this CA to issue certificates for new
-            attestations
+            attestations. A project has at most one active certificate.
           example: true
         expires_at:
           type: string
@@ -115538,6 +115958,9 @@ components:
           description: Links of the release.
         warnings:
           type: array
+          description: Warnings about the release, such as release evidence that would
+            exceed the size limit. Only present when there are warnings. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269740)
+            in GitLab 19.6.
           example:
           - No evidence was collected for this release.
           items:
@@ -120044,16 +120467,22 @@ components:
       properties:
         user_id:
           type: integer
+          description: ID of the user.
           format: int64
           example: 1
         username:
           type: string
+          description: Username of the user.
           example: jane_doe
         bot:
           type: boolean
+          description: If `true`, the user is a bot.
           example: false
         access_level:
           type: string
+          description: Access level of the user in the organization, either `default`
+            or `owner`. Users with the `owner` access level are organization administrators.
+            Returned only to instance administrators, auditors, and organization administrators.
           example: owner
     APIEntitiesImportOfflineExport:
       type: object
@@ -120069,6 +120498,7 @@ components:
           - started
           - finished
           - failed
+          - canceled
           example: finished
         source_hostname:
           type: string
@@ -120650,7 +121080,8 @@ components:
             externalK8sProxyUrl:
               type: string
               description: URL the Kubernetes tooling uses to communicate with the
-                KAS Kubernetes API proxy. `null` if `kas.enabled` is `false`.
+                KAS Kubernetes API proxy. `null` if `kas.enabled` is `false`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/172373)
+                in GitLab 17.6.
               example: https://gitlab.example.com:8150/k8s-proxy
             version:
               type: string
@@ -120668,7 +121099,8 @@ components:
             instance with no license or with an expired trial. An expired paid license
             still reports its plan, because its licensed features remain available.
             `null` where subscriptions are scoped for each namespace rather than for
-            an instance, such as GitLab.com.
+            an instance, such as GitLab.com. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/256936)
+            in GitLab 19.6.
           example: ultimate
           nullable: true
     APIEntitiesMergeRequestDiff:
@@ -124163,10 +124595,12 @@ components:
           example: push
         created_at:
           type: string
+          description: Timestamp when the pipeline was created.
           format: date-time
           example: '2015-12-24T15:51:21.880Z'
         updated_at:
           type: string
+          description: Timestamp when the pipeline was last updated.
           format: date-time
           example: '2015-12-24T17:54:31.198Z'
         web_url:
@@ -124175,25 +124609,32 @@ components:
           example: https://gitlab.example.com/gitlab-org/gitlab-foss/-/pipelines/61
         before_sha:
           type: string
+          description: SHA of the commit before the pipeline.
           example: a91957a858320c0e17f3a0eca7cfacbff50ea29a
         tag:
           type: boolean
+          description: If `true`, the pipeline runs on a Git tag.
           example: false
         yaml_errors:
           type: string
+          description: YAML configuration errors of the pipeline.
           example: 'widgets:build: needs ''widgets:test'''
         user:
+          description: User who triggered the pipeline.
           "$ref": "#/components/schemas/APIEntitiesUserBasic"
         started_at:
           type: string
+          description: Timestamp when the pipeline started running.
           format: date-time
           example: '2015-12-24T17:54:30.733Z'
         finished_at:
           type: string
+          description: Timestamp when the pipeline finished.
           format: date-time
           example: '2015-12-24T17:54:31.198Z'
         committed_at:
           type: string
+          description: Timestamp when the commit was made.
           format: date-time
           example: '2015-12-24T15:51:21.880Z'
         duration:
@@ -124206,9 +124647,11 @@ components:
           example: 63
         coverage:
           type: number
+          description: Test coverage percentage.
           format: float
           example: 98.29
         detailed_status:
+          description: Detailed status of the pipeline.
           "$ref": "#/components/schemas/DetailedStatusEntity"
         archived:
           type: boolean
@@ -124976,9 +125419,9 @@ components:
           type: string
         job_scoped_runner_token:
           type: string
-          description: Token issued for this job. Absent unless the runner supports
-            `job_scoped_runner_token` and the `ci_job_scoped_runner_token` feature
-            flag is enabled for the runner.
+          description: Token the runner sends in the `Job-Scoped-Runner-Token` header
+            to update the job and its trace. Absent unless the runner supports `job_scoped_runner_token`
+            and the `ci_job_scoped_runner_token` feature flag is enabled for the runner.
         allow_git_fetch:
           type: boolean
         job_info:
@@ -125563,8 +126006,14 @@ components:
           "$ref": "#/components/schemas/APIEntitiesAiSettings"
         duo_remote_flows_enabled:
           type: boolean
+          description: If `true`, GitLab Duo remote flows are turned on for the group.
+            Returned only to administrators and users with the Owner role for the
+            group. Premium and Ultimate only.
         lock_duo_remote_flows_enabled:
           type: boolean
+          description: If `true`, the GitLab Duo remote flows setting is enforced
+            by the group, a parent group, or the instance. Returned only to administrators
+            and users with the Owner role for the group. Premium and Ultimate only.
         membership_lock:
           type: boolean
         ip_restriction_ranges:
@@ -125946,6 +126395,12 @@ components:
           type: integer
           example: 50
         ci_job_variables_count:
+          type: integer
+          example: 1000
+        ci_project_variables_count:
+          type: integer
+          example: 1000
+        ci_group_variables_count:
           type: integer
           example: 1000
         ci_registered_group_runners:
@@ -127607,8 +128062,11 @@ components:
           default: dependency_list
         separate_component_group_and_name:
           type: boolean
-          description: For cyclonedx_1_6_json, export the component group and name
-            as separate fields
+          description: If `true`, exports the CycloneDX component `group` and `name`
+            as separate fields. Applies to `cyclonedx_1_6_json` project exports and
+            `sbom` pipeline exports. Group exports do not support this parameter.
+            Default is `false`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273648)
+            in GitLab 19.7.
           nullable: true
           default: false
     postApiV4GroupsIdDependencyListExportsRequest:
@@ -127646,7 +128104,11 @@ components:
           default: sbom
         separate_component_group_and_name:
           type: boolean
-          description: For sbom, export the component group and name as separate fields
+          description: If `true`, exports the CycloneDX component `group` and `name`
+            as separate fields. Applies to `cyclonedx_1_6_json` project exports and
+            `sbom` pipeline exports. Group exports do not support this parameter.
+            Default is `false`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273648)
+            in GitLab 19.7.
           nullable: true
           default: false
     postApiV4GroupsIdProtectedBranchesRequest:
@@ -128548,7 +129010,11 @@ components:
           default: {}
         filters:
           type: object
-          description: Filters to apply to the vulnerability export.
+          description: 'Filters to apply to a CSV export. Supported keys: `cluster_agent_id`,
+            `has_issues`, `has_merge_request`, `has_remediations`, `has_resolution`,
+            `image`, `project_id`, `report_type`, `scanner`, `scanner_id`, `severity`,
+            and `state`. Ignored for PDF exports. Group and instance exports do not
+            support filters.'
           properties:
             severity:
               type: array
@@ -129313,7 +129779,11 @@ components:
           nullable: true
         url_variables:
           type: array
-          description: URL variables for interpolation.
+          description: URL variables for the hook. Each item has a `key` and a `value`.
+            Reference a variable in `url` with `{key}`. On update, merged with the
+            existing URL variables. If the hook has URL variables and an update changes
+            the resulting URL, GitLab clears all URL variables, even the ones in the
+            request.
           items:
             type: object
             properties:
@@ -129496,7 +129966,11 @@ components:
           nullable: true
         url_variables:
           type: array
-          description: URL variables for interpolation.
+          description: URL variables for the hook. Each item has a `key` and a `value`.
+            Reference a variable in `url` with `{key}`. On update, merged with the
+            existing URL variables. If the hook has URL variables and an update changes
+            the resulting URL, GitLab clears all URL variables, even the ones in the
+            request.
           items:
             type: object
             properties:
@@ -132195,7 +132669,9 @@ components:
       properties:
         url:
           type: string
-          description: Agent URL for this URL configuration.
+          description: Agent URL for this URL configuration. Must use the `grpc` or
+            `grpcs` scheme and must not resolve to `localhost` or the local network,
+            unless an administrator allows local requests.
           nullable: true
         client_cert:
           type: string
@@ -133605,11 +134081,11 @@ components:
           nullable: true
         policy_advanced_editor:
           type: boolean
-          description: If `true`, enables the advanced editor. At least one of `view_diffs_file_by_file`,
-            `show_whitespace_in_diffs`, `pass_user_identities_to_ci_jwt`, `policy_advanced_editor`,
-            `emoji_skin_tone`, `mobile_push_working_hours_enabled`, `mobile_push_working_hours_start`,
-            `mobile_push_working_hours_end`, `mobile_push_working_days`, `mobile_push_working_hours_time_zone`
-            must be provided.
+          description: If `true`, enables the advanced policy editor. At least one
+            of `view_diffs_file_by_file`, `show_whitespace_in_diffs`, `pass_user_identities_to_ci_jwt`,
+            `policy_advanced_editor`, `emoji_skin_tone`, `mobile_push_working_hours_enabled`,
+            `mobile_push_working_hours_start`, `mobile_push_working_hours_end`, `mobile_push_working_days`,
+            `mobile_push_working_hours_time_zone` must be provided.
           nullable: true
         emoji_skin_tone:
           type: string
@@ -134806,6 +135282,27 @@ components:
           type: integer
           description: Maximum number of release create and update requests a user
             can make per minute. Set to `0` to disable the limit.
+          nullable: true
+        repository_read_request_limit:
+          type: integer
+          description: Maximum number of repository read requests per minute for each
+            user (default is `0`). Set to `0` to disable throttling. Requests over
+            the limit are logged but not rejected unless the `enforce_repository_read_rate_limit`
+            feature flag is enabled.
+          nullable: true
+        repository_read_request_limit_unauthenticated:
+          type: integer
+          description: Maximum number of unauthenticated repository read requests
+            per minute for each IP address (default is `0`). Set to `0` to disable
+            throttling. Requests over the limit are logged but not rejected unless
+            the `enforce_repository_read_rate_limit` feature flag is enabled.
+          nullable: true
+        repository_read_request_limit_unauthenticated_per_namespace:
+          type: integer
+          description: Maximum number of unauthenticated repository read requests
+            per minute for each top-level namespace (default is `0`). Set to `0` to
+            disable throttling. Requests over the limit are logged but not rejected
+            unless the `enforce_repository_read_rate_limit` feature flag is enabled.
           nullable: true
         wiki_page_max_content_bytes:
           type: integer
@@ -142816,7 +143313,11 @@ components:
           nullable: true
         url_variables:
           type: array
-          description: URL variables for interpolation.
+          description: URL variables for the hook. Each item has a `key` and a `value`.
+            Reference a variable in `url` with `{key}`. On update, merged with the
+            existing URL variables. If the hook has URL variables and an update changes
+            the resulting URL, GitLab clears all URL variables, even the ones in the
+            request.
           items:
             type: object
             properties:
@@ -142923,7 +143424,11 @@ components:
           nullable: true
         url_variables:
           type: array
-          description: URL variables for interpolation.
+          description: URL variables for the hook. Each item has a `key` and a `value`.
+            Reference a variable in `url` with `{key}`. On update, merged with the
+            existing URL variables. If the hook has URL variables and an update changes
+            the resulting URL, GitLab clears all URL variables, even the ones in the
+            request.
           items:
             type: object
             properties:
@@ -144490,7 +144995,8 @@ components:
           - lite
           - standard
           description: "[Beta] Default review level for GitLab Duo Code Review Flow.
-            One of `lite` or `standard`"
+            One of `lite` or `standard`. If `duo_code_review_level_allowed` is `false`,
+            `standard` is saved as `lite`."
           nullable: true
         duo_remote_flows_enabled:
           type: boolean
@@ -145115,7 +145621,8 @@ components:
           - lite
           - standard
           description: "[Beta] Default review level for GitLab Duo Code Review Flow.
-            One of `lite` or `standard`"
+            One of `lite` or `standard`. If `duo_code_review_level_allowed` is `false`,
+            `standard` is saved as `lite`."
           nullable: true
         duo_remote_flows_enabled:
           type: boolean
@@ -145741,7 +146248,8 @@ components:
           - lite
           - standard
           description: "[Beta] Default review level for GitLab Duo Code Review Flow.
-            One of `lite` or `standard`"
+            One of `lite` or `standard`. If `duo_code_review_level_allowed` is `false`,
+            `standard` is saved as `lite`."
           nullable: true
         duo_remote_flows_enabled:
           type: boolean
@@ -146917,7 +147425,8 @@ components:
               - lite
               - standard
               description: "[Beta] Default review level for GitLab Duo Code Review
-                Flow. One of `lite` or `standard`"
+                Flow. One of `lite` or `standard`. If `duo_code_review_level_allowed`
+                is `false`, `standard` is saved as `lite`."
               nullable: true
             duo_remote_flows_enabled:
               type: boolean
@@ -147598,7 +148107,8 @@ components:
               - lite
               - standard
               description: "[Beta] Default review level for GitLab Duo Code Review
-                Flow. One of `lite` or `standard`"
+                Flow. One of `lite` or `standard`. If `duo_code_review_level_allowed`
+                is `false`, `standard` is saved as `lite`."
               nullable: true
             duo_remote_flows_enabled:
               type: boolean
@@ -148302,7 +148812,8 @@ components:
               - lite
               - standard
               description: "[Beta] Default review level for GitLab Duo Code Review
-                Flow. One of `lite` or `standard`"
+                Flow. One of `lite` or `standard`. If `duo_code_review_level_allowed`
+                is `false`, `standard` is saved as `lite`."
               nullable: true
             duo_remote_flows_enabled:
               type: boolean
@@ -148506,7 +149017,11 @@ components:
           nullable: true
         url_variables:
           type: array
-          description: URL variables for interpolation.
+          description: URL variables for the hook. Each item has a `key` and a `value`.
+            Reference a variable in `url` with `{key}`. On update, merged with the
+            existing URL variables. If the hook has URL variables and an update changes
+            the resulting URL, GitLab clears all URL variables, even the ones in the
+            request.
           items:
             type: object
             properties:
@@ -148682,7 +149197,11 @@ components:
           nullable: true
         url_variables:
           type: array
-          description: URL variables for interpolation.
+          description: URL variables for the hook. Each item has a `key` and a `value`.
+            Reference a variable in `url` with `{key}`. On update, merged with the
+            existing URL variables. If the hook has URL variables and an update changes
+            the resulting URL, GitLab clears all URL variables, even the ones in the
+            request.
           items:
             type: object
             properties:
@@ -149288,7 +149807,9 @@ components:
           enum:
           - default
           - owner
-          description: The access level of the user in the organization.
+          description: The access level of the user in the organization, either `default`
+            or `owner`. Users with the `owner` access level are organization administrators.
+            Default is `default`.
           nullable: true
           default: default
     putApiV4OrganizationsIdUsersUserIdRequest:
@@ -149299,7 +149820,8 @@ components:
           enum:
           - default
           - owner
-          description: The access level of the user in the organization.
+          description: The access level of the user in the organization, either `default`
+            or `owner`. Users with the `owner` access level are organization administrators.
           minLength: 1
       required:
       - access_level
@@ -161986,7 +162508,8 @@ components:
       properties:
         token:
           type: string
-          description: Authentication token of the job.
+          description: Authentication token of the job. Required unless the `Job-Scoped-Runner-Token`
+            header is sent.
           nullable: true
         state:
           type: string
@@ -162022,8 +162545,6 @@ components:
           description: Runtime environment key emitted by the runner on job suspension
           nullable: true
           maxLength: 512
-      required:
-      - token
     patchApiV4JobsIdTraceRequest:
       type: object
       properties:
@@ -162476,7 +162997,12 @@ components:
           nullable: true
         duo_remote_flows_availability:
           type: boolean
-          description: Enable GitLab Duo remote flows for this group
+          description: If `true`, turns on GitLab Duo remote flows for the group and
+            lets subgroups and projects change the setting. If `false`, turns off
+            remote flows and enforces the setting for all subgroups and projects.
+            Sets `duo_remote_flows_enabled` and `lock_duo_remote_flows_enabled`, which
+            this endpoint does not accept directly. Ignored if a parent group or the
+            instance enforces the setting. Premium and Ultimate only.
           nullable: true
         duo_foundational_flows_availability:
           type: boolean
@@ -162552,7 +163078,7 @@ components:
           nullable: true
         ai_settings_attributes:
           type: object
-          description: AI-related settings
+          description: AI-related settings for the group. All attributes are optional.
           properties:
             duo_agent_platform_enabled:
               type: boolean
@@ -162919,7 +163445,12 @@ components:
           nullable: true
         duo_remote_flows_availability:
           type: boolean
-          description: Enable GitLab Duo remote flows for this group
+          description: If `true`, turns on GitLab Duo remote flows for the group and
+            lets subgroups and projects change the setting. If `false`, turns off
+            remote flows and enforces the setting for all subgroups and projects.
+            Sets `duo_remote_flows_enabled` and `lock_duo_remote_flows_enabled`, which
+            this endpoint does not accept directly. Ignored if a parent group or the
+            instance enforces the setting. Premium and Ultimate only.
           nullable: true
         duo_foundational_flows_availability:
           type: boolean
@@ -162995,7 +163526,7 @@ components:
           nullable: true
         ai_settings_attributes:
           type: object
-          description: AI-related settings
+          description: AI-related settings for the group. All attributes are optional.
           properties:
             duo_agent_platform_enabled:
               type: boolean
@@ -163244,7 +163775,8 @@ components:
           - lite
           - standard
           description: "[Beta] Default review level for GitLab Duo Code Review Flow.
-            One of `lite` or `standard`"
+            One of `lite` or `standard`. If `duo_code_review_level_allowed` is `false`,
+            `standard` is saved as `lite`."
           minLength: 1
         ai_audit_events_storage_enabled:
           type: boolean
@@ -163913,7 +164445,9 @@ components:
       properties:
         token:
           type: string
-          description: The token that information is requested about.
+          description: The token that information is requested about. Personal, project,
+            and group access tokens must begin with `glpat` or the current custom
+            prefix.
           nullable: true
       required:
       - token
@@ -163989,6 +164523,18 @@ components:
           description: Maximum number of job variables in a single job. Default is
             `0`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/254701)
             in GitLab 19.6.
+          nullable: true
+        ci_project_variables_count:
+          type: integer
+          description: Maximum number of CI/CD variables in a project. Default is
+            `0`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/613420)
+            in GitLab 19.7.
+          nullable: true
+        ci_group_variables_count:
+          type: integer
+          description: Maximum number of CI/CD variables in a group. Default is `0`.
+            [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/613419)
+            in GitLab 19.7.
           nullable: true
         ci_registered_group_runners:
           type: integer

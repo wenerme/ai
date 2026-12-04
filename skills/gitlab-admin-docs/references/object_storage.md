@@ -1191,12 +1191,10 @@ For example, a Linux package installation might have the following configuration
 ```ruby
 # Original object storage configuration
 gitlab_rails['artifacts_object_store_enabled'] = true
-gitlab_rails['artifacts_object_store_direct_upload'] = true
 gitlab_rails['artifacts_object_store_proxy_download'] = false
 gitlab_rails['artifacts_object_store_remote_directory'] = 'artifacts'
 gitlab_rails['artifacts_object_store_connection'] = { 'provider' => 'AWS', 'aws_access_key_id' => 'access_key', 'aws_secret_access_key' => 'secret' }
 gitlab_rails['uploads_object_store_enabled'] = true
-gitlab_rails['uploads_object_store_direct_upload'] = true
 gitlab_rails['uploads_object_store_proxy_download'] = false
 gitlab_rails['uploads_object_store_remote_directory'] = 'uploads'
 gitlab_rails['uploads_object_store_connection'] = { 'provider' => 'AWS', 'aws_access_key_id' => 'access_key', 'aws_secret_access_key' => 'secret' }

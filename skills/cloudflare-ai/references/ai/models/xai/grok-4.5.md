@@ -15,7 +15,7 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-![xAI logo](https://developers.cloudflare.com/_astro/xai.2Y8IhZGx.svg)
+![xAI logo](https://examples.aig.cloudflare.com/provider-icons/xai/brand-b09658679655c1d5.svg)![xAI logo](https://examples.aig.cloudflare.com/provider-icons/xai/brand-dark-05ed0170778ec352.svg)
 
 # Grok 4.5
 
@@ -41,7 +41,14 @@ xAI's Grok 4.5, a frontier model built for coding, agentic tasks, and knowledge 
 | More information | [link ↗](https://docs.x.ai/developers/models/grok-4.5) |
 | Zero data retention | Yes |
 | Request formats | Chat Completions |
-| Pricing | <ul><li>Input <200k (per 1M)$2.00</li><li>Cached input <200k (per 1M)$0.30</li><li>Output <200k (per 1M)$6.00</li><li>Input >=200k (per 1M)$4.00</li><li>Cached input >=200k (per 1M)$0.60</li><li>Output >=200k (per 1M)$12.00</li></ul> |
+
+## Providers
+
+These providers serve this model, in order of preference. To choose providers for a request, use the provider ID with [multi-provider routing](https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/).
+
+| Provider | ID | Pricing |
+| --- | --- | --- |
+| ![](https://examples.aig.cloudflare.com/provider-icons/xai/brand-b09658679655c1d5.svg)![](https://examples.aig.cloudflare.com/provider-icons/xai/brand-dark-05ed0170778ec352.svg) [xAI ↗](https://x.ai/) | `xai` | <ul><li>Input <200k: $2.00 per 1M tokens</li><li>Cached input <200k: $0.30 per 1M tokens</li><li>Output <200k: $6.00 per 1M tokens</li><li>Input >=200k: $4.00 per 1M tokens</li><li>Cached input >=200k: $0.60 per 1M tokens</li><li>Output >=200k: $12.00 per 1M tokens</li></ul> |
 
 ## Usage
 

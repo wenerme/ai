@@ -109,7 +109,7 @@ Here are common errors and potential causes:
     - `gitlab_rails['repositories_storages']` storage configuration is missing on the Sidekiq server.
   - `Unable to save project. Error: 7:permission denied`
     - Secret token in `praefect['configuration'][:virtual_storage]` on GitLab server does not match the
-      value in `gitaly['auth_token']` on one or more Gitaly servers.
+      value in `gitaly['configuration'][:auth][:token]` on one or more Gitaly servers.
 - 503 response code
   - `GRPC::Unavailable (14:failed to connect to all addresses)`
     - GitLab was unable to reach Praefect.

@@ -15,11 +15,11 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-![HuggingFace logo](https://developers.cloudflare.com/_astro/huggingface.DMS-v5TA.svg)
+![Hugging Face logo](https://examples.aig.cloudflare.com/provider-icons/huggingface/brand-7acdf47b2f94b78c.svg)![Hugging Face logo](https://examples.aig.cloudflare.com/provider-icons/huggingface/brand-dark-787a2f19676d00a3.svg)
 
 # distilbert-sst-2-int8
 
-Text Classification • HuggingFace
+Text Classification • Hugging Face
 
 Model ID
 

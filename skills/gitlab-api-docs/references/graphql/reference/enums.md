@@ -516,6 +516,29 @@ Source that recorded an AI governance session.
 | `GITLAB_DUO` | Session run on the GitLab Duo Agent Platform. |
 | `MCP` | Session inferred from tool calls made through the GitLab MCP server. |
 
+## `AiGovernanceSessionTriggerEventType`
+
+Event types that can start an AI governance session.
+
+| Value | Description |
+| ----- | ----------- |
+| `ASSIGN` | Session triggered by the `assign` event. |
+| `ASSIGN_REVIEWER` | Session triggered by the `assign_reviewer` event. |
+| `COMMIT_TO_DEFAULT_BRANCH` | Session triggered by the `commit_to_default_branch` event. |
+| `ISSUE_HOOKS` | Session triggered by the `issue_hooks` event. |
+| `MENTION` | Session triggered by the `mention` event. |
+| `MERGE_REQUEST` | Session triggered by the `merge_request` event. |
+| `MERGE_REQUEST_CODE_CONFLICT` | Session triggered by the `merge_request_code_conflict` event. |
+| `MERGE_REQUEST_HOOKS` | Session triggered by the `merge_request_hooks` event. |
+| `MERGE_REQUEST_READY` | Session triggered by the `merge_request_ready` event. |
+| `NONE` | Session with no recorded trigger event. |
+| `NOTE_HOOKS` | Session triggered by the `note_hooks` event. |
+| `PIPELINE_HOOKS` | Session triggered by the `pipeline_hooks` event. |
+| `SCHEDULED` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Session triggered by the `scheduled` event. |
+| `SECURITY_POLICY` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Session triggered by the `security_policy` event. |
+| `WIKI_PAGE_HOOKS` | Session triggered by the `wiki_page_hooks` event. |
+| `WORK_ITEM` | Session triggered by the `work_item` event. |
+
 ## `AiGovernanceSessionUsageStatus`
 
 Whether usage is available for an AI governance session.
@@ -1145,6 +1168,7 @@ Package format an Artifact Registry repository holds.
 | `MAVEN` | Maven packages. |
 | `NPM` | npm packages. |
 | `OCI` | OCI artifacts. |
+| `RPM` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.RPM packages. Requires the `artifact_registry_go_debian_rpm` feature flag to create a repository, read its packages and versions, or delete its artifacts and versions. |
 
 ## `ArtifactRegistryRepositoryKind`
 
@@ -3339,6 +3363,17 @@ Reason the impact of a policy cannot be analyzed before it is saved.
 | `SECURITY_ATTRIBUTE_SCOPE` | Scope uses security attributes. |
 | `UNSUPPORTED_RULE_TYPE` | Rules are not setting validation rules. Other rule kinds need the policy engine. |
 | `VIOLATION_DETAILS_UNAVAILABLE` | Policy engine could not derive violation details for the rules. |
+
+## `GovernSettingPreviewState`
+
+How policies in the policy store govern a project setting.
+
+| Value | Description |
+| ----- | ----------- |
+| `LOCKED` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Enforced policy blocks a settings change that leaves the setting noncompliant. |
+| `MONITORED` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Enforced policy checks the setting but does not block a settings change. |
+| `UNDECIDED` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Policy could not be evaluated. |
+| `WARN` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Policy in warn mode flags a noncompliant value. |
 
 ## `GroupMemberRelation`
 

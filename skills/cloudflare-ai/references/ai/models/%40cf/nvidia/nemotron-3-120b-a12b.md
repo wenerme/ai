@@ -15,7 +15,7 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-![NVIDIA logo](https://developers.cloudflare.com/_astro/nvidia.DI1bb8hH.svg)
+![NVIDIA logo](https://examples.aig.cloudflare.com/provider-icons/nvidia/brand-20fcdd55314ce88d.svg)![NVIDIA logo](https://examples.aig.cloudflare.com/provider-icons/nvidia/brand-dark-e5fcf8dcba4ff7ac.svg)
 
 # nemotron-3-120b-a12b
 

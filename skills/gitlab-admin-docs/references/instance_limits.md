@@ -1075,7 +1075,20 @@ Work items (issues, epics, and tasks) can have a maximum of 100 labels.
 Work items that already have more than 100 labels are not affected. You can
 still remove their labels, but you cannot add more.
 
-Merge requests are not affected by this limit.
+Merge requests have a separate limit. For more information, see
+[maximum number of labels on a merge request](#maximum-number-of-labels-on-a-merge-request).
+
+## Maximum number of labels on a merge request
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/606719) in GitLab 19.7 [with a feature flag](feature_flags/_index.md) named `limit_labels_per_merge_request`. Disabled by default.
+
+> [!flag]
+> The availability of this feature is controlled by a feature flag.
+> For more information, see the history.
+
+Merge requests can have a maximum of 100 labels.
+Merge requests that already have more than 100 labels are not affected. You can
+still remove their labels, but you cannot add more.
 
 ## Maximum number of project push mirrors
 
@@ -1136,10 +1149,7 @@ add more.
 ## Audit events streaming destination limits
 
 - Total destination limit and rate limit [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267270) in GitLab 19.6 [with a feature flag](feature_flags/_index.md) named `enforce_audit_streaming_destination_limits`. Disabled by default.
-
-> [!flag]
-> The availability of this feature is controlled by a feature flag.
-> For more information, see the history.
+- Total destination limit and rate limit [generally available](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277097) in GitLab 19.7. Feature flag `enforce_audit_streaming_destination_limits` removed.
 
 Each top-level group can have a maximum of 5 active streaming destinations in total. This limit counts HTTP, Google Cloud Logging, and Amazon S3 destinations together.
 

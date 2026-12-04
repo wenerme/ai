@@ -15,7 +15,7 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-![Leonardo logo](https://developers.cloudflare.com/_astro/leonardo.JZysY-g3.svg)
+![Leonardo logo](https://examples.aig.cloudflare.com/provider-icons/leonardo/brand-3cdc6f2e91c9c707.svg)![Leonardo logo](https://examples.aig.cloudflare.com/provider-icons/leonardo/brand-dark-4b6e09ba424bfb10.svg)
 
 # phoenix-1.0
 

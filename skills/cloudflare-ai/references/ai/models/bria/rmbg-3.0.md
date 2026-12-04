@@ -15,11 +15,11 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-b
+![Bria logo](https://examples.aig.cloudflare.com/provider-icons/bria/brand-fedd5433dc037dd6.svg)![Bria logo](https://examples.aig.cloudflare.com/provider-icons/bria/brand-dark-ee5bca18859126d8.svg)
 
 # RMBG 3.0
 
-Image-to-Image • bria
+Image-to-Image • Bria
 
 Model ID
 
@@ -37,7 +37,14 @@ Bria's RMBG 3.0 removes the background from an image and returns a PNG cutout wi
 | --- | --- |
 | Terms and License | [link ↗](https://bria.ai/terms-of-use) |
 | More information | [link ↗](https://docs.bria.ai/whats-new/rmbg-3) |
-| Pricing | <ul><li>Per image$0.018</li></ul> |
+
+## Providers
+
+These providers serve this model, in order of preference. To choose providers for a request, use the provider ID with [multi-provider routing](https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/).
+
+| Provider | ID | Pricing |
+| --- | --- | --- |
+| ![](https://examples.aig.cloudflare.com/provider-icons/bria/brand-fedd5433dc037dd6.svg)![](https://examples.aig.cloudflare.com/provider-icons/bria/brand-dark-ee5bca18859126d8.svg) [Bria ↗](https://bria.ai/) | `bria` | <ul><li>Per image: $0.018</li></ul> |
 
 ## Usage
 

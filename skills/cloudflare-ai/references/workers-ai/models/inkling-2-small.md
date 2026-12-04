@@ -15,7 +15,7 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-![Thinking Machines logo](https://developers.cloudflare.com/_astro/thinkingmachines.DXVufmVi.svg)
+![Thinking Machines logo](https://examples.aig.cloudflare.com/provider-icons/thinking-machines/brand-bbaa7bb2630aae96.svg)![Thinking Machines logo](https://examples.aig.cloudflare.com/provider-icons/thinking-machines/brand-dark-c9e72c4de3efcb68.svg)
 
 # inkling-2-small
 

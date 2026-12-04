@@ -15,11 +15,11 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-p
+![Particle logo](https://examples.aig.cloudflare.com/provider-icons/particle/brand-a35562c407fcc4f7.svg)![Particle logo](https://examples.aig.cloudflare.com/provider-icons/particle/brand-dark-ecdc112a167090d2.svg)
 
 # Particle-1
 
-Text Generation • particle
+Text Generation • Particle
 
 Model ID
 
@@ -40,7 +40,16 @@ Particle-1 is Particle AI's reasoning model for chat, agentic coding, and tool u
 | More information | [link ↗](https://docs.particle.ai/models) |
 | Zero data retention | Yes |
 | Request formats | Chat Completions |
-| Pricing | <ul><li>Input (per 1M tokens)$0.25</li><li>Cached input (per 1M tokens)$0.03</li><li>Output (per 1M tokens)$1.00</li></ul> |
+
+## Providers
+
+These providers serve this model, in order of preference. To choose providers for a request, use the provider ID with [multi-provider routing](https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/).
+
+| Provider | ID | Input | Cached input | Output |
+| --- | --- | --- | --- | --- |
+| ![](https://examples.aig.cloudflare.com/provider-icons/particle/brand-a35562c407fcc4f7.svg)![](https://examples.aig.cloudflare.com/provider-icons/particle/brand-dark-ecdc112a167090d2.svg) [Particle ↗](https://particle.ai/) | `particle` | $0.25 | $0.03 | $1.00 |
+
+Token prices are in USD per 1M tokens.
 
 ## Usage
 

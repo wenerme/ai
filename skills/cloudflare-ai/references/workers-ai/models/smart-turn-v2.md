@@ -15,7 +15,7 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-![Pipecat logo](https://developers.cloudflare.com/_astro/pipecat.B-PNBdef.svg)
+![Pipecat logo](https://examples.aig.cloudflare.com/provider-icons/pipecat/brand-14b9ebd3ca52b9bc.svg)![Pipecat logo](https://examples.aig.cloudflare.com/provider-icons/pipecat/brand-dark-72a217648059b185.svg)
 
 # smart-turn-v2
 

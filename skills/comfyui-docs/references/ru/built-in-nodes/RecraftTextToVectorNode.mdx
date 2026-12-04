@@ -1,0 +1,32 @@
+---
+title: "Recraft: Текст в вектор - ComfyUI Built-in Node Documentation"
+description: "Синхронно генерирует векторные иллюстрации SVG на основе текстового запроса и разрешения."
+mode: wide
+---
+
+Синхронно генерирует векторные иллюстрации SVG на основе текстового запроса и разрешения. Этот узел отправляет ваш запрос в Recraft API и возвращает сгенерированное содержимое SVG.
+
+## Входы
+
+| Параметр | Описание | Тип данных | Обязательный | Диапазон |
+|-----------|-------------|-----------|----------|-------|
+| `prompt` | Запрос для генерации изображения. (по умолчанию: "", максимум 1000 символов) | STRING | Да | - |
+| `substyle` | Конкретный стиль векторной иллюстрации для генерации. | COMBO | Да | `"2d_character"``"2d_gradient"``"2d_illustration"``"2d_flat_character"``"2d_flat_illustration"``"2d_art"``"2d_art_character"``"2d_pattern"``"2d_pixel_art"``"2d_cyberpunk"``"2d_engraving"``"2d_black_and_white"``"2d_ink"``"2d_sketch"``"2d_watercolor"``"2d_animation"``"2d_comic"``"2d_children_illustration"``"2d_vintage"``"2d_retro"``"2d_hand_drawn"``"2d_psychedelic"``"2d_graffiti"``"2d_ukiyo_e"``"2d_woodcut"``"2d_art_deco"``"2d_art_nouveau"``"2d_bauhaus"``"2d_constructivism"``"2d_cubism"``"2d_futurism"``"2d_glitch"``"2d_impressionism"``"2d_naive"``"2d_pointillism"``"2d_pop_art"``"2d_realism"``"2d_renaissance"``"2d_rococo"``"2d_romanticism"``"2d_surrealism"``"2d_suprematism"``"2d_symbolism"``"2d_expressionism"``"2d_abstract"``"2d_minimalism"``"2d_contemporary"``"2d_modern"``"2d_brutalism"``"2d_metaphysical"``"2d_mannerism"``"2d_baroque"``"2d_neoclassicism"``"2d_orientalism"``"2d_primitivism"``"2d_fauvism"``"2d_rayonism"``"2d_orphism"``"2d_vorticism"``"2d_dadaism"``"2d_neo_expressionism"``"2d_transavantgarde"``"2d_new_wild"``"2d_graffiti_classic"``"2d_graffiti_modern"``"2d_graffiti_wildstyle"``"2d_graffiti_bubble"``"2d_graffiti_throwup"``"2d_graffiti_tag"``"2d_graffiti_blockbuster"``"2d_graffiti_mural"``"2d_graffiti_stencil"``"2d_graffiti_3d"``"2d_graffiti_character"``"2d_graffiti_abstract"``"2d_graffiti_urban"``"2d_graffiti_neo_muralism"``"2d_graffiti_post_graffiti"``"2d_graffiti_street_art"` |
+| `size` | Размер сгенерированного изображения. (по умолчанию: "1024x1024") | COMBO | Да | `"1024x1024"``"1024x2048"``"2048x1024"``"2048x2048"``"512x512"``"512x1024"``"1024x512"``"2048x512"``"512x2048"` |
+| `n` | Количество изображений для генерации. (по умолчанию: 1, мин.: 1, макс.: 6) | INT | Да | 1-6 |
+| `seed` | Сид для определения необходимости повторного запуска узла; фактические результаты недетерминированы независимо от сида. (по умолчанию: 0, мин.: 0, макс.: 18446744073709551615) | INT | Да | 0-18446744073709551615 |
+| `negative_prompt` | Необязательное текстовое описание нежелательных элементов на изображении. (по умолчанию: "", при пустом значении негативный запрос не используется) | STRING | Нет | - |
+| `recraft_controls` | Необязательные дополнительные элементы управления генерацией через узел Recraft Controls. | CONTROLS | Нет | - |
+
+**Примечание:** Параметр `seed` управляет только моментом повторного запуска узла, но не делает результаты генерации детерминированными.
+
+## Выходы
+
+| Имя выхода | Описание | Тип данных |
+|-------------|-------------|-----------|
+| `SVG` | Сгенерированная векторная иллюстрация в формате SVG. | SVG |
+
+> Эта документация была создана с помощью ИИ. Если вы обнаружите ошибки или у вас есть предложения по улучшению, пожалуйста, внесите свой вклад! [Редактировать на GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/RecraftTextToVectorNode/ru.md)
+
+---
+**Source fingerprint (SHA-256):** `aec7e96e339047e75dfe419d94d23a613595bc22e7f187895c52b143780fcbf3`

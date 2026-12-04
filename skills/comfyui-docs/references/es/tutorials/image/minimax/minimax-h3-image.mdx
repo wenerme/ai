@@ -1,12 +1,12 @@
 ---
 title: "MiniMax-H3-Image: texto a imagen de 16 MP y edición de imágenes en ComfyUI"
 description: "Ejecuta MiniMax-H3-Image en ComfyUI: un checkpoint de pesos abiertos para texto a imagen y edición de imágenes a unos 16 MP, destilado a 6 pasos del sampler."
-translationSourceHash: dbc70a26
+translationSourceHash: 963a3caa
 translationFrom: tutorials/image/minimax/minimax-h3-image.mdx
 translationBlockHashes:
   "_intro": 42477b29
   "Key features": 6c823c76
-  "Templates": 87dad6ed
+  "Templates": 5725ae7b
   "Model downloads": 52fc666f
   "Sampling and canvas size": 4f403250
   "Reference images in image editing": 85ebff35
@@ -36,27 +36,27 @@ translationBlockHashes:
 
 ## Plantillas
 
-El modelo incluye tres flujos de trabajo de plantilla. Todos requieren ComfyUI **0.45.0+**. Las plantillas de texto a imagen y edición de imágenes necesitan el paquete de plantillas **0.11.104+**; el intercambio de personaje necesita **0.11.115+**.
+El modelo incluye tres flujos de trabajo de plantilla. Todos requieren ComfyUI **0.45.0+**. Las plantillas de texto a imagen y de edición de imagen necesitan el paquete de plantillas **0.11.104+**; la de intercambio de personaje necesita **0.11.115+**.
 
 ### MiniMax-H3-Image Texto a imagen {#image_minimax_h3_image_t2i}
 
-Genera una imagen a partir de un prompt de texto. La plantilla se abre a 16 MP (4096 x 4096 en 1:1), la resolución nativa del modelo. Baja `megapixels` en el Selector de resolución a unos 4 MP si tienes poca VRAM o quieres ejecuciones más rápidas.
+Genera una imagen a partir de un prompt de texto. La plantilla se abre a 16 MP (4096 x 4096 en 1:1), la resolución para la que está diseñado el modelo. Baja `megapixels` en el Selector de resolución a unos 4 MP si tienes una GPU pequeña o quieres ejecuciones más rápidas.
 
 [Salida de ejemplo de texto a imagen de MiniMax-H3-Image]
 
   
-    Descarga el JSON o busca "MiniMax-H3-Image: Text to Image" en Template Library
+    Descarga el JSON o busca "MiniMax-H3-Image: Text to Image" en la Biblioteca de plantillas
   
 
-#### Comparar ajustes
+#### Comparar configuraciones
 
 La cuadrícula de abajo muestra el mismo prompt y la misma semilla con distintos valores de CFG y números de pasos, con el sampler y el scheduler fijos en res_multistep y simple. La imagen enmarcada usa la configuración predeterminada de la plantilla. La plantilla no tiene ajuste de CFG, lo que equivale a CFG 1 aquí. Recorre una fila para ver qué cambia el valor de CFG, y una columna para ver qué cambia al aumentar los pasos.
 
 [MiniMax-H3-Image con CFG de 1 a 10 y cuatro números de pasos, con res_multistep y simple. La configuración predeterminada de la plantilla está enmarcada.]
 
-La cuadrícula completa en Comfy Hub tiene todas las combinaciones de CFG, pasos, sampler y scheduler. Elige qué dos ajustes colocar como filas y columnas, fija los otros dos y luego haz clic en una imagen para verla más grande o comparar dos lado a lado. Arrastra cualquier imagen a ComfyUI para cargar su workflow con esa configuración.
+La cuadrícula completa en Comfy Hub tiene todas las combinaciones de CFG, pasos, sampler y scheduler. Elige qué dos configuraciones colocar como filas y columnas, fija las otras dos y luego haz clic en una imagen para verla más grande o comparar dos lado a lado. Arrastra cualquier imagen a ComfyUI para cargar su flujo de trabajo con esa configuración.
 
-  4400 imágenes de este workflow en Comfy Hub, con el mismo prompt y la misma semilla.
+  4400 imágenes de este flujo de trabajo en Comfy Hub, con un solo prompt y una sola semilla.
 
 ### MiniMax-H3-Image Edición de imagen {#image_minimax_h3_image_edit}
 
@@ -65,7 +65,7 @@ Edita una imagen describiendo el cambio. La plantilla carga la fuente como `<Pic
 [Salida de ejemplo de edición de imagen de MiniMax-H3-Image]
 
   
-    Descarga el JSON o busca "MiniMax-H3-Image: Image Edit" en Template Library
+    Descarga el JSON o busca "MiniMax-H3-Image: Image Edit" en la Biblioteca de plantillas
   
 
 **Materiales de entrada**
@@ -78,7 +78,7 @@ La plantilla incluye una imagen de origen, cargada como `<Picture 1>` en su nodo
 
 ### MiniMax-H3-Image Intercambio de personaje {#image_minimax_h3_image_character_swap}
 
-Sustituye a la persona de una foto por un personaje de una imagen de referencia. La plantilla lee la foto como `<Picture 1>` y el personaje como `<Picture 2>`, mantiene la pose, el encuadre y la iluminación de la toma, y traslada la cara, el vestuario y los materiales del personaje de referencia. Se ejecuta sobre el mismo checkpoint con un adaptador de intercambio de personaje a fuerza 1.0.
+Reemplaza a la persona de una foto por un personaje de una imagen de referencia. La plantilla lee la foto como `<Picture 1>` y el personaje como `<Picture 2>`, mantiene la pose, el encuadre y la iluminación de la toma, y traslada la cara, el vestuario y los materiales del personaje de referencia. Se ejecuta sobre el mismo checkpoint más el adaptador de intercambio de personaje a fuerza 1.0.
 
 [Intercambio de personaje de MiniMax-H3-Image: foto de origen y resultado]
 
@@ -86,17 +86,17 @@ Sustituye a la persona de una foto por un personaje de una imagen de referencia.
     Descarga el JSON o busca "MiniMax-H3-Image: Character Swap" en la Biblioteca de plantillas
   
 
-Se diferencia de las otras dos plantillas en dos cosas. La foto de origen se escala a 1 MP, 864 x 1152 con las imágenes de ejemplo, y ese tamaño pasa a ser el de salida. Tampoco tiene expansor de prompt: el adaptador se entrenó con instrucciones de edición breves, así que escribe tú la instrucción y nombra las referencias, por ejemplo "Sustituye a la persona de `<Picture 1>` por el personaje de `<Picture 2>`, mantén la escena, el encuadre y la pose del objetivo".
+Hay dos cosas que la diferencian de las otras plantillas. La foto de origen se escala a 1 MP, 864 x 1152 con las imágenes de ejemplo, y ese tamaño pasa a ser el de salida. Tampoco tiene expansor de prompt: el adaptador se entrenó con instrucciones de edición breves, así que escribe tú la instrucción y nombra las referencias, por ejemplo "Reemplaza a la persona de `<Picture 1>` por el personaje de `<Picture 2>`, mantén la escena, el encuadre y la pose del objetivo".
 
 **Materiales de entrada**
 
 La plantilla incluye una foto de origen y un personaje de referencia.
 
   
-    Foto que se edita, se lee como la primera imagen
+    Foto que se edita, leída como la primera imagen
   
   
-    Personaje que se traslada, se lee como la segunda imagen
+    Personaje que se traslada, leído como la segunda imagen
   
 
 ## Descarga de modelos

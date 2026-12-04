@@ -28,7 +28,7 @@ const response = await agent.generate("Hello!");
 
 // Stream a response
 const stream = await agent.stream("Tell me a story");
-for await (const chunk of stream) {
+for await (const chunk of stream.textStream) {
   console.log(chunk);
 }
 ```
@@ -88,18 +88,6 @@ for await (const chunk of stream) {
     "outputCost": 1.19015
   },
   {
-    "model": "alibaba-cn/glm-5",
-    "imageInput": false,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 202752,
-    "maxOutput": 16384,
-    "inputCost": 0.573,
-    "outputCost": 2.58
-  },
-  {
     "model": "alibaba-cn/glm-5.1",
     "imageInput": false,
     "audioInput": false,
@@ -146,18 +134,6 @@ for await (const chunk of stream) {
     "maxOutput": 131072,
     "inputCost": 2.395461,
     "outputCost": 8.384113
-  },
-  {
-    "model": "alibaba-cn/kimi-k2.5",
-    "imageInput": true,
-    "audioInput": false,
-    "videoInput": true,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 262144,
-    "maxOutput": 98304,
-    "inputCost": 0.574,
-    "outputCost": 3.011
   },
   {
     "model": "alibaba-cn/kimi-k2.6",
@@ -220,18 +196,6 @@ for await (const chunk of stream) {
     "outputCost": 20.374556
   },
   {
-    "model": "alibaba-cn/MiniMax-M2.5",
-    "imageInput": false,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 204800,
-    "maxOutput": 32768,
-    "inputCost": 0.3,
-    "outputCost": 1.2
-  },
-  {
     "model": "alibaba-cn/MiniMax/MiniMax-M2.1",
     "imageInput": false,
     "audioInput": false,
@@ -263,7 +227,7 @@ for await (const chunk of stream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1048576,
-    "maxOutput": 512000,
+    "maxOutput": 524288,
     "inputCost": 0.314607,
     "outputCost": 1.258428
   },
@@ -275,7 +239,7 @@ for await (const chunk of stream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1000000,
-    "maxOutput": 512000,
+    "maxOutput": 524288,
     "inputCost": 0.149813,
     "outputCost": 0.599252
   },
@@ -304,42 +268,6 @@ for await (const chunk of stream) {
     "outputCost": 0.144
   },
   {
-    "model": "alibaba-cn/qwen-flash",
-    "imageInput": false,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 1000000,
-    "maxOutput": 32768,
-    "inputCost": 0.022,
-    "outputCost": 0.216
-  },
-  {
-    "model": "alibaba-cn/qwen-long",
-    "imageInput": false,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": false,
-    "reasoning": false,
-    "contextWindow": 10000000,
-    "maxOutput": 8192,
-    "inputCost": 0.072,
-    "outputCost": 0.287
-  },
-  {
-    "model": "alibaba-cn/qwen-max",
-    "imageInput": false,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": false,
-    "contextWindow": 32768,
-    "maxOutput": 8192,
-    "inputCost": 0.345,
-    "outputCost": 1.377
-  },
-  {
     "model": "alibaba-cn/qwen-mt-plus",
     "imageInput": false,
     "audioInput": false,
@@ -350,18 +278,6 @@ for await (const chunk of stream) {
     "maxOutput": 8192,
     "inputCost": 0.259,
     "outputCost": 0.775
-  },
-  {
-    "model": "alibaba-cn/qwen-plus",
-    "imageInput": false,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 1000000,
-    "maxOutput": 32768,
-    "inputCost": 0.115,
-    "outputCost": 0.287
   },
   {
     "model": "alibaba-cn/qwen-plus-character",
@@ -386,102 +302,6 @@ for await (const chunk of stream) {
     "maxOutput": 4096,
     "inputCost": 0.043,
     "outputCost": 0.072
-  },
-  {
-    "model": "alibaba-cn/qwen3-asr-flash",
-    "imageInput": false,
-    "audioInput": true,
-    "videoInput": false,
-    "toolUsage": false,
-    "reasoning": false,
-    "contextWindow": 53248,
-    "maxOutput": 4096,
-    "inputCost": null,
-    "outputCost": null
-  },
-  {
-    "model": "alibaba-cn/qwen3-coder-flash",
-    "imageInput": false,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": false,
-    "contextWindow": 1000000,
-    "maxOutput": 65536,
-    "inputCost": 0.144,
-    "outputCost": 0.574
-  },
-  {
-    "model": "alibaba-cn/qwen3-omni-flash",
-    "imageInput": true,
-    "audioInput": true,
-    "videoInput": true,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 65536,
-    "maxOutput": 16384,
-    "inputCost": 0.258,
-    "outputCost": 0.989
-  },
-  {
-    "model": "alibaba-cn/qwen3-vl-plus",
-    "imageInput": true,
-    "audioInput": false,
-    "videoInput": true,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 262144,
-    "maxOutput": 32768,
-    "inputCost": 0.143353,
-    "outputCost": 1.433525
-  },
-  {
-    "model": "alibaba-cn/qwen3.5-122b-a10b",
-    "imageInput": true,
-    "audioInput": false,
-    "videoInput": true,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 262144,
-    "maxOutput": 65536,
-    "inputCost": 0.119773,
-    "outputCost": 0.958184
-  },
-  {
-    "model": "alibaba-cn/qwen3.5-27b",
-    "imageInput": true,
-    "audioInput": false,
-    "videoInput": true,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 262144,
-    "maxOutput": 65536,
-    "inputCost": 0.08983,
-    "outputCost": 0.718638
-  },
-  {
-    "model": "alibaba-cn/qwen3.5-35b-a3b",
-    "imageInput": true,
-    "audioInput": false,
-    "videoInput": true,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 262144,
-    "maxOutput": 65536,
-    "inputCost": 0.059887,
-    "outputCost": 0.479092
-  },
-  {
-    "model": "alibaba-cn/qwen3.5-flash",
-    "imageInput": true,
-    "audioInput": false,
-    "videoInput": true,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 1000000,
-    "maxOutput": 65536,
-    "inputCost": 0.029,
-    "outputCost": 0.287
   },
   {
     "model": "alibaba-cn/qwen3.6-27b",
@@ -726,6 +546,7 @@ import { Agent } from "@mastra/core/agent";
 const agent = new Agent({
   id: "custom-agent",
   name: "custom-agent",
+  instructions: "You are a helpful assistant",
   model: {
     url: "https://dashscope.aliyuncs.com/compatible-mode/v1",
     id: "alibaba-cn/MiniMax-M2.5",
@@ -745,8 +566,9 @@ import { Agent } from "@mastra/core/agent";
 const agent = new Agent({
   id: "dynamic-agent",
   name: "Dynamic Agent",
+  instructions: "You are a helpful assistant",
   model: ({ requestContext }) => {
-    const useAdvanced = requestContext.task === "complex";
+    const useAdvanced = requestContext.get("task") === "complex";
     return useAdvanced
       ? "alibaba-cn/xiaomi/mimo-v2.6-pro-ultraspeed"
       : "alibaba-cn/MiniMax-M2.5";

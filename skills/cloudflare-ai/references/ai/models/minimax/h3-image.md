@@ -15,7 +15,7 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-![MiniMax logo](https://developers.cloudflare.com/_astro/minimax.B0Y99aoe.svg)
+![MiniMax logo](https://examples.aig.cloudflare.com/provider-icons/minimax/brand-93fa673a0daeb78f.svg)![MiniMax logo](https://examples.aig.cloudflare.com/provider-icons/minimax/brand-dark-7dcda19bc9b6dae8.svg)
 
 # MiniMax H3 Image
 
@@ -37,7 +37,14 @@ MiniMax's open-weight image model built on H3 for text-to-image, multi-reference
 | --- | --- |
 | Terms and License | [link ↗](https://platform.minimax.io/docs/guides/terms-of-service.md) |
 | More information | [link ↗](https://platform.minimax.io/docs/guides/image-generation.md) |
-| Pricing | <ul><li>Input text (per 1M tokens)$2.30</li><li>Input image (per 1M tokens)$1.50</li><li>Output image (per 1M tokens)$3.80</li></ul> |
+
+## Providers
+
+These providers serve this model, in order of preference. To choose providers for a request, use the provider ID with [multi-provider routing](https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/).
+
+| Provider | ID | Pricing |
+| --- | --- | --- |
+| ![](https://examples.aig.cloudflare.com/provider-icons/minimax/brand-93fa673a0daeb78f.svg)![](https://examples.aig.cloudflare.com/provider-icons/minimax/brand-dark-7dcda19bc9b6dae8.svg) [MiniMax ↗](https://www.minimaxi.com/) | `minimax` | <ul><li>Input image: $1.50 per 1M tokens</li><li>Input text: $2.30 per 1M tokens</li><li>Output image: $3.80 per 1M tokens</li></ul> |
 
 ## Usage
 

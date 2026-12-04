@@ -15,7 +15,7 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-![Qwen logo](https://developers.cloudflare.com/_astro/qwen.ByCZjtXU.svg)
+![Qwen logo](https://examples.aig.cloudflare.com/provider-icons/qwen/brand-d3b69343e435da67.svg)![Qwen logo](https://examples.aig.cloudflare.com/provider-icons/qwen/brand-dark-d3b69343e435da67.svg)
 
 # qwen3.8-27b
 

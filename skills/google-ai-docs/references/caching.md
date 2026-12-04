@@ -155,9 +155,16 @@ Gemini 4, Gemini 3.8 Flash, and Gemini 3.6 Flash apply their full discount acros
 
 Implicit caching is opportunistic and offers no guaranteed retention window or cost savings. Independent stateless requests that share an identical prefix (such as system instructions, tool definitions, and reference documents followed by different user messages) can share an implicit cache entry on Gemini 4 without extending a full earlier request.
 
-Implicit cache entries stay in memory (RAM), not on disk, and remain isolated to your project. Each entry has a best-effort time to live (TTL) of up to 24 hours, and the server evicts entries dynamically based on capacity and request routing. Because eviction is not predictable, sending priming or periodic keep-alive requests does not guarantee that a prefix stays cached. Send requests with shared prefixes close together in time.
+Implicit cache entries remain isolated to your project, with a best-effort time to live (TTL) of up to 24 hours in memory (RAM). The server evicts entries based on capacity and request routing, so priming or periodic keep-alive requests do not guarantee that a prefix stays cached. Send requests with shared prefixes close together in time.
 
-In-memory caching works with [zero data retention (ZDR)](/docs/zdr) because cached prefixes are never stored at rest. On the Interactions API, setting `store=False` opts out of server-side conversation storage while still using implicit caching.
+On Gemini 3 and earlier models, cached prefixes stay in RAM only. To increase cache hit rates, Gemini 4 models may store evicted prefixes in encrypted durable storage (SSD) for up to 12 hours. Durable storage adds no storage fee, and cache hits from SSD get the same 95% [cached input discount](/docs/pricing) as in-memory hits.
+
+Durable cache data uses Google default encryption, remains isolated to your project (never served to another project), and is never used to train models on Paid Services. Durable storage does not apply to projects with an approved zero data retention (ZDR) exception, which remain on in-memory (RAM-only) caching. See [Zero data retention](/docs/zdr#customer-data-retention-and-achieving-zero-data-retention) for details.
+
+{% callout type="note" %}
+  On the Interactions API, setting `store=False` opts out of server-side conversation storage while still using implicit caching, including durable storage on Gemini 4 models.
+
+{% /callout %}
 
 ## Prompt-prefix engineering for Gemini 4  {% id="prompt-prefix-engineering" %}
 
@@ -959,7 +966,7 @@ If `total_cached_tokens` is `0` or lower than expected, check these five causes 
 2. Changing `thinking_level` or structured output mode: Changing `thinking_level` invalidates 100% of the prefix because it serializes first. Toggling `response_format` JSON mode (or switching between schema and no-schema output) invalidates the prefix from Step 1 onward. Changing only the JSON schema keeps Steps 1 through 3 and prior turns cached, breaking the prefix right before the latest user turn.
 3. Mutating tools or `system_instruction`: Adding, removing, or reordering non-deferred `tools` busts both `system_instruction` and conversation history. Audit `system_instruction` and JSON tool schemas for timestamps, UUIDs, or unstable key order.
 4. Missing parameters on `previous_interaction_id` turns: Verify that every stateful follow-up resends the same `tools`, `system_instruction`, and `generation_config`.
-5. Short follow-up turns or cold traffic: When a follow-up adds fewer than 2,050 tokens, Gemini reprocesses the trailing 2,050 tokens at standard rates. Sparse requests may also land after in-memory cache eviction.
+5. Short follow-up turns or cold traffic: When a follow-up adds fewer than 2,050 tokens, Gemini reprocesses the trailing 2,050 tokens at standard rates. Sparse requests may also land after cache eviction.
 
 ## Best practices  {% id="best-practices" %}
 
@@ -967,12 +974,12 @@ If `total_cached_tokens` is `0` or lower than expected, check these five causes 
 * Keep `previous_interaction_id` turns consistent by resending identical `tools`, `system_instruction`, and `generation_config` on every turn.
 * Defer large tool libraries with `{"type": "tool_search"}` and `defer_loading: true` so loaded schemas append inline without invalidating your tool prefix.
 * Upload reusable documents, audio, and video once with the [Files API](/docs/files) and place file URIs before variable text in a consistent order.
-* Group requests that share a prefix close together in time to maximize hits before in-memory eviction.
+* Group requests that share a prefix close together in time to maximize hits before cache eviction.
 * Monitor `total_cached_tokens / total_input_tokens` in production logs to catch prompt edits that lower your cache hit rate.
 
 ## Limitations  {% id="limitations" %}
 
-* Best-effort retention: Implicit caches live in memory with a 24-hour maximum TTL and no cost-saving guarantee. Entries can evict earlier based on capacity and request routing, and priming or periodic keep-alive requests do not guarantee retention.
+* Best-effort retention: Implicit caches have a best-effort TTL of up to 24 hours in memory with no cost-saving guarantee. On Gemini 4 models, prefixes evicted from memory may stay in encrypted SSD durable storage with a best-effort TTL of up to 12 hours from creation. Entries can evict earlier from either layer based on capacity and request routing, and priming or periodic keep-alive requests do not guarantee retention.
 * Minimum token floor: Requests need at least 4,096 input tokens on Gemini 4 and Gemini 3 models, or 2,048 tokens on Gemini 2.5 models.
 * Trailing 2,050-token window on Gemini 4: Every request recomputes at least a trailing 2,050-token window at standard input rates. When a multi-turn follow-up adds fewer than 2,050 tokens, Gemini reprocesses the last 2,050 tokens of the prior turn at standard input rates.
 * No explicit caches on Gemini 4 or the Interactions API: To create explicit cache objects with custom TTLs, use Gemini 3 or Gemini 2.5 models on `generateContent`.

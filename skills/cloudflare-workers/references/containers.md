@@ -21,9 +21,17 @@ Enhance your Workers with serverless containers
 
 Available on Workers Paid plan
 
-Run code written in any programming language, built for any runtime, as part of apps built on [Workers](https://developers.cloudflare.com/workers).
+Run code written in any programming language, built for any runtime, as part of apps built on [Workers](https://developers.cloudflare.com/workers/).
 
-Deploy your container image to `Region:Earth` without worrying about managing infrastructure - just define your Worker and [`wrangler deploy`](https://developers.cloudflare.com/workers/wrangler/commands/general/#deploy).
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Deploy your container image to `Region:Earth` without worrying about managing infrastructure – just define your Worker and run [`cf deploy`](https://developers.cloudflare.com/cf/projects/#deploy).
+
+Wrangler
+
+Deploy your container image to `Region:Earth` without worrying about managing infrastructure – just define your Worker and run [`wrangler deploy`](https://developers.cloudflare.com/workers/wrangler/commands/workers/#deploy).
 
 With Containers you can run:
 
@@ -31,7 +39,77 @@ With Containers you can run:
 - Applications and libraries that require a full filesystem, specific runtime, or Linux-like environment
 - Existing applications and tools that have been distributed as container images
 
-Container instances are spun up on-demand and controlled by code you write in your [Worker](https://developers.cloudflare.com/workers). Instead of chaining together API calls or writing Kubernetes operators, you just write TypeScript or JavaScript.
+Container instances are spun up on-demand and controlled by code you write in your [Worker](https://developers.cloudflare.com/workers/). Instead of chaining together API calls or writing Kubernetes operators, you just write TypeScript or JavaScript.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*src/index.jsjs*
+
+```js
+import { DurableObject } from "cloudflare:workers";
+import { rewriteRequestForContainer, startAndWaitForPort } from "./utils";
+
+export class MyContainer extends DurableObject {
+	async fetch(request) {
+		const container = this.ctx.container;
+		await startAndWaitForPort(container, {
+			port: 4000,
+			inactivityTimeout: 10 * 60 * 1000,
+		});
+
+		const forwarded = rewriteRequestForContainer(request);
+		const response = await container.getTcpPort(4000).fetch(forwarded);
+		return response;
+	}
+}
+
+export default {
+	async fetch(request, _env, ctx) {
+		const containerRequest = request.clone();
+		const { "session-id": sessionId } = await request.json();
+		return ctx.exports.MyContainer.getByName(sessionId).fetch(containerRequest);
+	},
+};
+```
+
+*src/index.tsts*
+
+```ts
+import { DurableObject } from "cloudflare:workers";
+import { rewriteRequestForContainer, startAndWaitForPort } from "./utils";
+
+export class MyContainer extends DurableObject<Env> {
+	async fetch(request: Request): Promise<Response> {
+		const container = this.ctx.container!;
+		await startAndWaitForPort(container, {
+			port: 4000,
+			inactivityTimeout: 10 * 60 * 1000,
+		});
+
+		const forwarded = rewriteRequestForContainer(request);
+		const response = await container.getTcpPort(4000).fetch(forwarded);
+		return response;
+	}
+}
+
+export default {
+	async fetch(
+		request: Request,
+		_env: Env,
+		ctx: ExecutionContext,
+	): Promise<Response> {
+		const containerRequest = request.clone();
+		const { "session-id": sessionId } = await request.json<{
+			"session-id": string;
+		}>();
+		return ctx.exports.MyContainer.getByName(sessionId).fetch(containerRequest);
+	},
+} satisfies ExportedHandler<Env>;
+```
+
+Wrangler
 
 *src/index.jsjs*
 
@@ -185,13 +263,48 @@ export async function startAndWaitForPort(
 }
 ```
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { defineConfig, defineContainer, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+const myContainer = defineContainer({
+name: "my-container",
+image: { dockerfile: "./Dockerfile" },
+maxInstances: 5,
+});
+
+export default defineConfig({
+worker: {
+	name: "container-starter",
+	entrypoint,
+	// Set this to today's date
+	compatibilityDate: "2026-12-04",
+	exports: {
+		MyContainer: exports.durableObject({
+			storage: "sqlite",
+			container: myContainer,
+		}),
+	},
+},
+containers: [myContainer],
+});
+```
+
+Wrangler
+
 ```jsonc
 {
 	"name": "container-starter",
 	"main": "src/index.ts",
 	"upload_source_maps": true,
 	// Set this to today's date
-	"compatibility_date": "2026-11-25",
+	"compatibility_date": "2026-12-04",
 	"containers": [
 		{
 			"class_name": "MyContainer",
@@ -221,7 +334,7 @@ name = "container-starter"
 main = "src/index.ts"
 upload_source_maps = true
 # Set this to today's date
-compatibility_date = "2026-11-25"
+compatibility_date = "2026-12-04"
 
 [[containers]]
 class_name = "MyContainer"
@@ -257,7 +370,7 @@ See Examples
 
 [Local development](https://developers.cloudflare.com/containers/guides/local-dev/)
 
-Run your Worker and container together with `wrangler dev` or `vite dev` before you deploy.
+Run your Worker and container together with `cf dev`, `wrangler dev`, or `vite dev` before you deploy.
 
 Develop locally
 
@@ -291,9 +404,9 @@ How a container is scheduled, started, routed, and shut down.
 
 Instance counts, image size, and other platform limits.
 
-### [Wrangler](https://developers.cloudflare.com/workers/wrangler/commands/containers/#containers)
+### [CLI commands](https://developers.cloudflare.com/workers/wrangler/commands/containers/)
 
-CLI commands for images and containers.
+Cloudflare CLI (`cf`) and Wrangler commands for images and containers.
 
 ### [APIs](https://developers.cloudflare.com/containers/api/)
 
@@ -305,7 +418,7 @@ Route a gRPC stream through Spectrum and Workers to a Container.
 
 ### [SSH](https://developers.cloudflare.com/containers/guides/ssh/)
 
-Connect to running container instances with SSH through Wrangler.
+Connect to running container instances with SSH through `cf` or Wrangler.
 
 ### [Containers Discord](https://discord.cloudflare.com)
 
@@ -320,5 +433,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"WebPage","@id":"https://developers.cloudflare.com/containers/#page","headline":"Containers","description":"Run serverless containers alongside Workers to handle resource-intensive workloads, custom runtimes, and existing container images on Cloudflare.","url":"https://developers.cloudflare.com/containers/","inLanguage":"en","image":"https://developers.cloudflare.com/containers/og.png?v=9068707d88e89d36","dateModified":"2026-11-19","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"WebPage","@id":"https://developers.cloudflare.com/containers/#page","headline":"Containers","description":"Run serverless containers alongside Workers to handle resource-intensive workloads, custom runtimes, and existing container images on Cloudflare.","url":"https://developers.cloudflare.com/containers/","inLanguage":"en","image":"https://developers.cloudflare.com/containers/og.png?v=9068707d88e89d36","dateModified":"2026-12-03","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

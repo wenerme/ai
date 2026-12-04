@@ -22,6 +22,8 @@ Use this guide when a Mesh node or client device is offline, a Mesh IP does not 
 ## Identify the failing connection
 
 1. In the Cloudflare dashboard, go to **Networking** > **Mesh**. Check the source and destination participant status and record the destination Mesh IP. [Go to **Mesh** ↗](https://dash.cloudflare.com/?to=/:account/mesh)
+
+   To check a Mesh node's status with the [Cloudflare CLI](https://developers.cloudflare.com/cf/), run `cf mesh nodes list --is-deleted false` or `cf mesh nodes get <NODE_ID>`. A node that can serve traffic reports a `status` of `healthy`.
 2. From the source device, test a service that you know is listening on the destination. For example, test SSH on TCP port `22`. On macOS or Linux, install `nc` if it is not already available:
 
    ```sh

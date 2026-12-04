@@ -130,37 +130,6 @@ LIMIT 20
 
 ---
 
-## WHERE clause issues
-
-### JSON object filtering
-
-**Error**: `unsupported binary operator` or `Error during planning: could not parse compound`
-
-**Problem**: JSON functions are not yet implemented. You cannot filter on fields inside JSON objects using JSON path operators.
-
-```sql
--- Invalid - JSON path operators not supported
-SELECT * FROM my_namespace.requests WHERE json_data->>'level' = 'error'
-
--- Valid - Filter on the entire JSON column
-SELECT * FROM my_namespace.logs WHERE json_data IS NOT NULL LIMIT 100
-```
-
-**Solution**:
-
-- Denormalize frequently queried JSON fields into separate columns.
-- Filter on the entire JSON field, and handle parsing in your application.
-
-Note
-
-Struct columns are supported and can be filtered using bracket notation. Refer to [Complex types](https://developers.cloudflare.com/basin-sql/sql-reference/complex-types/) for details.
-
-```sql
-SELECT * FROM my_namespace.products WHERE pricing['price'] > 50 LIMIT 100
-```
-
----
-
 ## LIMIT clause issues
 
 ### Invalid limit values
@@ -252,5 +221,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/basin-sql/troubleshooting/#page","headline":"Troubleshooting guide","description":"Troubleshoot common Basin SQL errors including query structure, type, and timeout issues.","url":"https://developers.cloudflare.com/basin-sql/troubleshooting/","inLanguage":"en","image":"https://developers.cloudflare.com/basin-sql/troubleshooting/og.png?v=30db96d89482c7e7","dateModified":"2026-10-21","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["SQL"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/basin-sql/troubleshooting/#page","headline":"Troubleshooting guide","description":"Troubleshoot common Basin SQL errors including query structure, type, and timeout issues.","url":"https://developers.cloudflare.com/basin-sql/troubleshooting/","inLanguage":"en","image":"https://developers.cloudflare.com/basin-sql/troubleshooting/og.png?v=30db96d89482c7e7","dateModified":"2026-12-03","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["SQL"]}
 ```

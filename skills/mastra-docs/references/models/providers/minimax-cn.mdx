@@ -5,7 +5,7 @@ description: "Browse MiniMax (minimax.cn) model IDs, capabilities, context windo
 
 # [MiniMax (minimax.cn) logo]MiniMax (minimax.cn)
 
-Access 8 MiniMax (minimax.cn) models through Mastra's model router. Authentication is handled automatically using the `MINIMAX_API_KEY` environment variable.
+Access 9 MiniMax (minimax.cn) models through Mastra's model router. Authentication is handled automatically using the `MINIMAX_API_KEY` environment variable.
 
 Learn more in the [MiniMax (minimax.cn) documentation](https://platform.minimax.cn/docs/guides/quickstart-preparation).
 
@@ -28,7 +28,7 @@ const response = await agent.generate("Hello!");
 
 // Stream a response
 const stream = await agent.stream("Tell me a story");
-for await (const chunk of stream) {
+for await (const chunk of stream.textStream) {
   console.log(chunk);
 }
 ```
@@ -62,6 +62,18 @@ for await (const chunk of stream) {
     "maxOutput": 524288,
     "inputCost": 0.1494,
     "outputCost": 0.5976
+  },
+  {
+    "model": "minimax-cn/MiniMax-M4",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1000000,
+    "maxOutput": 262144,
+    "inputCost": 0.7491,
+    "outputCost": 2.9963
   }
 ]}
 />
@@ -78,6 +90,7 @@ import { Agent } from "@mastra/core/agent";
 const agent = new Agent({
   id: "custom-agent",
   name: "custom-agent",
+  instructions: "You are a helpful assistant",
   model: {
     url: "https://api.minimax.cn/anthropic/v1",
     id: "minimax-cn/MiniMax-M2",
@@ -97,10 +110,11 @@ import { Agent } from "@mastra/core/agent";
 const agent = new Agent({
   id: "dynamic-agent",
   name: "Dynamic Agent",
+  instructions: "You are a helpful assistant",
   model: ({ requestContext }) => {
-    const useAdvanced = requestContext.task === "complex";
+    const useAdvanced = requestContext.get("task") === "complex";
     return useAdvanced
-      ? "minimax-cn/MiniMax-M3.1-Flash"
+      ? "minimax-cn/MiniMax-M4"
       : "minimax-cn/MiniMax-M2";
   }
 });

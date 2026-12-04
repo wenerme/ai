@@ -265,12 +265,17 @@ You can also use component context to [reference versioned resources](examples.m
 
 ### Component `spec` section
 
+- Maximum size of the `spec` section [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276904) in GitLab 19.7.
+
 The `spec` section in a component template defines the component's configuration and inputs.
 You can use the following keywords in the `spec` section:
 
 - [`description`](../yaml/_index.md#specdescription): Provide a short description of the component that is displayed in the CI/CD Catalog.
 - [`inputs`](../yaml/_index.md#specinputs): Define input parameters for users to customize component configuration.
 - [`component`](../yaml/_index.md#speccomponent): Declare which component context fields to make available for interpolation (like `name`, `sha`, `version`, and `reference`).
+
+The `spec` section of a component must be 256 KiB or smaller.
+If the `spec` section is larger, you cannot publish a new release of the component project.
 
 > [!note]
 > You cannot use [`spec:include`](../yaml/_index.md#specinclude) in components.

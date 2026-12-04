@@ -15,11 +15,11 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-l
+![Lightricks logo](https://examples.aig.cloudflare.com/provider-icons/lightricks/brand-0e1fe45fb5742ffa.svg)![Lightricks logo](https://examples.aig.cloudflare.com/provider-icons/lightricks/brand-dark-29f56d8b6b5fda6f.svg)
 
 # LTX-2.5 Fast
 
-Text-to-Video • lightricks
+Text-to-Video • Lightricks
 
 Model ID
 
@@ -36,7 +36,14 @@ Lightricks LTX-2.5 Fast is a fast video generation model for text-to-video and i
 | Model Info | |
 | --- | --- |
 | More information | [link ↗](https://docs.ltx.io/api-documentation/api-reference/video-generation/text-to-video) |
-| Pricing | <ul><li>Default (per second)$0.09</li><li>@720p (per second)$0.09</li><li>@1080p (per second)$0.15</li><li>@2k (per second)$0.19</li><li>@4k (per second)$0.37</li></ul> |
+
+## Providers
+
+These providers serve this model, in order of preference. To choose providers for a request, use the provider ID with [multi-provider routing](https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/).
+
+| Provider | ID | Pricing |
+| --- | --- | --- |
+| ![](https://examples.aig.cloudflare.com/provider-icons/lightricks/brand-0e1fe45fb5742ffa.svg)![](https://examples.aig.cloudflare.com/provider-icons/lightricks/brand-dark-29f56d8b6b5fda6f.svg) [Lightricks ↗](https://www.lightricks.com/) | `lightricks` | <ul><li>default: $0.09</li><li>1080p: $0.15</li><li>2k: $0.19</li><li>4k: $0.37</li><li>720p: $0.09</li></ul> |
 
 ## Usage
 

@@ -39,808 +39,787 @@ In this section, you'll find additional details regarding the WebSockets API.
 
 ## Data Models  {% id="data-models" %}
 
-### ActivityEnd  {% id="BidiGenerateContentRealtimeInput.ActivityEnd" %}
+### ActivityEnd  {% id="ActivityEnd" %}
 
 Marks the end of user activity.
 
-This type has no fields.
-
 ### ActivityHandling  {% id="ActivityHandling" %}
 
-The different ways of handling user activity.
+**Possible values:**
 
-{% table %}
-  * Value
-  * Description
+- `ACTIVITY_HANDLING_UNSPECIFIED`: If unspecified, the default behavior is `START_OF_ACTIVITY_INTERRUPTS`.
+- `START_OF_ACTIVITY_INTERRUPTS`: If true, start of activity will interrupt the model's response (also called "barge in"). The model's current response will be cut-off in the moment of the interruption. This is the default behavior.
+- `NO_INTERRUPTION`: The model's response will not be interrupted.
 
-  ---
-
-  * `ACTIVITY_HANDLING_UNSPECIFIED`
-  * If unspecified, the default behavior is `START_OF_ACTIVITY_INTERRUPTS`.
-
-  ---
-
-  * `START_OF_ACTIVITY_INTERRUPTS`
-  * If true, start of activity will interrupt the model's response (also called "barge in"). The model's current response will be cut-off in the moment of the interruption. This is the default behavior.
-
-  ---
-
-  * `NO_INTERRUPTION`
-  * The model's response will not be interrupted.
-{% /table %}
-
-### ActivityStart  {% id="BidiGenerateContentRealtimeInput.ActivityStart" %}
+### ActivityStart  {% id="ActivityStart" %}
 
 Marks the start of user activity.
-
-This type has no fields.
 
 ### AudioTranscriptionConfig  {% id="AudioTranscriptionConfig" %}
 
 The audio transcription configuration.
 
-{% table %}
-  * Field
-  * Type
-  * Description
+**Properties:**
 
-  ---
+{% section class="api-ref-property-list" %}
+  **languageCodes**: `string array`
 
-  * `languageCodes[]`
-  * `string`
-  * Optional. BCP-47 language codes providing hints about the languages present in the audio. If omitted or empty, defaults to automatic language detection.
+  Optional. BCP-47 language codes providing hints about the languages present in the audio. If omitted or empty, defaults to automatic language detection.
 
-  ---
+  {% hr /%}
 
-  * `customVocabulary[]`
-  * `string`
-  * Optional. A list of custom vocabulary phrases to bias the speech recognition model toward recognizing specific terms (product names, proper nouns, jargon).
+  **customVocabulary**: `string array`
 
-  ---
+  Optional. A list of custom vocabulary phrases to bias the speech recognition model toward recognizing specific terms (product names, proper nouns, jargon).
 
-  * `wordTimestamp`
-  * `bool`
-  * Optional. Configures word-level timestamp generation.
+  {% hr /%}
 
-  ---
+  **wordTimestamp**: `boolean`
 
-  * `diarization`
-  * `bool`
-  * Optional. Configures speaker diarization.
+  Optional. Configures word-level timestamp generation.
 
-  ---
+  {% hr /%}
 
-  * `sourceText`
-  * `string`
-  * Optional. The source text to be edited or rewritten via voice instructions. When provided in `SMART` mode, the model evaluates the audio input against this text and emits the complete replacement text in the candidate response rather than appending to it.
+  **diarization**: `boolean`
 
-  ---
+  Optional. Configures speaker diarization.
 
-  * `mode`
-  * [`Mode`](/api-reference/live#AudioTranscriptionConfig.Mode)
-  * Optional. Configures transcription mode. Supported values: `VERBATIM`, `SMART`. If unspecified, defaults to `VERBATIM` transcription. In `SMART` mode, the model performs disfluency removal (eliminating filler words, repetitions, and false starts), light grammatical cleanup, automatic formatting (paragraphs, bullet points, numbered lists), and minor user edits (inline self-corrections). Timestamps and diarization are incompatible with mode `SMART`.
-{% /table %}
+  {% hr /%}
 
-### Mode  {% id="AudioTranscriptionConfig.Mode" %}
+  **sourceText**: `string`
 
-Transcription mode.
+  Optional. The source text to be edited or rewritten via voice instructions. When provided in `SMART` mode, the model evaluates the audio input against this text and emits the complete replacement text in the candidate response rather than appending to it.
 
-{% table %}
-  * Value
-  * Description
+  {% hr /%}
 
-  ---
+  {% details %}
+  {% summary %}
+  **mode**: `string enum`
 
-  * `MODE_UNSPECIFIED`
-  * Unspecified transcription mode.
+  Optional. Configures transcription mode. Supported values: `VERBATIM`, `SMART`. If unspecified, defaults to `VERBATIM` transcription. In `SMART` mode, the model performs disfluency removal (eliminating filler words, repetitions, and false starts), light grammatical cleanup, automatic formatting (paragraphs, bullet points, numbered lists), and minor user edits (inline self-corrections). Timestamps and diarization are incompatible with mode `SMART`.
 
-  ---
+  {% /summary %}
 
-  * `VERBATIM`
-  * Verbatim transcription mode.
+  Possible values:
 
-  ---
+  - `MODE_UNSPECIFIED`: Unspecified transcription mode.
+  - `VERBATIM`: Verbatim transcription mode.
+  - `SMART`: Smart transcription mode.
 
-  * `SMART`
-  * Smart transcription mode.
-{% /table %}
+  {% /details %}
 
-### AutomaticActivityDetection  {% id="RealtimeInputConfig.AutomaticActivityDetection" %}
+{% /section %}
+
+### AutomaticActivityDetection  {% id="AutomaticActivityDetection" %}
 
 Configures automatic detection of activity.
 
-{% table %}
-  * Field
-  * Type
-  * Description
+**Properties:**
 
-  ---
+{% section class="api-ref-property-list" %}
+  **disabled**: `boolean`
 
-  * `disabled`
-  * `bool`
-  * Optional. If enabled (the default), detected voice and text input count as activity. If disabled, the client must send activity signals.
+  Optional. If enabled (the default), detected voice and text input count as activity. If disabled, the client must send activity signals.
 
-  ---
+  {% hr /%}
 
-  * `startOfSpeechSensitivity`
-  * [`StartSensitivity`](/api-reference/live#RealtimeInputConfig.AutomaticActivityDetection.StartSensitivity)
-  * Optional. Determines how likely speech is to be detected.
+  {% details %}
+  {% summary %}
+  **startOfSpeechSensitivity**: `string enum`
 
-  ---
+  Optional. Determines how likely speech is to be detected.
 
-  * `prefixPaddingMs`
-  * `int32`
-  * Optional. The required duration of detected speech before start-of-speech is committed. The lower this value, the more sensitive the start-of-speech detection is and shorter speech can be recognized. However, this also increases the probability of false positives.
+  {% /summary %}
 
-  ---
+  Possible values:
 
-  * `endOfSpeechSensitivity`
-  * [`EndSensitivity`](/api-reference/live#RealtimeInputConfig.AutomaticActivityDetection.EndSensitivity)
-  * Optional. Determines how likely detected speech is ended.
+  - `START_SENSITIVITY_UNSPECIFIED`: The default is START_SENSITIVITY_HIGH.
+  - `START_SENSITIVITY_HIGH`: Automatic detection will detect the start of speech more often.
+  - `START_SENSITIVITY_LOW`: Automatic detection will detect the start of speech less often.
 
-  ---
+  {% /details %}
 
-  * `silenceDurationMs`
-  * `int32`
-  * Optional. The required duration of detected non-speech (e.g. silence) before end-of-speech is committed. The larger this value, the longer speech gaps can be without interrupting the user's activity but this will increase the model's latency.
-{% /table %}
+  {% hr /%}
+
+  **prefixPaddingMs**: `integer`
+
+  Optional. The required duration of detected speech before start-of-speech is committed. The lower this value, the more sensitive the start-of-speech detection is and shorter speech can be recognized. However, this also increases the probability of false positives.
+
+  {% hr /%}
+
+  {% details %}
+  {% summary %}
+  **endOfSpeechSensitivity**: `string enum`
+
+  Optional. Determines how likely detected speech is ended.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `END_SENSITIVITY_UNSPECIFIED`: The default is END_SENSITIVITY_HIGH.
+  - `END_SENSITIVITY_HIGH`: Automatic detection ends speech more often.
+  - `END_SENSITIVITY_LOW`: Automatic detection ends speech less often.
+
+  {% /details %}
+
+  {% hr /%}
+
+  **silenceDurationMs**: `integer`
+
+  Optional. The required duration of detected non-speech (e.g. silence) before end-of-speech is committed. The larger this value, the longer speech gaps can be without interrupting the user's activity but this will increase the model's latency.
+
+{% /section %}
 
 ### BidiGenerateContentClientContent  {% id="BidiGenerateContentClientContent" %}
 
-Incremental update of the current conversation delivered from the client. All of the content here is unconditionally appended to the conversation history and used as part of the prompt to the model to generate content.
+Incremental update of the current conversation delivered from the client.
+All of the content here is unconditionally appended to the conversation
+history and used as part of the prompt to the model to generate content.
 
-For conversational Live models, a message here interrupts any current model generation. For TTS models, `turn_complete = false` queues text, style, and speed without interrupting active audio generation, and `turn_complete = true` flushes the turn.
+A message here will interrupt any current model generation.
 
-{% table %}
-  * Field
-  * Type
-  * Description
+**Properties:**
 
-  ---
+{% section class="api-ref-property-list" %}
+  **turns**: [`Content`](/api-reference/generate-content#Resource:Content) `array`
 
-  * `turns[]`
-  * [`Content`](/api-reference/generate-content#Resource:Content)
-  *     Optional. The content appended to the current conversation with the model.
+  Optional. The content appended to the current conversation with the model. For single-turn queries, this is a single instance. For multi-turn queries, this is a repeated field that contains conversation history and the latest request.
 
-    For single-turn queries, this is a single instance. For multi-turn queries, this is a repeated field that contains conversation history and the latest request.
+  {% hr /%}
 
+  **turnComplete**: `boolean`
 
-  ---
+  Optional. If true, indicates that the server content generation should start with the currently accumulated prompt. Otherwise, the server awaits additional messages before starting generation.
 
-  * `turnComplete`
-  * `bool`
-  * Optional. If true, indicates that the server content generation should start with the currently accumulated prompt. Otherwise, the server awaits additional messages before starting generation.
-{% /table %}
+{% /section %}
 
 ### BidiGenerateContentRealtimeInput  {% id="BidiGenerateContentRealtimeInput" %}
 
 User input that is sent in real time.
 
-The different modalities (audio, video and text) are handled as concurrent streams. The ordering across these streams is not guaranteed.
+The different modalities (audio, video and text) are handled as concurrent
+streams. The ordering across these streams is not guaranteed.
 
-This is different from [`BidiGenerateContentClientContent`](/api-reference/live#BidiGenerateContentClientContent) in a few ways:
+This is different from BidiGenerateContentClientContent in a few ways:
 
-- Can be sent continuously without interruption to model generation.
-- If there is a need to mix data interleaved across the [`BidiGenerateContentClientContent`](/api-reference/live#BidiGenerateContentClientContent) and the [`BidiGenerateContentRealtimeInput`](/api-reference/live#BidiGenerateContentRealtimeInput), the server attempts to optimize for best response, but there are no guarantees.
-- End of turn is not explicitly specified, but is rather derived from user activity (for example, end of speech).
-- Even before the end of turn, the data is processed incrementally to optimize for a fast start of the response from the model.
+* Can be sent continuously without interruption to model generation.
 
-{% table %}
-  * Field
-  * Type
-  * Description
+* If there is a need to mix data interleaved across the
+  BidiGenerateContentClientContent and the
+  BidiGenerateContentRealtimeInput, the server attempts to optimize for
+  best response, but there are no guarantees.
 
-  ---
+* End of turn is not explicitly specified, but is rather derived from user
+  activity (for example, end of speech).
 
-  * `mediaChunks[]`
-  * [`Blob`](/api-reference/generate-content)
-  *     Optional. Inlined bytes data for media input. Multiple `mediaChunks` are not supported, all but the first will be ignored.
-
-    DEPRECATED: Use one of `audio`, `video`, or `text` instead.
+* Even before the end of turn, the data is processed incrementally
+  to optimize for a fast start of the response from the model.
 
 
-  ---
+**Properties:**
 
-  * `audio`
-  * [`Blob`](/api-reference/generate-content)
-  * Optional. These form the realtime audio input stream.
+{% section class="api-ref-property-list" %}
+  **mediaChunks**: [`Blob`](/api-reference/generate-content) `array`
 
-  ---
+  Optional. Inlined bytes data for media input. Multiple `mediaChunks` are not supported, all but the first will be ignored. DEPRECATED: Use one of `audio`, `video`, or `text` instead.
 
-  * `video`
-  * [`Blob`](/api-reference/generate-content)
-  * Optional. These form the realtime video input stream.
+  {% hr /%}
 
-  ---
+  **audio**: [`Blob`](/api-reference/generate-content)
 
-  * `activityStart`
-  * [`ActivityStart`](/api-reference/live#BidiGenerateContentRealtimeInput.ActivityStart)
-  * Optional. Marks the start of user activity. This can only be sent if automatic (i.e. server-side) activity detection is disabled.
+  Optional. These form the realtime audio input stream.
 
-  ---
+  {% hr /%}
 
-  * `activityEnd`
-  * [`ActivityEnd`](/api-reference/live#BidiGenerateContentRealtimeInput.ActivityEnd)
-  * Optional. Marks the end of user activity. This can only be sent if automatic (i.e. server-side) activity detection is disabled.
+  **audioStreamEnd**: `boolean`
 
-  ---
+  Optional. Indicates that the audio stream has ended, e.g. because the microphone was turned off. This should only be sent when automatic activity detection is enabled (which is the default). The client can reopen the stream by sending an audio message.
 
-  * `mediaResolution`
-  * [`MediaResolution`](/api-reference/generate-content)
-  * Optional. The media resolution to use. If not specified, `setup.generationConfig.mediaResolution` is used or a default if the setup is not provided.
+  {% hr /%}
 
-  ---
+  **video**: [`Blob`](/api-reference/generate-content)
 
-  * `audioStreamEnd`
-  * `bool`
-  *     Optional. Indicates that the audio stream has ended, e.g. because the microphone was turned off.
+  Optional. These form the realtime video input stream.
 
-    This should only be sent when automatic activity detection is enabled (which is the default).
+  {% hr /%}
 
-    The client can reopen the stream by sending an audio message.
+  **text**: `string`
 
+  Optional. These form the realtime text input stream.
 
-  ---
+  {% hr /%}
 
-  * `text`
-  * `string`
-  * Optional. These form the realtime text input stream.
-{% /table %}
+  **activityStart**: [`ActivityStart`](/api-reference/live#ActivityStart)
+
+  Optional. Marks the start of user activity. This can only be sent if automatic (i.e. server-side) activity detection is disabled.
+
+  {% hr /%}
+
+  **activityEnd**: [`ActivityEnd`](/api-reference/live#ActivityEnd)
+
+  Optional. Marks the end of user activity. This can only be sent if automatic (i.e. server-side) activity detection is disabled.
+
+  {% hr /%}
+
+  **mediaResolution**: [`MediaResolution`](/api-reference/generate-content)
+
+  Optional. The media resolution to use. If not specified, `setup.generationConfig.mediaResolution` is used or a default if the setup is not provided.
+
+{% /section %}
 
 ### BidiGenerateContentServerContent  {% id="BidiGenerateContentServerContent" %}
 
-Incremental server update generated by the model in response to client messages.
+Incremental server update generated by the model in response to client
+messages.
 
-Content is generated as quickly as possible, and not in real time. Clients may choose to buffer and play it out in real time.
+Content is generated as quickly as possible, and not in real time. Clients
+may choose to buffer and play it out in real time.
 
-{% table %}
-  * Field
-  * Type
-  * Description
+**Properties:**
 
-  ---
+{% section class="api-ref-property-list" %}
+  **modelTurn**: [`Content`](/api-reference/generate-content#Resource:Content)
 
-  * `generationComplete`
-  * `bool`
-  *     Output only. If true, indicates that the model is done generating.
+  Output only. The content that the model has generated as part of the current conversation with the user.
 
-    When model is interrupted while generating there will be no 'generation_complete' message in interrupted turn, it will go through 'interrupted > turn_complete'.
+  {% hr /%}
 
-    When model assumes realtime playback there will be delay between generation_complete and turn_complete that is caused by model waiting for playback to finish.
+  **generationComplete**: `boolean`
 
+  Output only. If true, indicates that the model is done generating. When model is interrupted while generating there will be no 'generation_complete' message in interrupted turn, it will go through 'interrupted > turn_complete'. When model assumes realtime playback there will be delay between generation_complete and turn_complete that is caused by model waiting for playback to finish.
 
-  ---
+  {% hr /%}
 
-  * `turnComplete`
-  * `bool`
-  * Output only. If true, indicates that the model has completed its turn. Generation will only start in response to additional client messages. Note when playback status reporting is enabled, this is emitted only when the playback status indicates that the playback is done. Future playback status of the same generation will be ignored.
+  **turnComplete**: `boolean`
 
-  ---
+  Output only. If true, indicates that the model has completed its turn. Generation will only start in response to additional client messages. Note when playback status reporting is enabled, this is emitted only when the playback status indicates that the playback is done. Future playback status of the same generation will be ignored.
 
-  * `interrupted`
-  * `bool`
-  * Output only. If true, indicates that a client message has interrupted current model generation. If the client is playing out the content in real time, this is a good signal to stop and empty the current playback queue.
+  {% hr /%}
 
-  ---
+  **interrupted**: `boolean`
 
-  * `groundingMetadata`
-  * [`GroundingMetadata`](/api-reference/generate-content)
-  * Output only. Grounding metadata for the generated content.
+  Output only. If true, indicates that a client message has interrupted current model generation. If the client is playing out the content in real time, this is a good signal to stop and empty the current playback queue.
 
-  ---
+  {% hr /%}
 
-  * `inputTranscription`
-  * [`BidiGenerateContentTranscription`](/api-reference/live#BidiGenerateContentTranscription)
-  * Output only. Input audio transcription. The transcription is sent independently of the other server messages and there is no guaranteed ordering.
+  **groundingMetadata**: [`GroundingMetadata`](/api-reference/generate-content)
 
-  ---
+  Output only. Grounding metadata for the generated content.
 
-  * `interimInputTranscription`
-  * [`BidiGenerateContentTranscription`](/api-reference/live#BidiGenerateContentTranscription)
-  * Output only. Low latency transcription updated while the user is speaking. This field is subject to frequent updates.
+  {% hr /%}
 
-  ---
+  **inputTranscription**: [`BidiGenerateContentTranscription`](/api-reference/live#BidiGenerateContentTranscription)
 
-  * `outputTranscription`
-  * [`BidiGenerateContentTranscription`](/api-reference/live#BidiGenerateContentTranscription)
-  * Output only. Output audio transcription. These transcriptions are part of the Generation output of the server. The last output transcription of this turn is sent before either `generationComplete` or `interrupted`, which in turn are followed by `turnComplete`. There is no guaranteed exact ordering between transcriptions and other `modelTurn` output but the server tries to send the transcripts close to the corresponding audio output.
+  Output only. Input audio transcription. The transcription is sent independently of the other server messages and there is no guaranteed ordering.
 
-  ---
+  {% hr /%}
 
-  * `urlContextMetadata`
-  * [`UrlContextMetadata`](/api-reference/live#UrlContextMetadata)
-  * 
+  **interimInputTranscription**: [`BidiGenerateContentTranscription`](/api-reference/live#BidiGenerateContentTranscription)
 
-  ---
+  Output only. Low latency transcription updated while the user is speaking. This field is subject to frequent updates.
 
-  * `waitingForInput`
-  * `bool`
-  * Output only. If true, indicates that the model is not generating content because it is waiting for more input from the user, e.g. because it expects the user to continue talking.
+  {% hr /%}
 
-  ---
+  **outputTranscription**: [`BidiGenerateContentTranscription`](/api-reference/live#BidiGenerateContentTranscription)
 
-  * `interactionStatus`
-  * [`InteractionStatus`](/api-reference/live#BidiGenerateContentServerContent.InteractionStatus)
-  * Output only. The current activity status of the live session. Always sent alongside `turnComplete`.
+  Output only. Output audio transcription. These transcriptions are part of the Generation output of the server. The last output transcription of this turn is sent before either `generationComplete` or `interrupted`, which in turn are followed by `turnComplete`. There is no guaranteed exact ordering between transcriptions and other `modelTurn` output but the server tries to send the transcripts close to the corresponding audio output.
 
-  ---
+  {% hr /%}
 
-  * `modelTurn`
-  * [`Content`](/api-reference/generate-content#Resource:Content)
-  * Output only. The content that the model has generated as part of the current conversation with the user.
-{% /table %}
+  **urlContextMetadata**: [`UrlContextMetadata`](/api-reference/live#UrlContextMetadata)
+
+  {% hr /%}
+
+  **waitingForInput**: `boolean`
+
+  Output only. If true, indicates that the model is not generating content because it is waiting for more input from the user, e.g. because it expects the user to continue talking.
+
+  {% hr /%}
+
+  {% details %}
+  {% summary %}
+  **interactionStatus**: `string enum`
+
+  Output only. The current activity status of the live session. Always sent alongside `turnComplete`.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `INTERACTION_STATUS_UNSPECIFIED`: Unspecified interaction status.
+  - `IN_PROGRESS`: The server is still actively processing user input or running background reasoning. More model output may follow.
+  - `IDLE`: The server has completed all processing and background reasoning.
+
+  {% /details %}
+
+{% /section %}
 
 ### BidiGenerateContentServerMessage  {% id="BidiGenerateContentServerMessage" %}
 
 Response message for the BidiGenerateContent call.
 
-{% table %}
-  * Field
-  * Type
-  * Description
+**Properties:**
 
-  ---
+{% section class="api-ref-property-list" %}
+  {% details %}
+  {% summary %}
+  **messageType**: `Union type`
 
-  * `usageMetadata`
-  * [`UsageMetadata`](/api-reference/live#UsageMetadata)
-  * Output only. Usage metadata about the response(s).
+  The type of the message.
 
-  ---
+  {% /summary %}
 
-  * `voiceActivity`
-  * [`VoiceActivity`](/api-reference/live#VoiceActivity)
-  * Output only. Voice activity detected in audio stream.
-{% /table %}
+  Union field `messageType` can be only one of the following:
 
-Union field `messageType`. The type of the message. `messageType` can be only one of the following:
+  **setupComplete**: [`BidiGenerateContentSetupComplete`](/api-reference/live#BidiGenerateContentSetupComplete)
 
-{% table %}
-  * Field
-  * Type
-  * Description
+  Output only. Sent in response to a [`BidiGenerateContentSetup`](/api-reference/live#BidiGenerateContentSetup) message from the client when setup is complete.
 
-  ---
+  **serverContent**: [`BidiGenerateContentServerContent`](/api-reference/live#BidiGenerateContentServerContent)
 
-  * `setupComplete`
-  * [`BidiGenerateContentSetupComplete`](/api-reference/live#BidiGenerateContentSetupComplete)
-  * Output only. Sent in response to a `BidiGenerateContentSetup` message from the client when setup is complete.
+  Output only. Content generated by the model in response to client messages.
 
-  ---
+  **toolCall**: [`BidiGenerateContentToolCall`](/api-reference/live#BidiGenerateContentToolCall)
 
-  * `serverContent`
-  * [`BidiGenerateContentServerContent`](/api-reference/live#BidiGenerateContentServerContent)
-  * Output only. Content generated by the model in response to client messages.
+  Output only. Request for the client to execute the `functionCalls` and return the responses with the matching `id`s.
 
-  ---
+  **toolCallCancellation**: [`BidiGenerateContentToolCallCancellation`](/api-reference/live#BidiGenerateContentToolCallCancellation)
 
-  * `toolCall`
-  * [`BidiGenerateContentToolCall`](/api-reference/live#BidiGenerateContentToolCall)
-  * Output only. Request for the client to execute the `functionCalls` and return the responses with the matching `id`s.
+  Output only. Notification for the client that a previously issued `ToolCallMessage` with the specified `id`s should be cancelled.
 
-  ---
+  **goAway**: [`GoAway`](/api-reference/live#GoAway)
 
-  * `toolCallCancellation`
-  * [`BidiGenerateContentToolCallCancellation`](/api-reference/live#BidiGenerateContentToolCallCancellation)
-  * Output only. Notification for the client that a previously issued `ToolCallMessage` with the specified `id`s should be cancelled.
+  Output only. A notice that the server will soon disconnect.
 
-  ---
+  **sessionResumptionUpdate**: [`SessionResumptionUpdate`](/api-reference/live#SessionResumptionUpdate)
 
-  * `goAway`
-  * [`GoAway`](/api-reference/live#GoAway)
-  * Output only. A notice that the server will soon disconnect.
+  Output only. Update of the session resumption state.
 
-  ---
+  {% /details %}
 
-  * `sessionResumptionUpdate`
-  * [`SessionResumptionUpdate`](/api-reference/live#SessionResumptionUpdate)
-  * Output only. Update of the session resumption state.
-{% /table %}
+  {% hr /%}
+
+  **usageMetadata**: [`LiveUsageMetadata`](/api-reference/live#LiveUsageMetadata)
+
+  Output only. Usage metadata about the response(s).
+
+  {% hr /%}
+
+  **voiceActivity**: [`VoiceActivity`](/api-reference/live#VoiceActivity)
+
+  Output only. Voice activity detected in audio stream.
+
+{% /section %}
 
 ### BidiGenerateContentSetup  {% id="BidiGenerateContentSetup" %}
 
-Message to be sent in the first (and only in the first) `BidiGenerateContentClientMessage`. Contains configuration that will apply for the duration of the streaming RPC.
+Message to be sent in the first (and only in the first)
+`BidiGenerateContentClientMessage`. Contains configuration that will apply
+for the duration of the streaming RPC.
 
-Clients should wait for a `BidiGenerateContentSetupComplete` message before sending any additional messages.
+Clients should wait for a [`BidiGenerateContentSetupComplete`](/api-reference/live#BidiGenerateContentSetupComplete) message before
+sending any additional messages.
 
-{% table %}
-  * Field
-  * Type
-  * Description
+**Properties:**
 
-  ---
+{% section class="api-ref-property-list" %}
+  **model**: {% mark %}required{% /mark %} `string`
 
-  * `model`
-  * `string`
-  *     Required. The model's resource name. This serves as an ID for the Model to use.
+  The model's resource name. This serves as an ID for the Model to use. Format: `models/{model}`
 
-    Format: `models/{model}`
+  {% hr /%}
 
+  **generationConfig**: [`GenerationConfig`](/api-reference/generate-content)
 
-  ---
+  Optional. Generation config. The following fields are not supported:
 
-  * `generationConfig`
-  * [`GenerationConfig`](/api-reference/generate-content)
-  *     Optional. Generation config.
+  - `responseLogprobs`
+  - `responseMimeType`
+  - `logprobs`
+  - `responseSchema`
+  - `responseJsonSchema`
+  - `stopSequence`
+  - `skipResponseCache`
+  - `routingConfig`
+  - `audioTimestamp`
 
-    The following fields are not supported:
+  {% hr /%}
 
-    - `responseLogprobs`
-    - `responseMimeType`
-    - `logprobs`
-    - `responseSchema`
-    - `responseJsonSchema`
-    - `stopSequence`
-    - `skipResponseCache`
-    - `routingConfig`
-    - `audioTimestamp`
+  **systemInstruction**: [`Content`](/api-reference/generate-content#Resource:Content)
 
+  Optional. The user provided system instructions for the model. Note: Only text should be used in parts and content in each part will be in a separate paragraph.
 
-  ---
+  {% hr /%}
 
-  * `systemInstruction`
-  * [`Content`](/api-reference/generate-content#Resource:Content)
-  *     Optional. The user provided system instructions for the model.
+  **tools**: [`Tool`](/api-reference/generate-content#Resource:Tool) `array`
 
-    Note: Only text should be used in parts and content in each part will be in a separate paragraph.
+  Optional. A list of `Tools` the model may use to generate the next response. A [`Tool`](/api-reference/generate-content#Resource:Tool) is a piece of code that enables the system to interact with external systems to perform an action, or set of actions, outside of knowledge and scope of the model.
 
+  {% hr /%}
 
-  ---
+  **realtimeInputConfig**: [`RealtimeInputConfig`](/api-reference/live#RealtimeInputConfig)
 
-  * `tools[]`
-  * [`Tool`](/api-reference/generate-content#Resource:Tool)
-  *     Optional. A list of `Tools` the model may use to generate the next response.
+  Optional. Configures the handling of realtime input.
 
-    A `Tool` is a piece of code that enables the system to interact with external systems to perform an action, or set of actions, outside of knowledge and scope of the model.
+  {% hr /%}
 
+  **sessionResumption**: [`SessionResumptionConfig`](/api-reference/live#SessionResumptionConfig)
 
-  ---
+  Optional. Configures session resumption mechanism. If included, the server will send [`SessionResumptionUpdate`](/api-reference/live#SessionResumptionUpdate) messages.
 
-  * `realtimeInputConfig`
-  * [`RealtimeInputConfig`](/api-reference/live#RealtimeInputConfig)
-  * Optional. Configures the handling of realtime input.
+  {% hr /%}
 
-  ---
+  **contextWindowCompression**: [`ContextWindowCompressionConfig`](/api-reference/live#ContextWindowCompressionConfig)
 
-  * `sessionResumption`
-  * [`SessionResumptionConfig`](/api-reference/live#SessionResumptionConfig)
-  *     Optional. Configures session resumption mechanism.
+  Optional. Configures a context window compression mechanism. If included, the server will automatically reduce the size of the context when it exceeds the configured length.
 
-    If included, the server will send `SessionResumptionUpdate` messages.
+  {% hr /%}
 
+  **inputAudioTranscription**: [`AudioTranscriptionConfig`](/api-reference/live#AudioTranscriptionConfig)
 
-  ---
+  Optional. If set, enables transcription of voice input. The transcription aligns with the input audio language, if configured.
 
-  * `contextWindowCompression`
-  * [`ContextWindowCompressionConfig`](/api-reference/live#ContextWindowCompressionConfig)
-  *     Optional. Configures a context window compression mechanism.
+  {% hr /%}
 
-    If included, the server will automatically reduce the size of the context when it exceeds the configured length.
+  **outputAudioTranscription**: [`AudioTranscriptionConfig`](/api-reference/live#AudioTranscriptionConfig)
 
+  Optional. If set, enables transcription of the model's audio output. The transcription aligns with the language code specified for the output audio, if configured.
 
-  ---
+  {% hr /%}
 
-  * `inputAudioTranscription`
-  * [`AudioTranscriptionConfig`](/api-reference/live#AudioTranscriptionConfig)
-  * Optional. If set, enables transcription of voice input. The transcription aligns with the input audio language, if configured.
+  **proactivity**: [`ProactivityConfig`](/api-reference/live#ProactivityConfig)
 
-  ---
+  Optional. Configures the proactivity of the model. This allows the model to respond proactively to the input and to ignore irrelevant input.
 
-  * `outputAudioTranscription`
-  * [`AudioTranscriptionConfig`](/api-reference/live#AudioTranscriptionConfig)
-  * Optional. If set, enables transcription of the model's audio output. The transcription aligns with the language code specified for the output audio, if configured.
+  {% hr /%}
 
-  ---
+  **historyConfig**: [`HistoryConfig`](/api-reference/live#HistoryConfig)
 
-  * `proactivity`
-  * [`ProactivityConfig`](/api-reference/live#ProactivityConfig)
-  *     Optional. Configures the proactivity of the model.
+  Optional. Configures the exchange of history between the client and the server.
 
-    This allows the model to respond proactively to the input and to ignore irrelevant input.
+  {% hr /%}
 
+  **labels**: `object`
 
-  ---
+  Optional. Labels with user-defined metadata for the request. Optional. Labels must follow standard unified Cloud label requirements:
 
-  * `historyConfig`
-  * [`HistoryConfig`](/api-reference/live#HistoryConfig)
-  * Optional. Configures the exchange of history between the client and the server.
+  - Label keys must start with a letter.
+  - Label keys and values can be no longer than 63 characters (Unicode codepoints) and can only contain lowercase letters, numeric characters, underscores, and dashes.
+  - International characters are allowed.
 
-  ---
+  Usage:
 
-  * `labels`
-  * `map<string, string>`
-  *     Optional. Labels with user-defined metadata for the request.
+  - Safety identifiers from aggregators: Use the key `safety_identifier` (e.g. `{"safety_identifier": "user_session_123"}`)
 
-    Optional. Labels must follow standard unified Cloud label requirements: - Label keys must start with a letter. - Label keys and values can be no longer than 63 characters (Unicode codepoints) and can only contain lowercase letters, numeric characters, underscores, and dashes. - International characters are allowed.
-
-    Usage: - Safety identifiers from aggregators: Use the key `safety_identifier` (e.g. `{"safety_identifier": "user_session_123"}`)
-
-{% /table %}
+{% /section %}
 
 ### BidiGenerateContentSetupComplete  {% id="BidiGenerateContentSetupComplete" %}
 
-Sent in response to a `BidiGenerateContentSetup` message from the client.
-
-This type has no fields.
+Sent in response to a [`BidiGenerateContentSetup`](/api-reference/live#BidiGenerateContentSetup) message from the client.
 
 ### BidiGenerateContentToolCall  {% id="BidiGenerateContentToolCall" %}
 
-Request for the client to execute the `functionCalls` and return the responses with the matching `id`s.
+Request for the client to execute the `functionCalls` and return the
+responses with the matching `id`s.
 
-{% table %}
-  * Field
-  * Type
-  * Description
+**Properties:**
 
-  ---
+{% section class="api-ref-property-list" %}
+  **functionCalls**: [`FunctionCall`](/api-reference/generate-content) `array`
 
-  * `functionCalls[]`
-  * [`FunctionCall`](/api-reference/generate-content)
-  * Output only. The function call to be executed.
-{% /table %}
+  Output only. The function call to be executed.
+
+{% /section %}
 
 ### BidiGenerateContentToolCallCancellation  {% id="BidiGenerateContentToolCallCancellation" %}
 
-Notification for the client that a previously issued `ToolCallMessage` with the specified `id`s should not have been executed and should be cancelled. If there were side-effects to those tool calls, clients may attempt to undo the tool calls. This message occurs only in cases where the clients interrupt server turns.
+Notification for the client that a previously issued `ToolCallMessage`
+with the specified `id`s should not have been executed and should be
+cancelled. If there were side-effects to those tool calls, clients may
+attempt to undo the tool calls. This message occurs only in cases where the
+clients interrupt server turns.
 
-{% table %}
-  * Field
-  * Type
-  * Description
+**Properties:**
 
-  ---
+{% section class="api-ref-property-list" %}
+  **ids**: `string array`
 
-  * `ids[]`
-  * `string`
-  * Output only. The ids of the tool calls to be cancelled.
-{% /table %}
+  Output only. The ids of the tool calls to be cancelled.
+
+{% /section %}
 
 ### BidiGenerateContentToolResponse  {% id="BidiGenerateContentToolResponse" %}
 
-Client generated response to a `ToolCall` received from the server. Individual `FunctionResponse` objects are matched to the respective `FunctionCall` objects by the `id` field.
+Client generated response to a `ToolCall` received from the server.
+Individual [`FunctionResponse`](/api-reference/generate-content) objects are matched to the respective
+[`FunctionCall`](/api-reference/generate-content) objects by the `id` field.
 
-Note that in the unary and server-streaming GenerateContent APIs function calling happens by exchanging the `Content` parts, while in the bidi GenerateContent APIs function calling happens over these dedicated set of messages.
+Note that in the unary and server-streaming GenerateContent APIs function
+calling happens by exchanging the [`Content`](/api-reference/generate-content#Resource:Content) parts, while in the bidi
+GenerateContent APIs function calling happens over these dedicated set of
+messages.
 
-{% table %}
-  * Field
-  * Type
-  * Description
+**Properties:**
 
-  ---
+{% section class="api-ref-property-list" %}
+  **functionResponses**: [`FunctionResponse`](/api-reference/generate-content) `array`
 
-  * `functionResponses[]`
-  * [`FunctionResponse`](/api-reference/generate-content)
-  * Optional. The response to the function calls.
-{% /table %}
+  Optional. The response to the function calls.
+
+{% /section %}
 
 ### BidiGenerateContentTranscription  {% id="BidiGenerateContentTranscription" %}
 
 Transcription of audio (input or output).
 
-{% table %}
-  * Field
-  * Type
-  * Description
+**Properties:**
 
-  ---
+{% section class="api-ref-property-list" %}
+  **text**: `string`
 
-  * `text`
-  * `string`
-  * Transcription text.
+  Transcription text.
 
-  ---
+  {% hr /%}
 
-  * `languageCode`
-  * `string`
-  * The BCP-47 language code of the transcription.
+  **languageCode**: `string`
 
-  ---
+  The BCP-47 language code of the transcription.
 
-  * `startOffset`
-  * [`Duration`](https://protobuf.dev/reference/protobuf/google.protobuf/#duration)
-  * Optional. Start offset in time of the transcription relative to the start of the audio.
+  {% hr /%}
 
-  ---
+  **startOffset**: `string`
 
-  * `endOffset`
-  * [`Duration`](https://protobuf.dev/reference/protobuf/google.protobuf/#duration)
-  * Optional. End offset in time of the transcription relative to the start of the audio.
-{% /table %}
+  Optional. Start offset in time of the transcription relative to the start of the audio.
+
+  {% hr /%}
+
+  **endOffset**: `string`
+
+  Optional. End offset in time of the transcription relative to the start of the audio.
+
+{% /section %}
 
 ### ContextWindowCompressionConfig  {% id="ContextWindowCompressionConfig" %}
 
-Enables context window compression — a mechanism for managing the model's context window so that it does not exceed a given length.
+Enables context window compression — a mechanism for managing the model's
+context window so that it does not exceed a given length.
 
-Union field `compressionMechanism`. The context window compression mechanism used. `compressionMechanism` can be only one of the following:
+**Properties:**
 
-{% table %}
-  * Field
-  * Type
-  * Description
+{% section class="api-ref-property-list" %}
+  {% details %}
+  {% summary %}
+  **compressionMechanism**: `Union type`
 
-  ---
+  The context window compression mechanism used.
 
-  * `slidingWindow`
-  * [`SlidingWindow`](/api-reference/live#ContextWindowCompressionConfig.SlidingWindow)
-  * A sliding-window mechanism.
+  {% /summary %}
 
-  ---
+  Union field `compressionMechanism` can be only one of the following:
 
-  * `triggerTokens`
-  * `int64`
-  *     The number of tokens (before running a turn) required to trigger a context window compression.
+  **slidingWindow**: [`SlidingWindow`](/api-reference/live#SlidingWindow)
 
-    This can be used to balance quality against latency as shorter context windows may result in faster model responses. However, any compression operation will cause a temporary latency increase, so they should not be triggered frequently.
+  A sliding-window mechanism.
 
-    If not set, the default is 80% of the model's context window limit. This leaves 20% for the next user request/model response.
+  {% /details %}
 
-{% /table %}
+  {% hr /%}
 
-### EndSensitivity  {% id="RealtimeInputConfig.AutomaticActivityDetection.EndSensitivity" %}
+  **triggerTokens**: `string`
 
-Determines how end of speech is detected.
+  The number of tokens (before running a turn) required to trigger a context window compression. This can be used to balance quality against latency as shorter context windows may result in faster model responses. However, any compression operation will cause a temporary latency increase, so they should not be triggered frequently. If not set, the default is 80% of the model's context window limit. This leaves 20% for the next user request/model response.
 
-{% table %}
-  * Value
-  * Description
-
-  ---
-
-  * `END_SENSITIVITY_UNSPECIFIED`
-  * The default is END_SENSITIVITY_HIGH.
-
-  ---
-
-  * `END_SENSITIVITY_HIGH`
-  * Automatic detection ends speech more often.
-
-  ---
-
-  * `END_SENSITIVITY_LOW`
-  * Automatic detection ends speech less often.
-{% /table %}
+{% /section %}
 
 ### GoAway  {% id="GoAway" %}
 
 A notice that the server will soon disconnect.
 
-{% table %}
-  * Field
-  * Type
-  * Description
+**Properties:**
 
-  ---
+{% section class="api-ref-property-list" %}
+  **timeLeft**: `string`
 
-  * `timeLeft`
-  * [`Duration`](https://protobuf.dev/reference/protobuf/google.protobuf/#duration)
-  *     The remaining time before the connection will be terminated as ABORTED.
+  The remaining time before the connection will be terminated as ABORTED. This duration will never be less than a model-specific minimum, which will be specified together with the rate limits for the model.
 
-    This duration will never be less than a model-specific minimum, which will be specified together with the rate limits for the model.
-
-{% /table %}
+{% /section %}
 
 ### HistoryConfig  {% id="HistoryConfig" %}
 
 History configuration.
 
-This message is included in the session configuration as `BidiGenerateContentSetup.historyConfig`. Configures the exchange of history messages.
+This message is included in the session configuration as
+`BidiGenerateContentSetup.historyConfig`. Configures the exchange of
+history messages.
 
-{% table %}
-  * Field
-  * Type
-  * Description
+**Properties:**
 
-  ---
+{% section class="api-ref-property-list" %}
+  **initialHistoryInClientContent**: `boolean`
 
-  * `initialHistoryInClientContent`
-  * `bool`
-  * Optional. If true, after sending `setupComplete`, the server will wait and at first process `clientContent` messages until `turnComplete` is `true`. This initial history will not trigger a model call and may end with role `MODEL`. After `turnComplete` is `true`, the client can start the realtime conversation via `realtimeInput`.
-{% /table %}
+  Optional. If true, after sending `setupComplete`, the server will wait and at first process `clientContent` messages until `turnComplete` is `true`. This initial history will not trigger a model call and may end with role `MODEL`. After `turnComplete` is `true`, the client can start the realtime conversation via `realtimeInput`.
 
-### InteractionStatus  {% id="BidiGenerateContentServerContent.InteractionStatus" %}
+{% /section %}
 
-The different activity states of the live session. This field is always sent together with `turnComplete` to indicate whether the server has finished all processing.
+### LiveUsageMetadata  {% id="LiveUsageMetadata" %}
 
-{% table %}
-  * Value
-  * Description
+Usage metadata about response(s).
 
-  ---
+**Properties:**
 
-  * `INTERACTION_STATUS_UNSPECIFIED`
-  * Unspecified interaction status.
+{% section class="api-ref-property-list" %}
+  **promptTokenCount**: `integer`
 
-  ---
+  Output only. Number of tokens in the prompt. When `cachedContent` is set, this is still the total effective prompt size meaning this includes the number of tokens in the cached content.
 
-  * `IN_PROGRESS`
-  * The server is still actively processing user input or running background reasoning. More model output may follow.
+  {% hr /%}
 
-  ---
+  **cachedContentTokenCount**: `integer`
 
-  * `REQUIRES_ACTION`
-  * Deprecated: Use IDLE instead.
+  Number of tokens in the cached part of the prompt (the cached content)
 
-  ---
+  {% hr /%}
 
-  * `IDLE`
-  * The server has completed all processing and background reasoning.
-{% /table %}
+  **responseTokenCount**: `integer`
+
+  Output only. Total number of tokens across all the generated response candidates.
+
+  {% hr /%}
+
+  **toolUsePromptTokenCount**: `integer`
+
+  Output only. Number of tokens present in tool-use prompt(s).
+
+  {% hr /%}
+
+  **thoughtsTokenCount**: `integer`
+
+  Output only. Number of tokens of thoughts for thinking models.
+
+  {% hr /%}
+
+  **totalTokenCount**: `integer`
+
+  Output only. Total token count for the generation request (prompt + response candidates).
+
+  {% hr /%}
+
+  **promptTokensDetails**: [`ModalityTokenCount`](/api-reference/generate-content#Resource:ModalityTokenCount) `array`
+
+  Output only. List of modalities that were processed in the request input.
+
+  {% hr /%}
+
+  **cacheTokensDetails**: [`ModalityTokenCount`](/api-reference/generate-content#Resource:ModalityTokenCount) `array`
+
+  Output only. List of modalities of the cached content in the request input.
+
+  {% hr /%}
+
+  **responseTokensDetails**: [`ModalityTokenCount`](/api-reference/generate-content#Resource:ModalityTokenCount) `array`
+
+  Output only. List of modalities that were returned in the response.
+
+  {% hr /%}
+
+  **toolUsePromptTokensDetails**: [`ModalityTokenCount`](/api-reference/generate-content#Resource:ModalityTokenCount) `array`
+
+  Output only. List of modalities that were processed for tool-use request inputs.
+
+{% /section %}
 
 ### ProactivityConfig  {% id="ProactivityConfig" %}
 
 Config for proactivity features.
 
-{% table %}
-  * Field
-  * Type
-  * Description
+**Properties:**
 
-  ---
+{% section class="api-ref-property-list" %}
+  **proactiveAudio**: `boolean`
 
-  * `proactiveAudio`
-  * `bool`
-  * Optional. If enabled, the model can reject responding to the last prompt. For example, this allows the model to ignore out of context speech or to stay silent if the user did not make a request, yet.
+  Optional. If enabled, the model can reject responding to the last prompt. For example, this allows the model to ignore out of context speech or to stay silent if the user did not make a request, yet.
 
-  ---
+  {% hr /%}
 
-  * `proactiveVideo`
-  * `bool`
-  * Optional. If enabled, the system might trigger a generation on each received image. This requires that `proactiveAudio` is enabled. The rate of generation depends on the rate of incoming images and can cause a significant increase in cost.
-{% /table %}
+  **proactiveVideo**: `boolean`
+
+  Optional. If enabled, the system might trigger a generation on each received image. This requires that `proactiveAudio` is enabled. The rate of generation depends on the rate of incoming images and can cause a significant increase in cost.
+
+{% /section %}
 
 ### RealtimeInputConfig  {% id="RealtimeInputConfig" %}
 
 Configures the realtime input behavior in `BidiGenerateContent`.
 
-{% table %}
-  * Field
-  * Type
-  * Description
+**Properties:**
 
-  ---
+{% section class="api-ref-property-list" %}
+  **automaticActivityDetection**: [`AutomaticActivityDetection`](/api-reference/live#AutomaticActivityDetection)
 
-  * `automaticActivityDetection`
-  * [`AutomaticActivityDetection`](/api-reference/live#RealtimeInputConfig.AutomaticActivityDetection)
-  * Optional. If not set, automatic activity detection is enabled by default. If automatic voice detection is disabled, the client must send activity signals.
+  Optional. If not set, automatic activity detection is enabled by default. If automatic voice detection is disabled, the client must send activity signals.
 
-  ---
+  {% hr /%}
 
-  * `activityHandling`
-  * [`ActivityHandling`](/api-reference/live#ActivityHandling)
-  * Optional. Defines what effect activity has.
+  {% details %}
+  {% summary %}
+  **activityHandling**: [`ActivityHandling`](/api-reference/live#ActivityHandling)
 
-  ---
+  Optional. Defines what effect activity has.
 
-  * `turnCoverage`
-  * [`TurnCoverage`](/api-reference/live#RealtimeInputConfig.TurnCoverage)
-  * Optional. Defines which input is included in the user's turn.
+  {% /summary %}
 
-  ---
+  Possible values:
 
-  * `interimTranscriptTimestampEnabled`
-  * `bool`
-  * Optional. Configures interim transcript timestamps.
-{% /table %}
+  - `ACTIVITY_HANDLING_UNSPECIFIED`: If unspecified, the default behavior is `START_OF_ACTIVITY_INTERRUPTS`.
+  - `START_OF_ACTIVITY_INTERRUPTS`: If true, start of activity will interrupt the model's response (also called "barge in"). The model's current response will be cut-off in the moment of the interruption. This is the default behavior.
+  - `NO_INTERRUPTION`: The model's response will not be interrupted.
+
+  {% /details %}
+
+  {% hr /%}
+
+  {% details %}
+  {% summary %}
+  **turnCoverage**: `string enum`
+
+  Optional. Defines which input is included in the user's turn.
+
+  {% /summary %}
+
+  Possible values:
+
+  - `TURN_COVERAGE_UNSPECIFIED`: If unspecified, a default behavior is selected based on the model. E.g., for Gemini 2.5, the default is `TURN_INCLUDES_ONLY_ACTIVITY`, while for Gemini 3.1 and onwards, it's `TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO`.
+  - `TURN_INCLUDES_ONLY_ACTIVITY`: Includes activity since the last turn, excluding inactivity (e.g. silence on the audio stream).
+  - `TURN_INCLUDES_ALL_INPUT`: Includes all realtime input since the last turn, including inactivity (e.g. silence on the audio stream).
+  - `TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO`: Includes audio activity and all video since the last turn. With automatic activity detection, audio activity means speech and excludes silence.
+
+  {% /details %}
+
+  {% hr /%}
+
+  **interimTranscriptTimestampEnabled**: `boolean`
+
+  Optional. Configures interim transcript timestamps.
+
+{% /section %}
 
 ### SessionResumptionConfig  {% id="SessionResumptionConfig" %}
 
 Session resumption configuration.
 
-This message is included in the session configuration as `BidiGenerateContentSetup.sessionResumption`. If configured, the server will send `SessionResumptionUpdate` messages.
+This message is included in the session configuration as
+`BidiGenerateContentSetup.sessionResumption`. If configured, the server
+will send [`SessionResumptionUpdate`](/api-reference/live#SessionResumptionUpdate) messages.
 
-{% table %}
-  * Field
-  * Type
-  * Description
+**Properties:**
 
-  ---
+{% section class="api-ref-property-list" %}
+  **handle**: `string`
 
-  * `handle`
-  * `string`
-  *     The handle of a previous session. If not present then a new session is created.
+  The handle of a previous session. If not present then a new session is created. Session handles come from `SessionResumptionUpdate.token` values in previous connections.
 
-    Session handles come from `SessionResumptionUpdate.token` values in previous connections.
-
-{% /table %}
+{% /section %}
 
 ### SessionResumptionUpdate  {% id="SessionResumptionUpdate" %}
 
@@ -848,252 +827,100 @@ Update of the session resumption state.
 
 Only sent if `BidiGenerateContentSetup.sessionResumption` was set.
 
-{% table %}
-  * Field
-  * Type
-  * Description
+**Properties:**
 
-  ---
+{% section class="api-ref-property-list" %}
+  **newHandle**: `string`
 
-  * `newHandle`
-  * `string`
-  * New handle that represents a state that can be resumed. Empty if `resumable`=false.
+  New handle that represents a state that can be resumed. Empty if `resumable`=false.
 
-  ---
+  {% hr /%}
 
-  * `resumable`
-  * `bool`
-  *     True if the current session can be resumed at this point.
+  **resumable**: `boolean`
 
-    Resumption is not possible at some points in the session. For example, when the model is executing function calls or generating. Resuming the session (using a previous session token) in such a state will result in some data loss. In these cases, `newHandle` will be empty and `resumable` will be false.
+  True if the current session can be resumed at this point. Resumption is not possible at some points in the session. For example, when the model is executing function calls or generating. Resuming the session (using a previous session token) in such a state will result in some data loss. In these cases, `newHandle` will be empty and `resumable` will be false.
 
-{% /table %}
+{% /section %}
 
-### SlidingWindow  {% id="ContextWindowCompressionConfig.SlidingWindow" %}
+### SlidingWindow  {% id="SlidingWindow" %}
 
-The SlidingWindow method operates by discarding content at the beginning of the context window. The resulting context will always begin at the start of a USER role turn. System instructions and any `BidiGenerateContentSetup.prefixTurns` will always remain at the beginning of the result.
+The SlidingWindow method operates by discarding content at the beginning of
+the context window. The resulting context will always begin at the start of
+a USER role turn. System instructions and any
+`BidiGenerateContentSetup.prefixTurns` will always remain at the beginning
+of the result.
 
-{% table %}
-  * Field
-  * Type
-  * Description
+**Properties:**
 
-  ---
+{% section class="api-ref-property-list" %}
+  **targetTokens**: `string`
 
-  * `targetTokens`
-  * `int64`
-  *     The target number of tokens to keep. The default value is trigger_tokens/2.
+  The target number of tokens to keep. The default value is trigger_tokens/2. Discarding parts of the context window causes a temporary latency increase so this value should be calibrated to avoid frequent compression operations.
 
-    Discarding parts of the context window causes a temporary latency increase so this value should be calibrated to avoid frequent compression operations.
-
-{% /table %}
-
-### StartSensitivity  {% id="RealtimeInputConfig.AutomaticActivityDetection.StartSensitivity" %}
-
-Determines how start of speech is detected.
-
-{% table %}
-  * Value
-  * Description
-
-  ---
-
-  * `START_SENSITIVITY_UNSPECIFIED`
-  * The default is START_SENSITIVITY_HIGH.
-
-  ---
-
-  * `START_SENSITIVITY_HIGH`
-  * Automatic detection will detect the start of speech more often.
-
-  ---
-
-  * `START_SENSITIVITY_LOW`
-  * Automatic detection will detect the start of speech less often.
-{% /table %}
-
-### TurnCoverage  {% id="RealtimeInputConfig.TurnCoverage" %}
-
-Options about which input is included in the user's turn.
-
-{% table %}
-  * Value
-  * Description
-
-  ---
-
-  * `TURN_COVERAGE_UNSPECIFIED`
-  * If unspecified, a default behavior is selected based on the model. E.g., for Gemini 2.5, the default is `TURN_INCLUDES_ONLY_ACTIVITY`, while for Gemini 3.1 and onwards, it's `TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO`.
-
-  ---
-
-  * `TURN_INCLUDES_ONLY_ACTIVITY`
-  * Includes activity since the last turn, excluding inactivity (e.g. silence on the audio stream).
-
-  ---
-
-  * `TURN_INCLUDES_ALL_INPUT`
-  * Includes all realtime input since the last turn, including inactivity (e.g. silence on the audio stream).
-
-  ---
-
-  * `TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO`
-  * Includes audio activity and all video since the last turn. With automatic activity detection, audio activity means speech and excludes silence.
-{% /table %}
+{% /section %}
 
 ### TranslationConfig  {% id="TranslationConfig" %}
 
 Config for translation features.
 
-{% table %}
-  * Field
-  * Type
-  * Description
+**Properties:**
 
-  ---
+{% section class="api-ref-property-list" %}
+  **echoTargetLanguage**: `boolean`
 
-  * `targetLanguageCode`
-  * `string`
-  * Required. The target language for translation. Supported values are BCP-47 language codes (e.g. "en", "es", "fr").
+  Optional. If true, the model will generate audio when the target language is spoken, essentially it will parrot the input. If false, we will not produce audio for the target language.
 
-  ---
+  {% hr /%}
 
-  * `echoTargetLanguage`
-  * `bool`
-  * Optional. If true, the model will generate audio when the target language is spoken, essentially it will parrot the input. If false, we will not produce audio for the target language.
-{% /table %}
+  **targetLanguageCode**: {% mark %}required{% /mark %} `string`
+
+  The target language for translation. Supported values are BCP-47 language codes (e.g. "en", "es", "fr").
+
+{% /section %}
 
 ### UrlContextMetadata  {% id="UrlContextMetadata" %}
 
 Metadata related to url context retrieval tool.
 
-{% table %}
-  * Field
-  * Type
-  * Description
+**Properties:**
 
-  ---
+{% section class="api-ref-property-list" %}
+  **urlMetadata**: [`UrlMetadata`](/api-reference/generate-content) `array`
 
-  * `urlMetadata[]`
-  * [`UrlMetadata`](/api-reference/generate-content)
-  * List of url context.
-{% /table %}
+  List of url context.
 
-### UsageMetadata  {% id="UsageMetadata" %}
-
-Usage metadata about response(s).
-
-{% table %}
-  * Field
-  * Type
-  * Description
-
-  ---
-
-  * `promptTokenCount`
-  * `int32`
-  * Output only. Number of tokens in the prompt. When `cachedContent` is set, this is still the total effective prompt size meaning this includes the number of tokens in the cached content.
-
-  ---
-
-  * `cachedContentTokenCount`
-  * `int32`
-  * Number of tokens in the cached part of the prompt (the cached content)
-
-  ---
-
-  * `responseTokenCount`
-  * `int32`
-  * Output only. Total number of tokens across all the generated response candidates.
-
-  ---
-
-  * `toolUsePromptTokenCount`
-  * `int32`
-  * Output only. Number of tokens present in tool-use prompt(s).
-
-  ---
-
-  * `thoughtsTokenCount`
-  * `int32`
-  * Output only. Number of tokens of thoughts for thinking models.
-
-  ---
-
-  * `totalTokenCount`
-  * `int32`
-  * Output only. Total token count for the generation request (prompt + response candidates).
-
-  ---
-
-  * `promptTokensDetails[]`
-  * [`ModalityTokenCount`](/api-reference/generate-content#Resource:ModalityTokenCount)
-  * Output only. List of modalities that were processed in the request input.
-
-  ---
-
-  * `cacheTokensDetails[]`
-  * [`ModalityTokenCount`](/api-reference/generate-content#Resource:ModalityTokenCount)
-  * Output only. List of modalities of the cached content in the request input.
-
-  ---
-
-  * `responseTokensDetails[]`
-  * [`ModalityTokenCount`](/api-reference/generate-content#Resource:ModalityTokenCount)
-  * Output only. List of modalities that were returned in the response.
-
-  ---
-
-  * `toolUsePromptTokensDetails[]`
-  * [`ModalityTokenCount`](/api-reference/generate-content#Resource:ModalityTokenCount)
-  * Output only. List of modalities that were processed for tool-use request inputs.
-{% /table %}
+{% /section %}
 
 ### VoiceActivity  {% id="VoiceActivity" %}
 
 Voice activity detected in audio stream.
 
-{% table %}
-  * Field
-  * Type
-  * Description
+**Properties:**
 
-  ---
+{% section class="api-ref-property-list" %}
+  {% details %}
+  {% summary %}
+  **type**: `string enum`
 
-  * `type`
-  * [`Type`](/api-reference/live#VoiceActivity.Type)
-  * Output only. The type of the VAD(voice activity detection) signal.
+  Output only. The type of the VAD(voice activity detection) signal.
 
-  ---
+  {% /summary %}
 
-  * `audioOffset`
-  * [`Duration`](https://protobuf.dev/reference/protobuf/google.protobuf/#duration)
-  * Output only. The time voice activity detected in audio time, relative to the start of the audio stream.
-{% /table %}
+  Possible values:
 
-### Type  {% id="VoiceActivity.Type" %}
+  - `TYPE_UNSPECIFIED`: The default is UNSPECIFIED.
+  - `ACTIVITY_START`: Start of sentence signal.
+  - `ACTIVITY_END`: End of sentence signal.
 
-The type of the VAD signal.
+  {% /details %}
 
-{% table %}
-  * Value
-  * Description
+  {% hr /%}
 
-  ---
+  **audioOffset**: `string`
 
-  * `TYPE_UNSPECIFIED`
-  * The default is UNSPECIFIED.
+  Output only. The time voice activity detected in audio time, relative to the start of the audio stream.
 
-  ---
-
-  * `ACTIVITY_START`
-  * Start of sentence signal.
-
-  ---
-
-  * `ACTIVITY_END`
-  * End of sentence signal.
-{% /table %}
+{% /section %}
 
 ## Ephemeral authentication tokens  {% id="ephemeral-auth-tokens" %}
 
@@ -1103,86 +930,9 @@ Ephemeral authentication tokens can be obtained by calling
 in an `access_token` query parameter, or in an HTTP `Authorization` header with
 "`Token `" prefixed to it.
 
-### CreateAuthTokenRequest  {% id="CreateAuthTokenRequest" %}
-
-Create an ephemeral authentication token.
-
-{% table %}
-  * Field
-  * Type
-  * Description
-
-  ---
-
-  * `authToken`
-  * [`AuthToken`](/api-reference/live#AuthToken)
-  * Required. The token to create.
-{% /table %}
-
-### AuthToken  {% id="AuthToken" %}
-
-A request to create an ephemeral authentication token.
-
-{% table %}
-  * Field
-  * Type
-  * Description
-
-  ---
-
-  * `name`
-  * `string`
-  * Output only. Identifier. The token itself.
-
-  ---
-
-  * `expireTime`
-  * [`Timestamp`](https://protobuf.dev/reference/protobuf/google.protobuf/#timestamp)
-  *     Optional. Input only. Immutable. An optional time after which, when using the resulting token, messages in BidiGenerateContent sessions will be rejected. (Gemini may preemptively close the session after this time.)
-
-    If not set then this defaults to 30 minutes in the future. If set, this value must be less than 20 hours in the future.
-
-
-  ---
-
-  * `newSessionExpireTime`
-  * [`Timestamp`](https://protobuf.dev/reference/protobuf/google.protobuf/#timestamp)
-  *     Optional. Input only. Immutable. The time after which new Live API sessions using the token resulting from this request will be rejected.
-
-    If not set this defaults to 60 seconds in the future. If set, this value must be less than 20 hours in the future.
-
-
-  ---
-
-  * `fieldMask`
-  * [`FieldMask`](https://protobuf.dev/reference/protobuf/google.protobuf/#field-mask)
-  *     Optional. Input only. Immutable. If field_mask is empty, and `bidiGenerateContentSetup` is not present, then the effective `BidiGenerateContentSetup` message is taken from the Live API connection.
-
-    If field_mask is empty, and `bidiGenerateContentSetup` *is* present, then the effective `BidiGenerateContentSetup` message is taken entirely from `bidiGenerateContentSetup` in this request. The setup message from the Live API connection is ignored.
-
-    If field_mask is not empty, then the corresponding fields from `bidiGenerateContentSetup` will overwrite the fields from the setup message in the Live API connection.
-
-{% /table %}
-
-Union field `config`. The method-specific configuration for the resulting token. `config` can be only one of the following:
-
-{% table %}
-  * Field
-  * Type
-  * Description
-
-  ---
-
-  * `bidiGenerateContentSetup`
-  * [`BidiGenerateContentSetup`](/api-reference/live#BidiGenerateContentSetup)
-  * Optional. Input only. Immutable. Configuration specific to `BidiGenerateContent`.
-
-  ---
-
-  * `uses`
-  * `int32`
-  * Optional. Input only. Immutable. The number of times the token can be used. If this value is zero then no limit is applied. Resuming a Live API session does not count as a use. If unspecified, the default is 1.
-{% /table %}
+See [Creating an ephemeral auth token](/api-reference/generate-content/create-token)
+for the request, and [`AuthToken`](/api-reference/generate-content#Resource:AuthToken)
+for the token's fields.
 
 ## More information on common types  {% id="more-info" %}
 

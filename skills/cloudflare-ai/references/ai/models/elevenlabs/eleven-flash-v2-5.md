@@ -15,7 +15,7 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-![ElevenLabs logo](https://developers.cloudflare.com/_astro/elevenlabs.0RXw7U95.svg)
+![ElevenLabs logo](https://examples.aig.cloudflare.com/provider-icons/elevenlabs/brand-878c97ee30fa25c3.svg)![ElevenLabs logo](https://examples.aig.cloudflare.com/provider-icons/elevenlabs/brand-dark-706673ed18430132.svg)
 
 # Eleven Flash v2.5
 
@@ -37,7 +37,14 @@ ElevenLabs' low-latency Flash v2.5 text-to-speech model for fast multilingual sp
 | --- | --- |
 | Terms and License | [link ↗](https://elevenlabs.io/terms) |
 | More information | [link ↗](https://elevenlabs.io/docs/api-reference/text-to-speech/convert) |
-| Pricing | <ul><li>Per character$0.00005</li></ul> |
+
+## Providers
+
+These providers serve this model, in order of preference. To choose providers for a request, use the provider ID with [multi-provider routing](https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/).
+
+| Provider | ID | Pricing |
+| --- | --- | --- |
+| ![](https://examples.aig.cloudflare.com/provider-icons/elevenlabs/brand-878c97ee30fa25c3.svg)![](https://examples.aig.cloudflare.com/provider-icons/elevenlabs/brand-dark-706673ed18430132.svg) [ElevenLabs ↗](https://elevenlabs.io/) | `elevenlabs` | <ul><li>Per character: $0.00005</li></ul> |
 
 ## Usage
 

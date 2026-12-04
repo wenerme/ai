@@ -28,19 +28,19 @@ To change a setting:
 1. To close the panel, press <kbd>Escape</kbd>.
 
 Changes persist across sessions in the settings file.
-If your organization enforces a setting, the panel shows **Set by your organization** and you can't
+If your organization enforces a setting, the panel shows  and you can't
 change it.
 
 The following settings are available:
 
 | Setting                  | Description                                                                                       |
 |--------------------------|---------------------------------------------------------------------------------------------------|
-| **Telemetry**            | Send anonymous usage data to improve GitLab Duo.                                                  |
-| **Notifications**        | Control [system notifications](use.md#system-notifications) (`auto` or `disabled`).                     |
-| **Show work items on session start** | Display your open work items when you start a new session. |
-| **Run suggested prompts as /goal sessions** | Run suggested prompts as `/goal` sessions instead of plain chat messages. A restart is required for changes to take effect. |
-| **Theme**        | Change the theme setting. Options include `auto`, `dark`, `light`, `dark high contrast`, and `light high contrast`. |
-| **Default mode** | Set the [mode](use.md#switch-modes) that new sessions start in. Options are `build` (default), `plan`, and `auto`. |
+|             | Send anonymous usage data to improve GitLab Duo.                                                  |
+|         | Control [system notifications](use.md#system-notifications) (`auto` or `disabled`).                     |
+|  | Display your open work items when you start a new session. |
+|  | Run suggested prompts as `/goal` sessions instead of plain chat messages. A restart is required for changes to take effect. |
+|         | Change the theme setting. Options include `auto`, `dark`, `light`, `dark high contrast`, and `light high contrast`. |
+|  | Set the [mode](use.md#switch-modes) that new sessions start in. Options are `build` (default), `plan`, and `auto`. |
 
 ## Settings file
 

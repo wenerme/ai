@@ -573,6 +573,9 @@ List projects in a group. When accessed without authentication, only public proj
 
 By default, this request returns 20 results at a time because the API results [are paginated](rest/_index.md#pagination).
 
+The first page always returns an exact `X-Total` and `X-Total-Pages`. On later pages, GitLab can reuse a count
+from the last 15 minutes, so the totals can be up to 15 minutes old.
+
 ```plaintext
 GET /groups/:id/projects
 ```

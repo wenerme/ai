@@ -225,7 +225,8 @@ To configure SAML Group Sync:
    [SAML group links exist but no memberships change](troubleshooting.md#saml-group-links-exist-but-no-memberships-change).
 
 The value for `Groups` or `groups` in the SAML response may be either the group name or an ID.
-For example, Azure AD sends the Azure Group Object ID instead of the name. Use the ID value when configuring SAML Group Links.
+By default, Azure AD sends the group Object ID instead of the name.
+Use the ID value, or configure Azure to send group names.
 
 ```xml
 <saml:AttributeStatement>

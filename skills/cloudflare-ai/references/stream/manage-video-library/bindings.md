@@ -87,6 +87,19 @@ Create a basic direct upload URL for client-side uploads without an API key. Ret
   - `scheduledDeletion` (optional): ISO 8601 timestamp for scheduled deletion.
   - `watermark` (optional): ID of a watermark profile to apply.
 
+#### `clip(videoId, params)`
+
+Create a new video from a time range of an existing video. Returns `Promise<`[`StreamVideo`](#streamvideo)`>`. The new video's `clippedFromId` is set to `videoId`.
+
+- `videoId` (required): The ID of the source video.
+- `params` (required): A [`StreamClipParams`](#streamclipparams) object with the following properties:
+  - `startTimeSeconds` (required): Where the clip starts in the source video, in whole seconds.
+  - `endTimeSeconds` (required): Where the clip ends in the source video, in whole seconds. Must be greater than `startTimeSeconds` and no later than the end of the source video.
+
+To clip a live stream recording, use [live instant clipping](https://developers.cloudflare.com/stream/stream-live/live-instant-clipping/) instead.
+
+Throws: `NotFoundError` if the source video is not found. `BadRequestError` if the time range is invalid, extends past the end of the source video, or the source video is a live stream recording. Also `QuotaReachedError`, `RateLimitedError`, `InternalError`.
+
 #### `videos.list(params?)`
 
 List all videos in the account. Returns `Promise<`[`StreamVideo`](#streamvideo)`[]>`.
@@ -123,9 +136,19 @@ Update video metadata. Returns `Promise<`[`StreamVideo`](#streamvideo)`>`.
 
 Delete a video and its copies. Returns `Promise<void>`.
 
-#### `generateToken()`
+#### `generateToken(options?)`
 
-Create a signed URL token for a video. Returns `Promise<string>`.
+Create a [signed URL token](https://developers.cloudflare.com/stream/viewing-videos/securing-your-stream/) for a video. Returns `Promise<string>`.
+
+- `options` (optional): A [`StreamSignedTokenOptions`](#streamsignedtokenoptions) object with the following properties:
+  - `signingKey`: A [`StreamSigningKey`](#streamsigningkey) ( `{ id, pem }`) to sign the token with. If you omit it, Stream signs the token with a key it manages for the account.
+  - `expiresAt`: When the token expires, as a `Date` or a Unix timestamp in seconds. Must be in the future and no more than 24 hours from now. Defaults to one hour from now.
+  - `notBefore`: When the token becomes valid, as a `Date` or a Unix timestamp in seconds. Must be earlier than `expiresAt`. Defaults to one hour ago.
+  - `downloadable`: Whether the token also grants access to the video's MP4 downloads. Defaults to `false`.
+  - `accessRules`: An array of [`StreamAccessRule`](#streamaccessrule) objects that allow or block viewers by IP address or country. Stream checks the rules in order and applies the first one that matches.
+  - `flags`: A [`StreamSignedTokenFlags`](#streamsignedtokenflags) object. Set `original: true` to serve the original video without transformations.
+
+Throws: `NotFoundError` if the video is not found. `BadRequestError` if the options are invalid, for example if `expiresAt` is in the past or more than 24 hours away, `notBefore` is not before `expiresAt`, or the signing key is not found or does not belong to the account. `InternalError` if the token cannot be signed.
 
 #### `downloads`
 
@@ -142,6 +165,7 @@ Namespace for caption operations on a video.
 - `upload(language, input)`: Upload a caption file for a BCP 47 language tag. `input` is a `ReadableStream`. Returns `Promise<`[`StreamCaption`](#streamcaption) `>`.
 - `generate(language)`: Generate captions via AI for a BCP 47 language tag. Returns `Promise<`[`StreamCaption`](#streamcaption) `>`.
 - `list(language?)`: List captions, optionally filtered by language. Returns `Promise<`[`StreamCaption`](#streamcaption) `[]>`.
+- `get(language)`: Get the WebVTT file for a caption track. Returns `Promise<ReadableStream>`. Throws `NotFoundError` if the video has no caption for this language or a generated caption has not finished, and `BadRequestError` if `language` is not a valid BCP 47 tag.
 - `delete(language)`: Delete captions for a language. Returns `Promise<void>`.
 
 ### Watermark methods
@@ -346,6 +370,68 @@ export default {
 };
 ```
 
+### Generate a restricted signed URL token
+
+This token expires in 30 minutes, also grants access to MP4 downloads, and blocks viewers outside the United States.
+
+```js
+export default {
+	async fetch(request, env) {
+		const token = await env.STREAM.video("VIDEO_ID").generateToken({
+			expiresAt: new Date(Date.now() + 30 * 60 * 1000),
+			downloadable: true,
+			accessRules: [
+				{ type: "ip.geoip.country", action: "allow", country: ["US"] },
+				{ type: "any", action: "block" },
+			],
+		});
+		return Response.json({ token });
+	},
+};
+```
+
+```ts
+export default {
+	async fetch(request, env) {
+		const token = await env.STREAM.video("VIDEO_ID").generateToken({
+			expiresAt: new Date(Date.now() + 30 * 60 * 1000),
+			downloadable: true,
+			accessRules: [
+				{ type: "ip.geoip.country", action: "allow", country: ["US"] },
+				{ type: "any", action: "block" },
+			],
+		});
+		return Response.json({ token });
+	},
+};
+```
+
+### Clip a video
+
+```js
+export default {
+	async fetch(request, env) {
+		const clip = await env.STREAM.clip("VIDEO_ID", {
+			startTimeSeconds: 10,
+			endTimeSeconds: 40,
+		});
+		return Response.json(clip);
+	},
+};
+```
+
+```ts
+export default {
+	async fetch(request, env) {
+		const clip = await env.STREAM.clip("VIDEO_ID", {
+			startTimeSeconds: 10,
+			endTimeSeconds: 40,
+		});
+		return Response.json(clip);
+	},
+};
+```
+
 ### Upload captions
 
 ```js
@@ -414,6 +500,30 @@ export default {
 		const captions = await video.captions.list();
 		await video.captions.delete("en");
 		return Response.json(captions);
+	},
+};
+```
+
+### Serve a caption file
+
+```js
+export default {
+	async fetch(request, env) {
+		const vtt = await env.STREAM.video("VIDEO_ID").captions.get("en");
+		return new Response(vtt, {
+			headers: { "Content-Type": "text/vtt" },
+		});
+	},
+};
+```
+
+```ts
+export default {
+	async fetch(request, env) {
+		const vtt = await env.STREAM.video("VIDEO_ID").captions.get("en");
+		return new Response(vtt, {
+			headers: { "Content-Type": "text/vtt" },
+		});
 	},
 };
 ```
@@ -630,6 +740,54 @@ Represents a caption or subtitle track for a video.
 - `status` `'ready' | 'inprogress' | 'error'` optional
   - The status of a generated caption.
 
+### StreamClipParams
+
+The time range to clip from a source video.
+
+- `startTimeSeconds` `number`
+  - Where the clip starts in the source video, in whole seconds.
+- `endTimeSeconds` `number`
+  - Where the clip ends in the source video, in whole seconds. Must be greater than `startTimeSeconds` and no later than the end of the source video.
+
+### StreamSignedTokenOptions
+
+Options for a signed URL token.
+
+- `signingKey` `StreamSigningKey` optional
+  - The signing key to sign the token with. If you omit it, Stream signs the token with a key it manages for the account. Refer to [StreamSigningKey](#streamsigningkey).
+- `expiresAt` `Date | number` optional
+  - When the token expires, as a `Date` or a Unix timestamp in seconds. Must be in the future and no more than 24 hours from now. Defaults to one hour from now.
+- `notBefore` `Date | number` optional
+  - When the token becomes valid, as a `Date` or a Unix timestamp in seconds. Must be earlier than `expiresAt`. Defaults to one hour ago.
+- `downloadable` `boolean` optional
+  - Whether the token also grants access to the video's MP4 downloads. Defaults to `false`.
+- `accessRules` `StreamAccessRule[]` optional
+  - Rules that allow or block viewers by IP address or country. Stream checks the rules in order and applies the first one that matches. Refer to [StreamAccessRule](#streamaccessrule).
+- `flags` `StreamSignedTokenFlags` optional
+  - Additional flags for the token. Refer to [StreamSignedTokenFlags](#streamsignedtokenflags).
+
+### StreamSigningKey
+
+A [signing key](https://developers.cloudflare.com/stream/viewing-videos/securing-your-stream/#option-3-using-a-signing-key-to-create-signed-tokens) to sign a token with.
+
+- `id` `string`
+  - The ID of the signing key.
+- `pem` `string`
+  - The base64-encoded private key, in PEM format.
+
+### StreamSignedTokenFlags
+
+- `original` `boolean` optional
+  - Whether the token serves the original video without transformations. Defaults to `false`.
+
+### StreamAccessRule
+
+A rule that allows or blocks viewers. Every rule has an `action` of `allow` or `block`, and one of the following `type` values:
+
+- `any`: Matches every request. Use it as the last rule to set a default action.
+- `ip.src`: Matches requests from the IPv4 or IPv6 addresses or CIDR ranges in `ip` `string[]`.
+- `ip.geoip.country`: Matches requests from the two-letter ISO 3166-1 alpha-2 country codes in `country` `string[]`.
+
 ### StreamDownloadGetResponse
 
 An object with download type keys. Each key is optional and only present if that download type has been created.
@@ -818,6 +976,35 @@ Parameters for creating a watermark profile.
 - `position` `StreamWatermarkPosition` optional
   - The location of the image. Refer to [StreamWatermarkPosition](#streamwatermarkposition).
 
+## Local development
+
+During local development with [`wrangler dev`](https://developers.cloudflare.com/workers/wrangler/commands/general/#dev), the [Cloudflare Vite plugin](https://developers.cloudflare.com/workers/vite-plugin/), or the [Vitest integration](https://developers.cloudflare.com/workers/testing/vitest-integration/), the Stream binding uses a local simulation by default. Videos, captions, downloads, and watermark profiles are stored on disk with your other [local data](https://developers.cloudflare.com/workers/local-development/local-data/), and the binding validates inputs and throws the same errors as production.
+
+The local simulation has the following limitations:
+
+- `createDirectUpload()` is not supported and throws a `BadRequestError`.
+- Videos are not transcoded. The `preview` URL serves the uploaded file from your local server, and `hlsPlaybackUrl`, `dashPlaybackUrl`, and `thumbnail` are placeholder URLs.
+- `clip()` cannot trim video, so the clip stores a copy of the full source file. Uploaded videos have no duration locally, so `endTimeSeconds` is only checked against the end of the source when the source is itself a clip.
+- `captions.generate()` creates a placeholder WebVTT file instead of a transcript.
+- `generateToken()` returns tokens with the same header and claims as production tokens, but they are not cryptographically signed. Do not use them outside local development.
+
+To use your real Stream account instead, set `remote: true` on the binding to use a [remote binding](https://developers.cloudflare.com/workers/local-development/#remote-bindings):
+
+```jsonc
+{
+	"stream": {
+		"binding": "STREAM",
+		"remote": true
+	}
+}
+```
+
+```toml
+[stream]
+binding = "STREAM"
+remote = true
+```
+
 ## Error handling
 
 Errors throw a `StreamError`, which extends the standard `Error` interface with additional information:
@@ -887,5 +1074,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/stream/manage-video-library/bindings/#page","headline":"Bind to Workers API","description":"A binding connects your Worker to external resources on the Developer Platform, like Stream, R2 buckets, or KV namespaces.","url":"https://developers.cloudflare.com/stream/manage-video-library/bindings/","inLanguage":"en","image":"https://developers.cloudflare.com/stream/manage-video-library/bindings/og.png?v=92912e515ec36f0b","dateModified":"2026-05-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/stream/manage-video-library/bindings/#page","headline":"Bind to Workers API","description":"A binding connects your Worker to external resources on the Developer Platform, like Stream, R2 buckets, or KV namespaces.","url":"https://developers.cloudflare.com/stream/manage-video-library/bindings/","inLanguage":"en","image":"https://developers.cloudflare.com/stream/manage-video-library/bindings/og.png?v=92912e515ec36f0b","dateModified":"2026-12-03","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

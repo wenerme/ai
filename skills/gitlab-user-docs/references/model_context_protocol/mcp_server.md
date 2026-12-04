@@ -626,7 +626,7 @@ To configure the GitLab MCP server in GitHub Copilot in VS Code:
      - On GitLab Self-Managed, your GitLab instance URL.
      - On GitLab.com, `gitlab.com`.
 1. For the server ID, enter `GitLab`.
-1. Save the configuration globally or in the `vscode/mcp.json` workspace.
+1. Save the configuration globally or in the `.vscode/mcp.json` workspace.
 
    The OAuth authorization page should appear.
    Otherwise, open the Command Palette and search for **MCP: List Servers**

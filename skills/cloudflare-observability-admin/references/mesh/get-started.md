@@ -62,7 +62,7 @@ Choose an enrollment method based on what you want to connect:
 
 ## 1. Configure Mesh
 
-Choose the dashboard wizard or API and Terraform resources.
+Choose the dashboard wizard, the Cloudflare CLI, or API and Terraform resources.
 
 The setup wizard [configures your account for Mesh networking](#required-account-settings) and optionally guides you through creating a Mesh node. This is a one-time setup.
 
@@ -76,6 +76,62 @@ The setup wizard [configures your account for Mesh networking](#required-account
 8. If you installed the node, wait for it to connect and select **Continue**.
 
 If you installed the node, it should appear as **Online** on the Mesh overview page along with its assigned **Mesh IP**. If the node does not come online, refer to [Troubleshooting](#troubleshooting).
+
+Use the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/) to create Mesh nodes without the dashboard wizard. [Install `cf` and sign in](https://developers.cloudflare.com/cf/get-started/), and install `jq`, before you continue. If you sign in with an API token, it needs either `Cloudflare One Connectors Write` or `Cloudflare One Connector: WARP Write` permission.
+
+Before connecting a node, configure every item in [Required account settings](#required-account-settings), including a Mesh node device profile that uses MASQUE. For a device profile example, refer to the **API / Terraform** tab.
+
+1. Create a Mesh node:
+
+   ```sh
+   NODE_ID=$(cf mesh nodes create --name web-server | jq -r '.id')
+   ```
+
+   To create a [highly available](https://developers.cloudflare.com/mesh/features/high-availability/) node, add `--ha true`.
+2. Get the node's connector token:
+
+   ```sh
+   MESH_NODE_TOKEN=$(cf mesh nodes token get "$NODE_ID" | jq -r '.')
+   ```
+
+   Treat the token as a secret. Anyone with the token can register a host as this node. If token retrieval fails, retry only this command with the existing `NODE_ID`. Do not create the node again.
+3. Install the node and replace `<TOKEN>` with the value of `MESH_NODE_TOKEN`:
+
+   IP forwarding is not required to reach the node by its Mesh IP. If the node will advertise [CIDR routes](https://developers.cloudflare.com/mesh/features/routes/), enable persistent forwarding before connecting it:
+
+   ```sh
+   printf 'net.ipv4.ip_forward = 1\nnet.ipv6.conf.all.forwarding = 1\nnet.ipv6.conf.all.accept_ra = 2\n' | sudo tee /etc/sysctl.d/99-zzz-cloudflare-warp-connector.conf &&
+   sudo sysctl --system
+   ```
+
+   These commands install the `cloudflare-mesh` package, which contains the Cloudflare One Client daemon and command-line tools without the graphical user interface (GUI). It is available in version 2026.9 and later. If you need the GUI as well, install the `cloudflare-warp` package instead. For instructions, refer to [Run Mesh on Linux](https://developers.cloudflare.com/mesh/guides/run-mesh-on-linux/#1-install-the-client).
+
+   ```sh
+   curl -fsSL https://pkg.cloudflareclient.com/pubkey.gpg | sudo gpg --yes --dearmor -o /usr/share/keyrings/cloudflare-warp-archive-keyring.gpg &&
+   echo "deb [signed-by=/usr/share/keyrings/cloudflare-warp-archive-keyring.gpg] https://pkg.cloudflareclient.com/ $(. /etc/os-release && echo $VERSION_CODENAME) main" | sudo tee /etc/apt/sources.list.d/cloudflare-client.list &&
+   sudo apt-get update -qq && sudo apt-get install -y -qq cloudflare-mesh
+   ```
+
+   ```sh
+   sudo warp-cli --accept-tos connector new <TOKEN> && sudo warp-cli --accept-tos connect
+   ```
+
+   ```sh
+   curl -fsSL https://pkg.cloudflareclient.com/cloudflare-warp-ascii.repo | sudo tee /etc/yum.repos.d/cloudflare-warp.repo &&
+   sudo dnf install -y cloudflare-mesh
+   ```
+
+   ```sh
+   sudo warp-cli --accept-tos connector new <TOKEN> && sudo warp-cli --accept-tos connect
+   ```
+
+4. Confirm that the node is connected:
+
+   ```sh
+   cf mesh nodes get "$NODE_ID"
+   ```
+
+   A connected node reports a `status` of `healthy`. To list all your nodes, run `cf mesh nodes list --is-deleted false`.
 
 The dashboard wizard is not required. After account bootstrap, APIs and Terraform can automate the supported Mesh resources. You will need your [account ID](https://developers.cloudflare.com/fundamentals/account/find-account-and-zone-ids/), Zero Trust team name, `jq`, and an [API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) with permissions for the resources you configure.
 
@@ -292,7 +348,7 @@ If your account already has a Cloudflare One deployment, the setup wizard will n
 
 ## Troubleshooting
 
-- **Node shows as Offline** — On the server, run `warp-cli status`. If the output does not show `Status update: Connected`:
+- **Node shows as Offline** — To check the node's status from any machine, run `cf mesh nodes get <NODE_ID>` with the [Cloudflare CLI](https://developers.cloudflare.com/cf/). On the server, run `warp-cli status`. If the output does not show `Status update: Connected`:
   - Run `warp-cli connect`.
   - If your private network uses a firewall to restrict Internet traffic, ensure that it allows the [WARP ports and IPs](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/firewall/).
   - Review your [WARP daemon logs](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/troubleshooting/diagnostic-logs/) for information about why the connection is failing.

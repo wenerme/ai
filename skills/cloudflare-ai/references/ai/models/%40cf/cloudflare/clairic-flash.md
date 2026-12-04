@@ -15,7 +15,7 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-![Cloudflare logo](https://developers.cloudflare.com/_astro/cloudflare.DP8rkHys.svg)
+![Cloudflare logo](https://examples.aig.cloudflare.com/provider-icons/cloudflare/brand-e08dc59e82eb404b.svg)![Cloudflare logo](https://examples.aig.cloudflare.com/provider-icons/cloudflare/brand-dark-6a25d011c56bdd87.svg)
 
 # clairic-flash
 

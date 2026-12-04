@@ -15,7 +15,7 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-![Black Forest Labs logo](https://developers.cloudflare.com/_astro/blackforestlabs.Ccs-Y4-D.svg)
+![Black Forest Labs logo](https://examples.aig.cloudflare.com/provider-icons/black-forest-labs/brand-cab96c2ab01e195d.svg)![Black Forest Labs logo](https://examples.aig.cloudflare.com/provider-icons/black-forest-labs/brand-dark-7edcf11d64fc5132.svg)
 
 # FLUX 3 Video
 
@@ -37,7 +37,14 @@ FLUX 3 Video is Black Forest Labs' video generation model. It generates video fr
 | --- | --- |
 | Terms and License | [link ↗](https://blackforestlabs.ai/terms-of-service/) |
 | More information | [link ↗](https://blackforestlabs.ai/) |
-| Pricing | <ul><li>hd$0.15</li><li>fhd$0.24</li><li>v2v hd$0.21</li><li>v2v fhd$0.27</li><li>hd draft$0.06</li><li>v2v hd draft$0.12</li></ul> |
+
+## Providers
+
+These providers serve this model, in order of preference. To choose providers for a request, use the provider ID with [multi-provider routing](https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/).
+
+| Provider | ID | Pricing |
+| --- | --- | --- |
+| ![](https://examples.aig.cloudflare.com/provider-icons/black-forest-labs/brand-cab96c2ab01e195d.svg)![](https://examples.aig.cloudflare.com/provider-icons/black-forest-labs/brand-dark-7edcf11d64fc5132.svg) [Black Forest Labs ↗](https://blackforestlabs.ai/) | `black-forest-labs` | <ul><li>HD (per video): $0.15</li><li>Full HD (per video): $0.24</li><li>Video-to-video HD (per video): $0.21</li><li>Video-to-video Full HD (per video): $0.27</li><li>HD draft (per video): $0.06</li><li>Video-to-video HD draft (per video): $0.12</li></ul> |
 
 ## Usage
 

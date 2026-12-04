@@ -15,7 +15,7 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-![Anthropic logo](https://developers.cloudflare.com/_astro/anthropic.DbRqBIjP.svg)
+![Anthropic logo](https://examples.aig.cloudflare.com/provider-icons/anthropic/brand-9001490b567aa2dc.svg)![Anthropic logo](https://examples.aig.cloudflare.com/provider-icons/anthropic/brand-dark-1a8cb0f898489f73.svg)
 
 # Claude Fable 5.2
 
@@ -39,7 +39,16 @@ Claude Fable 5.2 is built for demanding reasoning and long-horizon agentic work,
 | Terms and License | [link ↗](https://www.anthropic.com/legal/commercial-terms) |
 | More information | [link ↗](https://platform.claude.com/docs/en/models/fable-5-2/overview) |
 | Request formats | Anthropic Messages |
-| Pricing | <ul><li>Input (per 1M tokens)$8.00</li><li>Cached input (per 1M tokens)$0.20</li><li>Cache creation (per 1M tokens)$10.00</li><li>Output (per 1M tokens)$40.00</li></ul> |
+
+## Providers
+
+These providers serve this model, in order of preference. To choose providers for a request, use the provider ID with [multi-provider routing](https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/).
+
+| Provider | ID | Input | Cached input | Cache write | Output |
+| --- | --- | --- | --- | --- | --- |
+| ![](https://examples.aig.cloudflare.com/provider-icons/anthropic/brand-9001490b567aa2dc.svg)![](https://examples.aig.cloudflare.com/provider-icons/anthropic/brand-dark-1a8cb0f898489f73.svg) [Anthropic ↗](https://www.anthropic.com/) | `anthropic` | $8.00 | $0.20 | $10.00 | $40.00 |
+
+Token prices are in USD per 1M tokens.
 
 ## Usage
 

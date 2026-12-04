@@ -138,12 +138,14 @@ To configure custom merge request review instructions:
 ## Configure custom review instructions for a group
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/230090) in GitLab 19.0.
+- [Changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277055) in GitLab 19.7 to support subgroups.
 
 You can define custom review instructions for a group by specifying a project to use as a template.
 The template project must contain a `.gitlab/duo/mr-review-instructions.yaml` file with review
 instructions that apply to all projects in the group and its subgroups.
 
-When GitLab Duo performs a code review, it combines instructions from the top-level group with instructions defined in the individual project.
+When GitLab Duo performs a code review, it combines instructions from the group and each of its
+parent groups with instructions defined in the individual project.
 
 > [!note]
 > If you already configured a project to store [automatic review exclusion rules](../code_review.md#exclude-merge-requests-for-a-group)
@@ -153,8 +155,9 @@ When GitLab Duo performs a code review, it combines instructions from the top-le
 
 Prerequisites:
 
-- The Owner role for the top-level group.
-- A project in the group contains the custom review instructions that you want to use as a template.
+- The Owner role for the group.
+- A project in the group or one of its subgroups contains the custom review instructions that you
+  want to use as a template.
 
   > [!warning]
   > Do not store sensitive or confidential information in `mr-review-instructions.yaml`.
@@ -165,6 +168,8 @@ To configure custom review instructions for a group:
 
 ### GitLab.com
 
+For a top-level group:
+
 1. In the top bar, select **Search or go to** and find your top-level group.
 1. In the left sidebar, select **Settings** > **GitLab Duo**.
 1. Select **Change configuration**.
@@ -172,9 +177,18 @@ To configure custom review instructions for a group:
    the `.gitlab/duo/mr-review-instructions.yaml` file with your group's review instructions.
 1. Select **Save changes**.
 
+For a group or subgroup:
+
+1. In the top bar, select **Search or go to** and find your group or subgroup.
+1. In the left sidebar, select **Settings** > **General**.
+1. Expand **GitLab Duo features**.
+1. Under **Customize code review**, select the project that contains the
+   `.gitlab/duo/mr-review-instructions.yaml` file with your group's review instructions.
+1. Select **Save changes**.
+
 ### GitLab Self-Managed and GitLab Dedicated
 
-1. In the top bar, select **Search or go to** and find your top-level group.
+1. In the top bar, select **Search or go to** and find your group or subgroup.
 1. In the left sidebar, select **Settings** > **General**.
 1. Expand **GitLab Duo features**.
 1. Under **Customize code review**, select the project that contains the

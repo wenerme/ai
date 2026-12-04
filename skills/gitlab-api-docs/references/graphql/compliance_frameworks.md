@@ -82,6 +82,7 @@ Available template IDs:
 | `nist_800-218_v1-1` | NIST SP 800-218 |
 | `nist_800-53_r5` | NIST 800-53 Revision 5 |
 | `nist_ai_rmf` | NIST AI RMF |
+| `pci_dss_v4-0-1` | PCI DSS v4.0.1 |
 | `soc2` | SOC 2 |
 | `tisax` | TISAX |
 

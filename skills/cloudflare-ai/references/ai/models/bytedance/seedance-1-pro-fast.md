@@ -15,7 +15,7 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-![ByteDance logo](https://developers.cloudflare.com/_astro/bytedance.T1uiROQ6.svg)
+![ByteDance logo](https://examples.aig.cloudflare.com/provider-icons/bytedance/brand-cd92743fe8fc5e29.svg)![ByteDance logo](https://examples.aig.cloudflare.com/provider-icons/bytedance/brand-dark-71d96657839e4823.svg)
 
 # Seedance 1.0 Pro Fast
 
@@ -36,7 +36,14 @@ A speed- and cost-optimized variant of Seedance 1.0 Pro, delivering roughly 30-6
 | Model Info | |
 | --- | --- |
 | More information | [link ↗](https://docs.byteplus.com/en/docs/ModelArk/video-generation-tutorial) |
-| Pricing | <ul><li>Default (per second)$0.020592</li><li>@480p (per second)$0.00972</li><li>@720p (per second)$0.020592</li><li>@1080p (per second)$0.04896</li></ul> |
+
+## Providers
+
+These providers serve this model, in order of preference. To choose providers for a request, use the provider ID with [multi-provider routing](https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/).
+
+| Provider | ID | Pricing |
+| --- | --- | --- |
+| ![](https://examples.aig.cloudflare.com/provider-icons/bytedance/brand-cd92743fe8fc5e29.svg)![](https://examples.aig.cloudflare.com/provider-icons/bytedance/brand-dark-71d96657839e4823.svg) [ByteDance ↗](https://seed.bytedance.com/) | `bytedance` | <ul><li>Default (per second): $0.020592</li><li>@1080p (per second): $0.04896</li><li>@480p (per second): $0.00972</li><li>@720p (per second): $0.020592</li></ul> |
 
 ## Usage
 

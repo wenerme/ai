@@ -77,7 +77,7 @@ following when implementing a merge request approval policy:
   the policy is enforced. If not, the merge request approval policy cannot be evaluated and the
   corresponding approvals are required.
 - When a CI job for a scanner required by a policy rule terminates without succeeding and produces
-  no security report, approval is required — even if other scanners in the same pipeline succeeded.
+  no security report, approval is required, even if other scanners in the same pipeline succeeded.
   Only the job statuses `failed`, `canceled`, and `canceling` trigger this check. Non-terminal
   statuses (`created`, `pending`, `running`) and `manual` or `skipped` jobs do not. The check is
   scoped to the scanners the rule actually lists. The check routes through the existing

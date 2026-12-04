@@ -15,11 +15,11 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-x
+![Xiaomi logo](https://examples.aig.cloudflare.com/provider-icons/xiaomi/brand-72cfc80dfb9b87ec.svg)![Xiaomi logo](https://examples.aig.cloudflare.com/provider-icons/xiaomi/brand-dark-e183c050f2103087.svg)
 
 # MiMo-V2.6-Pro
 
-Text Generation • xiaomi
+Text Generation • Xiaomi
 
 Model ID
 
@@ -38,7 +38,16 @@ Xiaomi MiMo-V2.6-Pro is a reasoning model served by PrimaLabs. It thinks before 
 | Context Window [↗](https://developers.cloudflare.com/workers-ai/platform/glossary/) | 1,048,576 tokens |
 | More information | [link ↗](https://docs.primalabs.ai/inference/models.md) |
 | Request formats | Chat Completions |
-| Pricing | <ul><li>Input (per 1M tokens)$4.00</li><li>Output (per 1M tokens)$8.00</li><li>Cached input (per 1M tokens)$0.036</li></ul> |
+
+## Providers
+
+These providers serve this model, in order of preference. To choose providers for a request, use the provider ID with [multi-provider routing](https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/).
+
+| Provider | ID | Input | Cached input | Output |
+| --- | --- | --- | --- | --- |
+| ![](https://examples.aig.cloudflare.com/provider-icons/primalabs/brand-ca452879f02de157.svg)![](https://examples.aig.cloudflare.com/provider-icons/primalabs/brand-dark-604f305c57bd0044.svg) [PrimaLabs ↗](https://www.primalabs.ai) | `primalabs` | $4.00 | $0.036 | $8.00 |
+
+Token prices are in USD per 1M tokens.
 
 ## Usage
 

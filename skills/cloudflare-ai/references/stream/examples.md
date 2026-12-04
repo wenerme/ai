@@ -41,6 +41,10 @@ image: https://developers.cloudflare.com/stream/examples/og.png?v=82b6114346627d
 
 [**First Live Stream with OBS** Set up and start your first Live Stream using OBS (Open Broadcaster Software) Studio](https://developers.cloudflare.com/stream/examples/obs-from-scratch/)
 
+[**Send Stream error alerts** Use event subscriptions and Queues to send an alert to your own endpoint when a video or live input fails.](https://developers.cloudflare.com/stream/examples/send-error-alerts/)
+
+[**Summarize videos with Workers AI** Generate captions for every new Stream video and summarize them with Workers AI, using event subscriptions and Queues.](https://developers.cloudflare.com/stream/examples/summarize-videos-with-workers-ai/)
+
 [**Test webhooks locally** Test Cloudflare Stream webhook notifications locally using a Cloudflare Worker and Cloudflare Tunnel.](https://developers.cloudflare.com/stream/examples/test-webhooks-locally/)
 
 Was this helpful?

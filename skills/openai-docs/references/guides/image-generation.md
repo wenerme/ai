@@ -3664,9 +3664,9 @@ Using `jpeg` is faster than `png`, so you should prioritize this format if
 
 ### Generate SVG output
 
-Set `output_format: "svg"` on `POST /v1/images/generations`. Use SVG for graphics that need editable paths, shapes, and colors, such as icons and illustrations.
+With a supported image model and project access, set `output_format: "svg"` on `POST /v1/images/generations` or `POST /v1/images/edits`. Edits require raster input. Upload a PNG, JPEG, or WebP image, or reference one in a JSON request. Use SVG for graphics that need editable paths, shapes, and colors, such as icons and illustrations.
 
-Set `n` to `1`. SVG output does not support streaming, partial images, or `output_compression`. The image edit endpoint does not support SVG output, and an SVG is not a supported raster input for image edits.
+Set `n` to `1`. Omit streaming, partial images, and `output_compression`. If your project has SVG model selection enabled, specify the author model with `svg.model` (`svg[model]` for multipart uploads). Otherwise, omit `svg`.
 
 The API creates a reference image and uses it to produce the SVG. The `quality` setting controls that reference image. Decode `data[0].b64_json` as base64 and save the resulting UTF-8 XML bytes with a `.svg` extension. The returned document contains static vector content; it does not support scripts, external resources, or embedded raster images.
 

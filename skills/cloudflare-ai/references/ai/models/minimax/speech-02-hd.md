@@ -15,7 +15,7 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-![MiniMax logo](https://developers.cloudflare.com/_astro/minimax.B0Y99aoe.svg)
+![MiniMax logo](https://examples.aig.cloudflare.com/provider-icons/minimax/brand-93fa673a0daeb78f.svg)![MiniMax logo](https://examples.aig.cloudflare.com/provider-icons/minimax/brand-dark-7dcda19bc9b6dae8.svg)
 
 # MiniMax Speech 02 HD
 
@@ -37,7 +37,14 @@ MiniMax Speech 02 HD is a studio-quality multilingual text-to-speech model with 
 | --- | --- |
 | Terms and License | [link ↗](https://www.minimaxi.com/terms) |
 | More information | [link ↗](https://platform.minimax.io/docs/api-reference/speech-t2a-http) |
-| Pricing | <ul><li>Per character$0.0001</li></ul> |
+
+## Providers
+
+These providers serve this model, in order of preference. To choose providers for a request, use the provider ID with [multi-provider routing](https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/).
+
+| Provider | ID | Pricing |
+| --- | --- | --- |
+| ![](https://examples.aig.cloudflare.com/provider-icons/minimax/brand-93fa673a0daeb78f.svg)![](https://examples.aig.cloudflare.com/provider-icons/minimax/brand-dark-7dcda19bc9b6dae8.svg) [MiniMax ↗](https://www.minimaxi.com/) | `minimax` | <ul><li>Per character: $0.0001</li></ul> |
 
 ## Usage
 

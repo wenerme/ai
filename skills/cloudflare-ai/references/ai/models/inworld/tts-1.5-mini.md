@@ -15,7 +15,7 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-![Inworld logo](https://developers.cloudflare.com/_astro/inworld.BDwMAXI2.svg)
+![Inworld logo](https://examples.aig.cloudflare.com/provider-icons/inworld/brand-123994f0ea802255.svg)![Inworld logo](https://examples.aig.cloudflare.com/provider-icons/inworld/brand-dark-88189089ecdfac66.svg)
 
 # Inworld TTS 1.5 Mini
 
@@ -39,7 +39,14 @@ Ultra-fast, cost-efficient text-to-speech with approximately 120ms latency and 1
 | Terms and License | [link ↗](https://inworld.ai/terms) |
 | More information | [link ↗](https://inworld.ai/) |
 | Zero data retention | Yes |
-| Pricing | <ul><li>Per character$0.000015</li></ul> |
+
+## Providers
+
+These providers serve this model, in order of preference. To choose providers for a request, use the provider ID with [multi-provider routing](https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/).
+
+| Provider | ID | Pricing |
+| --- | --- | --- |
+| ![](https://examples.aig.cloudflare.com/provider-icons/inworld/brand-123994f0ea802255.svg)![](https://examples.aig.cloudflare.com/provider-icons/inworld/brand-dark-88189089ecdfac66.svg) [Inworld ↗](https://inworld.ai/) | `inworld` | <ul><li>Per character: $0.000015</li></ul> |
 
 ## Usage
 

@@ -5,7 +5,7 @@ description: "Browse Volcengine Ark model IDs, capabilities, context windows, an
 
 # [Volcengine Ark logo]Volcengine Ark
 
-Access 18 Volcengine Ark models through Mastra's model router. Authentication is handled automatically using the `ARK_API_KEY` environment variable.
+Access 19 Volcengine Ark models through Mastra's model router. Authentication is handled automatically using the `ARK_API_KEY` environment variable.
 
 Learn more in the [Volcengine Ark documentation](https://www.volcengine.com/docs/82379/1330310).
 
@@ -28,7 +28,7 @@ const response = await agent.generate("Hello!");
 
 // Stream a response
 const stream = await agent.stream("Tell me a story");
-for await (const chunk of stream) {
+for await (const chunk of stream.textStream) {
   console.log(chunk);
 }
 ```
@@ -232,6 +232,18 @@ for await (const chunk of stream) {
     "outputCost": 0.41563
   },
   {
+    "model": "volcengine/glm-5-4-261123",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": true,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1000000,
+    "maxOutput": 131072,
+    "inputCost": 1.19808,
+    "outputCost": 4.19328
+  },
+  {
     "model": "volcengine/kimi-k3-1-pro-261024",
     "imageInput": true,
     "audioInput": false,
@@ -258,6 +270,7 @@ import { Agent } from "@mastra/core/agent";
 const agent = new Agent({
   id: "custom-agent",
   name: "custom-agent",
+  instructions: "You are a helpful assistant",
   model: {
     url: "https://ark.cn-beijing.volces.com/api/v3",
     id: "volcengine/deepseek-v4-1-flash-260910",
@@ -277,8 +290,9 @@ import { Agent } from "@mastra/core/agent";
 const agent = new Agent({
   id: "dynamic-agent",
   name: "Dynamic Agent",
+  instructions: "You are a helpful assistant",
   model: ({ requestContext }) => {
-    const useAdvanced = requestContext.task === "complex";
+    const useAdvanced = requestContext.get("task") === "complex";
     return useAdvanced
       ? "volcengine/kimi-k3-1-pro-261024"
       : "volcengine/deepseek-v4-1-flash-260910";

@@ -15,7 +15,7 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-![OpenAI logo](https://developers.cloudflare.com/_astro/openai.BBwNKzBb.svg)
+![OpenAI logo](https://examples.aig.cloudflare.com/provider-icons/openai/brand-8ef1dd06b780b610.svg)![OpenAI logo](https://examples.aig.cloudflare.com/provider-icons/openai/brand-dark-1b7950b8f6113375.svg)
 
 # GPT-6.2 Astra
 
@@ -41,7 +41,14 @@ OpenAI's most capable model for the hardest projects, from start to finish. GPT-
 | More information | [link ↗](https://developers.openai.com/api/docs/models/gpt-6.2-astra) |
 | Zero data retention | Yes |
 | Request formats | Responses, Chat Completions |
-| Pricing | <ul><li>Short-context input (per 1M)$8.00</li><li>Short-context cached input (per 1M)$0.40</li><li>Short-context cache write (per 1M)$10.00</li><li>Short-context output (per 1M)$40.00</li><li>Long-context input (per 1M)$12.00</li><li>Long-context cached input (per 1M)$0.60</li><li>Long-context cache write (per 1M)$15.00</li><li>Long-context output (per 1M)$60.00</li></ul> |
+
+## Providers
+
+These providers serve this model, in order of preference. To choose providers for a request, use the provider ID with [multi-provider routing](https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/).
+
+| Provider | ID | Pricing |
+| --- | --- | --- |
+| ![](https://examples.aig.cloudflare.com/provider-icons/openai/brand-8ef1dd06b780b610.svg)![](https://examples.aig.cloudflare.com/provider-icons/openai/brand-dark-1b7950b8f6113375.svg) [OpenAI ↗](https://openai.com/) | `openai` | <ul><li>Short-context input: $8.00 per 1M tokens</li><li>Short-context output: $40.00 per 1M tokens</li><li>Long-context input: $16.00 per 1M tokens</li><li>Long-context output: $60.00 per 1M tokens</li><li>Long-context cache write: $20.00 per 1M tokens</li><li>Long-context cached input: $0.80 per 1M tokens</li><li>Short-context cache write: $10.00 per 1M tokens</li><li>Short-context cached input: $0.40 per 1M tokens</li></ul> |
 
 ## Usage
 

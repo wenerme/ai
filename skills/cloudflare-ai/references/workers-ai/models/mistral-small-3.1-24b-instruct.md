@@ -15,11 +15,11 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-![MistralAI logo](https://developers.cloudflare.com/_astro/mistralai.Bn9UMUMu.svg)
+![Mistral logo](https://examples.aig.cloudflare.com/provider-icons/mistral/brand-00aed4a8cfed442f.svg)![Mistral logo](https://examples.aig.cloudflare.com/provider-icons/mistral/brand-dark-b4daaa237753f23b.svg)
 
 # mistral-small-3.1-24b-instruct
 
-Text Generation • MistralAI
+Text Generation • Mistral
 
 Model ID
 

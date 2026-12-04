@@ -42,6 +42,15 @@ Before starting the container, create a Mesh node and obtain its token.
 5. Select **Kubernetes**, **Docker Compose**, or **Docker CLI**.
 6. Follow the displayed instructions. The dashboard masks the node token but includes it when required by a copied command. Docker Compose configurations and Kubernetes manifests reference a secret instead of containing the token.
 
+[Install the Cloudflare CLI (`cf`) and sign in](https://developers.cloudflare.com/cf/get-started/). If you sign in with an API token, it needs either `Cloudflare One Connectors Write` or `Cloudflare One Connector: WARP Write` permission. Then create a node and retrieve its connector token:
+
+```sh
+NODE_ID=$(cf mesh nodes create --name k8s-gateway | jq -r '.id')
+MESH_NODE_TOKEN=$(cf mesh nodes token get "$NODE_ID" | jq -r '.')
+```
+
+Install `jq` before running the commands. Do not continue until both commands succeed and set `NODE_ID` and `MESH_NODE_TOKEN`. If token retrieval fails after node creation, retry only `cf mesh nodes token get` with the existing `NODE_ID`. Do not create the node again. Pass `MESH_NODE_TOKEN` to the container.
+
 With an API token that has either `Cloudflare One Connectors Write` or `Cloudflare One Connector: WARP Write` permission, create a node and retrieve its connector token:
 
 ```bash
@@ -349,7 +358,7 @@ kubectl exec cloudflare-mesh-sidecar-0 -c mesh -- warp-cli status
 
 | Parameter | Description |
 | --- | --- |
-| `MESH_NODE_TOKEN` | **Required** for initial registration. Create the token under **Networking** > **Mesh** in the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/?to=/:account/mesh), or via the [API](https://developers.cloudflare.com/api/resources/zero_trust/subresources/tunnels/subresources/warp_connector/methods/create/). |
+| `MESH_NODE_TOKEN` | **Required** for initial registration. Create the token under **Networking** > **Mesh** in the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/?to=/:account/mesh), with `cf mesh nodes token get` in the [Cloudflare CLI](https://developers.cloudflare.com/cf/), or via the [API](https://developers.cloudflare.com/api/resources/zero_trust/subresources/tunnels/subresources/warp_connector/methods/create/). |
 | `SRCNAT_ENABLED` | Controls [source NAT](#source-nat). Defaults to `true`. Accepts `true`, `false`, `1`, or `0`. |
 | `/var/lib/cloudflare-warp` | Stores registration state. Persist this path with a volume to maintain a stable Mesh identity across container recreation. |
 

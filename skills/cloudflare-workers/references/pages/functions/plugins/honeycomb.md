@@ -41,7 +41,7 @@ bun add @cloudflare/pages-plugin-honeycomb
 
 ## Usage
 
-The following usage example uses environment variables you will need to set in your Pages project settings.
+The following example reads your Honeycomb API key and dataset from [secrets and environment variables](https://developers.cloudflare.com/pages/functions/bindings/#secrets) configured in your Pages project settings:
 
 ```typescript
 import honeycombPlugin from "@cloudflare/pages-plugin-honeycomb";
@@ -57,18 +57,7 @@ export const onRequest: PagesFunction<{
 };
 ```
 
-Alternatively, you can hard-code (not advisable for API key) your settings the following way:
-
-```typescript
-import honeycombPlugin from "@cloudflare/pages-plugin-honeycomb";
-
-export const onRequest = honeycombPlugin({
-	apiKey: "YOUR_HONEYCOMB_API_KEY",
-	dataset: "YOUR_HONEYCOMB_DATASET_NAME",
-});
-```
-
-This Plugin is based on the `@cloudflare/workers-honeycomb-logger` and accepts the same [configuration options ↗︎](https://github.com/cloudflare/workers-honeycomb-logger#config).
+This Plugin is based on `@cloudflare/workers-honeycomb-logger` and accepts the same [configuration options ↗︎](https://github.com/cloudflare/workers-honeycomb-logger#config).
 
 Ensure that you enable the option to **Automatically unpack nested JSON** and set the **Maximum unpacking depth** to **5** in your Honeycomb dataset settings.
 
@@ -111,5 +100,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/pages/functions/plugins/honeycomb/#page","headline":"Honeycomb","description":"Send traces from Pages Functions to Honeycomb for observability using this Plugin.","url":"https://developers.cloudflare.com/pages/functions/plugins/honeycomb/","inLanguage":"en","image":"https://developers.cloudflare.com/pages/functions/plugins/honeycomb/og.png?v=42a7240aab81f0b2","dateModified":"2026-04-21","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/pages/functions/plugins/honeycomb/#page","headline":"Honeycomb","description":"Send traces from Pages Functions to Honeycomb for observability using this Plugin.","url":"https://developers.cloudflare.com/pages/functions/plugins/honeycomb/","inLanguage":"en","image":"https://developers.cloudflare.com/pages/functions/plugins/honeycomb/og.png?v=42a7240aab81f0b2","dateModified":"2026-12-03","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

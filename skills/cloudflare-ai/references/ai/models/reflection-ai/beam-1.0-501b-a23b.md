@@ -15,11 +15,11 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-r
+![Reflection logo](https://examples.aig.cloudflare.com/provider-icons/reflection/brand-4b79c6f8c25fa4cc.svg)![Reflection logo](https://examples.aig.cloudflare.com/provider-icons/reflection/brand-dark-7689f5d22abe500a.svg)
 
 # Beam 1.0 501B A23B
 
-Text Generation • reflection-ai
+Text Generation • Reflection
 
 Model ID
 
@@ -41,7 +41,16 @@ Beam-1.0-501B-A23B is Reflection AI's open-weights mixture-of-experts model with
 | More information | [link ↗](https://developers.reflection.ai/models) |
 | Zero data retention | Yes |
 | Request formats | Chat Completions |
-| Pricing | <ul><li>Input (per 1M tokens)$0.00</li><li>Cached input (per 1M tokens)$0.00</li><li>Output (per 1M tokens)$0.00</li></ul> |
+
+## Providers
+
+These providers serve this model, in order of preference. To choose providers for a request, use the provider ID with [multi-provider routing](https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/).
+
+| Provider | ID | Input | Cached input | Output |
+| --- | --- | --- | --- | --- |
+| ![](https://examples.aig.cloudflare.com/provider-icons/reflection/brand-4b79c6f8c25fa4cc.svg)![](https://examples.aig.cloudflare.com/provider-icons/reflection/brand-dark-7689f5d22abe500a.svg) [Reflection ↗](https://reflection.ai/) | `reflection-ai` | $0.30 | $0.04 | $1.00 |
+
+Token prices are in USD per 1M tokens.
 
 ## Usage
 

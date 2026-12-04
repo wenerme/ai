@@ -15,7 +15,7 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-![OpenAI logo](https://developers.cloudflare.com/_astro/openai.BBwNKzBb.svg)
+![OpenAI logo](https://examples.aig.cloudflare.com/provider-icons/openai/brand-8ef1dd06b780b610.svg)![OpenAI logo](https://examples.aig.cloudflare.com/provider-icons/openai/brand-dark-1b7950b8f6113375.svg)
 
 # GPT Image 2.6 Sunburst
 
@@ -37,7 +37,16 @@ OpenAI's most capable image generation and editing model. It accepts text and im
 | --- | --- |
 | Terms and License | [link ↗](https://openai.com/policies/) |
 | More information | [link ↗](https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst) |
-| Pricing | <ul><li>Input (per 1M tokens)$5.00</li><li>Cached input (per 1M tokens)$1.25</li><li>Input image (per 1M tokens)$8.00</li><li>Cached input image (per 1M tokens)$2.00</li><li>Output image (per 1M tokens)$30.00</li></ul> |
+
+## Providers
+
+These providers serve this model, in order of preference. To choose providers for a request, use the provider ID with [multi-provider routing](https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/).
+
+| Provider | ID | Input | Cached input | Other pricing |
+| --- | --- | --- | --- | --- |
+| ![](https://examples.aig.cloudflare.com/provider-icons/openai/brand-8ef1dd06b780b610.svg)![](https://examples.aig.cloudflare.com/provider-icons/openai/brand-dark-1b7950b8f6113375.svg) [OpenAI ↗](https://openai.com/) | `openai` | $5.00 | $1.25 | <ul><li>Cached input image: $2.00 per 1M tokens</li><li>Input image: $8.00 per 1M tokens</li><li>Output image: $30.00 per 1M tokens</li></ul> |
+
+Token prices are in USD per 1M tokens.
 
 ## Usage
 
@@ -197,7 +206,7 @@ quality
 
 size
 
-`string`enum: 1024x1024, 1024x1536, 1536x1024, autoSize of the generated image. For gif output, the size of each frame.
+`string`pattern: ^(?:auto|\\d+x\\d+)$Size of the generated image: auto or WIDTHxHEIGHT. Each edge must be at most 3840 pixels, both dimensions must be multiples of 16, the aspect ratio must be between 1:3 and 3:1, and total pixels must be between 655,360 and 8,294,400. For gif output, the size of each frame.
 
 background
 

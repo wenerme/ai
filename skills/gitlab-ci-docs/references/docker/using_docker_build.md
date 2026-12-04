@@ -148,7 +148,7 @@ To mount the Docker socket with the Docker executor, add `"/var/run/docker.sock:
 ### Use the Kubernetes executor with Docker socket binding
 
 To mount the Docker socket with the Kubernetes executor, add `"/var/run/docker.sock"` to the
-[Volumes in the `[[runners.kubernetes.volumes.host_path]]` section](https://docs.gitlab.com/runner/executors/kubernetes/index/#hostpath-volume).
+[Volumes in the `[[runners.kubernetes.volumes.host_path]]` section](https://docs.gitlab.com/runner/executors/kubernetes/#hostpath-volume).
 
 1. To specify a volume mount, update the
    [`values.yml` file](https://gitlab.com/gitlab-org/charts/gitlab-runner/-/blob/00c1a2098f303dffb910714752e9a981e119f5b5/values.yaml#L133-137)
@@ -321,7 +321,7 @@ For more information, see [Windows containers in Kubernetes](https://kubernetes.
 You can use [Runner operating in a Linux environment but targeting Windows nodes](https://docs.gitlab.com/runner/executors/kubernetes/#example-for-windowsamd64)
 
 To mount the Docker pipe with the Kubernetes executor, add `"\\.\pipe\docker_engine"` to the
-[Volumes in the `[[runners.kubernetes.volumes.host_path]]` section](https://docs.gitlab.com/runner/executors/kubernetes/index/#hostpath-volume).
+[Volumes in the `[[runners.kubernetes.volumes.host_path]]` section](https://docs.gitlab.com/runner/executors/kubernetes/#hostpath-volume).
 
 1. To specify a volume mount, update the
    [`values.yml` file](https://gitlab.com/gitlab-org/charts/gitlab-runner/-/blob/00c1a2098f303dffb910714752e9a981e119f5b5/values.yaml#L133-137)
