@@ -43,6 +43,10 @@ bun add -D vitest
 deno add -D vitest
 ```
 
+```bash [vlt]
+vlt install -D vitest
+```
+
 > **tip**: Vitest requires Vite >=v6.4.0 and Node >=v22.12.0
 
 It is recommended that you install a copy of `vitest` in your `package.json`, using one of the methods listed above. However, if you would prefer to run `vitest` directly, you can use `npx vitest` (the `npx` tool comes with npm and Node.js).

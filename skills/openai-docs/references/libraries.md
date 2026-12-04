@@ -141,7 +141,7 @@ dotnet add package OpenAI
 ```
 
 
-A simple API request to the [Responses API](https://developers.openai.com/api/reference/resources/responses) would look like this:
+An API request to the [Responses API](https://developers.openai.com/api/reference/resources/responses) would look like this:
 
 Test a basic API request
 

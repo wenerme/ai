@@ -31,6 +31,7 @@ Supported attributes:
 
 - `name` and `description` attributes [introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/460887) in GitLab 17.1.
 - `token_present` and `signing_token_present` attributes [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/231325) in GitLab 19.0.
+- `log_successful_deliveries` and `log_failed_deliveries` attributes [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569) in GitLab 19.7.
 
 Retrieves a specified webhook for a project.
 
@@ -70,6 +71,8 @@ Example response:
   "milestone_events": true,
   "feature_flag_events": true,
   "enable_ssl_verification": true,
+  "log_successful_deliveries": true,
+  "log_failed_deliveries": true,
   "repository_update_events": false,
   "alert_status": "executable",
   "disabled_until": null,
@@ -395,6 +398,7 @@ Example response:
 - Feature flag `webhook_signing_token` [removed](https://gitlab.com/gitlab-org/gitlab/-/issues/596374) in GitLab 19.1.
 - `duo_flow_callback_enabled` attribute [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/249149) in GitLab 19.4 [with a feature flag](../administration/feature_flags/_index.md) named `duo_flow_callback_hooks`. Disabled by default.
 - Rate limit [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/263931) in GitLab 19.6.
+- `log_successful_deliveries` and `log_failed_deliveries` attributes [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569) in GitLab 19.7.
 
 > [!flag]
 > The availability of the `duo_flow_callback_enabled` attribute is controlled by a feature flag.
@@ -430,6 +434,8 @@ Supported attributes:
 | `feature_flag_events`          | boolean           | No       | Trigger project webhook on feature flag events. |
 | `issues_events`                | boolean           | No       | Trigger project webhook on issue events. |
 | `job_events`                   | boolean           | No       | Trigger project webhook on job events. |
+| `log_failed_deliveries`        | boolean           | No       | Record failed deliveries in recent events. Defaults to `true`. |
+| `log_successful_deliveries`    | boolean           | No       | Record successful deliveries in recent events. Defaults to `false`. |
 | `merge_requests_events`        | boolean           | No       | Trigger project webhook on merge request events. |
 | `milestone_events`             | boolean           | No       | Trigger project webhook on milestone events. |
 | `name`                         | string            | No       | Name of the project webhook. |
@@ -452,6 +458,7 @@ Supported attributes:
 - `signing_token` attribute [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/231325) in GitLab 19.0 [with a feature flag](../administration/feature_flags/_index.md) named `webhook_signing_token`. Enabled by default.
 - Feature flag `webhook_signing_token` [removed](https://gitlab.com/gitlab-org/gitlab/-/issues/596374) in GitLab 19.1.
 - `duo_flow_callback_enabled` attribute [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/249149) in GitLab 19.4 [with a feature flag](../administration/feature_flags/_index.md) named `duo_flow_callback_hooks`. Disabled by default.
+- `log_successful_deliveries` and `log_failed_deliveries` attributes [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569) in GitLab 19.7.
 
 > [!flag]
 > The availability of the `duo_flow_callback_enabled` attribute is controlled by a feature flag.
@@ -484,6 +491,8 @@ Supported attributes:
 | `feature_flag_events`          | boolean           | No       | Trigger project webhook on feature flag events. |
 | `issues_events`                | boolean           | No       | Trigger project webhook on issue events. |
 | `job_events`                   | boolean           | No       | Trigger project webhook on job events. |
+| `log_failed_deliveries`        | boolean           | No       | Record failed deliveries in recent events. |
+| `log_successful_deliveries`    | boolean           | No       | Record successful deliveries in recent events. |
 | `merge_requests_events`        | boolean           | No       | Trigger project webhook on merge request events. |
 | `milestone_events`             | boolean           | No       | Trigger project webhook on milestone events. |
 | `name`                         | string            | No       | Name of the project webhook. |

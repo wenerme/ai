@@ -153,6 +153,26 @@ puts result
 
 See the [Agents API reference](https://developers.openai.com/api/reference/resources/beta/subresources/agents) for configuration fields and values. For setup, see [Functions](https://developers.openai.com/api/docs/guides/agents-api/tools/functions), [Computer use](https://developers.openai.com/api/docs/guides/agents-api/tools/computer-use), [MCP connections](https://developers.openai.com/api/docs/guides/agents-api/tools/mcp), or [Multi-agent delegation](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
 
+### Choose a model
+
+Set `agent.model` to a model your project can access. The Agents API supports these GPT-6 models, among others.
+
+| Family  | Model IDs                                                                                                                             |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| GPT-6.2 | [`gpt-6.2-astra`](https://developers.openai.com/api/docs/models/gpt-6.2-astra), [`gpt-6.2-sol`](https://developers.openai.com/api/docs/models/gpt-6.2-sol)                                      |
+| GPT-6.1 | [`gpt-6.1-sol`](https://developers.openai.com/api/docs/models/gpt-6.1-sol), [`gpt-6.1-terra`](https://developers.openai.com/api/docs/models/gpt-6.1-terra)                                      |
+| GPT-6   | [`gpt-6-astra`](https://developers.openai.com/api/docs/models/gpt-6-astra), [`gpt-6-sol`](https://developers.openai.com/api/docs/models/gpt-6-sol), [`gpt-6-luna`](https://developers.openai.com/api/docs/models/gpt-6-luna) |
+
+Check the model picker when you [configure an agent in the dashboard](https://platform.openai.com/agents/new). Compare [model capabilities](https://developers.openai.com/api/docs/models) before choosing tools, reasoning effort, or an output format. [Daybreak](#use-daybreak-in-a-session) requires separate approval.
+
+### Set instructions and output
+
+The managed harness appends `agent.instructions` to its base instructions. Use this field for your task, voice, and constraints. The API doesn't expose a switch to remove the base instructions or a fixed token count for them. Inspect [recorded instructions](https://developers.openai.com/api/docs/guides/agents-api/tracing#agent) in a trace when available. To measure total input, including tools and conversation history, check [turn usage](https://developers.openai.com/api/docs/guides/agents-api/observability#understand-token-usage).
+
+For a JSON response that follows a schema, set `agent.text.format.type` to `json_schema` and put the JSON Schema directly in `agent.text.format.schema`. See [Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs) for schema design guidance.
+
+Read fields by name. In the Agents API, keys can appear in alphabetical order even if you supplied the schema in a different order. If one step depends on another, ask for the first result in one turn and use it in a follow-up. For an ordered list of results, use an array.
+
 ### Configuration size
 
 Keep the combined size of your instructions and tool configuration below 4 MiB (4,194,304 bytes), leaving a little room for Agents API metadata. If session startup fails because this configuration is too large, create a new session with smaller instructions and tool configuration.

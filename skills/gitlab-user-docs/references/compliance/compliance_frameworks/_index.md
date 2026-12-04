@@ -337,6 +337,7 @@ Combine GitLab compliance controls to help you meet
 
 | Control name                                             | Control ID                                                 | Description |
 |:---------------------------------------------------------|:-----------------------------------------------------------|:------------|
+| Any protected branch requires code owner approval        | `merge_requests_require_code_owner_approval`               | Ensures that at least one project-level protected branch rule requires approval from [code owners](../../project/codeowners/_index.md). Does not check the default branch specifically. |
 | API security running                                     | `scanner_api_security_running`                             | Ensures that [API security scanning](../../application_security/api_security/_index.md) is configured and running in the project's default branch pipeline. |
 | At least one approval                                    | `minimum_approvals_required_1`                             | Ensures that merge requests [require at least one approvals](../../project/merge_requests/approvals/_index.md) before merging. |
 | At least two approvals                                   | `minimum_approvals_required_2`                             | Ensures that merge requests [require at least two approvals](../../project/merge_requests/approvals/_index.md) before merging. |
@@ -344,15 +345,15 @@ Combine GitLab compliance controls to help you meet
 | Author approved merge request is forbidden               | `merge_request_prevent_author_approval`                    | Ensures that the author of a merge request [cannot approve their own changes](../../project/merge_requests/approvals/_index.md). |
 | Branch deletion disabled                                 | `branch_deletion_disabled`                                 | Ensures that [branches can't be deleted](../../project/repository/branches/protected.md). |
 | CI/CD job token scope enabled                            | `cicd_job_token_scope_enabled`                             | Ensures that [CI/CD job token](../../../ci/jobs/ci_job_token.md) scope restrictions are enabled. |
-| Code changes require code owners                         | `code_changes_requires_code_owners`                        | Ensures that code changes require approval from [code owners](../../project/codeowners/_index.md). |
-| Code owner approval required                             | `code_owner_approval_required`                             | Ensures that [code owners file](../../project/codeowners/_index.md) is configured. |
 | Code quality running                                     | `scanner_code_quality_running`                             | Ensures that [code quality scanning](../../../ci/testing/code_quality.md) is configured and running in the project's default branch pipeline. |
+| CODEOWNERS file exists                                   | `code_owner_approval_required`                             | Ensures that a [`CODEOWNERS` file](../../project/codeowners/_index.md) exists in the default branch. Does not check file contents or approval settings. |
 | Committers approved merge request is forbidden           | `merge_request_prevent_committers_approval`                | Ensures that users who have [committed to a merge request cannot approve it](../../project/merge_requests/approvals/_index.md). |
 | Container scanning running                               | `scanner_container_scanning_running`                       | Ensures that [container scanning](../../application_security/container_scanning/_index.md) is configured and running in the project's default branch pipeline. |
 | DAST running                                             | `scanner_dast_running`                                     | Ensures that [dynamic application security testing (DAST)](../../application_security/dast/_index.md) is configured and running in the project's default branch pipeline. |
 | Default branch name matches                              | `default_branch_name_matches`                              | Ensures that the project's [default branch](../../project/repository/branches/default.md) name matches the name in the requirement. |
 | Default branch protected                                 | `default_branch_protected`                                 | Ensures that the default branch has [protection rules](../../project/repository/branches/protected.md) enabled. |
 | Default branch protected from direct push                | `default_branch_protected_from_direct_push`                | [Prevents direct pushes to the default branch](../../project/repository/branches/protected.md). |
+| Default branch requires code owner approval              | `code_changes_requires_code_owners`                        | Ensures that the default branch matches a protected branch rule that requires approval from [code owners](../../project/codeowners/_index.md). |
 | Default branch users can merge                           | `default_branch_users_can_merge`                           | Controls [whether users can merge changes to the default branch](../../project/repository/branches/protected.md). |
 | Default branch users can push                            | `default_branch_users_can_push`                            | Controls [whether users can push directly to the default branch](../../project/repository/branches/protected.md). |
 | Delete tools require approval                            | `delete_tools_require_approval`                            | Ensures that no Delete-category tool in the [tool governance matrix](../../ai-governance/tool-governance.md) is set to Always Allow at any level. Delete actions are irreversible, so they must be set to Always Ask or Always Deny. Not applicable for projects in a personal namespace, when the Agent Platform is unavailable for the group, or when no Delete-category tools are governed. |
@@ -372,7 +373,6 @@ Combine GitLab compliance controls to help you meet
 | MCP server catalog approved                              | `mcp_server_catalog_approved`                              | Ensures that every MCP server used by custom agents enabled in the project, and every MCP server URL in the project's `.gitlab/duo/mcp.json` file on the default branch, has an [AI Catalog entry](../../gitlab_duo/model_context_protocol/ai_catalog_mcp_servers.md) that is not blocked for the project. Servers without a `url`, such as `stdio` servers, are not checked. The control fails if `.gitlab/duo/mcp.json` is not valid JSON or is larger than 1 MB. The control status is not applicable for projects in a personal namespace or when the Agent Platform is disabled for the group. |
 | Merge request commit resets approvals                    | `merge_request_commit_reset_approvals`                     | Ensures that [new commits to merge requests reset approvals](../../project/merge_requests/approvals/settings.md). |
 | Merge requests approval rules prevent editing            | `merge_requests_approval_rules_prevent_editing`            | Ensures that [merge request approval rules](../../project/merge_requests/approvals/settings.md) can't be edited. |
-| Merge requests require code owner approval               | `merge_requests_require_code_owner_approval`               | Ensures that merge requests require approval from [code owners](../../project/codeowners/_index.md). |
 | Model experiments access level configured                | `model_experiments_access_level_configured`                | Ensures the [ML model experiments](../../project/ml/experiment_tracking/_index.md) are restricted to project members only. |
 | Model registry access level configured                   | `model_registry_access_level_configured`                   | Ensures the [ML model registry](../../project/ml/model_registry/_index.md) is restricted to project members only. Not applicable when the project has no registered model versions. |
 | More members than admins                                 | `more_members_than_admins`                                 | Ensures fewer Administrators [(Owners or Maintainers)](../../project/members/_index.md) are assigned to the project than total members. |
@@ -406,6 +406,18 @@ Combine GitLab compliance controls to help you meet
 | Terraform enabled                                        | `terraform_enabled`                                        | Ensures that the [Terraform integration](../../../administration/terraform_state.md) is enabled for the project. |
 | User-defined CI/CD variables restricted to maintainers   | `project_user_defined_variables_restricted_to_maintainers` | Ensures that only users with the maintainer role or higher can pass [user-defined variables when triggering pipelines](../../../ci/variables/_index.md). |
 | Vulnerabilities SLO days over threshold                  | `vulnerabilities_slo_days_over_threshold`                  | Ensures that [vulnerabilities are addressed](../../application_security/vulnerabilities/_index.md) inside SLO thresholds (180 days). |
+
+#### Check code owner approval on the default branch
+
+To check that changes to the default branch require code owner approval, add both of these controls to a requirement:
+
+- **CODEOWNERS file exists**
+- **Default branch requires code owner approval**
+
+The **Default branch requires code owner approval** control passes even when the project has no `CODEOWNERS` file.
+Without a `CODEOWNERS` file, the protected branch rule has no code owners to request approval from.
+
+Neither control validates the syntax of the `CODEOWNERS` file.
 
 ### External controls
 

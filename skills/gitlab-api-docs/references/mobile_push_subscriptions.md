@@ -9,6 +9,7 @@ REST API to register and unregister mobile devices for push notifications.
 - Notification delivery [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/248026) in GitLab 19.3 [with flags](../administration/feature_flags/_index.md) named `mobile_push_notifications_dispatch` and `mobile_push_notifications`. Disabled by default.
 - Badge-only updates [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/263212) in GitLab 19.6 [with a flag](../administration/feature_flags/_index.md) named `mobile_push_badge_sync`. Disabled by default.
 - `content_key` and encrypted push content [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/262797) in GitLab 19.7.
+- Notifications for subscriptions without a `content_key` [changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/274499) to carry identifiers only in GitLab 19.7. Clear-text content for these subscriptions is behind a [flag](../administration/feature_flags/_index.md) named `mobile_push_clear_text_without_content_key`. Disabled by default.
 - Feature flag `mobile_push_notifications` [removed](https://gitlab.com/gitlab-org/gitlab/-/issues/607603) in GitLab 19.6.
 
 Register mobile devices to receive push notifications for the authenticated
@@ -40,7 +41,9 @@ attributes and `last_seen_at` timestamp, so clients re-register on every
 application start. Attributes omitted from the request keep their stored
 values when the token is already registered. Registering a token that
 belongs to another user reassigns it to the authenticated user and discards
-that user's `content_key` and `payload_mode`.
+that user's `content_key` and `payload_mode`. Until the device sends its own
+`content_key`, its notifications carry identifiers only, unless the
+`mobile_push_clear_text_without_content_key` feature flag is enabled.
 
 Each user can register up to 20 devices. Subscriptions not seen for 90 days
 are removed automatically.
@@ -60,7 +63,7 @@ Supported attributes:
 | `device_name`      | string | No       | A human-readable device name. |
 | `app_version`      | string | No       | The installed application version. |
 | `locale`           | string | No       | The device locale. |
-| `payload_mode`     | string | No       | `full` sends notification content in the push payload. `id_only` sends only record identifiers, for content-free payloads. New registrations default to `full`. |
+| `payload_mode`     | string | No       | `full` sends encrypted notification content when a `content_key` is stored. `id_only` sends only record identifiers, for content-free payloads. New registrations default to `full`. See [notification content](#notification-content). |
 | `content_key`      | string | No       | A base64-encoded 32-byte AES key minted by the device. When stored, notifications for this device carry a generic alert and the content encrypted (AES-256-GCM) for the app's notification extension, so no title or body travels in clear text. Send it only when the response reports `content_key` as `missing`. |
 {.sortable}
 
@@ -92,6 +95,23 @@ Example response:
   "content_key": "missing"
 }
 ```
+
+## Notification content
+
+What a notification for a to-do item carries depends on the subscription:
+
+- `payload_mode` is `id_only`: a generic alert and record identifiers only.
+  The app shows the generic alert, and a tap opens the To-Do List.
+- `payload_mode` is `full` and a content key is stored: a generic alert and the
+  [encrypted content](#encrypted-content).
+- `payload_mode` is `full` and no content key is stored: a generic alert and
+  record identifiers only, as for `id_only`.
+
+An administrator can enable the `mobile_push_clear_text_without_content_key` feature flag.
+They can enable it for the instance or for individual users.
+Subscriptions with `payload_mode` set to `full` and no content key then get clear-text content.
+This content includes the title, project path, reference, and URL of the target.
+It also includes the name, username, and avatar URL of the author.
 
 ## Encrypted content
 
@@ -134,8 +154,9 @@ sudo gitlab-rake gitlab:mobile_push:clear_content_keys
 sudo gitlab-rake "gitlab:mobile_push:clear_content_keys[username]"
 ```
 
-Until a device registers again, its notifications use the `full` or `id_only`
-payload.
+Until a device registers a new key, its notifications carry
+[identifiers only](#notification-content), unless the
+`mobile_push_clear_text_without_content_key` feature flag is enabled.
 
 Pushes sealed under the previous key can still be in flight for up to 3900
 seconds after a rotation. The device keeps its previous key for that long and

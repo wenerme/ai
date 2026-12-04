@@ -34,7 +34,7 @@ Users can create their own accounts by either:
 
 Prerequisites:
 
-- You must be an administrator for the instance.
+- Administrator access.
 
 To create a user:
 

@@ -73,7 +73,7 @@ Cloudflare One Appliance supports two full HA topologies, depending on how the s
 
 #### Full HA with a single ISP per appliance
 
-![Figure 3a. Full HA with dual appliances and a single uplink per appliance.](https://developers.cloudflare.com/cdn-cgi/image/onerror=redirect,width=1696,height=2528,format=svg/_astro/figure03a.CHvy4b5d.svg "Figure 3a. Full HA with dual appliances and a single uplink per appliance.")
+![Figure 3a. Full HA with dual appliances and a single uplink per appliance.](https://developers.cloudflare.com/cdn-cgi/image/onerror=redirect,width=424,height=632,format=svg/_astro/figure03a.BMUibfv1.svg "Figure 3a. Full HA with dual appliances and a single uplink per appliance.")
 
 *Figure 3a. Full HA with dual appliances and a single uplink per appliance.*
 

@@ -172,6 +172,9 @@ example, setting a mode for `create_merge_request` also applies to the MCP
 server tool `save_merge_request`. Set the mode on the GitLab Duo Agent Platform
 tool. You don't need to find and set the MCP server tool separately.
 
+Some tools don't share a mode. For example, the mode for `attach_security_scan_profile`
+does not apply to the MCP server tool `attach_scan_profile`, so set a mode on each tool.
+
 If you don't set a mode, behavior is unchanged. Read-only MCP tools remain
 pre-approved. Write and delete MCP tools still prompt for approval.
 

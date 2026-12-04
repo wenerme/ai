@@ -9,6 +9,7 @@
 - `!=` and `not in` operators on the `event`, `feature`, and `user` filters [introduced](https://gitlab.com/gitlab-org/glql/-/merge_requests/537) in GitLab 19.5.
 - `event` parameter on `totalCount` [introduced](https://gitlab.com/gitlab-org/glql/-/merge_requests/541) in GitLab 19.5.
 - `organization` scope [introduced](https://gitlab.com/gitlab-org/glql/-/merge_requests/585) in GitLab 19.7.
+- `workforceUnit` filter [introduced](https://gitlab.com/gitlab-org/glql/-/merge_requests/592) in GitLab 19.7 [with a feature flag](../../../administration/feature_flags/_index.md) named `workforce_unit_filter`. Disabled by default.
 
 AI usage events is a data source that provides aggregated metrics about
 GitLab Duo feature usage across your project or group.
@@ -38,6 +39,7 @@ Use these fields in the `query` parameter to filter your results.
 | [Features count](#features-count)    | `featuresCount` | `>`, `<`, `>=`, `<=`      |
 | [Timestamp](#timestamp)              | `timestamp`     | `=`, `>`, `<`, `>=`, `<=` |
 | [User](#user)                        | `user`          | `=`, `!=`, `in`, `not in` |
+| [Workforce unit](#workforce-unit)    | `workforceUnit` | `=`, `in`                 |
 
 ### Event
 
@@ -101,6 +103,33 @@ Use range operators to define a time window.
 
 > [!note]
 > Support for username filtering is being tracked in [issue 599750](https://gitlab.com/gitlab-org/gitlab/-/work_items/599750).
+
+### Workforce unit
+
+- Tier: Ultimate
+- Offering: GitLab.com
+
+> [!flag]
+> The availability of the `workforceUnit` filter is controlled by a feature flag.
+> For more information, see the history.
+> This filter is available for testing, but not ready for production use.
+
+**Description**: Filter results to the members of workforce units and their descendant units.
+
+**Allowed value types**:
+
+- `String` (a workforce unit global ID, for example `"gid://gitlab/Workforce::Unit/1"`)
+- `List` (use the `in` operator for multiple workforce unit global IDs)
+
+**Additional details**:
+
+- Workforce units are imported by the [Workday integration](../../../api/group_integrations.md#workday).
+  To find the global ID of a unit, use the GraphQL [`workforceHierarchies`](../../../api/graphql/reference/queries.md#workforcehierarchies) query.
+- Scope the query to a group, an organization, or a list of groups and projects with `in`.
+  A query scoped to a single project with `project =` returns an error.
+- A query can use `workforceUnit` only once.
+- The selected units and their descendant units can include at most 1,000 users.
+  A larger selection returns an error.
 
 ## Dimensions
 

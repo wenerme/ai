@@ -529,8 +529,8 @@ The [OpenAI model spec](https://model-spec.openai.com/2025-02-12.html#chain_of_c
   <tbody>
     <tr>
       <td>
-        `developer` messages are instructions provided by the application
-        developer, prioritized ahead of user messages.
+        `developer` messages are instructions provided by the developer,
+        prioritized ahead of user messages.
       </td>
       <td>
         `user` messages are instructions provided by an end user, prioritized

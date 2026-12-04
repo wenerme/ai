@@ -159,7 +159,8 @@ Example response:
   { "id": "custom", "name": "Custom" },
   { "id": "calendar", "name": "Calendar" },
   { "id": "environment", "name": "Environment" },
-  { "id": "setting_validation", "name": "Project setting validation" }
+  { "id": "setting_validation", "name": "Project setting validation" },
+  { "id": "ai_tool_call_control", "name": "AI tool call control" }
 ]
 ```
 
@@ -219,7 +220,7 @@ Each entry has the following attributes:
 | Attribute | Type           | Required | Description |
 | --------- | -------------- | -------- | ----------- |
 | `type`    | string         | Yes      | For a rule, one of the IDs returned by [List all rule kinds](#list-all-rule-kinds). For an action, one of the IDs returned by [List all actions](#list-all-actions). |
-| `value`   | string or hash | No       | What the entry acts on. A `custom` rule takes Rego source as a string. Every other rule takes a hash, as does every action. A `setting_validation` rule reports no violation on a project whose evaluation context does not carry the named setting. |
+| `value`   | string or hash | No       | What the entry acts on. A `custom` rule takes Rego source as a string. Every other rule takes a hash, as does every action. For the `ai_tool_call_control` hash, see [AI tool call control rules](#ai-tool-call-control-rules). A `setting_validation` rule reports no violation on a project whose evaluation context does not carry the named setting. |
 
 Each array accepts at most 5 entries, and each entry must serialize to at most 4096 bytes.
 The error for an oversized entry names each position, for example
@@ -265,9 +266,68 @@ A policy in another mode, or an update that changes `mode` or moves a policy ont
 in another mode, returns `400 Bad Request`,
 for example `trigger_type ai_agent.before_tool_call requires mode enforce`.
 
+An `ai_tool_call_control` rule requires the `ai_agent.before_tool_call` trigger.
+On any other trigger, or on an update that moves the policy to another trigger,
+the request returns `400 Bad Request`, for example
+`rule type ai_tool_call_control requires trigger_type ai_agent.before_tool_call`.
+The `ai_agent.before_tool_call` trigger accepts only `custom` and `ai_tool_call_control` rules,
+because the other rule types read context that a tool call does not carry.
+Any other rule type, on create or on an update that changes the rules or moves the policy
+onto this trigger, returns `400 Bad Request`, for example
+`rule type environment cannot be used with trigger_type ai_agent.before_tool_call`.
+
 Send `rules` and `actions` as JSON with a `Content-Type: application/json` header.
 A form-encoded body can carry both arrays, but every value in one arrives as a string, so a
 `value` that is not a string cannot be expressed that way.
+
+#### AI tool call control rules
+
+An `ai_tool_call_control` rule takes a hash in `value`.
+Its `target` sets which other keys the rule reads:
+
+| Key                | Applies to `target` | Description |
+| ------------------ | ------------------- | ----------- |
+| `target`           | All                 | Required. One of `command`, `file`, or `mcp`. |
+| `blocked_patterns` | `command`           | Required. Array of patterns matched against the command. At least one is required. |
+| `operations`       | `file`              | Required. Array of file operations the rule applies to, among `any`, `read`, `write`, `edit`, and `delete`. `any` matches every operation. |
+| `path_patterns`    | `file`              | Required. Array of patterns matched against the file path. At least one is required. |
+| `server_patterns`  | `mcp`               | Array of patterns matched against the MCP server name. |
+| `tool_patterns`    | `mcp`               | Array of patterns matched against the MCP tool name. |
+| `input_patterns`   | `mcp`               | Array of patterns matched against the MCP tool input. |
+
+Every pattern is an [RE2](https://github.com/google/re2/wiki/Syntax) regular expression.
+
+A pattern matches anywhere in the value unless you anchor it with `^` or `$`.
+Matching is case-sensitive unless the pattern starts with `(?i)`.
+`input_patterns` match the MCP tool input serialized as a JSON string.
+The policy engine limits each line of the compiled policy to 1024 characters.
+Because of that limit, a pattern can be at most 1006 bytes after JSON escaping.
+JSON escaping doubles each backslash.
+A longer pattern returns `400 Bad Request`, for example
+`rule 0: value is too long for the engine's line limit`.
+
+The policy engine reads `\s`, `\w`, `\d`, and `\b` as Unicode classes, so they can match
+non-ASCII whitespace, letters, and digits.
+For example, `npm\spublish` matches `npm` and `publish` separated by a non-breaking space.
+To match only ASCII characters, use an explicit class such as `[ \t]` or `[A-Za-z0-9_]`.
+A Unicode class with a count, such as `\w{5}`, or repeated in one pattern, such as `\w+@\w+\.\w+`,
+can make the compiled pattern larger than the policy engine allows, and the store refuses it.
+An explicit ASCII class avoids the limit, for example `[A-Za-z0-9_]{5}`.
+
+An `mcp` rule requires at least one of `server_patterns`, `tool_patterns`, or `input_patterns`.
+When it sets more than one, the tool call must match a pattern from each.
+Blank entries and entries that are not strings are ignored.
+A rule that breaks any of these requirements returns `400 Bad Request`.
+The error names the rule's position, for example
+`rule 0: ai_tool_call_control rule requires at least one blocked pattern`
+or `rule 0: pattern in blocked_patterns is not a valid RE2 regular expression: "(npm"`.
+A pattern must also compile in the regular expression engines that evaluate the policy.
+RE2 syntax that these engines do not support, such as `\Q...\E` or `\C`, returns
+`400 Bad Request`, for example
+`rule 0: pattern in blocked_patterns is not supported by the policy engine: "\\C"`.
+A pattern whose compiled form is larger than the policy engine allows also returns
+`400 Bad Request`, for example
+`rule 0: pattern in blocked_patterns is over the policy engine's compiled regex size limit: "\\w{5}"`.
 
 #### Violation details in custom rules
 

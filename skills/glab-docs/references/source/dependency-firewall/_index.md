@@ -13,7 +13,7 @@ Commands to configure GitLab Dependency Firewall for local package
 managers, run local package managers with a summary of blocked or
 flagged packages, and view activity during the current session.
 
-Each package manager command, like `glab dependency-firewall npm`, runs the package manager binary and forwards every argument to it verbatim, except pip's `--proxy` and Gradle's `-D` proxy options, whose values glab uses as its outbound proxy. While the package manager runs, the command:
+Each package manager command, like `glab dependency-firewall npm`, runs the package manager binary and forwards every argument to it verbatim, except pip's `--proxy` and Gradle's `-D` proxy options, whose values glab uses as its outbound proxy. With pip's `--isolated`, glab also passes its own proxy and CA to pip as `--proxy` and `--cert`. While the package manager runs, the command:
 
 1. Starts a local proxy and routes the package manager's HTTPS traffic through it.
 1. Reads the name and version of each package the package manager downloads or publishes.
@@ -68,7 +68,7 @@ Package manager commands exit with the following codes:
 | Exit code | Meaning |
 |-----------|---------|
 | The package manager exit code | The package manager ran and exited. |
-| `1` | The package manager was not found on your `PATH` or could not start. |
+| `1` | The package manager was not found on your `PATH`, or the wrapper script was not found in the working directory, or it could not start. |
 | `130` | The run was interrupted or stopped, for example, with Control+C or when a CI/CD job is canceled. |
 
 This feature is in beta and might not be ready for production use.

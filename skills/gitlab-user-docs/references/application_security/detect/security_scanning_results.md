@@ -125,6 +125,7 @@ description.
 ### Change status
 
 -  and  statuses [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/431818) in GitLab 19.7.
+- The `update_vulnerability_status` and `dismiss_vulnerability` custom permissions were [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/561772) in GitLab 19.7.
 
 You can change the status of a finding or vulnerability in the pipeline's
 security tab. Any changes made to a finding persist when the branch is merged into the default
@@ -134,7 +135,11 @@ is detected again after the branch is merged, the vulnerability's status reverts
 
 Prerequisites:
 
-- The Maintainer role for the project or the `admin_vulnerability` custom permission.
+- The Security Manager, Maintainer, or Owner role for the project, or a custom role with one of
+  these permissions:
+  - `admin_vulnerability`, to change the status to any status.
+  - `update_vulnerability_status`, to change the status to any status except .
+  - `dismiss_vulnerability`, to change the status to .
 
 To change the status of findings or vulnerabilities:
 

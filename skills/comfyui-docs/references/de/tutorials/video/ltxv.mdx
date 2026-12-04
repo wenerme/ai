@@ -1,0 +1,83 @@
+---
+title: "LTX-Video 0.9.5 in ComfyUI: Text zu Video, Bild zu Video, Multi-Frame-Steuerung"
+description: "LTX-Video 0.9.5 in ComfyUI: Text zu Video, Bild zu Video und Multi-Frame-Steuerung über Start- und Endbild, inklusive Modell-Download und Einrichtung."
+translationSourceHash: b4e3cee7
+translationFrom: tutorials/video/ltxv.mdx
+translationBlockHashes:
+  "_intro": 354083fd
+  "Multi Frame Control": 0fe2f937
+  "Image to Video": 1072ef32
+  "Text to Video": 664fc166
+  "Requirements": 4d0884e2
+---
+
+[LTX-Video](https://huggingface.co/Lightricks/LTX-Video) ist ein sehr effizientes Videomodell von Lightricks. Entscheidend bei diesem Modell ist, ihm lange, beschreibende Prompts zu geben.
+
+## Multi-Frame-Steuerung
+
+Sie können das Video mit einer Reihe von Bildern steuern. Die Eingabebilder stehen zum Herunterladen bereit: [Startbild](https://raw.githubusercontent.com/Comfy-Org/example_workflows/refs/heads/main/ltxv/multi-frame/house1.png) und [Endbild](https://raw.githubusercontent.com/Comfy-Org/example_workflows/refs/heads/main/ltxv/multi-frame/house2.png).
+
+[LTX-Video Multi-Frame-Steuerung]
+
+Ziehen Sie das Video direkt in ComfyUI, um den Workflow auszuführen.
+
+## Bild zu Video
+
+### LTXV: Bild zu Video {#ltxv_image_to_video}
+
+Generieren Sie Videos aus Standbildern.
+
+[LTXV Image to Video Workflow-Vorschau]
+
+  
+    In Comfy Cloud öffnen
+  
+  
+    JSON herunterladen oder in der Vorlagenbibliothek nach &quot;LTXV Image to Video&quot; suchen
+  
+
+**Eingabematerialien**
+
+Laden Sie diese Datei in den passenden `LoadImage`-Node hoch:
+
+  
+    `LoadImage`-Node 78 · `ltxv_image_to_video_input_image.jpg`
+  
+
+<div style={{display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '1rem', alignItems: 'start'}}>
+  [ltxv_image_to_video_input_image.jpg]
+</div>
+
+Ziehen Sie das Video direkt in ComfyUI, um den Workflow auszuführen.
+
+## Text zu Video
+
+### LTXV: Text zu Video {#ltxv_text_to_video}
+
+Generieren Sie Videos aus Text-Prompts.
+
+[Vorschau des Workflows LTXV Text to Video]
+
+  
+    In Comfy Cloud öffnen
+  
+  
+    JSON herunterladen oder in der Vorlagenbibliothek nach „LTXV Text to Video“ suchen
+  
+
+Ziehen Sie das Video direkt in ComfyUI, um den Workflow auszuführen.
+
+## Anforderungen
+
+Laden Sie die folgenden Modelle herunter und platzieren Sie sie in den unten angegebenen Verzeichnissen:
+
+  Herunterladen und in ComfyUI/models/checkpoints/ ablegen
+
+  Herunterladen und in ComfyUI/models/text_encoders/ ablegen
+
+```
+├── checkpoints/
+│   └── ltx-video-2b-v0.9.5.safetensors
+└── text_encoders/
+    └── t5xxl_fp16.safetensors
+```

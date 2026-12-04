@@ -146,6 +146,44 @@ To stay under the limit:
   It does not add `TRIGGER_PAYLOAD` and supports file-type variables,
   but it requires an access token instead of a pipeline trigger token.
 
+#### Access only the request body
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/325318) in GitLab 19.7 [with a feature flag](../../administration/feature_flags/_index.md) named `ci_trigger_request_body_variable`. Disabled by default.
+
+> [!flag]
+> The availability of this feature is controlled by a feature flag.
+> For more information, see the history.
+
+If the trigger API call has a JSON body, for example from a webhook, you can access only the body.
+Use the `TRIGGER_REQUEST_BODY` [predefined CI/CD variable](../variables/predefined_variables.md).
+Unlike `TRIGGER_PAYLOAD`, this variable does not include the parameters from the URL or the `token` key.
+Keys like `ref`, `id`, and `variables` keep the values from the body.
+
+For example, to get the `ref` of the request body:
+
+```shell
+jq --raw-output '.ref' "$TRIGGER_REQUEST_BODY"
+```
+
+You can also compare the body with a regular expression in [`rules:if`](../yaml/_index.md#rulesif).
+The JSON in the variable has no spaces between keys and values.
+For example, to run a job only when the body contains `"ref":"refs/tags/v6.1.`:
+
+```yaml
+build-v6.1:
+  script: echo "Build for a v6.1 tag"
+  rules:
+    - if: $TRIGGER_REQUEST_BODY =~ /"ref":"refs\/tags\/v6\.1\./
+```
+
+`TRIGGER_REQUEST_BODY` is a file-type variable.
+The variable is not available when the body is not a JSON object, for example when you send form data with `curl --form`.
+You cannot pass a variable named `TRIGGER_REQUEST_BODY` in the API call.
+
+The body is stored in both `TRIGGER_PAYLOAD` and `TRIGGER_REQUEST_BODY`.
+Both variables count toward the [pipeline variable limits](../variables/_index.md#pipeline-variable-limits).
+A large body can exceed the total size limit for pipeline variables, even if it fits in `TRIGGER_PAYLOAD` alone.
+
 ### Pass CI/CD variables in the API call
 
 You can pass any number of [CI/CD variables](../variables/_index.md) in the trigger API call,

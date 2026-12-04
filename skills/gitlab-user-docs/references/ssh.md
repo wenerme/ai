@@ -241,6 +241,7 @@ Your existing SSH keys are listed at the bottom of the page. The information inc
 
 - The title for the key
 - Public fingerprint
+- Key type and size, for example `RSA 4096` or `ECDSA 384`. Fixed-size types such as `ED25519` do not show a size.
 - Permitted usage types
 - Creation date
 - Last used date

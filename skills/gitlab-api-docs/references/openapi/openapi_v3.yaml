@@ -4171,6 +4171,8 @@ paths:
           description: Forbidden
         '404':
           description: Not found
+        '503':
+          description: Service unavailable
       parameters:
       - name: id
         required: true
@@ -38179,8 +38181,8 @@ paths:
           - milestone_due
           - start_date
           - due_date
-          - weight
           - status
+          - weight
           nullable: true
           default: created_at
         in: query
@@ -39274,8 +39276,8 @@ paths:
           - milestone_due
           - start_date
           - due_date
-          - weight
           - status
+          - weight
           nullable: true
           default: created_at
         in: query
@@ -40344,8 +40346,8 @@ paths:
           - milestone_due
           - start_date
           - due_date
-          - weight
           - status
+          - weight
           nullable: true
           default: created_at
         in: query
@@ -42362,7 +42364,7 @@ paths:
               schema:
                 type: array
                 items:
-                  "$ref": "#/components/schemas/APIEntitiesHook"
+                  "$ref": "#/components/schemas/APIEntitiesSystemHook"
         '400':
           description: Bad Request
       parameters:
@@ -42398,7 +42400,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesHook"
+                "$ref": "#/components/schemas/APIEntitiesSystemHook"
         '400':
           description: Validation error
         '404':
@@ -42426,7 +42428,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesHook"
+                "$ref": "#/components/schemas/APIEntitiesSystemHook"
         '404':
           description: Not found
         '400':
@@ -42450,7 +42452,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesHook"
+                "$ref": "#/components/schemas/APIEntitiesSystemHook"
         '400':
           description: Validation error
         '404':
@@ -42503,7 +42505,7 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/APIEntitiesHook"
+                "$ref": "#/components/schemas/APIEntitiesSystemHook"
         '404':
           description: Not found
         '400':
@@ -77757,7 +77759,7 @@ paths:
       requestBody:
         required: true
         content:
-          multipart/form-data:
+          application/json:
             schema:
               "$ref": "#/components/schemas/postApiV4ProjectsIdRepositoryFilesFilePathRequest"
     put:
@@ -77797,7 +77799,7 @@ paths:
       requestBody:
         required: true
         content:
-          multipart/form-data:
+          application/json:
             schema:
               "$ref": "#/components/schemas/putApiV4ProjectsIdRepositoryFilesFilePathRequest"
     delete:
@@ -86484,7 +86486,7 @@ paths:
       requestBody:
         required: true
         content:
-          multipart/form-data:
+          application/json:
             schema:
               "$ref": "#/components/schemas/postApiV4ProjectsIdRepositoryCommitsRequest"
   "/api/v4/projects/{id}/repository/commits/{sha}":
@@ -95012,6 +95014,170 @@ paths:
           application/json:
             schema:
               "$ref": "#/components/schemas/postApiV4ProjectsIdCatalogPublishRequest"
+  "/api/v4/ci/catalog/bundled_components":
+    get:
+      operationId: getApiV4CiCatalogBundledComponents
+      summary: List bundled CI/CD catalog components
+      description: Lists the bundled components of GitLab-maintained catalog resources,
+        so that customer cells can sync them. Uses keyset pagination.
+      tags:
+      - CI catalog
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  "$ref": "#/components/schemas/APIEntitiesCiCatalogBundledComponent"
+        '400':
+          description: Bad request
+        '404':
+          description: Not found
+        '429':
+          description: Too many requests
+      parameters:
+      - name: pagination
+        required: false
+        description: Pagination method. Only `keyset` is supported.
+        schema:
+          type: string
+          enum:
+          - keyset
+          nullable: true
+          default: keyset
+        in: query
+      - name: cursor
+        required: false
+        description: Cursor for obtaining the next set of records.
+        schema:
+          type: string
+          nullable: true
+        in: query
+      - name: order_by
+        required: false
+        description: Sort results by the specified field.
+        schema:
+          type: string
+          enum:
+          - id
+          nullable: true
+          default: id
+        in: query
+      - name: sort
+        required: false
+        description: Sort results in ascending order.
+        schema:
+          type: string
+          enum:
+          - asc
+          nullable: true
+          default: asc
+        in: query
+      - name: per_page
+        required: false
+        description: Number of items to list per page.
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          nullable: true
+          default: 20
+        in: query
+  "/api/v4/ci/catalog/bundled_components/version":
+    get:
+      operationId: getApiV4CiCatalogBundledComponentsVersion
+      summary: Get a bundled CI/CD catalog version
+      description: Gets the metadata and readme of one version of a GitLab-maintained
+        catalog resource.
+      tags:
+      - CI catalog
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/APIEntitiesCiCatalogBundledVersion"
+        '400':
+          description: Bad request
+        '404':
+          description: Not found
+        '429':
+          description: Too many requests
+      parameters:
+      - name: server_fqdn
+        required: true
+        description: Host name of the server that published the version.
+        schema:
+          type: string
+          nullable: true
+        in: query
+      - name: full_path
+        required: true
+        description: Full path of the catalog resource project.
+        schema:
+          type: string
+          nullable: true
+        in: query
+      - name: semver
+        required: true
+        description: Semantic version, for example `1.2.0`.
+        schema:
+          type: string
+          nullable: true
+        in: query
+  "/api/v4/ci/catalog/bundled_components/component":
+    get:
+      operationId: getApiV4CiCatalogBundledComponentsComponent
+      summary: Get a bundled CI/CD catalog component
+      description: Gets one bundled component of a GitLab-maintained catalog resource,
+        with its content.
+      tags:
+      - CI catalog
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/APIEntitiesCiCatalogBundledComponentContent"
+        '400':
+          description: Bad request
+        '404':
+          description: Not found
+        '429':
+          description: Too many requests
+      parameters:
+      - name: server_fqdn
+        required: true
+        description: Host name of the server that published the component.
+        schema:
+          type: string
+          nullable: true
+        in: query
+      - name: full_path
+        required: true
+        description: Full path of the catalog resource project.
+        schema:
+          type: string
+          nullable: true
+        in: query
+      - name: semver
+        required: true
+        description: Semantic version, for example `1.2.0`.
+        schema:
+          type: string
+          nullable: true
+        in: query
+      - name: name
+        required: true
+        description: Name of the component.
+        schema:
+          type: string
+          nullable: true
+        in: query
   "/api/v4/bulk_imports":
     post:
       operationId: postApiV4BulkImports
@@ -100165,11 +100331,11 @@ components:
         work_information:
           type: string
         followers:
-          type: string
+          type: integer
         following:
-          type: string
+          type: integer
         is_followed:
-          type: string
+          type: boolean
         local_time:
           type: string
         last_sign_in_at:
@@ -100787,7 +100953,8 @@ components:
         severity:
           type: string
         id:
-          type: string
+          type: integer
+          format: int64
         name:
           type: string
         url:
@@ -100968,7 +101135,7 @@ components:
         default_branch_protection:
           type: integer
         default_branch_protection_defaults:
-          type: string
+          type: object
         avatar_url:
           type: string
         request_access_enabled:
@@ -101621,7 +101788,7 @@ components:
         vendor:
           type: string
         is_vulnerability_scanner:
-          type: string
+          type: boolean
     VulnerabilitiesIdentifierEntity:
       type: object
       properties:
@@ -101718,7 +101885,7 @@ components:
         status_tooltip_html:
           type: string
         show_status:
-          type: string
+          type: boolean
         availability:
           type: string
         path:
@@ -101756,11 +101923,12 @@ components:
           type: object
           properties:
             id:
-              type: string
+              type: integer
+              format: int64
             path:
               type: string
         issue_iid:
-          type: string
+          type: integer
         issue_url:
           type: string
         merge_request_iid:
@@ -101794,7 +101962,7 @@ components:
       type: object
       properties:
         issue_iid:
-          type: string
+          type: integer
         issue_url:
           type: string
         author:
@@ -101807,7 +101975,7 @@ components:
       type: object
       properties:
         external_issue_details:
-          type: string
+          type: object
         author:
           "$ref": "#/components/schemas/UserEntity"
         created_at:
@@ -101862,7 +102030,7 @@ components:
         status_tooltip_html:
           type: string
         show_status:
-          type: string
+          type: boolean
         availability:
           type: string
         path:
@@ -101911,14 +102079,15 @@ components:
         reason_phrase:
           type: string
         status_code:
-          type: string
+          type: integer
         body:
           type: string
     VulnerabilitiesFindingEntity:
       type: object
       properties:
         id:
-          type: string
+          type: integer
+          format: int64
         report_type:
           type: string
         name:
@@ -101928,7 +102097,7 @@ components:
         scanner:
           "$ref": "#/components/schemas/VulnerabilitiesScannerEntity"
         unverified:
-          type: string
+          type: boolean
         identifiers:
           type: array
           items:
@@ -101938,7 +102107,7 @@ components:
         create_jira_issue_url:
           type: string
         false_positive:
-          type: string
+          type: boolean
         create_vulnerability_feedback_issue_path:
           type: string
         create_vulnerability_feedback_merge_request_path:
@@ -102017,9 +102186,10 @@ components:
               type: integer
               nullable: true
         ai_resolution_enabled:
-          type: string
+          type: boolean
         matches_auto_dismiss_policy:
-          type: string
+          type: boolean
+          nullable: true
         auto_severity_override:
           type: string
     APIEntitiesApprover:
@@ -102797,6 +102967,17 @@ components:
           type: boolean
         duo_flow_callback_enabled:
           type: boolean
+        log_successful_deliveries:
+          type: boolean
+          description: Whether successful deliveries are recorded in recent events.
+            [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569)
+            in GitLab 19.7.
+          example: true
+        log_failed_deliveries:
+          type: boolean
+          description: Whether failed deliveries are recorded in recent events. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569)
+            in GitLab 19.7.
+          example: true
     APIEntitiesWebHookLog:
       type: object
       properties:
@@ -102905,6 +103086,15 @@ components:
           type: boolean
           default: false
         remove_group:
+          type: boolean
+          default: false
+        dismiss_vulnerability:
+          type: boolean
+          default: false
+        update_vulnerability_severity:
+          type: boolean
+          default: false
+        update_vulnerability_status:
           type: boolean
           default: false
         manage_security_policy_link:
@@ -109516,7 +109706,7 @@ components:
         machines:
           type: string
         version:
-          type: string
+          type: integer
         machineId:
           type: string
     APIVsCodeSettingsEntitiesVsCodeSettingReference:
@@ -109525,7 +109715,8 @@ components:
         url:
           type: string
         created:
-          type: string
+          type: integer
+          nullable: true
     APIEntitiesUserSupportPin:
       type: object
       properties:
@@ -109620,11 +109811,11 @@ components:
         work_information:
           type: string
         followers:
-          type: string
+          type: integer
         following:
-          type: string
+          type: integer
         is_followed:
-          type: string
+          type: boolean
         local_time:
           type: string
         bio_html:
@@ -109733,11 +109924,11 @@ components:
         work_information:
           type: string
         followers:
-          type: string
+          type: integer
         following:
-          type: string
+          type: integer
         is_followed:
-          type: string
+          type: boolean
         local_time:
           type: string
     APIEntitiesUserWithAdmin:
@@ -109824,11 +110015,11 @@ components:
         work_information:
           type: string
         followers:
-          type: string
+          type: integer
         following:
-          type: string
+          type: integer
         is_followed:
-          type: string
+          type: boolean
         local_time:
           type: string
         last_sign_in_at:
@@ -112681,7 +112872,7 @@ components:
           - custom
           example: participating
         events:
-          type: string
+          type: object
         notification_email:
           type: string
           description: Email address where notifications are sent.
@@ -112701,7 +112892,7 @@ components:
           - custom
           example: participating
         events:
-          type: string
+          type: object
     APIEntitiesSuggestion:
       type: object
       properties:
@@ -114575,7 +114766,7 @@ components:
           example: PGP
         signature:
           type: object
-    APIEntitiesHook:
+    APIEntitiesSystemHook:
       type: object
       properties:
         id:
@@ -114650,6 +114841,17 @@ components:
           description: Whether an HMAC signing token is configured. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/231325)
             in GitLab 19.0.
           example: false
+        log_successful_deliveries:
+          type: boolean
+          description: Whether successful deliveries are recorded in recent events.
+            [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569)
+            in GitLab 19.7.
+          example: true
+        log_failed_deliveries:
+          type: boolean
+          description: Whether failed deliveries are recorded in recent events. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569)
+            in GitLab 19.7.
+          example: true
     APIEntitiesSupplyChainSigningCertificate:
       type: object
       properties:
@@ -116063,8 +116265,9 @@ components:
           type: string
           description: Access level of the current user.
         notification_level:
-          type: string
+          type: integer
           description: Notification level of the current user.
+          nullable: true
     APIEntitiesGroupAccess:
       type: object
       properties:
@@ -116072,8 +116275,9 @@ components:
           type: string
           description: Access level of the current user.
         notification_level:
-          type: string
+          type: integer
           description: Notification level of the current user.
+          nullable: true
     APIEntitiesProjectWithAccess:
       type: object
       properties:
@@ -119382,7 +119586,8 @@ components:
       type: object
       properties:
         id:
-          type: string
+          type: integer
+          format: int64
         version:
           type: string
         created_at:
@@ -119702,6 +119907,17 @@ components:
           type: boolean
         duo_flow_callback_enabled:
           type: boolean
+        log_successful_deliveries:
+          type: boolean
+          description: Whether successful deliveries are recorded in recent events.
+            [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569)
+            in GitLab 19.7.
+          example: true
+        log_failed_deliveries:
+          type: boolean
+          description: Whether failed deliveries are recorded in recent events. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569)
+            in GitLab 19.7.
+          example: true
     APIEntitiesProjectExportStatus:
       type: object
       properties:
@@ -120086,7 +120302,7 @@ components:
         machine_type:
           type: string
         num_nodes:
-          type: string
+          type: integer
         endpoint:
           type: string
     APIEntitiesCluster:
@@ -121570,7 +121786,7 @@ components:
         status_tooltip_html:
           type: string
         show_status:
-          type: string
+          type: boolean
         availability:
           type: string
         path:
@@ -125834,7 +126050,7 @@ components:
         default_branch_protection:
           type: integer
         default_branch_protection_defaults:
-          type: string
+          type: object
         avatar_url:
           type: string
         request_access_enabled:
@@ -126102,6 +126318,76 @@ components:
         catalog_url:
           type: string
           example: https://gitlab.example.com/explore/catalog/my-namespace/my-component-project
+    APIEntitiesCiCatalogBundledComponent:
+      type: object
+      properties:
+        server_fqdn:
+          type: string
+          example: gitlab.com
+        full_path:
+          type: string
+          example: components/sast
+        semver:
+          type: string
+          example: 1.2.0
+        name:
+          type: string
+          example: sast
+        file_sha256:
+          type: string
+          example: ed7002b439e9ac845f22357d822bac1444730fbdb6016d3ec9432297b9ec9f73
+    APIEntitiesCiCatalogBundledVersion:
+      type: object
+      properties:
+        server_fqdn:
+          type: string
+          example: gitlab.com
+        full_path:
+          type: string
+          example: components/sast
+        name:
+          type: string
+          example: SAST
+        description:
+          type: string
+          example: Static analysis
+        semver:
+          type: string
+          example: 1.2.0
+        released_at:
+          type: string
+          format: date-time
+          example: '2026-11-18T12:00:00Z'
+        readme:
+          type: string
+          example: "# SAST"
+    APIEntitiesCiCatalogBundledComponentContent:
+      type: object
+      properties:
+        server_fqdn:
+          type: string
+          example: gitlab.com
+        full_path:
+          type: string
+          example: components/sast
+        semver:
+          type: string
+          example: 1.2.0
+        name:
+          type: string
+          example: sast
+        file_sha256:
+          type: string
+          example: ed7002b439e9ac845f22357d822bac1444730fbdb6016d3ec9432297b9ec9f73
+        spec:
+          type: object
+          example:
+            inputs:
+              stage:
+                default: test
+        content:
+          type: string
+          example: '{"format_version":1}'
     APIEntitiesBulkImportsEntityFailure:
       type: object
       properties:
@@ -129745,6 +130031,16 @@ components:
           description: If `true`, verifies the SSL certificate when the group webhook
             is triggered.
           nullable: true
+        log_successful_deliveries:
+          type: boolean
+          description: If `true`, records successful deliveries in the webhook's recent
+            events. Defaults to `false` for new webhooks. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569)
+            in GitLab 19.7.
+        log_failed_deliveries:
+          type: boolean
+          description: If `true`, records failed deliveries in the webhook's recent
+            events. Defaults to `true`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569)
+            in GitLab 19.7.
         token:
           type: string
           description: Secret token used to validate received payloads. Not returned
@@ -129932,6 +130228,16 @@ components:
           description: If `true`, verifies the SSL certificate when the group webhook
             is triggered.
           nullable: true
+        log_successful_deliveries:
+          type: boolean
+          description: If `true`, records successful deliveries in the webhook's recent
+            events. Defaults to `false` for new webhooks. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569)
+            in GitLab 19.7.
+        log_failed_deliveries:
+          type: boolean
+          description: If `true`, records failed deliveries in the webhook's recent
+            events. Defaults to `true`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569)
+            in GitLab 19.7.
         token:
           type: string
           description: Secret token used to validate received payloads. Not returned
@@ -130123,6 +130429,25 @@ components:
           description: Ability to delete or restore a subgroup. This ability does
             not allow deleting top-level groups. Review the retention period settings
             to prevent accidental deletion.
+          nullable: true
+          default: false
+        dismiss_vulnerability:
+          type: boolean
+          description: Dismiss vulnerabilities, with an optional comment and dismissal
+            reason. Also requires the `read_vulnerability` permission.
+          nullable: true
+          default: false
+        update_vulnerability_severity:
+          type: boolean
+          description: Change the severity of vulnerabilities, with a required comment.
+            Also requires the `read_vulnerability` permission.
+          nullable: true
+          default: false
+        update_vulnerability_status:
+          type: boolean
+          description: Confirm, resolve, or revert vulnerabilities to Needs triage.
+            Does not include dismissing vulnerabilities. Also requires the `read_vulnerability`
+            permission.
           nullable: true
           default: false
         manage_security_policy_link:
@@ -130433,6 +130758,25 @@ components:
           description: Ability to delete or restore a subgroup. This ability does
             not allow deleting top-level groups. Review the retention period settings
             to prevent accidental deletion.
+          nullable: true
+          default: false
+        dismiss_vulnerability:
+          type: boolean
+          description: Dismiss vulnerabilities, with an optional comment and dismissal
+            reason. Also requires the `read_vulnerability` permission.
+          nullable: true
+          default: false
+        update_vulnerability_severity:
+          type: boolean
+          description: Change the severity of vulnerabilities, with a required comment.
+            Also requires the `read_vulnerability` permission.
+          nullable: true
+          default: false
+        update_vulnerability_status:
+          type: boolean
+          description: Confirm, resolve, or revert vulnerabilities to Needs triage.
+            Does not include dismissing vulnerabilities. Also requires the `read_vulnerability`
+            permission.
           nullable: true
           default: false
         manage_security_policy_link:
@@ -135000,8 +135344,8 @@ components:
           type: integer
           description: 'Maximum number of seconds per minute that each user, or each
             IP address for unauthenticated requests, can spend finding the participants
-            of issues and work items in REST API requests. Default: `60`. Set to `0`
-            to disable the rate limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276027)
+            of issues and work items in REST API requests. Default: `120`. Set to
+            `0` to disable the rate limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276027)
             in GitLab 19.7.'
           nullable: true
         password_authentication_enabled:
@@ -137977,7 +138321,7 @@ components:
         duo_workflow_file_attachments_enabled:
           type: string
           description: If `true`, users can attach files to GitLab Duo Chat messages.
-            Defaults to `false`. GitLab Self-Managed and GitLab Dedicated, Premium
+            Defaults to `true`. GitLab Self-Managed and GitLab Dedicated, Premium
             and Ultimate only. [Introduced](https://gitlab.com/groups/gitlab-org/-/work_items/20481)
             in GitLab 19.6.
           nullable: true
@@ -143295,6 +143639,16 @@ components:
           type: boolean
           description: If `true`, verifies the SSL certificate when the hook is triggered.
           nullable: true
+        log_successful_deliveries:
+          type: boolean
+          description: If `true`, records successful deliveries in the hook's recent
+            events. Defaults to `false` for new hooks. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569)
+            in GitLab 19.7.
+        log_failed_deliveries:
+          type: boolean
+          description: If `true`, records failed deliveries in the hook's recent events.
+            Defaults to `true`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569)
+            in GitLab 19.7.
         push_events_branch_filter:
           type: string
           description: Filter push events by branch name.
@@ -143406,6 +143760,16 @@ components:
           type: boolean
           description: If `true`, verifies the SSL certificate when the hook is triggered.
           nullable: true
+        log_successful_deliveries:
+          type: boolean
+          description: If `true`, records successful deliveries in the hook's recent
+            events. Defaults to `false` for new hooks. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569)
+            in GitLab 19.7.
+        log_failed_deliveries:
+          type: boolean
+          description: If `true`, records failed deliveries in the hook's recent events.
+            Defaults to `true`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569)
+            in GitLab 19.7.
         push_events_branch_filter:
           type: string
           description: Filter push events by branch name.
@@ -148975,6 +149339,16 @@ components:
           description: If `true`, verifies the SSL certificate when the webhook is
             triggered.
           nullable: true
+        log_successful_deliveries:
+          type: boolean
+          description: If `true`, records successful deliveries in the webhook's recent
+            events. Defaults to `false` for new webhooks. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569)
+            in GitLab 19.7.
+        log_failed_deliveries:
+          type: boolean
+          description: If `true`, records failed deliveries in the webhook's recent
+            events. Defaults to `true`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569)
+            in GitLab 19.7.
         token:
           type: string
           description: Secret token used to validate received payloads. Not returned
@@ -149155,6 +149529,16 @@ components:
           description: If `true`, verifies the SSL certificate when the webhook is
             triggered.
           nullable: true
+        log_successful_deliveries:
+          type: boolean
+          description: If `true`, records successful deliveries in the webhook's recent
+            events. Defaults to `false` for new webhooks. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569)
+            in GitLab 19.7.
+        log_failed_deliveries:
+          type: boolean
+          description: If `true`, records failed deliveries in the webhook's recent
+            events. Defaults to `true`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569)
+            in GitLab 19.7.
         token:
           type: string
           description: Secret token used to validate received payloads. Not returned
@@ -160684,23 +161068,97 @@ components:
     postApiV4ProjectsIdRepositoryFilesFilePathRequest:
       type: object
       properties:
-        file:
+        branch:
           type: string
-          format: binary
-          description: The file content to be created (generated by Multipart middleware)
+          description: Name of the branch to commit into. To create a new branch,
+            also provide `start_branch`.
+          nullable: true
+        commit_message:
+          type: string
+          description: Commit message.
+          nullable: true
+        content:
+          type: string
+          description: File's content.
+          nullable: true
+        author_email:
+          type: string
+          description: Email address of the commit author.
+          nullable: true
+        author_name:
+          type: string
+          description: Name of the commit author.
+          nullable: true
+        encoding:
+          type: string
+          enum:
+          - text
+          - base64
+          description: Encoding of `content`.
+          nullable: true
+          default: text
+        execute_filemode:
+          type: boolean
+          description: If `true`, enables the `execute` flag on the file. If `false`,
+            disables it.
+          nullable: true
+        start_branch:
+          type: string
+          description: Name of the base branch to create the branch from.
           nullable: true
       required:
-      - file
+      - branch
+      - commit_message
+      - content
     putApiV4ProjectsIdRepositoryFilesFilePathRequest:
       type: object
       properties:
-        file:
+        branch:
           type: string
-          format: binary
-          description: The file content to be updated (generated by Multipart middleware)
+          description: Name of the branch to commit into. To create a new branch,
+            also provide `start_branch`.
+          nullable: true
+        commit_message:
+          type: string
+          description: Commit message.
+          nullable: true
+        content:
+          type: string
+          description: File's content.
+          nullable: true
+        author_email:
+          type: string
+          description: Email address of the commit author.
+          nullable: true
+        author_name:
+          type: string
+          description: Name of the commit author.
+          nullable: true
+        encoding:
+          type: string
+          enum:
+          - text
+          - base64
+          description: Encoding of `content`.
+          nullable: true
+          default: text
+        execute_filemode:
+          type: boolean
+          description: If `true`, enables the `execute` flag on the file. If `false`,
+            disables it.
+          nullable: true
+        start_branch:
+          type: string
+          description: Name of the base branch to create the branch from.
+          nullable: true
+        last_commit_id:
+          type: string
+          description: Last known file commit ID.
           nullable: true
       required:
-      - file
+      - branch
+      - commit_message
+      - content
     postApiV4FeaturesNameRequest:
       type: object
       properties:
@@ -161720,13 +162178,116 @@ components:
     postApiV4ProjectsIdRepositoryCommitsRequest:
       type: object
       properties:
-        file:
+        branch:
           type: string
-          format: binary
-          description: The commit content to be created (generated by Multipart middleware)
+          description: Name of the branch to commit into. To create a new branch,
+            also provide either `start_branch` or `start_sha`, and optionally `start_project`.
           nullable: true
+        commit_message:
+          type: string
+          description: Commit message.
+          nullable: true
+        actions:
+          type: array
+          description: Actions to commit as a batch. Required unless `allow_empty`
+            is `true`.
+          items:
+            type: object
+            properties:
+              action:
+                type: string
+                enum:
+                - create
+                - delete
+                - move
+                - update
+                - chmod
+                description: Action to perform.
+                minLength: 1
+              file_path:
+                type: string
+                description: Full path to the file, for example `lib/class.rb`.
+                nullable: true
+              content:
+                type: string
+                description: File content. Required for `update`. A `create` without
+                  `content` creates an empty file. A `move` without `content` keeps
+                  the existing content.
+                nullable: true
+              encoding:
+                type: string
+                enum:
+                - text
+                - base64
+                description: Encoding of `content`.
+                nullable: true
+                default: text
+              execute_filemode:
+                type: boolean
+                description: If `true`, enables the execute flag on the file. If `false`,
+                  disables it. Required for `chmod`. For `create`, `true` creates
+                  an executable file.
+                nullable: true
+              last_commit_id:
+                type: string
+                description: Last known file commit ID. Only used by `update`, `move`,
+                  `delete`, and `chmod`.
+                nullable: true
+              previous_path:
+                type: string
+                description: Original full path of the file being moved, for example
+                  `lib/class1.rb`. Required for `move`.
+                nullable: true
+            required:
+            - action
+            - file_path
+          nullable: true
+        allow_empty:
+          type: boolean
+          description: If `true`, creates an empty commit when no actions are given.
+          nullable: true
+          default: false
+        author_email:
+          type: string
+          description: Email address of the commit author.
+          nullable: true
+        author_name:
+          type: string
+          description: Name of the commit author.
+          nullable: true
+        force:
+          type: boolean
+          description: If `true`, overwrites `branch` with a new commit based on `start_branch`
+            or `start_sha`, replacing its existing history.
+          nullable: true
+          default: false
+        start_branch:
+          type: string
+          description: Name of the branch to use as the parent of the new commit.
+            Defaults to `branch` when `start_sha` is not given. Mutually exclusive
+            with `start_sha`.
+          nullable: true
+        start_project:
+          oneOf:
+          - type: string
+            nullable: true
+          - type: integer
+            nullable: true
+          description: ID or URL-encoded path of the project to use as the source
+            of `start_branch` or `start_sha`. Defaults to `id`.
+        start_sha:
+          type: string
+          description: Full 40-character SHA of the commit to use as the parent of
+            the new commit. Mutually exclusive with `start_branch`.
+          nullable: true
+        stats:
+          type: boolean
+          description: If `true`, includes commit statistics in the response.
+          nullable: true
+          default: true
       required:
-      - file
+      - branch
+      - commit_message
     postApiV4ProjectsIdRepositoryCommitsShaCommentsRequest:
       type: object
       properties:

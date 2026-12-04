@@ -747,6 +747,10 @@ yarn add -D @chromatic-com/vitest
 pnpm add -D @chromatic-com/vitest
 ```
 
+```bash [vlt]
+vlt install -D @chromatic-com/vitest
+```
+
 Then, add the plugin to your Vitest configuration:
 
 ```ts{3,6-8} [vitest.config.ts]

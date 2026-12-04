@@ -60,6 +60,8 @@ Example response:
     "merge_requests_events": true,
     "repository_update_events": true,
     "enable_ssl_verification":true,
+    "log_successful_deliveries":true,
+    "log_failed_deliveries":true,
     "organization_id": 1,
     "alert_status": "executable",
     "disabled_until": null,
@@ -82,6 +84,7 @@ Example response:
 
 - `name` and `description` attributes [introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/460887) in GitLab 17.1.
 - `token_present` and `signing_token_present` attributes [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/231325) in GitLab 19.0.
+- `log_successful_deliveries` and `log_failed_deliveries` attributes [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569) in GitLab 19.7.
 
 Retrieves a system hook by its ID.
 
@@ -115,6 +118,8 @@ Example response:
   "merge_requests_events": true,
   "repository_update_events": true,
   "enable_ssl_verification": true,
+  "log_successful_deliveries": true,
+  "log_failed_deliveries": true,
   "organization_id": 1,
   "alert_status": "executable",
   "disabled_until": null,
@@ -138,6 +143,7 @@ Example response:
 - `signing_token` attribute [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/231325) in GitLab 19.0 [with a feature flag](../administration/feature_flags/_index.md) named `webhook_signing_token`. Enabled by default.
 - Feature flag `webhook_signing_token` [removed](https://gitlab.com/gitlab-org/gitlab/-/issues/596374) in GitLab 19.1.
 - Rate limit [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/264311) in GitLab 19.6.
+- `log_successful_deliveries` and `log_failed_deliveries` attributes [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569) in GitLab 19.7.
 
 Adds a new system hook.
 
@@ -155,6 +161,8 @@ POST /hooks
 | `custom_webhook_template`   | string  | No       | Custom template for the request payload. |
 | `description`               | string  | No       | Description of the hook. |
 | `enable_ssl_verification`   | boolean | No       | Do SSL verification when triggering the hook. |
+| `log_failed_deliveries`     | boolean | No       | Record failed deliveries in recent events. Defaults to `true`. |
+| `log_successful_deliveries` | boolean | No       | Record successful deliveries in recent events. Defaults to `false`. |
 | `merge_requests_events`     | boolean | No       | Trigger hook on merge request events. |
 | `name`                      | string  | No       | Name of the hook. |
 | `push_events`               | boolean | No       | When true, the hook fires on push events. |
@@ -187,6 +195,8 @@ Example response:
   "merge_requests_events": true,
   "repository_update_events": true,
   "enable_ssl_verification":true,
+  "log_successful_deliveries":false,
+  "log_failed_deliveries":true,
   "organization_id": 1,
   "alert_status": "executable",
   "disabled_until": null,
@@ -209,6 +219,7 @@ Example response:
 - `name` and `description` attributes [introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/460887) in GitLab 17.1.
 - `signing_token` attribute [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/231325) in GitLab 19.0 [with a feature flag](../administration/feature_flags/_index.md) named `webhook_signing_token`. Enabled by default.
 - Feature flag `webhook_signing_token` [removed](https://gitlab.com/gitlab-org/gitlab/-/issues/596374) in GitLab 19.1.
+- `log_successful_deliveries` and `log_failed_deliveries` attributes [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569) in GitLab 19.7.
 
 Updates an existing system hook.
 
@@ -223,6 +234,8 @@ PUT /hooks/:hook_id
 | `custom_webhook_template`   | string  | No       | Custom template for the request payload. |
 | `description`               | string  | No       | Description of the hook. |
 | `enable_ssl_verification`   | boolean | No       | Do SSL verification when triggering the hook. |
+| `log_failed_deliveries`     | boolean | No       | Record failed deliveries in recent events. |
+| `log_successful_deliveries` | boolean | No       | Record successful deliveries in recent events. |
 | `merge_requests_events`     | boolean | No       | Trigger hook on merge request events. |
 | `name`                      | string  | No       | Name of the hook. |
 | `push_events`               | boolean | No       | When true, the hook fires on push events. |

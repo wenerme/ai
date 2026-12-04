@@ -35,7 +35,7 @@ functionality.
 
 ### Configuration file
 
-GitHub Actions can be configured with a [workflow YAML file](https://docs.github.com/en/actions/learn-github-actions/understanding-github-actions#understanding-the-workflow-file).
+GitHub Actions can be configured with a [workflow YAML file](https://docs.github.com/en/actions/get-started/understand-github-actions#workflows).
 GitLab CI/CD uses a `.gitlab-ci.yml` YAML file by default.
 
 For example, in a GitHub Actions `workflow` file:
@@ -81,7 +81,7 @@ GitLab CI/CD has similar functionality, also usually configured with YAML keywor
 This section goes over commonly used CI/CD configurations, showing how they can be converted
 from GitHub Actions to GitLab CI/CD.
 
-[GitHub Action workflows](https://docs.github.com/en/actions/learn-github-actions/understanding-github-actions#workflows)
+GitHub Action workflows
 generate automated CI/CD jobs that are triggered when certain events take place, for example
 pushing a new commit. A GitHub Action workflow is a YAML file defined in the `.github/workflows`
 directory located in the root of the repository. The GitLab equivalent is the
@@ -423,7 +423,7 @@ login:
     - my-login-script.sh $AWS_ACCESS_KEY
 ```
 
-Additionally, [GitHub Actions](https://docs.github.com/en/actions/learn-github-actions/contexts)
+Additionally, [GitHub Actions](https://docs.github.com/en/actions/reference/workflows-and-actions/contexts)
 and [GitLab CI/CD](../variables/predefined_variables.md) provide built-in variables
 which contain data relevant to the pipeline and repository.
 

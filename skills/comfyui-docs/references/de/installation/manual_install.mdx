@@ -1,0 +1,82 @@
+---
+title: "ComfyUI manuell installieren (Windows, macOS, Linux)"
+description: "ComfyUI manuell unter Windows, macOS oder Linux installieren: virtuelle Umgebung anlegen, Repository klonen, GPU-Abhängigkeiten installieren und App starten."
+translationSourceHash: 062a9112
+translationFrom: installation/manual_install.mdx
+translationBlockHashes:
+  "_intro": 61faae8e
+  "Create a virtual environment": 5eb1c645
+  "Clone the ComfyUI code repository": 9cf6c41a
+  "Install GPU and ComfyUI dependencies": 43c8b909
+  "How to update ComfyUI": 8f0d9365
+  "FAQ": 71de4f2d
+---
+
+Die Installation von ComfyUI gliedert sich im Wesentlichen in mehrere Schritte:
+1. Eine virtuelle Umgebung erstellen (um die Python-Umgebung auf Systemebene nicht zu verunreinigen)
+2. Das Code-Repository von ComfyUI klonen
+3. Abhängigkeiten installieren
+4. ComfyUI starten
+
+Sie können zur Installation von ComfyUI auch die [ComfyUI CLI](/de/comfy-cli/getting-started) verwenden. Sie ist ein Befehlszeilen-Werkzeug, mit dem Sie ComfyUI einfach installieren und seine Abhängigkeiten verwalten können.
+
+## Virtuelle Umgebung erstellen
+
+    Unabhängige virtuelle Umgebungen sind notwendig, da die Abhängigkeiten von ComfyUI mit anderen Abhängigkeiten auf dem System in Konflikt geraten können. Außerdem lässt sich so vermeiden, dass die Python-Umgebung auf Systemebene verunreinigt wird.
+
+<Conda />
+
+## ComfyUI-Code-Repository klonen
+
+Stellen Sie sicher, dass Sie [Git](https://git-scm.com/downloads) auf Ihrem System installiert haben. Öffnen Sie zunächst das Terminal (die Kommandozeile) und klonen Sie anschließend das Code-Repository.
+
+Wenn Sie Microsoft Visual C++ Redistributable nicht installiert haben, installieren Sie es bitte [hier.](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170)
+
+Öffnen Sie die Terminal-Anwendung.
+
+Öffnen Sie die [Terminal-Anwendung](https://support.apple.com/guide/terminal/open-or-quit-terminal-apd5265185d-f365-44cb-8b09-71a064a42125/mac).
+
+```bash
+git clone https://github.com/Comfy-Org/ComfyUI.git
+```
+
+## GPU- und ComfyUI-Abhängigkeiten installieren
+
+    
+   <InstallGpuDependencies />
+    
+    
+    <PipInstall />
+    
+    
+    <RunComfy />
+    
+
+Informationen zur erweiterten Serverkonfiguration (benutzerdefinierter Port, LAN-Zugriff, VRAM-Modi und mehr) finden Sie in der [Referenz zu den Startup-Flags](/de/development/comfyui-server/startup-flags).
+
+## ComfyUI aktualisieren
+
+    
+    Wechseln Sie über die Kommandozeile in das Installationsverzeichnis von ComfyUI und rufen Sie den neuesten Code ab.
+    ```bash
+    cd <installation path>/ComfyUI
+    git pull
+    ```
+    
+    
+    Wechseln Sie über die Kommandozeile in das Installationsverzeichnis von ComfyUI und installieren Sie die Abhängigkeiten.
+    
+    Sie müssen sicherstellen, dass die aktuelle Python-Umgebung die virtuelle Umgebung von ComfyUI ist. Andernfalls werden die Abhängigkeiten in die systemweite Python-Umgebung installiert und verunreinigen diese.
+    
+    ```bash
+        pip install -r requirements.txt
+    ```
+    
+
+## FAQ
+
+<DockerNotice />
+
+### ComfyUI beenden
+
+Drücken Sie **Ctrl+C** im Terminalfenster, in dem ComfyUI läuft, oder schließen Sie einfach das Terminalfenster.

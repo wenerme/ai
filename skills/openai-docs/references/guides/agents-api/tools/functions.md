@@ -39,6 +39,10 @@ Add a function definition to `agent.tools` when you [configure the agent](https:
 
 When the agent needs a function result, the session emits `agent.session.requires_action`. Read the pending calls from `event.session.required_actions`. You can also [retrieve the session](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/sessions/methods/retrieve) and read `session.required_actions` without streaming.
 
+The Node SDK can handle calls for you. When you register `toolHandlers` on a creation or follow-up stream, the helper dispatches each matching `function_call` from `agent.session.turn.item.added` as you consume the stream. Let the helper submit those results. Running the same function again on `agent.session.requires_action` can duplicate side effects.
+
+For calls you handle manually, set an application deadline. A pending function action has no result deadline field. After a delay or disconnect, retrieve the session and check that the call is still pending before submitting a result. If you can't complete it, [return an error](#return-the-result) or [cancel the turn](https://developers.openai.com/api/docs/guides/agents-api/sessions#cancel-an-active-turn).
+
 A function entry in `required_actions` looks like this:
 
 ```json
@@ -67,7 +71,7 @@ For each pending `get_customer` call, run your lookup and return its result. Her
 
 Return a function result
 
-```javascript
+```typescript
 const result = {
   turn_id: action.turn_id,
   call_id: action.call_id,

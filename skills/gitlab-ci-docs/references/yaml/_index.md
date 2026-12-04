@@ -2690,6 +2690,7 @@ the [stage](#stages) precedence.
 ### `description`
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/16481) in GitLab 19.6.
+- Display on the job details page [added](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272260) in GitLab 19.7.
 
 Use `description` to add a short text that explains the purpose of a job.
 
@@ -2713,10 +2714,12 @@ rubocop:
 
 **Additional details**:
 
+- The job details page shows the description in the right sidebar.
 - If the description is empty or contains only whitespace, GitLab ignores it.
 - GitLab does not expand CI/CD variables in the description.
-- The description is stored with the job configuration. It is no longer available
-  after the pipeline is archived.
+- The description is processing data, stored with the job configuration.
+  GitLab can delete the description after the pipeline is archived.
+  For more information, see [archive pipelines](../../administration/settings/continuous_integration.md#archive-pipelines).
 
 ---
 

@@ -43,12 +43,12 @@ The SAML application created during [single sign-on](../../integration/saml.md) 
 
 Prerequisites:
 
-- You must use the [Okta Lifecycle Management](https://www.okta.com/products/lifecycle-management/) product. This
+- The [Okta Lifecycle Management](https://www.okta.com/products/lifecycle-management/) product. This
   product tier is required to use SCIM on Okta.
-- GitLab is configured for SCIM.
+- GitLab configured for SCIM.
 - The SAML application for [Okta](https://developer.okta.com/docs/guides/build-sso-integration/saml2/main/) set up as
   described in the [Okta setup notes](../../integration/saml.md#set-up-okta).
-- Your Okta SAML setup matches the [configuration steps](_index.md), especially the NameID configuration.
+- An Okta SAML setup that matches the [configuration steps](_index.md), especially the NameID configuration.
 
 To configure Okta for SCIM:
 
@@ -233,8 +233,8 @@ With this method you can automatically add and remove users from GitLab groups b
 
 Prerequisites:
 
-- [SAML group links](../../user/group/saml_sso/group_sync.md#configure-saml-group-links) must be configured first.
-- The SAML group names in your identity provider must match the SAML group names configured in GitLab.
+- [SAML group links](../../user/group/saml_sso/group_sync.md#configure-saml-group-links) configured.
+- SAML group names in your identity provider that match the SAML group names configured in GitLab.
 
 SCIM group synchronization works with SAML group links to manage group memberships. When your identity provider sends group membership changes through the SCIM API, GitLab updates user memberships in all GitLab groups that have SAML group links associated with that SCIM group.
 

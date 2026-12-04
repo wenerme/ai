@@ -394,7 +394,7 @@ Docker pipe binding has the same set of security and isolation issues as the [Kn
 
 When the Docker daemon starts inside the service container, it uses
 the default configuration. You might want to configure a
-[registry mirror](https://docs.docker.com/docker-hub/mirror/) for
+[registry mirror](https://docs.docker.com/docker-hub/image-library/mirror/) for
 performance improvements and to ensure you do not exceed Docker Hub rate limits.
 
 ### The service in the `.gitlab-ci.yml` file

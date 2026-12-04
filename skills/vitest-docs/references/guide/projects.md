@@ -195,6 +195,10 @@ pnpm run test
 bun run test
 ```
 
+```bash [vlt]
+vlt run test
+```
+
 If you need to run tests only inside a single project, use the `--project` CLI option:
 
 ```bash [npm]
@@ -211,6 +215,10 @@ pnpm run test --project e2e
 
 ```bash [bun]
 bun run test --project e2e
+```
+
+```bash [vlt]
+vlt run test --project e2e
 ```
 
 :::: tip
@@ -230,6 +238,10 @@ pnpm run test --project e2e --project unit
 
 ```bash [bun]
 bun run test --project e2e --project unit
+```
+
+```bash [vlt]
+vlt run test --project e2e --project unit
 ```
 
 ::::

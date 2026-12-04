@@ -43,10 +43,12 @@ DLP can log the payload of matched HTTP requests in your Cloudflare logs. Use pa
 
 You can enable payload logging for any Allow or Block HTTP policy that uses the [*DLP Profile*](https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/#dlp-profile) selector — the filter condition that matches traffic against your DLP detection profiles.
 
-1. Go to **Traffic policies** > **Firewall policies** > **HTTP**.
+1. Go to **Traffic controls** > **Firewall policies** > **HTTP**.
 2. Edit an existing Allow or Block DLP policy, or [create a new policy](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-policies/#2-create-a-dlp-policy).
 3. In the policy builder, scroll down to **Configure policy settings** and turn on **Log the payload of matched rules**.
 4. Select **Save**.
+
+The Gateway rule create help in `cf` v1.0.0-rc.7 exposes `--rule-settings-payload-log-enabled` for DLP payload logging. The DLP Profile traffic expression and end-to-end policy behavior have not been live-tested; use the dashboard workflow unless you have verified the expression and rule behavior in a safe test environment.
 
 Data Loss Prevention will now store a portion of the payload for HTTP requests that match this policy.
 
@@ -58,6 +60,8 @@ To view DLP payload logs:
 2. Go to the DLP log you are interested in reviewing and expand the row.
 3. Select **Decrypt payload log**.
 4. Enter your private key and select **Decrypt**.
+
+The CLI command groups inspected do not decrypt or display payload log content. Use the dashboard procedure; keep your private key local and never provide it to Cloudflare support or an agent.
 
 You will see the [ID of the matched DLP Profile](https://developers.cloudflare.com/api/resources/zero_trust/subresources/dlp/subresources/profiles/methods/list/) followed by the decrypted payload.
 
@@ -76,6 +80,8 @@ To report a DLP match payload as a false or true positive:
 3. In **Context**, select the redacted match data.
 4. In **Match details**, choose whether you want to report the match as a false positive or a true positive.
 
+Reporting AI context analysis feedback from a matched payload is a dashboard workflow; the DLP command groups inspected do not expose an equivalent command.
+
 Based on your report, DLP's machine learning will adjust its confidence in future matches for the associated profile.
 
 ### Data privacy
@@ -93,10 +99,12 @@ DLP can detect and log the prompt topic sent to an AI tool.
 
 You can enable AI prompt content logging for any Allow or Block HTTP policy that uses the [*Application*](https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/#application) selector with a supported [Application Granular Controls](https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/#granular-controls) application. This means your policy must target a specific AI application (such as ChatGPT) that Gateway can inspect at a granular level.
 
-1. Go to **Traffic policies** > **Firewall policies** > **HTTP**.
+1. Go to **Traffic controls** > **Firewall policies** > **HTTP**.
 2. Edit an existing Allow or Block DLP policy, or [create a new policy](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-policies/#2-create-a-dlp-policy).
 3. In the policy builder, scroll down to **Configure policy settings** and turn on **Capture generative AI prompt content in logs**.
 4. Select **Save**.
+
+The Gateway rule create help in `cf` v1.0.0-rc.7 does not show a dedicated option for AI prompt content capture. Use the dashboard workflow; do not treat the payload-logging option as an equivalent.
 
 Data Loss Prevention will now store the user prompt and AI model response for requests that match this policy.
 
@@ -109,6 +117,8 @@ To view generative AI prompt log details:
 3. Select **Decrypt payload log**.
 4. Enter your private key and select **Decrypt**.
 5. In **Summary** > **GenAI prompt captured**, select **View prompt**.
+
+The CLI command groups inspected do not decrypt or display prompt log content. Use the dashboard procedure and keep your private key local.
 
 Gateway logs will provide a summary of the conversation, including the topic and AI model used, and the user prompt and AI model's raw response if available. A text prompt must be present for DLP to capture the prompt.
 
@@ -128,11 +138,13 @@ To set up the DLP Forensic Copy Logpush job:
 2. In Logpush, select **Create a Logpush job**.
 3. Choose a [Logpush destination](https://developers.cloudflare.com/logs/logpush/logpush-job/enable-destinations/).
 4. In **Configure logpush job**, choose the *DLP forensic copies* dataset. Select **Create Logpush job**.
-5. Return to **Zero Trust** and go to **Traffic policies** > **Firewall policies** > **HTTP**.
+5. Return to **Zero Trust** and go to **Traffic controls** > **Firewall policies** > **HTTP**.
 6. Edit an existing Allow or Block policy, or [create a new policy](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-policies/#2-create-a-dlp-policy). Your policy does not need to include a DLP profile — any Gateway HTTP policy can send forensic copies.
 7. In the policy builder, scroll down to **Configure policy settings** and turn on **Send DLP forensic copies to storage**.
 8. Select a storage destination. Gateway will list any configured Logpush jobs or integrations that can receive HTTP requests.
 9. Select **Save policy**.
+
+The Gateway rule create help in `cf` v1.0.0-rc.7 exposes `--rule-settings-forensic-copy-enabled` for sending copies to storage. The Logpush destination and end-to-end delivery workflow have not been live-tested, so use the dashboard instructions for setup.
 
 DLP will now send a copy of HTTP requests that match this policy to your Logpush destination.
 
@@ -147,5 +159,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-policies/logging-options/#page","headline":"Logging options","description":"Logging options in Cloudflare One.","url":"https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-policies/logging-options/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-policies/logging-options/og.png?v=46baf0506105b9b7","dateModified":"2026-10-12","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Logging"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-policies/logging-options/#page","headline":"Logging options","description":"Logging options in Cloudflare One.","url":"https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-policies/logging-options/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-policies/logging-options/og.png?v=46baf0506105b9b7","dateModified":"2026-12-04","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Logging"]}
 ```

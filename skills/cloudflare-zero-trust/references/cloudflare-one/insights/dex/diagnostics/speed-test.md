@@ -55,6 +55,8 @@ Supported operating systems:
 
 </details>
 
+## Run a speed test
+
 To run a speed test from a device:
 
 1. In [Zero Trust ↗︎](https://dash.cloudflare.com/one), go to **Insights** > **Digital experience** > **Diagnostics**.
@@ -62,7 +64,41 @@ To run a speed test from a device:
 3. Search for a device by user email, device name, or device ID.
 4. Select the device, then select **Device speed test**.
 
-The test runs in the background on the selected device. Results appear in the diagnostics view once the test completes.
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Cloudflare DEX Write** permission.
+
+1. Find the device ID and user email of the device, and confirm that `eligible` is `true`:
+
+   ```sh
+   cf zero-trust dex commands eligible-devices list --page 1 --per-page 50 --search "<DEVICE_NAME>"
+   ```
+
+2. Create a JSON file for the speed test:
+
+   *speed-test.jsonjson*
+
+
+
+   ```json
+   [
+   	{
+   		"device_id": "<DEVICE_ID>",
+   		"user_email": "<USER_EMAIL>",
+   		"type": "speed-test",
+   		"args": { "interfaces": ["tunnel"] }
+   	}
+   ]
+   ```
+
+   `interfaces` sets which network interface the test runs on: `tunnel` (inside the WARP tunnel), `default` (the device's primary network interface), or both.
+3. Start the speed test with [`cf zero-trust dex commands create`](https://developers.cloudflare.com/cloudflare-one/insights/dex/cli-commands/#cf-zero-trust-dex-commands-create):
+
+   ```sh
+   cf zero-trust dex commands create --commands @speed-test.json
+   ```
+
+4. To check whether the test has finished, run `cf zero-trust dex commands list --page 1 --per-page 20 --device-id <DEVICE_ID>` and review the `status` of the `speed-test` command.
+
+The test runs in the background on the selected device. Results appear in the diagnostics view in the dashboard once the test completes.
 
 ## Speed test metrics
 
@@ -103,5 +139,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/insights/dex/diagnostics/speed-test/#page","headline":"Speed test","description":"Run speed tests from the Cloudflare One client to measure network throughput, latency, and quality scores for end user devices.","url":"https://developers.cloudflare.com/cloudflare-one/insights/dex/diagnostics/speed-test/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/insights/dex/diagnostics/speed-test/og.png?v=ddc6667a6bafaac6","dateModified":"2026-05-01","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Debugging"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/insights/dex/diagnostics/speed-test/#page","headline":"Speed test","description":"Run speed tests from the Cloudflare One client to measure network throughput, latency, and quality scores for end user devices.","url":"https://developers.cloudflare.com/cloudflare-one/insights/dex/diagnostics/speed-test/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/insights/dex/diagnostics/speed-test/og.png?v=ddc6667a6bafaac6","dateModified":"2026-12-04","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Debugging"]}
 ```

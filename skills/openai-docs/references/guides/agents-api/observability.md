@@ -534,6 +534,10 @@ Account for root-agent and subagent work, including retries, plus any applicable
 
 Agents carry context forward within a session. When successive model calls share the same prompt prefix, prompt caching can reuse its earlier processing. The model generates a new response; caching does not replay an old answer. Maintaining a session does not guarantee a cache hit. Reuse depends on a matching prefix and the model's cache eligibility and lifetime rules.
 
+On models that support cache lifetimes, set the top-level `prompt_cache_options.ttl` when you create or update a session. Use `30m` or `12h` to keep new cache entries for at least 30 minutes or 12 hours. Omit the setting on creation to use the model default. A longer lifetime can change the cache-write price. It doesn't extend the session or guarantee reuse.
+
+To check reuse across turns, [retrieve each turn](https://developers.openai.com/api/docs/guides/agents-api/sessions/events#fetch-items-and-turns) and compare `usage.input_tokens_details.cached_tokens` with `usage.input_tokens`. These counts also include reuse between model calls in the same turn.
+
 Keep initial instructions and tool definitions stable where practical, and put new task details in follow-up messages. With [tool search](https://developers.openai.com/api/docs/guides/tools-tool-search#agents-api), discovered definitions are added at the end of the conversation, preserving earlier content for cache reuse. See [Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching) for model-specific rules.
 
 A high cached-input percentage does not measure savings on the total task cost. Cached input is still billed, and repeated calls can process a large history. Compare the cost of completing the same task at the quality and latency your application needs.
@@ -562,6 +566,18 @@ In this example, the agent processed 5,000 input tokens and generated 900 output
 
 Cached tokens are included in `input_tokens`, and reasoning tokens are included in `output_tokens`.
 
+### Investigate a jump in input tokens
+
+A single turn can make more than one model call. For example, if a call reads 4,000 input tokens and a second call reads 4,200 after a tool returns, the turn can report 8,200 input tokens. Both calls count even if they share a cached prefix. The total alone can't tell you how much of the context window the next call will use or why the count changed.
+
+Inspect the [generation spans](https://developers.openai.com/api/docs/guides/agents-api/tracing#generation) for repeated calls and tool results. For a short task in a new session, include the harness instructions and tool definitions in your estimate. Check `cached_tokens` before assuming a new session reused any input.
+
+### Save usage before deleting a session
+
+1. Save the session and turn IDs when the turn completes, fails, or stops after cancellation. The event can arrive before accounting finishes.
+2. [Retrieve the turn](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/sessions/subresources/turns/methods/retrieve) and check `usage`. If it's `null`, pause between reads and stop at a deadline you choose.
+3. Store the counts with the IDs. If usage is still unknown, keep the session to check later or record the missing value before you [delete the session](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage#delete-a-session). Deletion makes the turn unavailable through the API.
+
 ### Control session spending
 
 To set a best-effort spending limit and learn how to continue after a session reaches it, see [Set a session budget](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage#set-a-session-budget).
@@ -570,4 +586,4 @@ To set a best-effort spending limit and learn how to continue after a session re
 
 List or retrieve [session turns](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage#inspect-session-turns) and inspect each turn's `usage`. The `subagent_id` identifies the subagent; it is `null` for root-agent turns. When `has_more` is `true`, pass `last_id` as `after` with the same `order` to read the remaining turns.
 
-Usage is best-effort: it can be `null` when unknown, and recorded values may change. You can also inspect each agent's recorded usage in the [tracing dashboard](https://developers.openai.com/api/docs/guides/agents-api/tracing#token-usage).
+A root turn can include usage from its subagent turns. Adding those counts again can double-count tokens. For a breakdown by agent, inspect the [agent spans](https://developers.openai.com/api/docs/guides/agents-api/tracing#agent) in the tracing dashboard. Each span shows that agent's own usage.

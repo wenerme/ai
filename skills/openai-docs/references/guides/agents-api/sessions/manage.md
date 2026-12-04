@@ -104,6 +104,8 @@ fi
 ```
 
 
+To find sessions after a create request times out, tag each request with a unique value in `metadata`. For example, if you set `request_id` to `job_42`, send `GET /v1/agents/sessions?metadata[request_id]=job_42`. Each filter must match its string value exactly. Check all pages for duplicates. New sessions and metadata changes can take time to appear, so an empty list doesn't rule out a successful create.
+
 
 
 
@@ -213,6 +215,8 @@ Send a `GET` request to `/v1/agents/sessions/{session_id}`. Replace `{session_id
 
 `limit` is the total session limit, or `null` if no limit is set. `consumed` is the best-effort recorded spend, rounded down to whole USD cents. It is `null` if no usable reading is available. If budget control is unavailable for the project, both values are `null`.
 
+A reading of `0` can include charges below one cent. Accounting can lag, so use [turn token counts](https://developers.openai.com/api/docs/guides/agents-api/observability#understand-token-usage) to compare small requests.
+
 This unlimited session has recorded $1.23.
 
 ```json snippet=output reason="Session response excerpt with no limit and $1.23 in recorded spend"
@@ -252,7 +256,9 @@ Increase or remove the total limit to continue. Work stopped by the budget can r
 
 ## Delete a session
 
-Delete a session when your application no longer needs it. Deletion removes the session from the API. Physical cleanup may continue asynchronously.
+Before you delete a session, save any outputs and [turn usage](https://developers.openai.com/api/docs/guides/agents-api/observability#save-usage-before-deleting-a-session) you need. After deletion, you can no longer retrieve the session or its turns through the API. Physical cleanup can continue in the background.
+
+Deletion can interrupt active work. If an active turn prevents deletion, cancel it or wait for it to finish, then retry.
 
 Delete a session
 

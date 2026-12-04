@@ -224,27 +224,23 @@ GitLab Duo does not apply rules on other branches.
 
 ### Exclude merge requests for a group
 
-To define exclusion rules for all projects in a group and its subgroups, specify a project to use
-as a template.
-The template project must contain a `.gitlab/duo/mr-review-automated-rules.yaml` file.
+- Support for subgroups [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277055) in GitLab 19.7.
 
-GitLab Duo combines the exclusion rules from the group template project with the rules defined
-in the individual project.
-If the same category is defined at both levels, the project's rules take
-precedence.
-When a group and its subgroups each set a template project, GitLab Duo combines the rules from
-every level.
+To define exclusion rules for all projects in a group and its subgroups, select a source project.
+The source project must contain a `.gitlab/duo/mr-review-automated-rules.yaml` file.
+
+GitLab Duo combines exclusion rules from the group, all parent groups, and the project.
+If a group and the project define the same category, the project's rules take precedence.
 
 > [!note]
-> If you already configured a project to store [custom review instructions](customize_duo/review_instructions.md#configure-custom-review-instructions-for-a-group) for your group, store your `mr-review-automated-rules.yaml`
-> in the same project.
-> You can only specify a single project to customize code review for a group, so GitLab automatically
-> checks that project for exclusion rules as well. You do not need to follow the steps below again.
+> If your group already has a source project in the
+> settings, add your `mr-review-automated-rules.yaml` file to that project.
+> A group can have only one source project, so you can skip the following steps.
 
 Prerequisites:
 
 - The Owner role for the group.
-- A project in the group contains the exclusion rules that you want to set.
+- A project in the group or one of its subgroups contains the exclusion rules that you want to set.
 
 To configure exclusion rules for a group:
 
@@ -255,26 +251,29 @@ For a top-level group:
 1. In the top bar, select **Search or go to** and find your top-level group.
 1. In the left sidebar, select **Settings** > **GitLab Duo**.
 1. Select **Change configuration**.
-1. Under **GitLab Duo features** > **Customize code review**, select the project that contains
+1. Under  > ,
+   from the  dropdown list, select the project that contains
    the `.gitlab/duo/mr-review-automated-rules.yaml` file.
 1. Select **Save changes**.
 
-For a group or subgroup:
+For a subgroup:
 
-1. In the top bar, select **Search or go to** and find your group or subgroup.
+1. In the top bar, select **Search or go to** and find your subgroup.
 1. In the left sidebar, select **Settings** > **General**.
 1. Expand **GitLab Duo features**.
-1. Under **Customize code review**, select the project that contains the
-   `.gitlab/duo/mr-review-automated-rules.yaml` file.
+1. Under , from the
+   dropdown list, select the project that contains the `.gitlab/duo/mr-review-automated-rules.yaml`
+   file.
 1. Select **Save changes**.
 
 ### GitLab Self-Managed and GitLab Dedicated
 
-1. In the top bar, select **Search or go to** and find your group or subgroup.
+1. In the top bar, select  and find your group or subgroup.
 1. In the left sidebar, select **Settings** > **General**.
 1. Expand **GitLab Duo features**.
-1. Under **Customize code review**, select the project that contains the
-   `.gitlab/duo/mr-review-automated-rules.yaml` file.
+1. Under , from the
+   dropdown list, select the project that contains the `.gitlab/duo/mr-review-automated-rules.yaml`
+   file.
 1. Select **Save changes**.
 
 ## Troubleshooting

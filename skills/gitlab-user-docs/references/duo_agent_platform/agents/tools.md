@@ -16,6 +16,7 @@ The following tools are available to custom agents.
 |------|------|-------------|
 | Add Merge Request Reviewers | `add_merge_request_reviewers` | Add reviewers to a merge request without removing existing reviewers. |
 | Add New Task | `add_new_task` | Add a task. |
+| Attach Security Scan Profile | `attach_security_scan_profile` | Attach security scan profiles to projects or groups. |
 | Build Review Merge Request Context | `build_review_merge_request_context` | Build comprehensive merge request context for code review. |
 | CI Linter | `ci_linter` | Validate CI/CD YAML configurations against CI/CD syntax rules. |
 | Confirm Vulnerability | `confirm_vulnerability` | Change the state of a vulnerability in a project to `CONFIRMED`. |
@@ -52,6 +53,7 @@ The following tools are available to custom agents.
 | Get Repository File | `get_repository_file` | Get the contents of a file from a remote repository. |
 | Get Repository Files | `get_repository_files` | Get the contents of multiple files from a repository in a single call. |
 | Get Security Finding Details | `get_security_finding_details` | Get the details of a potential vulnerability by its ID and the ID of the pipeline scan that identified it. |
+| Get Security Scan Coverage | `get_security_scan_coverage` | Get the security scan coverage for each scanner in a group or project. |
 | Get Session Context | `get_session_context` | Get context from a running or finished session. You cannot select this tool for custom agents. |
 | Get Vulnerability Details | `get_vulnerability_details` | Get the following information about a vulnerability specified by ID: basic vulnerability information, location details, CVE enrichment data, detection pipeline information, and detailed vulnerability report data. |
 | Get Wiki Page | `get_wiki_page` | Get a wiki page from a project or group, including all its comments. |
@@ -85,6 +87,7 @@ The following tools are available to custom agents.
 | List Project Audit Events | `list_project_audit_events` | List audit events for a project. You must have the Owner role to access project audit events. |
 | List Repository Tree | `list_repository_tree` | List files and directories in a repository. |
 | List Security Findings | `list_security_findings` | List ephemeral security findings from a specific pipeline security scan. |
+| List Security Scan Profiles | `list_security_scan_profiles` | List the SAST, secret detection, and dependency scanning profiles available to a group or project. |
 | List Vulnerabilities | `list_vulnerabilities` | List security vulnerabilities in a project. |
 | List Work Items | `list_work_items` | List work items in a project or group. |
 | Post SAST FP Analysis To GitLab | `post_sast_fp_analysis_to_gitlab` | Post SAST false positive detection analysis results. |

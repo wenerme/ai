@@ -1,6 +1,6 @@
-# Connect Externally Connected Agents (ECAs) to the AI Governance dashboard
+# Connect external agents to the AI Governance dashboard
 
-Record Claude Code, OpenCode, Cursor, and Codex sessions with the GitLab CLI so they appear on the AI Governance dashboard as Externally Connected Agents (ECAs).
+Record Claude Code, OpenCode, Cursor, and Codex sessions with the GitLab CLI so they appear on the AI Governance dashboard as external agents.
 
 - Tier: Premium, Ultimate
 - Offering: GitLab.com, GitLab Self-Managed, GitLab Dedicated
@@ -15,7 +15,10 @@ Record Claude Code, OpenCode, Cursor, and Codex sessions with the GitLab CLI so 
 > For more information, see the history.
 
 When coding agents such as Claude Code, OpenCode, Cursor, and Codex run on a developer's computer,
-the AI Governance dashboard can show them as Externally Connected Agents (ECAs) through the GitLab CLI (`glab`).
+the AI Governance dashboard can show them as external agents through the GitLab CLI (`glab`).
+
+External agents can also run in CI/CD pipelines as
+[AI Catalog external agents](../duo_agent_platform/agents/external.md).
 
 The GitLab CLI (`glab`) reads each agent's local transcript and sends the session and its events
 to the GitLab project the agent worked in. The sessions then appear:
@@ -231,9 +234,9 @@ Different agents record different details:
 | Codex | Every tool call's outcome is recorded as completed, with no error message, because Codex does not record whether it succeeded. |
 | Cursor | Only prompts and tool calls are sent, because Cursor records no results, token usage, or timestamps. Events are timed by the transcript's last modification. |
 
-## View ECA sessions
+## View external agent sessions
 
-Sessions from Externally Connected Agents (ECAs) appear on the AI Governance dashboard when the **Show** control
+Sessions from external agents appear on the AI Governance dashboard when the **Show** control
 is set to **All agents** (the default) or **Connected**:
 
 - The **Recent agent sessions** card names each session after its agent. For example, **Cursor (glab)**

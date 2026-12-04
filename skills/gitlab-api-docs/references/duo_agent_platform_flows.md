@@ -16,6 +16,7 @@ such as fixing bugs, writing code, or resolving vulnerabilities.
 - `callback_hook_id` and `client_reference` attributes [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/249147) in GitLab 19.4 [with a feature flag](../administration/feature_flags/_index.md) named `duo_flow_callback_hooks`. Disabled by default.
 - Endpoint [generally available](https://gitlab.com/gitlab-org/gitlab/-/work_items/607860) in GitLab 19.5.
 - `409 Conflict` for a SAST vulnerability resolution that is already in progress [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/274422) in GitLab 19.7 [with a feature flag](../administration/feature_flags/_index.md) named `prevent_duplicate_sast_vulnerability_resolutions`. Enabled by default.
+- [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/603689) to return `403 Forbidden` when `start_workflow` is `true` and `workflow_definition` names neither a GitLab flow nor a foundational agent that can run in a CI job in GitLab 19.7.
 
 > [!flag]
 > The requirement for a composite identity service account is controlled by a feature flag.
@@ -34,6 +35,11 @@ Prerequisites:
   For example, a request authenticated with a personal access token for a human user cannot start
   a foundational chat agent, such as `analytics_agent/v1` in `workflow_definition`,
   because no service account is configured for the agent.
+- If `start_workflow` is `true`, either `ai_catalog_item_consumer_id` or a `workflow_definition`
+  that names a GitLab flow, such as `developer/v1`, or a foundational agent that can run in a
+  CI job, such as `analytics_agent/v1`, must be set.
+  Otherwise, including when `workflow_definition` is not set, GitLab returns
+  `403 Forbidden` with the message `This flow is not available`.
 
 ```plaintext
 POST /ai/duo_workflows/workflows

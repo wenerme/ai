@@ -388,15 +388,20 @@ time to reduce load.
 ### When a scheduled run fails
 
 - Email when your group or instance runs out of GitLab Credits [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/641250) in GitLab 19.7.
+- Email for each failed run [removed](https://gitlab.com/gitlab-org/gitlab/-/work_items/639832) in GitLab 19.7. GitLab sends an email only when it deactivates the schedule.
 
-When a scheduled run fails, GitLab emails the users with the Owner or Maintainer role for the project.
-If the project has no users with these roles, GitLab emails the users with the Owner or Maintainer role for the group.
 A run fails if, for example, the service account is missing from the project, is inactive,
 has the Owner role, or has a role that GitLab cannot lower to match the flow.
 
-After three consecutive failures, GitLab deactivates the schedule and sends a deactivation
-email instead of a failure email.
+After three consecutive failures, GitLab deactivates the schedule and turns off the automation.
 A successful run resets the count.
+
+When GitLab deactivates the schedule, it emails users with the Owner or Maintainer role for the project.
+If the project has no users with these roles, GitLab emails users with the Owner or Maintainer role for the group.
+GitLab does not send an email for the earlier failed runs.
+
+To check the status of the last run, view the schedule in  > .
+For earlier runs, see [investigate scheduled run outcomes](#investigate-scheduled-run-outcomes).
 
 GitLab skips a scheduled run, and does not count a failure, when:
 

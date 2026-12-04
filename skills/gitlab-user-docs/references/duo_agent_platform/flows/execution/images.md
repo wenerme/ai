@@ -40,7 +40,7 @@ The following table lists the current pinned versions:
 | Node.js                               | 24 (UBI 9 module stream `nodejs:24`)                    |
 | `npm`                                 | Bundled with Node.js 24                                 |
 | `@gitlab/duo-cli`                     | 10.5.0                                                  |
-| `glab` (GitLab CLI)                   | 1.133.0                                                 |
+| `glab` (GitLab CLI)                   | 1.135.0                                                 |
 | `oras` (OCI registry client)          | 1.4.0 (GitHub release, SHA-256 pinned)                  |
 | `@anthropic-ai/sandbox-runtime` (SRT) | 0.0.83 (via npm)                                        |
 | `bwrap` (bubblewrap)                  | AlmaLinux 9 EPEL (plain binary, root-based sandboxing)  |
@@ -177,7 +177,7 @@ To configure flows for an offline environment:
    [GitLab package registry](https://gitlab.com/gitlab-org/editor-extensions/gitlab-lsp/-/packages):
 
    ```shell
-   curl --location "https://gitlab.com/api/v4/projects/46519181/packages/generic/duo-cli/10.4.0/duo-linux-x64" \
+   curl --location "https://gitlab.com/api/v4/projects/46519181/packages/generic/duo-cli/10.5.0/duo-linux-x64" \
      --output duo-linux-x64
    ```
 
@@ -333,7 +333,7 @@ The following table lists the current pinned versions:
 | Node.js                               | 24 (UBI 9 module stream `nodejs:24`)                       |
 | `npm`                                 | Bundled with Node.js 24                                    |
 | `@gitlab/duo-cli`                     | 10.5.0                                                     |
-| `glab` (GitLab CLI)                   | 1.133.0                                                    |
+| `glab` (GitLab CLI)                   | 1.135.0                                                    |
 | `oras` (OCI registry client)          | 1.4.0 (GitHub release, SHA-256 pinned)                     |
 | `@anthropic-ai/sandbox-runtime` (SRT) | 0.0.83 (via npm)                                           |
 | `bwrap` (bubblewrap)                  | AlmaLinux 9 EPEL (plain binary, userns-based sandboxing)   |

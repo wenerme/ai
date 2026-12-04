@@ -589,7 +589,7 @@ Variables defined in the `.gitlab-ci.yml` file are not checked, except when a tr
 [downstream pipeline](../pipelines/downstream_pipelines.md#pass-cicd-variables-to-a-downstream-pipeline).
 All variables that a trigger job passes downstream count as pipeline variables of the downstream pipeline.
 For pipelines created with the trigger API, the [`TRIGGER_PAYLOAD`](../triggers/_index.md#access-webhook-payload)
-variable also counts toward these limits.
+and [`TRIGGER_REQUEST_BODY`](../triggers/_index.md#access-only-the-request-body) variables also count toward these limits.
 
 | Limit                           | GitLab.com | Default (GitLab Self-Managed and GitLab Dedicated) |
 |---------------------------------|------------|----------------------------------------------------|

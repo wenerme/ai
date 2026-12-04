@@ -147,7 +147,7 @@ immich-config.json
     },
     "clip": {
       "enabled": true,
-      "modelName": "ViT-B-32__openai"
+      "modelName": "ViT-B-16-SigLIP2__webli"
     },
     "duplicateDetection": {
       "enabled": true,
@@ -192,6 +192,14 @@ immich-config.json
     "syncQuotaUsage": true
   },
   "notifications": {
+    "apprise": {
+      "configId": "",
+      "enabled": false,
+      "password": "",
+      "timeout": 20,
+      "url": "",
+      "username": ""
+    },
     "smtp": {
       "enabled": false,
       "from": "",

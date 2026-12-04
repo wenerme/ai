@@ -850,6 +850,22 @@ In either delegation mode, use `session.thinking.append` with `delegation_id: nu
 
 ### Accept typed input
 
+Callers can switch between speaking and typing in the same session. For a conversational reply, send the message to GPT-Live. If a task depends on the exact text, send it to the backend.
+
+#### Reply to a typed message aloud
+
+Suppose a caller says “Hi” and GPT-Live greets them. The caller then types “I'm not feeling great.” To ask GPT-Live to reply aloud, send the typed message in `session.thinking.append` with `delegation_id: null`.
+
+```json
+{
+  "type": "session.thinking.append",
+  "delegation_id": null,
+  "content": "The caller typed \"I'm not feeling great\". Reply aloud now."
+}
+```
+
+#### Send exact values to the backend
+
 Send typed values, such as order numbers, to the backend as user-provided data so it can use the exact text.
 
 

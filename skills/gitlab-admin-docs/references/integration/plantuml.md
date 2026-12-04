@@ -155,22 +155,26 @@ using Tomcat or Jetty. The instructions below are for Tomcat.
 
 Prerequisites:
 
-- JRE/JDK version 11 or later.
-- (Recommended) Jetty version 11 or later.
-- (Recommended) Tomcat version 10 or later.
+- Java 17 or later.
+- (Recommended) Jetty version 12.1 or later.
+- (Recommended) Tomcat version 11 or later.
 
 #### Installation
 
-PlantUML recommends installing Tomcat 10.1 or later. The scope of this page only
+PlantUML recommends installing Tomcat 11 or later. The scope of this page only
 includes setting up a basic Tomcat server. For more production-ready configurations,
-see the [Tomcat documentation](https://tomcat.apache.org/tomcat-10.1-doc/index.html).
+see the [Tomcat documentation](https://tomcat.apache.org/tomcat-11.0-doc/index.html).
 
-1. Install JDK/JRE 11:
+1. Install the required packages:
 
    ```shell
    sudo apt update
    sudo apt install default-jre-headless graphviz git
    ```
+
+   On Ubuntu 22.04, `default-jre-headless` installs Java 11,
+   but Tomcat 11 and PlantUML server v1.2026.3 and later require Java 17 or later.
+   Install `openjdk-17-jre-headless` instead of `default-jre-headless`.
 
 1. Add a user for Tomcat:
 
@@ -178,18 +182,22 @@ see the [Tomcat documentation](https://tomcat.apache.org/tomcat-10.1-doc/index.h
    sudo useradd -m -d /opt/tomcat -U -s /bin/false tomcat
    ```
 
-1. Install and configure Tomcat 10.1:
+1. Install and configure Tomcat 11:
 
    ```shell
-   wget https://dlcdn.apache.org/tomcat/tomcat-10/v10.1.33/bin/apache-tomcat-10.1.33.tar.gz -P /tmp
-   sudo tar xzvf /tmp/apache-tomcat-10*tar.gz -C /opt/tomcat --strip-components=1
+   wget https://archive.apache.org/dist/tomcat/tomcat-11/v11.0.29/bin/apache-tomcat-11.0.29.tar.gz -P /tmp
+   sudo tar xzvf /tmp/apache-tomcat-11*tar.gz -C /opt/tomcat --strip-components=1
    sudo chown -R tomcat:tomcat /opt/tomcat/
    sudo chmod -R u+x /opt/tomcat/bin
    ```
 
+   This example uses Tomcat 11.0.29.
+   To use the latest 11.0 release, see [Tomcat 11 downloads](https://tomcat.apache.org/download-11.cgi)
+   and change the version in the URL.
+
 1. Create a systemd service. Edit the `/etc/systemd/system/tomcat.service` file and add:
 
-   ```shell
+   ```ini
    [Unit]
    Description=Tomcat
    After=network.target
@@ -200,7 +208,7 @@ see the [Tomcat documentation](https://tomcat.apache.org/tomcat-10.1-doc/index.h
    User=tomcat
    Group=tomcat
 
-   Environment="JAVA_HOME=/usr/lib/jvm/java-1.11.0-openjdk-amd64"
+   Environment="JAVA_HOME=/usr/lib/jvm/default-java"
    Environment="JAVA_OPTS=-Djava.security.egd=file:///dev/urandom"
    Environment="CATALINA_BASE=/opt/tomcat"
    Environment="CATALINA_HOME=/opt/tomcat"
@@ -217,7 +225,9 @@ see the [Tomcat documentation](https://tomcat.apache.org/tomcat-10.1-doc/index.h
    WantedBy=multi-user.target
    ```
 
-   `JAVA_HOME` should be the same path as seen in `sudo update-java-alternatives -l`.
+   `/usr/lib/jvm/default-java` points to the Java version that `default-jre-headless` installed.
+   On Ubuntu 22.04, set `JAVA_HOME` to `/usr/lib/jvm/java-17-openjdk-amd64` instead
+   (`/usr/lib/jvm/java-17-openjdk-arm64` on Arm).
 
 1. To configure ports, edit your `/opt/tomcat/conf/server.xml` and choose your
    ports. Recommended:
@@ -227,11 +237,11 @@ see the [Tomcat documentation](https://tomcat.apache.org/tomcat-10.1-doc/index.h
      because [Puma](../operations/puma.md) listens on port `8080` for metrics.
 
    ```diff
-   - <Server port="8006" shutdown="SHUTDOWN">
-   + <Server port="8005" shutdown="SHUTDOWN">
+   - <Server port="8005" shutdown="SHUTDOWN">
+   + <Server port="8006" shutdown="SHUTDOWN">
 
-   - <Connector port="8005" protocol="HTTP/1.1"
-   + <Connector port="8080" protocol="HTTP/1.1"
+   - <Connector port="8080" protocol="HTTP/1.1"
+   + <Connector port="8005" protocol="HTTP/1.1"
    ```
 
 1. Reload and start Tomcat:
@@ -246,7 +256,10 @@ see the [Tomcat documentation](https://tomcat.apache.org/tomcat-10.1-doc/index.h
    The Java process should be listening on these ports:
 
    ```shell
-   root@gitlab-omnibus:/plantuml-server# ❯ ss -plnt | grep java
+   sudo ss -plnt | grep java
+   ```
+
+   ```plaintext
    LISTEN   0        1          [::ffff:127.0.0.1]:8006                   *:*       users:(("java",pid=27338,fd=52))
    LISTEN   0        100                         *:8005                   *:*       users:(("java",pid=27338,fd=43))
    ```
@@ -254,12 +267,12 @@ see the [Tomcat documentation](https://tomcat.apache.org/tomcat-10.1-doc/index.h
 1. Install PlantUML and copy the `.war` file:
 
    Use the [latest release](https://github.com/plantuml/plantuml-server/releases) of `plantuml-jsp`
-   (for example: `plantuml-jsp-v1.2024.8.war`).
+   (for example: `plantuml-jsp-v1.2026.10.war`).
    For context, see [issue 265](https://github.com/plantuml/plantuml-server/issues/265).
 
    ```shell
-   wget -P /tmp https://github.com/plantuml/plantuml-server/releases/download/v1.2024.8/plantuml-jsp-v1.2024.8.war
-   sudo cp /tmp/plantuml-jsp-v1.2024.8.war /opt/tomcat/webapps/plantuml.war
+   wget -P /tmp https://github.com/plantuml/plantuml-server/releases/download/v1.2026.10/plantuml-jsp-v1.2026.10.war
+   sudo cp /tmp/plantuml-jsp-v1.2026.10.war /opt/tomcat/webapps/plantuml.war
    sudo chown tomcat:tomcat /opt/tomcat/webapps/plantuml.war
    sudo systemctl restart tomcat
    ```

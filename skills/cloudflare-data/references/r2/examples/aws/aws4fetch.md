@@ -84,6 +84,25 @@ console.log(await ListObjectsV2Result.text());
 // </ListBucketResult>
 ```
 
+## Encode object keys
+
+`aws4fetch` signs the URL you pass it and does not percent-encode object keys for you. When you build a URL from a key that can contain `+`, `%`, `?`, `#`, or other reserved characters, percent-encode each path segment of the key:
+
+```ts
+// Percent-encode each segment of an object key, keeping `/` as the separator.
+function encodeKey(key: string): string {
+	return key.split("/").map(encodeURIComponent).join("/");
+}
+
+const key = "reports/Q1+Q2 summary.pdf";
+const GetObjectResult = await client.fetch(
+	`${R2_URL}/my-bucket/${encodeKey(key)}`,
+);
+// Requests https://<ACCOUNT_ID>.r2.cloudflarestorage.com/my-bucket/reports/Q1%2BQ2%20summary.pdf
+```
+
+A raw `+` is the common failure: R2 reads it as a literal `+`, `aws4fetch` signs it as a space, and the request fails with `403 SignatureDoesNotMatch`.
+
 ## Generate presigned URLs
 
 You can also generate presigned links that can be used to share public read or write access to a bucket temporarily.
@@ -102,11 +121,18 @@ const client = new AwsClient({
 // Provide your Cloudflare account ID
 const R2_URL = `https://${ACCOUNT_ID}.r2.cloudflarestorage.com`;
 
+// Percent-encode each segment of the object key. For details, refer to "Encode object keys".
+function encodeKey(key: string): string {
+	return key.split("/").map(encodeURIComponent).join("/");
+}
+
+const key = "dog.png";
+
 // Use the `X-Amz-Expires` query param to determine how long the presigned link is valid.
 console.log(
 	(
 		await client.sign(
-			new Request(`${R2_URL}/my-bucket/dog.png?X-Amz-Expires=${3600}`),
+			new Request(`${R2_URL}/my-bucket/${encodeKey(key)}?X-Amz-Expires=${3600}`),
 			{
 				aws: { signQuery: true },
 			},
@@ -115,17 +141,18 @@ console.log(
 );
 // You can also create links for operations such as PutObject to allow temporary write access to a specific key.
 // Specify Content-Type header to restrict uploads to a specific file type.
+// Set `allHeaders: true` so the Content-Type header is signed; aws4fetch skips it by default.
 console.log(
 	(
 		await client.sign(
-			new Request(`${R2_URL}/my-bucket/dog.png?X-Amz-Expires=${3600}`, {
+			new Request(`${R2_URL}/my-bucket/${encodeKey(key)}?X-Amz-Expires=${3600}`, {
 				method: "PUT",
 				headers: {
 					"Content-Type": "image/png",
 				},
 			}),
 			{
-				aws: { signQuery: true },
+				aws: { signQuery: true, allHeaders: true },
 			},
 		)
 	).url.toString(),
@@ -149,7 +176,7 @@ curl -X PUT "https://<ACCOUNT_ID>.r2.cloudflarestorage.com/my-bucket/dog.png?X-A
 
 When generating presigned URLs for uploads, you can limit abuse and misuse by:
 
-1. **Restricting Content-Type**: Specify the `Content-Type` header in the request when signing. The upload will fail if the client sends a different `Content-Type` header.
+1. **Restricting Content-Type**: Specify the `Content-Type` header in the request and set `allHeaders: true` when signing, so that `aws4fetch` includes the header in the signature. The upload will fail if the client sends a different `Content-Type` header.
 2. **Configuring CORS**: Set up [CORS rules](https://developers.cloudflare.com/r2/buckets/cors/#add-cors-policies-from-the-dashboard) on your bucket to control which origins can upload files. Configure CORS via the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/?to=/:account/r2/overview) by adding a JSON policy to your bucket settings:
 
 ```json
@@ -175,7 +202,7 @@ const signedRequest = await client.sign(
 		},
 	}),
 	{
-		aws: { signQuery: true },
+		aws: { signQuery: true, allHeaders: true },
 	},
 );
 const putUrl = signedRequest.url.toString();
@@ -195,5 +222,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/r2/examples/aws/aws4fetch/#page","headline":"aws4fetch","description":"Configure aws4fetch to sign requests to Cloudflare R2 using the S3-compatible API.","url":"https://developers.cloudflare.com/r2/examples/aws/aws4fetch/","inLanguage":"en","image":"https://developers.cloudflare.com/r2/examples/aws/aws4fetch/og.png?v=5ee06d5f30479a2f","dateModified":"2026-10-26","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/r2/examples/aws/aws4fetch/#page","headline":"aws4fetch","description":"Configure aws4fetch to sign requests to Cloudflare R2 using the S3-compatible API.","url":"https://developers.cloudflare.com/r2/examples/aws/aws4fetch/","inLanguage":"en","image":"https://developers.cloudflare.com/r2/examples/aws/aws4fetch/og.png?v=5ee06d5f30479a2f","dateModified":"2026-12-04","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

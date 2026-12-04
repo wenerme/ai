@@ -259,6 +259,7 @@ limit: <number>
 - List values in field parameters [introduced](https://gitlab.com/gitlab-org/glql/-/merge_requests/522) in GitLab 19.5.
 - Fixed-day `granularity` values [introduced](https://gitlab.com/gitlab-org/glql/-/merge_requests/528) in GitLab 19.5.
 - `origin` parameter [introduced](https://gitlab.com/gitlab-org/glql/-/merge_requests/529) in GitLab 19.5.
+- Relative dates in `origin` [introduced](https://gitlab.com/gitlab-org/glql/-/merge_requests/536) in GitLab 19.7.
 
 Some dimensions and metrics accept a parameter in parentheses after the field name.
 If you omit the parameter, the field uses its default value.
@@ -312,17 +313,20 @@ Each data source page lists the default granularity per dimension.
 `origin` is an optional second parameter on every date dimension. It sets the instant from which
 fixed-day buckets are counted.
 
-The value is an ISO 8601 date or date-time. Write a date bare, like filter dates
+The value is an ISO 8601 date or date-time, or a relative date. Write a date bare, like filter dates
 (`origin=2026-07-16`). A date-time must be quoted (`origin="2026-07-16T00:00:00Z"`). A time zone
 offset is converted to UTC. Fractional seconds are not accepted.
 Bucket labels use calendar dates and do not show time-of-day boundaries, so an `origin` with a time
 of day labels each bucket by the UTC date it starts on.
 
+A relative date, such as `-60d`, `-2w`, `-1m`, or `-1y`, works like the relative dates in filters.
+When the query runs, GLQL converts the relative date to an absolute date at midnight UTC.
+For example, `-60d` becomes midnight UTC 60 days before the current date, so the buckets move with
+a rolling date filter.
+Functions such as `today()` are not accepted.
+
 `origin` is only valid with a fixed-day granularity. Both `created(granularity=weekly, origin=...)`
 and `created(origin=...)` alone, which uses the calendar default, return an error.
-
-Relative values such as `-60d` or `today()` are not accepted. Support is proposed in
-[issue 230](https://gitlab.com/gitlab-org/glql/-/work_items/230).
 
 For example, this query compares merge requests merged in two consecutive 30-day periods:
 
@@ -340,6 +344,12 @@ sort: merged asc
 
 The `origin` aligns the 30-day buckets with the start of the selected period, so the query returns
 one row per period. Empty buckets are omitted.
+
+To keep the buckets aligned with a rolling date range, use the same relative date in the filter and
+in `origin`.
+For example, `merged >= -60d and merged < today()` with `merged(granularity=30d, origin=-60d)`
+returns the last two complete 30-day periods.
+Use `>=` in the filter, because `merged > -60d` starts the range at 11:59 PM on the day `origin` names.
 
 ### Custom aliases
 

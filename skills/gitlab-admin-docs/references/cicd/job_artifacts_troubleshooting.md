@@ -264,6 +264,37 @@ The following applies to all types of GitLab deployment:
     35/13/35135aaa6cc23891b40cb3f378c53a17a1127210ce60e125ccf03efcfdaec458/@final/1a/1a/5abfa4ec66f1cc3b681a4d430b8b04596cbd636f13cdff44277211778f26,201,1711616743796587
     ```
 
+### Object storage usage does not match reported artifact size
+
+The job artifact size that GitLab reports is calculated from database records,
+not from the contents of your object storage bucket. To retrieve the reported
+size, use the [projects API](../../api/projects.md) with `statistics=true`, or
+the `buildArtifactsSize` field in the GraphQL project statistics.
+
+Your artifacts bucket can use more storage than the reported total.
+Possible causes include:
+
+- Objects queued for deletion. Deleted artifact records are queued and their
+  objects removed asynchronously, so recently deleted artifacts might still be
+  in the bucket.
+- Non-current object versions. If bucket versioning is enabled, deleted objects
+  can be retained as non-current versions until a lifecycle policy removes them.
+- Orphaned objects:
+
+  - From expired artifacts that were not deleted in GitLab 16.1 and 16.2.
+  - From deleted projects.
+    In GitLab 19.2 and earlier, deleting a project could remove job artifact records
+    from the database without deleting the corresponding objects from object storage.
+    For more information, see [issue 604201](https://gitlab.com/gitlab-org/gitlab/-/issues/604201).
+    This issue is fixed in GitLab 19.3 and later,
+    but the fix does not remove orphaned objects that already exist.
+
+  In both cases, you can use the [orphaned job artifact Rake tasks](#final-artifacts-not-deleted-from-object-store).
+  These Rake tasks scan only objects stored under `@final` paths.
+  Artifacts stored under legacy date-based paths are not scanned,
+  and no supported tooling exists to identify orphaned objects under those paths.
+  If a large discrepancy remains after you run the Rake tasks, contact GitLab Support.
+
 ### List projects and builds with artifacts with a specific expiration (or no expiration)
 
 Using a [Rails console](../operations/rails_console.md), you can find projects that have job artifacts with either:

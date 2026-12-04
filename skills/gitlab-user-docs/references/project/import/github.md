@@ -66,7 +66,7 @@ on the GitLab instance you import to.
   - Only video and image files in Markdown attachments are imported.
   - Other file attachments are not imported.
 - Because of a [known issue](https://gitlab.com/gitlab-org/gitlab/-/issues/418800), when importing projects that used
-  [GitHub auto-merge](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/automatically-merging-a-pull-request), the imported project in GitLab can have merge commits labeled `unverified` if the commit was signed with the GitHub internal GPG key.
+  [GitHub auto-merge](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/automatically-merging-a-pull-request), the imported project in GitLab can have merge commits labeled `unverified` if the commit was signed with the GitHub internal GPG key.
 - GitLab [can't import](https://gitlab.com/gitlab-org/gitlab/-/issues/424046) GitHub Markdown image attachments that
   were uploaded to private repositories before 2023-05-09. If you encounter this problem and are willing to provide a sample repository,
   add a comment to [issue 424046](https://gitlab.com/gitlab-org/gitlab/-/issues/424046) and GitLab will contact you.
@@ -250,7 +250,7 @@ contribution mapping method for imports.
 Requirements:
 
 - Each GitHub author and assignee in the repository must have a
-  [public-facing email address](https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-email-preferences/setting-your-commit-email-address).
+  [public-facing email address](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address).
   GitHub Enterprise does not require a public email address, so you might have to add it to existing accounts.
 - The GitHub user's email address must match their GitLab email address.
 - If a user's email address in GitHub is set as their secondary email address in GitLab, they must confirm it.

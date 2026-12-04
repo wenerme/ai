@@ -1,0 +1,104 @@
+---
+title: "Grok Imagine Image 2.0 in ComfyUI: KI-Bilder generieren und bearbeiten"
+description: "Bilder mit Grok Imagine Image 2.0 in ComfyUI generieren und bearbeiten: Aurora-Engine, gestochen scharfer Kurztext, 1K/2K-Ausgabe, bis zu 3 Referenzbilder"
+translationSourceHash: 23795a61
+translationFrom: tutorials/partner-nodes/grok/grok-image-2-0.mdx
+translationBlockHashes:
+  "_intro": c07b7315
+  "What Grok Imagine Image 2.0 is good at": fbabe9f6
+  "Example outputs": b5d4141b
+  "Grok Imagine Image 2.0: Text to Image": 4a064d02
+  "Grok Imagine Image 2.0: Image Edit": dbe6e6c7
+---
+
+Grok Imagine Image 2.0 ist xAIs neuestes Bildmodell und in ComfyUI über die Grok Partner-Nodes verfügbar. Auf der Aurora-Engine aufgebaut, glänzt es bei der gestochen scharfen Wiedergabe kurzer Texte und erzeugt 1K- oder 2K-Bilder in 14 Seitenverhältnissen. Damit eignet es sich gut für Poster, Cover, Produkt- und Markenvisuals sowie charaktergetriebene Szenen, bei denen Konsistenz zählt. Die zurückgezogenen Optionen `grok-imagine-image-quality` und `grok-imagine-image-pro` erscheinen weiterhin in der Modellliste und laufen nun mit niedriger Qualität auf diesem Modell.
+
+## Was Grok Imagine Image 2.0 gut kann
+
+- **Saubere Darstellung kurzer Texte**: Die Aurora-Engine stellt kurze Texte sauber dar, wodurch sie sich gut für Poster, Cover sowie Produkt- und Markenvisuals eignet
+- **Referenzgestützte Bildbearbeitung**: bearbeitet Bilder mit präzisen Anweisungen in natürlicher Sprache und bis zu 3 Referenzbildern, um Elemente zu ändern, Hintergründe auszutauschen oder Szenen neu zu gestalten
+- **Charakterkonsistenz**: hält einen Charakter in stark von ihm geprägten Szenen über mehrere Ausgaben hinweg konsistent
+- **14 Seitenverhältnisse**: von `1:1` bis `9:20`
+- **Kostenkontrolle**: 1K- oder 2K-Auflösung mit Optionen für niedrige oder mittlere Qualität, um Kosten und Wiedergabetreue auszubalancieren
+
+## Beispielausgaben
+
+Text-zu-Bild-Generierung im Poster-Stil mit gestochen scharfer Textwiedergabe:
+
+![Grok Imagine Image 2.0 Text-zu-Bild-Ausgabe](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/api_grok_imagine_image_2_t2i.png)
+
+Bildbearbeitung anhand von Referenzbildern für Charaktere und Produkte:
+
+![Grok Imagine Image 2.0 Bildbearbeitungs-Ausgabe](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/api_grok_imagine_image_2_image_edit.png)
+
+## Grok Imagine Image 2.0: Text zu Bild
+
+Generieren Sie mit der Aurora-Engine ein vollflächiges Posterbild aus einem einzigen Text-Prompt. Dieser Workflow eignet sich besonders für die gestochen scharfe Darstellung kurzer Texte und ist damit ideal für Poster, Cover, Produkt- und Markenvisualisierungen sowie charaktergetriebene Szenen. Er gibt Bilder in 1K oder 2K über 14 Seitenverhältnisse aus, mit den Qualitätsoptionen `low` oder `medium` zur Kostenkontrolle.
+
+[Vorschau des Grok Imagine Image 2.0 Text-zu-Bild-Workflows]
+
+  
+    In Comfy Cloud öffnen
+  
+  
+    JSON herunterladen oder in der Vorlagenbibliothek nach „Grok Imagine Image 2.0: Text to Image“ suchen
+  
+
+![Ausgabe des Grok Imagine Image 2.0 Text-zu-Bild-Workflows](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/api_grok_imagine_image_2_t2i.png)
+
+### Workflow-Übersicht
+
+Dieser Workflow verwendet zwei Nodes:
+
+- **GrokImageNode**: der zentrale Node, konfiguriert mit dem Modell `grok-imagine-image-2.0`
+- **SaveImageAdvanced**: speichert das generierte Bild als PNG
+
+### Schritte zum Ausführen
+
+1. **Prompt eingeben**: Beschreiben Sie im **GrokImageNode** die Szene, den Stil und jeden Text, der gerendert werden soll
+2. **Seitenverhältnis wählen**: Wählen Sie aus 14 Seitenverhältnissen, von `1:1` bis `9:20`
+3. **Auflösung auswählen**: `1K` für schnellere Ergebnisse oder `2K` für mehr Details
+4. **Qualität festlegen**: `low` oder `medium` zur Steuerung von Kosten und Detailtreue
+5. **Seed festlegen**: Steuern Sie, ob der Node erneut ausgeführt wird; die Ausgaben sind unabhängig vom Seed nicht reproduzierbar
+6. **Auf „Warteschlange“ klicken**: Drücken Sie `Ctrl+Enter`, um zu generieren
+
+## Grok Imagine Image 2.0: Bildbearbeitung
+
+Bearbeiten Sie Bilder mit präzisen Anweisungen in natürlicher Sprache und bis zu 3 Referenzbildern. Nutzen Sie diesen Workflow, um bestimmte Elemente zu verändern, Hintergründe zu tauschen, Szenen neu zu gestalten oder eine Figur über mehrere Ausgaben hinweg konsistent zu halten. Die Aurora-Engine liefert gestochen scharfe Darstellung kurzer Texte in 1K- oder 2K-Auflösung über 14 Seitenverhältnisse hinweg.
+
+[Vorschau des Workflows zur Bildbearbeitung mit Grok Imagine Image 2.0]
+
+  
+    In Comfy Cloud öffnen
+  
+  
+    JSON herunterladen oder in der Vorlagen-Bibliothek nach „Grok Imagine Image 2.0: Image Edit“ suchen
+  
+
+Eingabematerialien
+
+Laden Sie diese Beispiel-Eingabebilder herunter, um den Workflow auszuprobieren:
+
+  
+    Eine junge Frau in einem strukturierten kobaltblauen Outfit, verwendet als Figurenreferenz
+  
+  
+    Ein quadratischer rosa Lippenstift mit mattem Finish, verwendet als Produktreferenz
+  
+
+![Ausgabe der Bildbearbeitung mit Grok Imagine Image 2.0](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/api_grok_imagine_image_2_image_edit.png)
+
+### Workflow-Übersicht
+
+Dieser Workflow verwendet vier Nodes:
+
+- **LoadImage** x2: stellen die Referenzbilder für Figur und Produkt bereit (der Node akzeptiert bis zu 3)
+- **GrokImageEditNodeV2**: der zentrale Node, konfiguriert mit dem Modell `grok-imagine-image-2.0`
+- **SaveImage**: speichert das bearbeitete Bild
+
+### Schritte zum Ausführen
+
+1. **Referenzen laden**: verbinden Sie bis zu 3 Referenzbilder mit den **LoadImage**-Nodes
+2. **Bearbeitung beschreiben**: teilen Sie dem Modell im Prompt von **GrokImageEditNodeV2** mit, was behalten, geändert oder neu gestaltet werden soll
+3. **Auflösung festlegen**: `1K` oder `2K`
+4. **Klicken Sie auf Queue**: drücken Sie `Ctrl+Enter`, um zu generieren

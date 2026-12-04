@@ -24,6 +24,7 @@ Package in an Artifact Registry repository, by package format.
 
 ### `ArtifactRegistryPackage` member types {.no_toc}
 
+- [`ArtifactRegistryGoPackage`](objects.md#artifactregistrygopackage)
 - [`ArtifactRegistryMavenPackage`](objects.md#artifactregistrymavenpackage)
 - [`ArtifactRegistryNpmPackage`](objects.md#artifactregistrynpmpackage)
 - [`ArtifactRegistryRpmPackage`](objects.md#artifactregistryrpmpackage)
@@ -34,8 +35,10 @@ Single package in an Artifact Registry repository, by package format.
 
 ### `ArtifactRegistryPackageDetails` member types {.no_toc}
 
+- [`ArtifactRegistryGoPackageDetails`](objects.md#artifactregistrygopackagedetails)
 - [`ArtifactRegistryMavenPackageDetails`](objects.md#artifactregistrymavenpackagedetails)
 - [`ArtifactRegistryNpmPackageDetails`](objects.md#artifactregistrynpmpackagedetails)
+- [`ArtifactRegistryRpmPackageDetails`](objects.md#artifactregistryrpmpackagedetails)
 
 ## `ArtifactRegistryVersionFile`
 

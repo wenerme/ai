@@ -32,6 +32,8 @@ The following example logs any upload or download that matches your enabled [Fin
 | DLP Profile | in | *Financial Information* | And | Allow |
 | Content Categories | in | *File Sharing* |  | |
 
+Use `cf zero-trust gateway rules create` to create a Gateway rule. The exact DLP Profile and Content Categories selector expression for this example still needs live verification; do not copy an untested expression into a production account. See [Gateway HTTP policy commands](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/cli-commands/#gateway-http-policies).
+
 ## Block file types
 
 Block the upload or download of files based on their type.
@@ -75,6 +77,8 @@ curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/gateway/rules" \
 	}'
 ```
 
+Use `cf zero-trust gateway rules create` to create a Gateway rule. Confirm the file-type selector syntax and DLP Profile condition with the Gateway rule command help and test in a non-production account before using the rule. See [Gateway HTTP policy commands](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/cli-commands/#gateway-http-policies).
+
 For more information on what file formats DLP can scan, refer to [Supported file types](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/#supported-file-types).
 
 ## Block uploads/downloads for specific users
@@ -89,6 +93,8 @@ The following example blocks only contractors from uploading/downloading Financi
 | Content Categories | in | *File Sharing* | And | |
 | User Group Names | in | *Contractors* |  | |
 
+Use `cf zero-trust gateway rules create` to create a Gateway rule. Verify the DLP profile, content-category, and identity selector expressions in a test account first. See [Gateway HTTP policy commands](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/cli-commands/#gateway-http-policies).
+
 ## Exclude Android applications
 
 Many Android applications (such as Google Drive) use [certificate pinning](https://developers.cloudflare.com/ssl/reference/certificate-pinning/), which is incompatible with Gateway TLS decryption. These applications verify they are connecting directly to their own servers and will reject Gateway's inspection certificate. If needed, you can create a [Do Not Inspect policy](https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/#do-not-inspect) so that the app can continue to function on Android:
@@ -100,6 +106,8 @@ Many Android applications (such as Google Drive) use [certificate pinning](https
    | --- | --- | --- | --- | --- |
    | Application | in | *Google Drive* | And | Do Not Inspect |
    | Passed Device Posture Checks | in | *OS Version Android* |  |  |
+
+Use `cf zero-trust gateway rules create` to manage Gateway rules. The DLP CLI command reference does not verify the expression syntax for this Do Not Inspect policy; confirm the posture-check and application selector expressions in a test account before applying the rule.
 
 Android users can now use the app, but the app traffic will bypass Gateway inspection entirely — including DLP scanning, HTTP logging, and antivirus scanning.
 
@@ -116,6 +124,8 @@ In your [DLP logs](https://developers.cloudflare.com/cloudflare-one/data-loss-pr
    | Application | in | *Google Drive* | And |  |
    | Domain | not in list | *Do not DLP - SSN* |  |  |
 
+Use `cf zero-trust gateway rules create` to manage Gateway rules. Confirm the list and DLP selector expressions using CLI help and a test account before deploying this policy. See [Gateway HTTP policy commands](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/cli-commands/#gateway-http-policies).
+
 Was this helpful?
 
 YesNo
@@ -125,5 +135,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-policies/common-policies/#page","headline":"Common policies","description":"Reference information for Common policies in Cloudflare One.","url":"https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-policies/common-policies/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-policies/common-policies/og.png?v=db862f7c011c0758","dateModified":"2026-10-12","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Compliance","Logging"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-policies/common-policies/#page","headline":"Common policies","description":"Reference information for Common policies in Cloudflare One.","url":"https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-policies/common-policies/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-policies/common-policies/og.png?v=db862f7c011c0758","dateModified":"2026-12-04","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Compliance","Logging"]}
 ```

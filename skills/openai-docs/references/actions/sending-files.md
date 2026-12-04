@@ -170,17 +170,17 @@ OpenAPI example
           type: string
         description: The topic the papers should be about.
     responses:
-      '200':
+      "200":
         description: Zero to five academic paper PDFs
         content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  openaiFileResponse:
-                    type: array
-                    items:
-                    type: string
-                    format: uri
-                    description: URLs to fetch the files.
+          application/json:
+            schema:
+              type: object
+              properties:
+                openaiFileResponse:
+                  type: array
+                  items:
+                  type: string
+                  format: uri
+                  description: URLs to fetch the files.
 ```

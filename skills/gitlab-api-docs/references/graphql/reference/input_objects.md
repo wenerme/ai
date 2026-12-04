@@ -271,6 +271,17 @@ Single Artifact Registry role revocation. Names no role: a user holds one role p
 | `assigneeId` | [`UserID!`](scalars.md#userid) | Global ID of the user to revoke the role from. |
 | `resourceId` | [`String!`](scalars.md#string) | UUID of the Artifact Registry resource (repository or namespace) the role is assigned on. |
 
+## `ArtifactRegistryRpmSettingsInput`
+
+Writable signing keys of an RPM Artifact Registry repository.
+
+### `ArtifactRegistryRpmSettingsInput` arguments {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `secondarySigningKeyId` | [`ID`](scalars.md#id) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.ID of the second key the repository serves during a key rotation, in Artifact Registry. Not a GitLab global ID. Rejected on a create. On an update, null clears it. |
+| `signingKeyId` | [`ID`](scalars.md#id) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.ID of the signing key that signs the repository, in Artifact Registry. Not a GitLab global ID. Omit `rpmSettings` on a create to select the namespace default key. |
+
 ## `AscpSecurityGuidelineInput`
 
 Input type for creating a security guideline.

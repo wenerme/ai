@@ -200,9 +200,9 @@ You can configure Docker Hub authentication using your Docker Hub credentials or
 To authenticate with Docker Hub, you can use:
 
 - Your Docker Hub username and password.
-  - This method is not compatible with Docker Hub organizations that [enforce Single Sign-On (SSO)](https://docs.docker.com/security/faqs/single-sign-on/enforcement-faqs/#does-docker-sso-support-authenticating-through-the-command-line).
-- A Docker Hub [Personal Access Token](https://docs.docker.com/security/for-developers/access-tokens/).
-- A Docker Hub [Organization Access Token](https://docs.docker.com/security/for-admins/access-tokens/).
+  - This method is not compatible with Docker Hub organizations that [enforce Single Sign-On (SSO)](https://docs.docker.com/faqs/security/#does-docker-sso-support-authenticating-through-the-command-line).
+- A Docker Hub [Personal Access Token](https://docs.docker.com/security/access-tokens/personal-access-tokens/).
+- A Docker Hub [Organization Access Token](https://docs.docker.com/security/access-tokens/organization-access-tokens/).
 
 #### Configure credentials
 
