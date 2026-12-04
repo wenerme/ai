@@ -15,7 +15,7 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-![Meta logo](https://developers.cloudflare.com/_astro/meta.CTzB_ysm.svg)
+![Meta logo](https://examples.aig.cloudflare.com/provider-icons/meta/brand-4d03d101eaca7459.svg)![Meta logo](https://examples.aig.cloudflare.com/provider-icons/meta/brand-dark-c204964989531c07.svg)
 
 # Muse Spark 1.1
 
@@ -37,7 +37,16 @@ Muse Spark 1.1 is Meta's agentic and coding model for multi-step tool loops, sof
 | --- | --- |
 | More information | [link ↗](https://dev.meta.ai/docs/models) |
 | Request formats | Responses |
-| Pricing | <ul><li>Input (per 1M tokens)$1.25</li><li>Cached input (per 1M tokens)$0.16</li><li>Output (per 1M tokens)$4.25</li></ul> |
+
+## Providers
+
+These providers serve this model, in order of preference. To choose providers for a request, use the provider ID with [multi-provider routing](https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/).
+
+| Provider | ID | Input | Cached input | Output |
+| --- | --- | --- | --- | --- |
+| ![](https://examples.aig.cloudflare.com/provider-icons/meta/brand-4d03d101eaca7459.svg)![](https://examples.aig.cloudflare.com/provider-icons/meta/brand-dark-c204964989531c07.svg) [Meta ↗](https://ai.meta.com/) | `meta` | $1.25 | $0.16 | $4.25 |
+
+Token prices are in USD per 1M tokens.
 
 ## Usage
 

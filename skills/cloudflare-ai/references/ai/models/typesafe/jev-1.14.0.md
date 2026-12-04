@@ -4,7 +4,7 @@ agent:
   endpoint: "https://developers.cloudflare.com/.well-known/search?q={query}"
   method: "GET"
   documentation: "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"
-description: Jev 1.14 is TypeSafe's structured evaluation model. It evaluates one state against typed Noul, Choice, Score, and Box questions and returns calibrated answers with probabilities and confidence. Image inputs and Box questions are beta and dreamer-ready, not recommended for production.
+description: Jev (1.14) is TypeSafe's decision model for structured evaluation. Classify inputs and score decisions using typed questions, probabilities, and confidence.
 title: Jev 1.14
 image: https://developers.cloudflare.com/og-docs.png
 ---
@@ -15,11 +15,11 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-t
+![Typesafe logo](https://examples.aig.cloudflare.com/provider-icons/typesafe/brand-25f046d7fbaf0225.svg)![Typesafe logo](https://examples.aig.cloudflare.com/provider-icons/typesafe/brand-dark-3ff01612750a1a44.svg)
 
 # Jev 1.14
 
-Text Generation • typesafe
+Text Generation • Typesafe
 
 Model ID
 
@@ -32,7 +32,7 @@ Calling the provider directly? Use the provider's model name instead, including 
 - Third-party
 - Zero data retention
 
-Jev 1.14 is TypeSafe's structured evaluation model. It evaluates one state against typed Noul, Choice, Score, and Box questions and returns calibrated answers with probabilities and confidence. Image inputs and Box questions are beta and dreamer-ready, not recommended for production.
+Jev (1.14) is TypeSafe's decision model for structured evaluation. Classify inputs and score decisions using typed questions, probabilities, and confidence.
 
 Learn how question types, probabilities, and confidence work in [Decision models](https://developers.cloudflare.com/workers-ai/concepts/decision-models/).
 
@@ -42,7 +42,16 @@ Learn how question types, probabilities, and confidence work in [Decision models
 | Terms and License | [link ↗](https://docs.typesafe.ai/legal.md) |
 | More information | [link ↗](https://docs.typesafe.ai/models.md) |
 | Zero data retention | Yes |
-| Pricing | <ul><li>Input (per 1M tokens)$0.042</li><li>Cached input (per 1M tokens)$0.00</li><li>Output (per 1M tokens)$0.00</li></ul> |
+
+## Providers
+
+These providers serve this model, in order of preference. To choose providers for a request, use the provider ID with [multi-provider routing](https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/).
+
+| Provider | ID | Input | Output |
+| --- | --- | --- | --- |
+| ![](https://examples.aig.cloudflare.com/provider-icons/typesafe/brand-25f046d7fbaf0225.svg)![](https://examples.aig.cloudflare.com/provider-icons/typesafe/brand-dark-3ff01612750a1a44.svg) [Typesafe ↗](https://typesafe.ai/) | `typesafe` | $0.042 | $0.00 |
+
+Token prices are in USD per 1M tokens.
 
 ## Usage
 
@@ -384,5 +393,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ai/models/typesafe/jev-1.14.0/#page","headline":"Jev 1.14","description":"Jev 1.14 is TypeSafe's structured evaluation model. It evaluates one state against typed Noul, Choice, Score, and Box questions and returns calibrated answers with probabilities and confidence. Image inputs and Box questions are beta and dreamer-ready, not recommended for production.","url":"https://developers.cloudflare.com/ai/models/typesafe/jev-1.14.0/","inLanguage":"en","image":"https://developers.cloudflare.com/og-docs.png","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ai/models/typesafe/jev-1.14.0/#page","headline":"Jev 1.14","description":"Jev (1.14) is TypeSafe's decision model for structured evaluation. Classify inputs and score decisions using typed questions, probabilities, and confidence.","url":"https://developers.cloudflare.com/ai/models/typesafe/jev-1.14.0/","inLanguage":"en","image":"https://developers.cloudflare.com/og-docs.png","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

@@ -15,7 +15,7 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-![MyShell logo](https://developers.cloudflare.com/_astro/myshell.6ROagMV2.svg)
+![MyShell logo](https://examples.aig.cloudflare.com/provider-icons/myshell/brand-c8fe1e055c0daa63.svg)![MyShell logo](https://examples.aig.cloudflare.com/provider-icons/myshell/brand-dark-59d45bb459448b7e.svg)
 
 # melotts
 

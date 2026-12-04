@@ -1824,6 +1824,15 @@ A function declaration is passed as a tool and includes:
   *   `required` (array): Mandatory parameter names.
 
 
+{% callout type="note" %}
+  To add or remove functions partway through a conversation, send the same
+  `tools` list every turn and use `added_tools` and `removed_tools` on a
+  `system_input` step. Changing the `tools` list between turns invalidates the
+  prompt cache. See
+  [Add or remove tools mid-conversation](/docs/mid-conversation-instructions#tools).
+
+{% /callout %}
+
 ## Function calling with thinking models  {% id="thinking" %}
 
 Gemini 3 series models use an internal ["thinking"](/docs/thinking) process that improves function calling. The SDKs automatically handle [thought signatures](/docs/thought-signatures) for you.

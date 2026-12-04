@@ -10,7 +10,7 @@ Content type: `application/json`
 
 - `project_id: string`
 
-- `provider: Aws { bucket, role_arn, type }  or Azure { account_name, container, resource_group, 3 more }  or Gcp { bucket, type, workload_identity_pool_id, 2 more }  or Oci { bucket, region, tenancy_ocid, type }`
+- `provider: Aws { bucket, role_arn, type }  or Azure { account_name, container, resource_group, 3 more }  or Gcp { bucket, type, workload_identity_pool_id, 2 more }  or 2 more`
 
   - `Aws object { bucket, role_arn, type }`
 
@@ -64,99 +64,127 @@ Content type: `application/json`
 
       - `"oci"`
 
+  - `CustomEndpoint object { endpoint_url, type, geography }`
+
+    - `endpoint_url: string`
+
+      The base URL for your storage endpoint. Use an absolute `https://` URL of up to 2,048 characters without credentials, a query string, or a fragment.
+
+      `maxLength: 2048`
+
+    - `type: "custom_endpoint" (default: "custom_endpoint")`
+
+      - `"custom_endpoint"`
+
+    - `geography: optional string`
+
+      Required for a global project. Defaults to the assigned geography for a regional project and must match it when supplied.
+
 ### Returns
 
-- `ExternalStorageConfiguration object { id, created_at, geography, 4 more }`
+- `id: string`
 
-  - `id: string`
+- `created_at: integer`
 
-  - `created_at: integer`
+  `format: unixtime`
 
-    `format: unixtime`
+- `geography: string`
 
-  - `geography: string`
+- `object: "organization.external_storage" (default: "organization.external_storage")`
 
-  - `object: "organization.external_storage" (default: "organization.external_storage")`
+  - `"organization.external_storage"`
 
-    - `"organization.external_storage"`
+- `project_id: string`
 
-  - `project_id: string`
+- `provider: AwsExternalStorageProvider or AzureExternalStorageProvider or GcpExternalStorageProvider or 2 more`
 
-  - `provider: AwsExternalStorageProvider or AzureExternalStorageProvider or GcpExternalStorageProvider or OciExternalStorageProvider`
+  - `AwsExternalStorageProvider object { account_id, bucket, external_id, 3 more }`
 
-    - `AwsExternalStorageProvider object { account_id, bucket, external_id, 3 more }`
+    - `account_id: string`
 
-      - `account_id: string`
+    - `bucket: string`
 
-      - `bucket: string`
+    - `external_id: string`
 
-      - `external_id: string`
+    - `region: string`
 
-      - `region: string`
+    - `role_arn: string`
 
-      - `role_arn: string`
+    - `type: "aws" (default: "aws")`
 
-      - `type: "aws" (default: "aws")`
+      - `"aws"`
 
-        - `"aws"`
+  - `AzureExternalStorageProvider object { account_name, container, region, 4 more }`
 
-    - `AzureExternalStorageProvider object { account_name, container, region, 4 more }`
+    - `account_name: string`
 
-      - `account_name: string`
+    - `container: string`
 
-      - `container: string`
+    - `region: string`
 
-      - `region: string`
+    - `resource_group: string`
 
-      - `resource_group: string`
+    - `subscription_id: string`
 
-      - `subscription_id: string`
+    - `tenant_id: string`
 
-      - `tenant_id: string`
+    - `type: "azure" (default: "azure")`
 
-      - `type: "azure" (default: "azure")`
+      - `"azure"`
 
-        - `"azure"`
+  - `GcpExternalStorageProvider object { audience, bucket, region, 4 more }`
 
-    - `GcpExternalStorageProvider object { audience, bucket, region, 4 more }`
+    - `audience: string`
 
-      - `audience: string`
+    - `bucket: string`
 
-      - `bucket: string`
+    - `region: string`
 
-      - `region: string`
+    - `type: "gcp" (default: "gcp")`
 
-      - `type: "gcp" (default: "gcp")`
+      - `"gcp"`
 
-        - `"gcp"`
+    - `workload_identity_pool_id: string`
 
-      - `workload_identity_pool_id: string`
+    - `workload_identity_project_number: string`
 
-      - `workload_identity_project_number: string`
+    - `workload_identity_provider_id: string`
 
-      - `workload_identity_provider_id: string`
+  - `OciExternalStorageProvider object { bucket, region, tenancy_ocid, type }`
 
-    - `OciExternalStorageProvider object { bucket, region, tenancy_ocid, type }`
+    - `bucket: string`
 
-      - `bucket: string`
+    - `region: string`
 
-      - `region: string`
+    - `tenancy_ocid: string`
 
-      - `tenancy_ocid: string`
+    - `type: "oci" (default: "oci")`
 
-      - `type: "oci" (default: "oci")`
+      - `"oci"`
 
-        - `"oci"`
+  - `CustomEndpoint object { endpoint_url, signing_secret, signing_secret_hint, type }`
 
-  - `status: "pending" or "validated" or "degraded" or "unhealthy"`
+    - `endpoint_url: string`
 
-    - `"pending"`
+    - `signing_secret: string`
 
-    - `"validated"`
+      Signing secret returned only on creation.
 
-    - `"degraded"`
+    - `signing_secret_hint: string`
 
-    - `"unhealthy"`
+    - `type: "custom_endpoint" (default: "custom_endpoint")`
+
+      - `"custom_endpoint"`
+
+- `status: "pending" or "validated" or "degraded" or "unhealthy"`
+
+  - `"pending"`
+
+  - `"validated"`
+
+  - `"degraded"`
+
+  - `"unhealthy"`
 
 ### Example
 
@@ -266,6 +294,41 @@ curl -X POST https://api.openai.com/v1/organization/external_storage \
     "account_name": "customerstorage",
     "container": "openai-data",
     "region": "eastus"
+  },
+  "geography": "US",
+  "status": "pending",
+  "created_at": 1711471533
+}
+```
+
+### Custom HTTPS endpoint
+
+```http
+curl -X POST https://api.openai.com/v1/organization/external_storage \
+  -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "project_id": "proj_abc123",
+    "provider": {
+      "type": "custom_endpoint",
+      "endpoint_url": "https://storage.example.com",
+      "geography": "US"
+    }
+  }'
+```
+
+#### Response example
+
+```json
+{
+  "object": "organization.external_storage",
+  "id": "extstorage_example",
+  "project_id": "proj_abc123",
+  "provider": {
+    "type": "custom_endpoint",
+    "endpoint_url": "https://storage.example.com",
+    "signing_secret": "whsec_ZXhhbXBsZS1vbmx5LW5vdC1hLXNpZ25pbmcta2V5ISE=",
+    "signing_secret_hint": "whsec_...ISE="
   },
   "geography": "US",
   "status": "pending",

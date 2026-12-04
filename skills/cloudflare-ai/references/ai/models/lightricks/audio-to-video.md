@@ -15,11 +15,11 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-l
+![Lightricks logo](https://examples.aig.cloudflare.com/provider-icons/lightricks/brand-0e1fe45fb5742ffa.svg)![Lightricks logo](https://examples.aig.cloudflare.com/provider-icons/lightricks/brand-dark-29f56d8b6b5fda6f.svg)
 
 # LTX Audio-to-Video
 
-Image-to-Video • lightricks
+Image-to-Video • Lightricks
 
 Model ID
 
@@ -36,7 +36,14 @@ LTX Audio-to-Video turns a voice, song or music track into a video that moves to
 | Model Info | |
 | --- | --- |
 | More information | [link ↗](https://docs.ltx.io/models/ltx-2-3) |
-| Pricing | <ul><li>Default (per second)$0.06</li><li>@720p (per second)$0.06</li><li>@1080p (per second)$0.10</li><li>@2k (per second)$0.18</li><li>@4k (per second)$0.34</li></ul> |
+
+## Providers
+
+These providers serve this model, in order of preference. To choose providers for a request, use the provider ID with [multi-provider routing](https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/).
+
+| Provider | ID | Pricing |
+| --- | --- | --- |
+| ![](https://examples.aig.cloudflare.com/provider-icons/lightricks/brand-0e1fe45fb5742ffa.svg)![](https://examples.aig.cloudflare.com/provider-icons/lightricks/brand-dark-29f56d8b6b5fda6f.svg) [Lightricks ↗](https://www.lightricks.com/) | `lightricks` | <ul><li>Default (per second): $0.06</li><li>@1080p (per second): $0.10</li><li>@2k (per second): $0.18</li><li>@4k (per second): $0.34</li><li>@720p (per second): $0.06</li></ul> |
 
 ## Usage
 

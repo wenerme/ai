@@ -29,29 +29,100 @@ This guide uses the [Durable Object Container API](https://developers.cloudflare
 
 In this guide, we will build and push a container image alongside your Worker code. By default, this process uses [Docker ↗︎](https://www.docker.com/) to do so.
 
-You must have Docker running locally when you run `wrangler deploy`. For most people, the best way to install Docker is to follow the [docs for installing Docker Desktop ↗︎](https://docs.docker.com/desktop/). Other tools like [Colima ↗︎](https://github.com/abiosoft/colima) may also work.
+You must have Docker running locally when you run `cf deploy` or `wrangler deploy`. For most people, the best way to install Docker is to follow the [docs for installing Docker Desktop ↗︎](https://docs.docker.com/desktop/). Other tools like [Colima ↗︎](https://github.com/abiosoft/colima) may also work.
 
 You can check that Docker is running properly by running the `docker info` command in your terminal. If Docker is running, the command will succeed. If Docker is not running, the `docker info` command will hang or return an error including the message "Cannot connect to the Docker daemon".
 
 ## Deploy your first Container
 
-Run the following command to create and deploy a new Worker with a container, from the starter template:
+Create a project from the Containers starter template without deploying it yet:
 
 npmyarnpnpm
 
 ```
-npm create cloudflare@latest -- --template=cloudflare/templates/containers-template
+npm create cloudflare@latest -- hello-containers --template=cloudflare/templates/containers-template --no-deploy
 ```
 
 ```
-yarn create cloudflare --template=cloudflare/templates/containers-template
+yarn create cloudflare hello-containers --template=cloudflare/templates/containers-template --no-deploy
 ```
 
 ```
-pnpm create cloudflare@latest --template=cloudflare/templates/containers-template
+pnpm create cloudflare@latest hello-containers --template=cloudflare/templates/containers-template --no-deploy
 ```
 
-When you want to deploy a code change to either the Worker or Container code, you can run the following command using [Wrangler CLI](https://developers.cloudflare.com/workers/wrangler/):
+Run the remaining commands from the `hello-containers` directory.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+The starter template uses Wrangler. To deploy it with `cf`, make sure your Node.js version meets the [Cloudflare CLI requirements](https://developers.cloudflare.com/cf/get-started/). Then install `cf`, Vite, and the [Cloudflare Vite plugin v2](https://developers.cloudflare.com/workers/vite-plugin/v2-beta/) as development dependencies:
+
+npmyarnpnpmbun
+
+```
+npm i -D cf vite@8 @cloudflare/vite-plugin@beta
+```
+
+```
+yarn add -D cf vite@8 @cloudflare/vite-plugin@beta
+```
+
+```
+pnpm add -D cf vite@8 @cloudflare/vite-plugin@beta
+```
+
+```
+bun add -d cf vite@8 @cloudflare/vite-plugin@beta
+```
+
+Replace `wrangler.jsonc` with the `cloudflare.config.ts` from [Configuration](#configuration). Add `vite.config.ts` in the project root:
+
+*vite.config.tsts*
+
+```ts
+import { cloudflare } from "@cloudflare/vite-plugin";
+import { defineConfig } from "vite";
+
+export default defineConfig({ plugins: [cloudflare()] });
+```
+
+If you have not signed in to `cf` yet, sign in:
+
+npmyarnpnpm
+
+```
+npx cf auth login
+```
+
+```
+yarn cf auth login
+```
+
+```
+pnpm cf auth login
+```
+
+Deploy the Worker and container:
+
+npmyarnpnpm
+
+```
+npx cf deploy
+```
+
+```
+yarn cf deploy
+```
+
+```
+pnpm cf deploy
+```
+
+Wrangler
+
+In `wrangler.jsonc`, set `name` to `hello-containers`. Then deploy the Worker and container with [Wrangler](https://developers.cloudflare.com/workers/wrangler/):
 
 npmyarnpnpm
 
@@ -67,7 +138,7 @@ yarn wrangler deploy
 pnpm wrangler deploy
 ```
 
-On deploy, Wrangler uploads your Worker, builds and pushes the container image with Docker, and updates container instances on Cloudflare's network. The first build and push usually take the longest. Later deploys [reuse cached image layers ↗︎](https://docs.docker.com/build/cache/).
+Both CLIs build the image with Docker and prepare the named image before uploading the Worker. The first build and push usually take the longest. Later deploys can [reuse cached image layers ↗︎](https://docs.docker.com/build/cache/).
 
 Note
 
@@ -76,6 +147,16 @@ After you deploy your Worker for the first time, wait several minutes before you
 ### Check deployment status
 
 After deploying, list containers in your account and their status:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+```sh
+cf containers applications list
+```
+
+Wrangler
 
 npmyarnpnpm
 
@@ -92,6 +173,16 @@ pnpm wrangler containers list
 ```
 
 List images in the Cloudflare Registry:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+```sh
+cf containers images list
+```
+
+Wrangler
 
 npmyarnpnpm
 
@@ -124,7 +215,52 @@ Now that you've deployed your first container, let's explain what is happening i
 
 ### Configuration
 
-Your [Wrangler configuration file](https://developers.cloudflare.com/containers/configuration/wrangler/) defines the configuration for both your Worker and your container:
+Your [Container configuration](https://developers.cloudflare.com/containers/configuration/wrangler/) defines the configuration for both your Worker and your container:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig, defineContainer, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+const myContainer = defineContainer({
+  name: "my-container",
+  schedulingPolicy: "durable-object",
+  images: {
+  	base: {
+  		dockerfile: "./Dockerfile",
+  	},
+  },
+});
+
+export default defineConfig({
+  worker: {
+  	name: "hello-containers",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-04",
+  	env: {
+  		MY_CONTAINER: bindings.durableObject({
+  			worker: "hello-containers",
+  			exportName: "MyContainer",
+  		}),
+  	},
+  	exports: {
+  		MyContainer: exports.durableObject({
+  			storage: "sqlite",
+  			container: myContainer,
+  		}),
+  	},
+  },
+  containers: [myContainer],
+});
+```
+
+Wrangler
 
 ```jsonc
 {
@@ -172,6 +308,19 @@ class_name = "MyContainer"
 type = "durable-object"
 storage = "sqlite"
 ```
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Important points about this config:
+
+- `defineContainer()` defines the Container application, and adding it to the top-level `containers` array includes it in deployment.
+- `schedulingPolicy` is `"durable-object"`, so the Durable Object chooses the image and instance type each time it starts a container. Refer to [Scheduling policy](https://developers.cloudflare.com/containers/configuration/scheduling-policy/).
+- `images.base` names an image that `cf` builds from the Dockerfile. The Durable Object passes it to `start()` as `ctx.container.images.base`.
+- `exports.durableObject({ storage: "sqlite", container: myContainer })` declares the Durable Object class with SQLite storage and attaches the Container application to it.
+
+Wrangler
 
 Important points about this config:
 
@@ -343,7 +492,7 @@ After launching your Worker, go to the Containers Dashboard by selecting **Worke
 
 To do more:
 
-- Modify the image by changing the Dockerfile and running `wrangler deploy`
+- Modify the image by changing the Dockerfile and running `cf deploy` or `wrangler deploy`
 - Refer to [Deploy Containers](https://developers.cloudflare.com/containers/guides/deploy/) for Workers Builds and rollout behavior
 - Build a [bidirectional gRPC service](https://developers.cloudflare.com/containers/examples/bidirectional-grpc/) that receives raw TCP connections through a Worker
 - Browse [examples](https://developers.cloudflare.com/containers/examples/) for more patterns
@@ -358,5 +507,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/containers/get-started/#page","headline":"Get started","description":"Deploy your first Container on Cloudflare by building an image, configuring a Worker, and routing requests to container instances.","url":"https://developers.cloudflare.com/containers/get-started/","inLanguage":"en","image":"https://developers.cloudflare.com/containers/get-started/og.png?v=82557fc11168d06b","dateModified":"2026-11-19","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/containers/get-started/#page","headline":"Get started","description":"Deploy your first Container on Cloudflare by building an image, configuring a Worker, and routing requests to container instances.","url":"https://developers.cloudflare.com/containers/get-started/","inLanguage":"en","image":"https://developers.cloudflare.com/containers/get-started/og.png?v=82557fc11168d06b","dateModified":"2026-12-03","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

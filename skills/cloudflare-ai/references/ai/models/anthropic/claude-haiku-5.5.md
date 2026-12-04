@@ -15,7 +15,7 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-![Anthropic logo](https://developers.cloudflare.com/_astro/anthropic.DbRqBIjP.svg)
+![Anthropic logo](https://examples.aig.cloudflare.com/provider-icons/anthropic/brand-9001490b567aa2dc.svg)![Anthropic logo](https://examples.aig.cloudflare.com/provider-icons/anthropic/brand-dark-1a8cb0f898489f73.svg)
 
 # Claude Haiku 5.5
 
@@ -41,7 +41,15 @@ Claude Haiku 5.5 is a fast, cost-efficient model for high-volume, latency-sensit
 | More information | [link ↗](https://platform.claude.com/docs/en/models/haiku-5-5/overview) |
 | Zero data retention | Yes |
 | Request formats | Anthropic Messages |
-| Pricing | <ul><li>Short-context input (per 1M)$0.10</li><li>Short-context cached input (per 1M)$0.01</li><li>Short-context cache write (per 1M)$0.125</li><li>Short-context output (per 1M)$0.50</li><li>Long-context input (per 1M)$0.50</li><li>Long-context cached input (per 1M)$0.05</li><li>Long-context cache write (per 1M)$0.625</li><li>Long-context output (per 1M)$2.50</li></ul> |
+
+## Providers
+
+These providers serve this model, in order of preference. To choose providers for a request, use the provider ID with [multi-provider routing](https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/).
+
+| Provider | ID | Pricing |
+| --- | --- | --- |
+| ![](https://examples.aig.cloudflare.com/provider-icons/anthropic/brand-9001490b567aa2dc.svg)![](https://examples.aig.cloudflare.com/provider-icons/anthropic/brand-dark-1a8cb0f898489f73.svg) [Anthropic ↗](https://www.anthropic.com/) | `anthropic` | <ul><li>Short-context input: $0.10 per 1M tokens</li><li>Short-context output: $0.50 per 1M tokens</li><li>Long-context input: $0.50 per 1M tokens</li><li>Long-context output: $2.50 per 1M tokens</li><li>Long-context cache write: $0.625 per 1M tokens</li><li>Long-context cached input: $0.05 per 1M tokens</li><li>Short-context cache write: $0.125 per 1M tokens</li><li>Short-context cached input: $0.01 per 1M tokens</li></ul> |
+| ![](https://examples.aig.cloudflare.com/provider-icons/google/brand-475df4ceb2e4354e.svg)![](https://examples.aig.cloudflare.com/provider-icons/google/brand-dark-553c4f8d640e5a3c.svg) [Google ↗](https://ai.google/) | `google-vertex-ai` | <ul><li>Short-context input: $0.10 per 1M tokens</li><li>Short-context output: $0.50 per 1M tokens</li><li>Long-context input: $0.50 per 1M tokens</li><li>Long-context output: $2.50 per 1M tokens</li><li>Long-context cache write: $0.625 per 1M tokens</li><li>Long-context cached input: $0.05 per 1M tokens</li><li>Short-context cache write: $0.125 per 1M tokens</li><li>Short-context cached input: $0.01 per 1M tokens</li></ul> |
 
 ## Usage
 

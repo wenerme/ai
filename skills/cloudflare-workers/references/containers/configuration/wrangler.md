@@ -4,9 +4,9 @@ agent:
   endpoint: "https://developers.cloudflare.com/.well-known/search?q={query}"
   method: "GET"
   documentation: "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"
-description: Configure a Container, its Durable Object binding, and its class export in Wrangler.
-title: Wrangler configuration
-image: https://developers.cloudflare.com/containers/configuration/wrangler/og.png?v=2a187101b50ae69b
+description: Configure a Container and its Durable Object class export in cloudflare.config.ts or Wrangler.
+title: Configure Containers
+image: https://developers.cloudflare.com/containers/configuration/wrangler/og.png?v=0815e9a1f8c92814
 ---
 
 [Skip to content](#main-content)
@@ -15,13 +15,56 @@ image: https://developers.cloudflare.com/containers/configuration/wrangler/og.pn
 > Fetch the complete documentation index at: https://developers.cloudflare.com/containers/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-# Wrangler configuration
+# Configure Containers
 
-Define Containers in the Wrangler configuration file for your Worker. Each Container is associated with a Durable Object class, which provides access to the Container at runtime.
+Define Containers in `cloudflare.config.ts` or the Wrangler configuration file for your Worker. Each Container is associated with a Durable Object class, which provides access to the Container at runtime.
 
 ## Minimal configuration
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+A new Container application requires a Container definition via `defineContainer()`, a Durable Object class export referencing that Container, and the Container added to the top-level `containers` array:
+
+Wrangler
+
 A new Container application requires a Container definition, a Durable Object binding, and a Durable Object class export:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { defineConfig, defineContainer, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+const myContainer = defineContainer({
+  name: "my-container",
+  image: { dockerfile: "./Dockerfile" },
+  maxInstances: 10,
+});
+
+export default defineConfig({
+  worker: {
+  	name: "my-container-worker",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-04",
+  	exports: {
+  		MyContainer: exports.durableObject({
+  			storage: "sqlite",
+  			container: myContainer,
+  		}),
+  	},
+  },
+  containers: [myContainer],
+});
+```
+
+Wrangler
 
 ```jsonc
 {
@@ -30,7 +73,7 @@ A new Container application requires a Container definition, a Durable Object bi
 	"main": "src/index.ts",
 	"upload_source_maps": true,
 	// Set this to today's date
-	"compatibility_date": "2026-11-25",
+	"compatibility_date": "2026-12-04",
 	"containers": [
 		{
 			"class_name": "MyContainer",
@@ -61,7 +104,7 @@ name = "my-container-worker"
 main = "src/index.ts"
 upload_source_maps = true
 # Set this to today's date
-compatibility_date = "2026-11-25"
+compatibility_date = "2026-12-04"
 
 [[containers]]
 class_name = "MyContainer"
@@ -77,6 +120,20 @@ type = "durable-object"
 storage = "sqlite"
 ```
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+The configuration connects three pieces:
+
+1. **`defineContainer()`** defines the Container application, including its unique `name` and image configuration.
+2. **`worker.exports`** declares the Durable Object class with SQLite storage and attaches the Container via `container: myContainer`. Access the Durable Object namespace from your Worker handlers through `ctx.exports.MyContainer` without adding a separate `worker.env` binding.
+3. **`containers`** includes the Container definition in the top-level `defineConfig()` export so `cf deploy` manages it.
+
+The key under `worker.exports` must match the exported Durable Object class in your Worker.
+
+Wrangler
+
 The configuration uses three sections:
 
 1. **`containers`** defines the container image and associates it with a Durable Object class through `class_name`.
@@ -90,6 +147,16 @@ Existing applications
 Existing applications that use the legacy `migrations` array can continue to use it. Do not configure `exports` and `migrations` together. To switch an existing application to `exports`, refer to [Migrate from the legacy `migrations` flow](https://developers.cloudflare.com/durable-objects/reference/durable-objects-migrations/#migrate-from-the-legacy-migrations-flow).
 
 ## Container settings
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+`defineContainer()` can also configure the scheduling policy (`"durable-object"`, `"default"`, or `"regional"`), named `images`, `instanceType`, `maxInstances`, `constraints`, `rollout`, `observability`, `ssh`, and `authorizedKeys`.
+
+For more information, refer to [Attach a Container](https://developers.cloudflare.com/cf/projects/cloudflare-config/#attach-a-container) and the [configuration explorer](https://developers.cloudflare.com/cf/projects/config-explorer/).
+
+Wrangler
 
 The `containers` entry can also configure the instance type, maximum number of running instances, image build, placement constraints, rollouts, and SSH access.
 
@@ -111,5 +178,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/containers/configuration/wrangler/#page","headline":"Wrangler configuration","description":"Configure a Container, its Durable Object binding, and its class export in Wrangler.","url":"https://developers.cloudflare.com/containers/configuration/wrangler/","inLanguage":"en","image":"https://developers.cloudflare.com/containers/configuration/wrangler/og.png?v=2a187101b50ae69b","dateModified":"2026-10-12","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/containers/configuration/wrangler/#page","headline":"Configure Containers","description":"Configure a Container and its Durable Object class export in cloudflare.config.ts or Wrangler.","url":"https://developers.cloudflare.com/containers/configuration/wrangler/","inLanguage":"en","image":"https://developers.cloudflare.com/containers/configuration/wrangler/og.png?v=0815e9a1f8c92814","dateModified":"2026-12-03","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

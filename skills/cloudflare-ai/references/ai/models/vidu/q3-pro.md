@@ -15,7 +15,7 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-![Vidu logo](https://developers.cloudflare.com/_astro/vidu.CcN5bM2x.svg)
+![Vidu logo](https://examples.aig.cloudflare.com/provider-icons/vidu/brand-cbaf063d265cf4bd.svg)![Vidu logo](https://examples.aig.cloudflare.com/provider-icons/vidu/brand-dark-4d912118f55857f6.svg)
 
 # Vidu Q3 Pro
 
@@ -39,7 +39,14 @@ Vidu Q3 Pro is a high-quality video generation model supporting text-to-video, i
 | Terms and License | [link ↗](https://www.vidu.com/terms) |
 | More information | [link ↗](https://www.vidu.com/) |
 | Zero data retention | Yes |
-| Pricing | <ul><li>Default (per second)$0.125</li><li>@540p (per second)$0.05</li><li>@720p (per second)$0.125</li><li>@1080p (per second)$0.15</li></ul> |
+
+## Providers
+
+These providers serve this model, in order of preference. To choose providers for a request, use the provider ID with [multi-provider routing](https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/).
+
+| Provider | ID | Pricing |
+| --- | --- | --- |
+| ![](https://examples.aig.cloudflare.com/provider-icons/vidu/brand-cbaf063d265cf4bd.svg)![](https://examples.aig.cloudflare.com/provider-icons/vidu/brand-dark-4d912118f55857f6.svg) [Vidu ↗](https://www.vidu.com/) | `vidu` | <ul><li>Default (per second): $0.125</li><li>@1080p (per second): $0.15</li><li>@540p (per second): $0.05</li><li>@720p (per second): $0.125</li></ul> |
 
 ## Usage
 
@@ -71,13 +78,10 @@ curl https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/ai/run
 
 ```json
 {
-  "gatewayMetadata": {
-    "keySource": "Unified"
-  },
+  "state": "Completed",
   "result": {
-    "video": "https://video.cf.vidu.com/infer_64/tasks/26/0417/05/942597991691198464/creation-01/video.mp4"
-  },
-  "state": "Completed"
+    "video": "https://examples.aig.cloudflare.com/vidu/q3-pro/simple-text-to-video.mp4"
+  }
 }
 ```
 
@@ -120,13 +124,10 @@ curl https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/ai/run
 
 ```json
 {
-  "gatewayMetadata": {
-    "keySource": "Unified"
-  },
+  "state": "Completed",
   "result": {
-    "video": "https://video.cf.vidu.com/infer_88/tasks/26/0417/05/942598607041753088/creation-01/video.mp4"
-  },
-  "state": "Completed"
+    "video": "https://examples.aig.cloudflare.com/vidu/q3-pro/portrait-aspect-ratio.mp4"
+  }
 }
 ```
 
@@ -168,13 +169,10 @@ curl https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/ai/run
 
 ```json
 {
-  "gatewayMetadata": {
-    "keySource": "Unified"
-  },
+  "state": "Completed",
   "result": {
-    "video": "https://video.cf.vidu.com/infer_76/tasks/26/0417/05/942599305355595776/creation-01/final_video.mp4"
-  },
-  "state": "Completed"
+    "video": "https://examples.aig.cloudflare.com/vidu/q3-pro/silent-video.mp4"
+  }
 }
 ```
 
@@ -217,13 +215,10 @@ curl https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/ai/run
 
 ```json
 {
-  "gatewayMetadata": {
-    "keySource": "Unified"
-  },
+  "state": "Completed",
   "result": {
-    "video": "https://video.cf.vidu.com/infer_40/tasks/26/0417/05/942599364482723840/creation-01/video.mp4"
-  },
-  "state": "Completed"
+    "video": "https://examples.aig.cloudflare.com/vidu/q3-pro/square-format.mp4"
+  }
 }
 ```
 

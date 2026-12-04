@@ -223,6 +223,7 @@ Alternatively, instance variables can be added [by using the API](../../api/inst
 ### Project and group variable limits
 
 - Value size limits [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267953) in GitLab 19.7 [with feature flags](../../administration/feature_flags/_index.md) named `ci_project_variable_limits` and `ci_group_variable_limits`. Enabled by default. Disabled on GitLab.com.
+- [Count limits per plan](../../administration/cicd/limits.md#count-limits-per-plan) [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/613420) in GitLab 19.7 with the same feature flags. Enabled by default.
 
 > [!flag]
 > The availability of this feature is controlled by a feature flag.

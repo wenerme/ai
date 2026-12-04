@@ -15,7 +15,7 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-![Moonshot AI logo](https://developers.cloudflare.com/_astro/moonshotai.DjWMkXUS.svg)
+![Moonshot AI logo](https://examples.aig.cloudflare.com/provider-icons/moonshotai/brand-95892ea8b2e60bbc.svg)![Moonshot AI logo](https://examples.aig.cloudflare.com/provider-icons/moonshotai/brand-dark-70fc573458915a94.svg)
 
 # kimi-k2.7-code
 

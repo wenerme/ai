@@ -15,7 +15,7 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-![Google logo](https://developers.cloudflare.com/_astro/google.DyXKPTPP.svg)
+![Google logo](https://examples.aig.cloudflare.com/provider-icons/google/brand-475df4ceb2e4354e.svg)![Google logo](https://examples.aig.cloudflare.com/provider-icons/google/brand-dark-553c4f8d640e5a3c.svg)
 
 # Veo 3.1
 
@@ -39,7 +39,14 @@ Google's latest video generation model with improved quality, motion, and audio 
 | Terms and License | [link ↗](https://ai.google.dev/gemini-api/terms) |
 | More information | [link ↗](https://deepmind.google/technologies/veo/) |
 | Zero data retention | Yes |
-| Pricing | <ul><li>Default (per second)$0.40</li><li>@720p (per second)$0.20</li><li>@1080p (per second)$0.20</li><li>@4k (per second)$0.40</li><li>@720p w/ audio (per second)$0.40</li><li>@1080p w/ audio (per second)$0.40</li><li>@4k w/ audio (per second)$0.60</li></ul> |
+
+## Providers
+
+These providers serve this model, in order of preference. To choose providers for a request, use the provider ID with [multi-provider routing](https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/).
+
+| Provider | ID | Pricing |
+| --- | --- | --- |
+| ![](https://examples.aig.cloudflare.com/provider-icons/google/brand-475df4ceb2e4354e.svg)![](https://examples.aig.cloudflare.com/provider-icons/google/brand-dark-553c4f8d640e5a3c.svg) [Google ↗](https://ai.google/) | `google-vertex-ai` | <ul><li>Default (per second): $0.40</li><li>@1080p (per second): $0.20</li><li>@1080p w/ audio (per second): $0.40</li><li>@4k (per second): $0.40</li><li>@4k w/ audio (per second): $0.60</li><li>@720p (per second): $0.20</li><li>@720p w/ audio (per second): $0.40</li></ul> |
 
 ## Usage
 

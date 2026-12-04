@@ -5,7 +5,7 @@ description: "Browse MiniMax Token Plan (minimax.cn) model IDs, capabilities, an
 
 # [MiniMax Token Plan (minimax.cn) logo]MiniMax Token Plan (minimax.cn)
 
-Access 9 MiniMax Token Plan (minimax.cn) models through Mastra's model router. Authentication is handled automatically using the `MINIMAX_API_KEY` environment variable.
+Access 10 MiniMax Token Plan (minimax.cn) models through Mastra's model router. Authentication is handled automatically using the `MINIMAX_API_KEY` environment variable.
 
 Learn more in the [MiniMax Token Plan (minimax.cn) documentation](https://platform.minimaxi.com/docs/token-plan/intro).
 
@@ -28,7 +28,7 @@ const response = await agent.generate("Hello!");
 
 // Stream a response
 const stream = await agent.stream("Tell me a story");
-for await (const chunk of stream) {
+for await (const chunk of stream.textStream) {
   console.log(chunk);
 }
 ```
@@ -50,6 +50,18 @@ for await (const chunk of stream) {
     "maxOutput": 524288,
     "inputCost": null,
     "outputCost": null
+  },
+  {
+    "model": "minimax-cn-coding-plan/MiniMax-M4",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1000000,
+    "maxOutput": 262144,
+    "inputCost": null,
+    "outputCost": null
   }
 ]}
 />
@@ -66,6 +78,7 @@ import { Agent } from "@mastra/core/agent";
 const agent = new Agent({
   id: "custom-agent",
   name: "custom-agent",
+  instructions: "You are a helpful assistant",
   model: {
     url: "https://api.minimax.cn/anthropic/v1",
     id: "minimax-cn-coding-plan/MiniMax-M2",
@@ -85,10 +98,11 @@ import { Agent } from "@mastra/core/agent";
 const agent = new Agent({
   id: "dynamic-agent",
   name: "Dynamic Agent",
+  instructions: "You are a helpful assistant",
   model: ({ requestContext }) => {
-    const useAdvanced = requestContext.task === "complex";
+    const useAdvanced = requestContext.get("task") === "complex";
     return useAdvanced
-      ? "minimax-cn-coding-plan/MiniMax-M3.1-Flash-Preview"
+      ? "minimax-cn-coding-plan/MiniMax-M4"
       : "minimax-cn-coding-plan/MiniMax-M2";
   }
 });

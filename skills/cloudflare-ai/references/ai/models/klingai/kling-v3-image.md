@@ -15,11 +15,11 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-![Kling AI logo](https://developers.cloudflare.com/_astro/kling.CbZKRtvH.svg)
+![Kling logo](https://examples.aig.cloudflare.com/provider-icons/kling/brand-06da8bf1b29bd7cf.svg)![Kling logo](https://examples.aig.cloudflare.com/provider-icons/kling/brand-dark-431151f95a678afc.svg)
 
 # Kling v3 Image
 
-Text-to-Image • Kling AI
+Text-to-Image • Kling
 
 Model ID
 
@@ -37,7 +37,14 @@ Kling V3 Image is Kling AI's text-to-image model for photorealistic image genera
 | --- | --- |
 | Terms and License | [link ↗](https://klingai.com/terms) |
 | More information | [link ↗](https://klingai.com/) |
-| Pricing | <ul><li>Per image$0.027</li></ul> |
+
+## Providers
+
+These providers serve this model, in order of preference. To choose providers for a request, use the provider ID with [multi-provider routing](https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/).
+
+| Provider | ID | Pricing |
+| --- | --- | --- |
+| ![](https://examples.aig.cloudflare.com/provider-icons/kling/brand-06da8bf1b29bd7cf.svg)![](https://examples.aig.cloudflare.com/provider-icons/kling/brand-dark-431151f95a678afc.svg) [Kling ↗](https://klingai.com/) | `klingai` | <ul><li>Per image: $0.027</li></ul> |
 
 ## Usage
 

@@ -5461,6 +5461,16 @@ Content type: `application/json`
 
   - `"ultrafast"`
 
+- `storage_routing: optional object { routing_key }  or null`
+
+  Routing for customer-hosted PSP storage.
+
+  - `routing_key: optional string or null`
+
+    Customer-provided routing key for PSP storage.
+
+    `minLength: 1`, `maxLength: 128`
+
 - `store: optional boolean or null (default: true)`
 
   Whether to store the generated model response for later retrieval via

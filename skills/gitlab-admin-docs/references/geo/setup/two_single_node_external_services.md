@@ -262,10 +262,10 @@ You must manually replicate the secret file across all of your secondary sites, 
 1. For each secondary site node, restart `sshd`:
 
    ```shell
-   # Debian or Ubuntu installations
+   # Debian or Ubuntu
    sudo service ssh reload
 
-   # CentOS installations
+   # AlmaLinux, RHEL, Oracle Linux, Amazon Linux 2023, or SUSE
    sudo service sshd reload
    ```
 

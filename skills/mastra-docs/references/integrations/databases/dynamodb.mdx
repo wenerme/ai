@@ -51,8 +51,9 @@ import { DynamoDBStore } from '@mastra/dynamodb'
 
 // Initialize the DynamoDB storage
 const storage = new DynamoDBStore({
-  id: 'dynamodb', // Unique identifier for this storage instance
+  name: 'dynamodb', // Name for this storage instance
   config: {
+    id: 'dynamodb', // Unique identifier for this storage instance
     tableName: 'mastra-single-table', // Name of your DynamoDB table
     region: 'us-east-1', // Optional: AWS region, defaults to 'us-east-1'
     // endpoint: "http://localhost:8000", // Optional: For local DynamoDB
@@ -85,8 +86,9 @@ For local development, you can use [DynamoDB Local](https://docs.aws.amazon.com/
    import { DynamoDBStore } from '@mastra/dynamodb'
 
    const storage = new DynamoDBStore({
-     id: 'dynamodb-local',
+     name: 'dynamodb-local',
      config: {
+       id: 'dynamodb-local',
        tableName: 'mastra-single-table', // Ensure this table is created in your local DynamoDB
        region: 'localhost', // Can be any string for local, 'localhost' is common
        endpoint: 'http://localhost:8000',
@@ -104,7 +106,13 @@ For local development, you can use [DynamoDB Local](https://docs.aws.amazon.com/
 <PropertiesTable
   content={[
   {
-    name: 'id',
+    name: 'name',
+    type: 'string',
+    description: 'Name for this storage instance.',
+    isOptional: false,
+  },
+  {
+    name: 'config.id',
     type: 'string',
     description: 'Unique identifier for this storage instance.',
     isOptional: false,
@@ -166,6 +174,7 @@ import { DynamoDBStore } from '@mastra/dynamodb'
 const storage = new DynamoDBStore({
   name: 'dynamodb',
   config: {
+    id: 'dynamodb',
     tableName: 'mastra-single-table',
     region: 'us-east-1',
     ttl: {

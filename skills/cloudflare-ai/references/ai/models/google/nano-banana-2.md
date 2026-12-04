@@ -15,7 +15,7 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-![Google logo](https://developers.cloudflare.com/_astro/google.DyXKPTPP.svg)
+![Google logo](https://examples.aig.cloudflare.com/provider-icons/google/brand-475df4ceb2e4354e.svg)![Google logo](https://examples.aig.cloudflare.com/provider-icons/google/brand-dark-553c4f8d640e5a3c.svg)
 
 # Nano Banana 2
 
@@ -39,7 +39,16 @@ Google's second-generation image generation model with improved quality and spee
 | Terms and License | [link ↗](https://ai.google.dev/gemini-api/terms) |
 | More information | [link ↗](https://deepmind.google/technologies/imagen/) |
 | Zero data retention | Yes |
-| Pricing | <ul><li>Input (per 1M tokens)$0.50</li><li>Output (per 1M tokens)$60.00</li></ul> |
+
+## Providers
+
+These providers serve this model, in order of preference. To choose providers for a request, use the provider ID with [multi-provider routing](https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/).
+
+| Provider | ID | Input | Output |
+| --- | --- | --- | --- |
+| ![](https://examples.aig.cloudflare.com/provider-icons/google/brand-475df4ceb2e4354e.svg)![](https://examples.aig.cloudflare.com/provider-icons/google/brand-dark-553c4f8d640e5a3c.svg) [Google ↗](https://ai.google/) | `google-vertex-ai` | $0.50 | $60.00 |
+
+Token prices are in USD per 1M tokens.
 
 ## Usage
 

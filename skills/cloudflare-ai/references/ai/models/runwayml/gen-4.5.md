@@ -15,11 +15,11 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-![RunwayML logo](https://developers.cloudflare.com/_astro/runway.Cq8Cjov4.svg)
+![Runway logo](https://examples.aig.cloudflare.com/provider-icons/runway/brand-3c5a3ff87796e590.svg)![Runway logo](https://examples.aig.cloudflare.com/provider-icons/runway/brand-dark-1e6feee165acd70a.svg)
 
 # RunwayML Gen-4.5
 
-Text-to-Video • RunwayML
+Text-to-Video • Runway
 
 Model ID
 
@@ -37,7 +37,14 @@ RunwayML's video generation model supporting both text-to-video and image-to-vid
 | --- | --- |
 | Terms and License | [link ↗](https://runwayml.com/terms-of-use) |
 | More information | [link ↗](https://runwayml.com/) |
-| Pricing | <ul><li>Default (per second)$0.12</li></ul> |
+
+## Providers
+
+These providers serve this model, in order of preference. To choose providers for a request, use the provider ID with [multi-provider routing](https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/).
+
+| Provider | ID | Pricing |
+| --- | --- | --- |
+| ![](https://examples.aig.cloudflare.com/provider-icons/runway/brand-3c5a3ff87796e590.svg)![](https://examples.aig.cloudflare.com/provider-icons/runway/brand-dark-1e6feee165acd70a.svg) [Runway ↗](https://runwayml.com/) | `runwayml` | <ul><li>Default (per second): $0.12</li></ul> |
 
 ## Usage
 

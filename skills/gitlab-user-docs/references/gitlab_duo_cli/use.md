@@ -94,7 +94,7 @@ It does not appear again on later runs.
 #### Welcome card
 
 Every time you start a new session, a welcome card appears by default.
-You can turn off the card with the [**Show work items on session start**](#settings) setting.
+You can turn off the card with the [](#settings) setting.
 
 The card suggests prompts to kick off common tasks and displays navigation hints for browsing
 and running prompts. For example, when you work in a GitLab project, the suggested prompts are
@@ -103,7 +103,7 @@ built from your open merge requests and issues. Otherwise, the card shows generi
 When you select a prompt for one of your merge requests and its source branch exists, the
 prompt tells GitLab Duo to check out that branch first.
 
-If the [**Run suggested prompts as /goal sessions**](#settings) setting is enabled and your
+If the [](#settings) setting is enabled and your
 instance is GitLab 19.3 or later, the prompt to address review feedback runs as a `/goal` session.
 
 #### Hide the startup cards
@@ -206,7 +206,7 @@ The GitLab Duo CLI can send a system notification when a session needs your atte
 (for example, when it finishes a task or requires a tool approval) while the terminal window
 is not focused.
 
-Notifications are controlled by the **Notifications** setting in the [settings panel](settings.md#settings-panel):
+Notifications are controlled by the  setting in the [settings panel](settings.md#settings-panel):
 
 - `auto` (default): Send a system notification when the terminal is unfocused.
 - `disabled`: Never send system notifications.
@@ -225,13 +225,13 @@ it needs to read a file or run a command.
 
 Your options are:
 
-- **Approve**: GitLab Duo can use the tool once.
-- **Approve for session**: GitLab Duo can use the tool with these arguments for the remainder of the
+- : GitLab Duo can use the tool once.
+- : GitLab Duo can use the tool with these arguments for the remainder of the
   session. Different arguments require additional approval.
-- **Deny**: GitLab Duo cannot use the tool.
+- : GitLab Duo cannot use the tool.
 
 > [!note]
-> To use the **Approve for session** option,
+> To use the  option,
 > your administrator must turn it on for your group or instance.
 > For more information, see [tool approvals](../gitlab_duo_chat/agentic_chat.md#tool-approvals).
 

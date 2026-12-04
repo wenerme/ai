@@ -15,11 +15,11 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-v
+![VEED logo](https://examples.aig.cloudflare.com/provider-icons/veed/brand-8fba3b119a00200b.svg)![VEED logo](https://examples.aig.cloudflare.com/provider-icons/veed/brand-dark-3d90e1e1b6c5427e.svg)
 
 # VEED Fabric 1.0 Fast
 
-Image-to-Video • veed
+Image-to-Video • VEED
 
 Model ID
 
@@ -36,7 +36,14 @@ A faster variant of VEED Fabric 1.0 optimized for lower-latency lipsync video ge
 | Model Info | |
 | --- | --- |
 | More information | [link ↗](https://fal.ai/models/veed/fabric-1.0/fast) |
-| Pricing | <ul><li>@480p (per second)$0.10</li><li>@720p (per second)$0.20</li><li>Default (per second)$0.20</li></ul> |
+
+## Providers
+
+These providers serve this model, in order of preference. To choose providers for a request, use the provider ID with [multi-provider routing](https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/).
+
+| Provider | ID | Pricing |
+| --- | --- | --- |
+| ![](https://examples.aig.cloudflare.com/provider-icons/fal/brand-d554bc3e0818304d.svg)![](https://examples.aig.cloudflare.com/provider-icons/fal/brand-dark-8b67b691708265a9.svg) [fal ↗](https://fal.ai/) | `fal` | <ul><li>Default (per second): $0.20</li><li>@480p (per second): $0.10</li><li>@720p (per second): $0.20</li></ul> |
 
 ## Usage
 

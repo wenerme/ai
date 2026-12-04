@@ -15,7 +15,7 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-![Vidu logo](https://developers.cloudflare.com/_astro/vidu.CcN5bM2x.svg)
+![Vidu logo](https://examples.aig.cloudflare.com/provider-icons/vidu/brand-cbaf063d265cf4bd.svg)![Vidu logo](https://examples.aig.cloudflare.com/provider-icons/vidu/brand-dark-4d912118f55857f6.svg)
 
 # Vidu Q3 Turbo
 
@@ -39,7 +39,14 @@ Vidu Q3 Turbo is a faster version of Vidu Q3 optimized for lower latency video g
 | Terms and License | [link ↗](https://www.vidu.com/terms) |
 | More information | [link ↗](https://www.vidu.com/) |
 | Zero data retention | Yes |
-| Pricing | <ul><li>Default (per second)$0.06</li><li>@540p (per second)$0.04</li><li>@720p (per second)$0.06</li><li>@1080p (per second)$0.07</li></ul> |
+
+## Providers
+
+These providers serve this model, in order of preference. To choose providers for a request, use the provider ID with [multi-provider routing](https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/).
+
+| Provider | ID | Pricing |
+| --- | --- | --- |
+| ![](https://examples.aig.cloudflare.com/provider-icons/vidu/brand-cbaf063d265cf4bd.svg)![](https://examples.aig.cloudflare.com/provider-icons/vidu/brand-dark-4d912118f55857f6.svg) [Vidu ↗](https://www.vidu.com/) | `vidu` | <ul><li>Default (per second): $0.06</li><li>@1080p (per second): $0.07</li><li>@540p (per second): $0.04</li><li>@720p (per second): $0.06</li></ul> |
 
 ## Usage
 

@@ -15,7 +15,7 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-![Alibaba logo](https://developers.cloudflare.com/_astro/alibaba.BK31NAJz.svg)
+![Alibaba logo](https://examples.aig.cloudflare.com/provider-icons/alibaba/brand-51a7c683e16a7f0f.svg)![Alibaba logo](https://examples.aig.cloudflare.com/provider-icons/alibaba/brand-dark-394de5dee134b075.svg)
 
 # Qwen 3.5 397B A17B
 
@@ -40,7 +40,16 @@ Alibaba's Qwen 3.5 is a 397B-parameter mixture-of-experts model with 17B active 
 | More information | [link ↗](https://www.alibabacloud.com/en/solutions/generative-ai/qwen) |
 | Zero data retention | Yes |
 | Request formats | Chat Completions, Responses |
-| Pricing | <ul><li>Input (per 1M tokens)$0.60</li><li>Output (per 1M tokens)$3.60</li></ul> |
+
+## Providers
+
+These providers serve this model, in order of preference. To choose providers for a request, use the provider ID with [multi-provider routing](https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/).
+
+| Provider | ID | Input | Output |
+| --- | --- | --- | --- |
+| ![](https://examples.aig.cloudflare.com/provider-icons/alibaba/brand-51a7c683e16a7f0f.svg)![](https://examples.aig.cloudflare.com/provider-icons/alibaba/brand-dark-394de5dee134b075.svg) [Alibaba ↗](https://www.alibabacloud.com/en/solutions/generative-ai) | `alibaba` | $0.60 | $3.60 |
+
+Token prices are in USD per 1M tokens.
 
 ## Usage
 

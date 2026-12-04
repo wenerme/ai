@@ -28,7 +28,7 @@ const response = await agent.generate("Hello!");
 
 // Stream a response
 const stream = await agent.stream("Tell me a story");
-for await (const chunk of stream) {
+for await (const chunk of stream.textStream) {
   console.log(chunk);
 }
 ```
@@ -120,7 +120,7 @@ for await (const chunk of stream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 393216,
-    "inputCost": 0.2475,
+    "inputCost": 0.1188,
     "outputCost": 4.4
   },
   {
@@ -131,7 +131,7 @@ for await (const chunk of stream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1048576,
-    "maxOutput": 384000,
+    "maxOutput": 131072,
     "inputCost": 0.13,
     "outputCost": 0.23
   },
@@ -408,8 +408,8 @@ for await (const chunk of stream) {
     "reasoning": true,
     "contextWindow": 1048568,
     "maxOutput": 131072,
-    "inputCost": 0.9,
-    "outputCost": 2.7
+    "inputCost": 0.85,
+    "outputCost": 2.65
   },
   {
     "model": "kilo/amazon/nova-2-lite-v1",
@@ -1008,8 +1008,8 @@ for await (const chunk of stream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 393216,
-    "inputCost": 0.888188,
-    "outputCost": 1.5082
+    "inputCost": 0.73529,
+    "outputCost": 1.5087
   },
   {
     "model": "kilo/deepseek/deepseek-v4-pro-0813",
@@ -1020,7 +1020,7 @@ for await (const chunk of stream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 393216,
-    "inputCost": 0.2475,
+    "inputCost": 0.1188,
     "outputCost": 4.4
   },
   {
@@ -1032,7 +1032,7 @@ for await (const chunk of stream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 943718,
-    "inputCost": 0.051,
+    "inputCost": 0.0505,
     "outputCost": 0.48
   },
   {
@@ -2087,7 +2087,7 @@ for await (const chunk of stream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 524288,
-    "maxOutput": 512000,
+    "maxOutput": 524288,
     "inputCost": 0.224,
     "outputCost": 0.88
   },
@@ -2100,8 +2100,20 @@ for await (const chunk of stream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 524288,
-    "inputCost": 0.11,
-    "outputCost": 0.44
+    "inputCost": 0.15,
+    "outputCost": 0.6
+  },
+  {
+    "model": "kilo/minimax/minimax-m4",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": true,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1000000,
+    "maxOutput": 524288,
+    "inputCost": 0.8,
+    "outputCost": 3.1
   },
   {
     "model": "kilo/mistralai/codestral",
@@ -2626,8 +2638,8 @@ for await (const chunk of stream) {
     "videoInput": false,
     "toolUsage": true,
     "reasoning": true,
-    "contextWindow": 1048576,
-    "maxOutput": 943718,
+    "contextWindow": 262144,
+    "maxOutput": 32768,
     "inputCost": 0.02,
     "outputCost": 0.096
   },
@@ -4511,7 +4523,7 @@ for await (const chunk of stream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1048576,
-    "maxOutput": 131072,
+    "maxOutput": 943718,
     "inputCost": 0.25,
     "outputCost": 1
   },
@@ -4984,18 +4996,6 @@ for await (const chunk of stream) {
     "outputCost": 1.2
   },
   {
-    "model": "kilo/tngtech/deepseek-r1t2-chimera",
-    "imageInput": false,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": false,
-    "reasoning": true,
-    "contextWindow": 131072,
-    "maxOutput": 32768,
-    "inputCost": 1,
-    "outputCost": 2.625
-  },
-  {
     "model": "kilo/undi95/remm-slerp-l2-13b",
     "imageInput": false,
     "audioInput": false,
@@ -5196,8 +5196,8 @@ for await (const chunk of stream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 131072,
-    "inputCost": 0.1,
-    "outputCost": 0.28
+    "inputCost": 0.25,
+    "outputCost": 0.8
   },
   {
     "model": "kilo/xiaomi/mimo-v2.6-flash-mopd",
@@ -5514,6 +5514,7 @@ import { Agent } from "@mastra/core/agent";
 const agent = new Agent({
   id: "custom-agent",
   name: "custom-agent",
+  instructions: "You are a helpful assistant",
   model: {
     url: "https://api.kilo.ai/api/gateway",
     id: "kilo/aion-labs/aion-2.0",
@@ -5533,8 +5534,9 @@ import { Agent } from "@mastra/core/agent";
 const agent = new Agent({
   id: "dynamic-agent",
   name: "Dynamic Agent",
+  instructions: "You are a helpful assistant",
   model: ({ requestContext }) => {
-    const useAdvanced = requestContext.task === "complex";
+    const useAdvanced = requestContext.get("task") === "complex";
     return useAdvanced
       ? "kilo/~z-ai/glm-latest"
       : "kilo/aion-labs/aion-2.0";

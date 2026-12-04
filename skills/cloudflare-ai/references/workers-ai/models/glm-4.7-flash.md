@@ -15,11 +15,11 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-![Zhipu AI logo](https://developers.cloudflare.com/_astro/zai-org.Dj2vcayE.svg)
+![Z.ai logo](https://examples.aig.cloudflare.com/provider-icons/zai/brand-5533ed0d5a03da2f.svg)![Z.ai logo](https://examples.aig.cloudflare.com/provider-icons/zai/brand-dark-b41ede8a7408e5c4.svg)
 
 # glm-4.7-flash
 
-Text Generation • Zhipu AI
+Text Generation • Z.ai
 
 Model ID
 

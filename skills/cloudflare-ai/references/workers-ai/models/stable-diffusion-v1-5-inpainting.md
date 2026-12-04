@@ -15,13 +15,13 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-![RunwayML logo](https://developers.cloudflare.com/_astro/runway.Cq8Cjov4.svg)
+![Runway logo](https://examples.aig.cloudflare.com/provider-icons/runway/brand-3c5a3ff87796e590.svg)![Runway logo](https://examples.aig.cloudflare.com/provider-icons/runway/brand-dark-1e6feee165acd70a.svg)
 
 # stable-diffusion-v1-5-inpainting
 
 Beta
 
-Text-to-Image • RunwayML
+Text-to-Image • Runway
 
 Model ID
 

@@ -12,9 +12,7 @@ Upcoming deprecations are listed on the [deprecations page](/api/docs/deprecatio
 
 Feature
 
-Released [Health alerts](https://developers.openai.com/api/docs/guides/health-alerts) to monitor error rates, prompt cache hit rates, rate limit utilization, and service tier spillover. Configure custom rules and receive email or webhook notifications when conditions trigger or resolve.
-
-Manage rules through the dashboard or the Admin APIs for [organizations](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/health/subresources/alert_rules/methods/create) and [projects](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/projects/subresources/health/subresources/alert_rules/methods/create). Use an organization Admin API key to retrieve notification details for [organization-owned](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/health/subresources/alerts/methods/retrieve) and [project-owned alerts](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/projects/subresources/health/subresources/alerts/methods/retrieve).
+Released [Health alerts](https://developers.openai.com/api/docs/guides/health-alerts) which allows platform users to get notified when certain metrics violate thresholds or when certain events are triggered, through the configured notification mechanisms.
 
 ## November, 2026
 

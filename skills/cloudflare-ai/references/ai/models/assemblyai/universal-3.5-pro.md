@@ -15,7 +15,7 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-![AssemblyAI logo](https://developers.cloudflare.com/_astro/assemblyai.DKrad3Z3.svg)
+![AssemblyAI logo](https://examples.aig.cloudflare.com/provider-icons/assemblyai/brand-83acf7b6546a05b0.svg)![AssemblyAI logo](https://examples.aig.cloudflare.com/provider-icons/assemblyai/brand-dark-5788d642e3996a0a.svg)
 
 # AssemblyAI Universal-3.5 Pro
 
@@ -37,7 +37,14 @@ AssemblyAI's Universal-3.5 Pro speech recognition model for fast, high-accuracy 
 | --- | --- |
 | Terms and License | [link ↗](https://www.assemblyai.com/legal/terms-of-service) |
 | More information | [link ↗](https://www.assemblyai.com/docs/getting-started/universal-3-5-pro) |
-| Pricing | <ul><li>Per audio minute$0.0035</li><li>Per minute (speaker diarization)$0.0003</li><li>Per minute (key terms)$0.00083</li><li>Per minute (medical)$0.0025</li></ul> |
+
+## Providers
+
+These providers serve this model, in order of preference. To choose providers for a request, use the provider ID with [multi-provider routing](https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/).
+
+| Provider | ID | Pricing |
+| --- | --- | --- |
+| ![](https://examples.aig.cloudflare.com/provider-icons/assemblyai/brand-83acf7b6546a05b0.svg)![](https://examples.aig.cloudflare.com/provider-icons/assemblyai/brand-dark-5788d642e3996a0a.svg) [AssemblyAI ↗](https://www.assemblyai.com/) | `assemblyai` | <ul><li>Per audio minute: $0.0035</li><li>Per minute (key terms): $0.00083</li><li>Per minute (medical): $0.0025</li><li>Per minute (speaker diarization): $0.0003</li></ul> |
 
 ## Usage
 

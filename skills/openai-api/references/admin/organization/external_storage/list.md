@@ -40,7 +40,7 @@ List the organization's customer-managed external storage configurations.
 
   - `project_id: string`
 
-  - `provider: AwsExternalStorageProvider or AzureExternalStorageProvider or GcpExternalStorageProvider or OciExternalStorageProvider`
+  - `provider: AwsExternalStorageProvider or AzureExternalStorageProvider or GcpExternalStorageProvider or 2 more`
 
     - `AwsExternalStorageProvider object { account_id, bucket, external_id, 3 more }`
 
@@ -105,6 +105,16 @@ List the organization's customer-managed external storage configurations.
       - `type: "oci" (default: "oci")`
 
         - `"oci"`
+
+    - `CustomEndpointProvider object { endpoint_url, signing_secret_hint, type }`
+
+      - `endpoint_url: string`
+
+      - `signing_secret_hint: string`
+
+      - `type: "custom_endpoint" (default: "custom_endpoint")`
+
+        - `"custom_endpoint"`
 
   - `status: "pending" or "validated" or "degraded" or "unhealthy"`
 

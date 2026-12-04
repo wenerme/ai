@@ -425,6 +425,14 @@ a `system_instruction` parameter to configure the model's behavior.
 
 {% /tabs %}
 
+{% callout type="note" %}
+  To change instructions later in a conversation, send a `system_input`
+  step instead of a new `system_instruction`. Changing `system_instruction`
+  mid-conversation invalidates the prompt cache. See
+  [Mid-conversation system instructions](/docs/mid-conversation-instructions).
+
+{% /callout %}
+
 You can also override default generation parameters, such as
 `max_output_tokens` or `thinking_level`, using the `generation_config` parameter.
 

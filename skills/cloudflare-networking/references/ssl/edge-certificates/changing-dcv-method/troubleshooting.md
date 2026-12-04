@@ -36,6 +36,35 @@ Use this checklist to identify common DCV issues:
 
 ---
 
+## Request another DCV attempt
+
+The Cloudflare dashboard does not have a **Retry** or **Re-validate** button for edge certificates (Universal SSL and Advanced Certificate Manager). To request another DCV attempt — rather than waiting for the next scheduled retry — use the [Edit SSL Certificate Pack Validation Method](https://developers.cloudflare.com/api/resources/ssl/subresources/verification/methods/edit/) endpoint. Cloudflare may queue the attempt, so validation may not complete before the API call returns.
+
+Set `validation_method` to the same method your certificate is currently using (`http` or `txt`).
+
+```sh
+curl --request PATCH \
+  "https://api.cloudflare.com/client/v4/zones/{zone_id}/ssl/verification/{cert_pack_uuid}" \
+  --header "Authorization: Bearer <API_TOKEN>" \
+  --header "Content-Type: application/json" \
+  --data '{"validation_method":"txt"}'
+```
+
+To find your certificate pack UUID and current validation method, use the [SSL Verification Details](https://developers.cloudflare.com/api/resources/ssl/subresources/verification/methods/get/) endpoint:
+
+```sh
+curl "https://api.cloudflare.com/client/v4/zones/{zone_id}/ssl/verification" \
+  --header "Authorization: Bearer <API_TOKEN>"
+```
+
+Note
+
+For Cloudflare for SaaS custom hostnames, use the [Edit Custom Hostname](https://developers.cloudflare.com/api/resources/custom_hostnames/methods/edit/) endpoint instead. Refer to [Custom hostname certificate troubleshooting](https://developers.cloudflare.com/cloudflare-for-platforms/cloudflare-for-saas/security/certificate-management/issue-and-validate/validate-certificates/troubleshooting/).
+
+Tip
+
+To avoid managing DCV tokens and rechecks manually, consider [Delegated DCV](https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/methods/delegated-dcv/). Cloudflare handles token rotation and revalidation automatically.
+
 ## Blocked validation URL
 
 If you have issues while HTTP DCV is in place, review the following settings:
@@ -112,7 +141,7 @@ To confirm, query the record from your authoritative nameservers:
 dig _acme-challenge.example.com TXT +short @<AUTHORITATIVE_NAMESERVER>
 ```
 
-Compare each value that `dig` returns with the tokens listed for your certificates that are pending validation (refer to [Get DCV values](https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/methods/txt/#get-dcv-values)). If a value matches none of them and you can find the record in your DNS settings (under **DNS** > **Records**, or at your external DNS provider), it is yours to remove. If a value matches none of them and you cannot find the record in your DNS settings, [contact Cloudflare Support](https://developers.cloudflare.com/support/contacting-cloudflare-support/) to have the stale records removed. After the records are removed, you can send a `PATCH` request to the [validation endpoint](https://developers.cloudflare.com/api/resources/ssl/subresources/verification/methods/edit/) using the same DCV method to trigger revalidation.
+Compare each value that `dig` returns with the tokens listed for your certificates that are pending validation (refer to [Get DCV values](https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/methods/txt/#get-dcv-values)). If a value matches none of them and you can find the record in your DNS settings (under **DNS** > **Records**, or at your external DNS provider), it is yours to remove. If a value matches none of them and you cannot find the record in your DNS settings, [contact Cloudflare Support](https://developers.cloudflare.com/support/contacting-cloudflare-support/) to have the stale records removed. After the records are removed, you can [request another DCV attempt](#request-another-dcv-attempt) using the same DCV method.
 
 ## Certificate authority (CA) errors
 
@@ -197,7 +226,7 @@ CA tokens have the following validity periods:
 
 In both cases — expiry and failure — the token value changes. If you are managing DCV manually, always retrieve the current token value via the [SSL Verification API](https://developers.cloudflare.com/api/resources/ssl/subresources/verification/methods/list/) immediately before placing or updating your DNS record. Do not reuse a previously noted token value.
 
-To trigger an immediate DCV recheck after placing your record — rather than waiting for Cloudflare's next scheduled attempt — use the [Edit SSL Certificate Pack Validation Method](https://developers.cloudflare.com/api/resources/ssl/subresources/verification/methods/edit/) endpoint, specifying the same `validation_method` you are currently using.
+To request another DCV attempt after placing your record — rather than waiting for Cloudflare's next scheduled attempt — use the [Edit SSL Certificate Pack Validation Method](https://developers.cloudflare.com/api/resources/ssl/subresources/verification/methods/edit/) endpoint, specifying the same `validation_method` you are currently using.
 
 Refer to [Validation backoff schedule](https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/validation-backoff-schedule/) for the full retry schedule and token validity details.
 
@@ -250,5 +279,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/troubleshooting/#page","headline":"Troubleshooting","description":"Resolve domain control validation failures.","url":"https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/troubleshooting/","inLanguage":"en","image":"https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/troubleshooting/og.png?v=04b850695bb032e9","dateModified":"2026-10-12","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/troubleshooting/#page","headline":"Troubleshooting","description":"Resolve domain control validation failures.","url":"https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/troubleshooting/","inLanguage":"en","image":"https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/troubleshooting/og.png?v=04b850695bb032e9","dateModified":"2026-12-03","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

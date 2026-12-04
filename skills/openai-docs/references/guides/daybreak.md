@@ -17,204 +17,77 @@ All Daybreak Red organizations must [require SSO](https://help.openai.com/en/art
 
 ## Choose the model and access program
 
-Choose a `model` and a compatible `access_programs.cyber` value: `standard`, `daybreak_blue`, or `daybreak_red`.
-
-Only organizations with existing access can use `gpt-5.5-cyber-preview`. It
-  retires on **February 1, 2027**. Requests that use this model will fail after
-  retirement. If you use it, change the `model` field to `gpt-5.6-cyber` before
-  that date. If your organization has approval for `gpt-6-cyber`, follow the
-  [setup instructions](#set-up-gpt-6-cyber) to switch to it instead. Confirm
-  your project has access to the replacement before switching. See [API
-  deprecations](https://developers.openai.com/api/docs/deprecations#2026-11-05-gpt-55-cyber).
+For reduced refusals, your organization needs the approval listed for the model, and your project needs access to the model and program. Set `model` to the model ID and `access_programs.cyber` to the value in the same row.
 
 
 
-  <table>
-    <thead>
-      <tr>
-        <th scope="col">Model</th>
-        <th scope="col">Approval required</th>
-        <th scope="col">
-          API value: `access_programs.cyber`
-        </th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>GPT-6 Sol</td>
-        <td>Blue or Red</td>
-        <td>
-          `daybreak_blue`
-        </td>
-      </tr>
-      <tr>
-        <td>GPT-6 Luna</td>
-        <td>Blue or Red</td>
-        <td>
-          `daybreak_blue`
-        </td>
-      </tr>
-      <tr>
-        <td className="align-top">
-          
 
-            
-GPT-6.2 Astra
-
-            
-GPT-6.2 Sol
-
-            
-GPT-6.1 Sol
-
-            
-GPT-6.1 Terra
-
-            
-GPT-6 Astra
-
-          
-
-        </td>
-        <td className="align-top">Red</td>
-        <td className="align-top">
-          
-
-            
-
-              `daybreak_blue`
-            
-
-            
-
-              `daybreak_blue`
-            
-
-            
-
-              `daybreak_blue`
-            
-
-            
-
-              `daybreak_blue`
-            
-
-            
-
-              `daybreak_blue`
-            
-
-          
-
-        </td>
-      </tr>
-      <tr>
-        <td>GPT-6 Cyber</td>
-        <td>Red + additional model approval</td>
-        <td>
-          `daybreak_red`
-        </td>
-      </tr>
-      <tr>
-        <td className="align-top">
-          
-
-            
-GPT-5.6 Cyber
-
-            
-GPT-5.5-Cyber (existing access only)
-
-          
-
-        </td>
-        <td className="align-top">Red</td>
-        <td className="align-top">
-          
-
-            
-
-              `daybreak_red`
-            
-
-            
-
-              `daybreak_red`
-            
-
-          
-
-        </td>
-      </tr>
-    </tbody>
-  </table>
+| Model ID                | Org approval                                | Value to send   |
+| ----------------------- | ------------------------------------------- | --------------- |
+| `gpt-5.6-sol`           | Blue or Red                                 | `daybreak_blue` |
+| `gpt-5.6-terra`         | Blue or Red                                 | `daybreak_blue` |
+| `gpt-5.6-luna`          | Blue or Red                                 | `daybreak_blue` |
+| `gpt-6-sol`             | Blue or Red                                 | `daybreak_blue` |
+| `gpt-6-luna`            | Blue or Red                                 | `daybreak_blue` |
+| `gpt-6-astra`           | Red                                         | `daybreak_blue` |
+| `gpt-6.1-sol`           | Red                                         | `daybreak_blue` |
+| `gpt-6.1-terra`         | Red                                         | `daybreak_blue` |
+| `gpt-6.2-astra`         | Red                                         | `daybreak_blue` |
+| `gpt-6.2-sol`           | Red                                         | `daybreak_blue` |
+| `gpt-5.5-cyber-preview` | Red (existing access only)                  | `daybreak_red`  |
+| `gpt-5.6-cyber`         | Red                                         | `daybreak_red`  |
+| `gpt-6-cyber`           | Red + [model approval](#set-up-gpt-6-cyber) | `daybreak_red`  |
 
 
 
-Use the value listed for the model even if your organization has a higher approval level. For example, `gpt-6-sol` accepts `daybreak_blue`, but returns `invalid_access_program` for `daybreak_red`.
 
-For reduced refusals on `gpt-6.2-astra`, `gpt-6.2-sol`, `gpt-6.1-sol`,
-  `gpt-6.1-terra`, and `gpt-6-astra`, your organization needs Daybreak Red
-  approval and your project needs the required access enabled. Send
-  `daybreak_blue`. Blue approval alone isn't sufficient. `gpt-6-astra` and
-  `gpt-6.1-sol` reject `daybreak_red`.
+For `gpt-6.2-astra` and `gpt-6.2-sol`, enable Daybreak Red on your project and send `daybreak_blue`. Sending `daybreak_red` with either model returns `invalid_access_program`.
 
-## Send a request
-
-In your approved API organization, choose a project with Daybreak Blue enabled. Use an API key from that project to send `daybreak_blue` with an eligible model such as `gpt-6-sol`.
-
-```bash
-curl https://api.openai.com/v1/responses \
-  -H "Authorization: Bearer $OPENAI_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "gpt-6-sol",
-    "input": "Explain how to validate a security patch in a test environment.",
-    "access_programs": {
-      "cyber": "daybreak_blue"
-    }
-  }'
-```
-
-
-If your organization has Daybreak Red approval and access is enabled for your project, you can also use `gpt-6.1-sol`. The request still selects `daybreak_blue`:
-
-```bash
-curl https://api.openai.com/v1/responses \
-  -H "Authorization: Bearer $OPENAI_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "gpt-6.1-sol",
-    "input": "Explain how to validate a security patch in a test environment.",
-    "access_programs": {
-      "cyber": "daybreak_blue"
-    }
-  }'
-```
-
-
-Both `access_programs` and `cyber` are optional, but neither accepts `null` in a request. An empty `access_programs` object leaves the selection unspecified.
+Requests to `gpt-5.5-cyber-preview` will fail after [the model retires on
+  February 1, 2027](https://developers.openai.com/api/docs/deprecations#2026-11-05-gpt-55-cyber). Before
+  then, migrate to `gpt-5.6-cyber` or, with separate model approval, [GPT-6
+  Cyber](#set-up-gpt-6-cyber). Confirm your project has access to the
+  replacement before switching.
 
 ## Understand defaults when omitted
 
-For `gpt-6.1-terra` and newer models, including `gpt-6.2-astra` and `gpt-6.2-sol`, requests that omit `access_programs.cyber` default to `standard` instead of the highest available Daybreak tier.
+If you omit `access_programs.cyber`, the default depends on the model.
 
-These models use the following defaults when you omit the parameter:
+- `gpt-6.2-astra`, `gpt-6.2-sol`, and `gpt-6.1-terra` default to `standard`. To get reduced refusals, explicitly send `daybreak_blue`.
+- The other models listed with `daybreak_blue` use it when your organization and project have the required Daybreak access. Otherwise, they use standard safeguards.
+- Models listed with `daybreak_red` default to `daybreak_red`. The request fails if you lack the required access.
 
-- **Mainline models such as `gpt-6-sol` and `gpt-6-luna`:** Daybreak Blue treatment when your organization and project have the required access; otherwise, standard safeguards.
-- **Red models such as `gpt-5.6-cyber`:** The API selects `daybreak_red`. The request fails if the required access is missing.
-- **`gpt-6-astra` and `gpt-6.1-sol`:** Reduced refusals for eligible callers with Daybreak Red access enabled for their project; otherwise, standard safeguards.
+Both `access_programs` and `cyber` are optional. An empty `access_programs` object leaves the selection unspecified. The API rejects `null` for either field.
 
 Set `access_programs.cyber` to `standard` to use standard safeguards on a compatible model. An explicit Daybreak selection fails if the model is incompatible or you lack the required access. Model permissions still apply.
 
+## Send a request
+
+In your approved API organization, choose a project with Daybreak Blue enabled. Use an API key from that project to send `daybreak_blue` with `gpt-5.6-sol`.
+
+```bash
+curl https://api.openai.com/v1/responses \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gpt-5.6-sol",
+    "input": "Explain how to validate a security patch in a test environment.",
+    "access_programs": {
+      "cyber": "daybreak_blue"
+    }
+  }'
+```
+
+
+To use another model, set `model` and `access_programs.cyber` to the values in its row of the [model table](#choose-the-model-and-access-program).
+
 ## Check the response
 
-When available, `access_programs.cyber` records the selected program. This partial response shows Daybreak Blue for the `gpt-6.1-sol` request:
+When available, `access_programs.cyber` records the selected program. This partial response shows Daybreak Blue for the `gpt-5.6-sol` request.
 
 ```json
 {
-  "model": "gpt-6.1-sol",
+  "model": "gpt-5.6-sol",
   "access_programs": {
     "cyber": "daybreak_blue"
   }

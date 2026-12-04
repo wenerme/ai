@@ -15,13 +15,13 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-![Stability.ai logo](https://developers.cloudflare.com/_astro/stabilityai.VsBx3CKv.svg)
+![Stability AI logo](https://examples.aig.cloudflare.com/provider-icons/stabilityai/brand-d0faf32668a99f36.svg)![Stability AI logo](https://examples.aig.cloudflare.com/provider-icons/stabilityai/brand-dark-115338f840887906.svg)
 
 # stable-diffusion-xl-base-1.0
 
 Beta
 
-Text-to-Image • Stability.ai
+Text-to-Image • Stability AI
 
 Model ID
 

@@ -1156,7 +1156,7 @@ configuration option in `gitlab.yml`. These metrics are served from the
 | `sidekiq_redis_requests_duration_seconds`                | Histogram | 13.1  | `queue`, `boundary`, `external_dependencies`, `feature_category`, `job_status`, `urgency` | Duration in seconds that a Sidekiq job spent querying a Redis server |
 | `sidekiq_redis_requests_total`                           | Counter   | 13.1  | `queue`, `boundary`, `external_dependencies`, `feature_category`, `job_status`, `urgency` | Redis requests during a Sidekiq job execution |
 | `sidekiq_running_jobs`                                   | Gauge     | 12.2  | `queue`, `boundary`, `external_dependencies`, `feature_category`, `urgency`               | Number of Sidekiq jobs running |
-| `sidekiq_throttling_events_total`                        | Counter   | 18.3  | `worker`, `strategy`                                                                      | Total number of Sidekiq throttling events |
+| `sidekiq_throttling_events_total`                        | Counter   | 18.3  | `worker`, `strategy`, `reason`, `feature_category`                                        | Total number of Sidekiq throttling events |
 | `sidekiq_throttling_pool_verdict`                        | Gauge     | 19.7  | `database`, `pool`                                                                        | Latest PgBouncer pool saturation verdict for Sidekiq throttling: `1` when the pool is saturated, `0` when it is healthy, `-1` when no signal is available |
 | `sidekiq_watchdog_running_jobs_total`                    | Counter   | 15.9  | `worker_class`                                                                            | Current running jobs when RSS limit was reached |
 

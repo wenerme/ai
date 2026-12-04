@@ -1375,8 +1375,9 @@ GitLab defines the following embed providers:
 |----------|-----------|---------------------|---------------|
 | YouTube  | `youtube` | Yes                 | `https://www.youtube.com/watch?v=<id>`, `https://youtu.be/<id>`, or `https://www.youtube.com/embed/<id>` |
 | Figma    | `figma`   | No                  | `https://www.figma.com/<type>/<id>` or `https://embed.figma.com/<type>/<id>`, where `<type>` is `proto`, `design`, `board`, `file`, or `slides` |
+| Miro     | `miro`    | No                  | `https://miro.com/app/board/<id>` or `https://miro.com/app/live-embed/<id>` |
 
-On GitLab.com, all of these embed providers are allowed.
+On GitLab.com, the YouTube and Figma embed providers are allowed.
 To add embedded content in the rich text editor, see
 [embed external content](rich_text_editor.md#embed-external-content).
 

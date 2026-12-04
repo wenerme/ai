@@ -43,13 +43,27 @@ To create a new Cloudflare Tunnel:
 
 Your tunnel should appear on the **Tunnels** page with a `Healthy` [status](https://developers.cloudflare.com/tunnel/observability/#tunnel-health).
 
-1. [Create an API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) with the following permissions:
+1. [Install the Cloudflare CLI ( `cf`) and sign in](https://developers.cloudflare.com/cf/get-started/). If you sign in to `cf` with an API token, the token needs the **Cloudflare Tunnel Edit** permission, and **DNS Edit** to create the DNS record in [Publish an application](#publish-an-application).
+2. Create a tunnel and save its ID:
+
+   ```sh
+   TUNNEL_ID=$(cf tunnels create --name production-web --config-source cloudflare | jq -r '.id')
+   ```
+
+   This command uses `jq` to read the `id` value from the output. Install `jq` before you run it. You will need the tunnel ID to configure and run the tunnel.
+3. Get the tunnel token:
+
+   ```sh
+   cf tunnels token get "$TUNNEL_ID" | jq -r '.'
+   ```
+
+1) [Create an API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) with the following permissions:
 
    | Type | Item | Permission |
    | --- | --- | --- |
    | Account | Cloudflare Tunnel | Edit |
    | Zone | DNS | Edit |
-2. Create a tunnel:<details><summary>
+2) Create a tunnel:<details><summary>
 
    Required API token permissions</summary>
 
@@ -72,7 +86,7 @@ At least one of the following <a href="https://developers.cloudflare.com/fundame
    	}'
    ```
 
-3. Copy the `id` and `token` values from the response. You will need them to configure and run the tunnel.
+3) Copy the `id` and `token` values from the response. You will need them to configure and run the tunnel.
 
 ## Publish an application
 
@@ -95,7 +109,38 @@ If your origin already serves HTTPS or redirects HTTP to HTTPS, refer to [Troubl
    If the origin certificate covers the public hostname rather than the service address, set **Origin Server Name** to the certificate hostname and keep **Disable TLS certificate verification** turned off. Refer to [Troubleshoot HTTPS origins](https://developers.cloudflare.com/tunnel/troubleshooting/https-origins/) for the complete configuration.
 6. Select **Add route**.
 
-1) Configure your tunnel's ingress rules:<details><summary>
+1) Configure your tunnel's ingress rules:
+
+   ```sh
+   cf tunnels config update <TUNNEL_ID> \
+     --tunnel-config-ingress '[{"hostname": "app.example.com", "service": "http://localhost:80"}, {"service": "http_status:404"}]'
+   ```
+
+   Your ingress rules must include a catch-all rule at the end. In this example, `cloudflared` will respond with a 404 status code when the request does not match any hostname.
+
+   To check the configuration, run `cf tunnels config get <TUNNEL_ID>`.
+2) Create a DNS record for your application:
+
+   ```sh
+   cf dns records create --zone example.com \
+     --body '{"type": "CNAME", "name": "app.example.com", "content": "<TUNNEL_ID>.cfargotunnel.com", "proxied": true}'
+   ```
+
+3) Run the tunnel on your server with the token from [Create a tunnel](https://developers.cloudflare.com/tunnel/get-started/#create-a-tunnel):
+
+   ```sh
+   cf tunnels run --token <TUNNEL_TOKEN>
+   ```
+
+   `cf` uses the `cloudflared` binary set in `CLOUDFLARED_PATH`, then the one in your `PATH`. If it finds neither, `cf` offers to download `cloudflared`.
+
+   To run `cloudflared` as a system service instead, [install `cloudflared`](https://developers.cloudflare.com/tunnel/downloads/) on your server, then run:
+
+   ```sh
+   sudo cloudflared service install <TUNNEL_TOKEN>
+   ```
+
+1. Configure your tunnel's ingress rules:<details><summary>
 
    Required API token permissions</summary>
 
@@ -129,7 +174,7 @@ At least one of the following <a href="https://developers.cloudflare.com/fundame
    ```
 
    Your ingress rules must include a catch-all rule at the end. In this example, `cloudflared` will respond with a 404 status code when the request does not match any hostname.
-2) Create a DNS record for your application:<details><summary>
+2. Create a DNS record for your application:<details><summary>
 
    Required API token permissions</summary>
 
@@ -152,7 +197,7 @@ At least one of the following <a href="https://developers.cloudflare.com/fundame
    	}'
    ```
 
-3) Install `cloudflared` on your server and run the tunnel using the `token` obtained in [Create a tunnel](https://developers.cloudflare.com/tunnel/get-started/#create-a-tunnel):
+3. Install `cloudflared` on your server and run the tunnel using the `token` obtained in [Create a tunnel](https://developers.cloudflare.com/tunnel/get-started/#create-a-tunnel):
    1. [Download and install ↗︎](https://pkg.cloudflare.com/index.html) `cloudflared`.
    2. Run the following command:
 
@@ -210,5 +255,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/tunnel/get-started/#page","headline":"Get started","description":"Create your first Cloudflare Tunnel and publish an application in under 5 minutes.","url":"https://developers.cloudflare.com/tunnel/get-started/","inLanguage":"en","image":"https://developers.cloudflare.com/tunnel/get-started/og.png?v=d2faec8e7bce325e","dateModified":"2026-09-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/tunnel/get-started/#page","headline":"Get started","description":"Create your first Cloudflare Tunnel and publish an application in under 5 minutes.","url":"https://developers.cloudflare.com/tunnel/get-started/","inLanguage":"en","image":"https://developers.cloudflare.com/tunnel/get-started/og.png?v=d2faec8e7bce325e","dateModified":"2026-12-03","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

@@ -15,11 +15,11 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-k
+![Krea logo](https://examples.aig.cloudflare.com/provider-icons/krea/brand-1fd22c2500ac1252.svg)![Krea logo](https://examples.aig.cloudflare.com/provider-icons/krea/brand-dark-520ce607fae69da9.svg)
 
 # Krea 3
 
-Image-to-Image • krea
+Image-to-Image • Krea
 
 Model ID
 
@@ -39,7 +39,14 @@ Krea 3 is Krea's image generation and editing model, in beta. It edits one or mo
 | Terms and License | [link ↗](https://www.krea.ai/terms) |
 | More information | [link ↗](https://www.krea.ai/docs/api-reference/krea/krea-3-beta) |
 | Zero data retention | Yes |
-| Pricing | <ul><li>output size 1k$0.03</li><li>Per image$0.03</li><li>output size 2k$0.06</li><li>Per input image$0.07</li></ul> |
+
+## Providers
+
+These providers serve this model, in order of preference. To choose providers for a request, use the provider ID with [multi-provider routing](https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/).
+
+| Provider | ID | Pricing |
+| --- | --- | --- |
+| ![](https://examples.aig.cloudflare.com/provider-icons/krea/brand-1fd22c2500ac1252.svg)![](https://examples.aig.cloudflare.com/provider-icons/krea/brand-dark-520ce607fae69da9.svg) [Krea ↗](https://www.krea.ai/) | `krea` | <ul><li>Per image: $0.03</li><li>Per input image: $0.07</li><li>Per 1K image: $0.03</li><li>Per 2K image: $0.06</li></ul> |
 
 ## Usage
 

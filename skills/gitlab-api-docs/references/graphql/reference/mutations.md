@@ -1512,7 +1512,7 @@ Activates an Artifact Registry for an organization by claiming a slug. Does not 
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.
 
-Deletes one artifact of an Artifact Registry repository. Permanently deletes a published artifact on a hosted repository and evicts a cached artifact on a remote repository, following the kind of the repository addressed. On a hosted repository, the delete cannot be undone. Artifact Registry accepts the request rather than completing it, so the mutation reports acceptance rather than completion. Re-read the artifact list to see the result. Does not delete the artifact if the `artifact_registry_ui` feature flag is disabled.
+Deletes one artifact of an Artifact Registry repository. Permanently deletes a published artifact on a hosted repository and evicts a cached artifact on a remote repository, following the kind of the repository addressed. On a hosted repository, the delete cannot be undone. Artifact Registry accepts the request rather than completing it, so the mutation reports acceptance rather than completion. Re-read the artifact list to see the result. Does not delete the artifact if the `artifact_registry_ui` feature flag is disabled, or on an RPM repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
 
 **Input type:** `ArtifactRegistryArtifactDeleteInput`
 
@@ -1670,7 +1670,7 @@ Permanently deletes one dist-tag of an npm package in an Artifact Registry repos
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.
 
-Deletes every artifact of an Artifact Registry repository. Permanently deletes published artifacts on a hosted repository and evicts cached artifacts on a remote repository, following the kind of the repository addressed. On a hosted repository, the delete cannot be undone. Artifact Registry accepts the request rather than completing it, so the mutation reports acceptance rather than completion. Re-read the artifact list to see the result. Does not delete the artifacts if the `artifact_registry_ui` feature flag is disabled.
+Deletes every artifact of an Artifact Registry repository. Permanently deletes published artifacts on a hosted repository and evicts cached artifacts on a remote repository, following the kind of the repository addressed. On a hosted repository, the delete cannot be undone. Artifact Registry accepts the request rather than completing it, so the mutation reports acceptance rather than completion. Re-read the artifact list to see the result. Does not delete the artifacts if the `artifact_registry_ui` feature flag is disabled, or on an RPM repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
 
 **Input type:** `ArtifactRegistryRepositoryArtifactsDeleteInput`
 
@@ -1693,7 +1693,7 @@ Deletes every artifact of an Artifact Registry repository. Permanently deletes p
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.3.
 
-Creates a repository in Artifact Registry. Does not create the repository if the `artifact_registry_ui` feature flag is disabled.
+Creates a repository in Artifact Registry. Does not create the repository if the `artifact_registry_ui` feature flag is disabled, or for an RPM repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
 
 **Input type:** `ArtifactRegistryRepositoryCreateInput`
 
@@ -2012,7 +2012,7 @@ Tests a supplied upstream connection for the remote repository create form in Ar
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.
 
-Deletes one version of a package in an Artifact Registry repository. Permanently deletes a published version on a hosted repository and evicts a cached version on a remote repository, following the kind of the repository addressed. On a hosted repository, the delete cannot be undone. Artifact Registry accepts the request rather than completing it, so the mutation reports acceptance rather than completion. Re-read the version list to see the result. Applies to Maven and npm repositories only. Does not delete the version if the `artifact_registry_ui` feature flag is disabled.
+Deletes one version of a package in an Artifact Registry repository. Permanently deletes a published version on a hosted repository and evicts a cached version on a remote repository, following the kind of the repository addressed. On a hosted repository, the delete cannot be undone. Artifact Registry accepts the request rather than completing it, so the mutation reports acceptance rather than completion. Re-read the version list to see the result. Does not delete the version if the `artifact_registry_ui` feature flag is disabled, or on an RPM repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
 
 **Input type:** `ArtifactRegistryVersionDeleteInput`
 
@@ -2036,7 +2036,7 @@ Deletes one version of a package in an Artifact Registry repository. Permanently
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.
 
-Deletes up to 1000 versions of one package in an Artifact Registry repository, each with its files. On a hosted repository, the delete is permanent and cannot be undone. On a remote repository, it evicts cached versions. A virtual repository holds no versions, so the mutation returns not found in `errors`. Artifact Registry applies the batch in the background, so the mutation reports acceptance rather than completion, and a version can still be listed until the batch reaches it. Re-read the version list to see the result. On a hosted npm repository, deleting a version also removes its dist-tags, and deleting a package's last version removes the package. Applies to Maven and npm repositories only. Does not delete versions if the `artifact_registry_ui` feature flag is disabled.
+Deletes up to 1000 versions of one package in an Artifact Registry repository, each with its files. On a hosted repository, the delete is permanent. On a remote repository, it evicts cached versions. A virtual repository holds no versions, so the mutation returns not found in `errors`. The batch runs in the background, so the mutation reports acceptance rather than completion, and a version can still be listed until the batch reaches it. Re-read the version list to see the result. On a hosted npm repository, deleting a version also removes its dist-tags, and deleting a package's last version removes the package. Does not delete versions if the `artifact_registry_ui` feature flag is disabled, or on an RPM repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
 
 **Input type:** `ArtifactRegistryVersionsBulkDeleteInput`
 
@@ -13205,6 +13205,59 @@ Creates a spend profile. With `isDefault: true`, creates the default spend profi
 | `sharedCapEnabled` | [`Boolean!`](scalars.md#boolean) | Indicates whether the shared cap is enabled. |  |
 
 ### `spendProfileCreate` fields {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
+| `spendProfile` | [`GitlabSubscriptionSpendProfile`](objects.md#gitlabsubscriptionspendprofile) | Spend profile after the mutation. |
+
+## `spendProfileDelete`
+
+- Status: Experiment
+
+- Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.
+
+Deletes a spend profile. The default spend profile cannot be deleted. When CustomersDot rejects a delete, the reason is returned in `errors`. Available only when the `spend_profiles_graphql_api` feature flag is enabled. When disabled, returns a `spend_profiles_graphql_api feature flag is disabled` error.
+
+**Input type:** `SpendProfileDeleteInput`
+
+### `spendProfileDelete` arguments {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `id` | [`String!`](scalars.md#string) | ID of the spend profile. |
+| `namespacePath` | [`String`](scalars.md#string) | Path of the top-level group. Required on GitLab.com unless `organizationId` is given. Omit on GitLab Self-Managed and GitLab Dedicated. |
+| `organizationId` | [`OrganizationsOrganizationID`](scalars.md#organizationsorganizationid) | Global ID of the organization. GitLab.com only. |
+
+### `spendProfileDelete` fields {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
+| `spendProfile` | [`GitlabSubscriptionSpendProfile`](objects.md#gitlabsubscriptionspendprofile) | Deleted spend profile. |
+
+## `spendProfileUpdate`
+
+- Status: Experiment
+
+- Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.
+
+Updates a spend profile, including the default one. Arguments that are not passed are left unchanged. Available only when the `spend_profiles_graphql_api` feature flag is enabled. When disabled, returns a `spend_profiles_graphql_api feature flag is disabled` error.
+
+**Input type:** `SpendProfileUpdateInput`
+
+### `spendProfileUpdate` arguments {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `id` | [`String!`](scalars.md#string) | ID of the spend profile. |
+| `name` | [`String`](scalars.md#string) | Name of the spend profile. Must be unique in the subscription or instance. |
+| `namespacePath` | [`String`](scalars.md#string) | Path of the top-level group. Required on GitLab.com unless `organizationId` is given. Omit on GitLab Self-Managed and GitLab Dedicated. |
+| `organizationId` | [`OrganizationsOrganizationID`](scalars.md#organizationsorganizationid) | Global ID of the organization. GitLab.com only. |
+| `sharedCap` | [`Float`](scalars.md#float) | Cap on the credits the members of the spend profile use together. Pass null to clear the cap, allowed only when `sharedCapEnabled` is false. |
+| `sharedCapEnabled` | [`Boolean`](scalars.md#boolean) | Indicates whether the shared cap is enabled. |
+
+### `spendProfileUpdate` fields {.no_toc}
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |

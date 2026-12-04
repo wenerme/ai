@@ -7,6 +7,7 @@ Migrate GitLab groups and projects through object storage.
 - Status: Experiment
 
 - [Introduced](https://gitlab.com/groups/gitlab-org/-/work_items/8985) as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.3 [with feature flags](../../../administration/feature_flags/_index.md) named `offline_transfer_exports`, `offline_transfer_imports`, and `offline_transfer_ui`. Disabled by default.
+- [Added export cancellation](https://gitlab.com/gitlab-org/gitlab/-/work_items/576100) in GitLab 19.7.
 
 > [!flag]
 > The availability of this feature is controlled by feature flags.
@@ -175,6 +176,13 @@ To migrate a group or project:
 1. On the destination instance, [create an offline transfer import](https://api.gitlab.com/rest/#gitlab/tag/offline-transfers/POST/api/v4/offline_imports) from the bucket and export prefix.
 1. Monitor the import status with the [list offline transfer imports API](https://api.gitlab.com/rest/#gitlab/tag/offline-transfers/GET/api/v4/offline_imports).
    To check the progress of each group and project, use the [list group or project migration entities API](../../../api/bulk_imports.md#list-group-or-project-migration-entities).
+
+To cancel an export that you created, use the
+[offline transfer API](https://api.gitlab.com/rest/#gitlab/tag/offline-transfers).
+After you cancel an export, GitLab stops exporting new data, but some data might still be uploaded
+to your bucket.
+Files already uploaded remain in object storage.
+To remove them, [clear the export data](#clear-export-data-from-object-storage).
 
 ## Import an entire export
 

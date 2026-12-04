@@ -15,7 +15,7 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-![Anthropic logo](https://developers.cloudflare.com/_astro/anthropic.DbRqBIjP.svg)
+![Anthropic logo](https://examples.aig.cloudflare.com/provider-icons/anthropic/brand-9001490b567aa2dc.svg)![Anthropic logo](https://examples.aig.cloudflare.com/provider-icons/anthropic/brand-dark-1a8cb0f898489f73.svg)
 
 # Claude Opus 5.5
 
@@ -41,7 +41,17 @@ Claude Opus 5.5 is Anthropic's model for long-running agentic coding and knowled
 | More information | [link ↗](https://platform.claude.com/docs/en/models/opus-5-5/overview) |
 | Zero data retention | Yes |
 | Request formats | Anthropic Messages |
-| Pricing | <ul><li>Input (per 1M tokens)$4.00</li><li>Cached input (per 1M tokens)$0.20</li><li>Output (per 1M tokens)$20.00</li><li>Cache creation (per 1M tokens)$5.00</li></ul> |
+
+## Providers
+
+These providers serve this model, in order of preference. To choose providers for a request, use the provider ID with [multi-provider routing](https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/).
+
+| Provider | ID | Input | Cached input | Cache write | Output |
+| --- | --- | --- | --- | --- | --- |
+| ![](https://examples.aig.cloudflare.com/provider-icons/anthropic/brand-9001490b567aa2dc.svg)![](https://examples.aig.cloudflare.com/provider-icons/anthropic/brand-dark-1a8cb0f898489f73.svg) [Anthropic ↗](https://www.anthropic.com/) | `anthropic` | $4.00 | $0.20 | $5.00 | $20.00 |
+| ![](https://examples.aig.cloudflare.com/provider-icons/google/brand-475df4ceb2e4354e.svg)![](https://examples.aig.cloudflare.com/provider-icons/google/brand-dark-553c4f8d640e5a3c.svg) [Google ↗](https://ai.google/) | `google-vertex-ai` | $4.00 | $0.20 | $5.00 | $20.00 |
+
+Token prices are in USD per 1M tokens.
 
 ## Usage
 

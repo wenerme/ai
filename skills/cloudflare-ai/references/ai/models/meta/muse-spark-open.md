@@ -15,7 +15,7 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-![Meta logo](https://developers.cloudflare.com/_astro/meta.CTzB_ysm.svg)
+![Meta logo](https://examples.aig.cloudflare.com/provider-icons/meta/brand-4d03d101eaca7459.svg)![Meta logo](https://examples.aig.cloudflare.com/provider-icons/meta/brand-dark-c204964989531c07.svg)
 
 # Muse Spark Open
 
@@ -39,7 +39,16 @@ Muse Spark Open is Meta's open-weights reasoning model for coding and agentic wo
 | Terms and License | [link ↗](https://dev.meta.ai/resources/blog/build-with-muse-spark-open) |
 | More information | [link ↗](https://research.meta.ai/blog/muse-spark-open) |
 | Request formats | Chat Completions |
-| Pricing | <ul><li>Input (per 1M tokens)$1.25</li><li>Cached input (per 1M tokens)$0.15</li><li>Output (per 1M tokens)$4.25</li></ul> |
+
+## Providers
+
+These providers serve this model, in order of preference. To choose providers for a request, use the provider ID with [multi-provider routing](https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/).
+
+| Provider | ID | Input | Cached input | Output |
+| --- | --- | --- | --- | --- |
+| ![](https://examples.aig.cloudflare.com/provider-icons/fireworks/brand-1f5202febb0f2cc1.svg)![](https://examples.aig.cloudflare.com/provider-icons/fireworks/brand-dark-4642d443e4427089.svg) [Fireworks ↗](https://fireworks.ai/) | `fireworks` | $1.25 | $0.15 | $4.25 |
+
+Token prices are in USD per 1M tokens.
 
 ## Usage
 

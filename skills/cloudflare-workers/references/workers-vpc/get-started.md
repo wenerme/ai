@@ -97,6 +97,23 @@ A Cloudflare Tunnel creates a secure connection from your private network to Clo
 
 The dashboard will confirm when your tunnel is successfully connected.
 
+[Install the Cloudflare CLI (`cf`) and sign in](https://developers.cloudflare.com/cf/get-started/). Then create a remotely-managed tunnel and get its token:
+
+```sh
+TUNNEL_ID=$(cf tunnels create --name workers-vpc-tunnel --config-source cloudflare | jq -r '.id')
+cf tunnels token get "$TUNNEL_ID" | jq -r '.'
+```
+
+On the machine that can reach your private services, run the tunnel with the token:
+
+```sh
+cf tunnels run --token <TUNNEL_TOKEN>
+```
+
+`cf tunnels run` keeps the tunnel running in your terminal and offers to download `cloudflared` if it is not installed. To run the tunnel as a system service instead, [install `cloudflared`](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/downloads/) and run `sudo cloudflared service install <TUNNEL_TOKEN>`.
+
+To confirm that the tunnel is connected, run `cf tunnels connections list --tunnel-id "$TUNNEL_ID"`. Note the tunnel ID for the next step.
+
 ### Configuring your private network for Cloudflare Tunnel
 
 Once your tunnel is connected, you will need to ensure it can access the services that you want your Workers to have access to. The tunnel should be installed on a machine that can reach the internal resources you want to expose to Workers VPC. In external clouds, this may mean configuring Access-Control-Lists, Security Groups, or VPC Firewall Rules to ensure that the tunnel can access the desired services.
@@ -125,6 +142,45 @@ Now that your tunnel is running, create a VPC Service that Workers can use to ac
 8. Select **Create service** to create your VPC Service.
 
 The dashboard will display your new VPC Service with a unique Service ID. Save this Service ID for the next step.
+
+For an HTTP service:
+
+```sh
+cf workers-vpc services create \
+  --name my-private-api \
+  --type http \
+  --host-hostname <YOUR_HOSTNAME> \
+  --host-resolver-network-tunnel-id <YOUR_TUNNEL_ID>
+```
+
+For a TCP service (for example, a PostgreSQL database):
+
+```sh
+cf workers-vpc services create \
+  --name my-database \
+  --type tcp \
+  --tcp-port 5432 \
+  --app-protocol postgresql \
+  --host-ipv4 <YOUR_IPV4_ADDRESS> \
+  --host-network-tunnel-id <YOUR_TUNNEL_ID>
+```
+
+Replace:
+
+- `<YOUR_TUNNEL_ID>` with your tunnel ID from step 2
+- `<YOUR_HOSTNAME>` with your internal service hostname (for example, `internal-api.company.local`)
+- `<YOUR_IPV4_ADDRESS>` with the private IP address of your service (for example, `10.0.1.50`)
+
+A service that uses a hostname resolves it through the tunnel set with `--host-resolver-network-tunnel-id`. A service that uses an IP address connects through the tunnel set with `--host-network-tunnel-id`.
+
+You can also:
+
+- Create services using IP addresses with `--host-ipv4 <YOUR_IPV4_ADDRESS>`, `--host-ipv6 <YOUR_IPV6_ADDRESS>`, or both for dual-stack configuration
+- Specify custom ports for HTTP services by adding `--http-port <PORT>` and/or `--https-port <PORT>` (for example, `--http-port 8080 --https-port 8443`)
+- Set the TLS certificate verification mode with `--tls-settings-cert-verification-mode` ( `verify_full`, `verify_ca`, or `disabled`)
+- Trust a private certificate authority or present a client certificate for mTLS with `--tls-settings-certificate-authority` and `--tls-settings-client-certificate`. Refer to [Custom CA and client certificates](https://developers.cloudflare.com/workers-vpc/configuration/vpc-services/#custom-ca-and-client-certificates).
+
+The command returns the new service as JSON. Save its `id` for the next step.
 
 For an HTTP service:
 
@@ -174,7 +230,7 @@ Add the VPC Service binding to your Wrangler configuration file:
 	"main": "src/index.ts",
 	"upload_source_maps": true,
 	// Set this to today's date
-	"compatibility_date": "2026-11-25",
+	"compatibility_date": "2026-12-04",
 	"vpc_services": [
 		{
 			"binding": "VPC_SERVICE",
@@ -191,7 +247,7 @@ name = "workers-vpc-app"
 main = "src/index.ts"
 upload_source_maps = true
 # Set this to today's date
-compatibility_date = "2026-11-25"
+compatibility_date = "2026-12-04"
 
 [[vpc_services]]
 binding = "VPC_SERVICE"
@@ -267,5 +323,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers-vpc/get-started/#page","headline":"Get started","description":"Create your first Workers VPC Service and connect a Worker to your private network.","url":"https://developers.cloudflare.com/workers-vpc/get-started/","inLanguage":"en","image":"https://developers.cloudflare.com/workers-vpc/get-started/og.png?v=055a5339e10fe636","dateModified":"2026-11-17","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers-vpc/get-started/#page","headline":"Get started","description":"Create your first Workers VPC Service and connect a Worker to your private network.","url":"https://developers.cloudflare.com/workers-vpc/get-started/","inLanguage":"en","image":"https://developers.cloudflare.com/workers-vpc/get-started/og.png?v=055a5339e10fe636","dateModified":"2026-12-03","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

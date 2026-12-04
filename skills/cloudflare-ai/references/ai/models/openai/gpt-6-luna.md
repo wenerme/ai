@@ -15,7 +15,7 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-![OpenAI logo](https://developers.cloudflare.com/_astro/openai.BBwNKzBb.svg)
+![OpenAI logo](https://examples.aig.cloudflare.com/provider-icons/openai/brand-8ef1dd06b780b610.svg)![OpenAI logo](https://examples.aig.cloudflare.com/provider-icons/openai/brand-dark-1b7950b8f6113375.svg)
 
 # GPT-6 Luna
 
@@ -41,7 +41,14 @@ GPT-6 Luna is OpenAI's most efficient GPT-6 model, built for focused, high-volum
 | More information | [link ↗](https://developers.openai.com/api/docs/models/gpt-6-luna) |
 | Zero data retention | Yes |
 | Request formats | Responses, Chat Completions |
-| Pricing | <ul><li>Short-context input (per 1M)$0.10</li><li>Short-context cached input (per 1M)$0.01</li><li>Short-context cache write (per 1M)$0.125</li><li>Short-context output (per 1M)$0.50</li><li>Long-context input (per 1M)$0.20</li><li>Long-context cached input (per 1M)$0.02</li><li>Long-context cache write (per 1M)$0.25</li><li>Long-context output (per 1M)$0.75</li></ul> |
+
+## Providers
+
+These providers serve this model, in order of preference. To choose providers for a request, use the provider ID with [multi-provider routing](https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/).
+
+| Provider | ID | Pricing |
+| --- | --- | --- |
+| ![](https://examples.aig.cloudflare.com/provider-icons/openai/brand-8ef1dd06b780b610.svg)![](https://examples.aig.cloudflare.com/provider-icons/openai/brand-dark-1b7950b8f6113375.svg) [OpenAI ↗](https://openai.com/) | `openai` | <ul><li>short\_context\_input\_tokens: $0.10 per 1M tokens</li><li>short\_context\_output\_tokens: $0.50 per 1M tokens</li><li>long\_context\_input\_tokens: $0.20 per 1M tokens</li><li>long\_context\_output\_tokens: $0.75 per 1M tokens</li><li>long\_context\_input\_cache\_creation\_tokens: $0.25 per 1M tokens</li><li>long\_context\_input\_cached\_tokens: $0.02 per 1M tokens</li><li>short\_context\_input\_cache\_creation\_tokens: $0.125 per 1M tokens</li><li>short\_context\_input\_cached\_tokens: $0.01 per 1M tokens</li></ul> |
 
 ## Usage
 

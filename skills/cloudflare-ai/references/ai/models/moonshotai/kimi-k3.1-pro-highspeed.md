@@ -15,7 +15,7 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-![Moonshot AI logo](https://developers.cloudflare.com/_astro/moonshotai.DjWMkXUS.svg)
+![Moonshot AI logo](https://examples.aig.cloudflare.com/provider-icons/moonshotai/brand-95892ea8b2e60bbc.svg)![Moonshot AI logo](https://examples.aig.cloudflare.com/provider-icons/moonshotai/brand-dark-70fc573458915a94.svg)
 
 # Kimi K3.1 Pro Highspeed
 
@@ -38,7 +38,16 @@ Kimi K3.1 Pro Highspeed is the high-speed variant of Moonshot's Kimi K3.1 Pro, d
 | Context Window [↗](https://developers.cloudflare.com/workers-ai/platform/glossary/) | 1,048,576 tokens |
 | More information | [link ↗](https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart) |
 | Request formats | Chat Completions |
-| Pricing | <ul><li>Input (per 1M tokens)$4.00</li><li>Output (per 1M tokens)$20.00</li><li>Cached input (per 1M tokens)$0.20</li></ul> |
+
+## Providers
+
+These providers serve this model, in order of preference. To choose providers for a request, use the provider ID with [multi-provider routing](https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/).
+
+| Provider | ID | Input | Cached input | Output |
+| --- | --- | --- | --- | --- |
+| ![](https://examples.aig.cloudflare.com/provider-icons/moonshotai/brand-95892ea8b2e60bbc.svg)![](https://examples.aig.cloudflare.com/provider-icons/moonshotai/brand-dark-70fc573458915a94.svg) [Moonshot AI ↗](https://www.moonshot.ai/) | `moonshot` | $4.00 | $0.20 | $20.00 |
+
+Token prices are in USD per 1M tokens.
 
 ## Usage
 

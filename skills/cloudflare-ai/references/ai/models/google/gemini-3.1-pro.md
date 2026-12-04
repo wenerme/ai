@@ -15,7 +15,7 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-![Google logo](https://developers.cloudflare.com/_astro/google.DyXKPTPP.svg)
+![Google logo](https://examples.aig.cloudflare.com/provider-icons/google/brand-475df4ceb2e4354e.svg)![Google logo](https://examples.aig.cloudflare.com/provider-icons/google/brand-dark-553c4f8d640e5a3c.svg)
 
 # Gemini 3.1 Pro
 
@@ -41,7 +41,14 @@ Google's most intelligent Gemini model with improved reasoning, a medium thinkin
 | More information | [link ↗](https://deepmind.google/technologies/gemini/) |
 | Zero data retention | Yes |
 | Request formats | Chat Completions |
-| Pricing | <ul><li>Input <=200k (per 1M)$2.00</li><li>Cached input <=200k (per 1M)$0.20</li><li>Output <=200k (per 1M)$12.00</li><li>Input >200k (per 1M)$4.00</li><li>Cached input >200k (per 1M)$0.40</li><li>Output >200k (per 1M)$18.00</li></ul> |
+
+## Providers
+
+These providers serve this model, in order of preference. To choose providers for a request, use the provider ID with [multi-provider routing](https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/).
+
+| Provider | ID | Pricing |
+| --- | --- | --- |
+| ![](https://examples.aig.cloudflare.com/provider-icons/google/brand-475df4ceb2e4354e.svg)![](https://examples.aig.cloudflare.com/provider-icons/google/brand-dark-553c4f8d640e5a3c.svg) [Google ↗](https://ai.google/) | `google-vertex-ai` | <ul><li>under\_200k\_per\_1m\_input\_tokens: $2.00 per 1M tokens</li><li>under\_200k\_per\_1m\_input\_cached\_tokens: $0.20 per 1M tokens</li><li>under\_200k\_per\_1m\_output\_tokens: $12.00 per 1M tokens</li><li>over\_200k\_per\_1m\_input\_tokens: $4.00 per 1M tokens</li><li>over\_200k\_per\_1m\_input\_cached\_tokens: $0.40 per 1M tokens</li><li>over\_200k\_per\_1m\_output\_tokens: $18.00 per 1M tokens</li></ul> |
 
 ## Usage
 

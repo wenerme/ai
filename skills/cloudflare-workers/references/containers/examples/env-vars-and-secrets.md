@@ -27,6 +27,55 @@ This example passes four values to the container process: `ENV_VAR`, `WORKER_SEC
 
 Create a [KV namespace](https://developers.cloudflare.com/kv/get-started/) and a [Secrets Store secret](https://developers.cloudflare.com/secrets-store/integrations/workers/). Use a secret named `SECRET_STORE_SECRET` with the `workers` scope. Replace the namespace and store IDs in this configuration with the IDs returned during setup.
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig, defineContainer, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+const myContainer = defineContainer({
+name: "container-environment",
+schedulingPolicy: "durable-object",
+images: {
+	base: {
+		dockerfile: "./Dockerfile",
+	},
+},
+});
+
+export default defineConfig({
+worker: {
+	name: "container-environment",
+	entrypoint,
+	// Set this to today's date
+	compatibilityDate: "2026-12-04",
+	observability: { enabled: true },
+	env: {
+		ENV_VAR: bindings.text("demo"),
+		WORKER_SECRET: bindings.secret(),
+		DEMO_KV: bindings.kv({ id: "<KV_NAMESPACE_ID>" }),
+		SECRET_STORE: bindings.secretsStoreSecret({
+			storeId: "<STORE_ID>",
+			secretName: "SECRET_STORE_SECRET",
+		}),
+	},
+	exports: {
+		MyContainer: exports.durableObject({
+			storage: "sqlite",
+			container: myContainer,
+		}),
+	},
+},
+containers: [myContainer],
+});
+```
+
+Wrangler
+
 ```jsonc
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
@@ -34,7 +83,7 @@ Create a [KV namespace](https://developers.cloudflare.com/kv/get-started/) and a
   "main": "src/index.ts",
   "upload_source_maps": true,
   // Set this to today's date
-  "compatibility_date": "2026-11-25",
+  "compatibility_date": "2026-12-04",
   "observability": {
     "enabled": true
   },
@@ -87,7 +136,7 @@ name = "container-environment"
 main = "src/index.ts"
 upload_source_maps = true
 # Set this to today's date
-compatibility_date = "2026-11-25"
+compatibility_date = "2026-12-04"
 
 [observability]
 enabled = true
@@ -119,6 +168,21 @@ binding = "SECRET_STORE"
 store_id = "<STORE_ID>"
 secret_name = "SECRET_STORE_SECRET"
 ```
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Populate the remote KV key, then upload `WORKER_SECRET` with an uncommitted `.env` or JSON secrets file when you deploy (or update it on an already-deployed Worker with `cf workers secrets update`):
+
+```sh
+cf kv keys put KV_VALUE --namespace-id <KV_NAMESPACE_ID> --body 'Hello from KV!'
+cf deploy --secrets-file .dev.vars
+```
+
+Declaring `WORKER_SECRET: bindings.secret()` in `cloudflare.config.ts` makes the secret available on `env` in both local development (from `.dev.vars`) and deployed Workers. Store IDs identify stores; they are not store names.
+
+Wrangler
 
 Create the Worker secret, then populate the KV key for deployment:
 
@@ -155,6 +219,198 @@ pnpm wrangler kv key put --binding DEMO_KV KV_VALUE 'Hello from KV!' --remote
 ## Pass values at startup
 
 `start()` initiates startup. The Worker waits for a successful `/health` response before forwarding traffic. Concurrent requests share that readiness check, and a failed check can be retried by the next request.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*src/index.jsjs*
+
+```js
+import { DurableObject } from "cloudflare:workers";
+
+const INACTIVITY_TIMEOUT_MS = 60 * 1000;
+
+export class MyContainer extends DurableObject {
+	starting;
+
+	constructor(ctx, env) {
+		super(ctx, env);
+		const container = ctx.container;
+		if (container.running) {
+			void ctx.blockConcurrencyWhile(() =>
+				container.setInactivityTimeout(INACTIVITY_TIMEOUT_MS),
+			);
+		}
+	}
+
+	async fetch(request) {
+		// Concurrent requests share startup and readiness checks.
+		this.starting ??= this.startAndWaitForPort().finally(() => {
+			this.starting = undefined;
+		});
+		await this.starting;
+
+		const url = new URL(request.url);
+		url.protocol = "http:";
+		url.host = "container";
+		const forwarded = new Request(url, request);
+		forwarded.headers.delete("host");
+		return this.ctx.container.getTcpPort(8080).fetch(forwarded);
+	}
+
+	async startAndWaitForPort() {
+		const container = this.ctx.container;
+		if (!container.running) {
+			const [storedSecret, kvValue] = await Promise.all([
+				this.env.SECRET_STORE.get(),
+				this.env.DEMO_KV.get("KV_VALUE"),
+			]);
+			if (storedSecret === null || kvValue === null) {
+				throw new Error(
+					"Create the secret and KV value before starting the container",
+				);
+			}
+			container.start({
+				image: container.images.base,
+				instance: "lite",
+				enableInternet: false,
+				env: {
+					ENV_VAR: this.env.ENV_VAR,
+					WORKER_SECRET: this.env.WORKER_SECRET,
+					SECRET_STORE_SECRET: storedSecret,
+					KV_VALUE: kvValue,
+				},
+			});
+		}
+		await container.setInactivityTimeout(INACTIVITY_TIMEOUT_MS);
+
+		const port = container.getTcpPort(8080);
+		let lastError;
+		for (let attempt = 0; attempt < 100; attempt++) {
+			try {
+				const response = await port.fetch("http://container/health", {
+					signal: AbortSignal.timeout(1000),
+				});
+				await response.body?.cancel();
+				if (!response.ok) {
+					throw new Error(`Health check returned ${response.status}`);
+				}
+				return;
+			} catch (error) {
+				lastError = error;
+				await scheduler.wait(200);
+			}
+		}
+		throw new Error("Container did not become ready on port 8080", {
+			cause: lastError,
+		});
+	}
+}
+
+export default {
+	fetch(request, _env, ctx) {
+		return ctx.exports.MyContainer.getByName("demo").fetch(request);
+	},
+};
+```
+
+*src/index.tsts*
+
+```ts
+import { DurableObject } from "cloudflare:workers";
+
+const INACTIVITY_TIMEOUT_MS = 60 * 1000;
+
+export class MyContainer extends DurableObject<Env> {
+	private starting: Promise<void> | undefined;
+
+	constructor(ctx: DurableObjectState, env: Env) {
+		super(ctx, env);
+		const container = ctx.container!;
+		if (container.running) {
+			void ctx.blockConcurrencyWhile(() =>
+				container.setInactivityTimeout(INACTIVITY_TIMEOUT_MS),
+			);
+		}
+	}
+
+	async fetch(request: Request): Promise<Response> {
+		// Concurrent requests share startup and readiness checks.
+		this.starting ??= this.startAndWaitForPort().finally(() => {
+			this.starting = undefined;
+		});
+		await this.starting;
+
+		const url = new URL(request.url);
+		url.protocol = "http:";
+		url.host = "container";
+		const forwarded = new Request(url, request);
+		forwarded.headers.delete("host");
+		return this.ctx.container!.getTcpPort(8080).fetch(forwarded);
+	}
+
+	private async startAndWaitForPort(): Promise<void> {
+		const container = this.ctx.container!;
+		if (!container.running) {
+			const [storedSecret, kvValue] = await Promise.all([
+				this.env.SECRET_STORE.get(),
+				this.env.DEMO_KV.get("KV_VALUE"),
+			]);
+			if (storedSecret === null || kvValue === null) {
+				throw new Error(
+					"Create the secret and KV value before starting the container",
+				);
+			}
+			container.start({
+				image: container.images.base,
+				instance: "lite",
+				enableInternet: false,
+				env: {
+					ENV_VAR: this.env.ENV_VAR,
+					WORKER_SECRET: this.env.WORKER_SECRET,
+					SECRET_STORE_SECRET: storedSecret,
+					KV_VALUE: kvValue,
+				},
+			});
+		}
+		await container.setInactivityTimeout(INACTIVITY_TIMEOUT_MS);
+
+		const port = container.getTcpPort(8080);
+		let lastError: unknown;
+		for (let attempt = 0; attempt < 100; attempt++) {
+			try {
+				const response = await port.fetch("http://container/health", {
+					signal: AbortSignal.timeout(1000),
+				});
+				await response.body?.cancel();
+				if (!response.ok) {
+					throw new Error(`Health check returned ${response.status}`);
+				}
+				return;
+			} catch (error) {
+				lastError = error;
+				await scheduler.wait(200);
+			}
+		}
+		throw new Error("Container did not become ready on port 8080", {
+			cause: lastError,
+		});
+	}
+}
+
+export default {
+	fetch(
+		request: Request,
+		_env: Env,
+		ctx: ExecutionContext,
+	): Promise<Response> {
+		return ctx.exports.MyContainer.getByName("demo").fetch(request);
+	},
+} satisfies ExportedHandler<Env>;
+```
+
+Wrangler
 
 *src/index.jsjs*
 
@@ -393,6 +649,34 @@ For local development, create a `.dev.vars` file with test values. Do not commit
 WORKER_SECRET="local-worker-secret"
 ```
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Create a local Secrets Store value using the same store ID and secret name as the configuration. `cf` does not yet support creating local Secrets Store values, so use Wrangler with `--persist-to .cloudflare/state` to match the Cloudflare Vite plugin:
+
+```sh
+npx wrangler secrets-store secret create <STORE_ID> --name SECRET_STORE_SECRET --scopes workers --persist-to .cloudflare/state
+```
+
+This command creates local data. It does not read or update the deployed secret.
+
+Populate the local KV namespace:
+
+```sh
+cf kv keys put KV_VALUE --namespace-id <KV_NAMESPACE_ID> --body 'Hello from local KV!' --local
+```
+
+Start a Docker-compatible engine. In a project created with [`cf init`](https://developers.cloudflare.com/cf/get-started/first-worker/) (which installs `cf`, `@cloudflare/vite-plugin`, and Vite), run the local development server:
+
+```sh
+cf dev
+```
+
+Visit `http://localhost:5173/`. The response shows `demo` and the local KV value, without exposing either secret.
+
+Wrangler
+
 Create a local Secrets Store value using the same store ID and secret name as the configuration. Enter a test value at the prompt:
 
 npmyarnpnpm
@@ -465,7 +749,47 @@ Visit `http://localhost:8787/`. The response shows `demo` and the local KV value
 
 ## Set build variables
 
-Use `build_vars` on a named image for non-secret Docker build arguments. For example, replace the `containers` entry in the configuration and declare `ARG APP_VERSION` in your Dockerfile:
+Use `buildVars` (`build_vars` in Wrangler) on a named image for non-secret Docker build arguments. For example, replace the container definition in the configuration and declare `ARG APP_VERSION` in your Dockerfile:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { defineConfig, defineContainer, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+const myContainer = defineContainer({
+name: "container-environment",
+schedulingPolicy: "durable-object",
+images: {
+	base: {
+		dockerfile: "./Dockerfile",
+		buildVars: { APP_VERSION: "1.0.0" },
+	},
+},
+});
+
+export default defineConfig({
+worker: {
+	name: "container-environment",
+	entrypoint,
+	// Set this to today's date
+	compatibilityDate: "2026-12-04",
+	exports: {
+		MyContainer: exports.durableObject({
+			storage: "sqlite",
+			container: myContainer,
+		}),
+	},
+},
+containers: [myContainer],
+});
+```
+
+Wrangler
 
 ```jsonc
 {
@@ -508,5 +832,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/containers/examples/env-vars-and-secrets/#page","headline":"Environment variables and secrets","description":"Pass in environment variables and secrets to your container","url":"https://developers.cloudflare.com/containers/examples/env-vars-and-secrets/","inLanguage":"en","image":"https://developers.cloudflare.com/containers/examples/env-vars-and-secrets/og.png?v=d15710cc7365b856","dateModified":"2026-10-12","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/containers/examples/env-vars-and-secrets/#page","headline":"Environment variables and secrets","description":"Pass in environment variables and secrets to your container","url":"https://developers.cloudflare.com/containers/examples/env-vars-and-secrets/","inLanguage":"en","image":"https://developers.cloudflare.com/containers/examples/env-vars-and-secrets/og.png?v=d15710cc7365b856","dateModified":"2026-12-03","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

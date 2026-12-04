@@ -15,11 +15,11 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-t
+![Topaz Labs logo](https://examples.aig.cloudflare.com/provider-icons/topaz/brand-59994f37b3ce9faa.svg)![Topaz Labs logo](https://examples.aig.cloudflare.com/provider-icons/topaz/brand-dark-61f1d57c7d5bbe9b.svg)
 
 # Starlight Fast 2
 
-video-to-video • topaz
+video-to-video • Topaz Labs
 
 Model ID
 
@@ -36,7 +36,14 @@ Topaz Labs Starlight Fast 2 (slf-2) enhances and upscales source video to 1080p 
 | Model Info | |
 | --- | --- |
 | More information | [link ↗](https://developer.topazlabs.com/) |
-| Pricing | <ul><li>Per provider unit$0.12</li></ul> |
+
+## Providers
+
+These providers serve this model, in order of preference. To choose providers for a request, use the provider ID with [multi-provider routing](https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/).
+
+| Provider | ID | Pricing |
+| --- | --- | --- |
+| ![](https://examples.aig.cloudflare.com/provider-icons/topaz/brand-59994f37b3ce9faa.svg)![](https://examples.aig.cloudflare.com/provider-icons/topaz/brand-dark-61f1d57c7d5bbe9b.svg) [Topaz Labs ↗](https://topazlabs.com) | `topaz` | <ul><li>Per provider unit: $0.12</li></ul> |
 
 ## Usage
 

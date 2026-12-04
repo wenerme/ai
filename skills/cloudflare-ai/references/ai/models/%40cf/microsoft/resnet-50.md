@@ -15,7 +15,7 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-![Microsoft logo](https://developers.cloudflare.com/_astro/microsoft.LujcDJ--.svg)
+![Microsoft logo](https://examples.aig.cloudflare.com/provider-icons/microsoft/brand-9203ee84039561cf.svg)![Microsoft logo](https://examples.aig.cloudflare.com/provider-icons/microsoft/brand-dark-be4959616138a239.svg)
 
 # resnet-50
 

@@ -1,11 +1,11 @@
 ---
 title: "Z-Image-Turbo en ComfyUI: texto a imagen en 8 pasos"
 description: "Un modelo destilado de texto a imagen de 6B que renderiza en 8 pasos con 16GB de VRAM, con renderizado preciso de texto en chino e inglés en ComfyUI."
-translationSourceHash: 33113227
+translationSourceHash: 1376890f
 translationFrom: tutorials/image/z-image/z-image-turbo.mdx
 translationBlockHashes:
   "_intro": 7084d4ab
-  "Z-Image-Turbo text-to-image workflow": b88a686f
+  "Z-Image-Turbo text-to-image workflow": 7b08744f
   "Z-Image-Turbo Fun Union ControlNet workflow": abab6a04
 ---
 
@@ -71,15 +71,15 @@ Un modelo fundacional eficiente de generación de imágenes con Diffusion Transf
 │          └── ae.safetensors
 ```
 
-### Comparar ajustes
+### Comparar configuraciones
 
-La cuadrícula de abajo muestra el mismo prompt y la misma semilla con distintos valores de CFG y números de pasos, con el sampler y el scheduler fijos en res_multistep y simple. La imagen enmarcada usa la configuración predeterminada de la plantilla. Recorre una fila para ver qué cambia el valor de CFG, y una columna para ver qué cambia al aumentar los pasos.
+La cuadrícula a continuación muestra el mismo prompt y la misma semilla con distintos valores de CFG y números de pasos, con el sampler y el scheduler fijos en res_multistep y simple. La imagen enmarcada usa la configuración predeterminada de la plantilla. Recorre una fila para ver qué cambia el valor de CFG, y una columna para ver qué cambia al aumentar los pasos.
 
 [Z-Image-Turbo con CFG de 1 a 10 y cuatro números de pasos, con res_multistep y simple. La configuración predeterminada de la plantilla está enmarcada.]
 
-La cuadrícula completa en Comfy Hub tiene todas las combinaciones de CFG, pasos, sampler y scheduler. Elige qué dos ajustes colocar como filas y columnas, fija los otros dos y luego haz clic en una imagen para verla más grande o comparar dos lado a lado. Arrastra cualquier imagen a ComfyUI para cargar su workflow con esa configuración.
+La cuadrícula completa en Comfy Hub tiene todas las combinaciones de CFG, pasos, sampler y scheduler. Elige qué dos configuraciones colocar como filas y columnas, fija las otras dos y luego haz clic en una imagen para verla más grande o comparar dos lado a lado. Arrastra cualquier imagen a ComfyUI para cargar su flujo de trabajo con esa configuración.
 
-  4400 imágenes de este workflow en Comfy Hub, con el mismo prompt y la misma semilla.
+  4400 imágenes de este flujo de trabajo en Comfy Hub, con un mismo prompt y una misma semilla.
 
 ## Flujo de trabajo de Z-Image-Turbo Fun Union ControlNet
 

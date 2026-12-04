@@ -102,9 +102,9 @@ Get images usage details for the organization.
 
     - `"bucket"`
 
-  - `results: array of OrganizationUsageCompletionsResult { input_tokens, num_model_requests, object, 22 more }  or OrganizationUsageEmbeddingsResult { input_tokens, num_model_requests, object, 4 more }  or OrganizationUsageModerationsResult { input_tokens, num_model_requests, object, 4 more }  or 8 more`
+  - `results: array of OrganizationUsageCompletionsResult { input_tokens, num_model_requests, object, 23 more }  or OrganizationUsageEmbeddingsResult { input_tokens, num_model_requests, object, 4 more }  or OrganizationUsageModerationsResult { input_tokens, num_model_requests, object, 4 more }  or 8 more`
 
-    - `OrganizationUsageCompletionsResult object { input_tokens, num_model_requests, object, 22 more }`
+    - `OrganizationUsageCompletionsResult object { input_tokens, num_model_requests, object, 23 more }`
 
       The aggregated completions usage details of the specific time bucket.
 
@@ -139,6 +139,14 @@ Get images usage details for the organization.
       - `batch: optional boolean or null`
 
         When `group_by=batch`, this field tells whether the grouped usage result is batch or not.
+
+      - `completion_window: optional "2h" or "8h" or "unlabeled" or null`
+
+        - `"2h"`
+
+        - `"8h"`
+
+        - `"unlabeled"`
 
       - `input_audio_tokens: optional integer`
 

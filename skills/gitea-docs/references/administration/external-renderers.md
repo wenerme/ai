@@ -42,7 +42,7 @@ add one `[markup.XXXXX]` section per external renderer on your custom `app.ini`:
 [markup.asciidoc]
 ENABLED = true
 FILE_EXTENSIONS = .adoc,.asciidoc
-RENDER_COMMAND = "asciidoctor -s -a showtitle --out-file=- -"
+RENDER_COMMAND = "asciidoctor -s -a showtitle --safe-mode=secure --out-file=- -"
 ; Input is not a standard input but a file
 IS_INPUT_FILE = false
 
@@ -58,6 +58,8 @@ FILE_EXTENSIONS = .rst
 RENDER_COMMAND = "timeout 30s pandoc +RTS -M512M -RTS -f rst"
 IS_INPUT_FILE = false
 ```
+
+> **warning**: Gitea does not sanitize the input before passing it to the render command, so the command may receive untrusted or malicious content — depending on the format, this can include arbitrary imports of other files. Be familiar with the format and ensure the render command safely handles such input (the asciidoc example above uses asciidoctor's `--safe-mode=secure`, see [safe modes](https://docs.asciidoctor.org/asciidoctor/latest/safe-modes/)).
 
 If your external markup relies on additional classes and attributes on the generated HTML elements, you might need to enable custom sanitizer policies. Gitea uses the [`bluemonday`](https://godoc.org/github.com/microcosm-cc/bluemonday) package as our HTML sanitizer. The example below could be used to support server-side [KaTeX](https://katex.org/) rendering output from [`pandoc`](https://pandoc.org/).
 

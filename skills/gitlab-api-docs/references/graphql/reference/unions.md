@@ -26,6 +26,7 @@ Package in an Artifact Registry repository, by package format.
 
 - [`ArtifactRegistryMavenPackage`](objects.md#artifactregistrymavenpackage)
 - [`ArtifactRegistryNpmPackage`](objects.md#artifactregistrynpmpackage)
+- [`ArtifactRegistryRpmPackage`](objects.md#artifactregistryrpmpackage)
 
 ## `ArtifactRegistryPackageDetails`
 

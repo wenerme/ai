@@ -535,6 +535,8 @@ Products
 
 [**Protect your forms from spam and abuse (Free, Pro, and Business)** Block spam submissions, fake account creation, and card testing on your web forms using a layered defense.](https://developers.cloudflare.com/use-cases/solutions/protect-sensitive-forms-fraud-abuse/)
 
+[**Protect traffic with post-quantum encryption on Cloudflare** Configure post-quantum key agreement for your Cloudflare services and verify what your visitors, origins, and network devices negotiate.](https://developers.cloudflare.com/use-cases/solutions/protect-traffic-post-quantum-encryption/)
+
 [**Stop account takeover attacks (Free, Pro, and Business)** Block credential stuffing and brute force attacks on login endpoints using a layered defense.](https://developers.cloudflare.com/use-cases/solutions/stop-account-takeover-attacks/)
 
 [**Stop malicious bots while allowing legitimate traffic (Free, Pro, and Business)** Block malicious bots while allowing legitimate traffic using Bot Fight Mode, Turnstile, custom rules, and rate limiting on Free, Pro, and Business plans.](https://developers.cloudflare.com/use-cases/solutions/stop-malicious-bots/)

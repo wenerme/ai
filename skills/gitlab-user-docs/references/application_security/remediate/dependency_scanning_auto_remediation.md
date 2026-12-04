@@ -114,6 +114,33 @@ with the highest severity finding.
 By default, GitLab starts at most one scheduler run for each project every five minutes.
 Administrators can [change this limit](#configure-the-scheduler-rate-limit).
 
+### Updates to open merge requests
+
+- Hold for changes the service account did not write [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/633724)
+  in GitLab 19.7 [with a feature flag](../../../administration/feature_flags/_index.md) named
+  `dependency_management_refresh_guard`. Disabled by default.
+
+> [!flag]
+> The availability of the hold for changes the service account did not write is controlled by a feature flag.
+> For more information, see the history.
+
+GitLab updates open auto-remediation merge requests so they pick up newer fix versions.
+An update replaces the merge request branch with a single commit by the service account.
+
+GitLab does not update the branch of an open merge request when the service account
+cannot force push to the branch. With the feature flag turned on, GitLab also does not
+update the branch when it has changes that the service account did not write, or when
+GitLab cannot check the branch history. A rebase that leaves the change as it was does
+not stop updates. For each cause and how to resolve it, see
+[auto-remediation stops updating a merge request](#auto-remediation-stops-updating-a-merge-request).
+
+When updates stop because of changes the service account did not write, or a history
+GitLab cannot check, GitLab adds a comment to the merge request that explains how to end the pause.
+After the service account commits to the branch again, a later pause gets another comment.
+
+GitLab checks each open merge request for updates at most once every eight hours,
+so updates can take that long to resume.
+
 ### Merge request titles and commit messages
 
 By default, an auto-remediation merge request has a title like
@@ -339,6 +366,11 @@ To let these jobs run, a user with at least the Maintainer role can grant the se
 the Developer role on the project. For instructions, see
 [auto-remediation pipeline jobs fail with permission errors](#auto-remediation-pipeline-jobs-fail-with-permission-errors).
 
+An update to an open merge request force pushes to its `dependency-management/` branch.
+A protected branch rule that matches `dependency-management/*` and does not allow force push
+stops these updates.
+For the fix, see [auto-remediation stops updating a merge request](#auto-remediation-stops-updating-a-merge-request).
+
 ## Known issues
 
 During the beta phase:
@@ -427,3 +459,40 @@ project, this setting lets users who are not project members create merge reques
 
 Auto-remediation picks up any of these changes the next time dependency scanning runs on the default
 branch.
+
+### Auto-remediation stops updating a merge request
+
+If you start a remediation from the vulnerability report, the report shows an error that
+describes the cause.
+
+On GitLab Self-Managed, an administrator can also find the cause in the `skip_reason` field of the
+`DependencyManagement: leaving the remediation branch as it is, starting no workload` entry in
+`application_json.log`.
+
+| Cause | `skip_reason` | Resolution |
+|-------|---------------|------------|
+| A protected branch rule that matches the branch does not allow force push. | `branch_not_writable` | Allow force push for the service account on the rule. |
+| A security policy prevents push and force push to the branch. | `branch_not_writable` | Change the policy so it does not apply to `dependency-management/` branches. |
+| A protected branch rule does not allow the service account to push to the branch. | `branch_not_writable` | Add the service account to the rule by name, with force push allowed. |
+| The branch has changes that the service account did not write. | `human_owned` | Merge the merge request, or revert the commits that GitLab did not write. |
+| GitLab cannot check the branch history. For example, the branch is 100 or more commits ahead of the merge request's target branch, has no common ancestor with it, or the target branch no longer exists. | `history_unchecked` | GitLab tries again on the next run. If the branch is too far ahead or has no common ancestor, merge the merge request. If the target branch no longer exists, change the target branch. A revert adds commits, so it does not end this pause. |
+
+The `human_owned` and `history_unchecked` causes apply only with the feature flag turned on.
+For more information, see [updates to open merge requests](#updates-to-open-merge-requests).
+
+With the feature flag turned on, GitLab checks the branch again just before it commits an update.
+If someone pushes to the branch while the update runs, GitLab keeps the push, adds the comment
+to the merge request, and logs a
+`DependencyManagement: leaving the remediation branch as it is, skipping commit` entry
+with the `skip_reason` value `human_owned` or `history_unchecked`.
+
+To allow force push on an existing protected branch rule, a user with at least the Maintainer role can:
+
+1. In the top bar, select  and find your project.
+1. In the left sidebar, select  > .
+1. Expand .
+1. Next to the rule that matches `dependency-management/*`, select .
+1. Turn on the  toggle.
+
+For more information, see [allow force push](../../project/repository/branches/protected.md#allow-force-push).
+GitLab updates the merge request at the next refresh after the change.

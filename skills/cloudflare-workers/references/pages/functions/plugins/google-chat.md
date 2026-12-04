@@ -66,30 +66,31 @@ The Google Chat API can be called directly using the `GoogleChatAPI` class:
 ```typescript
 import { GoogleChatAPI } from "@cloudflare/pages-plugin-google-chat/api";
 
-export const onRequest: PagesFunction = () => {
-	// Initialize a GoogleChatAPI with your service account's credentials
+interface Env {
+	GOOGLE_CHAT_CLIENT_EMAIL: string;
+	GOOGLE_CHAT_PRIVATE_KEY: string;
+}
+
+export const onRequest: PagesFunction<Env> = async (context) => {
+	// Initialize a GoogleChatAPI with your service account's credentials stored as secrets
 	const googleChat = new GoogleChatAPI({
 		credentials: {
-			client_email: "SERVICE_ACCOUNT_EMAIL_ADDRESS",
-			private_key: "SERVICE_ACCOUNT_PRIVATE_KEY",
+			client_email: context.env.GOOGLE_CHAT_CLIENT_EMAIL,
+			private_key: context.env.GOOGLE_CHAT_PRIVATE_KEY,
 		},
 	});
 
 	// Post a message
 	// https://developers.google.com/chat/api/reference/rest/v1/spaces.messages/create
-	const message = await googleChat.createMessage(
-		{ parent: "spaces/AAAAAAAAAAA" },
-		undefined,
-		{
-			text: "I'm an alert!",
-		},
-	);
+	await googleChat.createMessage({ parent: "spaces/AAAAAAAAAAA" }, undefined, {
+		text: "I'm an alert!",
+	});
 
 	return new Response("Alert sent.");
 };
 ```
 
-We recommend storing your service account's credentials in KV rather than in plain text as above.
+Store your service account credentials as encrypted [secrets](https://developers.cloudflare.com/pages/functions/bindings/#secrets) in your Pages project rather than hardcoding them in source code or storing them in KV.
 
 The following functions are available on a `GoogleChatAPI` instance. Each take up to three arguments: an object of path parameters, an object of query parameters, and an object of the request body; as described in the [Google Chat API's documentation ↗︎](https://developers.google.com/chat/api/reference/rest).
 
@@ -113,5 +114,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/pages/functions/plugins/google-chat/#page","headline":"Google Chat","description":"Create a Google Chat bot with the Pages Plugin for responding to messages and sending alerts.","url":"https://developers.cloudflare.com/pages/functions/plugins/google-chat/","inLanguage":"en","image":"https://developers.cloudflare.com/pages/functions/plugins/google-chat/og.png?v=ea9fe16899d68cba","dateModified":"2026-04-21","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/pages/functions/plugins/google-chat/#page","headline":"Google Chat","description":"Create a Google Chat bot with the Pages Plugin for responding to messages and sending alerts.","url":"https://developers.cloudflare.com/pages/functions/plugins/google-chat/","inLanguage":"en","image":"https://developers.cloudflare.com/pages/functions/plugins/google-chat/og.png?v=ea9fe16899d68cba","dateModified":"2026-12-03","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

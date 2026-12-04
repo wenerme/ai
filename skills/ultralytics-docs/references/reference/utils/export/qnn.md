@@ -14,4 +14,8 @@ keywords: onnx2qnn, QNN export, Qualcomm export, ONNX Runtime QNN, onnxruntime-q
 
 <hr>
 
+## ::: ultralytics.utils.export.qnn.qnn_session
+
+<hr>
+
 ## ::: ultralytics.utils.export.qnn.onnx2qnn

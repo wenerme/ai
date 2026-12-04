@@ -15,7 +15,7 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-![Thinking Machines logo](https://developers.cloudflare.com/_astro/thinkingmachines.DXVufmVi.svg)
+![Thinking Machines logo](https://examples.aig.cloudflare.com/provider-icons/thinking-machines/brand-bbaa7bb2630aae96.svg)![Thinking Machines logo](https://examples.aig.cloudflare.com/provider-icons/thinking-machines/brand-dark-c9e72c4de3efcb68.svg)
 
 # Inkling 256K
 
@@ -38,7 +38,16 @@ The 256K-context variant of Inkling, Thinking Machines' open-weights hybrid reas
 | Context Window [↗](https://developers.cloudflare.com/workers-ai/platform/glossary/) | 262,144 tokens |
 | More information | [link ↗](https://huggingface.co/thinkingmachines/Inkling) |
 | Request formats | Anthropic Messages |
-| Pricing | <ul><li>Input (per 1M tokens)$3.74</li><li>Output (per 1M tokens)$9.36</li><li>Cached input (per 1M tokens)$0.748</li><li>Cache creation (per 1M tokens)$3.74</li></ul> |
+
+## Providers
+
+These providers serve this model, in order of preference. To choose providers for a request, use the provider ID with [multi-provider routing](https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/).
+
+| Provider | ID | Input | Cached input | Cache write | Output |
+| --- | --- | --- | --- | --- | --- |
+| ![](https://examples.aig.cloudflare.com/provider-icons/thinking-machines/brand-bbaa7bb2630aae96.svg)![](https://examples.aig.cloudflare.com/provider-icons/thinking-machines/brand-dark-c9e72c4de3efcb68.svg) [Thinking Machines ↗](https://thinkingmachines.ai/) | `thinkingmachines` | $3.74 | $0.748 | $3.74 | $9.36 |
+
+Token prices are in USD per 1M tokens.
 
 ## Usage
 

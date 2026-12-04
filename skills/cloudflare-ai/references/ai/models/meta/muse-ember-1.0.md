@@ -15,7 +15,7 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-![Meta logo](https://developers.cloudflare.com/_astro/meta.CTzB_ysm.svg)
+![Meta logo](https://examples.aig.cloudflare.com/provider-icons/meta/brand-4d03d101eaca7459.svg)![Meta logo](https://examples.aig.cloudflare.com/provider-icons/meta/brand-dark-c204964989531c07.svg)
 
 # Muse Ember 1.0
 
@@ -39,7 +39,16 @@ Muse Ember 1.0 is Meta's fast, efficient model with top-tier speed for its class
 | More information | [link ↗](https://dev.meta.ai/docs/models) |
 | Zero data retention | Yes |
 | Request formats | Responses, Chat Completions |
-| Pricing | <ul><li>Input (per 1M tokens)$0.10</li><li>Cached input (per 1M tokens)$0.004</li><li>Output (per 1M tokens)$0.50</li></ul> |
+
+## Providers
+
+These providers serve this model, in order of preference. To choose providers for a request, use the provider ID with [multi-provider routing](https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/).
+
+| Provider | ID | Input | Cached input | Output |
+| --- | --- | --- | --- | --- |
+| ![](https://examples.aig.cloudflare.com/provider-icons/meta/brand-4d03d101eaca7459.svg)![](https://examples.aig.cloudflare.com/provider-icons/meta/brand-dark-c204964989531c07.svg) [Meta ↗](https://ai.meta.com/) | `meta` | $0.10 | $0.004 | $0.50 |
+
+Token prices are in USD per 1M tokens.
 
 ## Usage
 
@@ -98,7 +107,7 @@ Risk: Existing callers passing numeric IDs will break and need conversion to str
   "id": "resp_6af15b9fd8d1276417fe40de",
   "object": "response",
   "created_at": 1794202527,
-  "model": "muse-ember-1.0",
+  "model": "frantic-ferret",
   "output": [
     {
       "type": "reasoning",
@@ -192,7 +201,7 @@ curl https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/ai/run
   "id": "resp_6af15ba2d8c9dfbcd7de4788",
   "object": "response",
   "created_at": 1794202530,
-  "model": "muse-ember-1.0",
+  "model": "frantic-ferret",
   "output": [
     {
       "type": "reasoning",
@@ -294,7 +303,7 @@ Checking the latest Formula 1 results — I'll search for the most recent race w
   "id": "resp_6af15ba26c54eff387aa4131",
   "object": "response",
   "created_at": 1794202530,
-  "model": "muse-ember-1.0",
+  "model": "frantic-ferret",
   "output": [
     {
       "type": "reasoning",

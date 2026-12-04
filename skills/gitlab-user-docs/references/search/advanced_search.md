@@ -87,8 +87,8 @@ The following scopes are available for advanced search:
     Group milestones created before indexing was available appear after a
     [backfill](https://gitlab.com/gitlab-org/gitlab/-/work_items/630857) runs.
 [^group-search-returns]: Group search returns the subgroups of the group you're searching in, not the group itself.
-    The `backfill_groups_to_elasticsearch` advanced search migration must be complete before
-    this scope returns results.
+    The `backfill_groups_to_elasticsearch` and `reindex_groups_missed_by_initial_indexing`
+    advanced search migrations must be complete before this scope returns results.
 
 ## Filter merge request search results
 

@@ -15,7 +15,7 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-![IBM logo](https://developers.cloudflare.com/_astro/ibm.CYdLt4EI.svg)
+![IBM logo](https://examples.aig.cloudflare.com/provider-icons/ibm/brand-50ad06ccc3b99f41.svg)![IBM logo](https://examples.aig.cloudflare.com/provider-icons/ibm/brand-dark-2a27069c8124e26c.svg)
 
 # granite-4.0-h-micro
 

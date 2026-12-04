@@ -174,10 +174,10 @@ In the following steps, replace `<ssh_host_key_path>` with the one you're using:
    - For OpenSSH:
 
      ```shell
-     # Debian or Ubuntu installations
+     # Debian or Ubuntu
      sudo service ssh reload
 
-     # CentOS installations
+     # AlmaLinux, RHEL, Oracle Linux, Amazon Linux 2023, or SUSE
      sudo service sshd reload
      ```
 

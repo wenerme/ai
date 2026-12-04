@@ -15,11 +15,11 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-d
+![DeepSeek logo](https://examples.aig.cloudflare.com/provider-icons/deepseek/brand-6d09c070e1b529fe.svg)![DeepSeek logo](https://examples.aig.cloudflare.com/provider-icons/deepseek/brand-dark-b249645e0554d04c.svg)
 
 # DeepSeek V4 Pro
 
-Text Generation • deepseek
+Text Generation • DeepSeek
 
 Model ID
 
@@ -38,7 +38,16 @@ DeepSeek V4 Pro is a high-capability reasoning model from DeepSeek, served via F
 | Context Window [↗](https://developers.cloudflare.com/workers-ai/platform/glossary/) | 131,072 tokens |
 | More information | [link ↗](https://api-docs.deepseek.com) |
 | Request formats | Chat Completions |
-| Pricing | <ul><li>Input (per 1M tokens)$1.74</li><li>Output (per 1M tokens)$3.48</li><li>Cached input (per 1M tokens)$0.145</li></ul> |
+
+## Providers
+
+These providers serve this model, in order of preference. To choose providers for a request, use the provider ID with [multi-provider routing](https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/).
+
+| Provider | ID | Input | Cached input | Output |
+| --- | --- | --- | --- | --- |
+| ![](https://examples.aig.cloudflare.com/provider-icons/fireworks/brand-1f5202febb0f2cc1.svg)![](https://examples.aig.cloudflare.com/provider-icons/fireworks/brand-dark-4642d443e4427089.svg) [Fireworks ↗](https://fireworks.ai/) | `fireworks` | $1.74 | $0.145 | $3.48 |
+
+Token prices are in USD per 1M tokens.
 
 ## Usage
 

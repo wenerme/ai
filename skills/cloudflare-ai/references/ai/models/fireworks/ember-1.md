@@ -15,7 +15,7 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-![Fireworks logo](https://developers.cloudflare.com/_astro/fireworks.CeRQXhcu.svg)
+![Fireworks logo](https://examples.aig.cloudflare.com/provider-icons/fireworks/brand-1f5202febb0f2cc1.svg)![Fireworks logo](https://examples.aig.cloudflare.com/provider-icons/fireworks/brand-dark-4642d443e4427089.svg)
 
 # Ember-1
 
@@ -41,7 +41,16 @@ Fireworks' Ember-1 is a specialized long-context multimodal reasoning model buil
 | More information | [link ↗](https://fireworks.ai/models/fireworks/ember-1) |
 | Zero data retention | Yes |
 | Request formats | Chat Completions, Responses |
-| Pricing | <ul><li>Input (per 1M tokens)$3.00</li><li>Cached input (per 1M tokens)$0.30</li><li>Output (per 1M tokens)$15.00</li></ul> |
+
+## Providers
+
+These providers serve this model, in order of preference. To choose providers for a request, use the provider ID with [multi-provider routing](https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/).
+
+| Provider | ID | Input | Cached input | Output |
+| --- | --- | --- | --- | --- |
+| ![](https://examples.aig.cloudflare.com/provider-icons/fireworks/brand-1f5202febb0f2cc1.svg)![](https://examples.aig.cloudflare.com/provider-icons/fireworks/brand-dark-4642d443e4427089.svg) [Fireworks ↗](https://fireworks.ai/) | `fireworks` | $3.00 | $0.30 | $15.00 |
+
+Token prices are in USD per 1M tokens.
 
 ## Usage
 

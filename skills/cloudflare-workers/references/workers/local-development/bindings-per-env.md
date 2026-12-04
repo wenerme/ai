@@ -43,6 +43,7 @@ image: https://developers.cloudflare.com/workers/local-development/bindings-per-
 | **R2** | ✅ | ✅ |
 | **Rate Limiting** | ✅ | ❌ |
 | **Service Bindings (multiple Workers)** | ✅ | ✅ |
+| **Stream** | ✅ <sup>[7](#user-content-fn-7)</sup> | ✅ |
 | **Vectorize** | ❌ | ✅ |
 | **Workflows** | ✅ | ❌ <sup>[2](#user-content-fn-2)</sup> |
 
@@ -74,6 +75,7 @@ Supported only in [`wrangler dev --remote`](https://developers.cloudflare.com/wo
 | **R2** | ✅ |
 | **Rate Limiting** | ✅ |
 | **Service Bindings (multiple Workers)** | ✅ |
+| **Stream** | ✅ |
 | **Vectorize** | ✅ |
 | **Workflows** | ❌ |
 
@@ -85,6 +87,7 @@ Supported only in [`wrangler dev --remote`](https://developers.cloudflare.com/wo
 4. Set `localConnectionString` to connect directly to a database without Hyperdrive. Set `remote: true` to use your deployed configuration. Refer to [Hyperdrive local development](https://developers.cloudflare.com/hyperdrive/configuration/local-development/). [↩](#user-content-fnref-5)
 5. Local simulation supports [image metadata and a subset of transformations](https://developers.cloudflare.com/images/optimization/binding/#interact-with-your-images-binding-locally). Set `remote: true` for the full Images API. [↩](#user-content-fnref-4)
 6. `remote: true` does not make Queue producer bindings send to deployed queues in local development. Messages stay in the [local Queues environment](https://developers.cloudflare.com/queues/configuration/local-development/). [↩](#user-content-fnref-6)
+7. Local simulation stores videos without transcoding them and does not support `createDirectUpload()`. Refer to [Stream binding local development](https://developers.cloudflare.com/stream/manage-video-library/bindings/#local-development) for other limitations. [↩](#user-content-fnref-7)
 
 Was this helpful?
 

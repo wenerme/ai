@@ -630,6 +630,12 @@ Audit event types belong to the following product categories.
 | [`integration_deleted`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271255) | An integration is deleted from its settings page. | Yes | GitLab [19.7](https://gitlab.com/gitlab-org/gitlab/-/work_items/629838) | Project, Group, Instance |
 | [`integration_updated`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271255) | An integration is updated from its settings page or the REST API. | Yes | GitLab [19.7](https://gitlab.com/gitlab-org/gitlab/-/work_items/629838) | Project, Group, Instance |
 
+### Job artifacts
+
+| Type name | Event triggered when | Saved to database | Introduced in | Scope |
+|:----------|:---------------------|:------------------|:--------------|:------|
+| [`job_artifact_deleted`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/274471) | A user deletes a job artifact through the UI or API | Yes | GitLab [19.8](https://gitlab.com/gitlab-org/gitlab/-/issues/517561) | Project |
+
 ### Knowledge graph
 
 | Type name | Event triggered when | Saved to database | Introduced in | Scope |

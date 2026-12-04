@@ -1020,6 +1020,31 @@ To update the `default` plan of one of these limits, in the
   Plan.default.actual_limits.update!(project_ci_variables: 10000)
   ```
 
+#### Count limits per plan
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/613420) in GitLab 19.7 [with feature flags](../feature_flags/_index.md) named `ci_project_variable_limits` and `ci_group_variable_limits`. Enabled by default.
+
+> [!flag]
+> The availability of this feature is controlled by a feature flag.
+> For more information, see the history.
+
+Groups and projects also have a count limit for each plan. GitLab checks this limit each time
+a new variable is created, in addition to the limits above. If the group or project already
+holds the limit, the new variable is not created.
+
+To configure these limits:
+
+1. In the upper-right corner, select .
+1. In the left sidebar, select  > .
+1. Expand .
+1. Under , set a value for
+   or .
+1. Select **Save Default limits**.
+
+These limits are not set by default. Set them to `0` to disable them.
+
+You can also set these limits by using the [Plan limits API](../../api/plan_limits.md).
+
 ### Maximum file size per type of artifact
 
 - `ci_max_artifact_size_jacoco` limit [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/159696) in GitLab 17.3

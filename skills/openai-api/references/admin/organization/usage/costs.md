@@ -24,9 +24,9 @@ Get costs details for the organization.
 
   End time (Unix seconds) of the query time range, exclusive.
 
-- `group_by: optional array of "project_id" or "user_id" or "line_item" or 2 more`
+- `group_by: optional array of "project_id" or "user_id" or "line_item" or 3 more`
 
-  Group the costs by the specified fields. Supported fields include `project_id`, `user_id`, `line_item`, `api_key_id`, and `api_source`. Support for combining `user_id` with `project_id` grouping or the `project_ids` filter depends on the organization and requested time range. Unsupported combinations return HTTP 400. When grouped by `api_source`, results use `agents_api` for attributed Agents API activity and `unlabeled` for all other activity. Without source grouping, `api_source` is null.
+  Group the costs by the specified fields. Supported fields include `project_id`, `user_id`, `line_item`, `api_key_id`, `api_source`, and `completion_window`. Support for combining `user_id` with `project_id` grouping or the `project_ids` filter depends on the organization and requested time range. Unsupported combinations return HTTP 400. When grouped by `api_source`, results use `agents_api` for attributed Agents API activity and `unlabeled` for all other activity. Without source grouping, `api_source` is null. When grouped by `completion_window`, results use `2h`, `8h`, or `unlabeled` when no known or applicable window is available. Without window grouping, `completion_window` is null. Unlabeled does not imply Standard traffic. The field may be omitted when completion-window reporting is unavailable. Batch's 24h window and legacy Flex scheduling are not included. Existing line item names and exact-name filters are unchanged. Keep the same grouping and filters when following `next_page`.
 
   - `"project_id"`
 
@@ -37,6 +37,8 @@ Get costs details for the organization.
   - `"api_key_id"`
 
   - `"api_source"`
+
+  - `"completion_window"`
 
 - `limit: optional integer (default: 7)`
 
@@ -64,7 +66,7 @@ Get costs details for the organization.
 
     - `"bucket"`
 
-  - `results: array of object { amount, line_item, object, 8 more }`
+  - `results: array of object { amount, line_item, object, 9 more }`
 
     - `amount: object { currency, value }`
 
@@ -85,6 +87,16 @@ Get costs details for the organization.
     - `api_source: optional string or null`
 
       API source (agents_api or unlabeled) when grouped by api_source; otherwise null. Unlabeled includes records without published source attribution.
+
+    - `completion_window: optional "2h" or "8h" or "unlabeled" or null`
+
+      The background completion window for this result. When group_by includes completion_window, the value is 2h, 8h, or unlabeled if the window is unknown or does not apply. Otherwise, the value is null.
+
+      - `"2h"`
+
+      - `"8h"`
+
+      - `"unlabeled"`
 
     - `model: optional string or null`
 
@@ -156,6 +168,7 @@ curl "https://api.openai.com/v1/organization/costs?start_time=0" \
           "project_id": "project_id",
           "api_key_id": "api_key_id",
           "api_source": "api_source",
+          "completion_window": "2h",
           "model": "model",
           "quantity": 0,
           "quantity_unit": "tokens",

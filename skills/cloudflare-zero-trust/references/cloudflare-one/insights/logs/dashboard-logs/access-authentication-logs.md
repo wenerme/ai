@@ -30,7 +30,7 @@ Cloudflare Access logs an authentication event whenever a user or service attemp
 
 [Identity-based authentication](#identity-based-authentication) refers to login attempts that were evaluated based on who the user is — for example, their email address, identity provider (IdP) group, SAML group, or OIDC claim.
 
-[Non-identity authentication](#non-identity-authentication) refers to login attempts that were evaluated based on context rather than user identity — for example, IP address, device posture, country, valid certificate, or service token.
+[Non-identity authentication](#non-identity-authentication) refers to requests allowed by a **Service Auth** policy. These policies can check service tokens, client certificates, IP addresses, country, or device posture.
 
 Note
 
@@ -55,7 +55,7 @@ To view logs for identity-based authentication events:
    Querying for fewer fields improves log loading performance.
 4. Select an individual timestamp to investigate the event in more detail.
 
-The [Access authentication logs](https://developers.cloudflare.com/api/resources/zero_trust/subresources/access/subresources/logs/subresources/access_requests/methods/list/) API endpoint provides a custom URL to export audit log events for your account.
+The [Access authentication logs](https://developers.cloudflare.com/api/resources/zero_trust/subresources/access/subresources/logs/subresources/access_requests/methods/list/) API endpoint returns authentication events for your account.
 
 <details>
 
@@ -139,7 +139,18 @@ Cloudflare Access logs the following information when the user authenticates to 
 
 ### Non-identity authentication
 
-To retrieve logs for non-identity authentication events, use the [GraphQL Analytics API](https://developers.cloudflare.com/analytics/graphql-api/tutorials/querying-access-login-events/). These logs are not available in the Cloudflare One dashboard.
+To include non-identity authentication events in the dashboard:
+
+1. Open the [Access authentication log viewer](#view-access-authentication-logs).
+2. Set the **Service auth logs** filter to **Show service auth logs**.
+
+This includes non-identity events alongside identity-based events. The default **Hide service auth logs** setting excludes non-identity events.
+
+The [Access authentication logs API](https://developers.cloudflare.com/api/resources/zero_trust/subresources/access/subresources/logs/subresources/access_requests/methods/list/) includes non-identity events by default. To exclude them, set `non_identity=false`.
+
+Blocked non-identity events
+
+The dashboard and the Access authentication logs REST API usually do not show blocked non-identity events. Some blocked service-token requests are included. To retrieve blocked non-identity events, use the [GraphQL Analytics API](https://developers.cloudflare.com/analytics/graphql-api/tutorials/querying-access-login-events/).
 
 ## Per-request logs
 
@@ -155,30 +166,17 @@ When a user requests a URL, Access appends the user identity from that token as 
 
 ```json
 {
-   "ClientIP": "198.51.100.206",
-   "ClientRequestHost": "jira.widgetcorp.tech",
-   "ClientRequestMethod": "GET",
-   "ClientRequestURI": "/secure/Dashboard/jspa",
-   "ClientRequestUserAgent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_14_6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/78.0.3904.87 Safari/537.36",
-   "EdgeEndTimestamp": "2019-11-10T09:51:07Z",
-   "EdgeResponseBytes": 4600,
-   "EdgeResponseStatus": 200,
-   "EdgeStartTimestamp": "2019-11-10T09:51:07Z",
-   "RayID": "5y1250bcjd621y99",
-   "RequestHeaders":{"cf-access-user":"srhea"}
-},
-{
-   "ClientIP": "198.51.100.206",
-   "ClientRequestHost": "jira.widgetcorp.tech",
-   "ClientRequestMethod": "GET",
-   "ClientRequestURI": "/browse/EXP-12",
-   "ClientRequestUserAgent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_14_6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/78.0.3904.87 Safari/537.36",
-   "EdgeEndTimestamp": "2019-11-10T09:51:27Z",
-   "EdgeResponseBytes": 4570,
-   "EdgeResponseStatus": 200,
-   "EdgeStartTimestamp": "2019-11-10T09:51:27Z",
-   "RayID": "yzrCqUhRd6DVz72a",
-   "RequestHeaders":{"cf-access-user":"srhea"}
+	"ClientIP": "198.51.100.206",
+	"ClientRequestHost": "jira.widgetcorp.tech",
+	"ClientRequestMethod": "GET",
+	"ClientRequestURI": "/secure/Dashboard/jspa",
+	"ClientRequestUserAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_14_6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/78.0.3904.87 Safari/537.36",
+	"EdgeEndTimestamp": "2019-11-10T09:51:07Z",
+	"EdgeResponseBytes": 4600,
+	"EdgeResponseStatus": 200,
+	"EdgeStartTimestamp": "2019-11-10T09:51:07Z",
+	"RayID": "5d1250bcad621d99",
+	"RequestHeaders": { "cf-access-user": "srhea" }
 }
 ```
 
@@ -197,5 +195,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/insights/logs/dashboard-logs/access-authentication-logs/#page","headline":"Access authentication logs","description":"Use Access authentication logs to review authentication events and requests to protected URI paths and infrastructure targets.","url":"https://developers.cloudflare.com/cloudflare-one/insights/logs/dashboard-logs/access-authentication-logs/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/insights/logs/dashboard-logs/access-authentication-logs/og.png?v=e05c69232a0e1c37","dateModified":"2026-05-01","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Logging"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/insights/logs/dashboard-logs/access-authentication-logs/#page","headline":"Access authentication logs","description":"Use Access authentication logs to review authentication events and requests to protected URI paths and infrastructure targets.","url":"https://developers.cloudflare.com/cloudflare-one/insights/logs/dashboard-logs/access-authentication-logs/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/insights/logs/dashboard-logs/access-authentication-logs/og.png?v=e05c69232a0e1c37","dateModified":"2026-12-03","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Logging"]}
 ```

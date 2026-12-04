@@ -15,11 +15,11 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-l
+![Lightricks logo](https://examples.aig.cloudflare.com/provider-icons/lightricks/brand-0e1fe45fb5742ffa.svg)![Lightricks logo](https://examples.aig.cloudflare.com/provider-icons/lightricks/brand-dark-29f56d8b6b5fda6f.svg)
 
 # LTX-2 Retake
 
-video-to-video • lightricks
+video-to-video • Lightricks
 
 Model ID
 
@@ -36,7 +36,14 @@ LTX-2 Retake re-generates a chosen section of an existing video from a text prom
 | Model Info | |
 | --- | --- |
 | More information | [link ↗](https://docs.ltx.io/models/ltx-2-3) |
-| Pricing | <ul><li>Default (per second)$0.10</li><li>@1080p (per second)$0.10</li></ul> |
+
+## Providers
+
+These providers serve this model, in order of preference. To choose providers for a request, use the provider ID with [multi-provider routing](https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/).
+
+| Provider | ID | Pricing |
+| --- | --- | --- |
+| ![](https://examples.aig.cloudflare.com/provider-icons/lightricks/brand-0e1fe45fb5742ffa.svg)![](https://examples.aig.cloudflare.com/provider-icons/lightricks/brand-dark-29f56d8b6b5fda6f.svg) [Lightricks ↗](https://www.lightricks.com/) | `lightricks` | <ul><li>Default (per second): $0.10</li><li>@1080p (per second): $0.10</li></ul> |
 
 ## Usage
 

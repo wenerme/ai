@@ -28,7 +28,7 @@ const response = await agent.generate("Hello!");
 
 // Stream a response
 const stream = await agent.stream("Tell me a story");
-for await (const chunk of stream) {
+for await (const chunk of stream.textStream) {
   console.log(chunk);
 }
 ```
@@ -180,8 +180,8 @@ for await (const chunk of stream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 393216,
-    "inputCost": 0.888188,
-    "outputCost": 1.5082
+    "inputCost": 0.74543,
+    "outputCost": 1.5087
   },
   {
     "model": "huggingface/deepseek-ai/DeepSeek-V4-Pro-0813",
@@ -204,7 +204,7 @@ for await (const chunk of stream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 384000,
-    "inputCost": 0.051,
+    "inputCost": 0.0505,
     "outputCost": 0.48
   },
   {
@@ -527,7 +527,7 @@ for await (const chunk of stream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1048576,
-    "maxOutput": 512000,
+    "maxOutput": 524288,
     "inputCost": 0.23,
     "outputCost": 0.96
   },
@@ -539,9 +539,9 @@ for await (const chunk of stream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1048576,
-    "maxOutput": 512000,
-    "inputCost": 0.11,
-    "outputCost": 0.44
+    "maxOutput": 524288,
+    "inputCost": 0.135,
+    "outputCost": 0.54
   },
   {
     "model": "huggingface/mistralai/Mistral-Large-4-1T-A52B",
@@ -612,8 +612,8 @@ for await (const chunk of stream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 1048576,
-    "inputCost": 1.24,
-    "outputCost": 6.2
+    "inputCost": 1.34,
+    "outputCost": 6.7
   },
   {
     "model": "huggingface/NousResearch/Hermes-4-405B",
@@ -996,8 +996,8 @@ for await (const chunk of stream) {
     "reasoning": true,
     "contextWindow": 262144,
     "maxOutput": 65536,
-    "inputCost": 0.1,
-    "outputCost": 0.89
+    "inputCost": 0.114,
+    "outputCost": 0.856
   },
   {
     "model": "huggingface/Qwen/Qwen3.8-2.4T-A95B",
@@ -1200,8 +1200,8 @@ for await (const chunk of stream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 131072,
-    "inputCost": 0.14,
-    "outputCost": 0.28
+    "inputCost": 0.0625,
+    "outputCost": 0.2
   },
   {
     "model": "huggingface/XiaomiMiMo/MiMo-V2.6-Pro-RL",
@@ -1296,8 +1296,8 @@ for await (const chunk of stream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 131072,
-    "inputCost": 0.0375,
-    "outputCost": 0.125
+    "inputCost": 0.0356,
+    "outputCost": 0.0815
   }
 ]}
 />
@@ -1314,6 +1314,7 @@ import { Agent } from "@mastra/core/agent";
 const agent = new Agent({
   id: "custom-agent",
   name: "custom-agent",
+  instructions: "You are a helpful assistant",
   model: {
     url: "https://router.huggingface.co/v1",
     id: "huggingface/Amazon-FMR/Ergo",
@@ -1333,8 +1334,9 @@ import { Agent } from "@mastra/core/agent";
 const agent = new Agent({
   id: "dynamic-agent",
   name: "Dynamic Agent",
+  instructions: "You are a helpful assistant",
   model: ({ requestContext }) => {
-    const useAdvanced = requestContext.task === "complex";
+    const useAdvanced = requestContext.get("task") === "complex";
     return useAdvanced
       ? "huggingface/zai-org/GLM-5.3-Flash"
       : "huggingface/Amazon-FMR/Ergo";

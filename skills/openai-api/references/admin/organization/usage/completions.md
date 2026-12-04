@@ -32,9 +32,9 @@ Get completions usage details for the organization.
 
   End time (Unix seconds) of the query time range, exclusive.
 
-- `group_by: optional array of "project_id" or "user_id" or "api_key_id" or 4 more`
+- `group_by: optional array of "project_id" or "user_id" or "api_key_id" or 5 more`
 
-  Group the usage data by the specified fields. Support fields include `project_id`, `user_id`, `api_key_id`, `model`, `batch`, `service_tier`, `api_source` or any combination of them. When grouped by `api_source`, results use `agents_api` for attributed Agents API activity and `unlabeled` for all other activity. Without source grouping, `api_source` is null.
+  Group the usage data by the specified fields. Support fields include `project_id`, `user_id`, `api_key_id`, `model`, `batch`, `service_tier`, `api_source`, `completion_window` or any combination of them. When grouped by `api_source`, results use `agents_api` for attributed Agents API activity and `unlabeled` for all other activity. Without source grouping, `api_source` is null. When grouped by `completion_window`, results use `2h`, `8h`, or `unlabeled` when no known or applicable window is available. Without window grouping, `completion_window` is null. Unlabeled does not imply Standard traffic. The field may be omitted when completion-window reporting is unavailable. Completion window is separate from `service_tier`; Batch's 24h window and legacy Flex scheduling are not included. Keep the same grouping and filters when following `next_page`.
 
   - `"project_id"`
 
@@ -49,6 +49,8 @@ Get completions usage details for the organization.
   - `"service_tier"`
 
   - `"api_source"`
+
+  - `"completion_window"`
 
 - `limit: optional integer`
 
@@ -84,9 +86,9 @@ Get completions usage details for the organization.
 
     - `"bucket"`
 
-  - `results: array of OrganizationUsageCompletionsResult { input_tokens, num_model_requests, object, 22 more }  or OrganizationUsageEmbeddingsResult { input_tokens, num_model_requests, object, 4 more }  or OrganizationUsageModerationsResult { input_tokens, num_model_requests, object, 4 more }  or 8 more`
+  - `results: array of OrganizationUsageCompletionsResult { input_tokens, num_model_requests, object, 23 more }  or OrganizationUsageEmbeddingsResult { input_tokens, num_model_requests, object, 4 more }  or OrganizationUsageModerationsResult { input_tokens, num_model_requests, object, 4 more }  or 8 more`
 
-    - `OrganizationUsageCompletionsResult object { input_tokens, num_model_requests, object, 22 more }`
+    - `OrganizationUsageCompletionsResult object { input_tokens, num_model_requests, object, 23 more }`
 
       The aggregated completions usage details of the specific time bucket.
 
@@ -121,6 +123,14 @@ Get completions usage details for the organization.
       - `batch: optional boolean or null`
 
         When `group_by=batch`, this field tells whether the grouped usage result is batch or not.
+
+      - `completion_window: optional "2h" or "8h" or "unlabeled" or null`
+
+        - `"2h"`
+
+        - `"8h"`
+
+        - `"unlabeled"`
 
       - `input_audio_tokens: optional integer`
 

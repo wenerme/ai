@@ -15,7 +15,7 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-![Deepgram logo](https://developers.cloudflare.com/_astro/deepgram.DQ57H7UQ.svg)
+![Deepgram logo](https://examples.aig.cloudflare.com/provider-icons/deepgram/brand-a16816b93d7779c3.svg)![Deepgram logo](https://examples.aig.cloudflare.com/provider-icons/deepgram/brand-dark-dd1f5908a1397925.svg)
 
 # aura-2-es
 

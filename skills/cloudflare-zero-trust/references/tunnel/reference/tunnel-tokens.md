@@ -25,8 +25,14 @@ To get the token for a remotely-managed tunnel:
 
 1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Networking** > **Tunnels**. [Go to **Tunnels** ↗](https://dash.cloudflare.com/?to=/:account/tunnels)
 2. Select your tunnel.
-3. Select **Add a replica**.
-4. Copy the `cloudflared` installation command into a text editor (do not run the command). The token is the `eyJ...` string.
+3. On the **Overview** tab, go to the **Tunnel token** card. The token is masked by default.
+4. Copy the token. You can also reveal it to view the `eyJ...` string.
+
+```sh
+cf tunnels token get <TUNNEL_ID> | jq -r '.'
+```
+
+To find the tunnel ID, run `cf tunnels list --tun-types cfd_tunnel --is-deleted false`.
 
 <details>
 
@@ -58,8 +64,10 @@ Rotate tokens regularly to reduce the risk of compromise. For tunnels with multi
 
 1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Networking** > **Tunnels**. [Go to **Tunnels** ↗](https://dash.cloudflare.com/?to=/:account/tunnels)
 2. Select your tunnel.
-3. Select **Rotate token**. After rotating the token, `cloudflared` cannot establish new connections with the old token. Existing connectors remain active until restarted.
-4. Select **Add replica** and copy the new `cloudflared` installation command.
+3. On the **Overview** tab, in the **Tunnel token** card, select **Rotate token**.
+4. Select **Rotate token** to confirm, then copy the new token from the dialog.
+
+   After rotating the token, `cloudflared` cannot establish new connections with the old token. Replicas that are already connected stay active until they restart or are disconnected.
 5. On each replica, reinstall the `cloudflared` service using the new token:
 
    ```sh
@@ -75,7 +83,36 @@ Rotate a compromised token
 
 </summary>
 
-If your tunnel token is compromised, immediately <a href="#rotate-a-token">rotate the token</a>, then force-disconnect all existing connections:
+If your tunnel token is compromised, rotate the token and disconnect every replica at the same time. Traffic through the tunnel stops until you reinstall your replicas with the new token.
+
+1. In the <a href="https://dash.cloudflare.com/">Cloudflare dashboard ↗︎</a>, go to **Networking** &gt; **Tunnels**.<a href="https://dash.cloudflare.com/?to=/:account/tunnels">Go to **Tunnels** ↗</a>
+2. Select your tunnel.
+3. On the **Overview** tab, in the **Tunnel token** card, select **Rotate token**.
+4. Select **Also disconnect existing replicas**, then select **Rotate token** to confirm.
+5. Copy the new token from the dialog, and reinstall the <code>cloudflared</code> service on all replicas using the new token.
+
+To do the same with the Cloudflare CLI or the API:
+
+1. Rotate the token by setting a new tunnel secret:
+
+   ```sh
+   cf tunnels edit <TUNNEL_ID> --tunnel-secret "$(openssl rand -base64 32)"
+   ```
+
+2. Disconnect every replica:
+
+   ```sh
+   cf tunnels connections cleanup <TUNNEL_ID>
+   ```
+
+   To disconnect a single replica, add <code>--client-id &lt;CONNECTOR_ID&gt;</code>.
+3. Get the new token, and reinstall the <code>cloudflared</code> service on all replicas using the new token:
+
+   ```sh
+   cf tunnels token get <TUNNEL_ID> | jq -r '.'
+   ```
+
+<a href="https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/remote-tunnel-permissions/#rotate-a-token-without-service-disruption">Rotate the token</a>, then disconnect every replica:
 
 <details>
 
@@ -101,7 +138,7 @@ curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/cfd_tunnel/$TUNN
 	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
 ```
 
-Then reinstall the <code>cloudflared</code> service on all replicas using the new token.
+To disconnect replicas without rotating the token, refer to <a href="https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/remote-tunnel-permissions/#disconnect-replicas">Disconnect replicas</a>.
 
 </details>
 
@@ -114,5 +151,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/tunnel/reference/tunnel-tokens/#page","headline":"Tunnel tokens","description":"Manage tunnel authentication tokens for remote and local tunnels.","url":"https://developers.cloudflare.com/tunnel/reference/tunnel-tokens/","inLanguage":"en","image":"https://developers.cloudflare.com/tunnel/reference/tunnel-tokens/og.png?v=59eed121404bf998","dateModified":"2026-09-11","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Authentication"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/tunnel/reference/tunnel-tokens/#page","headline":"Tunnel tokens","description":"Manage tunnel authentication tokens for remote and local tunnels.","url":"https://developers.cloudflare.com/tunnel/reference/tunnel-tokens/","inLanguage":"en","image":"https://developers.cloudflare.com/tunnel/reference/tunnel-tokens/og.png?v=59eed121404bf998","dateModified":"2026-12-03","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Authentication"]}
 ```

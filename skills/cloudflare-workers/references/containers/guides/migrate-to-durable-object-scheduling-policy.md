@@ -35,32 +35,32 @@ If the existing Durable Objects contain data, design an application-specific tra
 
 ## Configuration changes
 
-Map the existing application configuration to its `durable_object` equivalent:
+Map the existing application configuration to its `durable_object` (`schedulingPolicy: "durable-object"` in `cloudflare.config.ts`) equivalent:
 
 | `default` policy | `durable_object` policy |
 | --- | --- |
 | `image` (Dockerfile path) | `dockerfile` on a named `images` entry, selected with `ctx.container.start()` |
-| `image` (registry reference) | `image` on a named `images` entry. Must be a digest-pinned reference in the Cloudflare managed registry |
-| `image_build_context` | `build_context` on the named image |
-| `image_vars` | `build_vars` on the named image |
-| `instance_type` | The `instance` option in `ctx.container.start()`. Refer to [Instance size changes](#instance-size-changes) |
-| `max_instances` | Not supported. Running instances count toward [account limits](https://developers.cloudflare.com/containers/platform/limits/#account-limits). Enforce any per-application cap in application code |
+| `image` (registry reference) | `reference` (`image` in Wrangler) on a named `images` entry. Must be a digest-pinned reference in the Cloudflare managed registry |
+| `image.buildContext` (`image_build_context` in Wrangler) | `buildContext` (`build_context` in Wrangler) on the named image |
+| `image.buildVars` (`image_vars` in Wrangler) | `buildVars` (`build_vars` in Wrangler) on the named image |
+| `instanceType` (`instance_type` in Wrangler) | The `instance` option in `ctx.container.start()`. Refer to [Instance size changes](#instance-size-changes) |
+| `maxInstances` (`max_instances` in Wrangler) | Not supported. Running instances count toward [account limits](https://developers.cloudflare.com/containers/platform/limits/#account-limits). Enforce any per-application cap in application code |
 | Application-wide image rollouts | Application code that stops and starts each Container |
-| `observability` | Keep in Wrangler configuration, subject to `durable_object` restrictions |
-| `unsafe.configuration.experimental_flags` | Keep in Wrangler configuration |
-| `ssh` and `authorized_keys` | Keep in Wrangler configuration |
+| `observability` | Keep in configuration, subject to `durable_object` restrictions |
+| `unsafe.configuration.experimental_flags` | Keep in configuration |
+| `ssh` and `authorizedKeys` (`authorized_keys` in Wrangler) | Keep in configuration |
 | Placement constraints, rollout settings, `wrangler_ssh`, and `trusted_user_ca_keys` | Not supported on the replacement application |
 
-For the complete field compatibility list, refer to [Wrangler configuration](https://developers.cloudflare.com/workers/wrangler/configuration/#containers).
+For the complete field compatibility list, refer to [Programmatic configuration (`cloudflare.config.ts`)](https://developers.cloudflare.com/cf/projects/cloudflare-config/#attach-a-container) and [Wrangler configuration](https://developers.cloudflare.com/workers/wrangler/configuration/#containers).
 
 ### Instance size changes
 
-With the `durable_object` policy, you set the instance size with the `instance` option of `ctx.container.start()` instead of `instance_type` in Wrangler configuration. `instance` accepts `lite`, `basic`, `standard-1`, `standard-2`, `standard-3`, and `standard-4`. If your existing application uses one of the following `instance_type` values, choose a replacement:
+With the `durable_object` policy, you set the instance size with the `instance` option of `ctx.container.start()` instead of `instanceType` (`instance_type` in Wrangler) in configuration. `instance` accepts `lite`, `basic`, `standard-1`, `standard-2`, `standard-3`, and `standard-4`. If your existing application uses one of the following legacy values, choose a replacement:
 
 - `dev`: Use `lite`.
 - `standard`: Use `standard-1`.
 
-Custom instance objects use camel case at runtime. Rename `memory_mib` to `memoryMib` and `disk_mb` to `diskMb`. Refer to [Choose an instance size at runtime](https://developers.cloudflare.com/containers/configuration/scheduling-policy/#choose-an-instance-size-at-runtime).
+Custom instance objects use camel case at runtime (`memoryMib` and `diskMb`), matching `cloudflare.config.ts`. If migrating from Wrangler configuration, rename `memory_mib` to `memoryMib` and `disk_mb` to `diskMb`. Refer to [Choose an instance size at runtime](https://developers.cloudflare.com/containers/configuration/scheduling-policy/#choose-an-instance-size-at-runtime).
 
 For custom instance minimums and maximums, refer to [Custom Instance Types](https://developers.cloudflare.com/containers/platform/limits/#custom-instance-types).
 
@@ -68,27 +68,79 @@ For custom instance minimums and maximums, refer to [Custom Instance Types](http
 
 1. **Add a new Durable Object class and Container application.**
 
-   You cannot move the existing application by changing its `scheduling_policy` to `durable_object`, because the scheduling policy cannot be changed after creation. You also cannot reuse the existing Durable Object class, because each Durable Object namespace attaches to one Container application.
+   You cannot move the existing application by changing its scheduling policy to `durable_object` ( `"durable-object"` in `cloudflare.config.ts`), because the scheduling policy cannot be changed after creation. You also cannot reuse the existing Durable Object class, because each Durable Object namespace attaches to one Container application.
 
    Caution
 
-   Do not change `scheduling_policy` on the existing Container entry. `wrangler deploy` deploys the new Worker version before it configures the Container application. The deploy then fails with the new Worker code already live and no `durable_object` application behind it.
+   Do not change the scheduling policy on the existing Container entry. Deploying activates the new Worker version before it configures the Container application. The deploy then fails with the new Worker code already live and no `durable_object` application behind it.
 
-   Instead, add all of the following to the Wrangler configuration:
-   - A new SQLite-backed Durable Object class.
-   - A Durable Object binding for the new class.
-   - A new Container entry with `"scheduling_policy": "durable_object"`, a different `name`, and `class_name` set to the new class.
+   Instead, add a new SQLite-backed Durable Object class and a new Container entry using the `durable_object` scheduling policy with a different `name`, attached to the new class (and, in Wrangler, a Durable Object binding for the new class).
 
-   Leave the existing Container entry, Durable Object class, and binding unchanged so that you can route traffic back to them. Changing the existing entry's `name` or `class_name` can cause Wrangler to create a new application instead of updating the existing one.
+   Leave the existing Container entry and Durable Object class unchanged so that you can route traffic back to them. Changing the existing entry's `name` or class can cause the CLI to create a new application instead of updating the existing one.
 
-   The following example uses `exports`. If the Worker uses the legacy `migrations` array, add a new migration with `new_sqlite_classes: ["DurableSandbox"]` instead.
+   The following example uses `exports`. If a Wrangler project uses the legacy `migrations` array, add a new migration with `new_sqlite_classes: ["DurableSandbox"]` instead.
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   *cloudflare.config.tsts*
+
+
+
+   ```ts
+   import { defineConfig, defineContainer, exports } from "cf/config";
+   import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+   // Existing application. Keep this entry unchanged.
+   const sandbox = defineContainer({
+   	name: "sandbox",
+   	image: { dockerfile: "./container/Dockerfile" },
+   	instanceType: "standard-2",
+   	maxInstances: 10,
+   });
+
+   // Replacement application.
+   const durableSandbox = defineContainer({
+   	name: "sandbox-durable-object",
+   	schedulingPolicy: "durable-object",
+   	images: {
+   		base: {
+   			dockerfile: "./container/Dockerfile",
+   		},
+   	},
+   });
+
+   export default defineConfig({
+   	worker: {
+   		name: "sandbox-worker",
+   		entrypoint,
+   		// Set this to today's date
+   		compatibilityDate: "2026-12-04",
+   		exports: {
+   			Sandbox: exports.durableObject({
+   				storage: "sqlite",
+   				container: sandbox,
+   			}),
+   			DurableSandbox: exports.durableObject({
+   				storage: "sqlite",
+   				container: durableSandbox,
+   			}),
+   		},
+   	},
+   	containers: [sandbox, durableSandbox],
+   });
+   ```
+
+   Wrangler
 
    ```jsonc
    {
        "name": "sandbox-worker",
        "main": "src/index.ts",
        "upload_source_maps": true,
-       "compatibility_date": "2026-09-29",
+       // Set this to today's date
+       "compatibility_date": "2026-12-04",
        "containers": [
            // Existing application. Keep this entry unchanged.
            {
@@ -138,7 +190,8 @@ For custom instance minimums and maximums, refer to [Custom Instance Types](http
    name = "sandbox-worker"
    main = "src/index.ts"
    upload_source_maps = true
-   compatibility_date = "2026-09-29"
+   # Set this to today's date
+   compatibility_date = "2026-12-04"
 
    [[containers]]
    class_name = "Sandbox"
@@ -226,7 +279,17 @@ For custom instance minimums and maximums, refer to [Custom Instance Types](http
    `ctx.container.start()` returns before the Container is ready to accept requests. Add an application-specific readiness check before sending traffic to the Container.
 3. **Deploy and validate the replacement application.**
 
-   Deploy both applications:npmyarnpnpm
+   Deploy both applications:
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   ```sh
+   cf deploy
+   ```
+
+   Wranglernpmyarnpnpm
 
    ```
    npx wrangler deploy
@@ -240,12 +303,26 @@ For custom instance minimums and maximums, refer to [Custom Instance Types](http
    pnpm wrangler deploy
    ```
 
-   Start a replacement Container without changing production routing, for example through a test-only route that uses the `DURABLE_SANDBOX` binding. Confirm that the image, instance size, environment, entrypoint, network access, and readiness behavior match the existing application.
+   Start a replacement Container without changing production routing, for example through a test-only route that uses the replacement Durable Object namespace. Confirm that the image, instance size, environment, entrypoint, network access, and readiness behavior match the existing application.
 4. **Cut traffic over to the replacement namespace.**
 
-   Update the Worker routing logic to resolve Container IDs through the replacement Durable Object binding. The same name resolves to a different Durable Object in each namespace. A Durable Object in the replacement namespace cannot access storage from the old namespace.
+   Update the Worker routing logic to resolve Container IDs through the replacement Durable Object namespace. The same name resolves to a different Durable Object in each namespace. A Durable Object in the replacement namespace cannot access storage from the old namespace.
 
-   Choose the binding per logical Container, not per request. If requests for the same name can reach both bindings, such as during a percentage-based rollout or a [gradual deployment](https://developers.cloudflare.com/workers/versions-and-deployments/gradual-deployments/), two Containers can run for one logical sandbox and their state can diverge. For example, record which namespace each sandbox uses and read that record when routing:
+   Choose the namespace per logical Container, not per request. If requests for the same name can reach both namespaces, such as during a percentage-based rollout or a [gradual deployment](https://developers.cloudflare.com/workers/versions-and-deployments/gradual-deployments/), two Containers can run for one logical sandbox and their state can diverge. For example, record which namespace each sandbox uses and read that record when routing:
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   ```ts
+   // isMigrated() is application code that reads a per-sandbox record.
+   const namespace = (await isMigrated(sandboxName))
+       ? ctx.exports.DurableSandbox
+       : ctx.exports.Sandbox;
+   const sandbox = namespace.getByName(sandboxName);
+   ```
+
+   Wrangler
 
    ```ts
    // isMigrated() is application code that reads a per-sandbox record.
@@ -258,14 +335,24 @@ For custom instance minimums and maximums, refer to [Custom Instance Types](http
    If Durable Object state must move, complete the application-specific transfer for each sandbox before routing it to the replacement namespace.
 5. **Observe the replacement application.**
 
-   Keep the old application, class, and binding during the observation period. To roll back, route traffic to the old Durable Object binding again.
+   Keep the old application and class during the observation period. To roll back, route traffic to the old Durable Object namespace again.
 
    Writes made after cutover stay in the replacement namespace. If the application accepts writes, plan how to reconcile that data before rolling back.
 6. **Delete the old Container application.**
 
-   After the rollback period, remove the old Container entry from the Wrangler configuration and the old routing path from the Worker code. Deploy the updated Worker. Keep the old Durable Object class and binding until you no longer need its stored data.
+   After the rollback period, remove the old Container entry from your configuration and the old routing path from the Worker code. Deploy the updated Worker. Keep the old Durable Object class until you no longer need its stored data.
 
-   Removing the entry from Wrangler configuration does not delete the existing Container application. List the applications and copy the old application ID:npmyarnpnpm
+   Removing the entry from configuration does not delete the existing Container application. List the applications and copy the old application ID:
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   ```sh
+   cf containers applications list
+   ```
+
+   Wranglernpmyarnpnpm
 
    ```
    npx wrangler containers list
@@ -279,7 +366,17 @@ For custom instance minimums and maximums, refer to [Custom Instance Types](http
    pnpm wrangler containers list
    ```
 
-   Delete the old application:npmyarnpnpm
+   Delete the old application:
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   ```sh
+   cf containers applications delete <OLD_APPLICATION_ID>
+   ```
+
+   Wranglernpmyarnpnpm
 
    ```
    npx wrangler containers delete <OLD_APPLICATION_ID>
@@ -313,5 +410,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/containers/guides/migrate-to-durable-object-scheduling-policy/#page","headline":"Migrate to the Durable Object scheduling policy","description":"Replace a Container application that uses the default scheduling policy with a Durable Object-managed application.","url":"https://developers.cloudflare.com/containers/guides/migrate-to-durable-object-scheduling-policy/","inLanguage":"en","image":"https://developers.cloudflare.com/containers/guides/migrate-to-durable-object-scheduling-policy/og.png?v=c4a9b833bc8d835b","dateModified":"2026-11-14","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/containers/guides/migrate-to-durable-object-scheduling-policy/#page","headline":"Migrate to the Durable Object scheduling policy","description":"Replace a Container application that uses the default scheduling policy with a Durable Object-managed application.","url":"https://developers.cloudflare.com/containers/guides/migrate-to-durable-object-scheduling-policy/","inLanguage":"en","image":"https://developers.cloudflare.com/containers/guides/migrate-to-durable-object-scheduling-policy/og.png?v=c4a9b833bc8d835b","dateModified":"2026-12-03","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

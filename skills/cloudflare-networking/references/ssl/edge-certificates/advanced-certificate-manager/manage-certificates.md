@@ -64,7 +64,10 @@ Deleting a certificate removes it from Cloudflare's network immediately. Cloudfl
 
 ## Restart validation
 
-To restart validation for a certificate in a `validation_timed_out` status, send a [PATCH request](https://developers.cloudflare.com/api/resources/ssl/subresources/certificate_packs/methods/edit/) to the API.
+The Cloudflare dashboard does not have a **Retry** or **Re-validate** button for Advanced Certificate Manager certificates. Use the API depending on your certificate's status:
+
+- **Pending Validation** — The certificate is waiting for DCV to complete. Use the [Edit SSL Certificate Pack Validation Method](https://developers.cloudflare.com/api/resources/ssl/subresources/verification/methods/edit/) endpoint with the same `validation_method` currently in use. Refer to [Request another DCV attempt](https://developers.cloudflare.com/ssl/edge-certificates/changing-dcv-method/troubleshooting/#request-another-dcv-attempt) for full instructions.
+- **Validation timed out** — Send a [PATCH request](https://developers.cloudflare.com/api/resources/ssl/subresources/certificate_packs/methods/edit/) to the API to restart validation.
 
 ---
 

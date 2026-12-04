@@ -15,11 +15,11 @@ image: https://developers.cloudflare.com/og-docs.png
 > Fetch the complete documentation index at: https://developers.cloudflare.com/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-![Kling AI logo](https://developers.cloudflare.com/_astro/kling.CbZKRtvH.svg)
+![Kling logo](https://examples.aig.cloudflare.com/provider-icons/kling/brand-06da8bf1b29bd7cf.svg)![Kling logo](https://examples.aig.cloudflare.com/provider-icons/kling/brand-dark-431151f95a678afc.svg)
 
 # Kling v2.6 Motion Control
 
-video-to-video • Kling AI
+video-to-video • Kling
 
 Model ID
 
@@ -37,7 +37,14 @@ Kling AI Motion Control 2.6 transfers a reference video's motion to a character 
 | --- | --- |
 | Terms and License | [link ↗](https://klingai.com/terms) |
 | More information | [link ↗](https://kling.ai/document-api/api/video/motion-control/2-6) |
-| Pricing | <ul><li>Default (per second)$0.07</li><li>@720p (per second)$0.07</li><li>@1080p (per second)$0.112</li></ul> |
+
+## Providers
+
+These providers serve this model, in order of preference. To choose providers for a request, use the provider ID with [multi-provider routing](https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/).
+
+| Provider | ID | Pricing |
+| --- | --- | --- |
+| ![](https://examples.aig.cloudflare.com/provider-icons/kling/brand-06da8bf1b29bd7cf.svg)![](https://examples.aig.cloudflare.com/provider-icons/kling/brand-dark-431151f95a678afc.svg) [Kling ↗](https://klingai.com/) | `klingai` | <ul><li>Default (per second): $0.07</li><li>@1080p (per second): $0.112</li><li>@720p (per second): $0.07</li></ul> |
 
 ## Usage
 
