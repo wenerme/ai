@@ -85,7 +85,7 @@ in your namespace.
 
 Prerequisites:
 
-- You must have the Owner role for the group.
+- The Owner role for the group.
 
 1. In the top bar, select **Search or go to** and find your group.
 1. In the left sidebar, select **Settings** > **Usage quotas**.

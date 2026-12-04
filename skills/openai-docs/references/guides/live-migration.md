@@ -687,7 +687,7 @@ Backend work may outlive the voice session. Persist its status in your applicati
 
 ### Keep typed input connected to your agent
 
-Keep typed input connected to your existing backend. Treat a typed correction as an update to the same task, and send relevant verified context to the voice session. See [Accept typed input](https://developers.openai.com/api/docs/guides/live-delegation#accept-typed-input) and [Keep updates accurate and useful](https://developers.openai.com/api/docs/guides/live-delegation#keep-updates-accurate-and-useful).
+Send typed values for a task to your existing backend. If the caller types a correction, update the same task and send [verified context](https://developers.openai.com/api/docs/guides/live-delegation#keep-updates-accurate-and-useful) back to the voice session. For conversational messages, you can [ask GPT-Live to reply aloud](https://developers.openai.com/api/docs/guides/live-delegation#accept-typed-input).
 
 ### Adapt text and speech safeguards
 

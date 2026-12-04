@@ -24,7 +24,7 @@ To set up SCIM on GitLab Self-Managed, see [Configure SCIM for GitLab Self-Manag
 
 Prerequisites:
 
-- [Group single sign-on](_index.md) must be configured.
+- [Group single sign-on](_index.md) configured.
 
 To configure GitLab SAML SSO SCIM:
 
@@ -47,12 +47,12 @@ The SAML application created during [single sign-on](_index.md) set up for Okta 
 
 Prerequisites:
 
-- You must use the Okta [Lifecycle Management](https://www.okta.com/products/lifecycle-management/) product. This
+- The [Okta Lifecycle Management](https://www.okta.com/products/lifecycle-management/) product. This
   product tier is required to use SCIM on Okta.
-- GitLab is configured.
-- SAML application for [Okta](https://developer.okta.com/docs/guides/build-sso-integration/saml2/main/) set up as
+- GitLab configured for SCIM.
+- The SAML application for [Okta](https://developer.okta.com/docs/guides/build-sso-integration/saml2/main/) set up as
   described in the [Okta setup notes](_index.md#okta).
-- Your Okta SAML setup matches the [configuration steps exactly](_index.md), especially the NameID configuration.
+- An Okta SAML setup that matches the [configuration steps](_index.md), especially the NameID configuration.
 
 To configure Okta for SCIM:
 

@@ -4,6 +4,8 @@
 
 Build a coding assistant that writes `tree.py`, runs it, and shows a directory tree. OpenAI manages the agent, its conversation, and the sandbox where it works.
 
+**[Start the Agents API training](https://developers.openai.com/api/training/agents-api)** to learn how to run an agent in separate sessions, connect tools, and debug results with traces.
+
 ## Prerequisites
 
 Create an [application API key](https://platform.openai.com/api-keys) in your OpenAI Platform project. Grant `api.agents.read` and `api.agents.write` for session operations, plus `api.responses.write` for model inference, then export it:

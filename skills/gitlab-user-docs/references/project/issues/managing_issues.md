@@ -378,6 +378,37 @@ The default issue closing pattern regex:
 \b((?:[Cc]los(?:e[sd]?|ing)|\b[Ff]ix(?:e[sd]|ing)?|\b[Rr]esolv(?:e[sd]?|ing)|\b[Ii]mplement(?:s|ed|ing)?)(:?) +(?:(?:issues? +)?%{issue_ref}(?:(?: *,? +and +| *,? *)?)|([A-Z][A-Z0-9_]+-\d+))+)
 ```
 
+#### Prevent negated keywords from closing issues
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273985) in GitLab 19.7 [with a feature flag](../../../administration/feature_flags/_index.md) named `ignore_negated_issue_closing_keywords`. Disabled by default.
+
+> [!flag]
+> The availability of this feature is controlled by a feature flag.
+> For more information, see the history.
+
+Prevent a closing keyword from closing issues when the keyword directly follows `not`, `cannot`,
+`never`, or a word that ends in `n't`.
+For example, `This doesn't fix #24` does not close `#24`.
+A single line break between the words has the same effect, but a blank line does not.
+Other phrasing, like `doesn't fully fix #24`, still closes the issue.
+
+The setting is off by default, so negated keywords still close issues until you turn it on.
+The setting covers merge requests and commits in your project, even for issues in other projects.
+The check also applies to a
+[custom issue closing pattern](../../../administration/issue_closing_pattern.md).
+
+Prerequisites:
+
+- The Maintainer or Owner role for the project.
+
+To ignore negated closing keywords:
+
+1. In the top bar, select  and find your project.
+1. In the left sidebar, select  > .
+1. Expand .
+1. Select the  checkbox.
+1. Select .
+
 #### Disable automatic issue closing
 
 You can turn off the automatic issue closing feature on a per-project basis

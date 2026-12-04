@@ -411,15 +411,19 @@ When working with group access and permissions, you might encounter the followin
 When you connect to the MCP server, you might get a `403 Forbidden` error that states
 `MCP server not enabled for any of your groups`.
 
-This issue can occur when you try to connect, and then create or join a top-level group that has MCP client access turned on.
-Your authorization result is cached, and creating or joining a group does not refresh the cache.
+On GitLab.com, this issue can occur when you try to connect, and then join a top-level group
+that has MCP client access turned on.
+Your authorization result is cached, and joining a group does not refresh the cache.
 The cached result can persist for up to one hour.
+To resolve the error sooner, a user with the Owner role for the top-level group can refresh the cache.
+
+If you create a top-level group, GitLab refreshes your cached access, so this issue doesn't occur.
 
 Prerequisites:
 
 - The Owner role for the top-level group.
 
-The workaround is to force the cache to refresh:
+To refresh the cache, change the MCP client access setting:
 
 1. In the top bar, select **Search or go to** and find your top-level group.
 1. In the left sidebar, select **Settings** > **General**.
@@ -427,10 +431,10 @@ The workaround is to force the cache to refresh:
 1. In the **MCP client access** section, clear the **Allow connection to GitLab** checkbox, and select **Save changes**.
 1. Select the **Allow connection to GitLab** checkbox again, and select **Save changes**.
 
-If you created or joined the group less than 10 minutes ago, wait until 10 minutes have passed before you connect again.
-If you connect sooner, the error can persist for up to another hour.
-
-For more information, see [issue 635444](https://gitlab.com/gitlab-org/gitlab/-/work_items/635444).
+GitLab refreshes the cached access for group members in a background job.
+The job usually runs in a few minutes, but it can be delayed for 10 minutes or more when GitLab is under heavy load.
+Wait a few minutes, then connect again.
+If you still get the error, wait a few more minutes and try again.
 
 ### Verify if access is blocked by IP restriction
 

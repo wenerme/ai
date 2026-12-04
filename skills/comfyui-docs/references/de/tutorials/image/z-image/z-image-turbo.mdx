@@ -1,0 +1,128 @@
+---
+title: "Z-Image-Turbo in ComfyUI: Text zu Bild in 8 Schritten"
+description: "Ein destilliertes 6B-Text-zu-Bild-Modell mit 8-Schritt-Rendering auf 16 GB VRAM und präziser chinesischer und englischer Textwiedergabe in ComfyUI."
+translationSourceHash: 1376890f
+translationFrom: tutorials/image/z-image/z-image-turbo.mdx
+translationBlockHashes:
+  "_intro": 7084d4ab
+  "Z-Image-Turbo text-to-image workflow": 7b08744f
+  "Z-Image-Turbo Fun Union ControlNet workflow": abab6a04
+---
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/HvaEsnyOfSw?si=bsOQzcL0vsPcaE83" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+**Z-Image (造相)** ist ein leistungsstarkes und hocheffizientes Modell zur Bilderzeugung mit **6B** Parametern, entwickelt vom Tongyi Lab von Alibaba. Es nutzt eine **Scalable Single-Stream DiT**-Architektur (S3-DiT), bei der Text, visuelle semantische Tokens und Bild-VAE-Tokens auf Sequenzebene verkettet werden und als ein einheitlicher Eingabestream dienen, wodurch die Parametereffizienz maximiert wird.
+
+**Modellvarianten**:
+- 🚀 **Z-Image-Turbo**: Eine destillierte Version, die mit nur **8 NFEs** (Number of Function Evaluations) führende Konkurrenten erreicht oder übertrifft. Sie bietet eine **Inferenzlatenz im Subsekundenbereich** auf H800-GPUs der Enterprise-Klasse und passt auf **Consumer-Geräte mit 16GB VRAM**.
+- 🧱 **Z-Image-Base**: Das nicht destillierte Basismodell für community-getriebenes Fine-Tuning und benutzerdefinierte Entwicklung.
+- ✍️ **Z-Image-Edit**: Eine für Bildbearbeitungsaufgaben feinabgestimmte Variante mit beeindruckender Fähigkeit, Anweisungen zu befolgen.
+
+**Modell-Highlights**:
+- **Fotorealistische Qualität**: Liefert eine starke fotorealistische Bilderzeugung und bewahrt dabei eine hervorragende ästhetische Qualität
+- **Genaue zweisprachige Textdarstellung**: Zeichnet sich durch die präzise Darstellung komplexer chinesischer und englischer Texte aus
+- **Prompt-Erweiterung und Reasoning**: Der Prompt Enhancer verleiht dem Modell Reasoning-Fähigkeiten
+- **Inferenz im Subsekundenbereich**: Erreicht auf unterstützter Hardware eine schnelle Generierungsgeschwindigkeit
+
+**Relevante Links**:
+- [GitHub](https://github.com/Tongyi-MAI/Z-Image)
+- [Hugging Face](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo)
+
+## Z-Image-Turbo Text-zu-Bild-Workflow
+
+### Z-Image-Turbo: Text zu Bild {#image_z_image_turbo}
+
+Ein effizientes Grundmodell zur Bilderzeugung mit Single-Stream-Diffusion-Transformer, das Englisch und Chinesisch unterstützt.
+
+[Vorschau des Z-Image-Turbo Text-zu-Bild-Workflows]
+
+  
+    Diesen Workflow direkt auf Comfy Cloud ausführen
+  
+  
+    Workflow-JSON-Datei für Z-Image-Turbo Text zu Bild herunterladen
+  
+
+**Beispielausgabe**
+
+![Z-Image-Turbo Beispielausgabe](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/output/image_z_image_turbo.png)
+
+### Z-Image-Turbo-Modelldownloads
+
+    Text-Encoder für Z-Image-Turbo.
+  
+
+    Diffusionsmodell für Z-Image-Turbo.
+  
+
+    VAE für Z-Image-Turbo.
+  
+
+**Speicherort der Z-Image-Turbo-Modelle**
+
+```
+📂 ComfyUI/
+├── 📂 models/
+│   ├── 📂 text_encoders/
+│   │      └── qwen_3_4b.safetensors
+│   ├── 📂 diffusion_models/
+│   │      └── z_image_turbo_bf16.safetensors
+│   └── 📂 vae/
+│          └── ae.safetensors
+```
+
+### Einstellungen vergleichen
+
+Das folgende Raster zeigt denselben Prompt und denselben Seed bei unterschiedlichen CFG-Werten und Schrittanzahlen, wobei Sampler und Scheduler auf res_multistep und simple festgelegt sind. Das umrandete Bild verwendet die Standardeinstellungen der Vorlage. Lesen Sie eine Zeile entlang, um zu sehen, was sich durch den CFG ändert, und eine Spalte hinunter, um zu sehen, was mehr Schritte bewirken.
+
+[Z-Image-Turbo mit CFG 1 bis 10 und vier Schrittanzahlen, mit res_multistep und simple. Die Standardeinstellung der Vorlage ist umrandet.]
+
+Das vollständige Raster auf dem Comfy Hub enthält jede Kombination aus CFG, Schritten, Sampler und Scheduler. Wählen Sie, welche zwei Einstellungen als Zeilen und Spalten angeordnet werden, legen Sie die anderen beiden fest und klicken Sie dann auf ein Bild, um es größer anzuzeigen oder zwei Bilder nebeneinander zu vergleichen. Ziehen Sie ein beliebiges Bild in ComfyUI, um dessen Workflow mit diesen Einstellungen zu laden.
+
+  4.400 Bilder dieses Workflows auf dem Comfy Hub, ein Prompt und ein Seed.
+
+## Z-Image-Turbo Fun Union ControlNet Workflow
+
+### Z-Image-Turbo Fun Union ControlNet {#image_z_image_turbo_fun_union_controlnet}
+
+Multi-Control-ControlNet für Z-Image-Turbo mit Unterstützung für Canny, HED, Depth, Pose und MLSD.
+
+[Z-Image-Turbo Fun Union ControlNet Workflow-Vorschau]
+
+  
+    Diesen Workflow direkt auf Comfy Cloud ausführen
+  
+  
+    Workflow-JSON-Datei für Z-Image-Turbo Fun Union ControlNet herunterladen
+  
+
+**Eingabematerial**
+
+Laden Sie diese Datei in den passenden `LoadImage`-Node hoch:
+
+  
+    `LoadImage` node 58 · `image_z_image_turbo_fun_union_controlnet_input_image.png`
+  
+
+<div style={{display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '1rem', alignItems: 'start'}}>
+  [image_z_image_turbo_fun_union_controlnet_input_image.png]
+</div>
+
+### Zusätzliches Modell für ControlNet
+
+    ControlNet-Modell-Patch für Z-Image-Turbo.
+  
+**Speicherort der Modelle**
+
+```
+📂 ComfyUI/
+├── 📂 models/
+│   ├── 📂 text_encoders/
+│   │      └── qwen_3_4b.safetensors
+│   ├── 📂 diffusion_models/
+│   │      └── z_image_turbo_bf16.safetensors
+│   ├── 📂 vae/
+│   │      └── ae.safetensors
+│   └── 📂 model_patches/
+│          └── Z-Image-Turbo-Fun-Controlnet-Union.safetensors
+```

@@ -172,7 +172,7 @@ Mount points set with the option `hard` may not perform as well, and if the
 NFS server goes down, `hard` causes processes to hang when interacting with
 the mount point. Use `SIGKILL` (`kill -9`) to deal with hung processes.
 The `intr` option
-[stopped working in the 2.6 kernel](https://access.redhat.com/solutions/157873).
+[stopped working in the 2.6 kernel](https://access.redhat.com/kb/157873).
 
 #### `nocto` mount option
 

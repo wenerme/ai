@@ -31,6 +31,10 @@ pnpx vitest init browser
 bunx vitest init browser
 ```
 
+```bash [vlt]
+vlx vitest init browser
+```
+
 ### Manual Installation
 
 You can also install packages manually. Vitest always requires a provider to be defined. You can chose either [`preview`](/config/browser/preview), [`playwright`](/config/browser/playwright) or [`webdriverio`](/config/browser/webdriverio).
@@ -51,6 +55,10 @@ pnpm add -D vitest @vitest/browser-preview
 
 ```bash [bun]
 bun add -D vitest @vitest/browser-preview
+```
+
+```bash [vlt]
+vlt install -D vitest @vitest/browser-preview
 ```
 
 > **warning**: However, to run tests in CI you need to install either [`playwright`](https://npmx.dev/package/playwright) or [`webdriverio`](https://npmx.dev/package/webdriverio). We also recommend switching to either one of them for testing locally instead of using the default `preview` provider since it relies on simulating events instead of using Chrome DevTools Protocol.
@@ -75,6 +83,10 @@ pnpm add -D vitest @vitest/browser-playwright
 bun add -D vitest @vitest/browser-playwright
 ```
 
+```bash [vlt]
+vlt install -D vitest @vitest/browser-playwright
+```
+
 [WebdriverIO](https://npmx.dev/package/webdriverio) allows you to run tests locally using the WebDriver protocol.
 
 ```bash [npm]
@@ -91,6 +103,10 @@ pnpm add -D vitest @vitest/browser-webdriverio
 
 ```bash [bun]
 bun add -D vitest @vitest/browser-webdriverio
+```
+
+```bash [vlt]
+vlt install -D vitest @vitest/browser-webdriverio
 ```
 
 ## Configuration

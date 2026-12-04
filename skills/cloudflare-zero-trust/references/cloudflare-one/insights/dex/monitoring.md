@@ -30,6 +30,16 @@ To view fleet status:
 1. In [Cloudflare One ↗︎](https://one.dash.cloudflare.com/), go to **Insights** > **Digital experience**.
 2. Review the information under **Live analytics**.
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Cloudflare DEX Read** permission.
+
+Get live device counts for your fleet over a recent time window, in minutes:
+
+```sh
+cf zero-trust dex devices aggregates live get --since-minutes 60
+```
+
+The output includes the total number of unique devices and breakdowns by Cloudflare data center (`byColo`), client mode (`byMode`), platform (`byPlatform`), connectivity status (`byStatus`), and client version (`byVersion`).
+
 ### View metrics
 
 The **Device overview** tab shows real-time and historical connectivity metrics for all devices in your organization.
@@ -67,6 +77,32 @@ To view a device's network and device performance metrics:
 3. Select the **DEX** tab.
 4. In **Device Monitoring**, scroll down to **Network performance** and **Device Performance**.
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Cloudflare DEX Read** permission.
+
+1. Find the device ID:
+
+   ```sh
+   cf zero-trust devices list --search "<DEVICE_NAME>"
+   ```
+
+2. Get the latest status and performance of the device over a recent time window, in minutes:
+
+   ```sh
+   cf zero-trust dex devices get <DEVICE_ID> --since-minutes 60
+   ```
+
+   The output includes connectivity status, client mode and version, the Cloudflare data center, and performance fields such as `cpuPct`, `ramUsedPct`, `diskUsagePct`, `networkSentBps`, and `networkRcvdBps`.
+3. (Optional) To review the device's status over a longer period, run:
+
+   ```sh
+   cf zero-trust dex devices over-time get <DEVICE_ID> \
+     --from <START_TIME> \
+     --to <END_TIME> \
+     --interval hour
+   ```
+
+   Replace `<START_TIME>` and `<END_TIME>` with ISO 8601 timestamps in UTC, for example `2026-01-01T00:00:00Z`.
+
 ### Network and device performance metrics
 
 #### Network performance metrics
@@ -94,5 +130,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/insights/dex/monitoring/#page","headline":"Device monitoring","description":"Device monitoring in Zero Trust analytics.","url":"https://developers.cloudflare.com/cloudflare-one/insights/dex/monitoring/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/insights/dex/monitoring/og.png?v=2ac510c68f7138fe","dateModified":"2026-08-25","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/insights/dex/monitoring/#page","headline":"Device monitoring","description":"Device monitoring in Zero Trust analytics.","url":"https://developers.cloudflare.com/cloudflare-one/insights/dex/monitoring/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/insights/dex/monitoring/og.png?v=2ac510c68f7138fe","dateModified":"2026-12-04","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

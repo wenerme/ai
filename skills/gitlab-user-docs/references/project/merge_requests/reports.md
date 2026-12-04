@@ -36,13 +36,27 @@ The security scan report shows the following results:
 - `V2` appears in the report as **fixed**.
 - `V3` appears in the report as **added**.
 
+### How findings are compared
+
 For the security scan report to show the differences between the source branch and the target branch, you must have security reports from both branches. The system checks the 10 most recent commits on the target branch for valid security pipelines. For each commit, up to 10 of the most recent pipelines are checked for a security report.
 
-This approach ensures that even if a commit skips the pipeline, a valid security report from an earlier commit is found. If no security report is found, all findings are listed as new. Before you enable security scanning in merge requests, ensure that security scanning is enabled for the default branch.
+This approach ensures that even if a commit skips the pipeline, a valid security report from an earlier commit is found. Before you enable security scanning in merge requests, ensure that security scanning is enabled for the default branch.
 
 GitLab compares up to 1,000 findings of each severity from each scan between the source and target
 branches. For each security report type, the report then displays the first 25 added and 25 fixed
 findings, sorted by severity. To see all findings on the source branch of the merge request, select **View all pipeline findings**.
+
+If no security report is found on the target branch, the findings are not compared. The report
+lists every finding of the source branch as new and says the findings are for the source branch
+only. This happens when:
+
+- The target branch has no pipelines with security scans yet. For example, when the merge request
+  adds security scanning to the project.
+- The target branch runs only merge request pipelines. For example, the target branch of a stacked
+  merge request.
+- None of the checked pipelines on the target branch has a security report.
+
+To compare the findings, run a pipeline with security scans on the target branch.
 
 ### View security scan findings
 

@@ -183,10 +183,10 @@ POST /projects/:id/repository/commits
 |-----------------------|---------|----------|-------------|
 | `action`              | string  | Yes      | The action to perform: `create`, `delete`, `move`, `update`, or `chmod`. |
 | `file_path`           | string  | Yes      | Full path to the file. For example: `lib/class.rb`. |
-| `content`             | string  | No       | File content, required for all except `delete`, `chmod`, and `move`. Move actions that do not specify `content` preserve the existing file content, and any other value of `content` overwrites the file content. |
+| `content`             | string  | No       | File content, required for `update`. Create actions that do not specify `content` create an empty file. Move actions that do not specify `content` preserve the existing file content, and any other value of `content` overwrites the file content. |
 | `encoding`            | string  | No       | `text` or `base64`. `text` is default. |
-| `execute_filemode`    | boolean | No       | If `true`, enables the execute flag on the file. If `false`, disables it. Only considered for `chmod` action. |
-| `last_commit_id`      | string  | No       | Last known file commit ID. Only considered in update, move, and delete actions. |
+| `execute_filemode`    | boolean | No       | If `true`, enables the execute flag on the file. If `false`, disables it. Required for `chmod` actions. For `create` actions, `true` creates an executable file. |
+| `last_commit_id`      | string  | No       | Last known file commit ID. Only considered in update, move, delete, and chmod actions. |
 | `previous_path`       | string  | No       | Original full path to the file being moved. For example `lib/class1.rb`. Only considered for `move` action. |
 {.sortable}
 

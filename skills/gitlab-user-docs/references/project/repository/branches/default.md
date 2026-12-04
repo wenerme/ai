@@ -97,21 +97,26 @@ unless a subgroup configuration overrides it.
 - Offering: GitLab.com, GitLab Self-Managed, GitLab Dedicated
 
 GitLab administrators and group owners can define [branch protections](protected.md)
-to apply to every repository's default branch for the instance, or for individual groups, with one of these options:
+to apply to every repository's default branch for the instance, or for individual groups.
+For , select one of these options:
 
-- **Fully protected** - Default value. Developers cannot push new commits, but maintainers can.
-  No one can force push.
-- **Fully protected after initial push** - Developers can push the initial commit
-  to a repository, but none afterward. Maintainers can always push. No one can force push.
-- **Protected against pushes** - Developers cannot push new commits, but are
-  allowed to accept merge requests to the branch. Maintainers can push to the branch.
-- **Partially protected** - Both developers and maintainers can push new commits,
-  but cannot force push.
-- **Not protected** - Both developers and maintainers can push new commits
-  and force push.
+- : Both developers and maintainers can push new commits, force push, or delete the branch.
+- : GitLab protects the default branch when the branch is created.
+  Then configure:
+  - : Select who can push to the branch.
+  - : Select who can merge into the branch.
+  - : Allow all users with push access to force push.
+  - : Reject pushes that change files listed in the
+    `CODEOWNERS` file.
+    Available in GitLab Premium and Ultimate.
+  - : Developers can push the initial commit
+    to a repository, even if they are not selected in .
+
+By default, the branch is , only maintainers can push and merge, and no one can force push.
 
 > [!warning]
-> Unless **Fully protected** is chosen, a malicious developer could attempt to steal your sensitive data. For example, a malicious `.gitlab-ci.yml` file could be committed to a protected branch and later, if a pipeline is run against that branch, result in exfiltration of group CI/CD variables.
+> If developers can push, merge, or push the initial commit, a malicious developer could attempt to steal your sensitive data.
+> For example, a malicious `.gitlab-ci.yml` file could be committed to a protected branch and later, if a pipeline is run against that branch, result in exfiltration of group CI/CD variables.
 
 ### For all projects in an instance
 

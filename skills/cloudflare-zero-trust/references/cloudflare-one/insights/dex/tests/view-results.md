@@ -32,6 +32,35 @@ To view an overview of test results for all devices:
 2. Select the **Tests** tab.
 3. Select a test to view detailed results.
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Cloudflare DEX Read** permission.
+
+1. List your tests with their average availability and response times:
+
+   ```sh
+   cf zero-trust dex overview tests list
+   ```
+
+   To show a single test, add `--test-name "<TEST_NAME>"`. To show one type of test, add `--kind http` or `--kind traceroute`. Note the `id` of the test.
+2. Get detailed results for an HTTP test over a time range:
+
+   ```sh
+   cf zero-trust dex test-results http get <TEST_ID> \
+     --from <START_TIME> \
+     --to <END_TIME> \
+     --interval hour
+   ```
+
+   Replace `<START_TIME>` and `<END_TIME>` with ISO 8601 timestamps in UTC, for example `2026-01-01T00:00:00Z`. Test results are kept for 7 days.
+3. Get response time percentiles (p50, p90, p95, p99) for the same time range:
+
+   ```sh
+   cf zero-trust dex test-results http percentiles get <TEST_ID> \
+     --from <START_TIME> \
+     --to <END_TIME>
+   ```
+
+   For a traceroute test, use `cf zero-trust dex test-results traceroute percentiles get` with the same options.
+
 ## View results for an individual device
 
 To view analytics on a per-device level:
@@ -40,6 +69,18 @@ To view analytics on a per-device level:
 2. Select the device you want to view, and then select **View details**.
 3. Select the **Tests** tab.
 4. Select a test to view detailed results.
+
+1) Find the device ID:
+
+   ```sh
+   cf zero-trust devices list --search "<DEVICE_NAME>"
+   ```
+
+2) Add `--device-id <DEVICE_ID>` to the commands in [View results for all devices](#view-results-for-all-devices). For example:
+
+   ```sh
+   cf zero-trust dex overview tests list --device-id <DEVICE_ID>
+   ```
 
 ## Export DEX application test logs
 
@@ -60,5 +101,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/insights/dex/tests/view-results/#page","headline":"View test results","description":"View test results in Zero Trust analytics.","url":"https://developers.cloudflare.com/cloudflare-one/insights/dex/tests/view-results/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/insights/dex/tests/view-results/og.png?v=ba5f0f538d9101bf","dateModified":"2026-11-16","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/insights/dex/tests/view-results/#page","headline":"View test results","description":"View test results in Zero Trust analytics.","url":"https://developers.cloudflare.com/cloudflare-one/insights/dex/tests/view-results/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/insights/dex/tests/view-results/og.png?v=ba5f0f538d9101bf","dateModified":"2026-12-04","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

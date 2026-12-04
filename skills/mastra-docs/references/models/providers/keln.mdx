@@ -5,7 +5,7 @@ description: "Browse Keln model IDs, capabilities, context windows, and pricing.
 
 # [Keln logo]Keln
 
-Access 12 Keln models through Mastra's model router. Authentication is handled automatically using the `KELN_API_KEY` environment variable.
+Access 13 Keln models through Mastra's model router. Authentication is handled automatically using the `KELN_API_KEY` environment variable.
 
 Learn more in the [Keln documentation](https://docs.keln.ai/models-pricing/).
 
@@ -182,6 +182,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 131072,
     "inputCost": 0.15,
     "outputCost": 0.5
+  },
+  {
+    "model": "keln/zai-org/glm-5.4",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 131072,
+    "inputCost": 1.4,
+    "outputCost": 4.4
   }
 ]}
 />
@@ -222,7 +234,7 @@ const agent = new Agent({
   model: ({ requestContext }) => {
     const useAdvanced = requestContext.get("task") === "complex";
     return useAdvanced
-      ? "keln/zai-org/glm-5.3-flash"
+      ? "keln/zai-org/glm-5.4"
       : "keln/deepseek-ai/deepseek-v4-pro-0813";
   }
 });

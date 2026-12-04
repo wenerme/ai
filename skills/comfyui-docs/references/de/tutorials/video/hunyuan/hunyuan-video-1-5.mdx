@@ -1,0 +1,170 @@
+---
+title: "HunyuanVideo 1.5 in ComfyUI: Text zu Video und Bild zu Video auf Consumer-GPUs"
+description: "HunyuanVideo 1.5 in ComfyUI auf einer 24-GB-GPU: 8,3B Text zu Video und Bild zu Video in 720p, dazu ein Super-Resolution-Upscaler für 1080p."
+translationSourceHash: 0c287152
+translationFrom: tutorials/video/hunyuan/hunyuan-video-1-5.mdx
+translationBlockHashes:
+  "_intro": 74d9d0ad
+  "Model highlights": a18b0a64
+  "Common models for all workflows": eb36d964
+  "Hunyuan Video 1.5 Text-to-Video Workflow": a6511c93
+  "Hunyuan Video 1.5 Image-to-Video Workflow": 9e20cd3b
+  "Super-resolution upscaler": 59623be1
+---
+
+[HunyuanVideo 1.5](https://github.com/Tencent/HunyuanVideo) ist ein leichtgewichtiges Modell mit 8.3B Parametern, das vom Hunyuan-Team von Tencent entwickelt wurde. Es liefert Videogenerierung in Flaggschiff-Qualität auf Consumer-GPUs (24GB VRAM) und senkt die Einstiegshürde drastisch, ohne Kompromisse bei der Qualität einzugehen.
+
+## Modell-Highlights
+
+- **Kompaktes Kraftpaket**: Liefert SOTA-Leistung vergleichbar mit größeren Modellen und läuft dabei auf Consumer-Hardware.
+- **Vielseitige Generierung**: Unterstützt hochwertiges Text zu Video und Bild zu Video (5-10s) mit außergewöhnlicher Konsistenz.
+- **Präzise Steuerung**: Starke Anweisungsbefolgung für Kamerabewegungen, Physik und emotionale Ausdrücke.
+- **Kinoreife Qualität**: Native 720p-Ausgabe (auf 1080p hochskalierbar) mit professioneller Ästhetik.
+- **Umfangreiche Funktionen**: Unterstützt vielfältige Stile (realistisch, Anime, 3D) und Textwiedergabe im Video (Chinesisch/Englisch).
+
+## Gemeinsame Modelle für alle Workflows
+
+Die folgenden Modelle werden sowohl in Text-zu-Video- als auch in Bild-zu-Video-Workflows verwendet. Laden Sie sie herunter und speichern Sie sie in den angegebenen Verzeichnissen:
+
+  
+    qwen_2.5_vl_7b_fp8_scaled.safetensors &mdash; in <code>ComfyUI/models/text_encoders/</code> speichern
+  
+  
+    byt5_small_glyphxl_fp16.safetensors &mdash; in <code>ComfyUI/models/text_encoders/</code> speichern
+  
+  
+    hunyuanvideo15_vae_fp16.safetensors &mdash; in <code>ComfyUI/models/vae/</code> speichern
+  
+
+#### Speicherort
+
+```
+ComfyUI/
+├── 📂 models/
+│   ├── 📂 text_encoders/
+│   │   ├── qwen_2.5_vl_7b_fp8_scaled.safetensors
+│   │   └── byt5_small_glyphxl_fp16.safetensors
+│   └── 📂 vae/
+│       └── hunyuanvideo15_vae_fp16.safetensors
+```
+## Hunyuan Video 1.5 Text-zu-Video-Workflow
+
+HunyuanVideo 1.5 Text zu Video erzeugt aus Beschreibungen in natürlicher Sprache Videos mit einer Länge von 5 bis 10 Sekunden, mit verbesserter Qualität und geringerem VRAM-Bedarf.
+
+![ComfyUI-Workflow: Hunyuan Video 1.5 T2V](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/video_hunyuan_video_1.5_720p_t2v-1.webp)
+
+  
+    In Comfy Cloud öffnen
+  
+  
+    JSON herunterladen oder in der Vorlagenbibliothek nach &quot;Hunyuan Video 1.5 T2V&quot; suchen
+  
+
+### Modelle herunterladen
+
+  
+    hunyuanvideo1.5_720p_t2v_fp16.safetensors: nach <code>ComfyUI/models/diffusion_models/</code> speichern
+  
+
+#### Modellspeicherung
+
+```
+ComfyUI/
+├── 📂 models/
+│   ├── 📂 text_encoders/
+│   │   ├── qwen_2.5_vl_7b_fp8_scaled.safetensors       // Gemeinsames Modell
+│   │   └── byt5_small_glyphxl_fp16.safetensors           // Gemeinsames Modell
+│   ├── 📂 vae/
+│   │   └── hunyuanvideo15_vae_fp16.safetensors           // Gemeinsames Modell
+│   └── 📂 diffusion_models/
+│       └── hunyuanvideo1.5_720p_t2v_fp16.safetensors     // T2V-Modell
+```
+
+### Schritte zum Ausführen des Workflows
+
+1. Stellen Sie sicher, dass der Node `DualCLIPLoader` diese Modelle geladen hat:
+   - clip_name1: `qwen_2.5_vl_7b_fp8_scaled.safetensors`
+   - clip_name2: `byt5_small_glyphxl_fp16.safetensors`
+2. Stellen Sie sicher, dass der Node `Load Diffusion Model` `hunyuanvideo1.5_720p_t2v_fp16.safetensors` geladen hat
+3. Stellen Sie sicher, dass der Node `Load VAE` `hunyuanvideo15_vae_fp16.safetensors` geladen hat
+4. Klicken Sie auf die Schaltfläche `Queue` oder verwenden Sie die Tastenkombination `Ctrl(Cmd) + Enter`, um den Workflow auszuführen
+
+Der Workflow enthält einen Node für Super-Resolution-Upscaling. Wenn er aktiviert ist, verwendet er `hunyuanvideo1.5_1080p_sr_distilled_fp16.safetensors`, um die Ausgabe auf 1080p hochzurechnen.
+
+## Workflow für Bild zu Video mit Hunyuan Video 1.5
+
+HunyuanVideo 1.5 Bild zu Video verwandelt statische Bilder in glatte, hochwertige Videos mit verbesserter Konsistenz und Bewegungsdynamik.
+
+![ComfyUI-Workflow: Hunyuan Video 1.5 I2V](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/main/templates/video_hunyuan_video_1.5_720p_i2v-1.webp)
+
+  
+    In Comfy Cloud öffnen
+  
+  
+    JSON herunterladen oder in der Vorlagenbibliothek nach &quot;Hunyuan Video 1.5 I2V&quot; suchen
+  
+
+**Eingabematerialien**
+
+  
+    Laden Sie das Standard-Eingabebild herunter, oder verwenden Sie Ihr eigenes Bild als Startframe.
+  
+
+### Modelle herunterladen
+
+  
+    sigclip_vision_patch14_384.safetensors: speichern unter <code>ComfyUI/models/clip_vision/</code>
+  
+  
+    hunyuanvideo1.5_720p_i2v_fp16.safetensors: speichern unter <code>ComfyUI/models/diffusion_models/</code>
+  
+
+#### Modellspeicherung
+
+```
+ComfyUI/
+├── 📂 models/
+│   ├── 📂 clip_vision/
+│   │   └── sigclip_vision_patch14_384.safetensors          // I2V-Vision-Encoder
+│   ├── 📂 text_encoders/
+│   │   ├── qwen_2.5_vl_7b_fp8_scaled.safetensors           // Gemeinsames Modell
+│   │   └── byt5_small_glyphxl_fp16.safetensors             // Gemeinsames Modell
+│   ├── 📂 vae/
+│   │   └── hunyuanvideo15_vae_fp16.safetensors             // Gemeinsames Modell
+│   └── 📂 diffusion_models/
+│       └── hunyuanvideo1.5_720p_i2v_fp16.safetensors       // I2V-Modell
+```
+
+### Workflow ausführen
+
+1. Stellen Sie sicher, dass der Node `DualCLIPLoader` diese Modelle geladen hat:
+   - clip_name1: `qwen_2.5_vl_7b_fp8_scaled.safetensors`
+   - clip_name2: `byt5_small_glyphxl_fp16.safetensors`
+2. Stellen Sie sicher, dass der Node `CLIPVisionLoader` das Modell `sigclip_vision_patch14_384.safetensors` geladen hat
+3. Stellen Sie sicher, dass der Node `Load Diffusion Model` das Modell `hunyuanvideo1.5_720p_i2v_fp16.safetensors` geladen hat
+4. Stellen Sie sicher, dass der Node `Load VAE` das Modell `hunyuanvideo15_vae_fp16.safetensors` geladen hat
+5. Klicken Sie auf die Schaltfläche `Queue` oder verwenden Sie die Tastenkombination `Ctrl(Cmd) + Enter`, um den Workflow auszuführen
+
+## Super-Resolution-Upscaler
+
+Beide Workflows enthalten einen Super-Resolution-Node, mit dem sich das Ausgabevideo von 720p auf 1080p hochskalieren lässt. Dieser optionale Upscaler verwendet ein destilliertes Modell für eine effiziente Ausgabe in hoher Auflösung.
+
+  hunyuanvideo1.5_1080p_sr_distilled_fp16.safetensors: speichern unter <code>ComfyUI/models/diffusion_models/</code>
+
+Alle gemeinsam genutzten und workflowspezifischen Modelle zusammen:
+
+```
+ComfyUI/
+├── 📂 models/
+│   ├── 📂 clip_vision/
+│   │   └── sigclip_vision_patch14_384.safetensors
+│   ├── 📂 text_encoders/
+│   │   ├── qwen_2.5_vl_7b_fp8_scaled.safetensors
+│   │   └── byt5_small_glyphxl_fp16.safetensors
+│   ├── 📂 vae/
+│   │   └── hunyuanvideo15_vae_fp16.safetensors
+│   └── 📂 diffusion_models/
+│       ├── hunyuanvideo1.5_720p_t2v_fp16.safetensors        // T2V model
+│       ├── hunyuanvideo1.5_720p_i2v_fp16.safetensors        // I2V model
+│       └── hunyuanvideo1.5_1080p_sr_distilled_fp16.safetensors  // Upscaler
+```

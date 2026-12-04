@@ -1512,7 +1512,7 @@ Activates an Artifact Registry for an organization by claiming a slug. Does not 
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.
 
-Deletes one artifact of an Artifact Registry repository. Permanently deletes a published artifact on a hosted repository and evicts a cached artifact on a remote repository, following the kind of the repository addressed. On a hosted repository, the delete cannot be undone. Artifact Registry accepts the request rather than completing it, so the mutation reports acceptance rather than completion. Re-read the artifact list to see the result. Does not delete the artifact if the `artifact_registry_ui` feature flag is disabled, or on an RPM repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
+Deletes one artifact of an Artifact Registry repository. Permanently deletes a published artifact on a hosted repository and evicts a cached artifact on a remote repository, following the kind of the repository addressed. On a hosted repository, the delete cannot be undone. Artifact Registry accepts the request rather than completing it, so the mutation reports acceptance rather than completion. Re-read the artifact list to see the result. Does not delete the artifact if the `artifact_registry_ui` feature flag is disabled, or on a Go or RPM repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
 
 **Input type:** `ArtifactRegistryArtifactDeleteInput`
 
@@ -1670,7 +1670,7 @@ Permanently deletes one dist-tag of an npm package in an Artifact Registry repos
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.
 
-Deletes every artifact of an Artifact Registry repository. Permanently deletes published artifacts on a hosted repository and evicts cached artifacts on a remote repository, following the kind of the repository addressed. On a hosted repository, the delete cannot be undone. Artifact Registry accepts the request rather than completing it, so the mutation reports acceptance rather than completion. Re-read the artifact list to see the result. Does not delete the artifacts if the `artifact_registry_ui` feature flag is disabled, or on an RPM repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
+Deletes every artifact of an Artifact Registry repository. Permanently deletes published artifacts on a hosted repository and evicts cached artifacts on a remote repository, following the kind of the repository addressed. On a hosted repository, the delete cannot be undone. Artifact Registry accepts the request rather than completing it, so the mutation reports acceptance rather than completion. Re-read the artifact list to see the result. Does not delete the artifacts if the `artifact_registry_ui` feature flag is disabled, or on a Go or RPM repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
 
 **Input type:** `ArtifactRegistryRepositoryArtifactsDeleteInput`
 
@@ -1693,7 +1693,7 @@ Deletes every artifact of an Artifact Registry repository. Permanently deletes p
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.3.
 
-Creates a repository in Artifact Registry. Does not create the repository if the `artifact_registry_ui` feature flag is disabled, or for an RPM repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
+Creates a repository in Artifact Registry. Does not create the repository if the `artifact_registry_ui` feature flag is disabled, or for a Go or RPM repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
 
 **Input type:** `ArtifactRegistryRepositoryCreateInput`
 
@@ -1705,6 +1705,7 @@ Creates a repository in Artifact Registry. Does not create the repository if the
 | `format` | [`ArtifactRegistryRepositoryFormat!`](enums.md#artifactregistryrepositoryformat) | Package format the repository holds. Cannot be changed after creation. |
 | `kind` | [`ArtifactRegistryRepositoryKind`](enums.md#artifactregistryrepositorykind) | How the repository sources its artifacts. Defaults to hosted in Artifact Registry. |
 | `name` | [`String!`](scalars.md#string) | Name of the repository, unique within the organization. |
+| `rpmSettings` | [`ArtifactRegistryRpmSettingsInput`](input_objects.md#artifactregistryrpmsettingsinput) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Signing keys of an RPM repository. Cannot be combined with `settings`. Not available if the `artifact_registry_go_debian_rpm` feature flag is disabled. |
 | `settings` | [`ArtifactRegistryRemoteSettingsInput`](input_objects.md#artifactregistryremotesettingsinput) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Upstream configuration. Required on a remote repository create, rejected on any other kind. |
 | `upstreamRepositoryIds` | [`[ID!]`](scalars.md#id) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.5.Upstream repositories of a virtual repository, as Artifact Registry repository IDs in resolution order. On update, replaces the whole upstream list, and an empty list removes every upstream. Rejected on any other kind. Maximum is 1000 IDs per request. Artifact Registry sets a lower limit on how many upstreams a repository can have. |
 | `visibility` | [`ArtifactRegistryRepositoryVisibility`](enums.md#artifactregistryrepositoryvisibility) | Who can read the repository. |
@@ -1771,7 +1772,7 @@ Tests the upstream connection of a remote repository in Artifact Registry. Does 
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.3.
 
-Updates a repository in Artifact Registry. Artifact Registry writes the metadata fields and the settings in one transaction, so a failed update applies none of the changes. Does not update the repository if the `artifact_registry_ui` feature flag is disabled.
+Updates a repository in Artifact Registry. Artifact Registry writes the metadata fields and the settings in one transaction, so a failed update applies none of the changes. Does not update the repository if the `artifact_registry_ui` feature flag is disabled, or if `rpmSettings` is supplied and the `artifact_registry_go_debian_rpm` feature flag is disabled.
 
 **Input type:** `ArtifactRegistryRepositoryUpdateInput`
 
@@ -1781,6 +1782,7 @@ Updates a repository in Artifact Registry. Artifact Registry writes the metadata
 | ---- | ---- | ----------- |
 | `description` | [`String`](scalars.md#string) | Human-readable description of the repository. |
 | `name` | [`String!`](scalars.md#string) | Name of the repository to update, unique within the organization. Cannot be changed. |
+| `rpmSettings` | [`ArtifactRegistryRpmSettingsInput`](input_objects.md#artifactregistryrpmsettingsinput) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Signing keys of an RPM repository. Cannot be combined with `settings`. Not available if the `artifact_registry_go_debian_rpm` feature flag is disabled. |
 | `settings` | [`ArtifactRegistryRemoteSettingsInput`](input_objects.md#artifactregistryremotesettingsinput) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Upstream configuration. Required on a remote repository create, rejected on any other kind. |
 | `upstreamRepositoryIds` | [`[ID!]`](scalars.md#id) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.5.Upstream repositories of a virtual repository, as Artifact Registry repository IDs in resolution order. On update, replaces the whole upstream list, and an empty list removes every upstream. Rejected on any other kind. Maximum is 1000 IDs per request. Artifact Registry sets a lower limit on how many upstreams a repository can have. |
 | `visibility` | [`ArtifactRegistryRepositoryVisibility`](enums.md#artifactregistryrepositoryvisibility) | Who can read the repository. |
@@ -2012,7 +2014,7 @@ Tests a supplied upstream connection for the remote repository create form in Ar
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.
 
-Deletes one version of a package in an Artifact Registry repository. Permanently deletes a published version on a hosted repository and evicts a cached version on a remote repository, following the kind of the repository addressed. On a hosted repository, the delete cannot be undone. Artifact Registry accepts the request rather than completing it, so the mutation reports acceptance rather than completion. Re-read the version list to see the result. Does not delete the version if the `artifact_registry_ui` feature flag is disabled, or on an RPM repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
+Deletes one version of a package in an Artifact Registry repository. Permanently deletes a published version on a hosted repository and evicts a cached version on a remote repository, following the kind of the repository addressed. On a hosted repository, the delete cannot be undone. Artifact Registry accepts the request rather than completing it, so the mutation reports acceptance rather than completion. Re-read the version list to see the result. Does not delete the version if the `artifact_registry_ui` feature flag is disabled, or on a Go or RPM repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
 
 **Input type:** `ArtifactRegistryVersionDeleteInput`
 
@@ -2036,7 +2038,7 @@ Deletes one version of a package in an Artifact Registry repository. Permanently
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.
 
-Deletes up to 1000 versions of one package in an Artifact Registry repository, each with its files. On a hosted repository, the delete is permanent. On a remote repository, it evicts cached versions. A virtual repository holds no versions, so the mutation returns not found in `errors`. The batch runs in the background, so the mutation reports acceptance rather than completion, and a version can still be listed until the batch reaches it. Re-read the version list to see the result. On a hosted npm repository, deleting a version also removes its dist-tags, and deleting a package's last version removes the package. Does not delete versions if the `artifact_registry_ui` feature flag is disabled, or on an RPM repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
+Deletes up to 1000 versions of one package in an Artifact Registry repository, each with its files. On a hosted repository, the delete is permanent. On a remote repository, it evicts cached versions. A virtual repository holds no versions, so the mutation returns not found in `errors`. The batch runs in the background, so the mutation reports acceptance rather than completion, and a version can still be listed until the batch reaches it. Re-read the version list to see the result. On a hosted npm repository, deleting a version also removes its dist-tags, and deleting a package's last version removes the package. Does not delete versions if the `artifact_registry_ui` feature flag is disabled, or on a Go or RPM repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
 
 **Input type:** `ArtifactRegistryVersionsBulkDeleteInput`
 
@@ -13235,6 +13237,37 @@ Deletes a spend profile. The default spend profile cannot be deleted. When Custo
 | ---- | ---- | ----------- |
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
 | `spendProfile` | [`GitlabSubscriptionSpendProfile`](objects.md#gitlabsubscriptionspendprofile) | Deleted spend profile. |
+
+## `spendProfileMembersAdd`
+
+- Status: Experiment
+
+- Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.
+
+Adds users to a spend profile. If a user is in another spend profile, the request fails and lists them in `memberErrors`, unless `moveFromOtherProfiles` is true. When `errors` is not empty, no user was added. Available only when the `spend_profiles_graphql_api` feature flag is enabled. When disabled, returns a resource not available error.
+
+**Input type:** `SpendProfileMembersAddInput`
+
+### `spendProfileMembersAdd` arguments {.no_toc}
+
+| Name | Type | Description | Default |
+| ---- | ---- | ----------- | ------- |
+| `id` | [`String!`](scalars.md#string) | ID of the spend profile. |  |
+| `moveFromOtherProfiles` | [`Boolean`](scalars.md#boolean) | Indicates whether to move users who are in another spend profile. When false, the request fails and lists them in `memberErrors`. | `false` |
+| `namespacePath` | [`String`](scalars.md#string) | Path of the top-level group. Required on GitLab.com unless `organizationId` is given. Omit on GitLab Self-Managed and GitLab Dedicated. |  |
+| `organizationId` | [`OrganizationsOrganizationID`](scalars.md#organizationsorganizationid) | Global ID of the organization. GitLab.com only. |  |
+| `userIds` | [`[UserID!]!`](scalars.md#userid) | Global IDs of the users to add, at most 200. On GitLab.com, the users must be members of the top-level group, or of the organization when `organizationId` is given. |  |
+
+### `spendProfileMembersAdd` fields {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `addedMembers` | [`[GitlabSubscriptionSpendProfileMember!]`](objects.md#gitlabsubscriptionspendprofilemember) | Users added to the spend profile, including moved users. Null if the request failed. |
+| `alreadyMembers` | [`[GitlabSubscriptionSpendProfileMember!]`](objects.md#gitlabsubscriptionspendprofilemember) | Users already in the spend profile. Null if the request failed. |
+| `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
+| `memberErrors` | [`[GitlabSubscriptionSpendProfileMemberError!]!`](objects.md#gitlabsubscriptionspendprofilemembererror) | Users who could not be added, and why. When not empty, no user was added. |
+| `movedMembers` | [`[GitlabSubscriptionSpendProfileMovedMember!]`](objects.md#gitlabsubscriptionspendprofilemovedmember) | Users moved from another spend profile, with the spend profile each came from. Null if the request failed. |
+| `spendProfile` | [`GitlabSubscriptionSpendProfile`](objects.md#gitlabsubscriptionspendprofile) | Spend profile after the mutation. |
 
 ## `spendProfileUpdate`
 

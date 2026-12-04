@@ -19,6 +19,7 @@ For a list of all tools, see [GitLab MCP server tools](mcp_server_tools.md).
 - `include_triggers` parameter [added](https://gitlab.com/gitlab-org/gitlab/-/work_items/640203) in GitLab 19.7.
 - `url` parameter [added](https://gitlab.com/gitlab-org/gitlab/-/work_items/640950) in GitLab 19.7.
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/631699) `can_start_session` to check access to GitLab Duo Agentic Chat for foundational agents that don't need the repository in GitLab 19.7.
+- [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/603689) `can_start_session` to `false` for foundational agents that can't run in a CI job in GitLab 19.7.
 
 Lists the GitLab Duo agents and flows enabled in a project, so you can discover what is
 available instead of guessing a flow name. Which agents and flows a project offers is
@@ -31,6 +32,9 @@ chat agent that doesn't need the repository, such as Data Analyst, runs without 
 GitLab Duo agent, other agents, and external agents are listed for discovery only, and
 `can_start_session` is always `false` for them. It is also `false` for a flow you cannot execute,
 or whose version is unreleased or still a draft.
+
+Some foundational chat agents, such as Planner, can't run in a CI job. `can_start_session` is
+`false` for them unless they run without a CI job.
 
 If you do not have a GitLab Ultimate subscription, a foundational chat agent that requires it is
 either not listed or listed with `can_start_session` set to `false`.
@@ -99,6 +103,7 @@ Why didn't the review flow run on my merge request in gitlab-org/gitlab?
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/607619) in GitLab 19.5.
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/631699) to run foundational agents that don't need the repository without a CI job in GitLab 19.7.
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/640509) to accept a foundational agent in `flow` and a foundational flow in `agent` in GitLab 19.7.
+- [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/603689) `flow_item_id` to return an error for a custom flow in GitLab 19.7.
 
 Starts an asynchronous GitLab Duo Agent Platform session to accomplish a goal in a project.
 Returns a `workflow_id` immediately. Use `get_duo_session` with that ID to track progress and retrieve the final result.
@@ -119,7 +124,7 @@ Provide exactly one of `url` or `project_id`. Provide at most one of `flow`, `fl
 | `project_id`                  | string  | No       | Numeric ID or full path of the project (for example, `gitlab-org/gitlab`). Do not use with `url`. |
 | `goal`                        | string  | Yes      | Natural-language goal for the session (for example, `Fix the flaky spec in issue #1234 and open a merge request`). Some flows take a URL instead, for example the failed pipeline's URL for `fix_pipeline/v1`. |
 | `flow`                        | string  | No       | Foundational flow reference (for example, `developer/v1`, `fix_pipeline/v1`). Defaults to `developer/v1` when no flow or agent is supplied. Do not use with `flow_item_id`, `ai_catalog_item_consumer_id`, or `agent`. |
-| `flow_item_id`                | integer | No       | AI Catalog item ID of a custom flow enabled in the project. The latest released version is run. Do not use with `flow`, `ai_catalog_item_consumer_id`, or `agent`. |
+| `flow_item_id`                | integer | No       | AI Catalog item ID of a custom agent enabled in the project. For a custom flow, the tool returns an error: use `ai_catalog_item_consumer_id` instead. Do not use with `flow`, `ai_catalog_item_consumer_id`, or `agent`. |
 | `ai_catalog_item_consumer_id` | integer | No       | ID of the AI Catalog item consumer that configures which flow to run. Use `list_duo_agents_and_flows` to find it. Do not use with `flow`, `flow_item_id`, or `agent`. |
 | `agent`                       | string  | No       | Reference of a foundational agent to run (for example, `analytics_agent/v1`). The default GitLab Duo agent cannot be started. Do not use with `flow`, `flow_item_id`, or `ai_catalog_item_consumer_id`. |
 

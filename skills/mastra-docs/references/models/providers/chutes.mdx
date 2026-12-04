@@ -5,7 +5,7 @@ description: "Browse Chutes model IDs, capabilities, context windows, and pricin
 
 # [Chutes logo]Chutes
 
-Access 26 Chutes models through Mastra's model router. Authentication is handled automatically using the `CHUTES_API_KEY` environment variable.
+Access 27 Chutes models through Mastra's model router. Authentication is handled automatically using the `CHUTES_API_KEY` environment variable.
 
 Learn more in the [Chutes documentation](https://llm.chutes.ai).
 
@@ -338,6 +338,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 65535,
     "inputCost": 1.25,
     "outputCost": 3.95
+  },
+  {
+    "model": "chutes/zai-org/GLM-5.2-TEE-H200",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": false,
+    "reasoning": false,
+    "contextWindow": 262144,
+    "maxOutput": null,
+    "inputCost": 1.05,
+    "outputCost": 3.35
   },
   {
     "model": "chutes/zai-org/GLM-5.3",

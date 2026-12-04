@@ -175,6 +175,7 @@ Predefined variables become available at three different phases of pipeline exec
 | `GITLAB_USER_NAME`                              | Pipeline     | The display name (user-defined  in the profile settings) of the user who started the pipeline, unless the job is a manual job. In manual jobs, the value is the name of the user who started the job. |
 | `KUBECONFIG`                                    | Pipeline     | The path to the `kubeconfig` file with contexts for every shared agent connection. Only available when a [GitLab agent for Kubernetes is authorized to access the project](../../user/clusters/agent/ci_cd_workflow.md#authorize-agent-access). |
 | `TRIGGER_PAYLOAD`                               | Pipeline     | The webhook payload. Only available when a pipeline is [triggered with a webhook](../triggers/_index.md#access-webhook-payload). |
+| `TRIGGER_REQUEST_BODY`                          | Pipeline     | The JSON body of the trigger API call, without the parameters from the URL. Only available when a pipeline is [triggered with a JSON body](../triggers/_index.md#access-only-the-request-body). [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/325318) in GitLab 19.7 [with a feature flag](../../administration/feature_flags/_index.md) named `ci_trigger_request_body_variable`. Disabled by default. |
 
 ## Predefined variables for merge request pipelines
 

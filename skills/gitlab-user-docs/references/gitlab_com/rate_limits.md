@@ -1,6 +1,6 @@
 # GitLab.com rate limits
 
-Learn about the rate limits that apply to GitLab.com, including the limits proposed for each subscription plan.
+Learn about the rate limits that apply to GitLab.com, including the limits for each subscription plan.
 
 - Tier: Free, Premium, Ultimate
 - Offering: GitLab.com
@@ -16,15 +16,12 @@ of the instance controls. If you do not use GitLab.com, see
 
 > [!note]
 > The Free limits and the limit for unauthenticated traffic are in effect.
-> The Premium and Ultimate limits, and the limits for a top-level group, are proposed and are not in
-> effect yet.
-> The limits in [current rate limits](#current-rate-limits) also apply today and continue to apply
-> after these changes take effect.
-> GitLab announces specific dates in advance.
-> Before a limit is enforced, GitLab runs scheduled brownout windows, when the new limit is briefly
-> active so you can see how the new limit affects your workloads.
+> [Current rate limits](#current-rate-limits) also apply.
+> The Premium and Ultimate limits and the limits for a top-level group are not in effect.
+> Before a limit is enforced, GitLab runs scheduled brownout windows when the new limit
+> is briefly active so you can see how the new limit affects your workloads.
 
-Rate limits are becoming tier-aware. Instead of a single number for everyone, limits reflect your
+Rate limits are tier-aware. Instead of a single number for everyone, limits reflect your
 plan and apply for each user and for each top-level group. Authenticated requests receive your
 plan's full allowance. Anonymous requests receive a much lower allowance, in line with similar
 platforms.
@@ -44,6 +41,10 @@ Requests at the burst limit reach the sustained limit in approximately 50 minute
 
 These limits apply to API requests, web requests, and authenticated Git over HTTPS requests.
 Each Git clone, fetch, or push counts as one request, and so does each Git LFS transfer.
+Package registry API requests, such as package installs and uploads, do not count against these
+limits, for authenticated or unauthenticated users. Package requests to the
+[dependency proxy for packages](../packages/package_registry/dependency_proxy/_index.md) still count
+against these limits.
 Some unauthenticated requests do not count against the unauthenticated limit of 60 requests
 each hour from an IP address:
 

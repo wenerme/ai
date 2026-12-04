@@ -15,8 +15,6 @@ weight: 150
 
 # Cross-dashboard variables
 
-{{< docs/public-preview product="Cross-dashboard variables" featureFlag="`grafana.dashboardGlobalVariables`" >}}
-
 Unlike variables that are specific to the dashboard in which you build them, you can create _cross-dashboard variables_ for use across multiple dashboards.
 These variables help ensure consistent naming across your organization and eliminate the need to re-create the same variables every time you add a new dashboard.
 
@@ -65,6 +63,8 @@ To create cross-dashboard variables, follow these steps:
    - [Data source](https://grafana.com/docs/grafana/<GRAFANA_VERSION>/visualizations/dashboards/variables/add-template-variables/#add-a-data-source-variable)
    - [Interval](https://grafana.com/docs/grafana/<GRAFANA_VERSION>/visualizations/dashboards/variables/add-template-variables/#add-an-interval-variable)
    - [Switch](https://grafana.com/docs/grafana/<GRAFANA_VERSION>/visualizations/dashboards/variables/add-template-variables/#add-a-switch-variable)
+
+To provision cross-dashboard variables as code, refer to [Provision cross-dashboard variables using Terraform](https://grafana.com/docs/grafana/<GRAFANA_VERSION>/as-code/terraform/grafana-resources/terraform-cross-dashboard-variables/).
 
 ## Add cross-dashboard variables to a dashboard
 

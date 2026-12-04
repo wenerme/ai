@@ -11,6 +11,7 @@
 - `authorHuman` filter [introduced](https://gitlab.com/gitlab-org/glql/-/merge_requests/569) in GitLab 19.6.
 - `author` filter [introduced](https://gitlab.com/gitlab-org/glql/-/merge_requests/588) in GitLab 19.7.
 - `organization` scope [introduced](https://gitlab.com/gitlab-org/glql/-/merge_requests/585) in GitLab 19.7.
+- `workforceUnit` filter [introduced](https://gitlab.com/gitlab-org/glql/-/merge_requests/592) in GitLab 19.7 [with a feature flag](../../../administration/feature_flags/_index.md) named `workforce_unit_filter`. Disabled by default.
 
 Analytics mode returns aggregated metrics for merge requests, with data
 typically available within 10 minutes.
@@ -40,6 +41,7 @@ Use these fields in the `query` parameter to filter your results.
 | [Merged at](#merged-at)             | `merged`       | `=`, `>`, `<`, `>=`, `<=` |
 | [State](#state)                     | `state`        | `=`, `!=`, `in`, `not in` |
 | [Target branch](#target-branch)     | `targetBranch` | `=`, `!=`, `in`, `not in` |
+| [Workforce unit](#workforce-unit)   | `workforceUnit` | `=`, `in`                 |
 
 ### Author
 
@@ -136,6 +138,33 @@ Use these fields in the `query` parameter to filter your results.
 
 - `String`
 - `List` (use `in` or `not in` operator for multiple values)
+
+### Workforce unit
+
+- Tier: Ultimate
+- Offering: GitLab.com
+
+> [!flag]
+> The availability of the `workforceUnit` filter is controlled by a feature flag.
+> For more information, see the history.
+> This filter is available for testing, but not ready for production use.
+
+**Description**: Filter results to the members of workforce units and their descendant units.
+
+**Allowed value types**:
+
+- `String` (a workforce unit global ID, for example `"gid://gitlab/Workforce::Unit/1"`)
+- `List` (use the `in` operator for multiple workforce unit global IDs)
+
+**Additional details**:
+
+- Workforce units are imported by the [Workday integration](../../../api/group_integrations.md#workday).
+  To find the global ID of a unit, use the GraphQL [`workforceHierarchies`](../../../api/graphql/reference/queries.md#workforcehierarchies) query.
+- Scope the query to a group, an organization, or a list of groups and projects with `in`.
+  A query scoped to a single project with `project =` returns an error.
+- A query can use `workforceUnit` only once.
+- The selected units and their descendant units can include at most 1,000 users.
+  A larger selection returns an error.
 
 ## Dimensions
 

@@ -364,11 +364,15 @@ When you dismiss a vulnerability you must choose one of the following reasons:
 
 - The permission allowing users with the `Developer` role to change the status of a vulnerability (`admin_vulnerability`) was [deprecated](https://gitlab.com/gitlab-org/gitlab/-/issues/424133) in GitLab 16.4 and [removed](https://gitlab.com/gitlab-org/gitlab/-/issues/412693) in GitLab 17.0.
 - The **Comment** text box was [added](https://gitlab.com/gitlab-org/gitlab/-/issues/451480) in GitLab 17.9.
+- The `update_vulnerability_status` and `dismiss_vulnerability` custom permissions were [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/561772) in GitLab 19.7.
 
 Prerequisites:
 
-- You must have the Security Manager, Maintainer, or Owner role for the project, or a custom role with the
-  `admin_vulnerability` permission.
+- You must have the Security Manager, Maintainer, or Owner role for the project, or a custom role with
+  one of these permissions:
+  - `admin_vulnerability`, to change the status to any status.
+  - `update_vulnerability_status`, to change the status to any status except .
+  - `dismiss_vulnerability`, to change the status to .
 
 To change a vulnerability's status from its Vulnerability Page:
 

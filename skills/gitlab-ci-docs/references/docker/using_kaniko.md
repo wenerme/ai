@@ -20,7 +20,7 @@ kaniko solves two problems with using the
 [Docker-in-Docker build](using_docker_build.md#use-docker-in-docker)
 method:
 
-- Docker-in-Docker requires [privileged mode](https://docs.docker.com/engine/reference/run/#runtime-privilege-and-linux-capabilities)
+- Docker-in-Docker requires [privileged mode](https://docs.docker.com/engine/containers/run/#runtime-privilege-and-linux-capabilities)
   to function, which is a significant security concern.
 - Docker-in-Docker generally incurs a performance penalty and can be slow.
 

@@ -59,6 +59,58 @@ To capture data from a remote device:
 
 DEX will now send capture requests to the configured devices. If the Cloudflare One Client is disconnected, the capture will time out after 10 minutes.
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Cloudflare DEX Write** permission.
+
+Devices must be actively connected to the Internet for remote captures to run.
+
+1. Find the device ID and user email of each device that you want to run a capture on, and confirm that `eligible` is `true`:
+
+   ```sh
+   cf zero-trust dex commands eligible-devices list --page 1 --per-page 50 --search "<DEVICE_NAME>"
+   ```
+
+2. Create a JSON file that lists the captures to run. Each entry targets one device. The following example runs a packet capture and a diagnostic log on the same device:
+
+   *commands.jsonjson*
+
+
+
+   ```json
+   [
+   	{
+   		"device_id": "<DEVICE_ID>",
+   		"user_email": "<USER_EMAIL>",
+   		"type": "pcap",
+   		"args": { "time-limit-min": 5, "max-file-size-mb": 50 }
+   	},
+   	{
+   		"device_id": "<DEVICE_ID>",
+   		"user_email": "<USER_EMAIL>",
+   		"type": "warp-diag",
+   		"args": { "test-all-routes": false }
+   	}
+   ]
+   ```
+
+   Set `type` and its optional `args` for each capture:
+   - `pcap`: Packet captures for traffic outside of the WARP tunnel (default network interface) and inside of the WARP tunnel ([virtual interface](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/route-traffic/client-architecture/#ip-traffic)).
+     - `time-limit-min`: Capture duration in minutes.
+     - `max-file-size-mb`: Maximum capture size in MB. Captures larger than this value are not uploaded.
+     - `packet-size-bytes`: Number of bytes saved per packet. Defaults to `160`.
+   - `warp-diag`: A [Cloudflare One Client diagnostic log](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/troubleshooting/diagnostic-logs/#warp-diag-logs) of the past 96 hours.
+     - `test-all-routes`: Set to `true` to include a routing test for all IPs and domains in your [Split Tunnel configuration](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/route-traffic/split-tunnels/). This extends the time for diagnostics to run and may temporarily impact device performance.
+
+   For capture limits, refer to [Limitations](#limitations).
+3. Start the captures with [`cf zero-trust dex commands create`](https://developers.cloudflare.com/cloudflare-one/insights/dex/cli-commands/#cf-zero-trust-dex-commands-create):
+
+   ```sh
+   cf zero-trust dex commands create --commands @commands.json
+   ```
+
+   The output lists one command `id` per capture, each with a `status` of `PENDING_EXEC`.
+
+DEX sends capture requests to the configured devices. If the Cloudflare One Client is disconnected, the capture times out after 10 minutes. To check how many captures your account can still run, use `cf zero-trust dex commands quota get`.
+
 ## Check remote capture status
 
 To view a list of captures, go to **Insights** > **Digital experience** > **Diagnostics**. The **Status** column displays one of the following options:
@@ -68,6 +120,19 @@ To view a list of captures, go to **Insights** > **Digital experience** > **Diag
 - **Pending Upload**: The capture is complete but not yet ready for download.
 - **Failed**: The capture has either timed out or encountered an error. To retry the capture, check the Cloudflare One Client version and [connectivity status](https://developers.cloudflare.com/cloudflare-one/insights/dex/monitoring/#fleet-status), then start a [new capture](https://developers.cloudflare.com/cloudflare-one/insights/dex/diagnostics/client-packet-capture/#start-a-remote-capture).
 
+List recent captures and review the `status` of each command:
+
+```sh
+cf zero-trust dex commands list --page 1 --per-page 20
+```
+
+To filter the list, add `--device-id <DEVICE_ID>` or `--command-type` (`pcap` or `warp-diag`). The `status` field displays one of the following values:
+
+- `SUCCESS`: The capture is complete and ready for [download](#download-remote-captures).
+- `PENDING_EXEC`: The capture has been sent to the device and has not finished running.
+- `PENDING_UPLOAD`: The capture is complete but not yet ready for download.
+- `FAILED`: The capture has either timed out or encountered an error. To retry the capture, check the Cloudflare One Client version and [connectivity status](https://developers.cloudflare.com/cloudflare-one/insights/dex/monitoring/#fleet-status), then start a [new capture](#start-a-remote-capture).
+
 ## Download remote captures
 
 1. In [Cloudflare One ↗︎](https://one.dash.cloudflare.com/), go to **DEX** > **Remote captures**.
@@ -75,6 +140,10 @@ To view a list of captures, go to **Insights** > **Digital experience** > **Diag
 3. Select the three-dot menu and select **Download**.
 
 This will download a ZIP file to your local machine called `<capture-id>.zip`. DEX will store capture data according to our [log retention policy](https://developers.cloudflare.com/cloudflare-one/insights/logs/#log-retention).
+
+Note
+
+`cf` does not yet support downloading remote captures. Download captures from the dashboard.
 
 ### Device PCAP contents
 
@@ -143,5 +212,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/insights/dex/diagnostics/client-packet-capture/#page","headline":"Client packet capture","description":"Feature documentation for Cloudflare One client packet captures.","url":"https://developers.cloudflare.com/cloudflare-one/insights/dex/diagnostics/client-packet-capture/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/insights/dex/diagnostics/client-packet-capture/og.png?v=0f7a8b805101ff57","dateModified":"2026-05-01","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Debugging"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/insights/dex/diagnostics/client-packet-capture/#page","headline":"Client packet capture","description":"Feature documentation for Cloudflare One client packet captures.","url":"https://developers.cloudflare.com/cloudflare-one/insights/dex/diagnostics/client-packet-capture/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/insights/dex/diagnostics/client-packet-capture/og.png?v=0f7a8b805101ff57","dateModified":"2026-12-04","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Debugging"]}
 ```

@@ -562,16 +562,19 @@ The list view displays verification status for a selected component.
 - Planner statistics check [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/266548) in GitLab 19.6.
 - Pending migrations check [introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/634029) in GitLab 19.7.
 - Schema health check, search path check, and loose foreign keys backlog check [moved](https://gitlab.com/gitlab-org/gitlab/-/work_items/634440) to the [database pre-upgrade checks](#database-pre-upgrade-checks) page in GitLab 19.6.
+- Loose foreign keys backlog check [moved back](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277696) to the database diagnostics page in GitLab 19.7.
 
 The database diagnostics page shows PostgreSQL information that loads with the page, including
 timeouts, running vacuums, and the autovacuum settings in effect. For more information, see
 [Monitor autovacuum](postgresql/vacuum.md#monitor-autovacuum).
 
 The page also has the [collation health check](#collation-health-check), the
-[planner statistics check](#planner-statistics-check), and the
-[pending migrations check](#pending-migrations-check). To run the collation health check, select
-the run button for the check. Selecting the run button schedules a background job that reports
-information from the check to the page.
+[planner statistics check](#planner-statistics-check), the
+[pending migrations check](#pending-migrations-check), and the loose foreign keys backlog check.
+The loose foreign keys backlog check finds a backlog of loose foreign key cleanup, which can break
+migrations that expect the cleanup to be complete. To run the collation health check or the loose
+foreign keys backlog check, select the run button for the check. Selecting the run button schedules
+a background job that reports information from the check to the page.
 
 The checks and this information are on the  tab.
 If `pg_ash` is installed, the  tab
@@ -669,12 +672,12 @@ The task exits with status `1` when it finds an error.
 - Search path check [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/239913) in GitLab 19.2.
 - Check for GitLab objects outside the search path [added](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/249289) in GitLab 19.3.
 - Checks [moved](https://gitlab.com/gitlab-org/gitlab/-/work_items/634440) from the database diagnostics page to the database pre-upgrade checks page in GitLab 19.6.
+- Loose foreign keys backlog check [moved back](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277696) to the [database diagnostics](#database-diagnostics) page in GitLab 19.7.
 
 The database pre-upgrade checks page flags database problems that can cause an upgrade to fail:
 
 - [Schema discrepancies](https://gitlab.com/groups/gitlab-org/-/work_items/3928)
 - GitLab objects that the [search path](#search-path-check) cannot resolve as expected
-- A backlog of loose foreign key cleanup, which can break migrations that expect the cleanup to be complete
 
 The search path check runs when the page loads. To run any other check, select the run button for
 the check. Selecting the run button schedules a background job that reports information from the

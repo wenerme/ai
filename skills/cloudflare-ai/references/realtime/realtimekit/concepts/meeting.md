@@ -107,7 +107,7 @@ These options allow you to tailor how access is managed—whether you need stric
 
 Meetings can be configured with a **virtual stage**, which helps you manage who actively participates with audio and video during high-attendance sessions.
 
-When a participant is **on the stage**, they are visible in the grid and they can publish their audio and video to everyone in the meeting. Participants who are **off the stage** cannot publish media, but they can still fully engage through features like **chat**, **polls**, **Q&A**, and **plugins**—making the experience interactive without overwhelming the live video layout.
+When a participant is **on the stage**, they are visible in the grid and they can publish their audio and video to everyone in the meeting. Participants who are **off the stage** cannot publish media, but they can still fully engage through features like **chat**, **polls**, **Q\&A**, and **plugins**—making the experience interactive without overwhelming the live video layout.
 
 Participants can also **request to join the stage**, allowing them to signal when they want to speak or present. Hosts retain full control at all times: they can **approve or deny requests**, or directly **invite or remove participants from the stage** as needed.
 

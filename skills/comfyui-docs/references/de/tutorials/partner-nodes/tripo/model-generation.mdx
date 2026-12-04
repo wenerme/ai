@@ -1,0 +1,135 @@
+---
+title: "Tripo in ComfyUI: 3D-Generierung aus Text, Bildern und mehreren Ansichten"
+description: "Erzeugen Sie 3D-Modelle in ComfyUI aus Text, Bildern oder mehreren Ansichten mit den Tripo Partner-Nodes und führen Sie Folgeschritte über dieselbe Task-ID aus."
+translationSourceHash: 5225d563
+translationFrom: tutorials/partner-nodes/tripo/model-generation.mdx
+translationBlockHashes:
+  "_intro": d618cada
+  "What Tripo Model Generation is good at": b90b7a22
+  "Text-to-Model Workflow": 74e18d87
+  "Image-to-Model Workflow": 827ff1de
+  "Multi-view Model Generation Workflow": b42829bd
+  "Subsequent Task Processing for the Same Task": e4825e64
+---
+
+Tripo AI ist ein Unternehmen, das sich auf generative KI-3D-Modellierung spezialisiert hat. Es bietet benutzerfreundliche Plattformen und API-Dienste, die Text-Prompts oder 2D-Bilder (einzeln oder mehrere) schnell in hochwertige 3D-Modelle umwandeln können.
+ComfyUI hat die entsprechende Tripo API inzwischen nativ integriert, sodass Sie die zugehörigen Nodes in ComfyUI bequem für die Modellgenerierung nutzen können.
+
+## Was Tripo Model Generation besonders gut kann
+
+Derzeit unterstützen die Partner-Nodes von ComfyUI die folgenden Funktionen zur Modellgenerierung mit Tripo:
+- Text zu Modell
+- Bild zu Modell
+- Modellgenerierung aus mehreren Ansichten
+- Modell riggen
+- Geriggtes Modell retargeten
+
+## Text-zu-Modell-Workflow
+
+Generieren Sie mit den Text-zu-Modell-Funktionen von Tripo ein 3D-Modell aus einem Text-Prompt.
+
+[Tripo Text-zu-Modell-Workflow Vorschau]
+
+  
+    Testen Sie den Text-zu-Modell-Workflow direkt in Comfy Cloud.
+  
+  
+    Laden Sie die JSON-Datei herunter, um sie lokal in ComfyUI auszuführen.
+  
+
+### 2. Workflow-Ausführung Schritt für Schritt abschließen
+
+[ComfyUI Tripo Text to Model Schritt-für-Schritt-Anleitung]
+
+Anhand der Zahlen im Bild können Sie die grundlegende Ausführung des Text-zu-Modell-Workflows abschließen:  
+1. Geben Sie im Node `Tripo: Text to Model` Ihren Prompt in das Feld `prompt` ein
+   - model: Sie können verschiedene Modelle auswählen
+   - style: Sie können verschiedene Styles festlegen
+   - texture_quality: Sie können verschiedene Texturqualitäten festlegen
+2. Klicken Sie auf die Schaltfläche `Run` oder verwenden Sie die Tastenkombination `Ctrl(cmd) + Enter`, um die Modellgenerierung auszuführen. Nach Abschluss des Workflows wird das entsprechende Modell automatisch im Verzeichnis `ComfyUI/output/` gespeichert
+3. Klicken Sie im Node `Preview 3D`, um das Menü zu erweitern
+4. Wählen Sie `Export`, um das entsprechende Modell direkt zu exportieren
+
+## Workflow „Image to Model“
+
+Generieren Sie ein 3D-Modell aus einem einzelnen Bild als Eingabe.
+
+[Vorschau des Tripo-Workflows „Image to Model“]
+
+  
+    Testen Sie den Workflow „Image to Model“ direkt in Comfy Cloud.
+  
+  
+    Laden Sie die JSON-Datei herunter, um den Workflow lokal in ComfyUI auszuführen.
+  
+
+Eingabematerialien
+
+Laden Sie dieses Beispiel-Eingabebild herunter, um den Workflow auszuprobieren:
+
+  
+    Beispiel-Eingabebild herunterladen
+  
+
+![Eingabebild](https://raw.githubusercontent.com/Comfy-Org/example_workflows/refs/heads/main/api_nodes/tripo/image_to_model/panda.jpg)
+### 2. Workflow-Ausführung Schritt für Schritt abschließen
+
+[ComfyUI Tripo Text to Model Schritt-für-Schritt-Anleitung]
+
+Anhand der Nummern im Bild können Sie die grundlegende Ausführung des Image-to-Model-Workflows abschließen:  
+1. Im Node `Load Image` laden Sie das bereitgestellte Eingabebild
+2. Im Node `Tripo: Image to Model` passen Sie die entsprechenden Parametereinstellungen an
+   - model: Sie können verschiedene Modelle auswählen
+   - style: Sie können verschiedene Stile festlegen
+   - texture_quality: Sie können verschiedene Texturqualitäten festlegen
+3. Klicken Sie auf die Schaltfläche `Run` oder verwenden Sie die Tastenkombination `Ctrl(cmd) + Enter`, um die Modellgenerierung auszuführen. Nach Abschluss des Workflows wird das entsprechende Modell automatisch im Verzeichnis `ComfyUI/output/` gespeichert
+4. Wie Sie das Modell herunterladen, erfahren Sie in den Anweisungen im Abschnitt Text to Model
+
+## Workflow für die Multi-View-Modellgenerierung
+
+Generieren Sie ein 3D-Modell aus mehreren Ansichtsbildern für eine höhere Genauigkeit.
+
+[Vorschau des Tripo-Workflows zur Multi-View-Modellgenerierung]
+
+  
+    Testen Sie den Multiview-to-Model-Workflow direkt in Comfy Cloud.
+  
+  
+    Laden Sie die JSON-Datei herunter, um sie lokal in ComfyUI auszuführen.
+  
+
+Eingabematerialien
+
+Laden Sie diese Beispiel-Eingabebilder herunter, um den Workflow auszuprobieren:
+
+  
+    Eingabebild der Vorderansicht herunterladen
+  
+  
+    Eingabebild der Rückansicht herunterladen
+  
+
+![Vorderansicht](https://raw.githubusercontent.com/Comfy-Org/example_workflows/refs/heads/main/api_nodes/tripo/multiview_to_image/front.jpg)
+![Rückansicht](https://raw.githubusercontent.com/Comfy-Org/example_workflows/refs/heads/main/api_nodes/tripo/multiview_to_image/back.jpg)
+
+### 2. Workflow-Ausführung Schritt für Schritt abschließen
+
+[ComfyUI Tripo Text-to-Model-Schrittführung]
+
+Anhand der Nummern im Bild können Sie die grundlegende Ausführung des Multi-View-to-Model-Workflows abschließen:  
+1. Laden Sie in den `Load Image`-Nodes jeweils die bereitgestellten Eingabebilder
+2. Passen Sie im Node `Tripo: Image to Model` die entsprechenden Parametereinstellungen an
+   - model: Sie können verschiedene Modelle auswählen
+   - style: Sie können verschiedene Stile festlegen
+   - texture_quality: Sie können verschiedene Texturqualitäten festlegen
+3. Klicken Sie auf die Schaltfläche `Run` oder verwenden Sie die Tastenkombination `Ctrl(cmd) + Enter`, um die Modellgenerierung auszuführen. Nach Abschluss des Workflows wird das entsprechende Modell automatisch im Verzeichnis `ComfyUI/output/` gespeichert
+4. Für weitere Ansichtseingaben können Sie sich an der Schrittdarstellung orientieren und den Modus des jeweiligen Nodes auf `Always` setzen, um ihn zu aktivieren
+5. Zum Herunterladen des Modells beachten Sie bitte die Anweisungen im Abschnitt Text-to-Model
+
+## Nachfolgende Verarbeitung für dieselbe Aufgabe
+
+Die entsprechenden Nodes von Tripo bieten die nachfolgende Verarbeitung für dieselbe Aufgabe. Sie müssen lediglich die entsprechende `model_task_id` in den relevanten Nodes eingeben. Die passenden Nodes haben wir außerdem in den relevanten Vorlagen bereitgestellt, und Sie können den Modus des entsprechenden Nodes bei Bedarf ändern, um ihn zu aktivieren.
+
+[Tripo-Aufgabenverarbeitung]
+
+  Generierte Modelle werden in Ihr Ausgabeverzeichnis heruntergeladen, sobald die Aufgabe abgeschlossen ist, sodass die Modelldatei unabhängig von Tripo erhalten bleibt. Die Aufgaben-IDs hingegen nicht. Tripo bewahrt eine Aufgabenaufzeichnung 7 Tage nach Abschluss der Aufgabe auf (gültig ab 1. Dezember 2026). Wenn Sie einen gespeicherten Workflow mehr als 7 Tage später mit einer älteren `model_task_id` erneut ausführen, schlägt dies am nachfolgenden Node fehl. Um fortzufahren, verbinden Sie `Tripo: Import Model` mit der Modelldatei in Ihrem Ausgabeverzeichnis und verwenden Sie deren neue `model_task_id`.

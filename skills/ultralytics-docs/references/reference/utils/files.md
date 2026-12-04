@@ -22,6 +22,10 @@ keywords: Ultralytics, file utilities, Python, WorkingDirectory, increment_path,
 
 <hr>
 
+## ::: ultralytics.utils.files.missing_path_hint
+
+<hr>
+
 ## ::: ultralytics.utils.files.file_age
 
 <hr>

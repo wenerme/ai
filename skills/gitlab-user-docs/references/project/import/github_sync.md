@@ -42,6 +42,7 @@ GitLab keeps the following updated from GitHub, and you can't modify them direct
 - Pull requests, as merge requests
 - Comments
 - Reviews
+- Reviewers requested on pull requests
 - Releases
 - Labels and milestones added after the import
 
@@ -102,5 +103,7 @@ When updates are stopped, you can make changes in GitLab.
 - Changes to existing milestones on GitHub are not copied.
 - Removing the assignee from a pull request on GitHub does not clear it on the merge request in GitLab.
   Only the first assignee of a pull request is imported.
-- Reviewers requested or removed on GitHub after the import are not copied to merge requests.
+- Review requests for teams on GitHub are not copied to merge requests.
+  Only requests for individual users are copied.
+- A reviewer who already reviewed keeps their review state if GitHub requests their review again.
 - If GitLab rejects a GitHub object, the sync pass stops.

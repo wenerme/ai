@@ -48,8 +48,8 @@ You can view the following statistics for storage usage in projects and namespac
 
 Prerequisites:
 
-- To view storage usage for a project, you must have the Maintainer or Owner role for the project or Owner role for the namespace.
-- To view storage usage for a group namespace, you must have the Owner role for the namespace.
+- For a project: The Maintainer or Owner role for the project, or the Owner role for the namespace.
+- For a group namespace: The Owner role for the namespace.
 
 To view storage:
 
@@ -175,9 +175,9 @@ The read-only state for all projects is removed, and their excess usage is deduc
 
 Prerequisites:
 
-- You must have the Owner role or be a billing account manager.
-- The billing account must be linked to the subscription for the personal or group's namespace.
-- The subscription must not be purchased through a reseller.
+- The Owner role or the billing account manager role.
+- A billing account linked to the subscription for the personal or group namespace.
+- A subscription not purchased through a reseller.
 
 ### For your personal namespace
 

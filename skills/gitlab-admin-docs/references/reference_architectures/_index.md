@@ -311,13 +311,8 @@ The following section details an unsupported approach.
 
 #### Deploying one environment over multiple regions
 
-GitLab does not support deploying a single environment across multiple regions. These setups can result in significant issues, such as excessive network latency or split-brain scenarios if connectivity between regions fails.
-
-Several GitLab components perform synchronous replication or require an odd number of nodes to function correctly, such as Consul, Redis Sentinel, and Praefect. Distributing these components across multiple regions with high latency can severely impact their functionality and the overall system performance.
-
-This limitation applies to all potential GitLab environment setups, including Cloud Native Hybrid alternatives.
-
-For deploying GitLab over multiple data centers or regions, we offer [GitLab Geo](../geo/_index.md) as a comprehensive solution.
+GitLab does not support deploying a single environment across multiple regions, and strongly recommends against
+deploying across multiple data centers. For more information, see [high availability requirements](../../install/requirements.md#high-availability).
 
 ## How specifications are derived
 
@@ -341,11 +336,9 @@ Each reference architecture is tested against specific throughput targets based 
 The listed RPS targets were selected based on real customer data of total environmental loads corresponding to the user count, including CI and other workloads.
 
 > [!note]
->
-> - These RPS breakdowns represent test targets based on typical workload patterns. Your actual workload composition may
->   vary. For guidance on assessing your specific RPS composition and when adjustments are needed, see
->   [Understanding RPS composition](../../install/sizing.md#understanding-rps-composition-and-workload-patterns).
-> - Network latency between components in test environments was observed at <5 ms but note this is not intended as a hard requirement.
+> These RPS breakdowns represent test targets based on typical workload patterns. Your actual workload composition may
+> vary. For guidance on assessing your specific RPS composition and when adjustments are needed, see
+> [Understanding RPS composition](../../install/sizing.md#understanding-rps-composition-and-workload-patterns).
 
 ### Test coverage and results
 

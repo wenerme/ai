@@ -115,27 +115,29 @@ Content security rules automatically add CSP headers to responses:
 - [Log rules](https://developers.cloudflare.com/client-side-security/rules/#rule-actions) add `Content-Security-Policy-Report-Only` headers.
 - [Allow rules](https://developers.cloudflare.com/client-side-security/rules/#rule-actions) add `Content-Security-Policy` headers.
 
-If you have a response header transform rule configured with the **Add** operation for the same header type, both headers will be present in the response.
+If you have a response header transform rule that adds or sets the same header type, both headers will be present in the response.
+
+Cloudflare adds client-side security CSP headers after response header transform rules run. This means that a transform rule cannot replace or remove these headers, regardless of the operation it uses (**Add**, **Set static**, **Set dynamic**, or **Remove**).
 
 When browsers encounter multiple CSP headers, they enforce all of them, and the most restrictive policy wins. This can lead to unexpected blocking of legitimate resources.
 
 ### Solution
 
-If you need to use Response Header Transform Rules alongside client-side security policies, use the **Set static** or **Set dynamic** operations. These operations replace any existing header value, including headers added by Cloudflare's client-side security. Using these operations will make your transform rule take precedence over client-side security.
+To avoid duplicate CSP headers, make sure that only one feature adds a given CSP header to a response.
 
 Follow these steps to troubleshoot this issue:
 
 1. Use your browser's dev tools (**Network** tab) to inspect the response headers and check for duplicate CSP headers.
-2. Review your configured [Response Header Transform Rules](https://developers.cloudflare.com/rules/transform/response-header-modification/) and check if any are using the **Add** operation for `Content-Security-Policy` or `Content-Security-Policy-Report-Only` headers.
-3. Change the operation from **Add** to **Set static** or **Set dynamic** if you want the transform rule to override client-side security's CSP headers.
-4. Alternatively, disable or adjust the content security rule scope to avoid overlap with your transform rule.
+2. Review your configured [Response Header Transform Rules](https://developers.cloudflare.com/rules/transform/response-header-modification/) and check if any are adding or setting `Content-Security-Policy` or `Content-Security-Policy-Report-Only` headers.
+3. Adjust the expression of the transform rule or the content security rule so that both rules do not match the same requests.
+4. Alternatively, manage the CSP header in a single place: either remove the CSP header from your transform rule, or turn off the overlapping content security rule.
 
 ### Recommended patterns
 
 | Scenario | Recommended approach |
 | --- | --- |
 | Client-side security manages all CSP headers | Do not create Response Header Transform Rules for CSP headers. |
-| Transform Rule manages all CSP headers | Use **Set static** or **Set dynamic** operations, and consider excluding the affected paths from your content security rule. |
+| Transform Rule manages all CSP headers | Do not create content security rules for the affected paths. |
 | Different CSP headers for different paths | Use content security rule conditions to target specific paths, and avoid overlapping Transform Rules. |
 
 Was this helpful?
@@ -147,5 +149,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/client-side-security/troubleshooting/#page","headline":"Troubleshooting","description":"Resolve common issues with client-side resource monitoring and script detection.","url":"https://developers.cloudflare.com/client-side-security/troubleshooting/","inLanguage":"en","image":"https://developers.cloudflare.com/client-side-security/troubleshooting/og.png?v=c6e44b43ee29a7f0","dateModified":"2026-10-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Headers","CSP","Debugging"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/client-side-security/troubleshooting/#page","headline":"Troubleshooting","description":"Resolve common issues with client-side resource monitoring and script detection.","url":"https://developers.cloudflare.com/client-side-security/troubleshooting/","inLanguage":"en","image":"https://developers.cloudflare.com/client-side-security/troubleshooting/og.png?v=c6e44b43ee29a7f0","dateModified":"2026-12-04","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Headers","CSP","Debugging"]}
 ```

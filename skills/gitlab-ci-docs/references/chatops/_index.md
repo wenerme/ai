@@ -92,6 +92,28 @@ ls:
     - echo -e "section_start:$( date +%s ):chat_reply\r\033[0K\n$( ls -la )\nsection_end:$( date +%s ):chat_reply\r\033[0K"
 ```
 
+### Replies in a Slack thread
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268848) in GitLab 19.7 [with a feature flag](../../administration/feature_flags/_index.md) named `chatops_slack_threaded_replies`. Disabled by default.
+
+> [!flag]
+> The availability of this feature is controlled by a feature flag.
+> For more information, see the history.
+
+When you run a job with the GitLab for Slack app, the GitLab bot posts a status message for the job in the channel.
+ChatOps sends the job output as a reply in the thread of the status message.
+Slack shows you a confirmation that only you can see, instead of posting your command to the channel.
+
+The status message shows:
+
+- The job name and its arguments, the project, and the GitLab username of the user who ran the job.
+- The job status: running, passed, or failed.
+- A link to the job.
+
+If the bot cannot post to the channel, Slack shows your command in the channel,
+and ChatOps sends the job output to the channel instead of a thread.
+For example, the bot cannot post to a private channel that the bot is not a member of.
+
 ## Run a CI/CD job using ChatOps
 
 Prerequisites:

@@ -50,6 +50,8 @@ Example response:
     "merge_requests_events": false,
     "repository_update_events": false,
     "enable_ssl_verification": true,
+    "log_successful_deliveries": true,
+    "log_failed_deliveries": true,
     "alert_status": "executable",
     "disabled_until": null,
     "url_variables": [],
@@ -88,6 +90,7 @@ Example response:
 
 - `name` and `description` attributes [introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/460887) in GitLab 17.1.
 - `token_present` and `signing_token_present` attributes [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/231325) in GitLab 19.0.
+- `log_successful_deliveries` and `log_failed_deliveries` attributes [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569) in GitLab 19.7.
 
 Retrieves a specified group hook.
 
@@ -139,6 +142,8 @@ Example response:
   "member_events": true,
   "project_events": true,
   "enable_ssl_verification": true,
+  "log_successful_deliveries": true,
+  "log_failed_deliveries": true,
   "repository_update_events": false,
   "alert_status": "executable",
   "disabled_until": null,
@@ -480,6 +485,7 @@ Example response:
 - Feature flag `webhook_signing_token` [removed](https://gitlab.com/gitlab-org/gitlab/-/issues/596374) in GitLab 19.1.
 - `duo_flow_callback_enabled` attribute [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/249149) in GitLab 19.4 [with a feature flag](../administration/feature_flags/_index.md) named `duo_flow_callback_hooks`. Disabled by default.
 - Rate limit [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/264311) in GitLab 19.6.
+- `log_successful_deliveries` and `log_failed_deliveries` attributes [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569) in GitLab 19.7.
 
 > [!flag]
 > The availability of the `duo_flow_callback_enabled` attribute is controlled by a feature flag.
@@ -515,6 +521,8 @@ Supported attributes:
 | `feature_flag_events`          | Boolean           | No       | Trigger hook on feature flag events. |
 | `issues_events`                | Boolean           | No       | Trigger hook on issue events. |
 | `job_events`                   | Boolean           | No       | Trigger hook on job events. |
+| `log_failed_deliveries`        | Boolean           | No       | Record failed deliveries in recent events. Defaults to `true`. |
+| `log_successful_deliveries`    | Boolean           | No       | Record successful deliveries in recent events. Defaults to `false`. |
 | `member_events`                | Boolean           | No       | Trigger hook on member events. |
 | `merge_requests_events`        | Boolean           | No       | Trigger hook on merge request events. |
 | `milestone_events`             | Boolean           | No       | Trigger hook on milestone events. |
@@ -572,6 +580,8 @@ Example response:
   "member_events": true,
   "project_events": true,
   "enable_ssl_verification": true,
+  "log_successful_deliveries": false,
+  "log_failed_deliveries": true,
   "repository_update_events": false,
   "alert_status": "executable",
   "disabled_until": null,
@@ -590,6 +600,7 @@ Example response:
 - `signing_token` attribute [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/231325) in GitLab 19.0 [with a feature flag](../administration/feature_flags/_index.md) named `webhook_signing_token`. Enabled by default.
 - Feature flag `webhook_signing_token` [removed](https://gitlab.com/gitlab-org/gitlab/-/issues/596374) in GitLab 19.1.
 - `duo_flow_callback_enabled` attribute [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/249149) in GitLab 19.4 [with a feature flag](../administration/feature_flags/_index.md) named `duo_flow_callback_hooks`. Disabled by default.
+- `log_successful_deliveries` and `log_failed_deliveries` attributes [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569) in GitLab 19.7.
 
 > [!flag]
 > The availability of the `duo_flow_callback_enabled` attribute is controlled by a feature flag.
@@ -622,6 +633,8 @@ Supported attributes:
 | `feature_flag_events`                       | Boolean           | No       | Trigger hook on feature flag events. |
 | `issues_events`                             | Boolean           | No       | Trigger hook on issue events. |
 | `job_events`                                | Boolean           | No       | Trigger hook on job events. |
+| `log_failed_deliveries`                     | Boolean           | No       | Record failed deliveries in recent events. |
+| `log_successful_deliveries`                 | Boolean           | No       | Record successful deliveries in recent events. |
 | `member_events`                             | Boolean           | No       | Trigger hook on member events. |
 | `merge_requests_events`                     | Boolean           | No       | Trigger hook on merge request events. |
 | `milestone_events`                          | Boolean           | No       | Trigger hook on milestone events. |
@@ -680,6 +693,8 @@ Example response:
   "member_events": true,
   "project_events": true,
   "enable_ssl_verification": true,
+  "log_successful_deliveries": true,
+  "log_failed_deliveries": true,
   "repository_update_events": false,
   "alert_status": "executable",
   "disabled_until": null,

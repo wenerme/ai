@@ -455,6 +455,9 @@ The following configuration set `Content-Type: application/vnd.android.package-a
 - `ACME_DIRECTORY`: **https**: Directory that the certificate manager will use to cache information such as certs and private keys. A relative path is resolved against the working directory of the Gitea process, which is not necessarily a directory that survives a restart, see the note in [HTTPS setup](https-support.md#using-acme-default-lets-encrypt).
 - `ACME_EMAIL`: **_empty_**: Email used for the ACME registration. Usually it is to notify about problems with issued certificates.
 - `ACME_CA_ROOT`: **_empty_**: The CA's root certificate. If left empty, it defaults to using the system's trust chain.
+- `ACME_EAB_KID`: **_empty_**: External Account Binding (EAB) key ID, required by some CAs. Only used when registering a new ACME account.
+- `ACME_EAB_HMAC`: **_empty_**: EAB MAC key in base64url encoding. Must be set together with `ACME_EAB_KID`.
+- `ACME_EAB_HMAC_URI`: **_empty_**: Instead of defining `ACME_EAB_HMAC`, this option can be used to use the MAC key stored in a file (example value: `file:/etc/gitea/acme_eab_hmac`).
 - `ALLOW_GRACEFUL_RESTARTS`: **true**: Perform a graceful restart on SIGHUP
 - `GRACEFUL_HAMMER_TIME`: **60s**: After a restart the parent process will stop accepting new connections and will allow requests to finish before stopping. Shutdown will be forced if it takes longer than this time.
 - `STARTUP_TIMEOUT`: **0**: Shutsdown the server if startup takes longer than the provided time. On Windows setting this sends a waithint to the SVC host to tell the SVC host startup may take some time. Please note startup is determined by the opening of the listeners - HTTP/HTTPS/SSH. Indexers may take longer to startup and can have their own timeouts.

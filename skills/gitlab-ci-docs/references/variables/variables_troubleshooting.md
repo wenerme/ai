@@ -279,3 +279,35 @@ overwrite-same-name:
     MY_VAR2_FROM_DEFAULTS: $MY_VAR2
   script: echo "Values are '$MY_VAR1' and '$MY_VAR2_FROM_DEFAULTS'"
 ```
+
+## Variables from an included file are not defined
+
+When you use [`include`](../yaml/_index.md#include), variables defined
+in an included file might not be defined in the pipeline.
+
+This issue occurs when a later file in the configuration has a `variables` keyword with no value, like `variables:`.
+A keyword with no value has the value `null`, which cannot be [merged](../yaml/includes.md#merge-method-for-include)
+with other instances of the keyword.
+So the `null` value replaces the variables from the earlier files instead of merging with them.
+
+For example, `DEFINED` is not defined in the job:
+
+- The `common.yml` file:
+
+  ```yaml
+  variables:
+    DEFINED: "Value from common.yml"
+  ```
+
+- The `.gitlab-ci.yml` file:
+
+  ```yaml
+  include: 'common.yml'
+
+  variables:
+
+  job1:
+    script: echo "Value is '$DEFINED'"
+  ```
+
+To resolve this issue, remove the empty `variables` keyword, or define an empty hash map with `variables: {}`.

@@ -55,7 +55,7 @@ To turn off Network Quality later, use the **Network Quality API** toggle at the
 
 You need the **Network Quality Edit** permission to change this setting.
 
-Send a `PUT` request to the Network Quality settings endpoint:
+Send a `PUT` request to the [Network Quality settings endpoint](https://developers.cloudflare.com/api/resources/network_quality/subresources/settings/methods/update/):
 
 ```sh
 curl --request PUT \
@@ -102,7 +102,7 @@ Your service requests an authorization token from Cloudflare when a client is ab
 2. Request a token from the Cloudflare API with your API token, using the token attributes that fit your authorization model.
 3. Return the token to the client unchanged.
 
-To request a token, send a `POST` request to the token endpoint:
+To request a token, send a `POST` request to the [token endpoint](https://developers.cloudflare.com/api/resources/network_quality/subresources/tokens/methods/create/):
 
 ```sh
 curl --request POST \
@@ -167,7 +167,7 @@ The following Worker exposes a <code>POST /speedtest-token</code> endpoint to yo
      "name": "my-token-server",
      "main": "src/index.ts",
      // Set this to today's date
-     "compatibility_date": "2026-11-30",
+     "compatibility_date": "2026-12-04",
      "vars": {
        "ACCOUNT_ID": "<ACCOUNT_ID>"
      }
@@ -178,7 +178,7 @@ The following Worker exposes a <code>POST /speedtest-token</code> endpoint to yo
    name = "my-token-server"
    main = "src/index.ts"
    # Set this to today's date
-   compatibility_date = "2026-11-30"
+   compatibility_date = "2026-12-04"
 
    [vars]
    ACCOUNT_ID = "<ACCOUNT_ID>"
@@ -387,5 +387,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/network-quality/get-started/#page","headline":"Get started","description":"Turn on Network Quality, request authorization tokens from your service, and run your first test.","url":"https://developers.cloudflare.com/network-quality/get-started/","inLanguage":"en","image":"https://developers.cloudflare.com/network-quality/get-started/og.png?v=f46a18379f7e1112","dateModified":"2026-11-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/network-quality/get-started/#page","headline":"Get started","description":"Turn on Network Quality, request authorization tokens from your service, and run your first test.","url":"https://developers.cloudflare.com/network-quality/get-started/","inLanguage":"en","image":"https://developers.cloudflare.com/network-quality/get-started/og.png?v=f46a18379f7e1112","dateModified":"2026-12-04","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

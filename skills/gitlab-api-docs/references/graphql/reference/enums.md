@@ -1165,6 +1165,7 @@ Package format an Artifact Registry repository holds.
 | Value | Description |
 | ----- | ----------- |
 | `DOCKER` | Docker images. |
+| `GO` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Go modules. Requires the `artifact_registry_go_debian_rpm` feature flag to create a repository, read its packages and versions, or delete its artifacts and versions. |
 | `MAVEN` | Maven packages. |
 | `NPM` | npm packages. |
 | `OCI` | OCI artifacts. |
@@ -3236,6 +3237,16 @@ Values for sorting Geo registries.
 | `VERIFIED_AT_ASC` | Latest verification date by ascending order. |
 | `VERIFIED_AT_DESC` | Latest verification date by descending order. |
 
+## `GitlabSubscriptionSpendProfileMemberErrorReason`
+
+Reason a user could not be added to a spend profile.
+
+| Value | Description |
+| ----- | ----------- |
+| `INVALID_ENTITY_ID` | User ID is not valid. |
+| `IN_OTHER_SPEND_PROFILE` | User is in another spend profile. Pass `moveFromOtherProfiles: true` to move them. |
+| `OTHER` | Other reason. See `message` for details. |
+
 ## `GitlabSubscriptionUsageBlockedCapType`
 
 Type of budget cap that caused a user to be blocked.
@@ -4137,6 +4148,7 @@ Member role permission.
 | `CREATE_SECURITY_SCAN_PROFILES` | Create security scan profiles. |
 | `DELETE_SECURITY_SCAN_PROFILES` | Delete security scan profiles. |
 | `DESTROY_PACKAGE` | Delete packages and package files in the package registry. |
+| `DISMISS_VULNERABILITY` | Dismiss vulnerabilities, with an optional comment and dismissal reason. Also requires the `read_vulnerability` permission. |
 | `MANAGE_DEPLOY_TOKENS` | Manage deploy tokens at the group or project level. |
 | `MANAGE_GROUP_ACCESS_TOKENS` | Create, read, update, and delete group access tokens. When creating a token, users with this custom permission must select a role for that token that has the same or fewer permissions as the default role used as the base for the custom role. |
 | `MANAGE_MERGE_REQUEST_SETTINGS` | Configure merge request settings at the group or project level. Group actions include managing merge checks and approval settings. Project actions include viewing branch rules, creating and deleting rules for all branches or all protected branches, and managing MR configurations, approval rules and settings, external status checks, squash options, and branch targets. In order to enable Suggested reviewers, the "Manage project access tokens" custom permission needs to be enabled. |
@@ -4164,6 +4176,8 @@ Member role permission.
 | `REMOVE_PROJECT` | Allows deletion of projects. |
 | `UPDATE_SECURITY_SCAN_PROFILES` | Update security scan profiles. |
 | `UPDATE_SEC_AI_WORKFLOW_SETTINGS` | Update security AI workflow settings such as SAST Vulnerability Resolution. Also requires the `read_vulnerability` permission. |
+| `UPDATE_VULNERABILITY_SEVERITY` | Change the severity of vulnerabilities, with a required comment. Also requires the `read_vulnerability` permission. |
+| `UPDATE_VULNERABILITY_STATUS` | Confirm, resolve, or revert vulnerabilities to Needs triage. Does not include dismissing vulnerabilities. Also requires the `read_vulnerability` permission. |
 
 ## `MemberRoleStandardPermission`
 
@@ -4192,6 +4206,7 @@ Member role standard permission.
 | `CREATE_SECURITY_SCAN_PROFILES` | Create security scan profiles. |
 | `DELETE_SECURITY_SCAN_PROFILES` | Delete security scan profiles. |
 | `DESTROY_PACKAGE` | Delete packages and package files in the package registry. |
+| `DISMISS_VULNERABILITY` | Dismiss vulnerabilities, with an optional comment and dismissal reason. Also requires the `read_vulnerability` permission. |
 | `MANAGE_DEPLOY_TOKENS` | Manage deploy tokens at the group or project level. |
 | `MANAGE_GROUP_ACCESS_TOKENS` | Create, read, update, and delete group access tokens. When creating a token, users with this custom permission must select a role for that token that has the same or fewer permissions as the default role used as the base for the custom role. |
 | `MANAGE_MERGE_REQUEST_SETTINGS` | Configure merge request settings at the group or project level. Group actions include managing merge checks and approval settings. Project actions include viewing branch rules, creating and deleting rules for all branches or all protected branches, and managing MR configurations, approval rules and settings, external status checks, squash options, and branch targets. In order to enable Suggested reviewers, the "Manage project access tokens" custom permission needs to be enabled. |
@@ -4213,6 +4228,8 @@ Member role standard permission.
 | `REMOVE_PROJECT` | Allows deletion of projects. |
 | `UPDATE_SECURITY_SCAN_PROFILES` | Update security scan profiles. |
 | `UPDATE_SEC_AI_WORKFLOW_SETTINGS` | Update security AI workflow settings such as SAST Vulnerability Resolution. Also requires the `read_vulnerability` permission. |
+| `UPDATE_VULNERABILITY_SEVERITY` | Change the severity of vulnerabilities, with a required comment. Also requires the `read_vulnerability` permission. |
+| `UPDATE_VULNERABILITY_STATUS` | Confirm, resolve, or revert vulnerabilities to Needs triage. Does not include dismissing vulnerabilities. Also requires the `read_vulnerability` permission. |
 
 ## `MemberRolesAccessLevel`
 
@@ -6278,6 +6295,7 @@ Name of the feature that the callout is for.
 | `NAMESPACE_STORAGE_PRE_ENFORCEMENT_BANNER` | Callout feature name for namespace_storage_pre_enforcement_banner. |
 | `NEW_USER_SIGNUPS_CAP_REACHED` | Callout feature name for new_user_signups_cap_reached. |
 | `OPENSSL_CALLOUT` | Callout feature name for openssl_callout. |
+| `ORGANIZATION_ROLLOUT_CALLOUT` | Callout feature name for organization_rollout_callout. |
 | `PERIOD_IN_TERRAFORM_STATE_NAME_ALERT` | Callout feature name for period_in_terraform_state_name_alert. |
 | `PERSONAL_ACCESS_TOKEN_EXPIRY` | Callout feature name for personal_access_token_expiry. |
 | `PERSONAL_PROJECT_LIMITATIONS_BANNER` | Callout feature name for personal_project_limitations_banner. |

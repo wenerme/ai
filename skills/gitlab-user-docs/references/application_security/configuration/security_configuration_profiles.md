@@ -44,7 +44,7 @@ To view the details of an automated triage and remediation profile:
 1. In the left sidebar, select **Secure** > **Security configuration**.
 1. Select the **Automated Triage and Remediation** tab.
    The tab lists profiles only after at least one project has a profile.
-1. Next to the profile, select **View details**.
+1. Next to the profile, select **Manage profile**.
 
 To see which projects each scanner covers, view the
 [scanner coverage](../security_inventory/_index.md#scanner-coverage) in the security inventory.

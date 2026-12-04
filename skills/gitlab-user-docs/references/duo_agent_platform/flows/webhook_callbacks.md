@@ -145,7 +145,9 @@ including queued events and pending retries.
 
 To see what GitLab sent and what your endpoint returned, view the
 [webhook request history](../../project/integrations/webhooks.md#view-webhook-request-history).
-The **Recent events** section displays all requests made to a webhook in the last two days.
+The  section displays the requests that GitLab
+[recorded](../../project/integrations/webhooks.md#turn-delivery-logs-on-or-off-for-a-webhook)
+for a webhook in the last two days.
 This section displays only delivery attempts, so it does not include events that GitLab held or
 did not deliver while the webhook was disabled.
 

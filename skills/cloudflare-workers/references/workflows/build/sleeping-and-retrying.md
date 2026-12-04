@@ -49,15 +49,73 @@ The second argument to `step.sleep` accepts both `number` (milliseconds) or a hu
 
 ### Sleep until a fixed date
 
-Use `step.sleepUntil` to have a Workflow sleep to a specific `Date`: this can be useful when you have a timestamp from another system or want to "schedule" work to occur at a specific time (e.g. Sunday, 9AM UTC).
+Use `step.sleepUntil` to pause a Workflow until a specific point in time, such as a scheduled deadline from another system.
 
-```ts
-// sleepUntil accepts a Date object as its second argument
-const workflowsLaunchDate = Date.parse("24 Oct 2024 13:00:00 UTC");
-await step.sleepUntil("sleep until X times out", workflowsLaunchDate);
+`step.sleepUntil` accepts a JavaScript `Date` object or a number in milliseconds since the Unix epoch. The following example reads an ISO 8601 date and time with a time zone from the Workflow payload. It skips the sleep if the deadline has already passed when it runs the check.
+
+```js
+import { WorkflowEntrypoint } from "cloudflare:workers";
+import { NonRetryableError } from "cloudflare:workflows";
+
+export class MyWorkflow extends WorkflowEntrypoint {
+	async run(event, step) {
+		const deadlineMs = await step.do("check scheduled deadline", async () => {
+			const timestamp = Date.parse(event.payload.runAtIso);
+			if (Number.isNaN(timestamp)) {
+				throw new NonRetryableError(
+					"Could not parse runAtIso as a date and time.",
+				);
+			}
+			return timestamp > Date.now() ? timestamp : null;
+		});
+
+		if (deadlineMs !== null) {
+			await step.sleepUntil("wait until scheduled deadline", deadlineMs);
+		}
+	}
+}
 ```
 
-You can also provide a UNIX timestamp (milliseconds since the UNIX epoch) directly to `sleepUntil`.
+```ts
+import {
+	WorkflowEntrypoint,
+	type WorkflowEvent,
+	type WorkflowStep,
+} from "cloudflare:workers";
+import { NonRetryableError } from "cloudflare:workflows";
+
+type Params = {
+	runAtIso: string;
+};
+
+export class MyWorkflow extends WorkflowEntrypoint<unknown, Params> {
+	async run(event: WorkflowEvent<Params>, step: WorkflowStep) {
+		const deadlineMs = await step.do("check scheduled deadline", async () => {
+			const timestamp = Date.parse(event.payload.runAtIso);
+			if (Number.isNaN(timestamp)) {
+				throw new NonRetryableError(
+					"Could not parse runAtIso as a date and time.",
+				);
+			}
+			return timestamp > Date.now() ? timestamp : null;
+		});
+
+		if (deadlineMs !== null) {
+			await step.sleepUntil("wait until scheduled deadline", deadlineMs);
+		}
+	}
+}
+```
+
+`Date.parse()` returns a number, not a `Date` object. To pass a `Date` instead, use `new Date(deadlineMs)` as the second argument to `step.sleepUntil`.
+
+Workflows saves the result of `step.do`. If the Workflow hibernates during the sleep, `run()` runs again when it wakes up. The step then returns its saved result instead of reading the clock again, so the Workflow makes the same decision about whether to sleep. Refer to [Rules of Workflows](https://developers.cloudflare.com/workflows/build/rules-of-workflows/) for more on deterministic control flow.
+
+Caution
+
+`step.sleepUntil` throws an error if its deadline is already in the past when the sleep starts. In this example, that can still happen if the deadline passes between the check and the start of the sleep. An uncaught error ends the instance in an `Errored` state. To handle the error, refer to [Catch Workflow errors](#catch-workflow-errors).
+
+After a sleep has started, the same call does not throw, even when the Workflow wakes up after the deadline.
 
 ## Retry steps
 
@@ -310,5 +368,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workflows/build/sleeping-and-retrying/#page","headline":"Sleeping and retrying","description":"Configure sleep durations and retry logic for Workflows steps, including relative and absolute sleep timers.","url":"https://developers.cloudflare.com/workflows/build/sleeping-and-retrying/","inLanguage":"en","image":"https://developers.cloudflare.com/workflows/build/sleeping-and-retrying/og.png?v=729dfea88ce53cd9","dateModified":"2026-09-24","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workflows/build/sleeping-and-retrying/#page","headline":"Sleeping and retrying","description":"Configure sleep durations and retry logic for Workflows steps, including relative and absolute sleep timers.","url":"https://developers.cloudflare.com/workflows/build/sleeping-and-retrying/","inLanguage":"en","image":"https://developers.cloudflare.com/workflows/build/sleeping-and-retrying/og.png?v=729dfea88ce53cd9","dateModified":"2026-12-04","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

@@ -44,6 +44,8 @@ The following metrics are available:
 | `action_cable_subscription_rejections_total`                                   | Counter   | 13.10 | `server_mode`                                                           | The number of ActionCable subscriptions from clients rejected |
 | `action_cable_transmitted_bytes_total`                                         | Counter   |  16.0 | `operation`, `channel`                                                  | Total number of bytes transmitted over ActionCable |
 | `active_context_queue_size`                                                    | Gauge     |  18.7 | `queue_name`, `shard`                                                   | Number of items in each ActiveContext queue |
+| `artifact_registry_billing_driver_resolve_unknown_total`                       | Counter   |  19.7 | `mode`, `status`, `block_reason`                                        | Resolve answers from Customers Portal that the Artifact Registry billing state driver cannot map to a usage-limit verdict, because the answer neither allows usage (`200`) nor blocks usage (`402` with a `block_reason` of `usage_not_allowed` or `overage_terms_not_accepted`). Recorded on GitLab.com only. `mode` is `run` (the full run) or `sweep` (the lift sweep). `status` is the HTTP status code, or empty when no answer arrived. `block_reason` is the reason in the answer when it is `usage_not_allowed`, `overage_terms_not_accepted`, `no_billable_source_error`, `community_plan_error`, `amazon_q_plan_error`, or `resolution_error`, `other` for any other reason, or empty when the answer has none |
+| `artifact_registry_billing_driver_runs_total`                                  | Counter   |  19.7 | `faulted`                                                               | Full runs of the Artifact Registry billing state driver, by whether a resolve answer counted toward the CustomersDot fault alert. The counter increments once per full run. `faulted` is `true` when the run had a resolve answer that `artifact_registry_billing_driver_resolve_unknown_total` counts, apart from the answers with status `402` or `403` and a `block_reason` of `no_billable_source_error`, `community_plan_error`, or `amazon_q_plan_error`. `faulted` is `false` otherwise. Every full run outside GitLab.com records `faulted` as `false` |
 | `artifact_report_<report_type>_builds_completed_total`                         | Counter   |  15.3 |                                                                         | Counter of completed CI Builds with report-type artifacts, grouped by report type and labeled by status |
 | `auto_devops_pipelines_completed_total`                                        | Counter   |  12.7 |                                                                         | Counter of completed Auto DevOps pipelines, labeled by status |
 | `cached_object_operations_total`                                               | Counter   |  15.3 | `controller`, `action`, `endpoint_id`                                   | Total number of objects cached for specific web requests |
@@ -245,6 +247,7 @@ The following metrics are available:
 | `upload_file_does_not_exist`                                                   | Counter   |  10.7 |                                                                         | Number of times an upload record could not find its file. |
 | `user_session_logins_total`                                                    | Counter   |   9.4 |                                                                         | Counter of how many users have logged in since GitLab was started or restarted |
 | `validity_check_network_errors_total`                                          | Counter   |  18.6 | `partner`, `error_class`                                                | Total network errors during partner token verification API calls. Ultimate only. |
+| `validity_check_outcomes_total`                                                | Counter   |  19.7 | `token_type`, `verifier`, `trigger`, `outcome`, `reason`                | Total secret detection validity check outcomes, including partner checks started and abandoned. Ultimate only. |
 | `validity_check_partner_api_duration_seconds`                                  | Histogram |  18.6 | `partner`                                                               | Partner API response time in seconds for token verification requests. Ultimate only. |
 | `validity_check_partner_api_requests_total`                                    | Counter   |  18.6 | `partner`, `status`, `error_type`                                       | Total partner API verification requests with success/failure status. Ultimate only. |
 | `validity_check_rate_limit_hits_total`                                         | Counter   |  18.6 | `limit_type`                                              | Total rate limit hits during partner token verification. Ultimate only. |
@@ -1341,6 +1344,37 @@ The `partner` label can have the following values:
 - `aws` - Amazon Web Services tokens
 - `gcp` - Google Cloud Platform tokens
 - `postman` - Postman API tokens
+
+### Validity check outcome metric
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276544) in GitLab 19.7.
+
+`validity_check_outcomes_total` counts what validity checks concluded for secret detection findings,
+for both GitLab tokens and partner tokens.
+
+| Label        | Values |
+|:-------------|:-------|
+| `token_type` | The detection rule ID, when GitLab has a verifier for it. Any other rule ID, including those from custom rulesets, is `other`. |
+| `verifier`   | `gitlab` for GitLab tokens checked in the database, `partner` for partner tokens checked with the vendor API, `none` when no verifier runs. |
+| `trigger`    | `pipeline` for checks after a pipeline, `manual` for a token status refresh. |
+| `outcome`    | `active`, `inactive`, or `unknown` for a verdict. `no_vendor_support` when no verifier exists for the token type. `not_checked_by_analyzer` when a verifier exists, but not for the analyzer that reported the finding. For partner checks only, `started` when a check starts and `abandoned` when it ends without a verdict. |
+| `reason`     | Why an `abandoned` check gave up: `rate_limited`, `invalid_config`, `finding_not_found`, or `error`. `none` for every other outcome. |
+
+A pipeline counts each finding once, after all of its findings are processed. A token status
+refresh counts once, even when it updates several related findings. Each partner check counts as
+`started` once, and ends with one verdict or one `abandoned` outcome.
+
+To show the change in the backlog of partner checks from pipelines over the last hour:
+
+```plaintext
+(sum(increase(validity_check_outcomes_total{verifier="partner", trigger="pipeline", outcome="started"}[1h])) or vector(0))
+-
+(sum(increase(validity_check_outcomes_total{verifier="partner", trigger="pipeline", outcome=~"active|inactive|unknown|abandoned"}[1h])) or vector(0))
+```
+
+Each side falls back to `0`, so the query still returns a value when no check started or none finished in the range.
+
+Most checks end in under a minute, so over a range of a day or more this approximates the current backlog.
 
 ## Metrics shared directory
 

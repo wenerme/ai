@@ -46,6 +46,8 @@ Supported attributes:
 
 Declaring granular scopes records which fine-grained permissions the application has, as a set of access levels and permissions. GitLab creates the application and stores this set together in one step. If GitLab rejects the set, it does not create the application.
 
+If the set of granular scopes an application declares changes later, GitLab revokes the consent that users gave to the application, together with their access tokens and authorization codes. Users must authorize the application again to accept the new set.
+
 Example request:
 
 ```shell

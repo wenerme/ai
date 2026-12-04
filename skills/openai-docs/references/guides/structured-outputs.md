@@ -3996,25 +3996,25 @@ Structured Outputs supports a subset of the [JSON Schema](https://json-schema.or
 
 #### Supported types
 
-The following types are supported for Structured Outputs:
+Structured Outputs supports these JSON Schema types and keywords.
 
-- String
-- Number
-- Boolean
-- Integer
-- Object
-- Array
-- Enum
-- anyOf
+- `string`
+- `number`
+- `boolean`
+- `integer`
+- `object`
+- `array`
+- `enum`
+- `anyOf`
 
 #### Supported properties
 
-In addition to specifying the type of a property, you can specify a selection of additional constraints:
+Use these keywords to constrain the values of a property.
 
 **Supported `string` properties:**
 
-- `pattern` — A regular expression that the string must match.
-- `format` — Predefined formats for strings. Currently supported:
+- `pattern` specifies a regular expression that the string must match.
+- `format` accepts the following string formats.
   - `date-time`
   - `time`
   - `date`
@@ -4027,16 +4027,16 @@ In addition to specifying the type of a property, you can specify a selection of
 
 **Supported `number` properties:**
 
-- `multipleOf` — The number must be a multiple of this value.
-- `maximum` — The number must be less than or equal to this value.
-- `exclusiveMaximum` — The number must be less than this value.
-- `minimum` — The number must be greater than or equal to this value.
-- `exclusiveMinimum` — The number must be greater than this value.
+- The number must be a multiple of `multipleOf`.
+- The number must be less than or equal to `maximum`.
+- The number must be less than `exclusiveMaximum`.
+- The number must be greater than or equal to `minimum`.
+- The number must be greater than `exclusiveMinimum`.
 
 **Supported `array` properties:**
 
-- `minItems` — The array must have at least this many items.
-- `maxItems` — The array must have at most this many items.
+- `minItems` sets the minimum number of items.
+- `maxItems` sets the maximum number of items.
 
 Here are some examples on how you can use these type restrictions:
 
@@ -4125,7 +4125,7 @@ Note these constraints are [not yet supported for fine-tuned
 
 #### Root objects must not be `anyOf` and must be an object
 
-Note that the root level object of a schema must be an object, and not use `anyOf`. A pattern that appears in Zod (as one example) is using a discriminated union, which produces an `anyOf` at the top level. So code such as the following won't work:
+Use an object at the root of your schema. For example, a discriminated union such as `z.discriminatedUnion()` can produce a top-level `anyOf`, which Structured Outputs rejects.
 
 ```typescript
 import { z } from "zod";
@@ -4427,7 +4427,7 @@ A schema may have up to 5000 object properties total, with up to 10 levels of ne
 
 #### Limitations on total string size
 
-In a schema, total string length of all property names, definition names, enum values, and const values cannot exceed 120,000 characters.
+In a schema, total string length of all property names, definition names, enum values, and `const` values cannot exceed 120,000 characters.
 
 #### Limitations on enum size
 
@@ -4472,7 +4472,9 @@ Structured Outputs only supports generating specified keys / values, so we requi
 
 #### Key ordering
 
-When using Structured Outputs, outputs will be produced in the same order as the ordering of keys in the schema.
+Structured Outputs emits keys in the order they appear in the schema the model receives.
+
+In the [Agents API](https://developers.openai.com/api/docs/guides/agents-api/configuration#set-instructions-and-output), that order can differ from the order in your request. Read fields by name.
 
 #### Some type-specific keywords are not yet supported
 
@@ -4489,7 +4491,7 @@ If you turn on Structured Outputs by supplying `strict: true` and call the API w
 
 #### For `anyOf`, the nested schemas must each be a valid JSON Schema per this subset
 
-Here's an example supported anyOf schema:
+This example uses `anyOf` for a nested field.
 
 ```json
 {
@@ -4553,7 +4555,7 @@ Here's an example supported anyOf schema:
 
 #### Definitions are supported
 
-You can use definitions to define subschemas which are referenced throughout your schema. The following is a simple example.
+Use definitions to reuse parts of a schema by reference.
 
 ```json
 {

@@ -18,9 +18,22 @@ For a list of all tools, see [GitLab MCP server tools](mcp_server_tools.md).
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/571243) as `create_merge_request` in GitLab 18.5.
 - `assignee_ids`, `reviewer_ids`, `description`, `labels`, and `milestone_id` [added](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/217458) in GitLab 18.8.
 - Renamed to `save_merge_request` and extended to update merge requests in GitLab 19.3. The `create_merge_request` and `update_merge_request` names remain as aliases.
+- `todo_action` [added](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275312) in GitLab 19.7.
 
 Creates or updates a merge request in a GitLab project.
 The presence of `merge_request_iid` selects the operation: omit it to create a merge request, or provide it to update an existing one.
+
+To change only your own to-dos, provide `merge_request_iid` and `todo_action` without other update fields.
+You need only read access to the merge request.
+Edit access is needed only when you also change other fields.
+The response reports the number of to-dos changed in `todos_updated`.
+To-dos that are already done or snoozed are skipped without an error.
+
+With a [fine-grained personal access token](../../auth/tokens/fine_grained_access_tokens.md),
+to-do changes need the Update permission of the [Todo resource](../../auth/tokens/fine_grained_access_tokens_rest.md#todo) for your user.
+When you change only your to-dos, the token also needs the Read permission of the
+[Merge Request resource](../../auth/tokens/fine_grained_access_tokens_rest.md#merge-request) for the project,
+unless the project's merge requests are public.
 
 | Parameter              | Type              | Required | Description |
 |------------------------|-------------------|----------|-------------|
@@ -45,6 +58,7 @@ The presence of `merge_request_iid` selects the operation: omit it to create a m
 | `state_event`          | string            | No       | State transition to perform. One of `close` or `reopen`. Applies when updating. |
 | `discussion_locked`    | boolean           | No       | Lock the merge request discussion. Applies when updating. |
 | `allow_collaboration`  | boolean           | No       | Allow commits from members who can merge to the target branch. Applies when updating. |
+| `todo_action`          | string            | No       | `mark_as_done` marks the current user's to-dos as done. Applies when updating. |
 
 Examples:
 
@@ -55,6 +69,10 @@ from branch "fix/specs-broken" into "master" and enable squash
 
 ```plaintext
 Update merge request 42 in project gitlab-org/gitlab to add the "bug" label and close it
+```
+
+```plaintext
+Mark my to-dos on merge request 42 in project gitlab-org/gitlab as done
 ```
 
 ## `get_merge_request`

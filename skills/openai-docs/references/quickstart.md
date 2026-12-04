@@ -151,7 +151,7 @@ dotnet add package OpenAI
 ```
 
 
-A simple API request to the [Responses API](https://developers.openai.com/api/reference/resources/responses) would look like this:
+An API request to the [Responses API](https://developers.openai.com/api/reference/resources/responses) would look like this:
 
 Test a basic API request
 
@@ -2124,7 +2124,7 @@ Use WebRTC or WebSockets for super fast speech-to-speech AI apps.
 
 ## Build agents
 
-Use the OpenAI platform to build [agents](https://developers.openai.com/api/docs/guides/agents) capable of taking action—like [controlling computers](https://developers.openai.com/api/docs/guides/tools-computer-use)—on behalf of your users. Use the [Agents SDK](https://developers.openai.com/api/docs/guides/agents) to create orchestration logic on your server.
+Use the OpenAI platform to build [agents](https://developers.openai.com/api/docs/guides/agents) capable of taking action, like [controlling computers](https://developers.openai.com/api/docs/guides/tools-computer-use), on behalf of your users. Use the [Agents SDK](https://developers.openai.com/api/docs/guides/agents) to create orchestration logic on your server.
 
 Build a language triage agent
 

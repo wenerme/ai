@@ -29,6 +29,8 @@ In a test run on September 10, 2026, the agent searched NASA's website and strea
 
 This is a recorded example. Your answer may vary.
 
+In TypeScript, import the `AgentToolParam` type from `openai/resources/beta/agents`. Use `AgentToolParam.AgentToolConfigParamWebSearch` for a web search entry in `agent.tools`. Use `AgentToolParam[]` for a list that mixes tool types.
+
 If you leave `web_search` out of `agent.tools`, built-in web search is off. Asking for a search in the prompt does not turn it on.
 
 ## Search mode

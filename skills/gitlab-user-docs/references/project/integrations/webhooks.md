@@ -75,6 +75,7 @@ Use these features to set up webhooks that meet your specific requirements.
 
 - **Signing token** text box [introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/19367) in GitLab 19.0 [with a feature flag](../../../administration/feature_flags/_index.md) named `webhook_signing_token`. Enabled by default.
 - Feature flag `webhook_signing_token` [removed](https://gitlab.com/gitlab-org/gitlab/-/issues/596374) in GitLab 19.1.
+- **Delivery logging** checkboxes [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569) in GitLab 19.7.
 
 For new webhooks, use a signing token instead of a secret token. The signing token computes
 an HMAC-SHA256 signature over the payload, so your endpoint can verify both the authenticity
@@ -110,6 +111,13 @@ To create a webhook:
    [GitLab Duo flow webhook callbacks](../../duo_agent_platform/flows/webhook_callbacks.md) are
    available.
 1. Optional. To disable SSL verification, clear the **Enable SSL verification** checkbox.
+1. Optional. Under , choose which deliveries GitLab records in :
+   - To record successful deliveries, select .
+     This checkbox is cleared by default.
+   - To stop recording failed deliveries, clear .
+     This checkbox is selected by default.
+
+   For more information, see [turn delivery logs on or off for a webhook](#turn-delivery-logs-on-or-off-for-a-webhook).
 1. Select **Add webhook**.
 
 ### Signing tokens
@@ -432,7 +440,9 @@ To view the request history for a webhook:
 1. Select **Edit** for the webhook.
 1. Go to the **Recent events** section.
 
-The **Recent events** section displays all requests made to a webhook in the last two days.
+The  section displays the requests that GitLab recorded for a webhook in the last two days.
+If you [turned off delivery logs](#turn-delivery-logs-on-or-off-for-a-webhook) for the webhook,
+the section does not show the deliveries that GitLab does not record.
 The table includes:
 
 - HTTP status code:
@@ -470,6 +480,35 @@ To send the request again with the same data and the same `Idempotency-Key` head
 If the webhook URL has changed, you cannot resend the request.
 You can also resend the request programmatically through the project webhooks API.
 
+### Turn delivery logs on or off for a webhook
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569) in GitLab 19.7.
+
+Choose which deliveries of a webhook GitLab records in .
+Turning off delivery logs reduces the load on GitLab.
+The webhook still sends requests, but you cannot view or resend a delivery that GitLab does not record.
+GitLab always records test deliveries.
+
+By default:
+
+- A webhook that you create in the UI or with the API records only failed deliveries.
+- A webhook that you created before GitLab 19.7 records all deliveries until you change the settings.
+
+Prerequisites:
+
+- For project webhooks, you must have the Maintainer or Owner role for the project.
+- For group webhooks, you must have the Owner role for the group.
+
+To turn delivery logs on or off for a webhook:
+
+1. In the top bar, select  and find your project or group.
+1. In the left sidebar, select  > .
+1. Select  for the webhook.
+1. Under , select or clear the checkboxes:
+   -
+   -
+1. Select .
+
 ### Test a webhook
 
 Test a webhook to ensure it's working properly or to re-enable a disabled webhook.
@@ -491,6 +530,8 @@ To test a webhook:
    1. Locate the webhook you want to test, and select **Edit**.
    1. Make your changes to the webhook.
    1. Select the **Test** dropdown list, then select the type of event to test.
+
+GitLab always records test deliveries in , even if you turned off delivery logs for the webhook.
 
 Testing is not supported for some types of events for project and group webhooks.
 For more information, see [issue 379201](https://gitlab.com/gitlab-org/gitlab/-/issues/379201).

@@ -7,7 +7,7 @@ Use this API to interact with license endpoints. For more information, see [acti
 
 Prerequisites:
 
-- You must have administrator access to the instance.
+- Administrator access.
 
 ## Retrieve license information
 

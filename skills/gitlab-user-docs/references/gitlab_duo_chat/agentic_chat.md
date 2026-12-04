@@ -525,11 +525,10 @@ After you create a conversation with an agent:
 
 ## Attach images
 
-- Status: Experiment
-
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/250665) in GitLab 19.5 as an [experiment](../../policy/development_stages_support.md#experiment) with a [feature flag](../../administration/feature_flags/_index.md) named `dap_web_chat_file_attachments`. Disabled by default.
 - Instance setting to allow file attachments [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269169) in GitLab 19.6.
 - Group setting to allow file attachments [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268362) in GitLab 19.6.
+- Instance and group settings to allow file attachments [turned on by default](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276527) in GitLab 19.7.
 
 > [!flag]
 > The availability of this feature is controlled by a feature flag.
@@ -563,7 +562,7 @@ These restrictions also apply:
 - Offering: GitLab Self-Managed, GitLab Dedicated
 
 Allow file attachments for an instance so users can attach images to Chat messages.
-File attachments are turned off by default.
+File attachments are turned on by default.
 
 Prerequisites:
 
@@ -587,6 +586,7 @@ to set the `duo_workflow_file_attachments_enabled` attribute.
 
 Allow file attachments for a top-level group so users in the group can attach images to Chat messages.
 The setting applies to all subgroups and projects in the group.
+File attachments are turned on by default.
 
 Prerequisites:
 
@@ -610,9 +610,10 @@ GitLab creates a `duo_workflow_file_attachments_enabled_updated` audit event.
 
 Prerequisites:
 
-- On GitLab.com, a group Owner must [allow file attachments for the top-level group](#allow-file-attachments-for-a-group).
-- On GitLab Self-Managed and GitLab Dedicated, an administrator must
-  [allow file attachments for the instance](#allow-file-attachments-for-an-instance).
+- On GitLab.com, [file attachments must be allowed for the top-level group](#allow-file-attachments-for-a-group).
+  They are allowed by default.
+- On GitLab Self-Managed and GitLab Dedicated, [file attachments must be allowed for the instance](#allow-file-attachments-for-an-instance).
+  They are allowed by default.
 
 To attach an image to a message:
 
@@ -698,7 +699,8 @@ Prerequisites:
 
 - Administrator access.
 - An instance with one of the following:
-  - An active GitLab Duo Pro, Enterprise, or Self-Hosted add-on with a paid license.
+  - For online licenses, an active GitLab Duo Pro or Enterprise add-on.
+    For offline licenses, an active GitLab Duo Agent Platform Self-Hosted add-on.
   - Active GitLab Credits.
 
 To allow web search for an instance:

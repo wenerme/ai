@@ -1,0 +1,26 @@
+---
+title: "Videoerstellung mit Google Veo in ComfyUI"
+description: "Erzeugen Sie Video mit Google DeepMinds Veo 3.1 in ComfyUI: 4K mit nativem Audio, in den Tarifen Standard, Fast und Lite."
+translationSourceHash: 3b5d393a
+translationFrom: tutorials/partner-nodes/veo/overview.mdx
+---
+
+**Veo 3.1** von Google DeepMind generiert Video mit synchronisiertem nativem Audio über ComfyUI Partner-Nodes. Das Rendering läuft also auf Googles Servern, und die Ausgabe lässt sich direkt in die Upscaling-, Audio- und Compositing-Nodes von ComfyUI weiterverarbeiten.
+
+## Zentrale Funktionen
+
+- **4K-Video in Kinoqualität**: Veo 3.1 rendert bis zu 4K-Auflösung mit natürlicher Beleuchtung und realistischer Bewegung.
+- **Synchrones natives Audio**: Das Ausgabevideo enthält synchronisiertes Audio, sodass kein separater Audio-Durchlauf abgestimmt werden muss.
+- **Drei Geschwindigkeitsstufen**: Standard, Fast und Lite tauschen Qualität und Latenz gegen Kosten, was sowohl für finale Renderings als auch für schnelle Iterationen geeignet ist.
+- **Bildsteuerung**: Der Text-zu-Video-Node akzeptiert optional ein Referenzbild, und ein eigener Node animiert zwischen einem ersten und einem letzten Frame.
+- **Nahtlose ComfyUI-Pipeline**: Verketten Sie die Ausgabe von Veo mit Upscaling-, Audio- und Compositing-Nodes, ohne Dateien zu exportieren.
+
+## Modelle
+
+Veo 3.1 ist das aktuelle Modell in ComfyUI. Veo 2.0 wurde eingestellt: Der Node wurde in ComfyUI #15883 entfernt und der Workflow archiviert, daher dient diese Seite nur als Referenz.
+
+  
+    Text zu Video mit nativem Audio. Tarife Standard, Fast und Lite.
+  
+  
+    Eingestelltes Bild-zu-Video-Modell, nur als Referenz erhalten.

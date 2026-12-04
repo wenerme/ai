@@ -29,7 +29,7 @@ TLS is the default in Docker 19.03.12 and later and is supported by
 > [!warning]
 > This task enables `--docker-privileged`, which effectively disables the container's security mechanisms and exposes your host to privilege
 > escalation. This action can cause container breakout. For more information, see
-> [runtime privilege and Linux capabilities](https://docs.docker.com/engine/reference/run/#runtime-privilege-and-linux-capabilities).
+> [runtime privilege and Linux capabilities](https://docs.docker.com/engine/containers/run/#runtime-privilege-and-linux-capabilities).
 
 To use Docker-in-Docker with TLS enabled:
 

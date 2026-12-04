@@ -437,7 +437,7 @@ If you use `yarn install` from a Dockerfile, when you build the Dockerfile you m
 #6 ...
 ```
 
-To resolve this issue, [add an exclamation mark (`!`)](https://docs.docker.com/build/building/context/#negating-matches) to every Yarn-related path in your [.dockerignore](https://docs.docker.com/build/building/context/#dockerignore-files) file.
+To resolve this issue, [add an exclamation mark (`!`)](https://docs.docker.com/build/concepts/context/#negating-matches) to every Yarn-related path in your [.dockerignore](https://docs.docker.com/build/concepts/context/#dockerignore-files) file.
 
 ```dockerfile
 **

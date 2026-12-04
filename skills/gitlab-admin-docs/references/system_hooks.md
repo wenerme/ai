@@ -72,6 +72,7 @@ Membership and access request events run in the organization of the group or pro
 ## Create a system hook
 
 - **URL masking**, **Custom headers**, and **Custom webhook template** text boxes [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/503457) in GitLab 19.0.
+- **Delivery logging** checkboxes [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569) in GitLab 19.7.
 
 Use these steps to create a system hook in the default organization.
 To create a system hook in another organization, see
@@ -108,6 +109,8 @@ To create a system hook:
    For more information, see [custom webhook template](#custom-webhook-template).
 1. Optional. Clear the **Enable SSL verification** checkbox
    to disable [SSL verification](../user/project/integrations/_index.md#ssl-verification).
+1. Optional. Under , choose which deliveries GitLab records in .
+   For more information, see [delivery logging](#delivery-logging).
 1. Select **Add webhook**.
 
 ### Mask sensitive portions of system hook URLs
@@ -151,6 +154,31 @@ group documentation for [filter push events by branch](../user/project/integrati
 
 Custom webhook templates work the same as for project and group webhooks. For usage and examples, see project and group
 documentation for [custom webhook template](../user/project/integrations/webhooks.md#custom-webhook-template).
+
+### Delivery logging
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569) in GitLab 19.7.
+
+Delivery logging for system hooks works the same as for project and group webhooks.
+For the defaults and what GitLab records, see project and group documentation for
+[turn delivery logs on or off for a webhook](../user/project/integrations/webhooks.md#turn-delivery-logs-on-or-off-for-a-webhook).
+
+Prerequisites:
+
+- Administrator access.
+
+To turn delivery logs on or off for a system hook:
+
+1. In the upper-right corner, select .
+1. In the left sidebar, select .
+1. Select  for the system hook.
+1. Under , select or clear the checkboxes:
+   -
+   -
+1. Select .
+
+To turn delivery logs on or off for a system hook in another organization, see
+[manage system hooks as an organization administrator](#manage-system-hooks-as-an-organization-administrator).
 
 ## Manage system hooks as an organization administrator
 

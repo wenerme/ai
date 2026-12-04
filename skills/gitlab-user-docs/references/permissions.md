@@ -103,7 +103,8 @@ Group permissions for [group features](group/_index.md):
     or [for the group](group/_index.md#specify-who-can-add-projects-to-a-group).
     Developers: Developers can push commits to the default branch of a new project only
     if the [default branch protection](group/manage.md#change-the-default-branch-protection-of-a-group)
-    is set to "Partially protected" or "Not protected".
+    is set to , or set to
+     with developers allowed to push or to push the initial commit.
 [^maintainers-users-maintainer]: Maintainers: Only if users with the Maintainer role [can create subgroups](group/subgroups/_index.md#change-who-can-create-subgroups).
 [^does-apply-subgroups]: Does not apply to subgroups.
 

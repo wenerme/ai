@@ -250,7 +250,7 @@ SAML Group Sync only manages a group if that group has one or more SAML group li
 
 Prerequisites:
 
-- Your GitLab Self-Managed instance must have configured SAML Group Sync.
+- SAML Group Sync configured for your GitLab Self-Managed instance.
 
 When SAML is enabled, users with the Owner role see a new menu
 item in group **Settings** > **SAML Group Links**.

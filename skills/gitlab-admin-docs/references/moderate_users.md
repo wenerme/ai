@@ -164,7 +164,7 @@ A blocked user:
 
 Prerequisites:
 
-- You must be an administrator for the instance.
+- Administrator access.
 
 You can block a user's access to the instance.
 
@@ -213,8 +213,8 @@ To unblock the user regardless of what LDAP says, delete the LDAP identity:
 
 Prerequisites:
 
-- You must be an administrator for the instance.
-- LDAP must be configured for the instance.
+- Administrator access.
+- LDAP configured for the instance.
 
 You can resync a single user blocked by LDAP without waiting for the user to sign in or for the
 next scheduled LDAP user sync.
@@ -307,7 +307,7 @@ You can disable [user deactivation emails](settings/email.md#user-deactivation-e
 
 Prerequisites:
 
-- You must be an administrator.
+- Administrator access.
 
 You can enable automatic deletion of users who both:
 

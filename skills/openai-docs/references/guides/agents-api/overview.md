@@ -8,11 +8,15 @@ OpenAI manages sessions, orchestration, context compaction, and recovery while y
 
 Agents can operate in a sandbox where they can execute code, edit files, connect to MCP servers, and produce artifacts.
 
-See the [API reference](https://developers.openai.com/api/reference/resources/beta/subresources/agents) for endpoints, request parameters, and response fields.
+Start by [choosing a model](https://developers.openai.com/api/docs/guides/agents-api/configuration#choose-a-model) and [running a session](https://developers.openai.com/api/docs/guides/agents-api/sessions). See the [API reference](https://developers.openai.com/api/reference/resources/beta/subresources/agents) for endpoints, request parameters, and response fields.
+
+**[Start the Agents API training](https://developers.openai.com/api/training/agents-api)** to learn how to run an agent in separate sessions, connect tools, and debug results with traces.
 
 ## Pricing
 
 Model usage is billed at the selected model's [API rates](https://developers.openai.com/api/docs/pricing). OpenAI tools use their [standard rates](https://developers.openai.com/api/docs/pricing#built-in-tools), and OpenAI-hosted sandboxes use standard [container rates](https://developers.openai.com/api/docs/pricing#built-in-tools).
+
+Check [token usage and prompt caching](https://developers.openai.com/api/docs/guides/agents-api/observability#model-usage-and-cost) to see how much input a turn reused.
 
 ## Try an example
 
@@ -80,7 +84,7 @@ Check the [quickstart prerequisites](https://developers.openai.com/api/docs/guid
 
 Configure managed-harness capabilities
 
-```javascript
+```typescript
 import OpenAI from "openai";
 
 const client = new OpenAI();

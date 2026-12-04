@@ -472,6 +472,7 @@ Example response:
 - `Granularity` parameter kind [introduced](https://gitlab.com/gitlab-org/glql/-/merge_requests/528) in GitLab 19.5.
 - `Timestamp` parameter kind and the `optional` and `requires` attributes [introduced](https://gitlab.com/gitlab-org/glql/-/merge_requests/529) in GitLab 19.5.
 - `String` items in `List` parameters [introduced](https://gitlab.com/gitlab-org/glql/-/merge_requests/541) in GitLab 19.5.
+- `dimensions` and `metrics` [changed](https://gitlab.com/gitlab-org/glql/-/merge_requests/591) from string arrays to object arrays with a `name` and, for metrics, `requires_dimension` in GitLab 19.7.
 
 Retrieves the GLQL schema: the available data sources with their filter, display, and sort
 fields, the operator, value kind, and reference type vocabularies, the available functions, and
@@ -530,16 +531,29 @@ Response attributes for `sources[].modes[]`:
 | Attribute                | Type         | Description |
 |--------------------------|--------------|-------------|
 | `allowed_scopes`         | string array | Scopes the source can be queried in. For example, `project`. |
-| `dimensions`             | string array | Analytics modes only. Fields to group by. |
+| `dimensions`             | object array | Analytics modes only. Fields to group by. See below. |
 | `display_fields`         | object array | Standard modes only. Fields usable in `fields`, each with a `name` and optional `aliases`. Analytics modes omit this and use `dimensions` and `metrics` instead. |
 | `filter_fields`          | object array | Fields usable in `query`, each with a `name`, optional `aliases`, and `value_types`. |
-| `metrics`                | string array | Analytics modes only. Aggregations to compute. |
+| `metrics`                | object array | Analytics modes only. Aggregations to compute. See below. |
 | `mode`                   | string       | `Standard` or `Analytics`. Note these are capitalized here, while the `mode` option in a GLQL block is lowercase. For example, `mode: analytics`. |
 | `multi_scope`            | boolean      | Indicates if `group` and `project` in `query` accept a list of full paths. See [multiple groups and projects](../user/glql/data_sources/_index.md#multiple-groups-and-projects). |
 | `parameterized_fields`   | object array | Fields that accept arguments, each with a `name` and `parameters`. Present only where supported. See below. |
 | `sort_fields`            | string array | Fields usable in `sort`. |
 | `sort_restrictions`      | object array | Sort fields that accept only one direction, each with a `name` and the `directions` it accepts. Fields absent from this list accept both `asc` and `desc`. Present only where a restriction applies. |
 | `wildcard_filter_fields` | object array | Filters taking an argument, each with a `name`, a `syntax` string, and `value_types`. For example, `customField("Name")`. Present only where supported. |
+
+Response attributes for `sources[].modes[].dimensions[]`:
+
+| Attribute | Type   | Description |
+|-----------|--------|-------------|
+| `name`    | string | The name to use in `dimensions`. |
+
+Response attributes for `sources[].modes[].metrics[]`:
+
+| Attribute            | Type   | Description |
+|----------------------|--------|-------------|
+| `name`               | string | The name to use in `metrics`. |
+| `requires_dimension` | string | Name of the dimension the query must also group by, such as a date for a metric that compares with the previous period. Present only where one is required. |
 
 Response attributes for `sources[].modes[].filter_fields[].value_types[]`:
 
@@ -638,7 +652,7 @@ Example response, truncated:
   "functions": [
     { "name": "today", "kind": "value", "description": "Today's date at 00:00 UTC.", "args": [], "returns": "Date" }
   ],
-  "version": "0.43.0"
+  "version": "0.44.0"
 }
 ```
 

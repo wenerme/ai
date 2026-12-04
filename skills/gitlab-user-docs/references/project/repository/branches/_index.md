@@ -77,10 +77,10 @@ you can add one.
 Prerequisites:
 
 - You must have the Developer, Maintainer, or Owner role for the project.
-- If you don't have the Maintainer or Owner role, the
-  [default branch protection](../../../group/manage.md#change-the-default-branch-protection-of-a-group)
-  must be set to `Partially protected` or `Not protected` for you to push a commit
-  to the default branch.
+- If you don't have the Maintainer or Owner role, check the
+  [default branch protection](../../../group/manage.md#change-the-default-branch-protection-of-a-group).
+  It must be , or
+  with developers allowed to push or to push the initial commit.
 
 To add a [default branch](default.md) to a blank project:
 

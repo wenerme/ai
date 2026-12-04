@@ -1,4 +1,4 @@
-# External agents
+# External agents in the AI Catalog
 
 - Tier: Premium, Ultimate
 - Offering: GitLab.com, GitLab Self-Managed, GitLab Dedicated
@@ -30,6 +30,11 @@
 
 GitLab Duo agents work in parallel to help you create code, research results,
 and perform tasks simultaneously.
+
+An external agent is any agent, such as Claude Code, Codex, or Cursor, that connects to GitLab.
+In the AI Catalog, you can enable external agents that run in CI/CD pipelines.
+To record sessions of coding agents that run on a developer's computer, see
+[Connect external agents to the AI Governance dashboard](../../ai-governance/externally-connected-agents.md).
 
 You can create an agent and integrate it with an external
 AI model provider to customize it to your organization's needs.
@@ -672,6 +677,8 @@ When external agents are turned off:
   in the project under **AI** > **Agents** > **Enabled**.
 - External agents created in the project appear
   under **AI** > **Agents** > **Managed**, but cannot be modified or executed.
+- GitLab stops capturing sessions of coding agents that run on a developer's computer,
+  unless the `ai_governance_session_gate` feature flag is enabled. The flag is disabled by default.
 - [Custom agents](custom.md) and [foundational agents](foundational_agents/_index.md) remain available.
 
 ### GitLab.com

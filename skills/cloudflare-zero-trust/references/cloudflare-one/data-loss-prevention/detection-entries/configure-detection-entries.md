@@ -67,6 +67,8 @@ DLP does not support regular expressions with `+` or `*` operators because they 
 5. Select **Validate Regex**.
 6. After the regex is validated, select **Save**.
 
+Use `cf zero-trust dlp patterns validate` to check a regex against the CLI validator, then `cf zero-trust dlp entries create` to create a custom detection entry. Validation does not waive the DLP pattern limits described above: keep patterns bounded and avoid `+` and `*`. See the [DLP CLI commands reference](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/cli-commands/#detection-entries-and-patterns) for supported fields and flags.
+
 To use a pattern entry, add it as an existing entry to one or more [custom DLP profiles](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-profiles/#build-a-custom-profile).
 
 To apply organization-specific checks to pattern matches, refer to [Validate data loss prevention matches with Cloudflare Workers](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/detection-entries/custom-validation-workers/).
@@ -103,6 +105,8 @@ To select which Exact Data Match columns to use, you will need to [reupload any 
 6. Name your dataset. Optionally, add a description. Select **Next**.
 7. Review the details for your uploaded dataset. Select **Save dataset**.
 
+The CLI supports dataset creation and upload workflows with `cf zero-trust dlp datasets`. In the CLI version covered by the command reference, `datasets prepare-upload` is documented for single-column Exact Data Match datasets and Custom Wordlists. This does not document the multi-column EDM column-selection flow described here; use the dashboard for that workflow. Check `--help` for the required file and upload arguments. See [DLP CLI commands](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/cli-commands/#datasets-and-document-fingerprints).
+
 DLP will encrypt your dataset and save its hash.
 
 The dataset will appear in the list with an **Uploading** status. Once the upload is complete, the status will change to **Complete**. You can then add the dataset as an existing entry to one or more [custom DLP profiles](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-profiles/#build-a-custom-profile).
@@ -116,6 +120,8 @@ Uploaded Exact Data Match datasets are read-only. To update a dataset, you must 
 3. Select **Upload dataset** and choose your updated dataset. Select **Next**.
 4. Review and choose the new columns. Select **Next**.
 5. Select **Save dataset**.
+
+Use `cf zero-trust dlp datasets prepare-upload` and `cf zero-trust dlp datasets upload` to upload a new dataset version. The command reference documents this flow for single-column EDM and Custom Wordlists; for multi-column EDM updates, use the dashboard unless the help for your installed CLI version documents an equivalent flow. Confirm the expected file format and arguments with `--help`; see [DLP CLI commands](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/cli-commands/#datasets-and-document-fingerprints).
 
 Your new dataset will replace the original dataset.
 
@@ -143,6 +149,8 @@ Column title cells may result in false positives in Custom Wordlist datasets and
 6. (Optional) In **Settings**, turn on **Enforce case sensitivity** to require matched values to contain exact capitalization.
 7. Select **Save**.
 
+Use `cf zero-trust dlp datasets create` to create a dataset and the dataset upload commands to add its content. Confirm whether the current CLI schema exposes the wordlist options you need by checking `--help`; see [DLP CLI commands](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/cli-commands/#datasets-and-document-fingerprints).
+
 DLP will save your dataset in cleartext.
 
 The dataset will appear in the list with an **Uploading** status. Once the upload is complete, the status will change to **Complete**. You can then add the dataset as an existing entry to one or more [custom DLP profiles](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-profiles/#build-a-custom-profile).
@@ -155,6 +163,8 @@ Uploaded Custom Wordlist datasets are read-only. To update a dataset, you must u
 2. From the **Datasets** tab, select the dataset you want to update.
 3. Select **Upload dataset** and choose your updated dataset. Select **Next**.
 4. Select **Save dataset**.
+
+Use `cf zero-trust dlp datasets prepare-upload` and `cf zero-trust dlp datasets upload` to upload a new dataset version. Check the subcommand help for the required file arguments and upload flow.
 
 Your new dataset will replace the original dataset.
 
@@ -177,6 +187,8 @@ DLP supports documents in `.docx` and `.txt` format. Documents must be under 10 
 5. In **Upload document**, choose and upload your document file.
 6. Select **Save**.
 
+Use the `cf zero-trust dlp document-fingerprints` commands to manage document fingerprints. Check the command's `--help` output for supported upload options and limits; see [DLP CLI commands](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/cli-commands/#datasets-and-document-fingerprints).
+
 The document will appear in the list with a **Pending** status. Once the upload is complete, the status will change to **Complete**. If you created a document entry with Terraform, the status will be **No file** until you upload a file.
 
 To use your uploaded document fingerprint, add it as an existing entry to one or more [custom DLP profiles](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-profiles/#build-a-custom-profile).
@@ -190,6 +202,8 @@ Uploaded document entries are read-only. To update a document entry, you must up
 3. (Optional) Update the name and minimum similarity for matches for your document entry. You can also open the existing uploaded document.
 4. In **Update document entry**, choose and upload your updated document file.
 5. Select **Save**.
+
+The CLI includes document-fingerprint management commands. Review `cf zero-trust dlp document-fingerprints --help` for update/upload support before using it to replace a document; see [DLP CLI commands](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/cli-commands/#datasets-and-document-fingerprints).
 
 Your new document entry will replace the original document entry. If your file upload fails, DLP will still use the original document fingerprint to scan traffic until you delete the entry.
 
@@ -226,5 +240,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/detection-entries/configure-detection-entries/#page","headline":"Configure detection entries","description":"Create and manage detection entries in Cloudflare One.","url":"https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/detection-entries/configure-detection-entries/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/detection-entries/configure-detection-entries/og.png?v=113b64a139146b46","dateModified":"2026-10-15","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Compliance"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/detection-entries/configure-detection-entries/#page","headline":"Configure detection entries","description":"Create and manage detection entries in Cloudflare One.","url":"https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/detection-entries/configure-detection-entries/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/detection-entries/configure-detection-entries/og.png?v=113b64a139146b46","dateModified":"2026-12-04","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Compliance"]}
 ```
