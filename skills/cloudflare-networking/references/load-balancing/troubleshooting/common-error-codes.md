@@ -293,13 +293,28 @@ Cloudflare now restricts configured [endpoint host headers](https://developers.c
 
 ### Cause
 
-You will receive this error when you attempt to delete a pool that is referenced by a load balancer [geo steering](https://developers.cloudflare.com/load-balancing/understand-basics/traffic-steering/steering-policies/geo-steering/) region, or by a [pool set](https://developers.cloudflare.com/load-balancing/understand-basics/traffic-steering/pool-sets/).
+You will receive this error when you attempt to delete a pool that is still referenced by a load balancer. References can exist in the following locations:
+
+- **Standard load balancer fields**: the pool appears in `default_pools` or `fallback_pool` on any load balancer.
+- **Geo steering**: the pool is assigned to a geographic region ( `country_pools`, `region_pools`, or `pop_pools`) in the load balancer's [geo steering](https://developers.cloudflare.com/load-balancing/understand-basics/traffic-steering/steering-policies/geo-steering/) configuration.
+- **Pool set**: the pool is a member of a [pool set](https://developers.cloudflare.com/load-balancing/understand-basics/traffic-steering/pool-sets/), including disabled pool sets.
+- **Custom rule override**: the pool is referenced in a custom rule's `overrides.default_pools`, `overrides.pools`, `overrides.fallback_pool`, `overrides.pool_weights`, or `overrides.random_steering.pool_weights` field. This applies to disabled rules as well as enabled ones.
 
 ### Solution
 
-For a geo steering reference, remove the pool from the load balancer's geo steering configuration. If your load balancer no longer uses geo steering, you will need to [re-enable geo steering](https://developers.cloudflare.com/load-balancing/understand-basics/traffic-steering/steering-policies/geo-steering/) and then remove the pool.
+To identify all references to a pool before attempting deletion, use the pool references endpoint:
 
-For a pool set reference, remove the pool from every pool set that references it, including any `overrides.pool_weights` and `overrides.fallback_pool` entries.
+```txt
+GET /accounts/{account_id}/load_balancers/pools/{pool_id}/references
+```
+
+This returns the enabled load balancers that reference the pool. Inspect each returned load balancer's configuration, including disabled rules and pool sets, to locate and remove the reference.
+
+Once you have identified the references, clear them as follows:
+
+- **Geo steering region**: remove the pool from the load balancer's geo steering configuration. If your load balancer no longer uses geo steering, you will need to [re-enable geo steering](https://developers.cloudflare.com/load-balancing/understand-basics/traffic-steering/steering-policies/geo-steering/) and then remove the pool.
+- **Pool set**: remove the pool from every pool set that references it, including disabled pool sets. For each pool set entry, check and clear `overrides.pools`, `overrides.pool_weights`, and `overrides.fallback_pool`.
+- **Custom rule override**: edit the rule (re-enable it temporarily if needed), remove the pool from the override field ( `overrides.default_pools`, `overrides.pools`, `overrides.fallback_pool`, `overrides.pool_weights`, or `overrides.random_steering.pool_weights`), and save.
 
 ---
 
@@ -322,5 +337,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/load-balancing/troubleshooting/common-error-codes/#page","headline":"Common error codes","description":"Common Load Balancing error codes and resolutions.","url":"https://developers.cloudflare.com/load-balancing/troubleshooting/common-error-codes/","inLanguage":"en","image":"https://developers.cloudflare.com/load-balancing/troubleshooting/common-error-codes/og.png?v=845974cbcf81784a","dateModified":"2026-12-02","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/load-balancing/troubleshooting/common-error-codes/#page","headline":"Common error codes","description":"Common Load Balancing error codes and resolutions.","url":"https://developers.cloudflare.com/load-balancing/troubleshooting/common-error-codes/","inLanguage":"en","image":"https://developers.cloudflare.com/load-balancing/troubleshooting/common-error-codes/og.png?v=845974cbcf81784a","dateModified":"2026-12-04","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

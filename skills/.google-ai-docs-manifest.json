@@ -116,8 +116,8 @@
   "google-ai-docs/function-calling.md": {
     "url": "https://ai.google.dev/gemini-api/docs/function-calling",
     "skill": "google-ai-docs",
-    "size": 142343,
-    "updatedAt": "2026-12-04T19:06:43.501Z"
+    "size": 136364,
+    "updatedAt": "2026-12-05T07:29:54.199Z"
   },
   "google-ai-docs/code-execution.md": {
     "url": "https://ai.google.dev/gemini-api/docs/code-execution",

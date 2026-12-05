@@ -364,6 +364,44 @@ Content type: `application/json`
 
         - `"automations"`
 
+    - `Memory object { type, instructions, store_id }`
+
+      Enables notes in a project-owned memory store.
+
+      - `type: "memory" (default: "memory")`
+
+        The type of the object. Always `memory`.
+
+        - `"memory"`
+
+      - `instructions: optional string or null`
+
+        Additional instructions for this memory store.
+
+        `minLength: 0`, `maxLength: 1048576`
+
+      - `store_id: optional string or null`
+
+        Share an existing store in this project, or omit to create a store for the session.
+
+        `minLength: 0`, `maxLength: 1048576`
+
+    - `History object { type, store_id }`
+
+      Search, list, and read indexed session history.
+
+      - `type: "history" (default: "history")`
+
+        The type of the object. Always `history`.
+
+        - `"history"`
+
+      - `store_id: optional string or null`
+
+        Reuse a project-owned history store, or omit to create one.
+
+        `minLength: 0`, `maxLength: 1048576`
+
 - `metadata: optional map[string] or null`
 
   Replaces all metadata. Omit to leave unchanged, or pass null or {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters.
@@ -797,6 +835,48 @@ Content type: `application/json`
           The type of the object. Always `automations`.
 
           - `"automations"`
+
+      - `Memory object { instructions, store_id, type, memory_store_id }`
+
+        Enables notes in a project-owned memory store.
+
+        - `instructions: string or null`
+
+          Additional instructions for this memory store.
+
+          `minLength: 0`
+
+        - `store_id: string or null`
+
+          Share an existing store in this project, or omit to create a store for the session.
+
+          `minLength: 0`
+
+        - `type: "memory" (default: "memory")`
+
+          The type of the object. Always `memory`.
+
+          - `"memory"`
+
+        - `memory_store_id: optional string or null`
+
+          Deprecated response alias for `store_id`.
+
+          `minLength: 0`
+
+      - `History object { store_id, type }`
+
+        Search, list, and read indexed session history.
+
+        - `store_id: string or null`
+
+          `minLength: 0`
+
+        - `type: "history" (default: "history")`
+
+          The type of the object. Always `history`.
+
+          - `"history"`
 
     - `compaction: optional object { async }`
 

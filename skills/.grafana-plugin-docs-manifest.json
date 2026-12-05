@@ -341,8 +341,8 @@
   },
   "grafana-azureprometheus-datasource/configure.md": {
     "url": "https://grafana.com/docs/plugins/grafana-azureprometheus-datasource/latest/configure.md",
-    "size": 23936,
-    "updatedAt": "2026-10-28T00:53:21.883Z"
+    "size": 27251,
+    "updatedAt": "2026-12-05T07:31:31.837Z"
   },
   "grafana-azureprometheus-datasource/index.md": {
     "url": "https://grafana.com/docs/plugins/grafana-azureprometheus-datasource/latest.md",

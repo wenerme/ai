@@ -113,6 +113,12 @@ Use short, labeled sections. The model should be able to find the relevant instr
 
 Not every use case needs every section. Add the sections that are relevant for your product.
 
+### Set the tone of the voice
+
+In the personality and tone section of your prompt, describe how the assistant should sound. For example, ask for a steady pace and a narrow pitch range for a calm delivery.
+
+In the [Voice expression playground](https://developers.openai.com/api/docs/guides/voice-prompting#set-the-tone-of-the-voice), play the same line at two expression levels. Open **Code** to compare the instructions for each level.
+
 ## Set reasoning effort
 
 `gpt-realtime-2` can trade latency for deeper reasoning. Use the lowest reasoning level that still gives the assistant enough intelligence for the workflow.
@@ -1090,7 +1096,7 @@ Language constraints ensure the model consistently responds in the intended lang
 
 These are the responses after applying the instruction using `gpt-realtime-1.5`.
 
-![lang constraint en](https://developers.openai.com/cookbook/assets/images/lang_constraint_en.png)
+![lang constraint en](https://raw.githubusercontent.com/openai/openai-cookbook/dfd760b4de0bd175b51ad05b9b5260c36dfea09c/images/lang_constraint_en.png)
 
 #### Example (model teaches a language)
 
@@ -1120,7 +1126,7 @@ Speak in French when conducting practice, giving examples, or engaging in dialog
 
 These are the responses after applying the instruction using `gpt-realtime-1.5`.
 
-![multi language](https://developers.openai.com/cookbook/assets/images/multi-language.png)
+![multi language](https://raw.githubusercontent.com/openai/openai-cookbook/dfd760b4de0bd175b51ad05b9b5260c36dfea09c/images/multi-language.png)
 
 The model is able to code-switch from one language to another based on custom instructions.
 
@@ -1157,11 +1163,11 @@ The realtime model can follow sample phrases closely to stay on-brand, but it ma
 
 These are the responses **before** applying the instruction using `gpt-realtime-1.5`. The model repeats the same confirmation: `Got it`.
 
-![repeat before](https://developers.openai.com/cookbook/assets/images/repeat_before.png)
+![repeat before](https://raw.githubusercontent.com/openai/openai-cookbook/dfd760b4de0bd175b51ad05b9b5260c36dfea09c/images/repeat_before.png)
 
 These are the responses **after** applying the instruction using `gpt-realtime-1.5`.
 
-![repeat after](https://developers.openai.com/cookbook/assets/images/repeat_after.png)
+![repeat after](https://raw.githubusercontent.com/openai/openai-cookbook/dfd760b4de0bd175b51ad05b9b5260c36dfea09c/images/repeat_after.png)
 
 Now the model is able to vary its responses and confirmation and not sound robotic.
 
@@ -1411,7 +1417,7 @@ Some use cases could benefit from the Realtime model providing an audio response
 
 These are the responses after applying the instruction using `gpt-realtime-1.5`.
 
-![tool proactive](https://developers.openai.com/cookbook/assets/images/tool_proactive.png)
+![tool proactive](https://raw.githubusercontent.com/openai/openai-cookbook/dfd760b4de0bd175b51ad05b9b5260c36dfea09c/images/tool_proactive.png)
 
 Using the instruction, the model outputs an audio response "I'm checking that right now" at the same time as the tool call.
 
@@ -1729,7 +1735,7 @@ Sometimes the model might ask for confirmation before a tool call. For some use 
 
 These are the responses **after** applying the instruction using `gpt-realtime-1.5`.
 
-![tool no confirm](https://developers.openai.com/cookbook/assets/images/tool_no_confirm.png)
+![tool no confirm](https://raw.githubusercontent.com/openai/openai-cookbook/dfd760b4de0bd175b51ad05b9b5260c36dfea09c/images/tool_no_confirm.png)
 
 In the example, you notice that the realtime model did not produce any response audio; it directly called the respective tool.
 
@@ -2746,11 +2752,11 @@ Examples that would require escalation:
 
 The first example shows conversation responses from `gpt-4o-realtime-preview-2025-06-03` using the instruction.
 
-![escalate 06](https://developers.openai.com/cookbook/assets/images/escalate_06.png)
+![escalate 06](https://raw.githubusercontent.com/openai/openai-cookbook/dfd760b4de0bd175b51ad05b9b5260c36dfea09c/images/escalate_06.png)
 
 The second example shows conversation responses from `gpt-realtime-1.5` using the instruction.
 
-![escalate 07](https://developers.openai.com/cookbook/assets/images/escalate_07.png)
+![escalate 07](https://raw.githubusercontent.com/openai/openai-cookbook/dfd760b4de0bd175b51ad05b9b5260c36dfea09c/images/escalate_07.png)
 
 `gpt-realtime-1.5` is able to follow the instruction and escalate to a human more reliably.
 

@@ -36,18 +36,19 @@ Serve identical requests directly from Cloudflare's global cache, reducing laten
 
 Use Caching
 
-[Spend Limits](https://developers.cloudflare.com/ai-gateway/features/spend-limits/)
+[Spend and Model Access Policies](https://developers.cloudflare.com/ai-gateway/features/policies/)
 
-Set cost-based budgets that track cumulative dollar spend across requests. Scope limits by model, provider, or custom metadata dimensions like user, team, or application.
+Control how much each user or group can spend, and which models and providers they can call. Policies use the verified identity of the caller from Cloudflare Access or [custom metadata](https://developers.cloudflare.com/ai-gateway/observability/custom-metadata/). Policies replace [spend limits](https://developers.cloudflare.com/ai-gateway/features/spend-limits/).
 
 **Key benefits:**
 
-- Per-provider or per-model budgets
-- Per-user or per-team budgets using [custom metadata](https://developers.cloudflare.com/ai-gateway/observability/custom-metadata/)
-- Configurable time windows (daily, weekly, monthly)
-- Automatic request blocking when budget is exceeded
+- Shared budgets for teams or email domains
+- Individual spend caps for each user
+- Hourly, daily, weekly, or monthly budgets
+- Block or allowlist models by IdP group, user, email domain, or custom metadata
+- Test policies before they affect live traffic
 
-Use Spend Limits
+Use Spend and Model Access Policies
 
 [Rate Limiting](https://developers.cloudflare.com/ai-gateway/features/rate-limiting/)
 
@@ -207,7 +208,7 @@ Use Custom Costs
 
 | Use Case | Recommended Features |
 | --- | --- |
-| **Cost Optimization** | Caching, Auto Router, Spend Limits, Rate Limiting, Custom Costs |
+| **Cost Optimization** | Caching, Auto Router, Policies, Rate Limiting, Custom Costs |
 | **High Availability** | Fallbacks using Dynamic Routing |
 | **Security & Compliance** | Guardrails, DLP, Authentication, BYOK, Logging |
 | **Performance Monitoring** | Analytics, Logging, Custom Metadata |
@@ -232,5 +233,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"WebPage","@id":"https://developers.cloudflare.com/ai-gateway/features/#page","headline":"Features","description":"Explore AI Gateway features including caching, rate limiting, guardrails, routing, and data loss prevention.","url":"https://developers.cloudflare.com/ai-gateway/features/","inLanguage":"en","image":"https://developers.cloudflare.com/ai-gateway/features/og.png?v=a314f5db4519c9a8","dateModified":"2026-11-04","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"WebPage","@id":"https://developers.cloudflare.com/ai-gateway/features/#page","headline":"Features","description":"Explore AI Gateway features including caching, rate limiting, guardrails, routing, and data loss prevention.","url":"https://developers.cloudflare.com/ai-gateway/features/","inLanguage":"en","image":"https://developers.cloudflare.com/ai-gateway/features/og.png?v=a314f5db4519c9a8","dateModified":"2026-12-04","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

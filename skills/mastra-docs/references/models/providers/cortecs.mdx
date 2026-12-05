@@ -5,7 +5,7 @@ description: "Browse Cortecs model IDs, capabilities, context windows, and prici
 
 # [Cortecs logo]Cortecs
 
-Access 111 Cortecs models through Mastra's model router. Authentication is handled automatically using the `CORTECS_API_KEY` environment variable.
+Access 113 Cortecs models through Mastra's model router. Authentication is handled automatically using the `CORTECS_API_KEY` environment variable.
 
 Learn more in the [Cortecs documentation](https://cortecs.ai).
 
@@ -1168,6 +1168,30 @@ for await (const chunk of stream.textStream) {
     "outputCost": 0.24
   },
   {
+    "model": "cortecs/orion-plus",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 262144,
+    "maxOutput": 32768,
+    "inputCost": 0.104,
+    "outputCost": 0.613
+  },
+  {
+    "model": "cortecs/orion-pro",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 262144,
+    "maxOutput": 32768,
+    "inputCost": 0.147,
+    "outputCost": 1.532
+  },
+  {
     "model": "cortecs/pixtral-large-2502",
     "imageInput": true,
     "audioInput": false,
@@ -1306,10 +1330,10 @@ for await (const chunk of stream.textStream) {
     "videoInput": false,
     "toolUsage": true,
     "reasoning": true,
-    "contextWindow": 262000,
+    "contextWindow": 262144,
     "maxOutput": 64000,
-    "inputCost": 0.189,
-    "outputCost": 1.281
+    "inputCost": 0.104,
+    "outputCost": 0.613
   },
   {
     "model": "cortecs/qwen3.8-2.4t-a95b",

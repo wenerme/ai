@@ -28,7 +28,7 @@ To order advanced certificates, you must purchase the Advanced Certificate Manag
 Advanced Certificate Manager allows you to:
 
 - Order advanced certificates that can:
-  - Include up to 50 hosts as covered hostnames (the zone apex must be one of these 50).
+  - Cover up to 50 hostnames or wildcards, with or without the zone apex.
   - Cover more than one level of subdomain.
   - Be issued by the certificate authority (CA) you choose.
   - Use your preferred validation method.
@@ -93,7 +93,7 @@ Wildcard certificates only cover **one subdomain level**:
 
 ### Hostnames per certificate
 
-A single advanced certificate can include up to **50 hosts** (SANs) total. The zone apex must be one of these 50, leaving room for up to 49 additional hostnames or wildcards.
+A single advanced certificate can include up to **50 hostnames or wildcards** as subject alternative names (SANs). The zone apex is optional and counts toward the limit only if you include it.
 
 ### Consistency across certificate authorities
 
@@ -113,5 +113,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ssl/edge-certificates/advanced-certificate-manager/#page","headline":"Advanced certificates","description":"Order advanced certificates with custom SANs, validity periods, and CAs.","url":"https://developers.cloudflare.com/ssl/edge-certificates/advanced-certificate-manager/","inLanguage":"en","image":"https://developers.cloudflare.com/ssl/edge-certificates/advanced-certificate-manager/og.png?v=66ae23ed3bbae961","dateModified":"2026-08-14","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ssl/edge-certificates/advanced-certificate-manager/#page","headline":"Advanced certificates","description":"Order advanced certificates with custom SANs, validity periods, and CAs.","url":"https://developers.cloudflare.com/ssl/edge-certificates/advanced-certificate-manager/","inLanguage":"en","image":"https://developers.cloudflare.com/ssl/edge-certificates/advanced-certificate-manager/og.png?v=66ae23ed3bbae961","dateModified":"2026-12-04","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

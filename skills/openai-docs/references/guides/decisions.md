@@ -50,6 +50,8 @@ Both `choice` and `score` return probabilities over discrete options. Use `choic
 
 Use Decisions when your application needs one of these answer types. Use [Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs) with the Responses API when you need to generate an object that follows your own JSON schema, such as extracted fields or a written explanation, or [function calling](https://developers.openai.com/api/docs/guides/function-calling) when you need a model to request a tool call with arguments.
 
+Choose a template, edit the question, and run it against your own input.
+
 ### Evaluate a conversation
 
 Pass conversation history in `input` to evaluate a request in context. Include messages and any function or custom tool calls and outputs in order. Match each tool output to its call with `call_id`.

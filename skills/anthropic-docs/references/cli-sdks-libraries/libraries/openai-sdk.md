@@ -48,7 +48,7 @@ To use the OpenAI SDK compatibility feature, you need to:
 2. Change the following:
 
    * Update your base URL to point to the Claude API.
-   * Replace your OpenAI key with a [Developer API key](https://platform.claude.com/settings/keys) from the Claude Console.
+   * Replace your OpenAI key with a [Developer API key](https://platform.claude.com/keys/api-keys) from the Claude Console.
    * If your key is a [personal or service account key](https://platform.claude.com/docs/en/manage-claude/api-keys#key-types) scoped to the organization, also send the `anthropic-workspace-id` header on every request. For example, set it as a default header on the client. See [Select a workspace](https://platform.claude.com/docs/en/manage-claude/api-keys#select-a-workspace) on the Developer API keys page.
    * Update your model name to use a [Claude model](https://platform.claude.com/docs/en/models/overview).
 
@@ -175,7 +175,7 @@ To use the OpenAI SDK compatibility feature, you need to:
   ```
 
   <CodeGroupItem language="PHP">
-    OpenAI has no official PHP SDK. To use Claude from PHP, use the [Anthropic SDK for PHP](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/php) instead.
+    OpenAI has no official PHP SDK. To use Claude from PHP, use the Anthropic [PHP SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/php) instead.
   </CodeGroupItem>
 
   ```ruby Ruby
@@ -293,7 +293,7 @@ The OpenAI SDK has no `thinking` parameter, so the following example sends it as
   ```
 
   <CodeGroupItem language="PHP">
-    OpenAI has no official PHP SDK. To use Claude from PHP, use the [Anthropic SDK for PHP](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/php) instead.
+    OpenAI has no official PHP SDK. To use Claude from PHP, use the Anthropic [PHP SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/php) instead.
   </CodeGroupItem>
 
   ```ruby Ruby

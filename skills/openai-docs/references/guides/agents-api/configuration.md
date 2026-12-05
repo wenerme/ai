@@ -306,7 +306,7 @@ puts result
 ```
 
 
-Each session has its own conversation and work. See the [Agents API reference](https://developers.openai.com/api/reference/resources/beta/subresources/agents) to list, retrieve, update, or delete saved agents. Credentials stay in [vaults](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults), separate from the saved configuration.
+Each session has its own conversation and work. To share notes or conversation history across sessions, attach [memory and history stores](https://developers.openai.com/api/docs/guides/agents-api/sessions/memory-and-history). See the [Agents API reference](https://developers.openai.com/api/reference/resources/beta/subresources/agents) to list, retrieve, update, or delete saved agents. Credentials stay in [vaults](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults), separate from the saved configuration.
 
 ## Update a saved agent
 

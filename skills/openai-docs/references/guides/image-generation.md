@@ -123,7 +123,7 @@ To learn more about customizing the output (size, quality, format, compression),
 
 You can set the `n` parameter to generate multiple images at once in a single request (by default, the API returns a single image).
 
-
+Choose a template or write a prompt to try the Image API.
 
 Image API
 
