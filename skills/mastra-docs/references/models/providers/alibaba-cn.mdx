@@ -5,7 +5,7 @@ description: "Browse Alibaba (China) model IDs, capabilities, context windows, a
 
 # [Alibaba (China) logo]Alibaba (China)
 
-Access 60 Alibaba (China) models through Mastra's model router. Authentication is handled automatically using the `DASHSCOPE_API_KEY` environment variable.
+Access 66 Alibaba (China) models through Mastra's model router. Authentication is handled automatically using the `DASHSCOPE_API_KEY` environment variable.
 
 Learn more in the [Alibaba (China) documentation](https://www.alibabacloud.com/help/en/model-studio/models).
 
@@ -184,6 +184,30 @@ for await (const chunk of stream.textStream) {
     "outputCost": 20.361418
   },
   {
+    "model": "alibaba-cn/kimi/kimi-k3",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": true,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 1048576,
+    "inputCost": 2.99373,
+    "outputCost": 14.968648
+  },
+  {
+    "model": "alibaba-cn/kimi/kimi-k3.1-pro",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": true,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 1048576,
+    "inputCost": 1.945924,
+    "outputCost": 10.178681
+  },
+  {
     "model": "alibaba-cn/kimi/kimi-k3.1-pro-highspeed",
     "imageInput": true,
     "audioInput": false,
@@ -242,6 +266,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 524288,
     "inputCost": 0.149813,
     "outputCost": 0.599252
+  },
+  {
+    "model": "alibaba-cn/MiniMax/MiniMax-M4",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 262144,
+    "inputCost": 0.748432,
+    "outputCost": 2.99373
   },
   {
     "model": "alibaba-cn/qwen-deep-research",
@@ -508,6 +544,18 @@ for await (const chunk of stream.textStream) {
     "outputCost": 1.213485
   },
   {
+    "model": "alibaba-cn/stepfun/step-5",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": true,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 65536,
+    "inputCost": 1.047805,
+    "outputCost": 2.99373
+  },
+  {
     "model": "alibaba-cn/tongyi-intent-detect-v3",
     "imageInput": false,
     "audioInput": false,
@@ -532,6 +580,18 @@ for await (const chunk of stream.textStream) {
     "outputCost": 8.988775
   },
   {
+    "model": "alibaba-cn/ZHIPU/GLM-5.3",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 131072,
+    "inputCost": 1.197492,
+    "outputCost": 4.191221
+  },
+  {
     "model": "alibaba-cn/ZHIPU/GLM-5.3-Flash",
     "imageInput": true,
     "audioInput": false,
@@ -542,6 +602,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 131072,
     "inputCost": 0.11985,
     "outputCost": 0.419476
+  },
+  {
+    "model": "alibaba-cn/ZHIPU/GLM-5.3-FlashX",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": true,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 131072,
+    "inputCost": 0.299373,
+    "outputCost": 1.047805
   },
   {
     "model": "alibaba-cn/ZHIPU/GLM-5.4",

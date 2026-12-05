@@ -1334,7 +1334,7 @@ Even when using `previous_response_id`, all previous input tokens for responses 
 
 ### 4. Decide when to store state
 
-Responses are stored by default. Chat Completions are stored by default for new accounts. To disable storage in either API, set `store: false`.
+Responses are stored for at least 30 days by default, subject to the [data retention exceptions](https://developers.openai.com/api/docs/guides/your-data#v1responses). Chat Completions are stored by default for new accounts. To disable storage in either API, set `store: false`.
 
 Some organizations, such as those with Zero Data Retention (ZDR) requirements, cannot use the Responses API in a stateful way due to compliance or data retention policies. To support these cases, OpenAI offers encrypted reasoning items, allowing you to keep your workflow stateless while still benefiting from reasoning items.
 
