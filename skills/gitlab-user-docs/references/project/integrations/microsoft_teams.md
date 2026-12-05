@@ -40,8 +40,8 @@ to your channel. You can create a:
 
 #### Modify the workflow to accept GitLab payloads
 
-The default workflow template expects the Adaptive Card format, but GitLab sends
-the Office 365 Connector Card format. To modify the workflow:
+GitLab sends an Adaptive Card inside an `attachments` array.
+To post the content of that card to your channel, modify the workflow:
 
 1. Go to Power Automate and sign in with your Microsoft account.
 1. Select **My flows** and find the workflow you created.
@@ -101,6 +101,8 @@ GitLab to send the notifications:
    - Wiki page
 1. In **Webhook**, paste the URL you copied when you created a Power Automate or
    custom workflow.
+   Do not add this URL as a project webhook.
+   Project webhook payloads do not contain the `attachments` array that the workflow expression uses.
 1. Optional. If you select the pipeline trigger, select the
    **Notify only broken pipelines** checkbox to push notifications only when pipelines break.
 1. Optional. If you select the pipeline trigger, select the

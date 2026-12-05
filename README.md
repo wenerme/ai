@@ -1396,7 +1396,7 @@ Use when implementing React state management with Zustand, including context-sco
 
 ## Stats
 
-> 125 skills, 59384 files, 609 MiB total
+> 125 skills, 59386 files, 610 MiB total
 
 | Skill | Files | Size |
 |-------|-------|------|
@@ -1512,11 +1512,11 @@ Use when implementing React state management with Zustand, including context-sco
 | [threejs-guide](./skills/threejs-guide/SKILL.md) | 11 | 134 KiB |
 | [tmux-session-manager](./skills/tmux-session-manager/SKILL.md) | 1 | 1.7 KiB |
 | [transformers-docs](./skills/transformers-docs/SKILL.md) | 180 | 1.5 MiB |
-| [ui-ux-pro-max](./skills/ui-ux-pro-max/SKILL.md) | 88 | 3.6 MiB |
+| [ui-ux-pro-max](./skills/ui-ux-pro-max/SKILL.md) | 89 | 3.7 MiB |
 | [ultralytics-docs](./skills/ultralytics-docs/SKILL.md) | 540 | 5.6 MiB |
 | [vite-docs](./skills/vite-docs/SKILL.md) | 59 | 563 KiB |
 | [vitest-docs](./skills/vitest-docs/SKILL.md) | 238 | 1.5 MiB |
-| [vllm-docs](./skills/vllm-docs/SKILL.md) | 193 | 2.1 MiB |
+| [vllm-docs](./skills/vllm-docs/SKILL.md) | 194 | 2.2 MiB |
 | [wails-docs](./skills/wails-docs/SKILL.md) | 57 | 318 KiB |
 | [waku-docs](./skills/waku-docs/SKILL.md) | 40 | 324 KiB |
 | [wode-db-schema-pattern](./skills/wode-db-schema-pattern/SKILL.md) | 2 | 8.8 KiB |
