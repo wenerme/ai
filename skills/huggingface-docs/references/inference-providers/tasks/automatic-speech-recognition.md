@@ -24,6 +24,9 @@ hf models ls --warm --pipeline-tag automatic-speech-recognition --sort trending_
 
 ### Using the API
 
+> [!TIP]
+> Any OpenAI client works too, with `POST https://router.huggingface.co/v1/audio/transcriptions`. See [Speech and embeddings](../routing#speech-and-embeddings).
+
 <InferenceSnippet
     pipeline=automatic-speech-recognition
     providersMapping={ {"deepinfra":{"modelId":"nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B","providerModelId":"nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B"},"fal-ai":{"modelId":"openai/whisper-large-v3","providerModelId":"fal-ai/whisper"},"hf-inference":{"modelId":"openai/whisper-large-v3","providerModelId":"openai/whisper-large-v3"},"together":{"modelId":"nvidia/nemotron-3.5-asr-streaming-0.6b","providerModelId":"nvidia/nemotron-3.5-asr-streaming-0.6b"}} }

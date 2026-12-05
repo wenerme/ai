@@ -26,6 +26,14 @@ Zero Data Retention with Private Safety Processing (ZDR with PSP) enables offlin
   <figcaption>Private Safety Processing overview (1 min 31 sec).</figcaption>
 </figure>
 
+## Models that require PSP
+
+If your project uses [Zero Data Retention](https://developers.openai.com/api/docs/guides/your-data#zero-data-retention) or [Modified Abuse Monitoring](https://developers.openai.com/api/docs/guides/your-data#modified-abuse-monitoring), [set up PSP](#set-up-and-verify-customer-storage) before using the models below. Projects with standard data retention don’t need to enable PSP.
+
+| Model | Model ID |
+| --- | --- |
+| [GPT-6 Cyber](https://developers.openai.com/api/docs/models/gpt-6-cyber) | `gpt-6-cyber` |
+
 ## Built with Three Principles
 
 1. **Customers control their content**
@@ -142,6 +150,7 @@ OPENAI_ADMIN_KEY="<OPENAI_ADMIN_KEY>"
 PROJECTS_URL="$API_BASE/organization/projects"
 ```
 
+
 Set `psp_decryption_key_id` to the returned `extkey` ID from the same organization. Leave `external_key_id`, which selects the project's EKM key, unchanged.
 
 ```bash
@@ -152,6 +161,7 @@ curl --fail-with-body -sS "$PROJECTS_URL/$PROJECT_ID" \
   --data "{\"psp_decryption_key_id\":\"$KEY_ID\"}"
 ```
 
+
 Success returns HTTP 200. Read the project to confirm the selection:
 
 ```bash
@@ -159,6 +169,7 @@ curl --fail-with-body -sS "$PROJECTS_URL/$PROJECT_ID" \
   -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
   -H "OpenAI-Organization: $ORG_ID"
 ```
+
 
 Project lists also return `psp_decryption_key_id`. The registration's `api_project_ids` shows its projects. Omitting `psp_decryption_key_id` preserves the selection; selecting the same ID again is supported.
 
@@ -187,6 +198,7 @@ curl --fail-with-body -sS "$PROJECTS_URL/$PROJECT_ID" \
   -H "Content-Type: application/json" \
   --data '{"psp_decryption_key_id":null}'
 ```
+
 
 
 
@@ -307,6 +319,7 @@ In **IAM > Policies > Create policy**, choose **JSON**. Replace `CUSTOMER_BUCKET
 }
 ```
 
+
 #### 4. Create the IAM role
 
 In **IAM > Roles > Create role**, choose **Custom trust policy**.
@@ -334,6 +347,7 @@ Use the policy below. Replace `CUSTOMER_PROJECT_ID` with your OpenAI project ID.
   ]
 }
 ```
+
 
 Attach `psp-bucket-policy` to the role you are creating. You can name the role `psp-role`. Record its ARN as `CUSTOMER_ROLE_ARN`; the project ID in `sts:ExternalId` must match the project you register.
 
@@ -409,6 +423,7 @@ az ad sp create --id 'e5627955-3059-4a88-89f8-73843190624d' \
   --query '{name:displayName,objectId:id}' -o table
 ```
 
+
 If the application already exists, use `az ad sp show` with the same `--id` and query. Record the application name and its tenant-local object ID.
 
 Open **Storage Account > Access control (IAM) > Add role assignment** on your storage account. Select the **Reader** role, set **Assign access to** **User, group, or service principal**, then search for and select **CSG - Azure Blob Storage Prod**.
@@ -483,6 +498,7 @@ Set the attribute condition below. **Keep OpenAI's production identity subject `
 assertion.sub == '112981926705442324573' && assertion.aud == '<CUSTOMER_PROJECT_ID>'
 ```
 
+
 ![Google Cloud provider attributes mapping google.subject to assertion.sub and attribute.openai_project to assertion.aud, with the condition restricting the OpenAI production subject and project audience.](https://developers.openai.com/images/platform/guides/private-safety-processing/setup-gcp-provider-attributes.webp)
 
 Record the pool and provider IDs as `<CUSTOMER_GCP_POOL_ID>` and `<CUSTOMER_GCP_PROVIDER_ID>`.
@@ -495,6 +511,7 @@ For projects belonging to the same customer, you can reuse the pool and provider
 assertion.sub == '112981926705442324573' &&
 (assertion.aud == '<CUSTOMER_PROJECT_ID_1>' || assertion.aud == '<CUSTOMER_PROJECT_ID_2>')
 ```
+
 
 Complete the bucket grant and storage registration for each project separately.
 
@@ -509,6 +526,7 @@ storage.objects.get
 storage.objects.delete
 ```
 
+
 #### 6. Grant OpenAI access to the bucket
 
 In your bucket's **Permissions > Grant access**, add this principal:
@@ -516,6 +534,7 @@ In your bucket's **Permissions > Grant access**, add this principal:
 ```text
 principalSet://iam.googleapis.com/projects/<CUSTOMER_GCP_PROJECT_NUMBER>/locations/global/workloadIdentityPools/<CUSTOMER_GCP_POOL_ID>/attribute.openai_project/<CUSTOMER_PROJECT_ID>
 ```
+
 
 Select the custom role you created in step 5.
 
@@ -579,6 +598,7 @@ Admit group OpenAICSGProduction of tenancy OpenAICSG to {BUCKET_READ} in tenancy
 Admit group OpenAICSGProduction of tenancy OpenAICSG to {OBJECT_READ, OBJECT_CREATE, OBJECT_OVERWRITE, OBJECT_DELETE} in tenancy where all {target.bucket.name = 'CUSTOMER_BUCKET_NAME', target.object.name = 'openai/CUSTOMER_ORG_ID/CUSTOMER_PROJECT_ID/*'}
 Allow service objectstorage-CUSTOMER_OCI_REGION to {BUCKET_INSPECT, BUCKET_READ, OBJECT_INSPECT, OBJECT_DELETE} in tenancy where target.bucket.name = 'CUSTOMER_BUCKET_NAME'
 ```
+
 
 The policy lets OpenAI look up your Object Storage namespace, read bucket configuration, and read and write objects under your project's prefix. Namespace lookup requires the tenancy-level permission without a bucket condition. The last statement lets Oracle's regional Object Storage service delete expired objects. For the `us-ashburn-1` region, use `objectstorage-us-ashburn-1` as the service name.
 
@@ -701,6 +721,7 @@ OPENAI_ORG_ID='<OPENAI_ORG_ID>'
 OPENAI_STORAGE_URL="$OPENAI_API_BASE/v1/organization/external_storage"
 ```
 
+
 ##### 2. Set the base retention policy
 
 Set an eligible base data retention policy for the project before registering storage. Use `zero_data_retention` for ZDR or `modified_abuse_monitoring` for MAM. The selected policy remains active after Private Safety Processing is enabled.
@@ -713,6 +734,7 @@ curl --fail-with-body -sS -X POST \
   -H 'Content-Type: application/json' \
   --data-binary '{"retention_type":"zero_data_retention"}'
 ```
+
 
 For Modified Abuse Monitoring, send `{"retention_type":"modified_abuse_monitoring"}` instead. A successful response returns `object: "project.data_retention"` and the selected `type`.
 
@@ -737,6 +759,7 @@ curl --fail-with-body -sS -X POST "$OPENAI_STORAGE_URL" \
   }'
 ```
 
+
 **Azure Blob Storage**
 
 ```bash
@@ -757,6 +780,7 @@ curl --fail-with-body -sS -X POST "$OPENAI_STORAGE_URL" \
   }'
 ```
 
+
 **Google Cloud Storage**
 
 ```bash
@@ -776,6 +800,7 @@ curl --fail-with-body -sS -X POST "$OPENAI_STORAGE_URL" \
   }'
 ```
 
+
 **OCI Object Storage**
 
 ```bash
@@ -794,6 +819,7 @@ curl --fail-with-body -sS -X POST "$OPENAI_STORAGE_URL" \
   }'
 ```
 
+
 The response contains an `id` beginning with `extstorage_` and `status: "pending"`. Keep the ID for validation. The API console shows **Pending validation** and leaves the project's selected base data retention policy unchanged. Private Safety Processing isn't active until validation succeeds.
 
 ##### 4. Verify your setup
@@ -808,6 +834,7 @@ curl --fail-with-body -sS -X POST \
   -H "OpenAI-Organization: $OPENAI_ORG_ID"
 ```
 
+
 A successful response has `status: "validated"`. Validation checks configuration and access, then enables Private Safety Processing with customer-managed storage while keeping the selected base data retention policy. The API console shows **Validated** and the combined project policy, such as **Zero Data Retention with Private Safety Processing** or **Modified Abuse Monitoring with Private Safety Processing**.
 
 If you used the Management API, retrieve the saved registration:
@@ -818,6 +845,7 @@ curl --fail-with-body -sS \
   -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
   -H "OpenAI-Organization: $OPENAI_ORG_ID"
 ```
+
 
 
 

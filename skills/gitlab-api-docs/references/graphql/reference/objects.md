@@ -102,6 +102,7 @@ Representation of a GitLab group.
 | `id` | [`ID!`](scalars.md#id) | ID of the group. |
 | `name` | [`String!`](scalars.md#string) | Name of the group. |
 | `parent` | [`AccessLevelGroup`](#accesslevelgroup) | Parent group. |
+| `webPath` | [`String!`](scalars.md#string) | Web path of the group. |
 | `webUrl` | [`String!`](scalars.md#string) | Web URL of the group. |
 
 ## `AccessLevelUser`
@@ -11437,7 +11438,6 @@ GPG signature for a signed commit.
 | `name` | [`String`](scalars.md#string) | Name of the group. |
 | `namespaceSettings` | [`NamespaceSettings`](#namespacesettings) | Namespace settings for the namespace. |
 | `orbit` | [`OrbitNamespace`](#orbitnamespace) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.5.Orbit data of the group. |
-| `organizationEditPath` | [`String`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 17.1.Path for editing group at the organization level. |
 | `organizationStateCounts` | [`OrganizationStateCounts`](#organizationstatecounts) | Counts of organizations by status for the group.  <strong>Arguments for `organizationStateCounts`:</strong> <dl><dt>`search` ([`String`](scalars.md#string))</dt><dd>Search term to find organizations with.</dd><dt>`state` ([`CustomerRelationsOrganizationState`](enums.md#customerrelationsorganizationstate))</dt><dd>State of the organizations to search for.</dd></dl> |
 | `organizations` | [`CustomerRelationsOrganizationConnection`](#customerrelationsorganizationconnection) | Find organizations of this group. This field is a [connection](#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`.  <strong>Arguments for `organizations`:</strong> <dl><dt>`ids` ([`[CustomerRelationsOrganizationID!]`](scalars.md#customerrelationsorganizationid))</dt><dd>Filter organizations by IDs.</dd><dt>`search` ([`String`](scalars.md#string))</dt><dd>Search term used to find organizations with.</dd><dt>`sort` ([`OrganizationSort`](enums.md#organizationsort))</dt><dd>Criteria to sort organizations by.</dd><dt>`state` ([`CustomerRelationsOrganizationState`](enums.md#customerrelationsorganizationstate))</dt><dd>State of the organization to search for.</dd></dl> |
 | `packageSettings` | [`PackageSettings`](#packagesettings) | Package settings for the namespace. |
@@ -17446,7 +17446,6 @@ Representation of who is provided access to. For eg: User/Role/MemberRole.
 | `openIssuesCount` | [`Int`](scalars.md#int) | Number of open issues for the project. |
 | `openMergeRequestsCount` | [`Int`](scalars.md#int) | Number of open merge requests for the project. |
 | `orbit` | [`OrbitNamespace`](#orbitnamespace) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.5.Orbit data of the project. |
-| `organizationEditPath` | [`String`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 16.11.Path for editing project at the organization level. |
 | `packages` | [`PackageConnection`](#packageconnection) | Packages of the project. This field is a [connection](#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`.  <strong>Arguments for `packages`:</strong> <dl><dt>`includeVersionless` ([`Boolean`](scalars.md#boolean))</dt><dd>Include versionless packages.</dd><dt>`packageName` ([`String`](scalars.md#string))</dt><dd>Search a package by name.</dd><dt>`packageType` ([`PackageTypeEnum`](enums.md#packagetypeenum))</dt><dd>Filter a package by type.</dd><dt>`packageVersion` ([`String`](scalars.md#string))</dt><dd>Filter a package by version. If used in combination with `include_versionless`, then no versionless packages are returned.</dd><dt>`sort` ([`PackageSort`](enums.md#packagesort))</dt><dd>Sort packages by the criteria.</dd><dt>`status` ([`PackageStatus`](enums.md#packagestatus))</dt><dd>Filter a package by status.</dd></dl> |
 | `packagesCleanupPolicy` | [`PackagesCleanupPolicy`](#packagescleanuppolicy) | Packages cleanup policy for the project. |
 | `packagesProtectionRules` | [`PackagesProtectionRuleConnection`](#packagesprotectionruleconnection) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 16.6.Packages protection rules for the project. This field is a [connection](#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`. |
@@ -21333,8 +21332,9 @@ Paginated collection of [`UserGroupCallout`](#usergroupcallout). See [Standard c
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
+| `adminRole` | [`AdminMemberRole`](#adminmemberrole) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Admin role assigned to the user. |
 | `id` | [`GlobalID!`](scalars.md#globalid) | Global ID of the user member role association. |
-| `memberRole` | [`MemberRole!`](#memberrole) | Member Role to which the user belongs. |
+| `memberRole` | [`MemberRole`](#memberrole) | Member Role to which the user belongs. Null when admin roles are read from `admin_roles`. Use `adminRole` instead. |
 | `user` | [`UserCore!`](#usercore) | User to which the member role belongs. |
 
 ## `UserMergeRequestInteraction`

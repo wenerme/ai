@@ -375,7 +375,7 @@ It is not recommended to write code with any side effects outside of steps, unle
 
 For example, a `console.log()` outside of workflow steps may cause the logs to print twice when the engine restarts.
 
-However, logic involving non-serializable resources, like a database connection, should be executed outside of steps. Operations outside of a `step.do` might be repeated more than once, due to the nature of the Workflows' instance lifecycle.
+However, you cannot return a non-serializable resource, such as a database client, from a step. Create the client outside of steps only if creating it makes no network requests. Otherwise, create it inside each step that uses it. Code outside of a `step.do` can run more than once for the same instance, so run your queries inside steps.
 
 Note
 
@@ -415,9 +415,10 @@ export class MyWorkflow extends WorkflowEntrypoint {
 			return Math.random();
 		});
 
-		// ✅ Good: calls that have no side effects can be done outside of steps
-		// For Hyperdrive, create the connection inside each step instead of here.
-		const db = createDBConnection(this.env.DB_URL, this.env.DB_TOKEN);
+		// ✅ Good: create a database client outside of steps only if creating it makes no network requests.
+		// Code outside of steps can run more than once. Run database queries inside a step.
+		// For Hyperdrive, create a new client inside each step instead of here.
+		const db = createDBClient(this.env.DB_URL, this.env.DB_TOKEN);
 
 		// ✅ Good: run functions with side effects inside of a step
 		// after running successfully will not run again
@@ -467,9 +468,10 @@ export class MyWorkflow extends WorkflowEntrypoint {
 			return Math.random();
 		});
 
-		// ✅ Good: calls that have no side effects can be done outside of steps
-		// For Hyperdrive, create the connection inside each step instead of here.
-		const db = createDBConnection(this.env.DB_URL, this.env.DB_TOKEN);
+		// ✅ Good: create a database client outside of steps only if creating it makes no network requests.
+		// Code outside of steps can run more than once. Run database queries inside a step.
+		// For Hyperdrive, create a new client inside each step instead of here.
+		const db = createDBClient(this.env.DB_URL, this.env.DB_TOKEN);
 
 		// ✅ Good: run functions with side effects inside of a step
 		// after running successfully will not run again
@@ -1139,5 +1141,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workflows/build/rules-of-workflows/#page","headline":"Rules of Workflows","description":"Best practices for building resilient Workflows, including idempotency, state management, and error handling.","url":"https://developers.cloudflare.com/workflows/build/rules-of-workflows/","inLanguage":"en","image":"https://developers.cloudflare.com/workflows/build/rules-of-workflows/og.png?v=d41ea2e8f47b17f3","dateModified":"2026-11-28","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workflows/build/rules-of-workflows/#page","headline":"Rules of Workflows","description":"Best practices for building resilient Workflows, including idempotency, state management, and error handling.","url":"https://developers.cloudflare.com/workflows/build/rules-of-workflows/","inLanguage":"en","image":"https://developers.cloudflare.com/workflows/build/rules-of-workflows/og.png?v=d41ea2e8f47b17f3","dateModified":"2026-12-04","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

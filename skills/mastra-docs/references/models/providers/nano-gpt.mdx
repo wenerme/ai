@@ -5,7 +5,7 @@ description: "Browse NanoGPT model IDs, capabilities, context windows, and prici
 
 # [NanoGPT logo]NanoGPT
 
-Access 608 NanoGPT models through Mastra's model router. Authentication is handled automatically using the `NANO_GPT_API_KEY` environment variable.
+Access 617 NanoGPT models through Mastra's model router. Authentication is handled automatically using the `NANO_GPT_API_KEY` environment variable.
 
 Learn more in the [NanoGPT documentation](https://docs.nano-gpt.com).
 
@@ -662,6 +662,30 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 128000,
     "inputCost": 2,
     "outputCost": 10
+  },
+  {
+    "model": "nano-gpt/arnict/sillying-beta",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": false,
+    "reasoning": false,
+    "contextWindow": 131072,
+    "maxOutput": 16384,
+    "inputCost": null,
+    "outputCost": null
+  },
+  {
+    "model": "nano-gpt/arnict/sillying-beta:thinking",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": false,
+    "reasoning": true,
+    "contextWindow": 131072,
+    "maxOutput": 16384,
+    "inputCost": null,
+    "outputCost": null
   },
   {
     "model": "nano-gpt/auto-model",
@@ -2268,8 +2292,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 262144,
     "maxOutput": 131072,
-    "inputCost": 0.066,
-    "outputCost": 0.238
+    "inputCost": 0.0675,
+    "outputCost": 0.225
   },
   {
     "model": "nano-gpt/google/gemma-4-31b-it",
@@ -2333,7 +2357,7 @@ for await (const chunk of stream.textStream) {
   },
   {
     "model": "nano-gpt/heabsy/qwen3.8-27b-uncensored-fast",
-    "imageInput": true,
+    "imageInput": false,
     "audioInput": false,
     "videoInput": false,
     "toolUsage": true,
@@ -2608,6 +2632,18 @@ for await (const chunk of stream.textStream) {
     "outputCost": 0.25
   },
   {
+    "model": "nano-gpt/inclusionai/ling-3.2-air",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 262144,
+    "maxOutput": 32768,
+    "inputCost": 0.5275,
+    "outputCost": 1.055
+  },
+  {
     "model": "nano-gpt/inclusionai/lingsante-3.1-air-vl",
     "imageInput": true,
     "audioInput": false,
@@ -2788,6 +2824,18 @@ for await (const chunk of stream.textStream) {
     "outputCost": 15
   },
   {
+    "model": "nano-gpt/lyber/ling-3.1-flash-abliterated",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 262144,
+    "inputCost": 0.29,
+    "outputCost": 0.99
+  },
+  {
     "model": "nano-gpt/meganova-ai/manta-flash-1.0",
     "imageInput": false,
     "audioInput": false,
@@ -2912,7 +2960,7 @@ for await (const chunk of stream.textStream) {
     "imageInput": true,
     "audioInput": false,
     "videoInput": false,
-    "toolUsage": true,
+    "toolUsage": false,
     "reasoning": false,
     "contextWindow": 1048576,
     "maxOutput": 65536,
@@ -3158,6 +3206,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 524288,
     "inputCost": 0.15,
     "outputCost": 0.6
+  },
+  {
+    "model": "nano-gpt/minimax/minimax-m4",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": true,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1000000,
+    "maxOutput": 524288,
+    "inputCost": 0.8,
+    "outputCost": 3.1
   },
   {
     "model": "nano-gpt/mistral-code-agent-latest",
@@ -3457,6 +3517,18 @@ for await (const chunk of stream.textStream) {
     "contextWindow": 32000,
     "maxOutput": 4096,
     "inputCost": 0.3,
+    "outputCost": 2.5
+  },
+  {
+    "model": "nano-gpt/moonshotai/Kimi-K2-Instruct-0905",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": false,
+    "contextWindow": 262144,
+    "maxOutput": 98304,
+    "inputCost": 0.6,
     "outputCost": 2.5
   },
   {
@@ -6052,6 +6124,42 @@ for await (const chunk of stream.textStream) {
     "outputCost": 1.45
   },
   {
+    "model": "nano-gpt/TEE/deepseek-v4.1-flash-1017",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 393216,
+    "inputCost": 0.25,
+    "outputCost": 1.07
+  },
+  {
+    "model": "nano-gpt/TEE/deepseek-v4.1-flash-1017-uncensored",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 65536,
+    "inputCost": 0.25,
+    "outputCost": 1.07
+  },
+  {
+    "model": "nano-gpt/TEE/ergo-1.0",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 131072,
+    "inputCost": 0.85,
+    "outputCost": 2.65
+  },
+  {
     "model": "nano-gpt/TEE/gemma-4-26b-a4b-uncensored",
     "imageInput": false,
     "audioInput": false,
@@ -6084,8 +6192,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": false,
     "contextWindow": 262144,
     "maxOutput": 131072,
-    "inputCost": 0.12,
-    "outputCost": 0.37
+    "inputCost": 0.4,
+    "outputCost": 1
   },
   {
     "model": "nano-gpt/TEE/gemma4-31b-heretic",
@@ -6108,8 +6216,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 262144,
     "maxOutput": 131072,
-    "inputCost": 0.12,
-    "outputCost": 0.37
+    "inputCost": 0.4,
+    "outputCost": 1
   },
   {
     "model": "nano-gpt/TEE/glm-5.1",
@@ -6168,8 +6276,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 131072,
-    "inputCost": 1.4,
-    "outputCost": 4.4
+    "inputCost": 1.8,
+    "outputCost": 5.75
   },
   {
     "model": "nano-gpt/TEE/glm-5.3-flash",
@@ -6372,8 +6480,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 64000,
-    "inputCost": 0.834,
-    "outputCost": 2.501
+    "inputCost": 0.7506,
+    "outputCost": 2.2509
   },
   {
     "model": "nano-gpt/TheDrummer/artemis-31b-v1.2",
@@ -6414,7 +6522,7 @@ for await (const chunk of stream.textStream) {
   {
     "model": "nano-gpt/thinkingmachines/Inkling-Small",
     "imageInput": true,
-    "audioInput": true,
+    "audioInput": false,
     "videoInput": false,
     "toolUsage": true,
     "reasoning": false,
@@ -6426,7 +6534,7 @@ for await (const chunk of stream.textStream) {
   {
     "model": "nano-gpt/thinkingmachines/Inkling-Small:thinking",
     "imageInput": true,
-    "audioInput": true,
+    "audioInput": false,
     "videoInput": false,
     "toolUsage": true,
     "reasoning": true,
@@ -6596,7 +6704,7 @@ for await (const chunk of stream.textStream) {
     "imageInput": true,
     "audioInput": false,
     "videoInput": false,
-    "toolUsage": true,
+    "toolUsage": false,
     "reasoning": true,
     "contextWindow": 2000000,
     "maxOutput": 131072,

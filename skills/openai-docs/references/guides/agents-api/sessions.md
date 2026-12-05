@@ -244,7 +244,7 @@ See [Events and Items](https://developers.openai.com/api/docs/guides/agents-api/
 
 ## Continue or steer the work
 
-Send another `agent.session.input.message` to the same session. If the agent is working, the message steers the active turn. If the session is idle, it starts a new turn with the existing conversation.
+Send another `agent.session.input.message` to the same session. If the agent is working, the message steers the active turn. If the session is idle, it starts a new turn with the existing conversation. To give a new session access to earlier notes or messages, [reuse memory and history across sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/memory-and-history).
 
 The same [input size limit](#input-size) applies to follow-up messages.
 

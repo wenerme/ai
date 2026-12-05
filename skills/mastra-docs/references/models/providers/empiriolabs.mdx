@@ -5,7 +5,7 @@ description: "Browse EmpirioLabs AI model IDs, capabilities, context windows, an
 
 # [EmpirioLabs AI logo]EmpirioLabs AI
 
-Access 67 EmpirioLabs AI models through Mastra's model router. Authentication is handled automatically using the `EMPIRIOLABS_API_KEY` environment variable.
+Access 68 EmpirioLabs AI models through Mastra's model router. Authentication is handled automatically using the `EMPIRIOLABS_API_KEY` environment variable.
 
 Learn more in the [EmpirioLabs AI documentation](https://docs.empiriolabs.ai).
 
@@ -638,6 +638,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 131072,
     "inputCost": 0.3,
     "outputCost": 0.94
+  },
+  {
+    "model": "empiriolabs/qwen4-35b-a3b",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": true,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1000000,
+    "maxOutput": 131072,
+    "inputCost": 0.057,
+    "outputCost": 0.339
   },
   {
     "model": "empiriolabs/qwen4-max",

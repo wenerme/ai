@@ -1459,7 +1459,8 @@ Represents an action to perform over a snippet file.
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `action` | [`SnippetBlobActionEnum!`](enums.md#snippetblobactionenum) | Type of input action. |
-| `content` | [`String`](scalars.md#string) | Snippet file content. |
+| `content` | [`String`](scalars.md#string) | Deprecated in GitLab 19.7. Use `contentFile`. |
+| `contentFile` | [`Upload`](scalars.md#upload) | Snippet file content, provided as a UTF-8 encoded file upload. See [GraphQL file uploads documentation](https://docs.gitlab.com/api/graphql/getting_started/#file-uploads). |
 | `filePath` | [`String!`](scalars.md#string) | Path of the snippet file. |
 | `previousPath` | [`String`](scalars.md#string) | Previous path of the snippet file. |
 

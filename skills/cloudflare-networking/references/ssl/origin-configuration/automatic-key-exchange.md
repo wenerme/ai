@@ -37,22 +37,20 @@ The setting applies to all outbound connections for the zone, including `fetch()
 
 ## How automatic selection works
 
-Cloudflare scans active origins approximately every 24 hours. The scan checks the TLS key agreements that each origin supports and prefers.
+Cloudflare scans active origins approximately once per month. The first scan can start several weeks after you turn on automatic key exchange. The scan checks the TLS key agreements that each origin supports and prefers.
 
 When an origin supports both classical and post-quantum key agreements, Cloudflare prefers a post-quantum key agreement.
 
 Cloudflare then applies the selected preference in stages:
 
 1. Cloudflare sends the selected key share to 1% of traffic.
-2. Cloudflare monitors connection failures and HelloRetryRequest rates.
+2. Cloudflare monitors the HelloRetryRequest rate.
 3. A healthy change increases through 10%, 25%, 50%, 75%, and 100% of traffic.
 4. An unhealthy change rolls back to the previous setting.
 
 For each connection, Cloudflare sends the preferred key share first. Cloudflare also advertises the other key agreements allowed by your compliance requirements. An origin can request another advertised key share with a HelloRetryRequest. This adds one round trip but does not break the connection.
 
-After a successful rollout, Cloudflare keeps the preference until a later scan finds a better option. Cloudflare selects `X25519MLKEM768` when the origin supports it and compliance requirements allow it. Otherwise, Cloudflare selects a supported classical key agreement.
-
-Cloudflare uses standardized `X25519MLKEM768` for automatic post-quantum selection.
+After a successful rollout, Cloudflare keeps the preference until a later scan finds a better option. Cloudflare selects `X25519MLKEM768` when the origin supports it and compliance requirements allow it. If the only post-quantum key agreement that the origin supports is an obsolete draft [hybrid key agreement](https://developers.cloudflare.com/ssl/post-quantum-cryptography/#hybrid-key-agreement), such as `X25519Kyber768Draft00`, Cloudflare selects that key agreement. Otherwise, Cloudflare selects a supported classical key agreement.
 
 ## Configuration options
 
@@ -62,7 +60,7 @@ To configure automatic key exchange in the dashboard:
 2. Under **Origin connection & post-quantum encryption**, turn **Automatic key exchange** on or off.
 3. Select any **Compliance requirements**. These requirements apply only to TLS 1.3 connections. Leave both options unselected to allow all supported key agreements.
 
-The settings provide two separate controls. **Automatic key exchange** controls whether Cloudflare scans and reorders preferred key agreements. **Compliance requirements** control which key agreements Cloudflare may use for automatic selection on TLS 1.3 connections.
+The settings provide two separate controls. **Automatic key exchange** controls whether Cloudflare scans your origins and updates the preferred key share. **Compliance requirements** control which key agreements Cloudflare may use for automatic selection on TLS 1.3 connections.
 
 ### Automatic key exchange
 
@@ -73,7 +71,7 @@ The setting has these options:
 | Setting | Behavior |
 | --- | --- |
 | On | Cloudflare scans your origins and sends the zone's preferred key share. |
-| Off | Cloudflare does not scan or reorder key shares. It uses the default order for your selected compliance requirements. |
+| Off | Cloudflare does not scan your origins or update the preferred key share. A preferred key share that Cloudflare already selected remains in use. |
 
 Turning off automatic key exchange does not change your compliance requirements.
 
@@ -90,13 +88,13 @@ The available selections are:
 | Federal Information Processing Standards (FIPS) | `["fips"]` | Allows only key agreements that meet FIPS requirements. |
 | Post-quantum hybrid and FIPS | `["pqh", "fips"]` | Allows only key agreements that satisfy both requirements. |
 
-Cloudflare rejects a combination if the selected requirements have no key agreement in common. Changing a compliance requirement stops any active rollout. A later scan selects from the new allowed set.
+A change to compliance requirements applies to new connections. If the preferred key share for the zone is not in the new allowed set, Cloudflare does not use it. The next scan selects a preference from the new allowed set.
 
 Caution
 
 When a compliance requirement is set, Cloudflare restricts outbound TLS 1.3 connections to only the key agreements permitted by that requirement. Destination servers that do not support the required key exchange algorithm will fail the TLS handshake and return a [`525` error](https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-525/).
 
-For example, **Post-quantum hybrid** causes Cloudflare to advertise only `X25519MLKEM768`. **FIPS** causes Cloudflare to advertise only FIPS-approved curves. In both cases, destinations that do not support the required algorithm will return `525`.
+For example, **Post-quantum hybrid** causes Cloudflare to advertise only hybrid post-quantum key agreements, such as `X25519MLKEM768`. **FIPS** causes Cloudflare to advertise only FIPS-approved curves. In both cases, destinations that do not support the required algorithm will return `525`.
 
 This restriction applies to all TLS 1.3 connections made in the context of the zone, including outbound `fetch()` calls from [Workers](https://developers.cloudflare.com/workers/) running under that zone.
 
@@ -104,7 +102,7 @@ If any service your origin or Workers connect to does not support the required k
 
 ## Origin Post-Quantum Encryption API
 
-The [Origin Post-Quantum Encryption API](https://developers.cloudflare.com/api/resources/origin_post_quantum_encryption/methods/update/) remains available. Requests to this API are no-ops and do not change a zone's post-quantum key agreement behavior. Cloudflare plans to deprecate this API, but a deprecation date has not been established.
+The [Origin Post-Quantum Encryption API](https://developers.cloudflare.com/api/resources/origin_post_quantum_encryption/methods/update/) is deprecated. A value set through this API applies only while the zone has no preferred key share selected by automatic key exchange and no compliance requirement. Cloudflare ignores the value after automatic key exchange selects a preferred key share or after you set a compliance requirement.
 
 Use **Automatic key exchange** and **Compliance requirements** to configure post-quantum key agreement behavior.
 
@@ -117,5 +115,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ssl/origin-configuration/automatic-key-exchange/#page","headline":"Automatic key exchange to origins","description":"Configure how Cloudflare selects TLS 1.3 key agreement algorithms for connections to your origin servers.","url":"https://developers.cloudflare.com/ssl/origin-configuration/automatic-key-exchange/","inLanguage":"en","image":"https://developers.cloudflare.com/ssl/origin-configuration/automatic-key-exchange/og.png?v=ef78dd3fb33e0c07","dateModified":"2026-11-23","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Post-quantum"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ssl/origin-configuration/automatic-key-exchange/#page","headline":"Automatic key exchange to origins","description":"Configure how Cloudflare selects TLS 1.3 key agreement algorithms for connections to your origin servers.","url":"https://developers.cloudflare.com/ssl/origin-configuration/automatic-key-exchange/","inLanguage":"en","image":"https://developers.cloudflare.com/ssl/origin-configuration/automatic-key-exchange/og.png?v=ef78dd3fb33e0c07","dateModified":"2026-12-04","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Post-quantum"]}
 ```

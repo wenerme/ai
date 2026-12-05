@@ -145,50 +145,45 @@ Get costs details for the organization.
 ### Example
 
 ```http
-curl "https://api.openai.com/v1/organization/costs?start_time=0" \
+curl "https://api.openai.com/v1/organization/costs?start_time=1796256000" \
     -H "Authorization: Bearer $OPENAI_ADMIN_KEY"
 ```
 
-#### 200 — Example
+#### 200 — default
 
 ```json
 {
+  "object": "page",
   "data": [
     {
-      "end_time": 0,
       "object": "bucket",
+      "start_time": 1796256000,
+      "end_time": 1796342400,
       "results": [
         {
-          "amount": {
-            "currency": "currency",
-            "value": 0
-          },
-          "line_item": "line_item",
           "object": "organization.costs.result",
-          "project_id": "project_id",
-          "api_key_id": "api_key_id",
-          "api_source": "api_source",
-          "completion_window": "2h",
-          "model": "model",
-          "quantity": 0,
-          "quantity_unit": "tokens",
-          "token_type": "token_type",
-          "user_id": "user_id"
+          "amount": {
+            "value": 0.06,
+            "currency": "usd"
+          },
+          "line_item": null,
+          "model": null,
+          "token_type": null,
+          "completion_window": null,
+          "project_id": null
         }
-      ],
-      "start_time": 0
+      ]
     }
   ],
-  "has_more": true,
-  "next_page": "next_page",
-  "object": "page"
+  "has_more": false,
+  "next_page": null
 }
 ```
 
-### Costs by line item
+### Costs by line item and completion window
 
 ```http
-curl "https://api.openai.com/v1/organization/costs?start_time=1730419200&limit=1&group_by=line_item" \
+curl "https://api.openai.com/v1/organization/costs?start_time=1796256000&end_time=1796342400&group_by=line_item&group_by=completion_window" \
   -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
   -H "Content-Type: application/json"
 ```
@@ -201,8 +196,8 @@ curl "https://api.openai.com/v1/organization/costs?start_time=1730419200&limit=1
     "data": [
         {
             "object": "bucket",
-            "start_time": 1730419200,
-            "end_time": 1730505600,
+            "start_time": 1796256000,
+            "end_time": 1796342400,
             "results": [
                 {
                     "object": "organization.costs.result",
@@ -213,6 +208,7 @@ curl "https://api.openai.com/v1/organization/costs?start_time=1730419200&limit=1
                     "line_item": "gpt-6.2-astra, input_tokens",
                     "model": "gpt-6.2-astra",
                     "token_type": "input",
+                    "completion_window": "2h",
                     "project_id": null,
                     "api_key_id": null,
                     "quantity": 10000,
@@ -229,7 +225,7 @@ curl "https://api.openai.com/v1/organization/costs?start_time=1730419200&limit=1
 ### Total costs
 
 ```http
-curl "https://api.openai.com/v1/organization/costs?start_time=1730419200&limit=1" \
+curl "https://api.openai.com/v1/organization/costs?start_time=1796256000&end_time=1796342400" \
 -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
 -H "Content-Type: application/json"
 ```
@@ -242,8 +238,8 @@ curl "https://api.openai.com/v1/organization/costs?start_time=1730419200&limit=1
     "data": [
         {
             "object": "bucket",
-            "start_time": 1730419200,
-            "end_time": 1730505600,
+            "start_time": 1796256000,
+            "end_time": 1796342400,
             "results": [
                 {
                     "object": "organization.costs.result",
@@ -254,6 +250,7 @@ curl "https://api.openai.com/v1/organization/costs?start_time=1730419200&limit=1
                     "line_item": null,
                     "model": null,
                     "token_type": null,
+                    "completion_window": null,
                     "project_id": null,
                     "api_key_id": null,
                     "quantity": null,

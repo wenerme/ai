@@ -4191,22 +4191,25 @@ paths:
     get:
       operationId: getApiV4AiDuoWorkflowsWorkflowsIdCatalogItems
       summary: Get the AI Catalog item a workflow runs, with its sub-items
-      description: Returns the saved AI Catalog item this session runs and its resolved
+      description: 'Returns the saved AI Catalog item this session runs and its resolved
         subagents. A subagent the user cannot use has an error instead of a definition.
         When a setting turns subagents off, sub_items is empty and sub_items_skipped_reason
-        says which setting.
+        says which setting. With `requested_schema=2`, returns schema 2, in which
+        every sub-item has a `source`. With `workspace_agents=true` as well, returns
+        instead only the workspace agents, as `item.sub_items`: the `.agents/agents/`
+        files on the default branch of the project the session runs in.'
       tags:
       - GitLab Duo workflows
       - Internal operations
       responses:
         '200':
           description: OK
+        '400':
+          description: requested_schema is not valid, or is not 2 with workspace_agents
         '404':
           description: The flow was not found or the user cannot read it
         '422':
           description: Workflow does not run a saved AI Catalog item
-        '400':
-          description: Bad Request
       parameters:
       - name: id
         required: true
@@ -4215,6 +4218,28 @@ paths:
           type: integer
         in: path
         example: 1
+      - name: requested_schema
+        required: false
+        description: The schema of the response. In schema 2, every sub-item has a
+          `source`.
+        schema:
+          type: integer
+          enum:
+          - 1
+          - 2
+          nullable: true
+          default: 1
+        in: query
+        example: 2
+      - name: workspace_agents
+        required: false
+        description: If `true`, returns only the workspace agents. Needs `requested_schema=2`.
+        schema:
+          type: boolean
+          nullable: true
+          default: false
+        in: query
+        example: true
   "/api/v4/ai/duo_workflows/workflows/{id}/checkpoints":
     post:
       operationId: postApiV4AiDuoWorkflowsWorkflowsIdCheckpoints
