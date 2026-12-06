@@ -5,7 +5,7 @@ description: "Browse DevPass (LLM Gateway) model IDs, capabilities, context wind
 
 # [DevPass (LLM Gateway) logo]DevPass (LLM Gateway)
 
-Access 218 DevPass (LLM Gateway) models through Mastra's model router. Authentication is handled automatically using the `LLMGATEWAY_API_KEY` environment variable.
+Access 221 DevPass (LLM Gateway) models through Mastra's model router. Authentication is handled automatically using the `LLMGATEWAY_API_KEY` environment variable.
 
 Learn more in the [DevPass (LLM Gateway) documentation](https://llmgateway.io/docs).
 
@@ -400,6 +400,18 @@ for await (const chunk of stream.textStream) {
     "outputCost": 4.8
   },
   {
+    "model": "llmgateway/deepseek-v4.1-flash-abliterated",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 1048576,
+    "inputCost": 0.3,
+    "outputCost": 1.2
+  },
+  {
     "model": "llmgateway/deepseek-v4.1-flash-cyber",
     "imageInput": true,
     "audioInput": false,
@@ -446,6 +458,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 131072,
     "inputCost": 0.9,
     "outputCost": 2.7
+  },
+  {
+    "model": "llmgateway/ergo-1.0-abliterated",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 1048576,
+    "inputCost": 2,
+    "outputCost": 6
   },
   {
     "model": "llmgateway/fugu-max",
@@ -1694,6 +1718,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 1048576,
     "inputCost": 1.9,
     "outputCost": 9.5
+  },
+  {
+    "model": "llmgateway/kimi-k3.1-pro-abliterated",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 1048576,
+    "inputCost": 5,
+    "outputCost": 28
   },
   {
     "model": "llmgateway/kimi-k3.1-pro-highspeed",

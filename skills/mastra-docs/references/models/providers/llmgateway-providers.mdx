@@ -5,7 +5,7 @@ description: "Browse LLM Gateway model IDs, capabilities, context windows, and p
 
 # [LLM Gateway logo]LLM Gateway
 
-Access 518 LLM Gateway models through Mastra's model router. Authentication is handled automatically using the `LLMGATEWAY_API_KEY` environment variable.
+Access 521 LLM Gateway models through Mastra's model router. Authentication is handled automatically using the `LLMGATEWAY_API_KEY` environment variable.
 
 Learn more in the [LLM Gateway documentation](https://llmgateway.io/docs).
 
@@ -3832,6 +3832,18 @@ for await (const chunk of stream.textStream) {
     "outputCost": 0.8
   },
   {
+    "model": "llmgateway-providers/morph/deepseek-v4.1-flash-abliterated",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 393216,
+    "inputCost": 0.3,
+    "outputCost": 1.2
+  },
+  {
     "model": "llmgateway-providers/morph/deepseek-v4.1-flash-latest",
     "imageInput": true,
     "audioInput": false,
@@ -3854,6 +3866,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 131072,
     "inputCost": 1,
     "outputCost": 3
+  },
+  {
+    "model": "llmgateway-providers/morph/ergo-1.0-abliterated",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 131072,
+    "inputCost": 2,
+    "outputCost": 6
   },
   {
     "model": "llmgateway-providers/morph/glm-5.2",
@@ -3926,6 +3950,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 1048576,
     "inputCost": 2.5,
     "outputCost": 14
+  },
+  {
+    "model": "llmgateway-providers/morph/kimi-k3.1-pro-abliterated",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 1048576,
+    "inputCost": 5,
+    "outputCost": 28
   },
   {
     "model": "llmgateway-providers/novita/deepseek-v4-flash-0731",
