@@ -1,8 +1,8 @@
 ---
 plans: [free, pro, enterprise]
 comments: true
-description: Ultralytics Platform quickstart. Create an account, upload a dataset, train a YOLO model on cloud GPUs, test it in the browser, and deploy an endpoint.
-keywords: Ultralytics Platform, Quickstart, YOLO models, dataset upload, model training, cloud deployment, machine learning
+description: Ultralytics Platform quickstart. Sign up with up to $25 in free credits and an optional promo or referral code, then upload a dataset, train a YOLO model on cloud GPUs, test it in the browser, and deploy an endpoint.
+keywords: Ultralytics Platform, Quickstart, sign up, free credits, promo code, referral code, YOLO models, dataset upload, model training, cloud deployment, machine learning
 ---
 
 # Ultralytics Platform Quickstart
@@ -41,15 +41,15 @@ sent to that address. A Google or GitHub sign-up needs an email address the prov
 reports yours as unverified, Platform creates no account and asks you to verify the email with that provider, for
 example in your GitHub email settings, then try again.
 
-![Ultralytics Platform Signup](https://cdn.ul.run/i/78fd3bfc76b20c0ee7343cfdad0c2c7a.avif)
+![Ultralytics Platform Signup](https://cdn.ul.run/i/777b3000bab69758994006965efd0377.avif)
 
 ### Region Selection
 
-During onboarding, you'll be asked to select your data region. The Platform automatically measures latency to each
-region and recommends the closest one. This choice determines where your datasets, models, and managed training data are
-stored. Dedicated endpoint regions are selected separately when you deploy a model.
+During onboarding, you select your data region. The Platform measures latency to each region from your browser, shows
+it live next to each option, and preselects the closest one. This choice determines where your datasets, models, and
+managed training data are stored. Dedicated endpoint regions are selected separately when you deploy a model.
 
-![Ultralytics Platform Onboarding Region Map With Latency](https://cdn.ul.run/i/2c511d640b7de911f7a421724af49780.avif)
+![Ultralytics Platform onboarding screen with the Data region menu open on Americas, Europe, Middle East & Africa, and Asia Pacific, each with its measured latency and the closest marked Recommended](https://cdn.ul.run/i/13ca9d2496b963cf45d35922e1e5a147.avif)
 
 {% include "macros/platform-data-regions.md" %}
 
@@ -72,13 +72,16 @@ Every new account receives free credits for cloud GPU training:
 
 ### Complete Your Profile
 
-The onboarding flow guides you through three steps:
+Onboarding is a single screen, available in the same languages as the Platform (use the language menu above the form):
 
-1. **Profile** - Enter your display name, unique username (permanent, cannot be changed later), organization (optional), and primary use case
-2. **Data Region** - Select US, EU, or AP with a visual world map showing latency
-3. **Complete** - Review your selections, optionally apply a promo code, and finish signup to claim your welcome credits
+- **Display name** and **username** - Both arrive filled in from your account. The username is your profile URL and is permanent
+- **Data region** - US, EU, or AP, with the closest one preselected and a live latency reading for each
+- **Company** and **primary use case** - Optional
+- **Promo or referral code** - Optional. Select **Have a promo or referral code?** to enter one; a valid code shows the promo credits it adds at signup, and a Platform link that carries a code opens the field already filled in. Skipped a promo code? [Redeem it](account/billing.md#redeem-a-promo-code) later in Billing, unless you entered a referral code here, since each account redeems one code; referral codes work only here
 
-![Ultralytics Platform Onboarding Profile With Use Case](https://cdn.ul.run/i/94e768849385e8d032ddf0e09007607e.avif)
+Select **Get started** to finish signup and claim your welcome credits.
+
+![Ultralytics Platform onboarding screen filled in with display name, username, data region, company, and primary use case above the Get started button](https://cdn.ul.run/i/962b64ae5070067a43ffe6e17b00feb5.avif)
 
 ??? tip "Update Later"
 

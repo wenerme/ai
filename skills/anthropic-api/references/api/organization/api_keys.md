@@ -232,7 +232,7 @@ curl https://api.anthropic.com/v1/organizations/api_keys \
 
 **GET** `/v1/organizations/api_keys/{api_key_id}`
 
-Retrieve information about a single API key in your organization, looked up by its ID. This Admin API endpoint requires an Admin API key, is intended for programmatic key management, and never returns the key's secret value. To view or create your own API keys, go to [API keys](https://platform.claude.com/settings/keys) in the Claude Console.
+Retrieve information about a single API key in your organization, looked up by its ID. This Admin API endpoint requires an Admin API key, is intended for programmatic key management, and never returns the key's secret value. To view or create your own API keys, go to [API keys](https://platform.claude.com/keys/api-keys) in the Claude Console.
 
 ### Path parameters
 
@@ -820,7 +820,7 @@ curl https://api.anthropic.com/v1/organizations/api_keys/$API_KEY_ID \
 
 HTTP status 400
 
-- `"org_api_key_limit_exceeded"`
+- `error_code: "org_api_key_limit_exceeded"`
 
   The organization has reached its limit of active API keys.
 
@@ -832,7 +832,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"workspace_api_key_limit_exceeded"`
+- `error_code: "workspace_api_key_limit_exceeded"`
 
   The workspace has reached its limit of active API keys.
 

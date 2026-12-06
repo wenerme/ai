@@ -8,6 +8,14 @@ Upcoming deprecations are listed on the [deprecations page](/api/docs/deprecatio
 
 ## December, 2026
 
+### Dec 4
+
+Feature · API: v1/organization · API: v1/organization/service_tier_settings · API: v1/organization/api_key_settings
+
+Use an Admin API key to read and update your organization’s profile and settings. Set its display name and description, choose which optional service tiers projects can use, and control creation of user-owned project API keys and service account API keys.
+
+Manage these settings through the [Admin API](https://developers.openai.com/api/reference/resources/admin/subresources/organization/), the [OpenAI CLI](https://github.com/openai/openai-cli), supported [OpenAI SDKs](https://developers.openai.com/api/docs/guides/admin-apis#use-an-admin-api-key-with-the-sdk), or the [OpenAI Terraform provider](https://github.com/openai/terraform-provider-openai).
+
 ### Dec 3
 
 Feature

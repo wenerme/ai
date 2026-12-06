@@ -74,10 +74,10 @@
   "openai-docs/changelog.md": {
     "url": "https://developers.openai.com/api/docs/changelog.md",
     "skill": "openai-docs",
-    "etag": "W/\"4bc86c48452c7b17cfc3a279329e99f6\"",
-    "lastModified": "Fri, 04 Dec 2026 00:20:28 GMT",
-    "size": 86214,
-    "updatedAt": "2026-12-04T00:58:20.223Z"
+    "etag": "W/\"0ab5fee788f3aacdefc8c5123ee4b9f5\"",
+    "lastModified": "Sun, 06 Dec 2026 05:16:06 GMT",
+    "size": 86997,
+    "updatedAt": "2026-12-06T07:11:38.145Z"
   },
   "openai-docs/concepts.md": {
     "url": "https://developers.openai.com/api/docs/concepts.md",
