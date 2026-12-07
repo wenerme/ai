@@ -444,6 +444,7 @@ Audit event types belong to the following product categories.
 | Type name | Event triggered when | Saved to database | Introduced in | Scope |
 |:----------|:---------------------|:------------------|:--------------|:------|
 | [`ai_agent_session_ended`](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/merge_requests/4713) | An AI agent workflow session has ended. | Yes | GitLab [19.0](https://gitlab.com/gitlab-org/gitlab/-/issues/591588) | Project, Group |
+| [`ai_agent_session_resumed`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276073) | An ended AI agent session has received new activity and is running again. | Yes | GitLab [19.7](https://gitlab.com/gitlab-org/gitlab/-/issues/640561) | Project |
 | [`ai_agent_session_started`](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/merge_requests/4713) | An AI agent workflow session has started. | Yes | GitLab [19.0](https://gitlab.com/gitlab-org/gitlab/-/issues/591588) | Project, Group |
 | [`ai_claude_agent_session_started`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/252223) | A Claude Code agent session was first seen. | Yes | GitLab [19.4](https://gitlab.com/gitlab-org/gitlab/-/work_items/623167) | Project, Group |
 | [`ai_claude_content_unavailable`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/252223) | Content from a Claude Code agent session was unavailable. | Yes | GitLab [19.4](https://gitlab.com/gitlab-org/gitlab/-/work_items/623167) | Project, Group |

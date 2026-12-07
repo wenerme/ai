@@ -75,15 +75,15 @@ This workflow builds the project once for every pull request and every push to `
              cache: npm
          - run: npm ci
          - run: npx cf build
-         - run: npx cf deploy --prebuilt --mode production --dry-run
+         - run: npx cf deploy --prebuilt --dry-run
          - if: github.event_name == 'push'
-           run: npx cf deploy --prebuilt --mode production
+           run: npx cf deploy --prebuilt
            env:
              CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
              CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
    ```
 
-The workflow assumes a project created with `cf init`, with `package-lock.json` committed. Only the final deploy step receives secrets, so the pull request steps also work for pull requests from forks. If you pass another `--mode` to `cf build`, use the same mode in both deploy steps. The following sections explain each part.
+The workflow assumes a project created with `cf init`, with `package-lock.json` committed. Only the final deploy step receives secrets, so the pull request steps also work for pull requests from forks. If you pass `--mode` to `cf build`, both `--prebuilt` deploy steps reuse the recorded mode automatically. The following sections explain each part.
 
 ## Provide credentials
 
@@ -158,23 +158,23 @@ yarn cf build
 pnpm cf build
 ```
 
-Then deploy that build with `--prebuilt` and the mode it recorded:
+Then deploy that build with `--prebuilt`:
 
 npmyarnpnpm
 
 ```
-npx cf deploy --prebuilt --mode production
+npx cf deploy --prebuilt
 ```
 
 ```
-yarn cf deploy --prebuilt --mode production
+yarn cf deploy --prebuilt
 ```
 
 ```
-pnpm cf deploy --prebuilt --mode production
+pnpm cf deploy --prebuilt
 ```
 
-`--prebuilt` skips the build and automatic configuration, and uses the Build Output in `.cloudflare/output`. Vite builds record `production` unless you pass `--mode`. If you build with `--mode staging`, deploy with `--mode staging`. When the modes do not match, the deploy stops before it uploads anything and prints the mode to use.
+`--prebuilt` skips the build and automatic configuration, and uses the Build Output in `.cloudflare/output`. Without `--mode`, it reuses the mode recorded in Build Output. If you pass `--mode`, it must match the recorded mode. When the modes do not match, the deploy stops before it uploads anything and prints the mode to use.
 
 If the Build Output contains more than one Worker, `cf` deploys the default Worker unless you pass `--worker <NAME>`. For the full rules, refer to [Deploy a prebuilt build](https://developers.cloudflare.com/cf/projects/#deploy-a-prebuilt-build).
 
@@ -196,7 +196,7 @@ yarn cf deploy --dry-run
 pnpm cf deploy --dry-run
 ```
 
-To check a build from an earlier step instead, add `--prebuilt` and the recorded `--mode`, as the example workflow does.
+To check a build from an earlier step instead, add `--prebuilt`, as the example workflow does.
 
 ## Deploy previews from CI
 
@@ -252,5 +252,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cf/ci/#page","headline":"Use cf in CI","description":"Run the Cloudflare CLI in continuous integration with an API token, predictable non-interactive behavior, and a build that you deploy once.","url":"https://developers.cloudflare.com/cf/ci/","inLanguage":"en","image":"https://developers.cloudflare.com/cf/ci/og.png?v=2b4a9b1c37269f15","dateModified":"2026-12-04","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cf/ci/#page","headline":"Use cf in CI","description":"Run the Cloudflare CLI in continuous integration with an API token, predictable non-interactive behavior, and a build that you deploy once.","url":"https://developers.cloudflare.com/cf/ci/","inLanguage":"en","image":"https://developers.cloudflare.com/cf/ci/og.png?v=2b4a9b1c37269f15","dateModified":"2026-12-06","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

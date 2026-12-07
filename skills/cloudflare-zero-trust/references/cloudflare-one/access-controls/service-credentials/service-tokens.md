@@ -35,6 +35,25 @@ This section covers how to create, tag, rotate, renew, disable, and revoke a ser
 
    This is the only time Cloudflare Access will display the Client Secret. If you lose the Client Secret, you must generate a new service token.
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Service Tokens Write** permission.
+
+1. Create the service token with [`cf zero-trust access service-tokens create`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-service-tokens-create):
+
+   ```sh
+   cf zero-trust access service-tokens create \
+     --name "CI/CD token" \
+     --duration 8760h \
+     --tags '{"environment":"production"}'
+   ```
+
+   - `--duration`: The **Service Token Duration**, in hours, for example `8760h` for one year. Use `forever` for a token that does not expire. Defaults to `8760h`.
+   - `--tags`: (Optional) Up to five key-value tags.
+2. Copy the `client_id` and `client_secret` values in the output.
+
+   Caution
+
+   This is the only time Cloudflare Access will display the Client Secret. If you lose the Client Secret, you must generate a new service token.
+
 1) Make a `POST` request to the [Access Service Tokens](https://developers.cloudflare.com/api/resources/zero_trust/subresources/access/subresources/service_tokens/methods/create/) endpoint:
 
    ```bash
@@ -168,6 +187,16 @@ Each service token supports up to five tags, with one value per key. Keys and va
 
 You can also add tags when you [create a service token](#create-a-service-token). Editing only the tags does not rotate the Client Secret or change the expiration date.
 
+Update the token's tags with [`cf zero-trust access service-tokens update`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-service-tokens-update). Include the token's existing name, otherwise the name is cleared:
+
+```sh
+cf zero-trust access service-tokens update <SERVICE_TOKEN_ID> \
+  --name "CI/CD token" \
+  --tags '{"environment":"production","team":"payments"}'
+```
+
+`--tags` replaces the token's entire tag set. Include every tag you want to keep, or pass `--tags '{}'` to remove all tags. To find the token ID, run `cf zero-trust access service-tokens list`.
+
 Include a `tags` object when you [create a service token](https://developers.cloudflare.com/api/resources/zero_trust/subresources/access/subresources/service_tokens/methods/create/) or [update a service token](https://developers.cloudflare.com/api/resources/zero_trust/subresources/access/subresources/service_tokens/methods/update/). When updating, include the token's existing `name` to preserve it. For example:
 
 ```bash
@@ -216,6 +245,15 @@ The equivalent API policy configuration is:
 }
 ```
 
+To create this policy with `cf`, run:
+
+```sh
+cf zero-trust access policies create \
+  --name "Production service tokens" \
+  --decision non_identity \
+  --include '[{"service_token_tag":{"key":"environment","value":"production"}}]'
+```
+
 Each rule matches one exact, case-sensitive key-value pair. Key-only matches and wildcards are not supported. The client must still present a valid Client ID and Client Secret; a tag does not make an expired or disabled token valid.
 
 You can use this selector in **Include**, **Require**, or **Exclude** rules. Policies that use the selector must use the **Service Auth** action. To require multiple tags, use the [Require rule type](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/#require); multiple Include rules are combined with OR.
@@ -246,7 +284,35 @@ You can configure a self-hosted Access application to accept a service token in 
 
 To authenticate using a single header:
 
-1. Get your existing Access application configuration:<details><summary>
+1. Save your existing Access application configuration to a file:
+
+   ```sh
+   cf zero-trust access applications get <APP_ID> > app.json
+   ```
+
+2. In `app.json`, add the name of the header you want to use for service token authentication:
+
+   *app.jsonjson*
+
+
+
+   ```json
+   "read_service_tokens_from_header": "Authorization",
+   ```
+
+3. Update the application with the edited file:
+
+   ```sh
+   cf zero-trust access applications update <APP_ID> --body @app.json
+   ```
+
+4. Add the header to any HTTP request. For example,
+
+   ```sh
+   curl -H "Authorization: {\"cf-access-client-id\": \"<CLIENT_ID>\", \"cf-access-client-secret\": \"<CLIENT_SECRET>\"}" https://app.example.com
+   ```
+
+1) Get your existing Access application configuration:<details><summary>
 
    Required API token permissions</summary>
 
@@ -270,7 +336,7 @@ At least one of the following <a href="https://developers.cloudflare.com/fundame
    	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
    ```
 
-2. Make a `PUT` request with the name of the header you want to use for service token authentication. To avoid overwriting your existing configuration, the `PUT` request body should contain all fields returned by the previous `GET` request.<details><summary>
+2) Make a `PUT` request with the name of the header you want to use for service token authentication. To avoid overwriting your existing configuration, the `PUT` request body should contain all fields returned by the previous `GET` request.<details><summary>
 
    Required API token permissions</summary>
 
@@ -295,7 +361,7 @@ At least one of the following <a href="https://developers.cloudflare.com/fundame
    	}'
    ```
 
-3. Add the header to any HTTP request. For example,
+3) Add the header to any HTTP request. For example,
 
    ```sh
    curl -H "Authorization: {\"cf-access-client-id\": \"<CLIENT_ID>\", \"cf-access-client-secret\": \"<CLIENT_SECRET>\"}" https://app.example.com
@@ -321,6 +387,16 @@ Organizations created before `2026-10-05` can turn this setting on or off.
 3. In the confirmation dialog, select **Enable**.
 
 To turn off strict service token authentication, turn off the setting and select **Disable**.
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Organizations, Identity Providers, and Groups Write** permission.
+
+Turn on the setting with [`cf zero-trust organization edit`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-organization-edit):
+
+```sh
+cf zero-trust organization edit --strict-service-token-auth true
+```
+
+To turn off strict service token authentication, pass `--strict-service-token-auth false`.
 
 Send a `PATCH` request to the [Update your Zero Trust organization](https://developers.cloudflare.com/api/resources/zero_trust/subresources/organizations/methods/update/) endpoint:
 
@@ -348,6 +424,15 @@ For a token [reported as leaked](#recover-a-leaked-service-token), the previous 
 3. In **Keep the current secret valid for**, choose when Access should revoke the current secret. Available grace periods range from one hour to 30 days. To revoke it when you rotate, select *Revoke immediately*.
 4. Select **Rotate**.
 5. Copy the new Client Secret and update your services before the grace period ends.
+
+Rotate the secret with [`cf zero-trust access service-tokens rotate`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-service-tokens-rotate). Set `--previous-client-secret-expires-at` to an RFC 3339 timestamp when the previous secret should expire:
+
+```sh
+cf zero-trust access service-tokens rotate <SERVICE_TOKEN_ID> \
+  --previous-client-secret-expires-at 2030-01-01T00:00:00Z
+```
+
+To revoke the previous secret immediately, omit `--previous-client-secret-expires-at`. Copy the new `client_secret` in the output and update your services before the grace period ends. To change the grace period after you rotate, run `cf zero-trust access service-tokens update` with `--name` and a new `--previous-client-secret-expires-at`.
 
 Make a `POST` request to the [Rotate a service token](https://developers.cloudflare.com/api/resources/zero_trust/subresources/access/subresources/service_tokens/methods/rotate/) endpoint. Set `previous_client_secret_expires_at` to an RFC 3339 timestamp when the previous secret should expire:
 
@@ -399,6 +484,20 @@ Refreshing a service token resets its expiration to the current time plus its co
    1. Select **Edit**.
    2. Choose a new **Service Token Duration**.
    3. Select **Save**. Access resets the expiration relative to the time of the update.
+
+To renew using the token's configured duration, run [`cf zero-trust access service-tokens refresh`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-service-tokens-refresh):
+
+```sh
+cf zero-trust access service-tokens refresh <SERVICE_TOKEN_ID>
+```
+
+To change the duration and reset the expiration, update the token with the new `--duration`. Include the token's existing name, otherwise the name is cleared:
+
+```sh
+cf zero-trust access service-tokens update <SERVICE_TOKEN_ID> \
+  --name "CI/CD token" \
+  --duration 17520h
+```
 
 To renew using the token's configured duration, make a `POST` request to the [Refresh a service token](https://developers.cloudflare.com/api/resources/zero_trust/subresources/access/subresources/service_tokens/methods/refresh/) endpoint:
 
@@ -487,6 +586,17 @@ You can set the inactivity period to a whole number from 30 to 365 days. Disable
 4. Choose whether Access should disable or delete inactive tokens.
 5. Select **Save**.
 
+Turn on automatic cleanup with [`cf zero-trust organization edit`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-organization-edit). Set `--service-token-inactivity-action` to `disable` or `delete`:
+
+```sh
+cf zero-trust organization edit \
+  --service-token-inactivity-enabled true \
+  --service-token-inactivity-inactivity-threshold-days 90 \
+  --service-token-inactivity-action disable
+```
+
+To stop automatic cleanup, pass `--service-token-inactivity-enabled false`.
+
 Send a `PATCH` request to update your Zero Trust organization. Set `action` to `disable` or `delete`:
 
 ```bash
@@ -516,6 +626,16 @@ Turning off a token also stops its previous secret from working during an active
 2. Locate the token and select the three dots.
 3. To stop the token from authenticating, select **Disable token** > **Disable**.
 4. To restore authentication, select **Enable token** > **Enable**.
+
+Update the token with `--enabled false` to turn it off. Include the token's existing name, otherwise the name is cleared:
+
+```sh
+cf zero-trust access service-tokens update <SERVICE_TOKEN_ID> \
+  --name "CI/CD token" \
+  --enabled false
+```
+
+To turn the token on again, pass `--enabled true`.
 
 Make a `PUT` request to the [Update a service token](https://developers.cloudflare.com/api/resources/zero_trust/subresources/access/subresources/service_tokens/methods/update/) endpoint. Set `enabled` to `false` to turn off the token:
 
@@ -555,6 +675,12 @@ If you need to revoke access before the token expires, delete the token. Service
 
 1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Access controls** > **Service credentials** > **Service Tokens**.
 2. **Delete** the token you need to revoke.
+
+Delete the token with [`cf zero-trust access service-tokens delete`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-service-tokens-delete):
+
+```sh
+cf zero-trust access service-tokens delete <SERVICE_TOKEN_ID> --force
+```
 
 Make a `DELETE` request to the [Delete a service token](https://developers.cloudflare.com/api/resources/zero_trust/subresources/access/subresources/service_tokens/methods/delete/) endpoint:
 
@@ -648,5 +774,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/access-controls/service-credentials/service-tokens/#page","headline":"Service tokens","description":"Service tokens in Access.","url":"https://developers.cloudflare.com/cloudflare-one/access-controls/service-credentials/service-tokens/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/access-controls/service-credentials/service-tokens/og.png?v=319d41b15b504397","dateModified":"2026-11-17","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["JSON web token (JWT)","Authentication"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/access-controls/service-credentials/service-tokens/#page","headline":"Service tokens","description":"Service tokens in Access.","url":"https://developers.cloudflare.com/cloudflare-one/access-controls/service-credentials/service-tokens/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/access-controls/service-credentials/service-tokens/og.png?v=319d41b15b504397","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["JSON web token (JWT)","Authentication"]}
 ```

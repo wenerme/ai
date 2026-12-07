@@ -59,6 +59,8 @@ The token is valid for the session duration configured for the application.
 
 For more information, refer to [Connect through Access using a CLI](https://developers.cloudflare.com/cloudflare-one/tutorials/cli/) and [Client-side cloudflared](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/non-http/cloudflared-authentication/).
 
+If the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/) is installed, your agent can also run [`cf access curl`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-access-curl) and [`cf access token`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-access-token), which run the equivalent `cloudflared access` commands. `cloudflared` must still be installed.
+
 ## Use service tokens
 
 Service tokens are static credential pairs that authenticate requests without a browser login. Use them for automated workflows where no user is present.
@@ -69,6 +71,16 @@ Service tokens are static credential pairs that authenticate requests without a 
    | Action | Rule type | Selector | Value |
    | --- | --- | --- | --- |
    | Service Auth | Include | Service Token | Your agent token |
+
+   To create this policy with the [Cloudflare CLI ( `cf`)](https://developers.cloudflare.com/cf/), pass the service token `id` (not the Client ID) to [`cf zero-trust access policies create`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-policies-create), then add the policy to the application:
+
+   ```sh
+   cf zero-trust access policies create \
+     --name "Agent token" \
+     --decision non_identity \
+     --include '[{"service_token":{"token_id":"<SERVICE_TOKEN_ID>"}}]'
+   ```
+
 3. Store the Client ID and Client Secret in a secure location on your machine that your agent can read.
 4. Include both values as headers in requests to the protected resource:
 
@@ -405,5 +417,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/access-controls/authenticate-agents/#page","headline":"Authenticate coding agents","description":"Grant coding agents like Claude Code, OpenCode, and Windsurf access to resources protected by Cloudflare Access using cloudflared or service tokens.","url":"https://developers.cloudflare.com/cloudflare-one/access-controls/authenticate-agents/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/access-controls/authenticate-agents/og.png?v=361baa1ba0132546","dateModified":"2026-04-15","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["AI","Authentication"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/access-controls/authenticate-agents/#page","headline":"Authenticate coding agents","description":"Grant coding agents like Claude Code, OpenCode, and Windsurf access to resources protected by Cloudflare Access using cloudflared or service tokens.","url":"https://developers.cloudflare.com/cloudflare-one/access-controls/authenticate-agents/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/access-controls/authenticate-agents/og.png?v=361baa1ba0132546","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["AI","Authentication"]}
 ```

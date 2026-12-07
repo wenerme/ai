@@ -37,6 +37,40 @@ To enable the App Launcher:
 4. On the **Authentication** tab, choose the identity providers users can authenticate with.
 5. Select **Save**.
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Apps and Policies Write** permission.
+
+The App Launcher is an Access application of type `app_launcher`. Your account can only have one.
+
+1. Check whether your account already has an App Launcher application:
+
+   ```sh
+   cf zero-trust access applications list --search app_launcher
+   ```
+
+   If an application with `"type": "app_launcher"` exists, update it with `cf zero-trust access applications update <APP_ID>` instead of creating a new one.
+2. Create a JSON file that describes the App Launcher. Replace `<TEAM_NAME>` with your [team name](https://developers.cloudflare.com/cloudflare-one/faq/getting-started-faq/#what-is-a-team-domainteam-name):
+
+   *app-launcher.jsonjson*
+
+
+
+   ```json
+   {
+   	"type": "app_launcher",
+   	"domain": "<TEAM_NAME>.cloudflareaccess.com",
+   	"policies": [{ "id": "<POLICY_ID>", "precedence": 1 }],
+   	"allowed_idps": ["<IDP_ID>"]
+   }
+   ```
+
+   - `policies`: The reusable policies that define who can access your App Launcher portal. These rules do not impact permissions for the applications secured behind Access.
+   - `allowed_idps`: (Optional) The identity providers users can authenticate with. If you omit this field, all of your identity providers are allowed.
+3. Create the application with [`cf zero-trust access applications create`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-applications-create):
+
+   ```sh
+   cf zero-trust access applications create --body @app-launcher.json
+   ```
+
 The App Launcher is now available at `<your-team-name>.cloudflareaccess.com`. You can always edit your App Launcher rules by going to **Access controls** > **Access settings**.
 
 ## Add a tile to the App Launcher
@@ -60,6 +94,33 @@ To show an Access application in the App Launcher:
    If you are having issues specifying a custom logo, check that the image is served from an HTTPS endpoint. For example, `http://www.example.com/upload/logo.png` will not work. However, `https://www.example.com/upload/logo.png` will.
 6. In **Application domains**, choose a domain to use for the App Launcher link.
 7. (Optional) In **Tags**, add [custom tags](https://developers.cloudflare.com/cloudflare-one/reusable-components/tags/) so that users can more easily find the application in their App Launcher.
+
+1) Save the application's current configuration to a file:
+
+   ```sh
+   cf zero-trust access applications get <APP_ID> > app.json
+   ```
+
+2) In `app.json`, set the App Launcher fields:
+
+   *app.jsonjson*
+
+
+
+   ```json
+   "app_launcher_visible": true,
+   "logo_url": "https://www.example.com/upload/logo.png",
+   "tags": ["Human Resources"],
+   ```
+
+   - `app_launcher_visible`: Corresponds to **Show application in App Launcher**. This setting does not impact the user's ability to reach the application.
+   - `logo_url`: (Optional) A custom logo served from an HTTPS endpoint.
+   - `tags`: (Optional) The names of [custom tags](https://developers.cloudflare.com/cloudflare-one/reusable-components/tags/) to show on the tile.
+3) Update the application with [`cf zero-trust access applications update`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-applications-update):
+
+   ```sh
+   cf zero-trust access applications update <APP_ID> --body @app.json
+   ```
 
 ## Customize App Launcher appearance
 

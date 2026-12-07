@@ -22,6 +22,7 @@ Configure devices to send DNS queries to Cloudflare, or proxy all traffic leavin
 - [Cloudflare One Client](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/)
 - [User-side certificates](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/user-side-certificates/)
 - [Device registration](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/device-registration/)
+- [Device CLI commands](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cli-commands/)
 
 Was this helpful?
 

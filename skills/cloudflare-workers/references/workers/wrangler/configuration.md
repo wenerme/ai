@@ -43,7 +43,7 @@ It is best practice to treat Wrangler's configuration file as the [source of tru
 	"main": "src/index.js",
 	"upload_source_maps": true,
 	// Set this to today's date
-	"compatibility_date": "2026-11-30",
+	"compatibility_date": "2026-12-07",
 	"workers_dev": false,
 	"route": {
 		"pattern": "example.org/*",
@@ -79,7 +79,7 @@ name = "my-worker"
 main = "src/index.js"
 upload_source_maps = true
 # Set this to today's date
-compatibility_date = "2026-11-30"
+compatibility_date = "2026-12-07"
 workers_dev = false
 
 [route]
@@ -813,37 +813,54 @@ deleted_classes = [ "DeprecatedClass" ]
 
 ### Email bindings
 
-You can send an email about your Worker's activity from your Worker to an email address verified on [Email Routing](https://developers.cloudflare.com/email-service/configuration/email-routing-addresses/#destination-addresses). This is useful for when you want to know about certain types of events being triggered, for example.
+Use [Email Service send bindings](https://developers.cloudflare.com/email-service/configuration/send-bindings/) (`send_email`) to send emails from your Worker.
 
-Before you can bind an email address to your Worker, you need to [enable Email Routing](https://developers.cloudflare.com/email-service/get-started/) and have at least one [verified email address](https://developers.cloudflare.com/email-service/configuration/email-routing-addresses/#destination-addresses). Then, assign an array to the object (send\_email) with the type of email binding you need.
+To send emails with Email Sending, onboard a [sending domain](https://developers.cloudflare.com/email-service/configuration/domains/) on Email Service. Outbound sending does not require enabling inbound Email Routing. On the Workers Paid plan, your Worker can send to any recipient. On the Workers Free plan, your Worker can send only to [verified destination addresses](https://developers.cloudflare.com/email-service/configuration/destination-addresses/) in your account. Domains configured with only Email Routing (without Email Sending enabled) can still use `send_email` bindings to send to verified destination addresses. Refer to [Limits](https://developers.cloudflare.com/email-service/platform/limits/#verified-destination-addresses) for details.
+
+Assign an array of binding objects to the send\_email key with the options you need:
 
 - `name` `string` required
   - The binding name.
 - `destination_address` `string` optional
   - The [chosen email address](https://developers.cloudflare.com/email-service/configuration/send-bindings/#binding-types) you send emails to.
 - `allowed_destination_addresses` `string[]` optional
-  - The [allowlist of email addresses](https://developers.cloudflare.com/email-service/configuration/send-bindings/#binding-types) you send emails to.
+  - The [allowlist of destination email addresses](https://developers.cloudflare.com/email-service/configuration/send-bindings/#binding-types) you send emails to.
+- `allowed_sender_addresses` `string[]` optional
+  - The [allowlist of sender email addresses](https://developers.cloudflare.com/email-service/configuration/send-bindings/#binding-types) your Worker can send emails from.
+- `remote` `boolean` optional
+  - During local development, email bindings are simulated locally by default and do not send real emails. Set `remote` to `true` to send real emails through Email Service during `wrangler dev`. Refer to [Remote bindings](https://developers.cloudflare.com/email-service/observability/local-development/sending/#remote-bindings-recommended).
 
-You can add one or more types of bindings to your Wrangler file. However, each attribute must be on its own line:
+You can configure one or more email bindings in your Wrangler configuration file:
 
 ```jsonc
 {
 	"send_email": [
 		{
-			"name": "<NAME_FOR_BINDING1>"
+			"name": "<NAME_FOR_BINDING1>",
 		},
 		{
 			"name": "<NAME_FOR_BINDING2>",
-			"destination_address": "<YOUR_EMAIL>@example.com"
+			"destination_address": "<YOUR_EMAIL>@example.com",
 		},
 		{
 			"name": "<NAME_FOR_BINDING3>",
 			"allowed_destination_addresses": [
 				"<YOUR_EMAIL>@example.com",
-				"<YOUR_EMAIL2>@example.com"
-			]
-		}
-	]
+				"<YOUR_EMAIL2>@example.com",
+			],
+		},
+		{
+			"name": "<NAME_FOR_BINDING4>",
+			"allowed_sender_addresses": [
+				"<SENDER_EMAIL>@example.com",
+				"<SENDER_EMAIL2>@example.com",
+			],
+		},
+		{
+			"name": "<NAME_FOR_BINDING5>",
+			"remote": true,
+		},
+	],
 }
 ```
 
@@ -858,6 +875,14 @@ destination_address = "<YOUR_EMAIL>@example.com"
 [[send_email]]
 name = "<NAME_FOR_BINDING3>"
 allowed_destination_addresses = [ "<YOUR_EMAIL>@example.com", "<YOUR_EMAIL2>@example.com" ]
+
+[[send_email]]
+name = "<NAME_FOR_BINDING4>"
+allowed_sender_addresses = [ "<SENDER_EMAIL>@example.com", "<SENDER_EMAIL2>@example.com" ]
+
+[[send_email]]
+name = "<NAME_FOR_BINDING5>"
+remote = true
 ```
 
 ### Environment variables
@@ -2511,5 +2536,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/wrangler/configuration/#page","headline":"Configuration","description":"Use a configuration file to customize the development and deployment setup for your Worker project and other Developer Platform products.","url":"https://developers.cloudflare.com/workers/wrangler/configuration/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/wrangler/configuration/og.png?v=757cd9bbad5852dd","dateModified":"2026-11-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/wrangler/configuration/#page","headline":"Configuration","description":"Use a configuration file to customize the development and deployment setup for your Worker project and other Developer Platform products.","url":"https://developers.cloudflare.com/workers/wrangler/configuration/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/wrangler/configuration/og.png?v=757cd9bbad5852dd","dateModified":"2026-12-06","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

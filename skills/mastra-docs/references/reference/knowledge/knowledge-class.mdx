@@ -46,6 +46,13 @@ export const knowledge = new Knowledge({
       "Scope types and concrete scopes this Knowledge knows, keyed by pattern (`team:$orgId:$teamId`) or address (`org:acme`). Required. Every run scope of an attached agent must match a declaration. Spread `knowledgeMemoryScopes()` for Memory's scopes, or pass `{}` to declare none. See [Scope declarations](/reference/knowledge/scope-declarations) for the fields of each declaration.",
   },
   {
+    name: 'propertySchemas',
+    type: 'Record<string, KnowledgePropertySchema>',
+    description:
+      "Named property schemas, keyed by name (lowercase letters, digits, `_` and `-`, at most 64; at most 50 schemas). A sequence names the one its items follow with `itemSchema`. Each has an optional `description` (at most 500 characters), a `propertiesSchema` for untyped records and a `types` map of declared types (each with an optional `label`, `description` and `propertiesSchema`). A typed item follows its type's `propertiesSchema`, an untyped item the schema's, and any other item is free-form. Checked when Knowledge is constructed; a bad schema throws `KnowledgeSequenceSchemaInvalidError` naming its path, such as `propertySchemas.slack-message.types.deploy`. A store can add more with `getSchemas()`; a name here wins.",
+    isOptional: true,
+  },
+  {
     name: 'id',
     type: 'string',
     description: 'Identifier. Random if omitted.',
@@ -407,10 +414,10 @@ const page = await store.getPageByPath({ scopeId: scope.id, path: ['handbook', '
 reembed(options?: { scope?: string; limit?: number; cursor?: string }): Promise<KnowledgeReembedResult>
 ```
 
-Embeds pages and notes that already exist, without changing them. Use it for content written before you added `vector` and `embedder`, or after you switch embedders. Each call handles up to `limit` pages (default 50, at most 500) with their notes, and resolves to:
+Embeds pages, notes and sequence items that already exist, without changing them. Use it for content written before you added `vector` and `embedder`, or after you switch embedders. Each call handles up to `limit` pages (default 50, at most 500) with their notes, and a sequence page with its items, and resolves to:
 
-- `embedded`: how many pages and notes this call embedded.
-- `failed`: pages and notes whose embed still failed after Knowledge's own retries, each with its `kind`, `id` and `error`. The rest of the batch carries on, and a later run tries them again.
+- `embedded`: how many `pages`, `notes` and `items` this call embedded.
+- `failed`: pages, notes and items whose embed still failed after Knowledge's own retries, each with its `kind` (`page`, `note` or `item`), `id` and `error`. Items embed in batches of up to 100, so one failure lists every item of its batch. The rest carries on, and a later run tries them again.
 - `overChunkCap`: pages longer than the [chunk limit](/reference/knowledge/limits), with how many chunks they'd need. They're embedded up to the limit.
 - `rateLimited`: `true` when the embedder kept rate limiting, so the call stopped early. Wait before you resume from `nextCursor`, or the next call is rate limited too.
 - `nextCursor`: pass it as `cursor` to the next call. It's absent when everything has been handled.
@@ -446,6 +453,22 @@ Moves stored scopes created from declaration key `from`, and its child scopes (`
 On MongoDB, the rename runs in a transaction only on a replica set. On a standalone server it isn't atomic, and a failure partway can leave some scopes renamed.
 
 See [rename or retire a scope type](/reference/knowledge/scope-declarations#rename-or-retire-a-scope-type).
+
+#### `schema()`
+
+```typescript oxfmt:false
+schema(name: string): Promise<KnowledgePropertySchema | null>
+```
+
+Resolves a property schema name: `propertySchemas` first, then the store's `getSchemas()`, or `null` when neither declares it. Pass the result as `resolvedSchema` to `store.sequences.upsertItem()`, or `null` for free-form properties. The store's answer is reused for 30 seconds. An invalid store entry is skipped with a warning.
+
+#### `itemSchema()`
+
+```typescript oxfmt:false
+itemSchema(name: string | null): Promise<{ name: string; resolved: KnowledgePropertySchema | null; schemaMissing: boolean } | null>
+```
+
+A sequence's stored `itemSchema` name as reads show it. `schemaMissing` is `true` when no schema has that name any more: reads still work, and Knowledge refuses item writes to that sequence. Resolves to `null` for a sequence without an item schema.
 
 ### Events
 

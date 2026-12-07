@@ -52,6 +52,24 @@ To enforce an IdP MFA requirement on an application:
    | Require | Authentication method | `mfa - multiple-factor authentication` |
 6. Save the policy.
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Apps and Policies Write** permission.
+
+1. Get the current settings of the policy that contains the identity requirement:
+
+   ```sh
+   cf zero-trust access policies get <POLICY_ID>
+   ```
+
+2. Update the policy with [`cf zero-trust access policies update`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-policies-update) and add an `auth_method` Require rule. Pass the policy's current name, decision, rules, and other settings, because the update replaces the whole policy:
+
+   ```sh
+   cf zero-trust access policies update <POLICY_ID> \
+     --name "Allow employees with MFA" \
+     --decision allow \
+     --include '[{"email_domain":{"domain":"example.com"}}]' \
+     --require '[{"auth_method":{"auth_method":"mfa"}}]'
+   ```
+
 Important
 
 If the user fails to present the required MFA method, Cloudflare Access rejects the user, even if they successfully log in to the identity provider with an alternative method.
@@ -107,6 +125,35 @@ To configure MFA for an application:
    - To exempt the application from MFA, select **Disable MFA**.
 5. Select **Save**.
 
+1) Save the application's current configuration to a file:
+
+   ```sh
+   cf zero-trust access applications get <APP_ID> > app.json
+   ```
+
+2) In `app.json`, set `mfa_config`:
+
+   *app.jsonjson*
+
+
+
+   ```json
+   "mfa_config": {
+   	"mfa_disabled": false,
+   	"allowed_authenticators": ["security_key", "biometrics"],
+   	"session_duration": "24h"
+   },
+   ```
+
+   - To set custom requirements, set `mfa_disabled` to `false` and configure `allowed_authenticators` and `session_duration`. The authenticators must also be allowed in your [organization settings](https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/independent-mfa/).
+   - To exempt the application from MFA, set `mfa_disabled` to `true`.
+   - To inherit the organization setting, remove `mfa_config`.
+3) Update the application:
+
+   ```sh
+   cf zero-trust access applications update <APP_ID> --body @app.json
+   ```
+
 To configure MFA for an infrastructure application, refer to [Infrastructure applications](#infrastructure-applications).
 
 ### Configure independent MFA for a policy
@@ -120,6 +167,22 @@ Each policy has the same three MFA options described in [Configure independent M
    - To set custom requirements for users who match this policy, select **Custom MFA settings**, then configure the [allowed MFA methods](https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/independent-mfa/#supported-mfa-methods) and [authentication duration](#mfa-session-duration).
    - To exempt users who match this policy from MFA, select **Disable MFA**.
 4. Select **Save**.
+
+Update the policy with `cf zero-trust access policies update` and the `--mfa-config-*` options. Pass the policy's current name, decision, rules, and other settings, because the update replaces the whole policy:
+
+```sh
+cf zero-trust access policies update <POLICY_ID> \
+  --name "Allow employees" \
+  --decision allow \
+  --include '[{"email_domain":{"domain":"example.com"}}]' \
+  --mfa-config-allowed-authenticators security_key \
+  --mfa-config-allowed-authenticators biometrics \
+  --mfa-config-session-duration 12h
+```
+
+- To set custom requirements, pass `--mfa-config-allowed-authenticators` once for each allowed method, and `--mfa-config-session-duration`. The authenticators must also be allowed in your [organization settings](https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/independent-mfa/).
+- To exempt users who match this policy from MFA, pass `--mfa-config-mfa-disabled true` instead.
+- To inherit the application or organization setting, omit the `--mfa-config-*` options.
 
 To configure MFA for an infrastructure application policy, refer to [Infrastructure applications](#infrastructure-applications).
 
@@ -361,5 +424,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/access-controls/policies/mfa-requirements/#page","headline":"Enforce MFA","description":"Enforce MFA in Access.","url":"https://developers.cloudflare.com/cloudflare-one/access-controls/policies/mfa-requirements/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/access-controls/policies/mfa-requirements/og.png?v=61e0d7bebea2f7d2","dateModified":"2026-11-17","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["SAML","JSON web token (JWT)","Authentication"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/access-controls/policies/mfa-requirements/#page","headline":"Enforce MFA","description":"Enforce MFA in Access.","url":"https://developers.cloudflare.com/cloudflare-one/access-controls/policies/mfa-requirements/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/access-controls/policies/mfa-requirements/og.png?v=61e0d7bebea2f7d2","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["SAML","JSON web token (JWT)","Authentication"]}
 ```

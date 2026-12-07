@@ -17,11 +17,11 @@ image: https://developers.cloudflare.com/analytics/graphql-api/tutorials/queryin
 
 # Querying Email Routing events with GraphQL
 
-This example uses the GraphQL Analytics API to query for Email Routing events over a specified time period.
+This example uses the GraphQL Analytics API to query for Email Routing events over a specified time period. Email Routing GraphQL datasets (`emailRoutingAdaptive` and `emailRoutingAdaptiveGroups`) enforce a 31-day retention limit.
 
 ## Activity logs API call
 
-The following API call will request Email Routing activity logs over a one day period, and output the requested fields. Be sure to replace `<CLOUDFLARE_ZONE_TAG>` and `<API_TOKEN>`<sup>[1](#user-content-fn-1)</sup> with your zone tag and API credentials, and adjust the `datetime_geg` and `datetime_leq` values as required.
+The following API call requests Email Routing activity logs over a specified time period and outputs the requested fields. Replace `<CLOUDFLARE_ZONE_TAG>` and `<API_TOKEN>`<sup>[1](#user-content-fn-1)</sup> with your zone tag and API credentials, and set `datetime_geq` (`<START_DATETIME>`) and `datetime_leq` (`<END_DATETIME>`) to ISO 8601 UTC timestamps within the last 31 days. For example, use yesterday at midnight UTC for the start and today at midnight UTC for the end.
 
 ```bash
 echo '{ "query":
@@ -57,8 +57,8 @@ echo '{ "query":
   "variables": {
     "zoneTag": "<CLOUDFLARE_ZONE_TAG>",
     "filter": {
-      "datetime_geq": "2026-01-18T11:00:00Z",
-      "datetime_leq": "2026-01-19T11:00:00Z"
+      "datetime_geq": "<START_DATETIME>",
+      "datetime_leq": "<END_DATETIME>"
     }
   }
 }' | tr -d '\n' | curl --silent \
@@ -69,7 +69,7 @@ https://api.cloudflare.com/client/v4/graphql \
 --data @- | jq .
 ```
 
-The results returned will be in JSON (as requested):
+The API returns the results in JSON. The following is an illustrative example response with sample timestamps:
 
 ```json
 {
@@ -146,7 +146,7 @@ The results returned will be in JSON (as requested):
 
 ## Analytics API Call
 
-The following API call will count the number of events grouped by hour.
+The following API call counts the number of events grouped by hour. Replace `<CLOUDFLARE_ZONE_TAG>` and `<API_TOKEN>`<sup>[1](#user-content-fn-1)</sup> with your zone tag and API credentials, and set `datetimeHour_geq` (`<START_DATETIME>`) and `datetimeHour_leq` (`<END_DATETIME>`) to ISO 8601 UTC timestamps within the last 31 days. For example, use yesterday at midnight UTC for the start and today at midnight UTC for the end.
 
 ```bash
 echo '{ "query":
@@ -168,8 +168,8 @@ echo '{ "query":
   "variables": {
     "zoneTag": "<CLOUDFLARE_ZONE_TAG>",
     "filter": {
-      "datetimeHour_geq": "2026-01-18T11:00:00Z",
-      "datetimeHour_leq": "2026-01-19T11:00:00Z"
+      "datetimeHour_geq": "<START_DATETIME>",
+      "datetimeHour_leq": "<END_DATETIME>"
     }
   }
 }' | tr -d '\n' | curl --silent \
@@ -180,7 +180,7 @@ https://api.cloudflare.com/client/v4/graphql \
 --data @- | jq .
 ```
 
-The results returned will be in JSON (as requested):
+The API returns the results in JSON. The following is an illustrative example response with sample timestamps:
 
 ```json
 {
@@ -296,7 +296,7 @@ The results returned will be in JSON (as requested):
 
 ## Footnotes
 
-1. Refer to [Configure an Analytics API token](https://developers.cloudflare.com/analytics/graphql-api/getting-started/authentication/api-token-auth/) for more information on configuration and permissions. [↩](#user-content-fnref-1)
+1. Refer to [Configure an Analytics API token](https://developers.cloudflare.com/analytics/graphql-api/getting-started/authentication/api-token-auth/) for more information on configuration and permissions. [↩](#user-content-fnref-1) [↩<sup>2</sup>](#user-content-fnref-1-2)
 
 Was this helpful?
 
@@ -307,5 +307,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/analytics/graphql-api/tutorials/querying-email-routing/#page","headline":"Querying Email Routing events with GraphQL","description":"Query Email Routing activity logs via GraphQL.","url":"https://developers.cloudflare.com/analytics/graphql-api/tutorials/querying-email-routing/","inLanguage":"en","image":"https://developers.cloudflare.com/analytics/graphql-api/tutorials/querying-email-routing/og.png?v=de674f74af6e3fc7","dateModified":"2026-06-09","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/analytics/graphql-api/tutorials/querying-email-routing/#page","headline":"Querying Email Routing events with GraphQL","description":"Query Email Routing activity logs via GraphQL.","url":"https://developers.cloudflare.com/analytics/graphql-api/tutorials/querying-email-routing/","inLanguage":"en","image":"https://developers.cloudflare.com/analytics/graphql-api/tutorials/querying-email-routing/og.png?v=de674f74af6e3fc7","dateModified":"2026-12-06","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

@@ -56,6 +56,16 @@ To set the global session duration:
 3. Select the desired timeout duration from the dropdown menu.
 4. Select **Save**.
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Organizations, Identity Providers, and Groups Write** permission.
+
+Set the global session duration with [`cf zero-trust organization edit`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-organization-edit):
+
+```sh
+cf zero-trust organization edit --session-duration 24h
+```
+
+Use a value between 15 minutes and one month, for example `30m`, `12h`, or `168h`.
+
 The user will be required to re-authenticate with the IdP after this period of time.
 
 ### Policy session duration
@@ -71,6 +81,18 @@ To set the policy session duration:
 3. Select a **Session Duration** from the dropdown menu.
 4. Save the policy.
 
+Update the policy with [`cf zero-trust access policies update`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-policies-update) and a new `--session-duration`, for example `30m` or `24h`. The update replaces the whole policy, so first run `cf zero-trust access policies get <POLICY_ID>` and pass the policy's current name, decision, and rules:
+
+```sh
+cf zero-trust access policies update <POLICY_ID> \
+  --name "Contractors" \
+  --decision allow \
+  --include '[{"email_domain":{"domain":"contractor.example.com"}}]' \
+  --session-duration 24h
+```
+
+To use the application session duration, omit `--session-duration`.
+
 Users who match this policy will be issued an application token with this expiration time.
 
 ### Application session duration
@@ -83,6 +105,19 @@ To set the application session duration:
 2. Choose an application and select **Edit**.
 3. Select a **Session Duration** from the dropdown menu.
 4. Save the application.
+
+1) Save the application's current configuration to a file:
+
+   ```sh
+   cf zero-trust access applications get <APP_ID> > app.json
+   ```
+
+2) In `app.json`, set `session_duration` to the new value, for example `"session_duration": "168h"`. Use `0s` for an immediate timeout.
+3) Update the application:
+
+   ```sh
+   cf zero-trust access applications update <APP_ID> --body @app.json
+   ```
 
 Users who match a policy configured with a *Same as application session timeout* duration will be issued an application token with this expiration time.
 
@@ -109,6 +144,14 @@ To enable this behavior:
 1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Access controls** > **Access settings**.
 2. Under **Cloudflare One Client authentication**, ensure that **Enable authentication using the Cloudflare One Client session** is turned on.
 3. Turn on **Return 401 response for non-browser traffic**.
+
+Turn on the setting with `cf zero-trust organization edit`. Cloudflare One Client authentication must also be turned on:
+
+```sh
+cf zero-trust organization edit \
+  --allow-authenticate-via-warp true \
+  --warp-auth-non-browser-401 true
+```
 
 You can also set `warp_auth_non_browser_401` to `true` using the [Update your Zero Trust organization](https://developers.cloudflare.com/api/resources/zero_trust/subresources/organizations/methods/update/) API.
 
@@ -168,6 +211,14 @@ To immediately terminate all active sessions for a specific application:
 2. Locate the application for which you would like to revoke active sessions and select **Edit**.
 3. Select **Revoke existing tokens**.
 
+Revoke all application tokens with [`cf zero-trust access applications revoke-tokens`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-applications-revoke-tokens):
+
+```sh
+cf zero-trust access applications revoke-tokens <APP_ID> --force
+```
+
+To find the application ID, run `cf zero-trust access applications list --name "<APP_NAME>"`.
+
 Unless there are changes to rules in the policy, users can start a new session if their profile in your identity provider is still active.
 
 ### Per-User
@@ -180,6 +231,15 @@ If you want to permanently revoke a user's access:
 2. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Team & Resources** > **Users**.
 3. Select the checkbox next to the user you want to revoke.
 4. Select **Action** > **Revoke**.
+
+1) Disable their account in your identity provider so that they cannot authenticate.
+2) Revoke the user's sessions with [`cf zero-trust access users revoke`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-users-revoke):
+
+   ```sh
+   cf zero-trust access users revoke --email user@example.com --force
+   ```
+
+   To also revoke the user's registered devices, add `--devices true`.
 
 The user will no longer be able to log in to any application protected by Access. The user will still count towards your seat subscription until you [remove the user](https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/seat-management) from your account.
 
@@ -233,5 +293,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/session-management/#page","headline":"Session management","description":"Session management in Access.","url":"https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/session-management/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/session-management/og.png?v=798372700edbbe03","dateModified":"2026-11-10","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["JSON web token (JWT)","Authentication"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/session-management/#page","headline":"Session management","description":"Session management in Access.","url":"https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/session-management/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/session-management/og.png?v=798372700edbbe03","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["JSON web token (JWT)","Authentication"]}
 ```

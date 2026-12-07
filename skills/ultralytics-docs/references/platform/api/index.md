@@ -8,7 +8,7 @@ integrations_path: ../../integrations
 
 # REST API Reference
 
-[Ultralytics Platform](https://platform.ultralytics.com) provides a REST API for programmatic access to datasets, images, projects, models, training, exports, and deployments.
+[Ultralytics Platform](https://platform.ultralytics.com) provides a REST API for programmatic access to datasets, images, projects, models, training, exports, and deployments. To let an AI assistant use the API for you, connect the [MCP server](../mcp.md), which has one tool per API operation and needs no API key.
 
 ![Ultralytics Platform Interactive API Documentation](https://cdn.ul.run/i/f5f9cca7b03f36c62e176eb8795d7551.avif)
 
@@ -438,7 +438,7 @@ PATCH /v1/datasets/{owner}/{dataset}
 Accepted fields: `name`, `description`, `visibility`, `metadata`, `tags`, `classNames`, `classColors`, `format`, `task`,
 `license`, `iconColor`, `iconLetter`, `starred`, `blurFaces`, `kptSkeletonId` (assign a pose skeleton template to a
 pose dataset), and `initializeClassNames` (the update returns `409` unless the dataset has no classes or annotations
-yet). Send an empty `metadata` object (`{}`) to clear custom metadata. Metadata keys are limited to 128 characters and
+yet). Send `starred` alone to star or unstar for yourself: with any other field the update returns `400`. Send an empty `metadata` object (`{}`) to clear custom metadata. Metadata keys are limited to 128 characters and
 the serialized object to 500,000 characters.
 
 **Response:**
@@ -1358,7 +1358,7 @@ PATCH /v1/projects/{owner}/{project}
 **Python SDK:** `client.projects.update(owner, project)`
 
 Accepted fields: `name`, `description`, `visibility`, `metadata`, `tags`, `license`, `archived`, `iconColor`,
-`iconLetter`, `viewPreferences`, and `starred`.
+`iconLetter`, `viewPreferences`, and `starred`. Send `starred` alone to star or unstar for yourself: with any other field the update returns `400`.
 
 ```json
 {
@@ -1477,7 +1477,7 @@ PATCH /v1/models/{owner}/{project}/{model}
 **Python SDK:** `client.models.update(owner, project, model)`
 
 Accepted fields include `name`, `description`, `color`, `metadata`, `status`, `license`, `datasetSlug`, `trainArgs`,
-`trainResults`, `epochs`, `bestEpoch`, `bestFitness`, `version`, `trainingError`, and `starred`. Passing `projectId` on its
+`trainResults`, `epochs`, `bestEpoch`, `bestFitness`, `version`, `trainingError`, and `starred`. Send `starred` alone to star or unstar for yourself: with any other field the update returns `400`. Passing `projectId` on its
 own moves the model into another project of the same owner; the response returns the model's `slug` in the destination,
 `renamed: true` when that slug was already taken there, and `409` while the model is still training. A `name` change
 that changes the slug returns `409` while training is starting.
@@ -1642,10 +1642,10 @@ timings, task, and service versions. Internal model paths are never returned.
 POST /v1/predict
 ```
 
-**Python SDK:** `client.inference.predict(model=..., file=..., classes=[...])` (`ultralytics-platform>=0.1.125`)
+**Python SDK:** `client.inference.predict(model=..., file=..., classes=[...])` (`ultralytics-platform>=0.1.125`), or `source=...` in place of `file=...` (`ultralytics-platform>=0.1.139`)
 
 Runs one of Platform's [class-prompted annotation models](../data/annotation.md#class-prompted-smart-annotation) on
-an image you upload, with no project or deployment of your own, and detects the classes you name. An API key is
+an image you send, with no project or deployment of your own, and detects the classes you name. An API key is
 required, and each successful image is billed to the workspace's credit balance, except with `vlm-2b` and `vlm-4b`,
 which are free for a limited time and need no credits. A paid provider model, such as
 `gpt-6.2-sol` or `gemini-4-argon`, also runs on the provider key saved in the workspace's
@@ -1657,13 +1657,15 @@ key.
 | Field       | Type    | Description                                                                                                                             |
 | ----------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------- |
 | `model`     | string  | Model ID, such as `vlm-4b`, `gemma`, `lens`, or `gpt-6.2-sol`                                                                           |
-| `file`      | file    | Image to run the model on, one per request                                                                                              |
+| `file`      | file    | Image to run the model on, one per request; send this or `source`                                                                       |
+| `source`    | string  | A public image URL, or a base64-encoded image, plain or as a `data:` URL, in place of `file`                                            |
 | `classes`   | string  | Class name to detect; repeat the field for each of 1–200 names, or send one field holding a list (`person, bus` or `["person", "bus"]`) |
 | `normalize` | boolean | Return box coordinates from 0 to 1 instead of pixels                                                                                    |
 
 The `model` enum in [`openapi.json`](https://platform.ultralytics.com/openapi.json) lists every accepted ID. Other
-fields, including `conf`, `iou` and `imgsz`, are rejected with `400`. Keep the request under 4.5 MB, one image and its
-fields: a larger request returns `413`, and an image that can't be read returns `422`. Without credits a billed model
+fields, including `conf`, `iou` and `imgsz`, are rejected with `400`, as is a request with neither `file` nor `source`.
+Keep the request under 4.5 MB, one image and its fields: a larger request returns `413`, and an image that can't be read,
+or a `source` that can't be fetched or decoded, returns `422`. Without credits a billed model
 returns `402`, and a paid provider model without a saved provider key, or with one the provider refuses, returns `422`.
 `503` means the prediction service or the model's provider is unavailable, or the model did not finish within about two
 minutes, so retry in a minute.
@@ -1714,7 +1716,7 @@ minutes, so retry in a minute.
 **Response:**
 
 The same shape as [Run Inference](#run-inference). Each result carries the class `name`, its index in the `classes` you
-sent, and a `box` in the pixels of the image you uploaded. Results have no `confidence`, and a class that is not in the
+sent, and a `box` in the pixels of the image you sent. Results have no `confidence`, and a class that is not in the
 image returns no result.
 
 ### Check Training Progress
@@ -1844,6 +1846,38 @@ features off or is disconnected, and `503` when no capacity is available for the
     26 GPU types are available, from `rtx-2000-ada` through `b300`, including `rtx-4090`, `l40s`, `a100-80gb-pcie`,
     `a100-80gb-sxm`, `rtx-pro-6000`, `h100-sxm`, `h200-sxm`, and `b200`. See
     [Cloud Training](../train/cloud-training.md) for the full list.
+
+### Estimate Training Cost
+
+```http
+POST /v1/training/start/estimate
+```
+
+**Python SDK:** `client.training.estimate(model_id=..., train_args=...)` (`ultralytics-platform>=0.1.138`)
+
+Takes the same body as [Start Training](#start-training) and runs the same checks, then returns what starting would
+cost without starting the run or spending credits. It returns `400`, `402`, `403`, `404`, `409`, or `429` where a start would, including `402` when the balance can't cover the
+estimate and `409` when the model is already training. GPU capacity is checked only when a run starts, so an estimate
+can succeed where the start returns `503`.
+
+```json
+{
+    "payer": "acme-vision",
+    "gpuType": "rtx-4090",
+    "gpuDisplayName": "RTX 4090",
+    "estimatedCost": { "pricePerHour": 0.89, "gpuMemoryGb": 24 },
+    "billing": {
+        "estimatedCostCents": 178,
+        "estimatedCostDisplay": "$1.78",
+        "balanceCents": 2500
+    },
+    "replacesResults": false
+}
+```
+
+`payer` is the workspace whose credits pay for the run, and `replacesResults` is `true` when starting clears the
+model's earlier training results. The estimate is based on `epochs` and ignores `trainArgs.time`. Usage is billed by
+duration, so a run can cost more than its estimate.
 
 ---
 

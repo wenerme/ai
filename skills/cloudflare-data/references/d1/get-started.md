@@ -187,7 +187,7 @@ But if you wish to add the binding manually, follow the steps below:
    {
      "d1_databases": [
        {
-         "binding": "prod_d1_tutorial", // available in your Worker on env.DB
+         "binding": "prod_d1_tutorial", // available in your Worker on env.prod_d1_tutorial
          "database_name": "prod-d1-tutorial",
          "database_id": "<unique-ID-for-your-database>"
        }
@@ -312,7 +312,7 @@ After you have set up your database, run an SQL query from within your Worker.
    		const { pathname } = new URL(request.url);
 
    		if (pathname === "/api/beverages") {
-   			// If you did not use `DB` as your binding name, change it here
+   			// If you did not use `prod_d1_tutorial` as your binding name, change it here
    			const { results } = await env.prod_d1_tutorial
    				.prepare("SELECT * FROM Customers WHERE CompanyName = ?")
    				.bind("Bs Beverages")
@@ -334,7 +334,7 @@ After you have set up your database, run an SQL query from within your Worker.
    ```ts
    export interface Env {
    	// If you set another name in the Wrangler config file for the value for 'binding',
-   	// replace "DB" with the variable name you defined.
+   	// replace "prod_d1_tutorial" with the binding name you defined.
    	prod_d1_tutorial: D1Database;
    }
 
@@ -343,7 +343,7 @@ After you have set up your database, run an SQL query from within your Worker.
    		const { pathname } = new URL(request.url);
 
    		if (pathname === "/api/beverages") {
-   			// If you did not use `DB` as your binding name, change it here
+   			// If you did not use `prod_d1_tutorial` as your binding name, change it here
    			const { results } = await env.prod_d1_tutorial.prepare(
    				"SELECT * FROM Customers WHERE CompanyName = ?",
    			)
@@ -406,7 +406,7 @@ You can query your D1 database using your Worker.
    		const { pathname } = new URL(request.url);
 
    		if (pathname === "/api/beverages") {
-   			// If you did not use `DB` as your binding name, change it here
+   			// If you did not use `prod_d1_tutorial` as your binding name, change it here
    			const { results } = await env.prod_d1_tutorial.prepare(
    				"SELECT * FROM Customers WHERE CompanyName = ?"
    			)
@@ -594,5 +594,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/d1/get-started/#page","headline":"Getting started","description":"Create your first D1 database, define a schema, and query it from a Cloudflare Worker.","url":"https://developers.cloudflare.com/d1/get-started/","inLanguage":"en","image":"https://developers.cloudflare.com/d1/get-started/og.png?v=f4bd290d0b828d3b","dateModified":"2026-11-22","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/d1/get-started/#page","headline":"Getting started","description":"Create your first D1 database, define a schema, and query it from a Cloudflare Worker.","url":"https://developers.cloudflare.com/d1/get-started/","inLanguage":"en","image":"https://developers.cloudflare.com/d1/get-started/og.png?v=f4bd290d0b828d3b","dateModified":"2026-12-06","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

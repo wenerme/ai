@@ -82,6 +82,8 @@ These settings limit file imports and exports for groups and projects, and impor
 | Group export            | 6 export requests             |
 | Group export download   | 1 download request            |
 | GitHub gists import     | 6 import requests             |
+| Bitbucket Server import repository list | 6 requests |
+| Gitea import repository list | 6 requests |
 
 These settings [can be configured](settings/import_export_rate_limits.md).
 

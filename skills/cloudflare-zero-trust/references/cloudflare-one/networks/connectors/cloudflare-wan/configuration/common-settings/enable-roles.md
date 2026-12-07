@@ -24,12 +24,12 @@ For example, if multiple teams manage different Cloudflare products on the same 
 ## Assign permissions
 
 1. Go to the **Members** page. [Go to **Members** ↗](https://dash.cloudflare.com/?to=/:account/members)
-2. Under **Members**, enter an existing user's name and select **Search**.
-3. Expand the menu at the end of the user row.
-4. From the list, locate **Network Services (Magic)**.
+2. In the search bar, enter an existing user's name, and select the three dots next to the user.
+3. Select **View & Edit permission policies**. Then, select the three dots next to the policy, and select **Edit**.
+4. In the search bar, enter `Network Services, Magic`.
 5. Select one of two options:
-   - **Network Services (Magic)** - Enables users to view and edit Magic configurations.
-   - **Network Services (Magic, Read-Only)** - Enables users to view but not modify Magic configurations.
+   - **Network Services Write (Magic)** - Enables users to view and edit Magic configurations.
+   - **Network Services Read (Magic)** - Enables users to view but not modify Magic configurations.
 
 Was this helpful?
 

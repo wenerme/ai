@@ -25,9 +25,9 @@ To learn how to structure a project's configuration, refer to [Programmatic conf
 
 Select a highlighted line to show its type and description below it.
 
-Generated from `@cloudflare/config`1.0.0-rc.4
+Generated from `@cloudflare/config`1.0.0-rc.5
 
-defineConfig6 optionsWorker21 optionsBindings37 optionsTriggers5 optionsExports7 options
+defineConfig6 optionsWorker21 optionsBindings39 optionsTriggers5 optionsExports7 options
 
 Expand allCopy
 
@@ -1654,6 +1654,52 @@ Binding to a Flagship feature-flag service.
 
 <details>
 
+<summary>MY_REALTIME_KIT: bindings.realtimeKit({ (realtimeKit reference)</summary>
+
+
+
+<code>realtimeKit</code>Builder<a href="#config-reference-bindings-bindings-realtimekit-default">Link to realtimeKit</a>
+
+<code>realtimeKit(options: RealtimeKitBindingOptions): RealtimeKitBinding$1;</code>
+
+Binding to a RealtimeKit app.
+
+<details>
+
+<summary>Options (2)</summary>
+
+
+
+<dl>
+
+<dt><code>id: string</code></dt>
+<dd>The ID of the RealtimeKit app to bind to.</dd>
+
+<dt><code>dev?: BindingDevOptions</code></dt>
+<dd>RealtimeKit has no local simulator. Set remote to true to use the remote app during development.</dd></dl></details>
+
+
+
+</details>
+
+<details>
+
+<summary>id: "resource-id", (id reference)</summary>
+
+
+
+<code>id</code>Required<a href="#config-reference-bindings-bindings-realtimekit-default-id">Link to id</a>
+
+<code>id: string</code>
+
+The ID of the RealtimeKit app to bind to.
+
+</details>
+
+}),
+
+<details>
+
 <summary>MY_HYPERDRIVE: bindings.hyperdrive({ (hyperdrive reference)</summary>
 
 
@@ -1978,6 +2024,52 @@ A producer binding to a K2 stream created using the Dashboard or API.
 <code>id: string</code>
 
 The ID of the K2 stream to write to
+
+</details>
+
+}),
+
+<details>
+
+<summary>MY_OIDC_TOKEN: bindings.oidcToken({ (oidcToken reference)</summary>
+
+
+
+<code>oidcToken</code>Builder<a href="#config-reference-bindings-bindings-oidctoken-default">Link to oidcToken</a>
+
+<code>oidcToken(options: OidcTokenBindingOptions): OidcTokenBinding$1;</code>
+
+Binding that issues short-lived OpenID Connect tokens for the Worker's identity, for one audience.
+
+<details>
+
+<summary>Options (2)</summary>
+
+
+
+<dl>
+
+<dt><code>audience: string</code></dt>
+<dd>The <code>aud</code> claim of every token the binding issues: 1 to 2048 printable ASCII characters, with no whitespace.</dd>
+
+<dt><code>alg?: "ES256" | "RS256"</code></dt>
+<dd>The JWS algorithm that signs the tokens. Defaults to ES256; use RS256 for verifiers that only accept RS256.</dd></dl></details>
+
+
+
+</details>
+
+<details>
+
+<summary>audience: "value", (audience reference)</summary>
+
+
+
+<code>audience</code>Required<a href="#config-reference-bindings-bindings-oidctoken-default-audience">Link to audience</a>
+
+<code>audience: string</code>
+
+The <code>aud</code> claim of every token the binding issues: 1 to 2048 printable ASCII characters, with no whitespace.
 
 </details>
 

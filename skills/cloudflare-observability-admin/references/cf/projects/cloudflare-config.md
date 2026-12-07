@@ -3404,7 +3404,7 @@ When you omit `--mode`, the default depends on the tool that evaluates the confi
 
 When `cf` runs a framework's own command, only Vite and Astro accept `--mode`. For other frameworks, the command stops with an error that says the detected command does not currently support `--mode`.
 
-Build Output records the mode in its root `config.json`. To deploy an existing build with `--prebuilt`, pass the recorded mode. For the rule and examples, refer to [Deploy a prebuilt build](https://developers.cloudflare.com/cf/projects/#deploy-a-prebuilt-build).
+Build Output records the mode in its root `config.json`. A deploy with `--prebuilt` uses the recorded mode unless you pass `--mode`, which must match it. For the rule and examples, refer to [Deploy a prebuilt build](https://developers.cloudflare.com/cf/projects/#deploy-a-prebuilt-build).
 
 Was this helpful?
 

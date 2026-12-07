@@ -277,7 +277,7 @@ CI/CD artifacts are S3-compatible.
 storage pattern using two characters and two-level folders, following the Git implementation:
 
 ```ruby
-"shared/lfs-objects/#{oid[0..1}/#{oid[2..3]}/#{oid[4..-1]}"
+"shared/lfs-objects/#{oid[0..1]}/#{oid[2..3]}/#{oid[4..-1]}"
 
 # Based on object `oid`: `8909029eb962194cfb326259411b22ae3f4a814b5be4f80651735aeef9f3229c`, path will be:
 "shared/lfs-objects/89/09/029eb962194cfb326259411b22ae3f4a814b5be4f80651735aeef9f3229c"

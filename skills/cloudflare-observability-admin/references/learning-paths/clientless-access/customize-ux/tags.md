@@ -28,6 +28,14 @@ To create a new tag:
 3. Enter up to 35 alphanumeric characters for the tag (for example, `Human Resources`) and select it in the dropdown menu.
 4. Select **Save**.
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Apps and Policies Write** permission.
+
+Create the tag with [`cf zero-trust access tags create`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-tags-create):
+
+```sh
+cf zero-trust access tags create --name "Human Resources"
+```
+
 You can now [add this tag](#tag-an-access-application) to an Access application.
 
 ### Tag an Access application
@@ -39,6 +47,30 @@ To add a tag to an existing Access application:
 3. Go to **Additional settings**.
 4. In the **Tags** dropdown, select the tags that you would like to assign to this application. The tag must be [created](#create-a-tag) before you can select it in the dropdown.
 5. Select **Save**.
+
+1) Save the application's current configuration to a file:
+
+   ```sh
+   cf zero-trust access applications get <APP_ID> > app.json
+   ```
+
+2) In `app.json`, set `tags` to the names of the tags that you want to assign. The tags must already [exist](#create-a-tag).
+
+   *app.jsonjson*
+
+
+
+   ```json
+   "tags": ["Human Resources"],
+   ```
+
+3) Update the application with [`cf zero-trust access applications update`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-applications-update):
+
+   ```sh
+   cf zero-trust access applications update <APP_ID> --body @app.json
+   ```
+
+To check how many applications use a tag, run `cf zero-trust access tags get "<TAG_NAME>"` and review `app_count`.
 
 The tag will now appear on the application's App Launcher tile.
 
