@@ -32,16 +32,57 @@ Note
 Account members may only grant account API tokens permissions which are a subset of their own account permissions.
 
 1. Log in to the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com) and select your account.
-2. Go to **Manage account** > **Account API tokens**.
-3. Select **Create Token** and fill in the token name, permissions, and an optional expiration date.
-4. Select **Continue to summary** and review the details.
-5. Select **Create Token**.
+2. Go to **Manage account** > **Account API tokens**. If your dashboard shows the new **Settings** view, go to **Manage account** > **Settings**, or select your profile icon > **Settings**. Then, under **Account settings**, select **Account API tokens**.
+3. Select **Create token**.
+4. Keep the generated token name, or enter a name that describes how the token is used.
+5. Under **Permission policies**, select a template or **Start from scratch**. The templates and permissions available to you depend on your membership roles. A template can create more than one policy, for example one for the account, one for all zones, and one for specific resources.
+6. Choose the scope of the policy. Options include **Entire Account**, **All Domains**, **Specified Domains**, **Specified Workers**, **Specified Namespaces**, **Specified Flagship apps**, **R2 Buckets**, and specified Access identity providers, applications, policies, service tokens, and SCIM populations. Other options appear depending on the products in your account.
+
+   The list of permissions changes with the scope. If you change the scope after you select permissions, those permissions stay under **Other selected permissions**. Clear them to remove them from the policy.
+
+   The following table lists the permissions available per policy scope:
+
+   | Scope | Permission groups | Access levels |
+   | --- | --- | --- |
+   | **Entire Account** | All account-level permission groups | **Read** or **Edit**. Some groups also offer **Run**, **Send**, **Admin**, **Revoke**, **Evaluate**, **Consume**, or **Produce**. |
+   | **All Domains** | All zone-level permission groups | **Read** or **Edit**. **Cache** offers **Purge**. |
+   | **Specified Domains** | Same as **All Domains** | Same as **All Domains** |
+   | **Specified Workers** | **Individual Workers** | **Metadata Read-only**, **Content Read-only**, **Editor**, or **Admin** |
+   | **Specified Namespaces** | **Workers Namespace** | **Metadata Read-only**, **Content Read-only**, **Editor**, or **Admin** |
+   | **Specified Flagship apps** | **Flagship App** | **Read**, **Evaluate**, or **Edit** |
+   | **R2 Buckets** | **Workers R2 Storage Bucket Item**, **Basin Catalog** | **Read** or **Edit** |
+   | **Specified Access Identity Providers** | **Individual Access Identity Provider** | **Read** or **Admin** |
+   | **Specified Access Applications** | **Individual Access App** | **Read** or **Admin** |
+   | **Specified Access Policies** | **Individual Access Policy** | **Read** or **Admin** |
+   | **Specified Access Service Tokens** | **Individual Access Service Token** | **Read** or **Admin** |
+   | **Specified Access SCIM Populations** | **Individual Access SCIM Population** | **Read** or **Admin** |
+   | **Specified Basin Catalog Objects** | **Basin Catalog Object** | **Read** or **Edit**. Only available if your account has Basin Catalog objects. |
+
+   Some permissions have different names on the Account API token screen and the user API token screen. For a description of each permission, refer to [API token permissions](https://developers.cloudflare.com/fundamentals/api/reference/permissions/).
+7. Select an access level for each permission the token needs. To select many permissions at once, use **Bulk Select** > **Add all Read & Write permissions** or **Add all Read-only permissions**.
+8. (Optional) To grant permissions on another scope, select **Add policy**.
+9. (Optional) Restrict how the token is used:
+   - Under **Token expiration**, select **No expiration**, **7 days**, **30 days**, **90 days**, **1 year**, or **Custom**.
+   - Under **Client IP address filtering**, select **Allow** or **Deny**, then enter an IP address or CIDR range.
+10. Select **Review token**. Check the details on the **Summary**, **JSON Payload**, or **Terraform** tabs. To make changes, select **Back**.
+11. Select **Create token**, then copy the token to a secure place. The token is only shown once. Account API tokens start with `cfat_`.
 
 Newly created account-owned tokens also contain helpful metadata regarding creator attribution and provisioning details.
 
 Alternatively, you can create a token using the [account API token creation API](https://developers.cloudflare.com/api/resources/accounts/subresources/tokens/methods/create/).
 
 Refer to the [blog post ↗︎](https://blog.cloudflare.com/account-owned-tokens-automated-actions-zaraz/) for more information.
+
+## Verify an Account API token
+
+To check that an Account API token is valid and active, send a request to the [Verify account token](https://developers.cloudflare.com/api/resources/accounts/subresources/tokens/methods/verify/) endpoint. Replace `<ACCOUNT_ID>` with your [account ID](https://developers.cloudflare.com/fundamentals/account/find-account-and-zone-ids/) and `<API_TOKEN>` with your token.
+
+```bash
+curl "https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_ID>/tokens/verify" \
+--header "Authorization: Bearer <API_TOKEN>"
+```
+
+The `/user/tokens/verify` endpoint only verifies user API tokens. Use the account endpoint for Account API tokens.
 
 ## Compatibility matrix
 
@@ -121,5 +162,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/fundamentals/api/get-started/account-owned-tokens/#page","headline":"Account API tokens","description":"Learn what account API tokens are, when to use them, and what they currently work with","url":"https://developers.cloudflare.com/fundamentals/api/get-started/account-owned-tokens/","inLanguage":"en","image":"https://developers.cloudflare.com/fundamentals/api/get-started/account-owned-tokens/og.png?v=1f30c8f2ac4920d4","dateModified":"2026-10-23","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/fundamentals/api/get-started/account-owned-tokens/#page","headline":"Account API tokens","description":"Learn what account API tokens are, when to use them, and what they currently work with","url":"https://developers.cloudflare.com/fundamentals/api/get-started/account-owned-tokens/","inLanguage":"en","image":"https://developers.cloudflare.com/fundamentals/api/get-started/account-owned-tokens/og.png?v=1f30c8f2ac4920d4","dateModified":"2026-12-06","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

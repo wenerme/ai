@@ -196,15 +196,29 @@ Prerequisites:
 
 - You must be using the GitLab AI Gateway.
 - You must have the Owner role for the group.
+- You must have access to the GitLab Duo Agent Platform. For more information, see [prerequisites](_index.md#prerequisites).
 
 To configure prompt injection protection:
+
+### GitLab.com
+
+1. In the top bar, select **Search or go to** and find your top-level group.
+1. In the left sidebar, select **Settings** > **GitLab Duo**.
+1. Select **Change configuration**.
+1. Under **Prompt injection protection**, select an option:
+   - **No checks**: Turn off scanning entirely. No prompt data is sent to third-party services.
+   - **Log only**: Scan and log results, but do not block requests. This is the default.
+   - **Interrupt**: Scan and block detected prompt injection attempts.
+1. Select **Save changes**.
+
+### GitLab Self-Managed
 
 1. In the top bar, select **Search or go to** and find your group.
 1. In the left sidebar, select **Settings** > **General**.
 1. Expand **GitLab Duo features**.
 1. Under **Prompt injection protection**, select an option:
    - **No checks**: Turn off scanning entirely. No prompt data is sent to third-party services.
-   - **Log only**: Scan and log results, but do not block requests. On GitLab.com, this is the default.
+   - **Log only**: Scan and log results, but do not block requests.
    - **Interrupt**: Scan and block detected prompt injection attempts.
 1. Select **Save changes**.
 

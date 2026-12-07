@@ -44,10 +44,9 @@ Obtain the following URLs from your SaaS application account:
 9. (Optional) Configure any additional [SAML attribute statements](#saml-attributes) required by your SaaS application.
 10. Copy the **SSO endpoint**, **Access Entity ID or Issuer**, and **Public key**.
 
-IdP groups
+    IdP groups
 
-If you are using Okta, Microsoft Entra ID (formerly Azure AD), Google Workspace, or GitHub as your IdP, Access will automatically send a SAML attribute titled `groups` with all of the user's associated groups as attribute values.
-
+    If you are using Okta, Microsoft Entra ID (formerly Azure AD), Google Workspace, or GitHub as your IdP, Access will automatically send a SAML attribute titled `groups` with all of the user's associated groups as attribute values.
 11. Under **Access policies**, add an existing policy or [create a new policy](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/policy-management/) to control who can connect to your application. All Access applications are deny by default -- a user must match an Allow policy before they are granted access.
 12. Configure how users will authenticate:
     1. Select the [identity providers](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/) you want to enable for your application.
@@ -60,6 +59,50 @@ If you are using Okta, Microsoft Entra ID (formerly Azure AD), Google Workspace,
       - **Redirect URL**: Redirect to the specified website.
       - **Custom page template**: Display a [custom block page](https://developers.cloudflare.com/cloudflare-one/reusable-components/custom-pages/access-block-page/) hosted in Cloudflare One.
 14. Select **Create**.
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Apps and Policies Write** permission.
+
+1. Create a JSON file that describes the application:
+
+   *saml-app.jsonjson*
+
+
+
+   ```json
+   {
+   	"name": "Example SAML app",
+   	"type": "saas",
+   	"saas_app": {
+   		"auth_type": "saml",
+   		"sp_entity_id": "https://app.example.com",
+   		"consumer_service_url": "https://app.example.com/sso/saml/acs",
+   		"name_id_format": "email",
+   		"custom_attributes": [
+   			{
+   				"name": "department",
+   				"name_format": "urn:oasis:names:tc:SAML:2.0:attrname-format:basic",
+   				"source": { "name": "department" }
+   			}
+   		]
+   	},
+   	"policies": [{ "id": "<POLICY_ID>", "precedence": 1 }],
+   	"allowed_idps": ["<IDP_ID>"],
+   	"app_launcher_visible": true
+   }
+   ```
+
+   - `sp_entity_id` and `consumer_service_url`: The **Entity ID** and **Assertion Consumer Service URL** obtained from your SaaS application account.
+   - `name_id_format`: The **Name ID Format** expected by your SaaS application, either `email` or `id`.
+   - `custom_attributes`: (Optional) Additional [SAML attribute statements](#saml-attributes). `source.name` is the name of the attribute in your identity provider.
+   - `policies`: The [reusable Access policies](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/policy-management/) to apply. To find policy IDs, run `cf zero-trust access policies list`.
+   - `allowed_idps`: (Optional) The identity providers that users can log in with. To find their IDs, run `cf zero-trust identity-providers list`.
+2. Create the application with [`cf zero-trust access applications create`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-applications-create):
+
+   ```sh
+   cf zero-trust access applications create --body @saml-app.json
+   ```
+
+3. Copy the `sso_endpoint`, `idp_entity_id` (**Access Entity ID or Issuer**), and `public_key` values from the `saas_app` object in the output. To get them again later, run `cf zero-trust access applications get <APP_ID>`.
 
 ## 3. Configure SSO in your SaaS application
 
@@ -512,5 +555,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/saas-apps/generic-saml-saas/#page","headline":"Generic SAML application","description":"Generic SAML application in Access.","url":"https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/saas-apps/generic-saml-saas/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/saas-apps/generic-saml-saas/og.png?v=d9ea35d9b896a385","dateModified":"2026-08-25","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["SAML"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/saas-apps/generic-saml-saas/#page","headline":"Generic SAML application","description":"Generic SAML application in Access.","url":"https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/saas-apps/generic-saml-saas/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/saas-apps/generic-saml-saas/og.png?v=d9ea35d9b896a385","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["SAML"]}
 ```

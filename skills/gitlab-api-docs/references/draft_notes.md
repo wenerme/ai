@@ -215,7 +215,10 @@ curl --request PUT \
 
 ## Publish all pending draft notes
 
+- `ids` [introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/642800) in GitLab 19.7.
+
 Publishes all pending draft notes for a merge request that belong to the user.
+To publish only some of them, use `ids`.
 
 ```plaintext
 POST /projects/:id/merge_requests/:merge_request_iid/draft_notes/bulk_publish
@@ -228,6 +231,7 @@ POST /projects/:id/merge_requests/:merge_request_iid/draft_notes/bulk_publish
 | `note`              | string            | no       | Text of a summary note to add to the merge request. |
 | `internal`          | boolean           | no       | If `true`, the summary note is internal. |
 | `reviewer_state`    | string            | no       | If defined, sets the review state after publishing. Does not record a formal approval. Possible values: `requested_changes`, `reviewed`. If you can't request changes, sets `reviewed` instead. |
+| `ids`               | integer array     | no       | IDs of the draft notes to publish. If omitted, publishes all pending draft notes. If empty, publishes none, and only sets the review state or adds the summary note. IDs that don't match your pending draft notes are ignored. |
 
 ```shell
 curl --request POST \

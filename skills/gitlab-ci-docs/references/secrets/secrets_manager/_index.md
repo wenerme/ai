@@ -381,6 +381,16 @@ To disable GitLab Secrets Manager:
 1. Turn off the  toggle.
 1. In the confirmation dialog, select .
 
+## GitLab Dedicated
+
+On GitLab Dedicated, scheduled OpenBao upgrades and configuration changes run during
+your instance's weekly maintenance window. During that rollout,
+CI/CD jobs and other workloads that read a secret fail until OpenBao is back.
+
+For planning guidance, see
+[GitLab Secrets Manager upgrades](../../../administration/dedicated/maintenance.md#gitlab-secrets-manager-upgrades)
+in the GitLab Dedicated maintenance docs.
+
 ## Related topics
 
 - [GitLab Secrets Manager credit usage](credit_usage.md)

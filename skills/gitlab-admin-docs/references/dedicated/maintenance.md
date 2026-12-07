@@ -65,6 +65,24 @@ makes your instance read-only for a period instead.
 > Performance degradation or downtime during the scheduled maintenance window does not
 > count against the system service level availability (SLA).
 
+### GitLab Secrets Manager upgrades
+
+If GitLab Secrets Manager is enabled, scheduled OpenBao upgrades and configuration
+changes run during your weekly maintenance window.
+
+OpenBao does not support zero-downtime upgrades. During the rollout, CI/CD jobs
+and other workloads that read a secret fail until OpenBao is back.
+
+The interruption can take a few minutes. It grows as more groups and projects use
+GitLab Secrets Manager, so it can be longer than the brief service interruption
+described in [access during maintenance](#access-during-maintenance).
+
+If you plan to enable GitLab Secrets Manager for many groups and projects, contact
+your account team before you enable it.
+
+Work to reduce this downtime is proposed in
+[issue 595721](https://gitlab.com/gitlab-org/gitlab/-/work_items/595721).
+
 ### Scheduling exceptions
 
 A production change lock (PCL) is a complete pause on all production changes during periods of reduced team
@@ -104,6 +122,9 @@ to resolve any visual inconsistencies.
 
 Upgrades to [hosted runners for GitLab Dedicated](hosted_runners.md#upgrades) are also zero-downtime
 and can occur outside your scheduled maintenance window.
+
+GitLab Secrets Manager (OpenBao) upgrades are an exception. For more information, see
+[GitLab Secrets Manager upgrades](#gitlab-secrets-manager-upgrades).
 
 ## Reference architecture changes
 

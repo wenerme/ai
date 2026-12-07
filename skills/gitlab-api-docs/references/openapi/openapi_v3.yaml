@@ -5340,6 +5340,10 @@ paths:
       responses:
         '201':
           description: Created
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/APIEntitiesDependencyListExport"
         '400':
           description: Bad request
         '401':
@@ -5380,6 +5384,10 @@ paths:
       responses:
         '201':
           description: Created
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/APIEntitiesDependencyListExport"
         '400':
           description: Bad request
         '401':
@@ -5420,6 +5428,10 @@ paths:
       responses:
         '201':
           description: Created
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/APIEntitiesDependencyListExport"
         '400':
           description: Bad request
         '401':
@@ -5456,6 +5468,16 @@ paths:
       responses:
         '200':
           description: OK
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/APIEntitiesDependencyListExport"
+        '202':
+          description: Accepted
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/APIEntitiesDependencyListExport"
         '401':
           description: Unauthorized
         '403':
@@ -9618,6 +9640,10 @@ paths:
       responses:
         '201':
           description: Created
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/APIEntitiesMergeRequestDependency"
         '400':
           description: Bad request
         '403':
@@ -9657,6 +9683,10 @@ paths:
       responses:
         '200':
           description: OK
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/APIEntitiesMergeRequestDependency"
         '400':
           description: Bad request
         '403':
@@ -17711,6 +17741,10 @@ paths:
       responses:
         '200':
           description: OK
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/APIEntitiesMlMlflowArtifactsArtifactsList"
         '401':
           description: Unauthorized
         '403':
@@ -18210,8 +18244,8 @@ paths:
       tags:
       - MLOps
       responses:
-        '201':
-          description: Created
+        '200':
+          description: OK
         '404':
           description: Not Found
         '400':
@@ -18240,8 +18274,8 @@ paths:
       tags:
       - MLOps
       responses:
-        '201':
-          description: Created
+        '200':
+          description: OK
         '404':
           description: Not Found
         '400':
@@ -18270,8 +18304,8 @@ paths:
       tags:
       - MLOps
       responses:
-        '201':
-          description: Created
+        '200':
+          description: OK
         '404':
           description: Not Found
         '400':
@@ -18300,8 +18334,8 @@ paths:
       tags:
       - MLOps
       responses:
-        '201':
-          description: Created
+        '200':
+          description: OK
         '404':
           description: Not Found
         '400':
@@ -18330,8 +18364,8 @@ paths:
       tags:
       - MLOps
       responses:
-        '201':
-          description: Created
+        '200':
+          description: OK
         '404':
           description: Not Found
         '400':
@@ -18757,8 +18791,8 @@ paths:
       tags:
       - MLOps
       responses:
-        '201':
-          description: Created
+        '200':
+          description: OK
         '404':
           description: Not Found
         '400':
@@ -18787,8 +18821,8 @@ paths:
       tags:
       - MLOps
       responses:
-        '201':
-          description: Created
+        '200':
+          description: OK
         '404':
           description: Not Found
         '400':
@@ -22026,8 +22060,8 @@ paths:
       tags:
       - To-dos
       responses:
-        '201':
-          description: Created
+        '204':
+          description: No Content
         '401':
           description: Unauthorized
         '403':
@@ -24902,8 +24936,8 @@ paths:
       tags:
       - Milestones
       responses:
-        '201':
-          description: Created
+        '200':
+          description: OK
         '400':
           description: Bad request
         '401':
@@ -31140,8 +31174,8 @@ paths:
       tags:
       - Sidekiq
       responses:
-        '204':
-          description: No Content
+        '200':
+          description: OK
         '400':
           description: Bad request
         '401':
@@ -40734,6 +40768,10 @@ paths:
       responses:
         '200':
           description: OK
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/APIEntitiesUnleashClientFeatureFlags"
         '404':
           description: Not Found
         '400':
@@ -40771,6 +40809,10 @@ paths:
       responses:
         '200':
           description: OK
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/APIEntitiesUnleashClientFeatureFlags"
         '404':
           description: Not Found
         '400':
@@ -40804,8 +40846,8 @@ paths:
       tags:
       - Unleash
       responses:
-        '201':
-          description: Created
+        '200':
+          description: OK
         '404':
           description: Not Found
         '400':
@@ -40831,8 +40873,8 @@ paths:
       tags:
       - Unleash
       responses:
-        '201':
-          description: Created
+        '200':
+          description: OK
         '404':
           description: Not Found
         '400':
@@ -46983,8 +47025,8 @@ paths:
       tags:
       - Releases
       responses:
-        '200':
-          description: OK
+        '302':
+          description: Found
         '401':
           description: Unauthorized
         '404':
@@ -47025,8 +47067,8 @@ paths:
       tags:
       - Releases
       responses:
-        '200':
-          description: OK
+        '302':
+          description: Found
         '401':
           description: Unauthorized
         '404':
@@ -47054,8 +47096,8 @@ paths:
       tags:
       - Releases
       responses:
-        '200':
-          description: OK
+        '302':
+          description: Found
         '401':
           description: Unauthorized
         '404':
@@ -51978,8 +52020,8 @@ paths:
       tags:
       - Project import
       responses:
-        '201':
-          description: Created
+        '200':
+          description: OK
         '401':
           description: Unauthorized
         '403':
@@ -52147,8 +52189,8 @@ paths:
       tags:
       - Project import
       responses:
-        '201':
-          description: Created
+        '200':
+          description: OK
         '401':
           description: Unauthorized
         '403':
@@ -55833,6 +55875,10 @@ paths:
       responses:
         '201':
           description: Created
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/APIEntitiesImportOfflineExport"
         '400':
           description: Bad request
         '401':
@@ -55962,6 +56008,10 @@ paths:
       responses:
         '200':
           description: OK
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/APIEntitiesImportOfflineExport"
         '400':
           description: Bad request
         '401':
@@ -58778,8 +58828,8 @@ paths:
       tags:
       - Merge request approvals
       responses:
-        '200':
-          description: OK
+        '202':
+          description: Accepted
         '401':
           description: Unauthorized
         '404':
@@ -62479,8 +62529,8 @@ paths:
       tags:
       - Members
       responses:
-        '200':
-          description: OK
+        '204':
+          description: No Content
         '400':
           description: Bad request
         '401':
@@ -62511,8 +62561,8 @@ paths:
       tags:
       - Members
       responses:
-        '201':
-          description: Created
+        '204':
+          description: No Content
         '400':
           description: Bad request
         '401':
@@ -67035,8 +67085,8 @@ paths:
       tags:
       - Metric images
       responses:
-        '201':
-          description: Created
+        '200':
+          description: OK
         '401':
           description: Unauthorized
         '403':
@@ -67973,8 +68023,8 @@ paths:
       - Integrations
       - Internal operations
       responses:
-        '201':
-          description: Created
+        '200':
+          description: OK
         '401':
           description: Unauthorized
         '400':
@@ -67988,8 +68038,8 @@ paths:
       - Integrations
       - Internal operations
       responses:
-        '201':
-          description: Created
+        '200':
+          description: OK
         '401':
           description: Unauthorized
         '400':
@@ -70211,8 +70261,8 @@ paths:
       tags:
       - Integrations
       responses:
-        '201':
-          description: Created
+        '200':
+          description: OK
         '401':
           description: Unauthorized
         '404':
@@ -72428,8 +72478,8 @@ paths:
       tags:
       - Integrations
       responses:
-        '201':
-          description: Created
+        '200':
+          description: OK
         '401':
           description: Unauthorized
         '404':
@@ -74590,8 +74640,8 @@ paths:
       tags:
       - Integrations
       responses:
-        '201':
-          description: Created
+        '200':
+          description: OK
         '401':
           description: Unauthorized
         '400':
@@ -75343,8 +75393,8 @@ paths:
       tags:
       - Groups
       responses:
-        '201':
-          description: Created
+        '200':
+          description: OK
         '401':
           description: Unauthorized
         '403':
@@ -75522,8 +75572,8 @@ paths:
       tags:
       - Group import and export
       responses:
-        '201':
-          description: Created
+        '200':
+          description: OK
         '403':
           description: Forbidden
         '400':
@@ -79254,8 +79304,8 @@ paths:
       tags:
       - Environments
       responses:
-        '201':
-          description: Created
+        '200':
+          description: OK
         '400':
           description: Bad request
         '401':
@@ -79511,7 +79561,8 @@ paths:
       operationId: postApiV4ProjectsIdMergeRequestsMergeRequestIidDraftNotesBulkPublish
       summary: Publish all pending draft notes
       description: Publishes all pending draft notes for the current user on the specified
-        merge request. Optionally sets the reviewer state and posts a summary note.
+        merge request, or only the ones in `ids`. Optionally sets the reviewer state
+        and posts a summary note.
       tags:
       - Draft notes
       responses:
@@ -92725,6 +92776,10 @@ paths:
       responses:
         '201':
           description: Created
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/APIEntitiesGroupDetail"
         '404':
           description: Not Found
         '400':
@@ -93871,6 +93926,10 @@ paths:
       responses:
         '201':
           description: Created
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/APIEntitiesGroupDetail"
         '404':
           description: Not Found
         '400':
@@ -94025,8 +94084,8 @@ paths:
       tags:
       - LDAP
       responses:
-        '201':
-          description: Created
+        '202':
+          description: Accepted
         '401':
           description: Unauthorized
         '403':
@@ -100441,6 +100500,27 @@ components:
           description: SCIM identities of the user.
           items:
             "$ref": "#/components/schemas/APIEntitiesScimIdentity"
+    APIEntitiesDependencyListExport:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        status:
+          type: string
+        has_finished:
+          type: boolean
+        export_type:
+          type: string
+        send_email:
+          type: boolean
+        expires_at:
+          type: string
+          format: date-time
+        self:
+          type: string
+        download:
+          type: string
     APIEntitiesProtectedRefAccess:
       type: object
       properties:
@@ -109506,6 +109586,25 @@ components:
           type: integer
           description: Weight scope of the board. Premium and Ultimate only.
           example: 0
+    APIEntitiesMlMlflowArtifactsArtifact:
+      type: object
+      properties:
+        path:
+          type: string
+          description: Artifact path
+        file_size:
+          type: integer
+          description: Artifact size
+        is_dir:
+          type: boolean
+          description: Is directory
+    APIEntitiesMlMlflowArtifactsArtifactsList:
+      type: object
+      properties:
+        files:
+          type: array
+          items:
+            "$ref": "#/components/schemas/APIEntitiesMlMlflowArtifactsArtifact"
     APIEntitiesMlMlflowKeyValue:
       type: object
       properties:
@@ -112019,6 +112118,10 @@ components:
         track_namespace_visits_limit:
           type: string
         github_gists_import_limit:
+          type: string
+        bitbucket_server_import_limit:
+          type: string
+        gitea_import_limit:
           type: string
         ipv6_rate_limit_prefix_length:
           type: string
@@ -114583,6 +114686,26 @@ components:
           type: integer
           description: Number of pending to-do items for the current user.
           example: 10
+    APIEntitiesUnleashFeature:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        enabled:
+          type: boolean
+        strategies:
+          type: array
+    APIEntitiesUnleashClientFeatureFlags:
+      type: object
+      properties:
+        version:
+          type: integer
+        features:
+          type: array
+          items:
+            "$ref": "#/components/schemas/APIEntitiesUnleashFeature"
     APIEntitiesProjectsTopic:
       type: object
       properties:
@@ -135868,6 +135991,20 @@ components:
           type: integer
           description: Maximum number of simultaneous import jobs for the Bitbucket
             Server importer. Default is `100`.
+          nullable: true
+        bitbucket_server_import_limit:
+          type: integer
+          description: 'Maximum number of Bitbucket Server repository list requests
+            per minute, per user, when importing. Default: `6`. Set to `0` to disable
+            the rate limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277692)
+            in GitLab 19.7.'
+          nullable: true
+        gitea_import_limit:
+          type: integer
+          description: 'Maximum number of Gitea repository list requests per minute,
+            per user, when importing. Default: `6`. Set to `0` to disable the rate
+            limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277692)
+            in GitLab 19.7.'
           nullable: true
         concurrent_pull_request_import_jobs_limit:
           type: integer
@@ -161840,6 +161977,13 @@ components:
           description: If `true`, the summary note is internal.
           nullable: true
           default: false
+        ids:
+          type: array
+          items:
+            type: integer
+          description: IDs of the draft notes to publish. If omitted, publishes all
+            pending draft notes. If empty, publishes none.
+          nullable: true
     postApiV4ProjectsIdDeploymentsRequest:
       type: object
       properties:

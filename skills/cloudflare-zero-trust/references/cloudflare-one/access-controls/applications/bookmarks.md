@@ -37,6 +37,35 @@ Links to applications not protected by Access can be added as bookmarks. You can
    If you are having issues specifying a custom logo, check that the image is served from an HTTPS endpoint. For example, `http://www.example.com/upload/logo.png` will not work. However, `https://www.example.com/upload/logo.png` will.
 9. Select **Save**.
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Apps and Policies Write** permission.
+
+1. Create a JSON file that describes the bookmark:
+
+   *bookmark.jsonjson*
+
+
+
+   ```json
+   {
+   	"name": "My bookmark",
+   	"type": "bookmark",
+   	"domain": "https://mybookmark.com",
+   	"app_launcher_visible": true,
+   	"logo_url": "https://www.example.com/upload/logo.png",
+   	"policies": [{ "id": "<POLICY_ID>", "precedence": 1 }]
+   }
+   ```
+
+   - `domain`: The **Application URL**.
+   - `policies`: (Optional) The reusable policies that control who can see the bookmark. If you omit this field, the bookmark is visible to all users in your organization. To find policy IDs, run `cf zero-trust access policies list`.
+   - `app_launcher_visible`: Corresponds to **App Launcher visibility**.
+   - `logo_url`: (Optional) A custom logo served from an HTTPS endpoint.
+2. Create the bookmark with [`cf zero-trust access applications create`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-applications-create):
+
+   ```sh
+   cf zero-trust access applications create --body @bookmark.json
+   ```
+
 The application will show up on the Applications page labeled as `BOOKMARK`. You can always edit or delete your bookmarks, as you would any other application.
 
 ## Authentication logs

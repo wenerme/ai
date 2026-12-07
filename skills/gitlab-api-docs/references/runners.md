@@ -961,7 +961,8 @@ POST /runners
 ```shell
 curl --request POST \
      --url "https://gitlab.example.com/api/v4/runners" \
-     --form "token=<registration_token>" --form "description=test-1-20150125-test" \
+     --form "token=<registration_token>" \
+     --form "description=test-1-20150125-test" \
      --form "tag_list=ruby,mysql,tag1,tag2"
 ```
 

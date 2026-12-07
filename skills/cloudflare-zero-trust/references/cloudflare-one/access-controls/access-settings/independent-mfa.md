@@ -44,6 +44,32 @@ Before you can [enforce independent MFA on applications and policies](https://de
    The [App Launcher](https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/app-launcher/) is exempt from the global MFA requirement. Users must be able to access the App Launcher without MFA to enroll their authenticators.
 6. Select **Save**.
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Organizations, Identity Providers, and Groups Write** permission.
+
+1. Review the current `mfa_config` of your Zero Trust organization:
+
+   ```sh
+   cf zero-trust organization get
+   ```
+
+2. Turn on independent MFA with [`cf zero-trust organization edit`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-organization-edit):
+
+   ```sh
+   cf zero-trust organization edit \
+     --mfa-config-allowed-authenticators totp \
+     --mfa-config-allowed-authenticators biometrics \
+     --mfa-config-allowed-authenticators security_key \
+     --mfa-config-session-duration 24h \
+     --mfa-required-for-all-apps false
+   ```
+
+   - `--mfa-config-allowed-authenticators`: Pass once for each [MFA method](#supported-mfa-methods) to allow: `totp`, `biometrics`, `security_key`, `piv_key`, or `ssh_fido2_key`.
+   - `--mfa-config-session-duration`: The **Authentication duration**, for example `30m` or `24h`. To require MFA on every access, use `0m`.
+   - `--mfa-required-for-all-apps`: Corresponds to **Apply global MFA settings by default**.
+   - `--mfa-config-amr-matching-session-duration`: (Optional) Turns on [**Use identity provider MFA**](#use-identity-provider-mfa) with the given duration.
+
+   The `--mfa-config-*` options update the organization's `mfa_config` together. Pass the current values of any `mfa_config` settings that you want to keep, such as `--mfa-config-required-aaguids`.
+
 1) Get your existing Zero Trust organization configuration:<details><summary>
 
    Required API token permissions</summary>
@@ -129,6 +155,20 @@ If you plan to use PIV keys for [MFA for infrastructure applications](https://de
    | **Touch policy** | When the user must touch the hardware key | `never`, `always` (every use), `cached` (cached for 15 seconds) |
    | **Require FIPS** | Require the PIV key to be on a FIPS-validated device | `true`, `false` |
 4. Select **Save**.
+
+To configure the requirements with `cf`, run `cf zero-trust organization edit` with `piv_key` in the allowed authenticators and the `--mfa-piv-key-requirements-*` options. Include the other MFA methods that you want to keep:
+
+```sh
+cf zero-trust organization edit \
+  --mfa-config-allowed-authenticators security_key \
+  --mfa-config-allowed-authenticators piv_key \
+  --mfa-piv-key-requirements-ssh-key-type ecdsa \
+  --mfa-piv-key-requirements-pin-policy once \
+  --mfa-piv-key-requirements-touch-policy always \
+  --mfa-piv-key-requirements-require-fips-device false
+```
+
+`cf` sends `--mfa-piv-key-requirements-ssh-key-size` values as strings instead of numbers. To set the **Key size**, use the dashboard or API.
 
 Note
 
@@ -219,6 +259,15 @@ You can look up AAGUIDs for common authenticators in the [FIDO Alliance Metadata
 
 After you save, only authenticators whose AAGUIDs appear in the list can be enrolled. Users with previously enrolled security keys or biometrics outside the list can continue to use them until they are [deleted by an administrator](#delete-a-user-authenticator). A previously enrolled FIDO2 key outside the list stops working on the next connection. To remove the restriction, unset the AAGUID list.
 
+Assign the list with `cf zero-trust organization edit`. Include the current allowed authenticators and session duration, because the `--mfa-config-*` options update `mfa_config` together:
+
+```sh
+cf zero-trust organization edit \
+  --mfa-config-allowed-authenticators security_key \
+  --mfa-config-session-duration 24h \
+  --mfa-config-required-aaguids <AAGUID_LIST_ID>
+```
+
 1. Get your existing Zero Trust organization configuration:<details><summary>
 
    Required API token permissions</summary>
@@ -307,7 +356,16 @@ Access ignores AMR values that do not map to a supported authenticator type (for
 3. Under **Authentication Method Reference (AMR) matching duration**, set how long a successful IdP MFA remains valid. During this period, users can log in to Access without an additional MFA prompt. You can set a custom duration (default 24 hours) or check for a [valid AMR value](#supported-amr-values) on every login.
 4. Select **Save**.
 
-1) Get your existing Zero Trust organization configuration:<details><summary>
+Turn on AMR matching with `cf zero-trust organization edit` and `--mfa-config-amr-matching-session-duration`. Include the current allowed authenticators and session duration, because the `--mfa-config-*` options update `mfa_config` together:
+
+```sh
+cf zero-trust organization edit \
+  --mfa-config-allowed-authenticators security_key \
+  --mfa-config-session-duration 24h \
+  --mfa-config-amr-matching-session-duration 24h
+```
+
+1. Get your existing Zero Trust organization configuration:<details><summary>
 
    Required API token permissions</summary>
 
@@ -331,7 +389,7 @@ At least one of the following <a href="https://developers.cloudflare.com/fundame
    	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
    ```
 
-2) Send a `PUT` request to update your organization's AMR matching settings. To avoid overwriting your existing configuration, the `PUT` request body should contain all fields returned by the previous `GET` request.<details><summary>
+2. Send a `PUT` request to update your organization's AMR matching settings. To avoid overwriting your existing configuration, the `PUT` request body should contain all fields returned by the previous `GET` request.<details><summary>
 
    Required API token permissions</summary>
 
@@ -671,6 +729,24 @@ If a user is locked out or you need to revoke an authenticator for security reas
 
 The user can no longer use the deleted authenticator for MFA challenges. If no usable authenticators remain, they must enroll another one before completing an independent MFA challenge.
 
+1. Find the user ID:
+
+   ```sh
+   cf zero-trust access users list --email user@example.com
+   ```
+
+2. Find the authenticator ID in the `mfa_authenticators` array of the user's last seen identity:
+
+   ```sh
+   cf zero-trust access users last-seen-identity get <USER_ID>
+   ```
+
+3. Delete the authenticator with [`cf zero-trust users mfa authenticators delete`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/cli-commands/#cf-zero-trust-users-mfa-authenticators-delete):
+
+   ```sh
+   cf zero-trust users mfa authenticators delete <AUTHENTICATOR_ID> --user-id <USER_ID> --force
+   ```
+
 Send a `DELETE` request to remove a specific authenticator:
 
 <details>
@@ -727,5 +803,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/independent-mfa/#page","headline":"Independent MFA","description":"Independent MFA in Access.","url":"https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/independent-mfa/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/independent-mfa/og.png?v=38cb3f0d41820c23","dateModified":"2026-11-17","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Authentication"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/independent-mfa/#page","headline":"Independent MFA","description":"Independent MFA in Access.","url":"https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/independent-mfa/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/independent-mfa/og.png?v=38cb3f0d41820c23","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Authentication"]}
 ```

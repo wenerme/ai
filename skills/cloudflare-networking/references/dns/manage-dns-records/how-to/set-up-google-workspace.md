@@ -86,21 +86,21 @@ If external tools such as <a href="https://dnschecker.org">DNSChecker.org ↗︎
 
 ## Add MX records
 
-MX records direct incoming email for your domain to Google's mail servers. Google Workspace requires five MX records.
+MX records direct incoming email for your domain to Google's mail servers. Google Workspace uses a single MX record.
 
 1. In the Cloudflare dashboard, go to **DNS** > **Records**.
 2. If your domain already has MX records pointing to a different mail provider, delete them.
-3. Add each of the records in this table:
+3. Add the record in this table:
 
 | Type | Name | Mail server | Priority |
 | --- | --- | --- | --- |
-| MX | `@` | `aspmx.l.google.com` | `1` |
-| MX | `@` | `alt1.aspmx.l.google.com` | `5` |
-| MX | `@` | `alt2.aspmx.l.google.com` | `5` |
-| MX | `@` | `alt3.aspmx.l.google.com` | `10` |
-| MX | `@` | `alt4.aspmx.l.google.com` | `10` |
+| MX | `@` | `smtp.google.com` | `1` |
 
-Set **Proxy status** to **DNS only** for each record.
+Set **Proxy status** to **DNS only** for the record.
+
+Note
+
+Older Google Workspace accounts may use the legacy MX records that begin with `aspmx` (such as `aspmx.l.google.com`). Google still supports these values, so you do not need to change them if email is working. Refer to [Google's MX record instructions ↗︎](https://knowledge.workspace.google.com/admin/domains/set-up-mx-records-for-google-workspace) for details.
 
 Cloudflare Email Routing conflict
 
@@ -183,5 +183,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/dns/manage-dns-records/how-to/set-up-google-workspace/#page","headline":"Set up Google Workspace DNS records","description":"Add the DNS records required to verify and use your domain with Google Workspace.","url":"https://developers.cloudflare.com/dns/manage-dns-records/how-to/set-up-google-workspace/","inLanguage":"en","image":"https://developers.cloudflare.com/dns/manage-dns-records/how-to/set-up-google-workspace/og.png?v=79fae9eaf7f1d23b","dateModified":"2026-09-16","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/dns/manage-dns-records/how-to/set-up-google-workspace/#page","headline":"Set up Google Workspace DNS records","description":"Add the DNS records required to verify and use your domain with Google Workspace.","url":"https://developers.cloudflare.com/dns/manage-dns-records/how-to/set-up-google-workspace/","inLanguage":"en","image":"https://developers.cloudflare.com/dns/manage-dns-records/how-to/set-up-google-workspace/og.png?v=79fae9eaf7f1d23b","dateModified":"2026-12-06","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

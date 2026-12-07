@@ -1512,7 +1512,7 @@ Activates an Artifact Registry for an organization by claiming a slug. Does not 
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.
 
-Deletes one artifact of an Artifact Registry repository. Permanently deletes a published artifact on a hosted repository and evicts a cached artifact on a remote repository, following the kind of the repository addressed. On a hosted repository, the delete cannot be undone. Artifact Registry accepts the request rather than completing it, so the mutation reports acceptance rather than completion. Re-read the artifact list to see the result. Does not delete the artifact if the `artifact_registry_ui` feature flag is disabled, or on a Go or RPM repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
+Deletes one artifact of an Artifact Registry repository. Permanently deletes a published artifact on a hosted repository and evicts a cached artifact on a remote repository, following the kind of the repository addressed. On a hosted repository, the delete cannot be undone. Artifact Registry accepts the request rather than completing it, so the mutation reports acceptance rather than completion. Re-read the artifact list to see the result. Does not delete the artifact if the `artifact_registry_ui` feature flag is disabled, or on a Go, RPM, or Debian repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
 
 **Input type:** `ArtifactRegistryArtifactDeleteInput`
 
@@ -1670,7 +1670,7 @@ Permanently deletes one dist-tag of an npm package in an Artifact Registry repos
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.
 
-Deletes every artifact of an Artifact Registry repository. Permanently deletes published artifacts on a hosted repository and evicts cached artifacts on a remote repository, following the kind of the repository addressed. On a hosted repository, the delete cannot be undone. Artifact Registry accepts the request rather than completing it, so the mutation reports acceptance rather than completion. Re-read the artifact list to see the result. Does not delete the artifacts if the `artifact_registry_ui` feature flag is disabled, or on a Go or RPM repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
+Deletes every artifact of an Artifact Registry repository. Permanently deletes published artifacts on a hosted repository and evicts cached artifacts on a remote repository, following the kind of the repository addressed. On a hosted repository, the delete cannot be undone. Artifact Registry accepts the request rather than completing it, so the mutation reports acceptance rather than completion. Re-read the artifact list to see the result. Does not delete the artifacts if the `artifact_registry_ui` feature flag is disabled, or on a Go, RPM, or Debian repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
 
 **Input type:** `ArtifactRegistryRepositoryArtifactsDeleteInput`
 
@@ -1693,7 +1693,7 @@ Deletes every artifact of an Artifact Registry repository. Permanently deletes p
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.3.
 
-Creates a repository in Artifact Registry. Does not create the repository if the `artifact_registry_ui` feature flag is disabled, or for a Go or RPM repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
+Creates a repository in Artifact Registry. Does not create the repository if the `artifact_registry_ui` feature flag is disabled, or for a Go, RPM, or Debian repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
 
 **Input type:** `ArtifactRegistryRepositoryCreateInput`
 
@@ -1964,7 +1964,7 @@ Makes an RPM signing key the default of the Artifact Registry namespace of the o
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.5.
 
-Removes an upstream repository association from a virtual repository in Artifact Registry. The upstream repository and its artifacts remain unchanged, and Artifact Registry compacts the remaining upstream positions. Succeeds even when the association is already gone, or the repository is missing, inaccessible, not virtual, or not of the given format. Does not remove the association if the `artifact_registry_ui` feature flag is disabled.
+Removes an upstream repository association from a virtual repository in Artifact Registry. The upstream repository and its artifacts remain unchanged, and Artifact Registry compacts the remaining upstream positions. Succeeds even when the association is already gone, or the repository is missing, inaccessible, not virtual, or not of the given format. Does not remove the association if the `artifact_registry_ui` feature flag is disabled, or for a Go, RPM, or Debian repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
 
 **Input type:** `ArtifactRegistryUpstreamRepositoryDissociateInput`
 
@@ -1988,7 +1988,7 @@ Removes an upstream repository association from a virtual repository in Artifact
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.
 
-Tests a supplied upstream connection for the remote repository create form in Artifact Registry, before any repository exists to hold it. Does not test the connection if the `artifact_registry_ui` feature flag is disabled.
+Tests a supplied upstream connection for the remote repository create form in Artifact Registry, before any repository exists to hold it. Does not test the connection if the `artifact_registry_ui` feature flag is disabled, or for a Go, RPM, or Debian upstream if the `artifact_registry_go_debian_rpm` feature flag is disabled.
 
 **Input type:** `ArtifactRegistryUpstreamTestConnectionInput`
 
@@ -2014,7 +2014,7 @@ Tests a supplied upstream connection for the remote repository create form in Ar
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.
 
-Deletes one version of a package in an Artifact Registry repository. Permanently deletes a published version on a hosted repository and evicts a cached version on a remote repository, following the kind of the repository addressed. On a hosted repository, the delete cannot be undone. Artifact Registry accepts the request rather than completing it, so the mutation reports acceptance rather than completion. Re-read the version list to see the result. Does not delete the version if the `artifact_registry_ui` feature flag is disabled, or on a Go or RPM repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
+Deletes one version of a package in an Artifact Registry repository. Permanently deletes a published version on a hosted repository and evicts a cached version on a remote repository, following the kind of the repository addressed. On a hosted repository, the delete cannot be undone. Artifact Registry accepts the request rather than completing it, so the mutation reports acceptance rather than completion. Re-read the version list to see the result. Does not delete the version if the `artifact_registry_ui` feature flag is disabled, or on a Go, RPM, or Debian repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
 
 **Input type:** `ArtifactRegistryVersionDeleteInput`
 
@@ -2038,7 +2038,7 @@ Deletes one version of a package in an Artifact Registry repository. Permanently
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.
 
-Deletes up to 1000 versions of one package in an Artifact Registry repository, each with its files. On a hosted repository, the delete is permanent. On a remote repository, it evicts cached versions. A virtual repository holds no versions, so the mutation returns not found in `errors`. The batch runs in the background, so the mutation reports acceptance rather than completion, and a version can still be listed until the batch reaches it. Re-read the version list to see the result. On a hosted npm repository, deleting a version also removes its dist-tags, and deleting a package's last version removes the package. Does not delete versions if the `artifact_registry_ui` feature flag is disabled, or on a Go or RPM repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
+Deletes up to 1000 versions of one package in an Artifact Registry repository, each with its files. On a hosted repository, the delete is permanent. On a remote repository, it evicts cached versions. A virtual repository holds no versions, so the mutation returns not found in `errors`. The batch runs in the background, so the mutation reports acceptance rather than completion, and a version can still be listed until the batch reaches it. Re-read the version list to see the result. On a hosted npm repository, deleting a version also removes its dist-tags, and deleting a package's last version removes the package. Does not delete versions if the `artifact_registry_ui` feature flag is disabled, or on a Go, RPM, or Debian repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
 
 **Input type:** `ArtifactRegistryVersionsBulkDeleteInput`
 

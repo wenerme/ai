@@ -34,6 +34,30 @@ To change the appearance of your login page:
    Any changes you make will be reflected in real time in the **Preview** card.
 4. Once you are satisfied with your customization, select **Save**.
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Organizations, Identity Providers, and Groups Write** permission.
+
+1. Review the current `name` and `login_design` values of your Zero Trust organization:
+
+   ```sh
+   cf zero-trust organization get
+   ```
+
+2. Update the login page with [`cf zero-trust organization edit`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-organization-edit):
+
+   ```sh
+   cf zero-trust organization edit \
+     --name "Example Corp" \
+     --login-design-logo-path https://example.com/logo.png \
+     --login-design-header-text "Sign in to Example Corp" \
+     --login-design-footer-text "Contact IT for help" \
+     --login-design-background-color "#ffffff" \
+     --login-design-text-color "#000000"
+   ```
+
+   Pass every `--login-design-*` option, including the values that you do not want to change.
+
+`cf` does not show a preview of the login page. To preview your changes, use the dashboard.
+
 The login page is now updated for all of your Access applications.
 
 Was this helpful?

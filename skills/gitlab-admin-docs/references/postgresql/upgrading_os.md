@@ -267,19 +267,29 @@ To see what version of `glibc` is used, run `ldd --version`.
 
 The following table shows the `glibc` versions shipped for different operating systems:
 
-| Operating system    | `glibc` version |
-|---------------------|-----------------|
-| CentOS 7            | 2.17            |
-| RedHat Enterprise 8 | 2.28            |
-| RedHat Enterprise 9 | 2.34            |
-| Ubuntu 18.04        | 2.27            |
-| Ubuntu 20.04        | 2.31            |
-| Ubuntu 22.04        | 2.35            |
-| Ubuntu 24.04        | 2.39            |
+| Operating system                                                     | `glibc` version |
+|----------------------------------------------------------------------|-----------------|
+| AlmaLinux 8, Oracle Linux 8, and Red Hat Enterprise Linux 8          | 2.28            |
+| AlmaLinux 9, Oracle Linux 9, and Red Hat Enterprise Linux 9          | 2.34            |
+| AlmaLinux 10, Oracle Linux 10, and Red Hat Enterprise Linux 10       | 2.39            |
+| Amazon Linux 2                                                       | 2.26            |
+| Amazon Linux 2023                                                    | 2.34            |
+| CentOS 7                                                             | 2.17            |
+| Debian 10                                                            | 2.28            |
+| Debian 11                                                            | 2.31            |
+| Debian 12                                                            | 2.36            |
+| Debian 13                                                            | 2.41            |
+| openSUSE Leap 15.5 and SUSE Linux Enterprise Server 15 SP5           | 2.31            |
+| openSUSE Leap 15.6 and SUSE Linux Enterprise Server 15 SP6 and SP7   | 2.38            |
+| Ubuntu 18.04                                                         | 2.27            |
+| Ubuntu 20.04                                                         | 2.31            |
+| Ubuntu 22.04                                                         | 2.35            |
+| Ubuntu 24.04                                                         | 2.39            |
+| Ubuntu 26.04                                                         | 2.43            |
 
-For example, suppose you are upgrading from CentOS 7 to RedHat
-Enterprise 8. In this case, using PostgreSQL on this upgraded operating
-system requires using one of the two mentioned approaches, because `glibc`
+For example, suppose you are upgrading from CentOS 7 to Red Hat Enterprise Linux 8.
+In this case, using PostgreSQL on this upgraded operating
+system requires using one of the migration options listed earlier, because `glibc`
 is upgraded from 2.17 to 2.28. Failing to handle the collation changes
 properly causes significant failures in GitLab, such as runners not
 picking jobs with tags.
@@ -287,8 +297,8 @@ picking jobs with tags.
 On the other hand, if PostgreSQL has already been running on `glibc` 2.28
 or higher with no issues, your indexes should continue to work without
 further action. For example, if you have been running PostgreSQL on
-RedHat Enterprise 8 (`glibc` 2.28) for a while, and want to upgrade
-to RedHat Enterprise 9 (`glibc` 2.34), there should be no collations-related issues.
+Red Hat Enterprise Linux 8 (`glibc` 2.28) for a while, and want to upgrade
+to Red Hat Enterprise Linux 9 (`glibc` 2.34), there should be no collations-related issues.
 
 ### Verifying `glibc` collation versions
 

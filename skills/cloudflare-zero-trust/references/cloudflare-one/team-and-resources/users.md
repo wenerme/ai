@@ -24,6 +24,7 @@ Manage users in your Zero Trust organization.
 - [View SCIM users and groups](https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/scim-population-viewer/)
 - [User logs](https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/users/)
 - [Risk score](https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/risk-score/)
+- [User CLI commands](https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/cli-commands/)
 
 Was this helpful?
 

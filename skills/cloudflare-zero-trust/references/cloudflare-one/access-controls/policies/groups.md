@@ -38,6 +38,22 @@ To create an Access rule group:
    | Require | Emails Ending In | `@team.com` |
 5. Select **Save**.
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Organizations, Identity Providers, and Groups Write** permission.
+
+1. Create the rule group with [`cf zero-trust access rule-groups create`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-rule-groups-create). For example, the following rules define a team based in Lisbon, Portugal:
+
+   ```sh
+   cf zero-trust access rule-groups create \
+     --name "Lisbon-team" \
+     --include '[{"geo":{"country_code":"PT"}}]' \
+     --require '[{"email_domain":{"domain":"team.com"}}]'
+   ```
+
+   `--include`, `--exclude`, and `--require` each take a JSON array of [selectors](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/#selectors), or `@path/to/rules.json` to read the array from a file.
+2. Note the `id` in the output. To use the rule group in an Access policy, add `{"group":{"id":"<RULE_GROUP_ID>"}}` to the policy's rules, for example `--include '[{"group":{"id":"<RULE_GROUP_ID>"}}]'`.
+
+To change a rule group, run `cf zero-trust access rule-groups update <RULE_GROUP_ID>` with `--name`, `--include`, and the rules that you want to change. Exclude and Require rules that you omit are kept. To remove them, pass an empty array, for example `--exclude '[]'`.
+
 Send a `POST` request to the [`/access/groups`](https://developers.cloudflare.com/api/resources/zero_trust/subresources/access/subresources/groups/methods/create/) endpoint:
 
 <details>

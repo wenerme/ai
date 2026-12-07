@@ -1164,12 +1164,13 @@ Package format an Artifact Registry repository holds.
 
 | Value | Description |
 | ----- | ----------- |
+| `DEBIAN` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Debian packages. Requires the `artifact_registry_go_debian_rpm` feature flag to create a repository, test an upstream connection, remove an upstream association, read its packages and versions, or delete its artifacts and versions. |
 | `DOCKER` | Docker images. |
-| `GO` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Go modules. Requires the `artifact_registry_go_debian_rpm` feature flag to create a repository, read its packages and versions, or delete its artifacts and versions. |
+| `GO` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Go modules. Requires the `artifact_registry_go_debian_rpm` feature flag to create a repository, test an upstream connection, remove an upstream association, read its packages and versions, or delete its artifacts and versions. |
 | `MAVEN` | Maven packages. |
 | `NPM` | npm packages. |
 | `OCI` | OCI artifacts. |
-| `RPM` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.RPM packages. Requires the `artifact_registry_go_debian_rpm` feature flag to create a repository, read its packages and versions, or delete its artifacts and versions. |
+| `RPM` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.RPM packages. Requires the `artifact_registry_go_debian_rpm` feature flag to create a repository, test an upstream connection, remove an upstream association, read its packages and versions, or delete its artifacts and versions. |
 
 ## `ArtifactRegistryRepositoryKind`
 

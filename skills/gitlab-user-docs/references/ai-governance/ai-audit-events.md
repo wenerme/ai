@@ -259,7 +259,7 @@ Otherwise, GitLab shows **GitLab MCP server**.
 [External agents connected with the GitLab CLI](externally-connected-agents.md) are coding agents,
 such as Claude Code, Codex, Cursor, and OpenCode, that send their sessions to GitLab
 through the GitLab CLI (`glab`).
-GitLab records an AI audit event when a session from one of these agents starts and when it ends.
+GitLab records an AI audit event when a session from one of these agents starts, ends, or resumes after it ends.
 
 These events have the same names as the [session events for the GitLab MCP server](#recorded-events),
 but different details:
@@ -284,8 +284,9 @@ GitLab records the following events for each external agent session.
 |-------|---------------|
 | `ai_agent_session_started` | `glab` creates a session through the external agent sessions API. |
 | `ai_agent_session_ended` | `glab` marks a session as completed through the external agent sessions API. |
+| `ai_agent_session_resumed` | A session that has ended receives events that occurred more than five minutes after it ended. |
 
-GitLab records each event once for each session.
+GitLab records `ai_agent_session_started` once for each session.
 When `glab` sends a session that already exists, GitLab does not record another `ai_agent_session_started` event.
 
 Each event has its own timestamp:
@@ -294,6 +295,9 @@ Each event has its own timestamp:
   This time can be earlier than when GitLab received the session.
   For example, the `glab` background job sends Cursor and Codex sessions after they run.
 - The `ai_agent_session_ended` event has the time GitLab marked the session as ended.
+- The `ai_agent_session_resumed` event has the time of the first event of the new period of activity
+  that GitLab processed, to the second.
+  If that time is in the future, GitLab uses the time it received the event.
 
 ### Session event details
 
@@ -312,10 +316,28 @@ GitLab omits a field when it has no value.
 
 ### Events after a session ends
 
+- Resuming an ended session [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276073) in GitLab 19.7 [with a feature flag](../../administration/feature_flags/_index.md) named `ai_agent_session_reopen`. Disabled by default.
+
+> [!flag]
+> The availability of resuming an ended session is controlled by a feature flag.
+> For more information, see the history.
+
 An ended session can still receive events.
 For example, when you resume an agent session, `glab` sends the new events to the same session.
-GitLab does not record a second `ai_agent_session_ended` event.
-An event stream can then show `ai_agent_session_ended` followed by more events from the same session.
+
+When a session that has ended receives events that occurred more than five minutes after it ended, GitLab:
+
+- Marks the session as running again.
+- Records one `ai_agent_session_resumed` event.
+- Records another `ai_agent_session_ended` event when `glab` next marks the session as completed.
+
+Every period of activity in a session then starts with `ai_agent_session_started` or
+`ai_agent_session_resumed`, and closes with `ai_agent_session_ended`.
+
+Events that occurred before the session ended, or in the five minutes after it ended, don't resume the session.
+These events include events that `glab` sends again, and events from the last turn that `glab` sends
+just after it marks the session as completed.
+The five minutes also allow for a difference between the clocks of your computer and GitLab.
 
 ## Event attribution with composite identity
 
