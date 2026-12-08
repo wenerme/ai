@@ -133,7 +133,7 @@ cf zero-trust gateway rules create \
 ```
 
 - `--filters dns_resolver` and `--action resolve`: Creates a resolver policy.
-- `--rule-settings-dns-resolvers-ipv4` and `--rule-settings-dns-resolvers-ipv6`: The custom DNS resolvers, as a JSON array or `@path/to/file.json`. For each resolver, set `ip`, an optional `port`, `route_through_private_network` ( `true` to route queries privately, `false` to route them publicly), and, for private resolvers, the `vnet_id` of the [virtual network](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/private-net/cloudflared/tunnel-virtual-networks/).
+- `--rule-settings-dns-resolvers-ipv4` and `--rule-settings-dns-resolvers-ipv6`: The custom DNS resolvers, as a JSON array. For each resolver, set `ip`, an optional `port`, `route_through_private_network` ( `true` to route queries privately, `false` to route them publicly), and, for private resolvers, the `vnet_id` of the [virtual network](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/private-net/cloudflared/tunnel-virtual-networks/).
 - `--enabled true`: Turns on the policy. `cf` creates policies turned off unless you pass this flag.
 
 1. Add the following permission to your [`cloudflare_api_token` ↗︎](https://registry.terraform.io/providers/cloudflare/cloudflare/latest/docs/resources/api_token):
@@ -247,13 +247,38 @@ The `egress` object uses the same schema as [egress policies](https://developers
 
 ## Selectors
 
+Use the [shared selector names](https://developers.cloudflare.com/cloudflare-one/traffic-controls/expression-syntax/#selector-names) when creating or updating expressions. Existing expressions using legacy names remain supported.
+
 ### Content Categories
 
 Use this selector to filter domains belonging to specific [content categories](https://developers.cloudflare.com/cloudflare-one/traffic-controls/domain-categories/#content-categories).
 
 | UI name | API example | Evaluation phase |
 | --- | --- | --- |
-| Content Categories | `any(dns.content_category[*] in {1})` | Before DNS resolution |
+| Content Categories | `any(content_categories[*] in {1})` | Before DNS resolution |
+
+### Device attributes
+
+Use device attributes to target devices directly, without creating a posture check. These selectors match information about enrolled Cloudflare One Clients, including administrator-assigned tags.
+
+The **Device attributes** group includes the following selectors:
+
+| UI name | API example |
+| --- | --- |
+| Device OS | `device.os.type == "windows"` |
+| Device Name | `device.name == "kiosk-01"` |
+| Device Serial Number | `device.serial_number in {"ABC123" "DEF456"}` |
+| Device ID | `device.id == "6d48997c-a1ec-4b16-b42e-d43ab4d071d1"` |
+| Device Manufacturer | `device.manufacturer == "Acme"` |
+| Device Model | `device.model == "Model One"` |
+| Device Client Version | `device.client_version >= "2026.1.0"` |
+| Device Tag | `device.tags["device-type"] == "kiosk"` |
+
+You can [tag devices](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/#tag-devices) with key-value pairs and use **Device Tag** to apply policies to those groups.
+
+To match an OS version, select one **Device OS** and select **Add version**. For supported operators, OS-specific version fields, and matching behavior, refer to [Device attributes](https://developers.cloudflare.com/cloudflare-one/traffic-controls/device-attributes/).
+
+When using the API or Terraform, put device attribute expressions in `identity`.
 
 ### DNS Resolver IP
 
@@ -277,7 +302,7 @@ Use this selector to match against a domain and all subdomains. For example, you
 
 | UI name | API example | Evaluation phase |
 | --- | --- | --- |
-| Domain | `any(dns.domains[*] == "example.com")` | Before DNS resolution |
+| Domain | `any(domains[*] == "example.com")` | Before DNS resolution |
 
 Gateway policies do not support domains with non-Latin characters directly. To use a domain with non-Latin characters, add it to a [list](https://developers.cloudflare.com/cloudflare-one/reusable-components/lists/).
 
@@ -287,7 +312,7 @@ Use this selector to match against only the hostname specified. For example, you
 
 | UI name | API example | Evaluation phase |
 | --- | --- | --- |
-| Host | `dns.fqdn == "example.com"` | Before DNS resolution |
+| Host | `host == "example.com"` | Before DNS resolution |
 
 Gateway policies do not support hostnames with non-Latin characters directly. To use a hostname with non-Latin characters, add it to a [list](https://developers.cloudflare.com/cloudflare-one/reusable-components/lists/).
 
@@ -317,7 +342,7 @@ Use this selector to match domains (and optionally, [IP addresses](https://devel
 
 | UI name | API example | Evaluation phase |
 | --- | --- | --- |
-| Security Categories | `any(dns.security_category[*] in {1})` | Before DNS resolution |
+| Security Categories | `any(security_categories[*] in {1})` | Before DNS resolution |
 
 ### Source Continent
 
@@ -337,7 +362,7 @@ Geolocation is determined from the device's public IP address (typically assigne
 
 | UI name | API example | Evaluation phase |
 | --- | --- | --- |
-| Source Continent IP Geolocation | `dns.src.geo.continent == "North America"` | Before DNS resolution |
+| Source Continent IP Geolocation | `ip.src.continent == "North America"` | Before DNS resolution |
 
 ### Source Country
 
@@ -347,7 +372,7 @@ Geolocation is determined from the device's public IP address (typically assigne
 
 | UI name | API example | Evaluation phase |
 | --- | --- | --- |
-| Source Country IP Geolocation | `dns.src.geo.country == "RU"` | Before DNS resolution |
+| Source Country IP Geolocation | `ip.src.country == "RU"` | Before DNS resolution |
 
 ### Source IP
 
@@ -427,5 +452,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/resolver-policies/#page","headline":"Resolver policies","description":"Configure Resolver policies in Gateway.","url":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/resolver-policies/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/resolver-policies/og.png?v=885c64452cc4d3df","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["DNS","IPv4","IPv6","QUIC"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/resolver-policies/#page","headline":"Resolver policies","description":"Configure Resolver policies in Gateway.","url":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/resolver-policies/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/resolver-policies/og.png?v=885c64452cc4d3df","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["DNS","IPv4","IPv6","QUIC"]}
 ```

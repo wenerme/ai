@@ -17,7 +17,19 @@ image: https://developers.cloudflare.com/r2/api/workers/workers-api-usage/og.png
 
 # Use R2 from Workers
 
-## 1. Create a new application with C3
+## 1. Create a new Worker project
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Create a new Workers project using the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/):
+
+```sh
+cf init r2-worker
+```
+
+Wrangler
 
 C3 (`create-cloudflare-cli`) is a command-line tool designed to help you set up and deploy Workers & Pages applications to Cloudflare as fast as possible.
 
@@ -54,6 +66,26 @@ cd r2-worker
 
 ## 2. Create your bucket
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+`cf deploy` automatically provisions R2 buckets declared with `bindings.r2()` in `cloudflare.config.ts`, so you can continue directly to [step 3](#3-bind-your-bucket-to-a-worker).
+
+If you want to create a bucket with a specific name ahead of time, run:
+
+```sh
+cf r2 buckets create --name <YOUR_BUCKET_NAME>
+```
+
+To verify that your bucket was created, run:
+
+```sh
+cf r2 buckets list
+```
+
+Wrangler
+
 Create your bucket by running:
 
 ```sh
@@ -74,11 +106,34 @@ You will need to bind your bucket to a Worker.
 
 Bindings
 
-A binding is how your Worker interacts with external resources such as [KV Namespaces](https://developers.cloudflare.com/kv/concepts/kv-namespaces/), [Durable Objects](https://developers.cloudflare.com/durable-objects/), or [R2 Buckets](https://developers.cloudflare.com/r2/buckets/). A binding is a runtime variable that the Workers runtime provides to your code. You can declare a variable name in your Wrangler file that will be bound to these resources at runtime, and interact with them through this variable. Every binding's variable name and behavior is determined by you when deploying the Worker. Refer to the [Environment Variables](https://developers.cloudflare.com/workers/configuration/environment-variables/) documentation for more information.
+A binding is how your Worker interacts with external resources such as [KV Namespaces](https://developers.cloudflare.com/kv/concepts/kv-namespaces/), [Durable Objects](https://developers.cloudflare.com/durable-objects/), or [R2 Buckets](https://developers.cloudflare.com/r2/buckets/). A binding is a runtime variable that the Workers runtime provides to your code. You can declare a variable name in your Worker configuration (`cloudflare.config.ts` or your Wrangler configuration file) that will be bound to these resources at runtime, and interact with them through this variable. Every binding's variable name and behavior is determined by you when deploying the Worker. Refer to the [Environment Variables](https://developers.cloudflare.com/workers/configuration/environment-variables/) documentation for more information.
 
-A binding is defined in the Wrangler file of your Worker project's directory.
+To bind your R2 bucket to your Worker, add the following to your Worker configuration:
 
-To bind your R2 bucket to your Worker, add the following to your Wrangler file. Update the `binding` property to a valid JavaScript variable identifier and `bucket_name` to the `<YOUR_BUCKET_NAME>` you used to create your bucket in [step 2](#2-create-your-bucket):
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "r2-worker",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	env: {
+  		MY_BUCKET: bindings.r2(),
+  	},
+  },
+});
+```
+
+Wrangler
 
 ```jsonc
 {
@@ -97,19 +152,21 @@ binding = "MY_BUCKET"
 bucket_name = "<YOUR_BUCKET_NAME>"
 ```
 
-For more detailed information on configuring your Worker (for example, if you are using [jurisdictions](https://developers.cloudflare.com/r2/reference/data-location/#jurisdictional-restrictions)), refer to the [Wrangler Configuration documentation](https://developers.cloudflare.com/workers/wrangler/configuration/).
+In `cloudflare.config.ts`, omitting `name` lets `cf deploy` automatically provision a bucket on first deploy. Pass `{ name: "<YOUR_BUCKET_NAME>" }` if you created a named bucket in [step 2](#2-create-your-bucket). In a Wrangler configuration file, update `binding` to a valid JavaScript variable identifier and `bucket_name` to the `<YOUR_BUCKET_NAME>` you created in [step 2](#2-create-your-bucket).
+
+For more detailed information on configuring your Worker (for example, if you are using [jurisdictions](https://developers.cloudflare.com/r2/reference/data-location/#jurisdictional-restrictions)), refer to the [Cloudflare CLI configuration reference](https://developers.cloudflare.com/cf/projects/cloudflare-config/) or the [Wrangler Configuration documentation](https://developers.cloudflare.com/workers/wrangler/configuration/).
 
 ## 4. Access your R2 bucket from your Worker
 
 Within your Worker code, your bucket is now available under the `MY_BUCKET` variable and you can begin interacting with it.
 
-Local Development mode in Wrangler
+Local development mode
 
-By default `wrangler dev` runs in local development mode. In this mode, all operations performed by your local worker will operate against local storage on your machine.
+By default, `cf dev` and `wrangler dev` run in local development mode. In this mode, all operations performed by your local Worker operate against local storage on your machine.
 
-If you want the R2 operations that are performed during development to be performed against a real R2 bucket, you can set `"remote" : true` in the R2 binding configuration. Refer to [remote bindings documentation](https://developers.cloudflare.com/workers/local-development/#remote-bindings) for more information.
+If you want R2 operations during development to target a real R2 bucket, set `dev: { remote: true }` on `bindings.r2()` in `cloudflare.config.ts` or `"remote": true` in your Wrangler configuration file. For more information, refer to [remote bindings](https://developers.cloudflare.com/workers/local-development/#remote-bindings).
 
-An R2 bucket is able to READ, LIST, WRITE, and DELETE objects. You can see an example of all operations below using the Module Worker syntax. Add the following snippet into your project's `index.js` file:
+An R2 bucket is able to READ, LIST, WRITE, and DELETE objects. The following example shows all four operations using the Module Worker syntax. Add the snippet to your project's entrypoint file (`src/index.ts` or `src/index.js`):
 
 ```ts
 import { WorkerEntrypoint } from "cloudflare:workers";
@@ -411,7 +468,7 @@ You must now define authorization logic to determine who can perform what action
 
 Continuing with your newly created bucket and Worker, you will need to protect all bucket operations.
 
-For `PUT` and `DELETE` requests, you will make use of a new `AUTH_KEY_SECRET` environment variable, which you will define later as a Wrangler secret.
+For `PUT` and `DELETE` requests, you will make use of a new `AUTH_KEY_SECRET` environment variable, which you will define later as a secret.
 
 For `GET` requests, you will ensure that only a specific file can be requested. All of this custom logic occurs inside of an `authorizeRequest` function, with the `hasValidHeader` function handling the custom header logic. If all validation passes, then the operation is allowed.
 
@@ -478,6 +535,43 @@ class Default(WorkerEntrypoint):
 		# ...
 ```
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+For this to work, declare the secret binding in `cloudflare.config.ts`:
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+	worker: {
+		name: "r2-worker",
+		entrypoint,
+		compatibilityDate: "<COMPATIBILITY_DATE>",
+		env: {
+			MY_BUCKET: bindings.r2(),
+			AUTH_KEY_SECRET: bindings.secret(),
+		},
+	},
+});
+```
+
+Create a local secrets file (for example, `.secrets.json`) with your secret value to upload when you deploy in the next step. Do not commit this file to version control:
+
+*.secrets.jsonjson*
+
+```json
+{
+	"AUTH_KEY_SECRET": "<YOUR_SECRET_VALUE>"
+}
+```
+
+Wrangler
+
 For this to work, you need to create a secret via Wrangler:
 
 ```sh
@@ -486,11 +580,7 @@ npx wrangler secret put AUTH_KEY_SECRET
 
 This command will prompt you to enter a secret in your terminal:
 
-```sh
-npx wrangler secret put AUTH_KEY_SECRET
-```
-
-```sh
+```txt
 Enter the secret text you'd like assigned to the variable AUTH_KEY_SECRET on the script named <YOUR_WORKER_NAME>:
 *********
 🌀  Creating the secret for script name <YOUR_WORKER_NAME>
@@ -501,10 +591,32 @@ This secret is now available as `AUTH_KEY_SECRET` on the `env` parameter in your
 
 ## 6. Deploy your Worker
 
-With your Worker and bucket set up, run the `npx wrangler deploy` [command](https://developers.cloudflare.com/workers/wrangler/commands/general/#deploy) to deploy to Cloudflare's global network:
+With your Worker and bucket set up, deploy to Cloudflare's global network:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
 
 ```sh
+cf deploy --secrets-file .secrets.json
+```
+
+For more information on uploading secrets during deployment, refer to [Deploy](https://developers.cloudflare.com/cf/projects/#deploy) and [Local variables and secrets](https://developers.cloudflare.com/cf/projects/#local-variables-and-secrets).
+
+Wrangler
+
+npmyarnpnpm
+
+```
 npx wrangler deploy
+```
+
+```
+yarn wrangler deploy
+```
+
+```
+pnpm wrangler deploy
 ```
 
 You can verify your authorization logic is working through the following commands, using your deployed Worker endpoint:
@@ -525,7 +637,7 @@ curl https://your-worker.dev/cat-pic.jpg -X PUT --header "X-Custom-Auth-Key: hot
 # Expected because header value did not match the AUTH_KEY_SECRET value
 
 # Attempt to write an object with the correct "X-Custom-Auth-Key" header value
-# Note: Assume that "*********" is the value of your AUTH_KEY_SECRET Wrangler secret
+# Note: Assume that "*********" is the value of your AUTH_KEY_SECRET secret
 curl https://your-worker.dev/cat-pic.jpg -X PUT --header "X-Custom-Auth-Key: *********" --data-binary 'test'
 #=> Put cat-pic.jpg successfully!
 
@@ -540,7 +652,7 @@ curl https://your-worker.dev/cat-pic.jpg
 # Note: This is the value that was successfully PUT above
 ```
 
-By completing this guide, you have successfully installed Wrangler and deployed your R2 bucket to Cloudflare.
+By completing this guide, you have created an R2 bucket and deployed a Worker connected to it.
 
 ## Related resources
 
@@ -556,5 +668,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/r2/api/workers/workers-api-usage/#page","headline":"Use R2 from Workers","description":"Bind an R2 bucket to a Worker and perform read, write, and list operations.","url":"https://developers.cloudflare.com/r2/api/workers/workers-api-usage/","inLanguage":"en","image":"https://developers.cloudflare.com/r2/api/workers/workers-api-usage/og.png?v=f165a52a3dcb3a35","dateModified":"2026-11-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/r2/api/workers/workers-api-usage/#page","headline":"Use R2 from Workers","description":"Bind an R2 bucket to a Worker and perform read, write, and list operations.","url":"https://developers.cloudflare.com/r2/api/workers/workers-api-usage/","inLanguage":"en","image":"https://developers.cloudflare.com/r2/api/workers/workers-api-usage/og.png?v=f165a52a3dcb3a35","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

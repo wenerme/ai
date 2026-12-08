@@ -93,7 +93,7 @@ Restrict access for users included in an identity provider (IdP) user group for 
 | Destination IP | not in list | *Posture-Fail-IPAllowlist* | Or | Block |
 | SNI | not in list | *Posture-Fail-HostAllowlist* | Or | |
 | SNI Domain | not in list | *Posture-Fail-DomainAllowlist* | And | |
-| Passed Device Posture Checks | not in | *Windows 10 or higher (OS version)* |  | |
+| Passed Device Posture Checks | not in | *Disk encryption* |  | |
 
 <details>
 
@@ -143,7 +143,7 @@ resource "cloudflare_zero_trust_gateway_policy" "posture_fail_net_restricted_acc
 }
 ```
 
-You can add a number of Cloudflare One Client device posture checks as needed, such as [Disk encryption](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/disk-encryption/) and [Domain joined](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/domain-joined/). For more information on device posture checks, refer to [Enforce device posture](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/).
+To match an OS or OS version directly, use [device attribute selectors](https://developers.cloudflare.com/cloudflare-one/traffic-controls/device-attributes/). You can add Cloudflare One Client device posture checks for health requirements, such as [Disk encryption](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/disk-encryption/) and [Domain joined](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/domain-joined/). For more information on device posture checks, refer to [Enforce device posture](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/).
 
 ## FinanceUsers-NET-HTTPS-FinanceServers (example)
 
@@ -438,12 +438,12 @@ resource "cloudflare_zero_trust_gateway_policy" "all_net_internalnetwork_implici
 
 Only allow network traffic from known and approved devices.
 
-In the following example, you can use a list of [device serial numbers](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/corp-device/) to ensure users can only access an application if they connect with the Cloudflare One Client from a company device:
+Use the [Device Serial Number selector](https://developers.cloudflare.com/cloudflare-one/traffic-controls/device-attributes/) with a reusable serial number list. This example blocks access to an application when the serial number is outside the list, including when no serial number is available:
 
 | Selector | Operator | Value | Logic | Action |
 | --- | --- | --- | --- | --- |
 | SNI Domain | is | `internalapp.com` | And | Block |
-| Passed Device Posture Checks | not in | *Device serial numbers* |  | |
+| Device Serial Number | not in list | *Device serial numbers* |  | |
 
 Create the policy with [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create):
 
@@ -455,7 +455,7 @@ cf zero-trust gateway rules create \
   --action block \
   --filters l4 \
   --traffic 'any(net.sni.domains[*] == "internalapp.com")' \
-  --device-posture 'not(any(device_posture.checks.passed[*] in {"<DEVICE_SERIAL_NUMBERS_LIST_UUID>"}))'
+  --identity 'not(device.serial_number in $<DEVICE_SERIAL_NUMBERS_LIST_UUID>)'
 ```
 
 <details>
@@ -488,11 +488,11 @@ curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/gateway/rules" \
 				"l4"
 		],
 		"traffic": "any(net.sni.domains[*] == \"internalapp.com\")",
-		"device_posture": "not(any(device_posture.checks.passed[*] in {\"<DEVICE_SERIAL_NUMBERS_LIST_UUID>\"}))"
+		"identity": "not(device.serial_number in $<DEVICE_SERIAL_NUMBERS_LIST_UUID>)"
 	}'
 ```
 
-To get the UUIDs of your device posture checks, use the [List device posture rules](https://developers.cloudflare.com/api/resources/zero_trust/subresources/devices/subresources/posture/methods/list/) endpoint.
+To get the list UUID, use the [List Gateway lists](https://developers.cloudflare.com/api/resources/zero_trust/subresources/gateway/subresources/lists/methods/list/) endpoint.
 
 ```tf
 resource "cloudflare_zero_trust_gateway_policy" "all_net_applicationaccess_allow" {
@@ -504,7 +504,7 @@ resource "cloudflare_zero_trust_gateway_policy" "all_net_applicationaccess_allow
   action      = "block"
   filters     = ["l4"]
   traffic     = "any(net.sni.domains[*] == \"internalapp.com\")"
-	posture			=	"not(any(device_posture.checks.passed[*] in {\"${"$"}${cloudflare_zero_trust_list.allowed_devices_sn_list.id}\"}))"
+  identity    = format("not(device.serial_number in $%s)", cloudflare_zero_trust_list.allowed_devices_sn_list.id)
 }
 ```
 
@@ -517,5 +517,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/learning-paths/secure-internet-traffic/build-network-policies/recommended-network-policies/#page","headline":"Recommended network policies","description":"Deploy recommended network security policies.","url":"https://developers.cloudflare.com/learning-paths/secure-internet-traffic/build-network-policies/recommended-network-policies/","inLanguage":"en","image":"https://developers.cloudflare.com/learning-paths/secure-internet-traffic/build-network-policies/recommended-network-policies/og.png?v=cb463696fb843e4d","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/learning-paths/secure-internet-traffic/build-network-policies/recommended-network-policies/#page","headline":"Recommended network policies","description":"Deploy recommended network security policies.","url":"https://developers.cloudflare.com/learning-paths/secure-internet-traffic/build-network-policies/recommended-network-policies/","inLanguage":"en","image":"https://developers.cloudflare.com/learning-paths/secure-internet-traffic/build-network-policies/recommended-network-policies/og.png?v=cb463696fb843e4d","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

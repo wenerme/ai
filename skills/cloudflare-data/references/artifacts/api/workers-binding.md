@@ -23,7 +23,35 @@ Review [Namespaces](https://developers.cloudflare.com/artifacts/concepts/namespa
 
 ## Configure the binding
 
-Add the Artifacts binding to your Wrangler config file:
+Add the Artifacts binding to your Worker configuration:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "artifacts-worker",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	env: {
+  		ARTIFACTS: bindings.artifacts({
+  			namespace: "default", // replace with your Artifacts namespace
+  			// Set dev: { remote: true } to use deployed Artifacts during local development.
+  		}),
+  	},
+  },
+});
+```
+
+Wrangler
 
 ```jsonc
 {
@@ -44,6 +72,30 @@ namespace = "default" # replace with your Artifacts namespace
 # Set remote = true to use deployed Artifacts during local development.
 ```
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+After you run `cf workers types` (or start `cf dev` in a Vite project), `.cloudflare/types/index.d.ts` infers the binding on the global `Env` interface from `cloudflare.config.ts`:
+
+```ts
+interface Env {
+	ARTIFACTS: Artifacts;
+}
+```
+
+`cf` generates the `Artifacts` type and binds it in your Worker environment.
+
+When types are missing
+
+Make sure `.cloudflare/types` is listed in the `include` array of your `tsconfig.json`, update `cf` to the latest version, and regenerate types:
+
+```sh
+cf workers types
+```
+
+Wrangler
+
 After you run `npx wrangler types`, your Worker environment looks like this:
 
 ```ts
@@ -52,9 +104,9 @@ export interface Env {
 }
 ```
 
-Wrangler generates the `Artifacts` type for consumers and binds it directly in your environment. In local development, omitting `remote` or setting `remote = false` uses the local simulator. Set `remote = true` to reach the deployed service. For the local Git prerequisite, storage boundaries, and setup instructions, refer to [Local development](https://developers.cloudflare.com/artifacts/guides/local-development/).
+Wrangler generates the `Artifacts` type for consumers and binds it directly in your environment.
 
-Note
+When types are missing
 
 Make sure to update to Wrangler 4.145.0 or later before generating Artifacts binding types or using Blob-returning methods with a remote binding in local development.
 
@@ -62,6 +114,8 @@ Make sure to update to Wrangler 4.145.0 or later before generating Artifacts bin
 npm install --save-dev wrangler@latest
 npx wrangler types
 ```
+
+In local development, omitting `remote` or setting it to `false` uses the local simulator, and setting it to `true` reaches the deployed service (`dev: { remote }` in `cloudflare.config.ts`). For the local Git prerequisite, storage boundaries, and setup instructions, refer to [Local development](https://developers.cloudflare.com/artifacts/guides/local-development/).
 
 ## Namespace methods
 
@@ -622,6 +676,14 @@ This example omits authentication so it can focus on the binding surface. In pro
 
 ## Generated types
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Run `cf workers types` in your project and treat the generated `.cloudflare/types/index.d.ts` file as the source of truth for the Artifacts binding types in that environment. Projects using the Cloudflare Vite plugin also update this file during `cf dev` and `cf build`.
+
+Wrangler
+
 Run `npx wrangler types` in your own project and treat the generated `worker-configuration.d.ts` file as the source of truth for the Artifacts binding types in that environment.
 
 ## Next steps
@@ -647,5 +709,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/artifacts/api/workers-binding/#page","headline":"Workers binding","description":"Call Artifacts from a Worker binding.","url":"https://developers.cloudflare.com/artifacts/api/workers-binding/","inLanguage":"en","image":"https://developers.cloudflare.com/artifacts/api/workers-binding/og.png?v=8f6f94f63f1b3c24","dateModified":"2026-11-16","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/artifacts/api/workers-binding/#page","headline":"Workers binding","description":"Call Artifacts from a Worker binding.","url":"https://developers.cloudflare.com/artifacts/api/workers-binding/","inLanguage":"en","image":"https://developers.cloudflare.com/artifacts/api/workers-binding/og.png?v=8f6f94f63f1b3c24","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

@@ -4,7 +4,7 @@ agent:
   endpoint: "https://developers.cloudflare.com/.well-known/search?q={query}"
   method: "GET"
   documentation: "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"
-description: Run OpenCode 2.0 in a plain Durable Object with the Agents SDK, Workers AI and AI Gateway models, bundled plugins, and durable sessions.
+description: Run OpenCode 2 in a plain Durable Object with the Agents SDK, Workers AI and AI Gateway models, bundled plugins, and durable sessions.
 title: OpenCode
 image: https://developers.cloudflare.com/agents/harnesses/opencode/og.png?v=e290a515eca01995
 ---
@@ -78,7 +78,7 @@ pnpm add agents@latest @opencode/sdk@2 @opencode/plugin@2
 bun add agents@latest @opencode/sdk@2 @opencode/plugin@2
 ```
 
-Use the latest `agents` release. The OpenCode packages are optional peer dependencies, required by this integration, with a supported range of `^2.0.24`.
+Use the latest `agents` release. The OpenCode packages are optional peer dependencies, required by this integration, with a supported range of `^2.2.3`. Agents SDK 0.35.1 is tested with OpenCode 2.4.3. When you upgrade `agents`, update `@opencode/sdk` and `@opencode/plugin` to 2.2.3 or a later 2.x release at the same time. OpenCode changes its stored tables the first time it starts on the new version, and that change cannot be undone, so do not roll back to an earlier OpenCode version.
 
 Add the `AI` binding, a SQLite-backed Durable Object, and `nodejs_compat` to your Wrangler configuration:
 
@@ -87,7 +87,7 @@ Add the `AI` binding, a SQLite-backed Durable Object, and `nodejs_compat` to you
 	"name": "opencode-agent",
 	"main": "src/index.ts",
 	// Set this to today's date
-	"compatibility_date": "2026-11-25",
+	"compatibility_date": "2026-12-08",
 	"compatibility_flags": ["nodejs_compat"],
 	"ai": { "binding": "AI", "remote": true },
 	"durable_objects": {
@@ -101,7 +101,7 @@ Add the `AI` binding, a SQLite-backed Durable Object, and `nodejs_compat` to you
 name = "opencode-agent"
 main = "src/index.ts"
 # Set this to today's date
-compatibility_date = "2026-11-25"
+compatibility_date = "2026-12-08"
 compatibility_flags = [ "nodejs_compat" ]
 
 [ai]
@@ -205,8 +205,8 @@ export class Assistant extends DurableObject {
 		opencode: ({ storage }) =>
 			OpenCodeWorkerd.create({
 				storage,
-				config: { default_agent: "build" },
-				models: { fetch: false },
+				config: { default_agent: "build", automations: false },
+				models: { fetch: false, snapshot: false },
 				plugins: [this.ai.plugin, workerTools],
 			}),
 		defaults: {
@@ -249,8 +249,8 @@ export class Assistant extends DurableObject<Env> {
 		opencode: ({ storage }) =>
 			OpenCodeWorkerd.create({
 				storage,
-				config: { default_agent: "build" },
-				models: { fetch: false },
+				config: { default_agent: "build", automations: false },
+				models: { fetch: false, snapshot: false },
 				plugins: [this.ai.plugin, workerTools],
 			}),
 		defaults: {
@@ -277,7 +277,7 @@ export default {
 } satisfies ExportedHandler<Env>;
 ```
 
-Pass the factory's `storage` to `OpenCodeWorkerd.create()` so OpenCode uses the prefixed database. Register `this.ai.plugin` to add a provider named "Cloudflare" (id `cloudflare`) to OpenCode. `models: { fetch: false }` skips OpenCode's external model catalog refresh. The provider registers the models you name with `this.ai()`.
+Pass the factory's `storage` to `OpenCodeWorkerd.create()` so OpenCode uses the prefixed database. Register `this.ai.plugin` to add a provider named "Cloudflare" (id `cloudflare`) to OpenCode. On OpenCode 2.4.0 or later, set `config: { automations: false }`. OpenCode 2.4 offers the model an automation toolset (reminders, timers, and cron jobs) that does not run in a Durable Object yet, so without this setting the model can promise a reminder that never comes. Earlier 2.x releases do not have this option, so leave it out there. Set `models: { fetch: false, snapshot: false }` so that OpenCode neither fetches the models.dev catalog nor decodes its bundled copy: the decoded catalog alone takes about 26 MB of the object's 128 MB of memory. Use this setting when your models come from `this.ai.plugin`, which registers the models you name with `this.ai()`.
 
 The Lifecycle manages host startup. The factory runs again when the harness reopens an idle host, so it must support repeated calls.
 
@@ -513,5 +513,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"WebPage","@id":"https://developers.cloudflare.com/agents/harnesses/opencode/#page","headline":"OpenCode","description":"Run OpenCode 2.0 in a plain Durable Object with the Agents SDK, Workers AI and AI Gateway models, bundled plugins, and durable sessions.","url":"https://developers.cloudflare.com/agents/harnesses/opencode/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/harnesses/opencode/og.png?v=e290a515eca01995","dateModified":"2026-11-21","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"WebPage","@id":"https://developers.cloudflare.com/agents/harnesses/opencode/#page","headline":"OpenCode","description":"Run OpenCode 2 in a plain Durable Object with the Agents SDK, Workers AI and AI Gateway models, bundled plugins, and durable sessions.","url":"https://developers.cloudflare.com/agents/harnesses/opencode/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/harnesses/opencode/og.png?v=e290a515eca01995","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

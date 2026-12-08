@@ -59,7 +59,51 @@ You can check that Docker is running properly by running the `docker info` comma
    ```
 
    Installing packages in the image makes them available as soon as the sandbox starts, without Internet access in the sandbox.
-3. In `wrangler.jsonc`, build the `Dockerfile` as a named image in your `containers` entry, then generate types:
+3. In your Worker configuration, build the `Dockerfile` as a named image for your container, then generate types:
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   *cloudflare.config.tsts*
+
+
+
+   ```ts
+   import { defineConfig, defineContainer, exports } from "cf/config";
+   import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+   const myContainer = defineContainer({
+   	name: "sandbox-linux-mycontainer",
+   	schedulingPolicy: "durable-object",
+   	images: {
+   		python: {
+   			dockerfile: "./Dockerfile",
+   		},
+   	},
+   });
+
+   export default defineConfig({
+   	worker: {
+   		name: "sandbox-linux",
+   		entrypoint,
+   		// Set this to today's date
+   		compatibilityDate: "2026-12-08",
+   		observability: {
+   			enabled: true,
+   		},
+   		exports: {
+   			MyContainer: exports.durableObject({
+   				storage: "sqlite",
+   				container: myContainer,
+   			}),
+   		},
+   	},
+   	containers: [myContainer],
+   });
+   ```
+
+   Wrangler
 
    ```jsonc
    {
@@ -86,7 +130,15 @@ You can check that Docker is running properly by running the `docker info` comma
    dockerfile = "./Dockerfile"
    ```
 
-   npmyarnpnpm
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   ```sh
+   cf workers types
+   ```
+
+   Wranglernpmyarnpnpm
 
    ```
    npx wrangler types
@@ -187,7 +239,7 @@ You can check that Docker is running properly by running the `docker info` comma
 
    ```js
    export default {
-   	async fetch(request, env) {
+   	async fetch(request, _env, ctx) {
    		const url = new URL(request.url);
    		const match =
    			/^\/sandboxes\/([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)\/python$/.exec(
@@ -198,7 +250,7 @@ You can check that Docker is running properly by running the `docker info` comma
    			return new Response("Not found", { status: 404 });
    		}
 
-   		const sandbox = env.MY_CONTAINER.getByName(match[1]);
+   		const sandbox = ctx.exports.MyContainer.getByName(match[1]);
    		return Response.json(await sandbox.runPython(await request.text()));
    	},
    };
@@ -210,7 +262,11 @@ You can check that Docker is running properly by running the `docker info` comma
 
    ```ts
    export default {
-   	async fetch(request: Request, env: Env): Promise<Response> {
+   	async fetch(
+   		request: Request,
+   		_env: Env,
+   		ctx: ExecutionContext,
+   	): Promise<Response> {
    		const url = new URL(request.url);
    		const match = /^\/sandboxes\/([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)\/python$/.exec(url.pathname);
 
@@ -218,14 +274,24 @@ You can check that Docker is running properly by running the `docker info` comma
    			return new Response("Not found", { status: 404 });
    		}
 
-   		const sandbox = env.MY_CONTAINER.getByName(match[1]);
+   		const sandbox = ctx.exports.MyContainer.getByName(match[1]);
    		return Response.json(await sandbox.runPython(await request.text()));
    	},
    } satisfies ExportedHandler<Env>;
    ```
 
    The code can read every file in its sandbox, so give each user their own sandbox name, and authenticate callers first. For more information, refer to [Sandbox security](https://developers.cloudflare.com/sandbox/concepts/security/#the-sandbox-name-decides-what-a-request-reaches).
-6. Deploy your Worker:npmyarnpnpm
+6. Deploy your Worker:
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   ```sh
+   cf deploy
+   ```
+
+   Wranglernpmyarnpnpm
 
    ```
    npx wrangler deploy
@@ -239,7 +305,7 @@ You can check that Docker is running properly by running the `docker info` comma
    pnpm wrangler deploy
    ```
 
-7. Run `sales.py` in a sandbox named `ada`. Replace the example hostname with the `workers.dev` URL that Wrangler prints:
+7. Run `sales.py` in a sandbox named `ada`. Replace the example hostname with the `workers.dev` URL printed by the deploy command:
 
    ```sh
    curl https://<YOUR_WORKER>.<YOUR_SUBDOMAIN>.workers.dev/sandboxes/ada/python --data-binary @sales.py
@@ -294,7 +360,7 @@ To return an image, such as a `matplotlib` chart, have the code save it in `/wor
    const chart = /^\/sandboxes\/([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)\/chart\.png$/.exec(url.pathname);
 
    if (chart) {
-   	const png = await env.MY_CONTAINER.getByName(chart[1]).readFile("chart.png");
+   	const png = await ctx.exports.MyContainer.getByName(chart[1]).readFile("chart.png");
    	return png
    		? new Response(png, { headers: { "Content-Type": "image/png" } })
    		: new Response("Not found", { status: 404 });
@@ -342,5 +408,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/commands/run-python-code/#page","headline":"Run Python code","description":"Run Python code in a Linux sandbox with the Python version and packages you choose, and return its output.","url":"https://developers.cloudflare.com/sandbox/commands/run-python-code/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/commands/run-python-code/og.png?v=bfa2c3a9669d3792","dateModified":"2026-10-22","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/commands/run-python-code/#page","headline":"Run Python code","description":"Run Python code in a Linux sandbox with the Python version and packages you choose, and return its output.","url":"https://developers.cloudflare.com/sandbox/commands/run-python-code/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/commands/run-python-code/og.png?v=bfa2c3a9669d3792","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

@@ -47,7 +47,7 @@ Cloudflare will not bill step and storage usage before the start date announced 
 
 CPU limits
 
-You can increase the CPU limit available to your Workflow instances up to 5 minutes per Workflow by [setting the `limits.cpu_ms` property](https://developers.cloudflare.com/workers/wrangler/configuration/#limits) in your Wrangler configuration.
+You can increase the CPU limit available to your Workflow instances up to 5 minutes per Workflow by [setting `limits.cpu_ms`](https://developers.cloudflare.com/workers/wrangler/configuration/#limits) in your Wrangler configuration, or `worker.limits.cpuMs` in [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/#configure-the-worker).
 
 ### Storage Usage
 
@@ -55,8 +55,8 @@ Storage is billed using gigabyte-month (GB-month) as the billing metric, identic
 
 - Storage is calculated across all instances, and includes running, errored, sleeping, and completed instances.
 - By default, instance state is retained for [3 days on the Free plan](https://developers.cloudflare.com/workflows/reference/limits/) and [7 days on the Paid plan](https://developers.cloudflare.com/workflows/reference/limits/). Workflows on the Paid plan created before the [default changed](https://developers.cloudflare.com/changelog/post/2026-09-10-paid-retention-default/) retain instance state for 30 days by default. You can configure retention up to 30 days on the Paid plan.
-- If you do not need to retain state for errored or completed Workflows, you can set a shorter retention period for every instance of a Workflow with [`default_retention`](https://developers.cloudflare.com/workflows/build/workers-api/#default-instance-retention) in your Wrangler configuration, or per instance with the [`retention` option in `WorkflowInstanceCreateOptions`](https://developers.cloudflare.com/workflows/build/workers-api/#workflowinstancecreateoptions).
-- Deleting instances via the [Workers API](https://developers.cloudflare.com/workflows/build/workers-api/), [Wrangler CLI](https://developers.cloudflare.com/workers/wrangler/commands/workflows/#workflows), REST API, or dashboard will free up storage. It may take a few minutes for storage limits to update.
+- If you do not need to retain state for errored or completed Workflows, you can set a shorter retention period for every instance of a Workflow with [`default_retention`](https://developers.cloudflare.com/workflows/build/workers-api/#default-instance-retention) ( `defaultRetention` in `cloudflare.config.ts`), or per instance with the [`retention` option in `WorkflowInstanceCreateOptions`](https://developers.cloudflare.com/workflows/build/workers-api/#workflowinstancecreateoptions).
+- Deleting instances via the [Workers API](https://developers.cloudflare.com/workflows/build/workers-api/), [Wrangler or Cloudflare CLI ( `cf`)](https://developers.cloudflare.com/workflows/reference/cli-commands/), REST API, or dashboard will free up storage. It may take a few minutes for storage limits to update.
 
 An instance that attempts to store state when you have reached the storage limit on the Free plan will throw an error.
 
@@ -74,7 +74,7 @@ Yes.
 
 ### What is a Workflow invocation?
 
-A Workflow invocation is when you trigger a new Workflow instance: for example, via the [Workers API](https://developers.cloudflare.com/workflows/build/workers-api/), wrangler CLI, or REST API. Steps within a Workflow are not invocations.
+A Workflow invocation is when you trigger a new Workflow instance: for example, via the [Workers API](https://developers.cloudflare.com/workflows/build/workers-api/), Wrangler, the Cloudflare CLI (`cf`), or the REST API. Steps within a Workflow are not invocations.
 
 ### How do Workflows show up on my bill?
 
@@ -93,5 +93,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workflows/reference/pricing/#page","headline":"Pricing","description":"Cloudflare Workflows pricing based on CPU time, requests, storage, and steps, included in Workers Free and Paid plans.","url":"https://developers.cloudflare.com/workflows/reference/pricing/","inLanguage":"en","image":"https://developers.cloudflare.com/workflows/reference/pricing/og.png?v=374ae0431b662c4f","dateModified":"2026-11-04","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workflows/reference/pricing/#page","headline":"Pricing","description":"Cloudflare Workflows pricing based on CPU time, requests, storage, and steps, included in Workers Free and Paid plans.","url":"https://developers.cloudflare.com/workflows/reference/pricing/","inLanguage":"en","image":"https://developers.cloudflare.com/workflows/reference/pricing/og.png?v=374ae0431b662c4f","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

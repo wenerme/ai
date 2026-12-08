@@ -85,7 +85,7 @@ export default defineConfig({
   	name: "agent-computer",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-04",
+  	compatibilityDate: "2026-12-08",
   	exports: {
   		AgentComputer: exports.durableObject({
   			storage: "sqlite",
@@ -388,7 +388,7 @@ export default defineConfig({
   	name: "my-container-worker",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-04",
+  	compatibilityDate: "2026-12-08",
   	exports: {
   		MyContainer: exports.durableObject({
   			storage: "sqlite",
@@ -465,7 +465,7 @@ export default defineConfig({
   	name: "my-container-worker",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-04",
+  	compatibilityDate: "2026-12-08",
   	exports: {
   		MyContainer: exports.durableObject({
   			storage: "sqlite",
@@ -513,7 +513,7 @@ Cloudflare CLI
 To use a private image from Docker Hub, Amazon ECR, or Google Artifact Registry with `cf`:
 
 1. Find your [Secrets Store](https://developers.cloudflare.com/secrets-store/) store ID with `cf secrets-store stores list`. If your account does not have a store yet, create one in the [Secrets Store dashboard ↗︎](https://dash.cloudflare.com/?to=/:account/secrets-store/).
-2. Store the private registry credential as a secret with the `containers` scope using `cf secrets-store secrets create <STORE_ID> --body @<SECRET_FILE>.json`.
+2. Store the private registry credential as a secret with the `containers` scope using `cf secrets-store secrets create <STORE_ID> --body "$(cat '<SECRET_FILE>.json')"`.
 3. Register the registry with [`cf containers registries create`](https://developers.cloudflare.com/workers/wrangler/commands/containers/#cf-containers-registries-create), passing the store ID, secret name, registry domain, provider `--kind` ( `DockerHub`, `ECR`, or `GAR`), and public credential.
 
 Wrangler
@@ -541,7 +541,7 @@ Store the personal access token in Secrets Store with the `containers` scope, th
 
 ```sh
 node --input-type=module -e 'import fs from "node:fs"; fs.writeFileSync("dockerhub-secret.json", JSON.stringify([{ name: "<SECRET_NAME>", value: process.env.DOCKERHUB_PAT, scopes: ["containers"] }]), { mode: 0o600 });'
-cf secrets-store secrets create <STORE_ID> --body @dockerhub-secret.json
+cf secrets-store secrets create <STORE_ID> --body "$(cat dockerhub-secret.json)"
 rm dockerhub-secret.json
 
 cf containers registries create \
@@ -622,7 +622,7 @@ Store the AWS secret access key in Secrets Store with the `containers` scope, th
 
 ```sh
 node --input-type=module -e 'import fs from "node:fs"; fs.writeFileSync("ecr-secret.json", JSON.stringify([{ name: "<SECRET_NAME>", value: process.env.AWS_SECRET_ACCESS_KEY, scopes: ["containers"] }]), { mode: 0o600 });'
-cf secrets-store secrets create <STORE_ID> --body @ecr-secret.json
+cf secrets-store secrets create <STORE_ID> --body "$(cat ecr-secret.json)"
 rm ecr-secret.json
 
 cf containers registries create \
@@ -690,7 +690,7 @@ export default defineConfig({
   	name: "my-container-worker",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-04",
+  	compatibilityDate: "2026-12-08",
   	exports: {
   		MyContainer: exports.durableObject({
   			storage: "sqlite",
@@ -741,7 +741,7 @@ Base64-encode the service account JSON key file and store it in Secrets Store wi
 
 ```sh
 node --input-type=module -e 'import fs from "node:fs"; const value = fs.readFileSync("<PATH_TO_KEY>").toString("base64"); fs.writeFileSync("gar-secret.json", JSON.stringify([{ name: "<SECRET_NAME>", value, scopes: ["containers"] }]), { mode: 0o600 });'
-cf secrets-store secrets create <STORE_ID> --body @gar-secret.json
+cf secrets-store secrets create <STORE_ID> --body "$(cat gar-secret.json)"
 rm gar-secret.json
 
 cf containers registries create \
@@ -816,7 +816,7 @@ export default defineConfig({
   	name: "my-container-worker",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-04",
+  	compatibilityDate: "2026-12-08",
   	exports: {
   		MyContainer: exports.durableObject({
   			storage: "sqlite",
@@ -945,7 +945,7 @@ export default defineConfig({
   	name: "my-container-worker",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-04",
+  	compatibilityDate: "2026-12-08",
   	exports: {
   		MyContainer: exports.durableObject({
   			storage: "sqlite",
@@ -1012,7 +1012,7 @@ export default defineConfig({
   	name: "agent-computer",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-04",
+  	compatibilityDate: "2026-12-08",
   	exports: {
   		AgentComputer: exports.durableObject({
   			storage: "sqlite",
@@ -1070,5 +1070,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/containers/guides/image-management/#page","headline":"Image Management","description":"Configure and update Container images with the durable_object and default scheduling policies.","url":"https://developers.cloudflare.com/containers/guides/image-management/","inLanguage":"en","image":"https://developers.cloudflare.com/containers/guides/image-management/og.png?v=3fd9a8c2d3fb3253","dateModified":"2026-12-03","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/containers/guides/image-management/#page","headline":"Image Management","description":"Configure and update Container images with the durable_object and default scheduling policies.","url":"https://developers.cloudflare.com/containers/guides/image-management/","inLanguage":"en","image":"https://developers.cloudflare.com/containers/guides/image-management/og.png?v=3fd9a8c2d3fb3253","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

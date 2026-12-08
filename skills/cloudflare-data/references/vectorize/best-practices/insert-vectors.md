@@ -162,7 +162,7 @@ let inserted = await env.TUTORIAL_INDEX.insert(sampleVectors);
 
 Refer to [Vectorize API](https://developers.cloudflare.com/vectorize/reference/client-api/) for additional examples.
 
-### wrangler CLI
+### CLI
 
 Cloudflare API rate limit
 
@@ -181,13 +181,23 @@ An example NDJSON formatted file:
 { "id": "6666", "values": [113.2, 67.5, 11.2], "metadata": {"url": "/products/sku/717313811"}}
 ```
 
-Wrangler version 3.71.0 required
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
 
-Vectorize V2 requires [wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/) version `3.71.0` or later. Ensure you have the latest version of `wrangler` installed, or use `npx wrangler@latest vectorize` to always use the latest version.
+Cloudflare CLI
 
 ```sh
-wrangler vectorize insert <your-index-name> --file=embeddings.ndjson
+cf vectorize vectors insert <YOUR_INDEX_NAME> --file embeddings.ndjson
 ```
+
+To overwrite existing vectors with matching IDs, use `cf vectorize vectors upsert <YOUR_INDEX_NAME> --file embeddings.ndjson`.
+
+Wrangler
+
+```sh
+npx wrangler vectorize insert <YOUR_INDEX_NAME> --file=embeddings.ndjson
+```
+
+To overwrite existing vectors with matching IDs, use `npx wrangler vectorize upsert <YOUR_INDEX_NAME> --file=embeddings.ndjson`.
 
 ### HTTP API
 
@@ -225,5 +235,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/vectorize/best-practices/insert-vectors/#page","headline":"Insert vectors","description":"Insert and upsert vectors into a Vectorize index, including supported formats and namespaces.","url":"https://developers.cloudflare.com/vectorize/best-practices/insert-vectors/","inLanguage":"en","image":"https://developers.cloudflare.com/vectorize/best-practices/insert-vectors/og.png?v=a271c45fbec08159","dateModified":"2026-04-21","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/vectorize/best-practices/insert-vectors/#page","headline":"Insert vectors","description":"Insert and upsert vectors into a Vectorize index, including supported formats and namespaces.","url":"https://developers.cloudflare.com/vectorize/best-practices/insert-vectors/","inLanguage":"en","image":"https://developers.cloudflare.com/vectorize/best-practices/insert-vectors/og.png?v=a271c45fbec08159","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

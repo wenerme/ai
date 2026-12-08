@@ -48,7 +48,58 @@ Run the [Codex CLI ↗︎](https://developers.openai.com/codex/cli) in a Linux s
    ```
 
    The Codex npm package ships its native binaries as dependencies, so it installs without running install scripts. The image pins the version, because the flags and event format of Codex can change between releases.
-2. In `wrangler.jsonc`, set `MODEL` to an OpenAI model ID that your gateway can serve:
+2. In your Worker configuration, set `MODEL` to an OpenAI model ID that your gateway can serve:
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   *cloudflare.config.tsts*
+
+
+
+   ```ts
+   import { bindings, defineConfig, defineContainer, exports } from "cf/config";
+   import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+   const agentSandbox = defineContainer({
+   	name: "sandbox-coding-agent-agentsandbox",
+   	schedulingPolicy: "durable-object",
+   	images: {
+   		agent: {
+   			dockerfile: "./Dockerfile",
+   		},
+   	},
+   });
+
+   export default defineConfig({
+   	worker: {
+   		name: "sandbox-coding-agent",
+   		entrypoint,
+   		// Set this to today's date
+   		compatibilityDate: "2026-12-08",
+   		compatibilityFlags: ["nodejs_compat"],
+   		observability: {
+   			enabled: true,
+   		},
+   		env: {
+   			AI_GATEWAY_ACCOUNT_ID: bindings.text("<ACCOUNT_ID>"),
+   			AI_GATEWAY_ID: bindings.text("default"),
+   			MODEL: bindings.text("gpt-6-sol"),
+   			AI_GATEWAY_TOKEN: bindings.secret(),
+   		},
+   		exports: {
+   			AgentSandbox: exports.durableObject({
+   				storage: "sqlite",
+   				container: agentSandbox,
+   			}),
+   		},
+   	},
+   	containers: [agentSandbox],
+   });
+   ```
+
+   Wrangler
 
    ```jsonc
    {
@@ -189,7 +240,17 @@ Run the [Codex CLI ↗︎](https://developers.openai.com/codex/cli) in a Linux s
    ```
 
    Codex exits with a nonzero code when its turn fails, so the exit code decides the outcome. A failed task returns the message from the last `turn.failed` or `error` event. Codex retries a failing model request five times, and the task fails after about 20 seconds.
-6. Deploy your Worker:npmyarnpnpm
+6. Deploy your Worker:
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   ```sh
+   cf deploy
+   ```
+
+   Wranglernpmyarnpnpm
 
    ```
    npx wrangler deploy
@@ -251,5 +312,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/coding-agents/codex/#page","headline":"Run Codex in a sandbox","description":"Run the Codex CLI on a GitHub repository in a Linux sandbox and read its changes as a diff.","url":"https://developers.cloudflare.com/sandbox/coding-agents/codex/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/coding-agents/codex/og.png?v=b387b053e2cfc995","dateModified":"2026-10-13","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/coding-agents/codex/#page","headline":"Run Codex in a sandbox","description":"Run the Codex CLI on a GitHub repository in a Linux sandbox and read its changes as a diff.","url":"https://developers.cloudflare.com/sandbox/coding-agents/codex/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/coding-agents/codex/og.png?v=b387b053e2cfc995","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

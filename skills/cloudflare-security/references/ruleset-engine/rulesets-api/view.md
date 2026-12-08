@@ -104,8 +104,6 @@ At least one of the following <a href="https://developers.cloudflare.com/fundame
 - <code>Account Rulesets Write</code>
 - <code>Logs Write</code>
 - <code>Logs Read</code>
-- <code>Logs Write</code>
-- <code>Logs Read</code>
 
 </details>
 
@@ -216,8 +214,6 @@ At least one of the following <a href="https://developers.cloudflare.com/fundame
 - <code>Account WAF Read</code>
 - <code>Account Rulesets Read</code>
 - <code>Account Rulesets Write</code>
-- <code>Logs Write</code>
-- <code>Logs Read</code>
 - <code>Logs Write</code>
 - <code>Logs Read</code>
 
@@ -337,8 +333,6 @@ At least one of the following <a href="https://developers.cloudflare.com/fundame
 - <code>Account Rulesets Write</code>
 - <code>Logs Write</code>
 - <code>Logs Read</code>
-- <code>Logs Write</code>
-- <code>Logs Read</code>
 
 </details>
 
@@ -451,8 +445,6 @@ At least one of the following <a href="https://developers.cloudflare.com/fundame
 - <code>Account WAF Read</code>
 - <code>Account Rulesets Read</code>
 - <code>Account Rulesets Write</code>
-- <code>Logs Write</code>
-- <code>Logs Read</code>
 - <code>Logs Write</code>
 - <code>Logs Read</code>
 

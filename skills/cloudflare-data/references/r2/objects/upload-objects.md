@@ -905,7 +905,25 @@ rclone ls r2:bucket_name
 
 For more information, refer to our [rclone example](https://developers.cloudflare.com/r2/examples/rclone/).
 
-### Wrangler
+### CLI
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Note
+
+`cf r2 objects put` uploads one object at a time through the Cloudflare REST API. For large files or bulk uploads, use [rclone](https://developers.cloudflare.com/r2/examples/rclone/) or another [S3-compatible](https://developers.cloudflare.com/r2/api/s3/) tool.
+
+Use the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) to upload objects with [`cf r2 objects put`](https://developers.cloudflare.com/r2/reference/cli-commands/#cf-r2-objects-put):
+
+```sh
+cf r2 objects put image.png --bucket-name test-bucket --file image.png --content-type image/png
+```
+
+Set the MIME type with `--content-type` when the serving application relies on stored MIME metadata. You can also override the bucket's default storage class with `--cf-r2-storage-class`. Commands operate on your remote bucket by default. Pass `--local` to upload to local development storage instead.
+
+Wrangler
 
 Note
 
@@ -917,7 +935,7 @@ Use [Wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-up
 wrangler r2 object put test-bucket/image.png --file=image.png --content-type=image/png --remote
 ```
 
-Set `Content-Type` explicitly when the serving application relies on stored MIME metadata. You can also set `Content-Disposition`, `Cache-Control`, and other HTTP metadata through optional flags. When serving the object from a Worker, use [`writeHttpMetadata()`](https://developers.cloudflare.com/r2/api/workers/workers-api-reference/#r2object-definition) to copy stored HTTP metadata to the response. For directories, use the [rclone bulk upload example](#rclone).
+Set `Content-Type` explicitly when the serving application relies on stored MIME metadata. You can also set `Content-Disposition`, `Cache-Control`, and other HTTP metadata through optional flags. When serving the object from a Worker, use [`writeHttpMetadata()`](https://developers.cloudflare.com/r2/api/workers/workers-api-reference/#r2object-definition) to copy stored HTTP metadata to the response. For directories, use the [rclone bulk upload example](#rclone). Wrangler v4 operates on local development storage by default. Pass `--remote` to upload to your remote bucket.
 
 ## Multipart upload details
 
@@ -965,5 +983,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/r2/objects/upload-objects/#page","headline":"Upload objects","description":"Upload objects to R2 using single-part or multipart uploads via the dashboard, Workers API, or S3 API.","url":"https://developers.cloudflare.com/r2/objects/upload-objects/","inLanguage":"en","image":"https://developers.cloudflare.com/r2/objects/upload-objects/og.png?v=fca7840785e7dbcc","dateModified":"2026-11-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/r2/objects/upload-objects/#page","headline":"Upload objects","description":"Upload objects to R2 using single-part or multipart uploads via the dashboard, Workers API, or S3 API.","url":"https://developers.cloudflare.com/r2/objects/upload-objects/","inLanguage":"en","image":"https://developers.cloudflare.com/r2/objects/upload-objects/og.png?v=fca7840785e7dbcc","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

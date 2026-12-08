@@ -68,14 +68,14 @@ the Interactions API and `generateContent` unless specified otherwise:
 | [MCP Servers Tool](/docs/function-calling#mcp) | {% badge type="supported" /%} | {% badge type="supported" /%} |
 | **Realtime APIs** |  |  |
 | [Live API (WebSockets)](/docs/live-api) |  | {% badge type="supported" /%} |
-| [Live Music API](/docs/realtime-music-generation) |  | {% badge type="supported" /%} |
+| [Live Music API](/docs/realtime-music-generation) ([Deprecated](/docs/deprecations#lyria-preview-models), shuts down on December 15, 2026) |  | {% badge type="supported" /%} |
 | [Ephemeral Tokens (Live API)](/docs/live-api/ephemeral-tokens) |  | {% badge type="supported" /%} |
 | **Platform APIs** |  |  |
 | [Models API](/docs/models) | {% badge type="supported" /%} | {% badge type="supported" /%} |
 | [Files Service Route](/docs/files) | {% badge type="supported" /%} | {% badge type="supported" /%} |
 | [File Search Stores Route](/docs/file-search#file-search-stores) | {% badge type="supported" /%} | {% badge type="supported" /%} |
 | [Agents API](/docs/agents) |  | {% badge type="supported" /%} |
-| [Webhooks API](/docs/webhooks) |  | {% badge type="supported" /%} |
+| [Webhooks API](/docs/webhooks) | {% badge type="supported" /%} | {% badge type="supported" /%} |
 | [Explicit Context Caching](/docs/caching?generate-content=true#explicit-caching) |  | {% badge type="supported" /%} |
 
 ## Configure API version in an SDK  {% id="configure-api-version" %}

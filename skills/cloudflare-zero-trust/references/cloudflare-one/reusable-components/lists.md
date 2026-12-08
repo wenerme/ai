@@ -83,7 +83,7 @@ Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-sta
      --name "IPs imported from CSV" \
      --description "Imported from list-test.csv" \
      --type IP \
-     --items @list-test.json
+     --items "$(cat list-test.json)"
    ```
 
    - `--type`: The **List type**, for example `IP`, `DOMAIN`, `URL`, `EMAIL`, or `SERIAL`.

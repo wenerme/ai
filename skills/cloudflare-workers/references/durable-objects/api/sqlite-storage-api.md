@@ -201,7 +201,10 @@ For predictable behavior, fully consume cursors synchronously before the next `a
 ```ts
 // ✅ Safe: cursor is fully consumed before any await
 const rows = this.ctx.storage.sql.exec("SELECT * FROM users").toArray();
-const result = await fetch("https://example.com", { method: "POST", body: JSON.stringify(rows) });
+const result = await fetch("https://example.com", {
+	method: "POST",
+	body: JSON.stringify(rows),
+});
 ```
 
 ```ts
@@ -439,6 +442,23 @@ bookmark = ctx.storage.getBookmarkForTime(now - timedelta(days=2))
 ctx.storage.onNextSessionRestoreBookmark(bookmark)
 ```
 
+## Export a SQLite database
+
+Use the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/) to download a SQLite-backed Durable Object's database as a single `.sqlite` file without waking the object:
+
+```sh
+cf durable-objects export --worker <WORKER_NAME> --class <CLASS_NAME> --name <OBJECT_NAME>
+```
+
+The command writes `<OBJECT_NAME>.sqlite` in the current directory by default.
+
+Common options:
+
+- `--output <FILE>` ( `-o`): Write the exported database to a specific file path.
+- `--id <OBJECT_ID>`: Export an object by its 64-character hex ID (for example, objects created with `newUniqueId()`) instead of `--name`. Cannot be combined with `--name` or `--jurisdiction`.
+- `--jurisdiction <JURISDICTION>`: Specify the [jurisdiction](https://developers.cloudflare.com/durable-objects/reference/data-location/#restrict-durable-objects-to-a-jurisdiction) for an object selected with `--name`: `eu`, `fedramp`, `us`, or `none` (default). Cannot be combined with `--id`.
+- `--namespace-id <NAMESPACE_ID>`: Target a namespace by ID instead of `--worker` and `--class` when they are ambiguous. Cannot be combined with `--worker` or `--class`.
+
 ## Synchronous KV API
 
 ### `get`
@@ -652,5 +672,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/#page","headline":"SQLite-backed Durable Object Storage","description":"API reference for SQLite-backed Durable Object storage, including the SQL API and key-value methods.","url":"https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/","inLanguage":"en","image":"https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/og.png?v=5cdb850d35bf3edb","dateModified":"2026-09-21","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/#page","headline":"SQLite-backed Durable Object Storage","description":"API reference for SQLite-backed Durable Object storage, including the SQL API and key-value methods.","url":"https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/","inLanguage":"en","image":"https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/og.png?v=5cdb850d35bf3edb","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

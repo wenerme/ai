@@ -21,6 +21,7 @@ image: https://developers.cloudflare.com/cloudflare-for-platforms/workers-for-pl
 - [Limits](https://developers.cloudflare.com/cloudflare-for-platforms/workers-for-platforms/reference/limits/)
 - [Local development](https://developers.cloudflare.com/cloudflare-for-platforms/workers-for-platforms/reference/local-development/)
 - [Pricing](https://developers.cloudflare.com/cloudflare-for-platforms/workers-for-platforms/reference/pricing/)
+- [CLI commands](https://developers.cloudflare.com/cloudflare-for-platforms/workers-for-platforms/reference/cli-commands/)
 - [API examples](https://developers.cloudflare.com/cloudflare-for-platforms/workers-for-platforms/reference/platform-examples/)
 - [User Worker metadata](https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/)
 

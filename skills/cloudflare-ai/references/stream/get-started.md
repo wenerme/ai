@@ -59,35 +59,65 @@ const video = await client.stream.copy.create({
 
 See the full Stream [REST API and SDK reference](https://developers.cloudflare.com/api/resources/stream/) for details on using REST API from external applications, with pre-generated SDK's for external TypeScript, Python, or Go applications.
 
+```sh
+cf stream videos copy \
+	--url "https://storage.googleapis.com/stream-example-bucket/video.mp4" \
+	--meta '{"name":"My First Stream Video"}'
+```
+
+*src/index.tsts*
+
 ```ts
 export default {
 	async fetch(request, env, ctx): Promise<Response> {
 		const videoDetails = await env.STREAM.upload(
 			"https://storage.googleapis.com/stream-example-bucket/video.mp4",
-			{ meta: { name: "My First Stream Video" } }
+			{ meta: { name: "My First Stream Video" } },
 		);
 		return new Response(JSON.stringify(videoDetails));
 	},
 } satisfies ExportedHandler<{ STREAM: StreamBinding }>;
 ```
 
-```json
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "my-worker",
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	entrypoint,
+  	env: {
+  		STREAM: bindings.stream(),
+  	},
+  },
+});
+```
+
+Wrangler
+
+```jsonc
 {
-	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "<ENTER_WORKER_NAME>",
-	"main": "src/index.ts",
-	"upload_source_maps": true,
-	"compatibility_date": "$today",
-	"observability": {
-		"enabled": true
-	},
 	"stream": {
-		"binding": "STREAM"
-	}
+		"binding": "STREAM",
+	},
 }
 ```
 
-See the full [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/).
+```toml
+[stream]
+binding = "STREAM"
+```
+
+For more information, refer to the [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/).
 
 ### Step 2: Wait until the video is ready to stream
 
@@ -101,6 +131,10 @@ Use the video UID from the first step to poll the video:
 curl \
 -H "Authorization: Bearer <API_TOKEN>" \
 https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_ID>/stream/<VIDEO_UID>
+```
+
+```sh
+cf stream videos get <VIDEO_UID>
 ```
 
 *Responsejson*
@@ -210,6 +244,12 @@ const liveInput = await client.stream.liveInputs.create({
 
 See the full Stream [REST API and SDK reference](https://developers.cloudflare.com/api/resources/stream/) for details on using REST API from external applications, with pre-generated SDK's for external TypeScript, Python, or Go applications.
 
+```sh
+cf stream live-inputs create \
+	--meta '{"name":"test stream"}' \
+	--recording-mode automatic
+```
+
 ### Step 2: Copy the RTMPS URL and key, and use them with your live streaming application.
 
 We recommend using [Open Broadcaster Software (OBS) ↗︎](https://obsproject.com/) to get started.
@@ -253,5 +293,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/stream/get-started/#page","headline":"Get started","description":"Upload your first video or start your first live stream with Cloudflare Stream.","url":"https://developers.cloudflare.com/stream/get-started/","inLanguage":"en","image":"https://developers.cloudflare.com/stream/get-started/og.png?v=cca869b4b7a6bf73","dateModified":"2026-10-15","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/stream/get-started/#page","headline":"Get started","description":"Upload your first video or start your first live stream with Cloudflare Stream.","url":"https://developers.cloudflare.com/stream/get-started/","inLanguage":"en","image":"https://developers.cloudflare.com/stream/get-started/og.png?v=cca869b4b7a6bf73","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

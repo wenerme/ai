@@ -82,7 +82,7 @@ return Response.json({
 | `running` | Claimed by the agent and executing |
 | `completed` | The Think turn completed successfully |
 | `aborted` | The submission was cancelled |
-| `skipped` | Turn state was reset before the submission ran |
+| `skipped` | Turn state was reset before it finished |
 | `error` | Execution failed or recovery was unsafe |
 
 ## Idempotent retries
@@ -151,7 +151,59 @@ await this.deleteSubmissions({
 });
 ```
 
+Once the turn persists its assistant message, the inspection carries that message's ID as `messageId`, so a caller that admitted the turn by submission ID can find the exact message it wrote, even if later turns have added messages since.
+
 Use `cancelSubmission(submissionId)` for durable cancellation across Worker and Durable Object RPC boundaries. Use `AbortSignal` with `saveMessages()` or `continueLastTurn()` only when the caller creates the signal inside the Durable Object that runs the turn.
+
+`cancelSubmission()` reports what it did, so a caller does not need a separate inspection to find out:
+
+| `outcome` | Meaning |
+| --- | --- |
+| `cancelled` | The submission is now `aborted`. `previousStatus` is `pending` when it was removed before its turn started, or `running` when its turn had been claimed and was signaled to abort. `messagesApplied` says whether any of its messages reached the conversation. `submission` holds the new state. |
+| `already_terminal` | The submission had already finished. `submission` holds its final state, unchanged. |
+| `not_found` | No submission has this ID. |
+
+A `running` cancellation stops the turn, but work a tool had already started, such as an external request, may still finish.
+
+## Wait for a submission
+
+`waitForSubmission(submissionId)` resolves once the submission reaches `completed`, `aborted`, `skipped`, or `error`, after `onSubmissionStatus` has run for it. It returns immediately for a submission that has already finished and returns `null` for an unknown ID. An `error` status resolves rather than rejects, so read `status` and `error` from the result.
+
+From a method on the agent:
+
+```js
+const { submissionId } = await this.submitMessages([message], {
+	idempotencyKey: `report:${reportId}`,
+});
+const settled = await this.waitForSubmission(submissionId, {
+	timeoutMs: 60_000,
+});
+if (!settled) {
+	throw new Error("Submission not found");
+}
+if (settled.status === "pending" || settled.status === "running") {
+	throw new Error("Submission still running");
+}
+```
+
+```ts
+const { submissionId } = await this.submitMessages([message], {
+	idempotencyKey: `report:${reportId}`,
+});
+const settled = await this.waitForSubmission(submissionId, {
+	timeoutMs: 60_000,
+});
+if (!settled) {
+	throw new Error("Submission not found");
+}
+if (settled.status === "pending" || settled.status === "running") {
+	throw new Error("Submission still running");
+}
+```
+
+With `timeoutMs`, the call returns the submission as it is when the time runs out, still `pending` or `running`, or `null` if it was deleted. The wait is held in the agent's memory, so it rejects if the agent restarts. The submission itself is durable, so call `waitForSubmission()` again to keep waiting.
+
+Do not call `waitForSubmission()` from `onSubmissionStatus`. The submission settles only after that hook returns, so the call throws. It also throws when called from inside one of this agent's running turns, such as a tool's `execute`, for a submission that has not finished, because that submission runs only after the turn ends.
 
 ## Session behavior
 
@@ -159,7 +211,11 @@ Think stores accepted submissions in a submission ledger first. It appends submi
 
 If you cancel a submission before its messages have been applied, including one that has been claimed but is still waiting for its turn, those messages are not persisted to the conversation.
 
-If the chat is cleared or turn state is reset before a pending submission runs, the submission is marked `skipped`.
+If the chat is cleared or turn state is reset, every submission that has not finished is marked `skipped`.
+
+If the isolate resets while one submission runs and others are pending, the running one's turn is recovered first. The pending submissions run after that recovery settles, in order, each with its own reply, and a submission accepted after the reset runs after them.
+
+A restart that cuts off `onSubmissionStatus` for a finished submission runs it again for that status, so write the hook so that a repeat is harmless. The workflow event of a workflow submission is sent once either way.
 
 ## Compared with Workflows
 
@@ -174,5 +230,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/harnesses/think/programmatic-submissions/#page","headline":"Programmatic submissions","description":"Durably accept a Think turn with submitMessages() for webhooks and RPC callers, with idempotent retry, status inspection, and cancellation.","url":"https://developers.cloudflare.com/agents/harnesses/think/programmatic-submissions/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/harnesses/think/programmatic-submissions/og.png?v=d860d68ed99d438e","dateModified":"2026-06-16","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/harnesses/think/programmatic-submissions/#page","headline":"Programmatic submissions","description":"Durably accept a Think turn with submitMessages() for webhooks and RPC callers, with idempotent retry, status inspection, and cancellation.","url":"https://developers.cloudflare.com/agents/harnesses/think/programmatic-submissions/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/harnesses/think/programmatic-submissions/og.png?v=d860d68ed99d438e","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

@@ -63,7 +63,17 @@ You can check that Docker is running properly by running the `docker info` comma
    ```
 
    Use the `cloudflare/sandbox` tag that matches the installed package version. Replace the `FROM` line with the base image your commands need.
-3. Create a bucket for the backups:npmyarnpnpm
+3. Create a bucket for the backups:
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   ```sh
+   cf r2 buckets create --name sandbox-backups
+   ```
+
+   Wranglernpmyarnpnpm
 
    ```
    npx wrangler r2 bucket create sandbox-backups
@@ -78,7 +88,55 @@ You can check that Docker is running properly by running the `docker info` comma
    ```
 
    If Wrangler offers to add the bucket to your configuration, answer no. The next step adds the binding.
-4. In `wrangler.jsonc`, add the `nodejs_compat` flag, build the `Dockerfile` as a named image in your `containers` entry, and bind the bucket:
+4. In your Worker configuration, add the `nodejs_compat` flag, build the `Dockerfile` as a named image for your container, and bind the bucket:
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   *cloudflare.config.tsts*
+
+
+
+   ```ts
+   import { bindings, defineConfig, defineContainer, exports } from "cf/config";
+   import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+   const myContainer = defineContainer({
+   	name: "sandbox-linux-mycontainer",
+   	schedulingPolicy: "durable-object",
+   	images: {
+   		workspace: {
+   			dockerfile: "./Dockerfile",
+   		},
+   	},
+   });
+
+   export default defineConfig({
+   	worker: {
+   		name: "sandbox-linux",
+   		entrypoint,
+   		// Set this to today's date
+   		compatibilityDate: "2026-12-08",
+   		compatibilityFlags: ["nodejs_compat"],
+   		observability: {
+   			enabled: true,
+   		},
+   		env: {
+   			BACKUPS: bindings.r2({ name: "sandbox-backups" }),
+   		},
+   		exports: {
+   			MyContainer: exports.durableObject({
+   				storage: "sqlite",
+   				container: myContainer,
+   			}),
+   		},
+   	},
+   	containers: [myContainer],
+   });
+   ```
+
+   Wrangler
 
    ```jsonc
    {
@@ -118,7 +176,17 @@ You can check that Docker is running properly by running the `docker info` comma
    bucket_name = "sandbox-backups"
    ```
 
-   Then generate types:npmyarnpnpm
+   Then generate types:
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   ```sh
+   cf workers types
+   ```
+
+   Wranglernpmyarnpnpm
 
    ```
    npx wrangler types
@@ -325,7 +393,7 @@ You can check that Docker is running properly by running the `docker info` comma
 
    ```js
    export default {
-   	async fetch(request, env) {
+   	async fetch(request, _env, ctx) {
    		const url = new URL(request.url);
    		const match =
    			/^\/sandboxes\/([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)\/(notes|backups)(?:\/([0-9a-f-]{36})\/restore)?$/.exec(
@@ -337,7 +405,7 @@ You can check that Docker is running properly by running the `docker info` comma
    		}
 
    		const [, name, resource, id] = match;
-   		const sandbox = env.MY_CONTAINER.getByName(name);
+   		const sandbox = ctx.exports.MyContainer.getByName(name);
 
    		if (resource === "notes" && !id) {
    			const line = request.method === "POST" ? await request.text() : undefined;
@@ -365,7 +433,11 @@ You can check that Docker is running properly by running the `docker info` comma
 
    ```ts
    export default {
-   	async fetch(request: Request, env: Env): Promise<Response> {
+   	async fetch(
+   		request: Request,
+   		_env: Env,
+   		ctx: ExecutionContext,
+   	): Promise<Response> {
    		const url = new URL(request.url);
    		const match =
    			/^\/sandboxes\/([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)\/(notes|backups)(?:\/([0-9a-f-]{36})\/restore)?$/.exec(
@@ -377,7 +449,7 @@ You can check that Docker is running properly by running the `docker info` comma
    		}
 
    		const [, name, resource, id] = match;
-   		const sandbox = env.MY_CONTAINER.getByName(name);
+   		const sandbox = ctx.exports.MyContainer.getByName(name);
 
    		if (resource === "notes" && !id) {
    			const line = request.method === "POST" ? await request.text() : undefined;
@@ -400,7 +472,17 @@ You can check that Docker is running properly by running the `docker info` comma
    ```
 
    A backup holds every file in the directory, including credentials written in the sandbox. Authenticate callers first, so other people cannot back up or restore the files of another sandbox. For more information, refer to [Sandbox security](https://developers.cloudflare.com/sandbox/concepts/security/#code-can-read-what-you-put-in-its-sandbox).
-10. Deploy your Worker:npmyarnpnpm
+10. Deploy your Worker:
+
+    The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+    Cloudflare CLI
+
+    ```sh
+    cf deploy
+    ```
+
+    Wranglernpmyarnpnpm
 
     ```
     npx wrangler deploy
@@ -414,7 +496,7 @@ You can check that Docker is running properly by running the `docker info` comma
     pnpm wrangler deploy
     ```
 
-11. In the sandbox named `ada`, write a note and back up the project. Replace the example hostname with the `workers.dev` URL that Wrangler prints:
+11. In the sandbox named `ada`, write a note and back up the project. Replace the example hostname with the `workers.dev` URL printed by the deploy command:
 
     ```sh
     curl https://<YOUR_WORKER>.<YOUR_SUBDOMAIN>.workers.dev/sandboxes/ada/notes --data "Keep this line."
@@ -495,5 +577,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/files/back-up-a-directory-to-r2/#page","headline":"Back up a directory to R2","description":"Save a directory from a Linux sandbox to your R2 bucket, and restore it into the same sandbox after its instance or image changes.","url":"https://developers.cloudflare.com/sandbox/files/back-up-a-directory-to-r2/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/files/back-up-a-directory-to-r2/og.png?v=aab44210f0b32ab9","dateModified":"2026-10-22","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/files/back-up-a-directory-to-r2/#page","headline":"Back up a directory to R2","description":"Save a directory from a Linux sandbox to your R2 bucket, and restore it into the same sandbox after its instance or image changes.","url":"https://developers.cloudflare.com/sandbox/files/back-up-a-directory-to-r2/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/files/back-up-a-directory-to-r2/og.png?v=aab44210f0b32ab9","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

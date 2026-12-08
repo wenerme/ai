@@ -17,7 +17,7 @@ image: https://developers.cloudflare.com/d1/best-practices/og.png?v=90f85fb98fe1
 
 # Best practices
 
-- [Import and export data](https://developers.cloudflare.com/d1/best-practices/import-export-data/)
+- [Import and export data (CLI and REST API)](https://developers.cloudflare.com/d1/best-practices/import-export-data/)
 - [Query a database](https://developers.cloudflare.com/d1/best-practices/query-d1/)
 - [Retry queries](https://developers.cloudflare.com/d1/best-practices/retry-queries/)
 - [Use indexes](https://developers.cloudflare.com/d1/best-practices/use-indexes/)

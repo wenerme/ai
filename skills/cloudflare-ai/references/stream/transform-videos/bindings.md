@@ -39,9 +39,42 @@ The binding for Media Transformations is currently in public open beta. During t
 
 The Media binding is enabled on a per-Worker basis.
 
-[Bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/) can be configured in the Cloudflare dashboard for your Worker or in the Wrangler configuration file in your project directory.
+[Bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/) can be configured in the Cloudflare dashboard for your Worker, in your Wrangler configuration file, or in [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/).
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+To bind Media Transformations to your Worker, add `bindings.media()` to `worker.env` in `cloudflare.config.ts`:
+
+Wrangler
 
 To bind Media Transformations to your Worker, add the following to the end of your Wrangler configuration file:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "my-worker",
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	entrypoint,
+  	env: {
+  		MEDIA: bindings.media(), // available in your Worker on env.MEDIA
+  	},
+  },
+});
+```
+
+Wrangler
 
 ```jsonc
 {
@@ -318,9 +351,42 @@ Refer to Stream's [Pricing](https://developers.cloudflare.com/stream/pricing/) i
 
 ## Local development
 
-The Media Transformations API is available *in remote mode* for local development through [Wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/), the command-line interface for Workers. Transformations operations will be performed using a remote resource and are subject to usage charges beyond the included free tier.
+The Media Transformations API is available *in remote mode* for local development through [Wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/) or the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/). Transformations operations will be performed using a remote resource and are subject to usage charges beyond the included free tier.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+To make remote usage explicit, set `dev: { remote: true }` on the binding in `cloudflare.config.ts`:
+
+Wrangler
 
 To make remote usage explicit and suppress the Wrangler warning, set `remote: true` on the binding:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "my-worker",
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	entrypoint,
+  	env: {
+  		MEDIA: bindings.media({ dev: { remote: true } }), // available in your Worker on env.MEDIA
+  	},
+  },
+});
+```
+
+Wrangler
 
 ```jsonc
 {
@@ -340,11 +406,39 @@ remote = true
 
 Then run:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
 ```sh
+cf dev
+```
+
+Wrangler
+
+npmyarnpnpm
+
+```
 npx wrangler dev
 ```
 
+```
+yarn wrangler dev
+```
+
+```
+pnpm wrangler dev
+```
+
 Note
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+The Media Transformations binding uses a remote resource even if you omit `dev: { remote: true }` because the binding has no local simulation.
+
+Wrangler
 
 The Media Transformations binding uses a remote resource even if you omit `remote`. Wrangler rejects `remote: false` because the binding has no local simulation.
 
@@ -357,5 +451,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/stream/transform-videos/bindings/#page","headline":"Bind to Workers API","description":"Bind the Media Transformations API to a Cloudflare Worker to transform videos programmatically.","url":"https://developers.cloudflare.com/stream/transform-videos/bindings/","inLanguage":"en","image":"https://developers.cloudflare.com/stream/transform-videos/bindings/og.png?v=92912e515ec36f0b","dateModified":"2026-11-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/stream/transform-videos/bindings/#page","headline":"Bind to Workers API","description":"Bind the Media Transformations API to a Cloudflare Worker to transform videos programmatically.","url":"https://developers.cloudflare.com/stream/transform-videos/bindings/","inLanguage":"en","image":"https://developers.cloudflare.com/stream/transform-videos/bindings/og.png?v=92912e515ec36f0b","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

@@ -46,7 +46,55 @@ You can check that Docker is running properly by running the `docker info` comma
    CMD ["sleep", "infinity"]
    ```
 
-2. In `wrangler.jsonc`, name the repository, declare the token as a secret, and build the `Dockerfile` as a named image. Replace `<OWNER>/<REPOSITORY>` with your repository:
+2. In your Worker configuration, name the repository, declare the token as a secret, and build the `Dockerfile` as a named image. Replace `<OWNER>/<REPOSITORY>` with your repository:
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   *cloudflare.config.tsts*
+
+
+
+   ```ts
+   import { bindings, defineConfig, defineContainer, exports } from "cf/config";
+   import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+   const myContainer = defineContainer({
+   	name: "sandbox-linux-mycontainer",
+   	schedulingPolicy: "durable-object",
+   	images: {
+   		git: {
+   			dockerfile: "./Dockerfile",
+   		},
+   	},
+   });
+
+   export default defineConfig({
+   	worker: {
+   		name: "sandbox-linux",
+   		entrypoint,
+   		// Set this to today's date
+   		compatibilityDate: "2026-12-08",
+   		observability: {
+   			enabled: true,
+   		},
+   		env: {
+   			REPOSITORY: bindings.text("<OWNER>/<REPOSITORY>"),
+   			GITHUB_TOKEN: bindings.secret(),
+   		},
+   		exports: {
+   			MyContainer: exports.durableObject({
+   				storage: "sqlite",
+   				container: myContainer,
+   			}),
+   		},
+   	},
+   	containers: [myContainer],
+   });
+   ```
+
+   Wrangler
 
    ```jsonc
    {
@@ -85,7 +133,15 @@ You can check that Docker is running properly by running the `docker info` comma
    dockerfile = "./Dockerfile"
    ```
 
-   npmyarnpnpm
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   ```sh
+   cf workers types
+   ```
+
+   Wranglernpmyarnpnpm
 
    ```
    npx wrangler types
@@ -99,7 +155,15 @@ You can check that Docker is running properly by running the `docker info` comma
    pnpm wrangler types
    ```
 
-3. Store the token when Wrangler prompts for it:npmyarnpnpm
+3. The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   Put `GITHUB_TOKEN` in an uncommitted JSON or `.env` file so you can upload it with [`cf deploy --secrets-file`](https://developers.cloudflare.com/cf/projects/#deploy) in Step 7.
+
+   Wrangler
+
+   Store the token when Wrangler prompts for it:npmyarnpnpm
 
    ```
    npx wrangler secret put GITHUB_TOKEN
@@ -245,7 +309,7 @@ You can check that Docker is running properly by running the `docker info` comma
 
    ```ts
    if (url.pathname === "/clone" && request.method === "POST") {
-   	const sandbox = env.MY_CONTAINER.getByName("repo");
+   	const sandbox = ctx.exports.MyContainer.getByName("repo");
    	const { exitCode, stderr } = await sandbox.clone();
    	return new Response(stderr, { status: exitCode === 0 ? 200 : 500 });
    }
@@ -256,7 +320,17 @@ You can check that Docker is running properly by running the `docker info` comma
    When Git fails, the route responds with `500` and the error from Git. While the sandbox keeps running, a second request fails this way, because `/workspace` already holds the clone.
 
    Authenticate callers first, so other people cannot read the repository through the sandbox. For more information, refer to [Sandbox security](https://developers.cloudflare.com/sandbox/concepts/security/#every-opening-is-also-a-way-out).
-7. Deploy your Worker:npmyarnpnpm
+7. Deploy your Worker:
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   ```sh
+   cf deploy --secrets-file <SECRETS_FILE>
+   ```
+
+   Wranglernpmyarnpnpm
 
    ```
    npx wrangler deploy
@@ -270,7 +344,7 @@ You can check that Docker is running properly by running the `docker info` comma
    pnpm wrangler deploy
    ```
 
-8. Send a `POST` request to `/clone` on the `workers.dev` URL that Wrangler prints:
+8. Send a `POST` request to `/clone` on the `workers.dev` URL printed by the deploy command:
 
    ```sh
    curl https://<YOUR_WORKER>.<YOUR_SUBDOMAIN>.workers.dev/clone --request POST
@@ -297,5 +371,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/network/clone-a-private-repository/#page","headline":"Clone a private repository","description":"Clone a private GitHub repository into a Linux sandbox without giving the sandbox the access token.","url":"https://developers.cloudflare.com/sandbox/network/clone-a-private-repository/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/network/clone-a-private-repository/og.png?v=7057e6542fb559ab","dateModified":"2026-10-22","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/network/clone-a-private-repository/#page","headline":"Clone a private repository","description":"Clone a private GitHub repository into a Linux sandbox without giving the sandbox the access token.","url":"https://developers.cloudflare.com/sandbox/network/clone-a-private-repository/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/network/clone-a-private-repository/og.png?v=7057e6542fb559ab","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

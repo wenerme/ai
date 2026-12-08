@@ -261,7 +261,6 @@ If there is an issue with your SSO IdP provider, you can add an alternate IdP us
    Required API token permissions</summary>
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
-   - <code>Individual Access Identity Provider Admin</code>
    - <code>Access: Identity Providers Write</code>
    - <code>Zero Trust Write</code>
    - <code>Access: Organizations, Identity Providers, and Groups Write</code></details>
@@ -307,7 +306,6 @@ At least one of the following <a href="https://developers.cloudflare.com/fundame
    Required API token permissions</summary>
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
-   - <code>Individual Access App Admin</code>
    - <code>Access: Apps Write</code>
    - <code>Zero Trust Write</code>
    - <code>Access: Apps and Policies Write</code></details>

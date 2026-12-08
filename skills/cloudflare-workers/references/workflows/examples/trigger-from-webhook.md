@@ -19,7 +19,7 @@ image: https://developers.cloudflare.com/workflows/examples/trigger-from-webhook
 
 Receive a signed webhook in a Worker and start one Workflow instance per event, with idempotent instance IDs.
 
-You can [trigger](https://developers.cloudflare.com/workflows/build/trigger-workflows/) a Workflow from a Worker binding, the REST API, Wrangler, or a cron schedule. When the event that should start a Workflow happens in a system outside Cloudflare, that system sends you a webhook and you connect it to the Workflow yourself. For example, a tenant pushes new code to storage you manage, a row changes in your own database, or a third-party service reports a change.
+You can [trigger](https://developers.cloudflare.com/workflows/build/trigger-workflows/) a Workflow from a Worker, the REST API, Wrangler, the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/), or a cron schedule. When the event that should start a Workflow happens in a system outside Cloudflare, that system sends you a webhook and you connect it to the Workflow yourself. For example, a tenant pushes new code to storage you manage, a row changes in your own database, or a third-party service reports a change.
 
 This example shows how to do that. You will build:
 
@@ -58,7 +58,7 @@ How you bring the event in depends on who sends it:
 
 ## Why put a queue in front of the Workflow
 
-Once an instance exists, Workflows handles durability, retries, and state for every step. The gap is before that: the `fetch` handler has to create the instance while the sender waits. Calling `env.MY_WORKFLOW.create()` directly from `fetch` is the shortest path and works for low, steady volumes. A queue between the receiver and instance creation covers that gap:
+Once an instance exists, Workflows handles durability, retries, and state for every step. The gap is before that: the `fetch` handler has to create the instance while the sender waits. Calling `create()` on your Workflow directly from `fetch` is the shortest path and works for low, steady volumes. A queue between the receiver and instance creation covers that gap:
 
 - **The sender always gets a fast `202`**, even when instance creation is briefly unavailable or [rate limited](https://developers.cloudflare.com/workflows/reference/limits/) (100 per second per Workflow, 300 per account on Workers Paid). Bursts wait in the queue instead of returning HTTP 429.
 - **Failed instance creation is retried**, and events that keep failing go to a dead-letter queue instead of being lost.
@@ -87,6 +87,21 @@ For supported Node.js versions, refer to the <a href="https://developers.cloudfl
 3. Access to the system that sends the event, or a webhook provider that lets you set a signing secret, so that you and the sender can agree on how requests are signed (step 3).
 
 ## 1. Define the Workflow
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Create a Workers project with [`cf init`](https://developers.cloudflare.com/cf/get-started/):
+
+```sh
+cf init external-event-trigger
+cd external-event-trigger
+```
+
+You will replace `src/index.ts` and `cloudflare.config.ts` in the next steps.
+
+Wrangler
 
 Create a Workers project:
 
@@ -189,13 +204,9 @@ export class RebuildTenantSite extends WorkflowEntrypoint<
 }
 ```
 
-## 2. Configure Wrangler
+## 2. Configure your project
 
-Note
-
-This example shows Wrangler commands. Where the [Cloudflare CLI](https://developers.cloudflare.com/cf/) (`cf`) has an equivalent, use the selector on the command or configuration block to switch. To use `cf` for the project commands (`cf dev`, `cf deploy`), run `cf migrate` in the project directory first. It adds `cf` to the project and writes the `cloudflare.config.ts` shown below. Make sure `package.json` contains `"type": "module"`.
-
-Replace the contents of `wrangler.jsonc`, or of `cloudflare.config.ts` if you use the Cloudflare CLI, to bind the Workflow, register the Worker as a producer for `external-events`, and register it as the consumer of the same queue:
+Replace the contents of `wrangler.jsonc` (or `cloudflare.config.ts` if you use `cf`) to declare the Workflow, register the Worker as a producer for `external-events`, and register it as the consumer of the same queue:
 
 The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
 
@@ -205,41 +216,43 @@ Cloudflare CLI
 
 ```ts
 import { bindings, defineConfig, exports, triggers } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
 
 export default defineConfig({
-  worker: {
-  	name: "external-event-trigger",
-  	// Set this to today's date
-  	compatibilityDate: "2026-11-25",
-  	entrypoint: "src/index.ts",
-  	observability: {
-  		enabled: true,
-  	},
-  	triggers: [
-  		triggers.queue({
-  			name: "external-events",
-  			maxBatchSize: 25,
-  			maxBatchTimeout: 0,
-  			maxRetries: 3,
-  			deadLetterQueue: "external-events-dlq",
-  		}),
-  	],
-  	env: {
-  		EVENTS: bindings.queue({
-  			name: "external-events",
-  		}),
-  		REBUILD: bindings.workflow({
-  			name: "rebuild-tenant-site",
-  			worker: "external-event-trigger",
-  			exportName: "RebuildTenantSite",
-  		}),
-  	},
-  	exports: {
-  		RebuildTenantSite: exports.workflow({
-  			name: "rebuild-tenant-site",
-  		}),
-  	},
-  },
+worker: {
+	name: "external-event-trigger",
+	entrypoint,
+	// Set this to today's date
+	compatibilityDate: "2026-12-08",
+	observability: {
+		enabled: true,
+	},
+	triggers: [
+		triggers.queue({
+			name: "external-events",
+			maxBatchSize: 25,
+			maxBatchTimeout: 0,
+			maxRetries: 3,
+			deadLetterQueue: "external-events-dlq",
+		}),
+	],
+	exports: {
+		RebuildTenantSite: exports.workflow({
+			name: "rebuild-tenant-site",
+		}),
+	},
+	env: {
+		WEBHOOK_SECRET: bindings.secret(),
+		EVENTS: bindings.queue({
+			name: "external-events",
+		}),
+		REBUILD: bindings.workflow({
+			name: "rebuild-tenant-site",
+			worker: "external-event-trigger",
+			exportName: "RebuildTenantSite",
+		}),
+	},
+},
 });
 ```
 
@@ -251,7 +264,7 @@ Wrangler
 	"name": "external-event-trigger",
 	"main": "src/index.ts",
 	// Set this to today's date
-	"compatibility_date": "2026-11-25",
+	"compatibility_date": "2026-12-08",
 	"observability": { "enabled": true },
 	"workflows": [
 		{
@@ -280,7 +293,7 @@ Wrangler
 name = "external-event-trigger"
 main = "src/index.ts"
 # Set this to today's date
-compatibility_date = "2026-11-25"
+compatibility_date = "2026-12-08"
 
 [observability]
 enabled = true
@@ -319,22 +332,40 @@ Anyone who can reach the URL of your Worker can post to it. The receiver must ve
 - The sender puts both values in one header: `Webhook-Signature: time=<unix timestamp>,sig1=<hex digest>`.
 - The receiver recomputes the digest over the exact bytes it received, compares in constant time, and rejects timestamps more than five minutes old to limit replays.
 
-If you are receiving webhooks from a third party, use their scheme and headers instead. Generate a secret and store it on the Worker:
+If you are receiving webhooks from a third party, use their scheme and headers instead.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Generate a secret and save it in a secrets file (for example, `.env.production`, kept out of version control) so you can upload it with `cf deploy --secrets-file` in step 6:
+
+```sh
+printf 'WEBHOOK_SECRET=%s\n' "$(openssl rand -hex 32)" > .env.production
+```
+
+For local development, `cf dev` reads secrets from `.dev.vars` (or `.env` with the Cloudflare Vite plugin).
+
+Wrangler
+
+Generate a secret and store it on the Worker:
 
 ```sh
 openssl rand -hex 32
 npx wrangler secret put WEBHOOK_SECRET
 ```
 
-The Cloudflare CLI has no command that sets a single secret yet. If you deploy with `cf`, keep this Wrangler command, or pass `--secrets-file` to `cf deploy`.
+For local development, `wrangler dev` reads secrets from a `.dev.vars` file instead.
 
-For local development, `wrangler dev` reads secrets from a `.dev.vars` file instead. Use a separate, local-only value here. It only needs to match what your local test script sends:
+Use a separate, local-only value in `.dev.vars`. It only needs to match what your local test script sends:
+
+*.dev.varstxt*
 
 ```txt
 WEBHOOK_SECRET=dev-secret
 ```
 
-Generate the `Env` type that the code in the next steps uses. Wrangler reads your bindings and `.dev.vars`:
+Generate the `Env` type that the code in the next steps uses:
 
 The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
 
@@ -692,7 +723,7 @@ The following content appears twice: first for the Cloudflare CLI (`cf`), then f
 Cloudflare CLI
 
 ```sh
-cf deploy
+cf deploy --secrets-file .env.production
 ```
 
 Wrangler
@@ -715,7 +746,7 @@ Give the sender the Worker URL with the `/events` path, for example `https://ext
 
 ## 7. Send a test event and verify
 
-Sign a test event with the same scheme the sender will use, and post it. Replace the URL with your deployed Worker, or use `http://127.0.0.1:8787/events` against `npx wrangler dev` or `cf dev`.
+Sign a test event with the same scheme the sender will use, and post it. Replace the URL with your deployed Worker, or use the local URL printed by `npx wrangler dev` (`http://127.0.0.1:8787/events`) or `cf dev` (by default `http://localhost:5173/events` in Vite projects).
 
 The script below uses the local value from `.dev.vars`. When you test the deployed Worker, set `SECRET` to the value you generated in step 3.
 
@@ -736,7 +767,7 @@ curl -s -o /dev/null -w "HTTP %{http_code}\n" -X POST "$URL" \
 HTTP 202
 ```
 
-Shortly after, the consumer drains the queue and creates the instance. List instances for the Workflow (with Wrangler, add `--local` when running against `wrangler dev`; `cf` returns the same list as JSON):
+Shortly after, the consumer drains the queue and creates the instance. With `cf`, the following commands target your deployed Worker and print JSON instead of the Wrangler output shown in this section. During `cf dev`, you can inspect local instances in [Local Explorer](https://developers.cloudflare.com/workflows/build/local-development/#local-explorer) at `/cdn-cgi/local/explorer`. List instances for the Workflow (with Wrangler, add `--local` when running against `wrangler dev`):
 
 The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
 
@@ -855,5 +886,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workflows/examples/trigger-from-webhook/#page","headline":"Trigger a Workflow from a webhook","description":"Start Workflow instances from webhooks sent by your own systems or third-party services.","url":"https://developers.cloudflare.com/workflows/examples/trigger-from-webhook/","inLanguage":"en","image":"https://developers.cloudflare.com/workflows/examples/trigger-from-webhook/og.png?v=da43ec695cc80cf2","dateModified":"2026-11-11","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["TypeScript"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workflows/examples/trigger-from-webhook/#page","headline":"Trigger a Workflow from a webhook","description":"Start Workflow instances from webhooks sent by your own systems or third-party services.","url":"https://developers.cloudflare.com/workflows/examples/trigger-from-webhook/","inLanguage":"en","image":"https://developers.cloudflare.com/workflows/examples/trigger-from-webhook/og.png?v=da43ec695cc80cf2","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["TypeScript"]}
 ```

@@ -92,38 +92,76 @@ If you set a CORS policy on a bucket that is already serving traffic using a cus
 
 Your policy displays on the **Settings** page for your bucket.
 
-## Add CORS policies via Wrangler CLI
+## Add CORS policies via CLI
 
-You can configure CORS rules using the [Wrangler CLI](https://developers.cloudflare.com/r2/reference/wrangler-commands/).
+You can configure CORS rules using the [Cloudflare CLI (`cf`) or Wrangler](https://developers.cloudflare.com/r2/reference/cli-commands/).
 
 1. Create a JSON file with your CORS configuration:
 
-*cors.jsonjson*
+   *cors.jsonjson*
 
-```json
-{
-  "rules": [
-    {
-      "allowed": {
-        "origins": ["https://example.com"],
-        "methods": ["GET"]
-      }
-    }
-  ]
-}
-```
+
+
+   ```json
+   {
+     "rules": [
+       {
+         "allowed": {
+           "origins": ["https://example.com"],
+           "methods": ["GET"]
+         }
+       }
+     ]
+   }
+   ```
 
 2. Apply the CORS policy to your bucket:
 
-```sh
-npx wrangler r2 bucket cors set <BUCKET_NAME> --file cors.json
-```
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   ```sh
+   cf r2 buckets cors replace <BUCKET_NAME> --body "$(cat cors.json)"
+   ```
+
+   Wranglernpmyarnpnpm
+
+   ```
+   npx wrangler r2 bucket cors set <BUCKET_NAME> --file cors.json
+   ```
+
+   ```
+   yarn wrangler r2 bucket cors set <BUCKET_NAME> --file cors.json
+   ```
+
+   ```
+   pnpm wrangler r2 bucket cors set <BUCKET_NAME> --file cors.json
+   ```
 
 3. Verify the CORS policy was applied:
 
-```sh
-npx wrangler r2 bucket cors list <BUCKET_NAME>
-```
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   ```sh
+   cf r2 buckets cors get <BUCKET_NAME>
+   ```
+
+   Wranglernpmyarnpnpm
+
+   ```
+   npx wrangler r2 bucket cors list <BUCKET_NAME>
+   ```
+
+   ```
+   yarn wrangler r2 bucket cors list <BUCKET_NAME>
+   ```
+
+   ```
+   pnpm wrangler r2 bucket cors list <BUCKET_NAME>
+   ```
 
 ## Response headers
 
@@ -181,5 +219,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/r2/buckets/cors/#page","headline":"Configure CORS","description":"Set up Cross-Origin Resource Sharing (CORS) policies on R2 buckets for browser access.","url":"https://developers.cloudflare.com/r2/buckets/cors/","inLanguage":"en","image":"https://developers.cloudflare.com/r2/buckets/cors/og.png?v=3fda55f3023a2710","dateModified":"2026-09-23","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/r2/buckets/cors/#page","headline":"Configure CORS","description":"Set up Cross-Origin Resource Sharing (CORS) policies on R2 buckets for browser access.","url":"https://developers.cloudflare.com/r2/buckets/cors/","inLanguage":"en","image":"https://developers.cloudflare.com/r2/buckets/cors/og.png?v=3fda55f3023a2710","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

@@ -108,7 +108,7 @@ To configure Hyperdrive, you will need:
 - The password associated with that username.
 - The name of the database you want Hyperdrive to connect to. For example, `mysql`.
 
-Hyperdrive accepts the combination of these parameters in the common connection string format used by database drivers:
+The Cloudflare dashboard and Wrangler accept the combination of these parameters in the common connection string format used by database drivers, while `cf` accepts them as individual flags:
 
 ```txt
 mysql://USERNAME:PASSWORD@HOSTNAME_OR_IP_ADDRESS:PORT/database_name
@@ -116,9 +116,28 @@ mysql://USERNAME:PASSWORD@HOSTNAME_OR_IP_ADDRESS:PORT/database_name
 
 Most database providers will provide a connection string you can copy-and-paste directly into Hyperdrive.
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+To create a Hyperdrive configuration with the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/), open your terminal and run `cf hyperdrive create` with your database connection details:
+
+```sh
+cf hyperdrive create \
+  --name <NAME_OF_HYPERDRIVE_CONFIG> \
+  --origin-scheme mysql \
+  --origin-host <HOSTNAME_OR_IP_ADDRESS> \
+  --origin-port 3306 \
+  --origin-database <DATABASE_NAME> \
+  --origin-user <USERNAME> \
+  --origin-password <PASSWORD>
+```
+
+Wrangler
+
 To create a Hyperdrive configuration with the [Wrangler CLI](https://developers.cloudflare.com/workers/wrangler/install-and-update/), open your terminal and run the following command.
 
-- Replace \<NAME\_OF\_HYPERDRIVE\_CONFIG> with a name for your Hyperdrive configuration and paste the connection string provided from your database host, or,
+- Replace `<NAME_OF_HYPERDRIVE_CONFIG>` with a name for your Hyperdrive configuration and paste the connection string provided from your database host, or,
 - Replace `user`, `password`, `HOSTNAME_OR_IP_ADDRESS`, `port`, and `database_name` placeholders with those specific to your database:
 
 ```sh
@@ -129,7 +148,34 @@ Note
 
 Hyperdrive will attempt to connect to your database with the provided credentials to verify they are correct before creating a configuration. If you encounter an error when attempting to connect, refer to Hyperdrive's [troubleshooting documentation](https://developers.cloudflare.com/hyperdrive/observability/troubleshooting/) to debug possible causes.
 
-This command outputs a binding for the [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/):
+Add the returned Hyperdrive ID to your Worker configuration file:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "hyperdrive-example",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	env: {
+  		HYPERDRIVE: bindings.hyperdrive({
+  			id: "<ID OF THE CREATED HYPERDRIVE CONFIGURATION>",
+  		}),
+  	},
+  },
+});
+```
+
+Wrangler
 
 ```jsonc
 {
@@ -138,7 +184,7 @@ This command outputs a binding for the [Wrangler configuration file](https://dev
 	"main": "src/index.ts",
 	"upload_source_maps": true,
 	// Set this to today's date
-	"compatibility_date": "2026-11-25",
+	"compatibility_date": "2026-12-08",
 	"compatibility_flags": [
 		"nodejs_compat"
 	],
@@ -158,7 +204,7 @@ name = "hyperdrive-example"
 main = "src/index.ts"
 upload_source_maps = true
 # Set this to today's date
-compatibility_date = "2026-11-25"
+compatibility_date = "2026-12-08"
 compatibility_flags = [ "nodejs_compat" ]
 
 [[hyperdrive]]
@@ -192,7 +238,35 @@ Note
 
 `mysql2` v3.13.0 or later is required
 
-Add the required Node.js compatibility flags and Hyperdrive binding to your `wrangler.jsonc` file:
+Add the required Node.js compatibility flag and Hyperdrive binding to your Worker configuration file:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+worker: {
+	name: "hyperdrive-example",
+	entrypoint,
+	// Dates on or after 2026-08-04 enable nodejs_compat by default
+	// Set this to today's date
+	compatibilityDate: "2026-12-08",
+	env: {
+		HYPERDRIVE: bindings.hyperdrive({
+			id: "<YOUR_HYPERDRIVE_ID>",
+		}),
+	},
+},
+});
+```
+
+Wrangler
 
 ```jsonc
 {
@@ -201,11 +275,11 @@ Add the required Node.js compatibility flags and Hyperdrive binding to your `wra
 		"nodejs_compat"
 	],
 	// Set this to today's date
-	"compatibility_date": "2026-11-25",
+	"compatibility_date": "2026-12-08",
 	"hyperdrive": [
 		{
 			"binding": "HYPERDRIVE",
-			"id": "<your-hyperdrive-id-here>"
+			"id": "<YOUR_HYPERDRIVE_ID>"
 		}
 	]
 }
@@ -214,11 +288,11 @@ Add the required Node.js compatibility flags and Hyperdrive binding to your `wra
 ```toml
 compatibility_flags = [ "nodejs_compat" ]
 # Set this to today's date
-compatibility_date = "2026-11-25"
+compatibility_date = "2026-12-08"
 
 [[hyperdrive]]
 binding = "HYPERDRIVE"
-id = "<your-hyperdrive-id-here>"
+id = "<YOUR_HYPERDRIVE_ID>"
 ```
 
 Create a new `connection` instance and pass the Hyperdrive parameters:

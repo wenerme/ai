@@ -42,7 +42,7 @@ Choose the pattern based on who introduces the pause and where it occurs:
 
 ## Workflow-based approval
 
-Use [Cloudflare Workflows](https://developers.cloudflare.com/workflows/) when your application needs to hold a task or tool operation for as long as approval requires. `waitForApproval()` creates a durable gate backed by Cloudflare Workflows, so the wait can continue for months or longer without keeping an Agent running.
+Use [Cloudflare Workflows](https://developers.cloudflare.com/workflows/) when your application needs to hold a task or tool operation for as long as approval requires. `waitForApproval()` creates a durable gate backed by Cloudflare Workflows, so the wait can last up to 365 days without keeping an Agent running.
 
 ### Basic pattern
 
@@ -284,29 +284,89 @@ export class ExpenseAgent extends Agent<Env, ExpenseState> {
 
 ### Timeout handling
 
-Set timeouts to prevent workflows from waiting indefinitely:
+Every approval wait has a timeout. `waitForApproval()` passes `timeout` to `step.waitForEvent()`, which defaults to 24 hours and accepts up to 365 days:
 
 ```js
 const approval = await this.waitForApproval(step, {
-	timeout: "7 days", // Also supports: "1 hour", "30 minutes", etc.
+	timeout: "7 days", // Defaults to "24 hours". Accepts up to "365 days".
 });
-
-if (!approval) {
-	// Timeout expired - escalate or auto-reject
-	await step.reportError("Approval timeout - escalating to manager");
-	throw new Error("Approval timeout");
-}
 ```
 
 ```ts
 const approval = await this.waitForApproval<{ approvedBy: string }>(step, {
-	timeout: "7 days", // Also supports: "1 hour", "30 minutes", etc.
+	timeout: "7 days", // Defaults to "24 hours". Accepts up to "365 days".
 });
+```
 
-if (!approval) {
-	// Timeout expired - escalate or auto-reject
-	await step.reportError("Approval timeout - escalating to manager");
-	throw new Error("Approval timeout");
+When the timeout expires, `waitForApproval()` throws instead of returning. The error comes from the underlying `step.waitForEvent()` call. An approval sent without metadata resolves to `undefined`, so do not use the return value to detect a timeout.
+
+If you do not catch the error, the workflow fails. The Agent receives the error message through `onWorkflowError()` on a best-effort basis. If that notification fails, the workflow still fails, but the Agent is not notified.
+
+To continue without approval, catch the error around the `waitForApproval()` call only. Then report the result with `step.reportComplete()`. Returning from `run()` does not notify the Agent. Without `reportComplete()`, `onWorkflowComplete()` never runs, and the Agent's tracked status never becomes `complete` (it stays `queued`, or `running` if the workflow reported progress) until you call `getWorkflowStatus()`.
+
+```js
+import { AgentWorkflow, WorkflowRejectedError } from "agents/workflows";
+
+export class ExpenseWorkflow extends AgentWorkflow {
+	async run(event, step) {
+		let approval;
+		try {
+			approval = await this.waitForApproval(step, {
+				timeout: "24 hours",
+			});
+		} catch (error) {
+			if (error instanceof WorkflowRejectedError) {
+				// Explicitly rejected. waitForApproval() already reported it.
+				throw error;
+			}
+			// The wait timed out. This branch also catches wait failures that are
+			// not timeouts. The platform does not document a timeout error class,
+			// so the two cannot be told apart reliably.
+			const expired = { status: "expired" };
+			await step.reportComplete(expired); // onWorkflowComplete() can escalate
+			return expired;
+		}
+
+		// Approved. `approval` is undefined if approveWorkflow() had no metadata.
+		const result = { status: "approved", approvedBy: approval?.approvedBy };
+		await step.reportComplete(result);
+		return result;
+	}
+}
+```
+
+```ts
+import { AgentWorkflow, WorkflowRejectedError } from "agents/workflows";
+import type { AgentWorkflowEvent, AgentWorkflowStep } from "agents/workflows";
+
+export class ExpenseWorkflow extends AgentWorkflow<
+	ExpenseAgent,
+	ExpenseParams
+> {
+	async run(event: AgentWorkflowEvent<ExpenseParams>, step: AgentWorkflowStep) {
+		let approval: { approvedBy: string } | undefined;
+		try {
+			approval = await this.waitForApproval<{ approvedBy: string }>(step, {
+				timeout: "24 hours",
+			});
+		} catch (error) {
+			if (error instanceof WorkflowRejectedError) {
+				// Explicitly rejected. waitForApproval() already reported it.
+				throw error;
+			}
+			// The wait timed out. This branch also catches wait failures that are
+			// not timeouts. The platform does not document a timeout error class,
+			// so the two cannot be told apart reliably.
+			const expired = { status: "expired" };
+			await step.reportComplete(expired); // onWorkflowComplete() can escalate
+			return expired;
+		}
+
+		// Approved. `approval` is undefined if approveWorkflow() had no metadata.
+		const result = { status: "approved", approvedBy: approval?.approvedBy };
+		await step.reportComplete(result);
+		return result;
+	}
 }
 ```
 
@@ -480,7 +540,7 @@ class ExpenseAgent extends Agent<Env, ExpenseState> {
 	"main": "src/index.ts",
 	"upload_source_maps": true,
 	// Set this to today's date
-	"compatibility_date": "2026-11-25",
+	"compatibility_date": "2026-12-08",
 	"compatibility_flags": ["nodejs_compat"],
 	"durable_objects": {
 		"bindings": [{ "name": "EXPENSE_AGENT", "class_name": "ExpenseAgent" }],
@@ -501,7 +561,7 @@ name = "expense-approval"
 main = "src/index.ts"
 upload_source_maps = true
 # Set this to today's date
-compatibility_date = "2026-11-25"
+compatibility_date = "2026-12-08"
 compatibility_flags = [ "nodejs_compat" ]
 
 [[durable_objects.bindings]]
@@ -919,5 +979,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/concepts/agentic-patterns/human-in-the-loop/#page","headline":"Human-in-the-loop patterns","description":"Implement human-in-the-loop functionality using Workflow approvals, durable Code Mode approvals, and MCP elicitation.","url":"https://developers.cloudflare.com/agents/concepts/agentic-patterns/human-in-the-loop/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/concepts/agentic-patterns/human-in-the-loop/og.png?v=b6b831b35a9f5372","dateModified":"2026-10-27","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/concepts/agentic-patterns/human-in-the-loop/#page","headline":"Human-in-the-loop patterns","description":"Implement human-in-the-loop functionality using Workflow approvals, durable Code Mode approvals, and MCP elicitation.","url":"https://developers.cloudflare.com/agents/concepts/agentic-patterns/human-in-the-loop/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/concepts/agentic-patterns/human-in-the-loop/og.png?v=b6b831b35a9f5372","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

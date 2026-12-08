@@ -146,6 +146,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"platform-efs-attestation-2026-11-05"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -434,7 +436,7 @@ Each code below is the value of `error.details.error_code` in the response body.
 
 - `skill_name_taken` (HTTP status 409)
 
-  One of the Plugin's skills has the name of an organization skill. `skill_name` is that name.
+  One of the Plugin's skills has the name of an organization skill that this API does not list. `skill_name` is that name.
 
 - `registration_pending` (HTTP status 503)
 
@@ -620,6 +622,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -940,8 +944,8 @@ with a 400 (`error_code` `scan_failed`); a `warn` is accepted. If the scan outco
 cannot be read at that moment, the request fails with a retryable 503 instead.
 When the Plugin is in the organization's
 library marketplace, a version other than the one served is also refused with a 409
-when an organization skill that this API does not list has since taken the name of
-one of its skills: `error_code` `skill_name_taken`, with that name in
+when it would add a skill with the name of an organization skill that this API does
+not list: `error_code` `skill_name_taken`, with that name in
 `details.skill_name`. A member-owned Plugin cannot be updated here (403).
 
 This endpoint does not write installation settings; they are written at
@@ -1062,6 +1066,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -1341,7 +1347,7 @@ Each code below is the value of `error.details.error_code` in the response body.
 
 - `skill_name_taken` (HTTP status 409)
 
-  One of the Plugin's skills has the name of an organization skill. `skill_name` is that name.
+  One of the Plugin's skills has the name of an organization skill that this API does not list. `skill_name` is that name.
 
 ### Example
 
@@ -1580,6 +1586,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -2019,6 +2027,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -2571,7 +2581,7 @@ HTTP status 409
 
 - `error_code: "skill_name_taken"`
 
-  One of the Plugin's skills has the name of an organization skill. `skill_name` is that name.
+  One of the Plugin's skills has the name of an organization skill that this API does not list. `skill_name` is that name.
 
   - `details: BetaSkillNameTakenErrorDetails`
 
@@ -2736,6 +2746,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -2955,7 +2967,7 @@ Each code below is the value of `error.details.error_code` in the response body.
 
 - `skill_name_taken` (HTTP status 409)
 
-  One of the Plugin's skills has the name of an organization skill. `skill_name` is that name.
+  One of the Plugin's skills has the name of an organization skill that this API does not list. `skill_name` is that name.
 
 - `registration_pending` (HTTP status 503)
 
@@ -3149,6 +3161,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -3514,6 +3528,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -3889,6 +3905,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"platform-efs-attestation-2026-11-05"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -4114,6 +4132,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -4401,6 +4421,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -4716,6 +4738,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"platform-efs-attestation-2026-11-05"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -5002,6 +5026,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

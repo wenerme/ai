@@ -76,9 +76,7 @@ In a terminal, `cf` shows the planned changes and asks before it applies them. W
 
 Wrangler projects
 
-Automatic configuration does not read Wrangler configuration files. In a project that has `wrangler.jsonc`, `wrangler.json`, or `wrangler.toml` but no `cloudflare.config.ts`, do not run `cf init .`, `cf dev`, `cf build`, `cf deploy`, or another command that builds.
-
-In a framework or static-assets project, `cf` writes a new `cloudflare.config.ts` that ignores the Wrangler configuration, including its entrypoint and bindings. In a Worker project without a detected framework, the command fails with an error such as `cloudflare.config.ts is required when --experimental-new-config is enabled.` Convert the project with `cf migrate` first. Refer to [Migrate a Wrangler project](https://developers.cloudflare.com/cf/wrangler/migrate/).
+In a project that has `wrangler.jsonc`, `wrangler.json`, or `wrangler.toml` without `cloudflare.config.ts`, `cf init .`, `cf dev`, `cf build`, `cf deploy`, and the other build commands do not fall back to framework setup. In a terminal with a single Wrangler configuration file, `cf` asks whether to run `cf migrate` first. If you decline, if multiple Wrangler configuration files exist, or in CI and other non-interactive runs, `cf` stops without modifying any files. Refer to [Migrate a Wrangler project](https://developers.cloudflare.com/cf/wrangler/migrate/).
 
 ## Start development
 
@@ -138,7 +136,9 @@ Sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN`, before you deploy. 
 | `--worker <NAME>` | Selects a Worker from Build Output instead of the default Worker |
 | `--prebuilt` | Deploys existing Build Output without building |
 | `--no-provision` | Fails on bindings without resource identifiers instead of creating resources |
-| `--force` | Uploads in CI even when the remote Worker has changes that conflict with the local Build Output |
+| `--force` | Replaces an active Worker traffic split without prompting and allows upload in CI despite conflicting remote Worker changes |
+
+When the Worker has an active traffic split, `cf deploy` asks for confirmation before replacing the split with a 100% rollout. Pass `--force` to skip the prompt; declining keeps the existing split and exits with a non-zero status.
 
 `--dry-run` sends no API requests and needs no credentials, so you can validate a project before you sign in. In a project without `cloudflare.config.ts`, it still runs automatic configuration first, which can install packages and change files.
 
@@ -156,6 +156,8 @@ cf deploy ./dist
 ```
 
 `cf` skips the build and deploys the files as an assets-only Worker. When the project has a `cloudflare.config.ts`, `cf` uses its Worker settings, such as the name. Otherwise, it names the Worker after the `name` in `package.json`, or after the project directory. `cf previews deploy` and `cf workers versions create` accept a directory in the same way.
+
+When the directory has no `.assetsignore` file, `cf` applies default ignore rules to skip project files such as `/functions`, `/_worker.js`, `/_routes.json`, `/package.json`, and `/tsconfig.json`, and prints the rules and count of skipped paths. Add your own `.assetsignore` (even an empty file) to replace the defaults, or set `DEBUG=1` to see individual skipped paths.
 
 Use this form only for projects without server-side code. When `cloudflare.config.ts` configures a Worker entrypoint or Containers, the command fails. Run it without the directory so that `cf` builds the project. You cannot combine a directory with `--prebuilt` or `--worker`.
 
@@ -451,7 +453,7 @@ cf r2 objects list --bucket-name <BUCKET_NAME> --local
 - `cf kv keys bulk-get`, `cf kv keys bulk-put`, and `cf kv keys bulk-delete`
 - `cf d1 raw`
 - `cf d1 migrations list` and `cf d1 migrations apply`
-- `cf r2 objects get`, `cf r2 objects put`, `cf r2 objects list`, and `cf r2 objects bulk-delete`
+- `cf r2 objects get`, `cf r2 objects put`, `cf r2 objects list`, `cf r2 objects delete`, and `cf r2 objects bulk-delete`
 - `cf flagship apps flags list`, `get`, `create`, `update`, `patch`, `delete`, and `evaluate`
 - `cf flagship apps evaluate get`
 - `cf d1 list`, `cf kv namespaces list`, `cf flagship apps list`, and `cf r2 buckets list`
@@ -551,5 +553,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cf/projects/#page","headline":"Develop, build, and deploy","description":"Run, build, and deploy Workers projects with the Cloudflare CLI, including modes, prebuilt deploys, and previews.","url":"https://developers.cloudflare.com/cf/projects/","inLanguage":"en","image":"https://developers.cloudflare.com/cf/projects/og.png?v=08ae0671b2972952","dateModified":"2026-12-06","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cf/projects/#page","headline":"Develop, build, and deploy","description":"Run, build, and deploy Workers projects with the Cloudflare CLI, including modes, prebuilt deploys, and previews.","url":"https://developers.cloudflare.com/cf/projects/","inLanguage":"en","image":"https://developers.cloudflare.com/cf/projects/og.png?v=08ae0671b2972952","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

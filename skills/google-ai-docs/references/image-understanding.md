@@ -1449,7 +1449,160 @@ encoded png that is a probability map with values between 0 and 255.
 
 {% /tabs %}
 
-![A table with cupcakes, with the wooden and glass objects highlighted](https://www.gstatic.com/cloud-cms/86b50800e5bf459eeb2a91d96a5ed82a.jpg)## Supported image formats  {% id="supported-formats" %}
+![A table with cupcakes, with the wooden and glass objects highlighted](https://www.gstatic.com/cloud-cms/86b50800e5bf459eeb2a91d96a5ed82a.jpg)### Pixel-aligned segmentation and dense visual perception with Nano Banana 3  {% id="nano-banana-3-segmentation" %}
+
+Choose between structured JSON masks and pixel-aligned visual outputs based on
+what your downstream pipeline consumes:
+
+*   **Structured JSON masks (Gemini multimodal models such as
+    `gemini-4-hydrogen`):** Use JSON segmentation when your application needs
+    `box_2d` bounding boxes, text labels, and contour masks for counting,
+    programmatic pipelines, or spatial analytics.
+*   **Pixel-aligned visual outputs
+    ([Gemini Nano Banana 3](/docs/models/gemini-nano-banana-3),
+    `gemini-nano-banana-3`):** Use `gemini-nano-banana-3` when you need
+    pixel-exact RGBA cutouts with fine edges (hair, fur, foliage, or glass) or
+    pixel-aligned perception maps:
+    *   **Object cutouts onto transparent RGBA PNGs:** Set
+        `response_format.background` to `"transparent"` and
+        `response_format.mime_type` to `"image/png"` to extract a single
+        subject, extract multiple objects in one request, or disambiguate
+        crowded scenes using visual markup. See
+        [Object segmentation](/docs/image-generation#object-segmentation).
+    *   **Promptable dense visual perception:** Request lossless PNG
+        (`"mime_type": "image/png"`) to generate pixel-aligned RGB maps for
+        dense instance segmentation (separating hundreds of densely packed
+        repeating objects into flat solid-color masks), steerable monocular
+        metric depth maps, and camera-space 3D surface normals. See
+        [Promptable dense visual perception](/docs/image-generation#promptable-dense-visual-perception).
+
+
+The following example extracts a single subject onto a transparent RGBA PNG at
+its original canvas position using `gemini-nano-banana-3` on `v1beta`:
+
+{% tabs %}
+  {% tab label="Python" %}
+  ```python
+  from google import genai
+  import base64
+  
+  client = genai.Client(http_options={"api_version": "v1beta"})
+  
+  with open("scene.jpg", "rb") as f:
+      image_b64 = base64.b64encode(f.read()).decode("utf-8")
+  
+  interaction = client.interactions.create(
+      model="gemini-nano-banana-3",
+      input=[
+          {"type": "image", "mime_type": "image/jpeg", "data": image_b64},
+          {
+              "type": "text",
+              "text": (
+                  "Segment and extract only the red espresso machine onto a transparent background. "
+                  "Keep the object at its original canvas position, scale, lighting, and edge detail. "
+                  "Remove all other objects, shadows on the counter, and background."
+              ),
+          },
+      ],
+      response_format={
+          "type": "image",
+          "background": "transparent",
+          "mime_type": "image/png",
+          "image_size": "2K",
+      },
+  )
+  
+  with open("espresso_machine.png", "wb") as f:
+      f.write(base64.b64decode(interaction.output_image.data))
+  ```
+
+  {% /tab %}
+
+  {% tab label="JavaScript" %}
+  ```javascript
+  import { GoogleGenAI } from "@google/genai";
+  import * as fs from "node:fs";
+  
+  async function main() {
+    const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+    const imageB64 = fs.readFileSync("scene.jpg", { encoding: "base64" });
+  
+    const interaction = await ai.interactions.create({
+      model: "gemini-nano-banana-3",
+      input: [
+        { type: "image", mime_type: "image/jpeg", data: imageB64 },
+        {
+          type: "text",
+          text: "Segment and extract only the red espresso machine onto a transparent background. Keep the object at its original canvas position, scale, lighting, and edge detail. Remove all other objects, shadows on the counter, and background.",
+        },
+      ],
+      response_format: {
+        type: "image",
+        background: "transparent",
+        mime_type: "image/png",
+        image_size: "2K",
+      },
+    });
+  
+    if (interaction.output_image && interaction.output_image.data) {
+      const buffer = Buffer.from(interaction.output_image.data, "base64");
+      fs.writeFileSync("espresso_machine.png", buffer);
+    }
+  }
+  
+  await main();
+  ```
+
+  {% /tab %}
+
+  {% tab label="REST" %}
+  ```bash
+  base64 < scene.jpg | tr -d '\n' > scene.b64
+  
+  jq -n --rawfile img scene.b64 '{
+    model: "gemini-nano-banana-3",
+    input: [
+      {type: "image", mime_type: "image/jpeg", data: $img},
+      {type: "text", text: "Segment and extract only the red espresso machine onto a transparent background. Keep the object at its original canvas position, scale, lighting, and edge detail. Remove all other objects, shadows on the counter, and background."}
+    ],
+    response_format: {
+      type: "image",
+      background: "transparent",
+      mime_type: "image/png",
+      image_size: "2K"
+    }
+  }' > segment_single_req.json
+  
+  curl -sS --max-time 300 -X POST \
+    "https://generativelanguage.googleapis.com/v1beta/interactions" \
+    -H "x-goog-api-key: $GEMINI_API_KEY" \
+    -H "Content-Type: application/json" \
+    -H "Api-Revision: 2026-05-20" \
+    -d @segment_single_req.json \
+    -o segment_single_resp.json
+  
+  jq -r '[.steps[] | select(.type == "model_output") | .content[] | select(.type == "image")][0].data' \
+    segment_single_resp.json | base64 -d > espresso_machine.png
+  ```
+
+  {% /tab %}
+
+{% /tabs %}
+
+{% callout type="note" %}
+   Requests using `response_format.background` or
+  `response_format.mime_type` require the `v1beta` API version.
+  `gemini-nano-banana-3` defaults to `generation_config.thinking_level` set to
+  `"medium"`. For dense scenes, multi-object cutouts, or complex occlusions, set
+  `"thinking_level": "high"`. For multi-object extraction, visual-markup prompts,
+  and dense visual perception workflows, see
+  [Object segmentation](/docs/image-generation#object-segmentation) and
+  [Promptable dense visual perception](/docs/image-generation#promptable-dense-visual-perception).
+  
+
+{% /callout %}
+
+## Supported image formats  {% id="supported-formats" %}
 
 Gemini supports the following image format MIME types:
 

@@ -55,31 +55,86 @@ The template deploys a Worker, a Durable Object namespace, a container applicati
    npm install
    ```
 
-2. Log in to your Cloudflare account:
+2. Log in to your Cloudflare account:npmyarnpnpm
 
-   ```sh
+   ```
    npx wrangler login
+   ```
+
+   ```
+   yarn wrangler login
+   ```
+
+   ```
+   pnpm wrangler login
    ```
 
 3. Create the R2 bucket for optional repository snapshots:
 
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
    ```sh
+   cf r2 buckets create --name cursor-pool-worker-snapshots
+   ```
+
+   Wranglernpmyarnpnpm
+
+   ```
    npx wrangler r2 bucket create cursor-pool-worker-snapshots
    ```
 
-   To use another bucket name, update `bucket_name` in `wrangler.jsonc`.
-4. Store the required Cursor service-account key as a Worker secret:
+   ```
+   yarn wrangler r2 bucket create cursor-pool-worker-snapshots
+   ```
 
-   ```sh
+   ```
+   pnpm wrangler r2 bucket create cursor-pool-worker-snapshots
+   ```
+
+   To use another bucket name, update `bucket_name` in `wrangler.jsonc`.
+4. Store the required Cursor service-account key as a Worker secret:npmyarnpnpm
+
+   ```
    npx wrangler secret put CURSOR_API_KEY
    ```
 
-   Enter a team service-account key with agent scope. Personal API keys do not work with pool workers.
-5. To access private repositories, store your Git credentials as Worker secrets:
+   ```
+   yarn wrangler secret put CURSOR_API_KEY
+   ```
 
-   ```sh
+   ```
+   pnpm wrangler secret put CURSOR_API_KEY
+   ```
+
+   Enter a team service-account key with agent scope. Personal API keys do not work with pool workers.
+5. To access private repositories, store your Git credentials as Worker secrets:npmyarnpnpm
+
+   ```
    npx wrangler secret put GIT_USERNAME
+   ```
+
+   ```
+   yarn wrangler secret put GIT_USERNAME
+   ```
+
+   ```
+   pnpm wrangler secret put GIT_USERNAME
+   ```
+
+   npmyarnpnpm
+
+   ```
    npx wrangler secret put GIT_TOKEN
+   ```
+
+   ```
+   yarn wrangler secret put GIT_TOKEN
+   ```
+
+   ```
+   pnpm wrangler secret put GIT_TOKEN
    ```
 
    For GitHub, set `GIT_USERNAME` to `x-access-token`. Set `GIT_TOKEN` to a token with access to the repositories that the agents use.
@@ -94,10 +149,18 @@ The template deploys a Worker, a Durable Object namespace, a container applicati
    ```
 
 7. Set `containers[].max_instances` to the maximum number of concurrent sessions that the deployment must support.
-8. Deploy the Worker and container:
+8. Deploy the Worker and container:npmyarnpnpm
 
-   ```sh
+   ```
    npx wrangler deploy
+   ```
+
+   ```
+   yarn wrangler deploy
+   ```
+
+   ```
+   pnpm wrangler deploy
    ```
 
    Wrangler builds the image and deploys the Worker, Durable Object, container application, and cron trigger.
@@ -137,8 +200,30 @@ Repository snapshots are an optional cache for repository-bound agents. A snapsh
 
 1. Store a secret that protects the snapshot routes:
 
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   Put `{"type": "secret_text", "text": "<SNAPSHOT_AUTH_TOKEN>"}` in an uncommitted JSON file and pass its contents to `--body`:
+
    ```sh
+   cf workers secrets update SNAPSHOT_AUTH_TOKEN \
+   	--worker <WORKER_NAME> \
+     --body "$(cat '<SECRET_FILE>.json')"
+   ```
+
+   Wranglernpmyarnpnpm
+
+   ```
    npx wrangler secret put SNAPSHOT_AUTH_TOKEN
+   ```
+
+   ```
+   yarn wrangler secret put SNAPSHOT_AUTH_TOKEN
+   ```
+
+   ```
+   pnpm wrangler secret put SNAPSHOT_AUTH_TOKEN
    ```
 
 2. In `wrangler.jsonc`, set `vars.WORKER_PUBLIC_URL` to the deployed Worker URL:
@@ -152,10 +237,18 @@ Repository snapshots are an optional cache for repository-bound agents. A snapsh
    }
    ```
 
-3. Deploy the updated configuration:
+3. Deploy the updated configuration:npmyarnpnpm
 
-   ```sh
+   ```
    npx wrangler deploy
+   ```
+
+   ```
+   yarn wrangler deploy
+   ```
+
+   ```
+   pnpm wrangler deploy
    ```
 
 A cache miss performs a normal Git clone. It does not prevent the agent from starting.
@@ -200,21 +293,94 @@ For more information, refer to [Sandbox security](https://developers.cloudflare.
 
 To stream controller and container logs, run:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
 ```sh
+cf observability tail --worker <WORKER_NAME>
+```
+
+Wrangler
+
+npmyarnpnpm
+
+```
 npx wrangler tail
+```
+
+```
+yarn wrangler tail
+```
+
+```
+pnpm wrangler tail
 ```
 
 To list container instances, find the ID of the container application, then list its instances:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
 ```sh
+cf containers applications list
+```
+
+Wrangler
+
+npmyarnpnpm
+
+```
 npx wrangler containers list
+```
+
+```
+yarn wrangler containers list
+```
+
+```
+pnpm wrangler containers list
+```
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+```sh
+cf containers applications instances list --application-id <APPLICATION_ID>
+```
+
+Wrangler
+
+npmyarnpnpm
+
+```
 npx wrangler containers instances <APPLICATION_ID>
+```
+
+```
+yarn wrangler containers instances <APPLICATION_ID>
+```
+
+```
+pnpm wrangler containers instances <APPLICATION_ID>
 ```
 
 To test one scheduled controller run during local development, start `wrangler` with scheduled-event testing:
 
-```sh
+npmyarnpnpm
+
+```
 npx wrangler dev --test-scheduled
+```
+
+```
+yarn wrangler dev --test-scheduled
+```
+
+```
+pnpm wrangler dev --test-scheduled
 ```
 
 In another terminal, invoke the scheduled route:
@@ -253,5 +419,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/coding-agents/cursor/#page","headline":"Run Cursor Cloud Agents in a sandbox","description":"Deploy Cursor self-hosted machines that run each assigned session in its own Linux sandbox on Containers.","url":"https://developers.cloudflare.com/sandbox/coding-agents/cursor/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/coding-agents/cursor/og.png?v=d5367f1d93a4980d","dateModified":"2026-10-22","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/coding-agents/cursor/#page","headline":"Run Cursor Cloud Agents in a sandbox","description":"Deploy Cursor self-hosted machines that run each assigned session in its own Linux sandbox on Containers.","url":"https://developers.cloudflare.com/sandbox/coding-agents/cursor/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/coding-agents/cursor/og.png?v=d5367f1d93a4980d","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

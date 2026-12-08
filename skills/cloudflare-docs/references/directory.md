@@ -31,6 +31,8 @@ Try a different search term, or clear your filters.
 
 [**Agent Memory** Persistent AI-powered memory for agents and applications — automatically extract, classify, and recall knowledge from conversations](https://developers.cloudflare.com/agent-memory/)
 
+[A**Agent Readiness** Configure site and page insights for participating search and AI services.](https://developers.cloudflare.com/agent-readiness/)
+
 [**Agents** Build AI-powered agents to perform tasks, persist state, browse the web, and communicate in real-time](https://developers.cloudflare.com/agents/)
 
 [**AI** Run AI models on Cloudflare's global network](https://developers.cloudflare.com/ai/)

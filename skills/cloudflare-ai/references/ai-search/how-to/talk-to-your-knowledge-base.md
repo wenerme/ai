@@ -73,6 +73,10 @@ npm create cloudflare@latest voice-knowledge-base -- --template cloudflare/agent
 cd voice-knowledge-base
 ```
 
+Note
+
+The `cloudflare/agents-starter` template generates a Wrangler configuration by default. If you use the Cloudflare CLI (`cf`), refer to [Migrate a Wrangler project](https://developers.cloudflare.com/cf/wrangler/migrate/) to convert the project to `cloudflare.config.ts`.
+
 Voice ships in the `agents` package. Update it to the latest version:
 
 npmyarnpnpmbun
@@ -97,7 +101,44 @@ The [`agents/voice`](https://developers.cloudflare.com/agents/agent-class/commun
 
 ## 2. Add the AI Search binding
 
-Add an [AI Search binding](https://developers.cloudflare.com/ai-search/api/search/workers-binding/) to your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/), alongside the Workers AI binding and the agent's Durable Object. Replace `my-instance` with the name of your instance.
+Add an [AI Search binding](https://developers.cloudflare.com/ai-search/api/search/workers-binding/) to your Worker configuration file ([`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/) or your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/)), alongside the Workers AI binding and the agent's Durable Object. Replace `my-instance` with the name of your instance.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig, exports } from "cf/config";
+import * as entrypoint from "./src/server.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "voice-knowledge-base",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	compatibilityFlags: ["nodejs_compat"],
+  	exports: {
+  		TalkToDocs: exports.durableObject({ storage: "sqlite" }),
+  	},
+  	env: {
+  		AI: bindings.ai({ dev: { remote: true } }),
+  		AI_SEARCH: bindings.aiSearch({
+  			name: "my-instance",
+  			dev: { remote: true },
+  		}),
+  		TalkToDocs: bindings.durableObject({
+  			worker: "voice-knowledge-base",
+  			exportName: "TalkToDocs",
+  		}),
+  	},
+  },
+});
+```
+
+Wrangler
 
 ```jsonc
 {
@@ -105,7 +146,7 @@ Add an [AI Search binding](https://developers.cloudflare.com/ai-search/api/searc
 	"main": "src/server.ts",
 	"upload_source_maps": true,
 	// Set this to today's date
-	"compatibility_date": "2026-11-25",
+	"compatibility_date": "2026-12-08",
 	"compatibility_flags": ["nodejs_compat"],
 	"ai": {
 		"binding": "AI",
@@ -140,7 +181,7 @@ name = "voice-knowledge-base"
 main = "src/server.ts"
 upload_source_maps = true
 # Set this to today's date
-compatibility_date = "2026-11-25"
+compatibility_date = "2026-12-08"
 compatibility_flags = [ "nodejs_compat" ]
 
 [ai]
@@ -163,9 +204,19 @@ new_sqlite_classes = [ "TalkToDocs" ]
 
 Note
 
-The AI Search binding requires a `compatibility_date` of `2026-03-27` or later.
+The AI Search binding requires a compatibility date of `2026-03-27` or later.
 
 Regenerate your binding types so `env.AI` and `env.AI_SEARCH` are typed:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+```sh
+cf workers types
+```
+
+Wrangler
 
 npmyarnpnpm
 
@@ -421,6 +472,16 @@ The hook handles the microphone and playback, so there is no push-to-talk button
 
 Start a local development server:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+```sh
+cf dev
+```
+
+Wrangler
+
 npmyarnpnpm
 
 ```
@@ -440,6 +501,16 @@ Open the app in your browser, select **Start call** and allow microphone access,
 ## 6. Deploy
 
 Deploy your agent to make it available on the Internet:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+```sh
+cf deploy
+```
+
+Wrangler
 
 npmyarnpnpm
 
@@ -486,5 +557,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ai-search/how-to/talk-to-your-knowledge-base/#page","headline":"Talk to your knowledge base","description":"Build a voice agent that lets users speak to an AI Search knowledge base and hear spoken answers, using the Cloudflare Agents voice pipeline.","url":"https://developers.cloudflare.com/ai-search/how-to/talk-to-your-knowledge-base/","inLanguage":"en","image":"https://developers.cloudflare.com/ai-search/how-to/talk-to-your-knowledge-base/og.png?v=14abd7712498fb20","dateModified":"2026-10-29","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ai-search/how-to/talk-to-your-knowledge-base/#page","headline":"Talk to your knowledge base","description":"Build a voice agent that lets users speak to an AI Search knowledge base and hear spoken answers, using the Cloudflare Agents voice pipeline.","url":"https://developers.cloudflare.com/ai-search/how-to/talk-to-your-knowledge-base/","inLanguage":"en","image":"https://developers.cloudflare.com/ai-search/how-to/talk-to-your-knowledge-base/og.png?v=14abd7712498fb20","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

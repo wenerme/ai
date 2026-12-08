@@ -244,7 +244,6 @@ At least one of the following <a href="https://developers.cloudflare.com/fundame
    Required API token permissions</summary>
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
-   - <code>Individual Access App Admin</code>
    - <code>Access: Apps Write</code>
    - <code>Zero Trust Write</code>
    - <code>Access: Apps and Policies Write</code></details>
@@ -408,14 +407,14 @@ To create a hosted PAC file:
      --name "Office PAC file" \
      --description "Route browser traffic to Gateway" \
      --slug office-pac \
-     --contents @proxy.pac
+     --contents="$(cat proxy.pac)"
    ```
 
-   - `--contents`: The **PAC file JavaScript**, as a string or `@path/to/file.pac`.
+   - `--contents`: The JavaScript source of the PAC file.
    - `--slug`: (Optional) The **URL slug**. If you omit it, Cloudflare generates one. The slug cannot be changed after creation.
 
    The output includes the hosted PAC file `url`.
-3) To change the PAC file later, run `cf zero-trust gateway pacfiles update <PACFILE_ID> --name "<NAME>" --description "<DESCRIPTION>" --contents @proxy.pac`. `update` replaces the PAC file, so `--name`, `--description`, and `--contents` are required on every update.
+3) To change the PAC file later, run `cf zero-trust gateway pacfiles update <PACFILE_ID> --name "<NAME>" --description "<DESCRIPTION>" --contents="$(cat proxy.pac)"`. `update` replaces the PAC file, so `--name`, `--description`, and `--contents` are required on every update.
 
 Note
 
@@ -739,5 +738,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/proxy-endpoints/#page","headline":"Proxy endpoints","description":"Proxy endpoints in Zero Trust networking.","url":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/proxy-endpoints/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/proxy-endpoints/og.png?v=dd16943525b64f64","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["JavaScript"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/proxy-endpoints/#page","headline":"Proxy endpoints","description":"Proxy endpoints in Zero Trust networking.","url":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/proxy-endpoints/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/proxy-endpoints/og.png?v=dd16943525b64f64","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["JavaScript"]}
 ```

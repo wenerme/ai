@@ -27,8 +27,8 @@ Pass options to [`routeAgentRequest()`](https://developers.cloudflare.com/agents
 | `locationHint` | `DurableObjectLocationHint` | Hints where to create objects, such as `"enam"`. |
 | `props` | `object` | JSON-serializable values passed to `onStart(props)` when the request starts the object. |
 | `routingRetry` | `false \| RoutingRetryOptions` | Retries transient Durable Object errors. Enabled by default. |
-| `onBeforeConnect` | `(request, route) => Response \| Request \| void` | Runs in the Worker before a WebSocket upgrade is forwarded. |
-| `onBeforeRequest` | `(request, route) => Response \| Request \| void` | Runs in the Worker before an HTTP request is forwarded. |
+| `onBeforeConnect` | `(request, route) => Response \| Request \| void` | Runs in the Worker before a WebSocket upgrade is forwarded. `route` is the matched `{ className, name }`. |
+| `onBeforeRequest` | `(request, route) => Response \| Request \| void` | Runs in the Worker before an HTTP request is forwarded. `route` is the matched `{ className, name }`. |
 
 `onBeforeConnect` and `onBeforeRequest` are covered in [Authentication](https://developers.cloudflare.com/agents/runtime/routing/authentication/).
 
@@ -115,7 +115,7 @@ export default {
 } satisfies ExportedHandler<Env>;
 ```
 
-Matched `OPTIONS` requests get the CORS headers without reaching the object. Responses that `onBeforeRequest` returns also get them. WebSocket upgrade responses never do.
+Matched `OPTIONS` requests get the CORS headers without running the hooks or reaching the object. Responses that `onBeforeRequest` returns also get them. WebSocket upgrade responses never do.
 
 ## Placement
 
@@ -287,5 +287,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/runtime/routing/options/#page","headline":"Routing options","description":"Configure routeAgentRequest() with a URL prefix, CORS headers, jurisdiction and location hints, startup props, and retries for transient Durable Object errors.","url":"https://developers.cloudflare.com/agents/runtime/routing/options/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/runtime/routing/options/og.png?v=308c6973569a3737","dateModified":"2026-10-29","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/runtime/routing/options/#page","headline":"Routing options","description":"Configure routeAgentRequest() with a URL prefix, CORS headers, jurisdiction and location hints, startup props, and retries for transient Durable Object errors.","url":"https://developers.cloudflare.com/agents/runtime/routing/options/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/runtime/routing/options/og.png?v=308c6973569a3737","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

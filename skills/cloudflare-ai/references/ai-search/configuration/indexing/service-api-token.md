@@ -23,9 +23,9 @@ A service API token grants AI Search permission to access [R2](https://developer
 
 You need a service API token when you create an AI Search instance with `type: "r2"` or `type: "d1"`. The token authorizes AI Search to read your R2 bucket or D1 database for indexing. Its AI Search Index Engine permission includes R2 read access and the D1 Read permission, so one token works for both. D1-backed instances always require `token_id`.
 
-## Create via the dashboard or Wrangler
+## Automatic creation
 
-The simplest way to get a service API token is to create an R2-backed AI Search instance through the [dashboard](https://developers.cloudflare.com/ai-search/get-started/dashboard/) or [Wrangler CLI](https://developers.cloudflare.com/ai-search/get-started/wrangler/) at least once. Cloudflare creates and registers a service token for you automatically during the setup flow.
+The [dashboard](https://developers.cloudflare.com/ai-search/get-started/dashboard/) and Wrangler create and register a service API token automatically the first time you create an R2-backed AI Search instance. When using the Cloudflare CLI (`cf`), register a token with `cf ai-search tokens create` and pass `--token-id` when creating your first R2-backed instance. For CLI examples, refer to [Get started with the CLI](https://developers.cloudflare.com/ai-search/get-started/cli/).
 
 Once created, the token is saved to your account and reused across all AI Search instances. You do not need to create a new token for each instance.
 
@@ -98,6 +98,14 @@ curl -X POST "https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_ID>/ai-sear
   }'
 ```
 
+You can also register the token using the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/ai-search/cli-commands/):
+
+```sh
+cf ai-search tokens create "AI Search Service Token" \
+  --api-token-id "<CF_API_ID>" \
+  --api-token "<CF_API_KEY>"
+```
+
 Save the `id` from the response. This is your `token_id` to pass when creating R2-backed or D1-backed instances:
 
 ```json
@@ -158,6 +166,12 @@ curl https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_ID>/ai-search/tokens
   -H "Authorization: Bearer <API_TOKEN>"
 ```
 
+With the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/ai-search/cli-commands/):
+
+```sh
+cf ai-search tokens list
+```
+
 Was this helpful?
 
 YesNo
@@ -167,5 +181,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ai-search/configuration/indexing/service-api-token/#page","headline":"Service API token","description":"Create a service API token to grant AI Search read access to R2 buckets and D1 databases for indexing.","url":"https://developers.cloudflare.com/ai-search/configuration/indexing/service-api-token/","inLanguage":"en","image":"https://developers.cloudflare.com/ai-search/configuration/indexing/service-api-token/og.png?v=808c9644b5632f66","dateModified":"2026-11-12","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ai-search/configuration/indexing/service-api-token/#page","headline":"Service API token","description":"Create a service API token to grant AI Search read access to R2 buckets and D1 databases for indexing.","url":"https://developers.cloudflare.com/ai-search/configuration/indexing/service-api-token/","inLanguage":"en","image":"https://developers.cloudflare.com/ai-search/configuration/indexing/service-api-token/og.png?v=808c9644b5632f66","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

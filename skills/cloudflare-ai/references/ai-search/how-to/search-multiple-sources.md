@@ -46,6 +46,18 @@ The instances you search across must belong to the same [namespace](https://deve
 
 ## 1. Create a Worker project
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Create a new Worker project named `multi-source-search` using the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/first-worker/):
+
+```sh
+cf init multi-source-search
+```
+
+Wrangler
+
 Create a new Worker project using the `create-cloudflare` CLI (C3). [C3 ↗︎](https://github.com/cloudflare/workers-sdk/tree/main/packages/create-cloudflare) is a command-line tool designed to help you set up and deploy new applications to Cloudflare.
 
 Create a new project named `multi-source-search` by running:
@@ -79,9 +91,37 @@ Go to your application directory:
 cd multi-source-search
 ```
 
-## 2. Configure Wrangler
+## 2. Configure bindings
 
-Add an [AI Search namespace binding](https://developers.cloudflare.com/ai-search/concepts/namespaces/) to your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/). Searching across instances is a method on the namespace binding, so a single binding can reach every instance in the namespace.
+Add an [AI Search namespace binding](https://developers.cloudflare.com/ai-search/concepts/namespaces/) to your Worker configuration file ([`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/) or your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/)). Searching across instances is a method on the namespace binding, so a single binding can reach every instance in the namespace.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+worker: {
+	name: "multi-source-search",
+	entrypoint,
+	// Set this to today's date
+	compatibilityDate: "2026-12-08",
+	env: {
+		AI_SEARCH: bindings.aiSearchNamespace({
+			namespace: "default",
+			dev: { remote: true },
+		}),
+	},
+},
+});
+```
+
+Wrangler
 
 ```jsonc
 {
@@ -90,7 +130,7 @@ Add an [AI Search namespace binding](https://developers.cloudflare.com/ai-search
   "main": "src/index.ts",
   "upload_source_maps": true,
   // Set this to today's date
-  "compatibility_date": "2026-11-25",
+  "compatibility_date": "2026-12-08",
   "ai_search_namespaces": [
     {
       "binding": "AI_SEARCH",
@@ -106,7 +146,7 @@ name = "multi-source-search"
 main = "src/index.ts"
 upload_source_maps = true
 # Set this to today's date
-compatibility_date = "2026-11-25"
+compatibility_date = "2026-12-08"
 
 [[ai_search_namespaces]]
 binding = "AI_SEARCH"
@@ -114,7 +154,7 @@ namespace = "default"
 remote = true
 ```
 
-The `remote` option lets `wrangler dev` proxy requests to your deployed instances, since AI Search does not run locally.
+Enabling the remote option lets your local development server proxy requests to your deployed instances, since AI Search does not run locally.
 
 ## 3. Add the Worker code
 
@@ -307,11 +347,41 @@ If one instance fails, for example because the ID does not exist, the others sti
 
 Start a local development server:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
 ```sh
+cf dev
+```
+
+Wrangler
+
+npmyarnpnpm
+
+```
 npx wrangler dev
 ```
 
+```
+yarn wrangler dev
+```
+
+```
+pnpm wrangler dev
+```
+
 Send a request with a tenant header and a query. The first request takes a moment because it creates and seeds the instances:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+```sh
+curl "http://localhost:5173/?q=support+hours+and+my+plan" -H "x-tenant-id: acme"
+```
+
+Wrangler
 
 ```sh
 curl "http://localhost:8787/?q=support+hours+and+my+plan" -H "x-tenant-id: acme"
@@ -359,11 +429,56 @@ The response also includes the retrieved `chunks` (each tagged with its `instanc
 
 ## 6. Deploy
 
-Log in with your Cloudflare account, then deploy your Worker:
+Log in with your Cloudflare account:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
 
 ```sh
+cf auth login
+```
+
+Wrangler
+
+npmyarnpnpm
+
+```
 npx wrangler login
+```
+
+```
+yarn wrangler login
+```
+
+```
+pnpm wrangler login
+```
+
+Deploy your Worker:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+```sh
+cf deploy
+```
+
+Wrangler
+
+npmyarnpnpm
+
+```
 npx wrangler deploy
+```
+
+```
+yarn wrangler deploy
+```
+
+```
+pnpm wrangler deploy
 ```
 
 ## Next steps
@@ -389,5 +504,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ai-search/how-to/search-multiple-sources/#page","headline":"Search across multiple instances","description":"Search a shared knowledge base and a tenant-specific one in a single query, and identify which instance each result came from.","url":"https://developers.cloudflare.com/ai-search/how-to/search-multiple-sources/","inLanguage":"en","image":"https://developers.cloudflare.com/ai-search/how-to/search-multiple-sources/og.png?v=5ec4bcffbb56cb19","dateModified":"2026-11-13","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ai-search/how-to/search-multiple-sources/#page","headline":"Search across multiple instances","description":"Search a shared knowledge base and a tenant-specific one in a single query, and identify which instance each result came from.","url":"https://developers.cloudflare.com/ai-search/how-to/search-multiple-sources/","inLanguage":"en","image":"https://developers.cloudflare.com/ai-search/how-to/search-multiple-sources/og.png?v=5ec4bcffbb56cb19","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

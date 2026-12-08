@@ -109,6 +109,17 @@ Available selectors
 
 - <a href="#device-posture">Passed Device Posture Checks</a>
 
+**Device attributes**
+
+- <a href="#device-attributes">Device OS</a>
+- <a href="#device-attributes">Device Name</a>
+- <a href="#device-attributes">Device Serial Number</a>
+- <a href="#device-attributes">Device ID</a>
+- <a href="#device-attributes">Device Manufacturer</a>
+- <a href="#device-attributes">Device Model</a>
+- <a href="#device-attributes">Device Client Version</a>
+- <a href="#device-attributes">Device Tag</a>
+
 </details>
 
 The Allow action allows outbound traffic to reach destinations you specify within the [Selectors](#selectors) and [Value](#value) fields. For example, the following configuration allows traffic to reach all websites we categorize as belonging to the Education content category:
@@ -196,6 +207,17 @@ Available selectors
 **Device Posture**
 
 - <a href="#device-posture">Passed Device Posture Checks</a>
+
+**Device attributes**
+
+- <a href="#device-attributes">Device OS</a>
+- <a href="#device-attributes">Device Name</a>
+- <a href="#device-attributes">Device Serial Number</a>
+- <a href="#device-attributes">Device ID</a>
+- <a href="#device-attributes">Device Manufacturer</a>
+- <a href="#device-attributes">Device Model</a>
+- <a href="#device-attributes">Device Client Version</a>
+- <a href="#device-attributes">Device Tag</a>
 
 </details>
 
@@ -313,6 +335,17 @@ Available selectors
 
 - <a href="#device-posture">Passed Device Posture Checks</a>
 
+**Device attributes**
+
+- <a href="#device-attributes">Device OS</a>
+- <a href="#device-attributes">Device Name</a>
+- <a href="#device-attributes">Device Serial Number</a>
+- <a href="#device-attributes">Device ID</a>
+- <a href="#device-attributes">Device Manufacturer</a>
+- <a href="#device-attributes">Device Model</a>
+- <a href="#device-attributes">Device Client Version</a>
+- <a href="#device-attributes">Device Tag</a>
+
 </details>
 
 The Redirect action allows you to redirect matched HTTP requests to a different URL you specify. For example, if your users browse to the public web page of a SaaS app, you can redirect them to your own self-hosted instance, a single sign-on page, or an internal policy page.
@@ -425,6 +458,17 @@ Available selectors
 
 - <a href="#device-posture">Passed Device Posture Checks</a>
 
+**Device attributes**
+
+- <a href="#device-attributes">Device OS</a>
+- <a href="#device-attributes">Device Name</a>
+- <a href="#device-attributes">Device Serial Number</a>
+- <a href="#device-attributes">Device ID</a>
+- <a href="#device-attributes">Device Manufacturer</a>
+- <a href="#device-attributes">Device Model</a>
+- <a href="#device-attributes">Device Client Version</a>
+- <a href="#device-attributes">Device Tag</a>
+
 </details>
 
 The Isolate action serves matched traffic to users via [Cloudflare Browser Isolation](https://developers.cloudflare.com/cloudflare-one/remote-browser-isolation/). For more information on this action, refer to [Isolation policies](https://developers.cloudflare.com/cloudflare-one/remote-browser-isolation/isolation-policies/#isolate).
@@ -470,6 +514,17 @@ Available selectors
 **Device Posture**
 
 - <a href="#device-posture">Passed Device Posture Checks</a>
+
+**Device attributes**
+
+- <a href="#device-attributes">Device OS</a>
+- <a href="#device-attributes">Device Name</a>
+- <a href="#device-attributes">Device Serial Number</a>
+- <a href="#device-attributes">Device ID</a>
+- <a href="#device-attributes">Device Manufacturer</a>
+- <a href="#device-attributes">Device Model</a>
+- <a href="#device-attributes">Device Client Version</a>
+- <a href="#device-attributes">Device Tag</a>
 
 </details>
 
@@ -525,6 +580,17 @@ Available selectors
 
 - <a href="#device-posture">Passed Device Posture Checks</a>
 
+**Device attributes**
+
+- <a href="#device-attributes">Device OS</a>
+- <a href="#device-attributes">Device Name</a>
+- <a href="#device-attributes">Device Serial Number</a>
+- <a href="#device-attributes">Device ID</a>
+- <a href="#device-attributes">Device Manufacturer</a>
+- <a href="#device-attributes">Device Model</a>
+- <a href="#device-attributes">Device Client Version</a>
+- <a href="#device-attributes">Device Tag</a>
+
 </details>
 
 The Do Not Isolate action turns off browser isolation for matched traffic. For more information on this action, refer to [Isolation policies](https://developers.cloudflare.com/cloudflare-one/remote-browser-isolation/isolation-policies/#do-not-isolate).
@@ -575,6 +641,17 @@ Available selectors
 **Device Posture**
 
 - <a href="#device-posture">Passed Device Posture Checks</a>
+
+**Device attributes**
+
+- <a href="#device-attributes">Device OS</a>
+- <a href="#device-attributes">Device Name</a>
+- <a href="#device-attributes">Device Serial Number</a>
+- <a href="#device-attributes">Device ID</a>
+- <a href="#device-attributes">Device Manufacturer</a>
+- <a href="#device-attributes">Device Model</a>
+- <a href="#device-attributes">Device Client Version</a>
+- <a href="#device-attributes">Device Tag</a>
 
 </details>
 
@@ -633,6 +710,17 @@ Available selectors
 
 - <a href="#device-posture">Passed Device Posture Checks</a>
 
+**Device attributes**
+
+- <a href="#device-attributes">Device OS</a>
+- <a href="#device-attributes">Device Name</a>
+- <a href="#device-attributes">Device Serial Number</a>
+- <a href="#device-attributes">Device ID</a>
+- <a href="#device-attributes">Device Manufacturer</a>
+- <a href="#device-attributes">Device Model</a>
+- <a href="#device-attributes">Device Client Version</a>
+- <a href="#device-attributes">Device Tag</a>
+
 </details>
 
 The Quarantine action sends files in matching requests to a file sandbox to scan for malware. Gateway will only quarantine files not previously seen in the file sandbox. For more information on this action, refer to [File sandboxing](https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/file-sandboxing/).
@@ -668,6 +756,8 @@ Supported sandboxing file types
 </details>
 
 ## Selectors
+
+Use the [shared selector names](https://developers.cloudflare.com/cloudflare-one/traffic-controls/expression-syntax/#selector-names) when creating or updating expressions. Existing expressions using legacy names remain supported.
 
 Note
 
@@ -743,7 +833,7 @@ Whether the current session is running inside [Remote Browser Isolation](https:/
 
 | UI name | API example |
 | --- | --- |
-| Browser Isolation | `net.is_isolated == true` |
+| Browser Isolation | `is_isolated == true` |
 
 ### Content Categories
 
@@ -751,7 +841,7 @@ Applications within a specific [security category](https://developers.cloudflare
 
 | UI name | API example |
 | --- | --- |
-| Content Categories | `any(http.request.uri.content_category[*] in {1})` |
+| Content Categories | `any(content_categories[*] in {1})` |
 
 ### Destination Continent
 
@@ -773,7 +863,7 @@ The continent where the request is destined. Geolocation is determined from the 
 
 | UI name | API example |
 | --- | --- |
-| Destination Continent IP Geolocation | `http.dst_ip.geo.continent == "EU"` |
+| Destination Continent IP Geolocation | `ip.dst.continent == "EU"` |
 
 ### Destination Country
 
@@ -785,7 +875,7 @@ The country that the request is destined for. Geolocation is determined from the
 
 | UI name | API example |
 | --- | --- |
-| Destination Country IP Geolocation | `http.dst_ip.geo.country == "RU"` |
+| Destination Country IP Geolocation | `ip.dst.country == "RU"` |
 
 ### Destination IP
 
@@ -797,11 +887,36 @@ The IP address of the request's target.
 
 | UI name | API example |
 | --- | --- |
-| Destination IP | `any(http.conn.dst_ip[*] in {10.0.0.0/8})` |
+| Destination IP | `ip.dst in {198.51.100.0/24}` |
+
+### Device attributes
+
+Use device attributes to target devices directly, without creating a posture check. These selectors match information about enrolled Cloudflare One Clients, including administrator-assigned tags.
+
+The **Device attributes** group includes the following selectors:
+
+| UI name | API example |
+| --- | --- |
+| Device OS | `device.os.type == "windows"` |
+| Device Name | `device.name == "kiosk-01"` |
+| Device Serial Number | `device.serial_number in {"ABC123" "DEF456"}` |
+| Device ID | `device.id == "6d48997c-a1ec-4b16-b42e-d43ab4d071d1"` |
+| Device Manufacturer | `device.manufacturer == "Acme"` |
+| Device Model | `device.model == "Model One"` |
+| Device Client Version | `device.client_version >= "2026.1.0"` |
+| Device Tag | `device.tags["device-type"] == "kiosk"` |
+
+You can [tag devices](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/#tag-devices) with key-value pairs and use **Device Tag** to apply policies to those groups.
+
+To match an OS version, select one **Device OS** and select **Add version**. For supported operators, OS-specific version fields, and matching behavior, refer to [Device attributes](https://developers.cloudflare.com/cloudflare-one/traffic-controls/device-attributes/).
+
+When using the API or Terraform, put device attribute expressions in `identity`.
 
 ### Device Posture
 
 With the Device Posture selector, admins can use signals from end-user devices to secure access to their internal and external resources. For example, a security admin can choose to limit all access to internal applications based on whether specific software is installed on a device and/or if the device or software are configured in a particular way.
+
+To match OS, hostname, serial number, physical-device ID, hardware, or client version without a posture check, use [device attribute selectors](https://developers.cloudflare.com/cloudflare-one/traffic-controls/device-attributes/). Continue to use posture checks for device health requirements.
 
 For more information on device posture checks, refer to [Device posture](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/).
 
@@ -815,7 +930,7 @@ Use this selector to match against a domain and all subdomains. For example, you
 
 | UI name | API example |
 | --- | --- |
-| Domain | `any(http.request.domains[*] == "example.com")` |
+| Domain | `any(domains[*] == "example.com")` |
 
 Gateway policies do not support domains with non-Latin characters directly. To use a domain with non-Latin characters, add it to a [list](https://developers.cloudflare.com/cloudflare-one/reusable-components/lists/).
 
@@ -1004,7 +1119,7 @@ Use this selector to match against only the hostname specified. For example, you
 
 | UI name | API example |
 | --- | --- |
-| Host | `http.request.host == "example.com"` |
+| Host | `host == "example.com"` |
 
 Gateway policies do not support hostnames with non-Latin characters directly. To use a hostname with non-Latin characters, add it to a [list](https://developers.cloudflare.com/cloudflare-one/reusable-components/lists/).
 
@@ -1082,7 +1197,7 @@ Applications within a specific [security category](https://developers.cloudflare
 
 | UI name | API example |
 | --- | --- |
-| Security Categories | `any(http.request.uri.security_category[*] in {1})` |
+| Security Categories | `any(security_categories[*] in {1})` |
 
 ### Source Continent
 
@@ -1102,7 +1217,7 @@ Geolocation is determined from the device's public IP address (typically assigne
 
 | UI name | API example |
 | --- | --- |
-| Source Continent IP Geolocation | `http.src_ip.geo.continent == "North America"` |
+| Source Continent IP Geolocation | `ip.src.continent == "North America"` |
 
 ### Source Country
 
@@ -1112,7 +1227,7 @@ Geolocation is determined from the device's public IP address (typically assigne
 
 | UI name | API example |
 | --- | --- |
-| Source Country IP Geolocation | `http.src_ip.geo.country == "RU"` |
+| Source Country IP Geolocation | `ip.src.country == "RU"` |
 
 ### Source Internal IP
 
@@ -1120,7 +1235,7 @@ Use this selector to apply HTTP policies to a private IP address, assigned by a 
 
 | UI name | API example |
 | --- | --- |
-| Source Internal IP | `http.conn.internal_src_ip == "192.168.86.0/27"` |
+| Source Internal IP | `ip.src_internal == "192.168.86.0/27"` |
 
 ### Source IP
 
@@ -1128,7 +1243,7 @@ The originating IP address or addresses of a device proxied by Gateway.
 
 | UI name | API example |
 | --- | --- |
-| Source IP | `http.conn.src_ip[*] in {10.0.0.0/8}` |
+| Source IP | `ip.src[*] in {10.0.0.0/8}` |
 
 ### Traffic Destination Beta
 
@@ -1136,7 +1251,7 @@ The method used to off-ramp traffic from Cloudflare. Use this selector to apply 
 
 | UI name | API example |
 | --- | --- |
-| Traffic Destination | `net.offramp.type == "internet"` |
+| Traffic Destination | `offramp.type == "internet"` |
 
 Available values: `internet` (Internet), `cloudflare_wan` (Cloudflare WAN), `cloudflare_tunnel` (Cloudflare Tunnel), `device_client` (Cloudflare One Client), `mesh` (Mesh).
 
@@ -1146,7 +1261,7 @@ The method used to on-ramp traffic to Cloudflare. Use this selector to apply pol
 
 | UI name | API example |
 | --- | --- |
-| Traffic Source | `net.onramp.type == "device_client"` |
+| Traffic Source | `onramp.type == "device_client"` |
 
 Available values: `device_client` (Device client), `mesh` (Mesh), `cloudflare_wan` (Cloudflare WAN), `clientless_rdp` (Clientless RDP), `proxy_endpoint` (Proxy endpoint), `agentless_biso` (Clientless Browser Isolation), `mcp_portal` (MCP portal).
 
@@ -1201,7 +1316,7 @@ Use this selector to match all traffic routed through a specific [Virtual Networ
 
 | UI name | API example |
 | --- | --- |
-| Virtual Network | `http.conn.vnet_id == "957fc748-591a-e96s-a15d-1j90204a7923"` |
+| Virtual Network | `vnet.id == "957fc748-591a-e96s-a15d-1j90204a7923"` |
 
 ## Comparison operators
 
@@ -1262,5 +1377,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/#page","headline":"HTTP policies","description":"Configure HTTP policies in Gateway.","url":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/og.png?v=09272ecf64fa8fc1","dateModified":"2026-10-15","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["TLS","SAML"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/#page","headline":"HTTP policies","description":"Configure HTTP policies in Gateway.","url":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/og.png?v=09272ecf64fa8fc1","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["TLS","SAML"]}
 ```

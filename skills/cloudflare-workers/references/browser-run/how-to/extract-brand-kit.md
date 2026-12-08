@@ -45,6 +45,16 @@ To follow this tutorial, you need:
 
 Create a new Worker project named `brand-kit`:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+```sh
+cf init brand-kit
+```
+
+Wrangler
+
 npmyarnpnpm
 
 ```
@@ -60,6 +70,12 @@ pnpm create cloudflare@latest brand-kit
 ```
 
 When prompted, choose a **Hello World** Worker using **TypeScript**.
+
+Change into the project directory:
+
+```sh
+cd brand-kit
+```
 
 ## 2. Install Puppeteer
 
@@ -85,7 +101,17 @@ bun add -d @cloudflare/puppeteer
 
 ## 3. Create a KV namespace
 
-Extracting a brand kit drives a full browser session, so you want to cache the result and avoid re-running the browser for repeat lookups of the same URL. Create a [KV](https://developers.cloudflare.com/kv/) namespace for the cache:
+Extracting a brand kit drives a full browser session, so you want to cache the result and avoid re-running the browser for repeat lookups of the same URL.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+With `cf`, you do not need to create a [KV](https://developers.cloudflare.com/kv/) namespace manually. Declare `bindings.kv()` without an `id` in the next step, and `cf deploy` provisions the namespace automatically (while `cf dev` uses local KV storage).
+
+Wrangler
+
+Create a [KV](https://developers.cloudflare.com/kv/) namespace for the cache:
 
 npmyarnpnpm
 
@@ -105,7 +131,36 @@ Copy the namespace `id` from the command output. You will add it to your Wrangle
 
 ## 4. Configure Browser Run
 
-Add a Browser Run binding, the KV namespace, and the [Node.js compatibility flag](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#nodejs-compatibility-flag) (required by Puppeteer) to your Wrangler configuration:
+Add a Browser Run binding, the KV namespace, and the [Node.js compatibility flag](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#nodejs-compatibility-flag) (required by Puppeteer) to your Worker configuration:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "brand-kit",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	compatibilityFlags: ["nodejs_compat"],
+  	env: {
+  		// Browser Run binding — driven by Puppeteer.
+  		BROWSER: bindings.browser(),
+  		// KV cache for extracted brand kits.
+  		CACHE: bindings.kv(),
+  	},
+  },
+});
+```
+
+Wrangler
 
 ```jsonc
 {
@@ -114,7 +169,7 @@ Add a Browser Run binding, the KV namespace, and the [Node.js compatibility flag
   "main": "src/index.ts",
   "upload_source_maps": true,
   // Set this to today's date
-  "compatibility_date": "2026-11-25",
+  "compatibility_date": "2026-12-08",
   "compatibility_flags": [
     "nodejs_compat"
   ],
@@ -135,7 +190,7 @@ name = "brand-kit"
 main = "src/index.ts"
 upload_source_maps = true
 # Set this to today's date
-compatibility_date = "2026-11-25"
+compatibility_date = "2026-12-08"
 compatibility_flags = ["nodejs_compat"]
 
 # Browser Run binding — driven by Puppeteer.
@@ -150,7 +205,7 @@ id = "<YOUR_KV_NAMESPACE_ID>"
 
 Note
 
-Puppeteer requires the `nodejs_compat` compatibility flag and a `compatibility_date` of `2025-09-15` or later.
+Puppeteer requires the `nodejs_compat` compatibility flag and a compatibility date of `2025-09-15` or later.
 
 ## 5. Write the in-page extraction script
 
@@ -658,21 +713,42 @@ The Worker checks KV first. On a cache miss, it launches a browser, loads the pa
 
 ## 7. Test the extractor
 
-1. Start your Worker in remote mode so Browser Run runs against managed headless Chrome:npmyarnpnpm
+1. Start your Worker locally:
 
-   ```
-   npx wrangler dev --remote
-   ```
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
 
-   ```
-   yarn wrangler dev --remote
-   ```
+   Cloudflare CLI
 
-   ```
-   pnpm wrangler dev --remote
+   ```sh
+   cf dev
    ```
 
+   Wranglernpmyarnpnpm
+
+   ```
+   npx wrangler dev
+   ```
+
+   ```
+   yarn wrangler dev
+   ```
+
+   ```
+   pnpm wrangler dev
+   ```
+
+   Local development runs Puppeteer against Chrome on your machine. To test against Cloudflare's managed Browser Run service instead, set `dev: { remote: true }` on `bindings.browser()` in `cloudflare.config.ts`, or set `"remote": true` on the browser binding in Wrangler configuration.
 2. In another terminal, request a brand kit:
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   ```bash
+   curl "http://localhost:5173/?url=https://www.cloudflare.com/"
+   ```
+
+   Wrangler
 
    ```bash
    curl "http://localhost:8787/?url=https://www.cloudflare.com/"
@@ -682,7 +758,17 @@ The Worker checks KV first. On a cache miss, it launches a browser, loads the pa
 
 ## 8. Deploy
 
-1. Deploy the Worker after local validation:npmyarnpnpm
+1. Deploy the Worker after local validation:
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   ```sh
+   cf deploy
+   ```
+
+   Wranglernpmyarnpnpm
 
    ```
    npx wrangler deploy
@@ -721,7 +807,7 @@ Because everything is read from real computed styles, the values reflect what th
 
 Note
 
-`wrangler dev --remote` runs Browser Run against Cloudflare's network. Browser Run is not available in fully local development mode, so use `--remote` when testing locally.
+By default, local development runs Puppeteer against local Chrome. To test against Cloudflare's managed Browser Run service during local development, set `dev: { remote: true }` on `bindings.browser()` in `cloudflare.config.ts`, or run `wrangler dev --remote` (or set `"remote": true` on the browser binding in Wrangler configuration).
 
 ## Related resources
 
@@ -739,5 +825,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/browser-run/how-to/extract-brand-kit/#page","headline":"Extract a brand kit from any website","description":"Use Browser Run and Puppeteer to read a site's real computed styles, colors, fonts, and logo, then return a structured brand kit from a Worker.","url":"https://developers.cloudflare.com/browser-run/how-to/extract-brand-kit/","inLanguage":"en","image":"https://developers.cloudflare.com/browser-run/how-to/extract-brand-kit/og.png?v=caff3fbc452d084f","dateModified":"2026-11-11","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/browser-run/how-to/extract-brand-kit/#page","headline":"Extract a brand kit from any website","description":"Use Browser Run and Puppeteer to read a site's real computed styles, colors, fonts, and logo, then return a structured brand kit from a Worker.","url":"https://developers.cloudflare.com/browser-run/how-to/extract-brand-kit/","inLanguage":"en","image":"https://developers.cloudflare.com/browser-run/how-to/extract-brand-kit/og.png?v=caff3fbc452d084f","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

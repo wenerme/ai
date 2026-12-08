@@ -33,7 +33,15 @@ The `max_size` parameter acts as a soft limit - Hyperdrive may temporarily creat
 
 Hyperdrive manages the connection pool for you, including automatic detection and recovery from most database failovers. In rare cases, you may need to restart the pool manually as a break-glass action — for example, after a database failover where Hyperdrive has not yet cycled its connections to the new primary.
 
-To restart, select your Hyperdrive configuration in the Cloudflare dashboard, go to the **Settings** tab, and select **Restart** under **Danger zone**. Restarting requires the [**Hyperdrive Admin** role](https://developers.cloudflare.com/fundamentals/manage-members/roles/).
+To restart from the Cloudflare dashboard, select your Hyperdrive configuration, go to the **Settings** tab, and select **Restart** under **Danger zone**.
+
+To restart from the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/), run [`cf hyperdrive restart`](https://developers.cloudflare.com/hyperdrive/reference/cli-commands/#cf-hyperdrive-restart):
+
+```sh
+cf hyperdrive restart <HYPERDRIVE_ID>
+```
+
+Restarting requires the [**Hyperdrive Admin** role](https://developers.cloudflare.com/fundamentals/manage-members/roles/).
 
 Restarting drains the existing connection pool and forces Hyperdrive to establish new connections to your origin database. After a restart, the **Settings** tab shows when the configuration was last manually restarted.
 
@@ -79,5 +87,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/hyperdrive/concepts/connection-pooling/#page","headline":"Connection pooling","description":"Hyperdrive maintains a pool of database connections optimally placed to minimize latency for your applications.","url":"https://developers.cloudflare.com/hyperdrive/concepts/connection-pooling/","inLanguage":"en","image":"https://developers.cloudflare.com/hyperdrive/concepts/connection-pooling/og.png?v=2c83cb01ea372008","dateModified":"2026-08-20","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/hyperdrive/concepts/connection-pooling/#page","headline":"Connection pooling","description":"Hyperdrive maintains a pool of database connections optimally placed to minimize latency for your applications.","url":"https://developers.cloudflare.com/hyperdrive/concepts/connection-pooling/","inLanguage":"en","image":"https://developers.cloudflare.com/hyperdrive/concepts/connection-pooling/og.png?v=2c83cb01ea372008","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

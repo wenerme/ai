@@ -63,18 +63,20 @@ You'll also need:
 
 ## 1. Create your project
 
+Create a project from the Wrangler-based Sandbox SDK 0.12 template:
+
 npmyarnpnpm
 
 ```
-npm create cloudflare@latest -- data-pipeline --template=cloudflare/sandbox-sdk/examples/minimal#v0
+npm create cloudflare@latest -- data-pipeline --template=cloudflare/sandbox-sdk/examples/minimal#v0 --no-deploy
 ```
 
 ```
-yarn create cloudflare data-pipeline --template=cloudflare/sandbox-sdk/examples/minimal#v0
+yarn create cloudflare data-pipeline --template=cloudflare/sandbox-sdk/examples/minimal#v0 --no-deploy
 ```
 
 ```
-pnpm create cloudflare@latest data-pipeline --template=cloudflare/sandbox-sdk/examples/minimal#v0
+pnpm create cloudflare@latest data-pipeline --template=cloudflare/sandbox-sdk/examples/minimal#v0 --no-deploy
 ```
 
 ```sh
@@ -83,31 +85,119 @@ cd data-pipeline
 
 ## 2. Configure R2 binding
 
-Add an R2 bucket binding to your `wrangler.json`:
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
 
-*wrangler.jsonjson*
+Cloudflare CLI
 
-```json
-{
-  "name": "data-pipeline",
-  "compatibility_date": "2025-11-09",
-  "durable_objects": {
-    "bindings": [
-      { "name": "Sandbox", "class_name": "Sandbox" }
-    ]
+The template uses Wrangler by default. Install `cf` as a dev dependency so `cloudflare.config.ts` can import `cf/config`:
+
+npmyarnpnpm
+
+```
+npm i -D cf
+```
+
+```
+yarn add -D cf
+```
+
+```
+pnpm add -D cf
+```
+
+Then replace `wrangler.jsonc` with `cloudflare.config.ts`:
+
+Wrangler
+
+The template includes a `wrangler.jsonc` file. Add the `r2_buckets` binding to `wrangler.jsonc` while keeping the template's `containers` and `migrations` entries:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig, defineContainer, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+const sandbox = defineContainer({
+  name: "data-pipeline-sandbox",
+  image: { dockerfile: "./Dockerfile" },
+  instanceType: "lite",
+  maxInstances: 1,
+});
+
+export default defineConfig({
+  worker: {
+  	name: "data-pipeline",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	compatibilityFlags: ["nodejs_compat"],
+  	observability: { enabled: true },
+  	exports: {
+  		Sandbox: exports.durableObject({
+  			storage: "sqlite",
+  			container: sandbox,
+  		}),
+  	},
+  	env: {
+  		Sandbox: bindings.durableObject({
+  			worker: "data-pipeline",
+  			exportName: "Sandbox",
+  		}),
+  		DATA_BUCKET: bindings.r2({ name: "my-data-bucket" }),
+  		AWS_ACCESS_KEY_ID: bindings.secret(),
+  		AWS_SECRET_ACCESS_KEY: bindings.secret(),
+  	},
   },
-  "r2_buckets": [
-    {
-      "binding": "DATA_BUCKET",
-      "bucket_name": "my-data-bucket"
-    }
-  ]
+  containers: [sandbox],
+});
+```
+
+Wrangler
+
+```jsonc
+{
+	"name": "data-pipeline",
+	// Set this to today's date
+	"compatibility_date": "2026-12-08",
+	"durable_objects": {
+		"bindings": [{ "name": "Sandbox", "class_name": "Sandbox" }],
+	},
+	"r2_buckets": [
+		{
+			"binding": "DATA_BUCKET",
+			"bucket_name": "my-data-bucket",
+		},
+	],
 }
 ```
 
-Replace `my-data-bucket` with your R2 bucket name. Create the bucket first in the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/?to=/:account/r2).
+```toml
+name = "data-pipeline"
+# Set this to today's date
+compatibility_date = "2026-12-08"
+
+[[durable_objects.bindings]]
+name = "Sandbox"
+class_name = "Sandbox"
+
+[[r2_buckets]]
+binding = "DATA_BUCKET"
+bucket_name = "my-data-bucket"
+```
+
+Replace `my-data-bucket` in your configuration and in the `mountBucket()` call with the name of the R2 bucket you created.
 
 ## 3. Build the data processor
+
+The template's default image does not include Python. In `Dockerfile`, add `-python` to the existing image tag. Keep the same version number:
+
+```dockerfile
+FROM docker.io/cloudflare/sandbox:0.12.14-python
+```
 
 Replace `src/index.ts` with code that mounts R2 and processes data:
 
@@ -128,7 +218,7 @@ export default {
 
 		if (url.pathname === "/process") {
 			// Process data and save to mounted R2
-			const result = await sandbox.exec("python", {
+			const result = await sandbox.exec("python3", {
 				args: [
 					"-c",
 					`
@@ -239,7 +329,7 @@ export default {
 
 		if (url.pathname === '/process') {
 			// Process data and save to mounted R2
-			const result = await sandbox.exec('python', {
+			const result = await sandbox.exec('python3', {
 				args: ['-c', `
 import json
 import os
@@ -330,29 +420,73 @@ Replace `YOUR_ACCOUNT_ID` in the endpoint URL with your Cloudflare account ID. F
 3. Create a token with **Object Read & Write** permissions
 4. Copy the **Access Key ID** and **Secret Access Key**
 
-**Set up credentials as Worker secrets:**
+**Deploy your Worker and set its secrets:**
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Put `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` in an uncommitted JSON or `.env` file, then [sign in to `cf`](https://developers.cloudflare.com/cf/get-started/#sign-in) and deploy with [`cf deploy --secrets-file`](https://developers.cloudflare.com/cf/projects/#deploy):
 
 ```sh
-npx wrangler secret put AWS_ACCESS_KEY_ID
-# Paste your R2 Access Key ID
-
-npx wrangler secret put AWS_SECRET_ACCESS_KEY
-# Paste your R2 Secret Access Key
+cf deploy --secrets-file <SECRETS_FILE>
 ```
 
-Worker secrets are encrypted and only accessible to your deployed Worker. The SDK automatically detects these credentials when `mountBucket()` is called.
+Wrangler
 
-**Deploy your Worker:**
+Deploy your Worker:
 
-```sh
+npmyarnpnpm
+
+```
 npx wrangler deploy
 ```
 
-After deployment, wrangler outputs your Worker URL (e.g., `https://data-pipeline.yourname.workers.dev`).
+```
+yarn wrangler deploy
+```
+
+```
+pnpm wrangler deploy
+```
+
+Then set the R2 credentials as Worker secrets:
+
+npmyarnpnpm
+
+```
+npx wrangler secret put AWS_ACCESS_KEY_ID
+```
+
+```
+yarn wrangler secret put AWS_ACCESS_KEY_ID
+```
+
+```
+pnpm wrangler secret put AWS_ACCESS_KEY_ID
+```
+
+npmyarnpnpm
+
+```
+npx wrangler secret put AWS_SECRET_ACCESS_KEY
+```
+
+```
+yarn wrangler secret put AWS_SECRET_ACCESS_KEY
+```
+
+```
+pnpm wrangler secret put AWS_SECRET_ACCESS_KEY
+```
+
+After deployment, note your Worker URL (for example, `https://data-pipeline.yourname.workers.dev`).
+
+Worker secrets are encrypted and only accessible to your deployed Worker. The SDK automatically detects these credentials when `mountBucket()` is called.
 
 ## 5. Test the persistence flow
 
-Now test against your deployed Worker. Replace `YOUR_WORKER_URL` with your actual Worker URL:
+Now test against your deployed Worker. Replace `YOUR_WORKER_URL` with your Worker's hostname:
 
 ```sh
 # 1. Process data (saves to R2)
@@ -405,5 +539,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/sdk/tutorials/persistent-storage/#page","headline":"Data persistence with R2","description":"Mount R2 buckets as local filesystem paths with the Sandbox SDK 0.x to persist data across sandbox lifecycles.","url":"https://developers.cloudflare.com/sandbox/sdk/tutorials/persistent-storage/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/sdk/tutorials/persistent-storage/og.png?v=42d5bb0a0353b54c","dateModified":"2026-09-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/sdk/tutorials/persistent-storage/#page","headline":"Data persistence with R2","description":"Mount R2 buckets as local filesystem paths with the Sandbox SDK 0.x to persist data across sandbox lifecycles.","url":"https://developers.cloudflare.com/sandbox/sdk/tutorials/persistent-storage/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/sdk/tutorials/persistent-storage/og.png?v=42d5bb0a0353b54c","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

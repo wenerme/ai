@@ -91,11 +91,11 @@ With Browser Run, browser sessions run on Cloudflare's infrastructure, so your a
 
 You can also use [Cloudflare Queues](https://developers.cloudflare.com/queues/tutorials/web-crawler-with-browser-run/) to process batches of URLs asynchronously, allowing you to crawl at scale without managing queue infrastructure yourself.
 
-Browser sessions open on Cloudflare's global network, close to the incoming request. Browser Run is a [Workers binding](https://developers.cloudflare.com/browser-run/reference/wrangler/#bindings), so it integrates directly with [Durable Objects](https://developers.cloudflare.com/browser-run/how-to/browser-run-with-do/), Queues, and the rest of the Cloudflare developer platform.
+Browser sessions open on Cloudflare's global network, close to the incoming request. Browser Run is a [Workers binding](https://developers.cloudflare.com/browser-run/reference/configuration/#bindings), so it integrates directly with [Durable Objects](https://developers.cloudflare.com/browser-run/how-to/browser-run-with-do/), Queues, and the rest of the Cloudflare developer platform.
 
 ### Does local development support all Browser Run features?
 
-Wrangler uses local Chrome for Browser Run. On first use, Wrangler downloads Chrome if it is not already cached. For offline tests, run a browser test once while online and reuse the cache, or mock the binding.
+Local development (`cf dev` and `wrangler dev`) uses local Chrome for Browser Run. On first use, the local runtime downloads Chrome if it is not already cached. For offline tests, run a browser test once while online and reuse the cache, or mock the binding.
 
 Local development has the following limitations:
 
@@ -104,13 +104,23 @@ Local development has the following limitations:
 
 You can also run Chrome in visible (headful) mode during local development to visually debug your automation scripts (experimental). Set the `X_BROWSER_HEADFUL` environment variable before starting your dev server:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+```sh
+X_BROWSER_HEADFUL=true cf dev
+```
+
+Wrangler
+
 ```sh
 X_BROWSER_HEADFUL=true npx wrangler dev
 ```
 
-Use real headless browser during local development
+Connect to remote Browser Run during local development
 
-To interact with a real headless browser during local development, set `"remote" : true` in the Browser binding configuration. Learn more in our [remote bindings documentation](https://developers.cloudflare.com/workers/local-development/#remote-bindings).
+By default, local development runs Puppeteer, Playwright, CDP, and `.quickAction()` against local Chrome. To connect to Cloudflare's managed Browser Run service instead, set `dev: { remote: true }` on `bindings.browser()` in `cloudflare.config.ts` (or `"remote": true` on the browser binding in Wrangler configuration). For more information, refer to [remote bindings](https://developers.cloudflare.com/workers/local-development/#remote-bindings).
 
 ### How do I render authenticated pages using Quick Actions?
 
@@ -261,5 +271,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/browser-run/faq/#page","headline":"FAQ","description":"Find answers to frequently asked questions about Browser Run, including errors, troubleshooting, and session management.","url":"https://developers.cloudflare.com/browser-run/faq/","inLanguage":"en","image":"https://developers.cloudflare.com/browser-run/faq/og.png?v=8335e3383e705351","dateModified":"2026-11-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/browser-run/faq/#page","headline":"FAQ","description":"Find answers to frequently asked questions about Browser Run, including errors, troubleshooting, and session management.","url":"https://developers.cloudflare.com/browser-run/faq/","inLanguage":"en","image":"https://developers.cloudflare.com/browser-run/faq/og.png?v=8335e3383e705351","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

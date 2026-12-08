@@ -67,7 +67,58 @@ You can check that Docker is running properly by running the `docker info` comma
    ```
 
    Use the `cloudflare/sandbox` tag that matches the `@cloudflare/sandbox` version you installed.
-3. In `wrangler.jsonc`, turn on `nodejs_compat`, add the endpoint and name of the bucket as variables, declare the credentials as secrets, and build the `Dockerfile` as a named image. Replace `<ACCOUNT_ID>` with your Cloudflare account ID:
+3. In your Worker configuration, turn on `nodejs_compat`, add the endpoint and name of the bucket as variables, declare the credentials as secrets, and build the `Dockerfile` as a named image. Replace `<ACCOUNT_ID>` with your Cloudflare account ID:
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   *cloudflare.config.tsts*
+
+
+
+   ```ts
+   import { bindings, defineConfig, defineContainer, exports } from "cf/config";
+   import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+   const myContainer = defineContainer({
+   	name: "sandbox-linux-mycontainer",
+   	schedulingPolicy: "durable-object",
+   	images: {
+   		artifacts: {
+   			dockerfile: "./Dockerfile",
+   		},
+   	},
+   });
+
+   export default defineConfig({
+   	worker: {
+   		name: "sandbox-linux",
+   		entrypoint,
+   		// Set this to today's date
+   		compatibilityDate: "2026-12-08",
+   		compatibilityFlags: ["nodejs_compat"],
+   		observability: {
+   			enabled: true,
+   		},
+   		env: {
+   			S3_ENDPOINT: bindings.text("https://<ACCOUNT_ID>.r2.cloudflarestorage.com"),
+   			S3_BUCKET: bindings.text("sandbox-artifacts"),
+   			S3_ACCESS_KEY_ID: bindings.secret(),
+   			S3_SECRET_ACCESS_KEY: bindings.secret(),
+   		},
+   		exports: {
+   			MyContainer: exports.durableObject({
+   				storage: "sqlite",
+   				container: myContainer,
+   			}),
+   		},
+   	},
+   	containers: [myContainer],
+   });
+   ```
+
+   Wrangler
 
    ```jsonc
    {
@@ -111,8 +162,26 @@ You can check that Docker is running properly by running the `docker info` comma
    dockerfile = "./Dockerfile"
    ```
 
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   `bindings.secret()` adds the secrets to the generated types and makes `cf deploy` require them. To mount a bucket from another S3-compatible service, change `S3_ENDPOINT` and `S3_BUCKET`, and use the credentials for that service.
+
+   Wrangler
+
    `secrets.required` adds the secrets to the generated types and makes `wrangler deploy` fail when they are missing. To mount a bucket from another S3-compatible service, change `S3_ENDPOINT` and `S3_BUCKET`, and use the credentials for that service.
-4. Generate types, then add the Access Key ID and Secret Access Key from the R2 API token as secrets:npmyarnpnpm
+4. Generate types, then provide the Access Key ID and Secret Access Key from your R2 API token as secrets:
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   ```sh
+   cf workers types
+   ```
+
+   Wranglernpmyarnpnpm
 
    ```
    npx wrangler types
@@ -126,7 +195,13 @@ You can check that Docker is running properly by running the `docker info` comma
    pnpm wrangler types
    ```
 
-   npmyarnpnpm
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   Put `S3_ACCESS_KEY_ID` and `S3_SECRET_ACCESS_KEY` in an uncommitted JSON or `.env` file so you can upload them with [`cf deploy --secrets-file`](https://developers.cloudflare.com/cf/projects/#deploy) in Step 10.
+
+   Wranglernpmyarnpnpm
 
    ```
    npx wrangler secret put S3_ACCESS_KEY_ID
@@ -311,7 +386,7 @@ You can check that Docker is running properly by running the `docker info` comma
 
    ```js
    export default {
-   	async fetch(request, env) {
+   	async fetch(request, _env, ctx) {
    		const url = new URL(request.url);
    		const match =
    			/^\/jobs\/([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)(\/digest)?$/.exec(
@@ -323,7 +398,7 @@ You can check that Docker is running properly by running the `docker info` comma
    		}
 
    		const [, job, digest] = match;
-   		const sandbox = env.MY_CONTAINER.getByName(job);
+   		const sandbox = ctx.exports.MyContainer.getByName(job);
 
    		if (digest && request.method === "POST") {
    			return Response.json(await sandbox.digest(job));
@@ -345,7 +420,11 @@ You can check that Docker is running properly by running the `docker info` comma
 
    ```ts
    export default {
-   	async fetch(request: Request, env: Env): Promise<Response> {
+   	async fetch(
+   		request: Request,
+   		_env: Env,
+   		ctx: ExecutionContext,
+   	): Promise<Response> {
    		const url = new URL(request.url);
    		const match = /^\/jobs\/([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)(\/digest)?$/.exec(url.pathname);
 
@@ -354,7 +433,7 @@ You can check that Docker is running properly by running the `docker info` comma
    		}
 
    		const [, job, digest] = match;
-   		const sandbox = env.MY_CONTAINER.getByName(job);
+   		const sandbox = ctx.exports.MyContainer.getByName(job);
 
    		if (digest && request.method === "POST") {
    			return Response.json(await sandbox.digest(job));
@@ -371,7 +450,17 @@ You can check that Docker is running properly by running the `docker info` comma
    ```
 
    Authenticate callers first, so other people cannot run jobs or read their results. For more information, refer to [Sandbox security](https://developers.cloudflare.com/sandbox/concepts/security/#code-can-read-what-you-put-in-its-sandbox).
-10. Deploy your Worker:npmyarnpnpm
+10. Deploy your Worker:
+
+    The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+    Cloudflare CLI
+
+    ```sh
+    cf deploy --secrets-file <SECRETS_FILE>
+    ```
+
+    Wranglernpmyarnpnpm
 
     ```
     npx wrangler deploy
@@ -385,7 +474,20 @@ You can check that Docker is running properly by running the `docker info` comma
     pnpm wrangler deploy
     ```
 
-11. Upload an input file for the job named `ada`, run the job, and read the result from R2. Replace the example hostname with the `workers.dev` URL that Wrangler prints:
+11. Upload an input file for the job named `ada`, run the job, and read the result from R2. Replace the example hostname with the `workers.dev` URL printed by the deploy command:
+
+    The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+    Cloudflare CLI
+
+    ```sh
+    echo "artifact input" > input.txt
+    cf r2 objects put jobs/ada/input.txt --bucket-name sandbox-artifacts --file input.txt
+    curl https://<YOUR_WORKER>.<YOUR_SUBDOMAIN>.workers.dev/jobs/ada/digest --request POST
+    cf r2 objects get jobs/ada/input.sha256 --bucket-name sandbox-artifacts --text
+    ```
+
+    Wrangler
 
     ```sh
     echo "artifact input" > input.txt
@@ -408,7 +510,7 @@ You can check that Docker is running properly by running the `docker info` comma
 
 ## Develop locally
 
-Under `wrangler dev`, the container runs in Docker on your machine, and `S3Gateway` runs in your local Worker. Point the mount at an S3-compatible server on your machine instead of R2. In this example, the server is [MinIO ↗︎](https://min.io/). FUSE needs Docker in a virtual machine, such as Docker Desktop, or rootless Linux Docker with `/dev/fuse`. For more information, refer to [FUSE support](https://developers.cloudflare.com/containers/guides/local-dev/#fuse-support).
+During local development (`cf dev` or `wrangler dev`), the container runs in Docker on your machine, and `S3Gateway` runs in your local Worker. Point the mount at an S3-compatible server on your machine instead of R2. In this example, the server is [MinIO ↗︎](https://min.io/). FUSE needs Docker in a virtual machine, such as Docker Desktop, or rootless Linux Docker with `/dev/fuse`. For more information, refer to [FUSE support](https://developers.cloudflare.com/containers/guides/local-dev/#fuse-support).
 
 1. Start MinIO and create a bucket:
 
@@ -417,7 +519,7 @@ Under `wrangler dev`, the container runs in Docker on your machine, and `S3Gatew
    docker exec minio sh -c "mc alias set local http://localhost:9000 minioadmin minioadmin && mc mb local/sandbox-artifacts"
    ```
 
-2. Create a `.dev.vars` file in your project root. Its values override the variables and secrets under `wrangler dev`:
+2. Create a `.dev.vars` file in your project root. Its values override the declared variables and secrets during local development:
 
    *.dev.varstxt*
 
@@ -429,7 +531,17 @@ Under `wrangler dev`, the container runs in Docker on your machine, and `S3Gatew
    S3_SECRET_ACCESS_KEY=minioadmin
    ```
 
-3. Start the development server:npmyarnpnpm
+3. Start the development server:
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   ```sh
+   cf dev
+   ```
+
+   Wranglernpmyarnpnpm
 
    ```
    npx wrangler dev
@@ -444,6 +556,18 @@ Under `wrangler dev`, the container runs in Docker on your machine, and `S3Gatew
    ```
 
 4. Upload an input file, run the job, and read the result from MinIO:
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   ```sh
+   echo "artifact input" | docker exec --interactive minio mc pipe local/sandbox-artifacts/jobs/ada/input.txt
+   curl http://localhost:5173/jobs/ada/digest --request POST
+   docker exec minio mc cat local/sandbox-artifacts/jobs/ada/input.sha256
+   ```
+
+   Wrangler
 
    ```sh
    echo "artifact input" | docker exec --interactive minio mc pipe local/sandbox-artifacts/jobs/ada/input.txt
@@ -467,5 +591,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/files/mount-an-r2-bucket/#page","headline":"Mount an R2 bucket","description":"Mount a prefix of an R2 bucket in a Linux sandbox without giving the sandbox your credentials.","url":"https://developers.cloudflare.com/sandbox/files/mount-an-r2-bucket/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/files/mount-an-r2-bucket/og.png?v=b6b9fbc310367588","dateModified":"2026-10-22","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/files/mount-an-r2-bucket/#page","headline":"Mount an R2 bucket","description":"Mount a prefix of an R2 bucket in a Linux sandbox without giving the sandbox your credentials.","url":"https://developers.cloudflare.com/sandbox/files/mount-an-r2-bucket/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/files/mount-an-r2-bucket/og.png?v=b6b9fbc310367588","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

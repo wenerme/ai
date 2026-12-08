@@ -60,7 +60,17 @@ For supported Node.js versions, refer to the <a href="https://developers.cloudfl
 
 ## 1. Create the project
 
-1. Create a Worker project:npmyarnpnpm
+1. Create a Worker project:
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   ```sh
+   cf init sandbox-code-interpreter
+   ```
+
+   Wranglernpmyarnpnpm
 
    ```
    npm create cloudflare@latest -- sandbox-code-interpreter --category=hello-world --type=hello-world --lang=ts --no-deploy --no-git --no-agents
@@ -98,7 +108,38 @@ For supported Node.js versions, refer to the <a href="https://developers.cloudfl
    bun add agents ai @ai-sdk/provider zod
    ```
 
-4. Replace `wrangler.jsonc` to add a Workers AI binding and a Worker Loader binding:
+4. Replace your Worker configuration to add a Workers AI binding and a Worker Loader binding:
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   *cloudflare.config.tsts*
+
+
+
+   ```ts
+   import { bindings, defineConfig } from "cf/config";
+   import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+   export default defineConfig({
+   	worker: {
+   		name: "sandbox-code-interpreter",
+   		entrypoint,
+   		// Set this to today's date
+   		compatibilityDate: "2026-12-08",
+   		observability: {
+   			enabled: true,
+   		},
+   		env: {
+   			AI: bindings.ai(),
+   			LOADER: bindings.workerLoader(),
+   		},
+   	},
+   });
+   ```
+
+   Wrangler
 
    ```jsonc
    {
@@ -106,7 +147,7 @@ For supported Node.js versions, refer to the <a href="https://developers.cloudfl
    	"name": "sandbox-code-interpreter",
    	"main": "src/index.ts",
    	// Set this to today's date
-   	"compatibility_date": "2026-11-25",
+   	"compatibility_date": "2026-12-08",
    	"observability": {
    		"enabled": true,
    	},
@@ -127,7 +168,7 @@ For supported Node.js versions, refer to the <a href="https://developers.cloudfl
    name = "sandbox-code-interpreter"
    main = "src/index.ts"
    # Set this to today's date
-   compatibility_date = "2026-11-25"
+   compatibility_date = "2026-12-08"
    upload_source_maps = true
 
    [observability]
@@ -141,7 +182,17 @@ For supported Node.js versions, refer to the <a href="https://developers.cloudfl
    ```
 
    `AI` calls Workers AI models. `LOADER` creates Dynamic Workers at runtime.
-5. Generate types for the bindings:npmyarnpnpm
+5. Generate types for the bindings:
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   ```sh
+   cf workers types
+   ```
+
+   Wranglernpmyarnpnpm
 
    ```
    npx wrangler types
@@ -166,7 +217,7 @@ const timeoutMs = 5_000;
 
 export async function runJavaScript(env, code) {
 	const sandbox = env.LOADER.load({
-		compatibilityDate: "2026-11-25",
+		compatibilityDate: "2026-12-08",
 		mainModule: "code.js",
 		modules: {
 			"code.js": `
@@ -227,7 +278,7 @@ const timeoutMs = 5_000;
 
 export async function runJavaScript(env: Env, code: string): Promise<Output> {
 	const sandbox = env.LOADER.load({
-		compatibilityDate: "2026-11-25",
+		compatibilityDate: "2026-12-08",
 		mainModule: "code.js",
 		modules: {
 			"code.js": `
@@ -451,11 +502,21 @@ export default {
 
 If the code throws, exceeds the CPU time limit or the timeout, or calls `fetch()`, `execute()` returns the error message instead of failing the request. The model reads the error and can fix its code.
 
-The Worker validates the request body with Zod before it calls the model. If a Workers AI request fails, for example because of a [rate limit](https://developers.cloudflare.com/workers-ai/platform/limits/), the Worker logs the error and responds with `502` and the code that already ran. `observability` in `wrangler.jsonc` keeps those logs in [Workers Logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/).
+The Worker validates the request body with Zod before it calls the model. If a Workers AI request fails, for example because of a [rate limit](https://developers.cloudflare.com/workers-ai/platform/limits/), the Worker logs the error and responds with `502` and the code that already ran. `observability` in your Worker configuration keeps those logs in [Workers Logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/).
 
 ## 4. Test locally
 
-1. Start a local development server:npmyarnpnpm
+1. Start a local development server:
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   ```sh
+   cf dev
+   ```
+
+   Wranglernpmyarnpnpm
 
    ```
    npx wrangler dev
@@ -469,8 +530,20 @@ The Worker validates the request body with Zod before it calls the model. If a W
    pnpm wrangler dev
    ```
 
-   During `wrangler dev`, the Dynamic Worker runs locally. Workers AI requests always run on Cloudflare and count toward your [Workers AI usage](https://developers.cloudflare.com/workers-ai/platform/pricing/).
-2. POST a question to the URL Wrangler prints. The default is `http://localhost:8787`:
+   During local development, the Dynamic Worker runs locally. Workers AI requests always run on Cloudflare and count toward your [Workers AI usage](https://developers.cloudflare.com/workers-ai/platform/pricing/).
+2. The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   POST a question to the URL `cf dev` prints. The default is `http://localhost:5173`:
+
+   ```sh
+   curl http://localhost:5173 --json '{"question":"How many prime numbers are there below 100,000?"}'
+   ```
+
+   Wrangler
+
+   POST a question to the URL Wrangler prints. The default is `http://localhost:8787`:
 
    ```sh
    curl http://localhost:8787 --json '{"question":"How many prime numbers are there below 100,000?"}'
@@ -493,6 +566,16 @@ The Worker validates the request body with Zod before it calls the model. If a W
    The model writes different code and wording each time. `result` is `9592`.
 3. Ask a question that needs sorting:
 
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   ```sh
+   curl http://localhost:5173 --json '{"question":"Sort these words by length, then alphabetically: pear, fig, banana, kiwi, apple, date."}'
+   ```
+
+   Wrangler
+
    ```sh
    curl http://localhost:8787 --json '{"question":"Sort these words by length, then alphabetically: pear, fig, banana, kiwi, apple, date."}'
    ```
@@ -505,7 +588,17 @@ Caution
 
 The Worker does not authenticate requests. Anyone with the URL can send questions and use your Workers AI allowance. Authenticate callers before you share the URL. For more information, refer to [Sandbox security](https://developers.cloudflare.com/sandbox/concepts/security/).
 
-1. Deploy your Worker:npmyarnpnpm
+1. Deploy your Worker:
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   ```sh
+   cf deploy
+   ```
+
+   Wranglernpmyarnpnpm
 
    ```
    npx wrangler deploy
@@ -519,7 +612,7 @@ The Worker does not authenticate requests. Anyone with the URL can send question
    pnpm wrangler deploy
    ```
 
-2. POST a question to the `workers.dev` URL Wrangler prints:
+2. POST a question to the `workers.dev` URL printed by the deploy command:
 
    ```sh
    curl https://sandbox-code-interpreter.<YOUR_SUBDOMAIN>.workers.dev --json '{"question":"How many prime numbers are there below 100,000?"}'
@@ -543,5 +636,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/get-started/build-an-ai-code-interpreter/#page","headline":"Build an AI code interpreter","description":"Let a Workers AI model write JavaScript and run it in a Dynamic Worker sandbox.","url":"https://developers.cloudflare.com/sandbox/get-started/build-an-ai-code-interpreter/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/get-started/build-an-ai-code-interpreter/og.png?v=7b150c445b3ba3bc","dateModified":"2026-10-21","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/get-started/build-an-ai-code-interpreter/#page","headline":"Build an AI code interpreter","description":"Let a Workers AI model write JavaScript and run it in a Dynamic Worker sandbox.","url":"https://developers.cloudflare.com/sandbox/get-started/build-an-ai-code-interpreter/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/get-started/build-an-ai-code-interpreter/og.png?v=7b150c445b3ba3bc","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

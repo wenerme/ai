@@ -29,7 +29,37 @@ Use a per-Workflow concurrency limit to:
 
 ### Set a per-Workflow concurrency limit
 
-Configure `limit` within the `concurrency` property of your Workflow definition in your Wrangler configuration, then deploy your Worker:
+Configure `limit` within the `concurrency` property of your Workflow definition in your configuration file, then deploy your Worker:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { defineConfig, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "my-worker",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	exports: {
+  		MyWorkflow: exports.workflow({
+  			name: "my-workflow",
+  			concurrency: {
+  				limit: 10,
+  			},
+  		}),
+  	},
+  },
+});
+```
+
+Wrangler
 
 ```jsonc
 {
@@ -58,17 +88,25 @@ class_name = "MyWorkflow"
 
 With this configuration, no more than 10 instances of `MyWorkflow` run at once, no matter how many you create.
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+For all fields on `exports.workflow()`, refer to [Declare exports](https://developers.cloudflare.com/cf/projects/cloudflare-config/#declare-exports).
+
+Wrangler
+
 You can also set `concurrency` on a Workflow declared in [`exports`](https://developers.cloudflare.com/workflows/build/workers-api/#declare-workflows-in-exports). For all the fields, refer to the [Wrangler configuration reference](https://developers.cloudflare.com/workers/wrangler/configuration/#workflows).
+
+Concurrency limits require Wrangler 4.127.0 or above.
 
 `limit` must be a positive integer, and cannot be higher than your account's concurrency limit. A Workflow's concurrency limit can only make it more restrictive. It does not raise your account limit.
 
 When you choose a limit, count instances that sleep or retry briefly as using a slot while they wait.
 
-Concurrency limits require Wrangler 4.127.0 or above.
-
 Note
 
-`concurrency` cannot be combined with `script_name`. If you bind to a Workflow defined in another Worker, set `concurrency` on the Worker that defines the Workflow.
+If you bind to a Workflow defined in another Worker, set `concurrency` on the Worker that defines the Workflow (`concurrency` cannot be combined with `script_name` in Wrangler).
 
 Concurrency limits are not applied in local development.
 
@@ -85,6 +123,14 @@ Concurrency limits are not applied in local development.
 ### Change or remove a per-Workflow concurrency limit
 
 To change the limit, update `concurrency.limit` and redeploy your Worker.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+To remove the limit, remove `concurrency` from `exports.workflow()` in `cloudflare.config.ts` and run `cf deploy`.
+
+Wrangler
 
 To remove the limit, remove `concurrency` from your Wrangler configuration and run `wrangler deploy`.
 
@@ -106,5 +152,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workflows/build/concurrency-limits/#page","headline":"Concurrency limits","description":"Cap how many instances of a single Workflow run at the same time, and learn how per-Workflow limits interact with your account's concurrency limit.","url":"https://developers.cloudflare.com/workflows/build/concurrency-limits/","inLanguage":"en","image":"https://developers.cloudflare.com/workflows/build/concurrency-limits/og.png?v=12eb5d7570954de1","dateModified":"2026-11-10","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workflows/build/concurrency-limits/#page","headline":"Concurrency limits","description":"Cap how many instances of a single Workflow run at the same time, and learn how per-Workflow limits interact with your account's concurrency limit.","url":"https://developers.cloudflare.com/workflows/build/concurrency-limits/","inLanguage":"en","image":"https://developers.cloudflare.com/workflows/build/concurrency-limits/og.png?v=12eb5d7570954de1","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

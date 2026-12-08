@@ -341,7 +341,7 @@ These events track chat message lifecycle, client-side tool interactions, and Th
 
 | Type | Payload | When |
 | --- | --- | --- |
-| `chat:request:failed` | `{ requestId?, stage, messagesPersisted?, error }` | A Think chat request fails while parsing, persisting, running, or streaming |
+| `chat:request:failed` | `{ requestId?, stage, messagesPersisted?, error }` | A Think chat request fails while parsing, persisting, running, or streaming. `AIChatAgent` emits it when a reply's stream fails |
 | `chat:recovery:detected` | `{ incidentId, requestId, attempt, maxAttempts, recoveryKind }` | An interrupted chat fiber is first observed |
 | `chat:recovery:attempt` | `{ incidentId, requestId, attempt, maxAttempts, recoveryKind }` | The framework begins a recovery attempt |
 | `chat:recovery:scheduled` | `{ incidentId, requestId, attempt, maxAttempts, recoveryKind }` | A retry or continuation callback is scheduled |
@@ -358,12 +358,13 @@ These events track chat message lifecycle, client-side tool interactions, and Th
 | Type | Payload | When |
 | --- | --- | --- |
 | `chat:context:compacted` | `{ reason, shortened, requestId?, attempt? }` | Think compacts the session to handle a context-window overflow. `reason` is `"proactive"` (the `contextOverflow.proactive` guard fired before a step) or `"reactive"` (`contextOverflow.reactive` fired after an overflow). `shortened` is whether compaction actually reduced history — `false` means a retry would overflow again. Refer to [Context-window overflow recovery](https://developers.cloudflare.com/agents/harnesses/think/recovery/#context-window-overflow-recovery). |
+| `chat:continuation:dropped` | `{ requestId, reason, stoppedRequestId? }` | `AIChatAgent` or Think dropped an auto-continuation that a tool result or approval scheduled. `reason` is `"answered"` (the reply it would continue already has its answer), `"moved_on"` (a newer message follows that reply), `"stopped"` (it was stopped before it ran), or `"awaiting_client"` (the reply still waits on a client for another tool result or approval). `requestId` is the continuation's ID, or `null` when no continuation had been started for the result: a stop dropped it, or it was an answer to an older reply (`"moved_on"`). `stoppedRequestId` is the turn whose stop dropped it. The tool result stays in the transcript. Think's continuation after `approveExecution()` or `rejectExecution()` is never dropped as `"answered"` or `"moved_on"`. |
 
 ### Transcript events
 
 | Type | Payload | When |
 | --- | --- | --- |
-| `chat:transcript:repaired` | `{ requestId?, removedToolCalls, normalizedInputs, toolCallIds? }` | Think repairs a persisted transcript before sending it to the provider. `removedToolCalls` counts orphaned tool calls healed; `normalizedInputs` counts stringified or missing tool inputs repaired |
+| `chat:transcript:repaired` | `{ requestId?, removedToolCalls, normalizedInputs, toolCallIds?, removedReasoningParts?, removedMessages? }` | Think repairs a persisted transcript before sending it to the provider. `removedToolCalls` counts orphaned tool calls healed. `normalizedInputs` counts stringified or missing tool inputs repaired. `removedReasoningParts` counts reasoning parts removed from the end of assistant messages. `removedMessages` holds each assistant message removed because nothing was left without that reasoning, as it was stored |
 
 ### Fiber events
 
@@ -419,6 +420,9 @@ These events come from the Lifecycle job queue, on any Durable Object that insta
 | --- | --- | --- |
 | `job:slow_dispatch` | `{ capability, fn, id, thresholdMs }` | A job's `onJob` dispatch has run longer than its threshold. Long dispatches delay every other job on the object |
 | `job:backlog_warning` | `{ capability, count }` | One capability has many due jobs in a single alarm cycle, usually because one-shot jobs are pushed without a stable ID |
+| `job:exhausted` | `{ capability, fn, id, attempts }` | A job's attempts that ended with the isolate reached the limit |
+| `job:hold_limit` | `{ capability, fn, id, heldForMs }` | A job kept failing with transient platform errors for 15 minutes and goes to `onJobError()` |
+| `job:owner_missing` | `{ capability, fn, id }` | A due job's owner is not installed (reported once per owner in an isolate) |
 | `alarm:memory_limit_reset` | `{ strikes, limit, sealed, error }` | An alarm hit the memory limit. `sealed` is `true` once the strike limit is reached |
 
 ### Workflow events
@@ -471,5 +475,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/runtime/observability/diagnostics-channels/#page","headline":"Diagnostics channels","description":"Subscribe to structured events from the Lifecycle, its capabilities, and the Agent class, including RPC calls, schedules, jobs, and MCP connections.","url":"https://developers.cloudflare.com/agents/runtime/observability/diagnostics-channels/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/runtime/observability/diagnostics-channels/og.png?v=540fccc9d492b2ec","dateModified":"2026-10-29","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/runtime/observability/diagnostics-channels/#page","headline":"Diagnostics channels","description":"Subscribe to structured events from the Lifecycle, its capabilities, and the Agent class, including RPC calls, schedules, jobs, and MCP connections.","url":"https://developers.cloudflare.com/agents/runtime/observability/diagnostics-channels/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/runtime/observability/diagnostics-channels/og.png?v=540fccc9d492b2ec","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

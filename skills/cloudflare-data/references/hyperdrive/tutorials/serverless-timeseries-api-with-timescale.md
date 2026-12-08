@@ -19,12 +19,12 @@ image: https://developers.cloudflare.com/hyperdrive/tutorials/serverless-timeser
 
 In this tutorial, you will learn to build an API on Workers which will ingest and query time-series data stored in [Timescale ↗︎](https://www.timescale.com/) (they make PostgreSQL faster in the cloud).
 
-You will create and deploy a Worker function that exposes API routes for ingesting data, and use [Hyperdrive ↗︎](https://developers.cloudflare.com/hyperdrive/) to proxy your database connection from the edge and maintain a connection pool to prevent us having to make a new database connection on every request.
+You will create and deploy a Worker function that exposes API routes for ingesting data, and use [Hyperdrive](https://developers.cloudflare.com/hyperdrive/) to proxy your database connection from the edge and maintain a connection pool to prevent us having to make a new database connection on every request.
 
 You will learn how to:
 
 - Build and deploy a Cloudflare Worker.
-- Use Worker secrets with the Wrangler CLI.
+- Create and bind a Hyperdrive configuration from the CLI.
 - Deploy a Timescale database service.
 - Connect your Worker to your Timescale database service with Hyperdrive.
 - Query your new API.
@@ -34,6 +34,18 @@ You can learn more about Timescale by reading their [documentation ↗︎](https
 ---
 
 ## 1. Create a Worker project
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Run the following command to create a Worker project with [`cf`](https://developers.cloudflare.com/cf/):
+
+```sh
+cf init timescale-api
+```
+
+Wrangler
 
 Run the following command to create a Worker project from the command line:
 
@@ -59,8 +71,6 @@ For setup, select the following options:
 - For *Do you want to use git for version control?*, choose `Yes`.
 - For *Do you want to add an AGENTS.md file to help AI coding tools understand Cloudflare APIs?*, choose `Yes`.
 - For *Do you want to deploy your application?*, choose `No` (we will be making some changes before deploying).
-
-Make note of the URL that your application was deployed to. You will be using it when you configure your GitHub webhook.
 
 Change into the directory you just created for your Worker project:
 
@@ -139,17 +149,63 @@ To create a new Hyperdrive instance you will need:
 - Your **SERVICEURL** from [step 2](https://developers.cloudflare.com/hyperdrive/tutorials/serverless-timeseries-api-with-timescale/#2-prepare-your-timescale-service).
 - A name for your Hyperdrive service. For this tutorial, you will use **hyperdrive**.
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Run `cf hyperdrive create` with the host, port, database name, username, and password from your Timescale **SERVICEURL**:
+
+```sh
+cf hyperdrive create \
+  --name hyperdrive \
+  --origin-scheme postgres \
+  --origin-host <TIMESCALE_HOST> \
+  --origin-port <TIMESCALE_PORT> \
+  --origin-database <TIMESCALE_DATABASE> \
+  --origin-user tsdbadmin \
+  --origin-password <YOUR_PASSWORD>
+```
+
+Wrangler
+
 Hyperdrive uses the `create` command with the `--connection-string` argument to pass this information. Run it as follows:
 
 ```sh
-npx wrangler hyperdrive create hyperdrive --connection-string="SERVICEURL"
+npx wrangler hyperdrive create hyperdrive --connection-string="<SERVICEURL>"
 ```
 
 Note
 
 Hyperdrive will attempt to connect to your database with the provided credentials to verify they are correct before creating a configuration. If you encounter an error when attempting to connect, refer to Hyperdrive's [troubleshooting documentation](https://developers.cloudflare.com/hyperdrive/observability/troubleshooting/) to debug possible causes.
 
-This command outputs your Hyperdrive ID. You can now bind your Hyperdrive configuration to your Worker in your Wrangler configuration by replacing the content with the following:
+This command outputs your Hyperdrive ID. You can now bind your Hyperdrive configuration to your Worker in your Worker configuration file by replacing the content with the following:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "timescale-api",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	env: {
+  		HYPERDRIVE: bindings.hyperdrive({
+  			id: "<YOUR_HYPERDRIVE_ID>",
+  		}),
+  	},
+  },
+});
+```
+
+Wrangler
 
 ```jsonc
 {
@@ -158,14 +214,14 @@ This command outputs your Hyperdrive ID. You can now bind your Hyperdrive config
 	"main": "src/index.ts",
 	"upload_source_maps": true,
 	// Set this to today's date
-	"compatibility_date": "2026-11-25",
+	"compatibility_date": "2026-12-08",
 	"compatibility_flags": [
 		"nodejs_compat"
 	],
 	"hyperdrive": [
 		{
 			"binding": "HYPERDRIVE",
-			"id": "your-id-here"
+			"id": "<YOUR_HYPERDRIVE_ID>"
 		}
 	]
 }
@@ -177,12 +233,12 @@ name = "timescale-api"
 main = "src/index.ts"
 upload_source_maps = true
 # Set this to today's date
-compatibility_date = "2026-11-25"
+compatibility_date = "2026-12-08"
 compatibility_flags = [ "nodejs_compat" ]
 
 [[hyperdrive]]
 binding = "HYPERDRIVE"
-id = "your-id-here"
+id = "<YOUR_HYPERDRIVE_ID>"
 ```
 
 Install the Postgres driver into your Worker project:
@@ -278,11 +334,31 @@ export default {
 
 Run the following command to redeploy your Worker:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
 ```sh
+cf deploy
+```
+
+Wrangler
+
+npmyarnpnpm
+
+```
 npx wrangler deploy
 ```
 
-Your application is now live and accessible at `timescale-api.<YOUR_SUBDOMAIN>.workers.dev`. The exact URI will be shown in the output of the wrangler command you just ran.
+```
+yarn wrangler deploy
+```
+
+```
+pnpm wrangler deploy
+```
+
+Your application is now live and accessible at `timescale-api.<YOUR_SUBDOMAIN>.workers.dev`. The exact URI will be shown in the output of the deploy command.
 
 After deploying, you can interact with your Timescale IoT readings database using your Cloudflare Worker. Connection from the edge will be faster because you are using Cloudflare Hyperdrive to connect from the edge.
 
@@ -345,5 +421,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/hyperdrive/tutorials/serverless-timeseries-api-with-timescale/#page","headline":"Create a serverless, globally distributed time-series API with Timescale","description":"In this tutorial, you will learn to build an API on Workers which will ingest and query time-series data stored in Timescale.","url":"https://developers.cloudflare.com/hyperdrive/tutorials/serverless-timeseries-api-with-timescale/","inLanguage":"en","image":"https://developers.cloudflare.com/hyperdrive/tutorials/serverless-timeseries-api-with-timescale/og.png?v=70b6e9c5311de92c","dateModified":"2026-10-12","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["PostgreSQL","TypeScript","SQL"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/hyperdrive/tutorials/serverless-timeseries-api-with-timescale/#page","headline":"Create a serverless, globally distributed time-series API with Timescale","description":"In this tutorial, you will learn to build an API on Workers which will ingest and query time-series data stored in Timescale.","url":"https://developers.cloudflare.com/hyperdrive/tutorials/serverless-timeseries-api-with-timescale/","inLanguage":"en","image":"https://developers.cloudflare.com/hyperdrive/tutorials/serverless-timeseries-api-with-timescale/og.png?v=70b6e9c5311de92c","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["PostgreSQL","TypeScript","SQL"]}
 ```

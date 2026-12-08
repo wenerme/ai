@@ -119,7 +119,7 @@ Your account must have a [Zero Trust subscription](https://developers.cloudflare
    cf zero-trust cws policies create \
      --name restrict-r2-public-access \
      --filter 'application.name == "Cloudflare" and application.service == "r2" and application.operation == "r2-put-bucket-public-policy"' \
-     --rego-source @cf-r2-no-public-access.rego \
+     --rego-source="$(cat cf-r2-no-public-access.rego)" \
      --entrypoint valid
    ```
 
@@ -289,13 +289,13 @@ Your account must have a [Zero Trust subscription](https://developers.cloudflare
     First, confirm the policy permits turning off public access:
 
     ```sh
-    cf r2 buckets domains managed update cws-r2-guardrails-demo --enabled false
+    cf r2 buckets domains managed replace cws-r2-guardrails-demo --enabled false
     ```
 
     This request should succeed. Then attempt to turn on public access:
 
     ```sh
-    cf r2 buckets domains managed update cws-r2-guardrails-demo --enabled true
+    cf r2 buckets domains managed replace cws-r2-guardrails-demo --enabled true
     ```
 
     The request should fail with HTTP status `403` and a `CWS.Error` response. Check the managed-domain result again to confirm public access remains off.
@@ -328,5 +328,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/get-started/#page","headline":"Get started","description":"Run a Cloud Workload Security proxy locally and test a policy that prevents public access to an R2 bucket.","url":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/get-started/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/get-started/og.png?v=a03497584ce80063","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/get-started/#page","headline":"Get started","description":"Run a Cloud Workload Security proxy locally and test a policy that prevents public access to an R2 bucket.","url":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/get-started/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/get-started/og.png?v=a03497584ce80063","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

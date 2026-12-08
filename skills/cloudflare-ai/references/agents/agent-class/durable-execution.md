@@ -117,7 +117,7 @@ class MyAgent extends Agent {
 
 `keepAlive` prevents eviction but does nothing about recovery. If the agent *is* evicted despite the heartbeat (code update, alarm timeout, resource limit), any in-progress work is lost.
 
-`runFiber` calls `keepAlive` internally *and* persists the work in SQLite so it can be recovered. Use `keepAlive` alone when the work is cheap to redo or does not need checkpointing. Use `runFiber` when the work is expensive and you need to resume from where you left off.
+`runFiber` keeps the agent alive the same way (its own recovery alarm fires every `keepAliveIntervalMs` while the fiber runs) *and* persists the work in SQLite so it can be recovered. Use `keepAlive` alone when the work is cheap to redo or does not need checkpointing. Use `runFiber` when the work is expensive and you need to resume from where you left off.
 
 | Scenario | Use |
 | --- | --- |
@@ -186,13 +186,13 @@ type FiberRecoveryContext = {
 ```txt
 runFiber("work", fn)
   ├─ Persist recovery metadata
-  ├─ keepAlive() — heartbeat starts
+  ├─ Arm the recovery alarm — it fires every keepAliveIntervalMs while fibers run
   ├─ Execute fn(ctx)
   │    ├─ ctx.stash(data) → persist snapshot
   │    ├─ ctx.stash(data) → persist snapshot
   │    └─ return result
   ├─ Delete recovery metadata
-  ├─ keepAlive dispose — heartbeat stops
+  ├─ Cancel the recovery alarm once no fiber runs and no row is left
   └─ Return result to caller
 ```
 
@@ -202,9 +202,9 @@ runFiber("work", fn)
 [DO evicted — all in-memory state lost]
 
   On next activation:
-  ├─ Request/connection → onStart() → check for orphaned fibers  [primary path]
+  ├─ Request/connection → startup recovery scan, before onStart()  [primary path]
   │  OR
-  ├─ Persisted alarm fires → housekeeping check                   [fallback path]
+  ├─ The persisted recovery alarm fires → recovery scan            [fallback path]
 
   Recovery:
   ├─ Load interrupted fibers from storage
@@ -212,6 +212,8 @@ runFiber("work", fn)
   │    ├─ Parse snapshot from JSON
   │    ├─ Call onFiberRecovered(ctx)
   │    └─ Delete recovery metadata after successful recovery
+  ├─ A row whose hook threw stays; the next scan retries it, the wait
+  │  doubling after each scan that recovered nothing (at most 5 minutes)
   └─ If onFiberRecovered calls runFiber() again → new fiber, normal execution
 ```
 
@@ -221,7 +223,7 @@ Both recovery paths call the same hook. The alarm path is critical for backgroun
 
 Fibers also work inside sub-agents. The fiber row and snapshots are stored in the sub-agent's own SQLite database, and `onFiberRecovered()` runs with the sub-agent as `this`.
 
-Sub-agents do not have independent alarm slots, so the top-level parent owns the physical heartbeat. When a sub-agent starts a fiber, the parent tracks enough metadata to route recovery checks back into the owning sub-agent, even if the child has no client connection or incoming RPC.
+Sub-agents do not have independent alarm slots, so the top-level parent owns the physical alarm. While a sub-agent has a fiber running or an interrupted fiber left, the parent keeps a copy of the sub-agent's recovery alarm. When it fires, the parent routes the recovery scan into that sub-agent, even with no client connection or incoming RPC.
 
 This keeps recovery local to the child while preserving the single physical alarm slot owned by the parent. A recovered continuation can use `schedule()` from inside the facet; the parent owns the physical alarm and routes the callback back to the child.
 
@@ -410,7 +412,7 @@ Key points:
 
 ## Concurrent fibers
 
-Multiple fibers can run at the same time. Each has its own row in SQLite with its own snapshot, and each calls `keepAlive()` independently (ref-counted, so the DO stays alive until all fibers complete).
+Multiple fibers can run at the same time. Each has its own row in SQLite with its own snapshot. They share one recovery alarm, which keeps the Durable Object alive until all fibers complete.
 
 ```ts
 void this.runFiber("fetch-data", async (ctx) => {
@@ -430,13 +432,13 @@ In `wrangler dev`, fiber recovery works identically to production. SQLite and al
 1. Start your agent and trigger a fiber ( `runFiber`)
 2. Kill the wrangler process (Ctrl-C or SIGKILL)
 3. Restart wrangler
-4. Recovery fires automatically — via `onStart()` if a request arrives, or via the persisted alarm if no clients connect
+4. Recovery fires automatically: at startup (before `onStart()`) when a request arrives, or through the persisted alarm if no clients connect
 
 ## API reference
 
 ### runFiber(name, fn)
 
-Execute a durable fiber. The fiber is registered in SQLite before `fn` runs and deleted after it completes (or throws). `keepAlive()` is held for the duration.
+Execute a durable fiber. The fiber is registered in SQLite before `fn` runs and deleted after it completes (or throws). The recovery alarm keeps the agent alive for the duration.
 
 - **`name`** — identifier for the fiber, used in `onFiberRecovered` to distinguish fiber types. Not unique — multiple fibers can share a name.
 - **`fn`** — async function receiving a `FiberContext`. Closures work naturally ( `this` and local variables are captured).
@@ -514,5 +516,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/agent-class/durable-execution/#page","headline":"Durable execution with fibers","description":"Run work that survives Durable Object eviction with runFiber(), startFiber(), keepAlive(), and crash recovery.","url":"https://developers.cloudflare.com/agents/agent-class/durable-execution/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/agent-class/durable-execution/og.png?v=a2889c46d9e8ecae","dateModified":"2026-10-27","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["AI"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/agent-class/durable-execution/#page","headline":"Durable execution with fibers","description":"Run work that survives Durable Object eviction with runFiber(), startFiber(), keepAlive(), and crash recovery.","url":"https://developers.cloudflare.com/agents/agent-class/durable-execution/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/agent-class/durable-execution/og.png?v=a2889c46d9e8ecae","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["AI"]}
 ```

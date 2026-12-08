@@ -198,6 +198,22 @@ The runtime receives `GEMINI_ENVIRONMENT_KEY` inside the container. Treat it as 
 
 ### Add or update secrets
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+After deployment, use `cf workers secrets bulk-edit` to add or replace secrets on the deployed Worker in a single version. Put `GEMINI_ENVIRONMENT_KEY` and `CLOUDFLARE_DISPATCH_SECRET` in an uncommitted JSON file under a top-level `secrets` object. Map each secret name to `{"name": "<SECRET_NAME>", "type": "secret_text", "text": "<VALUE>"}` and pass the file to `--file`:
+
+```sh
+cf workers secrets bulk-edit \
+	--worker gemini-api-self-hosted-cloudflare \
+	--file "<SECRETS_FILE>.json"
+```
+
+This creates a new Worker version and deploys it immediately. Replace `gemini-api-self-hosted-cloudflare` if your deployed Worker uses a different name. Keep the dispatch secret in your calling application in sync with the Worker secret. For more information, refer to [Secrets](https://developers.cloudflare.com/workers/configuration/secrets/).
+
+Wrangler
+
 After deployment, use `wrangler secret put` to add a secret or replace its value. Run these commands from the project directory containing your deployed Worker's Wrangler configuration:
 
 npm
@@ -251,5 +267,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/coding-agents/gemini-managed-agents/#page","headline":"Run Gemini API managed agents in a sandbox","description":"Run Gemini API managed agent file and shell tools in a Linux sandbox on Cloudflare Containers with Bring Your Own Sandbox.","url":"https://developers.cloudflare.com/sandbox/coding-agents/gemini-managed-agents/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/coding-agents/gemini-managed-agents/og.png?v=217a923f04d376de","dateModified":"2026-11-28","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["AI"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/coding-agents/gemini-managed-agents/#page","headline":"Run Gemini API managed agents in a sandbox","description":"Run Gemini API managed agent file and shell tools in a Linux sandbox on Cloudflare Containers with Bring Your Own Sandbox.","url":"https://developers.cloudflare.com/sandbox/coding-agents/gemini-managed-agents/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/coding-agents/gemini-managed-agents/og.png?v=217a923f04d376de","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["AI"]}
 ```

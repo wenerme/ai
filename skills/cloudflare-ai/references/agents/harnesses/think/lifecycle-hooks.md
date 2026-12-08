@@ -33,7 +33,7 @@ Think owns the `streamText` call and provides hooks at each stage of the chat tu
 | `onChunk(ctx)` | Per streaming chunk | void | yes |
 | `onChatResponse(result)` | After turn completes and message is persisted | void | yes |
 | `onChatError(error, ctx?)` | On error during a turn | error to propagate | no |
-| `classifyChatError(error, ctx?)` | On a turn error, when `contextOverflow.reactive` is enabled | `ChatErrorClassification` or void | no |
+| `classifyChatError(error, ctx?)` | When a turn errors, to choose retry, compaction, or failure | `ChatErrorClassification` or void | no |
 
 ## Execution order
 
@@ -72,9 +72,29 @@ beforeTurn(ctx: TurnContext): TurnConfig | void | Promise<TurnConfig | void>
 | `system` | `string` | Assembled system prompt (`getSystemPrompt()` override, then context blocks) |
 | `messages` | `ModelMessage[]` | Assembled model messages (truncated, pruned) |
 | `tools` | `ToolSet` | Merged tool set (workspace + getTools + session + extensions + MCP + client) |
-| `model` | `LanguageModel` | The model from `getModel()` |
+| `model` | `LanguageModel` | The resolved model (a string from `getModel()` is already resolved here) |
 | `continuation` | `boolean` | Whether this is a continuation turn (auto-continue after tool result) |
 | `body` | `Record<string, unknown>` | Custom body fields from the client request |
+| `requestId` | `string \| undefined` | The request this turn runs for. Refer to [Turn identity](#turn-identity) |
+| `trigger` | `TurnTrigger \| undefined` | What admitted the turn, such as `"ws-chat"`, `"rpc"`, or `"submission"` |
+| `abortSignal` | `AbortSignal \| undefined` | Aborts when the turn is cancelled. Pass it to I/O the hook awaits |
+| `messenger` | `MessengerContext \| undefined` | The messenger thread this turn answers, fixed when the turn was admitted. Refer to [Messengers](https://developers.cloudflare.com/agents/harnesses/think/messengers/#messenger-context) |
+
+### Turn identity
+
+Every turn has a request ID. `beforeTurn`, `beforeToolCall`, `onChatResponse`, and `onChatError` all receive the same ID for the same turn, so state a subclass keeps for a turn can be keyed by it instead of by a shared field that a later turn could overwrite.
+
+Anywhere else inside a turn, such as a tool's `execute` or a helper called from a hook, read `this.activeTurn`. It returns `{ requestId, trigger, continuation, channel? }` for the running turn, and `undefined` outside a turn, including in work a turn schedules to run later.
+
+```ts
+override async beforeTurn(ctx: TurnContext) {
+	console.log("turn", ctx.requestId, "admitted by", ctx.trigger);
+	const profile = await loadProfile({ signal: ctx.abortSignal });
+	return { system: `${ctx.system}\n\n${profile}` };
+}
+```
+
+A continuation turn, for example the one that runs after a tool approval, has its own request ID rather than the ID of the turn that asked for the approval.
 
 ### TurnConfig
 
@@ -192,6 +212,8 @@ beforeToolCall(ctx: ToolCallContext): ToolCallDecision | void {
 | `toolName` | `string` | Name of the tool being called |
 | `input` | `unknown` | Input the model provided |
 | `toolCallId` | `string` | ID for this tool call |
+| `stepNumber` | `number \| undefined` | Index of the step this call belongs to |
+| `requestId` | `string \| undefined` | Request ID of the turn making the call. Refer to [Turn identity](#turn-identity) |
 | `messages` | `ModelMessage[]` | Messages visible at tool execution time |
 | `abortSignal` | `AbortSignal \| undefined` | Signal that aborts if the turn is canceled |
 
@@ -391,5 +413,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/harnesses/think/lifecycle-hooks/#page","headline":"Lifecycle hooks","description":"Hooks at each stage of a Think chat turn — beforeTurn, beforeStep, beforeToolCall, afterToolCall, onStepEnd, onChunk, onChatResponse, and onChatError.","url":"https://developers.cloudflare.com/agents/harnesses/think/lifecycle-hooks/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/harnesses/think/lifecycle-hooks/og.png?v=851af5168e3aa9ab","dateModified":"2026-11-24","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/harnesses/think/lifecycle-hooks/#page","headline":"Lifecycle hooks","description":"Hooks at each stage of a Think chat turn — beforeTurn, beforeStep, beforeToolCall, afterToolCall, onStepEnd, onChunk, onChatResponse, and onChatError.","url":"https://developers.cloudflare.com/agents/harnesses/think/lifecycle-hooks/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/harnesses/think/lifecycle-hooks/og.png?v=851af5168e3aa9ab","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

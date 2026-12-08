@@ -220,6 +220,10 @@ await child.chat("Long analysis task", callback, {
 
 `cancelChat(requestId, reason?)` is a no-op if the turn already completed or the request ID is unknown. When aborted, the partial assistant message is still persisted.
 
+A turn you cancel gets no `onDone` and no `onError`, whatever reason the abort carries: `controller.abort()`, `controller.abort("moved on")`, and `controller.abort(new Error("moved on"))` all end the turn `aborted`. The promise `chat()` returns resolves, and that is the signal the turn is over. A turn cancelled before it started, while it waited behind another turn, stores nothing, including the user message, and never calls the model.
+
+If the chat is cleared while the turn waits or streams, the callback gets `onError("The chat was cleared before the turn finished.")` and nothing of the turn is stored.
+
 ## saveMessages
 
 Inject messages and trigger a model turn without a WebSocket connection. Use for scheduled responses, webhook-triggered turns, proactive agents, or chaining from `onChatResponse`.
@@ -233,16 +237,22 @@ async saveMessages(
 ): Promise<SaveMessagesResult>
 ```
 
-Returns `{ requestId, status, error? }` where `status` is `"completed"`, `"error"`, `"skipped"`, or `"aborted"`.
+Returns `{ requestId, status, error?, reason? }` where `status` is `"completed"`, `"error"`, `"skipped"`, or `"aborted"`.
 
 | `status` | When |
 | --- | --- |
 | `"completed"` | Turn ran to completion. |
 | `"error"` | Turn started but the stream reported an error. `error` contains the stream error message when available. |
-| `"skipped"` | Turn invalidated mid-flight, for example by `chat-clear`; user message persisted, no model run. |
-| `"aborted"` | Turn cancelled before completion via `options.signal` or `chat-request-cancel`. Partial assistant chunks still persisted. |
+| `"skipped"` | A clear landed before the turn was queued. `reason` is `"cleared"`. |
+| `"aborted"` | A stop or a clear ended the turn before it completed. `reason` is `"stopped"`. A turn stopped while streaming keeps the assistant chunks streamed so far. A turn stopped while waiting, or ended by a clear, keeps nothing. |
+
+An `aborted` result means something stopped the turn: `options.signal`, `chat-request-cancel`, `abortAllRequests()`, or a clear. No reply will follow.
+
+Think's `saveMessages()` and `continueLastTurn()` wait through [chat recovery](https://developers.cloudflare.com/agents/harnesses/think/recovery/). A turn cut off by a stalled or dropped stream resolves when recovery finishes: `completed`, or `error` if recovery gives up. It does not resolve `aborted`.
 
 Pass `options.signal` to cancel a programmatic turn from the Durable Object that starts it. `AbortSignal` cannot cross Durable Object RPC boundaries, and the signal is not persisted across hibernation.
+
+If the signal is already aborted when `saveMessages` is called, or aborts while the turn waits behind another turn, the turn does not start. Nothing is stored, the model is not called, and `onChatResponse` does not run. A stop that lands after the messages are stored and before the model is called leaves the messages in the transcript and also runs no `onChatResponse`. A stop that lands after the reply finished changes nothing: the result is `completed`.
 
 ### Static messages
 
@@ -297,6 +307,8 @@ await this.saveMessages((current) => [
 Trigger a recurring prompt turn with [`getScheduledTasks()`](https://developers.cloudflare.com/agents/harnesses/think/scheduled-tasks/):
 
 ```js
+import { Think } from "@cloudflare/think";
+
 export class MyAgent extends Think {
 	getModel() {
 		/* ... */
@@ -315,12 +327,14 @@ export class MyAgent extends Think {
 ```
 
 ```ts
+import { Think, type ThinkScheduledTasks } from "@cloudflare/think";
+
 export class MyAgent extends Think<Env> {
 	getModel() {
 		/* ... */
 	}
 
-	getScheduledTasks() {
+	getScheduledTasks(): ThinkScheduledTasks {
 		return {
 			dailyReport: {
 				schedule: "every day at 09:00",
@@ -331,6 +345,8 @@ export class MyAgent extends Think<Env> {
 	}
 }
 ```
+
+A sub-agent that declares scheduled tasks arms its own, and its root wakes it when one is due. For a schedule that runs once and fans out to many sub-agents, declare the task on the root and call each sub-agent from a handler. For a schedule per user, give each user their own Durable Object and declare the task there.
 
 ### Chaining from onChatResponse
 
@@ -350,7 +366,7 @@ async onChatResponse(result: ChatResponseResult) {
 
 ## continueLastTurn
 
-Run another model call after the latest assistant message without injecting a new user message. Think persists the result as a new assistant message with `continuation: true`; it does not append chunks to the existing assistant message.
+Resume the last assistant turn without injecting a new user message. A direct call persists the new response as a separate assistant message after the last one, which suits "generate more" or self-correction flows. Recovery continuations, after an eviction, deploy, or stream stall, are different: they stream into the interrupted assistant message and keep its ID and parts, so a recovered answer stays a single message.
 
 ```ts
 protected async continueLastTurn(
@@ -359,7 +375,7 @@ protected async continueLastTurn(
 ): Promise<SaveMessagesResult>
 ```
 
-Returns `{ requestId, status: "skipped" }` if the last message is not an assistant message. The optional `body` parameter overrides the stored body for this continuation. Pass `options.signal` to cancel the continuation while it is running.
+Returns `status: "skipped"` with `reason: "nothing-to-continue"` if the last message is not an assistant message, and with `reason: "awaiting-client"` if the reply still waits on a client for a tool result or an approval. With `awaiting-client`, nothing changes, and the client's answer starts the continuation. The optional `body` parameter overrides the stored body for this continuation. Pass `options.signal` to cancel the continuation while it is running.
 
 ## abortRequest and abortAllRequests
 
@@ -370,7 +386,11 @@ protected abortRequest(requestId: string, reason?: unknown): void
 protected abortAllRequests(): void
 ```
 
-Use `abortRequest()` when you know the request ID. Use `abortAllRequests()` for single-purpose helpers that should cancel whatever turn is currently running. Prefer `SaveMessagesOptions.signal` for programmatic turns when you can pass a signal at the call site.
+`abortRequest(id, reason?)` stops the request `id`, the same as a client `chat-request-cancel` or `cancelChat(id)`: its turn if one is running or queued, and a chat recovery of it that is scheduled or running.
+
+`abortAllRequests()` stops every turn, running or queued. A turn that had not started ends `aborted`: it stores nothing and does not call the model. Use it for single-purpose helpers that do not track request IDs.
+
+A stop ends the turn `aborted` whatever `reason` is. The model call, or a hook that waits on the turn's `abortSignal`, fails with that reason, and that failure is the stop, not an error: `onChatError` is not called and clients get no error frame. Prefer `SaveMessagesOptions.signal` for programmatic turns when you can pass a signal at the call site.
 
 Was this helpful?
 
@@ -381,5 +401,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/harnesses/think/sub-agents/#page","headline":"Sub-agent RPC and programmatic turns","description":"Stream Think turns through a child agent with chat(), and trigger turns programmatically with saveMessages(), continueLastTurn(), and abort.","url":"https://developers.cloudflare.com/agents/harnesses/think/sub-agents/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/harnesses/think/sub-agents/og.png?v=d9b646afd26a0bb7","dateModified":"2026-06-03","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/harnesses/think/sub-agents/#page","headline":"Sub-agent RPC and programmatic turns","description":"Stream Think turns through a child agent with chat(), and trigger turns programmatically with saveMessages(), continueLastTurn(), and abort.","url":"https://developers.cloudflare.com/agents/harnesses/think/sub-agents/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/harnesses/think/sub-agents/og.png?v=d9b646afd26a0bb7","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

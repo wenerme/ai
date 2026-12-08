@@ -2,7 +2,7 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-This page covers the main ways to build with the [OpenAI API](https://developers.openai.com/api/reference/overview): official SDKs for application code, the OpenAI CLI for shell-native workflows, the Agents SDK for orchestration, or your own preferred HTTP client.
+This page covers the main ways to build with the [OpenAI API](https://developers.openai.com/api/reference/overview): official SDKs for application code, the [OpenAI CLI](https://developers.openai.com/api/docs/libraries/openai-cli) for shell-native workflows, the Agents SDK for orchestration, or your own preferred HTTP client.
 
 ## Create and export an API key
 
@@ -171,7 +171,7 @@ Java
 
     
 
-OpenAI provides an API helper for the Java programming language. You can include the Maven dependency using the following configuration:
+Add the OpenAI Java SDK to your project's `pom.xml`.
 
 ```xml
 <dependency>
@@ -182,6 +182,8 @@ OpenAI provides an API helper for the Java programming language. You can include
 ```
 
 
+
+If you're upgrading from v4, see [Migrate to OpenAI SDK v5 for Java](https://developers.openai.com/api/docs/guides/java-sdk-migration).
 
 An API request to the [Responses API](https://developers.openai.com/api/reference/resources/responses) looks like this:
 

@@ -35,6 +35,31 @@ The SDK works with any S3-compatible object storage provider. Examples include C
 
 To mount an R2 bucket in production without passing credentials into the container, add an R2 binding and export `ContainerProxy` from your Worker entrypoint.
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "my-sandbox-worker",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	env: {
+  		MY_BUCKET: bindings.r2({ name: "my-r2-bucket" }),
+  	},
+  },
+});
+```
+
+Wrangler
+
 ```jsonc
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
@@ -123,7 +148,7 @@ df.describe().to_csv('/data/summary.csv')
 `] });
 ```
 
-In this example, `MY_BUCKET` is the binding name from `wrangler.toml`. It does not have to match the bucket's dashboard name, although many projects use matching names.
+In this example, `MY_BUCKET` is the R2 binding name from your Worker configuration. It does not have to match the bucket's dashboard name, although many projects use matching names.
 
 Mounting affects entire sandbox
 
@@ -137,9 +162,44 @@ R2 binding mounts do not require credentials. Remote endpoint mounts remain supp
 
 When you include an `endpoint`, set credentials as Worker secrets and the SDK automatically detects them:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Declare `R2_ACCESS_KEY_ID: bindings.secret()` and `R2_SECRET_ACCESS_KEY: bindings.secret()` under `worker.env` in `cloudflare.config.ts`, put both values in an uncommitted JSON or `.env` file, and upload them when deploying with [`cf deploy --secrets-file`](https://developers.cloudflare.com/cf/projects/#deploy):
+
 ```sh
+cf deploy --secrets-file <SECRETS_FILE>
+```
+
+Wrangler
+
+npmyarnpnpm
+
+```
 npx wrangler secret put R2_ACCESS_KEY_ID
+```
+
+```
+yarn wrangler secret put R2_ACCESS_KEY_ID
+```
+
+```
+pnpm wrangler secret put R2_ACCESS_KEY_ID
+```
+
+npmyarnpnpm
+
+```
 npx wrangler secret put R2_SECRET_ACCESS_KEY
+```
+
+```
+yarn wrangler secret put R2_SECRET_ACCESS_KEY
+```
+
+```
+pnpm wrangler secret put R2_SECRET_ACCESS_KEY
 ```
 
 R2 credentials
@@ -314,7 +374,7 @@ await sandbox.writeFile('/data/new-file.txt', 'data');  // Error: Read-only file
 
 ## Local development
 
-You can also mount R2 buckets during local development with `wrangler dev` by passing the `localBucket` option. Production R2 binding mounts and local `localBucket` mounts both avoid explicit credentials, but they are different execution paths. Production uses credential-less egress interception and overlays the target path. Local development uses periodic synchronization with the R2 binding.
+You can also mount R2 buckets during local development (`cf dev` or `wrangler dev`) by passing the `localBucket` option. Production R2 binding mounts and local `localBucket` mounts both avoid explicit credentials, but they are different execution paths. Production uses credential-less egress interception and overlays the target path. Local development uses periodic synchronization with the R2 binding.
 
 ```js
 await sandbox.mountBucket("MY_BUCKET", "/data", {
@@ -338,7 +398,7 @@ await sandbox.writeFile('/data/results.json', JSON.stringify(results));
 
 Note
 
-You can use an environment variable to toggle `localBucket` between local development and production. Set an environment variable such as `LOCAL_DEV` in your Wrangler configuration using `vars` for local development, then reference it in your code:
+You can use an environment variable to toggle `localBucket` between local development and production. Set an environment variable such as `LOCAL_DEV` in your Worker configuration for local development, then reference it in your code:
 
 ```typescript
 const mountOptions = env.LOCAL_DEV ? { localBucket: true } : {};
@@ -346,7 +406,7 @@ const mountOptions = env.LOCAL_DEV ? { localBucket: true } : {};
 await sandbox.mountBucket('MY_BUCKET', '/data', mountOptions);
 ```
 
-When `localBucket` is `true`, the SDK uses local R2 binding synchronization. When `localBucket` is `false` or omitted and `endpoint` is also omitted, the SDK uses the production R2 binding mount path. For more information on setting environment variables, refer to [Environment variables in Wrangler configuration](https://developers.cloudflare.com/workers/configuration/environment-variables/).
+When `localBucket` is `true`, the SDK uses local R2 binding synchronization. When `localBucket` is `false` or omitted and `endpoint` is also omitted, the SDK uses the production R2 binding mount path. For more information on setting environment variables, refer to [Environment variables](https://developers.cloudflare.com/workers/configuration/environment-variables/).
 
 The `readOnly` and `prefix` options work the same way in local mode:
 
@@ -388,7 +448,7 @@ During local development, files are synchronized between R2 and the container us
 
 Note
 
-These considerations apply to local development with `wrangler dev` only. In production, bucket mounts use a direct filesystem mount with no synchronization delay. Local sync-style behavior may not fully reflect how a production mount overlays the target path.
+These considerations apply to local development (`cf dev` or `wrangler dev`) only. In production, bucket mounts use a direct filesystem mount with no synchronization delay. Local sync-style behavior may not fully reflect how a production mount overlays the target path.
 
 ## Unmount buckets
 
@@ -502,7 +562,32 @@ For provider-specific configuration, see the [s3fs-fuse wiki ↗︎](https://git
 
 **Error**: `R2 binding "MY_BUCKET" not found in Worker env`
 
-**Solution**: Ensure your Worker has an `r2_buckets` binding and that `mountBucket()` uses the binding name, not the bucket's dashboard name:
+**Solution**: Ensure your Worker has an R2 binding and that `mountBucket()` uses the binding name, not the bucket's dashboard name:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "my-sandbox-worker",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	env: {
+  		MY_BUCKET: bindings.r2({ name: "my-r2-bucket" }),
+  	},
+  },
+});
+```
+
+Wrangler
 
 ```jsonc
 {
@@ -532,16 +617,70 @@ bucket_name = "my-r2-bucket"
 
 **Solution**: This error only applies when you mount a remote S3-compatible endpoint by setting `endpoint`. Set credentials as Worker secrets:
 
-```sh
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Declare `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` (or `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`) with `bindings.secret()` in `cloudflare.config.ts`, then deploy with [`cf deploy --secrets-file <SECRETS_FILE>`](https://developers.cloudflare.com/cf/projects/#deploy).
+
+Wrangler
+
+npmyarnpnpm
+
+```
 npx wrangler secret put R2_ACCESS_KEY_ID
+```
+
+```
+yarn wrangler secret put R2_ACCESS_KEY_ID
+```
+
+```
+pnpm wrangler secret put R2_ACCESS_KEY_ID
+```
+
+npmyarnpnpm
+
+```
 npx wrangler secret put R2_SECRET_ACCESS_KEY
+```
+
+```
+yarn wrangler secret put R2_SECRET_ACCESS_KEY
+```
+
+```
+pnpm wrangler secret put R2_SECRET_ACCESS_KEY
 ```
 
 or
 
-```sh
+npmyarnpnpm
+
+```
 npx wrangler secret put AWS_ACCESS_KEY_ID
+```
+
+```
+yarn wrangler secret put AWS_ACCESS_KEY_ID
+```
+
+```
+pnpm wrangler secret put AWS_ACCESS_KEY_ID
+```
+
+npmyarnpnpm
+
+```
 npx wrangler secret put AWS_SECRET_ACCESS_KEY
+```
+
+```
+yarn wrangler secret put AWS_SECRET_ACCESS_KEY
+```
+
+```
+pnpm wrangler secret put AWS_SECRET_ACCESS_KEY
 ```
 
 ### Mount failed error
@@ -662,5 +801,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/sdk/guides/mount-buckets/#page","headline":"Mount buckets","description":"Mount S3-compatible object storage as local filesystems with the Sandbox SDK 0.x.","url":"https://developers.cloudflare.com/sandbox/sdk/guides/mount-buckets/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/sdk/guides/mount-buckets/og.png?v=546520f95679accb","dateModified":"2026-09-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/sdk/guides/mount-buckets/#page","headline":"Mount buckets","description":"Mount S3-compatible object storage as local filesystems with the Sandbox SDK 0.x.","url":"https://developers.cloudflare.com/sandbox/sdk/guides/mount-buckets/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/sdk/guides/mount-buckets/og.png?v=546520f95679accb","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

@@ -80,15 +80,17 @@ If you serve 2,000 remote images in five different sizes each month, then this r
 
 If you use [R2](https://developers.cloudflare.com/r2/) for storage then your estimated monthly costs will be the sum of your monthly Images costs and monthly [R2 costs](https://developers.cloudflare.com/r2/pricing/#storage-usage).
 
+[R2 Standard storage pricing is increasing](https://developers.cloudflare.com/changelog/post/2026-12-08-r2-pricing-update/) to $0.0185 / GB-month on January 1, 2027, and this example uses the new rate. Existing pay-as-you-go subscriptions move to the new rate on March 15, 2027.
+
 For example, if you upload 5,000 images to R2 with an average size of 5 MB, and serve 2,000 of those images in five different sizes, then your estimated cost for the month would be:
 
 |  | Usage | Included | Billable quantity | Price |
 | --- | --- | --- | --- | --- |
-| Storage | 25 GB <sup>[3](#user-content-fn-1)</sup> | 10 GB | 15 GB | $0.22 <sup>[4](#user-content-fn-7)</sup> |
+| Storage | 25 GB <sup>[3](#user-content-fn-1)</sup> | 10 GB | 15 GB | $0.28 <sup>[4](#user-content-fn-7)</sup> |
 | Class A operations | 5,000 writes <sup>[5](#user-content-fn-2)</sup> | 1 million | 0 | $0.00 <sup>[6](#user-content-fn-8)</sup> |
 | Class B operations | 10,000 reads <sup>[7](#user-content-fn-3)</sup> | 10 million | 0 | $0.00 <sup>[8](#user-content-fn-9)</sup> |
 | Transformations | 10,000 unique transformations <sup>[9](#user-content-fn-4)</sup> | 5,000 | 5,000 | $2.50 <sup>[10](#user-content-fn-10)</sup> |
-| **Total** |  |  |  | **$2.72** |
+| **Total** |  |  |  | **$2.78** |
 
 ### Images Stored
 
@@ -113,7 +115,7 @@ A retail website has a product page that uses Images to serve 10 images. If the 
 1. 2,000 original images × 5 sizes [↩](#user-content-fnref-5)
 2. (5,000 transformations / 1,000) × $0.50 [↩](#user-content-fnref-6)
 3. 5,000 objects × 5 MB per object [↩](#user-content-fnref-1)
-4. 15 GB × $0.015 / GB-month [↩](#user-content-fnref-7)
+4. 15 GB × $0.0185 / GB-month [↩](#user-content-fnref-7)
 5. 5,000 objects × 1 write per object [↩](#user-content-fnref-2)
 6. 0 × $4.50 / million requests [↩](#user-content-fnref-8)
 7. 2,000 objects × 5 reads per object [↩](#user-content-fnref-3)
@@ -130,5 +132,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/images/pricing/#page","headline":"Pricing","description":"Cloudflare Images pricing for transformations, storage, and delivery on Free and Paid plans.","url":"https://developers.cloudflare.com/images/pricing/","inLanguage":"en","image":"https://developers.cloudflare.com/images/pricing/og.png?v=a34632d306ff8346","dateModified":"2026-10-19","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/images/pricing/#page","headline":"Pricing","description":"Cloudflare Images pricing for transformations, storage, and delivery on Free and Paid plans.","url":"https://developers.cloudflare.com/images/pricing/","inLanguage":"en","image":"https://developers.cloudflare.com/images/pricing/og.png?v=a34632d306ff8346","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

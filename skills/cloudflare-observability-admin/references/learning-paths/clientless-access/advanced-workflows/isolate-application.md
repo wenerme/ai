@@ -158,71 +158,58 @@ curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/access/apps/$APP_
 
 ### Disable file downloads in isolated browser
 
-Prevents users on unmanaged devices from downloading any files from your private application.
+Prevents users on unmanaged devices from downloading any files from your private application. Use [Device Serial Number](https://developers.cloudflare.com/cloudflare-one/traffic-controls/device-attributes/) with a reusable serial number list. Clientless sessions without device context have no serial number and match the **not in list** condition.
 
 | Selector | Operator | Value | Logic | Action |
 | --- | --- | --- | --- | --- |
 | Host | in | `internal.site.com` | And | Isolate |
-| Passed Device Posture Checks | not in | `Corporate serial numbers` |  | |
+| Device Serial Number | not in list | `Corporate serial numbers` |  | |
 
 | Policy settings | Status |
 | --- | --- |
 | Disable file downloads | Enabled |
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
+
+*Create a Zero Trust Gateway rulebash*
+
 ```bash
-curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/gateway/rules \
---header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
---header "Content-Type: application/json" \
---data '{
-  "name": "Disable file downloads in isolated browser",
-  "conditions": [
-    {
-      "type": "traffic",
-      "expression": {
-        "in": {
-          "lhs": "http.request.host",
-          "rhs": [
-            "internal.site.com"
-          ]
-        }
-      }
-    },
-    {
-      "type": "device_posture",
-      "expression": {
-        "any": {
-          "in": {
-            "lhs": {
-              "splat": "device_posture.checks.passed"
-            },
-            "rhs": [
-              "<SERIAL_NUMBER_LIST_UUID>"
-            ]
-          }
-        }
-      }
-    }
-  ],
-  "action": "isolate",
-  "precedence": 14002,
-  "enabled": true,
-  "description": "",
-  "rule_settings": {
-    "block_page_enabled": false,
-    "block_reason": "",
-    "biso_admin_controls": {
-      "dcp": false,
-      "dcr": false,
-      "dd": true,
-      "dk": false,
-      "dp": false,
-      "du": false
-    }
-  },
-  "filters": [
-    "http"
-  ]
-}'
+curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/gateway/rules" \
+	--request POST \
+	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+	--json '{
+		"name": "Disable file downloads in isolated browser",
+		"action": "isolate",
+		"precedence": 14002,
+		"enabled": true,
+		"filters": [
+				"http"
+		],
+		"traffic": "http.request.host == \"internal.site.com\"",
+		"identity": "not(device.serial_number in $<SERIAL_NUMBER_LIST_UUID>)",
+		"rule_settings": {
+				"biso_admin_controls": {
+						"dcp": false,
+						"dcr": false,
+						"dd": true,
+						"dk": false,
+						"dp": false,
+						"du": false
+				}
+		}
+	}'
 ```
 
 To create a list of serial numbers, refer to [Create Zero Trust list](https://developers.cloudflare.com/api/resources/zero_trust/subresources/gateway/subresources/lists/methods/create/).
@@ -242,71 +229,39 @@ Block users on unmanaged devices from downloading files that contain credit card
 | --- | --- | --- | --- | --- |
 | Host | in | `internal.site.com` | And | Block |
 | [DLP Profile](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-profiles/) | in | *Financial Information* | And | |
-| Passed Device Posture Checks | not in | *Corporate serial numbers* |  | |
+| Device Serial Number | not in list | *Corporate serial numbers* |  | |
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
+
+*Create a Zero Trust Gateway rulebash*
 
 ```bash
-curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/gateway/rules \
---header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
---header "Content-Type: application/json" \
---data '{
-  "name": "Block credit card numbers",
-  "conditions": [
-    {
-      "type": "traffic",
-      "expression": {
-        "and": [
-          {
-            "in": {
-              "lhs": "http.request.host",
-              "rhs": [
-                "internal.site.com"
-              ]
-            }
-          },
-          {
-            "any": {
-              "in": {
-                "lhs": {
-                  "splat": "dlp.profiles"
-                },
-                "rhs": [
-                  "<DLP_PROFILE_UUID>"
-                ]
-              }
-            }
-          }
-        ]
-      }
-    },
-    {
-      "type": "device_posture",
-      "expression": {
-        "any": {
-          "in": {
-            "lhs": {
-              "splat": "device_posture.checks.passed"
-            },
-            "rhs": [
-              "<SERIAL_NUMBER_LIST_UUID>"
-            ]
-          }
-        }
-      }
-    }
-  ],
-  "action": "block",
-  "precedence": 14003,
-  "enabled": true,
-  "description": "",
-  "rule_settings": {
-    "block_page_enabled": false,
-    "block_reason": "",
-    "biso_admin_controls": null
-  },
-  "filters": [
-    "http"
-  ]
-}'
+curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/gateway/rules" \
+	--request POST \
+	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+	--json '{
+		"name": "Block credit card numbers",
+		"action": "block",
+		"precedence": 14003,
+		"enabled": true,
+		"filters": [
+				"http"
+		],
+		"traffic": "http.request.host == \"internal.site.com\" and any(dlp.profiles[*] in {\"<DLP_PROFILE_UUID>\"})",
+		"identity": "not(device.serial_number in $<SERIAL_NUMBER_LIST_UUID>)"
+	}'
 ```
 
 To configure a DLP profile, refer to [Update predefined profile](https://developers.cloudflare.com/api/resources/zero_trust/subresources/dlp/subresources/profiles/subresources/predefined/methods/update/) or [Create custom profile](https://developers.cloudflare.com/api/resources/zero_trust/subresources/dlp/subresources/profiles/subresources/custom/methods/create/).
@@ -320,5 +275,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"WebPage","@id":"https://developers.cloudflare.com/learning-paths/clientless-access/advanced-workflows/isolate-application/#page","headline":"Isolate Access applications","description":"Learn about isolate access applications in this guide.","url":"https://developers.cloudflare.com/learning-paths/clientless-access/advanced-workflows/isolate-application/","inLanguage":"en","image":"https://developers.cloudflare.com/learning-paths/clientless-access/advanced-workflows/isolate-application/og.png?v=01eda837c59f7bb1","dateModified":"2026-10-12","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"WebPage","@id":"https://developers.cloudflare.com/learning-paths/clientless-access/advanced-workflows/isolate-application/#page","headline":"Isolate Access applications","description":"Learn about isolate access applications in this guide.","url":"https://developers.cloudflare.com/learning-paths/clientless-access/advanced-workflows/isolate-application/","inLanguage":"en","image":"https://developers.cloudflare.com/learning-paths/clientless-access/advanced-workflows/isolate-application/og.png?v=01eda837c59f7bb1","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

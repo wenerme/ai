@@ -56,6 +56,18 @@ Code Mode is experimental and may introduce breaking changes. Use caution in pro
 
 ## 1. Create a Worker project
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Create a new Worker project named `kb-agent` using the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/first-worker/):
+
+```sh
+cf init kb-agent
+```
+
+Wrangler
+
 Create a new Worker project using the `create-cloudflare` CLI (C3). [C3 ↗︎](https://github.com/cloudflare/workers-sdk/tree/main/packages/create-cloudflare) is a command-line tool designed to help you set up and deploy new applications to Cloudflare.
 
 Create a new project named `kb-agent` by running:
@@ -109,29 +121,46 @@ pnpm add @cloudflare/codemode @cloudflare/ai-chat agents ai@6 workers-ai-provide
 bun add @cloudflare/codemode @cloudflare/ai-chat agents ai@6 workers-ai-provider zod@4
 ```
 
-This tutorial uses the AI Search and Worker Loader bindings, which require Wrangler v4. If `create-cloudflare` set up your project with an earlier version, upgrade it:
+## 2. Configure bindings
 
-npmyarnpnpmbun
+Replace your Worker configuration file ([`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/) or your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/)) with the following. This adds the AI Search binding, a Workers AI binding for the model, a Worker Loader binding that runs the model's code in an isolated Worker, and the Durable Object that stores the agent's chat history and durable runtime state.
 
-```
-npm i -D wrangler@4
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig, exports } from "cf/config";
+import * as entrypoint from "./src/server.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "kb-agent",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	compatibilityFlags: ["nodejs_compat"],
+  	exports: {
+  		Chat: exports.durableObject({ storage: "sqlite" }),
+  	},
+  	env: {
+  		AI: bindings.ai(),
+  		AI_SEARCH: bindings.aiSearchNamespace({
+  			namespace: "default",
+  		}),
+  		LOADER: bindings.workerLoader(),
+  		Chat: bindings.durableObject({
+  			worker: "kb-agent",
+  			exportName: "Chat",
+  		}),
+  	},
+  },
+});
 ```
 
-```
-yarn add -D wrangler@4
-```
-
-```
-pnpm add -D wrangler@4
-```
-
-```
-bun add -d wrangler@4
-```
-
-## 2. Configure Wrangler
-
-Replace your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/) with the following. This adds the AI Search binding, a Workers AI binding for the model, a Worker Loader binding that runs the model's code in an isolated Worker, and the Durable Object that stores the agent's chat history and durable runtime state.
+Wrangler
 
 ```jsonc
 {
@@ -140,7 +169,7 @@ Replace your [Wrangler configuration file](https://developers.cloudflare.com/wor
   "main": "src/server.ts",
   "upload_source_maps": true,
   // Set this to today's date
-  "compatibility_date": "2026-11-25",
+  "compatibility_date": "2026-12-08",
   "compatibility_flags": [
     "nodejs_compat"
   ],
@@ -150,8 +179,7 @@ Replace your [Wrangler configuration file](https://developers.cloudflare.com/wor
   "ai_search_namespaces": [
     {
       "binding": "AI_SEARCH",
-      "namespace": "default",
-      "remote": true
+      "namespace": "default"
     }
   ],
   "worker_loaders": [
@@ -183,7 +211,7 @@ name = "kb-agent"
 main = "src/server.ts"
 upload_source_maps = true
 # Set this to today's date
-compatibility_date = "2026-11-25"
+compatibility_date = "2026-12-08"
 compatibility_flags = ["nodejs_compat"]
 
 [ai]
@@ -192,7 +220,6 @@ binding = "AI"
 [[ai_search_namespaces]]
 binding = "AI_SEARCH"
 namespace = "default"
-remote = true
 
 [[worker_loaders]]
 binding = "LOADER"
@@ -206,7 +233,7 @@ tag = "v1"
 new_sqlite_classes = ["Chat"]
 ```
 
-AI Search has no local emulator, so the binding always talks to the remote service (`remote = true`). Because of this, you exercise the agent by deploying it rather than with `wrangler dev`. `AIChatAgent` persists messages to SQLite, so its class must be listed in `new_sqlite_classes`.
+AI Search and Workers AI run remotely rather than in a local emulator, so this tutorial exercises the agent by deploying it rather than running a local development server. `AIChatAgent` persists messages to SQLite, so `Chat` uses SQLite storage (`exports.durableObject({ storage: "sqlite" })` in `cloudflare.config.ts`, or `new_sqlite_classes` in Wrangler).
 
 ## 3. Create the AI Search connector
 
@@ -606,8 +633,28 @@ export default {
 
 Generate types:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
 ```sh
+cf workers types
+```
+
+Wrangler
+
+npmyarnpnpm
+
+```
 npx wrangler types
+```
+
+```
+yarn wrangler types
+```
+
+```
+pnpm wrangler types
 ```
 
 ## 5. Deploy
@@ -616,17 +663,57 @@ Because AI Search runs remotely, you deploy the Worker to run the agent.
 
 Log in with your Cloudflare account:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
 ```sh
+cf auth login
+```
+
+Wrangler
+
+npmyarnpnpm
+
+```
 npx wrangler login
+```
+
+```
+yarn wrangler login
+```
+
+```
+pnpm wrangler login
 ```
 
 Deploy your Worker to make it accessible on the Internet:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
 ```sh
+cf deploy
+```
+
+Wrangler
+
+npmyarnpnpm
+
+```
 npx wrangler deploy
 ```
 
-Wrangler prints your Worker's URL, for example `https://kb-agent.<your-subdomain>.workers.dev`. You use it in the next step.
+```
+yarn wrangler deploy
+```
+
+```
+pnpm wrangler deploy
+```
+
+The CLI prints your Worker's URL, for example `https://kb-agent.<your-subdomain>.workers.dev`. You use it in the next step.
 
 ## 6. Try the approval and rollback flow
 
@@ -811,5 +898,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ai-search/how-to/human-in-the-loop-knowledge-base/#page","headline":"Human-in-the-loop knowledge base updates","description":"Build an agent that searches a knowledge base and proposes updates to it, with a human approving and able to roll back each write.","url":"https://developers.cloudflare.com/ai-search/how-to/human-in-the-loop-knowledge-base/","inLanguage":"en","image":"https://developers.cloudflare.com/ai-search/how-to/human-in-the-loop-knowledge-base/og.png?v=c960efe4a0ca868c","dateModified":"2026-10-27","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ai-search/how-to/human-in-the-loop-knowledge-base/#page","headline":"Human-in-the-loop knowledge base updates","description":"Build an agent that searches a knowledge base and proposes updates to it, with a human approving and able to roll back each write.","url":"https://developers.cloudflare.com/ai-search/how-to/human-in-the-loop-knowledge-base/","inLanguage":"en","image":"https://developers.cloudflare.com/ai-search/how-to/human-in-the-loop-knowledge-base/og.png?v=c960efe4a0ca868c","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

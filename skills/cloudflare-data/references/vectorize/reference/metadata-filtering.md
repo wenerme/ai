@@ -127,13 +127,27 @@ For example, the following filter matches all values starting with "net":
 
 ### Add metadata
 
-Using legacy Vectorize (V1) indexes?
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
 
-Please use the `wrangler vectorize --deprecated-v1` flag to create, get, list, delete and insert vectors into legacy Vectorize V1 indexes.
+Cloudflare CLI
 
-Please note that by December 2024, you will not be able to create legacy Vectorize indexes. Other operations will remain functional.
+With the following index definition:
 
-Refer to the [legacy transition](https://developers.cloudflare.com/vectorize/reference/transition-vectorize-legacy) page for more details on transitioning away from legacy indexes.
+```sh
+cf vectorize create --name tutorial-index --index-config-dimensions 32 --index-config-metric cosine
+```
+
+Create metadata indexes:
+
+```sh
+cf vectorize metadata-indexes create tutorial-index --property-name url --index-type string
+```
+
+```sh
+cf vectorize metadata-indexes create tutorial-index --property-name streaming_platform --index-type string
+```
+
+Wrangler
 
 With the following index definition:
 
@@ -290,5 +304,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/vectorize/reference/metadata-filtering/#page","headline":"Metadata filtering","description":"Filter Vectorize query results by vector metadata using supported operators and indexes.","url":"https://developers.cloudflare.com/vectorize/reference/metadata-filtering/","inLanguage":"en","image":"https://developers.cloudflare.com/vectorize/reference/metadata-filtering/og.png?v=830340d26afbc7f0","dateModified":"2026-04-21","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/vectorize/reference/metadata-filtering/#page","headline":"Metadata filtering","description":"Filter Vectorize query results by vector metadata using supported operators and indexes.","url":"https://developers.cloudflare.com/vectorize/reference/metadata-filtering/","inLanguage":"en","image":"https://developers.cloudflare.com/vectorize/reference/metadata-filtering/og.png?v=830340d26afbc7f0","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

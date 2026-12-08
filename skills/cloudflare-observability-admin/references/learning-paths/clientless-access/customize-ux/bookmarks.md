@@ -63,7 +63,7 @@ Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-sta
 2. Create the bookmark with [`cf zero-trust access applications create`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-applications-create):
 
    ```sh
-   cf zero-trust access applications create --body @bookmark.json
+   cf zero-trust access applications create --body "$(cat bookmark.json)"
    ```
 
 The application will show up on the Applications page labeled as `BOOKMARK`. You can always edit or delete your bookmarks, as you would any other application.

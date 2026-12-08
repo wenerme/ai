@@ -21,19 +21,51 @@ image: https://developers.cloudflare.com/ai-search/api/instances/workers-binding
 
 ## Configure the binding
 
-To use AI Search with Workers, you must create an AI Search binding. You create bindings by updating your [Wrangler configuration](https://developers.cloudflare.com/workers/wrangler/configuration/). AI Search provides two types of bindings:
+To use AI Search with Workers, add an AI Search binding to your Worker configuration ([`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/) or your [Wrangler configuration](https://developers.cloudflare.com/workers/wrangler/configuration/)). AI Search provides two types of bindings:
 
-- Namespace binding: `ai_search_namespaces`
-- Instance binding: `ai_search`
+- Namespace binding ( `bindings.aiSearchNamespace()` in `cloudflare.config.ts`, `ai_search_namespaces` in Wrangler)
+- Instance binding ( `bindings.aiSearch()` in `cloudflare.config.ts`, `ai_search` in Wrangler)
+
+Note
+
+AI Search bindings require a compatibility date of `2026-03-27` or later.
 
 ### Namespace binding
 
 Access all instances within a [namespace](https://developers.cloudflare.com/ai-search/concepts/namespaces/). You can get, create, list, and delete instances at runtime.
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "my-worker",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	env: {
+  		AI_SEARCH: bindings.aiSearchNamespace({
+  			namespace: "my-namespace",
+  		}),
+  	},
+  },
+});
+```
+
+Wrangler
+
 ```jsonc
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "compatibility_date": "2026-03-27",
+  // Set this to today's date
+  "compatibility_date": "2026-12-08",
   "ai_search_namespaces": [
     {
       "binding": "AI_SEARCH",
@@ -44,12 +76,24 @@ Access all instances within a [namespace](https://developers.cloudflare.com/ai-s
 ```
 
 ```toml
-compatibility_date = "2026-03-27"
+# Set this to today's date
+compatibility_date = "2026-12-08"
 
 [[ai_search_namespaces]]
 binding = "AI_SEARCH"
 namespace = "my-namespace"
 ```
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+| Option | Type | Required | Description |
+| --- | --- | --- | --- |
+| `namespace` | string | Yes | The [namespace](https://developers.cloudflare.com/ai-search/concepts/namespaces/) to bind to. A `default` namespace exists for every account. The namespace must exist at deploy time. |
+| `dev.remote` | boolean | No | Set to `true` (`dev: { remote: true }`) to proxy requests to your remote AI Search namespace during local development with `cf dev`. |
+
+Wrangler
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -61,10 +105,38 @@ namespace = "my-namespace"
 
 Bind directly to a single instance in the `default` namespace. Use this when you know which instance you need at deploy time.
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "my-worker",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	env: {
+  		MY_SEARCH: bindings.aiSearch({
+  			name: "my-instance",
+  		}),
+  	},
+  },
+});
+```
+
+Wrangler
+
 ```jsonc
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "compatibility_date": "2026-03-27",
+  // Set this to today's date
+  "compatibility_date": "2026-12-08",
   "ai_search": [
     {
       "binding": "MY_SEARCH",
@@ -75,12 +147,24 @@ Bind directly to a single instance in the `default` namespace. Use this when you
 ```
 
 ```toml
-compatibility_date = "2026-03-27"
+# Set this to today's date
+compatibility_date = "2026-12-08"
 
 [[ai_search]]
 binding = "MY_SEARCH"
 instance_name = "my-instance"
 ```
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+| Option | Type | Required | Description |
+| --- | --- | --- | --- |
+| `name` | string | Yes | The name of the AI Search instance. Must exist in the `default` namespace at deploy time. |
+| `dev.remote` | boolean | No | Set to `true` (`dev: { remote: true }`) to proxy requests to your remote AI Search instance during local development with `cf dev`. |
+
+Wrangler
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -90,7 +174,7 @@ instance_name = "my-instance"
 
 ## Namespace methods
 
-The following methods are only available when using the `ai_search_namespaces` binding. The namespace handle (`env.AI_SEARCH`) exposes methods for working with instances within a [namespace](https://developers.cloudflare.com/ai-search/concepts/namespaces/).
+The following methods are only available when using the namespace binding (`bindings.aiSearchNamespace()` in `cloudflare.config.ts`, `ai_search_namespaces` in Wrangler). The namespace handle (`env.AI_SEARCH`) exposes methods for working with instances within a [namespace](https://developers.cloudflare.com/ai-search/concepts/namespaces/).
 
 ### `get()`
 
@@ -472,7 +556,7 @@ Deleting an instance permanently removes all indexed data, including embeddings,
 
 ## Instance methods
 
-The following methods are available on both the `ai_search_namespaces` and `ai_search` bindings. With the namespace binding, call methods on the handle returned by `get()`. With the instance binding, call methods directly on the binding (for example, `env.MY_SEARCH.info()`).
+The following methods are available on both namespace and instance bindings. With the namespace binding, call methods on the handle returned by `get()`. With the instance binding, call methods directly on the binding (for example, `env.MY_SEARCH.info()`).
 
 The examples below use the namespace binding.
 
@@ -649,19 +733,54 @@ The configured AI Gateway receives generation, query rewriting, and external-pro
 
 ## Local development
 
-Local development is supported by proxying requests to your deployed AI Search instance. Add `remote: true` to your binding configuration to enable local development with `wrangler dev`.
+Local development is supported by proxying requests to your deployed AI Search instance. Enable remote mode on your binding (`dev: { remote: true }` in `cloudflare.config.ts`, or `remote = true` in Wrangler) for local development with `cf dev` or `wrangler dev`:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "my-worker",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	env: {
+  		MY_SEARCH: bindings.aiSearch({
+  			name: "my-instance",
+  			dev: { remote: true },
+  		}),
+  	},
+  },
+});
+```
+
+Wrangler
 
 ```jsonc
-// wrangler.jsonc
 {
-	"ai_search": [
-		{
-			"binding": "MY_SEARCH",
-			"instance_name": "my-instance",
-			"remote": true,
-		},
-	],
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "ai_search": [
+    {
+      "binding": "MY_SEARCH",
+      "instance_name": "my-instance",
+      "remote": true
+    }
+  ]
 }
+```
+
+```toml
+[[ai_search]]
+binding = "MY_SEARCH"
+instance_name = "my-instance"
+remote = true
 ```
 
 Was this helpful?
@@ -673,5 +792,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ai-search/api/instances/workers-binding/#page","headline":"Workers binding","description":"Manage AI Search instances from a Cloudflare Worker using the Instances Workers binding.","url":"https://developers.cloudflare.com/ai-search/api/instances/workers-binding/","inLanguage":"en","image":"https://developers.cloudflare.com/ai-search/api/instances/workers-binding/og.png?v=fa78d292a041eecc","dateModified":"2026-11-17","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ai-search/api/instances/workers-binding/#page","headline":"Workers binding","description":"Manage AI Search instances from a Cloudflare Worker using the Instances Workers binding.","url":"https://developers.cloudflare.com/ai-search/api/instances/workers-binding/","inLanguage":"en","image":"https://developers.cloudflare.com/ai-search/api/instances/workers-binding/og.png?v=fa78d292a041eecc","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

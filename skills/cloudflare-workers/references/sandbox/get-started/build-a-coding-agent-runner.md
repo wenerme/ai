@@ -71,7 +71,17 @@ You also need:
 
 ## 1. Create the project
 
-1. Create a Worker project:npmyarnpnpm
+1. Create a Worker project:
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   ```sh
+   cf init sandbox-coding-agent
+   ```
+
+   Wranglernpmyarnpnpm
 
    ```
    npm create cloudflare@latest -- sandbox-coding-agent --category=hello-world --type=hello-world --lang=ts --no-deploy --no-git --no-agents
@@ -135,7 +145,58 @@ You also need:
    Install everything the agent needs in the image, because the sandbox cannot download packages at run time.
 
    Pin the Claude Code version. Its command-line flags and event format can change between releases. Use the `cloudflare/sandbox` tag that matches the `@cloudflare/sandbox` version you installed.
-5. Replace `wrangler.jsonc`. Replace `<ACCOUNT_ID>` with your account ID, and `default` with your gateway ID if it is different:
+5. Replace your Worker configuration. Replace `<ACCOUNT_ID>` with your account ID, and `default` with your gateway ID if it is different:
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   *cloudflare.config.tsts*
+
+
+
+   ```ts
+   import { bindings, defineConfig, defineContainer, exports } from "cf/config";
+   import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+   const agentSandbox = defineContainer({
+   	name: "sandbox-coding-agent-agentsandbox",
+   	schedulingPolicy: "durable-object",
+   	images: {
+   		agent: {
+   			dockerfile: "./Dockerfile",
+   		},
+   	},
+   });
+
+   export default defineConfig({
+   	worker: {
+   		name: "sandbox-coding-agent",
+   		entrypoint,
+   		// Set this to today's date
+   		compatibilityDate: "2026-12-08",
+   		compatibilityFlags: ["nodejs_compat"],
+   		observability: {
+   			enabled: true,
+   		},
+   		env: {
+   			AI_GATEWAY_ACCOUNT_ID: bindings.text("<ACCOUNT_ID>"),
+   			AI_GATEWAY_ID: bindings.text("default"),
+   			MODEL: bindings.text("claude-sonnet-5"),
+   			AI_GATEWAY_TOKEN: bindings.secret(),
+   		},
+   		exports: {
+   			AgentSandbox: exports.durableObject({
+   				storage: "sqlite",
+   				container: agentSandbox,
+   			}),
+   		},
+   	},
+   	containers: [agentSandbox],
+   });
+   ```
+
+   Wrangler
 
    ```jsonc
    {
@@ -143,7 +204,7 @@ You also need:
    	"name": "sandbox-coding-agent",
    	"main": "src/index.ts",
    	// Set this to today's date
-   	"compatibility_date": "2026-12-04",
+   	"compatibility_date": "2026-12-08",
    	"compatibility_flags": ["nodejs_compat"],
    	"observability": {
    		"enabled": true,
@@ -190,7 +251,7 @@ You also need:
    name = "sandbox-coding-agent"
    main = "src/index.ts"
    # Set this to today's date
-   compatibility_date = "2026-12-04"
+   compatibility_date = "2026-12-08"
    compatibility_flags = [ "nodejs_compat" ]
    upload_source_maps = true
 
@@ -221,8 +282,26 @@ You also need:
    storage = "sqlite"
    ```
 
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   Each sandbox is an `AgentSandbox` Durable Object with its own container. `cf` builds the `Dockerfile` when you deploy, and the Durable Object starts the built image as `this.ctx.container.images.agent`. `MODEL` is an Anthropic model ID that your gateway can serve. `bindings.secret()` declares `AI_GATEWAY_TOKEN` so `cf deploy` requires the gateway token.
+
+   Wrangler
+
    Each sandbox is an `AgentSandbox` Durable Object with its own container. Wrangler builds the `Dockerfile` when you deploy, and the Durable Object starts the built image as `this.ctx.container.images.agent`. `MODEL` is an Anthropic model ID that your gateway can serve. `secrets.required` makes `wrangler deploy` fail if the gateway token is missing.
-6. Generate types for the bindings, variables, and secret:npmyarnpnpm
+6. Generate types for the bindings, variables, and secret:
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   ```sh
+   cf workers types
+   ```
+
+   Wranglernpmyarnpnpm
 
    ```
    npx wrangler types
@@ -237,6 +316,19 @@ You also need:
    ```
 
 In the next three sections, you create `src/outbound.ts` and `src/sandbox.ts` and replace `src/index.ts`. The tutorial adds or replaces these files:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+- Dockerfile
+- cloudflare.config.ts
+- src
+  - outbound.ts
+  - sandbox.ts
+  - index.ts
+
+Wrangler
 
 - Dockerfile
 - wrangler.jsonc
@@ -1054,7 +1146,7 @@ Only `ResultEvent`, `agentCommand()`, `agentEnv()`, and `outcome()` are specific
 
 ### Start the sandbox
 
-`startSandbox()` starts the container from the image Wrangler built, with no direct Internet access. In this example, the container uses the `standard-1` [instance type](https://developers.cloudflare.com/containers/platform/limits/#instance-types). Choose a size that fits your agent and your repositories.
+`startSandbox()` starts the container from the image built during deploy, with no direct Internet access. In this example, the container uses the `standard-1` [instance type](https://developers.cloudflare.com/containers/platform/limits/#instance-types). Choose a size that fits your agent and your repositories.
 
 After each start, `startSandbox()` routes HTTP and HTTPS requests from the container on ports `80` and `443` to the `Outbound` entrypoint. The interception ends with the container, so `startSandbox()` registers it on every start. For more information, refer to [`interceptOutboundHttps()`](https://developers.cloudflare.com/containers/api/durable-object-container/#interceptoutboundhttps).
 
@@ -1132,7 +1224,7 @@ const RepositoryRequest = z.object({
 });
 
 export default {
-	async fetch(request, env) {
+	async fetch(request, _env, ctx) {
 		const url = new URL(request.url);
 		const match = /^\/sandboxes\/([^/]+)\/(repository|task|diff)$/.exec(
 			url.pathname,
@@ -1151,7 +1243,7 @@ export default {
 			);
 		}
 
-		const sandbox = env.SANDBOX.getByName(name);
+		const sandbox = ctx.exports.AgentSandbox.getByName(name);
 
 		try {
 			if (resource === "repository" && request.method === "POST") {
@@ -1239,7 +1331,11 @@ const RepositoryRequest = z.object({
 });
 
 export default {
-	async fetch(request: Request, env: Env): Promise<Response> {
+	async fetch(
+		request: Request,
+		_env: Env,
+		ctx: ExecutionContext,
+	): Promise<Response> {
 		const url = new URL(request.url);
 		const match = /^\/sandboxes\/([^/]+)\/(repository|task|diff)$/.exec(
 			url.pathname,
@@ -1258,7 +1354,7 @@ export default {
 			);
 		}
 
-		const sandbox = env.SANDBOX.getByName(name);
+		const sandbox = ctx.exports.AgentSandbox.getByName(name);
 
 		try {
 			if (resource === "repository" && request.method === "POST") {
@@ -1350,7 +1446,17 @@ The Worker does not authenticate requests. Anyone with the URL can run Claude Co
    { "AI_GATEWAY_TOKEN": "<AI_GATEWAY_TOKEN>" }
    ```
 
-2. Deploy your Worker with the secret:npmyarnpnpm
+2. Deploy your Worker with the secret:
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   ```sh
+   cf deploy --secrets-file .secrets.json
+   ```
+
+   Wranglernpmyarnpnpm
 
    ```
    npx wrangler deploy --secrets-file .secrets.json
@@ -1364,14 +1470,14 @@ The Worker does not authenticate requests. Anyone with the URL can run Claude Co
    pnpm wrangler deploy --secrets-file .secrets.json
    ```
 
-   Wrangler builds the image with Docker, pushes it to your account, and uploads the Worker with the `AI_GATEWAY_TOKEN` secret.
+   The CLI builds the image with Docker, pushes it to your account, and uploads the Worker with the `AI_GATEWAY_TOKEN` secret.
 3. Delete the secrets file:
 
    ```sh
    rm .secrets.json
    ```
 
-4. Save the `workers.dev` URL that Wrangler prints in a shell variable:
+4. Save the `workers.dev` URL printed by the deploy command in a shell variable:
 
    ```sh
    WORKER_URL=https://sandbox-coding-agent.<YOUR_SUBDOMAIN>.workers.dev
@@ -1445,7 +1551,7 @@ The Worker does not authenticate requests. Anyone with the URL can run Claude Co
 
 If the model request fails, the task state is `failed` and `error` contains the message from AI Gateway:
 
-- `Failed to authenticate. API Error: 401 Unauthorized` means the gateway rejected the token. Check that the token belongs to the account and gateway in `wrangler.jsonc`. Claude Code retries a failing model request 10 times, so this error takes about three minutes to appear.
+- `Failed to authenticate. API Error: 401 Unauthorized` means the gateway rejected the token. Check that the token belongs to the account and gateway in your Worker configuration. Claude Code retries a failing model request 10 times, so this error takes about three minutes to appear.
 - `API Error: 402 Insufficient wholesale credits` means the gateway uses Unified Billing and the account has no credits. Add credits, or store an Anthropic API key in the gateway.
 
 ## Next steps
@@ -1466,5 +1572,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/get-started/build-a-coding-agent-runner/#page","headline":"Build a coding agent runner","description":"Build a Worker that clones a GitHub repository into a Linux sandbox, runs Claude Code on a task in the background, and returns its changes as a diff.","url":"https://developers.cloudflare.com/sandbox/get-started/build-a-coding-agent-runner/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/get-started/build-a-coding-agent-runner/og.png?v=db44ca7232ae4c09","dateModified":"2026-10-22","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/get-started/build-a-coding-agent-runner/#page","headline":"Build a coding agent runner","description":"Build a Worker that clones a GitHub repository into a Linux sandbox, runs Claude Code on a task in the background, and returns its changes as a diff.","url":"https://developers.cloudflare.com/sandbox/get-started/build-a-coding-agent-runner/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/get-started/build-a-coding-agent-runner/og.png?v=db44ca7232ae4c09","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

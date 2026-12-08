@@ -139,19 +139,35 @@ Retrieves the configuration of a given index directly, including its configured 
 
 Python SDK availability
 
-The `client.vectorize.indexes.list_vectors()` method is not yet available in the current release of the [Cloudflare Python SDK ↗︎](https://pypi.org/project/cloudflare/). While the method appears in the [API reference](https://developers.cloudflare.com/api/python/resources/vectorize/subresources/indexes/methods/list_vectors/), it has not been included in a published SDK version as of v4.3.1. In the meantime, you can use the [REST API](https://developers.cloudflare.com/api/resources/vectorize/subresources/indexes/methods/list_vectors/) or the Wrangler CLI to list vectors.
+The `client.vectorize.indexes.list_vectors()` method is not yet available in the current release of the [Cloudflare Python SDK ↗︎](https://pypi.org/project/cloudflare/). While the method appears in the [API reference](https://developers.cloudflare.com/api/python/resources/vectorize/subresources/indexes/methods/list_vectors/), it has not been included in a published SDK version as of v4.3.1. In the meantime, you can use the [REST API](https://developers.cloudflare.com/api/resources/vectorize/subresources/indexes/methods/list_vectors/), the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/vectorize/reference/cli-commands/#cf-vectorize-vectors-list), or Wrangler to list vectors.
 
 List all vector identifiers in an index using paginated requests, returning up to 1000 vector identifiers per page.
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
 ```sh
-wrangler vectorize list-vectors <index-name> [--count=<number>] [--cursor=<cursor-string>]
+cf vectorize vectors list --index-name <INDEX_NAME> [--result-count <NUMBER>] [--cursor <CURSOR_STRING>]
 ```
 
-**Parameters:**
+The command accepts the following options:
 
-- `<index-name>` - The name of your Vectorize index
-- `--count` (optional) - Number of vector IDs to return per page. Must be between 1 and 1000 (default: 100)
-- `--cursor` (optional) - Pagination cursor from the previous response to continue listing from that position
+- `--index-name` — The name of your Vectorize index.
+- `--result-count` (optional) — Maximum number of vector IDs to return per page. Must be between 1 and 1,000 (default: 100).
+- `--cursor` (optional) — Pagination cursor from the previous response to continue listing from that position.
+
+Wrangler
+
+```sh
+npx wrangler vectorize list-vectors <INDEX_NAME> [--count=<NUMBER>] [--cursor=<CURSOR_STRING>]
+```
+
+The command accepts the following arguments and options:
+
+- `<INDEX_NAME>` — The name of your Vectorize index.
+- `--count` (optional) — Number of vector IDs to return per page. Must be between 1 and 1,000 (default: 100).
+- `--cursor` (optional) — Pagination cursor from the previous response to continue listing from that position.
 
 For detailed guidance on pagination behavior and best practices, refer to [List vectors best practices](https://developers.cloudflare.com/vectorize/best-practices/list-vectors/).
 
@@ -159,56 +175,112 @@ For detailed guidance on pagination behavior and best practices, refer to [List 
 
 Enable metadata filtering on the specified property. Limited to 10 properties.
 
-Wrangler version 3.71.0 required
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
 
-Vectorize V2 requires [wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/) version `3.71.0` or later. Ensure you have the latest version of `wrangler` installed, or use `npx wrangler@latest vectorize` to always use the latest version.
-
-Run the following `wrangler vectorize` command:
+Cloudflare CLI
 
 ```sh
-wrangler vectorize create-metadata-index <index-name> --property-name='some-prop' --type='string'
+cf vectorize metadata-indexes create <INDEX_NAME> --property-name some-prop --index-type string
+```
+
+Wrangler
+
+npmyarnpnpm
+
+```
+npx wrangler vectorize create-metadata-index <INDEX_NAME> --property-name='some-prop' --type='string'
+```
+
+```
+yarn wrangler vectorize create-metadata-index <INDEX_NAME> --property-name='some-prop' --type='string'
+```
+
+```
+pnpm wrangler vectorize create-metadata-index <INDEX_NAME> --property-name='some-prop' --type='string'
 ```
 
 ### Delete Metadata Index
 
 Allow Vectorize to delete the specified metadata index.
 
-Wrangler version 3.71.0 required
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
 
-Vectorize V2 requires [wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/) version `3.71.0` or later. Ensure you have the latest version of `wrangler` installed, or use `npx wrangler@latest vectorize` to always use the latest version.
-
-Run the following `wrangler vectorize` command:
+Cloudflare CLI
 
 ```sh
-wrangler vectorize delete-metadata-index <index-name> --property-name='some-prop'
+cf vectorize metadata-indexes delete <INDEX_NAME> --property-name some-prop
+```
+
+Wrangler
+
+npmyarnpnpm
+
+```
+npx wrangler vectorize delete-metadata-index <INDEX_NAME> --property-name='some-prop'
+```
+
+```
+yarn wrangler vectorize delete-metadata-index <INDEX_NAME> --property-name='some-prop'
+```
+
+```
+pnpm wrangler vectorize delete-metadata-index <INDEX_NAME> --property-name='some-prop'
 ```
 
 ### List Metadata Indexes
 
 List metadata properties on which metadata filtering is enabled.
 
-Wrangler version 3.71.0 required
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
 
-Vectorize V2 requires [wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/) version `3.71.0` or later. Ensure you have the latest version of `wrangler` installed, or use `npx wrangler@latest vectorize` to always use the latest version.
-
-Run the following `wrangler vectorize` command:
+Cloudflare CLI
 
 ```sh
-wrangler vectorize list-metadata-index <index-name>
+cf vectorize metadata-indexes list --index-name <INDEX_NAME>
+```
+
+Wrangler
+
+npmyarnpnpm
+
+```
+npx wrangler vectorize list-metadata-index <INDEX_NAME>
+```
+
+```
+yarn wrangler vectorize list-metadata-index <INDEX_NAME>
+```
+
+```
+pnpm wrangler vectorize list-metadata-index <INDEX_NAME>
 ```
 
 ### Get Index Info
 
 Get additional details about the index.
 
-Wrangler version 3.71.0 required
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
 
-Vectorize V2 requires [wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/) version `3.71.0` or later. Ensure you have the latest version of `wrangler` installed, or use `npx wrangler@latest vectorize` to always use the latest version.
-
-Run the following `wrangler vectorize` command:
+Cloudflare CLI
 
 ```sh
-wrangler vectorize info <index-name>
+cf vectorize info <INDEX_NAME>
+```
+
+Wrangler
+
+npmyarnpnpm
+
+```
+npx wrangler vectorize info <INDEX_NAME>
+```
+
+```
+yarn wrangler vectorize info <INDEX_NAME>
+```
+
+```
+pnpm wrangler vectorize info <INDEX_NAME>
 ```
 
 ## Vectors
@@ -236,9 +308,34 @@ let vectorExample = {
 
 [Bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/) allow you to attach resources, including Vectorize indexes or R2 buckets, to your Worker.
 
-Bindings are defined in either the [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/) associated with your Workers project, or via the Cloudflare dashboard for your project.
+Bindings are defined in [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/), your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/), or the Cloudflare dashboard for your project.
 
 Vectorize indexes are bound by name. A binding for an index named `production-doc-search` would resemble the below:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "my-worker",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	env: {
+  		PROD_SEARCH: bindings.vectorize({ name: "production-doc-search" }),
+  	},
+  },
+});
+```
+
+Wrangler
 
 ```jsonc
 {
@@ -257,9 +354,21 @@ binding = "PROD_SEARCH"
 index_name = "production-doc-search"
 ```
 
-Refer to the [bindings documentation](https://developers.cloudflare.com/workers/wrangler/configuration/#vectorize-indexes) for more details.
+Local development
+
+Vectorize does not have a local simulation. To connect to your Vectorize index during local development, set `dev: { remote: true }` on `bindings.vectorize()` in `cloudflare.config.ts`, or `"remote": true` on the binding in your Wrangler configuration file.
+
+For more information, refer to [Declare bindings](https://developers.cloudflare.com/cf/projects/cloudflare-config/#declare-bindings) or [Vectorize indexes in Wrangler configuration](https://developers.cloudflare.com/workers/wrangler/configuration/#vectorize-indexes).
 
 ## TypeScript Types
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+If you use TypeScript, run `cf workers types` whenever you modify `cloudflare.config.ts` to regenerate types for your bindings. For more information, refer to [Generate types](https://developers.cloudflare.com/cf/projects/#generate-types).
+
+Wrangler
 
 If you're using TypeScript, run [`wrangler types`](https://developers.cloudflare.com/workers/wrangler/commands/workers/#types) whenever you modify your Wrangler configuration file. This generates types for the `env` object based on your bindings, as well as [runtime types](https://developers.cloudflare.com/workers/languages/typescript/).
 
@@ -272,5 +381,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/vectorize/reference/client-api/#page","headline":"Vectorize API","description":"Vectorize Workers binding API for inserting, upserting, querying, and managing vectors.","url":"https://developers.cloudflare.com/vectorize/reference/client-api/","inLanguage":"en","image":"https://developers.cloudflare.com/vectorize/reference/client-api/og.png?v=984d6a4f3751e373","dateModified":"2026-04-21","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/vectorize/reference/client-api/#page","headline":"Vectorize API","description":"Vectorize Workers binding API for inserting, upserting, querying, and managing vectors.","url":"https://developers.cloudflare.com/vectorize/reference/client-api/","inLanguage":"en","image":"https://developers.cloudflare.com/vectorize/reference/client-api/og.png?v=984d6a4f3751e373","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

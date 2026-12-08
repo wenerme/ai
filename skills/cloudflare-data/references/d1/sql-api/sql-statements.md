@@ -19,7 +19,7 @@ image: https://developers.cloudflare.com/d1/sql-api/sql-statements/og.png?v=2d50
 
 D1 is compatible with most SQLite's SQL convention since it leverages SQLite's query engine. D1 supports a number of database-level statements that allow you to list tables, indexes, and inspect the schema for a given table or index.
 
-You can execute any of these statements via the D1 console in the Cloudflare dashboard, [`wrangler d1 execute`](https://developers.cloudflare.com/workers/wrangler/commands/d1/#d1-execute), or with the [D1 Worker Bindings API](https://developers.cloudflare.com/d1/worker-api/d1-database).
+You can execute any of these statements via the D1 console in the Cloudflare dashboard, [D1 CLI commands](https://developers.cloudflare.com/d1/cli-commands/) (`cf d1 query` or `wrangler d1 execute`), or with the [D1 Workers Binding API](https://developers.cloudflare.com/d1/worker-api/d1-database/).
 
 ## Transactions
 
@@ -108,6 +108,16 @@ Example of <code>PRAGMA table_list</code>
 
 </summary>
 
+The following content appears twice: first for the Cloudflare CLI (<code>cf</code>), then for Wrangler. Use <code>cf</code> for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+```sh
+cf d1 query <DATABASE_ID> --sql 'PRAGMA table_list'
+```
+
+Wrangler
+
 ```sh
 npx wrangler d1 execute [DATABASE_NAME] --command='PRAGMA table_list'
 ```
@@ -180,6 +190,16 @@ Example of <code>PRAGMA table_info</code>
 
 </summary>
 
+The following content appears twice: first for the Cloudflare CLI (<code>cf</code>), then for Wrangler. Use <code>cf</code> for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+```sh
+cf d1 query <DATABASE_ID> --sql 'PRAGMA table_info("Order")'
+```
+
+Wrangler
+
 ```sh
 npx wrangler d1 execute [DATABASE_NAME] --command='PRAGMA table_info("Order")'
 ```
@@ -234,6 +254,16 @@ Similar to `PRAGMA table_info(TABLE_NAME)` but also includes [generated columns]
 Example of <code>PRAGMA table_xinfo</code>
 
 </summary>
+
+The following content appears twice: first for the Cloudflare CLI (<code>cf</code>), then for Wrangler. Use <code>cf</code> for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+```sh
+cf d1 query <DATABASE_ID> --sql 'PRAGMA table_xinfo("Order")'
+```
+
+Wrangler
 
 ```sh
 npx wrangler d1 execute [DATABASE_NAME] --command='PRAGMA table_xinfo("Order")'
@@ -300,6 +330,16 @@ Example of <code>PRAGMA index_list</code>
 
 </summary>
 
+The following content appears twice: first for the Cloudflare CLI (<code>cf</code>), then for Wrangler. Use <code>cf</code> for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+```sh
+cf d1 query <DATABASE_ID> --sql 'PRAGMA index_list("Territory")'
+```
+
+Wrangler
+
 ```sh
 npx wrangler d1 execute [DATABASE_NAME] --command='PRAGMA index_list("Territory")'
 ```
@@ -337,6 +377,16 @@ Example of <code>PRAGMA index_info</code>
 
 </summary>
 
+The following content appears twice: first for the Cloudflare CLI (<code>cf</code>), then for Wrangler. Use <code>cf</code> for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+```sh
+cf d1 query <DATABASE_ID> --sql 'PRAGMA index_info("sqlite_autoindex_Territory_1")'
+```
+
+Wrangler
+
 ```sh
 npx wrangler d1 execute [DATABASE_NAME] --command='PRAGMA index_info("sqlite_autoindex_Territory_1")'
 ```
@@ -365,6 +415,16 @@ Similar to `PRAGMA index_info("TABLE_NAME")` but also includes hidden columns.
 Example of <code>PRAGMA index_xinfo</code>
 
 </summary>
+
+The following content appears twice: first for the Cloudflare CLI (<code>cf</code>), then for Wrangler. Use <code>cf</code> for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+```sh
+cf d1 query <DATABASE_ID> --sql 'PRAGMA index_xinfo("sqlite_autoindex_Territory_1")'
+```
+
+Wrangler
 
 ```sh
 npx wrangler d1 execute [DATABASE_NAME] --command='PRAGMA index_xinfo("sqlite_autoindex_Territory_1")'
@@ -405,6 +465,16 @@ Checks the formatting and consistency of the table, including:
 Example of <code>PRAGMA quick_check</code>
 
 </summary>
+
+The following content appears twice: first for the Cloudflare CLI (<code>cf</code>), then for Wrangler. Use <code>cf</code> for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+```sh
+cf d1 query <DATABASE_ID> --sql 'PRAGMA quick_check'
+```
+
+Wrangler
 
 ```sh
 npx wrangler d1 execute [DATABASE_NAME] --command='PRAGMA quick_check'
@@ -561,7 +631,7 @@ results:  [...]
 
 - Learn [how to create indexes](https://developers.cloudflare.com/d1/best-practices/use-indexes/#list-indexes) in D1.
 - Use D1's [JSON functions](https://developers.cloudflare.com/d1/sql-api/query-json/) to query JSON data.
-- Use [`wrangler dev`](https://developers.cloudflare.com/workers/wrangler/commands/general/#dev) to run your Worker and D1 locally and debug issues before deploying.
+- Use [`cf dev`](https://developers.cloudflare.com/cf/projects/#start-development) or [`wrangler dev`](https://developers.cloudflare.com/workers/wrangler/commands/general/#dev) to run your Worker and D1 locally and debug issues before deploying.
 
 Was this helpful?
 
@@ -572,5 +642,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/d1/sql-api/sql-statements/#page","headline":"SQL statements","description":"Supported SQL statements, PRAGMA commands, and SQLite extensions available in D1.","url":"https://developers.cloudflare.com/d1/sql-api/sql-statements/","inLanguage":"en","image":"https://developers.cloudflare.com/d1/sql-api/sql-statements/og.png?v=2d5067165663075d","dateModified":"2026-11-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/d1/sql-api/sql-statements/#page","headline":"SQL statements","description":"Supported SQL statements, PRAGMA commands, and SQLite extensions available in D1.","url":"https://developers.cloudflare.com/d1/sql-api/sql-statements/","inLanguage":"en","image":"https://developers.cloudflare.com/d1/sql-api/sql-statements/og.png?v=2d5067165663075d","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

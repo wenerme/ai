@@ -47,7 +47,7 @@ You have three options:
 
 - Active Cloudflare zone with a domain
 - Worker that uses `exposePort()`
-- [Wrangler CLI](https://developers.cloudflare.com/workers/wrangler/install-and-update/) installed
+- [Cloudflare CLI ( `cf`)](https://developers.cloudflare.com/cf/) or [Wrangler CLI](https://developers.cloudflare.com/workers/wrangler/install-and-update/) installed
 - Sandbox app already [deployable](https://developers.cloudflare.com/sandbox/sdk/guides/deploy/) (Worker + image)
 
 ## Setup
@@ -65,7 +65,35 @@ This routes all subdomains through Cloudflare's proxy. The IP address `192.0.2.0
 
 ### Configure Worker routes
 
-Add a wildcard route to your Wrangler configuration:
+Add a wildcard route to your Worker configuration:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { defineConfig, triggers } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "my-sandbox-app",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	triggers: [
+  		triggers.fetch({
+  			pattern: "*.yourdomain.com/*",
+  			zone: "yourdomain.com",
+  		}),
+  	],
+  },
+});
+```
+
+Wrangler
 
 ```jsonc
 {
@@ -74,7 +102,7 @@ Add a wildcard route to your Wrangler configuration:
 	"main": "src/index.ts",
 	"upload_source_maps": true,
 	// Set this to today's date
-	"compatibility_date": "2026-11-25",
+	"compatibility_date": "2026-12-08",
 	"routes": [
 		{
 			"pattern": "*.yourdomain.com/*",
@@ -90,7 +118,7 @@ name = "my-sandbox-app"
 main = "src/index.ts"
 upload_source_maps = true
 # Set this to today's date
-compatibility_date = "2026-11-25"
+compatibility_date = "2026-12-08"
 
 [[routes]]
 pattern = "*.yourdomain.com/*"
@@ -103,8 +131,28 @@ Replace `yourdomain.com` with your actual domain. This routes all subdomain requ
 
 Redeploy the Worker so the route configuration takes effect:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
 ```sh
+cf deploy
+```
+
+Wrangler
+
+npmyarnpnpm
+
+```
 npx wrangler deploy
+```
+
+```
+yarn wrangler deploy
+```
+
+```
+pnpm wrangler deploy
 ```
 
 If this deploy also changes your sandbox image or package, follow [Deploy a Sandbox application](https://developers.cloudflare.com/sandbox/sdk/guides/deploy/) for rollout and package/image pairing. For route-only changes you can still use a normal deploy. Use `--containers-rollout=none` only when you intentionally skip container image and instance updates.
@@ -154,5 +202,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/sdk/guides/preview-urls-custom-domain/#page","headline":"Configure preview URLs on a custom domain","description":"Set up wildcard DNS, routes, and TLS so Sandbox SDK 0.x exposePort preview URLs work on your domain.","url":"https://developers.cloudflare.com/sandbox/sdk/guides/preview-urls-custom-domain/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/sdk/guides/preview-urls-custom-domain/og.png?v=7c438da5385a7ba4","dateModified":"2026-10-12","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/sdk/guides/preview-urls-custom-domain/#page","headline":"Configure preview URLs on a custom domain","description":"Set up wildcard DNS, routes, and TLS so Sandbox SDK 0.x exposePort preview URLs work on your domain.","url":"https://developers.cloudflare.com/sandbox/sdk/guides/preview-urls-custom-domain/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/sdk/guides/preview-urls-custom-domain/og.png?v=7c438da5385a7ba4","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

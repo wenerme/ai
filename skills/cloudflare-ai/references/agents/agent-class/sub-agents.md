@@ -69,7 +69,7 @@ Both classes must be exported from the worker entry point. No separate Durable O
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   // Set this to today's date
-  "compatibility_date": "2026-11-25",
+  "compatibility_date": "2026-12-08",
   "compatibility_flags": [
     "nodejs_compat"
   ],
@@ -94,7 +94,7 @@ Both classes must be exported from the worker entry point. No separate Durable O
 
 ```toml
 # Set this to today's date
-compatibility_date = "2026-11-25"
+compatibility_date = "2026-12-08"
 compatibility_flags = ["nodejs_compat"]
 
 [[durable_objects.bindings]]
@@ -748,17 +748,18 @@ Sub-agents can schedule their own callbacks and run durable fibers:
 | `schedule()` / `scheduleEvery()` | Work normally and run callbacks inside the sub-agent |
 | `cancelSchedule()` | Works for schedules owned by the calling sub-agent |
 | `getScheduleById()` / `listSchedules()` | Work and return schedules scoped to the calling sub-agent |
-| `keepAlive()` / `keepAliveWhile()` | Work by delegating the heartbeat to the top-level parent |
+| `keepAlive()` / `keepAliveWhile()` | Work. The heartbeat is stored in the sub-agent, and the top-level parent's alarm wakes it, which keeps the whole tree awake |
 | `runFiber()` | Works, with fiber rows and snapshots stored in the child's SQLite database |
+| `queue()` | Works, with queued items stored and run in the child |
 | `setState()` | Works normally and writes to the child's own storage |
 | `this.sql` | Works normally and points at the child's own SQLite database |
 | `subAgent()` | Works, so sub-agents can spawn their own children |
 
-The top-level parent still owns the physical Durable Object alarm because facets do not have independent alarm slots. The Agents SDK records which child owns each scheduled callback or recovery check, wakes the parent, and routes the work back into the child. The callback still runs with the sub-agent as `this`, so it uses the child's state, SQLite storage, and `getCurrentAgent()` context.
+Each child keeps its schedules, queued items, fibers, and keep-alive heartbeat in its own SQLite storage. The top-level parent still owns the physical Durable Object alarm because facets do not have independent alarm slots. It keeps one wake per child that has work due, and when the alarm fires it calls into that child, which runs its due work. The callback still runs with the sub-agent as `this`, so it uses the child's state, SQLite storage, and `getCurrentAgent()` context.
 
-The older synchronous `getSchedule()` and `getSchedules()` APIs throw inside sub-agents because scheduled rows are stored on the top-level parent. Use `getScheduleById()` and `listSchedules()` instead.
+The older synchronous `getSchedule()` and `getSchedules()` APIs also work inside sub-agents. They are deprecated. Prefer `getScheduleById()` and `listSchedules()`.
 
-Calling `this.destroy()` inside a sub-agent delegates cleanup to the parent. The parent cancels that sub-agent's schedules, removes recovery metadata for the sub-agent and its descendants, removes the registry entry, and asks the runtime to wipe the child storage. Treat `this.destroy()` as fire-and-forget because deleting the sub-agent can abort its isolate before the method returns cleanly.
+Calling `this.destroy()` inside a sub-agent delegates cleanup to the parent. The parent drops its wakes for the sub-agent and its descendants, removes the registry entry, and asks the runtime to wipe the child's storage, which holds the child's schedules. Treat `this.destroy()` as fire-and-forget because deleting the sub-agent can abort its isolate before the method returns cleanly.
 
 ### Workflows from sub-agents
 
@@ -791,5 +792,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/agent-class/sub-agents/#page","headline":"Sub-agents","description":"Spawn child agents with isolated storage and typed RPC using subAgent(), abortSubAgent(), and deleteSubAgent().","url":"https://developers.cloudflare.com/agents/agent-class/sub-agents/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/agent-class/sub-agents/og.png?v=1d540fe8d5fdfbbf","dateModified":"2026-10-27","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["AI"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/agent-class/sub-agents/#page","headline":"Sub-agents","description":"Spawn child agents with isolated storage and typed RPC using subAgent(), abortSubAgent(), and deleteSubAgent().","url":"https://developers.cloudflare.com/agents/agent-class/sub-agents/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/agent-class/sub-agents/og.png?v=1d540fe8d5fdfbbf","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["AI"]}
 ```

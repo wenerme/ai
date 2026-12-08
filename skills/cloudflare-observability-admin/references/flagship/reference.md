@@ -21,7 +21,7 @@ image: https://developers.cloudflare.com/flagship/reference/og.png?v=4e2666d554e
 - [Evaluation reasons and error codes](https://developers.cloudflare.com/flagship/reference/evaluation-reasons/)
 - [Evaluation API](https://developers.cloudflare.com/flagship/reference/evaluation-api/)
 - [API reference](https://developers.cloudflare.com/api/resources/flagship/)
-- [Wrangler commands](https://developers.cloudflare.com/flagship/reference/wrangler-commands/)
+- [CLI commands](https://developers.cloudflare.com/flagship/reference/cli-commands/)
 
 Was this helpful?
 

@@ -40,7 +40,17 @@ For supported Node.js versions, refer to the <a href="https://developers.cloudfl
 
 ## Run JavaScript
 
-1. Create a Worker project:npmyarnpnpm
+1. Create a Worker project:
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   ```sh
+   cf init sandbox-dynamic-worker
+   ```
+
+   Wranglernpmyarnpnpm
 
    ```
    npm create cloudflare@latest -- sandbox-dynamic-worker --category=hello-world --type=hello-world --lang=ts --no-deploy
@@ -60,7 +70,37 @@ For supported Node.js versions, refer to the <a href="https://developers.cloudfl
    cd sandbox-dynamic-worker
    ```
 
-3. Replace `wrangler.jsonc` to add a Worker Loader binding:
+3. Replace your Worker configuration to add a Worker Loader binding:
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   *cloudflare.config.tsts*
+
+
+
+   ```ts
+   import { bindings, defineConfig } from "cf/config";
+   import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+   export default defineConfig({
+   	worker: {
+   		name: "sandbox-dynamic-worker",
+   		entrypoint,
+   		// Set this to today's date
+   		compatibilityDate: "2026-12-08",
+   		observability: {
+   			enabled: true,
+   		},
+   		env: {
+   			LOADER: bindings.workerLoader(),
+   		},
+   	},
+   });
+   ```
+
+   Wrangler
 
    ```jsonc
    {
@@ -68,7 +108,7 @@ For supported Node.js versions, refer to the <a href="https://developers.cloudfl
    	"name": "sandbox-dynamic-worker",
    	"main": "src/index.ts",
    	// Set this to today's date
-   	"compatibility_date": "2026-11-25",
+   	"compatibility_date": "2026-12-08",
    	"observability": {
    		"enabled": true,
    	},
@@ -86,7 +126,7 @@ For supported Node.js versions, refer to the <a href="https://developers.cloudfl
    name = "sandbox-dynamic-worker"
    main = "src/index.ts"
    # Set this to today's date
-   compatibility_date = "2026-11-25"
+   compatibility_date = "2026-12-08"
    upload_source_maps = true
 
    [observability]
@@ -96,7 +136,17 @@ For supported Node.js versions, refer to the <a href="https://developers.cloudfl
    binding = "LOADER"
    ```
 
-4. Generate types for the binding:npmyarnpnpm
+4. Generate types for the binding:
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   ```sh
+   cf workers types
+   ```
+
+   Wranglernpmyarnpnpm
 
    ```
    npx wrangler types
@@ -122,7 +172,7 @@ For supported Node.js versions, refer to the <a href="https://developers.cloudfl
    		const { code } = await request.json();
 
    		const sandbox = env.LOADER.load({
-   			compatibilityDate: "2026-11-25",
+   			compatibilityDate: "2026-12-08",
    			mainModule: "code.js",
    			modules: {
    				"code.js": `
@@ -163,7 +213,7 @@ For supported Node.js versions, refer to the <a href="https://developers.cloudfl
    		const { code } = (await request.json()) as { code: string };
 
    		const sandbox = env.LOADER.load({
-   			compatibilityDate: "2026-11-25",
+   			compatibilityDate: "2026-12-08",
    			mainModule: "code.js",
    			modules: {
    				"code.js": `
@@ -191,7 +241,17 @@ For supported Node.js versions, refer to the <a href="https://developers.cloudfl
    ```
 
    `code` is the body of `evaluate()`, so it needs a `return` statement. Code that waits without using CPU can still hold the request open, so add a timeout before you run code from other people. For an example, refer to [Build an AI code interpreter](https://developers.cloudflare.com/sandbox/get-started/build-an-ai-code-interpreter/).
-6. Run `wrangler dev`:npmyarnpnpm
+6. Start a local development server:
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   ```sh
+   cf dev
+   ```
+
+   Wranglernpmyarnpnpm
 
    ```
    npx wrangler dev
@@ -205,7 +265,21 @@ For supported Node.js versions, refer to the <a href="https://developers.cloudfl
    pnpm wrangler dev
    ```
 
-7. POST JavaScript to the URL Wrangler prints. The default is `http://localhost:8787`:
+7. The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   POST JavaScript to the URL `cf dev` prints. The default is `http://localhost:5173`:
+
+   ```sh
+   curl http://localhost:5173 --request POST --json '{
+     "code": "const users = [{ name: \"Ada\", role: \"admin\" }, { name: \"Grace\", role: \"user\" }]; return users.filter((u) => u.role === \"admin\").map((u) => u.name);"
+   }'
+   ```
+
+   Wrangler
+
+   POST JavaScript to the URL Wrangler prints. The default is `http://localhost:8787`:
 
    ```sh
    curl http://localhost:8787 --request POST --json '{
@@ -230,5 +304,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/get-started/dynamic-workers/#page","headline":"Run JavaScript","description":"POST JavaScript to your Worker and read the sandboxed result.","url":"https://developers.cloudflare.com/sandbox/get-started/dynamic-workers/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/get-started/dynamic-workers/og.png?v=4ac2191cd371fe40","dateModified":"2026-09-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/get-started/dynamic-workers/#page","headline":"Run JavaScript","description":"POST JavaScript to your Worker and read the sandboxed result.","url":"https://developers.cloudflare.com/sandbox/get-started/dynamic-workers/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/get-started/dynamic-workers/og.png?v=4ac2191cd371fe40","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

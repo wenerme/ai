@@ -4,7 +4,7 @@ agent:
   endpoint: "https://developers.cloudflare.com/.well-known/search?q={query}"
   method: "GET"
   documentation: "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"
-description: Workers VPC provides a way to connect Hyperdrive to a private database without configuring Cloudflare Access applications or service tokens. Instead, you create a TCP VPC Service that points to your database and pass its service ID to Hyperdrive.
+description: Connect Hyperdrive to a private database using Workers VPC Services and Cloudflare Tunnel.
 title: Connect to a private database using Workers VPC (Recommended)
 image: https://developers.cloudflare.com/hyperdrive/configuration/connect-to-private-database-vpc/og.png?v=74c80cc8872d1921
 ---
@@ -64,6 +64,22 @@ For full tunnel documentation, refer to [Cloudflare Tunnel for Workers VPC](http
 
 Create a VPC Service of type `tcp` that points to your database. Set the `--app-protocol` flag to `postgresql` or `mysql` so that Hyperdrive can optimize connections.
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+```sh
+cf workers-vpc services create \
+  --name my-postgres-db \
+  --type tcp \
+  --tcp-port 5432 \
+  --app-protocol postgresql \
+  --host-network-tunnel-id <YOUR_TUNNEL_ID> \
+  --host-ipv4 <YOUR_DATABASE_IP>
+```
+
+Wrangler
+
 ```sh
 npx wrangler vpc service create my-postgres-db \
   --type tcp \
@@ -72,6 +88,22 @@ npx wrangler vpc service create my-postgres-db \
   --tunnel-id <YOUR_TUNNEL_ID> \
   --ipv4 <YOUR_DATABASE_IP>
 ```
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+```sh
+cf workers-vpc services create \
+  --name my-mysql-db \
+  --type tcp \
+  --tcp-port 3306 \
+  --app-protocol mysql \
+  --host-network-tunnel-id <YOUR_TUNNEL_ID> \
+  --host-ipv4 <YOUR_DATABASE_IP>
+```
+
+Wrangler
 
 ```sh
 npx wrangler vpc service create my-mysql-db \
@@ -85,7 +117,7 @@ npx wrangler vpc service create my-mysql-db \
 Replace:
 
 - `<YOUR_TUNNEL_ID>` with the tunnel ID from step 1.
-- `<YOUR_DATABASE_IP>` with the private IP address of your database (for example, `10.0.0.5`). You can also use `--hostname` with a DNS name instead of `--ipv4`.
+- `<YOUR_DATABASE_IP>` with the private IP address of your database (for example, `10.0.0.5`). To use a DNS hostname instead of an IP address, pass `--host-hostname <YOUR_DATABASE_HOSTNAME>` and `--host-resolver-network-tunnel-id <YOUR_TUNNEL_ID>` instead of `--host-ipv4` and `--host-network-tunnel-id` in `cf` (or `--hostname` instead of `--ipv4` in Wrangler).
 
 The command will return a service ID. Save this value for the next step.
 
@@ -95,12 +127,44 @@ You can also create a TCP VPC Service from the [Workers VPC dashboard ↗︎](ht
 
 Unlike Hyperdrive, which does not verify the origin server certificate by default, Workers VPC defaults to `verify_full` — it verifies both the certificate chain and the hostname. If your database uses a self-signed certificate or a certificate from a private certificate authority (CA), the TLS handshake will fail unless you adjust the verification mode.
 
-For databases with self-signed certificates, add `--cert-verification-mode` when creating the VPC Service:
+For databases with self-signed certificates, set the certificate verification mode when creating the VPC Service:
 
 - `verify_ca` — Verifies the certificate chain but skips hostname verification. Use this when your database has a certificate signed by a CA you control but the hostname does not match the certificate.
 - `disabled` — Skips certificate verification entirely. Use this only for development or testing.
 
-For example, to create a VPC Service for a PostgreSQL database with a self-signed certificate:
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Create a VPC Service for a PostgreSQL database with `verify_ca`:
+
+```sh
+cf workers-vpc services create \
+  --name my-postgres-db \
+  --type tcp \
+  --tcp-port 5432 \
+  --app-protocol postgresql \
+  --host-network-tunnel-id <YOUR_TUNNEL_ID> \
+  --host-ipv4 <YOUR_DATABASE_IP> \
+  --tls-settings-cert-verification-mode verify_ca
+```
+
+To change the verification mode of an existing VPC Service, inspect its current settings with `cf workers-vpc services get <YOUR_SERVICE_ID>` first, then run `cf workers-vpc services update` (a full `PUT` replacement that requires the service's full configuration):
+
+```sh
+cf workers-vpc services update <YOUR_SERVICE_ID> \
+  --name my-postgres-db \
+  --type tcp \
+  --tcp-port 5432 \
+  --app-protocol postgresql \
+  --host-network-tunnel-id <YOUR_TUNNEL_ID> \
+  --host-ipv4 <YOUR_DATABASE_IP> \
+  --tls-settings-cert-verification-mode verify_ca
+```
+
+Wrangler
+
+Create a VPC Service for a PostgreSQL database with `verify_ca`:
 
 ```sh
 npx wrangler vpc service create my-postgres-db \
@@ -112,7 +176,7 @@ npx wrangler vpc service create my-postgres-db \
   --cert-verification-mode verify_ca
 ```
 
-To change the verification mode of an existing VPC Service, use [`wrangler vpc service update`](https://developers.cloudflare.com/workers-vpc/reference/wrangler-commands/#vpc-service-update):
+To change the verification mode of an existing VPC Service, use [`wrangler vpc service update`](https://developers.cloudflare.com/workers-vpc/reference/cli-commands/#vpc-service-update):
 
 ```sh
 npx wrangler vpc service update <YOUR_SERVICE_ID> \
@@ -131,6 +195,28 @@ For the full list of verification modes, refer to [TLS certificate verification 
 
 If your database uses a certificate signed by a private CA (for example, the Amazon RDS CA bundle), or requires a client certificate, upload the certificates and attach them to the VPC Service instead of weakening verification:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+```sh
+cf ssl mtls-certificates create --ca --certificates="$(cat ./db-ca.pem)" --name db-ca
+cf ssl mtls-certificates create --ca=false --certificates="$(cat ./client.pem)" --private-key="$(cat ./client-key.pem)" --name db-client
+
+cf workers-vpc services create \
+  --name my-postgres-db \
+  --type tcp \
+  --tcp-port 5432 \
+  --app-protocol postgresql \
+  --host-resolver-network-tunnel-id <YOUR_TUNNEL_ID> \
+  --host-hostname <YOUR_DATABASE_HOSTNAME> \
+  --tls-settings-certificate-authority <CA_CERTIFICATE_ID> \
+  --tls-settings-client-certificate <CLIENT_CERTIFICATE_ID> \
+  --tls-settings-cert-verification-mode verify_full
+```
+
+Wrangler
+
 ```sh
 npx wrangler cert upload certificate-authority --ca-cert ./db-ca.pem --name db-ca
 npx wrangler cert upload mtls-certificate --cert ./client.pem --key ./client-key.pem --name db-client
@@ -146,11 +232,27 @@ npx wrangler vpc service create my-postgres-db \
   --cert-verification-mode verify_full
 ```
 
-Omit `--client-certificate` if your database does not require client certificate authentication. Refer to [Custom CA and client certificates](https://developers.cloudflare.com/workers-vpc/configuration/vpc-services/#custom-ca-and-client-certificates) for all options, including the dashboard, the API, and certificate rotation. In the dashboard, you can upload and select both certificates in the **TLS settings** of the VPC Service.
+Omit the client certificate flag if your database does not require client certificate authentication. Refer to [Custom CA and client certificates](https://developers.cloudflare.com/workers-vpc/configuration/vpc-services/#custom-ca-and-client-certificates) for all options, including the dashboard, the API, and certificate rotation. In the dashboard, you can upload and select both certificates in the **TLS settings** of the VPC Service.
 
 ## 3. Create a Hyperdrive configuration
 
-Use the `--service-id` flag to point Hyperdrive at the VPC Service you created. When you use `--service-id`, you do not provide `--origin-host`, `--origin-port`, or `--connection-string`. Hyperdrive routes traffic through the VPC Service instead.
+Point Hyperdrive at the VPC Service you created instead of providing a public origin host or port. Hyperdrive routes traffic through the VPC Service.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+```sh
+cf hyperdrive create \
+  --name <YOUR_CONFIG_NAME> \
+  --origin-service-id <YOUR_VPC_SERVICE_ID> \
+  --origin-database <DATABASE_NAME> \
+  --origin-user <DATABASE_USER> \
+  --origin-password <DATABASE_PASSWORD> \
+  --origin-scheme postgresql
+```
+
+Wrangler
 
 ```sh
 npx wrangler hyperdrive create <YOUR_CONFIG_NAME> \
@@ -160,6 +262,22 @@ npx wrangler hyperdrive create <YOUR_CONFIG_NAME> \
   --password <DATABASE_PASSWORD> \
   --scheme postgresql
 ```
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+```sh
+cf hyperdrive create \
+  --name <YOUR_CONFIG_NAME> \
+  --origin-service-id <YOUR_VPC_SERVICE_ID> \
+  --origin-database <DATABASE_NAME> \
+  --origin-user <DATABASE_USER> \
+  --origin-password <DATABASE_PASSWORD> \
+  --origin-scheme mysql
+```
+
+Wrangler
 
 ```sh
 npx wrangler hyperdrive create <YOUR_CONFIG_NAME> \
@@ -180,20 +298,47 @@ If successful, the command will output a Hyperdrive configuration with an `id` f
 
 Note
 
-The `--service-id` flag conflicts with `--origin-host`, `--origin-port`, `--connection-string`, `--access-client-id`, and `--access-client-secret`. You cannot combine these options. To update an existing Hyperdrive configuration to use a VPC Service, run `wrangler hyperdrive update` with the `--service-id` flag.
+You cannot combine a VPC Service ID (`--origin-service-id` in `cf`, `--service-id` in Wrangler) with host, port, connection string, or Cloudflare Access flags. To switch an existing Hyperdrive configuration to a VPC Service, run `cf hyperdrive replace <HYPERDRIVE_ID>` with `--origin-service-id` and the full origin fields (or `wrangler hyperdrive update` with `--service-id`).
 
 ## 4. Bind Hyperdrive to a Worker
 
-You must create a binding in your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/) for your Worker to connect to your Hyperdrive configuration. [Bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/) allow your Workers to access resources, like Hyperdrive, on the Cloudflare developer platform.
+You must create a binding in your Worker configuration file ([`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/) or your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/)) for your Worker to connect to your Hyperdrive configuration. [Bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/) allow your Workers to access resources, such as Hyperdrive, on the Cloudflare Developer Platform.
 
-To bind your Hyperdrive configuration to your Worker, add the following to the end of your Wrangler file:
+To bind your Hyperdrive configuration to your Worker, add the Hyperdrive binding to your Worker configuration file:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "hyperdrive-example",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	env: {
+  		HYPERDRIVE: bindings.hyperdrive({
+  			id: "<YOUR_HYPERDRIVE_ID>", // the ID associated with the Hyperdrive you just created
+  		}),
+  	},
+  },
+});
+```
+
+Wrangler
 
 ```jsonc
 {
 	"hyperdrive": [
 		{
 			"binding": "HYPERDRIVE",
-			"id": "<YOUR_DATABASE_ID>" // the ID associated with the Hyperdrive you just created
+			"id": "<YOUR_HYPERDRIVE_ID>" // the ID associated with the Hyperdrive you just created
 		}
 	]
 }
@@ -202,23 +347,53 @@ To bind your Hyperdrive configuration to your Worker, add the following to the e
 ```toml
 [[hyperdrive]]
 binding = "HYPERDRIVE"
-id = "<YOUR_DATABASE_ID>"
+id = "<YOUR_HYPERDRIVE_ID>"
 ```
 
 Specifically:
 
-- The value (string) you set for the `binding` (binding name) will be used to reference this database in your Worker. In this tutorial, name your binding `HYPERDRIVE`.
-- The binding must be [a valid JavaScript variable name ↗︎](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types#variables). For example, `binding = "hyperdrive"` or `binding = "productionDB"` would both be valid names for the binding.
+- The binding name you set will be used to reference this database in your Worker. In this guide, name your binding `HYPERDRIVE`.
+- The binding must be [a valid JavaScript variable name ↗︎](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types#variables). For example, `hyperdrive` or `productionDB` are both valid names.
 - Your binding is available in your Worker at `env.<BINDING_NAME>`.
 
-If you wish to use a local database during development, you can add a `localConnectionString` to your Hyperdrive configuration with the connection string of your database:
+To use a local database during development, add a local connection string (`dev.connectionString` in `cloudflare.config.ts` or `localConnectionString` in your Wrangler configuration file):
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "hyperdrive-example",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	env: {
+  		HYPERDRIVE: bindings.hyperdrive({
+  			id: "<YOUR_HYPERDRIVE_ID>", // the ID associated with the Hyperdrive you just created
+  			dev: {
+  				connectionString: "<LOCAL_DATABASE_CONNECTION_URI>",
+  			},
+  		}),
+  	},
+  },
+});
+```
+
+Wrangler
 
 ```jsonc
 {
 	"hyperdrive": [
 		{
 			"binding": "HYPERDRIVE",
-			"id": "<YOUR_DATABASE_ID>", // the ID associated with the Hyperdrive you just created
+			"id": "<YOUR_HYPERDRIVE_ID>", // the ID associated with the Hyperdrive you just created
 			"localConnectionString": "<LOCAL_DATABASE_CONNECTION_URI>"
 		}
 	]
@@ -228,13 +403,13 @@ If you wish to use a local database during development, you can add a `localConn
 ```toml
 [[hyperdrive]]
 binding = "HYPERDRIVE"
-id = "<YOUR_DATABASE_ID>"
+id = "<YOUR_HYPERDRIVE_ID>"
 localConnectionString = "<LOCAL_DATABASE_CONNECTION_URI>"
 ```
 
 Note
 
-Learn more about setting up [Hyperdrive for local development](https://developers.cloudflare.com/hyperdrive/configuration/local-development/).
+For more information, refer to [Local development](https://developers.cloudflare.com/hyperdrive/configuration/local-development/).
 
 ## 5. Query the database
 
@@ -284,7 +459,35 @@ pnpm add -D @types/pg
 bun add -d @types/pg
 ```
 
-Add the required Node.js compatibility flags and Hyperdrive binding to your `wrangler.jsonc` file:
+Add the required Node.js compatibility flag and Hyperdrive binding to your Worker configuration file:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+worker: {
+	name: "hyperdrive-example",
+	entrypoint,
+	// Dates on or after 2026-08-04 enable nodejs_compat by default
+	// Set this to today's date
+	compatibilityDate: "2026-12-08",
+	env: {
+		HYPERDRIVE: bindings.hyperdrive({
+			id: "<YOUR_HYPERDRIVE_ID>",
+		}),
+	},
+},
+});
+```
+
+Wrangler
 
 ```jsonc
 {
@@ -293,11 +496,11 @@ Add the required Node.js compatibility flags and Hyperdrive binding to your `wra
 		"nodejs_compat"
 	],
 	// Set this to today's date
-	"compatibility_date": "2026-11-26",
+	"compatibility_date": "2026-12-08",
 	"hyperdrive": [
 		{
 			"binding": "HYPERDRIVE",
-			"id": "<your-hyperdrive-id-here>"
+			"id": "<YOUR_HYPERDRIVE_ID>"
 		}
 	]
 }
@@ -306,11 +509,11 @@ Add the required Node.js compatibility flags and Hyperdrive binding to your `wra
 ```toml
 compatibility_flags = [ "nodejs_compat" ]
 # Set this to today's date
-compatibility_date = "2026-11-26"
+compatibility_date = "2026-12-08"
 
 [[hyperdrive]]
 binding = "HYPERDRIVE"
-id = "<your-hyperdrive-id-here>"
+id = "<YOUR_HYPERDRIVE_ID>"
 ```
 
 Create a new `Client` instance and pass the Hyperdrive `connectionString`:
@@ -353,8 +556,28 @@ export default {
 
 Deploy your Worker:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
 ```sh
+cf deploy
+```
+
+Wrangler
+
+npmyarnpnpm
+
+```
 npx wrangler deploy
+```
+
+```
+yarn wrangler deploy
+```
+
+```
+pnpm wrangler deploy
 ```
 
 If you receive a list of `pg_tables` from your database when you access your deployed Worker, Hyperdrive is connected to your private database through Workers VPC.
@@ -385,7 +608,35 @@ Note
 
 `mysql2` v3.13.0 or later is required
 
-Add the required Node.js compatibility flags and Hyperdrive binding to your `wrangler.jsonc` file:
+Add the required Node.js compatibility flag and Hyperdrive binding to your Worker configuration file:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+worker: {
+	name: "hyperdrive-example",
+	entrypoint,
+	// Dates on or after 2026-08-04 enable nodejs_compat by default
+	// Set this to today's date
+	compatibilityDate: "2026-12-08",
+	env: {
+		HYPERDRIVE: bindings.hyperdrive({
+			id: "<YOUR_HYPERDRIVE_ID>",
+		}),
+	},
+},
+});
+```
+
+Wrangler
 
 ```jsonc
 {
@@ -394,11 +645,11 @@ Add the required Node.js compatibility flags and Hyperdrive binding to your `wra
 		"nodejs_compat"
 	],
 	// Set this to today's date
-	"compatibility_date": "2026-11-26",
+	"compatibility_date": "2026-12-08",
 	"hyperdrive": [
 		{
 			"binding": "HYPERDRIVE",
-			"id": "<your-hyperdrive-id-here>"
+			"id": "<YOUR_HYPERDRIVE_ID>"
 		}
 	]
 }
@@ -407,11 +658,11 @@ Add the required Node.js compatibility flags and Hyperdrive binding to your `wra
 ```toml
 compatibility_flags = [ "nodejs_compat" ]
 # Set this to today's date
-compatibility_date = "2026-11-26"
+compatibility_date = "2026-12-08"
 
 [[hyperdrive]]
 binding = "HYPERDRIVE"
-id = "<your-hyperdrive-id-here>"
+id = "<YOUR_HYPERDRIVE_ID>"
 ```
 
 Create a new `connection` instance and pass the Hyperdrive parameters:
@@ -458,8 +709,28 @@ The minimum version of `mysql2` required for Hyperdrive is `3.13.0`.
 
 Deploy your Worker:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
 ```sh
+cf deploy
+```
+
+Wrangler
+
+npmyarnpnpm
+
+```
 npx wrangler deploy
+```
+
+```
+yarn wrangler deploy
+```
+
+```
+pnpm wrangler deploy
 ```
 
 If you receive a list of tables from your database when you access your deployed Worker, Hyperdrive is connected to your private database through Workers VPC.
@@ -481,5 +752,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/hyperdrive/configuration/connect-to-private-database-vpc/#page","headline":"Connect to a private database using Workers VPC (Recommended)","description":"Workers VPC provides a way to connect Hyperdrive to a private database without configuring Cloudflare Access applications or service tokens. Instead, you create a TCP VPC Service that points to your database and pass its service ID to Hyperdrive.","url":"https://developers.cloudflare.com/hyperdrive/configuration/connect-to-private-database-vpc/","inLanguage":"en","image":"https://developers.cloudflare.com/hyperdrive/configuration/connect-to-private-database-vpc/og.png?v=74c80cc8872d1921","dateModified":"2026-11-26","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/hyperdrive/configuration/connect-to-private-database-vpc/#page","headline":"Connect to a private database using Workers VPC (Recommended)","description":"Connect Hyperdrive to a private database using Workers VPC Services and Cloudflare Tunnel.","url":"https://developers.cloudflare.com/hyperdrive/configuration/connect-to-private-database-vpc/","inLanguage":"en","image":"https://developers.cloudflare.com/hyperdrive/configuration/connect-to-private-database-vpc/og.png?v=74c80cc8872d1921","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

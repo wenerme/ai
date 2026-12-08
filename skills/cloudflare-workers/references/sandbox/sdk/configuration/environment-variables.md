@@ -25,7 +25,7 @@ Pass configuration, secrets, and runtime settings to your sandboxes using enviro
 
 ## SDK configuration variables
 
-These environment variables configure how the Sandbox SDK behaves. Set these as Worker `vars` in your `wrangler.jsonc` file. The SDK reads them from the Worker's environment bindings.
+These environment variables configure how the Sandbox SDK behaves. Set these as Worker variables in your Worker configuration. The SDK reads them from the Worker's environment bindings.
 
 ### SANDBOX\_TRANSPORT
 
@@ -34,6 +34,31 @@ These environment variables configure how the Sandbox SDK behaves. Set these as 
 | **Default** | `"http"` |
 
 Controls the transport protocol for SDK-to-container communication. RPC transport multiplexes all operations over a single persistent connection, avoiding [subrequest limits](https://developers.cloudflare.com/workers/platform/limits/#subrequests) when performing many SDK operations per request.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "my-sandbox-worker",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	env: {
+  		SANDBOX_TRANSPORT: bindings.text("rpc"),
+  	},
+  },
+});
+```
+
+Wrangler
 
 ```jsonc
 {
@@ -59,6 +84,31 @@ For a complete guide including valid transport modes, performance considerations
 Sets a global default timeout for every `exec()` call. When set, any command that exceeds this duration raises an error on the caller side and closes the connection.
 
 Per-command `timeout` on `exec()` and session-level `commandTimeoutMs` on [`createSession()`](https://developers.cloudflare.com/sandbox/sdk/api/sessions/#createsession) both override this value. For more details on timeout precedence, refer to [Execute commands - Timeouts](https://developers.cloudflare.com/sandbox/sdk/guides/execute-commands/#timeouts).
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "my-sandbox-worker",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	env: {
+  		COMMAND_TIMEOUT_MS: bindings.text("30000"),
+  	},
+  },
+});
+```
+
+Wrangler
 
 ```jsonc
 {
@@ -215,11 +265,46 @@ await sandbox.setEnvVars({ NODE_ENV: undefined });
 
 ### Pass Worker secrets to sandbox
 
-Securely pass secrets from your Worker to the sandbox. First, set secrets using Wrangler:
+Securely pass secrets from your Worker to the sandbox. First, configure the secrets:
 
-```bash
-wrangler secret put OPENAI_API_KEY
-wrangler secret put DATABASE_URL
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Declare `OPENAI_API_KEY: bindings.secret()` and `DATABASE_URL: bindings.secret()` under `worker.env` in `cloudflare.config.ts`, put both values in an uncommitted JSON or `.env` file, and upload them when deploying with [`cf deploy --secrets-file`](https://developers.cloudflare.com/cf/projects/#deploy):
+
+```sh
+cf deploy --secrets-file <SECRETS_FILE>
+```
+
+Wrangler
+
+npmyarnpnpm
+
+```
+npx wrangler secret put OPENAI_API_KEY
+```
+
+```
+yarn wrangler secret put OPENAI_API_KEY
+```
+
+```
+pnpm wrangler secret put OPENAI_API_KEY
+```
+
+npmyarnpnpm
+
+```
+npx wrangler secret put DATABASE_URL
+```
+
+```
+yarn wrangler secret put DATABASE_URL
+```
+
+```
+pnpm wrangler secret put DATABASE_URL
 ```
 
 Then pass them to your sandbox:
@@ -306,12 +391,44 @@ When mounting S3-compatible object storage, the SDK uses **s3fs-fuse** under the
 
 **Set credentials as Worker secrets:**
 
-```bash
-wrangler secret put AWS_ACCESS_KEY_ID
-# Paste your R2 Access Key ID
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
 
-wrangler secret put AWS_SECRET_ACCESS_KEY
-# Paste your R2 Secret Access Key
+Cloudflare CLI
+
+Declare `AWS_ACCESS_KEY_ID: bindings.secret()` and `AWS_SECRET_ACCESS_KEY: bindings.secret()` under `worker.env` in `cloudflare.config.ts`, put your R2 API token credentials in an uncommitted JSON or `.env` file, and upload them when deploying with [`cf deploy --secrets-file`](https://developers.cloudflare.com/cf/projects/#deploy):
+
+```sh
+cf deploy --secrets-file <SECRETS_FILE>
+```
+
+Wrangler
+
+npmyarnpnpm
+
+```
+npx wrangler secret put AWS_ACCESS_KEY_ID
+```
+
+```
+yarn wrangler secret put AWS_ACCESS_KEY_ID
+```
+
+```
+pnpm wrangler secret put AWS_ACCESS_KEY_ID
+```
+
+npmyarnpnpm
+
+```
+npx wrangler secret put AWS_SECRET_ACCESS_KEY
+```
+
+```
+yarn wrangler secret put AWS_SECRET_ACCESS_KEY
+```
+
+```
+pnpm wrangler secret put AWS_SECRET_ACCESS_KEY
 ```
 
 **Mount buckets with automatic credential detection:**
@@ -404,5 +521,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/sdk/configuration/environment-variables/#page","headline":"Environment variables","description":"Pass configuration, secrets, and runtime settings to Sandbox SDK 0.x containers using environment variables.","url":"https://developers.cloudflare.com/sandbox/sdk/configuration/environment-variables/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/sdk/configuration/environment-variables/og.png?v=059d82691308ae62","dateModified":"2026-09-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/sdk/configuration/environment-variables/#page","headline":"Environment variables","description":"Pass configuration, secrets, and runtime settings to Sandbox SDK 0.x containers using environment variables.","url":"https://developers.cloudflare.com/sandbox/sdk/configuration/environment-variables/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/sdk/configuration/environment-variables/og.png?v=059d82691308ae62","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

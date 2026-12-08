@@ -38,6 +38,25 @@ For supported Node.js versions, refer to the <a href="https://developers.cloudfl
 
 ## 1. Create a Worker project
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+If you have not installed the Cloudflare CLI yet, follow [Install `cf`](https://developers.cloudflare.com/cf/get-started/).
+
+Create a new project named `hello-ai` by running:
+
+```sh
+cf init hello-ai
+```
+
+`cf init` prompts for your package manager, creates the project in `hello-ai`, installs dependencies, and generates types for your bindings. Your new `hello-ai` directory includes:
+
+- A starter [Worker](https://developers.cloudflare.com/cf/get-started/first-worker/) at `src/index.ts`.
+- A [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/) configuration file.
+
+Wrangler
+
 You will create a new Worker project using the `create-cloudflare` CLI (C3). [C3 ↗︎](https://github.com/cloudflare/workers-sdk/tree/main/packages/create-cloudflare) is a command-line tool designed to help you set up and deploy new applications to Cloudflare.
 
 Create a new project named `hello-ai` by running:
@@ -82,7 +101,32 @@ cd hello-ai
 
 You must create an AI binding for your Worker to connect to Workers AI. [Bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/) allow your Workers to interact with resources, like Workers AI, on the Cloudflare Developer Platform.
 
-To bind Workers AI to your Worker, add the following to the end of your Wrangler file:
+To bind Workers AI to your Worker, add the `AI` binding to your Worker configuration file:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+worker: {
+	name: "hello-ai",
+	entrypoint,
+	// Set this to today's date
+	compatibilityDate: "2026-12-08",
+	env: {
+		AI: bindings.ai({ dev: { remote: true } }),
+	},
+},
+});
+```
+
+Wrangler
 
 ```jsonc
 {
@@ -99,15 +143,23 @@ binding = "AI"
 
 Your binding is [available in your Worker code](https://developers.cloudflare.com/workers/reference/migrate-to-module-workers/#bindings-in-es-modules-format) on [`env.AI`](https://developers.cloudflare.com/workers/runtime-apis/handlers/fetch/).
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+For full-stack applications with static assets, use [Cloudflare Workers with Static Assets](https://developers.cloudflare.com/workers/static-assets/). Everything you can build on Pages is supported on Workers. If you have an existing Pages project, refer to [Migrate from Pages to Workers](https://developers.cloudflare.com/workers/static-assets/migration-guides/migrate-from-pages/).
+
+Wrangler
+
 You can also bind Workers AI to a Pages Function. For more information, refer to [Functions Bindings](https://developers.cloudflare.com/pages/functions/bindings/#workers-ai).
 
 ## 3. Run an inference task in your Worker
 
 You are now ready to run an inference task in your Worker. In this case, you will use an LLM, [`gemma-4-26b-a4b-it`](https://developers.cloudflare.com/workers-ai/models/gemma-4-26b-a4b-it/), to answer a question.
 
-Update the `index.ts` file in your `hello-ai` application directory with the following code:
+Update `src/index.ts` in your `hello-ai` application directory with the following code:
 
-*index.jsjs*
+*src/index.jsjs*
 
 ```js
 export default {
@@ -133,11 +185,11 @@ export default {
 };
 ```
 
-*index.tsts*
+*src/index.tsts*
 
 ```ts
 export interface Env {
-	// If you set another name in the Wrangler config file as the value for 'binding',
+	// If you set another binding name in your Worker configuration file,
 	// replace "AI" with the variable name you defined.
 	AI: Ai;
 }
@@ -167,7 +219,27 @@ export default {
 
 Up to this point, you have created an AI binding for your Worker and configured your Worker to execute the Gemma 4 26B A4B model with reasoning disabled. You can now test your project locally before you deploy globally.
 
-## 4. Develop locally with Wrangler
+## 4. Develop locally
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Because Workers AI has no local simulation and runs inference on Cloudflare's network during local development (enabled by `dev: { remote: true }` in `cloudflare.config.ts`), sign in before starting the local server:
+
+```sh
+cf auth login
+```
+
+While in your project directory, start the local development server with `cf dev`:
+
+```sh
+cf dev
+```
+
+`cf dev` starts the development server and prints a local URL (by default, `http://localhost:5173`).
+
+Wrangler
 
 While in your project directory, test Workers AI locally by running [`wrangler dev`](https://developers.cloudflare.com/workers/wrangler/commands/general/#dev):
 
@@ -175,11 +247,13 @@ While in your project directory, test Workers AI locally by running [`wrangler d
 npx wrangler dev
 ```
 
+You will be prompted to log in after you run `wrangler dev`. When you run `npx wrangler dev`, Wrangler will give you a URL (most likely `http://localhost:8787`) to review your Worker.
+
 Workers AI local development usage charges
 
 Using Workers AI always accesses your Cloudflare account in order to run AI models and will incur usage charges even in local development.
 
-You will be prompted to log in after you run `wrangler dev`. When you run `npx wrangler dev`, Wrangler will give you a URL (most likely `localhost:8787`) to review your Worker. After you go to the URL Wrangler provides, the response will have a shape similar to the following example:
+When you open the local URL in your browser, the response has a shape similar to the following example:
 
 ```json
 {
@@ -204,18 +278,58 @@ You will be prompted to log in after you run `wrangler dev`. When you run `npx w
 
 ## 5. Deploy your AI Worker
 
-Before deploying your AI Worker globally, log in with your Cloudflare account by running:
+Before deploying your AI Worker globally, log in with your Cloudflare account if you have not signed in yet:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
 
 ```sh
+cf auth login
+```
+
+Wrangler
+
+npmyarnpnpm
+
+```
 npx wrangler login
 ```
 
-You will be directed to a web page asking you to log in to the Cloudflare dashboard. After you have logged in, you will be asked if Wrangler can make changes to your Cloudflare account. Scroll down and select **Allow** to continue.
+```
+yarn wrangler login
+```
+
+```
+pnpm wrangler login
+```
+
+You will be directed to a web page asking you to log in to the Cloudflare dashboard. After you have logged in, grant the CLI access to your Cloudflare account to continue.
 
 Finally, deploy your Worker to make your project accessible on the Internet. To deploy your Worker, run:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
 ```sh
+cf deploy
+```
+
+Wrangler
+
+npmyarnpnpm
+
+```
 npx wrangler deploy
+```
+
+```
+yarn wrangler deploy
+```
+
+```
+pnpm wrangler deploy
 ```
 
 ```sh
@@ -230,7 +344,7 @@ By finishing this tutorial, you have created a Worker, connected it to Workers A
 
 - [Cloudflare Developers community on Discord ↗︎](https://discord.cloudflare.com) - Submit feature requests, report bugs, and share your feedback directly with the Cloudflare team by joining the Cloudflare Discord server.
 - [Models](https://developers.cloudflare.com/workers-ai/models/) - Browse the Workers AI models catalog.
-- [AI SDK](https://developers.cloudflare.com/workers-ai/configuration/ai-sdk) - Learn how to integrate with an AI model.
+- [AI SDK](https://developers.cloudflare.com/workers-ai/configuration/ai-sdk/) - Learn how to integrate with an AI model.
 
 Was this helpful?
 
@@ -241,5 +355,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers-ai/get-started/workers-wrangler/#page","headline":"Workers Bindings","description":"Deploy your first Cloudflare Workers AI project using the CLI.","url":"https://developers.cloudflare.com/workers-ai/get-started/workers-wrangler/","inLanguage":"en","image":"https://developers.cloudflare.com/workers-ai/get-started/workers-wrangler/og.png?v=afa2e8cca2301ad1","dateModified":"2026-08-27","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers-ai/get-started/workers-wrangler/#page","headline":"Workers Bindings","description":"Deploy your first Cloudflare Workers AI project using the CLI.","url":"https://developers.cloudflare.com/workers-ai/get-started/workers-wrangler/","inLanguage":"en","image":"https://developers.cloudflare.com/workers-ai/get-started/workers-wrangler/og.png?v=afa2e8cca2301ad1","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

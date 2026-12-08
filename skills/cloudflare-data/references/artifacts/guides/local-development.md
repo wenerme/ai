@@ -4,7 +4,7 @@ agent:
   endpoint: "https://developers.cloudflare.com/.well-known/search?q={query}"
   method: "GET"
   documentation: "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"
-description: Use the local Artifacts binding with Wrangler, Vite, or Workers Vitest without accessing your deployed repositories.
+description: Use the local Artifacts binding with Cloudflare CLI (cf), Wrangler, Vite, or Workers Vitest without accessing your deployed repositories.
 title: Local development
 image: https://developers.cloudflare.com/artifacts/guides/local-development/og.png?v=2387a9a4a53aca77
 ---
@@ -29,7 +29,7 @@ The local Artifacts simulator lets you develop against a Git-compatible reposito
 
 The `artifacts` binding uses the local simulator when you run a Worker locally, unless you set `remote = true`. An omitted `remote` setting and `remote = false` both select local storage. If your development workflow relied on the earlier remote default, set `remote = true` and [authenticate your dev tool](https://developers.cloudflare.com/artifacts/guides/authentication/) to keep using deployed repos. Remote bindings do not sync with local repos.
 
-While `remote` is omitted, `wrangler dev`, `getPlatformProxy()`, and the Vite plugin warn that the binding uses the local simulator by default. Set `remote = false` to keep the local simulator and silence the warning, or `remote = true` to use deployed repos. In `cloudflare.config.ts`, the setting is `dev: { remote }`.
+While `remote` is omitted, `cf dev`, `wrangler dev`, `getPlatformProxy()`, and the Vite plugin warn that the binding uses the local simulator by default. Set `remote = false` to keep the local simulator and silence the warning, or `remote = true` to use deployed repos. In `cloudflare.config.ts`, the setting is `dev: { remote }`.
 
 Note
 
@@ -42,7 +42,7 @@ The deprecated `@cloudflare/vitest-pool-workers` package also keeps the earlier 
 | Omitted `remote` or `remote = false` | Local simulator | Required | Not required |
 | `remote = true` | Deployed Artifacts service | Not required to start the binding | Required |
 
-The local simulator is available through `wrangler dev`, the Cloudflare Vite plugin, and Workers Vitest. It does not provide a local REST API, Artifacts CLI, dashboard, SSH endpoint, or Git LFS server.
+The local simulator is available through `cf dev`, `wrangler dev`, the Cloudflare Vite plugin, and Workers Vitest. It does not provide a local REST API, local CLI commands (`--local`), dashboard, SSH endpoint, or Git LFS server.
 
 ## Start local development
 
@@ -53,7 +53,34 @@ The local simulator is available through `wrangler dev`, the Cloudflare Vite plu
    ```
 
    If Git is unavailable or older than 2.32, local Artifacts fails at startup with installation or upgrade instructions. Restart your dev tool after changing `PATH`.
-2. Add a binding to your Wrangler config file. If your project already has a binding, leave `remote` unset or set it to `false`:
+2. Add a binding to your Worker configuration file. If your project already has a binding, leave `remote` unset or set it to `false` ( `dev: { remote: false }` in `cloudflare.config.ts`):
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   *cloudflare.config.tsts*
+
+
+
+   ```ts
+   import { bindings, defineConfig } from "cf/config";
+   import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+   export default defineConfig({
+   	worker: {
+   		name: "artifacts-worker",
+   		entrypoint,
+   		// Set this to today's date
+   		compatibilityDate: "2026-12-08",
+   		env: {
+   			ARTIFACTS: bindings.artifacts({ namespace: "default" }),
+   		},
+   	},
+   });
+   ```
+
+   Wrangler
 
    ```jsonc
    {
@@ -61,7 +88,7 @@ The local simulator is available through `wrangler dev`, the Cloudflare Vite plu
      "name": "artifacts-worker",
      "main": "src/index.ts",
      // Set this to today's date
-     "compatibility_date": "2026-11-25",
+     "compatibility_date": "2026-12-08",
      "artifacts": [
        {
          "binding": "ARTIFACTS",
@@ -75,7 +102,7 @@ The local simulator is available through `wrangler dev`, the Cloudflare Vite plu
    name = "artifacts-worker"
    main = "src/index.ts"
    # Set this to today's date
-   compatibility_date = "2026-11-25"
+   compatibility_date = "2026-12-08"
 
    [[artifacts]]
    binding = "ARTIFACTS"
@@ -83,7 +110,17 @@ The local simulator is available through `wrangler dev`, the Cloudflare Vite plu
    ```
 
    The namespace identifies local repositories. It does not import repos from a deployed namespace with the same name.
-3. Start the dev server:npmyarnpnpm
+3. Start the dev server:
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   ```sh
+   cf dev
+   ```
+
+   Wranglernpmyarnpnpm
 
    ```
    npx wrangler dev
@@ -97,7 +134,7 @@ The local simulator is available through `wrangler dev`, the Cloudflare Vite plu
    pnpm wrangler dev
    ```
 
-   Use the same Wrangler config file with the Cloudflare Vite plugin or Workers Vitest. For a Worker example that creates a repo, refer to [Get started with Workers](https://developers.cloudflare.com/artifacts/get-started/workers/).
+   Use the same configuration file with the Cloudflare Vite plugin or Workers Vitest. For a Worker example that creates a repo, refer to [Get started with Workers](https://developers.cloudflare.com/artifacts/get-started/workers/).
 4. Use the `remote` URL and initial token returned by `env.ARTIFACTS.create()` to clone or push with Git. The local URL uses loopback HTTP:
 
    ```sh
@@ -131,9 +168,9 @@ Use the same `triggers.events` configuration that you deploy. Each target must b
 
 `wrangler dev` and Workers Vitest read `triggers.events` from your Wrangler config file. In `cloudflare.config.ts`, which the Vite plugin 2.x, Workers Vitest, and `cf` read, declare events on the Workflow export instead. The Workflow that declares an event receives it, so there is no `targets` list. The filter uses `repoName` instead of `repo_name`.
 
-`exports.workflow({ events })` requires `cf` 1.0.0-rc.0 or later, or `@cloudflare/config` 1.0.0-rc.0 or later if you import it directly. With earlier versions, TypeScript reports that `events` does not exist in `WorkflowExportOptions`. To use the `cloudflare.config.ts` example, install `cf` as a development dependency:
+`exports.workflow({ events })` requires `cf` 1.0.0-rc.0 or later. With earlier versions, TypeScript reports that `events` does not exist in `WorkflowExportOptions`. To use the `cloudflare.config.ts` example, install `cf` as a development dependency:
 
-npmyarnpnpmbun
+npmyarnpnpm
 
 ```
 npm i -D cf
@@ -147,10 +184,6 @@ yarn add -D cf
 pnpm add -D cf
 ```
 
-```
-bun add -d cf
-```
-
 To have Workers Vitest read `cloudflare.config.ts`, pass `config: true` to `cloudflareTest()`, or pass a path to the file. You cannot combine `config` with the `wrangler` option. For details, refer to [`CloudflareTestOptions`](https://developers.cloudflare.com/workers/testing/vitest-integration/configuration/#cloudflaretestoptions).
 
 The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
@@ -161,13 +194,14 @@ Cloudflare CLI
 
 ```ts
 import { bindings, defineConfig, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
 
 export default defineConfig({
   worker: {
   	name: "artifacts-worker",
-  	entrypoint: "./src/index.ts",
+  	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-11-25",
+  	compatibilityDate: "2026-12-08",
   	env: {
   		ARTIFACTS: bindings.artifacts({ namespace: "default" }),
   	},
@@ -193,7 +227,7 @@ Wrangler
 	"name": "artifacts-worker",
 	"main": "src/index.ts",
 	// Set this to today's date
-	"compatibility_date": "2026-11-25",
+	"compatibility_date": "2026-12-08",
 	"artifacts": [{ "binding": "ARTIFACTS", "namespace": "default" }],
 	"workflows": [
 		{
@@ -218,7 +252,7 @@ Wrangler
 name = "artifacts-worker"
 main = "src/index.ts"
 # Set this to today's date
-compatibility_date = "2026-11-25"
+compatibility_date = "2026-12-08"
 
 [[artifacts]]
 binding = "ARTIFACTS"
@@ -299,9 +333,9 @@ As in production, a push that contains a file larger than 32 MiB is rejected, an
 
 ## Keep or reset local repositories
 
-Local repository metadata and Git objects persist under your dev tool's resource persistence directory. For Wrangler and Vite plugin 1.x, this is typically `.wrangler/state/` when persistence is on. Vite plugin 2.x uses `.cloudflare/state/`. Use the same project root and persistence settings to keep data across restarts. Turning off persistence, such as with Vite's `persistState: false`, makes the data temporary.
+Local repository metadata and Git objects persist under your dev tool's resource persistence directory. For Wrangler and Vite plugin 1.x, this is typically `.wrangler/state/` when persistence is on. Vite plugin 2.x and `cf dev` use `.cloudflare/state/`. Use the same project root and persistence settings to keep data across restarts. Turning off persistence, such as with Vite's `persistState: false`, makes the data temporary.
 
-To reset local Artifacts, stop the dev server, back up any repositories you need, and delete only the `artifacts/` directory inside that tool's resource persistence directory. Local tokens and repository data do not transfer to a remote binding.
+To reset local Artifacts, stop the dev server, back up any repositories you need, and delete only the `v3/artifacts/` directory inside that tool's resource persistence directory (for example, `.cloudflare/state/v3/artifacts/` or `.wrangler/state/v3/artifacts/`). Local tokens and repository data do not transfer to a remote binding.
 
 ## Import repositories over HTTPS
 
@@ -318,5 +352,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/artifacts/guides/local-development/#page","headline":"Local development","description":"Use the local Artifacts binding with Wrangler, Vite, or Workers Vitest without accessing your deployed repositories.","url":"https://developers.cloudflare.com/artifacts/guides/local-development/","inLanguage":"en","image":"https://developers.cloudflare.com/artifacts/guides/local-development/og.png?v=2387a9a4a53aca77","dateModified":"2026-11-16","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/artifacts/guides/local-development/#page","headline":"Local development","description":"Use the local Artifacts binding with Cloudflare CLI (cf), Wrangler, Vite, or Workers Vitest without accessing your deployed repositories.","url":"https://developers.cloudflare.com/artifacts/guides/local-development/","inLanguage":"en","image":"https://developers.cloudflare.com/artifacts/guides/local-development/og.png?v=2387a9a4a53aca77","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

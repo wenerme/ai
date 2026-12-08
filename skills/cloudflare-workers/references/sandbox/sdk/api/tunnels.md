@@ -279,15 +279,64 @@ The SDK reads `CLOUDFLARE_API_TOKEN` from the Worker environment and attempts to
 
 | Variable | Required? | Notes |
 | --- | --- | --- |
-| `CLOUDFLARE_API_TOKEN` | Yes | Store as a secret with `wrangler secret put`. |
+| `CLOUDFLARE_API_TOKEN` | Yes | Store as a Worker secret. |
 | `CLOUDFLARE_ACCOUNT_ID` | Only if the token sees multiple accounts | Inferred from the token otherwise. |
 | `CLOUDFLARE_ZONE_ID` | Only if the token sees multiple zones | Inferred from the token otherwise. |
 
-```bash
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Declare `CLOUDFLARE_API_TOKEN: bindings.secret()` under `worker.env` in `cloudflare.config.ts`, put `CLOUDFLARE_API_TOKEN` in an uncommitted JSON or `.env` file, and upload it when deploying with [`cf deploy --secrets-file`](https://developers.cloudflare.com/cf/projects/#deploy):
+
+```sh
+cf deploy --secrets-file <SECRETS_FILE>
+```
+
+Wrangler
+
+npmyarnpnpm
+
+```
 npx wrangler secret put CLOUDFLARE_API_TOKEN
 ```
 
-For local development, place the variables in `.dev.vars` (gitignored). For production, set the non-secret IDs (when needed) under `vars` in your Wrangler config:
+```
+yarn wrangler secret put CLOUDFLARE_API_TOKEN
+```
+
+```
+pnpm wrangler secret put CLOUDFLARE_API_TOKEN
+```
+
+For local development, place the variables in `.dev.vars` (gitignored). For production, set the non-secret IDs (when needed) in your Worker configuration:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "my-sandbox-worker",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	env: {
+  		CLOUDFLARE_API_TOKEN: bindings.secret(),
+  		CLOUDFLARE_ACCOUNT_ID: bindings.text("<account-id>"),
+  		CLOUDFLARE_ZONE_ID: bindings.text("<zone-id>"),
+  	},
+  },
+});
+```
+
+Wrangler
 
 ```jsonc
 {
@@ -296,6 +345,12 @@ For local development, place the variables in `.dev.vars` (gitignored). For prod
     "CLOUDFLARE_ZONE_ID": "<zone-id>"
   }
 }
+```
+
+```toml
+[vars]
+CLOUDFLARE_ACCOUNT_ID = "<account-id>"
+CLOUDFLARE_ZONE_ID = "<zone-id>"
 ```
 
 When inference fails, the SDK throws a clear error naming the variable to set.
@@ -448,5 +503,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/sdk/api/tunnels/#page","headline":"Tunnels","description":"Expose Sandbox SDK 0.x services on the public Internet with quick tunnels (*.trycloudflare.com) or named tunnels bound to a hostname on your Cloudflare zone.","url":"https://developers.cloudflare.com/sandbox/sdk/api/tunnels/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/sdk/api/tunnels/og.png?v=5d03fc562db367fd","dateModified":"2026-09-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/sdk/api/tunnels/#page","headline":"Tunnels","description":"Expose Sandbox SDK 0.x services on the public Internet with quick tunnels (*.trycloudflare.com) or named tunnels bound to a hostname on your Cloudflare zone.","url":"https://developers.cloudflare.com/sandbox/sdk/api/tunnels/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/sdk/api/tunnels/og.png?v=5d03fc562db367fd","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

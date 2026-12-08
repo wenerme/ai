@@ -21,6 +21,14 @@ When your [website traffic is routed through the Cloudflare network](https://dev
 
 For example, if you install applications that depend on the incoming IP address of the original visitor, a Cloudflare IP address is logged by default. The original visitor IP address appears in an appended HTTP header called [`CF-Connecting-IP`](https://developers.cloudflare.com/fundamentals/reference/http-headers/#cf-connecting-ip). By following our [web server instructions](#web-server-instructions), you can log the original visitor IP address at your origin server. If this HTTP header is not available when requests reach your origin server, check your [Transform Rules](https://developers.cloudflare.com/rules/transform/) and [Managed Transforms](https://developers.cloudflare.com/rules/transform/managed-transforms/) configuration.
 
+Protect the Cloudflare-to-origin connection
+
+The visitor IP restoration configurations restore IP values for logs and applications. They do not authenticate users or clients, or verify that traffic passed through your zone. Before using those values for IP-based access restrictions or rate limiting, follow the [visitor IP header trust requirements](https://developers.cloudflare.com/fundamentals/reference/http-headers/#trust-visitor-ip-headers).
+
+For public HTTPS origins, we recommend mutual TLS (mTLS) using [zone-level or per-hostname Authenticated Origin Pulls](https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/#when-to-use-your-own-certificate) with a client certificate dedicated to your zone or hostname. Configure your origin to require and verify client certificates. Trust only a certificate authority (CA) dedicated to that zone or hostname. If you use a shared CA, also validate the expected leaf certificate or an explicitly allowlisted certificate identity. Reject requests with missing, untrusted, or unexpected certificates. Alternatively, use Cloudflare Tunnel with direct public access blocked.
+
+Allowlisting Cloudflare IP ranges or using global AOP alone does not identify your zone: both use credentials or infrastructure shared across customers. [Worker subrequests](https://developers.cloudflare.com/fundamentals/reference/http-headers/#cf-connecting-ip-in-worker-subrequests) can also change visitor IP header values, depending on the destination.
+
 Note
 
 If **Pseudo IPv4** is set to `Overwrite Headers` - Cloudflare overwrites the existing `Cf-Connecting-IP` and `X-Forwarded-For` headers with a pseudo IPv4 address while preserving the real IPv6 address in `CF-Connecting-IPv6` header.
@@ -229,22 +237,24 @@ Cloudflare no longer updates and supports *mod\_cloudflare*, starting with versi
 
 ### Lighttpd
 
-To have Lighttpd automatically rewrite the server IP for the access logs and for your application, you can follow one of the two solutions below.
+Use `mod_extforward` to restore visitor IPs in Lighttpd. CIDR proxy ranges require Lighttpd 1.4.50 or later. Use Lighttpd 1.4.70 or later when your proxy reuses HTTP/2 connections for different visitors, as described in the [Lighttpd documentation ↗︎](https://redmine.lighttpd.net/projects/lighttpd/wiki/Mod_extforward).
 
-1. Open your **lighttpd.conf** file and add *mod\_extforward* to the *server.modules* list. It must come **after** *mod\_accesslog* to show the real IP in the access logs
-2. Add the following code block anywhere in the **lighttpd.conf** file after the server modules list and then restart Lighttpd
+1. Open `lighttpd.conf` and add `mod_extforward` to the `server.modules` list. On versions before 1.4.61, place it after `mod_accesslog` to restore visitor IPs in access logs.
+2. Configure `extforward.forwarder` with all current [Cloudflare IPv4 and IPv6 ranges ↗︎](https://www.cloudflare.com/ips/), and set `extforward.headers` to `CF-Connecting-IP`. The following example shows one range of each type. Add all remaining Cloudflare ranges before using it:
 
-```plaintext
-$HTTP["remoteip"] == "192.2.0.1 (example IP address)"
-{
-extforward.forwarder = ( "all" => "trust" )
-extforward.headers = ("CF-Connecting-IP")
-}
-```
+   ```txt
+   extforward.forwarder = (
+       "173.245.48.0/20" => "trust",
+       "2400:cb00::/32" => "trust"
+   )
+   extforward.headers = ("CF-Connecting-IP")
+   ```
 
-Note
+3. Restart Lighttpd after updating its configuration.
 
-If your origin connects to the Internet with IPv6, **$HTTP\["remoteip"]**, which is required for matching the remote IP ranges does not work when IPv6 is enabled. Using the above method will not work when trying to forward IP ranges. Add the following lines to lighttpd.conf as an alternative solution: `extforward.forwarder = ( "all" => "trust" ) extforward.headers = ("CF-Connecting-IP")`
+Keep `extforward.forwarder` synchronized with the current [Cloudflare IPv4 and IPv6 ranges ↗︎](https://www.cloudflare.com/ips/). Add newly published ranges and remove retired ranges.
+
+Do not use `"all" => "trust"` to work around IPv6 configuration issues. Trust only your configured proxy ranges and [authenticate the path to your origin](https://developers.cloudflare.com/fundamentals/reference/http-headers/#trust-visitor-ip-headers).
 
 ### LiteSpeed server
 
@@ -394,7 +404,7 @@ An outside developer has created a module to restore visitor IP called  [node\_
 
 ### HAProxy
 
-In order to extract the original client IP in the X\_FORWARDED\_FOR header, you need to use the following configuration in HAProxy:
+After [authenticating traffic reaching your origin](https://developers.cloudflare.com/fundamentals/reference/http-headers/#trust-visitor-ip-headers), use the following HAProxy configuration to copy `CF-Connecting-IP` into `X-Forwarded-For`. The `from_cf` source IP check is an additional network filter and does not identify your zone:
 
 1. Create a text file `CF_ips.lst` containing all IP ranges from [https://www.cloudflare.com/en-gb/ips/ ↗︎](https://www.cloudflare.com/en-gb/ips/)
 2. Ensure to disable `option forwardfor` in HAProxy
@@ -420,13 +430,17 @@ clientIPDetection:
         failClosed: true
 ```
 
+`failClosed: true` rejects requests when the header is missing or does not contain a valid IP address. It does not authenticate the header's sender. [Authenticate traffic reaching your gateway](https://developers.cloudflare.com/fundamentals/reference/http-headers/#trust-visitor-ip-headers) before trusting this value.
+
 For more details, refer to [Custom header original IP detection extension ↗︎](https://www.envoyproxy.io/docs/envoy/latest/api-v3/extensions/http/original_ip_detection/custom_header/v3/custom_header.proto).
 
 ### Caddy
 
 If you are running an application behind [Caddy ↗︎](https://caddyserver.com/) that relies on the `X-Forwarded-For` header, you can configure Caddy to override the header with Cloudflare's [CF-Connecting-IP header](https://developers.cloudflare.com/fundamentals/reference/http-headers/#cf-connecting-ip).
 
-It is advised that you also only accept traffic from [Cloudflare's IP addresses ↗︎](https://www.cloudflare.com/ips/); otherwise, the header could be spoofed. That's why, in the second example, we handle this as part of the Caddy configuration. Alternatively, you can handle this at the firewall level, which is usually easier to automate. If you already have a firewall or other measure in place to ensure this, your Caddyfile could look like this:
+Before using `CF-Connecting-IP` for IP-based access restrictions or rate limiting, [verify that requests reach your origin through your Cloudflare zone](https://developers.cloudflare.com/fundamentals/reference/http-headers/#trust-visitor-ip-headers). If you use Authenticated Origin Pulls (AOP), configure Caddy to [require and verify client certificates ↗︎](https://caddyserver.com/docs/caddyfile/directives/tls) using a dedicated CA for your zone-level or per-hostname AOP certificate.
+
+For direct connections from Cloudflare to Caddy, also restrict incoming connections to [Cloudflare's IP addresses ↗︎](https://www.cloudflare.com/ips/) as an additional network filter. Cloudflare IP ranges are shared, so this restriction alone does not prevent another Cloudflare customer from sending requests with a chosen `CF-Connecting-IP` value. With origin protection configured separately, your Caddyfile can copy the header as follows:
 
 *Caddyfiletxt*
 
@@ -439,7 +453,7 @@ https://example.com {
 }
 ```
 
-If you want Caddy to handle only accepting traffic from [Cloudflare's IP addresses ↗︎](https://www.cloudflare.com/ips/), you can use a configuration like this one:
+The following example adds the network filter in Caddy for direct connections from Cloudflare. These examples do not configure client certificate validation. The source IP matcher does not identify your account or zone:
 
 *Caddyfiletxt*
 
@@ -481,5 +495,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/support/troubleshooting/restoring-visitor-ips/restoring-original-visitor-ips/#page","headline":"Restoring original visitor IPs","description":"Configure your server to log original visitor IPs.","url":"https://developers.cloudflare.com/support/troubleshooting/restoring-visitor-ips/restoring-original-visitor-ips/","inLanguage":"en","image":"https://developers.cloudflare.com/support/troubleshooting/restoring-visitor-ips/restoring-original-visitor-ips/og.png?v=05a70f3d23294eb7","dateModified":"2026-04-23","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/support/troubleshooting/restoring-visitor-ips/restoring-original-visitor-ips/#page","headline":"Restoring original visitor IPs","description":"Configure your server to log original visitor IPs.","url":"https://developers.cloudflare.com/support/troubleshooting/restoring-visitor-ips/restoring-original-visitor-ips/","inLanguage":"en","image":"https://developers.cloudflare.com/support/troubleshooting/restoring-visitor-ips/restoring-original-visitor-ips/og.png?v=05a70f3d23294eb7","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

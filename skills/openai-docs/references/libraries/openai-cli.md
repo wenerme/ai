@@ -12,13 +12,19 @@ Install the CLI with Homebrew:
 brew install openai/tools/openai
 ```
 
-Or install it with Go 1.25 or later:
+Or install it with Go 1.26 or later:
 
 ```bash
 go install 'github.com/openai/openai-cli/cmd/openai@latest'
 ```
 
-Older versions of the Python SDK also installed a legacy `openai` command. If you already had that package installed and the command you see does not match this guide, your shell may still be resolving the older binary. Fresh CLI installs are not affected.
+Run `go env GOBIN GOPATH` to find the installation directory.
+Use `GOBIN` if it names a directory. Otherwise, use the `bin` directory under the first `GOPATH` entry.
+Put that directory on your `PATH` before any other directory that contains `openai`.
+Run `openai --version` to check which version your shell runs.
+
+Older versions of the Python SDK also installed a command named `openai`.
+If you see an unexpected version, check for another executable, alias, or shell function named `openai`.
 
 ## Explore commands
 
@@ -80,7 +86,8 @@ Use Responses for text generation, structured extraction, web search, file under
 
 ### Send your first request
 
-Command:
+[Install the CLI](#installation) if you haven't already.
+[Set your API key](#authentication) before you run this command.
 
 ```bash
 openai responses create \
@@ -89,7 +96,8 @@ openai responses create \
 ```
 
 
-Output:
+By default, the CLI prints readable text. Add `--format json` to get the full response as JSON.
+This excerpt shows selected fields from a response for a different model.
 
 ```json
 {
@@ -117,8 +125,6 @@ Output:
   "...": "additional response fields omitted"
 }
 ```
-
-The CLI prints the full API response object by default. Examples on this page keep representative fields such as `id`, `status`, `model`, `output`, and `usage`, and omit the rest.
 
 Responses output can include non-message items, such as reasoning items, before the assistant message. When you need assistant text, select the message item by type instead of assuming it is always `output[0]`:
 

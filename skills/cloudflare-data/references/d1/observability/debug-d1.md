@@ -106,26 +106,38 @@ Only read-only queries (queries containing only the following SQLite keywords: `
 
 ## View logs
 
-View a stream of live logs from your Worker by using [`wrangler tail`](https://developers.cloudflare.com/workers/observability/logs/real-time-logs#view-logs-using-wrangler-tail) or via the [Cloudflare dashboard](https://developers.cloudflare.com/workers/observability/logs/real-time-logs#view-logs-from-the-dashboard).
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+View a stream of live logs from your Worker with `cf observability tail` (requires [Workers Logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/) enabled via `observability: { enabled: true }` in `cloudflare.config.ts` and deployed) or via the [Cloudflare dashboard](https://developers.cloudflare.com/workers/observability/logs/real-time-logs/#view-logs-from-the-dashboard):
+
+```sh
+cf observability tail --worker <WORKER_NAME>
+```
+
+Wrangler
+
+View a stream of live logs from your Worker by using [`wrangler tail`](https://developers.cloudflare.com/workers/observability/logs/real-time-logs/#view-logs-using-wrangler-tail) or via the [Cloudflare dashboard](https://developers.cloudflare.com/workers/observability/logs/real-time-logs/#view-logs-from-the-dashboard).
 
 ## Report issues
 
 - To report bugs or request features, go to the [Cloudflare Community Forums ↗︎](https://community.cloudflare.com/c/developers/d1/85).
 - To give feedback, go to the [D1 Discord channel ↗︎](https://discord.com/invite/cloudflaredev).
-- If you are having issues with Wrangler, report issues in the [Wrangler GitHub repository ↗︎](https://github.com/cloudflare/workers-sdk/issues/new/choose).
+- If you are having issues with the CLI, report issues in the [Cloudflare CLI GitHub repository ↗︎](https://github.com/cloudflare/cf/issues) (for `cf`) or the [Wrangler GitHub repository ↗︎](https://github.com/cloudflare/workers-sdk/issues/new/choose) (for Wrangler).
 
 You should include as much of the following in any bug report:
 
-- The ID of your database. Use `wrangler d1 list` to match a database name to its ID.
+- The ID of your database. Use `cf d1 list` or `wrangler d1 list` to match a database name to its ID.
 - The query (or queries) you ran when you encountered an issue. Ensure you redact any personally identifying information (PII).
 - The Worker code that makes the query, including any calls to `bind()` using the [Workers Binding API](https://developers.cloudflare.com/d1/worker-api/).
 - The full error text, including the content of [`error.cause.message`](#error-list).
 
 ## Related resources
 
-- Learn [how to debug Workers](https://developers.cloudflare.com/workers/observability/).
-- Understand how to [access logs](https://developers.cloudflare.com/workers/observability/logs/) generated from your Worker and D1.
-- Use [`wrangler dev`](https://developers.cloudflare.com/workers/wrangler/commands/general/#dev) to run your Worker and D1 locally and [debug issues before deploying](https://developers.cloudflare.com/workers/local-development/).
+- For general Worker troubleshooting, refer to [Workers Observability](https://developers.cloudflare.com/workers/observability/).
+- For accessing Worker and D1 logs, refer to [Workers Logs](https://developers.cloudflare.com/workers/observability/logs/).
+- Use [`cf dev`](https://developers.cloudflare.com/cf/projects/#start-development) or [`wrangler dev`](https://developers.cloudflare.com/workers/wrangler/commands/general/#dev) to run your Worker and D1 locally and [debug issues before deploying](https://developers.cloudflare.com/workers/local-development/).
 
 ## D1 binding timeout behavior
 
@@ -139,8 +151,8 @@ In addition to the `D1_ERROR` constants in the [Error list](#error-list), D1 ret
 
 | Code | Name | Common cause | Recommended action |
 | --- | --- | --- | --- |
-| 7403 | Service authorization failure | The API token or Wrangler OAuth session does not have sufficient scope for the operation. | Verify the token has the required permission for the endpoint. Run `wrangler login` to refresh the Wrangler OAuth session. |
-| 7404 | Database not found | The database UUID does not exist in the account, or the binding is misconfigured. | Confirm the `database_id` in your `wrangler.toml` matches the database UUID shown in the Cloudflare dashboard. |
+| 7403 | Service authorization failure | The API token or CLI OAuth session does not have sufficient scope for the operation. | Verify the token has the required permission for the endpoint. Run `cf auth login` or `wrangler login` to refresh your OAuth session. |
+| 7404 | Database not found | The database UUID does not exist in the account, or the binding is misconfigured. | Confirm the database ID in `cloudflare.config.ts` or your Wrangler configuration file matches the database UUID shown in the Cloudflare dashboard. |
 | 7406 | Limit exceeded | The account has reached the maximum number of D1 databases allowed on its plan. | Review your [current limits](https://developers.cloudflare.com/d1/platform/limits/). Enterprise accounts with a custom database limit should contact Cloudflare support if the limit is not reflected. |
 | 7429 | DB overloaded | Too many concurrent requests are queued, or queued requests are taking too long to complete. | Retry with exponential backoff and jitter. If the error recurs while SQL execution time (`queryBatchTimeMs`) is fast and your workload is low, check the [Cloudflare System Status ↗︎](https://www.cloudflarestatus.com/) page. |
 | 7500 | D1 error | Can report a platform failure or a SQLite error, such as `SQLITE_AUTH` for a disallowed `PRAGMA`. | Inspect the full error message. Fix SQL or permission errors before retrying. For a transient platform failure, check [Cloudflare System Status ↗︎](https://www.cloudflarestatus.com/) and retry with exponential backoff. Contact [Cloudflare Support](https://developers.cloudflare.com/support/contacting-cloudflare-support/) if the database remains unavailable after the incident is resolved. |
@@ -171,5 +183,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/d1/observability/debug-d1/#page","headline":"Debug D1","description":"Capture exceptions and log error messages returned from D1 database queries.","url":"https://developers.cloudflare.com/d1/observability/debug-d1/","inLanguage":"en","image":"https://developers.cloudflare.com/d1/observability/debug-d1/og.png?v=16a486104ffa018f","dateModified":"2026-11-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/d1/observability/debug-d1/#page","headline":"Debug D1","description":"Capture exceptions and log error messages returned from D1 database queries.","url":"https://developers.cloudflare.com/d1/observability/debug-d1/","inLanguage":"en","image":"https://developers.cloudflare.com/d1/observability/debug-d1/og.png?v=16a486104ffa018f","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

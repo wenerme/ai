@@ -159,9 +159,46 @@ query D1ObservabilitySampleQuery3(
 
 ## Query `insights`
 
-D1 provides metrics that let you understand and debug query performance. You can access these via GraphQL's `d1QueriesAdaptiveGroups` or `wrangler d1 insights` command.
+D1 provides metrics that let you understand and debug query performance. You can access these via GraphQL's `d1QueriesAdaptiveGroups`, `cf d1 insights`, or `wrangler d1 insights`.
 
 D1 captures your query strings to make it easier to analyze metrics across query executions. [Bound parameters](https://developers.cloudflare.com/d1/worker-api/prepared-statements/#guidance) are not captured to remove any sensitive information.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+The [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/) provides `cf d1 insights` commands for database and query analysis:
+
+- `cf d1 insights databases`: Lists the databases in your account with the highest usage in a time window (computed from the same data as D1 billing and the GraphQL Analytics API).
+- `cf d1 insights queries`: Lists the top SQL statements by usage across your account or for a single database (estimated from sampled per-statement data).
+
+For automated index recommendations, refer to [Index recommendations](https://developers.cloudflare.com/d1/observability/metrics-analytics/index-recommendations/).
+
+```sh
+# Top databases by rows read (defaults to the last 24 hours)
+cf d1 insights databases --order-by rows_read --limit 5
+
+# Top queries across all databases by rows read
+cf d1 insights queries --order-by rows_read --limit 5
+
+# Top queries for a single database by total duration
+cf d1 insights queries --database-id <DATABASE_ID> --order-by duration --limit 5
+```
+
+To look up the name of a database returned in insights output, run `cf d1 get <DATABASE_ID>`.
+
+| Command / option | Description |
+| --- | --- |
+| `databases --order-by` | Usage metric to sort by: `rows_read`, `rows_written`, or `queries`. |
+| `databases --database-name` / `--exact` | Filter to databases whose name contains `--database-name` (case-insensitive), or exact case-sensitive match with `--exact`. |
+| `queries --order-by` | Usage metric to sort by: `rows_read`, `duration` (sorts by `total_duration_ms`), or `executions`. |
+| `queries --database-id` | Restrict results to a single database UUID (defaults to all databases in the account). |
+| `--since` / `--until` | Time window in RFC 3339 format (defaults to the last 24 hours; up to 90 days ago; max window 31 days for `databases`, 7 days for `queries`). |
+| `--limit` | Maximum number of databases or queries to return. |
+
+For custom groupings, filtering, or metrics beyond these endpoints, query the `events.d1Queries` dataset directly with `cf sql query`. For examples, refer to [Find slow and expensive queries](https://developers.cloudflare.com/d1/observability/find-expensive-queries/).
+
+Wrangler
 
 Note
 
@@ -385,5 +422,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/d1/observability/metrics-analytics/#page","headline":"Metrics and analytics","description":"Inspect D1 query volume, latency, and storage size via the dashboard or GraphQL Analytics API.","url":"https://developers.cloudflare.com/d1/observability/metrics-analytics/","inLanguage":"en","image":"https://developers.cloudflare.com/d1/observability/metrics-analytics/og.png?v=ebbea2eb8fd63786","dateModified":"2026-11-25","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/d1/observability/metrics-analytics/#page","headline":"Metrics and analytics","description":"Inspect D1 query volume, latency, and storage size via the dashboard or GraphQL Analytics API.","url":"https://developers.cloudflare.com/d1/observability/metrics-analytics/","inLanguage":"en","image":"https://developers.cloudflare.com/d1/observability/metrics-analytics/og.png?v=ebbea2eb8fd63786","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

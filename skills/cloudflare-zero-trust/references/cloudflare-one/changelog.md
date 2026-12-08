@@ -19,6 +19,44 @@ image: https://developers.cloudflare.com/cloudflare-one/changelog/og.png?v=dd431
 
 [Subscribe to RSS](https://developers.cloudflare.com/changelog/rss/cloudflare-one.xml)
 
+## 2026-12-08
+
+[Gateway](https://developers.cloudflare.com/cloudflare-one/traffic-controls/) [Cloudflare One](https://developers.cloudflare.com/cloudflare-one/)
+
+
+**Target devices directly in Gateway policies**
+
+Cloudflare Gateway now lets you target devices by their attributes and tags without creating a device posture check first. For example, apply a policy to Windows devices, bypass inspection for an Android application, or match a list of company serial numbers directly in the rule builder.
+
+DNS policies now support every device selector in this release, including OS version conditions, reusable serial number lists, and device tags. You can target devices before DNS resolution without creating a posture check.
+
+The **Device attributes** group includes these selectors:
+
+| Selector | Match devices by |
+| --- | --- |
+| Device OS | Operating system, with nested version conditions |
+| Device Name | Hostname |
+| Device Serial Number | Serial number, including reusable serial number lists |
+| Device ID | Cloudflare physical-device UUID |
+| Device Manufacturer | Hardware manufacturer |
+| Device Model | Hardware model |
+| Device Client Version | Cloudflare One Client version |
+| Device Tag | Assigned tag keys and values |
+
+You can [assign key-value tags to devices](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/#tag-devices), such as `device-type=kiosk`, and use **Device Tag** to target those groups in Gateway policies.
+
+These selectors also work in network, HTTP, resolver, and egress policies for enrolled Cloudflare One Clients. Egress policies require an Enterprise plan. Select one **Device OS** and choose **Add version** to add version comparisons or ranges. Device ID and Device Name provide searchable device suggestions and support manual entry.
+
+In API and Terraform policies, put device attribute conditions in `identity`. For example, this expression targets macOS 14 devices:
+
+```txt
+device.os.type == "mac" and device.os.mac.version >= "14" and device.os.mac.version < "15"
+```
+
+Continue to use posture checks for device health requirements such as disk encryption and running processes. Existing posture-based policies continue to work.
+
+For more information, refer to [Device attributes](https://developers.cloudflare.com/cloudflare-one/traffic-controls/device-attributes/).
+
 ## 2026-12-03
 
 [Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/) [Cloudflare Tunnel for SASE](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/)

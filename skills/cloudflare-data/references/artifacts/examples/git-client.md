@@ -21,18 +21,36 @@ You can use a standard Git client to interact with Artifacts repos. This example
 
 To do this, you need to:
 
-- Fetch the repo's remote URL from the REST API
+- Fetch the repo's remote URL from the [CLI](https://developers.cloudflare.com/artifacts/api/cli-commands/) or [REST API](https://developers.cloudflare.com/artifacts/api/rest-api/)
 - Mint a short-lived token scoped to that repo
 
 Once you have the remote URL and token, you can use them to run Git commands against the repo.
 
-This example assumes the repo already exists and that you have a [Cloudflare API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) with **Artifacts** > **Edit**.
-
 ## Fetch the remote and clone the repo
 
-Replace the placeholder values with your account ID, API token, and repo name. The script fetches the repo's remote URL from the API, mints a read-only token that expires in one hour, and clones the repo to a local directory.
+The following example uses `jq` to extract fields from the JSON responses, fetches the repo's remote URL, mints a read-only token that expires in one hour, and clones the repo to a local directory.
 
-The example below uses `jq` to extract fields from the JSON responses.
+Sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` with **Artifacts** > **Edit** permission. This example assumes the repo already exists.
+
+```sh
+export ARTIFACTS_NAMESPACE="default"
+export ARTIFACTS_REPO="starter-repo"
+
+# Fetch the repo's remote URL
+ARTIFACTS_REMOTE=$(cf artifacts namespaces repos get "$ARTIFACTS_REPO" \
+  --namespace "$ARTIFACTS_NAMESPACE" | jq -r '.remote')
+
+# Mint a short-lived read token
+ARTIFACTS_TOKEN=$(cf artifacts namespaces tokens create "$ARTIFACTS_NAMESPACE" \
+  --repo "$ARTIFACTS_REPO" \
+  --scope read \
+  --ttl 3600 | jq -r '.plaintext')
+
+# Clone the repo
+git -c http.extraHeader="Authorization: Bearer $ARTIFACTS_TOKEN" clone "$ARTIFACTS_REMOTE" artifacts-clone
+```
+
+This example assumes the repo already exists and that you have a [Cloudflare API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) with **Artifacts** > **Edit**. Replace the placeholder values with your account ID, API token, and repo name.
 
 ```bash
 # Set your account details
@@ -86,5 +104,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/artifacts/examples/git-client/#page","headline":"Git client","description":"Example Artifacts integration with a Git client.","url":"https://developers.cloudflare.com/artifacts/examples/git-client/","inLanguage":"en","image":"https://developers.cloudflare.com/artifacts/examples/git-client/og.png?v=6dfb5c84c330ef92","dateModified":"2026-05-21","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/artifacts/examples/git-client/#page","headline":"Git client","description":"Example Artifacts integration with a Git client.","url":"https://developers.cloudflare.com/artifacts/examples/git-client/","inLanguage":"en","image":"https://developers.cloudflare.com/artifacts/examples/git-client/og.png?v=6dfb5c84c330ef92","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

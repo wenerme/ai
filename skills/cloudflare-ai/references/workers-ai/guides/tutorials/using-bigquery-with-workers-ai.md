@@ -45,6 +45,20 @@ export default {
 };
 ```
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+If the Worker project has been created with `cf init`, run `cf dev` to start the local development server:
+
+```sh
+cf dev
+```
+
+Open a browser tab at `http://localhost:5173/` to see your Worker running.
+
+Wrangler
+
 If the Worker project has successfully been created, you should also be able to run `npx wrangler dev` in a console to run the Worker locally:
 
 ```sh
@@ -87,6 +101,32 @@ For this tutorial, you will only need the values of the following fields: `clien
 
 Instead of storing this information in plain text in the Worker, you will use [Secrets](https://developers.cloudflare.com/workers/configuration/secrets/) to make sure its unencrypted content is only accessible via the Worker itself.
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Declare the four secrets in `worker.env` in `cloudflare.config.ts` so `cf dev` exposes them on `env`:
+
+*cloudflare.config.tsts*
+
+```ts
+export default defineConfig({
+	worker: {
+		// ... existing worker configuration
+		env: {
+			BQ_CLIENT_EMAIL: bindings.secret(),
+			BQ_PRIVATE_KEY: bindings.secret(),
+			BQ_PRIVATE_KEY_ID: bindings.secret(),
+			BQ_PROJECT_ID: bindings.secret(),
+		},
+	},
+});
+```
+
+Create a `.dev.vars` file in the project root with the four values from your GCP JSON key file. `cf dev` loads `.dev.vars` automatically during local development, and you can pass the same file to `cf deploy --secrets-file .dev.vars` when deploying.
+
+Wrangler
+
 Import those three values from the JSON file into Secrets, starting with the field from the JSON key file called `client_email`, which we will now call `BQ_CLIENT_EMAIL` (you can use another variable name):
 
 ```sh
@@ -123,11 +163,13 @@ At this point, you have successfully imported three fields from the JSON key fil
 
 [Secrets](https://developers.cloudflare.com/workers/configuration/secrets/) are only made available to Workers once they are deployed. To make them available during development, [create a `.dev.vars`](https://developers.cloudflare.com/workers/configuration/secrets/#local-development-with-secrets) file to locally store these credentials and reference them as environment variables.
 
-Your `dev.vars` file should look like the following:
+Your `.dev.vars` file should look like the following:
 
-```plaintext
+*.dev.varstxt*
+
+```txt
 BQ_CLIENT_EMAIL="<your_service_account_id>@<your_project_id>.iam.gserviceaccount.com"
-BQ_CLIENT_KEY="-----BEGIN PRIVATE KEY-----<content_of_your_private_key>-----END PRIVATE KEY-----\n"
+BQ_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----<content_of_your_private_key>-----END PRIVATE KEY-----\n"
 BQ_PRIVATE_KEY_ID="<your_private_key_id>"
 BQ_PROJECT_ID="<your_project_id>"
 ```
@@ -147,6 +189,14 @@ export default {
 	},
 };
 ```
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Restart the local server with `cf dev` and open `http://localhost:5173/` in your browser. The secret values print in your terminal while the browser displays `Hello World!`.
+
+Wrangler
 
 Restart the Worker and run `npx wrangler dev`. You should see that the server now mentions the newly added variables:
 
@@ -171,19 +221,22 @@ To interact with BigQuery's REST API, you will need to generate a [JSON Web Toke
 
 For this tutorial, you will be using the [jose ↗︎](https://www.npmjs.com/package/jose?activeTab=readme) library for JWT-related operations. Install it by running the following command in a console:
 
-```sh
+npmyarnpnpmbun
+
+```
 npm i jose
 ```
 
-To verify that the installation succeeded, you can run `npm list`, which lists all the installed packages, to check if the `jose` dependency has been added:
+```
+yarn add jose
+```
 
-```sh
-<project_name>@0.0.0
-/<path_to_your_project>/<project_name>
-├── @cloudflare/vitest-pool-workers@0.4.29
-├── jose@5.9.2
-├── vitest@1.5.0
-└── wrangler@3.75.0
+```
+pnpm add jose
+```
+
+```
+bun add jose
 ```
 
 ## 4. Generate JSON web token
@@ -442,7 +495,36 @@ formattedResults = formattedResults?.map((formattedResult, i) => {
 };
 ```
 
-Uncomment the following lines from the Wrangler file in your project:
+Add the `AI` binding to your Worker configuration file:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.js" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "bigquery-workers-ai",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	env: {
+  		AI: bindings.ai({ dev: { remote: true } }),
+  		BQ_CLIENT_EMAIL: bindings.secret(),
+  		BQ_PRIVATE_KEY: bindings.secret(),
+  		BQ_PRIVATE_KEY_ID: bindings.secret(),
+  		BQ_PROJECT_ID: bindings.secret(),
+  	},
+  },
+});
+```
+
+Wrangler
 
 ```jsonc
 {
@@ -457,6 +539,18 @@ Uncomment the following lines from the Wrangler file in your project:
 binding = "AI"
 ```
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Because Workers AI runs inference on Cloudflare's network even during local development, sign in with `cf auth login` if you have not already. Restart `cf dev`, and then call your application endpoint:
+
+```sh
+curl http://localhost:5173
+```
+
+Wrangler
+
 Restart the Worker that is running locally, and after doing so, go to your application endpoint:
 
 ```sh
@@ -465,7 +559,7 @@ curl http://localhost:8787
 
 It is likely that you will be asked to log in to your Cloudflare account and grant temporary access to Wrangler (the Cloudflare CLI) to use your account when using Workers AI.
 
-Once you access `http://localhost:8787` you should see an output similar to the following:
+Once you access your local endpoint, you should see an output similar to the following:
 
 ```sh
 {
@@ -662,6 +756,18 @@ export default {
 };
 ```
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+To deploy this Worker and upload the four declared BigQuery secrets from `.dev.vars`, run:
+
+```sh
+cf deploy --secrets-file .dev.vars
+```
+
+Wrangler
+
 If you wish to deploy this Worker, you can do so by running `npx wrangler deploy`:
 
 ```sh
@@ -697,5 +803,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers-ai/guides/tutorials/using-bigquery-with-workers-ai/#page","headline":"Using BigQuery with Workers AI","description":"Learn how to ingest data stored outside of Cloudflare as an input to Workers AI models.","url":"https://developers.cloudflare.com/workers-ai/guides/tutorials/using-bigquery-with-workers-ai/","inLanguage":"en","image":"https://developers.cloudflare.com/workers-ai/guides/tutorials/using-bigquery-with-workers-ai/og.png?v=3ee0e03210117266","dateModified":"2026-11-19","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["AI","JavaScript"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers-ai/guides/tutorials/using-bigquery-with-workers-ai/#page","headline":"Using BigQuery with Workers AI","description":"Learn how to ingest data stored outside of Cloudflare as an input to Workers AI models.","url":"https://developers.cloudflare.com/workers-ai/guides/tutorials/using-bigquery-with-workers-ai/","inLanguage":"en","image":"https://developers.cloudflare.com/workers-ai/guides/tutorials/using-bigquery-with-workers-ai/og.png?v=3ee0e03210117266","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["AI","JavaScript"]}
 ```

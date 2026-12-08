@@ -1,0 +1,40 @@
+---
+title: "Google Gemini Text to Speech - ComfyUI Built-in Node Documentation"
+description: "Google Gemini Text to Speech convierte texto escrito en audio hablado con los modelos TTS Gemini 3.8 de Google."
+mode: wide
+---
+
+Google Gemini Text to Speech convierte texto escrito en audio hablado con los modelos TTS Gemini 3.8 de Google. El texto se pronuncia palabra por palabra, hasta 5000 caracteres, y las etiquetas en línea como `<laugh>`, `<sigh>` o `<short pause>` se interpretan como sonidos. La entrega se configura por separado con `style`, y la voz se elige de un grupo de idiomas que enumera las voces por acento nativo. El nodo devuelve un único archivo de audio.
+
+## Entradas
+
+| Parámetro | Descripción | Tipo de datos | Requerido | Rango |
+|-----------|-------------|---------------|-----------|-------|
+| `model` | El modelo de texto a voz de Gemini. Flash-Lite es más rápido y económico, pero puede omitir el final de textos largos en chino o japonés y leer mal listas largas de números. (predeterminado: `"gemini-3.8-flash-tts"`) | COMBO | Sí | `"gemini-3.8-flash-tts"``"gemini-3.8-flash-lite-tts"` |
+| `text` | El texto a pronunciar, leído palabra por palabra. Las etiquetas como `<laugh>`, `<sigh>` o `<short pause>` se interpretan como sonidos, mientras que una indicación como "cheerfully" se lee en voz alta, así que coloque las indicaciones en `style` en su lugar. (predeterminado: "Welcome to ComfyUI. Today we will build a simple workflow together, one node at a time.") | STRING | Sí | 1 a 5000 caracteres |
+| `language` | Agrupa las voces por acento nativo. Al seleccionar un grupo, se revela un selector `voice` con las voces grabadas en ese idioma. (predeterminado: `"English (US)"`) | DYNAMIC_COMBO | Sí | `"English (US)"``"Amharic"``"Arabic (Egypt)"``"Arabic (Modern Standard)"``"Bengali"``"Chinese (Cantonese)"``"Chinese (Mandarin)"``"Czech"``"Dutch"``"English (Australia)"``"English (Canada)"``"English (India)"``"English (Ireland)"``"English (Kenya)"``"English (New Zealand)"``"English (Philippines)"``"English (South Africa)"``"English (UK)"``"Filipino"``"French (Canada)"``"French (France)"``"German (Germany)"``"German (Switzerland)"``"Greek"``"Gujarati"``"Hindi"``"Indonesian"``"Italian"``"Japanese"``"Javanese"``"Kannada"``"Korean"``"Malay"``"Malayalam"``"Marathi"``"Nepali"``"Persian"``"Polish"``"Portuguese (Brazil)"``"Portuguese (Portugal)"``"Punjabi"``"Romanian"``"Russian"``"Spanish (Latin America)"``"Spanish (Spain)"``"Swahili"``"Tamil"``"Telugu"``"Thai"``"Turkish"``"Ukrainian"``"Urdu"``"Vietnamese"` |
+| `style` | Cómo debe entregarse la línea, por ejemplo "warm and calm" o "whispering". Dejar vacío para la entrega natural de la voz. (predeterminado: vacío) | STRING | No | Texto libre |
+| `seed` | La semilla controla si el nodo debe volver a ejecutarse; los resultados no son deterministas independientemente de la semilla. (predeterminado: 42) | INT | Sí | 0 a 2147483647 |
+
+### Entradas de voz
+
+Al seleccionar un grupo de idiomas arriba se abre un selector:
+
+| Parámetro | Descripción | Tipo de datos | Requerido | Rango |
+|-----------|-------------|---------------|-----------|-------|
+| `voice` | La voz utilizada para la línea, listada con su género y un tono de una palabra, por ejemplo `Kore (female, firm)`. Cualquier voz puede leer otros idiomas, por lo que una voz en inglés (EE. UU.) que hable chino mantiene su acento. (predeterminado: `"Kore (female, firm)"` para English (US)) | COMBO | Sí | Todas las voces del grupo seleccionado |
+
+**Nota:** Cada grupo de idiomas enumera sus propias voces, desde 2 para amárico hasta más de 300 para inglés (EE. UU.); el selector muestra el grupo que seleccionó, y el conjunto completo es de 2150 voces. La entrada `text` no debe estar vacía, y se rechaza el texto de más de 5000 caracteres.
+
+**Nota:** Las etiquetas dentro de `text` se interpretan como sonidos, pero todo lo demás se pronuncia, incluidas las palabras que parecen una indicación. Las palabras de estilo pertenecen a `style`, que se pasa al modelo como la instrucción de entrega y se elimina antes de enviar.
+
+## Salidas
+
+| Nombre de salida | Descripción | Tipo de datos |
+|------------------|-------------|---------------|
+| `audio` | El habla generada como un archivo de audio. | AUDIO |
+
+> Esta documentación fue generada por IA. Si encuentra algún error o tiene sugerencias de mejora, ¡no dude en contribuir! [Editar en GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiTextToSpeech/es.md)
+
+---
+**Source fingerprint (SHA-256):** `dd7c6ec2bfa27622843165e13a7ad9dbdabdc26e7dec554fc3b69c93852dc6a5`

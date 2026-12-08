@@ -25,28 +25,28 @@ To create a new network policy:
 2. In the **Network** tab, select **Add a network policy**.
 3. Name the policy.
 4. Under **Traffic**, build a logical expression that defines the traffic you want to allow or block.
-5. Choose an **Action** to take when traffic matches the logical expression. For example, you can use a list of [device serial numbers](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/corp-device/) to ensure users can only access an application if they connect with the Cloudflare One Client from a company device:
+5. Choose an **Action** to take when traffic matches the logical expression. For example, you can use the [Device Serial Number selector](https://developers.cloudflare.com/cloudflare-one/traffic-controls/device-attributes/) with a serial number list to ensure users can only access an application if they connect with the Cloudflare One Client from a company device:
 
    | Selector | Operator | Value | Logic | Action |
    | --- | --- | --- | --- | --- |
    | SNI Domain | is | `internalapp.com` | And | Block |
-   | Passed Device Posture Checks | not in | *Device serial numbers* |  |  |
+   | Device Serial Number | not in list | *Device serial numbers* |  |  |
 6. Select **Create policy**.
 
 Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
 
-Create the policy with [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create). For example, you can use a list of [device serial numbers](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/corp-device/) to ensure users can only access an application if they connect with the Cloudflare One Client from a company device:
+Create the policy with [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create). For example, you can use the [Device Serial Number selector](https://developers.cloudflare.com/cloudflare-one/traffic-controls/device-attributes/) with a serial number list to ensure users can only access an application if they connect with the Cloudflare One Client from a company device:
 
 ```sh
 cf zero-trust gateway rules create \
-  --name "Enforce device posture" \
+  --name "Restrict access by device serial number" \
   --description "Ensure only devices in Zero Trust organization can connect to application" \
   --precedence 0 \
   --enabled true \
   --action block \
   --filters l4 \
   --traffic 'any(net.sni.domains[*] == "internalapp.com")' \
-  --device-posture 'not(any(device_posture.checks.passed[*] in {"<POSTURE_CHECK_ID>"}))'
+  --identity 'not(device.serial_number in $<LIST_UUID>)'
 ```
 
 - `--filters l4`: Creates a network policy.
@@ -61,7 +61,7 @@ The output includes the policy `id`, which you need to update or delete the poli
    | --- | --- | --- |
    | Account | Zero Trust | Edit |
 2. (Optional) Configure your API environment variables to include your [account ID](https://developers.cloudflare.com/fundamentals/account/find-account-and-zone-ids/) and API token.
-3. Send a `POST` request to the [Create a Zero Trust Gateway rule](https://developers.cloudflare.com/api/resources/zero_trust/subresources/gateway/subresources/rules/methods/create/) endpoint. For example, you can use a list of [device serial numbers](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/corp-device/) to ensure users can only access an application if they connect with the Cloudflare One Client from a company device:<details><summary>
+3. Send a `POST` request to the [Create a Zero Trust Gateway rule](https://developers.cloudflare.com/api/resources/zero_trust/subresources/gateway/subresources/rules/methods/create/) endpoint. For example, you can use the [Device Serial Number selector](https://developers.cloudflare.com/cloudflare-one/traffic-controls/device-attributes/) with a serial number list to ensure users can only access an application if they connect with the Cloudflare One Client from a company device:<details><summary>
 
    Required API token permissions</summary>
 
@@ -77,7 +77,7 @@ At least one of the following <a href="https://developers.cloudflare.com/fundame
    	--request POST \
    	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
    	--json '{
-   		"name": "Enforce device posture",
+   		"name": "Restrict access by device serial number",
    		"description": "Ensure only devices in Zero Trust organization can connect to application",
    		"precedence": 0,
    		"enabled": true,
@@ -86,8 +86,7 @@ At least one of the following <a href="https://developers.cloudflare.com/fundame
    				"l4"
    		],
    		"traffic": "any(net.sni.domains[*] == \"internalapp.com\")",
-   		"identity": "",
-   		"device_posture": "not(any(device_posture.checks.passed[*] in {\"LIST_UUID\"}))"
+   		"identity": "not(device.serial_number in $<LIST_UUID>)"
    	}'
    ```
 

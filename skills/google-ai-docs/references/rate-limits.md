@@ -112,6 +112,46 @@ your rate limits will automatically update.
 
 Specified rate limits are not guaranteed and actual capacity may vary.
 
+### Gemini Nano Banana 3 rate limits  {% id="gemini-nano-banana-3" %}
+
+The following standard interactive rate limits apply to
+[`gemini-nano-banana-3`](/docs/models/gemini-nano-banana-3):
+
+{% table %}
+  * Usage tier
+  * Requests per minute (RPM)
+  * Tokens per minute (TPM)
+  * Requests per day (RPD)
+
+  ---
+
+  * Free
+  * Not supported
+  * Not supported
+  * Not supported
+
+  ---
+
+  * Tier 1
+  * 100
+  * 500,000
+  * 1,000
+
+  ---
+
+  * Tier 2
+  * 1,000
+  * 1,000,000
+  * 15,000
+
+  ---
+
+  * Tier 3
+  * 5,000
+  * 10,000,000
+  * Unlimited
+{% /table %}
+
 ### Gemini 4 Live rate limits  {% id="gemini-4-live" %}
 
 The following standard interactive rate limits apply to
@@ -428,6 +468,11 @@ limits, separate from the non-batch API calls.
 
   ---
 
+  * Gemini Nano Banana 3 🍌
+  * 2,000,000
+
+  ---
+
   * Gemini 3.1 Flash Image Preview 🍌
   * 1,000,000
 
@@ -546,6 +591,11 @@ limits, separate from the non-batch API calls.
 
   ---
 
+  * Gemini Nano Banana 3 🍌
+  * 400,000,000
+
+  ---
+
   * Gemini 3.1 Flash Image Preview 🍌
   * 250,000,000
 
@@ -661,6 +711,11 @@ limits, separate from the non-batch API calls.
 
   * Gemini 2.0 Flash Lite
   * 5,000,000,000
+
+  ---
+
+  * Gemini Nano Banana 3 🍌
+  * 1,000,000,000
 
   ---
 

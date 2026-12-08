@@ -27,7 +27,7 @@ With the Images binding, you can:
 - Resize an image, overlay a watermark, then resize the combined output into a final result — all in a single chain of operations.
 - Control the order of operations for optimization parameters. When you use the URL interface, the optimization parameters follow a fixed order of operations.
 
-Bindings can be configured in the Cloudflare dashboard for your Worker or in the Wrangler configuration file in your project's directory.
+Bindings can be configured in the Cloudflare dashboard for your Worker, in your Wrangler configuration file, or in [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/).
 
 Billing
 
@@ -39,9 +39,44 @@ Refer to [Images pricing](https://developers.cloudflare.com/images/pricing/) for
 
 The Images binding is enabled on a per-Worker basis.
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+You can define bindings in [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/) in your Worker project's directory. These bindings connect to external resources at runtime and are exposed on `env`.
+
+To bind Images to your Worker, add `bindings.images()` to `worker.env` in `cloudflare.config.ts`:
+
+Wrangler
+
 You can define variables in the Wrangler configuration file of your Worker project's directory. These variables are bound to external resources at runtime, and you can then interact with them through this variable.
 
 To bind Images to your Worker, add the following to the end of your Wrangler configuration file:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "my-worker",
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	entrypoint,
+  	env: {
+  		IMAGES: bindings.images(), // available in your Worker on env.IMAGES
+  	},
+  },
+});
+```
+
+Wrangler
 
 ```jsonc
 {
@@ -66,7 +101,42 @@ Enable caching
 
 Responses from the Images binding are not automatically cached. Every uncached call performs a full decode and re-encode of the source image, which adds unnecessary latency to every request.
 
-We strongly recommend enabling [Workers Cache](https://developers.cloudflare.com/workers/cache/) so that repeat requests are served from cache without re-running your Worker or re-transforming the image. Add the following to your Wrangler configuration file:
+We strongly recommend enabling [Workers Cache](https://developers.cloudflare.com/workers/cache/) so that repeat requests are served from cache without re-running your Worker or re-transforming the image.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Enable `cache` in `cloudflare.config.ts`:
+
+Wrangler
+
+Add the following to your Wrangler configuration file:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "my-worker",
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	entrypoint,
+  	cache: {
+  		enabled: true,
+  	},
+  },
+});
+```
+
+Wrangler
 
 ```jsonc
 {
@@ -275,25 +345,115 @@ Outputs information about the image, such as `format`, `fileSize`, `width`, and 
 
 ## Interact with your Images binding locally
 
-You can use the Images API in local development through [Wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/). The local simulator does not incur usage charges.
+You can use the Images API in local development through [Wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/) or the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/). The local simulator does not incur usage charges.
 
-Wrangler supports two different versions of the Images API:
+Local development supports two different versions of the Images API:
 
-- A high-fidelity version that supports all features that are available through the Images API. This is the same version that Cloudflare runs globally in production.
+- A high-fidelity remote version that supports all features available through the Images API. This is the same version that Cloudflare runs globally in production.
 - A low-fidelity offline version that supports only a subset of features, such as resizing and rotation.
 
-To test the low-fidelity version of Images, you can run `wrangler dev`:
+To test the low-fidelity offline version of Images, start the local development server:
 
-```txt
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+```sh
+cf dev
+```
+
+Wrangler
+
+npmyarnpnpm
+
+```
 npx wrangler dev
+```
+
+```
+yarn wrangler dev
+```
+
+```
+pnpm wrangler dev
 ```
 
 The local simulator supports `.info()` and transformations such as resizing and rotation. When resizing, you can also set `fit`, `gravity`, and `background`. Use `format` to choose the output format.
 
-To test the full Images API while running your Worker locally, set `remote: true` on the Images binding in your Wrangler configuration. To run both your Worker and the binding on Cloudflare, use `wrangler dev --remote`:
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
 
-```txt
-npx wrangler dev --remote
+Cloudflare CLI
+
+To test the full Images API while running your Worker locally, set `dev: { remote: true }` on `bindings.images()` in `cloudflare.config.ts`:
+
+Wrangler
+
+To test the full Images API while running your Worker locally, set `remote: true` on the Images binding in your Wrangler configuration file (or run `wrangler dev --remote` to run both your Worker and the binding on Cloudflare):
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "my-worker",
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	entrypoint,
+  	env: {
+  		IMAGES: bindings.images({ dev: { remote: true } }),
+  	},
+  },
+});
+```
+
+Wrangler
+
+```jsonc
+{
+	"images": {
+		"binding": "IMAGES",
+		"remote": true,
+	},
+}
+```
+
+```toml
+[images]
+binding = "IMAGES"
+remote = true
+```
+
+Then start the local development server:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+```sh
+cf dev
+```
+
+Wrangler
+
+npmyarnpnpm
+
+```
+npx wrangler dev
+```
+
+```
+yarn wrangler dev
+```
+
+```
+pnpm wrangler dev
 ```
 
 When testing with the [Workers Vitest integration](https://developers.cloudflare.com/workers/testing/vitest-integration/), the low-fidelity offline version is used by default, to avoid hitting the Cloudflare API in tests.
@@ -307,5 +467,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/images/optimization/binding/#page","headline":"Optimize with Workers","description":"Use the Images binding to optimize, resize, and manipulate images directly in a Worker from any source.","url":"https://developers.cloudflare.com/images/optimization/binding/","inLanguage":"en","image":"https://developers.cloudflare.com/images/optimization/binding/og.png?v=5a088449180af609","dateModified":"2026-11-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/images/optimization/binding/#page","headline":"Optimize with Workers","description":"Use the Images binding to optimize, resize, and manipulate images directly in a Worker from any source.","url":"https://developers.cloudflare.com/images/optimization/binding/","inLanguage":"en","image":"https://developers.cloudflare.com/images/optimization/binding/og.png?v=5a088449180af609","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

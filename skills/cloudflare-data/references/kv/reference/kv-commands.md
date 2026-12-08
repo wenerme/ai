@@ -127,7 +127,7 @@ cf kv namespaces delete <namespace-id>
 
 ## `kv keys`
 
-Manage single and bulk key-value pairs within a Workers KV namespace. Pass `--local` to target local development state, or pass `@<FILE_PATH>` to `--body` to read a JSON file for bulk operations.
+Manage single and bulk key-value pairs within a Workers KV namespace. Pass `--local` to target local development state. For bulk operations, use `--body` to pass JSON, for example `--body "$(cat keys.json)"`.
 
 ### `kv keys put`
 

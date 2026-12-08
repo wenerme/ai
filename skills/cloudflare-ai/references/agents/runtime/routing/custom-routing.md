@@ -88,11 +88,10 @@ When the object depends on who is calling, choose its name from the session. The
 *src/index.jsjs*
 
 ```js
-import { routeAgentRequest } from "agents/routing";
-
 async function getUserId(request) {
-	// Read the user from your session cookie or token.
-	return request.headers.get("x-user-id");
+	// Verify a session cookie or token here.
+	const token = request.headers.get("Authorization");
+	return token ? "user-123" : null;
 }
 
 export default {
@@ -105,10 +104,7 @@ export default {
 			return env.UserAgent.getByName(userId).fetch(request);
 		}
 
-		return (
-			(await routeAgentRequest(request, env)) ??
-			new Response("Not found", { status: 404 })
-		);
+		return new Response("Not found", { status: 404 });
 	},
 };
 ```
@@ -116,11 +112,10 @@ export default {
 *src/index.tsts*
 
 ```ts
-import { routeAgentRequest } from "agents/routing";
-
 async function getUserId(request: Request): Promise<string | null> {
-	// Read the user from your session cookie or token.
-	return request.headers.get("x-user-id");
+	// Verify a session cookie or token here.
+	const token = request.headers.get("Authorization");
+	return token ? "user-123" : null;
 }
 
 export default {
@@ -133,13 +128,12 @@ export default {
 			return env.UserAgent.getByName(userId).fetch(request);
 		}
 
-		return (
-			(await routeAgentRequest(request, env)) ??
-			new Response("Not found", { status: 404 })
-		);
+		return new Response("Not found", { status: 404 });
 	},
 } satisfies ExportedHandler<Env>;
 ```
+
+This Worker does not call `routeAgentRequest()`. If your Worker does, for example to serve other agents, use its hooks to reject requests for `UserAgent`. Otherwise, a client can skip `/me` and reach any user's object by name at `/agents/user-agent/{name}`. For more information, refer to [Authentication](https://developers.cloudflare.com/agents/runtime/routing/authentication/).
 
 Connect the client to that path with `basePath`. The `agent` option is still required, but it is not used to build the URL:
 
@@ -240,5 +234,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/runtime/routing/custom-routing/#page","headline":"Custom routing","description":"Reach a Lifecycle Durable Object without the default /agents/:binding/:name URL. Pick the object on the server, forward requests with getByName(), and call it over RPC.","url":"https://developers.cloudflare.com/agents/runtime/routing/custom-routing/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/runtime/routing/custom-routing/og.png?v=8511eedb77882078","dateModified":"2026-10-29","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/runtime/routing/custom-routing/#page","headline":"Custom routing","description":"Reach a Lifecycle Durable Object without the default /agents/:binding/:name URL. Pick the object on the server, forward requests with getByName(), and call it over RPC.","url":"https://developers.cloudflare.com/agents/runtime/routing/custom-routing/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/runtime/routing/custom-routing/og.png?v=8511eedb77882078","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

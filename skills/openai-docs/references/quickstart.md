@@ -4,6 +4,8 @@
 
 The OpenAI API provides a consistent interface to state-of-the-art AI [models](https://developers.openai.com/api/docs/models) for text generation, natural language processing, computer vision, and more. Get started by creating an API Key and running your first API call. Discover how to generate text, analyze images, build agents, and more.
 
+To explore commands in your terminal, [install the OpenAI CLI](https://developers.openai.com/api/docs/libraries/openai-cli#installation).
+
 ## Create and export an API key
 
 [Create an API Key](https://platform.openai.com/api-keys)
@@ -181,7 +183,7 @@ Java
 
     
 
-OpenAI provides an API helper for the Java programming language. You can include the Maven dependency using the following configuration:
+Add the OpenAI Java SDK to your project's `pom.xml`.
 
 ```xml
 <dependency>
@@ -192,6 +194,8 @@ OpenAI provides an API helper for the Java programming language. You can include
 ```
 
 
+
+If you're upgrading from v4, see [Migrate to OpenAI SDK v5 for Java](https://developers.openai.com/api/docs/guides/java-sdk-migration).
 
 An API request to the [Responses API](https://developers.openai.com/api/reference/resources/responses) looks like this:
 

@@ -149,7 +149,7 @@ Every change to the queue sets the alarm again, so you rarely call `rearm()`. Us
 | `recoveryLoop` | `boolean` | Whether the memory-limit breaker governs the job. |
 | `createdAt` | `number` | Creation time in Unix seconds. |
 
-`context.attempt` is the attempt number within the current alarm, starting at `1`.
+`context.attempt` counts from `1` and includes earlier attempts that ended with the isolate, across alarms. For more information, refer to [Retries and failures](#retries-and-failures).
 
 ## Control what happens after a job runs
 
@@ -180,9 +180,13 @@ After the last attempt fails:
 - A capability's `onJobError(context, error)` hook decides what happens. Its return value works like an `onJob()` outcome. Without the hook, the job completes.
 - A host job completes. The host has no `onJobError()` hook, so derive host jobs from durable state and push them again when needed.
 
-Platform failures do not use up attempts. When a deploy replaces the isolate or the object hits its memory limit, the Lifecycle keeps the job and lets a fresh invocation run it.
+**Reset or memory-limit errors.** When the isolate is replaced (for example, by a deploy) or the object hits its memory limit and the error reaches the Lifecycle, the job is kept for a fresh invocation.
 
-A job whose owner is no longer installed, or whose owner has no `onJob()` hook, is logged and deleted.
+**Transient failures.** Another platform failure, such as a dropped connection to a stub the job called, keeps the job. It holds back that owner's due jobs, in order, for 30 seconds, while other owners' jobs still run. If the job keeps failing that way for 15 minutes, the owner's `onJobError()` receives the error as a terminal failure. An owner without `onJobError()`, the host included, stays held for as long as the failure lasts, because its job may be its only wake.
+
+**Attempts that end with the isolate.** An attempt that takes the isolate down, such as one that hits the CPU or wall-time limit or is ended by a reset that reports no error, reports no error to the Lifecycle. So the Lifecycle counts each attempt in the job's row before `onJob()` runs, and takes the count off again when the attempt ends with an error it sees. After `maxAttempts` such attempts (and at least three), `onJobError()` receives an error named `JobAttemptsExhaustedError` instead of the job running again. Recognize it by `error.name`. It is not an exported class. An owner without `onJobError()` keeps the job, and each further attempt starts 30 seconds after the last, doubling up to one hour. A push, `{ rescheduleAt }`, or `"yield"` starts the count again.
+
+**Owners that are not installed.** A job whose owner is not installed, or is installed without an `onJob()` hook, is kept as it is and looked at again later, from one minute up to one hour apart (longer the older the job). It runs once its owner is back. A capability you remove for good should delete its jobs when it goes, or each one keeps waking the object.
 
 ## How the alarm runs
 
@@ -358,6 +362,9 @@ The job queue emits these best-effort events on the `agents:lifecycle` [diagnost
 | --- | --- |
 | `job:backlog_warning` | One owner has 10 or more due jobs in a single alarm |
 | `job:slow_dispatch` | One `onJob()` call runs longer than the job's `hungTimeoutSeconds` |
+| `job:exhausted` | A job's attempts that ended with the isolate reached the limit |
+| `job:hold_limit` | A job kept failing with transient platform errors for 15 minutes and goes to `onJobError()` |
+| `job:owner_missing` | A due job's owner is not installed (reported once per owner in an isolate) |
 | `alarm:memory_limit_reset` | An alarm ends in a memory-limit reset |
 
 ## On the `Agent` class
@@ -373,5 +380,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/runtime/lifecycle/job-queue/#page","headline":"Jobs and alarms","description":"Push durable jobs onto the Lifecycle job queue, handle them with onJob(), and control retries, rescheduling, long-running work, and memory-limit protection.","url":"https://developers.cloudflare.com/agents/runtime/lifecycle/job-queue/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/runtime/lifecycle/job-queue/og.png?v=dbcc77e0a978d019","dateModified":"2026-10-29","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/runtime/lifecycle/job-queue/#page","headline":"Jobs and alarms","description":"Push durable jobs onto the Lifecycle job queue, handle them with onJob(), and control retries, rescheduling, long-running work, and memory-limit protection.","url":"https://developers.cloudflare.com/agents/runtime/lifecycle/job-queue/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/runtime/lifecycle/job-queue/og.png?v=dbcc77e0a978d019","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

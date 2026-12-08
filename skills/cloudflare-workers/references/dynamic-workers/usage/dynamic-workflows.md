@@ -82,6 +82,42 @@ Your Worker Loader needs two [bindings](https://developers.cloudflare.com/worker
 - A **Worker Loader** binding ( `LOADER`) to load Dynamic Workers at runtime.
 - A **Workflow binding** ( `WORKFLOWS`) that points to the `DynamicWorkflow` class. This is the entrypoint the Workflows engine uses to route each instance to the correct Dynamic Worker.
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+	worker: {
+		name: "my-worker-loader",
+		entrypoint,
+		compatibilityDate: "<COMPATIBILITY_DATE>",
+		env: {
+			LOADER: bindings.workerLoader(),
+			WORKFLOWS: bindings.workflow({
+				name: "dynamic-workflow",
+				worker: "my-worker-loader",
+				exportName: "DynamicWorkflow",
+			}),
+		},
+		exports: {
+			DynamicWorkflow: exports.workflow({
+				name: "dynamic-workflow",
+			}),
+		},
+	},
+});
+```
+
+Declare `DynamicWorkflow` under `worker.exports` and keep the `WORKFLOWS` binding in `worker.env`, because `@cloudflare/dynamic-workflows` looks up `this.env.WORKFLOWS` internally.
+
+Wrangler
+
 ```jsonc
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
@@ -89,7 +125,7 @@ Your Worker Loader needs two [bindings](https://developers.cloudflare.com/worker
   "main": "src/index.ts",
   "upload_source_maps": true,
   // Set this to today's date
-  "compatibility_date": "2026-11-25",
+  "compatibility_date": "2026-12-08",
   "worker_loaders": [
     {
       "binding": "LOADER"
@@ -110,7 +146,7 @@ name = "my-worker-loader"
 main = "src/index.ts"
 upload_source_maps = true
 # Set this to today's date
-compatibility_date = "2026-11-25"
+compatibility_date = "2026-12-08"
 
 [[worker_loaders]]
 binding = "LOADER"
@@ -131,6 +167,8 @@ The Worker Loader is where you connect Dynamic Workers to the Workflows engine. 
 Note
 
 You must re-export `DynamicWorkflowBinding` from your Worker Loader. The Cloudflare runtime needs this export to build the wrapped binding that Dynamic Workers use. If you forget this line, you will get a runtime error when a Dynamic Worker tries to create a Workflow instance.
+
+*src/index.jsjs*
 
 ```js
 import {
@@ -154,7 +192,7 @@ function loadTenant(env, tenantId) {
 	}));
 }
 
-// The entrypoint name must match `class_name` in the workflows binding of your Wrangler config file.
+// The export name must match the Workflow export in your Worker configuration.
 export const DynamicWorkflow = createDynamicWorkflowEntrypoint(
 	async ({ env, metadata }) => {
 		const stub = loadTenant(env, metadata.tenantId);
@@ -169,6 +207,8 @@ export default {
 	},
 };
 ```
+
+*src/index.tsts*
 
 ```ts
 import {
@@ -198,7 +238,7 @@ function loadTenant(env: Env, tenantId: string) {
 	}));
 }
 
-// The entrypoint name must match `class_name` in the workflows binding of your Wrangler config file.
+// The export name must match the Workflow export in your Worker configuration.
 export const DynamicWorkflow = createDynamicWorkflowEntrypoint<Env>(
 	async ({ env, metadata }) => {
 		const stub = loadTenant(env, metadata.tenantId as string);
@@ -274,9 +314,9 @@ Normal Workflows behavior still applies. Workflow IDs, `.status()`, `.pause()`, 
 
 ## Trigger a dynamic workflow
 
-Send a `POST` request to the Worker Loader with a tenant ID header and a JSON payload. The Worker Loader loads the matching Dynamic Worker, which calls `env.WORKFLOWS.create()` and returns the new instance ID.
+Send a `POST` request to the Worker Loader with a tenant ID header and a JSON payload. The Worker Loader loads the matching Dynamic Worker, which calls `env.WORKFLOWS.create()` and returns the new instance ID. Replace `http://localhost:8787` with the URL printed by your local dev server if it listens on a different port.
 
-```bash
+```sh
 curl -X POST http://localhost:8787/ \
   -H "x-tenant-id: tenant-42" \
   -H "Content-Type: application/json" \
@@ -287,7 +327,7 @@ curl -X POST http://localhost:8787/ \
 
 Use the instance ID returned from the previous request to check the Workflow status. For more information on the status API, refer to the [Workers API reference](https://developers.cloudflare.com/workflows/build/workers-api/).
 
-```bash
+```sh
 curl "http://localhost:8787/api/status?instanceId=YOUR_INSTANCE_ID"
 ```
 
@@ -310,5 +350,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/dynamic-workers/usage/dynamic-workflows/#page","headline":"Dynamic Workflows","description":"Run different Workflow logic for each user or tenant by combining Workflows with Dynamic Workers.","url":"https://developers.cloudflare.com/dynamic-workers/usage/dynamic-workflows/","inLanguage":"en","image":"https://developers.cloudflare.com/dynamic-workers/usage/dynamic-workflows/og.png?v=41fcebe06e0c8d29","dateModified":"2026-10-12","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/dynamic-workers/usage/dynamic-workflows/#page","headline":"Dynamic Workflows","description":"Run different Workflow logic for each user or tenant by combining Workflows with Dynamic Workers.","url":"https://developers.cloudflare.com/dynamic-workers/usage/dynamic-workflows/","inLanguage":"en","image":"https://developers.cloudflare.com/dynamic-workers/usage/dynamic-workflows/og.png?v=41fcebe06e0c8d29","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```
