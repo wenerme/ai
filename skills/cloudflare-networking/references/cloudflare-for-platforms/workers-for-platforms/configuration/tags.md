@@ -33,6 +33,48 @@ You can set a maximum of eight tags per script. Avoid special characters like `,
 
 You can also search and filter Workers by tags in the namespace view.
 
+## Manage tags with the Cloudflare CLI (cf)
+
+Use the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/) to inspect, replace, and delete tags on user Workers in a dispatch namespace, or to list Workers matching a tag filter.
+
+### List script tags
+
+```sh
+cf workers-for-platforms dispatch-namespaces scripts tags list \
+  --dispatch-namespace <NAMESPACE_NAME> \
+  --script-name <SCRIPT_NAME>
+```
+
+### Replace script tags
+
+`tags update` replaces all tags on the script and removes any existing tags omitted from `--body`. To keep existing tags, run `tags list` first and include the existing tags in the array:
+
+```sh
+cf workers-for-platforms dispatch-namespaces scripts tags update <SCRIPT_NAME> \
+  --dispatch-namespace <NAMESPACE_NAME> \
+  --body '["customer-123", "production"]'
+```
+
+### Delete a tag
+
+```sh
+cf workers-for-platforms dispatch-namespaces scripts tags delete <TAG> \
+  --dispatch-namespace <NAMESPACE_NAME> \
+  --script-name <SCRIPT_NAME>
+```
+
+### Filter scripts by tag
+
+Use `tag:yes` to include or `tag:no` to exclude scripts matching a tag:
+
+```sh
+cf workers-for-platforms dispatch-namespaces scripts list \
+  --dispatch-namespace <NAMESPACE_NAME> \
+  --tags "production:yes"
+```
+
+To add a single tag without replacing existing tags, or to bulk-delete all Workers matching a tag filter, refer to [Tags API reference](#tags-api-reference).
+
 ## Tags API reference
 
 For complete API documentation, refer to [Workers for Platforms API](https://developers.cloudflare.com/api/resources/workers_for_platforms/subresources/dispatch/subresources/namespaces/subresources/scripts/subresources/tags/).
@@ -236,5 +278,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-for-platforms/workers-for-platforms/configuration/tags/#page","headline":"Tags","description":"Organize, search, and filter user Workers by custom tags like customer ID or plan type in Workers for Platforms.","url":"https://developers.cloudflare.com/cloudflare-for-platforms/workers-for-platforms/configuration/tags/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-for-platforms/workers-for-platforms/configuration/tags/og.png?v=68798b3824506bbb","dateModified":"2026-04-21","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-for-platforms/workers-for-platforms/configuration/tags/#page","headline":"Tags","description":"Organize, search, and filter user Workers by custom tags like customer ID or plan type in Workers for Platforms.","url":"https://developers.cloudflare.com/cloudflare-for-platforms/workers-for-platforms/configuration/tags/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-for-platforms/workers-for-platforms/configuration/tags/og.png?v=68798b3824506bbb","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

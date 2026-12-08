@@ -31,19 +31,87 @@ For why production restore uses an overlay, refer to [Directory backups](https:/
 
 1. Create an R2 bucket:
 
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
    ```sh
+   cf r2 buckets create --name my-backup-bucket
+   ```
+
+   Wranglernpmyarnpnpm
+
+   ```
    npx wrangler r2 bucket create my-backup-bucket
    ```
 
-2. Add the `BACKUP_BUCKET` R2 binding and presigned URL settings to your Wrangler configuration:
+   ```
+   yarn wrangler r2 bucket create my-backup-bucket
+   ```
+
+   ```
+   pnpm wrangler r2 bucket create my-backup-bucket
+   ```
+
+2. Add the `BACKUP_BUCKET` R2 binding and presigned URL settings to your Worker configuration:
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   *cloudflare.config.tsts*
+
+
+
+   ```ts
+   import { bindings, defineConfig, defineContainer, exports } from "cf/config";
+   import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+   const sandbox = defineContainer({
+   	name: "my-sandbox-worker-sandbox",
+   	image: {
+   		dockerfile: "./Dockerfile",
+   	},
+   });
+
+   export default defineConfig({
+   	worker: {
+   		name: "my-sandbox-worker",
+   		entrypoint,
+   		// Set this to today's date
+   		compatibilityDate: "2026-12-08",
+   		compatibilityFlags: ["nodejs_compat"],
+   		env: {
+   			Sandbox: bindings.durableObject({
+   				worker: "my-sandbox-worker",
+   				exportName: "Sandbox",
+   			}),
+   			BACKUP_BUCKET_NAME: bindings.text("my-backup-bucket"),
+   			CLOUDFLARE_ACCOUNT_ID: bindings.text("<YOUR_ACCOUNT_ID>"),
+   			BACKUP_BUCKET: bindings.r2({ name: "my-backup-bucket" }),
+   			R2_ACCESS_KEY_ID: bindings.secret(),
+   			R2_SECRET_ACCESS_KEY: bindings.secret(),
+   		},
+   		exports: {
+   			Sandbox: exports.durableObject({
+   				storage: "sqlite",
+   				container: sandbox,
+   			}),
+   		},
+   	},
+   	containers: [sandbox],
+   });
+   ```
+
+   Wrangler
 
    ```jsonc
    {
    	"name": "my-sandbox-worker",
    	"main": "src/index.ts",
-       "upload_source_maps": true,
+   	"upload_source_maps": true,
    	// Set this to today's date
-   	"compatibility_date": "2026-11-25",
+   	"compatibility_date": "2026-12-08",
    	"compatibility_flags": ["nodejs_compat"],
    	"containers": [
    		{
@@ -83,7 +151,7 @@ For why production restore uses an overlay, refer to [Directory backups](https:/
    main = "src/index.ts"
    upload_source_maps = true
    # Set this to today's date
-   compatibility_date = "2026-11-25"
+   compatibility_date = "2026-12-08"
    compatibility_flags = [ "nodejs_compat" ]
 
    [[containers]]
@@ -107,19 +175,52 @@ For why production restore uses an overlay, refer to [Directory backups](https:/
    bucket_name = "my-backup-bucket"
    ```
 
-   If the bucket uses a jurisdiction-specific endpoint, add `BACKUP_BUCKET_ENDPOINT` to `vars`. For an EU bucket, use `https://<ACCOUNT_ID>.eu.r2.cloudflarestorage.com`.
+   If the bucket uses a jurisdiction-specific endpoint, add `BACKUP_BUCKET_ENDPOINT` to your environment variables. For an EU bucket, use `https://<ACCOUNT_ID>.eu.r2.cloudflarestorage.com`.
 3. Store R2 API credentials as secrets:
 
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   Put `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` in an uncommitted JSON or `.env` file and upload them when deploying with [`cf deploy --secrets-file`](https://developers.cloudflare.com/cf/projects/#deploy):
+
    ```sh
+   cf deploy --secrets-file <SECRETS_FILE>
+   ```
+
+   Wranglernpmyarnpnpm
+
+   ```
    npx wrangler secret put R2_ACCESS_KEY_ID
+   ```
+
+   ```
+   yarn wrangler secret put R2_ACCESS_KEY_ID
+   ```
+
+   ```
+   pnpm wrangler secret put R2_ACCESS_KEY_ID
+   ```
+
+   npmyarnpnpm
+
+   ```
    npx wrangler secret put R2_SECRET_ACCESS_KEY
+   ```
+
+   ```
+   yarn wrangler secret put R2_SECRET_ACCESS_KEY
+   ```
+
+   ```
+   pnpm wrangler secret put R2_SECRET_ACCESS_KEY
    ```
 
    Create the token in the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/) under **R2** > **Overview** > **Manage R2 API Tokens**. Grant **Object Read & Write** on the backup bucket.
 
 Note
 
-The `vars` and API secrets in steps 2 and 3 are required for production. For `wrangler dev`, only the `BACKUP_BUCKET` binding is required. Refer to [Use backup and restore in local development](#use-backup-and-restore-in-local-development).
+The environment variables and API secrets in steps 2 and 3 are required for production. For local development (`cf dev` or `wrangler dev`), only the `BACKUP_BUCKET` binding is required. Refer to [Use backup and restore in local development](#use-backup-and-restore-in-local-development).
 
 ## Create a backup
 
@@ -195,7 +296,7 @@ await sandbox.restoreBackup(backup);
 await sandbox.exec("rm -rf /workspace/app/node_modules/.vite");
 ```
 
-This failure does not occur in `wrangler dev`, which extracts the archive. For overlay restore, refer to [Directory backups](https://developers.cloudflare.com/sandbox/sdk/concepts/backup-restore/).
+This failure does not occur during local development (`cf dev` or `wrangler dev`), which extracts the archive. For overlay restore, refer to [Directory backups](https://developers.cloudflare.com/sandbox/sdk/concepts/backup-restore/).
 
 ## Exclude gitignored files
 
@@ -395,7 +496,7 @@ for (const object of listed.objects) {
 
 ## Use backup and restore in local development
 
-Pass `localBucket: true` so `wrangler dev` uses the `BACKUP_BUCKET` binding. Presigned URL credentials are not required.
+Pass `localBucket: true` so local development (`cf dev` or `wrangler dev`) uses the `BACKUP_BUCKET` binding. Presigned URL credentials are not required.
 
 ```js
 const backup = await sandbox.createBackup({
@@ -509,5 +610,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/sdk/guides/backup-restore/#page","headline":"Backup and restore","description":"Snapshot a sandbox directory to R2 and restore it later with the Sandbox SDK 0.x.","url":"https://developers.cloudflare.com/sandbox/sdk/guides/backup-restore/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/sdk/guides/backup-restore/og.png?v=cdde19a33693cf6d","dateModified":"2026-10-12","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/sdk/guides/backup-restore/#page","headline":"Backup and restore","description":"Snapshot a sandbox directory to R2 and restore it later with the Sandbox SDK 0.x.","url":"https://developers.cloudflare.com/sandbox/sdk/guides/backup-restore/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/sdk/guides/backup-restore/og.png?v=cdde19a33693cf6d","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

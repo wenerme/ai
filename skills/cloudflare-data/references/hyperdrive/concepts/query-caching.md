@@ -119,16 +119,43 @@ This means you should choose a caching strategy based on how fresh each read mus
 
 - **Use query caching for reads that can tolerate brief staleness.** Good examples include public content, dashboards, search results, product catalogs, and other high-volume reads where a short delay after writes is acceptable.
 - **Lower `max_age` and `stale_while_revalidate` when a short stale window works.** This keeps query caching enabled while reducing how long Hyperdrive can serve an older result.
-- **Use a cache-disabled Hyperdrive configuration for reads that must be fresh.** Create a second Hyperdrive configuration with `--caching-disabled`, bind it alongside your cached configuration, and route those reads through the cache-disabled binding. Good examples include authentication, sessions, permissions, billing state, admin settings, and reads immediately after a write. Refer to [Disable caching](#disable-caching) for an example.
+- **Use a cache-disabled Hyperdrive configuration for reads that must be fresh.** Create a second Hyperdrive configuration with caching disabled, bind it alongside your cached configuration, and route those reads through the cache-disabled binding. Good examples include authentication, sessions, permissions, billing state, admin settings, and reads immediately after a write. Refer to [Disable caching](#disable-caching) for an example.
 - **Disable query caching everywhere only when most reads must be fresh.** You still get Hyperdrive's connection pooling and fast connection setup when caching is disabled.
 
 If an object-relational mapping (ORM) library or authentication library owns the SQL, create separate database clients for the cached and cache-disabled Hyperdrive bindings. Pass the cache-disabled client to the library or module that needs fresh reads, and use the cached client for reads that can tolerate the configured stale window.
 
 ## Disable caching
 
-Disable caching on a per-Hyperdrive configuration basis by using the [Wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/) CLI to set the `--caching-disabled` option.
+Disable caching on a per-Hyperdrive configuration basis using the CLI.
 
-To create a separate cache-disabled Hyperdrive configuration against the same database:
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+To create a separate cache-disabled Hyperdrive configuration against the same database with [`cf`](https://developers.cloudflare.com/cf/), create the configuration and disable caching on the returned ID:
+
+```sh
+cf hyperdrive create \
+  --name my-database-fresh \
+  --origin-scheme postgres \
+  --origin-host <HOSTNAME_OR_IP_ADDRESS> \
+  --origin-port 5432 \
+  --origin-database <DATABASE_NAME> \
+  --origin-user <USERNAME> \
+  --origin-password <PASSWORD>
+
+cf hyperdrive edit <HYPERDRIVE_CONFIG_ID> --caching-disabled
+```
+
+To turn off caching on an existing Hyperdrive configuration:
+
+```sh
+cf hyperdrive edit <HYPERDRIVE_CONFIG_ID> --caching-disabled
+```
+
+Wrangler
+
+To create a separate cache-disabled Hyperdrive configuration against the same database with [Wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/):
 
 ```sh
 npx wrangler hyperdrive create my-database-fresh --connection-string="<DATABASE_CONNECTION_STRING>" --caching-disabled
@@ -186,7 +213,37 @@ export default {
 } satisfies ExportedHandler<Env>;
 ```
 
-The Wrangler configuration remains the same both for PostgreSQL and MySQL.
+The Worker configuration remains the same for both PostgreSQL and MySQL.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "my-worker",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	env: {
+  		HYPERDRIVE: bindings.hyperdrive({
+  			id: "<YOUR_HYPERDRIVE_CACHE_ENABLED_CONFIGURATION_ID>",
+  		}),
+  		HYPERDRIVE_CACHE_DISABLED: bindings.hyperdrive({
+  			id: "<YOUR_HYPERDRIVE_CACHE_DISABLED_CONFIGURATION_ID>",
+  		}),
+  	},
+  },
+});
+```
+
+Wrangler
 
 ```jsonc
 {
@@ -228,5 +285,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/hyperdrive/concepts/query-caching/#page","headline":"Query caching","description":"Hyperdrive automatically caches read queries to reduce database load and improve performance.","url":"https://developers.cloudflare.com/hyperdrive/concepts/query-caching/","inLanguage":"en","image":"https://developers.cloudflare.com/hyperdrive/concepts/query-caching/og.png?v=fbfc928bfbbffc0f","dateModified":"2026-07-05","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/hyperdrive/concepts/query-caching/#page","headline":"Query caching","description":"Hyperdrive automatically caches read queries to reduce database load and improve performance.","url":"https://developers.cloudflare.com/hyperdrive/concepts/query-caching/","inLanguage":"en","image":"https://developers.cloudflare.com/hyperdrive/concepts/query-caching/og.png?v=fbfc928bfbbffc0f","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

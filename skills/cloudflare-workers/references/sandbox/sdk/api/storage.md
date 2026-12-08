@@ -62,7 +62,7 @@ await sandbox.mountBucket("my-bucket", "/storage", {
 	},
 });
 
-// Mount an R2 bucket during local development with wrangler dev
+// Mount an R2 bucket during local development (cf dev or wrangler dev)
 await sandbox.mountBucket("MY_BUCKET", "/local-data", {
 	localBucket: true,
 });
@@ -91,7 +91,7 @@ await sandbox.mountBucket('my-bucket', '/storage', {
   }
 });
 
-// Mount an R2 bucket during local development with wrangler dev
+// Mount an R2 bucket during local development (cf dev or wrangler dev)
 await sandbox.mountBucket('MY_BUCKET', '/local-data', {
   localBucket: true
 });
@@ -193,7 +193,7 @@ type MountBucketOptions =
 - **R2 binding mount** - Omit `endpoint` to mount by Worker binding name in production
   - Uses credential-less egress interception for R2
   - Supports `prefix`, `readOnly`, and `s3fsOptions`
-- **Local R2 binding mount** - Set `localBucket: true` during `wrangler dev`
+- **Local R2 binding mount** - Set `localBucket: true` during local development ( `cf dev` or `wrangler dev`)
   - Uses the Worker R2 binding directly through local synchronization
   - Supports `prefix` and `readOnly`
 - **Remote endpoint mount** - Set `endpoint` to mount any S3-compatible provider
@@ -207,7 +207,7 @@ type MountBucketOptions =
   - R2: `'https://YOUR_ACCOUNT_ID.r2.cloudflarestorage.com'`
   - S3: `'https://s3.amazonaws.com'`
   - GCS: `'https://storage.googleapis.com'`
-- `localBucket` (local development mode only) - Mount an R2 bucket using the Worker's R2 binding during local development with `wrangler dev`
+- `localBucket` (local development mode only) - Mount an R2 bucket using the Worker's R2 binding during local development ( `cf dev` or `wrangler dev`)
   - When `true`, the SDK syncs the R2 binding directly instead of using an S3 endpoint
 - `provider` (remote endpoint mode only) - Storage provider hint
   - Enables provider-specific optimizations
@@ -256,5 +256,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/sdk/api/storage/#page","headline":"Storage","description":"Mount S3-compatible storage buckets into the Sandbox SDK 0.x filesystem for persistent data access.","url":"https://developers.cloudflare.com/sandbox/sdk/api/storage/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/sdk/api/storage/og.png?v=90099f4069f652f7","dateModified":"2026-09-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/sdk/api/storage/#page","headline":"Storage","description":"Mount S3-compatible storage buckets into the Sandbox SDK 0.x filesystem for persistent data access.","url":"https://developers.cloudflare.com/sandbox/sdk/api/storage/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/sdk/api/storage/og.png?v=90099f4069f652f7","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

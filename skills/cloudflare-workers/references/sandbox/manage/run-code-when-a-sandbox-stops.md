@@ -223,14 +223,42 @@ The runtime does not wake a Durable Object when its container stops. Your Durabl
    A Durable Object has one alarm. If your class already has an `alarm()` handler, merge the stop and idle checks into it, and set the alarm to the earliest time that any check needs. For more information, refer to [Alarms](https://developers.cloudflare.com/durable-objects/api/alarms/).
 6. Add routes to your Worker. `GET` returns the record, `DELETE` stops the sandbox, and `POST` runs a command:
 
+   *src/index.jsjs*
+
+
+
+   ```js
+   export default {
+   	async fetch(request, _env, ctx) {
+   		const sandbox = ctx.exports.MyContainer.getByName("sandbox");
+
+   		if (request.method === "GET") {
+   			return Response.json(await sandbox.status());
+   		}
+
+   		if (request.method === "DELETE") {
+   			await sandbox.stop();
+   			return new Response(null, { status: 204 });
+   		}
+
+   		const { argv } = await request.json();
+   		return Response.json(await sandbox.exec(argv));
+   	},
+   };
+   ```
+
    *src/index.tsts*
 
 
 
    ```ts
    export default {
-   	async fetch(request: Request, env: Env): Promise<Response> {
-   		const sandbox = env.MY_CONTAINER.getByName("sandbox");
+   	async fetch(
+   		request: Request,
+   		_env: Env,
+   		ctx: ExecutionContext,
+   	): Promise<Response> {
+   		const sandbox = ctx.exports.MyContainer.getByName("sandbox");
 
    		if (request.method === "GET") {
    			return Response.json(await sandbox.status());
@@ -248,7 +276,17 @@ The runtime does not wake a Durable Object when its container stops. Your Durabl
    ```
 
    Authenticate callers first, so other people cannot use or stop the sandbox. For more information, refer to [Sandbox security](https://developers.cloudflare.com/sandbox/concepts/security/).
-7. Deploy your Worker:npmyarnpnpm
+7. Deploy your Worker:
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   ```sh
+   cf deploy
+   ```
+
+   Wranglernpmyarnpnpm
 
    ```
    npx wrangler deploy
@@ -262,7 +300,7 @@ The runtime does not wake a Durable Object when its container stops. Your Durabl
    pnpm wrangler deploy
    ```
 
-8. Run a command, stop the sandbox, and read the record, on the `workers.dev` URL that Wrangler prints:
+8. Run a command, stop the sandbox, and read the record, on the `workers.dev` URL printed by the deploy command:
 
    ```sh
    curl https://<YOUR_WORKER>.<YOUR_SUBDOMAIN>.workers.dev --request POST --json '{"argv":["uname","-s"]}'
@@ -310,5 +348,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/manage/run-code-when-a-sandbox-stops/#page","headline":"Run code when a sandbox stops","description":"Record when and why a sandbox stops, including stops that happen while no requests arrive.","url":"https://developers.cloudflare.com/sandbox/manage/run-code-when-a-sandbox-stops/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/manage/run-code-when-a-sandbox-stops/og.png?v=a0191d0c5616d943","dateModified":"2026-10-22","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/manage/run-code-when-a-sandbox-stops/#page","headline":"Run code when a sandbox stops","description":"Record when and why a sandbox stops, including stops that happen while no requests arrive.","url":"https://developers.cloudflare.com/sandbox/manage/run-code-when-a-sandbox-stops/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/manage/run-code-when-a-sandbox-stops/og.png?v=a0191d0c5616d943","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

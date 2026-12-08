@@ -42,6 +42,18 @@ For supported Node.js versions, refer to the <a href="https://developers.cloudfl
 
 ## 1. Create a Worker project
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Create a new Worker project named `ai-search-agent` using the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/first-worker/):
+
+```sh
+cf init ai-search-agent
+```
+
+Wrangler
+
 Create a new Worker project using the `create-cloudflare` CLI (C3). [C3 ↗︎](https://github.com/cloudflare/workers-sdk/tree/main/packages/create-cloudflare) is a command-line tool designed to help you set up and deploy new applications to Cloudflare.
 
 Create a new project named `ai-search-agent` by running:
@@ -99,7 +111,44 @@ bun add agents @cloudflare/ai-chat ai @ai-sdk/provider zod
 
 ## 3. Bind your Worker to AI Search
 
-Replace your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/) with the following. This adds a [namespace binding](https://developers.cloudflare.com/ai-search/concepts/namespaces/) for AI Search, a Workers AI binding for response generation, and the Durable Object that stores chat history for the agent.
+Replace your Worker configuration file ([`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/) or your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/)) with the following. This adds a [namespace binding](https://developers.cloudflare.com/ai-search/concepts/namespaces/) for AI Search, a Workers AI binding for response generation, and the Durable Object that stores chat history for the agent.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig, exports } from "cf/config";
+import * as entrypoint from "./src/server.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+worker: {
+	name: "ai-search-agent",
+	entrypoint,
+	// Set this to today's date
+	compatibilityDate: "2026-12-08",
+	compatibilityFlags: ["nodejs_compat"],
+	exports: {
+		SearchAgent: exports.durableObject({ storage: "sqlite" }),
+	},
+	env: {
+		AI: bindings.ai({ dev: { remote: true } }),
+		AI_SEARCH: bindings.aiSearchNamespace({
+			namespace: "default",
+			dev: { remote: true },
+		}),
+		SearchAgent: bindings.durableObject({
+			worker: "ai-search-agent",
+			exportName: "SearchAgent",
+		}),
+	},
+},
+});
+```
+
+Wrangler
 
 ```jsonc
 {
@@ -108,7 +157,7 @@ Replace your [Wrangler configuration file](https://developers.cloudflare.com/wor
   "main": "src/server.ts",
   "upload_source_maps": true,
   // Set this to today's date
-  "compatibility_date": "2026-11-25",
+  "compatibility_date": "2026-12-08",
   "compatibility_flags": [
     "nodejs_compat"
   ],
@@ -146,7 +195,7 @@ name = "ai-search-agent"
 main = "src/server.ts"
 upload_source_maps = true
 # Set this to today's date
-compatibility_date = "2026-11-25"
+compatibility_date = "2026-12-08"
 compatibility_flags = ["nodejs_compat"]
 
 [ai]
@@ -166,7 +215,7 @@ tag = "v1"
 new_sqlite_classes = ["SearchAgent"]
 ```
 
-The namespace binding (`ai_search_namespaces`), not the single-instance `ai_search` binding, is required because the agent calls `create()` at runtime. The `remote` option lets `wrangler dev` proxy requests to your deployed instance, since AI Search does not run locally. `AIChatAgent` persists messages to SQLite, so its class must be listed in `new_sqlite_classes`.
+The namespace binding (`bindings.aiSearchNamespace()` in `cloudflare.config.ts` or `ai_search_namespaces` in Wrangler), not the single-instance binding, is required because the agent calls `create()` at runtime. Enabling the remote option lets your local development server proxy requests to your remote AI Search and Workers AI bindings, since AI Search does not run locally. `AIChatAgent` persists messages to SQLite, so `SearchAgent` uses SQLite storage (`exports.durableObject({ storage: "sqlite" })` in `cloudflare.config.ts`, or `new_sqlite_classes` in Wrangler).
 
 ## 4. Write the agent
 
@@ -416,6 +465,17 @@ The `save_resolution` tool calls `items.upload()`, which uploads a document to b
 
 Generate types and start the development server:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+```sh
+cf workers types
+cf dev
+```
+
+Wrangler
+
 ```sh
 npx wrangler types
 npm run dev
@@ -427,21 +487,61 @@ Send a message such as `How do I get started?`. On the first message, the agent 
 
 You know the integration works when:
 
-- The `wrangler dev` logs show a request to `/agents/search-agent/<name>`, followed by the `search_knowledge_base` tool running before the reply.
+- The development server logs show a request to `/agents/search-agent/<name>`, followed by the `search_knowledge_base` tool running before the reply.
 - The agent's answer is grounded in the seeded content and cites it, rather than answering generically.
 
 ## 6. Deploy
 
 Log in with your Cloudflare account:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
 ```sh
+cf auth login
+```
+
+Wrangler
+
+npmyarnpnpm
+
+```
 npx wrangler login
+```
+
+```
+yarn wrangler login
+```
+
+```
+pnpm wrangler login
 ```
 
 Deploy your Worker to make it accessible on the Internet:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
 ```sh
+cf deploy
+```
+
+Wrangler
+
+npmyarnpnpm
+
+```
 npx wrangler deploy
+```
+
+```
+yarn wrangler deploy
+```
+
+```
+pnpm wrangler deploy
 ```
 
 ## Next steps
@@ -471,5 +571,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ai-search/agent-sdks/agents-sdk/#page","headline":"Agents SDK","description":"Build a Cloudflare Agent that provisions an AI Search instance, indexes content, and searches it with a tool.","url":"https://developers.cloudflare.com/ai-search/agent-sdks/agents-sdk/","inLanguage":"en","image":"https://developers.cloudflare.com/ai-search/agent-sdks/agents-sdk/og.png?v=f8d2dc1878ecde8b","dateModified":"2026-10-27","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ai-search/agent-sdks/agents-sdk/#page","headline":"Agents SDK","description":"Build a Cloudflare Agent that provisions an AI Search instance, indexes content, and searches it with a tool.","url":"https://developers.cloudflare.com/ai-search/agent-sdks/agents-sdk/","inLanguage":"en","image":"https://developers.cloudflare.com/ai-search/agent-sdks/agents-sdk/og.png?v=f8d2dc1878ecde8b","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

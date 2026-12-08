@@ -60,7 +60,7 @@ Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-sta
 2. Add the identity provider with [`cf zero-trust identity-providers create`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-create):
 
    ```sh
-   cf zero-trust identity-providers create --body @idp.json
+   cf zero-trust identity-providers create --body "$(cat idp.json)"
    rm idp.json
    ```
 

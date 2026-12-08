@@ -30,10 +30,11 @@ Browser Run executes the submitted function in an isolated Worker connected to t
 
 To compare custom scripts with Quick Actions and other Browser Sessions methods, such as CDP, refer to [Get started](https://developers.cloudflare.com/browser-run/get-started/).
 
-You can call both script endpoints in two ways:
+You can call both script endpoints in three ways:
 
 - **REST API**: [create a custom API Token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) with `Browser Run - Edit` permission.
 - **Workers binding**: call `env.BROWSER.script()` from a [Cloudflare Worker](https://developers.cloudflare.com/workers/). No API token is needed. Refer to [Use the browser binding](#use-the-browser-binding).
+- **Cloudflare CLI ( `cf`)**: run custom scripts from your terminal with [`cf browser-run script`](https://developers.cloudflare.com/browser-run/reference/cli-commands/#browser-run-script).
 
 Note
 
@@ -221,7 +222,32 @@ In the Python SDK, the body `timeout` field is named `api_timeout`.
 
 ## Use the browser binding
 
-From a [Worker](https://developers.cloudflare.com/workers/), configure a [browser binding](https://developers.cloudflare.com/browser-run/reference/wrangler/#bindings) and call `script()` directly. No API token is needed when using the binding.
+From a [Worker](https://developers.cloudflare.com/workers/), configure a [browser binding](https://developers.cloudflare.com/browser-run/reference/configuration/#bindings) and call `script()` directly. No API token is needed when using the binding.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "browser-script-example",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	env: {
+  		BROWSER: bindings.browser(),
+  	},
+  },
+});
+```
+
+Wrangler
 
 ```jsonc
 {
@@ -229,7 +255,7 @@ From a [Worker](https://developers.cloudflare.com/workers/), configure a [browse
   "name": "browser-script-example",
   "main": "src/index.ts",
   // Set this to today's date
-  "compatibility_date": "2026-12-07",
+  "compatibility_date": "2026-12-08",
   "browser": {
     "binding": "BROWSER"
   }
@@ -240,7 +266,7 @@ From a [Worker](https://developers.cloudflare.com/workers/), configure a [browse
 name = "browser-script-example"
 main = "src/index.ts"
 # Set this to today's date
-compatibility_date = "2026-12-07"
+compatibility_date = "2026-12-08"
 
 [browser]
 binding = "BROWSER"
@@ -325,7 +351,7 @@ To run a script on [Kitesurf](https://developers.cloudflare.com/browser-run/kite
 
 Caution
 
-`script()` is not supported in local development mode. When developing locally with `wrangler dev`, use `npx wrangler dev --remote` or set `"remote": true` in your browser binding configuration.
+`script()` is not supported in local development mode. When developing locally with `cf dev`, set `dev: { remote: true }` on `bindings.browser()` in `cloudflare.config.ts`. When developing with `wrangler dev`, run `npx wrangler dev --remote` or set `"remote": true` in your browser binding configuration.
 
 ## Try scripts in the dashboard
 
@@ -530,5 +556,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/browser-run/script/#page","headline":"Custom scripts","description":"Run your own Playwright, Puppeteer, or Chrome DevTools Protocol (CDP) automation in a Browser Run session with a single API request, using the /script endpoints.","url":"https://developers.cloudflare.com/browser-run/script/","inLanguage":"en","image":"https://developers.cloudflare.com/browser-run/script/og.png?v=448105e9a58f660d","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/browser-run/script/#page","headline":"Custom scripts","description":"Run your own Playwright, Puppeteer, or Chrome DevTools Protocol (CDP) automation in a Browser Run session with a single API request, using the /script endpoints.","url":"https://developers.cloudflare.com/browser-run/script/","inLanguage":"en","image":"https://developers.cloudflare.com/browser-run/script/og.png?v=448105e9a58f660d","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

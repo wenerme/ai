@@ -68,8 +68,8 @@ for await (const chunk of stream.textStream) {
     "videoInput": false,
     "toolUsage": true,
     "reasoning": true,
-    "contextWindow": 256000,
-    "maxOutput": 128000,
+    "contextWindow": 262144,
+    "maxOutput": 131072,
     "inputCost": 0.5,
     "outputCost": 3
   },
@@ -288,30 +288,6 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 8192,
     "inputCost": 0.27,
     "outputCost": 0.76
-  },
-  {
-    "model": "deepinfra/inclusionAI/Ling-3.0-flash",
-    "imageInput": false,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 131072,
-    "maxOutput": 32768,
-    "inputCost": 0.06,
-    "outputCost": 0.18
-  },
-  {
-    "model": "deepinfra/inclusionAI/Ling-3.0-flash-VL",
-    "imageInput": true,
-    "audioInput": false,
-    "videoInput": true,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 131072,
-    "maxOutput": 32768,
-    "inputCost": 0.06,
-    "outputCost": 0.18
   },
   {
     "model": "deepinfra/inclusionAI/Ling-3.2-flash",

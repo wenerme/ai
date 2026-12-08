@@ -328,14 +328,14 @@ For a process that runs until it finishes, such as a build or an agent task, ref
 
    ```js
    export default {
-   	async fetch(request, env) {
+   	async fetch(request, _env, ctx) {
    		const url = new URL(request.url);
 
    		if (url.pathname !== "/server") {
    			return new Response("Not found", { status: 404 });
    		}
 
-   		const sandbox = env.MY_CONTAINER.getByName("sandbox");
+   		const sandbox = ctx.exports.MyContainer.getByName("sandbox");
 
    		if (request.method === "DELETE") {
    			await sandbox.stopWeb();
@@ -355,14 +355,18 @@ For a process that runs until it finishes, such as a build or an agent task, ref
 
    ```ts
    export default {
-   	async fetch(request: Request, env: Env): Promise<Response> {
+   	async fetch(
+   		request: Request,
+   		_env: Env,
+   		ctx: ExecutionContext,
+   	): Promise<Response> {
    		const url = new URL(request.url);
 
    		if (url.pathname !== "/server") {
    			return new Response("Not found", { status: 404 });
    		}
 
-   		const sandbox = env.MY_CONTAINER.getByName("sandbox");
+   		const sandbox = ctx.exports.MyContainer.getByName("sandbox");
 
    		if (request.method === "DELETE") {
    			await sandbox.stopWeb();
@@ -376,7 +380,17 @@ For a process that runs until it finishes, such as a build or an agent task, ref
    } satisfies ExportedHandler<Env>;
    ```
 
-4. Deploy your Worker:npmyarnpnpm
+4. Deploy your Worker:
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   ```sh
+   cf deploy
+   ```
+
+   Wranglernpmyarnpnpm
 
    ```
    npx wrangler deploy
@@ -390,7 +404,7 @@ For a process that runs until it finishes, such as a build or an agent task, ref
    pnpm wrangler deploy
    ```
 
-5. Send a request to the server. Replace the example hostname with the `workers.dev` URL that Wrangler prints:
+5. Send a request to the server. Replace the example hostname with the `workers.dev` URL printed by the deploy command:
 
    ```sh
    curl https://<YOUR_WORKER>.<YOUR_SUBDOMAIN>.workers.dev/server
@@ -427,5 +441,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/commands/run-a-server-in-the-background/#page","headline":"Run a server in the background","description":"Start a server in a Linux sandbox once for each container, wait until it answers, and stop it from later requests.","url":"https://developers.cloudflare.com/sandbox/commands/run-a-server-in-the-background/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/commands/run-a-server-in-the-background/og.png?v=4e85cc5d09cf583f","dateModified":"2026-10-23","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/commands/run-a-server-in-the-background/#page","headline":"Run a server in the background","description":"Start a server in a Linux sandbox once for each container, wait until it answers, and stop it from later requests.","url":"https://developers.cloudflare.com/sandbox/commands/run-a-server-in-the-background/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/commands/run-a-server-in-the-background/og.png?v=4e85cc5d09cf583f","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

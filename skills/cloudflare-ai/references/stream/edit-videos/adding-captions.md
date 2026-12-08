@@ -87,6 +87,12 @@ const caption = await client.stream.captions.language.create("<VIDEO_UID>", "en"
 
 See the full Stream [REST API and SDK reference](https://developers.cloudflare.com/api/resources/stream/) for details on using REST API from external applications, with pre-generated SDK's for external TypeScript, Python, or Go applications.
 
+```sh
+cf stream videos captions language generate <LANGUAGE_TAG> --identifier <VIDEO_UID>
+```
+
+*src/index.tsts*
+
 ```ts
 export default {
 	async fetch(request, env, ctx): Promise<Response> {
@@ -97,23 +103,7 @@ export default {
 } satisfies ExportedHandler<{ STREAM: StreamBinding }>;
 ```
 
-```json
-{
-	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "<ENTER_WORKER_NAME>",
-	"main": "src/index.ts",
-	"upload_source_maps": true,
-	"compatibility_date": "$today",
-	"observability": {
-		"enabled": true
-	},
-	"stream": {
-		"binding": "STREAM"
-	}
-}
-```
-
-See the full [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/).
+Configure the `STREAM` binding as shown in the [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/#setup).
 
 Example response:
 
@@ -165,6 +155,14 @@ const caption = await client.stream.captions.language.update("<VIDEO_UID>", "en"
 
 See the full Stream [REST API and SDK reference](https://developers.cloudflare.com/api/resources/stream/) for details on using REST API from external applications, with pre-generated SDK's for external TypeScript, Python, or Go applications.
 
+```sh
+cf stream videos captions language upload <LANGUAGE_TAG> \
+	--identifier <VIDEO_UID> \
+	--file <PATH_TO_CAPTION.VTT>
+```
+
+*src/index.tsts*
+
 ```ts
 export default {
 	async fetch(request, env, ctx): Promise<Response> {
@@ -172,29 +170,16 @@ export default {
 		const language = "en";
 		// Obtain a ReadableStream from a file upload, fetch, or other source
 		const captionStream: ReadableStream = request.body!;
-		const caption = await env.STREAM.video(videoId).captions.upload(language, captionStream);
+		const caption = await env.STREAM.video(videoId).captions.upload(
+			language,
+			captionStream,
+		);
 		return new Response(JSON.stringify({ caption }));
 	},
 } satisfies ExportedHandler<{ STREAM: StreamBinding }>;
 ```
 
-```json
-{
-	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "<ENTER_WORKER_NAME>",
-	"main": "src/index.ts",
-	"upload_source_maps": true,
-	"compatibility_date": "$today",
-	"observability": {
-		"enabled": true
-	},
-	"stream": {
-		"binding": "STREAM"
-	}
-}
-```
-
-See the full [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/).
+Configure the `STREAM` binding as shown in the [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/#setup).
 
 ### Example Response to Add or Modify a Caption
 
@@ -234,6 +219,12 @@ const captions = await client.stream.captions.get("<VIDEO_UID>", {
 
 See the full Stream [REST API and SDK reference](https://developers.cloudflare.com/api/resources/stream/) for details on using REST API from external applications, with pre-generated SDK's for external TypeScript, Python, or Go applications.
 
+```sh
+cf stream videos captions list --identifier <VIDEO_UID>
+```
+
+*src/index.tsts*
+
 ```ts
 export default {
 	async fetch(request, env, ctx): Promise<Response> {
@@ -244,23 +235,7 @@ export default {
 } satisfies ExportedHandler<{ STREAM: StreamBinding }>;
 ```
 
-```json
-{
-	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "<ENTER_WORKER_NAME>",
-	"main": "src/index.ts",
-	"upload_source_maps": true,
-	"compatibility_date": "$today",
-	"observability": {
-		"enabled": true
-	},
-	"stream": {
-		"binding": "STREAM"
-	}
-}
-```
-
-See the full [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/).
+Configure the `STREAM` binding as shown in the [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/#setup).
 
 ### Example response to get the captions associated with a video
 
@@ -288,12 +263,16 @@ See the full [Workers Stream binding API reference](https://developers.cloudflar
 
 ## Fetch a caption file
 
-To view the WebVTT caption file, you may make a GET request:
+To view the WebVTT caption file, make a `GET` request or use the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/):
 
 ```bash
 curl \
 -H 'Authorization: Bearer <API_TOKEN>' \
 https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_ID>/stream/<VIDEO_UID>/captions/<LANGUAGE_TAG>/vtt
+```
+
+```sh
+cf stream videos captions language vtt get <LANGUAGE_TAG> --identifier <VIDEO_UID>
 ```
 
 With the [Workers binding](https://developers.cloudflare.com/stream/manage-video-library/bindings/), `captions.get()` returns the WebVTT file as a `ReadableStream`:
@@ -353,6 +332,12 @@ await client.stream.captions.language.delete("<VIDEO_UID>", "en", {
 
 See the full Stream [REST API and SDK reference](https://developers.cloudflare.com/api/resources/stream/) for details on using REST API from external applications, with pre-generated SDK's for external TypeScript, Python, or Go applications.
 
+```sh
+cf stream videos captions language delete <LANGUAGE_TAG> --identifier <VIDEO_UID>
+```
+
+*src/index.tsts*
+
 ```ts
 export default {
 	async fetch(request, env, ctx): Promise<Response> {
@@ -363,23 +348,7 @@ export default {
 } satisfies ExportedHandler<{ STREAM: StreamBinding }>;
 ```
 
-```json
-{
-	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "<ENTER_WORKER_NAME>",
-	"main": "src/index.ts",
-	"upload_source_maps": true,
-	"compatibility_date": "$today",
-	"observability": {
-		"enabled": true
-	},
-	"stream": {
-		"binding": "STREAM"
-	}
-}
-```
-
-See the full [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/).
+Configure the `STREAM` binding as shown in the [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/#setup).
 
 If there is an entry in `errors` response field, the caption has not been deleted.
 
@@ -438,5 +407,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/stream/edit-videos/adding-captions/#page","headline":"Add captions","description":"Add captions and subtitles to Cloudflare Stream videos using AI generation or file upload.","url":"https://developers.cloudflare.com/stream/edit-videos/adding-captions/","inLanguage":"en","image":"https://developers.cloudflare.com/stream/edit-videos/adding-captions/og.png?v=9e22d474a7173e3a","dateModified":"2026-12-03","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/stream/edit-videos/adding-captions/#page","headline":"Add captions","description":"Add captions and subtitles to Cloudflare Stream videos using AI generation or file upload.","url":"https://developers.cloudflare.com/stream/edit-videos/adding-captions/","inLanguage":"en","image":"https://developers.cloudflare.com/stream/edit-videos/adding-captions/og.png?v=9e22d474a7173e3a","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

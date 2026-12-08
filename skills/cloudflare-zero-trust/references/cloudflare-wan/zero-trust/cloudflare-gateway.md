@@ -33,17 +33,13 @@ You can use the [Cloudflare One Client](https://developers.cloudflare.com/cloudf
 
 If you cannot or do not want to install the certificate, you can create [Do Not Inspect](https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/#do-not-inspect) policies to exempt incompatible Cloudflare WAN traffic from inspection or to disable TLS decryption entirely.
 
-Because Gateway cannot discern Cloudflare WAN traffic, you must use [Cloudflare One Client checks](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/) or the IP addresses associated with Cloudflare WAN to match traffic with Gateway policies.
+Use the [Traffic Source selector](https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/#traffic-source) to match Cloudflare WAN traffic directly. You do not need OS posture checks to distinguish WAN traffic from Cloudflare One Client traffic:
 
-For example, if your organization onboards devices to Cloudflare WAN using the Cloudflare One Client, you can exempt devices not running the Cloudflare One Client using [OS version checks](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/os-version/):
+| Selector | Operator | Value | Action |
+| --- | --- | --- | --- |
+| Traffic Source | is | *Cloudflare WAN* | Do Not Inspect |
 
-| Selector | Operator | Value | Logic | Action |
-| --- | --- | --- | --- | --- |
-| Passed Device Posture Checks | not in | Windows (OS version) | Or | Do Not Inspect |
-| Passed Device Posture Checks | not in | macOS (OS version) | Or | Do Not Inspect |
-| Passed Device Posture Checks | not in | Linux (OS version) | Or | Do Not Inspect |
-| Passed Device Posture Checks | not in | iOS (OS version) | Or | Do Not Inspect |
-| Passed Device Posture Checks | not in | Android (OS version) |  | Do Not Inspect |
+For traffic from enrolled Cloudflare One Clients, use [device attribute selectors](https://developers.cloudflare.com/cloudflare-one/traffic-controls/device-attributes/) to target a specific OS, hostname, serial number, or physical-device ID. Device attributes require client device context and do not identify individual devices behind a WAN tunnel.
 
 If your organization onboards users to Cloudflare WAN using an [on-ramp other than the Cloudflare One Client](https://developers.cloudflare.com/cloudflare-wan/on-ramps/), you can exempt devices from inspection using the IP addresses for your IPsec tunnels:
 
@@ -152,5 +148,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-wan/zero-trust/cloudflare-gateway/#page","headline":"Cloudflare Gateway","description":"Route WAN traffic through Cloudflare Gateway.","url":"https://developers.cloudflare.com/cloudflare-wan/zero-trust/cloudflare-gateway/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-wan/zero-trust/cloudflare-gateway/og.png?v=d77e1648ba5ff2ec","dateModified":"2026-10-12","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-wan/zero-trust/cloudflare-gateway/#page","headline":"Cloudflare Gateway","description":"Route WAN traffic through Cloudflare Gateway.","url":"https://developers.cloudflare.com/cloudflare-wan/zero-trust/cloudflare-gateway/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-wan/zero-trust/cloudflare-gateway/og.png?v=d77e1648ba5ff2ec","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

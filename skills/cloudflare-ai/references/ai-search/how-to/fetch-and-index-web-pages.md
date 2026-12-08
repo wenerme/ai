@@ -48,6 +48,18 @@ You also need an AI Search instance to upload to. To create one, refer to [Get s
 
 ## 1. Create a Worker project
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Create a new Worker project named `fetch-and-index` using the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/first-worker/):
+
+```sh
+cf init fetch-and-index
+```
+
+Wrangler
+
 Create a new Worker project using the `create-cloudflare` CLI (C3). [C3 ↗︎](https://github.com/cloudflare/workers-sdk/tree/main/packages/create-cloudflare) is a command-line tool designed to help you set up and deploy new applications to Cloudflare.
 
 Create a new project named `fetch-and-index` by running:
@@ -81,9 +93,38 @@ Go to your application directory:
 cd fetch-and-index
 ```
 
-## 2. Configure Wrangler
+## 2. Configure bindings
 
-Add both bindings to your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/): a [browser binding](https://developers.cloudflare.com/browser-run/reference/wrangler/#bindings) for Browser Run and an [AI Search namespace binding](https://developers.cloudflare.com/ai-search/api/items/workers-binding/) for uploads. The `/content` endpoint runs through the browser binding, so you do not need to install Puppeteer or any other package.
+Add both bindings to your Worker configuration file ([`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/) or your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/)): a [browser binding](https://developers.cloudflare.com/browser-run/reference/configuration/#bindings) for Browser Run and an [AI Search namespace binding](https://developers.cloudflare.com/ai-search/api/items/workers-binding/) for uploads. The `/content` endpoint runs through the browser binding, so you do not need to install Puppeteer or any other package.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "fetch-and-index",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	env: {
+  		BROWSER: bindings.browser({ dev: { remote: true } }),
+  		AI_SEARCH: bindings.aiSearchNamespace({
+  			namespace: "default",
+  			dev: { remote: true },
+  		}),
+  	},
+  },
+});
+```
+
+Wrangler
 
 ```jsonc
 {
@@ -92,7 +133,7 @@ Add both bindings to your [Wrangler configuration file](https://developers.cloud
   "main": "src/index.ts",
   "upload_source_maps": true,
   // Set this to today's date
-  "compatibility_date": "2026-11-25",
+  "compatibility_date": "2026-12-08",
   "browser": {
     "binding": "BROWSER",
     "remote": true
@@ -112,7 +153,7 @@ name = "fetch-and-index"
 main = "src/index.ts"
 upload_source_maps = true
 # Set this to today's date
-compatibility_date = "2026-11-25"
+compatibility_date = "2026-12-08"
 
 [browser]
 binding = "BROWSER"
@@ -124,7 +165,7 @@ namespace = "default"
 remote = true
 ```
 
-The browser binding's `quickAction` method requires a compatibility date of `2026-03-24` or later, and is not supported in local development without remote mode. Setting `remote = true` on the browser binding enables remote mode for `wrangler dev`. The `remote` option on the AI Search binding proxies uploads to your deployed instance, since AI Search does not run locally.
+The browser binding's `quickAction` method requires a compatibility date of `2026-03-24` or later, and is not supported in local development without remote mode. Enabling remote mode (`dev: { remote: true }` in `cloudflare.config.ts`, or `remote = true` in Wrangler) on both bindings proxies Browser Run and AI Search requests to Cloudflare during local development.
 
 ## 3. Add the Worker code
 
@@ -334,6 +375,16 @@ This step is optional. Because this Worker controls the upload, you can enrich e
 
 First, define the custom metadata fields on your instance. If you are creating the instance now, pass them to `create`:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+```sh
+cf ai-search create my-instance --custom-metadata '[{"field_name":"title","data_type":"text"},{"field_name":"section","data_type":"text"}]'
+```
+
+Wrangler
+
 ```sh
 npx wrangler ai-search create my-instance --type builtin --custom-metadata title:text --custom-metadata section:text
 ```
@@ -391,13 +442,43 @@ Once indexed, you can restrict queries to pages in a given section, for example.
 
 ## 5. Run and deploy
 
-Start a local development server. Because `remote = true` is set on the browser binding, `wrangler dev` runs the `/content` endpoint in remote mode:
+Start a local development server. With remote mode enabled on both bindings, the `/content` endpoint and AI Search run against Cloudflare during local development:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
 
 ```sh
+cf dev
+```
+
+Wrangler
+
+npmyarnpnpm
+
+```
 npx wrangler dev
 ```
 
+```
+yarn wrangler dev
+```
+
+```
+pnpm wrangler dev
+```
+
 Index a page by passing its URL:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+```sh
+curl "http://localhost:5173/?url=https://example.com/"
+```
+
+Wrangler
 
 ```sh
 curl "http://localhost:8787/?url=https://example.com/"
@@ -410,6 +491,16 @@ The response contains the item key and its status (`completed` once indexed):
 ```
 
 Then query the indexed content through the same Worker's `/search` endpoint:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+```sh
+curl "http://localhost:5173/search?q=what+is+this+domain+for"
+```
+
+Wrangler
 
 ```sh
 curl "http://localhost:8787/search?q=what+is+this+domain+for"
@@ -428,11 +519,56 @@ curl "http://localhost:8787/search?q=what+is+this+domain+for"
 }
 ```
 
-Log in with your Cloudflare account, then deploy your Worker to make it accessible on the Internet:
+Log in with your Cloudflare account:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
 
 ```sh
+cf auth login
+```
+
+Wrangler
+
+npmyarnpnpm
+
+```
 npx wrangler login
+```
+
+```
+yarn wrangler login
+```
+
+```
+pnpm wrangler login
+```
+
+Deploy your Worker to make it accessible on the Internet:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+```sh
+cf deploy
+```
+
+Wrangler
+
+npmyarnpnpm
+
+```
 npx wrangler deploy
+```
+
+```
+yarn wrangler deploy
+```
+
+```
+pnpm wrangler deploy
 ```
 
 ## Next steps
@@ -458,5 +594,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ai-search/how-to/fetch-and-index-web-pages/#page","headline":"Fetch and index single web pages","description":"Use the Browser Run /content endpoint to fetch a single web page's rendered HTML, then upload it to an AI Search instance's built-in storage so AI Search indexes it for search.","url":"https://developers.cloudflare.com/ai-search/how-to/fetch-and-index-web-pages/","inLanguage":"en","image":"https://developers.cloudflare.com/ai-search/how-to/fetch-and-index-web-pages/og.png?v=a5858494109c3db0","dateModified":"2026-10-12","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ai-search/how-to/fetch-and-index-web-pages/#page","headline":"Fetch and index single web pages","description":"Use the Browser Run /content endpoint to fetch a single web page's rendered HTML, then upload it to an AI Search instance's built-in storage so AI Search indexes it for search.","url":"https://developers.cloudflare.com/ai-search/how-to/fetch-and-index-web-pages/","inLanguage":"en","image":"https://developers.cloudflare.com/ai-search/how-to/fetch-and-index-web-pages/og.png?v=a5858494109c3db0","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

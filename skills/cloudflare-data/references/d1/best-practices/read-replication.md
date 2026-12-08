@@ -218,13 +218,25 @@ console.log({
 });
 ```
 
-- `served_by_region` and `served_by_primary` fields are present for all D1 remote requests, regardless of whether read replication is enabled or if the Sessions API is used. On local development, `npx wrangler dev`, these fields are `undefined`.
+- `served_by_region` and `served_by_primary` fields are present for all D1 remote requests, regardless of whether read replication is enabled or if the Sessions API is used. During local development ( `cf dev` or `npx wrangler dev`), these fields are `undefined`.
 
-### Enable read replication via REST API
+### Enable read replication via CLI or REST API
 
-With the REST API, set `read_replication.mode: auto` to enable read replication on a D1 database.
+You can enable read replication using the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/) or the REST API by setting read replication mode to `auto`.
 
-For this REST endpoint, you need to have an API token with `D1:Edit` permission. If you do not have an API token, follow the guide: [Create API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/).
+When using the REST API directly, you need an API token with `D1:Edit` permission. For more information, refer to [Create API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/).
+
+To enable read replication on an existing database:
+
+```sh
+cf d1 edit <DATABASE_ID> --read-replication-mode auto
+```
+
+You can also enable read replication when creating a new database:
+
+```sh
+cf d1 create --name <DATABASE_NAME> --read-replication-mode auto
+```
 
 ```sh
 curl -X PUT "https://api.cloudflare.com/client/v4/accounts/{account_id}/d1/database/{database_id}" \
@@ -248,15 +260,19 @@ await fetch ("/v4/accounts/{account_id}/d1/database/{database_id}", {
 )
 ```
 
-### Disable read replication via REST API
+### Disable read replication via CLI or REST API
 
-With the REST API, set `read_replication.mode: disabled` to disable read replication on a D1 database.
+You can disable read replication using the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/) or the REST API by setting read replication mode to `disabled`.
 
-For this REST endpoint, you need to have an API token with `D1:Edit` permission. If you do not have an API token, follow the guide: [Create API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/).
+When using the REST API directly, you need an API token with `D1:Edit` permission. For more information, refer to [Create API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/).
 
 Note
 
 Disabling read replication takes up to 24 hours for replicas to stop processing requests. Sessions API works with databases that do not have read replication enabled, so it is safe to run code with Sessions API even after disabling read replication.
+
+```sh
+cf d1 edit <DATABASE_ID> --read-replication-mode disabled
+```
 
 ```sh
 curl -X PUT "https://api.cloudflare.com/client/v4/accounts/{account_id}/d1/database/{database_id}" \
@@ -284,9 +300,11 @@ await fetch ("/v4/accounts/{account_id}/d1/database/{database_id}", {
 
 On the Cloudflare dashboard, check **Settings** for your D1 database to view if read replication is enabled.
 
-Alternatively, `GET` D1 database REST endpoint returns if read replication is enabled or disabled.
+Alternatively, check the database configuration with `cf d1 get` or the `GET` D1 database REST endpoint. When using the REST API directly, you need an API token with `D1:Read` permission. For more information, refer to [Create API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/).
 
-For this REST endpoint, you need to have an API token with `D1:Read` permission. If you do not have an API token, follow the guide: [Create API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/).
+```sh
+cf d1 get <DATABASE_ID> --fields read_replication
+```
 
 ```sh
 curl -X GET "https://api.cloudflare.com/client/v4/accounts/{account_id}/d1/database/{database_id}" \
@@ -406,5 +424,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/d1/best-practices/read-replication/#page","headline":"Global read replication","description":"Reduce read latency and scale throughput by replicating D1 databases across regions globally.","url":"https://developers.cloudflare.com/d1/best-practices/read-replication/","inLanguage":"en","image":"https://developers.cloudflare.com/d1/best-practices/read-replication/og.png?v=22b057957478145b","dateModified":"2026-08-10","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/d1/best-practices/read-replication/#page","headline":"Global read replication","description":"Reduce read latency and scale throughput by replicating D1 databases across regions globally.","url":"https://developers.cloudflare.com/d1/best-practices/read-replication/","inLanguage":"en","image":"https://developers.cloudflare.com/d1/best-practices/read-replication/og.png?v=22b057957478145b","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

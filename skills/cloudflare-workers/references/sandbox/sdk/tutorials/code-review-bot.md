@@ -369,21 +369,76 @@ Open the PR on GitHub. The bot should post a review comment within a few seconds
 
 Deploy your Worker:
 
-```sh
+npmyarnpnpm
+
+```
 npx wrangler deploy
 ```
 
-Then set your production secrets:
+```
+yarn wrangler deploy
+```
+
+```
+pnpm wrangler deploy
+```
+
+Then set your production secrets (`GITHUB_TOKEN` with `repo` permissions, `ANTHROPIC_API_KEY`, and the same `WEBHOOK_SECRET` from `.dev.vars`):
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Put `GITHUB_TOKEN`, `ANTHROPIC_API_KEY`, and `WEBHOOK_SECRET` in an uncommitted JSON file under a top-level `secrets` object. Map each secret name to `{"name": "<SECRET_NAME>", "type": "secret_text", "text": "<VALUE>"}` and pass the file to `--file`:
 
 ```sh
-# GitHub token (needs repo permissions)
+cf workers secrets bulk-edit \
+	--worker code-review-bot \
+	--file "<SECRETS_FILE>.json"
+```
+
+Wrangler
+
+npmyarnpnpm
+
+```
 npx wrangler secret put GITHUB_TOKEN
+```
 
-# Anthropic API key
+```
+yarn wrangler secret put GITHUB_TOKEN
+```
+
+```
+pnpm wrangler secret put GITHUB_TOKEN
+```
+
+npmyarnpnpm
+
+```
 npx wrangler secret put ANTHROPIC_API_KEY
+```
 
-# Webhook secret (use the same value from .dev.vars)
+```
+yarn wrangler secret put ANTHROPIC_API_KEY
+```
+
+```
+pnpm wrangler secret put ANTHROPIC_API_KEY
+```
+
+npmyarnpnpm
+
+```
 npx wrangler secret put WEBHOOK_SECRET
+```
+
+```
+yarn wrangler secret put WEBHOOK_SECRET
+```
+
+```
+pnpm wrangler secret put WEBHOOK_SECRET
 ```
 
 ## 9. Update webhook for production
@@ -419,5 +474,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/sdk/tutorials/code-review-bot/#page","headline":"Build a code review bot","description":"Clone repositories, analyze code with Claude, and post review comments to GitHub pull requests with the Sandbox SDK 0.x.","url":"https://developers.cloudflare.com/sandbox/sdk/tutorials/code-review-bot/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/sdk/tutorials/code-review-bot/og.png?v=ec301db0f450ff19","dateModified":"2026-09-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/sdk/tutorials/code-review-bot/#page","headline":"Build a code review bot","description":"Clone repositories, analyze code with Claude, and post review comments to GitHub pull requests with the Sandbox SDK 0.x.","url":"https://developers.cloudflare.com/sandbox/sdk/tutorials/code-review-bot/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/sdk/tutorials/code-review-bot/og.png?v=ec301db0f450ff19","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

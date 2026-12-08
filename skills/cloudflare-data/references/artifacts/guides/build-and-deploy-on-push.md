@@ -107,20 +107,20 @@ export class CI extends CIWorkflow {
 		// Install once, then run independent checks from the shared snapshot.
 		const deps = await ci.runner({
 			name: "install",
-			command: "bun install --frozen-lockfile",
-			cache: { inputs: ["package.json", "bun.lock"] },
+			command: "pnpm install --frozen-lockfile",
+			cache: { inputs: ["package.json", "pnpm-lock.yaml"] },
 		});
 
 		await Promise.all([
-			deps.runner({ name: "lint", command: "bun run lint" }),
-			deps.runner({ name: "test", command: "bun run test" }),
-			deps.runner({ name: "typecheck", command: "bun run typecheck" }),
-			deps.runner({ name: "build", command: "bun run build" }),
+			deps.runner({ name: "lint", command: "pnpm run lint" }),
+			deps.runner({ name: "test", command: "pnpm run test" }),
+			deps.runner({ name: "typecheck", command: "pnpm run typecheck" }),
+			deps.runner({ name: "build", command: "pnpm run build" }),
 		]);
 
 		await deps.runner({
 			name: "deploy",
-			command: "bun wrangler deploy",
+			command: "cf deploy",
 			cloudflareCredentials: {
 				accountId: this.env.CLOUDFLARE_DEPLOY_ACCOUNT_ID,
 			},
@@ -150,20 +150,20 @@ export class CI extends CIWorkflow {
 		// Install once, then run independent checks from the shared snapshot.
 		const deps: CiRunnerResult = await ci.runner({
 			name: "install",
-			command: "bun install --frozen-lockfile",
-			cache: { inputs: ["package.json", "bun.lock"] },
+			command: "pnpm install --frozen-lockfile",
+			cache: { inputs: ["package.json", "pnpm-lock.yaml"] },
 		});
 
 		await Promise.all([
-			deps.runner({ name: "lint", command: "bun run lint" }),
-			deps.runner({ name: "test", command: "bun run test" }),
-			deps.runner({ name: "typecheck", command: "bun run typecheck" }),
-			deps.runner({ name: "build", command: "bun run build" }),
+			deps.runner({ name: "lint", command: "pnpm run lint" }),
+			deps.runner({ name: "test", command: "pnpm run test" }),
+			deps.runner({ name: "typecheck", command: "pnpm run typecheck" }),
+			deps.runner({ name: "build", command: "pnpm run build" }),
 		]);
 
 		await deps.runner({
 			name: "deploy",
-			command: "bun wrangler deploy",
+			command: "cf deploy",
 			cloudflareCredentials: {
 				accountId: this.env.CLOUDFLARE_DEPLOY_ACCOUNT_ID,
 			},
@@ -171,6 +171,16 @@ export class CI extends CIWorkflow {
 	}
 }
 ```
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+For `cloudflare.config.ts` projects, run `cf deploy` (or `npx cf deploy`) on Node.js.
+
+Wrangler
+
+For Wrangler projects, replace `cf deploy` in the `deploy` runner with `wrangler deploy`.
 
 Note
 
@@ -180,13 +190,84 @@ The credentials on the `deploy()` step are only required when deploying the Work
 
 When a user or agent pushes a commit to an Artifacts repo, Artifacts emits an event that identifies the repo, branch, and commit that changed. You will use this event to trigger a Workflow instance which runs a CI pipeline by automatically checking out the commit and cloning the repo before installing dependencies, running checks, building the project, and/or deploying the Worker, according to your code.
 
-This guide defines those CI steps in a Workflow class named `CIWorkflow`. To start this Workflow automatically after each push, add an `cf.artifacts.repo.pushed` trigger to your Wrangler configuration. You should also include:
+This guide defines those CI steps in a Workflow class named `CI` that extends `CIWorkflow`. To start this Workflow automatically after each push, add a `cf.artifacts.repo.pushed` event trigger to your Worker configuration. You should also include:
 
-- R2 binding: the bucket where your the snapshot of your cached dependencies will be stored
+- R2 binding: the bucket where the snapshot of your cached dependencies will be stored
 - Container (and Durable Object) binding: create a binding to your container to access sandboxes during each `runner()` step
-- Workflows binding
+- Workflows configuration
 - Artifacts binding
 - Observability (optional): inspect your CI jobs as a Workflow instance with [Workers observability](https://developers.cloudflare.com/workers/observability/)
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import {
+  bindings,
+  defineConfig,
+  defineContainer,
+  exports,
+} from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+const ciSandbox = defineContainer({
+  name: "<worker-name>-ci-sandbox",
+  image: { dockerfile: "./Dockerfile" },
+  maxInstances: 10,
+  instanceType: "standard-4",
+});
+
+export default defineConfig({
+  worker: {
+  	name: "<worker-name>",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	compatibilityFlags: ["nodejs_compat"],
+  	env: {
+  		ARTIFACTS: bindings.artifacts({
+  			namespace: "<artifacts-namespace>",
+  		}),
+  		SANDBOX: bindings.durableObject({
+  			worker: "<worker-name>",
+  			exportName: "CiSandbox",
+  		}),
+  		BACKUP_BUCKET: bindings.r2(),
+  	},
+  	exports: {
+  		CiSandbox: exports.durableObject({
+  			storage: "sqlite",
+  			container: ciSandbox,
+  		}),
+  		CI: exports.workflow({
+  			name: "<workflow-name>",
+  			events: [
+  				{
+  					type: "cf.artifacts.repo.pushed",
+  					// filter is optional. If you omit repoName, the same Workflow runs for every push to any repo in your Artifacts namespace.
+  					filter: {
+  						namespace: "CI",
+  						repoName: "my-repo",
+  					},
+  				},
+  			],
+  		}),
+  	},
+  	observability: {
+  		enabled: true,
+  		logs: {
+  			enabled: true,
+  		},
+  	},
+  },
+  containers: [ciSandbox],
+});
+```
+
+Wrangler
 
 ```jsonc
 {
@@ -194,7 +275,8 @@ This guide defines those CI steps in a Workflow class named `CIWorkflow`. To sta
   "name": "<worker-name>",
   "main": "src/index.ts",
   "upload_source_maps": true,
-  "compatibility_date": "2026-06-16",
+  // Set this to today's date
+  "compatibility_date": "2026-12-08",
   "compatibility_flags": ["nodejs_compat"],
   "artifacts": [
     {
@@ -241,7 +323,7 @@ This guide defines those CI steps in a Workflow class named `CIWorkflow`. To sta
     "events": [
       {
         "type": "cf.artifacts.repo.pushed",
-        // filter is optional. If you don't set repo_name, the same Workflow runs for every push to any repo in your Artifacts namespace
+        // filter is optional. If you do not set repo_name, the same Workflow runs for every push to any repo in your Artifacts namespace.
         "filter": {
           "namespace": "CI",
           "repo_name": "my-repo"
@@ -269,7 +351,8 @@ This guide defines those CI steps in a Workflow class named `CIWorkflow`. To sta
 name = "<worker-name>"
 main = "src/index.ts"
 upload_source_maps = true
-compatibility_date = "2026-06-16"
+# Set this to today's date
+compatibility_date = "2026-12-08"
 compatibility_flags = [ "nodejs_compat" ]
 
 [[artifacts]]
@@ -319,7 +402,7 @@ enabled = true
 
 ### View build status
 
-The `[observability]` setting in your Wrangler configuration records the status and logs for each pipeline run. To identify which stage failed, inspect the instance in the Workflows dashboard:
+The `observability` setting in your Worker configuration records the status and logs for each pipeline run. To identify which stage failed, inspect the instance in the Workflows dashboard:
 
 [Go to **Workflows** ↗](https://dash.cloudflare.com/?to=/:account/workers/workflows)
 
@@ -327,13 +410,23 @@ Each runner displays its own input, output, and status, so you can identify the 
 
 ## Deploy the application
 
-To deploy a Worker, pass `wrangler deploy` to your final `runner()` step, i.e. `workspace.runner({ name: "deploy", command: "wrangler deploy" })`.
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+To deploy a Worker, pass `cf deploy` to your final `runner()` step, for example `deps.runner({ name: "deploy", command: "cf deploy" })`.
+
+To deploy a User Worker, pass `cf deploy --dispatch-namespace <DISPATCH_NAMESPACE>` to your final `runner()` step.
+
+Wrangler
+
+To deploy a Worker, pass `wrangler deploy` to your final `runner()` step, for example `deps.runner({ name: "deploy", command: "wrangler deploy" })`.
 
 To deploy a User Worker, pass `wrangler deploy --dispatch_namespace <DISPATCH_NAMESPACE>` to your final `runner()` step.
 
 ## Run one workflow for every repo in a namespace
 
-The `filter` in your trigger is optional. When you set `repo_name`, only pushes to that specific repo start the Workflow. When you omit `repo_name`, Cloudflare runs the same Workflow for every push to any repo in your Artifacts namespace.
+The `filter` in your event trigger is optional. When you set the repository name (`repoName` in `cloudflare.config.ts`, or `repo_name` in Wrangler configuration), only pushes to that specific repo start the Workflow. When you omit it, Cloudflare runs the same Workflow for every push to any repo in your Artifacts namespace.
 
 This is useful for platforms that author and own a single CI Workflow and want to apply it uniformly across every customer repo in a namespace. Instead of maintaining a separate trigger per repo, one shared Workflow builds, checks, and deploys each repo on push.
 
@@ -365,7 +458,42 @@ deploy E
 
 *deploy per repo*
 
-To run the same Workflow for every repo in a namespace, drop `repo_name` from the trigger `filter` and keep only the `namespace`:
+To run the same Workflow for every repo in a namespace, omit the repository name from the trigger `filter` and keep only `namespace`:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { defineConfig, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "<worker-name>",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	exports: {
+  		CI: exports.workflow({
+  			name: "ci-workflow",
+  			events: [
+  				{
+  					type: "cf.artifacts.repo.pushed",
+  					filter: {
+  						namespace: "CI",
+  					},
+  				},
+  			],
+  		}),
+  	},
+  },
+});
+```
+
+Wrangler
 
 ```jsonc
 {
@@ -411,5 +539,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/artifacts/guides/build-and-deploy-on-push/#page","headline":"Build and deploy Artifacts repos","description":"Build projects stored in Artifacts repos and deploy them as Workers or Workers for Platforms User Workers.","url":"https://developers.cloudflare.com/artifacts/guides/build-and-deploy-on-push/","inLanguage":"en","image":"https://developers.cloudflare.com/artifacts/guides/build-and-deploy-on-push/og.png?v=98037e0f399be105","dateModified":"2026-10-26","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/artifacts/guides/build-and-deploy-on-push/#page","headline":"Build and deploy Artifacts repos","description":"Build projects stored in Artifacts repos and deploy them as Workers or Workers for Platforms User Workers.","url":"https://developers.cloudflare.com/artifacts/guides/build-and-deploy-on-push/","inLanguage":"en","image":"https://developers.cloudflare.com/artifacts/guides/build-and-deploy-on-push/og.png?v=98037e0f399be105","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

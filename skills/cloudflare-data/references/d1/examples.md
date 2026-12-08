@@ -19,11 +19,11 @@ image: https://developers.cloudflare.com/d1/examples/og.png?v=64d7299f16c92b0c
 
 Explore the following examples for D1.
 
+[**Query D1 from vinext** Query a D1 database from React Server Components and Route Handlers in a vinext application on Cloudflare Workers.](https://developers.cloudflare.com/d1/examples/d1-and-vinext/)
+
 [**Query D1 from Python Workers** Learn how to query D1 from a Python Worker](https://developers.cloudflare.com/d1/examples/query-d1-from-python-workers/)
 
 [**Query D1 from Hono** Query D1 from the Hono web framework](https://developers.cloudflare.com/d1/examples/d1-and-hono/)
-
-[**Query D1 from Remix** Query your D1 database from a Remix application.](https://developers.cloudflare.com/d1/examples/d1-and-remix/)
 
 [**Query D1 from SvelteKit** Query a D1 database from a SvelteKit application.](https://developers.cloudflare.com/d1/examples/d1-and-sveltekit/)
 

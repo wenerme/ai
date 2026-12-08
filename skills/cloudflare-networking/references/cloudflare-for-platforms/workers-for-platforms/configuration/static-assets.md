@@ -235,11 +235,36 @@ Once this PUT request succeeds, the files are served on the User Worker. Request
 
 ---
 
-## Deploying static assets with Wrangler
+## Deploy static assets with the CLI
 
-If you prefer a CLI-based approach and your platform setup allows direct publishing, you can use Wrangler to deploy both your Worker code and static assets. Wrangler bundles and uploads static assets (from a specified directory) along with your Worker script, so you can manage everything in one place.
+If you prefer a CLI-based approach and your platform setup allows direct publishing, you can use the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/) or Wrangler to deploy both your Worker code and static assets. Both CLIs bundle and upload static assets along with your Worker script, so you can manage everything in one place.
 
-Create or update your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/) to specify where Wrangler should look for static files:
+Create or update your Worker configuration file ([`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/) or your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/)) to configure static assets:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+worker: {
+	name: "my-static-site",
+	entrypoint,
+	// Set this to today's date
+	compatibilityDate: "2026-12-08",
+	env: {
+		ASSETS: bindings.assets(),
+	},
+},
+});
+```
+
+Wrangler
 
 ```jsonc
 {
@@ -248,7 +273,7 @@ Create or update your [Wrangler configuration file](https://developers.cloudflar
 	"main": "./src/index.js",
 	"upload_source_maps": true,
 	// Set this to today's date
-	"compatibility_date": "2026-11-25",
+	"compatibility_date": "2026-12-08",
 	"assets": {
 		"directory": "./public",
 		"binding": "ASSETS",
@@ -262,19 +287,19 @@ name = "my-static-site"
 main = "./src/index.js"
 upload_source_maps = true
 # Set this to today's date
-compatibility_date = "2026-11-25"
+compatibility_date = "2026-12-08"
 
 [assets]
 directory = "./public"
 binding = "ASSETS"
 ```
 
-- `directory`: The local folder containing your static files (for example, `./public`).
-- `binding`: The binding name used to reference these assets within your Worker code.
+- `directory` (Wrangler): The local folder containing your static files (for example, `./public`). `cloudflare.config.ts` does not have an `assets.directory` field. In Vite projects (including projects created with `cf init`), static assets come from Vite's client build, which includes the `public/` directory by default.
+- `binding` (Wrangler) / `env.ASSETS` ( `cloudflare.config.ts`): The binding name used to reference these assets within your Worker code.
 
 ### 1. Organize your files
 
-Place your static files (HTML, CSS, images, etc.) in the specified directory (in this example, `./public`). Wrangler will detect and bundle these files when you publish your Worker.
+Place your static files (HTML, CSS, images, etc.) in the specified directory (in this example, `./public`). The CLI will detect and bundle these files when you publish your Worker.
 
 If you need to reference these files in your Worker script to serve them dynamically, you can use the `ASSETS` binding like this:
 
@@ -288,10 +313,42 @@ export default {
 
 ### 2. Deploy the User Worker with the static assets
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Run `cf deploy` with `--dispatch-namespace` to build and upload both your Worker code and static assets:
+
+```sh
+cf deploy --dispatch-namespace <NAMESPACE_NAME>
+```
+
+`cf deploy` names the user Worker after `worker.name` in `cloudflare.config.ts`.
+
+For an assets-only static site with no Worker entrypoint (where `cloudflare.config.ts` omits `entrypoint`, or no `cloudflare.config.ts` exists), pass the built directory directly:
+
+```sh
+cf deploy ./public --dispatch-namespace <NAMESPACE_NAME>
+```
+
+When `cloudflare.config.ts` is omitted, `cf` names the user Worker after `name` in `package.json`, or after the project directory. If `cloudflare.config.ts` configures `entrypoint`, omit the directory argument so `cf` builds both the Worker and its static assets. For more information, refer to [Deploy a static assets directory](https://developers.cloudflare.com/cf/projects/#deploy-a-static-assets-directory).
+
+Wrangler
+
 Run Wrangler to publish both your Worker code and the static assets:
 
-```bash
+npmyarnpnpm
+
+```
 npx wrangler deploy --name <USER_WORKER_NAME> --dispatch-namespace <NAMESPACE_NAME>
+```
+
+```
+yarn wrangler deploy --name <USER_WORKER_NAME> --dispatch-namespace <NAMESPACE_NAME>
+```
+
+```
+pnpm wrangler deploy --name <USER_WORKER_NAME> --dispatch-namespace <NAMESPACE_NAME>
 ```
 
 Wrangler will automatically detect your static files, bundle them, and upload them to Cloudflare along with your Worker code.
@@ -305,5 +362,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-for-platforms/workers-for-platforms/configuration/static-assets/#page","headline":"Static assets","description":"Host static assets on Cloudflare's global network and deliver faster load times worldwide with Workers for Platforms.","url":"https://developers.cloudflare.com/cloudflare-for-platforms/workers-for-platforms/configuration/static-assets/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-for-platforms/workers-for-platforms/configuration/static-assets/og.png?v=b813047aea49bf67","dateModified":"2026-10-12","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-for-platforms/workers-for-platforms/configuration/static-assets/#page","headline":"Static assets","description":"Host static assets on Cloudflare's global network and deliver faster load times worldwide with Workers for Platforms.","url":"https://developers.cloudflare.com/cloudflare-for-platforms/workers-for-platforms/configuration/static-assets/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-for-platforms/workers-for-platforms/configuration/static-assets/og.png?v=b813047aea49bf67","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

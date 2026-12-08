@@ -23,6 +23,7 @@ Guides for local development and deployed Artifacts, including authentication, i
 - [Local development](https://developers.cloudflare.com/artifacts/guides/local-development/)
 - [Import repositories](https://developers.cloudflare.com/artifacts/guides/import-repositories/)
 - [ArtifactFS](https://developers.cloudflare.com/artifacts/guides/artifact-fs/)
+- [Fork repositories from templates](https://developers.cloudflare.com/artifacts/guides/fork-from-templates/)
 - [Event subscriptions](https://developers.cloudflare.com/artifacts/guides/event-subscriptions/)
 - [Build and deploy Artifacts repos](https://developers.cloudflare.com/artifacts/guides/build-and-deploy-on-push/)
 - [Data localization](https://developers.cloudflare.com/artifacts/guides/data-localization/)

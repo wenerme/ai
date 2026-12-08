@@ -40,7 +40,17 @@ For supported Node.js versions, refer to the <a href="https://developers.cloudfl
 
 [Cloudflare Workers](https://developers.cloudflare.com/workers/) provides a serverless execution environment that allows you to create new applications or augment existing ones without configuring or maintaining infrastructure. Your Worker application is a container to interact with a headless browser to do actions, such as taking screenshots.
 
-Create a new Worker project named `browser-worker` by running:
+Create a new Worker project named `browser-worker`:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+```sh
+cf init browser-worker
+```
+
+Wrangler
 
 npmyarnpnpm
 
@@ -64,6 +74,12 @@ For setup, select the following options:
 - For *Do you want to use git for version control?*, choose `Yes`.
 - For *Do you want to add an AGENTS.md file to help AI coding tools understand Cloudflare APIs?*, choose `Yes`.
 - For *Do you want to deploy your application?*, choose `No` (we will be making some changes before deploying).
+
+Change into the project directory:
+
+```sh
+cd browser-worker
+```
 
 #### 2. Install Puppeteer
 
@@ -93,50 +109,91 @@ Browser Run can be used with other developer products. You might need a [relatio
 
 For the purpose of this example, we will use a [KV store](https://developers.cloudflare.com/kv/concepts/kv-namespaces/) to cache your screenshots.
 
-Create two namespaces, one for production and one for development.
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
 
-```sh
+Cloudflare CLI
+
+With `cf`, you do not need to create a KV namespace manually. Declare `bindings.kv()` without an `id` in the next step, and `cf deploy` provisions the namespace automatically (while `cf dev` uses local KV storage).
+
+Wrangler
+
+Create a KV namespace:
+
+npmyarnpnpm
+
+```
 npx wrangler kv namespace create BROWSER_KV_DEMO
-npx wrangler kv namespace create BROWSER_KV_DEMO --preview
 ```
 
-Take note of the IDs for the next step.
+```
+yarn wrangler kv namespace create BROWSER_KV_DEMO
+```
 
-#### 4. Configure the Wrangler configuration file
+```
+pnpm wrangler kv namespace create BROWSER_KV_DEMO
+```
 
-Configure your `browser-worker` project's [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/) by adding a browser [binding](https://developers.cloudflare.com/workers/runtime-apis/bindings/) and a [Node.js compatibility flag](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#nodejs-compatibility-flag). Bindings allow your Workers to interact with resources on the Cloudflare developer platform. Your browser `binding` name is set by you, this guide uses the name `MYBROWSER`. Browser bindings allow for communication between a Worker and a headless browser which allows you to do actions such as taking a screenshot, generating a PDF, and more.
+Take note of the namespace ID for the next step.
 
-Update your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/) with the Browser Run API binding and the KV namespaces you created:
+#### 4. Configure your Worker
+
+Configure your `browser-worker` project by adding a [browser binding](https://developers.cloudflare.com/browser-run/reference/configuration/#bindings), a KV namespace binding, and the [Node.js compatibility flag](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#nodejs-compatibility-flag). Bindings allow your Workers to interact with resources on the Cloudflare developer platform. Your browser binding name is set by you; this guide uses `MYBROWSER`. Browser bindings allow for communication between a Worker and a headless browser which allows you to do actions such as taking a screenshot, generating a PDF, and more.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+worker: {
+	name: "browser-worker",
+	entrypoint,
+	// Set this to today's date
+	compatibilityDate: "2026-12-08",
+	compatibilityFlags: ["nodejs_compat"],
+	env: {
+		MYBROWSER: bindings.browser(),
+		BROWSER_KV_DEMO: bindings.kv(),
+	},
+},
+});
+```
+
+Wrangler
 
 ```jsonc
 {
 	"$schema": "./node_modules/wrangler/config-schema.json",
 	"name": "browser-worker",
-	"main": "src/index.js",
+	"main": "src/index.ts",
 	"upload_source_maps": true,
 	// Set this to today's date
-	"compatibility_date": "2026-11-25",
+	"compatibility_date": "2026-12-08",
 	"compatibility_flags": ["nodejs_compat"],
 	"browser": {
-		"binding": "MYBROWSER"
+		"binding": "MYBROWSER",
 	},
 	"kv_namespaces": [
 		{
 			"binding": "BROWSER_KV_DEMO",
-			"id": "22cf855786094a88a6906f8edac425cd",
-			"preview_id": "e1f8b68b68d24381b57071445f96e623"
-		}
-	]
+			"id": "<YOUR_KV_NAMESPACE_ID>",
+		},
+	],
 }
 ```
 
 ```toml
 "$schema" = "./node_modules/wrangler/config-schema.json"
 name = "browser-worker"
-main = "src/index.js"
+main = "src/index.ts"
 upload_source_maps = true
 # Set this to today's date
-compatibility_date = "2026-11-25"
+compatibility_date = "2026-12-08"
 compatibility_flags = [ "nodejs_compat" ]
 
 [browser]
@@ -144,13 +201,14 @@ binding = "MYBROWSER"
 
 [[kv_namespaces]]
 binding = "BROWSER_KV_DEMO"
-id = "22cf855786094a88a6906f8edac425cd"
-preview_id = "e1f8b68b68d24381b57071445f96e623"
+id = "<YOUR_KV_NAMESPACE_ID>"
 ```
 
 #### 5. Code
 
-Update `src/index.js` with your Worker code:
+Update `src/index.ts` with your Worker code:
+
+*src/index.jsjs*
 
 ```js
 import puppeteer from "@cloudflare/puppeteer";
@@ -185,7 +243,7 @@ export default {
 };
 ```
 
-Update `src/index.ts` with your Worker code:
+*src/index.tsts*
 
 ```ts
 import puppeteer from "@cloudflare/puppeteer";
@@ -199,7 +257,7 @@ export default {
 	async fetch(request, env): Promise<Response> {
 		const { searchParams } = new URL(request.url);
 		let url = searchParams.get("url");
-		let img: Buffer;
+		let img: ArrayBuffer | Uint8Array | null;
 		if (url) {
 			url = new URL(url).toString(); // normalize
 			img = await env.BROWSER_KV_DEMO.get(url, { type: "arrayBuffer" });
@@ -207,7 +265,7 @@ export default {
 				const browser = await puppeteer.launch(env.MYBROWSER);
 				const page = await browser.newPage();
 				await page.goto(url);
-				img = (await page.screenshot()) as Buffer;
+				img = await page.screenshot();
 				await env.BROWSER_KV_DEMO.put(url, img, {
 					expirationTtl: 60 * 60 * 24,
 				});
@@ -227,30 +285,84 @@ export default {
 
 This Worker instantiates a browser using Puppeteer, opens a new page, navigates to the location of the 'url' parameter, takes a screenshot of the page, stores the screenshot in KV, closes the browser, and responds with the JPEG image of the screenshot.
 
-If your Worker is running in production, it will store the screenshot to the production KV namespace. If you are running `wrangler dev`, it will store the screenshot to the dev KV namespace.
+If your Worker is running in production, it will store the screenshot in your production KV namespace. During local development, it stores screenshots in local KV storage.
 
 If the same `url` is requested again, it will use the cached version in KV instead, unless it expired.
 
 #### 6. Test
 
-Run `npx wrangler dev` to test your Worker locally.
+Test your Worker locally:
 
-Use real headless browser during local development
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
 
-To interact with a real headless browser during local development, set `"remote" : true` in the Browser binding configuration. Learn more in our [remote bindings documentation](https://developers.cloudflare.com/workers/local-development/#remote-bindings).
+Cloudflare CLI
 
-To test taking your first screenshot, go to the following URL:
+```sh
+cf dev
+```
 
-`<LOCAL_HOST_URL>/?url=https://example.com`
+Wrangler
+
+npmyarnpnpm
+
+```
+npx wrangler dev
+```
+
+```
+yarn wrangler dev
+```
+
+```
+pnpm wrangler dev
+```
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+To test taking your first screenshot, open `http://localhost:5173/?url=https://example.com`.
+
+Wrangler
+
+To test taking your first screenshot, open `http://localhost:8787/?url=https://example.com`.
+
+Connect to remote Browser Run during local development
+
+By default, local development runs Puppeteer, Playwright, CDP, and `.quickAction()` against local Chrome. To connect to Cloudflare's managed Browser Run service instead, set `dev: { remote: true }` on `bindings.browser()` in `cloudflare.config.ts` (or `"remote": true` on the browser binding in Wrangler configuration). For more information, refer to [remote bindings](https://developers.cloudflare.com/workers/local-development/#remote-bindings).
 
 #### 7. Deploy
 
-Run `npx wrangler deploy` to deploy your Worker to the Cloudflare global network.
+Deploy your Worker to the Cloudflare global network:
 
-To take your first screenshot, go to the following URL:
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
 
-```plaintext
-<YOUR_WORKER>.<YOUR_SUBDOMAIN>.workers.dev/?url=https://example.com
+Cloudflare CLI
+
+```sh
+cf deploy
+```
+
+Wrangler
+
+npmyarnpnpm
+
+```
+npx wrangler deploy
+```
+
+```
+yarn wrangler deploy
+```
+
+```
+pnpm wrangler deploy
+```
+
+To take your first screenshot, open:
+
+```txt
+https://<YOUR_WORKER>.<YOUR_SUBDOMAIN>.workers.dev/?url=https://example.com
 ```
 
 ## Related resources
@@ -266,5 +378,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/browser-run/how-to/deploy-worker/#page","headline":"Deploy a Browser Run Worker","description":"Create and deploy a Cloudflare Worker that uses Browser Run to take screenshots from web pages.","url":"https://developers.cloudflare.com/browser-run/how-to/deploy-worker/","inLanguage":"en","image":"https://developers.cloudflare.com/browser-run/how-to/deploy-worker/og.png?v=782587024e7fe955","dateModified":"2026-11-11","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/browser-run/how-to/deploy-worker/#page","headline":"Deploy a Browser Run Worker","description":"Create and deploy a Cloudflare Worker that uses Browser Run to take screenshots from web pages.","url":"https://developers.cloudflare.com/browser-run/how-to/deploy-worker/","inLanguage":"en","image":"https://developers.cloudflare.com/browser-run/how-to/deploy-worker/og.png?v=782587024e7fe955","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

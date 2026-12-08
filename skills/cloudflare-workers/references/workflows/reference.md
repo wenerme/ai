@@ -22,7 +22,7 @@ image: https://developers.cloudflare.com/workflows/reference/og.png?v=d785f62270
 - [Data location](https://developers.cloudflare.com/workflows/reference/data-location/)
 - [Event subscriptions](https://developers.cloudflare.com/workflows/reference/event-subscriptions/)
 - [Glossary](https://developers.cloudflare.com/workflows/reference/glossary/)
-- [Wrangler commands](https://developers.cloudflare.com/workflows/reference/wrangler-commands/)
+- [CLI commands](https://developers.cloudflare.com/workflows/reference/cli-commands/)
 - [Release notes](https://developers.cloudflare.com/workflows/reference/changelog/)
 
 Was this helpful?

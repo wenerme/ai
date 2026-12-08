@@ -19,7 +19,7 @@ image: https://developers.cloudflare.com/d1/observability/find-expensive-queries
 
 A small number of databases and queries usually cause most of the rows read and written in an account. These rows are what you pay for, and these queries make your databases slow. A query is usually slow when it reads many more rows than it returns. A read query that runs many times also puts load on a database. Many small queries that your Worker sends one after another also make a request slow, because each query is a separate round trip to D1.
 
-To find these databases and queries, use the [`cf sql query`](https://developers.cloudflare.com/analytics/sql-api/get-started/#use-the-cloudflare-cli) command of the Cloudflare CLI, or `wrangler d1 insights`. `cf sql query` sends SQL to the [SQL API](https://developers.cloudflare.com/analytics/sql-api/). You can change the SQL in the examples to get different results. `wrangler d1 insights` returns the top queries from the GraphQL Analytics API. For all its options, refer to [Query `insights`](https://developers.cloudflare.com/d1/observability/metrics-analytics/#query-insights).
+To find these databases and queries, use the [`cf sql query`](https://developers.cloudflare.com/analytics/sql-api/get-started/#use-the-cloudflare-cli) command of the Cloudflare CLI (`cf`), or `wrangler d1 insights`. `cf sql query` sends SQL to the [SQL API](https://developers.cloudflare.com/analytics/sql-api/), so you can change the SQL in the examples to get different results. For quick top-database and top-query summaries without writing SQL, you can also use `cf d1 insights databases` and `cf d1 insights queries`. `wrangler d1 insights` returns the top queries from the GraphQL Analytics API. For all options, refer to [Query `insights`](https://developers.cloudflare.com/d1/observability/metrics-analytics/#query-insights).
 
 If you use an API token, the token must have the **Account Analytics Read** permission. Both commands return JSON, so an AI agent can run them and read the results.
 
@@ -34,7 +34,7 @@ The `events.d1Queries` dataset is sampled. The SQL API applies the sample weight
 Find the databases that read the most rows in your account during the last 7 days:
 
 ```sh
-npx cf sql query --scope-account <account_id> "
+cf sql query --scope-account <account_id> "
   SELECT
     databaseId,
     COUNT(*) AS numberOfTimesRun,
@@ -58,7 +58,7 @@ npx wrangler d1 insights --sort-by=reads --time-period=7d --limit=20 --json
 
 `wrangler d1 insights` returns queries, not databases. Each result includes the `databaseId` of the database that ran the query. Add the `totalRowsRead` of the results that have the same `databaseId` to find the most expensive databases.
 
-To get the name of a database, run `npx cf d1 get <database_id>` or `npx wrangler d1 info <database_id>`. To find out how rows read and rows written affect your bill, refer to [Pricing](https://developers.cloudflare.com/d1/platform/pricing/).
+To get the name of a database, run `cf d1 get <database_id>` or `npx wrangler d1 info <database_id>`. To find out how rows read and rows written affect your bill, refer to [Pricing](https://developers.cloudflare.com/d1/platform/pricing/).
 
 ## Find queries that need an index
 
@@ -67,7 +67,7 @@ D1 Insights can recommend indexes for you. For more information, refer to [Index
 1. Find the queries that read the most rows in your account during the last 7 days:
 
    ```sh
-   npx cf sql query --scope-account <account_id> "
+   cf sql query --scope-account <account_id> "
      SELECT
        databaseId,
        query,
@@ -155,7 +155,7 @@ D1 Insights can recommend indexes for you. For more information, refer to [Index
 2. Get the top queries for the database that you want to fix. Use the `databaseId` from step 1, or from [Find the most expensive databases](#find-the-most-expensive-databases):
 
    ```sh
-   npx cf sql query --scope-account <account_id> "
+   cf sql query --scope-account <account_id> "
      SELECT
        query,
        COUNT(*) AS numberOfTimesRun,
@@ -186,7 +186,7 @@ D1 Insights can recommend indexes for you. For more information, refer to [Index
 5. If you use [D1 migrations](https://developers.cloudflare.com/d1/reference/migrations/) to manage your database schema, add the index with a migration. First, create a migration for the index:
 
    ```sh
-   npx cf d1 migrations create add_orderdetail_orderid_index
+   cf d1 migrations create add_orderdetail_orderid_index
    ```
 
    The database must be in your [Wrangler configuration file](https://developers.cloudflare.com/d1/get-started/#3-bind-your-worker-to-your-d1-database).
@@ -215,7 +215,7 @@ D1 Insights can recommend indexes for you. For more information, refer to [Index
    Apply the migration to your remote database:
 
    ```sh
-   npx cf d1 migrations apply <database_id>
+   cf d1 migrations apply <database_id>
    ```
 
    ```sh
@@ -233,7 +233,7 @@ D1 Insights can recommend indexes for you. For more information, refer to [Index
 6. Make sure that D1 uses the new index. Put `EXPLAIN QUERY PLAN` in front of the query and run it:
 
    ```sh
-   npx cf d1 query <database_id> --sql "EXPLAIN QUERY PLAN <query>"
+   cf d1 query <database_id> --sql "EXPLAIN QUERY PLAN <query>"
    ```
 
    ```sh
@@ -252,7 +252,7 @@ A read query that runs many times often returns the same data each time. If you 
 1. Find the queries that run the most in your account during the last day:
 
    ```sh
-   npx cf sql query --scope-account <account_id> "
+   cf sql query --scope-account <account_id> "
      SELECT
        databaseId,
        query,
@@ -348,7 +348,7 @@ Each time your Worker calls `run()`, `all()`, `first()`, or `raw()` on a stateme
 1. Find the write queries that write the most rows in your account during the last day:
 
    ```sh
-   npx cf sql query --scope-account <account_id> "
+   cf sql query --scope-account <account_id> "
      SELECT
        databaseId,
        query,
@@ -439,5 +439,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/d1/observability/find-expensive-queries/#page","headline":"Find slow and expensive queries","description":"Use cf sql query or wrangler d1 insights to find the D1 databases and queries that cost the most, then fix them.","url":"https://developers.cloudflare.com/d1/observability/find-expensive-queries/","inLanguage":"en","image":"https://developers.cloudflare.com/d1/observability/find-expensive-queries/og.png?v=3937662d09bd63f0","dateModified":"2026-11-25","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/d1/observability/find-expensive-queries/#page","headline":"Find slow and expensive queries","description":"Use cf sql query or wrangler d1 insights to find the D1 databases and queries that cost the most, then fix them.","url":"https://developers.cloudflare.com/d1/observability/find-expensive-queries/","inLanguage":"en","image":"https://developers.cloudflare.com/d1/observability/find-expensive-queries/og.png?v=3937662d09bd63f0","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

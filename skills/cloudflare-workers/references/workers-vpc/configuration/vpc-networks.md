@@ -33,6 +33,34 @@ Binding directly to a Cloudflare Tunnel through a VPC Network binding requires t
 
 Reference a specific Cloudflare Tunnel directly by its UUID:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "my-worker",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	env: {
+  		MY_VPC: bindings.vpcNetwork({
+  			tunnelId: "550e8400-e29b-41d4-a716-446655440000",
+  			dev: { remote: true },
+  		}),
+  	},
+  },
+});
+```
+
+Wrangler
+
 ```jsonc
 {
   "vpc_networks": [
@@ -52,11 +80,11 @@ tunnel_id = "550e8400-e29b-41d4-a716-446655440000"
 remote = true
 ```
 
-The `remote` flag must be set to `true` to enable remote bindings during local development.
+Set `dev: { remote: true }` in `cloudflare.config.ts` (or `remote: true` in Wrangler configuration) to enable remote bindings during local development.
 
 ## Bind to Cloudflare Mesh
 
-[Cloudflare Mesh](https://developers.cloudflare.com/mesh/) (formerly WARP Connector) connects your services, devices, and Workers through Cloudflare's global network. When you bind a Worker using `network_id: "cf1:network"`, the binding uses your account's default virtual network. Your Worker can reach:
+[Cloudflare Mesh](https://developers.cloudflare.com/mesh/) (formerly WARP Connector) connects your services, devices, and Workers through Cloudflare's global network. When you bind a Worker using `cf1:network` (`networkId` in `cloudflare.config.ts` or `network_id` in Wrangler configuration), the binding uses your account's default virtual network. Your Worker can reach:
 
 - Any Mesh node or client device in your account
 - Subnet routes and hostname routes announced through Cloudflare Tunnel or Cloudflare Mesh
@@ -80,7 +108,35 @@ To reach **private** destinations, your account must have at least one active [C
 
 For destinations behind Cloudflare WAN on-ramps (GRE, IPsec, or CNI), your network must also route the [Cloudflare source IP range](https://developers.cloudflare.com/cloudflare-wan/configuration/how-to/configure-cloudflare-source-ips/) (`100.64.0.0/12` by default) back through the on-ramp so reply traffic returns to Cloudflare. This is part of standard Cloudflare WAN onboarding. If you have already configured this for Gateway, Load Balancing, or other Cloudflare services that reach your private network through Cloudflare WAN, no additional setup is required.
 
-Bind to Cloudflare Mesh using `network_id: "cf1:network"`:
+Bind to Cloudflare Mesh using `cf1:network`:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "my-worker",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	env: {
+  		MY_VPC: bindings.vpcNetwork({
+  			networkId: "cf1:network",
+  			dev: { remote: true },
+  		}),
+  	},
+  },
+});
+```
+
+Wrangler
 
 ```jsonc
 {
@@ -103,9 +159,37 @@ remote = true
 
 ## Egress to the public Internet
 
-A binding with `network_id: "cf1:network"` sends your Worker's traffic to public Internet destinations through [Cloudflare Gateway](https://developers.cloudflare.com/cloudflare-one/traffic-controls/). Gateway enforces your [DNS](https://developers.cloudflare.com/cloudflare-one/traffic-controls/dns-policies/), [HTTP](https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/), and [Network](https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/) policies and logs the traffic.
+A VPC Network binding configured with `cf1:network` sends your Worker's traffic to public Internet destinations through [Cloudflare Gateway](https://developers.cloudflare.com/cloudflare-one/traffic-controls/). Gateway enforces your [DNS](https://developers.cloudflare.com/cloudflare-one/traffic-controls/dns-policies/), [HTTP](https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/), and [Network](https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/) policies and logs the traffic.
 
 You do not need a Cloudflare Tunnel, Cloudflare Mesh node, or Cloudflare WAN on-ramp to egress to public destinations. The only dependency is Cloudflare Gateway: your account needs a Zero Trust organization with Gateway set up, and you must [turn on the Gateway proxy](https://developers.cloudflare.com/cloudflare-one/traffic-controls/proxy/#turn-on-the-gateway-proxy) for Network and HTTP policies to apply.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "my-worker",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	env: {
+  		EGRESS: bindings.vpcNetwork({
+  			networkId: "cf1:network",
+  			dev: { remote: true },
+  		}),
+  	},
+  },
+});
+```
+
+Wrangler
 
 ```jsonc
 {
@@ -165,9 +249,41 @@ Configure a fallback egress IP in every egress policy. Without one, traffic that
 
 ## Select a virtual network
 
-Set `network_id` to `cf1:vnet:<VNET_UUID>` to access services through a specific configured [virtual network](https://developers.cloudflare.com/cloudflare-one/networks/virtual-networks/). Separate bindings can select different virtual networks, including when those networks use overlapping IP ranges.
+Set `networkId` (or `network_id` in Wrangler configuration) to `cf1:vnet:<VNET_UUID>` to access services through a specific configured [virtual network](https://developers.cloudflare.com/cloudflare-one/networks/virtual-networks/). Separate bindings can select different virtual networks, including when those networks use overlapping IP ranges.
 
 For example, the following bindings select production and staging virtual networks:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "my-worker",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	env: {
+  		PRODUCTION: bindings.vpcNetwork({
+  			networkId: "cf1:vnet:<PRODUCTION_VNET_UUID>",
+  			dev: { remote: true },
+  		}),
+  		STAGING: bindings.vpcNetwork({
+  			networkId: "cf1:vnet:<STAGING_VNET_UUID>",
+  			dev: { remote: true },
+  		}),
+  	},
+  },
+});
+```
+
+Wrangler
 
 ```jsonc
 {
@@ -240,9 +356,11 @@ export default {
 
 Access any HTTP service in your network at runtime using `fetch()`:
 
-```typescript
+*src/index.jsjs*
+
+```js
 export default {
-	async fetch(request: Request, env: Env) {
+	async fetch(_request, env) {
 		// Access a service by private IP
 		const response = await env.MY_VPC.fetch("http://10.0.1.50/data");
 
@@ -254,15 +372,33 @@ export default {
 };
 ```
 
+*src/index.tsts*
+
+```ts
+export default {
+	async fetch(_request: Request, env: Env): Promise<Response> {
+		// Access a service by private IP
+		const response = await env.MY_VPC.fetch("http://10.0.1.50/data");
+
+		// Access another service on a different port
+		const dbResponse = await env.MY_VPC.fetch("http://10.0.5.42:5432");
+
+		return response;
+	},
+} satisfies ExportedHandler<Env>;
+```
+
 When a VPC Network cannot establish a connection to your target service, `fetch()` throws an exception.
 
 ### TCP via `connect()`
 
 Open raw TCP connections to any private destination using [`connect()`](https://developers.cloudflare.com/workers/runtime-apis/tcp-sockets/). This is useful for non-HTTP protocols like Redis, Memcached, MQTT, or custom binary protocols:
 
-```typescript
+*src/index.jsjs*
+
+```js
 export default {
-	async fetch(request: Request, env: Env) {
+	async fetch(_request, env) {
 		// Open a TCP connection to a private Redis instance
 		const socket = await env.MY_VPC.connect("10.0.1.50:6379");
 
@@ -274,6 +410,24 @@ export default {
 		return new Response(socket.readable);
 	},
 };
+```
+
+*src/index.tsts*
+
+```ts
+export default {
+	async fetch(_request: Request, env: Env): Promise<Response> {
+		// Open a TCP connection to a private Redis instance
+		const socket = await env.MY_VPC.connect("10.0.1.50:6379");
+
+		// Write a Redis PING command
+		const writer = socket.writable.getWriter();
+		await writer.write(new TextEncoder().encode("PING\r\n"));
+		await writer.close();
+
+		return new Response(socket.readable);
+	},
+} satisfies ExportedHandler<Env>;
 ```
 
 When a VPC Network cannot establish a TCP connection, `connect()` throws an exception.
@@ -304,7 +458,7 @@ The following table summarizes the differences:
 | Feature | VPC Networks | VPC Services |
 | --- | --- | --- |
 | Scope | Cloudflare Tunnel or routes in a virtual network | Specific host + port |
-| Configuration | `tunnel_id`, `cf1:network`, or `cf1:vnet:<UUID>` | `service_id` |
+| Configuration | `tunnelId` / `tunnel_id`, `cf1:network`, or `cf1:vnet:<UUID>` | `id` / `service_id` |
 | Protocols | HTTP (`fetch()`) and TCP (`connect()`) | HTTP (`fetch()`) or TCP (via [Hyperdrive](https://developers.cloudflare.com/hyperdrive/)) |
 | Service registration | Not required | Required for each target |
 | Use when | Dynamic discovery or access to routes in a virtual network | Fixed, cataloged services |
@@ -326,5 +480,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers-vpc/configuration/vpc-networks/#page","headline":"VPC Networks","description":"Bind Workers to an entire Cloudflare Tunnel or Cloudflare Mesh without pre-registering hosts.","url":"https://developers.cloudflare.com/workers-vpc/configuration/vpc-networks/","inLanguage":"en","image":"https://developers.cloudflare.com/workers-vpc/configuration/vpc-networks/og.png?v=5276f4b158e0621f","dateModified":"2026-11-19","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers-vpc/configuration/vpc-networks/#page","headline":"VPC Networks","description":"Bind Workers to an entire Cloudflare Tunnel or Cloudflare Mesh without pre-registering hosts.","url":"https://developers.cloudflare.com/workers-vpc/configuration/vpc-networks/","inLanguage":"en","image":"https://developers.cloudflare.com/workers-vpc/configuration/vpc-networks/og.png?v=5276f4b158e0621f","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

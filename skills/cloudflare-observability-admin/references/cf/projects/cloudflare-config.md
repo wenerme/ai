@@ -31,7 +31,7 @@ Set `"type": "module"` in the project's `package.json`. Without it, Node.js prin
 
 Import the configuration helpers from `cf/config`. Add `cf` as a development dependency so the project can resolve that import. Projects created with [`cf init`](https://developers.cloudflare.com/cf/get-started/first-worker/) already include it.
 
-npmyarnpnpmbun
+npmyarnpnpm
 
 ```
 npm i -D cf
@@ -43,10 +43,6 @@ yarn add -D cf
 
 ```
 pnpm add -D cf
-```
-
-```
-bun add -d cf
 ```
 
 A Worker requires `name` and `compatibilityDate`. A Worker that runs code also requires `entrypoint`.
@@ -3375,11 +3371,13 @@ Container names must be unique. Each Container can be linked to only one Durable
 
 Set `accountId` and `complianceRegion` at the top level of the default export. Supported compliance regions are `public` and `fedramp-high`.
 
-`CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_COMPLIANCE_REGION` take priority over these values. When neither the environment nor the configuration sets an account, `cf` resolves one from your credentials. For the full order, refer to [Select an account](https://developers.cloudflare.com/cf/get-started/#select-an-account).
+For API commands, `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_COMPLIANCE_REGION` override these values. When neither the environment nor the configuration sets an account, `cf` resolves one from your credentials. For the full order, refer to [Select an account](https://developers.cloudflare.com/cf/get-started/#select-an-account).
+
+For commands that deploy Build Output (`cf deploy`, `cf previews deploy`, `cf workers versions create`, and `cf workers triggers deploy`), `cf` reads `accountId` and `complianceRegion` from the Build Output instead of re-evaluating `cloudflare.config.ts`. If `CLOUDFLARE_ACCOUNT_ID` or `CLOUDFLARE_COMPLIANCE_REGION` is set to a different value from what Build Output recorded, the command fails before making any API requests, including with `--dry-run`.
 
 `cf` searches from the current directory toward the filesystem root and uses the nearest `cloudflare.config.ts` file.
 
-When an API command reads account defaults, `cf` executes the module and resolves the default export. If the default export is a function, `cf` calls it with `isPreview: false` and the mode passed with `--mode`. Without `--mode`, the mode is `undefined`, while a Vite build of the same project uses `production`. `cf deploy`, `cf workers versions create`, and `cf workers triggers deploy` resolve the account the same way. Without `--mode`, they evaluate the configuration with an `undefined` mode, even when the Vite build used `production`. If `accountId` depends on the mode, pass `--mode` explicitly to every command.
+When an API command reads account defaults, `cf` executes the module and resolves the default export. If the default export is a function, `cf` calls it with `isPreview: false` and the mode passed with `--mode`. Without `--mode`, the mode is `undefined`, while a Vite build of the same project uses `production`. If `accountId` depends on the mode, pass `--mode` explicitly to API commands so they target the same account as your builds.
 
 API commands do not evaluate nested `worker` or `containers` factories, and they do not validate Worker fields. Syntax errors, import errors, and top-level runtime errors in the module still break them.
 

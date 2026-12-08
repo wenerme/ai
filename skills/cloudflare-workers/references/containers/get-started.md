@@ -59,7 +59,7 @@ Cloudflare CLI
 
 The starter template uses Wrangler. To deploy it with `cf`, make sure your Node.js version meets the [Cloudflare CLI requirements](https://developers.cloudflare.com/cf/get-started/). Then install `cf`, Vite, and the [Cloudflare Vite plugin v2](https://developers.cloudflare.com/workers/vite-plugin/v2-beta/) as development dependencies:
 
-npmyarnpnpmbun
+npmyarnpnpm
 
 ```
 npm i -D cf vite@8 @cloudflare/vite-plugin@beta
@@ -71,10 +71,6 @@ yarn add -D cf vite@8 @cloudflare/vite-plugin@beta
 
 ```
 pnpm add -D cf vite@8 @cloudflare/vite-plugin@beta
-```
-
-```
-bun add -d cf vite@8 @cloudflare/vite-plugin@beta
 ```
 
 Replace `wrangler.jsonc` with the `cloudflare.config.ts` from [Configuration](#configuration). Add `vite.config.ts` in the project root:
@@ -242,7 +238,7 @@ export default defineConfig({
   	name: "hello-containers",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-04",
+  	compatibilityDate: "2026-12-08",
   	env: {
   		MY_CONTAINER: bindings.durableObject({
   			worker: "hello-containers",
@@ -507,5 +503,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/containers/get-started/#page","headline":"Get started","description":"Deploy your first Container on Cloudflare by building an image, configuring a Worker, and routing requests to container instances.","url":"https://developers.cloudflare.com/containers/get-started/","inLanguage":"en","image":"https://developers.cloudflare.com/containers/get-started/og.png?v=82557fc11168d06b","dateModified":"2026-12-03","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/containers/get-started/#page","headline":"Get started","description":"Deploy your first Container on Cloudflare by building an image, configuring a Worker, and routing requests to container instances.","url":"https://developers.cloudflare.com/containers/get-started/","inLanguage":"en","image":"https://developers.cloudflare.com/containers/get-started/og.png?v=82557fc11168d06b","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

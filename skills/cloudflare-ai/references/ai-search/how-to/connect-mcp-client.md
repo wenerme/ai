@@ -46,18 +46,68 @@ To index a website, you also need a domain [onboarded to your Cloudflare account
 
 If you already have an instance with indexed content, skip to [step 2](#2-enable-the-mcp-endpoint).
 
-Create an instance with the [Wrangler CLI](https://developers.cloudflare.com/ai-search/wrangler-commands/). This example indexes a documentation site, using the Cloudflare Developer Docs at `developers.cloudflare.com`, so an assistant can answer questions from it. Connect the site as a [website data source](https://developers.cloudflare.com/ai-search/configuration/data-source/website/) so AI Search crawls and indexes it automatically:
+Create an instance from the [command line](https://developers.cloudflare.com/ai-search/cli-commands/). This example indexes a documentation site, using the Cloudflare Developer Docs at `developers.cloudflare.com`, so an assistant can answer questions from it. Connect the site as a [website data source](https://developers.cloudflare.com/ai-search/configuration/data-source/website/) so AI Search crawls and indexes it automatically:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
 
 ```sh
+cf ai-search create docs-search --type web-crawler --source developers.cloudflare.com
+```
+
+Wrangler
+
+npmyarnpnpm
+
+```
 npx wrangler ai-search create docs-search --type web-crawler --source developers.cloudflare.com
 ```
 
-Replace `developers.cloudflare.com` with a domain you have [onboarded to your Cloudflare account](https://developers.cloudflare.com/fundamentals/manage-domains/add-site/), since you can only crawl sites you own. To index content without crawling a site, run `npx wrangler ai-search create docs-search --type builtin` and upload files to [built-in storage](https://developers.cloudflare.com/ai-search/configuration/data-source/built-in-storage/) instead.
+```
+yarn wrangler ai-search create docs-search --type web-crawler --source developers.cloudflare.com
+```
+
+```
+pnpm wrangler ai-search create docs-search --type web-crawler --source developers.cloudflare.com
+```
+
+Replace `developers.cloudflare.com` with a domain you have [onboarded to your Cloudflare account](https://developers.cloudflare.com/fundamentals/manage-domains/add-site/), since you can only crawl sites you own.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+To index content without crawling a site, run `cf ai-search create docs-search` and upload files to [built-in storage](https://developers.cloudflare.com/ai-search/configuration/data-source/built-in-storage/) with `cf ai-search items upload docs-search --file <PATH>` or from the dashboard.
+
+Wrangler
+
+To index content without crawling a site, run `npx wrangler ai-search create docs-search --type builtin` and upload files to [built-in storage](https://developers.cloudflare.com/ai-search/configuration/data-source/built-in-storage/) instead.
 
 Check indexing progress:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
 ```sh
+cf ai-search stats docs-search
+```
+
+Wrangler
+
+npmyarnpnpm
+
+```
 npx wrangler ai-search stats docs-search
+```
+
+```
+yarn wrangler ai-search stats docs-search
+```
+
+```
+pnpm wrangler ai-search stats docs-search
 ```
 
 Once indexing completes, your instance has content to expose over MCP.
@@ -147,5 +197,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ai-search/how-to/connect-mcp-client/#page","headline":"Connect your AI Search to an MCP client","description":"Expose your indexed content as a search tool for any MCP client or agent using the built-in MCP endpoint.","url":"https://developers.cloudflare.com/ai-search/how-to/connect-mcp-client/","inLanguage":"en","image":"https://developers.cloudflare.com/ai-search/how-to/connect-mcp-client/og.png?v=c86a99e5f0eea6f8","dateModified":"2026-08-06","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ai-search/how-to/connect-mcp-client/#page","headline":"Connect your AI Search to an MCP client","description":"Expose your indexed content as a search tool for any MCP client or agent using the built-in MCP endpoint.","url":"https://developers.cloudflare.com/ai-search/how-to/connect-mcp-client/","inLanguage":"en","image":"https://developers.cloudflare.com/ai-search/how-to/connect-mcp-client/og.png?v=c86a99e5f0eea6f8","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

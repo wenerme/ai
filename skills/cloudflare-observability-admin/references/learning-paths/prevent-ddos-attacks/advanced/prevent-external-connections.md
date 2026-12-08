@@ -93,12 +93,14 @@ Authenticated Origin Pulls
 
 <a href="https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/">Authenticated Origin Pulls</a> helps ensure requests to your origin server come from the Cloudflare network.
 
+To identify traffic for your zone or hostname, use a dedicated client certificate with <a href="https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/#when-to-use-your-own-certificate">zone-level or per-hostname AOP</a>. Configure your origin to require and verify client certificates. Trust only a certificate authority (CA) dedicated to that zone or hostname. If you use a shared CA, also validate the expected leaf certificate or an explicitly allowlisted certificate identity. Reject requests with missing, untrusted, or unexpected certificates.
+
 - **Security**: Very secure.
 - **Availability**: All customers.
 - **Challenges**:
   - Requires <a href="https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/full/">Full</a> or <a href="https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/full-strict/">Full (strict)</a> encryption modes.
   - Requires more configuration efforts for application and server, such as uploading a certificate and configuring the server to use it.
-  - For more strict security, you should upload your own certificate. Although Cloudflare provides you a certificate for easy configuration, this certificate only guarantees that a request is coming from the Cloudflare network.
+  - Global AOP uses a certificate shared across Cloudflare accounts. It authenticates the Cloudflare network, but does not identify your account or zone.
   - Not scalable for large numbers of origin servers.
 
 </details>
@@ -131,11 +133,13 @@ Allowlist Cloudflare IP addresses
 
 Explicitly block all traffic that does not come from <a href="https://developers.cloudflare.com/fundamentals/concepts/cloudflare-ip-addresses/">Cloudflare IP addresses</a> (or the IP addresses of your trusted partners, vendors, or applications).
 
+Cloudflare IP ranges are shared across customers. Combine this filter with <a href="https://developers.cloudflare.com/fundamentals/reference/http-headers/#trust-visitor-ip-headers">origin authentication</a> to identify traffic for your account or zone.
+
 - **Security**: Moderately secure.
 - **Availability**: All customers.
 - **Challenges**:
   - Requires allowlisting Cloudflare IP ranges at your origin server.
-  - Vulnerable to IP spoofing.
+  - Allows connections from other Cloudflare customers. A Cloudflare source IP does not prove that your zone's security rules ran.
 
 </details>
 

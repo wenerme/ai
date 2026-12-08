@@ -65,7 +65,9 @@ Public Internet egress does not need an on-ramp
 
 A Cloudflare Tunnel, Cloudflare Mesh node, or Cloudflare WAN on-ramp is only required to reach **private** destinations. To send a Worker's traffic to public Internet destinations through Cloudflare Gateway, bind to `cf1:network` and call the binding's `fetch()`. You do not need to deploy a Tunnel, Mesh node, or WAN on-ramp first. Refer to [Egress to the public Internet](https://developers.cloudflare.com/workers-vpc/configuration/vpc-networks/#egress-to-the-public-internet).
 
-```ts
+*src/index.jsjs*
+
+```js
 export default {
 	async fetch(request, env, ctx) {
 		// Access your private API through the service binding
@@ -73,32 +75,94 @@ export default {
 			"http://internal-api.company.local/data",
 		);
 
-    	// Process the response from your private network
-    	const data = await response.json();
+		// Process the response from your private network
+		const data = await response.json();
 
-    	return new Response(JSON.stringify(data), {
-    		headers: { "content-type": "application/json" },
-    	});
-    },
-
+		return new Response(JSON.stringify(data), {
+			headers: { "content-type": "application/json" },
+		});
+	},
 };
 ```
 
-```json
-	{
-		"$schema": "node_modules/wrangler/config-schema.json",
-		"name": "WORKER-NAME",
-		"main": "src/index.ts",
-		"upload_source_maps": true,
-		"compatibility_date": "2025-02-04",
-		"vpc_services": [
-			{
-				"binding": "PRIVATE_API",
-				"service_id": "ENTER_SERVICE_ID",
-				"remote": true
-			}
-		]
-	}
+*src/index.tsts*
+
+```ts
+export default {
+	async fetch(request, env, ctx): Promise<Response> {
+		// Access your private API through the service binding
+		const response = await env.PRIVATE_API.fetch(
+			"http://internal-api.company.local/data",
+		);
+
+		// Process the response from your private network
+		const data = await response.json();
+
+		return new Response(JSON.stringify(data), {
+			headers: { "content-type": "application/json" },
+		});
+	},
+} satisfies ExportedHandler<Env>;
+```
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "my-worker",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	env: {
+  		PRIVATE_API: bindings.vpcService({
+  			id: "<YOUR_SERVICE_ID>",
+  			dev: { remote: true },
+  		}),
+  	},
+  },
+});
+```
+
+Wrangler
+
+```jsonc
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "my-worker",
+	"main": "src/index.ts",
+	"upload_source_maps": true,
+	// Set this to today's date
+	"compatibility_date": "2026-12-08",
+	"vpc_services": [
+		{
+			"binding": "PRIVATE_API",
+			"service_id": "<YOUR_SERVICE_ID>",
+			"remote": true
+		}
+	]
+}
+```
+
+```toml
+"$schema" = "./node_modules/wrangler/config-schema.json"
+name = "my-worker"
+main = "src/index.ts"
+upload_source_maps = true
+# Set this to today's date
+compatibility_date = "2026-12-08"
+
+[[vpc_services]]
+binding = "PRIVATE_API"
+service_id = "<YOUR_SERVICE_ID>"
+remote = true
 ```
 
 Choosing a connector
@@ -160,5 +224,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"WebPage","@id":"https://developers.cloudflare.com/workers-vpc/#page","headline":"Cloudflare Workers VPC","description":"Securely connect your private cloud to Cloudflare to build cross-cloud apps.","url":"https://developers.cloudflare.com/workers-vpc/","inLanguage":"en","image":"https://developers.cloudflare.com/workers-vpc/og.png?v=4a94097bf32dbf62","dateModified":"2026-11-19","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"WebPage","@id":"https://developers.cloudflare.com/workers-vpc/#page","headline":"Cloudflare Workers VPC","description":"Securely connect your private cloud to Cloudflare to build cross-cloud apps.","url":"https://developers.cloudflare.com/workers-vpc/","inLanguage":"en","image":"https://developers.cloudflare.com/workers-vpc/og.png?v=4a94097bf32dbf62","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

@@ -67,7 +67,7 @@ To add a tag to an existing Access application:
 3) Update the application with [`cf zero-trust access applications update`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-applications-update):
 
    ```sh
-   cf zero-trust access applications update <APP_ID> --body @app.json
+   cf zero-trust access applications update <APP_ID> --body "$(cat app.json)"
    ```
 
 To check how many applications use a tag, run `cf zero-trust access tags get "<TAG_NAME>"` and review `app_count`.

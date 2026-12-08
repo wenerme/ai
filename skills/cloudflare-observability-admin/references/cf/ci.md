@@ -27,7 +27,7 @@ Run `cf` in continuous integration (CI) to check every pull request and deploy y
 
 This workflow builds the project once for every pull request and every push to `main`. It checks the build with a dry run, and deploys the same build only on pushes to `main`.
 
-1. Add `cf` as a development dependency, so every run uses the same release:npmyarnpnpmbun
+1. Add `cf` as a development dependency, so every run uses the same release:npmyarnpnpm
 
    ```
    npm i -D cf
@@ -39,10 +39,6 @@ This workflow builds the project once for every pull request and every push to `
 
    ```
    pnpm add -D cf
-   ```
-
-   ```
-   bun add -d cf
    ```
 
    Projects created with `cf init` or migrated with `cf migrate` already include it.
@@ -92,7 +88,7 @@ The workflow assumes a project created with `cf init`, with `package-lock.json` 
 | Variable | Purpose |
 | --- | --- |
 | `CLOUDFLARE_API_TOKEN` | Authenticates API requests. Takes priority over any stored login. |
-| `CLOUDFLARE_ACCOUNT_ID` | Selects the account. Without it, `cf` uses `accountId` from `cloudflare.config.ts`, then prompts you to choose if the token can access more than one account. |
+| `CLOUDFLARE_ACCOUNT_ID` | Selects the account. Without it, `cf` uses `accountId` from `cloudflare.config.ts`, then prompts you to choose if the token can access more than one account. For Build Output deploys, a value that differs from the recorded `accountId` fails. |
 | `CLOUDFLARE_ZONE_ID` | Selects a zone for zone-level commands when you do not pass `--zone`. |
 
 If the token can access more than one account and no account is set, the command fails instead of prompting:
@@ -108,7 +104,7 @@ In CI, `cf` replaces account names with `(redacted)`. To fix the error, set `CLO
 
 ### Use a `.env` file for local automation
 
-For scripts on your own machine, `cf` commands that call the Cloudflare API can also read these variables from `.env` and `.env.local` files in the current directory, and from `.env.<MODE>` and `.env.<MODE>.local` when you pass `--mode`. Variables already set in the environment take priority. For details, refer to [Load credentials from a .env file](https://developers.cloudflare.com/cf/get-started/#load-credentials-from-a-env-file).
+For scripts on your own machine, `cf` commands that call the Cloudflare API can also read these variables from `.env` and `.env.local` files in the current directory, and from `.env.<MODE>` and `.env.<MODE>.local` when you pass `--mode`. Build Output deploys (`cf deploy`, `cf previews deploy`, `cf workers versions create`, and `cf workers triggers deploy`) also load `.env.<MODE>` and `.env.<MODE>.local` for the mode recorded in Build Output when you omit `--mode`. Variables already set in the environment take priority. For details, refer to [Load credentials from a .env file](https://developers.cloudflare.com/cf/get-started/#load-credentials-from-a-env-file).
 
 Caution
 
@@ -128,7 +124,7 @@ Use the latest version of a Node.js LTS release or the latest active release of 
 - **Destructive commands** abort without `--force`. They print `Aborted.` to standard error, make no change, and exit with status `1`.
 - **`cf init`** needs a directory, such as `cf init my-worker` or `cf init .`. A new project uses the package manager that started `cf`, or npm. Pass `--package-manager` to choose another.
 
-Before you pass `--force` in a job, read the command's `--help` output. For example, `cf deploy --force` lets a deployment proceed even when the remote Worker has conflicting changes.
+Before you pass `--force` in a job, read the command's `--help` output. For example, `cf deploy --force` replaces an active Worker traffic split without prompting and lets a deployment proceed even when the remote Worker has conflicting changes.
 
 ### Commit the project configuration
 
@@ -138,7 +134,7 @@ To avoid unreviewed changes, run `cf init .` on your own machine. Review the res
 
 Caution
 
-Automatic configuration does not read Wrangler configuration files. In a Wrangler project, run `cf migrate` before you use `cf` in CI. Refer to [Migrate a Wrangler project](https://developers.cloudflare.com/cf/wrangler/migrate/).
+In a Wrangler project without `cloudflare.config.ts`, `cf` stops in CI instead of running automatic configuration. Run `cf migrate` locally and commit the result before you use `cf` in CI. Refer to [Migrate a Wrangler project](https://developers.cloudflare.com/cf/wrangler/migrate/).
 
 ## Build once, then deploy the build
 
@@ -252,5 +248,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cf/ci/#page","headline":"Use cf in CI","description":"Run the Cloudflare CLI in continuous integration with an API token, predictable non-interactive behavior, and a build that you deploy once.","url":"https://developers.cloudflare.com/cf/ci/","inLanguage":"en","image":"https://developers.cloudflare.com/cf/ci/og.png?v=2b4a9b1c37269f15","dateModified":"2026-12-06","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cf/ci/#page","headline":"Use cf in CI","description":"Run the Cloudflare CLI in continuous integration with an API token, predictable non-interactive behavior, and a build that you deploy once.","url":"https://developers.cloudflare.com/cf/ci/","inLanguage":"en","image":"https://developers.cloudflare.com/cf/ci/og.png?v=2b4a9b1c37269f15","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

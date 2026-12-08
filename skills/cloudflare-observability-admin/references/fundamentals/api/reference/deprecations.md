@@ -25,6 +25,38 @@ Subscribe to all API deprecation posts via [RSS](https://developers.cloudflare.c
 
 [Subscribe to RSS](https://developers.cloudflare.com/fundamentals/api/reference/deprecations/index.xml)
 
+## 2026-12-07
+
+**R2: Legacy custom domain routes**
+
+Deprecation date: November 23, 2026
+
+End of life date: June 30, 2027
+
+The legacy R2 custom domain routes under `/accounts/{account_id}/r2/buckets/{bucket_name}/custom_domains` are deprecated in favor of the [R2 custom domains API](https://developers.cloudflare.com/api/resources/r2/subresources/buckets/subresources/domains/subresources/custom/) under `/accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom`.
+
+Deprecated APIs:
+
+- `GET /accounts/{account_id}/r2/buckets/{bucket_name}/custom_domains` (list custom domains)
+- `POST /accounts/{account_id}/r2/buckets/{bucket_name}/custom_domains` (attach a custom domain)
+- `DELETE /accounts/{account_id}/r2/buckets/{bucket_name}/custom_domains/{domain}` (remove a custom domain)
+
+Replacements:
+
+- [List Custom Domains of Bucket](https://developers.cloudflare.com/api/resources/r2/subresources/buckets/subresources/domains/subresources/custom/methods/list/) — `GET /accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom`
+- [Attach Custom Domain To Bucket](https://developers.cloudflare.com/api/resources/r2/subresources/buckets/subresources/domains/subresources/custom/methods/create/) — `POST /accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom`
+- [Remove Custom Domain From Bucket](https://developers.cloudflare.com/api/resources/r2/subresources/buckets/subresources/domains/subresources/custom/methods/delete/) — `DELETE /accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom/{domain}`
+
+Differences to account for when you migrate:
+
+- The list response has the same fields, plus `enabled` for each domain.
+- The attach request requires `enabled`. The legacy route never enabled the domain, so send `enabled: false` to keep that behavior.
+- The attach request requires `zoneId`. The legacy route also accepted `zoneTag`.
+- The attach response also returns `enabled`, `zoneId`, `minTLS`, and `ciphers`.
+- The remove request and response are unchanged.
+
+Successful responses from the legacy routes carry a `Deprecation` header and a `Link` header (`rel="successor-version"`) that points to the replacement's API documentation. After June 30, 2027, requests to the legacy `/custom_domains` routes will no longer be supported. Update integrations to use the `/domains/custom` routes before that date to ensure uninterrupted service.
+
 ## 2026-11-05
 
 **Load Balancing monitors and Health Checks: Legacy TLS cipher suites**

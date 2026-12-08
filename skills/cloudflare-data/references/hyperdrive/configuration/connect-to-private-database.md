@@ -152,10 +152,29 @@ The service token will be used to restrict requests to the tunnel, and is needed
 
 <a href="#23-manual-create-a-hyperdrive-configuration"></a>
 
-To create a Hyperdrive configuration for your private database, you'll need to specify the Access application and Cloudflare Tunnel information upon creation.
+To create a Hyperdrive configuration for your private database, specify the Access service token and Cloudflare Tunnel hostname upon creation.
+
+The following content appears twice: first for the Cloudflare CLI (<code>cf</code>), then for Wrangler. Use <code>cf</code> for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
 
 ```sh
-# wrangler v3.65 and above required
+cf hyperdrive create \
+  --name <NAME_OF_HYPERDRIVE_CONFIGURATION> \
+  --origin-scheme postgres \
+  --origin-host <HOSTNAME_FOR_THE_TUNNEL> \
+  --origin-user <USERNAME_FOR_YOUR_DATABASE> \
+  --origin-password <PASSWORD_FOR_YOUR_DATABASE> \
+  --origin-database <DATABASE_TO_CONNECT_TO> \
+  --origin-access-client-id <YOUR_ACCESS_CLIENT_ID> \
+  --origin-access-client-secret <YOUR_SERVICE_TOKEN_CLIENT_SECRET>
+```
+
+Use <code>--origin-scheme mysql</code> if connecting to a MySQL database.
+
+Wrangler
+
+```sh
 npx wrangler hyperdrive create <NAME-OF-HYPERDRIVE-CONFIGURATION-FOR-DB-VIA-TUNNEL> --host=<HOSTNAME-FOR-THE-TUNNEL> --user=<USERNAME-FOR-YOUR-DATABASE> --password=<PASSWORD-FOR-YOUR-DATABASE> --database=<DATABASE-TO-CONNECT-TO> --access-client-id=<YOUR-ACCESS-CLIENT-ID> --access-client-secret=<YOUR-SERVICE-TOKEN-CLIENT-SECRET>
 ```
 
@@ -178,13 +197,11 @@ resource "cloudflare_hyperdrive_config"  "<TERRAFORM_VARIABLE_NAME_FOR_CONFIGURA
 }
 ```
 
-This will create a Hyperdrive configuration using the usual database information (database name, database host, database user, and database password).
-
-In addition, it will also set the Access Client ID and the Access Client Secret of the Service Token. When Hyperdrive makes requests to the tunnel, requests will be intercepted by Access and validated using the credentials of the Service Token.
+This creates a Hyperdrive configuration using your database connection details together with the Access Client ID and Client Secret of the Service Token. When Hyperdrive sends requests to the tunnel, Cloudflare Access validates them using the Service Token credentials.
 
 Note
 
-When creating the Hyperdrive configuration for the private database, you must enter the <code>access-client-id</code> and the <code>access-client-secret</code>, and omit the <code>port</code>. Hyperdrive will route database messages to the public hostname of the tunnel, and the tunnel will rely on its service configuration (as configured in <a href="#12-connect-your-database-using-a-public-hostname">1.2. Connect your database using a public hostname</a>) to route requests to the database within your private network.
+When creating the Hyperdrive configuration for a private database over Tunnel, provide the Access Client ID and Client Secret (<code>--origin-access-client-id</code> and <code>--origin-access-client-secret</code> in <code>cf</code>, or <code>--access-client-id</code> and <code>--access-client-secret</code> in Wrangler) and omit the port. Hyperdrive routes database messages to the public hostname of the tunnel, and the tunnel relies on its service configuration (from <a href="#12-connect-your-database-using-a-public-hostname">1.2. Connect your database using a public hostname</a>) to reach the database within your private network.
 
 </details>
 
@@ -194,16 +211,43 @@ To test your Hyperdrive configuration to the database using Cloudflare Tunnel an
 
 ### 3.1. Create a Hyperdrive binding
 
-You must create a binding in your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/) for your Worker to connect to your Hyperdrive configuration. [Bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/) allow your Workers to access resources, like Hyperdrive, on the Cloudflare developer platform.
+You must create a binding in your Worker configuration file ([`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/) or your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/)) for your Worker to connect to your Hyperdrive configuration. [Bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/) allow your Workers to access resources, such as Hyperdrive, on the Cloudflare Developer Platform.
 
-To bind your Hyperdrive configuration to your Worker, add the following to the end of your Wrangler file:
+To bind your Hyperdrive configuration to your Worker, add the Hyperdrive binding to your Worker configuration file:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "hyperdrive-example",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	env: {
+  		HYPERDRIVE: bindings.hyperdrive({
+  			id: "<YOUR_HYPERDRIVE_ID>", // the ID associated with the Hyperdrive you just created
+  		}),
+  	},
+  },
+});
+```
+
+Wrangler
 
 ```jsonc
 {
 	"hyperdrive": [
 		{
 			"binding": "HYPERDRIVE",
-			"id": "<YOUR_DATABASE_ID>" // the ID associated with the Hyperdrive you just created
+			"id": "<YOUR_HYPERDRIVE_ID>" // the ID associated with the Hyperdrive you just created
 		}
 	]
 }
@@ -212,23 +256,53 @@ To bind your Hyperdrive configuration to your Worker, add the following to the e
 ```toml
 [[hyperdrive]]
 binding = "HYPERDRIVE"
-id = "<YOUR_DATABASE_ID>"
+id = "<YOUR_HYPERDRIVE_ID>"
 ```
 
 Specifically:
 
-- The value (string) you set for the `binding` (binding name) will be used to reference this database in your Worker. In this tutorial, name your binding `HYPERDRIVE`.
-- The binding must be [a valid JavaScript variable name ↗︎](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types#variables). For example, `binding = "hyperdrive"` or `binding = "productionDB"` would both be valid names for the binding.
+- The binding name you set will be used to reference this database in your Worker. In this guide, name your binding `HYPERDRIVE`.
+- The binding must be [a valid JavaScript variable name ↗︎](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types#variables). For example, `hyperdrive` or `productionDB` are both valid names.
 - Your binding is available in your Worker at `env.<BINDING_NAME>`.
 
-If you wish to use a local database during development, you can add a `localConnectionString` to your Hyperdrive configuration with the connection string of your database:
+To use a local database during development, add a local connection string (`dev.connectionString` in `cloudflare.config.ts` or `localConnectionString` in your Wrangler configuration file):
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "hyperdrive-example",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	env: {
+  		HYPERDRIVE: bindings.hyperdrive({
+  			id: "<YOUR_HYPERDRIVE_ID>", // the ID associated with the Hyperdrive you just created
+  			dev: {
+  				connectionString: "<LOCAL_DATABASE_CONNECTION_URI>",
+  			},
+  		}),
+  	},
+  },
+});
+```
+
+Wrangler
 
 ```jsonc
 {
 	"hyperdrive": [
 		{
 			"binding": "HYPERDRIVE",
-			"id": "<YOUR_DATABASE_ID>", // the ID associated with the Hyperdrive you just created
+			"id": "<YOUR_HYPERDRIVE_ID>", // the ID associated with the Hyperdrive you just created
 			"localConnectionString": "<LOCAL_DATABASE_CONNECTION_URI>"
 		}
 	]
@@ -238,13 +312,13 @@ If you wish to use a local database during development, you can add a `localConn
 ```toml
 [[hyperdrive]]
 binding = "HYPERDRIVE"
-id = "<YOUR_DATABASE_ID>"
+id = "<YOUR_HYPERDRIVE_ID>"
 localConnectionString = "<LOCAL_DATABASE_CONNECTION_URI>"
 ```
 
 Note
 
-Learn more about setting up [Hyperdrive for local development](https://developers.cloudflare.com/hyperdrive/configuration/local-development/).
+For more information, refer to [Local development](https://developers.cloudflare.com/hyperdrive/configuration/local-development/).
 
 ### 3.2. Query your database
 
@@ -296,7 +370,35 @@ pnpm add -D @types/pg
 bun add -d @types/pg
 ```
 
-Add the required Node.js compatibility flags and Hyperdrive binding to your `wrangler.jsonc` file:
+Add the required Node.js compatibility flag and Hyperdrive binding to your Worker configuration file:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+worker: {
+	name: "hyperdrive-example",
+	entrypoint,
+	// Dates on or after 2026-08-04 enable nodejs_compat by default
+	// Set this to today's date
+	compatibilityDate: "2026-12-08",
+	env: {
+		HYPERDRIVE: bindings.hyperdrive({
+			id: "<YOUR_HYPERDRIVE_ID>",
+		}),
+	},
+},
+});
+```
+
+Wrangler
 
 ```jsonc
 {
@@ -305,11 +407,11 @@ Add the required Node.js compatibility flags and Hyperdrive binding to your `wra
 		"nodejs_compat"
 	],
 	// Set this to today's date
-	"compatibility_date": "2026-11-25",
+	"compatibility_date": "2026-12-08",
 	"hyperdrive": [
 		{
 			"binding": "HYPERDRIVE",
-			"id": "<your-hyperdrive-id-here>"
+			"id": "<YOUR_HYPERDRIVE_ID>"
 		}
 	]
 }
@@ -318,11 +420,11 @@ Add the required Node.js compatibility flags and Hyperdrive binding to your `wra
 ```toml
 compatibility_flags = [ "nodejs_compat" ]
 # Set this to today's date
-compatibility_date = "2026-11-25"
+compatibility_date = "2026-12-08"
 
 [[hyperdrive]]
 binding = "HYPERDRIVE"
-id = "<your-hyperdrive-id-here>"
+id = "<YOUR_HYPERDRIVE_ID>"
 ```
 
 Create a new `Client` instance and pass the Hyperdrive `connectionString`:
@@ -365,8 +467,28 @@ export default {
 
 Now, deploy your Worker:
 
-```bash
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+```sh
+cf deploy
+```
+
+Wrangler
+
+npmyarnpnpm
+
+```
 npx wrangler deploy
+```
+
+```
+yarn wrangler deploy
+```
+
+```
+pnpm wrangler deploy
 ```
 
 If you successfully receive the list of `pg_tables` from your database when you access your deployed Worker, your Hyperdrive has now been configured to securely connect to a private database using [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/) and [Cloudflare Access](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/).
@@ -397,7 +519,35 @@ Note
 
 `mysql2` v3.13.0 or later is required
 
-Add the required Node.js compatibility flags and Hyperdrive binding to your `wrangler.jsonc` file:
+Add the required Node.js compatibility flag and Hyperdrive binding to your Worker configuration file:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+worker: {
+	name: "hyperdrive-example",
+	entrypoint,
+	// Dates on or after 2026-08-04 enable nodejs_compat by default
+	// Set this to today's date
+	compatibilityDate: "2026-12-08",
+	env: {
+		HYPERDRIVE: bindings.hyperdrive({
+			id: "<YOUR_HYPERDRIVE_ID>",
+		}),
+	},
+},
+});
+```
+
+Wrangler
 
 ```jsonc
 {
@@ -406,11 +556,11 @@ Add the required Node.js compatibility flags and Hyperdrive binding to your `wra
 		"nodejs_compat"
 	],
 	// Set this to today's date
-	"compatibility_date": "2026-11-25",
+	"compatibility_date": "2026-12-08",
 	"hyperdrive": [
 		{
 			"binding": "HYPERDRIVE",
-			"id": "<your-hyperdrive-id-here>"
+			"id": "<YOUR_HYPERDRIVE_ID>"
 		}
 	]
 }
@@ -419,11 +569,11 @@ Add the required Node.js compatibility flags and Hyperdrive binding to your `wra
 ```toml
 compatibility_flags = [ "nodejs_compat" ]
 # Set this to today's date
-compatibility_date = "2026-11-25"
+compatibility_date = "2026-12-08"
 
 [[hyperdrive]]
 binding = "HYPERDRIVE"
-id = "<your-hyperdrive-id-here>"
+id = "<YOUR_HYPERDRIVE_ID>"
 ```
 
 Create a new `connection` instance and pass the Hyperdrive parameters:
@@ -470,8 +620,28 @@ The minimum version of `mysql2` required for Hyperdrive is `3.13.0`.
 
 Now, deploy your Worker:
 
-```bash
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+```sh
+cf deploy
+```
+
+Wrangler
+
+npmyarnpnpm
+
+```
 npx wrangler deploy
+```
+
+```
+yarn wrangler deploy
+```
+
+```
+pnpm wrangler deploy
 ```
 
 If you successfully receive the list of tables from your database when you access your deployed Worker, your Hyperdrive has now been configured to securely connect to a private database using [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/) and [Cloudflare Access](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/).
@@ -491,5 +661,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/hyperdrive/configuration/connect-to-private-database/#page","headline":"Connect to a private database using Tunnel","description":"Securely connect Hyperdrive to private databases using Cloudflare Tunnel and Access.","url":"https://developers.cloudflare.com/hyperdrive/configuration/connect-to-private-database/","inLanguage":"en","image":"https://developers.cloudflare.com/hyperdrive/configuration/connect-to-private-database/og.png?v=f8ceb336accd279d","dateModified":"2026-10-12","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/hyperdrive/configuration/connect-to-private-database/#page","headline":"Connect to a private database using Tunnel","description":"Securely connect Hyperdrive to private databases using Cloudflare Tunnel and Access.","url":"https://developers.cloudflare.com/hyperdrive/configuration/connect-to-private-database/","inLanguage":"en","image":"https://developers.cloudflare.com/hyperdrive/configuration/connect-to-private-database/og.png?v=f8ceb336accd279d","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

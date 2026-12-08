@@ -40,7 +40,17 @@ For supported Node.js versions, refer to the <a href="https://developers.cloudfl
 
 ## Run a command in Linux
 
-1. Create a Worker project:npmyarnpnpm
+1. Create a Worker project:
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   ```sh
+   cf init sandbox-linux
+   ```
+
+   Wranglernpmyarnpnpm
 
    ```
    npm create cloudflare@latest -- sandbox-linux --category=hello-world --type=hello-world --lang=ts --no-deploy --no-git --no-agents
@@ -60,7 +70,46 @@ For supported Node.js versions, refer to the <a href="https://developers.cloudfl
    cd sandbox-linux
    ```
 
-3. Replace `wrangler.jsonc` so a Durable Object can start a container:
+3. Replace your Worker configuration so a Durable Object can start a container:
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   *cloudflare.config.tsts*
+
+
+
+   ```ts
+   import { defineConfig, defineContainer, exports } from "cf/config";
+   import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+   const myContainer = defineContainer({
+   	name: "sandbox-linux-mycontainer",
+   	schedulingPolicy: "durable-object",
+   });
+
+   export default defineConfig({
+   	worker: {
+   		name: "sandbox-linux",
+   		entrypoint,
+   		// Set this to today's date
+   		compatibilityDate: "2026-12-08",
+   		observability: {
+   			enabled: true,
+   		},
+   		exports: {
+   			MyContainer: exports.durableObject({
+   				storage: "sqlite",
+   				container: myContainer,
+   			}),
+   		},
+   	},
+   	containers: [myContainer],
+   });
+   ```
+
+   Wrangler
 
    ```jsonc
    {
@@ -68,7 +117,7 @@ For supported Node.js versions, refer to the <a href="https://developers.cloudfl
    	"name": "sandbox-linux",
    	"main": "src/index.ts",
    	// Set this to today's date
-   	"compatibility_date": "2026-11-25",
+   	"compatibility_date": "2026-12-08",
    	"observability": {
    		"enabled": true,
    	},
@@ -101,7 +150,7 @@ For supported Node.js versions, refer to the <a href="https://developers.cloudfl
    name = "sandbox-linux"
    main = "src/index.ts"
    # Set this to today's date
-   compatibility_date = "2026-11-25"
+   compatibility_date = "2026-12-08"
    upload_source_maps = true
 
    [observability]
@@ -157,9 +206,9 @@ For supported Node.js versions, refer to the <a href="https://developers.cloudfl
    }
 
    export default {
-   	async fetch(request, env) {
+   	async fetch(request, _env, ctx) {
    		const { argv } = await request.json();
-   		const sandbox = env.MY_CONTAINER.getByName("sandbox");
+   		const sandbox = ctx.exports.MyContainer.getByName("sandbox");
    		return Response.json(await sandbox.exec(argv));
    	},
    };
@@ -200,15 +249,29 @@ For supported Node.js versions, refer to the <a href="https://developers.cloudfl
    }
 
    export default {
-   	async fetch(request: Request, env: Env): Promise<Response> {
+   	async fetch(
+   		request: Request,
+   		_env: Env,
+   		ctx: ExecutionContext,
+   	): Promise<Response> {
    		const { argv } = (await request.json()) as { argv: string[] };
-   		const sandbox = env.MY_CONTAINER.getByName("sandbox");
+   		const sandbox = ctx.exports.MyContainer.getByName("sandbox");
    		return Response.json(await sandbox.exec(argv));
    	},
    };
    ```
 
-5. Generate types for the binding. Wrangler reads the `MyContainer` class from `src/index.ts` to type `env.MY_CONTAINER`:npmyarnpnpm
+5. Generate types for your Worker and its `MyContainer` export:
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   ```sh
+   cf workers types
+   ```
+
+   Wranglernpmyarnpnpm
 
    ```
    npx wrangler types
@@ -222,7 +285,21 @@ For supported Node.js versions, refer to the <a href="https://developers.cloudfl
    pnpm wrangler types
    ```
 
-6. Run `wrangler dev`:npmyarnpnpm
+6. The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   Run `cf dev`:
+
+   ```sh
+   cf dev
+   ```
+
+   `cf dev` runs the instance in [Docker ↗︎](https://www.docker.com/) on your machine, so Docker must be running.
+
+   Wrangler
+
+   Run `wrangler dev`:npmyarnpnpm
 
    ```
    npx wrangler dev
@@ -237,7 +314,19 @@ For supported Node.js versions, refer to the <a href="https://developers.cloudfl
    ```
 
    `wrangler dev` runs the instance in [Docker ↗︎](https://www.docker.com/) on your machine, so Docker must be running. Running `cloudflare/debian-trixie` locally needs Wrangler 4.141.0 or later.
-7. POST a command to the URL Wrangler prints. The default is `http://localhost:8787`:
+7. The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   POST a command to the URL `cf dev` prints. The default is `http://localhost:5173`:
+
+   ```sh
+   curl http://localhost:5173 --request POST --json '{"argv":["uname","-a"]}'
+   ```
+
+   Wrangler
+
+   POST a command to the URL Wrangler prints. The default is `http://localhost:8787`:
 
    ```sh
    curl http://localhost:8787 --request POST --json '{"argv":["uname","-a"]}'
@@ -262,5 +351,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/get-started/#page","headline":"Run a Linux command","description":"POST a command to your Worker and read stdout from Linux.","url":"https://developers.cloudflare.com/sandbox/get-started/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/get-started/og.png?v=af1e982b53ac49c7","dateModified":"2026-10-22","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/get-started/#page","headline":"Run a Linux command","description":"POST a command to your Worker and read stdout from Linux.","url":"https://developers.cloudflare.com/sandbox/get-started/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/get-started/og.png?v=af1e982b53ac49c7","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

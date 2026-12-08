@@ -23,7 +23,7 @@ is deprecated, removed, or not found. Choose an available model from the catalog
 
 Task TypesCapabilitiesProvidersAuthorsNewest first
 
-We found 319 modelsClear filters
+We found 326 modelsClear filters
 
 ## Compare models
 
@@ -809,6 +809,13 @@ Compare
 
 Compare
 
+[![Meta logo](https://examples.aig.cloudflare.com/provider-icons/meta/brand-4d03d101eaca7459.svg)![Meta logo](https://examples.aig.cloudflare.com/provider-icons/meta/brand-dark-c204964989531c07.svg)<h3>muse-ember-1.1</h3>MetaText Generation Muse Ember 1.1 is Meta's successor to Muse Ember 1.0, a fast, efficient model built for subagent workloads.](https://developers.cloudflare.com/ai/models/meta/muse-ember-1.1/)
+
+- Third-party
+- +1
+
+Compare
+
 [![Meta logo](https://examples.aig.cloudflare.com/provider-icons/meta/brand-4d03d101eaca7459.svg)![Meta logo](https://examples.aig.cloudflare.com/provider-icons/meta/brand-dark-c204964989531c07.svg)<h3>muse-spark-1.1</h3>MetaText Generation Muse Spark 1.1 is Meta's agentic and coding model for multi-step tool loops, software engineering assistants, and long-context reasoning.](https://developers.cloudflare.com/ai/models/meta/muse-spark-1.1/)
 
 - Third-party
@@ -904,6 +911,12 @@ Compare
 Compare
 
 [![MiniMax logo](https://examples.aig.cloudflare.com/provider-icons/minimax/brand-93fa673a0daeb78f.svg)![MiniMax logo](https://examples.aig.cloudflare.com/provider-icons/minimax/brand-dark-7dcda19bc9b6dae8.svg)<h3>m3.1-flash</h3>MiniMaxText Generation MiniMax M3.1 Flash is a fast, cost-efficient multimodal model for agentic tasks, coding, and computer use. It accepts text, image, and video input, always reasons before answering with adjustable effort, and has a 1M-token context window.](https://developers.cloudflare.com/ai/models/minimax/m3.1-flash/)
+
+- Third-party
+
+Compare
+
+[![MiniMax logo](https://examples.aig.cloudflare.com/provider-icons/minimax/brand-93fa673a0daeb78f.svg)![MiniMax logo](https://examples.aig.cloudflare.com/provider-icons/minimax/brand-dark-7dcda19bc9b6dae8.svg)<h3>m4</h3>MiniMaxText Generation MiniMax M4 is MiniMax's open-weight flagship (2.74T total, 66B active parameters) for long-horizon coding, reasoning, and agent workflows. It accepts text, image, and video input, always reasons before answering with five effort levels up to max, and has a 1M-token context window with up to 512K output tokens.](https://developers.cloudflare.com/ai/models/minimax/m4/)
 
 - Third-party
 
@@ -1269,6 +1282,12 @@ Compare
 
 Compare
 
+[![Pruna AI logo](https://examples.aig.cloudflare.com/provider-icons/prunaai/brand-7f9dd9bd2e82a091.svg)![Pruna AI logo](https://examples.aig.cloudflare.com/provider-icons/prunaai/brand-dark-9bfe4ade0422023c.svg)<h3>p-image-edit-lora</h3>Pruna AIImage-to-Image Pruna's P-Image-Edit-LoRA runs P-Image-Edit with your own LoRA from Hugging Face, so a learned style or edit (anime, retouching, cinematic next shots) applies in one call. Edits 1-5 reference images at $0.01 per image.](https://developers.cloudflare.com/ai/models/pruna/p-image-edit-lora/)
+
+- Third-party
+
+Compare
+
 [![Pruna AI logo](https://examples.aig.cloudflare.com/provider-icons/prunaai/brand-7f9dd9bd2e82a091.svg)![Pruna AI logo](https://examples.aig.cloudflare.com/provider-icons/prunaai/brand-dark-9bfe4ade0422023c.svg)<h3>p-image-try-on</h3>Pruna AIImage-to-Image Pruna's P-Image Try-On virtually fits one or more garments onto a person's photo. Provide a photo of a person plus garment reference images and the model realistically dresses the person in the provided garments.](https://developers.cloudflare.com/ai/models/pruna/p-image-try-on/)
 
 - Third-party
@@ -1306,6 +1325,30 @@ Compare
 Compare
 
 [![Pruna AI logo](https://examples.aig.cloudflare.com/provider-icons/prunaai/brand-7f9dd9bd2e82a091.svg)![Pruna AI logo](https://examples.aig.cloudflare.com/provider-icons/prunaai/brand-dark-9bfe4ade0422023c.svg)<h3>z-image-turbo</h3>Pruna AIText-to-Image Z-Image Turbo is Tongyi-MAI's 6B-parameter distilled text-to-image model, served by Pruna. It generates photorealistic images in about 8 steps, renders English and Chinese text well, and supports custom sizes up to 2048×2048.](https://developers.cloudflare.com/ai/models/pruna/z-image-turbo/)
+
+- Third-party
+
+Compare
+
+[![Recraft logo](https://examples.aig.cloudflare.com/provider-icons/recraft/brand-1b3d47c3b3ee6b3e.svg)![Recraft logo](https://examples.aig.cloudflare.com/provider-icons/recraft/brand-dark-2a4a6096466e4efb.svg)<h3>recraft-20b-svg</h3>RecraftText-to-Image Recraft 20B SVG (Recraft V2) is Recraft's lowest-cost text-to-vector model. It generates SVG icons, pictograms and minimal flat illustrations in 21 curated vector and icon styles. It does not render text reliably; use Recraft V3 SVG for images with words.](https://developers.cloudflare.com/ai/models/recraft-ai/recraft-20b-svg/)
+
+- Third-party
+
+Compare
+
+[![Recraft logo](https://examples.aig.cloudflare.com/provider-icons/recraft/brand-1b3d47c3b3ee6b3e.svg)![Recraft logo](https://examples.aig.cloudflare.com/provider-icons/recraft/brand-dark-2a4a6096466e4efb.svg)<h3>recraft-creative-upscale</h3>RecraftImage-to-Image Recraft Creative Upscale increases the resolution of an image and regenerates fine detail, textures and faces, so low-resolution or soft images come back crisp and detailed.](https://developers.cloudflare.com/ai/models/recraft-ai/recraft-creative-upscale/)
+
+- Third-party
+
+Compare
+
+[![Recraft logo](https://examples.aig.cloudflare.com/provider-icons/recraft/brand-1b3d47c3b3ee6b3e.svg)![Recraft logo](https://examples.aig.cloudflare.com/provider-icons/recraft/brand-dark-2a4a6096466e4efb.svg)<h3>recraft-crisp-upscale</h3>RecraftImage-to-Image Recraft Crisp Upscale increases the resolution of an image and makes it sharper and cleaner while keeping the content exactly the same. It is fast and inexpensive, for web graphics, illustrations and product images.](https://developers.cloudflare.com/ai/models/recraft-ai/recraft-crisp-upscale/)
+
+- Third-party
+
+Compare
+
+[![Recraft logo](https://examples.aig.cloudflare.com/provider-icons/recraft/brand-1b3d47c3b3ee6b3e.svg)![Recraft logo](https://examples.aig.cloudflare.com/provider-icons/recraft/brand-dark-2a4a6096466e4efb.svg)<h3>recraft-v3-svg</h3>RecraftText-to-Image Recraft V3 SVG generates scalable vector graphics (SVG) from text, with Recraft V3's accurate text rendering and the ability to place words at exact positions. Use it for logos, badges, icons and illustrations that stay sharp at any size.](https://developers.cloudflare.com/ai/models/recraft-ai/recraft-v3-svg/)
 
 - Third-party
 

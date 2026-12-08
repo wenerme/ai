@@ -207,6 +207,54 @@ invocation_logs = false
 | [RPC](https://developers.cloudflare.com/workers/runtime-apis/rpc/) | \<RPC method> |
 | [WebSocket](https://developers.cloudflare.com/workers/examples/websockets/) | \<WebSocket Event Type> |
 
+#### Invocation log fields
+
+Fields under `$workers` describe the invocation. Fields under `$metadata` describe the log event. You can use these fields in the [Query Builder](https://developers.cloudflare.com/workers/observability/query-builder/).
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `$workers.scriptName` | string | Name of the Worker. |
+| `$workers.scriptVersion.id` | string | ID of the Worker version that handled the invocation, when available. |
+| `$workers.eventType` | string | Handler type, such as `fetch`, `scheduled`, `queue`, or `alarm`. |
+| `$workers.entrypoint` | string | Name of the entrypoint that handled the invocation, when available. |
+| `$workers.executionModel` | string | `stateless` for a Worker, or `durableObject` for a Durable Object. |
+| `$workers.outcome` | string | Result of the invocation, such as `ok`, `exception`, `exceededCpu`, or `canceled`. |
+| `$workers.cpuTimeMs` | number | CPU time the invocation used, in milliseconds. |
+| `$workers.wallTimeMs` | number | Elapsed time from the start to the end of the invocation, in milliseconds. |
+| `$workers.event` | object | Details of the event that triggered the invocation. The contents depend on the handler type. |
+| `$metadata.requestId` | string | ID shared by the invocation log and the console logs and exceptions from the same invocation. |
+| `$metadata.traceId` | string | Trace ID associated with the invocation. |
+| `$metadata.rayId` | string | For `fetch` invocations, the [Ray ID](https://developers.cloudflare.com/fundamentals/reference/cloudflare-ray-id/) of the request, when available. |
+| `$metadata.id` | string | ID of the log event. |
+
+Workers Logs rounds both durations down to whole milliseconds. If an invocation uses less than 1 ms of CPU time, `$workers.cpuTimeMs` is `0`. CPU time does not include time spent waiting on I/O, such as a `fetch()` subrequest. For more information, refer to [CPU time](https://developers.cloudflare.com/workers/platform/limits/#cpu-time).
+
+To find the stored logs from one invocation, filter on `$metadata.requestId`. To look up a `fetch` invocation in other Cloudflare logs, use `$metadata.rayId` when it is present.
+
+#### Fetch request data
+
+For `fetch` invocations, `$workers.event` contains:
+
+- `request.url`: the request URL, including any query string, after redaction
+- `request.method`: the HTTP method
+- `request.headers`: the request headers
+- `request.cf`: selected [`cf` properties](https://developers.cloudflare.com/workers/runtime-apis/request/#incomingrequestcfproperties) of the request
+- `path` and `search`: the URL path and the parsed query parameters, after redaction
+- `response.status`: the HTTP status code of the response, when available
+
+Invocation logs do not include request bodies, response headers, or response bodies.
+
+Workers Logs replaces sensitive values with a placeholder, such as `REDACTED`:
+
+- Header values, when the header name is `cookie` or `set-cookie`, or contains `auth`, `jwt`, `key`, `secret`, or `token`
+- Parts of the URL that look like IDs or payment card numbers, using the same patterns as [Tail Workers](https://developers.cloudflare.com/workers/runtime-apis/handlers/tail/#tailrequest)
+- Query parameter values, when the parameter name contains `auth`, `jwt`, `key`, `pass`, `pwd`, `secret`, or `token`
+- Usernames and passwords in the URL
+
+Caution
+
+Redaction uses heuristic rules. Logs can retain client IP addresses in headers such as `cf-connecting-ip`, and query parameter values that the rules do not match. Do not put secrets in URLs.
+
 ### Custom logs
 
 By default a Worker will emit [invocation logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/#invocation-logs) containing details about the request, response and related metadata.
@@ -313,5 +361,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/observability/logs/workers-logs/#page","headline":"Workers Logs","description":"Store, filter, and analyze log data emitted from Cloudflare Workers.","url":"https://developers.cloudflare.com/workers/observability/logs/workers-logs/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/observability/logs/workers-logs/og.png?v=e1cc88de13f81f13","dateModified":"2026-12-03","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/observability/logs/workers-logs/#page","headline":"Workers Logs","description":"Store, filter, and analyze log data emitted from Cloudflare Workers.","url":"https://developers.cloudflare.com/workers/observability/logs/workers-logs/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/observability/logs/workers-logs/og.png?v=e1cc88de13f81f13","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

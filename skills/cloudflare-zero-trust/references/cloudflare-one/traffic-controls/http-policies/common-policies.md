@@ -399,24 +399,24 @@ You can select either individual applications or the entire Do Not Inspect set, 
 
 ## Check device posture
 
-Require devices to have certain software installed or other configuration attributes. For instructions on setting up a device posture check, refer to [Enforce device posture](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/).
+Use [device attribute selectors](https://developers.cloudflare.com/cloudflare-one/traffic-controls/device-attributes/) for OS, hostname, serial number, physical-device ID, hardware, or client version. Use [device posture checks](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/) for health requirements such as installed software, disk encryption, or endpoint security provider results.
 
 ### Enforce a minimum OS version
 
-Perform an [OS version check](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/client-checks/os-version/) to ensure users are running at least a minimum version.
+Select **Device OS**, choose *Windows*, and select **Add version** with the `>=` operator. This example allows HTTP traffic from Windows devices running version `10.0.26100` or later without creating an OS posture check.
 
 | Selector | Operator | Value | Action |
 | --- | --- | --- | --- |
-| Passed Device Posture Checks | in | *Minimum OS version* | Allow |
+| Device OS | is | *Windows*, version `>= 10.0.26100` | Allow |
 
 ```sh
 cf zero-trust gateway rules create \
   --name "Require OS version" \
-  --description "Perform an OS version check for minimum version" \
+  --description "Allow Windows devices running the minimum OS version" \
   --enabled true \
   --action allow \
   --filters http \
-  --device-posture 'any(device_posture.checks.passed[*] in {"<POSTURE_CHECK_UUID>"})'
+  --identity 'device.os.type == "windows" and device.os.windows.version >= "10.0.26100"'
 ```
 
 <details>
@@ -441,19 +441,18 @@ curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/gateway/rules" \
 	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
 	--json '{
 		"name": "Require OS version",
-		"description": "Perform an OS version check for minimum version",
+		"description": "Allow Windows devices running the minimum OS version",
 		"enabled": true,
 		"action": "allow",
 		"filters": [
 				"http"
 		],
 		"traffic": "",
-		"identity": "",
-		"device_posture": "any(device_posture.checks.passed[*] in {\"<POSTURE_CHECK_UUID>\"})"
+		"identity": "device.os.type == \"windows\" and device.os.windows.version >= \"10.0.26100\""
 	}'
 ```
 
-To get the UUIDs of your device posture checks, use the [List device posture rules](https://developers.cloudflare.com/api/resources/zero_trust/subresources/devices/subresources/posture/methods/list/) endpoint.
+An Allow rule does not block requests that fail its conditions. Add a lower-precedence Block policy for the same destination to enforce this minimum version.
 
 ### Check for a specific file
 
@@ -1019,5 +1018,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/common-policies/#page","headline":"Common policies","description":"Reference information for Common policies in Gateway.","url":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/common-policies/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/common-policies/og.png?v=db862f7c011c0758","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["REST API","WebSockets","Google"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/common-policies/#page","headline":"Common policies","description":"Reference information for Common policies in Gateway.","url":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/common-policies/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/common-policies/og.png?v=db862f7c011c0758","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["REST API","WebSockets","Google"]}
 ```

@@ -313,8 +313,8 @@ The [client SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/overview
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.17.0")
-        implementation("com.anthropic:anthropic-java-aws:3.17.0")
+        implementation("com.anthropic:anthropic-java:3.18.0")
+        implementation("com.anthropic:anthropic-java-aws:3.18.0")
         ```
       </Tab>
 
@@ -323,12 +323,12 @@ The [client SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/overview
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.17.0</version>
+            <version>3.18.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-aws</artifactId>
-            <version>3.17.0</version>
+            <version>3.18.0</version>
         </dependency>
         ```
       </Tab>
@@ -637,6 +637,7 @@ The following capabilities are not currently available on Claude Platform on AWS
 * **OpenAI-compatible API endpoints:** Not available on Claude Platform on AWS.
 * **MCP tunnels:** Only MCP servers exposed over the public internet are supported.
 * **Linked billing (beta):** [Linked billing](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing) is not available on Claude Platform on AWS.
+* **Workload authorization grants (beta):** [Workload authorization grants](https://platform.claude.com/docs/en/managed-agents/workload-authorization-grants) are not available on Claude Platform on AWS.
 
 ## Data residency
 

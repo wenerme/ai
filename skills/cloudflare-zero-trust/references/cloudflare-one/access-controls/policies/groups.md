@@ -49,7 +49,7 @@ Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-sta
      --require '[{"email_domain":{"domain":"team.com"}}]'
    ```
 
-   `--include`, `--exclude`, and `--require` each take a JSON array of [selectors](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/#selectors), or `@path/to/rules.json` to read the array from a file.
+   `--include`, `--exclude`, and `--require` each take a JSON array of [selectors](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/#selectors).
 2. Note the `id` in the output. To use the rule group in an Access policy, add `{"group":{"id":"<RULE_GROUP_ID>"}}` to the policy's rules, for example `--include '[{"group":{"id":"<RULE_GROUP_ID>"}}]'`.
 
 To change a rule group, run `cf zero-trust access rule-groups update <RULE_GROUP_ID>` with `--name`, `--include`, and the rules that you want to change. Exclude and Require rules that you omit are kept. To remove them, pass an empty array, for example `--exclude '[]'`.

@@ -150,6 +150,7 @@ Included products
 
 - <a href="https://developers.cloudflare.com/ai-crawl-control/">AI Crawl Control</a><a href="https://developers.cloudflare.com/changelog/rss/ai-crawl-control.xml">Subscribe to RSS</a>
 - <a href="https://developers.cloudflare.com/analytics/">Analytics</a><a href="https://developers.cloudflare.com/changelog/rss/analytics.xml">Subscribe to RSS</a>
+- <a href="https://developers.cloudflare.com/api/">API documentation</a><a href="https://developers.cloudflare.com/changelog/rss/api.xml">Subscribe to RSS</a>
 - <a href="https://developers.cloudflare.com/fundamentals/account/account-security/review-audit-logs/">Audit Logs</a><a href="https://developers.cloudflare.com/changelog/rss/audit-logs.xml">Subscribe to RSS</a>
 - <a href="https://developers.cloudflare.com/billing/">Billing</a><a href="https://developers.cloudflare.com/changelog/rss/billing.xml">Subscribe to RSS</a>
 - <a href="https://developers.cloudflare.com/cf/">Cloudflare CLI</a><a href="https://developers.cloudflare.com/changelog/rss/cf.xml">Subscribe to RSS</a>

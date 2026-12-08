@@ -40,7 +40,32 @@ The page you pre-render can run anywhere. The Worker in this tutorial only acts 
 
 ## 1. Configure Browser Run
 
-Add a Browser Run binding to your Wrangler configuration:
+Add a Browser Run binding to your Worker configuration:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "my-prerender-worker",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	env: {
+  		BROWSER: bindings.browser(),
+  	},
+  },
+});
+```
+
+Wrangler
 
 ```jsonc
 {
@@ -49,7 +74,7 @@ Add a Browser Run binding to your Wrangler configuration:
   "main": "src/index.ts",
   "upload_source_maps": true,
   // Set this to today's date
-  "compatibility_date": "2026-11-25",
+  "compatibility_date": "2026-12-08",
   "browser": {
     "binding": "BROWSER"
   }
@@ -61,7 +86,7 @@ name = "my-prerender-worker"
 main = "src/index.ts"
 upload_source_maps = true
 # Set this to today's date
-compatibility_date = "2026-11-25"
+compatibility_date = "2026-12-08"
 
 [browser]
 binding = "BROWSER"
@@ -69,11 +94,13 @@ binding = "BROWSER"
 
 Caution
 
-Using the `.quickAction()` method for Browser Run Quick Actions requires a `compatibility_date` of `2026-03-24` or later.
+Using the `.quickAction()` method for Browser Run Quick Actions requires a compatibility date of `2026-03-24` or later (`compatibilityDate` in `cloudflare.config.ts`, or `compatibility_date` in Wrangler configuration).
 
 ## 2. Add the pre-rendering Worker
 
 Replace the contents of `src/index.ts` with the following Worker. Update `ALLOWED_HOSTNAMES` to include the hostnames that your Worker can pre-render.
+
+*src/index.jsjs*
 
 ```js
 // Only render pages you control. This prevents the Worker from becoming
@@ -153,7 +180,9 @@ export default {
 };
 ```
 
-```typescript
+*src/index.tsts*
+
+```ts
 interface Env {
 	BROWSER: BrowserRun;
 }
@@ -244,7 +273,17 @@ The `waitUntil: "networkidle2"` option waits until the page has no more than two
 
 ## 3. Test pre-rendering
 
-1. Start your Worker locally:npmyarnpnpm
+1. Start your Worker locally:
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   ```sh
+   cf dev
+   ```
+
+   Wranglernpmyarnpnpm
 
    ```
    npx wrangler dev
@@ -258,8 +297,18 @@ The `waitUntil: "networkidle2"` option waits until the page has no more than two
    pnpm wrangler dev
    ```
 
-   Wrangler runs the `.quickAction()` call against a Chrome instance on your machine.
+   Local development runs the `.quickAction()` call against a Chrome instance on your machine.
 2. In another terminal, request a rendered page:
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   ```bash
+   curl "http://localhost:5173/?url=https://example.com/"
+   ```
+
+   Wrangler
 
    ```bash
    curl "http://localhost:8787/?url=https://example.com/"
@@ -269,7 +318,17 @@ The `waitUntil: "networkidle2"` option waits until the page has no more than two
 
 ## 4. Deploy
 
-1. Deploy the Worker after local validation:npmyarnpnpm
+1. Deploy the Worker after local validation:
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   ```sh
+   cf deploy
+   ```
+
+   Wranglernpmyarnpnpm
 
    ```
    npx wrangler deploy
@@ -316,5 +375,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/browser-run/how-to/pre-render-pages/#page","headline":"Pre-render pages for crawlers","description":"Use Browser Run to render JavaScript-heavy pages and return crawler-ready HTML from a Worker.","url":"https://developers.cloudflare.com/browser-run/how-to/pre-render-pages/","inLanguage":"en","image":"https://developers.cloudflare.com/browser-run/how-to/pre-render-pages/og.png?v=2db9d4ab2fe1dd31","dateModified":"2026-11-13","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/browser-run/how-to/pre-render-pages/#page","headline":"Pre-render pages for crawlers","description":"Use Browser Run to render JavaScript-heavy pages and return crawler-ready HTML from a Worker.","url":"https://developers.cloudflare.com/browser-run/how-to/pre-render-pages/","inLanguage":"en","image":"https://developers.cloudflare.com/browser-run/how-to/pre-render-pages/og.png?v=2db9d4ab2fe1dd31","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

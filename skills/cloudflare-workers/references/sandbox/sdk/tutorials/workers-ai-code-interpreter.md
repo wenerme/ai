@@ -54,20 +54,20 @@ You'll also need:
 
 ## 1. Create your project
 
-Create a new Sandbox SDK project:
+Create a project from the Wrangler-based Sandbox SDK 0.12 template:
 
 npmyarnpnpm
 
 ```
-npm create cloudflare@latest -- workers-ai-interpreter --template=cloudflare/sandbox-sdk/examples/code-interpreter#v0
+npm create cloudflare@latest -- workers-ai-interpreter --template=cloudflare/sandbox-sdk/examples/code-interpreter#v0 --no-deploy
 ```
 
 ```
-yarn create cloudflare workers-ai-interpreter --template=cloudflare/sandbox-sdk/examples/code-interpreter#v0
+yarn create cloudflare workers-ai-interpreter --template=cloudflare/sandbox-sdk/examples/code-interpreter#v0 --no-deploy
 ```
 
 ```
-pnpm create cloudflare@latest workers-ai-interpreter --template=cloudflare/sandbox-sdk/examples/code-interpreter#v0
+pnpm create cloudflare@latest workers-ai-interpreter --template=cloudflare/sandbox-sdk/examples/code-interpreter#v0 --no-deploy
 ```
 
 ```sh
@@ -120,7 +120,76 @@ async function handleAIRequest(input: string, env: Env): Promise<string> {
 
 ## 3. Check your configuration
 
-The template includes the proper Wrangler configuration:
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+The template uses Wrangler by default. Install `cf` as a dev dependency so `cloudflare.config.ts` can import `cf/config`:
+
+npmyarnpnpm
+
+```
+npm i -D cf
+```
+
+```
+yarn add -D cf
+```
+
+```
+pnpm add -D cf
+```
+
+Then replace `wrangler.jsonc` with `cloudflare.config.ts`:
+
+Wrangler
+
+The template's `wrangler.jsonc` already configures Workers AI, Containers, and Durable Objects:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig, defineContainer, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+const sandbox = defineContainer({
+  name: "sandbox",
+  image: { dockerfile: "./Dockerfile" },
+  instanceType: "basic",
+  maxInstances: 1,
+});
+
+export default defineConfig({
+  worker: {
+  	name: "sandbox-code-interpreter-example",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	compatibilityFlags: ["nodejs_compat"],
+  	observability: { enabled: true },
+  	exports: {
+  		Sandbox: exports.durableObject({
+  			storage: "sqlite",
+  			container: sandbox,
+  		}),
+  	},
+  	env: {
+  		AI: bindings.ai(),
+  		Sandbox: bindings.durableObject({
+  			worker: "sandbox-code-interpreter-example",
+  			exportName: "Sandbox",
+  		}),
+  	},
+  },
+  containers: [sandbox],
+});
+```
+
+Wrangler
 
 ```jsonc
 {
@@ -128,7 +197,7 @@ The template includes the proper Wrangler configuration:
   "main": "src/index.ts",
   "upload_source_maps": true,
   // Set this to today's date
-  "compatibility_date": "2026-11-25",
+  "compatibility_date": "2026-12-08",
   "ai": {
     "binding": "AI"
   },
@@ -157,7 +226,7 @@ name = "sandbox-code-interpreter-example"
 main = "src/index.ts"
 upload_source_maps = true
 # Set this to today's date
-compatibility_date = "2026-11-25"
+compatibility_date = "2026-12-08"
 
 [ai]
 binding = "AI"
@@ -182,10 +251,30 @@ name = "Sandbox"
 
 ## 4. Test locally
 
-Start the development server:
+The Workers AI binding connects to Cloudflare even when the Worker runs locally. Sign in to [Wrangler](https://developers.cloudflare.com/workers/wrangler/commands/general/#login) or [`cf`](https://developers.cloudflare.com/cf/get-started/#sign-in), then start the development server:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
 
 ```sh
-npm run dev
+cf dev
+```
+
+Wrangler
+
+npmyarnpnpm
+
+```
+npx wrangler dev
+```
+
+```
+yarn wrangler dev
+```
+
+```
+pnpm wrangler dev
 ```
 
 Note
@@ -215,8 +304,28 @@ curl -X POST http://localhost:8787/run \
 
 Deploy your Worker:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
 ```sh
+cf deploy
+```
+
+Wrangler
+
+npmyarnpnpm
+
+```
 npx wrangler deploy
+```
+
+```
+yarn wrangler deploy
+```
+
+```
+pnpm wrangler deploy
 ```
 
 Caution
@@ -225,21 +334,21 @@ After first deployment, wait 2-3 minutes for container provisioning before makin
 
 ## 6. Test your deployment
 
-Try more complex queries:
+Try more complex queries. Replace `YOUR_WORKER_URL` with your Worker's hostname:
 
 ```sh
 # Data visualization preparation
-curl -X POST https://workers-ai-interpreter.YOUR_SUBDOMAIN.workers.dev/run \
+curl -X POST https://YOUR_WORKER_URL/run \
   -H "Content-Type: application/json" \
   -d '{"input": "Generate sample sales data for 12 months and calculate quarterly totals"}'
 
 # Algorithm implementation
-curl -X POST https://workers-ai-interpreter.YOUR_SUBDOMAIN.workers.dev/run \
+curl -X POST https://YOUR_WORKER_URL/run \
   -H "Content-Type: application/json" \
   -d '{"input": "Implement a binary search function and test it with a sorted array"}'
 
 # Mathematical computation
-curl -X POST https://workers-ai-interpreter.YOUR_SUBDOMAIN.workers.dev/run \
+curl -X POST https://YOUR_WORKER_URL/run \
   -H "Content-Type: application/json" \
   -d '{"input": "Calculate the standard deviation of [2, 4, 4, 4, 5, 5, 7, 9]"}'
 ```
@@ -284,5 +393,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/sdk/tutorials/workers-ai-code-interpreter/#page","headline":"Code interpreter with Workers AI","description":"Build a Sandbox SDK 0.x code interpreter using the Workers AI GPT-OSS model and the workers-ai-provider package.","url":"https://developers.cloudflare.com/sandbox/sdk/tutorials/workers-ai-code-interpreter/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/sdk/tutorials/workers-ai-code-interpreter/og.png?v=09a347cf9eb5745f","dateModified":"2026-10-12","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/sdk/tutorials/workers-ai-code-interpreter/#page","headline":"Code interpreter with Workers AI","description":"Build a Sandbox SDK 0.x code interpreter using the Workers AI GPT-OSS model and the workers-ai-provider package.","url":"https://developers.cloudflare.com/sandbox/sdk/tutorials/workers-ai-code-interpreter/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/sdk/tutorials/workers-ai-code-interpreter/og.png?v=09a347cf9eb5745f","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

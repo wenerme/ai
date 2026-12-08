@@ -17,12 +17,12 @@ image: https://developers.cloudflare.com/r2/reference/og.png?v=d6a1f9f97a804730
 
 # Reference
 
+- [CLI commands](https://developers.cloudflare.com/r2/reference/cli-commands/)
 - [Consistency model](https://developers.cloudflare.com/r2/reference/consistency/)
 - [Data location](https://developers.cloudflare.com/r2/reference/data-location/)
 - [Data security](https://developers.cloudflare.com/r2/reference/data-security/)
 - [Durability](https://developers.cloudflare.com/r2/reference/durability/)
 - [Unicode interoperability](https://developers.cloudflare.com/r2/reference/unicode-interoperability/)
-- [Wrangler commands](https://developers.cloudflare.com/r2/reference/wrangler-commands/)
 - [Partners](https://developers.cloudflare.com/r2/reference/partners/)
 
 Was this helpful?

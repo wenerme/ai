@@ -221,12 +221,38 @@ Precedence: `options` > `env vars` > SDK defaults
 
 **Type**: Environment variables
 
-Control SDK logging for debugging and monitoring. Set these in your Worker's `wrangler.jsonc` file.
+Control SDK logging for debugging and monitoring. Set these in your Worker configuration.
 
 **Available options**:
 
 - `SANDBOX_LOG_LEVEL` - Minimum log level: `debug`, `info`, `warn`, `error`. **Default**: `info`
 - `SANDBOX_LOG_FORMAT` - Output format: `json`, `pretty`. **Default**: `json`
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "my-sandbox-worker",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	env: {
+  		SANDBOX_LOG_LEVEL: bindings.text("debug"),
+  		SANDBOX_LOG_FORMAT: bindings.text("pretty"),
+  	},
+  },
+});
+```
+
+Wrangler
 
 ```jsonc
 {
@@ -345,5 +371,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/sdk/configuration/sandbox-options/#page","headline":"Sandbox options","description":"Configure Sandbox SDK 0.x behavior with sleep timeouts, resource limits, and container settings.","url":"https://developers.cloudflare.com/sandbox/sdk/configuration/sandbox-options/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/sdk/configuration/sandbox-options/og.png?v=08e46ef73c0f79e1","dateModified":"2026-09-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/sdk/configuration/sandbox-options/#page","headline":"Sandbox options","description":"Configure Sandbox SDK 0.x behavior with sleep timeouts, resource limits, and container settings.","url":"https://developers.cloudflare.com/sandbox/sdk/configuration/sandbox-options/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/sdk/configuration/sandbox-options/og.png?v=08e46ef73c0f79e1","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

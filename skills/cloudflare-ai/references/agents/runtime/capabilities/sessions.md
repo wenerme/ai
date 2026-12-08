@@ -210,6 +210,8 @@ The read methods are:
 
 Avoid `getHistory()` for an unbounded conversation, because it loads every message into memory at once.
 
+`getHistory()`, `history()` (without `newestFirst`), and `getHistoryRowStats()` start at the root, so they hold one entry per message before reading content. Past 200,000 visible messages they throw an error named `SessionPathTooLongError`, and never return a shorter history. Recognize it by `error.name`. Read newest-first, use `getRecentHistory()`, or compact the session.
+
 ## Branches
 
 A message can have more than one child. An append attaches to the latest message by default. Pass `parentId` to attach it somewhere else, or `null` to start a new root:
@@ -361,6 +363,8 @@ export class ConversationAgent extends DurableObject<Env> {
 
 `Sessions` stores a token estimate with each message, so checking the threshold never reads the conversation. If automatic compaction fails, it logs the error and leaves the conversation unchanged.
 
+A compaction function is handed at most the oldest 4 MiB of the visible history, counting each message as 1 KiB more than its stored size. A single oldest message larger than that is handed over alone. A long session that never compacted therefore compacts in rounds, each starting from the previous summary.
+
 You can also compact on demand:
 
 | Method | Description |
@@ -368,6 +372,8 @@ You can also compact on demand:
 | `compact(leafId?)` | Runs the registered compaction function now |
 | `addCompaction(summary, fromId, toId)` | Stores a summary you produced yourself for a range of messages |
 | `getCompactions()` | Lists the stored summaries |
+
+`addCompaction()` throws when `fromId` is not `toId` or one of its ancestors, or when either is not a message of the session. Deleting messages keeps overlays applying. An overlay whose first, last, or preceding message is deleted moves to the nearest message that remains, and an overlay whose whole range is deleted is removed. Each `compact()` extends the previous summary, so the kept head stays where the first compaction left it.
 
 ## Search
 
@@ -390,6 +396,8 @@ async function find(session: Session, query: string) {
 ```
 
 The first `search()` call builds a full-text index of the messages already stored. After that, every write keeps the index up to date. An object that never searches never pays for an index. Only text parts are indexed.
+
+The index holds the first 1.9 MB of each message's text. A search returns hits in rank order up to `limit`, and stops early once their text passes 16 MiB.
 
 ## Observe changes
 
@@ -481,11 +489,45 @@ Handles are cached, so settings such as the compaction threshold stay in place a
 
 For user-facing chat, prefer one Durable Object per conversation. Each conversation then has its own storage, fails on its own, and hibernates on its own. Use several sessions in one object for drafts, local branches, or your own namespaces.
 
+Separately from session IDs, you can install a second `Sessions` in the same object by passing an experimental `name` option. It has its own tables, transcripts, compactions, search, and attachments:
+
+*src/index.jsjs*
+
+```js
+import { DurableObject } from "cloudflare:workers";
+import { Lifecycle } from "agents/lifecycle";
+import { Sessions } from "agents/sessions";
+
+export class ConversationAgent extends DurableObject {
+	sessions = new Sessions();
+	drafts = new Sessions({ name: "drafts" });
+	lifecycle = Lifecycle.install(this).use(this.sessions).use(this.drafts);
+}
+```
+
+*src/index.tsts*
+
+```ts
+import { DurableObject } from "cloudflare:workers";
+import { Lifecycle } from "agents/lifecycle";
+import { Sessions } from "agents/sessions";
+
+export class ConversationAgent extends DurableObject<Env> {
+	readonly sessions = new Sessions();
+	readonly drafts = new Sessions({ name: "drafts" });
+	readonly lifecycle = Lifecycle.install(this)
+		.use(this.sessions)
+		.use(this.drafts);
+}
+```
+
+A name must start with a lowercase letter followed by up to 31 lowercase letters, digits, or hyphens. Two instances with the same name in one object throw at install. The unnamed `Sessions` keeps its tables.
+
 ## Storage
 
 `Sessions` stores its data in tables whose names start with `cf_agents_session_`. Appending a text message writes one row, on an object that has never searched. Messages too large for one row, and inline media, use extra rows.
 
-Errors come from the values you write. A message that cannot be serialized to JSON throws the `TypeError` from `JSON.stringify`. There is no error for a message that is too large.
+Errors come from the values you write. A message that cannot be serialized to JSON throws the `TypeError` from `JSON.stringify`. There is no error for a message that is too large. Reads that start at the root throw past 200,000 messages. Refer to [Read history](#read-history).
 
 ## On the Agent class
 
@@ -500,5 +542,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/runtime/capabilities/sessions/#page","headline":"Sessions","description":"Store durable conversation history in a Durable Object with the Sessions capability. Messages form a tree with branches, compaction, full-text search, streamed reads, and a change feed.","url":"https://developers.cloudflare.com/agents/runtime/capabilities/sessions/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/runtime/capabilities/sessions/og.png?v=5d6c7b41bcca63b6","dateModified":"2026-11-21","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/runtime/capabilities/sessions/#page","headline":"Sessions","description":"Store durable conversation history in a Durable Object with the Sessions capability. Messages form a tree with branches, compaction, full-text search, streamed reads, and a change feed.","url":"https://developers.cloudflare.com/agents/runtime/capabilities/sessions/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/runtime/capabilities/sessions/og.png?v=5d6c7b41bcca63b6","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

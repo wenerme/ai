@@ -21,7 +21,7 @@ image: https://developers.cloudflare.com/browser-run/features/webmcp/og.png?v=d5
 
 Browser Run supports WebMCP through two browser backends:
 
-- **Chrome Lab**: Start a session with `lab=true`, `wrangler browser create --lab`, or `lab: true` in the `launch()` options of `@cloudflare/puppeteer` or `@cloudflare/playwright`.
+- **Chrome Lab**: Start a session with `lab=true`, `cf browser-run devtools browser create --lab`, `wrangler browser create --lab`, or `lab: true` in the `launch()` options of `@cloudflare/puppeteer` or `@cloudflare/playwright`.
 - **[Kitesurf](https://developers.cloudflare.com/browser-run/kitesurf/)**: Add `browser=kitesurf` to the CDP WebSocket URL.
 
 Pages register tools with `document.modelContext`, as defined in the [WebMCP Community Group draft ↗︎](https://webmachinelearning.github.io/webmcp/). Both backends support the `WebMCP` CDP domain, which CDP clients and [Chrome DevTools MCP](#using-an-ai-agent) use to list and run page tools. You can also run tools from the **Application** > **WebMCP** panel in Chrome DevTools, in the live view of a Lab session or in the [Kitesurf playground ↗︎](https://kitesurf.dev/).
@@ -36,12 +36,23 @@ WebMCP is an experimental Chrome feature, so it requires a lab session. Browser 
 
 Lab sessions are experimental and should not be used for production workloads.
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Use `cf browser-run devtools browser create` to acquire a lab browser session with a 5-minute keep-alive (`--keep-alive` is in milliseconds):
+
+```sh
+cf browser-run devtools browser create --lab --keep-alive 300000 --targets
+```
+
+Copy `targets[0].devtoolsFrontendUrl` from the JSON response and open it in your browser to view the session.
+
+Wrangler
+
 Use the new `wrangler browser` command to acquire a lab browser session:
 
 ```sh
-# make sure you have the latest version of wrangler
-npm i -g wrangler@latest
-
 # create a lab browser session with 5 minute keep-alive
 wrangler browser create --lab --keep-alive 300
 ```
@@ -134,6 +145,26 @@ Once configured, your AI agent can navigate to WebMCP-enabled sites and use WebM
 
 Some WebMCP tools require human confirmation before completing sensitive actions. For example, `complete_booking` waits for you to select **Confirm Reservation** before finalizing a reservation. To interact with these human-in-the-loop (HITL) prompts, you need to open the browser's live view.
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Once the agent has started a session, list active sessions to get the session ID:
+
+```sh
+cf browser-run devtools session list
+```
+
+Then, generate a Live View URL for that session:
+
+```sh
+cf browser-run devtools browser live-view create <SESSION_ID> --view-mode devtools
+```
+
+Copy `devtoolsFrontendUrl` from the JSON response and open it in your browser.
+
+Wrangler
+
 Once the agent has started a session, list active sessions to get the session ID:
 
 ```sh
@@ -163,7 +194,7 @@ Kitesurf also supports declarative form tools, which use the `toolname` and `too
 - Lab sessions use experimental Chrome features, which may have stability issues.
 - Kitesurf does not implement the WebMCP `tools` permissions policy or origin-based tool filtering.
 - Kitesurf does not expose tools registered in iframe or popup pages through CDP.
-- Kitesurf sessions do not appear in `wrangler browser list` and have no live view. When an agent uses Chrome DevTools MCP with Kitesurf, you cannot confirm tools that wait for user interaction, such as `complete_booking`. To confirm these tools, run them manually from the DevTools **WebMCP** panel in the [Kitesurf playground ↗︎](https://kitesurf.dev/).
+- Kitesurf sessions do not appear in `cf browser-run devtools session list` or `wrangler browser list` and have no live view. When an agent uses Chrome DevTools MCP with Kitesurf, you cannot confirm tools that wait for user interaction, such as `complete_booking`. To confirm these tools, run them manually from the DevTools **WebMCP** panel in the [Kitesurf playground ↗︎](https://kitesurf.dev/).
 - Lab sessions count against your regular [rate limits](https://developers.cloudflare.com/browser-run/limits/) and [pricing](https://developers.cloudflare.com/browser-run/pricing/).
 
 ## More resources
@@ -184,5 +215,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/browser-run/features/webmcp/#page","headline":"WebMCP","description":"Use WebMCP to let AI agents discover and execute structured tools exposed by websites, replacing fragile screenshot-analyze-click loops with direct function calls.","url":"https://developers.cloudflare.com/browser-run/features/webmcp/","inLanguage":"en","image":"https://developers.cloudflare.com/browser-run/features/webmcp/og.png?v=d513442cad1afd0c","dateModified":"2026-11-23","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/browser-run/features/webmcp/#page","headline":"WebMCP","description":"Use WebMCP to let AI agents discover and execute structured tools exposed by websites, replacing fragile screenshot-analyze-click loops with direct function calls.","url":"https://developers.cloudflare.com/browser-run/features/webmcp/","inLanguage":"en","image":"https://developers.cloudflare.com/browser-run/features/webmcp/og.png?v=d513442cad1afd0c","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

@@ -3971,6 +3971,178 @@ reconstruct the complete tool calls before executing them.
 
 {% /tabs %}
 
+### Stream function call arguments (Preview)  {% id="stream-function-call-arguments" %}
+
+By default, the API buffers function call arguments until the full call completes. On `v1beta` with Gemini 3 and later models, set `stream_function_call_arguments` to `true` inside `generation_config` to receive partial JSON chunks in `arguments_delta` events as the model generates them. This keeps connections active during large tool calls, such as writing files.
+
+{% tabs %}
+  {% tab filename="stream_function_arguments.py" label="Python" %}
+  ```python
+  import json
+  from google import genai
+  
+  client = genai.Client(http_options={"api_version": "v1beta"})
+  
+  write_file_tool = {
+      "type": "function",
+      "name": "write_file",
+      "description": "Writes text content to a file.",
+      "parameters": {
+          "type": "object",
+          "properties": {
+              "path": {"type": "string"},
+              "content": {"type": "string"},
+          },
+          "required": ["path", "content"],
+      },
+  }
+  
+  stream = client.interactions.create(
+      model="gemini-4-hydrogen",
+      input="Write a haiku about rain to rain.txt.",
+      tools=[write_file_tool],
+      generation_config={
+          "stream_function_call_arguments": True,
+          "tool_choice": "validated",
+      },
+      stream=True,
+  )
+  
+  buffers = {}
+  for event in stream:
+      if event.event_type == "step.start" and event.step.type == "function_call":
+          buffers[event.index] = {"name": event.step.name, "arguments": ""}
+      elif event.event_type == "step.delta" and event.delta.type == "arguments_delta":
+          chunk = event.delta.arguments or ""
+          buffers[event.index]["arguments"] += chunk
+          print(chunk, end="", flush=True)
+      elif event.event_type == "step.stop" and event.index in buffers:
+          call = buffers[event.index]
+          print(f"\n{call['name']}: {json.loads(call['arguments'])}")
+  ```
+
+  {% /tab %}
+
+  {% tab filename="stream_function_arguments.js" label="JavaScript" %}
+  ```javascript
+  import { GoogleGenAI } from '@google/genai';
+  
+  const client = new GoogleGenAI({ httpOptions: { apiVersion: 'v1beta' } });
+  
+  const stream = await client.interactions.create({
+    model: 'gemini-4-hydrogen',
+    input: 'Write a haiku about rain to rain.txt.',
+    tools: [
+      {
+        type: 'function',
+        name: 'write_file',
+        description: 'Writes text content to a file.',
+        parameters: {
+          type: 'object',
+          properties: {
+            path: { type: 'string' },
+            content: { type: 'string' },
+          },
+          required: ['path', 'content'],
+        },
+      },
+    ],
+    generation_config: {
+      stream_function_call_arguments: true,
+      tool_choice: 'validated',
+    },
+    stream: true,
+  });
+  
+  const buffers = {};
+  for await (const event of stream) {
+    if (event.event_type === 'step.start' && event.step.type === 'function_call') {
+      buffers[event.index] = { name: event.step.name, arguments: '' };
+    } else if (event.event_type === 'step.delta' && event.delta.type === 'arguments_delta') {
+      const chunk = event.delta.arguments ?? '';
+      buffers[event.index].arguments += chunk;
+      process.stdout.write(chunk);
+    } else if (event.event_type === 'step.stop' && buffers[event.index]) {
+      const call = buffers[event.index];
+      console.log(`\n${call.name}:`, JSON.parse(call.arguments));
+    }
+  }
+  ```
+
+  {% /tab %}
+
+  {% tab filename="stream_function_arguments.sh" label="REST" %}
+  ```shell
+  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions?alt=sse" \
+    -H "Content-Type: application/json" \
+    -H "x-goog-api-key: $GEMINI_API_KEY" \
+    -d '{
+      "model": "gemini-4-hydrogen",
+      "input": "Write a haiku about rain to rain.txt.",
+      "generation_config": {
+        "stream_function_call_arguments": true,
+        "tool_choice": "validated"
+      },
+      "tools": [{
+        "type": "function",
+        "name": "write_file",
+        "description": "Writes text content to a file.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {"type": "string"},
+            "content": {"type": "string"}
+          },
+          "required": ["path", "content"]
+        }
+      }],
+      "stream": true
+    }'
+  ```
+
+  {% /tab %}
+
+{% /tabs %}
+
+Example SSE response for the function call step:
+
+```none
+event: step.start
+data: {"index":1,"step":{"id":"WjGHtKV3","signature":"...","type":"function_call","name":"write_file","arguments":{}},"event_type":"step.start"}
+
+event: step.delta
+data: {"index":1,"delta":{"arguments":"{\"content\":\"Soft rain taps the pane,\\nCool","type":"arguments_delta"},"event_type":"step.delta"}
+
+event: step.delta
+data: {"index":1,"delta":{"arguments":" drops wake the quiet earth.\\n","type":"arguments_delta"},"event_type":"step.delta"}
+
+event: step.delta
+data: {"index":1,"delta":{"arguments":"\"","type":"arguments_delta"},"event_type":"step.delta"}
+
+event: step.delta
+data: {"index":1,"delta":{"arguments":",\"path\":\"rain.txt","type":"arguments_delta"},"event_type":"step.delta"}
+
+event: step.delta
+data: {"index":1,"delta":{"arguments":"\"","type":"arguments_delta"},"event_type":"step.delta"}
+
+event: step.delta
+data: {"index":1,"delta":{"arguments":"}","type":"arguments_delta"},"event_type":"step.delta"}
+
+event: step.stop
+data: {"index":1,"event_type":"step.stop"}
+```
+
+Requirements and tradeoffs:
+
+* Pair with `tool_choice: "validated"` when possible. Streaming disables automatic server-side retry for malformed calls, so [validated mode](/docs/function-calling#function_calling_modes) enforces schema adherence while decoding.
+* Accumulate `arguments_delta` strings per step `index`, and parse JSON only on `step.stop`.
+* The API returns HTTP `400` in any of the following cases:
+  *   `stream` is not `true`.
+  *   `tool_choice` is `none`.
+  *   Any tool is not a client-side `function` (including built-in tools and remote MCP servers).
+  *   A function declares `file_reference` parameters.
+
+
 ## Best practices  {% id="best-practices" %}
 
 * **Function and Parameter Descriptions:** Be clear and specific.

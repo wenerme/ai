@@ -98,7 +98,7 @@ export default defineConfig({
 worker: {
   name: "image-app",
   // Set this to today's date
-  compatibilityDate: "2026-11-25",
+  compatibilityDate: "2026-12-08",
   images: {
     urlTransformations: {
       enabled: true,
@@ -141,7 +141,7 @@ export default defineConfig({
 worker: {
   name: "image-app",
   // Set this to today's date
-  compatibilityDate: "2026-11-25",
+  compatibilityDate: "2026-12-08",
   images: {
     urlTransformations: {
       enabled: true,
@@ -181,13 +181,33 @@ allowed_origins = [
 ]
 ```
 
-Run `wrangler deploy` or `cf deploy` to apply them to the deployed Worker. For local development, run `wrangler dev` or `cf dev`.
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Run `cf deploy` to apply them to the deployed Worker. For local development, run `cf dev`.
+
+[Version URLs](https://developers.cloudflare.com/workers/versions-and-deployments/version-urls/) support the URL interface using the Worker's deployed settings, rather than version-specific settings. Uploading a version with `cf workers versions create` does not update `worker.images.urlTransformations`.
+
+Wrangler
+
+Run `wrangler deploy` to apply them to the deployed Worker. For local development, run `wrangler dev`.
 
 Named Wrangler environments do not inherit `images.url_transformations`.
 
 [Version URLs](https://developers.cloudflare.com/workers/versions-and-deployments/version-urls/) support the URL interface using the Worker's deployed settings, rather than version-specific settings. `wrangler versions upload` does not update `images.url_transformations`.
 
 ### Local development
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+You can use the URL interface in local development through the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/). Usage in local development does not incur billable usage.
+
+Set `worker.images.urlTransformations.enabled` to `true` in `cloudflare.config.ts` to enable URLs locally.
+
+Wrangler
 
 You can use the URL interface in local development through [Wrangler](https://developers.cloudflare.com/workers/wrangler/), the command-line interface for Workers. Usage in local development does not incur billable usage.
 
@@ -228,5 +248,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/images/optimization/transformations/url/#page","headline":"Transform via URL","description":"Use Images transformation URLs to optimize and cache remote images from allowed origins at the edge.","url":"https://developers.cloudflare.com/images/optimization/transformations/url/","inLanguage":"en","image":"https://developers.cloudflare.com/images/optimization/transformations/url/og.png?v=0994888894e80fb0","dateModified":"2026-11-25","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/images/optimization/transformations/url/#page","headline":"Transform via URL","description":"Use Images transformation URLs to optimize and cache remote images from allowed origins at the edge.","url":"https://developers.cloudflare.com/images/optimization/transformations/url/","inLanguage":"en","image":"https://developers.cloudflare.com/images/optimization/transformations/url/og.png?v=0994888894e80fb0","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

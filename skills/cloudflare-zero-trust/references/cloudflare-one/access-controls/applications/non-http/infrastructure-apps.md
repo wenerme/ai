@@ -94,7 +94,7 @@ cf zero-trust access targets create \
 - `--ip-ipv4-virtual-network-id` and `--ip-ipv6-virtual-network-id`: (Optional) The [virtual network](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/private-net/cloudflared/tunnel-virtual-networks/) where the resource is located. If you omit these options, the target uses your default virtual network.
 - `--tags`: (Optional) Key-value tags for the target. Each key can only appear once on a target.
 
-To add many targets at once, pass a JSON array of targets to `cf zero-trust access targets bulk-create --body @targets.json`.
+To add many targets at once, pass a JSON array of targets to `cf zero-trust access targets bulk-create --body "$(cat targets.json)"`.
 
 Make a `POST` request to the [Infrastructure Access Targets](https://developers.cloudflare.com/api/resources/zero_trust/subresources/access/subresources/infrastructure/subresources/targets/methods/create/) endpoint:
 
@@ -287,7 +287,7 @@ Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-sta
 2. Create the application with [`cf zero-trust access applications create`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-applications-create):
 
    ```sh
-   cf zero-trust access applications create --body @infra-app.json
+   cf zero-trust access applications create --body "$(cat infra-app.json)"
    ```
 
 Make a `POST` request to the [Access applications](https://developers.cloudflare.com/api/resources/zero_trust/subresources/access/subresources/applications/methods/create/) endpoint:
@@ -304,7 +304,6 @@ Required API token permissions
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
-- <code>Individual Access App Admin</code>
 - <code>Access: Apps Write</code>
 - <code>Zero Trust Write</code>
 - <code>Access: Apps and Policies Write</code>

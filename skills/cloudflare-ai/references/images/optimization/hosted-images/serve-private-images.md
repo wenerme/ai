@@ -23,6 +23,8 @@ You can serve private images by using signed URL tokens. When an image requires 
 2. Select **Keys**.
 3. Copy your key and use it to generate an expiring tokenized URL.
 
+You can also list signing keys with `cf images keys list` or create one with `cf images keys create docskey` using the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/). Use a name of at most 20 characters.
+
 Note
 
 Private images do not currently support custom paths.
@@ -35,7 +37,19 @@ The Worker accepts a regular Images URL and returns a signed URL that expires af
 
 Note
 
-Never hardcode your signing key in source code. Store it as a secret using [`npx wrangler secret put`](https://developers.cloudflare.com/workers/wrangler/commands/general/#secret) and access it via the `env` parameter. For more information, refer to [Secrets](https://developers.cloudflare.com/workers/configuration/secrets/).
+Never hardcode your signing key in source code.
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Declare `IMAGES_SIGNING_KEY: bindings.secret()` in [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/), upload it from an uncommitted `.env` or JSON file with `cf deploy --secrets-file <PATH>`, and access it via the `env` parameter.
+
+Wrangler
+
+Store it as a secret using [`npx wrangler secret put`](https://developers.cloudflare.com/workers/wrangler/commands/general/#secret) and access it via the `env` parameter.
+
+For more information, refer to [Secrets](https://developers.cloudflare.com/workers/configuration/secrets/).
 
 ```js
 const EXPIRATION = 60 * 60 * 24; // 1 day
@@ -61,7 +75,7 @@ async function generateSignedUrl(url, signingKey) {
 
 	// Attach the expiration value to the URL
 	const expiry = Math.floor(Date.now() / 1000) + EXPIRATION;
-	url.searchParams.set("exp", expiry);
+	url.searchParams.set("exp", String(expiry));
 	// `url` now looks like
 	// https://imagedelivery.net/cheeW4oKsx5ljh8e8BoL2A/bc27a117-9509-446b-8c69-c81bfeac0a01/mobile?exp=1631289275
 
@@ -79,7 +93,7 @@ async function generateSignedUrl(url, signingKey) {
 	// Attach the signature to the URL
 	url.searchParams.set("sig", sig);
 
-	return new Response(url);
+	return new Response(url.toString());
 }
 
 export default {
@@ -90,13 +104,17 @@ export default {
 				.slice(1)
 				.replace("https:/imagedelivery.net", "https://imagedelivery.net"),
 		);
-		// IMAGES_SIGNING_KEY is set via `npx wrangler secret put IMAGES_SIGNING_KEY`
+		// IMAGES_SIGNING_KEY is stored as a Worker secret
 		return generateSignedUrl(imageDeliveryURL, env.IMAGES_SIGNING_KEY);
 	},
 };
 ```
 
 ```ts
+interface Env {
+	IMAGES_SIGNING_KEY: string;
+}
+
 const EXPIRATION = 60 * 60 * 24; // 1 day
 
 const bufferToHex = (buffer: ArrayBuffer) =>
@@ -123,7 +141,7 @@ async function generateSignedUrl(
 
 	// Attach the expiration value to the URL
 	const expiry = Math.floor(Date.now() / 1000) + EXPIRATION;
-	url.searchParams.set("exp", expiry);
+	url.searchParams.set("exp", String(expiry));
 	// `url` now looks like
 	// https://imagedelivery.net/cheeW4oKsx5ljh8e8BoL2A/bc27a117-9509-446b-8c69-c81bfeac0a01/mobile?exp=1631289275
 
@@ -141,7 +159,7 @@ async function generateSignedUrl(
 	// Attach the signature to the URL
 	url.searchParams.set("sig", sig);
 
-	return new Response(url);
+	return new Response(url.toString());
 }
 
 export default {
@@ -152,7 +170,7 @@ export default {
 				.slice(1)
 				.replace("https:/imagedelivery.net", "https://imagedelivery.net"),
 		);
-		// IMAGES_SIGNING_KEY is set via `npx wrangler secret put IMAGES_SIGNING_KEY`
+		// IMAGES_SIGNING_KEY is stored as a Worker secret
 		return generateSignedUrl(imageDeliveryURL, env.IMAGES_SIGNING_KEY);
 	},
 } satisfies ExportedHandler<Env>;
@@ -167,5 +185,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/images/optimization/hosted-images/serve-private-images/#page","headline":"Serve private images","description":"Restrict access to Cloudflare Images by generating signed URL tokens with expiration times.","url":"https://developers.cloudflare.com/images/optimization/hosted-images/serve-private-images/","inLanguage":"en","image":"https://developers.cloudflare.com/images/optimization/hosted-images/serve-private-images/og.png?v=7299ee84ae1a2d1a","dateModified":"2026-04-21","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/images/optimization/hosted-images/serve-private-images/#page","headline":"Serve private images","description":"Restrict access to Cloudflare Images by generating signed URL tokens with expiration times.","url":"https://developers.cloudflare.com/images/optimization/hosted-images/serve-private-images/","inLanguage":"en","image":"https://developers.cloudflare.com/images/optimization/hosted-images/serve-private-images/og.png?v=7299ee84ae1a2d1a","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

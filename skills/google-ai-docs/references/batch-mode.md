@@ -1211,7 +1211,7 @@ complete.
   ```python
   from google import genai
   
-  client = genai.Client(http_options={"api_version": "v1beta"})
+  client = genai.Client()
   
   webhook = client.webhooks.create(
       name="MyBatchWebhook",
@@ -1228,7 +1228,7 @@ complete.
   ```javascript
   import { GoogleGenAI } from "@google/genai";
   
-  const client = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+  const client = new GoogleGenAI();
   
   async function createWebhook() {
     const webhook = await client.webhooks.create({
@@ -1249,13 +1249,12 @@ complete.
   ```java
   import java.util.Arrays;
   import com.google.genai.Client;
-  import com.google.genai.types.HttpOptions;
   import com.google.genai.gaos.models.webhooks.Webhook;
   import com.google.genai.gaos.models.webhooks.WebhookInput;
   import com.google.genai.gaos.models.webhooks.WebhookSubscribedEvent;
   import java.util.List;
   
-  Client client = Client.builder().httpOptions(HttpOptions.builder().apiVersion("v1beta").build()).build();
+  Client client = new Client();
   
   WebhookInput input =
       WebhookInput.builder()
@@ -1276,7 +1275,7 @@ complete.
   {% tab label="REST" %}
   ```shell
   curl -X POST \
-    "https://generativelanguage.googleapis.com/v1beta/webhooks?webhook_id=my-example-webhook-123" \
+    "https://generativelanguage.googleapis.com/v1/webhooks?webhook_id=my-example-webhook-123" \
     -H "Content-Type: application/json" \
     -H "x-goog-api-key: $GOOGLE_API_KEY" \
     -d '{
@@ -1717,7 +1716,7 @@ a [JSONL input file](/docs/batch-api#input-file-images) for large batches (recom
   ]
   
   inline_batch_job = client.batches.create(
-      model="gemini-3-pro-image-preview",
+      model="gemini-nano-banana-3",
       src=inline_requests,
       config={
           'display_name': "inlined-image-requests-job-1",
@@ -1786,7 +1785,7 @@ a [JSONL input file](/docs/batch-api#input-file-images) for large batches (recom
       ]
   
       const inlineBatchJob = await ai.batches.create({
-          model: 'gemini-3-pro-image-preview',
+          model: 'gemini-nano-banana-3',
           src: inlinedRequests,
           config: {
               displayName: 'inlined-image-requests-job-1',
@@ -1897,7 +1896,7 @@ a [JSONL input file](/docs/batch-api#input-file-images) for large batches (recom
   
   BatchJob inlineBatchJob =
       client.batches.create(
-          "gemini-3-pro-image-preview",
+          "gemini-nano-banana-3",
           BatchJobSource.builder().inlinedRequests(inlineRequests).build(),
           CreateBatchJobConfig.builder().displayName("inlined-image-requests-job-1").build());
   
@@ -1980,7 +1979,7 @@ a [JSONL input file](/docs/batch-api#input-file-images) for large batches (recom
           }
       }
   }'
-  curl https://generativelanguage.googleapis.com/v1beta/models/gemini-3-pro-image-preview:batchGenerateContent \
+  curl https://generativelanguage.googleapis.com/v1beta/models/gemini-nano-banana-3:batchGenerateContent \
     -H "x-goog-api-key: $GEMINI_API_KEY" \
     -X POST \
     -H "Content-Type:application/json" \
@@ -2042,7 +2041,7 @@ a [JSONL input file](/docs/batch-api#input-file-images) for large batches (recom
   
   # 2. Create batch job
   file_batch_job = client.batches.create(
-      model="gemini-3-pro-image-preview",
+      model="gemini-nano-banana-3",
       src=uploaded_file.name,
       config={
           'display_name': "file-image-upload-job-1",
@@ -2129,7 +2128,7 @@ a [JSONL input file](/docs/batch-api#input-file-images) for large batches (recom
   
       // 2. Create batch job
       const fileBatchJob = await ai.batches.create({
-          model: 'gemini-3-pro-image-preview',
+          model: 'gemini-nano-banana-3',
           src: uploadedFile.name || '',
           config: {
               displayName: 'file-image-upload-job-1',
@@ -2235,7 +2234,7 @@ a [JSONL input file](/docs/batch-api#input-file-images) for large batches (recom
   // 2. Create batch job
   BatchJob fileBatchJob =
       client.batches.create(
-          "gemini-3-pro-image-preview",
+          "gemini-nano-banana-3",
           BatchJobSource.builder().fileName(uploadedFile.name().get()).build(),
           CreateBatchJobConfig.builder().displayName("file-image-upload-job-1").build());
   System.out.println("Created batch job: " + fileBatchJob.name().orElse(""));
@@ -2295,7 +2294,7 @@ a [JSONL input file](/docs/batch-api#input-file-images) for large batches (recom
           "input_config": { "file_name": "%s" }
       }
   }' "$BATCH_INPUT_FILE"
-  curl https://generativelanguage.googleapis.com/v1beta/models/gemini-3-pro-image-preview:batchGenerateContent \
+  curl https://generativelanguage.googleapis.com/v1beta/models/gemini-nano-banana-3:batchGenerateContent \
     -X POST \
     -H "x-goog-api-key: $GEMINI_API_KEY" \
     -H "Content-Type:application/json" \

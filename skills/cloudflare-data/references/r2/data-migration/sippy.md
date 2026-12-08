@@ -45,7 +45,7 @@ Before getting started, you will need:
 
 - An existing R2 bucket. If you don't already have one, refer to [Create buckets](https://developers.cloudflare.com/r2/buckets/create-buckets/).
 - [API credentials](https://developers.cloudflare.com/r2/data-migration/sippy/#create-credentials-for-storage-providers) for your source object storage bucket.
-- (Wrangler only) Cloudflare R2 Access Key ID and Secret Access Key with read and write permissions. For more information, refer to [Authentication](https://developers.cloudflare.com/r2/api/tokens/).
+- (CLI only) Cloudflare R2 Access Key ID and Secret Access Key with read and write permissions. For more information, refer to [Authentication](https://developers.cloudflare.com/r2/api/tokens/).
 
 ### Enable Sippy via the Dashboard
 
@@ -55,19 +55,43 @@ Before getting started, you will need:
 4. Select **Enable** and enter details for the bucket you would like to migrate objects from. The credentials you enter must have permissions to read from this bucket. Cloudflare also recommends scoping your credentials to only allow reads from this bucket.
 5. Select **Enable**.
 
-### Enable Sippy via Wrangler
+### Enable Sippy via CLI
 
-#### Set up Wrangler
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
 
-To begin, install [`npm` ↗︎](https://docs.npmjs.com/getting-started). Then [install Wrangler, the Developer Platform CLI](https://developers.cloudflare.com/workers/wrangler/install-and-update/).
+Cloudflare CLI
 
-#### Enable Sippy on your R2 bucket
+1. [Install the Cloudflare CLI ( `cf`)](https://developers.cloudflare.com/cf/get-started/) and log in to your Cloudflare account:
 
-Log in to Wrangler with the [`wrangler login` command](https://developers.cloudflare.com/workers/wrangler/commands/general/#login). Then run the [`r2 bucket sippy enable` command](https://developers.cloudflare.com/workers/wrangler/commands/r2/#r2-bucket-sippy-enable):
+   ```sh
+   cf auth login
+   ```
 
-```sh
-npx wrangler r2 bucket sippy enable "<BUCKET_NAME>"
-```
+2. Run [`cf r2 buckets sippy enable`](https://developers.cloudflare.com/r2/reference/cli-commands/#cf-r2-buckets-sippy-enable) with your source provider and R2 destination credentials. For example, to enable Sippy from Amazon S3:
+
+   ```sh
+   cf r2 buckets sippy enable "<BUCKET_NAME>" \
+     --source-provider aws \
+     --source-bucket "<SOURCE_BUCKET>" \
+     --source-region "<AWS_REGION>" \
+     --source-access-key-id "<AWS_ACCESS_KEY_ID>" \
+     --source-secret-access-key "<AWS_SECRET_ACCESS_KEY>" \
+     --destination-provider r2 \
+     --destination-access-key-id "<R2_ACCESS_KEY_ID>" \
+     --destination-secret-access-key "<R2_SECRET_ACCESS_KEY>"
+   ```
+
+For Google Cloud Storage (`gcs`), Azure Blob Storage (`azure`), or S3-compatible providers (`s3`), pass the provider-specific flags listed in [`cf r2 buckets sippy enable`](https://developers.cloudflare.com/r2/reference/cli-commands/#cf-r2-buckets-sippy-enable).
+
+Wrangler
+
+1. Install [`npm` ↗︎](https://docs.npmjs.com/getting-started) and [Wrangler, the Developer Platform CLI](https://developers.cloudflare.com/workers/wrangler/install-and-update/).
+2. Log in to Wrangler with the [`wrangler login` command](https://developers.cloudflare.com/workers/wrangler/commands/general/#login).
+3. Run the [`r2 bucket sippy enable` command](https://developers.cloudflare.com/workers/wrangler/commands/r2/#r2-bucket-sippy-enable):
+
+   ```sh
+   npx wrangler r2 bucket sippy enable "<BUCKET_NAME>"
+   ```
 
 This will prompt you to select between supported object storage providers and lead you through setup.
 
@@ -105,12 +129,32 @@ You can optionally select a time window to query. This defaults to the last 24 h
 3. Switch to the **Settings** tab and scroll down to the **On Demand Migration** card.
 4. Press **Disable**.
 
-### Wrangler
+### CLI
 
-To disable Sippy, run the [`r2 bucket sippy disable` command](https://developers.cloudflare.com/workers/wrangler/commands/r2/#r2-bucket-sippy-disable):
+To disable Sippy, run:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
 
 ```sh
+cf r2 buckets sippy disable "<BUCKET_NAME>"
+```
+
+Wrangler
+
+npmyarnpnpm
+
+```
 npx wrangler r2 bucket sippy disable "<BUCKET_NAME>"
+```
+
+```
+yarn wrangler r2 bucket sippy disable "<BUCKET_NAME>"
+```
+
+```
+pnpm wrangler r2 bucket sippy disable "<BUCKET_NAME>"
 ```
 
 ### API
@@ -182,7 +226,7 @@ To create credentials with the correct permissions:
 4. Go to the **Keys** tab of the service account you created.
 5. Select **Add Key** > **Create a new key** and download the JSON key file.
 
-You can now use this JSON key file when enabling Sippy via Wrangler or API.
+You can now use this JSON key file when enabling Sippy via the CLI or API.
 
 ### Azure Blob Storage
 
@@ -230,5 +274,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/r2/data-migration/sippy/#page","headline":"Sippy","description":"Incrementally migrate objects to R2 on-demand as they are requested, reducing egress fees.","url":"https://developers.cloudflare.com/r2/data-migration/sippy/","inLanguage":"en","image":"https://developers.cloudflare.com/r2/data-migration/sippy/og.png?v=f55250f93d5de1ee","dateModified":"2026-09-18","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/r2/data-migration/sippy/#page","headline":"Sippy","description":"Incrementally migrate objects to R2 on-demand as they are requested, reducing egress fees.","url":"https://developers.cloudflare.com/r2/data-migration/sippy/","inLanguage":"en","image":"https://developers.cloudflare.com/r2/data-migration/sippy/og.png?v=f55250f93d5de1ee","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

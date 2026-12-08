@@ -71,7 +71,7 @@ Available selectors
 - <a href="#detected-protocol">Detected Protocol</a>
 - <a href="#protocol">Protocol</a>
 - <a href="#proxy-endpoint">Proxy Endpoint</a>
-- <a href="#security-risks">Security Risks</a>
+- <a href="#security-categories">Security Risks</a>
 - <a href="#sni">SNI</a>
 - <a href="#sni-domain">SNI Domain</a>
 - <a href="#source-continent">Source Continent IP Geolocation</a>
@@ -95,6 +95,17 @@ Available selectors
 **Device Posture**
 
 - <a href="#device-posture">Passed Device Posture Checks</a>
+
+**Device attributes**
+
+- <a href="#device-attributes">Device OS</a>
+- <a href="#device-attributes">Device Name</a>
+- <a href="#device-attributes">Device Serial Number</a>
+- <a href="#device-attributes">Device ID</a>
+- <a href="#device-attributes">Device Manufacturer</a>
+- <a href="#device-attributes">Device Model</a>
+- <a href="#device-attributes">Device Client Version</a>
+- <a href="#device-attributes">Device Tag</a>
 
 </details>
 
@@ -131,7 +142,7 @@ Available selectors
 - <a href="#detected-protocol">Detected Protocol</a>
 - <a href="#protocol">Protocol</a>
 - <a href="#proxy-endpoint">Proxy Endpoint</a>
-- <a href="#security-risks">Security Risks</a>
+- <a href="#security-categories">Security Risks</a>
 - <a href="#sni">SNI</a>
 - <a href="#sni-domain">SNI Domain</a>
 - <a href="#source-continent">Source Continent IP Geolocation</a>
@@ -155,6 +166,17 @@ Available selectors
 **Device Posture**
 
 - <a href="#device-posture">Passed Device Posture Checks</a>
+
+**Device attributes**
+
+- <a href="#device-attributes">Device OS</a>
+- <a href="#device-attributes">Device Name</a>
+- <a href="#device-attributes">Device Serial Number</a>
+- <a href="#device-attributes">Device ID</a>
+- <a href="#device-attributes">Device Manufacturer</a>
+- <a href="#device-attributes">Device Model</a>
+- <a href="#device-attributes">Device Client Version</a>
+- <a href="#device-attributes">Device Tag</a>
 
 </details>
 
@@ -264,6 +286,17 @@ Available selectors
 
 - <a href="#device-posture">Passed Device Posture Checks</a>
 
+**Device attributes**
+
+- <a href="#device-attributes">Device OS</a>
+- <a href="#device-attributes">Device Name</a>
+- <a href="#device-attributes">Device Serial Number</a>
+- <a href="#device-attributes">Device ID</a>
+- <a href="#device-attributes">Device Manufacturer</a>
+- <a href="#device-attributes">Device Model</a>
+- <a href="#device-attributes">Device Client Version</a>
+- <a href="#device-attributes">Device Tag</a>
+
 </details>
 
 Policies with Network Override actions override traffic directed to or coming from certain IPv4/IPv6 addresses or ports. Destination IPs can be public IPs or private IPs connected to your Zero Trust network. For example, the following configuration overrides traffic sent to a public IP with a private IP based on a user's identity:
@@ -281,6 +314,8 @@ If the override destination IP is unreachable, Gateway still rewrites the destin
 Gateway will only log successful override connections in your [network logs](https://developers.cloudflare.com/cloudflare-one/insights/logs/dashboard-logs/gateway-logs/#network-logs).
 
 ## Selectors
+
+Use the [shared selector names](https://developers.cloudflare.com/cloudflare-one/traffic-controls/expression-syntax/#selector-names) when creating or updating expressions. Existing expressions using legacy names remain supported.
 
 Gateway matches network traffic against the following selectors, or criteria.
 
@@ -316,7 +351,7 @@ Whether the current session is running inside [Remote Browser Isolation](https:/
 
 | UI name | API example |
 | --- | --- |
-| Browser Isolation | `net.is_isolated == true` |
+| Browser Isolation | `is_isolated == true` |
 
 ### Content Categories
 
@@ -324,7 +359,7 @@ Applications within a specific [security category](https://developers.cloudflare
 
 | UI name | API example |
 | --- | --- |
-| Content Categories | `any(net.fqdn.content_category[*] in {1})` |
+| Content Categories | `any(content_categories[*] in {1})` |
 
 ### Destination Continent
 
@@ -342,7 +377,7 @@ The continent where the request is destined. Geolocation is determined from the 
 
 | UI name | API example |
 | --- | --- |
-| Destination Continent IP Geolocation | `net.dst.geo.continent == "EU"` |
+| Destination Continent IP Geolocation | `ip.dst.continent == "EU"` |
 
 ### Destination Country
 
@@ -350,7 +385,7 @@ The country that the request is destined for. Geolocation is determined from the
 
 | UI name | API example |
 | --- | --- |
-| Destination Country IP Geolocation | `net.dst.geo.country == "RU"` |
+| Destination Country IP Geolocation | `ip.dst.country == "RU"` |
 
 ### Destination IP
 
@@ -358,7 +393,7 @@ The IP address of the request's target.
 
 | UI name | API example |
 | --- | --- |
-| Destination IP | `any(net.dst.ip[*] in {10.0.0.0/8})` |
+| Destination IP | `ip.dst in {198.51.100.0/24}` |
 
 ### Destination Port
 
@@ -376,9 +411,34 @@ The inferred network protocol based on Cloudflare's [protocol detection](https:/
 | --- | --- |
 | Detected Protocol | `net.protocol.detection == "ssh"` |
 
+### Device attributes
+
+Use device attributes to target devices directly, without creating a posture check. These selectors match information about enrolled Cloudflare One Clients, including administrator-assigned tags.
+
+The **Device attributes** group includes the following selectors:
+
+| UI name | API example |
+| --- | --- |
+| Device OS | `device.os.type == "windows"` |
+| Device Name | `device.name == "kiosk-01"` |
+| Device Serial Number | `device.serial_number in {"ABC123" "DEF456"}` |
+| Device ID | `device.id == "6d48997c-a1ec-4b16-b42e-d43ab4d071d1"` |
+| Device Manufacturer | `device.manufacturer == "Acme"` |
+| Device Model | `device.model == "Model One"` |
+| Device Client Version | `device.client_version >= "2026.1.0"` |
+| Device Tag | `device.tags["device-type"] == "kiosk"` |
+
+You can [tag devices](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/#tag-devices) with key-value pairs and use **Device Tag** to apply policies to those groups.
+
+To match an OS version, select one **Device OS** and select **Add version**. For supported operators, OS-specific version fields, and matching behavior, refer to [Device attributes](https://developers.cloudflare.com/cloudflare-one/traffic-controls/device-attributes/).
+
+When using the API or Terraform, put device attribute expressions in `identity`.
+
 ### Device Posture
 
 With the Device Posture selector, admins can use signals from end-user devices to secure access to their internal and external resources. For example, a security admin can choose to limit all access to internal applications based on whether specific software is installed on a device and/or if the device or software are configured in a particular way.
+
+To match OS, hostname, serial number, physical-device ID, hardware, or client version without a posture check, use [device attribute selectors](https://developers.cloudflare.com/cloudflare-one/traffic-controls/device-attributes/). Continue to use posture checks for device health requirements.
 
 For more information on device posture checks, refer to [Device posture](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/).
 
@@ -396,7 +456,7 @@ The protocol used to send the packet.
 
 Note
 
-To enable Gateway filtering on TCP and UDP, go to **Traffic policies** > **Traffic settings** > **Allow Secure Web Gateway to proxy traffic**. Network policies apply to all enabled protocols unless you use the **Protocol** selector within a policy.
+To enable Gateway filtering on TCP and UDP, go to **Traffic controls** > **Traffic settings** > **Allow Secure Web Gateway to proxy traffic**. Network policies apply to all enabled protocols unless you use the **Protocol** selector within a policy.
 
 ### Proxy Endpoint
 
@@ -412,7 +472,7 @@ Applications within a specific [security category](https://developers.cloudflare
 
 | UI name | API example |
 | --- | --- |
-| Security Categories | `any(net.fqdn.security_category[*] in {1})` |
+| Security Categories | `any(security_categories[*] in {1})` |
 
 ### SNI
 
@@ -452,7 +512,7 @@ Geolocation is determined from the device's public IP address (typically assigne
 
 | UI name | API example |
 | --- | --- |
-| Source Continent IP Geolocation | `net.src.geo.continent == "North America"` |
+| Source Continent IP Geolocation | `ip.src.continent == "North America"` |
 
 ### Source Country
 
@@ -462,7 +522,7 @@ Geolocation is determined from the device's public IP address (typically assigne
 
 | UI name | API example |
 | --- | --- |
-| Source Country IP Geolocation | `net.src.geo.country == "RU"` |
+| Source Country IP Geolocation | `ip.src.country == "RU"` |
 
 ### Source Internal IP
 
@@ -470,7 +530,7 @@ Use this selector to apply network policies to a private IP address, assigned by
 
 | UI name | API example |
 | --- | --- |
-| Source Internal IP | `net.src.internal_src_ip == "192.168.86.0/27"` |
+| Source Internal IP | `ip.src_internal == "192.168.86.0/27"` |
 
 ### Source IP
 
@@ -478,7 +538,7 @@ The originating IP address or addresses of a device proxied by Gateway.
 
 | UI name | API example |
 | --- | --- |
-| Source IP | `net.src.ip[*] in {10.0.0.0/8}` |
+| Source IP | `ip.src[*] in {10.0.0.0/8}` |
 
 ### Source Port
 
@@ -494,7 +554,7 @@ The method used to off-ramp traffic from Cloudflare. Use this selector to apply 
 
 | UI name | API example |
 | --- | --- |
-| Traffic Destination | `net.offramp.type == "internet"` |
+| Traffic Destination | `offramp.type == "internet"` |
 
 Available values: `internet` (Internet), `cloudflare_wan` (Cloudflare WAN), `cloudflare_tunnel` (Cloudflare Tunnel), `device_client` (Cloudflare One Client), `mesh` (Mesh).
 
@@ -504,7 +564,7 @@ The method used to on-ramp traffic to Cloudflare. Use this selector to apply pol
 
 | UI name | API example |
 | --- | --- |
-| Traffic Source | `net.onramp.type == "device_client"` |
+| Traffic Source | `onramp.type == "device_client"` |
 
 Available values: `device_client` (Device client), `mesh` (Mesh), `cloudflare_wan` (Cloudflare WAN), `clientless_rdp` (Clientless RDP), `proxy_endpoint` (Proxy endpoint), `agentless_biso` (Clientless Browser Isolation), `mcp_portal` (MCP portal).
 
@@ -527,7 +587,7 @@ Use this selector to match all traffic routed through a specific [Virtual Networ
 
 | UI name | API example |
 | --- | --- |
-| Virtual Network | `net.vnet_id == "957fc748-591a-e96s-a15d-1j90204a7923"` |
+| Virtual Network | `vnet.id == "957fc748-591a-e96s-a15d-1j90204a7923"` |
 
 ## Comparison operators
 
@@ -590,5 +650,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/#page","headline":"Network policies","description":"Configure Network policies in Gateway.","url":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/og.png?v=d73f56786cd3663f","dateModified":"2026-10-12","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Geolocation"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/#page","headline":"Network policies","description":"Configure Network policies in Gateway.","url":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/og.png?v=d73f56786cd3663f","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Geolocation"]}
 ```

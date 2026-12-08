@@ -233,16 +233,19 @@ The headers are sent with every request, including the SSE stream, and are store
 
 ### URL security
 
-MCP server URLs are validated before connection to prevent Server-Side Request Forgery (SSRF). The following URL targets are blocked:
+The client checks MCP server URLs before connecting to prevent Server-Side Request Forgery (SSRF). It checks every request it sends with the same rules: MCP messages, the SSE stream, OAuth discovery and token requests, and each redirect it follows, up to 20. It refuses:
 
-- Private/internal IP ranges (RFC 1918: `10.x`, `172.16-31.x`, `192.168.x`)
-- Unspecified addresses ( `0.0.0.0`, `[::]`)
-- Link-local addresses ( `169.254.x`, `fe80::`)
-- IPv6 unique-local addresses ( `fc00::/7`)
-- IPv4-mapped IPv6 addresses that resolve to private ranges (for example, `[::ffff:10.0.0.1]`)
-- Cloud metadata endpoints ( `metadata.google.internal`)
+- URLs that are not `http` or `https`, or that carry a username or password
+- Private and reserved IPv4 ranges: `0.0.0.0/8`, `10.0.0.0/8`, `100.64.0.0/10` (carrier-grade NAT), `169.254.0.0/16` (link-local, including cloud metadata), `172.16.0.0/12`, `192.0.0.0/24`, `192.168.0.0/16`, `198.18.0.0/15`, and `224.0.0.0/3` (multicast and reserved)
+- The same IPv4 ranges written as IPv6: IPv4-mapped, NAT64 `64:ff9b::/96`, and 6to4 `2002::/16`. IPv4-compatible addresses ( `::/96`) are all refused.
+- IPv6 unspecified ( `::`), unique-local ( `fc00::/7`), link-local ( `fe80::/10`), site-local ( `fec0::/10`), and multicast ( `ff00::/8`)
+- Names ending in `.internal`
 
-Loopback addresses (`localhost`, `127.x.x.x`, `[::1]`) are **allowed** for local development.
+Loopback is allowed for local development: `localhost`, names ending in `.localhost`, `127.0.0.0/8`, and `[::1]`.
+
+A refused URL throws an error whose message starts with `Blocked URL:`.
+
+The check reads the URL only and does not resolve DNS. Deployed Workers cannot reach private networks, so the check matters most in local development and in other runtimes.
 
 ### Return value
 
@@ -1838,5 +1841,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/model-context-protocol/apis/client-api/#page","headline":"MCP Client","description":"Connect Agents to external MCP servers to use their tools, resources, and prompts over the Model Context Protocol.","url":"https://developers.cloudflare.com/agents/model-context-protocol/apis/client-api/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/model-context-protocol/apis/client-api/og.png?v=d89668f9eb52cec9","dateModified":"2026-11-21","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["MCP"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/model-context-protocol/apis/client-api/#page","headline":"MCP Client","description":"Connect Agents to external MCP servers to use their tools, resources, and prompts over the Model Context Protocol.","url":"https://developers.cloudflare.com/agents/model-context-protocol/apis/client-api/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/model-context-protocol/apis/client-api/og.png?v=d89668f9eb52cec9","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["MCP"]}
 ```

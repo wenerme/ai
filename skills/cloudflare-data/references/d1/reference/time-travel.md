@@ -29,7 +29,7 @@ Support for Time Travel
 
 Databases using D1's [new storage subsystem ↗︎](https://blog.cloudflare.com/d1-turning-it-up-to-11/) can use Time Travel. Time Travel replaces the [snapshot-based backups](https://developers.cloudflare.com/d1/reference/backups/) used for legacy alpha databases.
 
-To understand which storage subsystem your database uses, run `wrangler d1 info YOUR_DATABASE` and inspect the `version` field in the output. Databases with `version: production` support the new Time Travel API. Databases with `version: alpha` only support the older, snapshot-based backup API.
+To understand which storage subsystem your database uses, run `cf d1 get <DATABASE_ID> --fields version` (or `wrangler d1 info YOUR_DATABASE`) and inspect the `version` field in the output. Databases with `version: production` support the Time Travel API. Databases with `version: alpha` only support the older, snapshot-based backup API.
 
 ## Bookmarks
 
@@ -39,7 +39,7 @@ Time Travel leverages D1's concept of a bookmark to restore to a point in time.
 - Restoring a database to a specific bookmark does not remove or delete older bookmarks. For example, if you restore to a bookmark representing the state of your database 10 minutes ago, and determine that you needed to restore to an earlier point in time, you can still do so.
 - Bookmarks are lexicographically sortable. Sorting orders a list of bookmarks from oldest-to-newest.
 - Bookmarks can be derived from a [Unix timestamp ↗︎](https://en.wikipedia.org/wiki/Unix_time) (seconds since Jan 1st, 1970), and conversion between a specific timestamp and a bookmark is deterministic (stable).
-- Bookmarks can advance due to Cloudflare internal maintenance events, such as instance restarts or storage checkpointing, without any SQL writes from your application. A newer current bookmark does not mean your data changed. To verify data state, compare row counts or use `wrangler d1 time-travel info` with a specific past timestamp.
+- Bookmarks can advance due to Cloudflare internal maintenance events, such as instance restarts or storage checkpointing, without any SQL writes from your application. A newer current bookmark does not mean your data changed. To verify data state, compare row counts or check a specific past timestamp with `cf d1 time-travel get-bookmark` or `wrangler d1 time-travel info`.
 
 Bookmarks are also leveraged by [Sessions API](https://developers.cloudflare.com/d1/best-practices/read-replication/#use-sessions-api) to ensure sequential consistency within a Session.
 
@@ -52,12 +52,41 @@ Time Travel supports two timestamp formats:
 
 ## Requirements
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+- The [Cloudflare CLI ( `cf`)](https://developers.cloudflare.com/cf/get-started/) installed and authenticated.
+- A database on D1's production backend. You can check whether a database is using this backend with `cf d1 get <DATABASE_ID> --fields version` – the output shows `"version": "production"`.
+
+Wrangler
+
 - [`Wrangler`](https://developers.cloudflare.com/workers/wrangler/install-and-update/) `v3.4.0` or later installed to use Time Travel commands.
-- A database on D1's production backend. You can check whether a database is using this backend via `wrangler d1 info DB_NAME` - the output show `version: production`.
+- A database on D1's production backend. You can check whether a database is using this backend via `wrangler d1 info DB_NAME` – the output shows `version: production`.
 
 ## Retrieve a bookmark
 
-You can retrieve a bookmark for the current timestamp by calling the `d1 info` command, which defaults to returning the current bookmark:
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+You can retrieve the current bookmark by running `cf d1 time-travel get-bookmark` with your database ID:
+
+```sh
+cf d1 time-travel get-bookmark <DATABASE_ID>
+```
+
+To retrieve the nearest bookmark at or before a specific point in time, pass `--timestamp` with an ISO 8601 timestamp:
+
+*Using an ISO 8601 timestampsh*
+
+```sh
+cf d1 time-travel get-bookmark <DATABASE_ID> --timestamp "2023-07-09T17:31:11+00:00"
+```
+
+Wrangler
+
+You can retrieve a bookmark for the current timestamp by calling `wrangler d1 time-travel info`, which defaults to returning the current bookmark:
 
 ```sh
 wrangler d1 time-travel info YOUR_DATABASE
@@ -86,6 +115,24 @@ Caution
 
 Restoring a database to a specific point-in-time is a *destructive* operation, and overwrites the database in place. In the future, D1 will support branching & cloning databases using Time Travel.
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Pass either `--timestamp` (an ISO 8601 timestamp) or `--bookmark`:
+
+```sh
+cf d1 time-travel restore <DATABASE_ID> --timestamp "2023-07-09T17:31:11+00:00"
+```
+
+```sh
+cf d1 time-travel restore <DATABASE_ID> --bookmark <BOOKMARK>
+```
+
+Pass `--force` (`-f`) to skip the interactive confirmation prompt in scripts or CI.
+
+Wrangler
+
 ```sh
 wrangler d1 time-travel restore YOUR_DATABASE --timestamp=UNIX_TIMESTAMP
 ```
@@ -113,10 +160,28 @@ Note that:
 
 You can undo a restore by:
 
-- Taking note of the previous bookmark returned as part of a `wrangler d1 time-travel restore` operation
+- Taking note of the previous bookmark returned as part of the restore operation.
 - Restoring directly to a bookmark in the past, prior to your last restore.
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+To fetch a bookmark for a point in time before your restore, then restore to it:
+
+```sh
+cf d1 time-travel get-bookmark <DATABASE_ID> --timestamp "2023-07-09T17:31:11+00:00"
+```
+
+```sh
+cf d1 time-travel restore <DATABASE_ID> --bookmark <PREVIOUS_BOOKMARK>
+```
+
+Wrangler
+
 To fetch a bookmark from an earlier state:
+
+*Get a historical bookmarksh*
 
 ```sh
 wrangler d1 time-travel info YOUR_DATABASE
@@ -150,5 +215,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/d1/reference/time-travel/#page","headline":"Time Travel and backups","description":"Restore a D1 database within your plan's retention window.","url":"https://developers.cloudflare.com/d1/reference/time-travel/","inLanguage":"en","image":"https://developers.cloudflare.com/d1/reference/time-travel/og.png?v=ffc54a7087c55964","dateModified":"2026-11-20","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/d1/reference/time-travel/#page","headline":"Time Travel and backups","description":"Restore a D1 database within your plan's retention window.","url":"https://developers.cloudflare.com/d1/reference/time-travel/","inLanguage":"en","image":"https://developers.cloudflare.com/d1/reference/time-travel/og.png?v=ffc54a7087c55964","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

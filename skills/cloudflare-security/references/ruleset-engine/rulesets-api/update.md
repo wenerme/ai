@@ -80,7 +80,6 @@ At least one of the following <a href="https://developers.cloudflare.com/fundame
 - <code>Account WAF Write</code>
 - <code>Account Rulesets Write</code>
 - <code>Logs Write</code>
-- <code>Logs Write</code>
 
 </details>
 
@@ -170,7 +169,6 @@ At least one of the following <a href="https://developers.cloudflare.com/fundame
 - <code>Zone WAF Write</code>
 - <code>Account WAF Write</code>
 - <code>Account Rulesets Write</code>
-- <code>Logs Write</code>
 - <code>Logs Write</code>
 
 </details>
@@ -272,7 +270,6 @@ At least one of the following <a href="https://developers.cloudflare.com/fundame
 - <code>Zone WAF Write</code>
 - <code>Account WAF Write</code>
 - <code>Account Rulesets Write</code>
-- <code>Logs Write</code>
 - <code>Logs Write</code>
 
 </details>

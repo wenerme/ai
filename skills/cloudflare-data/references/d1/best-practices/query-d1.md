@@ -4,7 +4,7 @@ agent:
   endpoint: "https://developers.cloudflare.com/.well-known/search?q={query}"
   method: "GET"
   documentation: "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"
-description: Query D1 using SQL statements through the Workers Binding API, REST API, or Wrangler commands.
+description: Query D1 using SQL statements through the Workers Binding API, REST API, Cloudflare CLI (cf), or Wrangler.
 title: Query a database
 image: https://developers.cloudflare.com/d1/best-practices/query-d1/og.png?v=67e4ddfcb5c96c26
 ---
@@ -23,11 +23,11 @@ There are a number of ways you can interact with a D1 database:
 
 1. Using [D1 Workers Binding API](https://developers.cloudflare.com/d1/worker-api/) in your code.
 2. Using [D1 REST API](https://developers.cloudflare.com/api/resources/d1/subresources/database/methods/create/).
-3. Using [D1 Wrangler commands](https://developers.cloudflare.com/d1/wrangler-commands/).
+3. Using [D1 CLI commands](https://developers.cloudflare.com/d1/cli-commands/) ( `cf` or Wrangler).
 
 ## Use SQL to query D1
 
-D1 understands SQLite semantics, which allows you to query a database using SQL statements via Workers BindingAPI or REST API (including Wrangler commands). Refer to [D1 SQL API](https://developers.cloudflare.com/d1/sql-api/sql-statements/) to learn more about supported SQL statements.
+D1 understands SQLite semantics, which allows you to query a database using SQL statements via the Workers Binding API, REST API, or CLI commands (`cf` or Wrangler). For more information on supported SQL statements, refer to [D1 SQL API](https://developers.cloudflare.com/d1/sql-api/sql-statements/).
 
 ### Use foreign key relationships
 
@@ -119,9 +119,27 @@ REST API primarily interacts with the control plane, and allows you to create/ma
 
 Refer to [D1 REST API](https://developers.cloudflare.com/api/resources/d1/subresources/database/methods/create/) for D1 REST API documentation.
 
-## Query D1 with Wrangler commands
+## Query D1 with CLI commands
 
-You can use Wrangler commands to query a D1 database. Note that Wrangler commands use REST APIs to perform its operations.
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+You can use the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/) to query a D1 database by its UUID (returned by `cf d1 list`):
+
+```sh
+cf d1 query <DATABASE_ID> --sql "SELECT * FROM Customers"
+```
+
+`cf d1 query` targets your remote Cloudflare database by default. To query a local development database instead, use `cf d1 raw` with `--local`:
+
+```sh
+cf d1 raw <DATABASE_ID> --sql "SELECT * FROM Customers" --local
+```
+
+Wrangler
+
+You can use Wrangler commands to query a D1 database. Note that Wrangler commands use REST APIs to perform their operations.
 
 ```sh
 npx wrangler d1 execute prod-d1-tutorial --command="SELECT * FROM Customers"
@@ -227,5 +245,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/d1/best-practices/query-d1/#page","headline":"Query a database","description":"Query D1 using SQL statements through the Workers Binding API, REST API, or Wrangler commands.","url":"https://developers.cloudflare.com/d1/best-practices/query-d1/","inLanguage":"en","image":"https://developers.cloudflare.com/d1/best-practices/query-d1/og.png?v=67e4ddfcb5c96c26","dateModified":"2026-11-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/d1/best-practices/query-d1/#page","headline":"Query a database","description":"Query D1 using SQL statements through the Workers Binding API, REST API, Cloudflare CLI (cf), or Wrangler.","url":"https://developers.cloudflare.com/d1/best-practices/query-d1/","inLanguage":"en","image":"https://developers.cloudflare.com/d1/best-practices/query-d1/og.png?v=67e4ddfcb5c96c26","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

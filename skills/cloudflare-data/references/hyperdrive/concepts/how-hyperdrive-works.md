@@ -65,14 +65,43 @@ If your Worker makes **multiple sequential queries** per request, use [Placement
 
 If your Worker makes only one query per request, placement does not improve end-to-end latency. The total round-trip time is the same whether it happens near the user or near the database.
 
-*wrangler.jsoncjsonc*
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "my-worker",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	placement: {
+  		// Match your database region, for example "gcp:us-east4" or "azure:eastus"
+  		region: "aws:us-east-1",
+  	},
+  },
+});
+```
+
+Wrangler
 
 ```jsonc
 {
 	"placement": {
-		"region": "aws:us-east-1", // Match your database region, for example "gcp:us-east4" or "azure:eastus"
-	},
+		"region": "aws:us-east-1" // Match your database region, for example "gcp:us-east4" or "azure:eastus"
+	}
 }
+```
+
+```toml
+[placement]
+region = "aws:us-east-1"
 ```
 
 ### 3. Query Caching

@@ -100,13 +100,13 @@ Content type: `application/json`
 
     `maxLength: 20971520`, `format: uri`
 
-- `model: optional string or "gpt-image-1.5" or "gpt-image-2" or "gpt-image-2-2026-04-21" or 9 more or null (default: "gpt-image-2.5-sunburst")`
+- `model: optional string or "gpt-image-1.5" or "gpt-image-2" or "gpt-image-2-2026-04-21" or 9 more or null (default: "gpt-image-2.6-sunburst")`
 
   The GPT image model to use for image editing, including `gpt-image-2`, its dated
   snapshot `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
   `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
   `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`, and `gpt-image-2.6-flare`.
-  Defaults to `gpt-image-2.5-sunburst`.
+  Defaults to `gpt-image-2.6-sunburst`.
 
   `gpt-image-1` was shut down on October 23, 2026. Use
   `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
@@ -119,7 +119,7 @@ Content type: `application/json`
     snapshot `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,
     `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`,
     `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`, and `gpt-image-2.6-flare`.
-    Defaults to `gpt-image-2.5-sunburst`.
+    Defaults to `gpt-image-2.6-sunburst`.
 
     `gpt-image-1` was shut down on October 23, 2026. Use
     `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.
@@ -275,7 +275,7 @@ Content type: `application/json`
 
 ### Returns
 
-- `ImagesResponse object { created, background, data, 6 more }`
+- `ImagesResponse object { created, background, data, 7 more }`
 
   The response from the image generation endpoint.
 
@@ -310,6 +310,10 @@ Content type: `application/json`
       The URL of the generated image when `response_format` is set to `url` for models that support that parameter. Unsupported for GPT image models.
 
       `format: uri`
+
+  - `model: optional string`
+
+    The image model ID for this request. For some model names, the API returns a dated version. For example, requesting `gpt-image-2` returns `gpt-image-2-2026-04-21`. Otherwise, the API returns the requested model ID or the endpoint’s default model ID.
 
   - `output_format: optional "png" or "webp" or "jpeg" or 2 more`
 
@@ -445,6 +449,7 @@ curl https://api.openai.com/v1/images/edits \
       "url": "https://example.com"
     }
   ],
+  "model": "string",
   "output_format": "png",
   "quality": "low",
   "safety_identifier": "safety_identifier",

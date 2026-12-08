@@ -140,7 +140,7 @@ Multi-GPU training uses the GPUs of one machine. Training across several machine
 
 AMD GPU training uses a PyTorch ROCm build with the standard `device=0` or `device=cuda:0` syntax. See the [AMD integration guide](../integrations/amd.md) for ROCm installation, multi-GPU training, AMP notes, and [MIGraphX inference](../integrations/amd.md#export-and-inference-with-migraphx) of exported models.
 
-Intel GPU training uses `device=xpu:0`, or multiple XPU IDs with a PyTorch build that provides XCCL.
+Intel GPU training uses `device=xpu:0`, or multiple XPU IDs with a PyTorch build that provides XCCL. To run trained models on Intel CPUs, GPUs, and NPUs, export them to [OpenVINO](../integrations/openvino.md); the [inference devices table](predict.md#inference-devices) lists the `device` names per format.
 
 ### Huawei Ascend NPU Training
 
@@ -443,17 +443,17 @@ After running this script, you will need to sign in to your ClearML account on t
 
 ### TensorBoard
 
-[TensorBoard](https://www.tensorflow.org/tensorboard) is a visualization toolkit for [TensorFlow](https://www.ultralytics.com/glossary/tensorflow). It allows you to visualize your TensorFlow graph, plot quantitative metrics about the execution of your graph, and show additional data like images that pass through it.
+[TensorBoard](https://www.tensorflow.org/tensorboard) is a visualization toolkit for [TensorFlow](https://www.ultralytics.com/glossary/tensorflow).
 
 To use TensorBoard in [Google Colab](https://colab.research.google.com/github/ultralytics/ultralytics/blob/main/examples/tutorial.ipynb):
 
 !!! example
 
-    === "CLI"
+    === "Python"
 
-        ```bash
+        ```python
         %load_ext tensorboard
-        tensorboard --logdir ultralytics/runs # replace with 'runs' directory
+        %tensorboard --logdir runs
         ```
 
 To use TensorBoard locally, run the command below and view results at `localhost:6006`.
@@ -463,7 +463,7 @@ To use TensorBoard locally, run the command below and view results at `localhost
     === "CLI"
 
         ```bash
-        tensorboard --logdir ultralytics/runs # replace with 'runs' directory
+        tensorboard --logdir runs
         ```
 
 This will load TensorBoard and direct it to the directory where your training logs are saved.

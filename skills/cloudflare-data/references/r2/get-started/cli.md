@@ -4,7 +4,7 @@ agent:
   endpoint: "https://developers.cloudflare.com/.well-known/search?q={query}"
   method: "GET"
   documentation: "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"
-description: Use R2 from the command line with Wrangler, rclone, or AWS CLI.
+description: Use R2 from the command line with the Cloudflare CLI (cf), Wrangler, rclone, or AWS CLI.
 title: CLI
 image: https://developers.cloudflare.com/r2/get-started/cli/og.png?v=c663f462045ff419
 ---
@@ -21,13 +21,38 @@ Manage R2 buckets and objects directly from your terminal. Use CLI tools to auto
 
 | Tool | Best for |
 | --- | --- |
-| [Wrangler](https://developers.cloudflare.com/workers/wrangler/) | Single object operations and managing bucket settings with minimal setup |
+| [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/) | Single object operations, bucket management, and R2 automation with minimal setup |
+| [Wrangler](https://developers.cloudflare.com/workers/wrangler/) | Single object operations and managing bucket settings in existing Wrangler projects |
 | [rclone](https://developers.cloudflare.com/r2/examples/rclone/) | Bulk object operations, migrations, and syncing directories |
 | [AWS CLI](https://developers.cloudflare.com/r2/examples/aws/aws-cli/) | Existing AWS workflows or familiarity with AWS CLI |
 
 ## 1. Create a bucket
 
 A bucket stores your objects in R2. To create a new R2 bucket:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+1. Log in to your Cloudflare account:
+
+   ```sh
+   cf auth login
+   ```
+
+2. Create a bucket named `my-bucket`:
+
+   ```sh
+   cf r2 buckets create --name my-bucket
+   ```
+
+3. Verify the bucket was created:
+
+   ```sh
+   cf r2 buckets list
+   ```
+
+Wrangler
 
 1. Log in to your Cloudflare account:
 
@@ -48,15 +73,15 @@ A bucket stores your objects in R2. To create a new R2 bucket:
    npx wrangler r2 bucket list
    ```
 
-1) In the Cloudflare Dashboard, go to **R2 object storage**. [Go to **Overview** ↗](https://dash.cloudflare.com/?to=/:account/r2/overview)
+1) In the Cloudflare dashboard, go to **R2 object storage**. [Go to **Overview** ↗](https://dash.cloudflare.com/?to=/:account/r2/overview)
 2) Select **Create bucket**.
 3) Enter a name for your bucket.
-4) Select a [location](https://developers.cloudflare.com/r2/reference/data-location) for your bucket and a [default storage class](https://developers.cloudflare.com/r2/buckets/storage-classes/).
+4) Select a [location](https://developers.cloudflare.com/r2/reference/data-location/) for your bucket and a [default storage class](https://developers.cloudflare.com/r2/buckets/storage-classes/).
 5) Select **Create bucket**.
 
 ## 2. Generate API credentials
 
-CLI tools that use the S3 API ([AWS CLI](https://developers.cloudflare.com/r2/examples/aws/aws-cli/), [rclone](https://developers.cloudflare.com/r2/examples/rclone/)) require an Access Key ID and Secret Access Key. If you are using [Wrangler](https://developers.cloudflare.com/workers/wrangler/), you can skip this step.
+CLI tools that use the S3 API ([AWS CLI](https://developers.cloudflare.com/r2/examples/aws/aws-cli/), [rclone](https://developers.cloudflare.com/r2/examples/rclone/)) require an Access Key ID and Secret Access Key. If you are using the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/) or [Wrangler](https://developers.cloudflare.com/workers/wrangler/), you can skip this step.
 
 1. In the Cloudflare dashboard, go to **R2**.
 2. Select **Manage R2 API tokens**.
@@ -67,7 +92,16 @@ CLI tools that use the S3 API ([AWS CLI](https://developers.cloudflare.com/r2/ex
 
 ## 3. Set up a CLI tool
 
-[Wrangler](https://developers.cloudflare.com/r2/reference/wrangler-commands/) is the Cloudflare Workers CLI. It authenticates with your Cloudflare account directly, so no API credentials needed.
+The [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/r2/reference/cli-commands/) authenticates with your Cloudflare account directly, so no S3 API credentials are needed.
+
+1. [Install the Cloudflare CLI ( `cf`)](https://developers.cloudflare.com/cf/get-started/).
+2. Log in to your Cloudflare account:
+
+   ```sh
+   cf auth login
+   ```
+
+[Wrangler](https://developers.cloudflare.com/r2/reference/cli-commands/) is the Cloudflare Workers CLI. It authenticates with your Cloudflare account directly, so no API credentials are needed.
 
 1. Install Wrangler:npmyarnpnpmbun
 
@@ -136,13 +170,26 @@ echo 'Hello, R2!' > myfile.txt
 
 ```sh
 # Upload myfile.txt to my-bucket
+cf r2 objects put myfile.txt --bucket-name my-bucket --file ./myfile.txt
+
+# Download myfile.txt and save it as downloaded.txt
+cf r2 objects get myfile.txt --bucket-name my-bucket > downloaded.txt
+
+# List all objects in my-bucket
+cf r2 objects list --bucket-name my-bucket
+```
+
+Refer to the [R2 CLI commands](https://developers.cloudflare.com/r2/reference/cli-commands/) for all available operations.
+
+```sh
+# Upload myfile.txt to my-bucket
 wrangler r2 object put my-bucket/myfile.txt --file ./myfile.txt
 
 # Download myfile.txt and save it as downloaded.txt
 wrangler r2 object get my-bucket/myfile.txt --file ./downloaded.txt
 ```
 
-Refer to the [Wrangler R2 commands](https://developers.cloudflare.com/r2/reference/wrangler-commands/) for all available operations.
+Refer to the [R2 CLI commands](https://developers.cloudflare.com/r2/reference/cli-commands/) for all available operations.
 
 ```sh
 # Upload myfile.txt to my-bucket
@@ -194,5 +241,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/r2/get-started/cli/#page","headline":"CLI","description":"Use R2 from the command line with Wrangler, rclone, or AWS CLI.","url":"https://developers.cloudflare.com/r2/get-started/cli/","inLanguage":"en","image":"https://developers.cloudflare.com/r2/get-started/cli/og.png?v=c663f462045ff419","dateModified":"2026-04-21","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/r2/get-started/cli/#page","headline":"CLI","description":"Use R2 from the command line with the Cloudflare CLI (cf), Wrangler, rclone, or AWS CLI.","url":"https://developers.cloudflare.com/r2/get-started/cli/","inLanguage":"en","image":"https://developers.cloudflare.com/r2/get-started/cli/og.png?v=c663f462045ff419","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

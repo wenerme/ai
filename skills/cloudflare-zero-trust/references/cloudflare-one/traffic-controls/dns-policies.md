@@ -73,7 +73,7 @@ Available selectors
 - <a href="#dns-ptr-record">DNS PTR Response Value</a>
 - <a href="#dns-resolver-ip">DNS Resolver IP</a>
 - <a href="#dns-txt-record">DNS TXT Response Value</a>
-- <a href="#doh-subdomain">DOH Subdomain</a>
+- <a href="#doh-subdomain-dns-over-https">DOH Subdomain</a>
 - <a href="#domain">Domain</a>
 - <a href="#host">Host</a>
 - <a href="#indicator-feeds">Indicator Feeds</a>
@@ -96,6 +96,17 @@ Available selectors
 - <a href="#users">User Group IDs</a>
 - <a href="#users">User Group Names</a>
 - <a href="#users">User Name</a>
+
+**Device attributes**
+
+- <a href="#device-attributes">Device OS</a>
+- <a href="#device-attributes">Device Name</a>
+- <a href="#device-attributes">Device Serial Number</a>
+- <a href="#device-attributes">Device ID</a>
+- <a href="#device-attributes">Device Manufacturer</a>
+- <a href="#device-attributes">Device Model</a>
+- <a href="#device-attributes">Device Client Version</a>
+- <a href="#device-attributes">Device Tag</a>
 
 </details>
 
@@ -131,7 +142,7 @@ Available selectors
 - <a href="#dns-ptr-record">DNS PTR Response Value</a>
 - <a href="#dns-resolver-ip">DNS Resolver IP</a>
 - <a href="#dns-txt-record">DNS TXT Response Value</a>
-- <a href="#doh-subdomain">DOH Subdomain</a>
+- <a href="#doh-subdomain-dns-over-https">DOH Subdomain</a>
 - <a href="#domain">Domain</a>
 - <a href="#host">Host</a>
 - <a href="#indicator-feeds">Indicator Feeds</a>
@@ -154,6 +165,17 @@ Available selectors
 - <a href="#users">User Group IDs</a>
 - <a href="#users">User Group Names</a>
 - <a href="#users">User Name</a>
+
+**Device attributes**
+
+- <a href="#device-attributes">Device OS</a>
+- <a href="#device-attributes">Device Name</a>
+- <a href="#device-attributes">Device Serial Number</a>
+- <a href="#device-attributes">Device ID</a>
+- <a href="#device-attributes">Device Manufacturer</a>
+- <a href="#device-attributes">Device Model</a>
+- <a href="#device-attributes">Device Client Version</a>
+- <a href="#device-attributes">Device Tag</a>
 
 </details>
 
@@ -249,7 +271,7 @@ The Override action cannot be used with selectors evaluated during or after DNS 
 - <a href="#application">Application</a>
 - <a href="#content-categories">Content Categories</a>
 - <a href="#dns-resolver-ip">DNS Resolver IP</a>
-- <a href="#doh-subdomain">DOH Subdomain</a>
+- <a href="#doh-subdomain-dns-over-https">DOH Subdomain</a>
 - <a href="#domain">Domain</a>
 - <a href="#host">Host</a>
 - <a href="#location">Location</a>
@@ -269,6 +291,17 @@ The Override action cannot be used with selectors evaluated during or after DNS 
 - <a href="#users">User Group IDs</a>
 - <a href="#users">User Group Names</a>
 - <a href="#users">User Name</a>
+
+**Device attributes**
+
+- <a href="#device-attributes">Device OS</a>
+- <a href="#device-attributes">Device Name</a>
+- <a href="#device-attributes">Device Serial Number</a>
+- <a href="#device-attributes">Device ID</a>
+- <a href="#device-attributes">Device Manufacturer</a>
+- <a href="#device-attributes">Device Model</a>
+- <a href="#device-attributes">Device Client Version</a>
+- <a href="#device-attributes">Device Tag</a>
 
 </details>
 
@@ -299,7 +332,7 @@ Available selectors
 - <a href="#application">Application</a>
 - <a href="#content-categories">Content Categories</a>
 - <a href="#dns-resolver-ip">DNS Resolver IP</a>
-- <a href="#doh-subdomain">DOH Subdomain</a>
+- <a href="#doh-subdomain-dns-over-https">DOH Subdomain</a>
 - <a href="#domain">Domain</a>
 - <a href="#host">Host</a>
 - <a href="#location">Location</a>
@@ -319,6 +352,17 @@ Available selectors
 - <a href="#users">User Group IDs</a>
 - <a href="#users">User Group Names</a>
 - <a href="#users">User Name</a>
+
+**Device attributes**
+
+- <a href="#device-attributes">Device OS</a>
+- <a href="#device-attributes">Device Name</a>
+- <a href="#device-attributes">Device Serial Number</a>
+- <a href="#device-attributes">Device ID</a>
+- <a href="#device-attributes">Device Manufacturer</a>
+- <a href="#device-attributes">Device Model</a>
+- <a href="#device-attributes">Device Client Version</a>
+- <a href="#device-attributes">Device Tag</a>
 
 </details>
 
@@ -347,7 +391,7 @@ Available selectors
 - <a href="#application">Application</a>
 - <a href="#content-categories">Content Categories</a>
 - <a href="#dns-resolver-ip">DNS Resolver IP</a>
-- <a href="#doh-subdomain">DOH Subdomain</a>
+- <a href="#doh-subdomain-dns-over-https">DOH Subdomain</a>
 - <a href="#domain">Domain</a>
 - <a href="#host">Host</a>
 - <a href="#location">Location</a>
@@ -368,6 +412,17 @@ Available selectors
 - <a href="#users">User Group Names</a>
 - <a href="#users">User Name</a>
 
+**Device attributes**
+
+- <a href="#device-attributes">Device OS</a>
+- <a href="#device-attributes">Device Name</a>
+- <a href="#device-attributes">Device Serial Number</a>
+- <a href="#device-attributes">Device ID</a>
+- <a href="#device-attributes">Device Manufacturer</a>
+- <a href="#device-attributes">Device Model</a>
+- <a href="#device-attributes">Device Client Version</a>
+- <a href="#device-attributes">Device Tag</a>
+
 </details>
 
 Similarly, you can enforce YouTube Restricted mode by choosing the *YouTube Restricted* action. YouTube Restricted Mode is an automated filter for adult and offensive content built into YouTube. To enable YouTube Restricted Mode, you could set up a policy like the following:
@@ -379,6 +434,8 @@ Similarly, you can enforce YouTube Restricted mode by choosing the *YouTube Rest
 This setup ensures users will be blocked from accessing offensive sites using DNS.
 
 ## Selectors
+
+Use the [shared selector names](https://developers.cloudflare.com/cloudflare-one/traffic-controls/expression-syntax/#selector-names) when creating or updating expressions. Existing expressions using legacy names remain supported.
 
 Gateway matches DNS queries against the following selectors, or criteria.
 
@@ -414,9 +471,34 @@ Use this selector to filter domains belonging to specific [content categories](h
 
 | UI name | API example | Evaluation phase |
 | --- | --- | --- |
-| Content Categories | `any(dns.content_category[*] in {1})` | Before DNS resolution |
+| Content Categories | `any(content_categories[*] in {1})` | Before DNS resolution |
 
 When using an Allow or Block action, you can optionally [block IP addresses](https://developers.cloudflare.com/cloudflare-one/traffic-controls/domain-categories/#filter-traffic-by-resolved-ip-category) or [filter categories for `CNAME` records](https://developers.cloudflare.com/cloudflare-one/traffic-controls/domain-categories/#ignore-cname-domain-categories).
+
+### Device attributes
+
+DNS policies support all device attribute and tag selectors, including OS version conditions and reusable serial number lists. Queries must carry enrolled-device context. For a comparison with posture checks, refer to the [policy support matrix](https://developers.cloudflare.com/cloudflare-one/traffic-controls/device-attributes/#policy-support).
+
+Use device attributes to target devices directly, without creating a posture check. These selectors match information about enrolled Cloudflare One Clients, including administrator-assigned tags.
+
+The **Device attributes** group includes the following selectors:
+
+| UI name | API example |
+| --- | --- |
+| Device OS | `device.os.type == "windows"` |
+| Device Name | `device.name == "kiosk-01"` |
+| Device Serial Number | `device.serial_number in {"ABC123" "DEF456"}` |
+| Device ID | `device.id == "6d48997c-a1ec-4b16-b42e-d43ab4d071d1"` |
+| Device Manufacturer | `device.manufacturer == "Acme"` |
+| Device Model | `device.model == "Model One"` |
+| Device Client Version | `device.client_version >= "2026.1.0"` |
+| Device Tag | `device.tags["device-type"] == "kiosk"` |
+
+You can [tag devices](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/#tag-devices) with key-value pairs and use **Device Tag** to apply policies to those groups.
+
+To match an OS version, select one **Device OS** and select **Add version**. For supported operators, OS-specific version fields, and matching behavior, refer to [Device attributes](https://developers.cloudflare.com/cloudflare-one/traffic-controls/device-attributes/).
+
+When using the API or Terraform, put device attribute expressions in `identity`.
 
 ### DNS CNAME Record
 
@@ -476,7 +558,7 @@ Use this selector to match against a domain and all subdomains. For example, you
 
 | UI name | API example | Evaluation phase |
 | --- | --- | --- |
-| Domain | `any(dns.domains[*] == "example.com")` | Before DNS resolution |
+| Domain | `any(domains[*] == "example.com")` | Before DNS resolution |
 
 Gateway policies do not support domains with non-Latin characters directly. To use a domain with non-Latin characters, add it to a [list](https://developers.cloudflare.com/cloudflare-one/reusable-components/lists/).
 
@@ -486,7 +568,7 @@ Use this selector to match against only the hostname specified. For example, you
 
 | UI name | API example | Evaluation phase |
 | --- | --- | --- |
-| Host | `dns.fqdn == "example.com"` | Before DNS resolution |
+| Host | `host == "example.com"` | Before DNS resolution |
 
 Gateway policies do not support hostnames with non-Latin characters directly. To use a hostname with non-Latin characters, add it to a [list](https://developers.cloudflare.com/cloudflare-one/reusable-components/lists/).
 
@@ -568,7 +650,7 @@ Use this selector to match domains (and optionally, [IP addresses](https://devel
 
 | UI name | API example | Evaluation phase |
 | --- | --- | --- |
-| Security Categories | `any(dns.security_category[*] in {1})` | Before DNS resolution |
+| Security Categories | `any(security_categories[*] in {1})` | Before DNS resolution |
 
 When using an Allow or Block action, you can optionally [block IP addresses](https://developers.cloudflare.com/cloudflare-one/traffic-controls/domain-categories/#filter-traffic-by-resolved-ip-category) or [filter categories for `CNAME` records](https://developers.cloudflare.com/cloudflare-one/traffic-controls/domain-categories/#ignore-cname-domain-categories).
 
@@ -590,7 +672,7 @@ Geolocation is determined from the device's public IP address (typically assigne
 
 | UI name | API example | Evaluation phase |
 | --- | --- | --- |
-| Source Continent IP Geolocation | `dns.src.geo.continent == "North America"` | Before DNS resolution |
+| Source Continent IP Geolocation | `ip.src.continent == "North America"` | Before DNS resolution |
 
 ### Source Country
 
@@ -600,7 +682,7 @@ Geolocation is determined from the device's public IP address (typically assigne
 
 | UI name | API example | Evaluation phase |
 | --- | --- | --- |
-| Source Country IP Geolocation | `dns.src.geo.country == "RU"` | Before DNS resolution |
+| Source Country IP Geolocation | `ip.src.country == "RU"` | Before DNS resolution |
 
 ### Source IP
 
@@ -616,7 +698,7 @@ Use this selector to apply policies to the source internal IP address of a DNS q
 
 | UI name | API example | Evaluation phase |
 | --- | --- | --- |
-| Source Internal IP | `dns.src_internal_ip == 10.10.0.1` | Before DNS resolution |
+| Source Internal IP | `ip.src_internal == 10.10.0.1` | Before DNS resolution |
 
 ### Users
 
@@ -710,5 +792,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/dns-policies/#page","headline":"DNS policies","description":"Configure DNS policies in Gateway.","url":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/dns-policies/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/dns-policies/og.png?v=5bcf5abad382f183","dateModified":"2026-10-12","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["DNS"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/dns-policies/#page","headline":"DNS policies","description":"Configure DNS policies in Gateway.","url":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/dns-policies/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/dns-policies/og.png?v=5bcf5abad382f183","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["DNS"]}
 ```

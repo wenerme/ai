@@ -70,7 +70,19 @@ You will also need an [Anthropic API key ↗︎](https://platform.claude.com/set
 
 ## 1. Create a new Worker project
 
-1. Create a new Worker project by running the following command:npmyarnpnpm
+1. Create a new Worker project:
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   If you have not used `cf` before, [install it](https://developers.cloudflare.com/cf/get-started/) first.
+
+   ```sh
+   cf init durable-ai-agent
+   ```
+
+   Wranglernpmyarnpnpm
 
    ```
    npm create cloudflare@latest -- durable-ai-agent
@@ -97,10 +109,22 @@ You will also need an [Anthropic API key ↗︎](https://platform.claude.com/set
    cd durable-ai-agent
    ```
 
-3. Install dependencies:
+3. Install dependencies:npmyarnpnpmbun
 
-   ```sh
-   npm install agents @anthropic-ai/sdk
+   ```
+   npm i agents @anthropic-ai/sdk
+   ```
+
+   ```
+   yarn add agents @anthropic-ai/sdk
+   ```
+
+   ```
+   pnpm add agents @anthropic-ai/sdk
+   ```
+
+   ```
+   bun add agents @anthropic-ai/sdk
    ```
 
 ## 2. Define your tools
@@ -439,16 +463,61 @@ export class ResearchAgent extends Agent<Env, State> {
 
 ## 5. Configure your project
 
-1. Open `wrangler.jsonc` and add the Agent and Workflow configuration:
+1. Open your configuration file ( `wrangler.jsonc` or `cloudflare.config.ts`) and add the Agent and Workflow configuration:
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   *cloudflare.config.tsts*
+
+
+
+   ```ts
+   import { bindings, defineConfig, exports } from "cf/config";
+   import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+   export default defineConfig({
+   	worker: {
+   		name: "durable-ai-agent",
+   		entrypoint,
+   		// Set this to today's date
+   		compatibilityDate: "2026-12-08",
+   		observability: {
+   			enabled: true,
+   		},
+   		exports: {
+   			ResearchAgent: exports.durableObject({ storage: "sqlite" }),
+   			ResearchWorkflow: exports.workflow({
+   				name: "research-workflow",
+   			}),
+   		},
+   		env: {
+   			ANTHROPIC_API_KEY: bindings.secret(),
+   			ResearchAgent: bindings.durableObject({
+   				worker: "durable-ai-agent",
+   				exportName: "ResearchAgent",
+   			}),
+   			RESEARCH_WORKFLOW: bindings.workflow({
+   				name: "research-workflow",
+   				worker: "durable-ai-agent",
+   				exportName: "ResearchWorkflow",
+   			}),
+   		},
+   	},
+   });
+   ```
+
+   Wrangler
 
    ```jsonc
    {
    	"$schema": "node_modules/wrangler/config-schema.json",
    	"name": "durable-ai-agent",
    	"main": "src/index.ts",
-       "upload_source_maps": true,
+   	"upload_source_maps": true,
    	// Set this to today's date
-   	"compatibility_date": "2026-11-25",
+   	"compatibility_date": "2026-12-08",
    	"observability": {
    		"enabled": true
    	},
@@ -482,7 +551,7 @@ export class ResearchAgent extends Agent<Env, State> {
    main = "src/index.ts"
    upload_source_maps = true
    # Set this to today's date
-   compatibility_date = "2026-11-25"
+   compatibility_date = "2026-12-08"
 
    [observability]
    enabled = true
@@ -503,17 +572,88 @@ export class ResearchAgent extends Agent<Env, State> {
 
 2. Generate types for your bindings:
 
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
    ```sh
+   cf workers types
+   ```
+
+   Wranglernpmyarnpnpm
+
+   ```
    npx wrangler types
    ```
 
-   This creates a `worker-configuration.d.ts` file with the `Env` type that includes your bindings.
+   ```
+   yarn wrangler types
+   ```
+
+   ```
+   pnpm wrangler types
+   ```
+
+   This generates the `Env` type that includes your bindings ( `worker-configuration.d.ts` with Wrangler, or `.cloudflare/types/index.d.ts` with `cf`).
 
 ## 6. Write your API
 
 The Worker routes requests to the Agent, which manages workflow lifecycle. Use `routeAgentRequest()` for WebSocket connections and `getAgentByName()` for server-side RPC calls.
 
 Replace `src/index.ts`:
+
+*src/index.jsjs*
+
+```js
+import { getAgentByName, routeAgentRequest } from "agents";
+
+export { ResearchAgent } from "./agent";
+export { ResearchWorkflow } from "./workflow";
+
+export default {
+	async fetch(request, env) {
+		const url = new URL(request.url);
+
+		// Route WebSocket connections to /agents/research-agent/{name}
+		const agentResponse = await routeAgentRequest(request, env);
+		if (agentResponse) return agentResponse;
+
+		// HTTP API for starting research tasks
+		if (request.method === "POST" && url.pathname === "/research") {
+			const { task, agentId } = await request.json();
+
+			// Get agent instance by name (creates if doesn't exist)
+			const agent = await getAgentByName(
+				env.ResearchAgent,
+				agentId ?? "default",
+			);
+
+			// Start the research workflow via RPC
+			const result = await agent.startResearch(task);
+			return Response.json(result);
+		}
+
+		// Check workflow status
+		if (url.pathname === "/status") {
+			const instanceId = url.searchParams.get("instanceId");
+			const agentId = url.searchParams.get("agentId") ?? "default";
+
+			if (!instanceId) {
+				return Response.json({ error: "instanceId required" }, { status: 400 });
+			}
+
+			const agent = await getAgentByName(env.ResearchAgent, agentId);
+			const status = await agent.getResearchStatus(instanceId);
+
+			return Response.json(status);
+		}
+
+		return new Response("POST /research with { task } to start", {
+			status: 400,
+		});
+	},
+};
+```
 
 *src/index.tsts*
 
@@ -573,7 +713,7 @@ export default {
 
 ## 7. Develop locally
 
-1. Create a [`.env` file](https://developers.cloudflare.com/workers/wrangler/environments/#secrets-in-local-development) for local development:
+1. Create a `.env` file for local development (refer to [Wrangler local secrets](https://developers.cloudflare.com/workers/wrangler/environments/#secrets-in-local-development) or [`cf` local variables and secrets](https://developers.cloudflare.com/cf/projects/#local-variables-and-secrets)):
 
    *.envsh*
 
@@ -585,11 +725,43 @@ export default {
 
 2. Start the dev server:
 
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
    ```sh
+   cf dev
+   ```
+
+   Wranglernpmyarnpnpm
+
+   ```
    npx wrangler dev
    ```
 
+   ```
+   yarn wrangler dev
+   ```
+
+   ```
+   pnpm wrangler dev
+   ```
+
 3. Start a research task:
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   Use the local URL printed by `cf dev` (by default `http://localhost:5173` in Vite projects):
+
+   ```sh
+   curl -X POST http://localhost:5173/research \
+     -H "Content-Type: application/json" \
+     -d '{"task": "Compare open-source LLM projects"}'
+   ```
+
+   Wrangler
 
    ```sh
    curl -X POST http://localhost:8787/research \
@@ -603,6 +775,16 @@ export default {
 
 4. Check progress (may take a few seconds to complete):
 
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   ```sh
+   curl "http://localhost:5173/status?instanceId=abc-123-def"
+   ```
+
+   Wrangler
+
    ```sh
    curl "http://localhost:8787/status?instanceId=abc-123-def"
    ```
@@ -611,19 +793,49 @@ The agent will search for repositories, fetch details, and return a comparison. 
 
 ## 8. Deploy
 
-1. Deploy the Worker:
+1. Deploy the Worker and configure your `ANTHROPIC_API_KEY` secret:
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   Sign in first with `cf auth login` if you have not already. Because `ANTHROPIC_API_KEY` is declared with `bindings.secret()` in `cloudflare.config.ts`, upload it during deployment by passing `--secrets-file` with a `.env` or JSON file containing your API key (for example, the `.env` file from step 7, or a separate `.env.production` file):
 
    ```sh
+   cf deploy --secrets-file .env
+   ```
+
+   Wrangler
+
+   Deploy the Worker:npmyarnpnpm
+
+   ```
    npx wrangler deploy
    ```
 
-2. Add your API key as a secret:
+   ```
+   yarn wrangler deploy
+   ```
 
-   ```sh
+   ```
+   pnpm wrangler deploy
+   ```
+
+   Add your API key as a secret:npmyarnpnpm
+
+   ```
    npx wrangler secret put ANTHROPIC_API_KEY
    ```
 
-3. Start a research task on your deployed Worker:
+   ```
+   yarn wrangler secret put ANTHROPIC_API_KEY
+   ```
+
+   ```
+   pnpm wrangler secret put ANTHROPIC_API_KEY
+   ```
+
+2. Start a research task on your deployed Worker:
 
    ```sh
    curl -X POST https://durable-ai-agent.<your-subdomain>.workers.dev/research \
@@ -631,10 +843,28 @@ The agent will search for repositories, fetch details, and return a comparison. 
      -d '{"task": "Compare open-source LLM projects"}'
    ```
 
-4. Inspect workflow runs with the CLI:
+3. Inspect workflow runs with the CLI (with `cf`, pass the `instanceId` returned in step 2, or list instances with `cf workflows instances list --workflow-name research-workflow`):
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
 
    ```sh
+   cf workflows instances get <INSTANCE_ID> --workflow-name research-workflow
+   ```
+
+   Wranglernpmyarnpnpm
+
+   ```
    npx wrangler workflows instances describe research-workflow latest
+   ```
+
+   ```
+   yarn wrangler workflows instances describe research-workflow latest
+   ```
+
+   ```
+   pnpm wrangler workflows instances describe research-workflow latest
    ```
 
    This shows every step the agent took, including LLM calls, tool executions, timing, and any retries.
@@ -713,5 +943,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workflows/get-started/durable-agents/#page","headline":"Build a Durable AI Agent","description":"Build a durable AI agent using Cloudflare Workflows that researches GitHub repositories with automatic retries.","url":"https://developers.cloudflare.com/workflows/get-started/durable-agents/","inLanguage":"en","image":"https://developers.cloudflare.com/workflows/get-started/durable-agents/og.png?v=174bc75a15bd8094","dateModified":"2026-10-27","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workflows/get-started/durable-agents/#page","headline":"Build a Durable AI Agent","description":"Build a durable AI agent using Cloudflare Workflows that researches GitHub repositories with automatic retries.","url":"https://developers.cloudflare.com/workflows/get-started/durable-agents/","inLanguage":"en","image":"https://developers.cloudflare.com/workflows/get-started/durable-agents/og.png?v=174bc75a15bd8094","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

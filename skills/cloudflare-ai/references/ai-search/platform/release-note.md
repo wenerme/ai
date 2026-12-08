@@ -83,7 +83,7 @@ All AI Search instances have finished migrating to managed infrastructure. Every
 
 **Manage AI Search namespaces with Wrangler CLI**
 
-AI Search now supports namespace-level Wrangler commands to create, list, update, and delete [namespaces](https://developers.cloudflare.com/ai-search/concepts/namespaces/) from the command line. Instance-level commands also accept a `--namespace` flag to target instances within a specific namespace, and `--json` output is available for automation and agent workflows. Refer to [Wrangler commands](https://developers.cloudflare.com/ai-search/wrangler-commands/) for full usage details.
+AI Search now supports namespace-level Wrangler commands to create, list, update, and delete [namespaces](https://developers.cloudflare.com/ai-search/concepts/namespaces/) from the command line. Instance-level commands also accept a `--namespace` flag to target instances within a specific namespace, and `--json` output is available for automation and agent workflows. Refer to [Wrangler commands](https://developers.cloudflare.com/ai-search/cli-commands/) for full usage details.
 
 ## 2026-05-12
 
@@ -125,7 +125,7 @@ Two new [Workers bindings](https://developers.cloudflare.com/ai-search/api/searc
 
 **Wrangler CLI support for AI Search**
 
-Manage AI Search instances from the command line with the `wrangler ai-search` command namespace. Create, list, update, delete, search, and get usage statistics for instances without leaving your terminal. All commands support `--json` for structured output that scripts and AI agents can parse directly. Refer to [Wrangler commands](https://developers.cloudflare.com/ai-search/wrangler-commands/) for full usage details.
+Manage AI Search instances from the command line with the `wrangler ai-search` command namespace. Create, list, update, delete, search, and get usage statistics for instances without leaving your terminal. All commands support `--json` for structured output that scripts and AI agents can parse directly. Refer to [Wrangler commands](https://developers.cloudflare.com/ai-search/cli-commands/) for full usage details.
 
 ## 2026-03-23
 

@@ -48,7 +48,17 @@ Jurisdictions can only be set on database creation and cannot be added or update
 3. Under **Data location**, select **Specify jurisdiction** and choose a jurisdiction from the list.
 4. Select **Create** to create your database.
 
-### Use wrangler
+### Use the CLI
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+```sh
+cf d1 create --name db-with-jurisdiction --jurisdiction eu
+```
+
+Wrangler
 
 ```sh
 npx wrangler@latest d1 create db-with-jurisdiction --jurisdiction=eu
@@ -75,18 +85,34 @@ You may want to explicitly provide a location hint in cases where the majority o
 
 Provide a location hint when creating a D1 database when:
 
-- Using [`wrangler d1`](https://developers.cloudflare.com/workers/wrangler/commands/d1/) to create a database.
+- Using [D1 CLI commands](https://developers.cloudflare.com/d1/cli-commands/) to create a database.
 - Creating a database [via the Cloudflare dashboard ↗︎](https://dash.cloudflare.com/?to=/:account/workers/d1).
 
 Caution
 
 Providing a location hint does not guarantee that D1 runs in your preferred location. Instead, it will run in the nearest possible location (by latency) to your preference.
 
-### Use wrangler
+### Use the CLI
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
 
 Note
 
-To install wrangler, the command-line interface for D1 and Workers, refer to [Install and Update Wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/).
+To install `cf`, refer to [Get started with the Cloudflare CLI](https://developers.cloudflare.com/cf/get-started/).
+
+To provide a location hint when creating a new database, pass the `--primary-location-hint` flag with a valid location hint:
+
+```sh
+cf d1 create --name new-database --primary-location-hint weur
+```
+
+Wrangler
+
+Note
+
+To install Wrangler, the command-line interface for D1 and Workers, refer to [Install and Update Wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/).
 
 To provide a location hint when creating a new database, pass the `--location` flag with a valid location hint:
 
@@ -139,5 +165,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/d1/configuration/data-location/#page","headline":"Data location","description":"Control where D1 stores your data by setting location hints or jurisdiction constraints.","url":"https://developers.cloudflare.com/d1/configuration/data-location/","inLanguage":"en","image":"https://developers.cloudflare.com/d1/configuration/data-location/og.png?v=bfe8dffd2f550a89","dateModified":"2026-10-02","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/d1/configuration/data-location/#page","headline":"Data location","description":"Control where D1 stores your data by setting location hints or jurisdiction constraints.","url":"https://developers.cloudflare.com/d1/configuration/data-location/","inLanguage":"en","image":"https://developers.cloudflare.com/d1/configuration/data-location/og.png?v=bfe8dffd2f550a89","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

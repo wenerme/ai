@@ -19,7 +19,33 @@ image: https://developers.cloudflare.com/browser-run/reference/browser-binding-a
 
 The Browser Run binding provides typed methods for browser session management from a [Cloudflare Worker](https://developers.cloudflare.com/workers/). Use these methods to acquire a session, connect a browser client, route browser requests through another Worker, and manage DevTools targets.
 
-Configure a [browser binding](https://developers.cloudflare.com/browser-run/reference/wrangler/#bindings) in your Wrangler configuration:
+Configure a [browser binding](https://developers.cloudflare.com/browser-run/reference/configuration/#bindings) in your Worker configuration:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+worker: {
+	name: "browser-binding-example",
+	entrypoint,
+	// Set this to today's date
+	compatibilityDate: "2026-12-08",
+	compatibilityFlags: ["nodejs_compat"],
+	env: {
+		BROWSER: bindings.browser(),
+	},
+},
+});
+```
+
+Wrangler
 
 ```jsonc
 {
@@ -28,7 +54,7 @@ Configure a [browser binding](https://developers.cloudflare.com/browser-run/refe
   "main": "src/index.ts",
   "upload_source_maps": true,
   // Set this to today's date
-  "compatibility_date": "2026-11-25",
+  "compatibility_date": "2026-12-08",
   "compatibility_flags": [
     "nodejs_compat"
   ],
@@ -43,7 +69,7 @@ name = "browser-binding-example"
 main = "src/index.ts"
 upload_source_maps = true
 # Set this to today's date
-compatibility_date = "2026-11-25"
+compatibility_date = "2026-12-08"
 compatibility_flags = ["nodejs_compat"]
 
 [browser]
@@ -95,7 +121,7 @@ function sendCdpCommand(socket, method, params = {}) {
 		};
 
 		const onMessage = (event) => {
-			const message = JSON.parse(event.data);
+			const message = JSON.parse(String(event.data));
 			if (message.id !== id) return;
 
 			cleanup();
@@ -150,7 +176,7 @@ export default {
 
 ```ts
 interface Env {
-	BROWSER: Fetcher;
+	BROWSER: BrowserRun;
 }
 
 type CdpResponse = {
@@ -184,8 +210,8 @@ function sendCdpCommand(
 			reject(new Error("CDP connection closed before the command completed"));
 		};
 
-		const onMessage = (event: MessageEvent<string>) => {
-			const message = JSON.parse(event.data) as CdpResponse;
+		const onMessage = (event: MessageEvent) => {
+			const message = JSON.parse(String(event.data)) as CdpResponse;
 			if (message.id !== id) return;
 
 			cleanup();
@@ -263,7 +289,7 @@ async function useLaunch(env) {
 
 ```ts
 interface Env {
-	BROWSER: Fetcher;
+	BROWSER: BrowserRun;
 }
 
 async function useLaunch(env: Env): Promise<unknown> {
@@ -380,5 +406,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/browser-run/reference/browser-binding-api/#page","headline":"Browser binding API","description":"Acquire, connect to, inspect, and manage Browser Run sessions from a Cloudflare Worker with typed browser binding methods.","url":"https://developers.cloudflare.com/browser-run/reference/browser-binding-api/","inLanguage":"en","image":"https://developers.cloudflare.com/browser-run/reference/browser-binding-api/og.png?v=e9c335d27adebcf9","dateModified":"2026-11-20","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/browser-run/reference/browser-binding-api/#page","headline":"Browser binding API","description":"Acquire, connect to, inspect, and manage Browser Run sessions from a Cloudflare Worker with typed browser binding methods.","url":"https://developers.cloudflare.com/browser-run/reference/browser-binding-api/","inLanguage":"en","image":"https://developers.cloudflare.com/browser-run/reference/browser-binding-api/og.png?v=e9c335d27adebcf9","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

@@ -647,7 +647,7 @@ wrangler containers push <TAG> [OPTIONS]
 
 ### `ssh`
 
-Connect to a running Container instance using SSH. Refer to [SSH](https://developers.cloudflare.com/containers/guides/ssh/) for configuration details.
+Open a shell in a running Container instance. Refer to [SSH](https://developers.cloudflare.com/containers/guides/ssh/) for configuration details.
 
 ```txt
 wrangler containers ssh <INSTANCE_ID> [OPTIONS]
@@ -659,16 +659,14 @@ You can also specify a command to run, instead of the default shell. For example
 wrangler containers ssh <INSTANCE_ID> -- ls -al
 ```
 
-Only the default shell gets a terminal automatically. To run an interactive command, such as `top`, pass `--tty`:
-
-```txt
-wrangler containers ssh <INSTANCE_ID> --tty -- top
-```
+Wrangler runs the command directly, not through a shell. To use shell syntax, run `sh -c`. Wrangler exits with the exit code of the remote command.
 
 - `INSTANCE_ID` `string` required
-  - The ID of the Container instance to SSH into.
+  - The ID of the Container instance to connect to.
 - `-t, --tty` `boolean` optional
-  - Force pseudo-terminal (PTY) allocation. Use this when running an interactive command.
+  - Allocate a pseudo-terminal (PTY). By default, Wrangler allocates one when standard input and standard output are terminals. Pass `--no-tty` to never allocate one.
+- `--stdio` `boolean` optional
+  - Proxy SSH traffic over standard input and standard output. Use this to run Wrangler as an OpenSSH `ProxyCommand`. Refer to [Connect with OpenSSH](https://developers.cloudflare.com/containers/guides/ssh/#connect-with-openssh).
 
 Was this helpful?
 

@@ -1183,7 +1183,7 @@ Banana](/docs/image-generation) image models.
   client = genai.Client()
   
   interaction = client.interactions.create(
-      model="gemini-3.1-flash-image",
+      model="gemini-nano-banana-3",
       input="Generate an image of a futuristic city skyline at sunset",
   )
   
@@ -1201,7 +1201,7 @@ Banana](/docs/image-generation) image models.
   const ai = new GoogleGenAI({});
   
   const interaction = await ai.interactions.create({
-    model: "gemini-3.1-flash-image",
+    model: "gemini-nano-banana-3",
     input: "Generate an image of a futuristic city skyline at sunset",
   });
   
@@ -1231,7 +1231,7 @@ Banana](/docs/image-generation) image models.
   
   CreateModelInteraction params =
       CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.1-flash-image"))
+          .model(Model.of("gemini-nano-banana-3"))
           .input(InteractionsInput.of("Generate an image of a futuristic city skyline at sunset"))
           .build();
   
@@ -1273,7 +1273,7 @@ Banana](/docs/image-generation) image models.
   
       res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
           Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-3.1-flash-image"),
+              Model: interactions.Model("gemini-nano-banana-3"),
               Input: genai.Ptr(interactions.NewInteractionsInput("Generate an image of a futuristic city skyline at sunset")),
           }),
       })
@@ -1302,7 +1302,7 @@ Banana](/docs/image-generation) image models.
     -H 'Content-Type: application/json' \
     -H "Api-Revision: 2026-05-20" \
     -d '{
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-nano-banana-3",
       "input": [
         {"type": "text", "text": "Generate an image of a futuristic city skyline at sunset"}
       ]
@@ -1328,7 +1328,7 @@ Banana](/docs/image-generation) image models.
       }
     ],
     "object": "interaction",
-    "model": "gemini-3.1-flash-image",
+    "model": "gemini-nano-banana-3",
   }
   ```
 
@@ -1337,7 +1337,7 @@ Banana](/docs/image-generation) image models.
   {% tab label="CLI" %}
   ```bash
   gemini-api image "Generate an image of a futuristic city skyline at sunset" \
-    -m gemini-3.1-flash-image \
+    -m gemini-nano-banana-3 \
     --out generated_image.png
   ```
 

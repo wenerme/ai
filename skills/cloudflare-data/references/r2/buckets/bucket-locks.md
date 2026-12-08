@@ -34,22 +34,43 @@ Before getting started, you will need:
 4. Select **Add rule** and enter the rule name, prefix, and retention period.
 5. Select **Save changes**.
 
-### Enable bucket lock via Wrangler
+### Enable bucket lock via CLI
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+1. [Install the Cloudflare CLI ( `cf`)](https://developers.cloudflare.com/cf/get-started/).
+2. Log in to your Cloudflare account:
+
+   ```sh
+   cf auth login
+   ```
+
+3. Apply a bucket lock configuration from a JSON file using [`cf r2 buckets locks replace`](https://developers.cloudflare.com/r2/reference/cli-commands/#cf-r2-buckets-locks-replace):
+
+   ```sh
+   cf r2 buckets locks replace <BUCKET_NAME> --body "$(cat '<FILE_PATH>')"
+   ```
+
+Wrangler
 
 1. Install [`npm` ↗︎](https://docs.npmjs.com/getting-started).
 2. Install [Wrangler, the Developer Platform CLI](https://developers.cloudflare.com/workers/wrangler/install-and-update/).
 3. Log in to Wrangler with the [`wrangler login` command](https://developers.cloudflare.com/workers/wrangler/commands/general/#login).
-4. Add a bucket lock rule to your bucket by running the [`r2 bucket lock add` command](https://developers.cloudflare.com/workers/wrangler/commands/r2/#r2-bucket-lock-add).
+4. Add a bucket lock rule to your bucket by running the [`r2 bucket lock add` command](https://developers.cloudflare.com/workers/wrangler/commands/r2/#r2-bucket-lock-add):
 
-```sh
-npx wrangler r2 bucket lock add <BUCKET_NAME> [OPTIONS]
-```
+   ```sh
+   npx wrangler r2 bucket lock add <BUCKET_NAME> [OPTIONS]
+   ```
 
-Alternatively, you can set the entire bucket lock configuration for a bucket from a JSON file using the [`r2 bucket lock set` command](https://developers.cloudflare.com/workers/wrangler/commands/r2/#r2-bucket-lock-set).
+Alternatively, you can set the entire bucket lock configuration for a bucket from a JSON file using the [`r2 bucket lock set` command](https://developers.cloudflare.com/workers/wrangler/commands/r2/#r2-bucket-lock-set):
 
 ```sh
 npx wrangler r2 bucket lock set <BUCKET_NAME> --file <FILE_PATH>
 ```
+
+If your bucket uses [jurisdictional restrictions](https://developers.cloudflare.com/r2/reference/data-location/#jurisdictional-restrictions), pass `--cf-r2-jurisdiction <JURISDICTION>` (with `cf`) or `--jurisdiction <JURISDICTION>` (with Wrangler), for example `eu`.
 
 The JSON file should be in the format of the request body of the [put bucket lock configuration API](https://developers.cloudflare.com/api/resources/r2/subresources/buckets/subresources/locks/methods/update/).
 
@@ -103,12 +124,32 @@ If your bucket is setup with [jurisdictional restrictions](https://developers.cl
 2. Select the bucket you would like to add bucket lock rule to.
 3. Switch to the **Settings** tab, then scroll down to the **Bucket lock rules** card.
 
-### Wrangler
+### CLI
 
-To list bucket lock rules, run the [`r2 bucket lock list` command](https://developers.cloudflare.com/workers/wrangler/commands/r2/#r2-bucket-lock-list):
+To list bucket lock rules:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
 
 ```sh
+cf r2 buckets locks get <BUCKET_NAME>
+```
+
+Wrangler
+
+npmyarnpnpm
+
+```
 npx wrangler r2 bucket lock list <BUCKET_NAME>
+```
+
+```
+yarn wrangler r2 bucket lock list <BUCKET_NAME>
+```
+
+```
+pnpm wrangler r2 bucket lock list <BUCKET_NAME>
 ```
 
 ### API
@@ -124,7 +165,21 @@ For more information on required parameters and examples of how to get bucket lo
 3. Switch to the **Settings** tab, then scroll down to the **Bucket lock rules** card.
 4. Locate the rule you want to remove, select the `...` icon next to it, and then select **Delete**.
 
-### Wrangler
+### CLI
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+To remove all bucket lock rules from a bucket, run [`cf r2 buckets locks delete`](https://developers.cloudflare.com/r2/reference/cli-commands/#cf-r2-buckets-locks-delete):
+
+```sh
+cf r2 buckets locks delete <BUCKET_NAME>
+```
+
+To remove a specific rule while keeping others, omit it from your configuration file and apply the updated configuration with `cf r2 buckets locks replace <BUCKET_NAME> --body "$(cat '<FILE_PATH>')"`.
+
+Wrangler
 
 To remove a bucket lock rule, run the [`r2 bucket lock remove` command](https://developers.cloudflare.com/workers/wrangler/commands/r2/#r2-bucket-lock-remove):
 
@@ -164,5 +219,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/r2/buckets/bucket-locks/#page","headline":"Bucket locks","description":"Prevent deletion and overwriting of R2 objects by enabling bucket lock retention policies.","url":"https://developers.cloudflare.com/r2/buckets/bucket-locks/","inLanguage":"en","image":"https://developers.cloudflare.com/r2/buckets/bucket-locks/og.png?v=eafbffc34d8d5f49","dateModified":"2026-10-28","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/r2/buckets/bucket-locks/#page","headline":"Bucket locks","description":"Prevent deletion and overwriting of R2 objects by enabling bucket lock retention policies.","url":"https://developers.cloudflare.com/r2/buckets/bucket-locks/","inLanguage":"en","image":"https://developers.cloudflare.com/r2/buckets/bucket-locks/og.png?v=eafbffc34d8d5f49","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

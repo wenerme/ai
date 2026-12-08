@@ -46,15 +46,17 @@ Data scanned is the compressed bytes read from R2 object storage to answer your 
 
 ## Billing examples
 
+[R2 Standard storage pricing is increasing](https://developers.cloudflare.com/changelog/post/2026-12-08-r2-pricing-update/) to $0.0185 / GB-month on January 1, 2027, and these examples use the new rate. Existing pay-as-you-go subscriptions move to the new rate on March 15, 2027.
+
 ### Example 1: Ad-hoc analytics on 500 GB of Parquet data
 
 A user stores 500 GB of Parquet data in Basin Catalog and runs queries that scan a total of 50 GB of compressed data during the month.
 
 | Dimension | Usage | Included | Billable | Cost |
 | --- | --- | --- | --- | --- |
-| R2 storage | 500 GB-month | 10 GB-month | 490 GB-month | $7.35 |
+| R2 storage | 500 GB-month | 10 GB-month | 490 GB-month | $9.07 |
 | Basin SQL (data scanned) | 50 GB | 10 GB | 40 GB | $0.10 |
-| **Total** |  |  |  | **$7.45** |
+| **Total** |  |  |  | **$9.17** |
 
 ### Example 2: Heavy query workload on 10 TB dataset
 
@@ -62,11 +64,11 @@ A data team stores 10 TB of compressed Parquet/Iceberg data and scans 50 TB of d
 
 | Dimension | Usage | Included | Billable | Cost |
 | --- | --- | --- | --- | --- |
-| R2 storage | 10,000 GB-month | 10 GB-month | 9,990 GB-month | $149.85 |
+| R2 storage | 10,000 GB-month | 10 GB-month | 9,990 GB-month | $184.82 |
 | Basin SQL (data scanned) | 50,000 GB | 10 GB | 49,990 GB | $124.98 |
 | Basin Catalog operations | 2,000,000 | 1,000,000 | 1,000,000 | $9.00 |
 | Basin Catalog compaction (data) | 500 GB | 10 GB | 490 GB | $2.45 |
-| **Total** |  |  |  | **$286.28** |
+| **Total** |  |  |  | **$321.25** |
 
 ## Frequently asked questions
 
@@ -91,5 +93,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/basin-sql/platform/pricing/#page","headline":"Pricing","description":"Basin SQL pricing based on data scanned, with included usage details and billing examples.","url":"https://developers.cloudflare.com/basin-sql/platform/pricing/","inLanguage":"en","image":"https://developers.cloudflare.com/basin-sql/platform/pricing/og.png?v=beaa6d5359272bf8","dateModified":"2026-10-01","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/basin-sql/platform/pricing/#page","headline":"Pricing","description":"Basin SQL pricing based on data scanned, with included usage details and billing examples.","url":"https://developers.cloudflare.com/basin-sql/platform/pricing/","inLanguage":"en","image":"https://developers.cloudflare.com/basin-sql/platform/pricing/og.png?v=beaa6d5359272bf8","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

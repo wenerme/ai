@@ -68,7 +68,7 @@ The App Launcher is an Access application of type `app_launcher`. Your account c
 3. Create the application with [`cf zero-trust access applications create`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-applications-create):
 
    ```sh
-   cf zero-trust access applications create --body @app-launcher.json
+   cf zero-trust access applications create --body "$(cat app-launcher.json)"
    ```
 
 The App Launcher is now available at `<your-team-name>.cloudflareaccess.com`. You can always edit your App Launcher rules by going to **Access controls** > **Access settings**.
@@ -119,7 +119,7 @@ To show an Access application in the App Launcher:
 3) Update the application with [`cf zero-trust access applications update`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-applications-update):
 
    ```sh
-   cf zero-trust access applications update <APP_ID> --body @app.json
+   cf zero-trust access applications update <APP_ID> --body "$(cat app.json)"
    ```
 
 ## Customize App Launcher appearance

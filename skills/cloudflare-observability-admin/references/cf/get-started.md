@@ -28,7 +28,7 @@ Every `cf` workflow starts the same way: install the CLI, sign in, and run a com
 
 Install `cf` globally so the command is available in every directory:
 
-npmyarnpnpmbun
+npmyarnpnpm
 
 ```
 npm install --global cf
@@ -42,10 +42,6 @@ yarn global add cf
 pnpm add --global cf
 ```
 
-```
-bun add --global cf
-```
-
 The package installs two commands that run the same CLI: `cf` and `cloudflare`. Use `cloudflare` if another tool named `cf` is already on your `PATH`.
 
 Confirm the installation:
@@ -54,9 +50,15 @@ Confirm the installation:
 cf --version
 ```
 
-To update `cf` later, install the latest release:
+To update an existing `cf` installation later, run:
 
-npmyarnpnpmbun
+```sh
+cf self-update
+```
+
+`cf self-update` detects the package manager that installed `cf` and updates it to the latest release. Pass a release tag or exact version (such as `cf self-update 1.2.3`) to install a specific release, or `--dry-run` to preview the package manager command without running it. You can also update a global installation directly with your package manager:
+
+npmyarnpnpm
 
 ```
 npm install --global cf@latest
@@ -68,10 +70,6 @@ yarn global add cf@latest
 
 ```
 pnpm add --global cf@latest
-```
-
-```
-bun add --global cf@latest
 ```
 
 A project can also add `cf` as a development dependency. Inside that project, the global `cf` command runs the version installed in the project, so collaborators, coding agents, and continuous integration (CI) use the same release. Projects created with `cf init` already include it.
@@ -123,13 +121,13 @@ For a walkthrough that finds, creates, and deletes a resource, refer to [Manage 
 
 ## Set up shell completion
 
-Add completion to your shell profile, then restart your shell:
+Write the completion script to `cf`'s configuration directory, then follow the printed instruction to load it from your shell profile and restart your shell:
 
 ```sh
-cf complete zsh >> ~/.zshrc
+cf complete zsh --install
 ```
 
-`cf complete` also supports `bash`, `fish`, and `powershell`. Run `cf complete --help` for the bash and fish equivalents.
+`--install` writes a static script file that your shell sources on startup without running `cf` each time. `cf complete` supports `bash`, `zsh`, `fish`, and `powershell`. Run `cf complete --help` for examples.
 
 ## Credential order
 
@@ -150,6 +148,8 @@ When a command needs an account, `cf` selects one in this order:
 1. The `CLOUDFLARE_ACCOUNT_ID` environment variable.
 2. The `accountId` field in the default export of `cloudflare.config.ts`.
 3. The only account your credentials can access. If there are several, `cf` asks you to choose one.
+
+For commands that deploy Build Output (`cf deploy`, `cf previews deploy`, `cf workers versions create`, and `cf workers triggers deploy`), `cf` uses the `accountId` recorded in Build Output. Setting `CLOUDFLARE_ACCOUNT_ID` to a different account from the recorded `accountId` fails with an error before any API requests are sent.
 
 When your credentials can access several accounts and neither the environment nor `cloudflare.config.ts` sets one, `cf` asks each time it runs.
 
@@ -221,7 +221,7 @@ CLOUDFLARE_ACCOUNT_ID=<ACCOUNT_ID>
 
 `cf` reads `.env`, then `.env.local`. When you pass `--mode`, it also reads `.env.<MODE>` and then `.env.<MODE>.local`. A value in a later file overrides the same variable in an earlier one. Variables already set in your environment override every file.
 
-Commands run with `--local` do not read the file. `cf deploy`, `cf previews deploy`, `cf workers versions create`, and `cf workers triggers deploy` read it only after the build finishes.
+Commands run with `--local` do not read `.env` files. `cf deploy`, `cf previews deploy`, `cf workers versions create`, and `cf workers triggers deploy` read them after the build finishes, and also load `.env.<MODE>` and `.env.<MODE>.local` for the mode recorded in Build Output when you omit `--mode` (for example, `.env.production` for a default Vite build, or `.env.staging` for a `--prebuilt` staging build).
 
 Caution
 
@@ -245,5 +245,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cf/get-started/#page","headline":"Get started","description":"Install the Cloudflare CLI, sign in, and run your first command.","url":"https://developers.cloudflare.com/cf/get-started/","inLanguage":"en","image":"https://developers.cloudflare.com/cf/get-started/og.png?v=cd76c898b43a26f7","dateModified":"2026-11-17","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cf/get-started/#page","headline":"Get started","description":"Install the Cloudflare CLI, sign in, and run your first command.","url":"https://developers.cloudflare.com/cf/get-started/","inLanguage":"en","image":"https://developers.cloudflare.com/cf/get-started/og.png?v=cd76c898b43a26f7","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

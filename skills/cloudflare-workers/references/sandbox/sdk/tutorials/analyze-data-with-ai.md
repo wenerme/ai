@@ -314,14 +314,48 @@ Response:
 
 Deploy your Worker:
 
-```sh
+npmyarnpnpm
+
+```
 npx wrangler deploy
+```
+
+```
+yarn wrangler deploy
+```
+
+```
+pnpm wrangler deploy
 ```
 
 Then set your Anthropic API key as a production secret:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Put `{"type": "secret_text", "text": "<ANTHROPIC_API_KEY>"}` in an uncommitted JSON file using your key from the [Anthropic Console ↗︎](https://console.anthropic.com/) and pass its contents to `--body`:
+
 ```sh
+cf workers secrets update ANTHROPIC_API_KEY \
+	--worker analyze-data \
+	--body "$(cat '<SECRET_FILE>.json')"
+```
+
+Wrangler
+
+npmyarnpnpm
+
+```
 npx wrangler secret put ANTHROPIC_API_KEY
+```
+
+```
+yarn wrangler secret put ANTHROPIC_API_KEY
+```
+
+```
+pnpm wrangler secret put ANTHROPIC_API_KEY
 ```
 
 Paste your API key from the [Anthropic Console ↗︎](https://console.anthropic.com/) when prompted.
@@ -354,5 +388,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/sdk/tutorials/analyze-data-with-ai/#page","headline":"Analyze data with AI","description":"Upload CSV files, generate analysis code with Claude, and return visualizations with the Sandbox SDK 0.x.","url":"https://developers.cloudflare.com/sandbox/sdk/tutorials/analyze-data-with-ai/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/sdk/tutorials/analyze-data-with-ai/og.png?v=e08aad56cdaa5931","dateModified":"2026-09-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/sdk/tutorials/analyze-data-with-ai/#page","headline":"Analyze data with AI","description":"Upload CSV files, generate analysis code with Claude, and return visualizations with the Sandbox SDK 0.x.","url":"https://developers.cloudflare.com/sandbox/sdk/tutorials/analyze-data-with-ai/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/sdk/tutorials/analyze-data-with-ai/og.png?v=e08aad56cdaa5931","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

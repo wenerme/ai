@@ -15,7 +15,7 @@ image: https://developers.cloudflare.com/og-docs.png
 
 Explore guides and tutorials to start building on Cloudflare's platform
 
-[Get started](https://developers.cloudflare.com/fundamentals/get-started/) ![](https://developers.cloudflare.com/icons/agents/claude/light.svg)![](https://developers.cloudflare.com/icons/agents/claude/dark.svg)![](https://developers.cloudflare.com/icons/agents/codex/light.svg)![](https://developers.cloudflare.com/icons/agents/codex/dark.svg)![](https://developers.cloudflare.com/icons/agents/cursor/light.svg)![](https://developers.cloudflare.com/icons/agents/cursor/dark.svg)![](https://developers.cloudflare.com/icons/agents/opencode/light.svg)![](https://developers.cloudflare.com/icons/agents/opencode/dark.svg)Copy promptPrompt copied!
+[Get started](https://developers.cloudflare.com/fundamentals/get-started/) [Get started with cf CLI](https://developers.cloudflare.com/cf/get-started/) ![](https://developers.cloudflare.com/icons/agents/claude/light.svg)![](https://developers.cloudflare.com/icons/agents/claude/dark.svg)![](https://developers.cloudflare.com/icons/agents/codex/light.svg)![](https://developers.cloudflare.com/icons/agents/codex/dark.svg)![](https://developers.cloudflare.com/icons/agents/cursor/light.svg)![](https://developers.cloudflare.com/icons/agents/cursor/dark.svg)![](https://developers.cloudflare.com/icons/agents/opencode/light.svg)![](https://developers.cloudflare.com/icons/agents/opencode/dark.svg)Copy promptPrompt copied!
 
 ## Powerful primitives, seamlessly integrated
 
@@ -25,9 +25,9 @@ ComputeAIStorage & DatabasesMedia
 
 Build and deploy serverless functions and full-stack apps on Cloudflare's global network. No servers to manage. No cold starts or region complexity.
 
-`npm create cloudflare@latest my-app`
+`npx cf init my-app`
 
-[Create your first Worker](https://developers.cloudflare.com/workers/get-started/guide/)
+[Create your first Worker](https://developers.cloudflare.com/cf/get-started/first-worker/)
 
 [Workers](https://developers.cloudflare.com/workers/)· [Containers](https://developers.cloudflare.com/containers/)· [Durable Objects](https://developers.cloudflare.com/durable-objects/)· [Queues](https://developers.cloudflare.com/queues/)· [Flagship](https://developers.cloudflare.com/flagship/)
 
@@ -35,9 +35,7 @@ Build and deploy serverless functions and full-stack apps on Cloudflare's global
 
 Run AI inference globally with one API call, build agents, and search across your data — no GPUs to manage, no capacity planning.
 
-`cf ai run @cf/meta/llama-3.1-8b-instruct --help`
-
-`npx wrangler ai models`
+`npx cf ai run @cf/meta/llama-4-scout-17b-16e-instruct --prompt "Write a haiku about lava lamps"`
 
 [Browse available models](https://developers.cloudflare.com/workers-ai/models/)
 
@@ -47,9 +45,7 @@ Run AI inference globally with one API call, build agents, and search across you
 
 Serverless SQL, globally distributed key-value, and global database acceleration — query directly from Workers with no connection management.
 
-`cf d1 --help`
-
-`npx wrangler d1 create my-database`
+`npx cf d1 create --name my-database`
 
 [Get started with D1](https://developers.cloudflare.com/d1/get-started/)
 
@@ -59,7 +55,7 @@ Serverless SQL, globally distributed key-value, and global database acceleration
 
 Cloudflare Images helps teams build scalable, reliable media pipelines to store, optimize, and deliver images.
 
-`curl --request POST https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/images/v1`
+`npx cf images create --file ./image.png`
 
 [Get started with Images](https://developers.cloudflare.com/images/get-started/introduction/)
 
@@ -75,6 +71,18 @@ Paste into any AI coding agent to install Cloudflare agent tooling:
 
 [All agents](https://developers.cloudflare.com/agent-setup/)
 
+Cloudflare CLI
+
+## One CLI for all of Cloudflare
+
+Install the cf CLI to manage zones, DNS, storage, and security settings, and to create, develop, and deploy Workers from one command-line interface.
+
+$`npm install -g cf`
+
+[Get started](https://developers.cloudflare.com/cf/get-started/) [Explore cf docs](https://developers.cloudflare.com/cf/)
+
+[cf init · cf dev · cf deploy<h3>Build and deploy Workers</h3>Create a Workers project with typed configuration, run locally, and deploy.](https://developers.cloudflare.com/cf/get-started/first-worker/) [cf cli search<h3>Manage the Cloudflare API</h3>Find and run commands across zones, DNS, storage, AI, and security.](https://developers.cloudflare.com/cf/get-started/resources/) [cf migrate<h3>Coming from Wrangler</h3>Run cf alongside existing Wrangler projects, or convert with cf migrate.](https://developers.cloudflare.com/cf/wrangler/)
+
 ## Guides
 
 Start from what you want to do. Each guide walks through the Cloudflare settings that get you there.
@@ -89,7 +97,7 @@ The latest features and improvements shipping across Cloudflare.
 
 [View Changelog](https://developers.cloudflare.com/changelog/)
 
-[Dec 07, 2026API Shield<h3>Investigate learned schema violations with Schema analytics (beta)</h3>Inspect learned schema violations by field, constraint, and sampled request examples in operation details.Read update](https://developers.cloudflare.com/changelog/post/2026-12-07-learned-schema-analytics/) [Dec 07Basin SQL<h3>Basin SQL query latency reduced by up to 65%</h3>Basin SQL now loads Apache Iceberg table metadata faster for read queries, cutting median query latency by 56% and p95 latency by 65%.Read more](https://developers.cloudflare.com/changelog/post/2026-12-07-basin-sql-query-latency-improvements/) [Dec 04AI Gateway<h3>Control spend and model access with AI Gateway policies</h3>Set budgets and block or allow models on AI Gateway based on the verified identity of the caller, including IdP groups, email domains, and custom metadata.Read more](https://developers.cloudflare.com/changelog/post/2026-12-04-policies/) [Dec 04Browser Run<h3>Kitesurf adds WebMCP updates, custom elements, and rendering improvements</h3>Kitesurf in Browser Run now follows the latest WebMCP spec, upgrades custom elements as the HTML spec defines, draws CSS filters, supports dark mode emulation, and uses less memory.Read more](https://developers.cloudflare.com/changelog/post/2026-12-04-kitesurf-updates/) [Dec 04Cloudflare Fundamentals<h3>Recover access to your User Profile after losing your 2FA device.</h3>Users who lose their 2FA device and backup codes can now recover access to their user profile by verifying email and billing details, without contacting Support.Read more](https://developers.cloudflare.com/changelog/post/2026-12-03-self-serve-user-recovery/) [Dec 04K2<h3>Lower latency and higher throughput for K2 Consume</h3>Latency of K2 Consume requests that return records is down by up to 49%, and subscriptions catching up on a backlog consume up to 170% more batches per hour.Read more](https://developers.cloudflare.com/changelog/post/2026-12-04-consume-latency/) [Dec 03Basin Catalog<h3>Basin Catalog now supports object-level role-based access control</h3>Grant account members and Account API tokens access to specific Basin Catalog catalogs, namespaces, tables, and views.Read more](https://developers.cloudflare.com/changelog/post/2026-12-03-basin-catalog-object-rbac/) [Dec 03Basin SQL<h3>Basin SQL JSON functions now support documents up to 16 MiB</h3>Basin SQL JSON functions now accept JSON documents up to 16 MiB (16,777,216 bytes), increased from the previous 2,000-byte limit.Read more](https://developers.cloudflare.com/changelog/post/2026-12-03-json-document-size-limit-increase/)
+[Dec 08, 2026Agents<h3>Agents SDK now supports Pi 1.8 and OpenCode 2.4</h3>Agents SDK v0.35.1 runs PiHarness on Pi 1.8 and the OpenCode harness on OpenCode 2.4, with bug fixes and faster storage queries for Pi.Read update](https://developers.cloudflare.com/changelog/post/2026-12-08-pi-harness-pi-1-8/) [Dec 08Cloudflare CLI<h3>New Cloudflare API documentation with Cloudflare CLI (cf) commands first</h3>The new Cloudflare API documentation loads faster and puts Cloudflare CLI (cf) commands first on every API endpoint, showing that the entire Cloudflare API is available through cf.Read more](https://developers.cloudflare.com/changelog/post/2026-12-08-new-api-docs/) [Dec 08Artifacts<h3>Fork a repo at one commit with shallow fork</h3>Shallow fork copies one commit's files into a new Artifacts repo with no history, so platforms can give each customer a clean copy of a template.Read more](https://developers.cloudflare.com/changelog/post/2026-12-08-shallow-fork/) [Dec 08Workers<h3>Cloudflare CLI (cf) 1.0 is now generally available</h3>Cloudflare CLI (cf) 1.0 is generally available and is now the recommended default CLI for all new and existing Cloudflare projects.Read more](https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/) [Dec 08Containers<h3>List, get, and delete Container snapshots</h3>Manage Container snapshots with the Cloudflare CLI and the Cloudflare API.Read more](https://developers.cloudflare.com/changelog/post/2026-12-08-manage-snapshots/) [Dec 08Containers<h3>Open a shell in a container from the Cloudflare CLI or Wrangler without SSH keys</h3>cf containers ssh and wrangler containers ssh no longer need SSH keys or a local OpenSSH install for Containers that use the durable\_object scheduling policy.Read more](https://developers.cloudflare.com/changelog/post/2026-12-08-shell-without-ssh-keys/) [Dec 08Gateway<h3>Target devices directly in Gateway policies</h3>Match device attributes and tags in Gateway policies without creating separate device posture checks.Read more](https://developers.cloudflare.com/changelog/post/2026-12-08-device-attribute-selectors/) [Dec 08R2<h3>Updates to R2 pricing in 2027</h3>R2 Standard storage pricing is changing from $0.015 per GB-month to $0.0185 per GB-month in 2027, and new high-bandwidth options are available for faster throughput.Read more](https://developers.cloudflare.com/changelog/post/2026-12-08-r2-pricing-update/)
 
 ## Security that scales
 

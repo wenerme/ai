@@ -42,18 +42,42 @@ To configure Hyperdrive to verify the certificates of the server, you must provi
 
 ### Step 1: Upload the root certificate authority (CA) certificate
 
-Using Wrangler, you can upload your root certificate authority (CA) certificate:
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
 
-```bash
+Cloudflare CLI
+
+Upload your root certificate authority (CA) certificate with `cf`. Pass the PEM file contents to `--certificates`:
+
+```sh
+cf ssl mtls-certificates create \
+  --ca \
+  --certificates="$(cat '<PATH_TO_CA_PEM_FILE>.pem')" \
+  --name <CUSTOM_NAME_FOR_CA_CERT>
+```
+
+Copy the certificate `id` from the JSON response, then enable the certificate for Hyperdrive:
+
+```sh
+cf hyperdrive mtls bind \
+  --mtls-certificate-id <YOUR_CA_CERT_ID> \
+  --enabled
+```
+
+To disable a certificate later (after removing it from any Hyperdrive configurations that reference it), run the same command with `--enabled=false`.
+
+Wrangler
+
+Upload your root certificate authority (CA) certificate with Wrangler:
+
+```sh
 # requires Wrangler 4.9.0 or greater
-npx wrangler cert upload certificate-authority --ca-cert \<ROUTE_TO_CA_PEM_FILE\>.pem --name \<CUSTOM_NAME_FOR_CA_CERT\>
+npx wrangler cert upload certificate-authority --ca-cert <PATH_TO_CA_PEM_FILE>.pem --name <CUSTOM_NAME_FOR_CA_CERT>
+```
 
----
-
+```txt
 Uploading CA Certificate tmp-cert...
 Success! Uploaded CA Certificate <CUSTOM_NAME_FOR_CA_CERT>
 ID: <YOUR_ID_FOR_THE_CA_CERTIFICATE>
-...
 ```
 
 Note
@@ -62,11 +86,45 @@ You must use the CA certificate bundle that is for your specific region. You can
 
 ### Step 2: Create your Hyperdrive configuration using the CA certificate and the SSL mode
 
-Once your CA certificate has been created, you can create a Hyperdrive configuration with the newly created certificates using either the dashboard or Wrangler. You must also specify the SSL mode to use (`verify-ca`/`verify-full` for PostgreSQL or `VERIFY_CA`/`VERIFY_IDENTITY` for MySQL).
+Once your CA certificate has been created, you can create a Hyperdrive configuration with the newly created certificates using either the dashboard or the CLI. You must also specify the SSL mode to use (`verify-ca`/`verify-full` for PostgreSQL or `VERIFY_CA`/`VERIFY_IDENTITY` for MySQL).
 
-Using Wrangler, enter the following command in your terminal to create a Hyperdrive configuration with the CA certificate and SSL mode:
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
 
-```bash
+Cloudflare CLI
+
+Create a Hyperdrive configuration with the CA certificate and SSL mode using `cf`:
+
+```sh
+# PostgreSQL with verify-full
+cf hyperdrive create \
+  --name <NAME_OF_HYPERDRIVE_CONFIG> \
+  --origin-scheme postgres \
+  --origin-host <HOSTNAME_OR_IP_ADDRESS> \
+  --origin-port 5432 \
+  --origin-database <DATABASE_NAME> \
+  --origin-user <USERNAME> \
+  --origin-password <PASSWORD> \
+  --mtls-ca-certificate-id <YOUR_CA_CERT_ID> \
+  --mtls-sslmode verify-full
+
+# MySQL with VERIFY_IDENTITY
+cf hyperdrive create \
+  --name <NAME_OF_HYPERDRIVE_CONFIG> \
+  --origin-scheme mysql \
+  --origin-host <HOSTNAME_OR_IP_ADDRESS> \
+  --origin-port 3306 \
+  --origin-database <DATABASE_NAME> \
+  --origin-user <USERNAME> \
+  --origin-password <PASSWORD> \
+  --mtls-ca-certificate-id <YOUR_CA_CERT_ID> \
+  --mtls-sslmode VERIFY_IDENTITY
+```
+
+Wrangler
+
+Create a Hyperdrive configuration with the CA certificate and SSL mode using Wrangler:
+
+```sh
 # PostgreSQL with verify-full
 npx wrangler hyperdrive create <NAME_OF_HYPERDRIVE_CONFIG> --connection-string="postgres://user:password@HOSTNAME_OR_IP_ADDRESS:PORT/database_name" --ca-certificate-id <YOUR_CA_CERT_ID> --sslmode verify-full
 
@@ -80,7 +138,7 @@ From the dashboard, follow these steps to create a Hyperdrive configuration with
 2. Select **Create configuration**.
 3. Select **Server certificates**.
 4. Specify a SSL mode of **Verify CA** or **Verify full**.
-5. Select the SSL certificate of the certificate authority (CA) of your database that you have previously uploaded with Wrangler.
+5. Select the SSL certificate of the certificate authority (CA) of your database that you have previously uploaded.
 
 When creating the Hyperdrive configuration, Hyperdrive will attempt to connect to the database with the provided credentials. If the command provides successful results, you have properly configured your Hyperdrive configuration to verify the certificates provided by your database server.
 
@@ -92,31 +150,88 @@ Hyperdrive will attempt to connect to your database with the provided credential
 
 Your database can be configured to verify a certificate provided by the client (in this case, Hyperdrive). This serves as an additional factor to authenticate clients (in addition to the username and password). Refer to the [PostgreSQL ↗︎](https://www.postgresql.org/docs/current/libpq-ssl.html#LIBPQ-SSL-CLIENTCERT) or [MySQL ↗︎](https://dev.mysql.com/doc/refman/8.0/en/using-encrypted-connections.html) documentation for more details.
 
-For the database server to be able to verify the client certificates, Hyperdrive must be configured to provide a certificate file (`client-cert.pem`) and a private key with which the certificate was generated (`private-key.pem`).
+For the database server to be able to verify the client certificates, Hyperdrive must be configured to provide a certificate file (`client-cert.pem`) and a private key with which the certificate was generated (`client-key.pem`).
 
 ### Step 1: Upload your client certificates (mTLS certificates)
 
-Upload your client certificates to be used by Hyperdrive using Wrangler:
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
 
-```bash
+Cloudflare CLI
+
+Upload your client certificate and private key using `cf`. Pass the PEM file contents to `--certificates` and `--private-key`:
+
+```sh
+cf ssl mtls-certificates create \
+  --ca=false \
+  --certificates="$(cat client-cert.pem)" \
+  --private-key="$(cat client-key.pem)" \
+  --name <CUSTOM_NAME_FOR_CLIENT_CERTIFICATE>
+```
+
+Copy the certificate `id` from the JSON response, then enable the certificate for Hyperdrive:
+
+```sh
+cf hyperdrive mtls bind \
+  --mtls-certificate-id <YOUR_CLIENT_CERT_PAIR_ID> \
+  --enabled
+```
+
+To disable a certificate later (after removing it from any Hyperdrive configurations that reference it), run the same command with `--enabled=false`.
+
+Wrangler
+
+Upload your client certificates using Wrangler:
+
+```sh
 # requires Wrangler 4.9.0 or greater
 npx wrangler cert upload mtls-certificate --cert client-cert.pem --key client-key.pem --name <CUSTOM_NAME_FOR_CLIENT_CERTIFICATE>
+```
 
----
-
+```txt
 Uploading client certificate <CUSTOM_NAME_FOR_CLIENT_CERTIFICATE>...
 Success! Uploaded client certificate <CUSTOM_NAME_FOR_CLIENT_CERTIFICATE>
 ID: <YOUR_ID_FOR_THE_CLIENT_CERTIFICATE_PAIR>
-...
 ```
 
 ### Step 2: Create a Hyperdrive configuration
 
-You can now create a Hyperdrive configuration using the newly created client certificate bundle using the dashboard or Wrangler.
+You can now create a Hyperdrive configuration using the newly created client certificate bundle using the dashboard or the CLI.
 
-Using Wrangler, enter the following command in your terminal to create a Hyperdrive configuration with the client certificate pair:
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
 
-```bash
+Cloudflare CLI
+
+Create a Hyperdrive configuration with the client certificate pair using `cf`:
+
+```sh
+# PostgreSQL
+cf hyperdrive create \
+  --name <NAME_OF_HYPERDRIVE_CONFIG> \
+  --origin-scheme postgres \
+  --origin-host <HOSTNAME_OR_IP_ADDRESS> \
+  --origin-port 5432 \
+  --origin-database <DATABASE_NAME> \
+  --origin-user <USERNAME> \
+  --origin-password <PASSWORD> \
+  --mtls-certificate-id <YOUR_CLIENT_CERT_PAIR_ID>
+
+# MySQL
+cf hyperdrive create \
+  --name <NAME_OF_HYPERDRIVE_CONFIG> \
+  --origin-scheme mysql \
+  --origin-host <HOSTNAME_OR_IP_ADDRESS> \
+  --origin-port 3306 \
+  --origin-database <DATABASE_NAME> \
+  --origin-user <USERNAME> \
+  --origin-password <PASSWORD> \
+  --mtls-certificate-id <YOUR_CLIENT_CERT_PAIR_ID>
+```
+
+Wrangler
+
+Create a Hyperdrive configuration with the client certificate pair using Wrangler:
+
+```sh
 # PostgreSQL
 npx wrangler hyperdrive create <NAME_OF_HYPERDRIVE_CONFIG> --connection-string="postgres://user:password@HOSTNAME_OR_IP_ADDRESS:PORT/database_name" --mtls-certificate-id <YOUR_CLIENT_CERT_PAIR_ID>
 
@@ -124,7 +239,7 @@ npx wrangler hyperdrive create <NAME_OF_HYPERDRIVE_CONFIG> --connection-string="
 npx wrangler hyperdrive create <NAME_OF_HYPERDRIVE_CONFIG> --connection-string="mysql://user:password@HOSTNAME_OR_IP_ADDRESS:PORT/database_name" --mtls-certificate-id <YOUR_CLIENT_CERT_PAIR_ID>
 ```
 
-From the dashboard, follow these steps to create a Hyperdrive configuration with server certificates:
+From the dashboard, follow these steps to create a Hyperdrive configuration with client certificates:
 
 1. In the Cloudflare dashboard, go to the **Hyperdrive** page. [Go to **Hyperdrive** ↗](https://dash.cloudflare.com/?to=/:account/workers/hyperdrive)
 2. Select **Create configuration**.
@@ -146,5 +261,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/hyperdrive/configuration/tls-ssl-certificates-for-hyperdrive/#page","headline":"SSL/TLS certificates","description":"Configure SSL/TLS server and client certificates for secure Hyperdrive database connections.","url":"https://developers.cloudflare.com/hyperdrive/configuration/tls-ssl-certificates-for-hyperdrive/","inLanguage":"en","image":"https://developers.cloudflare.com/hyperdrive/configuration/tls-ssl-certificates-for-hyperdrive/og.png?v=2dd59bd7c8ee13a1","dateModified":"2026-04-21","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/hyperdrive/configuration/tls-ssl-certificates-for-hyperdrive/#page","headline":"SSL/TLS certificates","description":"Configure SSL/TLS server and client certificates for secure Hyperdrive database connections.","url":"https://developers.cloudflare.com/hyperdrive/configuration/tls-ssl-certificates-for-hyperdrive/","inLanguage":"en","image":"https://developers.cloudflare.com/hyperdrive/configuration/tls-ssl-certificates-for-hyperdrive/og.png?v=2dd59bd7c8ee13a1","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

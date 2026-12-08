@@ -43,114 +43,194 @@ Check our [GitHub page ↗︎](https://github.com/cloudflare/browser-run/tree/ma
 
 Follow these steps to deploy `@cloudflare/playwright-mcp`:
 
-1. Install the Playwright MCP [npm package ↗︎](https://www.npmjs.com/package/@cloudflare/playwright-mcp).
+1. Install the Playwright MCP [npm package ↗︎](https://www.npmjs.com/package/@cloudflare/playwright-mcp):npmyarnpnpmbun
 
-npmyarnpnpmbun
+   ```
+   npm i -D @cloudflare/playwright-mcp
+   ```
 
-```
-npm i -D @cloudflare/playwright-mcp
-```
+   ```
+   yarn add -D @cloudflare/playwright-mcp
+   ```
 
-```
-yarn add -D @cloudflare/playwright-mcp
-```
+   ```
+   pnpm add -D @cloudflare/playwright-mcp
+   ```
 
-```
-pnpm add -D @cloudflare/playwright-mcp
-```
+   ```
+   bun add -d @cloudflare/playwright-mcp
+   ```
 
-```
-bun add -d @cloudflare/playwright-mcp
-```
+2. Configure the [Browser Run](https://developers.cloudflare.com/browser-run/) and [Durable Object](https://developers.cloudflare.com/durable-objects/) bindings in your Worker configuration file. `McpAgent` looks up the `MCP_OBJECT` binding from `env`, so keep both the `PlaywrightMCP` export and the `MCP_OBJECT` binding declared.
 
-2. Make sure you have the [Browser Run](https://developers.cloudflare.com/browser-run/) and [Durable Object](https://developers.cloudflare.com/durable-objects/) bindings and [migrations](https://developers.cloudflare.com/durable-objects/reference/durable-objects-migrations/) in your Wrangler configuration file.
+   Note
 
-Note
+   Your Worker configuration must include the `nodejs_compat` compatibility flag and a compatibility date of `2025-09-15` or later.
 
-Your Worker configuration must include the `nodejs_compat` compatibility flag and a `compatibility_date` of 2025-09-15 or later.
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
 
-```jsonc
-{
-	"$schema": "./node_modules/wrangler/config-schema.json",
-	"name": "playwright-mcp-example",
-	"main": "src/index.ts",
-	"upload_source_maps": true,
-	// Set this to today's date
-	"compatibility_date": "2026-11-25",
-	"compatibility_flags": ["nodejs_compat"],
-	"browser": {
-		"binding": "BROWSER",
-	},
-	"migrations": [
-		{
-			"tag": "v1",
-			"new_sqlite_classes": ["PlaywrightMCP"],
-		},
-	],
-	"durable_objects": {
-		"bindings": [
-			{
-				"name": "MCP_OBJECT",
-				"class_name": "PlaywrightMCP",
-			},
-		],
-	},
-}
-```
+   Cloudflare CLI
 
-```toml
-"$schema" = "./node_modules/wrangler/config-schema.json"
-name = "playwright-mcp-example"
-main = "src/index.ts"
-upload_source_maps = true
-# Set this to today's date
-compatibility_date = "2026-11-25"
-compatibility_flags = [ "nodejs_compat" ]
+   *cloudflare.config.tsts*
 
-[browser]
-binding = "BROWSER"
 
-[[migrations]]
-tag = "v1"
-new_sqlite_classes = [ "PlaywrightMCP" ]
 
-[[durable_objects.bindings]]
-name = "MCP_OBJECT"
-class_name = "PlaywrightMCP"
-```
+   ```ts
+   import { bindings, defineConfig, exports } from "cf/config";
+   import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
 
-3. Edit the code.
+   export default defineConfig({
+   	worker: {
+   		name: "playwright-mcp-example",
+   		entrypoint,
+   		// Set this to today's date
+   		compatibilityDate: "2026-12-08",
+   		compatibilityFlags: ["nodejs_compat"],
+   		exports: {
+   			PlaywrightMCP: exports.durableObject({ storage: "sqlite" }),
+   		},
+   		env: {
+   			BROWSER: bindings.browser(),
+   			MCP_OBJECT: bindings.durableObject({
+   				worker: "playwright-mcp-example",
+   				exportName: "PlaywrightMCP",
+   			}),
+   		},
+   	},
+   });
+   ```
 
-*src/index.tsts*
+   Wrangler
 
-```ts
-import { env } from "cloudflare:workers";
-import { createMcpAgent } from "@cloudflare/playwright-mcp";
+   ```jsonc
+   {
+   	"$schema": "./node_modules/wrangler/config-schema.json",
+   	"name": "playwright-mcp-example",
+   	"main": "src/index.ts",
+   	"upload_source_maps": true,
+   	// Set this to today's date
+   	"compatibility_date": "2026-12-08",
+   	"compatibility_flags": ["nodejs_compat"],
+   	"browser": {
+   		"binding": "BROWSER",
+   	},
+   	"migrations": [
+   		{
+   			"tag": "v1",
+   			"new_sqlite_classes": ["PlaywrightMCP"],
+   		},
+   	],
+   	"durable_objects": {
+   		"bindings": [
+   			{
+   				"name": "MCP_OBJECT",
+   				"class_name": "PlaywrightMCP",
+   			},
+   		],
+   	},
+   }
+   ```
 
-export const PlaywrightMCP = createMcpAgent(env.BROWSER);
+   ```toml
+   "$schema" = "./node_modules/wrangler/config-schema.json"
+   name = "playwright-mcp-example"
+   main = "src/index.ts"
+   upload_source_maps = true
+   # Set this to today's date
+   compatibility_date = "2026-12-08"
+   compatibility_flags = [ "nodejs_compat" ]
 
-export default {
-	fetch(request: Request, env: Env, ctx: ExecutionContext) {
-		const { pathname } = new URL(request.url);
+   [browser]
+   binding = "BROWSER"
 
-		switch (pathname) {
-			case "/sse":
-			case "/sse/message":
-				return PlaywrightMCP.serveSSE("/sse").fetch(request, env, ctx);
-			case "/mcp":
-				return PlaywrightMCP.serve("/mcp").fetch(request, env, ctx);
-			default:
-				return new Response("Not Found", { status: 404 });
-		}
-	},
-};
-```
+   [[migrations]]
+   tag = "v1"
+   new_sqlite_classes = [ "PlaywrightMCP" ]
 
-4. Deploy the server.
+   [[durable_objects.bindings]]
+   name = "MCP_OBJECT"
+   class_name = "PlaywrightMCP"
+   ```
 
-```bash
-npx wrangler deploy
-```
+3. Update `src/index.ts`:
+
+   *src/index.jsjs*
+
+
+
+   ```js
+   import { env } from "cloudflare:workers";
+   import { createMcpAgent } from "@cloudflare/playwright-mcp";
+
+   export const PlaywrightMCP = createMcpAgent(env.BROWSER);
+
+   export default {
+   	fetch(request, env, ctx) {
+   		const { pathname } = new URL(request.url);
+
+   		switch (pathname) {
+   			case "/sse":
+   			case "/sse/message":
+   				return PlaywrightMCP.serveSSE("/sse").fetch(request, env, ctx);
+   			case "/mcp":
+   				return PlaywrightMCP.serve("/mcp").fetch(request, env, ctx);
+   			default:
+   				return new Response("Not Found", { status: 404 });
+   		}
+   	},
+   };
+   ```
+
+   *src/index.tsts*
+
+
+
+   ```ts
+   import { env } from "cloudflare:workers";
+   import { createMcpAgent } from "@cloudflare/playwright-mcp";
+
+   export const PlaywrightMCP = createMcpAgent(env.BROWSER);
+
+   export default {
+   	fetch(request: Request, env: Env, ctx: ExecutionContext) {
+   		const { pathname } = new URL(request.url);
+
+   		switch (pathname) {
+   			case "/sse":
+   			case "/sse/message":
+   				return PlaywrightMCP.serveSSE("/sse").fetch(request, env, ctx);
+   			case "/mcp":
+   				return PlaywrightMCP.serve("/mcp").fetch(request, env, ctx);
+   			default:
+   				return new Response("Not Found", { status: 404 });
+   		}
+   	},
+   };
+   ```
+
+4. Deploy the server:
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   ```sh
+   cf deploy
+   ```
+
+   Wranglernpmyarnpnpm
+
+   ```
+   npx wrangler deploy
+   ```
+
+   ```
+   yarn wrangler deploy
+   ```
+
+   ```
+   pnpm wrangler deploy
+   ```
 
 The server is now available at `https://[my-mcp-url].workers.dev/sse` and you can use it with any MCP client.
 
@@ -193,5 +273,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/browser-run/playwright/playwright-mcp/#page","headline":"Playwright MCP","description":"Deploy a Playwright MCP server that uses Browser Run to provide browser automation capabilities to your agents.","url":"https://developers.cloudflare.com/browser-run/playwright/playwright-mcp/","inLanguage":"en","image":"https://developers.cloudflare.com/browser-run/playwright/playwright-mcp/og.png?v=1c6fd5f2e7e52a18","dateModified":"2026-11-11","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["MCP"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/browser-run/playwright/playwright-mcp/#page","headline":"Playwright MCP","description":"Deploy a Playwright MCP server that uses Browser Run to provide browser automation capabilities to your agents.","url":"https://developers.cloudflare.com/browser-run/playwright/playwright-mcp/","inLanguage":"en","image":"https://developers.cloudflare.com/browser-run/playwright/playwright-mcp/og.png?v=1c6fd5f2e7e52a18","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["MCP"]}
 ```

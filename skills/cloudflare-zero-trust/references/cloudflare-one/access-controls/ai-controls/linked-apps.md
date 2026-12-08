@@ -68,8 +68,6 @@ On each self-hosted application that the MCP server needs to access (for example
    Required API token permissions</summary>
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
-   - <code>Individual Access App Read</code>
-   - <code>Individual Access App Admin</code>
    - <code>Access: Apps Write</code>
    - <code>Access: Apps Revoke</code>
    - <code>Access: Apps Read</code>
@@ -104,7 +102,6 @@ At least one of the following <a href="https://developers.cloudflare.com/fundame
    Required API token permissions</summary>
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
-   - <code>Individual Access Policy Admin</code>
    - <code>Access: Policies Write</code>
    - <code>Zero Trust Write</code>
    - <code>Access: Apps and Policies Write</code></details>
@@ -194,8 +191,6 @@ On each self-hosted application that the MCP server needs to access (for example
    Required API token permissions</summary>
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
-   - <code>Individual Access App Read</code>
-   - <code>Individual Access App Admin</code>
    - <code>Access: Apps Write</code>
    - <code>Access: Apps Revoke</code>
    - <code>Access: Apps Read</code>
@@ -230,7 +225,6 @@ At least one of the following <a href="https://developers.cloudflare.com/fundame
    Required API token permissions</summary>
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
-   - <code>Individual Access Policy Admin</code>
    - <code>Access: Policies Write</code>
    - <code>Zero Trust Write</code>
    - <code>Access: Apps and Policies Write</code></details>

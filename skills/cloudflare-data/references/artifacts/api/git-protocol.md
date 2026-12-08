@@ -36,7 +36,9 @@ Git routes accept repo access tokens in two forms:
 
 ### Token format
 
-Use the complete token returned by Artifacts for Bearer authentication. Tokens include an `?expires=` suffix with their expiry as a Unix timestamp in seconds. Do not assume a fixed token prefix or secret length. For HTTP Basic authentication, use only the portion before `?expires=` as the password.
+Use the complete token returned by Artifacts for Bearer authentication. Repo tokens are issued in the format `art_v2_<route>_<40 hex>?expires=<unix_seconds>`, where `<route>` identifies the jurisdiction of the token's namespace (`x` for unrestricted, `e` for `eu`, `u` for `us`, and `f` for `fedramp`) and `?expires=` is the token's expiry as a Unix timestamp in seconds. To check when a token expires, parse the value after `?expires=`. For HTTP Basic authentication, use only the portion before `?expires=` as the password.
+
+Tokens issued before the `art_v2_` format, in the format `art_v1_<40 hex>?expires=<unix_seconds>`, remain valid until they expire or are revoked. Treat tokens as opaque strings and do not assume a fixed token prefix or secret length in your own code.
 
 ### Git `extraHeader` parameter
 
@@ -69,6 +71,14 @@ git push "$ARTIFACTS_AUTH_REMOTE" HEAD:main
 
 Use any non-empty username in the URL. Artifacts accepts that username but does not otherwise use or log it, so `x` is just a placeholder.
 
+Caution
+
+Git credential helpers, such as `osxkeychain` on macOS or Git Credential Manager on Windows, can save credentials from a remote URL after a successful request. Later commands against the same host can then authenticate with the saved token without you passing it. To avoid this, use the `http.extraHeader` form, or disable the helper for the command with `git -c credential.helper= clone ...`. To remove a saved token, run:
+
+```sh
+printf 'protocol=https\nhost=<ACCOUNT_ID>.artifacts.cloudflare.net\n\n' | git credential reject
+```
+
 ## Protocol support
 
 Artifacts supports Git protocol v1 and v2 for clone and fetch. Git clients negotiate the protocol automatically.
@@ -96,5 +106,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/artifacts/api/git-protocol/#page","headline":"Git protocol","description":"Use Artifacts with standard git-over-HTTPS clients.","url":"https://developers.cloudflare.com/artifacts/api/git-protocol/","inLanguage":"en","image":"https://developers.cloudflare.com/artifacts/api/git-protocol/og.png?v=f01247e8a935569e","dateModified":"2026-11-16","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/artifacts/api/git-protocol/#page","headline":"Git protocol","description":"Use Artifacts with standard git-over-HTTPS clients.","url":"https://developers.cloudflare.com/artifacts/api/git-protocol/","inLanguage":"en","image":"https://developers.cloudflare.com/artifacts/api/git-protocol/og.png?v=f01247e8a935569e","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

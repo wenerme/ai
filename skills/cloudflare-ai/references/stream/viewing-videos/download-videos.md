@@ -74,6 +74,12 @@ The response includes the download type, URL, and processing status:
 
 See the full Stream [REST API and SDK reference](https://developers.cloudflare.com/api/resources/stream/) for details on using REST API from external applications, with pre-generated SDK's for external TypeScript, Python, or Go applications.
 
+```sh
+cf stream videos downloads create default --identifier <VIDEO_UID>
+```
+
+*src/index.tsts*
+
 ```ts
 export default {
 	async fetch(request, env) {
@@ -84,23 +90,7 @@ export default {
 };
 ```
 
-```json
-{
-	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "<ENTER_WORKER_NAME>",
-	"main": "src/index.ts",
-	"upload_source_maps": true,
-	"compatibility_date": "$today",
-	"observability": {
-		"enabled": true
-	},
-	"stream": {
-		"binding": "STREAM"
-	}
-}
-```
-
-See the full [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/).
+Configure the `STREAM` binding as shown in the [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/#setup).
 
 ## Generate downloadable M4A files
 
@@ -143,6 +133,12 @@ The response includes the download type, URL, and processing status:
 
 See the full Stream [REST API and SDK reference](https://developers.cloudflare.com/api/resources/stream/) for details on using REST API from external applications, with pre-generated SDK's for external TypeScript, Python, or Go applications.
 
+```sh
+cf stream videos downloads create audio --identifier <VIDEO_UID>
+```
+
+*src/index.tsts*
+
 ```ts
 export default {
 	async fetch(request, env) {
@@ -153,23 +149,7 @@ export default {
 };
 ```
 
-```json
-{
-	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "<ENTER_WORKER_NAME>",
-	"main": "src/index.ts",
-	"upload_source_maps": true,
-	"compatibility_date": "$today",
-	"observability": {
-		"enabled": true
-	},
-	"stream": {
-		"binding": "STREAM"
-	}
-}
-```
-
-See the full [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/).
+Configure the `STREAM` binding as shown in the [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/#setup).
 
 ## Get download links
 
@@ -217,6 +197,8 @@ const downloads = await client.stream.downloads.get({
 
 See the full Stream [REST API and SDK reference](https://developers.cloudflare.com/api/resources/stream/) for details on using REST API from external applications, with pre-generated SDK's for external TypeScript, Python, or Go applications.
 
+*src/index.tsts*
+
 ```ts
 export default {
 	async fetch(request, env) {
@@ -227,23 +209,7 @@ export default {
 };
 ```
 
-```json
-{
-	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "<ENTER_WORKER_NAME>",
-	"main": "src/index.ts",
-	"upload_source_maps": true,
-	"compatibility_date": "$today",
-	"observability": {
-		"enabled": true
-	},
-	"stream": {
-		"binding": "STREAM"
-	}
-}
-```
-
-See the full [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/).
+Configure the `STREAM` binding as shown in the [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/#setup).
 
 ## Customize download file name
 
@@ -287,6 +253,12 @@ await client.stream.downloads.default.delete({
 
 See the full Stream [REST API and SDK reference](https://developers.cloudflare.com/api/resources/stream/) for details on using REST API from external applications, with pre-generated SDK's for external TypeScript, Python, or Go applications.
 
+```sh
+cf stream videos downloads delete default --identifier <VIDEO_UID>
+```
+
+*src/index.tsts*
+
 ```ts
 export default {
 	async fetch(request, env) {
@@ -297,23 +269,7 @@ export default {
 };
 ```
 
-```json
-{
-	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "<ENTER_WORKER_NAME>",
-	"main": "src/index.ts",
-	"upload_source_maps": true,
-	"compatibility_date": "$today",
-	"observability": {
-		"enabled": true
-	},
-	"stream": {
-		"binding": "STREAM"
-	}
-}
-```
-
-See the full [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/).
+Configure the `STREAM` binding as shown in the [Workers Stream binding API reference](https://developers.cloudflare.com/stream/manage-video-library/bindings/#setup).
 
 ## Secure video downloads
 
@@ -321,13 +277,30 @@ If your video is public, the MP4 will also be publicly accessible. If your video
 
 You can generate a signed token using the Stream binding:
 
-```ts
+```js
 export default {
 	async fetch(request, env) {
-		const token = await env.STREAM.video("VIDEO_ID").generateToken();
+		const token = await env.STREAM.video("VIDEO_ID").generateToken({
+			downloadable: true,
+		});
 		return Response.json({ token });
 	},
 };
+```
+
+```ts
+interface Env {
+	STREAM: StreamBinding;
+}
+
+export default {
+	async fetch(request, env) {
+		const token = await env.STREAM.video("VIDEO_ID").generateToken({
+			downloadable: true,
+		});
+		return Response.json({ token });
+	},
+} satisfies ExportedHandler<Env>;
 ```
 
 Download links will not work for videos which already require signed URLs if the `downloadable` flag is not present in the token.
@@ -374,5 +347,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/stream/viewing-videos/download-videos/#page","headline":"Download video or audio","description":"Generate downloadable MP4 video or M4A audio files from Cloudflare Stream.","url":"https://developers.cloudflare.com/stream/viewing-videos/download-videos/","inLanguage":"en","image":"https://developers.cloudflare.com/stream/viewing-videos/download-videos/og.png?v=ad4f74e6db849925","dateModified":"2026-11-10","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/stream/viewing-videos/download-videos/#page","headline":"Download video or audio","description":"Generate downloadable MP4 video or M4A audio files from Cloudflare Stream.","url":"https://developers.cloudflare.com/stream/viewing-videos/download-videos/","inLanguage":"en","image":"https://developers.cloudflare.com/stream/viewing-videos/download-videos/og.png?v=ad4f74e6db849925","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

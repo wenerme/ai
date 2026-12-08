@@ -31,19 +31,25 @@ The configuration of an index cannot be changed after creation.
 
 ## Create an index
 
-### wrangler CLI
+### CLI
 
-Wrangler version 3.71.0 required
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
 
-Vectorize V2 requires [wrangler](https://developers.cloudflare.com/workers/wrangler/install-and-update/) version `3.71.0` or later. Ensure you have the latest version of `wrangler` installed, or use `npx wrangler@latest vectorize` to always use the latest version.
+Cloudflare CLI
 
-Using legacy Vectorize (V1) indexes?
+To create an index with `cf`:
 
-Please use the `wrangler vectorize --deprecated-v1` flag to create, get, list, delete and insert vectors into legacy Vectorize V1 indexes.
+```sh
+cf vectorize create --name <YOUR_INDEX_NAME> --index-config-dimensions <NUM_DIMENSIONS> --index-config-metric <SELECTED_METRIC>
+```
 
-Please note that by December 2024, you will not be able to create legacy Vectorize indexes. Other operations will remain functional.
+To create an index that accepts vector embeddings from Workers AI's [`@cf/baai/bge-base-en-v1.5`](https://developers.cloudflare.com/workers-ai/models/?tasks=Text+Embeddings) embedding model, which outputs vectors with 768 dimensions, run:
 
-Refer to the [legacy transition](https://developers.cloudflare.com/vectorize/reference/transition-vectorize-legacy) page for more details on transitioning away from legacy indexes.
+```sh
+cf vectorize create --name <YOUR_INDEX_NAME> --index-config-dimensions 768 --index-config-metric cosine
+```
+
+Wrangler
 
 To create an index with `wrangler`:
 
@@ -51,7 +57,7 @@ To create an index with `wrangler`:
 npx wrangler vectorize create your-index-name --dimensions=NUM_DIMENSIONS --metric=SELECTED_METRIC
 ```
 
-To create an index that can accept vector embeddings from Worker's AI's [`@cf/baai/bge-base-en-v1.5`](https://developers.cloudflare.com/workers-ai/models/?tasks=Text+Embeddings) embedding model, which outputs vectors with 768 dimensions, use the following command:
+To create an index that accepts vector embeddings from Workers AI's [`@cf/baai/bge-base-en-v1.5`](https://developers.cloudflare.com/workers-ai/models/?tasks=Text+Embeddings) embedding model, which outputs vectors with 768 dimensions, run:
 
 ```sh
 npx wrangler vectorize create your-index-name --dimensions=768 --metric=cosine
@@ -138,5 +144,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/vectorize/best-practices/create-indexes/#page","headline":"Create indexes","description":"Learn how to create Vectorize indexes, configure dimensions, and choose distance metrics.","url":"https://developers.cloudflare.com/vectorize/best-practices/create-indexes/","inLanguage":"en","image":"https://developers.cloudflare.com/vectorize/best-practices/create-indexes/og.png?v=7b217488a34f63be","dateModified":"2026-04-21","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/vectorize/best-practices/create-indexes/#page","headline":"Create indexes","description":"Learn how to create Vectorize indexes, configure dimensions, and choose distance metrics.","url":"https://developers.cloudflare.com/vectorize/best-practices/create-indexes/","inLanguage":"en","image":"https://developers.cloudflare.com/vectorize/best-practices/create-indexes/og.png?v=7b217488a34f63be","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

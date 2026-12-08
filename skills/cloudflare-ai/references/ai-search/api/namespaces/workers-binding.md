@@ -17,19 +17,46 @@ image: https://developers.cloudflare.com/ai-search/api/namespaces/workers-bindin
 
 # Workers binding
 
-The `ai_search_namespaces` binding gives a [Worker](https://developers.cloudflare.com/workers/) access to one [namespace](https://developers.cloudflare.com/ai-search/concepts/namespaces/). Use it to get, list, create, and delete instances in that namespace, and to search across several of its instances in one call.
+The namespace binding (`bindings.aiSearchNamespace()` in `cloudflare.config.ts`, `ai_search_namespaces` in Wrangler) gives a [Worker](https://developers.cloudflare.com/workers/) access to one [namespace](https://developers.cloudflare.com/ai-search/concepts/namespaces/). Use it to get, list, create, and delete instances in that namespace, and to search across several of its instances in one call.
 
-The binding is scoped to the namespace you configure. It cannot create, list, update, or delete namespaces. To manage namespaces, use the [REST API](https://developers.cloudflare.com/ai-search/api/namespaces/rest-api/), [Terraform](https://developers.cloudflare.com/ai-search/api/namespaces/terraform/), or [Wrangler](https://developers.cloudflare.com/ai-search/wrangler-commands/).
+The binding is scoped to the namespace you configure. It cannot create, list, update, or delete namespaces. To manage namespaces, use the [REST API](https://developers.cloudflare.com/ai-search/api/namespaces/rest-api/), [Terraform](https://developers.cloudflare.com/ai-search/api/namespaces/terraform/), or the [CLI](https://developers.cloudflare.com/ai-search/cli-commands/).
 
 ## Configure the binding
 
-Add an `ai_search_namespaces` entry to your [Wrangler configuration](https://developers.cloudflare.com/workers/wrangler/configuration/) and set the namespace the binding can access:
+Add a namespace binding to your Worker configuration ([`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/) or your [Wrangler configuration](https://developers.cloudflare.com/workers/wrangler/configuration/)) and set the namespace the binding can access:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "my-worker",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	env: {
+  		AI_SEARCH: bindings.aiSearchNamespace({
+  			namespace: "support",
+  		}),
+  	},
+  },
+});
+```
+
+Wrangler
 
 ```jsonc
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   // Set this to today's date
-  "compatibility_date": "2026-11-25",
+  "compatibility_date": "2026-12-08",
   "ai_search_namespaces": [
     {
       "binding": "AI_SEARCH",
@@ -41,12 +68,23 @@ Add an `ai_search_namespaces` entry to your [Wrangler configuration](https://dev
 
 ```toml
 # Set this to today's date
-compatibility_date = "2026-11-25"
+compatibility_date = "2026-12-08"
 
 [[ai_search_namespaces]]
 binding = "AI_SEARCH"
 namespace = "support"
 ```
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+| Option | Type | Required | Description |
+| --- | --- | --- | --- |
+| `namespace` | string | Yes | The namespace to bind to. A `default` namespace exists for every account. The namespace must exist at deploy time. |
+| `dev.remote` | boolean | No | Set to `true` (`dev: { remote: true }`) to proxy requests to your remote AI Search namespace during local development with `cf dev`. |
+
+Wrangler
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -110,6 +148,32 @@ Deleting an instance permanently removes all indexed data, including embeddings,
 
 Declare one binding per namespace. Each binding only reaches the instances in its own namespace.
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "my-worker",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	env: {
+  		BLOG_SEARCH: bindings.aiSearchNamespace({ namespace: "blog" }),
+  		SUPPORT_SEARCH: bindings.aiSearchNamespace({ namespace: "support" }),
+  	},
+  },
+});
+```
+
+Wrangler
+
 ```jsonc
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
@@ -150,5 +214,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ai-search/api/namespaces/workers-binding/#page","headline":"Workers binding","description":"Work with the instances in an AI Search namespace from a Cloudflare Worker using the namespace binding.","url":"https://developers.cloudflare.com/ai-search/api/namespaces/workers-binding/","inLanguage":"en","image":"https://developers.cloudflare.com/ai-search/api/namespaces/workers-binding/og.png?v=fa78d292a041eecc","dateModified":"2026-11-13","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ai-search/api/namespaces/workers-binding/#page","headline":"Workers binding","description":"Work with the instances in an AI Search namespace from a Cloudflare Worker using the namespace binding.","url":"https://developers.cloudflare.com/ai-search/api/namespaces/workers-binding/","inLanguage":"en","image":"https://developers.cloudflare.com/ai-search/api/namespaces/workers-binding/og.png?v=fa78d292a041eecc","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

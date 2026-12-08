@@ -27,7 +27,7 @@ Choose the model, voice, and delegation mode when you create the session. Give t
 
 ### Voice options
 
-Choose a voice when you create the session. Set `audio.output.voice` to the API name, such as `"quartz"`. GPT-Live includes these additional voice options:
+Choose a voice when you create the session. Set `audio.output.voice` to the API name, such as `"luciernaga"` for Luciérnaga. You can use any API name in the table, including those omitted from the schema suggestions.
 
 | Voice      | API name     | Language   | Regional influence | Presentation | Source    |
 | ---------- | ------------ | ---------- | ------------------ | ------------ | --------- |

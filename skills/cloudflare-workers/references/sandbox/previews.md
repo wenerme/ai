@@ -195,7 +195,7 @@ Use a browser to open a web server that runs in a sandbox. The server has no pub
    }
 
    export default {
-   	async fetch(request, env) {
+   	async fetch(request, _env, ctx) {
    		const url = new URL(request.url);
    		const preview =
    			/^\/previews\/([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)(\/.*)?$/.exec(
@@ -206,7 +206,7 @@ Use a browser to open a web server that runs in a sandbox. The server has no pub
    			return new Response("Not found", { status: 404 });
    		}
 
-   		const sandbox = env.MY_CONTAINER.getByName(preview[1]);
+   		const sandbox = ctx.exports.MyContainer.getByName(preview[1]);
    		return forward(sandbox, request, preview[2]);
    	},
    };
@@ -235,7 +235,11 @@ Use a browser to open a web server that runs in a sandbox. The server has no pub
    }
 
    export default {
-   	async fetch(request: Request, env: Env): Promise<Response> {
+   	async fetch(
+   		request: Request,
+   		_env: Env,
+   		ctx: ExecutionContext,
+   	): Promise<Response> {
    		const url = new URL(request.url);
    		const preview = /^\/previews\/([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)(\/.*)?$/.exec(url.pathname);
 
@@ -243,7 +247,7 @@ Use a browser to open a web server that runs in a sandbox. The server has no pub
    			return new Response("Not found", { status: 404 });
    		}
 
-   		const sandbox = env.MY_CONTAINER.getByName(preview[1]);
+   		const sandbox = ctx.exports.MyContainer.getByName(preview[1]);
    		return forward(sandbox, request, preview[2]);
    	},
    } satisfies ExportedHandler<Env>;
@@ -254,7 +258,17 @@ Use a browser to open a web server that runs in a sandbox. The server has no pub
    In this example, the route reads the sandbox name from the URL. The pattern accepts only names that are valid DNS labels: 1 to 63 lowercase letters, digits, and hyphens, with no hyphen at either end. A name that this route accepts can also be a [preview hostname](https://developers.cloudflare.com/sandbox/previews/serve-previews-on-their-own-hostnames/). An encoded `/` does not match, so this route cannot reach a sandbox that another route names with a `/`, such as `<OWNER>/<SESSION>`.
 
    Authenticate callers before they reach a preview. Serve previews from a hostname that does not host your application. For more information, refer to [Sandbox security](https://developers.cloudflare.com/sandbox/concepts/security/#output-carries-the-same-risk).
-5. Deploy your Worker:npmyarnpnpm
+5. Deploy your Worker:
+
+   The following content appears twice: first for the Cloudflare CLI ( `cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+   Cloudflare CLI
+
+   ```sh
+   cf deploy
+   ```
+
+   Wranglernpmyarnpnpm
 
    ```
    npx wrangler deploy
@@ -268,7 +282,7 @@ Use a browser to open a web server that runs in a sandbox. The server has no pub
    pnpm wrangler deploy
    ```
 
-6. Request a page from the preview named `ada`. Replace the example hostname with the `workers.dev` URL that Wrangler prints:
+6. Request a page from the preview named `ada`. Replace the example hostname with the `workers.dev` URL printed by the deploy command:
 
    ```sh
    curl https://<YOUR_WORKER>.<YOUR_SUBDOMAIN>.workers.dev/previews/ada/hello
@@ -472,7 +486,7 @@ Give someone access to one preview for a limited time. In this example, the Dura
    const share = /^\/shares\/([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)$/.exec(url.pathname);
 
    if (share && request.method === "POST") {
-   	const sandbox = env.MY_CONTAINER.getByName(share[1]);
+   	const sandbox = ctx.exports.MyContainer.getByName(share[1]);
    	const token = await sandbox.share(60 * 60 * 1000);
    	return Response.json({ url: `${url.origin}/shared/${share[1]}/${token}/` });
    }
@@ -480,7 +494,7 @@ Give someone access to one preview for a limited time. In this example, the Dura
    const shared = /^\/shared\/([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)\/([^/]+)(\/.*)?$/.exec(url.pathname);
 
    if (shared) {
-   	const sandbox = env.MY_CONTAINER.getByName(shared[1]);
+   	const sandbox = ctx.exports.MyContainer.getByName(shared[1]);
 
    	if (!(await sandbox.isShared(shared[2]))) {
    		return new Response("Not found", { status: 404 });
@@ -570,5 +584,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/previews/#page","headline":"Preview a web application","description":"Open a web server that runs in a Linux sandbox through your Worker, keep its WebSocket connections open, and share it with a link.","url":"https://developers.cloudflare.com/sandbox/previews/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/previews/og.png?v=a671b00fd45ffa2b","dateModified":"2026-11-24","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/previews/#page","headline":"Preview a web application","description":"Open a web server that runs in a Linux sandbox through your Worker, keep its WebSocket connections open, and share it with a link.","url":"https://developers.cloudflare.com/sandbox/previews/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/previews/og.png?v=a671b00fd45ffa2b","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

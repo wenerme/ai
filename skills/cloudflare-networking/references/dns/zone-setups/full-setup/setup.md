@@ -193,7 +193,6 @@ At least one of the following <a href="https://developers.cloudflare.com/fundame
 - <code>Access: Apps and Policies Revoke</code>
 - <code>Access: Apps and Policies Write</code>
 - <code>Access: Apps and Policies Read</code>
-- <code>Access: Apps and Policies Revoke</code>
 - <code>Access: Mutual TLS Certificates Write</code>
 - <code>Access: Organizations, Identity Providers, and Groups Write</code>
 - <code>Zone Settings Write</code>
@@ -221,8 +220,6 @@ At least one of the following <a href="https://developers.cloudflare.com/fundame
 - <code>DNS Write</code>
 - <code>Apps Write</code>
 - <code>Analytics Read</code>
-- <code>Access: Apps and Policies Write</code>
-- <code>Access: Apps and Policies Read</code>
 
 </details>
 

@@ -5,7 +5,7 @@ description: "Browse OpenCode model IDs, capabilities, context windows, and pric
 
 # [OpenCode logo]OpenCode
 
-Access 150 OpenCode models through Mastra's model router. Authentication is handled automatically using the `OPENCODE_API_KEY` environment variable.
+Access 151 OpenCode models through Mastra's model router. Authentication is handled automatically using the `OPENCODE_API_KEY` environment variable.
 
 Learn more in the [OpenCode documentation](https://opencode.ai/v2/docs/console/models/).
 
@@ -902,6 +902,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 270000,
     "inputCost": 0.1,
     "outputCost": 0.5
+  },
+  {
+    "model": "opencode/muse-ember-1.1-free",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": true,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 270000,
+    "inputCost": null,
+    "outputCost": null
   },
   {
     "model": "opencode/muse-spark-1.2",

@@ -685,6 +685,7 @@ control this behavior using the `thinking_level` parameter. To compare models ac
 | gemini-3.5-flash-lite | On (minimal) | minimal, low, medium, high |
 | gemini-3.1-pro-preview | On (high) | low, medium, high |
 | gemini-3.1-flash-lite | On (minimal) | minimal, low, medium, high |
+| gemini-nano-banana-3 | On (medium) | minimal, medium, high |
 | gemini-3.1-flash-lite-image | On (minimal) | minimal, high |
 | gemini-3-flash-preview | On (high) | minimal, low, medium, high |
 | gemini-3-pro-preview | On (high) | low, high |
@@ -911,9 +912,9 @@ responses, lower `thinking_level` (`low` or `medium`) instead of setting a
 small `max_output_tokens`.
 
 {% callout type="note" %}
-  [Nano Banana image generation models](/docs/image-generation) do not support
+  [Nano Banana image generation models](/docs/image-generation) don't support
   `max_output_tokens`, so omit it from image generation requests. This parameter
-  does not cap image tokens or billed output, and setting it can cause incomplete
+  doesn't cap image tokens or billed output, and setting it can cause incomplete
   or failed requests. On supported models, adjust `thinking_level` and
   `image_size` to control latency and output tokens.
 

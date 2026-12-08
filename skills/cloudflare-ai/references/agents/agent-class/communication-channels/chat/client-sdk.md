@@ -34,7 +34,7 @@ All clients provide:
 - **Bidirectional state sync** - Push and receive state updates in real-time
 - **RPC calls** - Call agent methods with typed arguments and return values
 - **Streaming** - Handle chunked responses for AI completions
-- **Auto-reconnection** - Automatic reconnection with exponential backoff
+- **Auto-reconnection** - Automatic reconnection, with a per-client first delay and exponential backoff
 
 ## Quick start
 
@@ -688,6 +688,8 @@ const user = await agent.call("getUser", [id]);
 
 The client auto-reconnects and the agent automatically sends the current state on each connection. Your `onStateUpdate` callback will fire with the latest state — no manual re-sync is needed. If you use an async `query` function for authentication, the cache is automatically invalidated on disconnect, ensuring fresh tokens are fetched on reconnect.
 
+For both `useAgent` and `AgentClient`, the connection opens once the Agent has started and its `onConnect()` has returned, and the client waits up to 15 seconds for that (`connectionTimeout`, compared to PartySocket's 4-second default). The first retry after a dropped connection waits a delay picked per client between 1 and 5 seconds (`minReconnectionDelay`), so the clients of an Agent that restarted do not all reconnect at the same moment. With an async `query`, the hook waits that delay before it opens the socket with the refreshed parameters. Both are PartySocket options, and a value you pass wins.
+
 ### 3. Optimize query caching
 
 ```js
@@ -901,5 +903,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/agent-class/communication-channels/chat/client-sdk/#page","headline":"Client SDK","description":"Connect to Cloudflare Agents from browsers or server runtimes using useAgent, AgentClient, and agentFetch.","url":"https://developers.cloudflare.com/agents/agent-class/communication-channels/chat/client-sdk/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/agent-class/communication-channels/chat/client-sdk/og.png?v=13b590d29d3efa8a","dateModified":"2026-10-29","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/agent-class/communication-channels/chat/client-sdk/#page","headline":"Client SDK","description":"Connect to Cloudflare Agents from browsers or server runtimes using useAgent, AgentClient, and agentFetch.","url":"https://developers.cloudflare.com/agents/agent-class/communication-channels/chat/client-sdk/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/agent-class/communication-channels/chat/client-sdk/og.png?v=13b590d29d3efa8a","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

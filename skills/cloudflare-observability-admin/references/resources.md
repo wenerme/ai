@@ -149,8 +149,6 @@ Products
 
 [**Create different resources using Pulumi and Wrangler** Pulumi and Wrangler can be used to create different types of resources.](https://developers.cloudflare.com/pulumi/tutorial/dynamic-provider-and-wrangler/)
 
-[**Bulk import to D1 using REST API** This tutorial uses the REST API to import a database into D1.](https://developers.cloudflare.com/d1/tutorials/import-to-d1-with-rest-api/)
-
 [**Ingesting BigQuery Data into Workers AI** You can connect a Cloudflare Worker to get data from Google BigQuery and pass it to Workers AI, to run AI Models, powered by serverless GPUs.](https://developers.cloudflare.com/reference-architecture/diagrams/ai/bigquery-workers-ai/)
 
 [**DNS filtering solution for Internet service providers** Learn how to use Cloudflare Gateway as a DNS filtering solution for Internet service providers.](https://developers.cloudflare.com/reference-architecture/diagrams/sase/gateway-dns-for-isp/)

@@ -98,6 +98,8 @@ To learn more about IPv4 and IPv6 egress behavior, refer to [Egress locations](h
 
 ## Selectors
 
+Use the [shared selector names](https://developers.cloudflare.com/cloudflare-one/traffic-controls/expression-syntax/#selector-names) when creating or updating expressions. Existing expressions using legacy names remain supported.
+
 Selectors are the criteria that Gateway uses to match egress traffic against a policy. Gateway evaluates the following selectors:
 
 ### Application Beta
@@ -118,7 +120,7 @@ Applications within a specific [security category](https://developers.cloudflare
 
 | UI name | API example |
 | --- | --- |
-| Content Categories | `any(net.fqdn.content_category[*] in {1})` |
+| Content Categories | `any(content_categories[*] in {1})` |
 
 This selector is only available for traffic onboarded to Traffic and DNS mode, PAC files, or Browser Isolation. For more information, refer to [Selector prerequisites](https://developers.cloudflare.com/cloudflare-one/traffic-controls/egress-policies/#selector-prerequisites).
 
@@ -138,7 +140,7 @@ The continent where the request is destined. Geolocation is determined from the 
 
 | UI name | API example |
 | --- | --- |
-| Destination Continent IP Geolocation | `net.dst.geo.continent == "EU"` |
+| Destination Continent IP Geolocation | `ip.dst.continent == "EU"` |
 
 ### Destination Country
 
@@ -146,7 +148,7 @@ The country that the request is destined for. Geolocation is determined from the
 
 | UI name | API example |
 | --- | --- |
-| Destination Country IP Geolocation | `net.dst.geo.country == "RU"` |
+| Destination Country IP Geolocation | `ip.dst.country == "RU"` |
 
 ### Destination IP
 
@@ -154,7 +156,7 @@ The IP address of the request's target.
 
 | UI name | API example |
 | --- | --- |
-| Destination IP | `any(net.dst.ip[*] in {10.0.0.0/8})` |
+| Destination IP | `ip.dst in {198.51.100.0/24}` |
 
 ### Destination Port
 
@@ -164,9 +166,34 @@ The port number of the request's target.
 | --- | --- |
 | Destination Port | `net.dst.port == 2222` |
 
+### Device attributes
+
+Use device attributes to target devices directly, without creating a posture check. These selectors match information about enrolled Cloudflare One Clients, including administrator-assigned tags.
+
+The **Device attributes** group includes the following selectors:
+
+| UI name | API example |
+| --- | --- |
+| Device OS | `device.os.type == "windows"` |
+| Device Name | `device.name == "kiosk-01"` |
+| Device Serial Number | `device.serial_number in {"ABC123" "DEF456"}` |
+| Device ID | `device.id == "6d48997c-a1ec-4b16-b42e-d43ab4d071d1"` |
+| Device Manufacturer | `device.manufacturer == "Acme"` |
+| Device Model | `device.model == "Model One"` |
+| Device Client Version | `device.client_version >= "2026.1.0"` |
+| Device Tag | `device.tags["device-type"] == "kiosk"` |
+
+You can [tag devices](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/#tag-devices) with key-value pairs and use **Device Tag** to apply policies to those groups.
+
+To match an OS version, select one **Device OS** and select **Add version**. For supported operators, OS-specific version fields, and matching behavior, refer to [Device attributes](https://developers.cloudflare.com/cloudflare-one/traffic-controls/device-attributes/).
+
+When using the API or Terraform, put device attribute expressions in `identity`.
+
 ### Device Posture
 
 With the Device Posture selector, admins can use signals from end-user devices to secure access to their internal and external resources. For example, a security admin can choose to limit all access to internal applications based on whether specific software is installed on a device and/or if the device or software are configured in a particular way.
+
+To match OS, hostname, serial number, physical-device ID, hardware, or client version without a posture check, use [device attribute selectors](https://developers.cloudflare.com/cloudflare-one/traffic-controls/device-attributes/). Continue to use posture checks for device health requirements.
 
 For more information on device posture checks, refer to [Device posture](https://developers.cloudflare.com/cloudflare-one/reusable-components/posture-checks/).
 
@@ -180,7 +207,7 @@ Use this selector to match against a domain and all subdomains. For example, you
 
 | UI name | API example |
 | --- | --- |
-| Domain | `any(net.fqdn.domains[*] == "example.com")` |
+| Domain | `any(domains[*] == "example.com")` |
 
 Gateway policies do not support domains with non-Latin characters directly. To use a domain with non-Latin characters, add it to a [list](https://developers.cloudflare.com/cloudflare-one/reusable-components/lists/).
 
@@ -192,7 +219,7 @@ Use this selector to match against only the hostname specified. For example, you
 
 | UI name | API example |
 | --- | --- |
-| Host | `net.fqdn.host == "example.com"` |
+| Host | `host == "example.com"` |
 
 Gateway policies do not support hostnames with non-Latin characters directly. To use a hostname with non-Latin characters, add it to a [list](https://developers.cloudflare.com/cloudflare-one/reusable-components/lists/).
 
@@ -236,7 +263,7 @@ Geolocation is determined from the device's public IP address (typically assigne
 
 | UI name | API example |
 | --- | --- |
-| Source Continent IP Geolocation | `net.src.geo.continent == "North America"` |
+| Source Continent IP Geolocation | `ip.src.continent == "North America"` |
 
 ### Source Country
 
@@ -246,7 +273,7 @@ Geolocation is determined from the device's public IP address (typically assigne
 
 | UI name | API example |
 | --- | --- |
-| Source Country IP Geolocation | `net.src.geo.country == "RU"` |
+| Source Country IP Geolocation | `ip.src.country == "RU"` |
 
 ### Source Internal IP
 
@@ -254,7 +281,7 @@ Use this selector to apply egress policies to a private IP address, assigned by 
 
 | UI name | API example |
 | --- | --- |
-| Source Internal IP | `net.src.internal_src_ip == "192.168.86.0/27"` |
+| Source Internal IP | `ip.src_internal == "192.168.86.0/27"` |
 
 ### Source IP
 
@@ -262,7 +289,7 @@ The originating IP address or addresses of a device proxied by Gateway.
 
 | UI name | API example |
 | --- | --- |
-| Source IP | `net.src.ip[*] in {10.0.0.0/8}` |
+| Source IP | `ip.src[*] in {10.0.0.0/8}` |
 
 ### Source Port
 
@@ -291,7 +318,7 @@ Use this selector to match all traffic routed through a specific [Virtual Networ
 
 | UI name | API example |
 | --- | --- |
-| Virtual Network | `net.vnet_id == "957fc748-591a-e96s-a15d-1j90204a7923"` |
+| Virtual Network | `vnet.id == "957fc748-591a-e96s-a15d-1j90204a7923"` |
 
 ## Comparison operators
 
@@ -346,5 +373,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/egress-policies/#page","headline":"Egress policies","description":"Configure Egress policies in Gateway.","url":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/egress-policies/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/egress-policies/og.png?v=add0d1c809396ba6","dateModified":"2026-10-15","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["IPv4","IPv6"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/egress-policies/#page","headline":"Egress policies","description":"Configure Egress policies in Gateway.","url":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/egress-policies/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/egress-policies/og.png?v=add0d1c809396ba6","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["IPv4","IPv6"]}
 ```

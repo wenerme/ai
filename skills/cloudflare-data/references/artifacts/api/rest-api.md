@@ -85,7 +85,7 @@ Returned repo tokens are secrets. Do not log them or store them in long-lived re
 
 ```ts
 export type NamespaceName = string;
-export type Jurisdiction = "eu" | "us";
+export type Jurisdiction = "unrestricted" | "eu" | "us" | "fedramp";
 export type RepoName = string;
 export type BranchName = string;
 export type Scope = "read" | "write";
@@ -168,7 +168,7 @@ Use the account-level base URL.
 Request body:
 
 - `namespace` `NamespaceName` required
-- `jurisdiction` `"eu" | "us"` optional (default: unrestricted)
+- `jurisdiction` `"unrestricted" | "eu" | "us" | "fedramp"` optional (default: unrestricted)
 
 ```bash
 curl --request POST "$ARTIFACTS_ACCOUNT_BASE_URL/namespaces" \
@@ -278,7 +278,7 @@ curl --request POST "$ARTIFACTS_BASE_URL/repos" \
 		"description": "Repository for automation experiments",
 		"default_branch": "main",
 		"remote": "https://<ACCOUNT_ID>.artifacts.cloudflare.net/git/default/starter-repo.git",
-		"token": "art_v1_0123456789abcdef0123456789abcdef01234567?expires=1760000000"
+		"token": "art_v2_x_0123456789abcdef0123456789abcdef01234567?expires=1760000000"
 	},
 	"success": true,
 	"errors": [],
@@ -461,7 +461,7 @@ curl --request POST "$ARTIFACTS_BASE_URL/repos/$ARTIFACTS_REPO/fork" \
 		"description": "Repository for automation experiments",
 		"default_branch": "main",
 		"remote": "https://<ACCOUNT_ID>.artifacts.cloudflare.net/git/default/starter-repo-copy.git",
-		"token": "art_v1_89abcdef0123456789abcdef0123456789abcdef?expires=1760003600",
+		"token": "art_v2_x_89abcdef0123456789abcdef0123456789abcdef?expires=1760003600",
 		"objects": 128
 	},
 	"success": true,
@@ -469,6 +469,82 @@ curl --request POST "$ARTIFACTS_BASE_URL/repos/$ARTIFACTS_REPO/fork" \
 	"messages": []
 }
 ```
+
+### Shallow fork a repo
+
+Route: `POST /artifacts/namespaces/:namespace/repos/:name/shallow-fork`
+
+Copies the files of one commit from a source repo into the repo named in the route. The target repo must already exist and be empty. The target gets one new commit with no parent on its default branch. No other history, branches, tags, or objects from the source are copied.
+
+Note
+
+Shallow fork is in limited beta. Contact your account team to enable it for your account. Until it is enabled, this route returns `404 Not Found`.
+
+Request body:
+
+- `source.namespace` `string` required
+- `source.name` `RepoName` required
+- `commit` `string` required — Full 40-character commit hash. Branch and tag names are not accepted.
+- `message` `string` optional — Commit message for the new commit, 1–65,536 characters. Defaults to the source commit message.
+
+Response type:
+
+```ts
+export interface ShallowForkRequest {
+	source: {
+		namespace: string;
+		name: RepoName;
+	};
+	commit: string;
+	message?: string;
+}
+
+export interface ShallowForkResult {
+	head: string;
+	tree: string;
+	source_commit: string;
+	objects: number;
+}
+
+export type ShallowForkResponse = ApiEnvelope<ShallowForkResult>;
+```
+
+```bash
+curl --request POST "$ARTIFACTS_BASE_URL/repos/customer-site-123/shallow-fork" \
+	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+	--header "Content-Type: application/json" \
+	--data '{
+	  "source": { "namespace": "templates", "name": "storefront" },
+	  "commit": "9f2c1e7a4b8d3f6e0a1c5b9d2e7f4a8c3b6d1e0f"
+	}'
+```
+
+```json
+{
+	"result": {
+		"head": "1b1cd1e7343b280990837641fa559c3cfe219693",
+		"tree": "6402f7b7d13f21915d85d8ec2cd1e3faa1082ca8",
+		"source_commit": "9f2c1e7a4b8d3f6e0a1c5b9d2e7f4a8c3b6d1e0f",
+		"objects": 1843
+	},
+	"success": true,
+	"errors": [],
+	"messages": []
+}
+```
+
+The request returns `201 Created` for a new fork. Repeating the same request returns `200 OK` with the same `head`, so retries are safe.
+
+| Status | Meaning |
+| --- | --- |
+| `400` | The body is invalid, the source is in a different [jurisdiction](https://developers.cloudflare.com/artifacts/guides/data-localization/), or the commit has more than 250,000 files and folders. |
+| `404` | The source repo, the commit, or the target repo does not exist. |
+| `409` | The target repo is not empty, for example because it already holds a different fork. |
+| `413` | The copy would exceed the target repo's storage limit. |
+| `422` | `commit` is not a commit, or the commit contains a file that cannot be copied. |
+| `503` | Another write to the target repo is in progress. Retry after the `Retry-After` delay. |
+
+For a step-by-step workflow, refer to [Fork repositories from templates](https://developers.cloudflare.com/artifacts/guides/fork-from-templates/).
 
 ### Import a public HTTPS remote
 
@@ -515,7 +591,7 @@ curl --request POST "$ARTIFACTS_BASE_URL/repos/react-mirror/import" \
 		"description": null,
 		"default_branch": "main",
 		"remote": "https://<ACCOUNT_ID>.artifacts.cloudflare.net/git/default/react-mirror.git",
-		"token": "art_v1_fedcba9876543210fedcba9876543210fedcba98?expires=1760007200"
+		"token": "art_v2_x_fedcba9876543210fedcba9876543210fedcba98?expires=1760007200"
 	},
 	"success": true,
 	"errors": [],
@@ -688,7 +764,7 @@ curl --request POST "$ARTIFACTS_BASE_URL/tokens" \
 {
 	"result": {
 		"id": "0123456789abcdef",
-		"plaintext": "art_v1_0123456789abcdef0123456789abcdef01234567?expires=1760000000",
+		"plaintext": "art_v2_x_0123456789abcdef0123456789abcdef01234567?expires=1760000000",
 		"scope": "read",
 		"expires_at": "<ISO_TIMESTAMP>"
 	},
@@ -762,5 +838,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/artifacts/api/rest-api/#page","headline":"REST API","description":"Manage Artifacts repos and tokens over HTTP.","url":"https://developers.cloudflare.com/artifacts/api/rest-api/","inLanguage":"en","image":"https://developers.cloudflare.com/artifacts/api/rest-api/og.png?v=203efb725994f626","dateModified":"2026-10-22","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/artifacts/api/rest-api/#page","headline":"REST API","description":"Manage Artifacts repos and tokens over HTTP.","url":"https://developers.cloudflare.com/artifacts/api/rest-api/","inLanguage":"en","image":"https://developers.cloudflare.com/artifacts/api/rest-api/og.png?v=203efb725994f626","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

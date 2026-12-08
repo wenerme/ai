@@ -345,7 +345,37 @@ Refer to the [step context documentation](https://developers.cloudflare.com/work
 
 ## Workflow step limits
 
-Each workflow on Workers Paid supports 10,000 steps by default. You can increase this up to 25,000 steps by configuring `steps` within the `limits` property of your Workflow definition in your Wrangler configuration:
+Each workflow on Workers Paid supports 10,000 steps by default. You can increase this up to 25,000 steps by configuring `steps` within the `limits` property of your Workflow definition in your configuration file:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { defineConfig, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "my-worker",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	exports: {
+  		MyWorkflow: exports.workflow({
+  			name: "my-workflow",
+  			limits: {
+  				steps: 25_000,
+  			},
+  		}),
+  	},
+  },
+});
+```
+
+Wrangler
 
 ```jsonc
 {
@@ -379,7 +409,37 @@ Note that Workflows on Workers Free have a limit of 1,024 steps. Refer to [Workf
 
 ## Workflow concurrency limits
 
-To cap how many instances of a single Workflow run at the same time, configure `limit` within the `concurrency` property of your Workflow definition in your Wrangler configuration:
+To cap how many instances of a single Workflow run at the same time, configure `limit` within the `concurrency` property of your Workflow definition in your configuration file:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { defineConfig, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "my-worker",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	exports: {
+  		MyWorkflow: exports.workflow({
+  			name: "my-workflow",
+  			concurrency: {
+  				limit: 10,
+  			},
+  		}),
+  	},
+  },
+});
+```
+
+Wrangler
 
 ```jsonc
 {
@@ -410,7 +470,38 @@ Instances above the limit are queued and start automatically as running instance
 
 ## Default instance retention
 
-By default, the state of a finished Workflow instance is retained for 3 days on the Workers Free plan. On the Workers Paid plan, instance state is retained for 7 days by default. Workflows created before the [Workers Paid default changed](https://developers.cloudflare.com/changelog/post/2026-09-10-paid-retention-default/) keep their existing 30-day default. To retain instances for a different period, up to your account's [retention limit](https://developers.cloudflare.com/workflows/reference/limits/), configure `default_retention` on the Workflow binding in your Wrangler configuration:
+By default, the state of a finished Workflow instance is retained for 3 days on the Workers Free plan. On the Workers Paid plan, instance state is retained for 7 days by default. Workflows created before the [Workers Paid default changed](https://developers.cloudflare.com/changelog/post/2026-09-10-paid-retention-default/) keep their existing 30-day default. To retain instances for a different period, up to your account's [retention limit](https://developers.cloudflare.com/workflows/reference/limits/), configure `default_retention` in your Wrangler configuration (or `defaultRetention` on `exports.workflow()` in `cloudflare.config.ts`):
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { defineConfig, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "my-worker",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	exports: {
+  		MyWorkflow: exports.workflow({
+  			name: "my-workflow",
+  			defaultRetention: {
+  				successRetention: "3 days",
+  				errorRetention: "7 days",
+  			},
+  		}),
+  	},
+  },
+});
+```
+
+Wrangler
 
 ```jsonc
 {
@@ -439,20 +530,33 @@ class_name = "MyWorkflow"
   error_retention = "7 days"
 ```
 
-- `success_retention` applies to instances that complete successfully and to instances that are terminated, and `error_retention` applies to instances that end in an errored state.
+- `success_retention` ( `successRetention` in `cloudflare.config.ts`) applies to instances that complete successfully and to instances that are terminated, and `error_retention` ( `errorRetention`) applies to instances that end in an errored state.
 - Both fields are optional and accept either a duration string, such as `"3 days"`, or a whole number of milliseconds.
 
-Instance-level retention settings take precedence over Workflow binding settings, which take precedence over the account default. The retention period cannot exceed your account's [retention limit](https://developers.cloudflare.com/workflows/reference/limits/).
+Instance-level retention settings take precedence over Workflow configuration settings, which take precedence over the account default. The retention period cannot exceed your account's [retention limit](https://developers.cloudflare.com/workflows/reference/limits/).
 
 Note
 
-`default_retention` cannot be combined with `script_name`. If you bind to a Workflow defined in another Worker, set `default_retention` on the Worker that defines the Workflow.
+In Wrangler, `default_retention` cannot be combined with `script_name`. If you bind to a Workflow defined in another Worker, set default retention on the Worker that defines the Workflow.
 
 ## Workflow jurisdiction
 
-To run the instances of a Workflow and store their data only within a region, set `jurisdiction` on the Workflow binding in your Wrangler configuration. Refer to [Data location](https://developers.cloudflare.com/workflows/reference/data-location/).
+To run the instances of a Workflow and store their data only within a region, set `jurisdiction` on your Workflow in your configuration file. Refer to [Data location](https://developers.cloudflare.com/workflows/reference/data-location/).
 
 ## Declare Workflows in `exports`
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+In `cloudflare.config.ts`, Workflows defined by a Worker are always declared in `worker.exports` using `exports.workflow()`:
+
+- The Worker that declares the Workflow calls it directly through [`ctx.exports`](#call-a-workflow-through-ctxexports), without needing a separate `env` binding.
+- Other Workers call the Workflow through a [cross-script binding](#cross-script-calls) using `bindings.workflow({ name, worker, exportName })`.
+
+Key each entry in `worker.exports` by the name of the class that extends `WorkflowEntrypoint`, and pass the Workflow `name` to `exports.workflow()`:
+
+Wrangler
 
 Note
 
@@ -465,6 +569,34 @@ You can declare the Workflows a Worker defines in the `exports` field of your Wr
 
 Key each entry by the name of the class that extends `WorkflowEntrypoint`. Set `type` to `"workflow"` and `name` to the name of the Workflow:
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { defineConfig, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "billing-worker",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	exports: {
+  		MyWorkflow: exports.workflow({
+  			name: "billing-workflow",
+  			schedules: ["0 * * * *"],
+  		}),
+  	},
+  },
+});
+```
+
+Wrangler
+
 ```jsonc
 {
 	"$schema": "./node_modules/wrangler/config-schema.json",
@@ -472,7 +604,7 @@ Key each entry by the name of the class that extends `WorkflowEntrypoint`. Set `
 	"main": "src/index.ts",
 	"upload_source_maps": true,
 	// Set this to today's date
-	"compatibility_date": "2026-12-04",
+	"compatibility_date": "2026-12-08",
 	"exports": {
 		"MyWorkflow": {
 			"type": "workflow",
@@ -489,13 +621,21 @@ name = "billing-worker"
 main = "src/index.ts"
 upload_source_maps = true
 # Set this to today's date
-compatibility_date = "2026-12-04"
+compatibility_date = "2026-12-08"
 
 [exports.MyWorkflow]
 type = "workflow"
 name = "billing-workflow"
 schedules = [ "0 * * * *" ]
 ```
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+`exports.workflow()` accepts `limits`, `concurrency`, `schedules`, `defaultRetention`, and `jurisdiction`. When you run `cf deploy`, `cf` creates or updates the Workflow with these settings. Refer to [Declare exports](https://developers.cloudflare.com/cf/projects/cloudflare-config/#declare-exports) for the full list of fields.
+
+Wrangler
 
 A `workflow` export accepts the same settings as a `workflows` binding: `limits`, `concurrency`, `schedules`, `default_retention`, and `jurisdiction`. When you run `wrangler deploy`, Wrangler creates or updates the Workflow with these settings. Refer to [Workflow exports](https://developers.cloudflare.com/workers/wrangler/configuration/#workflow-exports) for the full list of fields.
 
@@ -504,6 +644,14 @@ You can declare the same Workflow as both a binding and an export. Both declarat
 A `workflows` binding to a Workflow in another Worker cannot use the same `name` as a Workflow export in this Worker. Workflow names are unique per account.
 
 ### Call a Workflow through `ctx.exports`
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Each Workflow declared under `worker.exports` in `cloudflare.config.ts` is available on [`ctx.exports`](https://developers.cloudflare.com/workers/runtime-apis/context/#exports), keyed by class name. It has the same API as a [Workflow binding](#workflow), so the Worker does not need a separate `bindings.workflow()` entry to call it.
+
+Wrangler
 
 Note
 
@@ -587,6 +735,14 @@ export default {
 } satisfies ExportedHandler<Env>;
 ```
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+If you use TypeScript, run `cf workers types` to type `ctx.exports.MyWorkflow` as `Workflow<Params>` in `.cloudflare/types/index.d.ts`.
+
+Wrangler
+
 If you use TypeScript, run [`wrangler types`](https://developers.cloudflare.com/workers/wrangler/commands/workers/#types) to type `ctx.exports.MyWorkflow` as `Workflow<Params>`. This requires Wrangler 4.142.0 or above.
 
 A `workflows` binding and a `workflow` export with the same `name` share their instances. This includes instances created before you declared the Workflow in `exports`, so you can move a Workflow from a binding to an export without losing its instances.
@@ -601,11 +757,46 @@ To test a Workflow declared in `exports` with the Vitest integration, refer to [
 
 ## Call Workflows from Workers
 
-Workflows exposes an API directly to your Workers scripts via the [bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/#what-is-a-binding) concept. Bindings allow you to securely call a Workflow without having to manage API keys or clients.
+Workflows exposes an API directly to your Workers scripts via [`ctx.exports`](#call-a-workflow-through-ctxexports) (within the same Worker) or via [bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/#what-is-a-binding). Bindings allow you to securely call a Workflow on `env` (including from another Worker) without having to manage API keys or clients.
 
-You can bind to a Workflow by defining a `[[workflows]]` binding within your Wrangler configuration.
+For example, to bind to a Workflow called `workflows-starter` and make it available on `env.MY_WORKFLOW` in your Worker script, configure the following:
 
-For example, to bind to a Workflow called `workflows-starter` and to make it available on the `MY_WORKFLOW` variable to your Worker script, you would configure the following fields within the `[[workflows]]` binding definition:
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig, exports } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "workflows-starter",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	exports: {
+  		// class that extends WorkflowEntrypoint in src/index.ts
+  		MyWorkflow: exports.workflow({
+  			// name of your workflow
+  			name: "workflows-starter",
+  		}),
+  	},
+  	env: {
+  		// binding name env.MY_WORKFLOW
+  		MY_WORKFLOW: bindings.workflow({
+  			name: "workflows-starter",
+  			worker: "workflows-starter",
+  			exportName: "MyWorkflow",
+  		}),
+  	},
+  },
+});
+```
+
+Wrangler
 
 ```jsonc
 {
@@ -614,7 +805,7 @@ For example, to bind to a Workflow called `workflows-starter` and to make it ava
 	"main": "src/index.ts",
 	"upload_source_maps": true,
 	// Set this to today's date
-	"compatibility_date": "2026-12-04",
+	"compatibility_date": "2026-12-08",
 	"workflows": [
 		{
 			// name of your workflow
@@ -634,7 +825,7 @@ name = "workflows-starter"
 main = "src/index.ts"
 upload_source_maps = true
 # Set this to today's date
-compatibility_date = "2026-12-04"
+compatibility_date = "2026-12-08"
 
 [[workflows]]
 name = "workflows-starter"
@@ -644,15 +835,58 @@ class_name = "MyWorkflow"
 
 ### Bind from Pages
 
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+Use [Cloudflare Workers with Static Assets](https://developers.cloudflare.com/workers/static-assets/) instead of Cloudflare Pages. You can declare and call Workflows directly from the same Worker without deploying a separate Worker or configuring a service binding.
+
+If you have an existing Pages project, refer to [Migrate from Pages to Workers](https://developers.cloudflare.com/workers/static-assets/migration-guides/migrate-from-pages/).
+
+Wrangler
+
 You can bind and trigger Workflows from [Pages Functions](https://developers.cloudflare.com/pages/functions/) by deploying a Workers project with your Workflow definition and then invoking that Worker using [service bindings](https://developers.cloudflare.com/pages/functions/bindings/#service-bindings) or a standard `fetch()` call.
 
 Visit the documentation on [calling Workflows from Pages](https://developers.cloudflare.com/workflows/build/call-workflows-from-pages/) for examples.
 
 ### Cross-script calls
 
-You can also bind to a Workflow that is defined in a different Worker script from the script your Workflow definition is in. To do this, provide the `script_name` key with the name of the script to the `[[workflows]]` binding definition in your Wrangler configuration.
+You can also bind to a Workflow that is defined in a different Worker script from the script your Workflow definition is in. In Wrangler, provide the `script_name` key with the name of the script to the `[[workflows]]` binding definition. In `cloudflare.config.ts`, omit `exports` in the calling Worker and set `worker` and `exportName` on `bindings.workflow()`.
 
-For example, if your Workflow is defined in a Worker script named `billing-worker`, but you are calling it from your `web-api-worker` script, your [Wrangler configuration file](https://developers.cloudflare.com/workers/wrangler/configuration/) would resemble the following:
+For example, if your Workflow is defined in a Worker script named `billing-worker`, but you are calling it from your `web-api-worker` script, your configuration file would resemble the following:
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+*cloudflare.config.tsts*
+
+```ts
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "web-api-worker",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-08",
+  	env: {
+  		// binding name env.MY_WORKFLOW
+  		MY_WORKFLOW: bindings.workflow({
+  			// name of your workflow
+  			name: "billing-workflow",
+  			// the Worker where the Workflow is defined
+  			worker: "billing-worker",
+  			// class that extends WorkflowEntrypoint in billing-worker
+  			exportName: "MyWorkflow",
+  		}),
+  	},
+  },
+});
+```
+
+Wrangler
 
 ```jsonc
 {
@@ -661,7 +895,7 @@ For example, if your Workflow is defined in a Worker script named `billing-worke
 	"main": "src/index.ts",
 	"upload_source_maps": true,
 	// Set this to today's date
-	"compatibility_date": "2026-12-04",
+	"compatibility_date": "2026-12-08",
 	"workflows": [
 		{
 			// name of your workflow
@@ -684,7 +918,7 @@ name = "web-api-worker"
 main = "src/index.ts"
 upload_source_maps = true
 # Set this to today's date
-compatibility_date = "2026-12-04"
+compatibility_date = "2026-12-08"
 
 [[workflows]]
 name = "billing-workflow"
@@ -692,6 +926,14 @@ binding = "MY_WORKFLOW"
 class_name = "MyWorkflow"
 script_name = "billing-worker"
 ```
+
+The following content appears twice: first for the Cloudflare CLI (`cf`), then for Wrangler. Use `cf` for new projects. In an existing project, use the CLI that the project already uses.
+
+Cloudflare CLI
+
+If you use TypeScript, run `cf workers types` whenever you modify `cloudflare.config.ts` (or let the Cloudflare Vite plugin update types automatically during `cf dev` and `cf build`). This writes `.cloudflare/types/index.d.ts` with types for `env`, `ctx.exports`, and the Workers runtime.
+
+Wrangler
 
 If you're using TypeScript, run [`wrangler types`](https://developers.cloudflare.com/workers/wrangler/commands/workers/#types) whenever you modify your Wrangler configuration file. This generates types for the `env` object based on your bindings, as well as [runtime types](https://developers.cloudflare.com/workers/languages/typescript/).
 
@@ -701,13 +943,13 @@ Note
 
 Ensure you have a compatibility date `2024-10-22` or later installed when binding to Workflows from within a Workers project.
 
-The `Workflow` type provides methods that allow you to create, inspect the status, and manage running Workflow instances from within a Worker script. It is part of the generated types produced by [`wrangler types`](https://developers.cloudflare.com/workers/wrangler/commands/workers/#types).
+The `Workflow` type provides methods that allow you to create, inspect the status, and manage running Workflow instances from within a Worker script. It is part of the generated types produced by [`wrangler types`](https://developers.cloudflare.com/workers/wrangler/commands/workers/#types) or `cf workers types`.
 
 *./worker-configuration.d.tsts*
 
 ```ts
 interface Env {
-	// The 'MY_WORKFLOW' variable should match the "binding" value set in the Wrangler config file
+	// The 'MY_WORKFLOW' variable should match the binding name set in your configuration file
 	MY_WORKFLOW: Workflow;
 }
 ```
@@ -1377,5 +1619,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workflows/build/workers-api/#page","headline":"Workers API","description":"Reference for the Workflows Workers API, including WorkflowEntrypoint, step methods, and instance management.","url":"https://developers.cloudflare.com/workflows/build/workers-api/","inLanguage":"en","image":"https://developers.cloudflare.com/workflows/build/workers-api/og.png?v=083f42c7b743cf63","dateModified":"2026-12-04","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workflows/build/workers-api/#page","headline":"Workers API","description":"Reference for the Workflows Workers API, including WorkflowEntrypoint, step methods, and instance management.","url":"https://developers.cloudflare.com/workflows/build/workers-api/","inLanguage":"en","image":"https://developers.cloudflare.com/workflows/build/workers-api/og.png?v=083f42c7b743cf63","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```
