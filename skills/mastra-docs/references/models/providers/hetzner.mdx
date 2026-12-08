@@ -1,13 +1,13 @@
 ---
-title: "Hetzner Models: IDs, Context & Usage"
-description: "Browse Hetzner model IDs, capabilities, and context windows. Learn how to use them in TypeScript with Mastra's model router."
+title: "Hetzner Models: IDs, Pricing & Usage"
+description: "Browse Hetzner model IDs, capabilities, context windows, and pricing. Learn how to use them in TypeScript with Mastra's model router."
 ---
 
 # [Hetzner logo]Hetzner
 
-Access 5 Hetzner models through Mastra's model router. Authentication is handled automatically using the `HETZNER_API_KEY` environment variable.
+Access 3 Hetzner models through Mastra's model router. Authentication is handled automatically using the `HETZNER_API_KEY` environment variable.
 
-Learn more in the [Hetzner documentation](https://experiments.hetzner.com).
+Learn more in the [Hetzner documentation](https://docs.hetzner.com).
 
 ```bash title=".env"
 HETZNER_API_KEY=your-api-key
@@ -33,7 +33,7 @@ for await (const chunk of stream.textStream) {
 }
 ```
 
-> **note**: Mastra uses the OpenAI-compatible `/chat/completions` endpoint. Some provider-specific features may not be available. Check the [Hetzner documentation](https://experiments.hetzner.com) for details.
+> **note**: Mastra uses the OpenAI-compatible `/chat/completions` endpoint. Some provider-specific features may not be available. Check the [Hetzner documentation](https://docs.hetzner.com) for details.
 
 ## Models
 
@@ -48,8 +48,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 262144,
     "maxOutput": 262144,
-    "inputCost": null,
-    "outputCost": null
+    "inputCost": 0.08,
+    "outputCost": 0.33
   },
   {
     "model": "hetzner/zai-org/GLM-5.3",
@@ -60,8 +60,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 131072,
-    "inputCost": null,
-    "outputCost": null
+    "inputCost": 0.74,
+    "outputCost": 2.97
   },
   {
     "model": "hetzner/zai-org/GLM-5.3-Flash",
@@ -72,8 +72,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 131072,
-    "inputCost": null,
-    "outputCost": null
+    "inputCost": 0.12,
+    "outputCost": 0.47
   }
 ]}
 />

@@ -28,7 +28,7 @@ For more information, see
 <https://docs.gitlab.com/policy/development_stages_support/>.
 
 ```plaintext
-glab mr note reopen [<id> | <branch>] <discussion-id> [-R <repo>] [flags]
+glab mr note reopen [<id> | <branch>] <discussion-id> [flags]
 ```
 
 ## Examples

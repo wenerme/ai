@@ -315,6 +315,7 @@ Its `target` sets which other keys the rule reads:
 | `server_patterns`  | `mcp`               | Array of patterns matched against the MCP server name. |
 | `tool_patterns`    | `mcp`               | Array of patterns matched against the MCP tool name. |
 | `input_patterns`   | `mcp`               | Array of patterns matched against the MCP tool input. |
+| `preset_id`        | All                 | Optional. ID of the built-in rule the policy editor saved this entry from. Policy matching ignores it. When it names a built-in rule, the policy editor replaces this entry's patterns with that rule's current patterns on the next save. |
 
 Every pattern is an [RE2](https://github.com/google/re2/wiki/Syntax) regular expression.
 

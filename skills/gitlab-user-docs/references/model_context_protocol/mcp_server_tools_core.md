@@ -276,8 +276,8 @@ limited commit details.
 | `id`          | string  | Yes      | ID or username of the user. |
 | `action`      | string  | No       | Filter events by action type. |
 | `target_type` | string  | No       | Filter events by target type. |
-| `before`      | string  | No       | Return events created before the specified date (`YYYY-MM-DD`). |
-| `after`       | string  | No       | Return events created after the specified date (`YYYY-MM-DD`). |
+| `before`      | string  | No       | If defined, returns events created before the start of the specified day. For more information, see [Filter events by date](../../api/events.md#filter-events-by-date). |
+| `after`       | string  | No       | If defined, returns events created after the end of the specified day. For more information, see [Filter events by date](../../api/events.md#filter-events-by-date). |
 | `sort`        | string  | No       | Sort results in ascending (`asc`) or descending (`desc`) order by creation date. |
 | `page`        | integer | No       | Page number for pagination. |
 | `per_page`    | integer | No       | Number of events to return per page. |

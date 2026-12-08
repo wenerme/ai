@@ -78,20 +78,22 @@ follow these steps to avoid unnecessary data loss:
       all HTTP, HTTPS, and SSH traffic to/from the primary site, except for your IP and
       the secondary site's IP.
 
-      For instance, you can run the following commands on the primary site:
+      For example, run the following commands on the primary site.
+      Each command inserts its rule at the given position in the `INPUT` chain.
+      The rules then apply before any existing firewall rules on the site, such as `ufw` rules:
 
       ```shell
-      sudo iptables -A INPUT -p tcp -s <secondary_site_ip> --destination-port 22 -j ACCEPT
-      sudo iptables -A INPUT -p tcp -s <your_ip> --destination-port 22 -j ACCEPT
-      sudo iptables -A INPUT --destination-port 22 -j REJECT
+      sudo iptables -I INPUT 1 -p tcp -s <secondary_site_ip> --dport 22 -j ACCEPT
+      sudo iptables -I INPUT 2 -p tcp -s <your_ip> --dport 22 -j ACCEPT
+      sudo iptables -I INPUT 3 -p tcp --dport 22 -j REJECT
 
-      sudo iptables -A INPUT -p tcp -s <secondary_site_ip> --destination-port 80 -j ACCEPT
-      sudo iptables -A INPUT -p tcp -s <your_ip> --destination-port 80 -j ACCEPT
-      sudo iptables -A INPUT --tcp-dport 80 -j REJECT
+      sudo iptables -I INPUT 4 -p tcp -s <secondary_site_ip> --dport 80 -j ACCEPT
+      sudo iptables -I INPUT 5 -p tcp -s <your_ip> --dport 80 -j ACCEPT
+      sudo iptables -I INPUT 6 -p tcp --dport 80 -j REJECT
 
-      sudo iptables -A INPUT -p tcp -s <secondary_site_ip> --destination-port 443 -j ACCEPT
-      sudo iptables -A INPUT -p tcp -s <your_ip> --destination-port 443 -j ACCEPT
-      sudo iptables -A INPUT --tcp-dport 443 -j REJECT
+      sudo iptables -I INPUT 7 -p tcp -s <secondary_site_ip> --dport 443 -j ACCEPT
+      sudo iptables -I INPUT 8 -p tcp -s <your_ip> --dport 443 -j ACCEPT
+      sudo iptables -I INPUT 9 -p tcp --dport 443 -j REJECT
       ```
 
       From this point, users are unable to view their data or make changes on the

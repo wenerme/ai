@@ -23,7 +23,6 @@ support rule-based detection.
 
 - Tier: Ultimate
 - Offering: GitLab.com, GitLab Self-Managed, GitLab Dedicated
-- Status: Beta
 
 Rule-based detection can only find secrets that match a pattern it already knows about.
 Many credentials don't follow a published or consistent format, so no rule can match them.

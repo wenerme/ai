@@ -69,6 +69,7 @@ Sessions in folders without such a remote are not sent.
 ## Turn on AI Governance
 
 - The `ai_governance_enabled` requirement [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/261994) in GitLab 19.6 [with a feature flag](../../administration/feature_flags/_index.md) named `ai_governance_session_gate`. Disabled by default.
+- The **Connected agents** tab [changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/635619) in GitLab 19.7 to require AI Governance [with a feature flag](../../administration/feature_flags/_index.md) named `ai_governance_session_gate`. Disabled by default.
 
 > [!flag]
 > The availability of this prerequisite is controlled by a feature flag.

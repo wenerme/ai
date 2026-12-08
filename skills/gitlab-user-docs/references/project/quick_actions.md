@@ -718,6 +718,36 @@ Examples:
   /create_merge_request fix-bug-123
   ```
 
+### `decision`
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/634656) in GitLab 19.7 [with a feature flag](../../administration/feature_flags/_index.md) named `decision_log`. Disabled by default.
+
+> [!flag]
+> The availability of this feature is controlled by a feature flag. For more information, see the history.
+
+Record a decision in the decision log of the work item.
+
+Availability:
+
+- Issue
+- Task
+
+Parameters:
+
+- `<decision>`: The decision text. Required. 500 characters or fewer.
+
+Examples:
+
+- Record a decision:
+
+  ```plaintext
+  /decision We will use the REST API
+  ```
+
+Additional details:
+
+- For more information, see [record a decision with a quick action](../work_items/workplan.md#record-a-decision-with-a-quick-action).
+
 ### `done`
 
 Mark a to-do item as done.

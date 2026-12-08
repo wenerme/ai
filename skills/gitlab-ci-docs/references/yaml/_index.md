@@ -3196,6 +3196,9 @@ job_with_workload_identity:
 ### `id_tokens`
 
 - `target_audience` [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/639815) in GitLab 19.7.
+- ID token exchange with the token exchange API:
+  - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268440) in GitLab 19.6 [with a feature flag](../../administration/feature_flags/_index.md) named `token_exchange_ci_id_token`. Disabled by default.
+  - [Generally available](https://gitlab.com/gitlab-org/gitlab/-/work_items/638630) in GitLab 19.7. Feature flag `token_exchange_ci_id_token` removed.
 
 Use `id_tokens` to create [ID tokens](../secrets/id_token_authentication.md) to authenticate with third party services. All
 JWTs created this way support OIDC authentication. The required `aud` sub-keyword is used to configure the `aud` claim for the JWT.

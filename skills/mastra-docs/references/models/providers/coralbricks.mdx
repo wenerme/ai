@@ -5,7 +5,7 @@ description: "Browse CoralBricks model IDs, capabilities, context windows, and p
 
 # [CoralBricks logo]CoralBricks
 
-Access 1 CoralBricks model through Mastra's model router. Authentication is handled automatically using the `CORAL_API_KEY` environment variable.
+Access 4 CoralBricks models through Mastra's model router. Authentication is handled automatically using the `CORAL_API_KEY` environment variable.
 
 Learn more in the [CoralBricks documentation](https://www.coralbricks.ai/docs).
 
@@ -20,7 +20,7 @@ const agent = new Agent({
   id: "my-agent",
   name: "My Agent",
   instructions: "You are a helpful assistant",
-  model: "coralbricks/deepseek-v4.1-flash-fast"
+  model: "coralbricks/amazon-ergo-1.0-value"
 });
 
 // Generate a response
@@ -40,6 +40,30 @@ for await (const chunk of stream.textStream) {
 <ProviderModelsTable
   models={[
   {
+    "model": "coralbricks/amazon-ergo-1.0-value",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 131072,
+    "inputCost": 0.6,
+    "outputCost": 1.8
+  },
+  {
+    "model": "coralbricks/deepseek-v4.1-flash",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 393216,
+    "inputCost": 0.19,
+    "outputCost": 0.6
+  },
+  {
     "model": "coralbricks/deepseek-v4.1-flash-fast",
     "imageInput": true,
     "audioInput": false,
@@ -48,8 +72,20 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 393216,
-    "inputCost": 0.25,
-    "outputCost": 1.2
+    "inputCost": 0.45,
+    "outputCost": 1.8
+  },
+  {
+    "model": "coralbricks/deepseek-v4.1-flash-value",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 393216,
+    "inputCost": 0.005,
+    "outputCost": 0.57
   }
 ]}
 />
@@ -69,7 +105,7 @@ const agent = new Agent({
   instructions: "You are a helpful assistant",
   model: {
     url: "https://inference.coralbricks.ai/v1",
-    id: "coralbricks/deepseek-v4.1-flash-fast",
+    id: "coralbricks/amazon-ergo-1.0-value",
     apiKey: process.env.CORAL_API_KEY,
     headers: {
       "X-Custom-Header": "value"
@@ -90,8 +126,8 @@ const agent = new Agent({
   model: ({ requestContext }) => {
     const useAdvanced = requestContext.get("task") === "complex";
     return useAdvanced
-      ? "coralbricks/deepseek-v4.1-flash-fast"
-      : "coralbricks/deepseek-v4.1-flash-fast";
+      ? "coralbricks/deepseek-v4.1-flash-value"
+      : "coralbricks/amazon-ergo-1.0-value";
   }
 });
 ```

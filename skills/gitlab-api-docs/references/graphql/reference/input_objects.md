@@ -386,6 +386,7 @@ Input for a single tool rule update within a bulk operation.
 | ---- | ---- | ----------- |
 | `backgroundAccess` | [`AiBackgroundToolPermission`](enums.md#aibackgroundtoolpermission) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.3.Permission mode for the background-flow surface. Omitting the field sets it to null, clearing any existing value. |
 | `localAccess` | [`AiToolPermission`](enums.md#aitoolpermission) | Permission mode for local or IDE surface. Omitting the field sets it to null, clearing any existing value. |
+| `messagingAccess` | [`AiToolPermission`](enums.md#aitoolpermission) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Permission mode for External surfaces for GitLab Duo, such as GitLab Duo in Slack. Omitting the field keeps the stored value. Null clears it. |
 | `toolId` | [`String!`](scalars.md#string) | Tool name string identifying the tool to update. For example, "create_issue". |
 | `webAccess` | [`AiToolPermission`](enums.md#aitoolpermission) | Permission mode for web surface. Omitting the field sets it to null, clearing any existing value. |
 

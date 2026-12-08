@@ -5,7 +5,7 @@ description: "Browse OpenCode model IDs, capabilities, context windows, and pric
 
 # [OpenCode logo]OpenCode
 
-Access 149 OpenCode models through Mastra's model router. Authentication is handled automatically using the `OPENCODE_API_KEY` environment variable.
+Access 150 OpenCode models through Mastra's model router. Authentication is handled automatically using the `OPENCODE_API_KEY` environment variable.
 
 Learn more in the [OpenCode documentation](https://opencode.ai/v2/docs/console/models/).
 
@@ -20,7 +20,7 @@ const agent = new Agent({
   id: "my-agent",
   name: "My Agent",
   instructions: "You are a helpful assistant",
-  model: "opencode/beam-free"
+  model: "opencode/amazon-ergo-1.0"
 });
 
 // Generate a response
@@ -39,6 +39,18 @@ for await (const chunk of stream.textStream) {
 
 <ProviderModelsTable
   models={[
+  {
+    "model": "opencode/amazon-ergo-1.0",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 131072,
+    "inputCost": 1.1,
+    "outputCost": 3.3
+  },
   {
     "model": "opencode/big-pickle",
     "imageInput": false,
@@ -182,18 +194,6 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 128000,
     "inputCost": 4,
     "outputCost": 20
-  },
-  {
-    "model": "opencode/claude-sonnet-4-5",
-    "imageInput": true,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 1000000,
-    "maxOutput": 64000,
-    "inputCost": 3,
-    "outputCost": 15
   },
   {
     "model": "opencode/claude-sonnet-4-6",
@@ -1077,7 +1077,7 @@ const agent = new Agent({
   instructions: "You are a helpful assistant",
   model: {
     url: "https://opencode.ai/inference/openai/v1",
-    id: "opencode/beam-free",
+    id: "opencode/amazon-ergo-1.0",
     apiKey: process.env.OPENCODE_API_KEY,
     headers: {
       "X-Custom-Header": "value"
@@ -1099,7 +1099,7 @@ const agent = new Agent({
     const useAdvanced = requestContext.get("task") === "complex";
     return useAdvanced
       ? "opencode/x-preview-f-free"
-      : "opencode/beam-free";
+      : "opencode/amazon-ergo-1.0";
   }
 });
 ```

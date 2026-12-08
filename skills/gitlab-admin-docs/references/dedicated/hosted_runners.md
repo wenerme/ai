@@ -183,7 +183,7 @@ or the [token revocation API](../../api/admin/token.md#revoke-a-token).
 If you think a hosted runner token was exposed:
 
 1. [Pause the runner](../../ci/runners/runners_scope.md#pause-or-resume-an-instance-runner) to stop it from picking up new jobs.
-1. Contact [GitLab Support](https://about.gitlab.com/support/) to rotate the token.
+1. Contact [GitLab Support](https://support.gitlab.com/hc/en-us/articles/11626483177756-GitLab-Support) to rotate the token.
 
 ## Security and Network
 

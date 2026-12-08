@@ -2,10 +2,11 @@
 
 - Tier: Ultimate
 - Offering: GitLab.com, GitLab Self-Managed, GitLab Dedicated
-- Status: Beta
 
 - Introduced as an [experiment](../../../../policy/development_stages_support.md) in GitLab 19.0.
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/240774) from experiment to beta in GitLab 19.3.
+- [Generally available](https://gitlab.com/groups/gitlab-org/-/work_items/22416) in GitLab 19.7.
+- Support for the `Jobs/Secret-Detection.gitlab-ci.yml` template [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277175) in GitLab 19.7.
 
 GitLab Secret Scanning is an alternative analyzer for
 [pipeline secret detection](../pipeline/_index.md). It runs in the same `secret_detection` CI/CD job
@@ -19,7 +20,7 @@ traditional pattern matching techniques, it uses heuristics to detect unstructur
 [standard GitLab Secret Detection rules](../detected_secrets.md). It combines multiple heuristic techniques to reduce
 false positives.
 
-During beta, the analyzer provides:
+The analyzer provides:
 
 - Generic secret detection: Identifies unstructured secrets and passwords, including contextual secrets beyond the standard GitLab Secret Detection rule coverage.
 - False positive reduction: Combines multiple heuristic techniques to evaluate both the secret and its surrounding context to reduce noise in scan results.
@@ -36,17 +37,20 @@ Prerequisites:
   - Only `arm64` and `amd64` CPU architectures are supported.
 - You have a `.gitlab-ci.yml` file that includes the `test` stage.
 
-To turn on the analyzer, use the latest secret detection template and set the
+To turn on the analyzer, include the secret detection template and set the
 `SECRET_DETECTION_ENABLE_GSS` CI/CD variable to `true`:
 
 ```yaml
 include:
-  - template: Jobs/Secret-Detection.latest.gitlab-ci.yml
+  - template: Jobs/Secret-Detection.gitlab-ci.yml
 
 secret_detection:
   variables:
     SECRET_DETECTION_ENABLE_GSS: "true"
 ```
+
+You cannot turn on the analyzer with the
+[secret detection CI/CD component](https://gitlab.com/explore/catalog/components/secret-detection).
 
 > [!note]
 > By default, the analyzer reports only high-confidence findings. Medium- and low-confidence findings
@@ -85,6 +89,7 @@ When you turn on the analyzer, it runs with the following configuration:
 | False positive reduction | On | Not configurable. |
 | Minimum confidence | High | Set `SECRET_DETECTION_GSS_MIN_CONFIDENCE`. See [confidence level](#confidence-level). |
 | Rules | The default GitLab Secret Detection ruleset | See [customize rules](#customize-rules). |
+| Analyzer version | The latest release of major version `1` | Set `GSS_ANALYZER_VERSION`. See [pin to a specific analyzer version](#pin-to-a-specific-analyzer-version). |
 
 ## Generic secrets
 
@@ -95,7 +100,7 @@ variable to `false`:
 
 ```yaml
 include:
-  - template: Jobs/Secret-Detection.latest.gitlab-ci.yml
+  - template: Jobs/Secret-Detection.gitlab-ci.yml
 
 secret_detection:
   variables:
@@ -113,7 +118,7 @@ or `low`:
 
 ```yaml
 include:
-  - template: Jobs/Secret-Detection.latest.gitlab-ci.yml
+  - template: Jobs/Secret-Detection.gitlab-ci.yml
 
 secret_detection:
   variables:
@@ -209,14 +214,75 @@ of being reported again as new findings.
 Findings that the default analyzer previously reported but GitLab Secret Scanning
 does not detect remain unchanged.
 
+Until a pipeline with GitLab Secret Scanning has run on your default branch, a merge request
+that changes a line containing a known secret reports that secret as a new finding.
+
+If you later turn off GitLab Secret Scanning on your default branch, the default analyzer
+does not match the vulnerabilities that GitLab Secret Scanning reported.
+The default analyzer reports those secrets again as new vulnerabilities.
+
+## Pin to a specific analyzer version
+
+The secret detection template specifies major version `1` of GitLab Secret Scanning.
+Your pipelines use the latest analyzer release in that major version.
+
+To use a specific version, for example to avoid a regression in a later release,
+set the `GSS_ANALYZER_VERSION` CI/CD variable to:
+
+- A major version, like `1`. Your pipelines use any minor or patch updates released in this major version.
+- A minor version, like `1.0`. Your pipelines use any patch updates released in this minor version.
+- A patch version, like `1.0.0`. Your pipelines don't receive any updates.
+
+This example uses a specific minor version of the analyzer:
+
+```yaml
+include:
+  - template: Jobs/Secret-Detection.gitlab-ci.yml
+
+secret_detection:
+  variables:
+    SECRET_DETECTION_ENABLE_GSS: "true"
+    GSS_ANALYZER_VERSION: "1.0"
+```
+
+GitLab Secret Scanning is versioned separately from the default analyzer.
+When GitLab Secret Scanning is turned on, the `SECRETS_ANALYZER_VERSION` CI/CD variable has no effect.
+
 ## FIPS-enabled images
 
-While GitLab Secret Scanning is in beta, no FIPS-enabled image is published for it.
-If you set the `SECRET_DETECTION_IMAGE_SUFFIX` CI/CD variable to `-fips`, the `secret_detection` job
-fails because it cannot pull the image.
+GitLab Secret Scanning provides a FIPS-enabled image.
+To use the FIPS-enabled image, set the `SECRET_DETECTION_IMAGE_SUFFIX` CI/CD variable to `-fips`:
 
-To scan with a FIPS-enabled image, use the default analyzer for
-[pipeline secret detection](../pipeline/_index.md#fips-enabled-images).
+```yaml
+include:
+  - template: Jobs/Secret-Detection.gitlab-ci.yml
+
+variables:
+  SECRET_DETECTION_IMAGE_SUFFIX: "-fips"
+
+secret_detection:
+  variables:
+    SECRET_DETECTION_ENABLE_GSS: "true"
+```
+
+The FIPS-enabled image is available only for the `amd64` CPU architecture.
+
+## Offline environments
+
+GitLab Secret Scanning uses a different image from the default analyzer.
+To use GitLab Secret Scanning in an offline environment, import this image into your local
+container registry, in addition to the default analyzer image:
+
+```plaintext
+registry.gitlab.com/security-products/gitlab-secret-scanning:1
+```
+
+If you load images with the
+[official GitLab template](../../offline_deployments/_index.md#using-the-official-gitlab-template),
+the image is included by default.
+
+For the rest of the configuration, see
+[offline configuration](../pipeline/configure.md#offline-configuration).
 
 ## Troubleshooting
 
@@ -238,12 +304,7 @@ The debug report contains only the findings suppressed because of confidence.
 It does not include findings suppressed by exclusions (allowlists and [inline comments](#ignore-secrets-inline)).
 The vulnerability report is unchanged and still shows only findings at or above
 the minimum confidence level.
-If the variable is not set or is `false`, no debug report is produced. The scanner logs a warning
-that does not affect the job status.
-
-## Give feedback
-
-Share your feedback in [issue 609578](https://gitlab.com/gitlab-org/gitlab/-/work_items/609578).
+If the variable is not set or is `false`, no debug report is produced.
 
 ## Related topics
 

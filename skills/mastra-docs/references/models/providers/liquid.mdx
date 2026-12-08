@@ -1,13 +1,13 @@
 ---
-title: "Liquid Inference Models: IDs, Pricing & Usage"
-description: "Browse Liquid Inference model IDs, capabilities, context windows, and pricing. Learn how to use them in TypeScript with Mastra's model router."
+title: "Architect Inference Models: IDs, Pricing & Usage"
+description: "Browse Architect Inference model IDs, capabilities, context windows, and pricing. Learn how to use them in TypeScript with Mastra's model router."
 ---
 
-# [Liquid Inference logo]Liquid Inference
+# [Architect Inference logo]Architect Inference
 
-Access 8 Liquid Inference models through Mastra's model router. Authentication is handled automatically using the `LIQUID_API_KEY` environment variable.
+Access 8 Architect Inference models through Mastra's model router. Authentication is handled automatically using the `LIQUID_API_KEY` environment variable.
 
-Learn more in the [Liquid Inference documentation](https://liquidinference.ai/docs).
+Learn more in the [Architect Inference documentation](https://liquidinference.ai/docs).
 
 ```bash title=".env"
 LIQUID_API_KEY=your-api-key
@@ -20,7 +20,7 @@ const agent = new Agent({
   id: "my-agent",
   name: "My Agent",
   instructions: "You are a helpful assistant",
-  model: "liquid/deepseek-v4.1-flash"
+  model: "liquid/architect.auto"
 });
 
 // Generate a response
@@ -33,12 +33,24 @@ for await (const chunk of stream.textStream) {
 }
 ```
 
-> **note**: Mastra uses the OpenAI-compatible `/chat/completions` endpoint. Some provider-specific features may not be available. Check the [Liquid Inference documentation](https://liquidinference.ai/docs) for details.
+> **note**: Mastra uses the OpenAI-compatible `/chat/completions` endpoint. Some provider-specific features may not be available. Check the [Architect Inference documentation](https://liquidinference.ai/docs) for details.
 
 ## Models
 
 <ProviderModelsTable
   models={[
+  {
+    "model": "liquid/architect.auto",
+    "imageInput": true,
+    "audioInput": true,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 1048576,
+    "inputCost": null,
+    "outputCost": null
+  },
   {
     "model": "liquid/deepseek-v4.1-flash",
     "imageInput": true,
@@ -112,18 +124,6 @@ for await (const chunk of stream.textStream) {
     "outputCost": 5.46
   },
   {
-    "model": "liquid/liquid.auto",
-    "imageInput": true,
-    "audioInput": true,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 10000000,
-    "maxOutput": 1048576,
-    "inputCost": null,
-    "outputCost": null
-  },
-  {
     "model": "liquid/qwen3.8-27b",
     "imageInput": true,
     "audioInput": false,
@@ -153,7 +153,7 @@ const agent = new Agent({
   instructions: "You are a helpful assistant",
   model: {
     url: "https://router.inference.ai.exchange/v1",
-    id: "liquid/deepseek-v4.1-flash",
+    id: "liquid/architect.auto",
     apiKey: process.env.LIQUID_API_KEY,
     headers: {
       "X-Custom-Header": "value"
@@ -175,7 +175,7 @@ const agent = new Agent({
     const useAdvanced = requestContext.get("task") === "complex";
     return useAdvanced
       ? "liquid/qwen3.8-27b"
-      : "liquid/deepseek-v4.1-flash";
+      : "liquid/architect.auto";
   }
 });
 ```

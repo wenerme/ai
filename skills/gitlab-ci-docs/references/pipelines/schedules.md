@@ -73,6 +73,8 @@ To edit a pipeline schedule:
 
 You can manually run scheduled pipelines once per minute.
 When you run a scheduled pipeline manually, it uses your permissions instead of the schedule owner's permissions.
+If the schedule targets a protected branch, you must have merge permissions for that branch.
+If the schedule runs on a protected tag, you must be allowed to create protected tags.
 
 To trigger a pipeline schedule immediately instead of waiting for the next scheduled time:
 

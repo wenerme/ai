@@ -18,30 +18,32 @@ The runner fleet dashboard shows:
 Status: Beta
 
 - **Runner usage** and **Wait time to pick up job** metrics [changed](https://gitlab.com/gitlab-org/gitlab/-/issues/424789) to [beta](../../policy/development_stages_support.md#beta) in GitLab 17.1.
+- Date range for **Runner usage** [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/182095) in GitLab 17.10.
 
 The following metrics are available in the runner fleet dashboard:
 
 > [!note]
-> To view  and  metrics, you must configure the [ClickHouse integration](../../integration/clickhouse.md).
+> To view the  metric and the wait time history chart, you must configure the [ClickHouse integration](../../integration/clickhouse.md).
 >
 > <i class="fa-youtube-play" aria-hidden="true"></i>
 > For an overview, see [setting up runner fleet dashboard with ClickHouse](https://www.youtube.com/watch?v=YpGV95Ctbpk).
 >
 
-| Metric                        | Description |
-|-------------------------------|-------------|
-| Online                        | Number of runners that are online for the entire instance. |
-| Offline                       | Number of runners that are offline. Runners that were registered but never connected to GitLab are not included in this count. |
-| Active runners                | The total number of runners that are active. |
-| Runner usage (previous month) | **Requires ClickHouse**: The total compute minutes used by each project or group runner in the previous month. You can export this data as a CSV file for cost analysis. |
-| Wait time to pick a job       | **Requires ClickHouse**: The average time a job waits in the queue before a runner picks it up. This metric provides insights into whether your runners are capable of servicing the CI/CD job queue in your organization's target service-level objectives (SLOs). This data is updated every 24 hours. |
+| Metric                  | Description |
+|-------------------------|-------------|
+| Online                  | Number of runners that are online for the entire instance. |
+| Offline                 | Number of runners that are offline. Runners that were registered but never connected to GitLab are not included in this count. |
+| Most active runners     | Up to five instance runners with the most running jobs, and the number of jobs each one is running. Runners with no running jobs are not shown. |
+| Runner usage            | Requires ClickHouse. The compute minutes used in the selected date range by the five projects and the five instance runners that used the most. The rest are combined into  and . The default range is the previous month, and a range can cover up to 365 days. You can export the compute minutes for each project as a CSV file for cost analysis. |
+| Most recent failures    | Up to two of the most recent jobs on instance runners that failed because of a runner system failure. Appears instead of  when ClickHouse is not configured. |
+| Wait time to pick a job | The median, 75th, 90th, and 99th percentile times that the 100 most recent jobs waited in the queue before an instance runner picked them up. With ClickHouse, a chart also shows the wait time history for the past three hours. This metric provides insights into whether your runners are capable of servicing the CI/CD job queue in your organization's target service-level objectives (SLOs). |
 
 ## View the runner fleet dashboard
 
 Prerequisites:
 
 - You must be an administrator.
-- To view metrics for  and , you must configure the [ClickHouse integration](../../integration/clickhouse.md).
+- To view the  metric and the wait time history chart, you must configure the [ClickHouse integration](../../integration/clickhouse.md).
 
 To view the runner fleet dashboard:
 

@@ -129,12 +129,12 @@ To configure service discovery with Consul:
 
    ```ruby
    gitlab_rails['db_load_balancing'] = { 'discover' => {
-       'nameserver' => 'localhost'
-       'record' => 'postgresql-ha.service.consul'
-       'record_type' => 'A'
-       'port' => '8600'
-       'interval' => '60'
-       'disconnect_timeout' => '120'
+       'nameserver' => 'localhost',
+       'record' => 'postgresql-ha.service.consul',
+       'record_type' => 'A',
+       'port' => 8600,
+       'interval' => 60,
+       'disconnect_timeout' => 120
      }
    }
    ```

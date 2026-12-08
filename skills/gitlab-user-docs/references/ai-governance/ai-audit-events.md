@@ -9,6 +9,7 @@ Browse and filter a unified record of GitLab Duo agent activity for compliance a
 - Enabled by default in GitLab 19.2.
 - Per-tab permissions [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/264808) in GitLab 19.6.
 - Feature flag `agent_artifacts_page` removed in GitLab 19.6.
+- [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/635619) to require AI Governance in GitLab 19.7 [with a feature flag](../../administration/feature_flags/_index.md) named `ai_governance_session_gate`. Disabled by default.
 
 > [!warning]
 > This feature is in [beta](../../policy/development_stages_support.md).
@@ -46,6 +47,10 @@ Prerequisites:
 - You have the Owner or Security Manager role for the top-level group or project, or a custom role
   with the `read_agent_artifacts` permission.
   Without it, the **Audit events** tab shows a message instead of the events.
+- [AI Governance turned on](externally-connected-agents.md#turn-on-ai-governance) for the group or project.
+  It is off by default.
+  This prerequisite applies only when the `ai_governance_session_gate` feature flag is enabled.
+  Without AI Governance, the tab shows no sessions.
 - [](#enable-ai-audit-event-storage) turned on for the group or project.
   Without it, new AI audit events are not stored and do not appear in the tab.
 
