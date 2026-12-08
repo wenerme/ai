@@ -58,7 +58,7 @@ To view user cohorts for the instance:
 
 ### For an organization
 
-- Offering: GitLab.com, GitLab Self-Managed
+- Offering: GitLab.com
 - Status: Beta
 
 In the  area, the table counts only users in that organization.

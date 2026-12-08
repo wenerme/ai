@@ -5,7 +5,7 @@ description: "Browse Concentrate model IDs, capabilities, context windows, and p
 
 # [Concentrate logo]Concentrate
 
-Access 160 Concentrate models through Mastra's model router. Authentication is handled automatically using the `CONCENTRATE_API_KEY` environment variable.
+Access 162 Concentrate models through Mastra's model router. Authentication is handled automatically using the `CONCENTRATE_API_KEY` environment variable.
 
 Learn more in the [Concentrate documentation](https://concentrate.ai/docs).
 
@@ -388,6 +388,18 @@ for await (const chunk of stream.textStream) {
     "outputCost": 3.96
   },
   {
+    "model": "concentrate/ergo-1.0",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048568,
+    "maxOutput": 131072,
+    "inputCost": 1,
+    "outputCost": 3
+  },
+  {
     "model": "concentrate/gemini-3-flash-preview",
     "imageInput": true,
     "audioInput": false,
@@ -672,8 +684,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1000000,
     "maxOutput": 131072,
-    "inputCost": 0.45,
-    "outputCost": 1.5
+    "inputCost": 0.188,
+    "outputCost": 0.625
   },
   {
     "model": "concentrate/glm-5.3-flashx-legal",
@@ -1072,18 +1084,6 @@ for await (const chunk of stream.textStream) {
     "outputCost": 0.112
   },
   {
-    "model": "concentrate/inkling",
-    "imageInput": true,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 1048576,
-    "maxOutput": 262144,
-    "inputCost": 1.2,
-    "outputCost": 5
-  },
-  {
     "model": "concentrate/kimi-k2-5",
     "imageInput": true,
     "audioInput": false,
@@ -1158,6 +1158,18 @@ for await (const chunk of stream.textStream) {
   {
     "model": "concentrate/ling-3.1-flash",
     "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 262144,
+    "maxOutput": 32768,
+    "inputCost": 0.3,
+    "outputCost": 0.9
+  },
+  {
+    "model": "concentrate/ling-3.2-flash",
+    "imageInput": true,
     "audioInput": false,
     "videoInput": false,
     "toolUsage": true,
@@ -1922,6 +1934,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 131072,
     "inputCost": 0.113,
     "outputCost": 0.382
+  },
+  {
+    "model": "concentrate/qwen4-35b-a3b",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 131072,
+    "inputCost": 0.06,
+    "outputCost": 0.36
   },
   {
     "model": "concentrate/qwen4-max",

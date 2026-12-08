@@ -3249,7 +3249,7 @@ Bulk updates permission settings for multiple AI tool rules.
 | ---- | ---- | ----------- |
 | `fullPath` | [`ID!`](scalars.md#id) | Full path of the root namespace to update tool rules for. |
 | `projectPath` | [`ID`](scalars.md#id) | Full path of the project to update tool rules for. When provided, rules can only be stricter than the namespace rule. |
-| `toolRules` | [`[BulkToolRuleInput!]!`](input_objects.md#bulktoolruleinput) | Tool rules to update (maximum 100 entries). Each entry replaces the whole rule, so a partial entry clears the access types it omits. |
+| `toolRules` | [`[BulkToolRuleInput!]!`](input_objects.md#bulktoolruleinput) | Tool rules to update (maximum 100 entries). Each entry replaces the whole rule, so a partial entry clears the access types it omits, except `messagingAccess`, which keeps its stored value when omitted. |
 
 ### `bulkUpdateAiToolRules` fields {.no_toc}
 
@@ -13940,6 +13940,7 @@ Updates the permission settings for an AI tool rule.
 | `backgroundAccess` | [`AiBackgroundToolPermission`](enums.md#aibackgroundtoolpermission) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.3.Permission mode for the background-flow surface. |
 | `fullPath` | [`ID!`](scalars.md#id) | Full path of the root namespace to update the tool rule for. |
 | `localAccess` | [`AiToolPermission`](enums.md#aitoolpermission) | Permission mode for local or IDE surface. |
+| `messagingAccess` | [`AiToolPermission`](enums.md#aitoolpermission) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Permission mode for External surfaces for GitLab Duo, such as GitLab Duo in Slack. |
 | `projectPath` | [`ID`](scalars.md#id) | Full path of the project to update the tool rule for. When provided, creates a project-level rule that can only be stricter than the namespace rule. |
 | `toolId` | [`String!`](scalars.md#string) | Tool name string identifying the tool to update. For example, "create_issue". |
 | `unsetAccessTypes` | [`[AiToolAccessType!]`](enums.md#aitoolaccesstype) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.5.Access types to clear so they fall back to their defaults. The rule is deleted when every access type is unset. |

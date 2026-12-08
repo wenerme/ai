@@ -160,7 +160,16 @@ To restrict group access by domain:
 1. In the top bar, select **Search or go to** and find your group.
 1. In the left sidebar, select **Settings** > **General**.
 1. Expand the **Permissions and group features** section.
-1. In the **Restrict membership by email domain** text box, enter the domain names to allow.
+1. In the **Restrict membership by email domain** text box, enter a domain name,
+   for example `example.com`, and press <kbd>Enter</kbd>.
+   To allow more domains, enter each one and press <kbd>Enter</kbd>.
+
+   Enter the domain name only.
+   Use lowercase letters.
+   Do not include `@`, wildcards (`*`), or spaces.
+
+   An entry does not match its subdomains.
+   To allow `user@dev.example.com`, add `dev.example.com` as a separate entry.
 1. Select **Save changes**.
 
 The next time you attempt to add a user to the group, their [primary email](../profile/_index.md#change-your-primary-email)

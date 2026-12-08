@@ -81,6 +81,24 @@ In the response, the:
 - `full_path` is the absolute path to the file.
 - `url` can be used in Markdown contexts. The link is expanded when the format in `markdown` is used.
 
+To use the file in the same project, add the `markdown` value from the response to Markdown text.
+For example, to create an issue with the file in its description:
+
+```shell
+curl --request POST \
+    --header "PRIVATE-TOKEN: <your_access_token>" \
+    --header "Content-Type: application/json" \
+    --data '{"title": "Layout broken on mobile", "description": "![dk](/uploads/66dbcd21ec5d24ed6ea225176098d52b/dk.png)"}' \
+    --url "https://gitlab.example.com/api/v4/projects/5/issues"
+```
+
+To add the file to a comment, use the same value in the `body` attribute when you [create an issue note](notes.md#create-an-issue-note).
+
+To use the file in a different project, replace the `url` value in `markdown` with your GitLab instance URL followed by the `full_path` value.
+For example, `https://gitlab.example.com/-/project/1234/uploads/66dbcd21ec5d24ed6ea225176098d52b/dk.png`.
+Users who cannot view the original project cannot view the file, unless the file is a media file
+and the original project has authorization checks for media files turned off.
+
 ## List uploads
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/157066) in GitLab 17.2.

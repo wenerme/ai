@@ -21,6 +21,7 @@ Click a 3D file in the **Files and versions** tab of a dataset or [Storage Bucke
 | Mesh           | `.obj`, `.stl`, `.ply`            | [cone.stl](https://huggingface.co/datasets/cfahlgren1/mesh-doc-test-formats/blob/main/meshes/cone.stl)   |
 | Point cloud    | `.ply`                            | [birmingham_block_13.ply](https://huggingface.co/datasets/WhiteFlamesCN/sensaturban-citynav-ply/blob/main/birmingham_block_13.ply) |
 | Gaussian splat | `.ply`, `.splat`, `.sog`          | [a_monarch_butterfly.ply](https://huggingface.co/datasets/cfahlgren1/3d-splat-samples/blob/main/a_monarch_butterfly.ply) |
+| 3MF            | `.3mf`                            | —                                                                                                        |
 | OpenUSD        | `.usd`, `.usda`, `.usdc`, `.usdz` | [sm_box_corrugated_brown_b08_01.usd](https://huggingface.co/datasets/nvidia/simready-assets/blob/main/box_corrugated_brown_b08/simready_usd/sm_box_corrugated_brown_b08_01.usd) |
 
 > [!TIP]
@@ -49,6 +50,10 @@ Gaussian splats can be stored as `.ply`, `.splat` or `.sog` files. [SOG](https:/
 <div class="flex justify-center">
 
 </div>
+
+### 3MF
+
+[3MF](https://3mf.io) files, such as projects exported from 3D printing slicers like Bambu Studio or PrusaSlicer, are rendered with every object placed on the build plate, in their colors. 3MF files over 40 MB aren't previewed.
 
 ### OpenUSD
 

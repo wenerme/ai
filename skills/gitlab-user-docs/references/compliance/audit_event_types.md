@@ -401,10 +401,15 @@ Audit event types belong to the following product categories.
 
 | Type name | Event triggered when | Saved to database | Introduced in | Scope |
 |:----------|:---------------------|:------------------|:--------------|:------|
+| [`create_ai_catalog_software_factory`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277283) | A Software Factory is published to the AI Catalog for the first time. | Yes | GitLab [19.7](https://gitlab.com/gitlab-org/gitlab/-/work_items/641245) | Project |
+| [`disable_ai_catalog_software_factory`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276886) | A user disables an AI Catalog Software Factory in a project or group. | Yes | GitLab [19.7](https://gitlab.com/gitlab-org/gitlab/-/work_items/641244) | Project, Group |
 | [`duo_scheduled_automations_enabled_updated`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/264600) | GitLab Duo scheduled automations enabled setting on group changed | Yes | GitLab [19.6](https://gitlab.com/gitlab-org/gitlab/-/work_items/634139) | Group |
+| [`enable_ai_catalog_software_factory`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276886) | A user enables an AI Catalog Software Factory in a project or group. | Yes | GitLab [19.7](https://gitlab.com/gitlab-org/gitlab/-/work_items/641244) | Project, Group |
 | [`flow_trigger_created`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/230069) | A flow trigger was created for a project | Yes | GitLab [19.0](https://gitlab.com/gitlab-org/gitlab/-/issues/593020) | Project |
 | [`flow_trigger_deleted`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/230069) | A flow trigger was deleted from a project or group | Yes | GitLab [19.0](https://gitlab.com/gitlab-org/gitlab/-/issues/593020) | Group, Project |
 | [`flow_trigger_updated`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/230069) | A flow trigger was updated for a project or group | Yes | GitLab [19.0](https://gitlab.com/gitlab-org/gitlab/-/issues/593020) | Group, Project |
+| [`update_ai_catalog_software_factory`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277283) | A new version of a Software Factory is published to the AI Catalog. | Yes | GitLab [19.7](https://gitlab.com/gitlab-org/gitlab/-/work_items/641245) | Project |
+| [`update_enabled_ai_catalog_software_factory`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276886) | A user updates an enabled AI Catalog Software Factory in a project or group. | Yes | GitLab [19.7](https://gitlab.com/gitlab-org/gitlab/-/work_items/641244) | Project, Group |
 
 ### Delivery
 

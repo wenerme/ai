@@ -29,7 +29,7 @@ GitLab integrates with the [Trivy](https://github.com/aquasecurity/trivy) securi
 
 > [!warning]
 > The Grype analyzer is no longer maintained, except for limited fixes as explained in the GitLab
-> [statement of support](https://about.gitlab.com/support/statement-of-support/#version-support).
+> [statement of support](https://support.gitlab.com/hc/en-us/articles/11625911285404-Statement-of-Support#user-content-version-support).
 > The current major version for the Grype analyzer image will continue to be updated with the
 > latest advisory database, and operating system packages until GitLab 19.0, at which point the analyzer
 > will stop working.

@@ -362,6 +362,22 @@ To record a decision manually:
    Google Docs, or GitLab.
 1. Select .
 
+### Record a decision with a quick action
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/634656) in GitLab 19.7 [with a feature flag](../../administration/feature_flags/_index.md) named `decision_log`. Disabled by default.
+
+To record a decision from a comment:
+
+1. On the work item, reply to a thread or add a new comment.
+1. Enter `/decision` followed by the decision text. For example, `/decision We will use the REST API`.
+1. Select  or .
+
+You are the decider. The decision shows in the decision log with a link to the thread.
+If the comment holds only the quick action, GitLab does not post the comment.
+A new comment that holds only the quick action has no thread, so the decision shows without a link.
+
+The quick action does not resolve the thread. To resolve the thread, select .
+
 ## Implement a workplan with GitLab Duo
 
 When a workplan exists, GitLab Duo can implement it in a merge request. GitLab Duo treats

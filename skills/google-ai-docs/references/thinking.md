@@ -910,6 +910,15 @@ any thinking tokens generated). To reduce cost or latency without truncating
 responses, lower `thinking_level` (`low` or `medium`) instead of setting a
 small `max_output_tokens`.
 
+{% callout type="note" %}
+  [Nano Banana image generation models](/docs/image-generation) do not support
+  `max_output_tokens`, so omit it from image generation requests. This parameter
+  does not cap image tokens or billed output, and setting it can cause incomplete
+  or failed requests. On supported models, adjust `thinking_level` and
+  `image_size` to control latency and output tokens.
+
+{% /callout %}
+
 For Gemini 4 models (`gemini-4-carbon`, `gemini-4-argon`, `gemini-4-neon`, and `gemini-4-hydrogen`), keep the following context and output limits in mind:
 
 * **Shared 1M context window:** Input, thinking, and output tokens share a single 1M-token context window (`1,048,576` tokens). If your input tokens plus `max_output_tokens` exceed 1,048,576 tokens, the API automatically caps the output limit to the remaining space in the context window (`1,048,576` minus your input tokens).

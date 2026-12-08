@@ -551,7 +551,7 @@ still have the bot as a project member. A leftover bot:
 A cleanup for these leftover bots is proposed in
 [issue 619403](https://gitlab.com/gitlab-org/gitlab/-/work_items/619403).
 You cannot remove the bot in the UI, even as an administrator. To remove a
-leftover bot, contact [GitLab Support](https://about.gitlab.com/support/).
+leftover bot, contact [GitLab Support](https://support.gitlab.com/hc/en-us/articles/11626483177756-GitLab-Support).
 
 ### Security troubleshooting
 

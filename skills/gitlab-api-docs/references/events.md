@@ -26,6 +26,45 @@ This API has limitations related to epics, merge requests, and bulk push events:
   the number of refs pushed, and `null` values for individual commit attributes
   (`commit_from`, `commit_to`, `ref`, `commit_title`).
 
+## Filter events by date
+
+The `before` and `after` parameters accept dates in `YYYY-MM-DD` format.
+Both parameters exclude the specified day.
+
+- For user events (`GET /events` and `GET /users/:id/events`), GitLab uses the
+  [instance time zone](../administration/timezone.md) for day boundaries.
+  The default time zone is UTC.
+  If you pass a timestamp, GitLab ignores the time and UTC offset.
+- For project events (`GET /projects/:id/events`), GitLab uses UTC day boundaries when you pass a date.
+  If you pass a timestamp, GitLab uses its date and UTC offset and ignores the time of day.
+
+The contributions calendar groups events by the user's profile time zone.
+To retrieve events for a day in the user's profile time zone:
+
+1. Identify the dates in the instance time zone that overlap the day.
+1. Set `after` to the day before the first date.
+1. Set `before` to the day after the last date.
+1. Use [pagination](rest/_index.md#pagination) to retrieve all results.
+1. Keep events with a `created_at` timestamp at or after the start of the local day
+   and before the start of the next local day.
+
+For example, July 29, 2026, in UTC+02:00 spans parts of July 28 and July 29 in UTC.
+On an instance that uses UTC, set `after` to `2026-07-27` and `before` to `2026-07-30`.
+
+```shell
+curl --request GET \
+  --include \
+  --header "PRIVATE-TOKEN: <your_access_token>" \
+  --url "https://gitlab.example.com/api/v4/users/<user_id>/events?after=2026-07-27&before=2026-07-30"
+```
+
+Follow the `rel="next"` URL in the [`Link` header](rest/_index.md#pagination-link-header) until the response
+has no next link.
+GitLab filters events by visibility after pagination, so a page can be empty even when later pages
+contain events.
+Keep events with a `created_at` timestamp at or after `2026-07-28T22:00:00Z`
+and before `2026-07-29T22:00:00Z`.
+
 ## List all events
 
 Lists all events for the authenticated user.
@@ -46,8 +85,8 @@ Parameters:
 | ------------- | --------------- | -------- | ----------- |
 | `action`      | string          | no       | If defined, returns events with the specified [action type](../user/profile/contributions_calendar.md#user-contribution-events). |
 | `target_type` | string          | no       | If defined, returns the specified events. Possible values: `design`, `issue`, `merge_request`, `milestone`, `note`, `project`, `snippet`, `user`, and `wiki`. |
-| `before`      | date (ISO 8601) | no       | If defined, returns events created before the specified date. |
-| `after`       | date (ISO 8601) | no       | If defined, returns events created after the specified date. |
+| `before`      | date (ISO 8601) | no       | If defined, returns events created before the start of the specified day. For more information, see [Filter events by date](#filter-events-by-date). |
+| `after`       | date (ISO 8601) | no       | If defined, returns events created after the end of the specified day. For more information, see [Filter events by date](#filter-events-by-date). |
 | `scope`       | string          | no       | Include all events across a user's projects. |
 | `sort`        | string          | no       | Direction to sort the results by creation date. Possible values: `asc`, `desc`. Default: `desc`. |
 
@@ -180,8 +219,8 @@ Parameters:
 | `id`          | integer         | yes      | ID or Username of a user. |
 | `action`      | string          | no       | If defined, returns events with the specified [action type](../user/profile/contributions_calendar.md#user-contribution-events). |
 | `target_type` | string          | no       | If defined, returns the specified events. Possible values: `design`, `issue`, `merge_request`, `milestone`, `note`, `project`, `snippet`, `user`, and `wiki`. |
-| `before`      | date (ISO 8601) | no       | If defined, returns events created before the specified date. |
-| `after`       | date (ISO 8601) | no       | If defined, returns events created after the specified date. |
+| `before`      | date (ISO 8601) | no       | If defined, returns events created before the start of the specified day. For more information, see [Filter events by date](#filter-events-by-date). |
+| `after`       | date (ISO 8601) | no       | If defined, returns events created after the end of the specified day. For more information, see [Filter events by date](#filter-events-by-date). |
 | `sort`        | string          | no       | Direction to sort the results by creation date. Possible values: `asc`, `desc`. Default: `desc`. |
 | `page`        | integer         | no       | Returns the specified results page. Default: `1`. |
 | `per_page`    | integer         | no       | Number of results per page. Default: `20`. |
@@ -189,7 +228,7 @@ Parameters:
 ```shell
 curl --request GET \
   --header "PRIVATE-TOKEN: <your_access_token>" \
-  --url "https://gitlab.example.com/api/v4/users/:id/events"
+  --url "https://gitlab.example.com/api/v4/users/<user_id>/events"
 ```
 
 Example response:
@@ -334,8 +373,8 @@ Parameters:
 | `project_id`  | integer or string  | yes      | ID or [URL-encoded path](rest/_index.md#namespaced-paths) of a project. |
 | `action`      | string          | no       | If defined, returns events with the specified [action type](../user/profile/contributions_calendar.md#user-contribution-events). |
 | `target_type` | string          | no       | If defined, returns the specified events. Possible values: `design`, `issue`, `merge_request`, `milestone`, `note`, `project`, `snippet`, `user`, and `wiki`. |
-| `before`      | date (ISO 8601) | no       | If defined, returns events created before the specified date. |
-| `after`       | date (ISO 8601) | no       | If defined, returns events created after the specified date. |
+| `before`      | date (ISO 8601) | no       | If defined, returns events created before the start of the specified day. For more information, see [Filter events by date](#filter-events-by-date). |
+| `after`       | date (ISO 8601) | no       | If defined, returns events created after the end of the specified day. For more information, see [Filter events by date](#filter-events-by-date). |
 | `sort`        | string          | no       | Direction to sort the results by creation date. Possible values: `asc`, `desc`. Default: `desc`. |
 
 Example request:

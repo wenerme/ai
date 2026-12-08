@@ -11,6 +11,7 @@ Configure tool-level approval policies for AI agents to gate sensitive actions w
 - Default for local file reads [changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/256385) from **Always Ask** to **Always Allow** in GitLab 19.5.
 - Per-tab permissions [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/264808) in GitLab 19.6.
 - **Background access** that is not set [changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276716) to follow **Always Ask** or **Always Deny** set for **Cloud access** in GitLab 19.7.
+- External surfaces for GitLab Duo access type [introduced](https://gitlab.com/groups/gitlab-org/-/work_items/24939) in GitLab 19.7 [with a feature flag](../../administration/feature_flags/_index.md) named `duo_tool_governance_messaging_surface`. Disabled by default.
 
 > [!warning]
 > This feature is in [beta](../../policy/development_stages_support.md).
@@ -31,7 +32,7 @@ consults the configured rules for the user's role and the tool's action
 category, then enforces the resulting mode.
 
 > [!flag]
-> Background access rules for the Developer Flow are controlled by a feature flag.
+> Background access rules for the Developer Flow and the External surfaces for GitLab Duo access type are controlled by feature flags.
 > For more information, see the history.
 
 Tools are classified into three action categories:
@@ -78,6 +79,17 @@ Background access
   A tool with no **Background access** mode is blocked when **Cloud access** is set to **Always Ask** or **Always Deny**.
   To allow the tool in the Developer Flow, set **Background access** to **Always Allow**.
 
+External surfaces for GitLab Duo
+: Runs on GitLab as the user, in a conversation with
+  [GitLab Duo in the GitLab for Slack app](../project/integrations/gitlab_slack_application.md#gitlab-duo).
+  Flows that a Slack mention starts on a runner keep using Cloud access or Background access.
+  A tool with no External surfaces for GitLab Duo mode uses its Cloud access mode.
+  A Cloud access rule keeps applying to these conversations until you set an External surfaces for GitLab Duo mode.
+  A project Cloud access rule also applies when the project sets no External surfaces for GitLab Duo mode.
+  When the `duo_tool_governance_messaging_surface` feature flag is turned off,
+  these conversations use Cloud access.
+  The External surfaces for GitLab Duo column is hidden, and you cannot set an External surfaces for GitLab Duo mode.
+
 > [!note]
 > Local access modes apply only to calls to the GitLab MCP server. They don't apply
 > to the built-in tools of the IDE extensions or the GitLab Duo CLI, such as local file tools.
@@ -108,7 +120,7 @@ Background access
 > with no rule default to **Always Deny**, whether or not this feature flag is turned on.
 
 The following write tools default to **Always Allow** instead of **Always Ask**
-for cloud and local [access types](#access-types):
+for cloud, local, and External surfaces for GitLab Duo [access types](#access-types):
 
 | Area | Tools |
 |------|-------|

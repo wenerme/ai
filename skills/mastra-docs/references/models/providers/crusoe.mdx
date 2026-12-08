@@ -5,7 +5,7 @@ description: "Browse Crusoe model IDs, capabilities, context windows, and pricin
 
 # [Crusoe logo]Crusoe
 
-Access 14 Crusoe models through Mastra's model router. Authentication is handled automatically using the `CRUSOE_API_KEY` environment variable.
+Access 17 Crusoe models through Mastra's model router. Authentication is handled automatically using the `CRUSOE_API_KEY` environment variable.
 
 Learn more in the [Crusoe documentation](https://docs.crusoe.ai/serverless-inference/overview/index.html).
 
@@ -76,7 +76,7 @@ for await (const chunk of stream.textStream) {
     "outputCost": 1.83
   },
   {
-    "model": "crusoe/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B",
+    "model": "crusoe/nvidia/Nemotron-3.5-Lightning-30B-A3B",
     "imageInput": false,
     "audioInput": false,
     "videoInput": false,
@@ -86,18 +86,6 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 262144,
     "inputCost": 0.05,
     "outputCost": 0.2
-  },
-  {
-    "model": "crusoe/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B",
-    "imageInput": false,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 262144,
-    "maxOutput": 262144,
-    "inputCost": 0.3,
-    "outputCost": 2.4
   },
   {
     "model": "crusoe/nvidia/NVIDIA-Nemotron-3.5-Super-VL",
@@ -124,6 +112,18 @@ for await (const chunk of stream.textStream) {
     "outputCost": 0.25
   },
   {
+    "model": "crusoe/Qwen/Qwen3.8-27B",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 262144,
+    "maxOutput": 131072,
+    "inputCost": 0.25,
+    "outputCost": 2
+  },
+  {
     "model": "crusoe/zai-org/GLM-5.3",
     "imageInput": false,
     "audioInput": false,
@@ -134,6 +134,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 131072,
     "inputCost": 1.4,
     "outputCost": 4.4
+  },
+  {
+    "model": "crusoe/zai-org/GLM-5.3-Flash",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 131072,
+    "inputCost": 0.15,
+    "outputCost": 0.5
   }
 ]}
 />

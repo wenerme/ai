@@ -275,7 +275,7 @@ tags:
 
     This endpoint is intended for CLI tooling and must be authenticated with a
     [job token](https://docs.gitlab.com/ci/jobs/ci_job_token/).
-  x-displayName: CI catalog
+  x-displayName: CI/CD catalog
 - name: CI jobs
   description: |-
     Use this API to interact with [CI/CD jobs](https://docs.gitlab.com/ci/jobs/).
@@ -299,7 +299,7 @@ tags:
     - `success`: Job completed successfully.
     - `waiting_for_callback`: Job is waiting for a callback from an external service.
     - `waiting_for_resource`: Job is waiting for resources to become available.
-  x-displayName: CI jobs
+  x-displayName: CI/CD jobs
   externalDocs:
     url: https://docs.gitlab.com/api/jobs/
 - name: CI lint
@@ -309,12 +309,12 @@ tags:
     These endpoints take JSON-encoded YAML content. To preserve the formatting of your CI/CD
     configuration, it can help to escape and encode the YAML with a third-party tool such as
     [`jq`](https://jqlang.org/) before you make the request.
-  x-displayName: CI lint
+  x-displayName: CI/CD lint
   externalDocs:
     url: https://docs.gitlab.com/api/lint/
 - name: CI resource groups
   description: Use this API to interact with [resource groups](https://docs.gitlab.com/ci/resource_groups/).
-  x-displayName: CI resource groups
+  x-displayName: CI/CD resource groups
   externalDocs:
     url: https://docs.gitlab.com/api/resource_groups/
 - name: CI runners
@@ -338,7 +338,7 @@ tags:
       with `POST /user/runners`, or by resetting the runner's authentication token.
 
     After you register a runner, add its authentication token to the runner's configuration file.
-  x-displayName: CI runners
+  x-displayName: CI/CD runners
   externalDocs:
     url: https://docs.gitlab.com/api/runners/
 - name: CI triggers
@@ -348,7 +348,7 @@ tags:
     Creating, updating, and deleting pipeline trigger tokens share a rate limit for each user
     (`pipeline_trigger_management_limit_per_user` application setting). The rate limit is behind a
     feature flag named `rate_limit_pipeline_trigger_management`, disabled by default.
-  x-displayName: CI triggers
+  x-displayName: CI/CD triggers
   externalDocs:
     url: https://docs.gitlab.com/api/pipeline_triggers/
 - name: CI variables
@@ -360,7 +360,7 @@ tags:
     Managing project variables requires the Maintainer role for the project.
     Managing group variables requires the Owner role for the group.
     Managing instance variables requires administrator access.
-  x-displayName: CI variables
+  x-displayName: CI/CD variables
   externalDocs:
     url: https://docs.gitlab.com/api/project_level_variables/
 - name: Cluster agents
@@ -2578,8 +2578,9 @@ tags:
     This error means more records exist past the limit, not that you reached the end of the collection.
     To read every work item, sort by `created_at`, `updated_at`, `title`, `due_date`, `relative_position`, or `weight`.
 
-    The limit applies to every other work item sort, and to emoji reactions, email participants, closing
-    and related merge requests, related branches, linked resources, to-do items, and feature flags.
+    The limit applies to every other work item sort.
+    It also applies to emoji reactions, email participants, closing merge requests, related merge requests,
+    related branches, linked resources, to-do items, and feature flags.
     No parameter gets past it.
 
     ## History
@@ -53311,11 +53312,12 @@ paths:
     get:
       operationId: getApiV4ProjectsIdEvents
       summary: List all visible events for a project
-      description: 'Lists all visible events for a specified project. When a push
-        exceeds the Push event activities limit, a single bulk push event is returned
-        instead of individual commit events. Bulk push events have limited commit
-        details: `commit_count` is `0`, `ref_count` shows the number of refs pushed,
-        and individual commit attributes are `null`.'
+      description: |-
+        Lists all visible events for a specified project. When a push exceeds the Push event activities limit, a single bulk push event is returned instead of individual commit events. Bulk push events have limited commit details: `commit_count` is `0`, `ref_count` shows the number of refs pushed, and individual commit attributes are `null`.
+
+        For `before` and `after`, GitLab uses UTC day boundaries when given a date. When given a timestamp, GitLab uses its date and UTC offset and ignores the time of day.
+
+        Follow the `rel="next"` URL in the `Link` header until the response has no next link. GitLab filters events by visibility after pagination. An empty page can have a next link.
       tags:
       - Events
       responses:
@@ -53368,7 +53370,8 @@ paths:
         in: query
       - name: before
         required: false
-        description: Return events created before the specified date.
+        description: If defined, returns events created before the start of the specified
+          day.
         schema:
           type: string
           format: date
@@ -53376,7 +53379,8 @@ paths:
         in: query
       - name: after
         required: false
-        description: Return events created after the specified date.
+        description: If defined, returns events created after the end of the specified
+          day.
         schema:
           type: string
           format: date
@@ -78698,11 +78702,12 @@ paths:
     get:
       operationId: getApiV4Events
       summary: List all events
-      description: Lists all events for the authenticated user. Does not return events
-        associated with epics or merge requests. Returns bulk push events with limited
-        commit details. Events about a wiki page include a `wiki_page` object. To
-        return only those events, set `target_type` to `wiki`. Requires a token with
-        the `read_user` or `api` scope.
+      description: |-
+        Lists all events for the authenticated user. Does not return events associated with epics or merge requests. Returns bulk push events with limited commit details. Events about a wiki page include a `wiki_page` object. To return only those events, set `target_type` to `wiki`. Requires a token with the `read_user` or `api` scope.
+
+        The `before` and `after` parameters use dates in `YYYY-MM-DD` format. If given a timestamp, GitLab ignores the time and UTC offset. Day boundaries use the instance time zone, which defaults to UTC.
+
+        Follow the `rel="next"` URL in the `Link` header until the response has no next link. GitLab filters events by visibility after pagination. An empty page can have a next link.
       tags:
       - Events
       responses:
@@ -78771,7 +78776,8 @@ paths:
         in: query
       - name: before
         required: false
-        description: Return events created before the specified date.
+        description: If defined, returns events created before the start of the specified
+          day.
         schema:
           type: string
           format: date
@@ -78779,7 +78785,8 @@ paths:
         in: query
       - name: after
         required: false
-        description: Return events created after the specified date.
+        description: If defined, returns events created after the end of the specified
+          day.
         schema:
           type: string
           format: date
@@ -78800,10 +78807,14 @@ paths:
     get:
       operationId: getApiV4UsersIdEvents
       summary: Retrieve contribution events for a user
-      description: Retrieves the contribution events for a specified user. Does not
-        return events associated with epics or merge requests. Returns bulk push events
-        with limited commit details. A token used to authenticate must have the `read_user`
-        or `api` scope.
+      description: |-
+        Retrieves the contribution events for a specified user. Does not return events associated with epics or merge requests. Returns bulk push events with limited commit details. A token used to authenticate must have the `read_user` or `api` scope.
+
+        The `before` and `after` parameters use dates in `YYYY-MM-DD` format. If given a timestamp, GitLab ignores the time and UTC offset. Day boundaries use the instance time zone, which defaults to UTC.
+
+        The contributions calendar groups events by the user's profile time zone. To retrieve events for a calendar day, find the dates it overlaps in the instance time zone. Set `after` to the day before the first date and `before` to the day after the last date. Keep events with a `created_at` timestamp at or after the start of the calendar day and before the start of the next calendar day.
+
+        Follow the `rel="next"` URL in the `Link` header until the response has no next link. GitLab filters events by visibility after pagination. An empty page can have a next link.
       tags:
       - Events
       responses:
@@ -78870,7 +78881,8 @@ paths:
         in: query
       - name: before
         required: false
-        description: Return events created before the specified date.
+        description: If defined, returns events created before the start of the specified
+          day.
         schema:
           type: string
           format: date
@@ -78878,7 +78890,8 @@ paths:
         in: query
       - name: after
         required: false
-        description: Return events created after the specified date.
+        description: If defined, returns events created after the end of the specified
+          day.
         schema:
           type: string
           format: date
@@ -100776,45 +100789,70 @@ components:
       properties:
         id:
           type: integer
+          description: ID of the iteration.
           format: int64
           example: 1
         iid:
           type: integer
+          description: Internal ID of the iteration, unique within its group.
           example: 1
         sequence:
           type: integer
+          description: Position of the iteration in its iteration cadence, ordered
+            by start date and starting at `1`. Changes when an iteration in the cadence
+            is added, deleted, or has its dates changed.
           example: 1
         group_id:
           type: integer
+          description: ID of the group the iteration belongs to. Projects do not have
+            their own iterations.
           format: int64
           example: 1
         title:
           type: string
+          description: Title of the iteration. Null if the iteration has no title,
+            for example, if it was created by automatic scheduling in an iteration
+            cadence.
           example: Iteration I
         description:
           type: string
+          description: Description of the iteration. Null if the iteration has no
+            description, for example, if it was created by automatic scheduling in
+            an iteration cadence.
           example: Iteration description
         state:
           type: integer
+          description: 'State of the iteration: `1` (upcoming), `2` (current), or
+            `3` (closed). An upcoming iteration becomes current on its start date,
+            and an upcoming or current iteration closes after its due date.'
+          enum:
+          - 1
+          - 2
+          - 3
           example: 1
         created_at:
           type: string
+          description: Time the iteration was created.
           format: date-time
           example: '2022-01-31T15:10:45.080Z'
         updated_at:
           type: string
+          description: Time the iteration was last updated.
           format: date-time
           example: '2022-01-31T15:10:45.080Z'
         start_date:
           type: string
+          description: First day of the iteration.
           format: date
           example: '2022-01-01'
         due_date:
           type: string
+          description: Last day of the iteration.
           format: date
           example: '2022-01-31'
         web_url:
           type: string
+          description: URL of the iteration.
           example: https://gitlab.example.com/groups/gitlab-org/-/iterations/1
     APIEntitiesDependenciesVulnerabilities:
       type: object

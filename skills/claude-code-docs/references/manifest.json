@@ -403,9 +403,9 @@
   },
   "env-vars.md": {
     "url": "https://code.claude.com/docs/en/env-vars",
-    "lastModified": "Mon, 07 Dec 2026 23:24:30 GMT",
-    "size": 194781,
-    "updatedAt": "2026-12-07T23:46:43.650Z"
+    "lastModified": "Tue, 08 Dec 2026 08:42:01 GMT",
+    "size": 194722,
+    "updatedAt": "2026-12-08T10:44:24.125Z"
   },
   "errors.md": {
     "url": "https://code.claude.com/docs/en/errors",
@@ -511,9 +511,9 @@
   },
   "how-claude-code-works.md": {
     "url": "https://code.claude.com/docs/en/how-claude-code-works",
-    "lastModified": "Wed, 02 Dec 2026 21:16:49 GMT",
-    "size": 19894,
-    "updatedAt": "2026-12-02T21:16:49.087Z"
+    "lastModified": "Tue, 08 Dec 2026 08:05:13 GMT",
+    "size": 19762,
+    "updatedAt": "2026-12-08T10:44:30.170Z"
   },
   "interactive-mode.md": {
     "url": "https://code.claude.com/docs/en/interactive-mode",
@@ -559,9 +559,9 @@
   },
   "llm-gateway-protocol.md": {
     "url": "https://code.claude.com/docs/en/llm-gateway-protocol",
-    "lastModified": "Mon, 07 Dec 2026 23:24:30 GMT",
-    "size": 56843,
-    "updatedAt": "2026-12-07T23:46:52.469Z"
+    "lastModified": "Tue, 08 Dec 2026 08:05:19 GMT",
+    "size": 58046,
+    "updatedAt": "2026-12-08T10:44:32.832Z"
   },
   "llm-gateway-rollout.md": {
     "url": "https://code.claude.com/docs/en/llm-gateway-rollout",
@@ -619,9 +619,9 @@
   },
   "monitoring-usage.md": {
     "url": "https://code.claude.com/docs/en/monitoring-usage",
-    "lastModified": "Mon, 07 Dec 2026 23:24:29 GMT",
-    "size": 188169,
-    "updatedAt": "2026-12-07T23:46:55.854Z"
+    "lastModified": "Tue, 08 Dec 2026 08:05:28 GMT",
+    "size": 188529,
+    "updatedAt": "2026-12-08T10:44:36.190Z"
   },
   "network-config.md": {
     "url": "https://code.claude.com/docs/en/network-config",
@@ -811,9 +811,9 @@
   },
   "settings.md": {
     "url": "https://code.claude.com/docs/en/settings",
-    "lastModified": "Thu, 03 Dec 2026 10:32:47 GMT",
-    "size": 45532,
-    "updatedAt": "2026-12-03T12:31:00.674Z"
+    "lastModified": "Tue, 08 Dec 2026 08:41:33 GMT",
+    "size": 45466,
+    "updatedAt": "2026-12-08T10:44:56.830Z"
   },
   "settings-example.md": {
     "url": "https://code.claude.com/docs/en/settings-example",

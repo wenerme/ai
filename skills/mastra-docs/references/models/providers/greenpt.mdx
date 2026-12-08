@@ -5,7 +5,7 @@ description: "Browse GreenPT model IDs, capabilities, context windows, and prici
 
 # [GreenPT logo]GreenPT
 
-Access 41 GreenPT models through Mastra's model router. Authentication is handled automatically using the `GREENPT_API_KEY` environment variable.
+Access 43 GreenPT models through Mastra's model router. Authentication is handled automatically using the `GREENPT_API_KEY` environment variable.
 
 Learn more in the [GreenPT documentation](https://docs.greenpt.ai).
 
@@ -71,7 +71,7 @@ for await (const chunk of stream.textStream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1000000,
-    "maxOutput": 384000,
+    "maxOutput": 262144,
     "inputCost": 0.402192,
     "outputCost": 1.61994
   },
@@ -221,7 +221,7 @@ for await (const chunk of stream.textStream) {
   },
   {
     "model": "greenpt/glm-5.3-flash",
-    "imageInput": false,
+    "imageInput": true,
     "audioInput": false,
     "videoInput": false,
     "toolUsage": true,
@@ -233,13 +233,13 @@ for await (const chunk of stream.textStream) {
   },
   {
     "model": "greenpt/gpt-oss-120b",
-    "imageInput": true,
+    "imageInput": false,
     "audioInput": false,
     "videoInput": false,
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 131072,
-    "maxOutput": 131072,
+    "maxOutput": 32768,
     "inputCost": 0.228,
     "outputCost": 0.798
   },
@@ -269,25 +269,25 @@ for await (const chunk of stream.textStream) {
   },
   {
     "model": "greenpt/green-r",
-    "imageInput": true,
+    "imageInput": false,
     "audioInput": false,
     "videoInput": false,
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 131072,
-    "maxOutput": 131072,
+    "maxOutput": 32768,
     "inputCost": 0.399,
     "outputCost": 1.083
   },
   {
     "model": "greenpt/green-r-raw",
-    "imageInput": true,
+    "imageInput": false,
     "audioInput": false,
     "videoInput": false,
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 131072,
-    "maxOutput": 131072,
+    "maxOutput": 32768,
     "inputCost": 0.399,
     "outputCost": 1.083
   },
@@ -329,7 +329,7 @@ for await (const chunk of stream.textStream) {
   },
   {
     "model": "greenpt/kimi-k2.7-code",
-    "imageInput": false,
+    "imageInput": true,
     "audioInput": false,
     "videoInput": false,
     "toolUsage": true,
@@ -341,6 +341,18 @@ for await (const chunk of stream.textStream) {
   },
   {
     "model": "greenpt/kimi-k3",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 1048576,
+    "inputCost": 3.762,
+    "outputCost": 18.81
+  },
+  {
+    "model": "greenpt/kimi-k3.1-pro",
     "imageInput": true,
     "audioInput": false,
     "videoInput": false,
@@ -365,13 +377,25 @@ for await (const chunk of stream.textStream) {
   },
   {
     "model": "greenpt/minimax-m2.5",
-    "imageInput": false,
+    "imageInput": true,
     "audioInput": false,
     "videoInput": false,
     "toolUsage": true,
     "reasoning": true,
-    "contextWindow": 204800,
-    "maxOutput": 131072,
+    "contextWindow": 1048576,
+    "maxOutput": 524288,
+    "inputCost": 0.49346,
+    "outputCost": 2.4673
+  },
+  {
+    "model": "greenpt/minimax-m3",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 524288,
     "inputCost": 0.49346,
     "outputCost": 2.4673
   },
@@ -382,7 +406,7 @@ for await (const chunk of stream.textStream) {
     "videoInput": false,
     "toolUsage": true,
     "reasoning": true,
-    "contextWindow": 262144,
+    "contextWindow": 180000,
     "maxOutput": 16384,
     "inputCost": 2.052,
     "outputCost": 10.26
@@ -413,7 +437,7 @@ for await (const chunk of stream.textStream) {
   },
   {
     "model": "greenpt/qwen3.5-397b-a17b",
-    "imageInput": false,
+    "imageInput": true,
     "audioInput": false,
     "videoInput": false,
     "toolUsage": true,

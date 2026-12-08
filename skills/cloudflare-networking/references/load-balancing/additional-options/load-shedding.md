@@ -23,10 +23,14 @@ Cloudflare Load Balancing supports two load shedding modes. A pool uses one mode
 
 | Mode | How the shed percentage is set | Sheds existing sessions | Supported shedding policies | Configuration |
 | --- | --- | --- | --- | --- |
-| [Dynamic](#dynamic-load-shedding) | Automatically adjusted from endpoint-reported load | No | Random | API |
+| [Dynamic](#dynamic-load-shedding) (beta) | Automatically adjusted from endpoint-reported load | No | Random | API |
 | [Static](#static-load-shedding) | Fixed percentage set manually | Optional (`session_percent`) | Random, IP hash | Dashboard, API |
 
-## Dynamic load shedding
+## Dynamic load shedding Beta
+
+Note
+
+Dynamic load shedding is in beta.
 
 Dynamic load shedding lets your endpoints tell Cloudflare when they are under load. Each endpoint reports its current load in the `CF-Origin-Load-Factor` header of its health monitor responses. When a pool's load passes a target you set, Cloudflare sheds a share of that pool's traffic to the next pool and adjusts the shed percentage as reported load rises and falls.
 
@@ -307,5 +311,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/load-balancing/additional-options/load-shedding/#page","headline":"Load shedding","description":"Shed traffic from an at-risk pool automatically based on endpoint-reported load, or manually by a fixed percentage, before endpoints fail.","url":"https://developers.cloudflare.com/load-balancing/additional-options/load-shedding/","inLanguage":"en","image":"https://developers.cloudflare.com/load-balancing/additional-options/load-shedding/og.png?v=ba45c4888762e7d3","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/load-balancing/additional-options/load-shedding/#page","headline":"Load shedding","description":"Shed traffic from an at-risk pool automatically based on endpoint-reported load, or manually by a fixed percentage, before endpoints fail.","url":"https://developers.cloudflare.com/load-balancing/additional-options/load-shedding/","inLanguage":"en","image":"https://developers.cloudflare.com/load-balancing/additional-options/load-shedding/og.png?v=ba45c4888762e7d3","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

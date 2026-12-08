@@ -5,7 +5,7 @@ description: "Browse LithosAI model IDs, capabilities, context windows, and pric
 
 # [LithosAI logo]LithosAI
 
-Access 3 LithosAI models through Mastra's model router. Authentication is handled automatically using the `LITHOSAI_API_KEY` environment variable.
+Access 6 LithosAI models through Mastra's model router. Authentication is handled automatically using the `LITHOSAI_API_KEY` environment variable.
 
 Learn more in the [LithosAI documentation](https://docs.lithosai.com).
 
@@ -47,7 +47,7 @@ for await (const chunk of stream.textStream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1048576,
-    "maxOutput": 384000,
+    "maxOutput": 393216,
     "inputCost": 0.15,
     "outputCost": 1.2
   },
@@ -59,7 +59,7 @@ for await (const chunk of stream.textStream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1048576,
-    "maxOutput": 384000,
+    "maxOutput": 393216,
     "inputCost": 0.25,
     "outputCost": 2
   },
@@ -71,9 +71,45 @@ for await (const chunk of stream.textStream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1048576,
-    "maxOutput": 384000,
+    "maxOutput": 393216,
     "inputCost": 0.35,
     "outputCost": 2.8
+  },
+  {
+    "model": "lithosai/zai-org/GLM-5.3",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 131072,
+    "inputCost": 1.05,
+    "outputCost": 4.4
+  },
+  {
+    "model": "lithosai/zai-org/GLM-5.3-Flash",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 131072,
+    "inputCost": 0.15,
+    "outputCost": 0.5
+  },
+  {
+    "model": "lithosai/zai-org/GLM-5.3-Flash-ultra",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 131072,
+    "inputCost": 0.3,
+    "outputCost": 1
   }
 ]}
 />
@@ -114,7 +150,7 @@ const agent = new Agent({
   model: ({ requestContext }) => {
     const useAdvanced = requestContext.get("task") === "complex";
     return useAdvanced
-      ? "lithosai/deepseek-ai/DeepSeek-V4.1-Flash-ultra"
+      ? "lithosai/zai-org/GLM-5.3-Flash-ultra"
       : "lithosai/deepseek-ai/DeepSeek-V4.1-Flash";
   }
 });

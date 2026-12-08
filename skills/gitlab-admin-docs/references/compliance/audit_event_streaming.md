@@ -315,17 +315,35 @@ When AI audit event streaming:
 
 ### Turn on AI audit event streaming
 
+- Setting [moved](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278068) to the **AI Governance** section of the **Security and compliance** settings in GitLab 19.7 [with a feature flag](../feature_flags/_index.md) named `ai_governance_settings_page`. Disabled by default.
+
+> [!flag]
+> The location of this setting is controlled by a feature flag.
+> For more information, see the history.
+
 Prerequisites:
 
 - Administrator access on the instance.
 
 To turn on AI audit event streaming:
 
+### Feature flag disabled
+
 1. In the upper-right corner, select **Admin**.
 1. In the left sidebar, select **GitLab Duo**.
 1. Select **Change configuration**.
 1. Select the **Enable AI audit event streaming** checkbox.
 1. Select **Save changes**.
+
+### Feature flag enabled
+
+1. In the upper-right corner, select **Admin**.
+1. In the left sidebar, select **Settings** > **Security and compliance**.
+1. Expand .
+1. If it is not already on, turn on the  toggle.
+1. Turn on the  toggle.
+
+Each toggle is saved immediately.
 
 ### Turn off AI audit event streaming
 
@@ -335,11 +353,22 @@ Prerequisites:
 
 To turn off AI audit event streaming:
 
+### Feature flag disabled
+
 1. In the upper-right corner, select **Admin**.
 1. In the left sidebar, select **GitLab Duo**.
 1. Select **Change configuration**.
 1. Clear the **Enable AI audit event streaming** checkbox.
 1. Select **Save changes**.
+
+### Feature flag enabled
+
+1. In the upper-right corner, select **Admin**.
+1. In the left sidebar, select **Settings** > **Security and compliance**.
+1. Expand .
+1. Turn off the  toggle.
+
+The setting is saved immediately.
 
 AI audit events stop streaming immediately. GitLab continues to save them to the
 database.

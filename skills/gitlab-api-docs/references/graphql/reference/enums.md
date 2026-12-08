@@ -663,6 +663,7 @@ Access type of an AI tool rule.
 | ----- | ----------- |
 | `BACKGROUND_ACCESS` | Background-flow surface access. |
 | `LOCAL_ACCESS` | Local or IDE surface access. |
+| `MESSAGING_ACCESS` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.External surfaces for GitLab Duo access, such as GitLab Duo in Slack. |
 | `WEB_ACCESS` | Web surface access. |
 
 ## `AiToolActionType`
@@ -1148,6 +1149,15 @@ The kind of an approval rule.
 | `CODE_OWNER` | A `code_owner` approval rule. |
 | `REGULAR` | A `regular` approval rule. |
 | `REPORT_APPROVER` | A `report_approver` approval rule. |
+
+## `ArtifactRegistryDebianSigningKeyAlgorithm`
+
+Algorithm of an Artifact Registry Debian signing key.
+
+| Value | Description |
+| ----- | ----------- |
+| `RSA3072` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.RSA with a 3072-bit key. |
+| `RSA4096` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.RSA with a 4096-bit key. |
 
 ## `ArtifactRegistryHealthStatus`
 
@@ -2585,6 +2595,7 @@ Type of a dependency firewall policy rule.
 
 | Value | Description |
 | ----- | ----------- |
+| `AGE` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Rule matching on how recently a package version was released. |
 | `LICENSE` | Rule matching on package licenses. |
 | `MALICIOUS` | Rule matching on packages flagged as malicious. |
 | `PACKAGE_VERSION` | Rule matching on a package name and a version: exact, wildcard, or range. |

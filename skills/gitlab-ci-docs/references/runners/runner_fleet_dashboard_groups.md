@@ -15,15 +15,15 @@ Users with the Maintainer or Owner role for a group can use the runner fleet das
 
 The following metrics are available in the runner fleet dashboard:
 
-| Metric                        | Description |
-|-------------------------------|-------------|
-| Online                        | Number of online runners. In the  area, this metric displays the number of runners for the entire instance. In a group, this metric displays the number of runners for the group and its subgroups. |
-| Offline                       | Number of offline runners. |
-| Active runners                | Number of active runners. |
-| Runner usage (previous month)[^self-managed-view] | Number of compute minutes used by each project on group runners. Includes the option to export as CSV for cost analysis. |
-| Wait time to pick a job[^self-managed-view]       | Displays the mean wait time for runners. This metric provides insights into whether the runners are capable of servicing the CI/CD job queue in your organization's target service-level objectives. The data that creates this metric widget is updated every 24 hours. |
+| Metric                  | Description |
+|-------------------------|-------------|
+| Online                  | Number of online runners. In the  area, this metric displays the number of runners for the entire instance. In a group, this metric displays the number of runners for the group and its subgroups. |
+| Offline                 | Number of offline runners. |
+| Most active runners     | Up to five runners assigned directly to the group with the most running jobs, and the number of jobs each one is running. Runners with no running jobs are not shown. |
+| Runner usage[^self-managed-view] | Number of compute minutes used on group runners in the selected date range by the five projects and the five runners that used the most. The rest are combined into  and . The default range is the previous month, and a range can cover up to 365 days. Includes the option to export as CSV for cost analysis. |
+| Wait time to pick a job | The median, 75th, 90th, and 99th percentile times that the 100 most recent jobs waited before a runner picked them up, for runners that belong to the group, its subgroups, or their projects. A chart also shows the wait time history for the past three hours[^self-managed-view], for runners assigned directly to the group only. This metric provides insights into whether the runners are capable of servicing the CI/CD job queue in your organization's target service-level objectives. |
 
-[^self-managed-view]: For GitLab Self-Managed, to view the  and  metrics,
+[^self-managed-view]: For GitLab Self-Managed, to view the  metric and the wait time history chart,
     you must configure the [ClickHouse integration](../../integration/clickhouse.md).
 
 ## View the runner fleet dashboard for groups
@@ -31,7 +31,7 @@ The following metrics are available in the runner fleet dashboard:
 Prerequisites:
 
 - You must have the Maintainer role for the group.
-- For GitLab Self-Managed, to view the  and  metrics,
+- For GitLab Self-Managed, to view the  metric and the wait time history chart,
   configure the [ClickHouse integration](../../integration/clickhouse.md).
 
 To view the runner fleet dashboard for groups:

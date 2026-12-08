@@ -783,8 +783,14 @@ Prerequisites:
    registry.gitlab.com/security-products/secrets:7
    ```
 
-   The pipeline secret detection analyzer's image is [periodically updated](../../detect/vulnerability_scanner_maintenance.md)
-   so you should periodically update the local copy.
+   If you use [GitLab Secret Scanning](../gitlab_secret_scanner/_index.md), also import its image:
+
+   ```plaintext
+   registry.gitlab.com/security-products/gitlab-secret-scanning:1
+   ```
+
+   The pipeline secret detection analyzer images are [periodically updated](../../detect/vulnerability_scanner_maintenance.md)
+   so you should periodically update the local copies.
 
 1. Set the CI/CD variable `SECURE_ANALYZERS_PREFIX` to the local Docker container registry.
 
