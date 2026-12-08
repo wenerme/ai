@@ -37,6 +37,20 @@ Block all subdomains that use a host.
 | --- | --- | --- | --- |
 | Host | matches regex | `.*example\.com` | Block |
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+Create the policy with [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create). `cf` creates policies turned off unless you pass `--enabled true`:
+
+```sh
+cf zero-trust gateway rules create \
+  --name "Block sites by hostname" \
+  --description "Block all subdomains that use a specific hostname" \
+  --enabled true \
+  --action block \
+  --filters http \
+  --traffic 'http.request.host matches ".*example.com"'
+```
+
 In the following API examples, `filters: ["http"]` indicates that this is an HTTP (Layer 7) policy.
 
 <details>
@@ -81,6 +95,16 @@ Block a section of a site without blocking the entire site. For example, you can
 | --- | --- | --- | --- |
 | URL | matches regex | `/r/gaming` | Block |
 
+```sh
+cf zero-trust gateway rules create \
+  --name "Block sites by URL" \
+  --description "Block specific parts of a site without blocking the hostname" \
+  --enabled true \
+  --action block \
+  --filters http \
+  --traffic 'http.request.uri matches "/r/gaming"'
+```
+
 <details>
 
 <summary>
@@ -122,6 +146,19 @@ Block content categories which go against your organization's acceptable use pol
 | Selector | Operator | Value | Action |
 | --- | --- | --- | --- |
 | Content Categories | in | *Questionable Content*, *Security Risks*, *Miscellaneous*, *Adult Themes*, *Gambling* | Block |
+
+Create the policy with [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create):
+
+```sh
+cf zero-trust gateway rules create \
+  --name "All-HTTP-ContentCategories-Blocklist" \
+  --description "Block access to questionable content and potential security risks" \
+  --precedence 40 \
+  --enabled true \
+  --action block \
+  --filters http \
+  --traffic 'any(http.request.uri.content_category[*] in {17 85 87 102 157 135 138 180 162 32 169 177 128 15 115 119 124 141 161 2 67 125 133 99})'
+```
 
 <details>
 
@@ -185,6 +222,19 @@ To minimize the risk of [shadow IT](https://www.cloudflare.com/learning/access-m
 | --- | --- | --- | --- |
 | Application | in | *Artificial Intelligence* | Block |
 
+Create the policy with [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create):
+
+```sh
+cf zero-trust gateway rules create \
+  --name "All-HTTP-Application-Blocklist" \
+  --description "Limit access to shadow IT by blocking web-based tools and applications" \
+  --precedence 60 \
+  --enabled true \
+  --action block \
+  --filters http \
+  --traffic 'any(app.type.ids[*] in {25})'
+```
+
 <details>
 
 <summary>
@@ -244,6 +294,17 @@ Configure access on a per user or group basis by adding [identity-based conditio
 | Application | in | *Salesforce* | And | Block |
 | User Group Names | in | *Contractors* |  | |
 
+```sh
+cf zero-trust gateway rules create \
+  --name "Check user identity" \
+  --description "Block access to Salesforce by temporary employees and contractors" \
+  --enabled true \
+  --action block \
+  --filters http \
+  --traffic 'any(app.ids[*] in {606})' \
+  --identity 'any(identity.groups.name[*] in {"Contractors"})'
+```
+
 <details>
 
 <summary>
@@ -272,8 +333,8 @@ curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/gateway/rules" \
 		"filters": [
 				"http"
 		],
-		"traffic": "any(app.ids[] in {606})",
-		"identity": "any(identity.groups.name[] in {\"Contractors\"})",
+		"traffic": "any(app.ids[*] in {606})",
+		"identity": "any(identity.groups.name[*] in {\"Contractors\"})",
 		"device_posture": ""
 	}'
 ```
@@ -287,6 +348,16 @@ Gateway [evaluates Do Not Inspect policies first](https://developers.cloudflare.
 | Selector | Operator | Value | Action |
 | --- | --- | --- | --- |
 | Application | in | *Do Not Inspect* | Do Not Inspect |
+
+```sh
+cf zero-trust gateway rules create \
+  --name "Bypass incompatible applications" \
+  --description "Skip TLS decryption for applications that are incompatible with Gateway" \
+  --enabled true \
+  --action off \
+  --filters http \
+  --traffic 'any(app.type.ids[*] in {16})'
+```
 
 <details>
 
@@ -338,6 +409,16 @@ Perform an [OS version check](https://developers.cloudflare.com/cloudflare-one/r
 | --- | --- | --- | --- |
 | Passed Device Posture Checks | in | *Minimum OS version* | Allow |
 
+```sh
+cf zero-trust gateway rules create \
+  --name "Require OS version" \
+  --description "Perform an OS version check for minimum version" \
+  --enabled true \
+  --action allow \
+  --filters http \
+  --device-posture 'any(device_posture.checks.passed[*] in {"<POSTURE_CHECK_UUID>"})'
+```
+
 <details>
 
 <summary>
@@ -385,6 +466,16 @@ Since the file path will be different for each operating system, you can configu
 | Passed Device Posture Checks | in | *macOS File Check* | Or | Allow |
 | Passed Device Posture Checks | in | *Linux File Check* |  | |
 
+```sh
+cf zero-trust gateway rules create \
+  --name "Check for specific file" \
+  --description "Ensure users have a specific file on their device regardless of operating system" \
+  --enabled true \
+  --action allow \
+  --filters http \
+  --device-posture 'any(device_posture.checks.passed[*] in {"<POSTURE_CHECK_1_UUID>"}) or any(device_posture.checks.passed[*] in {"<POSTURE_CHECK_2_UUID>"})'
+```
+
 <details>
 
 <summary>
@@ -415,7 +506,7 @@ curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/gateway/rules" \
 		],
 		"traffic": "",
 		"identity": "",
-		"device_posture": "any(device_posture.checks.passed[] in {\"<POSTURE_CHECK_1_UUID>\"}) or any(device_posture.checks.passed[] in {\"<POSTURE_CHECK_2_UUID>\"})"
+		"device_posture": "any(device_posture.checks.passed[*] in {\"<POSTURE_CHECK_1_UUID>\"}) or any(device_posture.checks.passed[*] in {\"<POSTURE_CHECK_2_UUID>\"})"
 	}'
 ```
 
@@ -436,6 +527,16 @@ When accessing origin servers with certificates not signed by a public certifica
 | Selector | Operator | Value | Action |
 | --- | --- | --- | --- |
 | Domain | in | `internal.example.com` | Do Not Inspect |
+
+```sh
+cf zero-trust gateway rules create \
+  --name "Bypass internal site inspection" \
+  --description "Bypass TLS decryption for internal sites with self-signed certificates" \
+  --enabled true \
+  --action off \
+  --filters http \
+  --traffic 'any(http.conn.domains[*] in {"internal.example.com"})'
+```
 
 <details>
 
@@ -465,7 +566,7 @@ curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/gateway/rules" \
 		"filters": [
 				"http"
 		],
-		"traffic": "any(http.request.domains[*] in {\"internal.example.com\"})",
+		"traffic": "any(http.conn.domains[*] in {\"internal.example.com\"})",
 		"identity": "",
 		"device_posture": ""
 	}'
@@ -479,6 +580,18 @@ Block the upload or download of files based on their type.
 | --- | --- | --- | --- | --- |
 | Upload File Types | in | *Microsoft Office Word Document (docx)* | And | Block |
 | Download File Types | in | *PDF (pdf)* |  | |
+
+Create the policy with [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create):
+
+```sh
+cf zero-trust gateway rules create \
+  --name "Block file types" \
+  --description "Block the upload or download of files based on their type" \
+  --enabled true \
+  --action block \
+  --filters http \
+  --traffic 'any(http.upload.file.types[*] in {"docx"}) and any(http.download.file.types[*] in {"pdf"})'
+```
 
 <details>
 
@@ -531,6 +644,16 @@ Isolate applications if their approval status is *Unreviewed* or *In review*.
 | Application Status | is | *Unreviewed* | Or | Isolate |
 | Application Status | is | *In review* |  | |
 
+```sh
+cf zero-trust gateway rules create \
+  --name "Isolate unreviewed or in review application status" \
+  --description "Isolate Shadow IT applications that have not been reviewed or are in review in the Application Library" \
+  --enabled true \
+  --action isolate \
+  --filters http \
+  --traffic 'any(app.statuses[*] == "unreviewed") or any(app.statuses[*] == "in_review")'
+```
+
 <details>
 
 <summary>
@@ -559,7 +682,7 @@ curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/gateway/rules" \
 		"filters": [
 				"http"
 		],
-		"traffic": "any(app.statuses[*] == \"unreviewed\") or any(app.statuses[*] == \"in review\")",
+		"traffic": "any(app.statuses[*] == \"unreviewed\") or any(app.statuses[*] == \"in_review\")",
 		"identity": "",
 		"device_posture": ""
 	}'
@@ -572,6 +695,16 @@ Block applications if their approval status is *Unapproved*.
 | Selector | Operator | Value | Action |
 | --- | --- | --- | --- |
 | Application Status | is | *Unapproved* | Block |
+
+```sh
+cf zero-trust gateway rules create \
+  --name "Block unapproved application status" \
+  --description "Block Shadow IT applications that have been marked as unapproved in the Application Library" \
+  --enabled true \
+  --action block \
+  --filters http \
+  --traffic 'any(app.statuses[*] == "unapproved")'
+```
 
 <details>
 
@@ -620,6 +753,16 @@ Block file downloads from Google Drive.
 | Application | in | *Google Drive* | And | Block |
 | URL Path & Query | matches regex | `.*(e=download\|export).*` |  | |
 
+```sh
+cf zero-trust gateway rules create \
+  --name "Block Google Drive downloads" \
+  --description "Block file downloads from Google Drive" \
+  --enabled true \
+  --action block \
+  --filters http \
+  --traffic 'any(app.ids[*] in {554}) and http.request.uri.path_and_query matches ".(e=download|export).*"'
+```
+
 <details>
 
 <summary>
@@ -648,7 +791,7 @@ curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/gateway/rules" \
 		"filters": [
 				"http"
 		],
-		"traffic": "any(app.ids[] in {554}) and http.request.uri.path_and_query matches \".(e=download|export).*\"",
+		"traffic": "any(app.ids[*] in {554}) and http.request.uri.path_and_query matches \".(e=download|export).*\"",
 		"identity": "",
 		"device_posture": ""
 	}'
@@ -663,6 +806,16 @@ Block file uploads from Google Drive.
 | Application | in | *Google Drive* | And | Block |
 | Upload Mime Type | matches regex | `.*` | And | |
 | Host | is not | `drivefrontend-pa.clients6.google.com` |  | |
+
+```sh
+cf zero-trust gateway rules create \
+  --name "Block Google Drive uploads" \
+  --description "Block file uploads to Google Drive" \
+  --enabled true \
+  --action block \
+  --filters http \
+  --traffic 'any(app.ids[*] in {554}) and http.upload.mime matches "." and not(http.request.host == "drivefrontend-pa.clients6.google.com")'
+```
 
 <details>
 
@@ -692,7 +845,7 @@ curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/gateway/rules" \
 		"filters": [
 				"http"
 		],
-		"traffic": "any(app.ids[] in {554}) and http.upload.mime matches \".\" and not(http.request.host == \"drivefrontend-pa.clients6.google.com\")",
+		"traffic": "any(app.ids[*] in {554}) and http.upload.mime matches \".\" and not(http.request.host == \"drivefrontend-pa.clients6.google.com\")",
 		"identity": "",
 		"device_posture": ""
 	}'
@@ -706,6 +859,16 @@ Block file downloads from Gmail.
 | --- | --- | --- | --- | --- |
 | Host | is | `mail-attachment.googleusercontent.com` | And | Block |
 | URL Path & Query | is | `/attachment/u/0` |  | |
+
+```sh
+cf zero-trust gateway rules create \
+  --name "Block Gmail downloads" \
+  --description "Block file downloads from Gmail" \
+  --enabled true \
+  --action block \
+  --filters http \
+  --traffic 'http.request.host == "mail-attachment.googleusercontent.com" and http.request.uri.path_and_query matches "/attachment/u/0"'
+```
 
 <details>
 
@@ -751,6 +914,16 @@ When translating a website, Google Translate proxies webpages with the `translat
 | --- | --- | --- | --- |
 | Domain | matches regex | `^(.+\.)?translate\.goog$` | Block |
 
+```sh
+cf zero-trust gateway rules create \
+  --name "Block Google Translate for websites" \
+  --description "Block use of Google Translate to translate entire webpages" \
+  --enabled true \
+  --action block \
+  --filters http \
+  --traffic 'any(http.request.domains[*] matches "^(.+\.)?translate\.goog$")'
+```
+
 <details>
 
 <summary>
@@ -792,6 +965,16 @@ Gateway does not inspect or log [WebSocket ↗︎](https://datatracker.ietf.org/
 | Selector | Operator | Value | Action |
 | --- | --- | --- | --- |
 | HTTP Response | is | *101 SWITCHING\_PROTOCOLS* | Allow |
+
+```sh
+cf zero-trust gateway rules create \
+  --name "Filter WebSocket" \
+  --description "Filter WebSocket traffic with HTTP response code 101" \
+  --enabled true \
+  --action allow \
+  --filters http \
+  --traffic 'http.response.status_code == 101'
+```
 
 <details>
 
@@ -836,5 +1019,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/common-policies/#page","headline":"Common policies","description":"Reference information for Common policies in Gateway.","url":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/common-policies/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/common-policies/og.png?v=db862f7c011c0758","dateModified":"2026-10-15","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["REST API","WebSockets","Google"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/common-policies/#page","headline":"Common policies","description":"Reference information for Common policies in Gateway.","url":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/common-policies/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/common-policies/og.png?v=db862f7c011c0758","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["REST API","WebSockets","Google"]}
 ```

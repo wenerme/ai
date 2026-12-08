@@ -1396,7 +1396,7 @@ Use when implementing React state management with Zustand, including context-sco
 
 ## Stats
 
-> 125 skills, 59407 files, 610 MiB total
+> 125 skills, 60578 files, 615 MiB total
 
 | Skill | Files | Size |
 |-------|-------|------|
@@ -1431,10 +1431,10 @@ Use when implementing React state management with Zustand, including context-sco
 | [cloudflare-networking](./skills/cloudflare-networking/SKILL.md) | 845 | 6.0 MiB |
 | [cloudflare-observability-admin](./skills/cloudflare-observability-admin/SKILL.md) | 1445 | 11 MiB |
 | [cloudflare-security](./skills/cloudflare-security/SKILL.md) | 1077 | 6.5 MiB |
-| [cloudflare-workers](./skills/cloudflare-workers/SKILL.md) | 912 | 9.9 MiB |
-| [cloudflare-zero-trust](./skills/cloudflare-zero-trust/SKILL.md) | 980 | 21 MiB |
+| [cloudflare-workers](./skills/cloudflare-workers/SKILL.md) | 913 | 9.9 MiB |
+| [cloudflare-zero-trust](./skills/cloudflare-zero-trust/SKILL.md) | 980 | 22 MiB |
 | [codex-docs](./skills/codex-docs/SKILL.md) | 164 | 1.4 MiB |
-| [comfyui-docs](./skills/comfyui-docs/SKILL.md) | 13410 | 86 MiB |
+| [comfyui-docs](./skills/comfyui-docs/SKILL.md) | 14572 | 91 MiB |
 | [daisyui-v5](./skills/daisyui-v5/SKILL.md) | 3 | 61 KiB |
 | [doris-docs](./skills/doris-docs/SKILL.md) | 1694 | 11 MiB |
 | [duckdb-clients](./skills/duckdb-clients/SKILL.md) | 83 | 1.4 MiB |
@@ -1446,7 +1446,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [duckdb-quack](./skills/duckdb-quack/SKILL.md) | 9 | 44 KiB |
 | [duckdb-sql](./skills/duckdb-sql/SKILL.md) | 128 | 943 KiB |
 | [evalscope-cli](./skills/evalscope-cli/SKILL.md) | 6 | 31 KiB |
-| [evalscope-docs](./skills/evalscope-docs/SKILL.md) | 407 | 2.5 MiB |
+| [evalscope-docs](./skills/evalscope-docs/SKILL.md) | 408 | 2.5 MiB |
 | [find-skills](./skills/find-skills/SKILL.md) | 1 | 4.5 KiB |
 | [gemini-cli-docs](./skills/gemini-cli-docs/SKILL.md) | 91 | 828 KiB |
 | [gemini-enterprise-agent-platform-docs](./skills/gemini-enterprise-agent-platform-docs/SKILL.md) | 427 | 5.9 MiB |
@@ -1457,16 +1457,16 @@ Use when implementing React state management with Zustand, including context-sco
 | [gitlab-ci-docs](./skills/gitlab-ci-docs/SKILL.md) | 176 | 2.1 MiB |
 | [gitlab-user-docs](./skills/gitlab-user-docs/SKILL.md) | 934 | 9.3 MiB |
 | [glab-cli](./skills/glab-cli/SKILL.md) | 5 | 22 KiB |
-| [glab-docs](./skills/glab-docs/SKILL.md) | 353 | 728 KiB |
-| [google-ai-api](./skills/google-ai-api/SKILL.md) | 13 | 618 KiB |
+| [glab-docs](./skills/glab-docs/SKILL.md) | 353 | 732 KiB |
+| [google-ai-api](./skills/google-ai-api/SKILL.md) | 13 | 619 KiB |
 | [google-ai-docs](./skills/google-ai-docs/SKILL.md) | 108 | 3.4 MiB |
 | [grafana-docs](./skills/grafana-docs/SKILL.md) | 657 | 7.3 MiB |
 | [grafana-plugin-docs](./skills/grafana-plugin-docs/SKILL.md) | 746 | 5.8 MiB |
 | [hono-docs](./skills/hono-docs/SKILL.md) | 92 | 391 KiB |
-| [huggingface-docs](./skills/huggingface-docs/SKILL.md) | 364 | 2.3 MiB |
+| [huggingface-docs](./skills/huggingface-docs/SKILL.md) | 370 | 2.4 MiB |
 | [humanizer](./skills/humanizer/SKILL.md) | 1 | 33 KiB |
 | [image-prompt-guide](./skills/image-prompt-guide/SKILL.md) | 9 | 323 KiB |
-| [immich-docs](./skills/immich-docs/SKILL.md) | 79 | 508 KiB |
+| [immich-docs](./skills/immich-docs/SKILL.md) | 79 | 509 KiB |
 | [justfile-docs](./skills/justfile-docs/SKILL.md) | 115 | 170 KiB |
 | [k3s-docs](./skills/k3s-docs/SKILL.md) | 59 | 2.0 MiB |
 | [lark-node-sdk](./skills/lark-node-sdk/SKILL.md) | 1 | 5.8 KiB |
@@ -1476,7 +1476,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [llamafactory-docs](./skills/llamafactory-docs/SKILL.md) | 40 | 193 KiB |
 | [luanti-docs](./skills/luanti-docs/SKILL.md) | 176 | 1.7 MiB |
 | [mastra](./skills/mastra/SKILL.md) | 15 | 114 KiB |
-| [mastra-docs](./skills/mastra-docs/SKILL.md) | 1161 | 11 MiB |
+| [mastra-docs](./skills/mastra-docs/SKILL.md) | 1162 | 11 MiB |
 | [mihomo-docs](./skills/mihomo-docs/SKILL.md) | 185 | 568 KiB |
 | [mikro-orm-v6-to-v7](./skills/mikro-orm-v6-to-v7/SKILL.md) | 5 | 37 KiB |
 | [mikroorm-docs](./skills/mikroorm-docs/SKILL.md) | 87 | 1.4 MiB |

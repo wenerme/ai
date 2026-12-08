@@ -60,6 +60,35 @@ When you create a policy with the API or Terraform, you reference other objects 
 8. Under **Status**, turn on **Enable policy**.
 9. Select **Create policy**.
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **CASB Write** permission.
+
+1. Find the [IDs for the policy](#find-the-ids-for-a-policy):
+
+   ```sh
+   cf zero-trust casb finding-types list --search "<FINDING_TYPE_NAME>"
+   cf zero-trust casb finding-types remediation-types list --finding-type-id <FINDING_TYPE_ID>
+   cf zero-trust casb webhooks list
+   ```
+
+2. Create the policy with [`cf zero-trust casb policies create`](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/cli-commands/#cf-zero-trust-casb-policies-create):
+
+   ```sh
+   cf zero-trust casb policies create \
+     --display-name "Auto-remediate public files" \
+     --description "Remove public access and notify the SIEM" \
+     --enabled true \
+     --applies-to-all-integrations true \
+     --finding-type-id <FINDING_TYPE_ID> \
+     --actions-remediation-types '[{"remediation_type_id":"<REMEDIATION_TYPE_ID>"}]' \
+     --actions-webhook-configs '[{"webhook_config_id":"<WEBHOOK_ID>"}]'
+   ```
+
+   - `--applies-to-all-integrations`: Set to `false` and add `--integration-ids <INTEGRATION_ID_1> <INTEGRATION_ID_2>` to limit the policy to specific integrations. Required.
+   - `--actions-remediation-types`: **Run Remediation**. A policy can include at most one remediation.
+   - `--actions-webhook-configs`: **Send webhooks**.
+
+   A policy must include at least one action. To create the policy turned off, set `--enabled false`.
+
 Make a `POST` request to the [Create a policy](https://developers.cloudflare.com/api/resources/zero_trust/subresources/casb/subresources/posture/subresources/policies/methods/create/) endpoint. A policy must include at least one action, and can include at most one remediation:
 
 <details>
@@ -206,6 +235,34 @@ To turn a policy on or off, use the **Enable policy** toggle under **Status**. E
 
 To delete a policy, open the policy and select **Delete**.
 
+[`cf zero-trust casb policies update`](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/cli-commands/#cf-zero-trust-casb-policies-update) replaces the whole policy, so you must pass the policy's current settings along with your changes.
+
+1. Get the current settings of the policy:
+
+   ```sh
+   cf zero-trust casb policies get <POLICY_ID>
+   ```
+
+2. Update the policy with the same `display_name`, `description`, `applies_to_all_integrations`, and actions. For example, to turn the policy off:
+
+   ```sh
+   cf zero-trust casb policies update <POLICY_ID> \
+     --display-name "Auto-remediate public files" \
+     --description "Remove public access and notify the SIEM" \
+     --enabled false \
+     --applies-to-all-integrations true \
+     --actions-remediation-types '[{"remediation_type_id":"<REMEDIATION_TYPE_ID>"}]' \
+     --actions-webhook-configs '[{"webhook_config_id":"<WEBHOOK_ID>"}]'
+   ```
+
+   If you omit `--description` or an action, it is removed from the policy. If the policy applies to specific integrations, also pass `--applies-to-all-integrations false` and the current `--integration-ids`. You cannot change a policy's finding type.
+
+To delete a policy, run [`cf zero-trust casb policies delete`](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/cli-commands/#cf-zero-trust-casb-policies-delete):
+
+```sh
+cf zero-trust casb policies delete <POLICY_ID>
+```
+
 To update a policy, make a `PUT` request to the [Update a policy](https://developers.cloudflare.com/api/resources/zero_trust/subresources/casb/subresources/posture/subresources/policies/methods/update/) endpoint. Include `display_name`, `enabled`, `applies_to_all_integrations`, and `actions`. The request replaces the existing policy, so include every action you want to keep. To turn the policy off, set `enabled` to `false`:
 
 <details>
@@ -335,5 +392,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/policies/#page","headline":"Remediation Policies","description":"Automatically remediate finding instances or send webhooks with CASB policies in Cloudflare One.","url":"https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/policies/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/policies/og.png?v=8c92cb64c5c7deaf","dateModified":"2026-10-05","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Compliance"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/policies/#page","headline":"Remediation Policies","description":"Automatically remediate finding instances or send webhooks with CASB policies in Cloudflare One.","url":"https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/policies/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/policies/og.png?v=8c92cb64c5c7deaf","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Compliance"]}
 ```

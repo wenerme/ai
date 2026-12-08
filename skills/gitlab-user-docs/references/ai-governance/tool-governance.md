@@ -10,6 +10,7 @@ Configure tool-level approval policies for AI agents to gate sensitive actions w
 - Feature flag `gitlab_duo_governance_settings` removed in GitLab 19.4.
 - Default for local file reads [changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/256385) from **Always Ask** to **Always Allow** in GitLab 19.5.
 - Per-tab permissions [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/264808) in GitLab 19.6.
+- **Background access** that is not set [changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276716) to follow **Always Ask** or **Always Deny** set for **Cloud access** in GitLab 19.7.
 
 > [!warning]
 > This feature is in [beta](../../policy/development_stages_support.md).
@@ -74,6 +75,8 @@ Background access
 : Runs on GitLab as a service account, without waiting for anyone.
   For example, the Developer Flow.
   Other background flows, such as code review, use **Cloud access** rules.
+  A tool with no **Background access** mode is blocked when **Cloud access** is set to **Always Ask** or **Always Deny**.
+  To allow the tool in the Developer Flow, set **Background access** to **Always Allow**.
 
 > [!note]
 > Local access modes apply only to calls to the GitLab MCP server. They don't apply
@@ -122,7 +125,8 @@ All other write and delete tools keep **Always Ask**, including:
 - `dismiss_vulnerability`, `confirm_vulnerability`, and other tools that change the state of a vulnerability
 
 These defaults do not change [background access](#access-types).
-A background tool with no rule already defaults to **Always Allow**.
+A tool with no **Background access** mode defaults to **Always Allow**,
+unless **Cloud access** is set to **Always Ask** or **Always Deny**.
 
 A mode you set for a tool always applies, and a project rule can still be stricter than the group rule.
 
@@ -502,11 +506,8 @@ ancestor.
 
 - [Background access](#access-types) supports only **Always Allow** and **Always Deny**.
   **Always Ask** does not apply, because no user is present to respond to an approval prompt
-  in a background flow. A tool with no configured background access rule defaults to **Always Allow**.
-- When the `duo_workflow_background_tool_governance` feature flag is enabled,
-  **Cloud access** rules do not apply to the Developer Flow.
-  A tool set to **Always Deny** or **Always Ask** for **Cloud access** follows its **Background access** setting instead.
-  To keep blocking the tool for the Developer Flow, also set it to **Always Deny** for **Background access**.
+  in a background flow. A tool with no **Background access** mode defaults to **Always Allow**,
+  unless **Cloud access** is set to **Always Ask** or **Always Deny**.
 - The `search` tool served by the GitLab MCP server aggregates what the GitLab Duo Agent Platform
   exposes as separate, narrower search tools, and replaces those tools in the toolset.
   Rules configured on the narrower tools have no effect while `search` is available, including

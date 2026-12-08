@@ -106,6 +106,7 @@ To run workers in their own processes, configure a distributed [PubSub](/docs/se
 
     export const mastra = new Mastra({
       storage: new PostgresStore({
+        id: 'mastra-storage',
         connectionString: process.env.DATABASE_URL!,
       }),
       pubsub: new RedisStreamsPubSub({
@@ -126,6 +127,7 @@ To run workers in their own processes, configure a distributed [PubSub](/docs/se
 
     export const mastra = new Mastra({
       storage: new LibSQLStore({
+        id: 'mastra-storage',
         url: process.env.DATABASE_URL!,
       }),
       pubsub: new GoogleCloudPubSub({

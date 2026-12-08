@@ -135,7 +135,7 @@ To configure Slack notifications:
 1. Optional. In **Username**, enter the username of the Slack bot that sends
    the notifications.
 1. Select the **Notify only broken pipelines** checkbox to notify only on failures.
-1. Select the **Notify only when status changes** checkbox to send notifications only when the pipeline status for the ref changes.
+1. Select the **Notify only when pipeline status changes** checkbox to send notifications only when the pipeline status for the ref changes.
 1. In the **Branches for which notifications are to be sent** dropdown list, select which types of branches
    to send notifications for.
 1. Leave the **Labels to be notified** field blank to get all notifications, or
@@ -198,6 +198,7 @@ GitLab sends a notification when someone:
 - Removes all reviewers.
 
 Except when someone removes all reviewers, the notification names the affected reviewers.
+Adding yourself as a reviewer, including when you approve or submit a review, does not send a notification.
 Other changes to a merge request, like a new title or description, do not send a notification.
 
 ## Troubleshooting

@@ -922,7 +922,7 @@ To do this, you set the `uid_field`. The following example code shows how to
 do this:
 
 ```python
-def sync_missing_provider(self, user: User, extern_uid: str)
+def sync_missing_provider(self, user: User, extern_uid: str):
   existing_identities = []
   for identity in user.identities:
       existing_identities.append(identity.get("provider"))

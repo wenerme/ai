@@ -81,6 +81,20 @@ To define a custom IPv4 subnet for device IPs:
    Ensure that the chosen CIDR block does not overlap with existing internal routes, such as local office subnets or virtual private clouds (VPCs) in AWS or GCP.
 5. Select **Add subnet** to save.
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+Create the subnet with [`cf network subnets warp create`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cli-commands/#cf-network-subnets-warp-create):
+
+```sh
+cf network subnets warp create \
+  --name "IT department subnet" \
+  --network 10.100.0.0/24
+```
+
+- `--network`: An IPv4 CIDR block of size `/24` or larger within `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, or `100.64.0.0/10`. Ensure that the CIDR block does not overlap with existing internal routes.
+
+Note the `id` in the output to [assign this subnet](#assign-device-ips).
+
 Next, [assign this subnet](#assign-device-ips) to a group of devices.
 
 ## Assign device IPs
@@ -99,9 +113,25 @@ To assign IP subnets to your devices:
 2. Under **Device IP profiles**, select **Add new IP profile**.
 3. Enter a name for this group of devices (for example, `IT department`).
 4. Create rules to define the users or devices that will receive these IPs. Learn more about the available [Selectors](#selectors), [Operators](#comparison-operators), and [Values](#value).
-5. Choose an existing IPv4 subnet from the dropdown menu, or [create a new subnet](#create-an-ipv4-subnet).
+5. Choose an existing IPv4 subnet from the dropdown menu, or [create a new subnet](#create-an-ip-subnet).
 6. Select **Assign IP address**.
 7. (Optional) In the **Device IP profiles** table, change the [order of precedence](#order-of-precedence) of IP profiles.
+
+Create the IP profile with [`cf zero-trust devices ip-profiles create`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cli-commands/#cf-zero-trust-devices-ip-profiles-create):
+
+```sh
+cf zero-trust devices ip-profiles create \
+  --name "IT department" \
+  --match 'any(identity.groups.name[*] in {"IT"})' \
+  --subnet-id <SUBNET_ID> \
+  --precedence 10
+```
+
+- `--match`: The rules that define which users receive these IPs, as a [wirefilter expression](https://developers.cloudflare.com/cloudflare-one/traffic-controls/expression-syntax/). For example, `identity.email == "user@example.com"` matches a single user. Available fields are `identity.email`, `identity.name`, `identity.groups.id`, `identity.groups.name`, `identity.groups.email`, and `identity.saml_attributes`.
+- `--subnet-id`: The `id` of the [IPv4 subnet](#create-an-ip-subnet). To list your subnets, run `cf network subnets list`.
+- `--precedence`: The [order of precedence](#order-of-precedence). Profiles with lower values are evaluated first.
+
+To change the precedence or rules of an existing IP profile, run `cf zero-trust devices ip-profiles update <IP_PROFILE_ID>` with only the options that you want to change.
 
 Devices that match your rules are assigned a random IP from this address space upon registration. Only newly registered devices will receive a new IP; existing devices will not see any impact to connectivity. To assign a new IP to an existing device, you must [delete its registration](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/device-registration/#delete-a-device-registration) and then [re-enroll the device](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/manual-deployment/) in your Zero Trust organization.
 
@@ -211,6 +241,20 @@ To check the virtual IP addresses assigned to a specific device registration:
    The Cloudflare One dashboard defaults to showing devices that were last seen within the past year. You can select **Show filters** to change the date range or filter by the last active user.
 3. Scroll down to **Users**. You will see the registrations associated with this device along with their assigned IPv4 and IPv6 addresses.
 
+1) Find the device ID:
+
+   ```sh
+   cf zero-trust devices list --search "<DEVICE_NAME>"
+   ```
+
+2) List the device's registrations with [`cf zero-trust devices registrations list`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cli-commands/#cf-zero-trust-devices-registrations-list) and review the `virtual_ipv4` and `virtual_ipv6` fields:
+
+   ```sh
+   cf zero-trust devices registrations list --device-id <DEVICE_ID> --status all
+   ```
+
+   These fields are returned when you sign in with `cf auth login`. API token authentication does not currently return device IPs.
+
 ### Via the CLI
 
 To check the device IP used by the device client's virtual network interface:
@@ -280,11 +324,19 @@ In the example above, the device IPv4 address is `172.16.0.2`.
 
 Monitor the consumption of your IPv4 subnets to ensure you have enough addresses for new device registrations. Devices will be unable to register if they match a subnet with no available IPs.
 
-Use the Cloudflare One dashboard to view a high-level overview of assigned and available IPs:
+To view a high-level overview of assigned and available IPs:
 
 1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Team & Resources** > **Devices** > **Device profiles**.
 2. Locate the **Device IP subnets** table.
 3. The **IPs assigned** column displays the total number of IPs currently assigned to active device registrations versus the total capacity of the CIDR block.
+
+Get the subnet and review the `capacity` field in the output:
+
+```sh
+cf network subnets warp get <SUBNET_ID>
+```
+
+`capacity.used` is the number of IPs assigned to device registrations, and `capacity.total` is the number of IPs in the CIDR block.
 
 If your subnet is approaching capacity, you can [expand your subnet](#edit-an-ip-subnet) to increase the number of available IPs. Alternatively, you can free up IPs by [deleting existing device registrations](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/device-registration/#delete-a-device-registration), particularly revoked registrations that may be consuming IP space despite the device no longer being in use.
 
@@ -421,6 +473,26 @@ Cloudflare does not support editing an existing IPv4 subnet definition. To assig
 3. Select **Create new subnet IP range** to define a new subnet.
 4. Select **Save**.
 
+1) Create the new subnet:
+
+   ```sh
+   cf network subnets warp create \
+     --name "IT department subnet v2" \
+     --network 10.101.0.0/23
+   ```
+
+2) Update the IP profile to use the new subnet:
+
+   ```sh
+   cf zero-trust devices ip-profiles update <IP_PROFILE_ID> --subnet-id <NEW_SUBNET_ID>
+   ```
+
+3) (Optional) Delete the old subnet. You cannot delete a subnet while an IP profile uses it.
+
+   ```sh
+   cf network subnets warp delete <OLD_SUBNET_ID> --force
+   ```
+
 The new subnet will appear in the **Device IP subnets** table. You can now delete the old subnet. Devices will only get an IP from the new subnet when they [re-register](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/device-registration/#delete-a-device-registration); existing registrations will retain their [current IP](#verify-device-ips).
 
 Was this helpful?
@@ -432,5 +504,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/device-ips/#page","headline":"Device IPs","description":"Device IPs in Zero Trust.","url":"https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/device-ips/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/device-ips/og.png?v=4384a8de2da182fd","dateModified":"2026-10-12","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Python","REST API"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/device-ips/#page","headline":"Device IPs","description":"Device IPs in Zero Trust.","url":"https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/device-ips/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/device-ips/og.png?v=4384a8de2da182fd","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Python","REST API"]}
 ```

@@ -110,6 +110,37 @@ To customize your block page:
    - Background color
 4. Select **Save**.
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+1. Review your current block page settings:
+
+   ```sh
+   cf zero-trust gateway configurations get
+   ```
+
+   The block page settings are in `settings.block_page`.
+2. Turn on the custom block page and set your customizations with [`cf zero-trust gateway configurations edit`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-configurations-edit):
+
+   ```sh
+   cf zero-trust gateway configurations edit \
+     --settings-block-page-enabled true \
+     --settings-block-page-mode customized_block_page \
+     --settings-block-page-name "Example Inc." \
+     --settings-block-page-logo-path "https://example.com/logo.png" \
+     --settings-block-page-header-text "This website is blocked" \
+     --settings-block-page-footer-text "Contact your IT team for help" \
+     --settings-block-page-mailto-address admin@example.com \
+     --settings-block-page-mailto-subject "Blocked Request" \
+     --settings-block-page-background-color "#ffffff"
+   ```
+
+   - `--settings-block-page-enabled true` and `--settings-block-page-mode customized_block_page`: Selects **Custom Gateway block page**.
+   - `--settings-block-page-name`: Your organization's name.
+   - `--settings-block-page-header-text` and `--settings-block-page-footer-text`: The header text and the global block message.
+   - `--settings-block-page-mailto-address` and `--settings-block-page-mailto-subject`: The [mailto link](https://developers.cloudflare.com/cloudflare-one/reusable-components/custom-pages/gateway-block-page/#allow-users-to-email-an-administrator).
+
+   `configurations edit` replaces the whole `block_page` settings group, so include every block page setting that you want to keep. If a value starts with `--`, pass it with an equals sign, for example `--settings-block-page-footer-text="--footer--"`.
+
 1) Add the following permission to your [`cloudflare_api_token` ↗︎](https://registry.terraform.io/providers/cloudflare/cloudflare/latest/docs/resources/api_token):
    - `Zero Trust Write`
 2) In [`cloudflare_zero_trust_gateway_settings` ↗︎](https://registry.terraform.io/providers/cloudflare/cloudflare/latest/docs/resources/zero_trust_gateway_settings), configure the `block_page` argument with your customizations:
@@ -160,7 +191,7 @@ For DNS Block policies, you will need to turn on the block page for each policy 
 
 To turn on the block page or override your global block page setting for an individual policy:
 
-1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Firewall policies** > **DNS**.
+1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Firewall policies** > **DNS**.
 2. Select **Add a policy** to create a new policy, or choose the policy you want to customize and select **Edit**. You can only edit the block page for policies with a Block action.
 3. Under **Configure policy settings**, turn on **Modify Gateway block behavior**.
 4. Choose your block behavior:
@@ -171,7 +202,7 @@ To turn on the block page or override your global block page setting for an indi
 
 Depending on your settings, Gateway will display a block page in your users' browsers or redirect them to a specified URL when they are blocked by this policy.
 
-1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Firewall policies** > **HTTP**.
+1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Firewall policies** > **HTTP**.
 2. Select **Add a policy** to create a new policy, or choose the policy you want to customize and select **Edit**. You can only edit the block page for policies with a Block action.
 3. Under **Configure policy settings**, go to **Modify Gateway block behavior**.
 4. Choose your block behavior:
@@ -181,6 +212,27 @@ Depending on your settings, Gateway will display a block page in your users' bro
 6. Select **Save policy**.
 
 Depending on your settings, Gateway will display a block page in your users' browsers or redirect them to a specified URL when they are blocked by this policy.
+
+To set the block behavior with the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/), pass these flags to [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create):
+
+- `--rule-settings-block-page-target-uri`: The URL to redirect blocked users to. Add `--rule-settings-block-page-include-context true` to pass context information as query parameters.
+- `--rule-settings-block-reason`: An additional message to show on your custom block page.
+- `--rule-settings-block-page-enabled true`: Required for DNS policies to modify the block behavior. HTTP policies ignore this flag.
+
+For example, to redirect users blocked by a DNS policy:
+
+```sh
+cf zero-trust gateway rules create \
+  --name "Block example.com" \
+  --action block \
+  --filters dns \
+  --traffic 'any(dns.domains[*] == "example.com")' \
+  --rule-settings-block-page-enabled true \
+  --rule-settings-block-page-target-uri https://blocked.example.com \
+  --enabled true
+```
+
+To change an existing policy, use `cf zero-trust gateway rules update`. This command replaces the whole policy, so include all of its existing settings.
 
 ## Limitations
 
@@ -226,5 +278,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/reusable-components/custom-pages/gateway-block-page/#page","headline":"Block page","description":"Block page in Zero Trust.","url":"https://developers.cloudflare.com/cloudflare-one/reusable-components/custom-pages/gateway-block-page/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/reusable-components/custom-pages/gateway-block-page/og.png?v=23dcd515acfc76b7","dateModified":"2026-10-12","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/reusable-components/custom-pages/gateway-block-page/#page","headline":"Block page","description":"Block page in Zero Trust.","url":"https://developers.cloudflare.com/cloudflare-one/reusable-components/custom-pages/gateway-block-page/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/reusable-components/custom-pages/gateway-block-page/og.png?v=23dcd515acfc76b7","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

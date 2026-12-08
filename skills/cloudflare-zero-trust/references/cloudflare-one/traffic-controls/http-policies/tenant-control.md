@@ -74,13 +74,35 @@ Dynamic variables require an active identity session. If Gateway cannot resolve 
 
 To create an HTTP policy with header operations:
 
-1. In the [Cloudflare One dashboard ↗︎](https://dash.cloudflare.com/one), go to **Traffic policies** > **Firewall policies** > **HTTP**.
+1. In the [Cloudflare One dashboard ↗︎](https://dash.cloudflare.com/one), go to **Traffic controls** > **Firewall policies** > **HTTP**.
 2. Select **Add a policy**.
 3. Build an expression to match the traffic you want to modify.
 4. In **Action**, select *Allow*.
 5. Under **Modify request headers**, select **Add** or **Overwrite** to add or overwrite headers, or select **Remove** to delete a header.
 6. For Add and Overwrite operations, enter the header name and value. To use a dynamic variable, enter the `@{...}` syntax in the value field, or select the `{}` button to see the list of available values. For Remove operations, enter only the header name.
 7. Save your policy.
+
+### Cloudflare CLI (cf)
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+To create an HTTP policy with header operations, run [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create) with the `allow` action and the `--rule-settings-add-headers`, `--rule-settings-set-headers`, and `--rule-settings-delete-headers` flags:
+
+```sh
+cf zero-trust gateway rules create \
+  --name "Forward identity headers" \
+  --enabled true \
+  --action allow \
+  --filters http \
+  --traffic 'any(http.request.domains[*] in {"app.example.com"})' \
+  --rule-settings-add-headers '{"X-User-Email": ["@{identity.email}"], "X-User-Groups": ["@{identity.groups}"]}' \
+  --rule-settings-set-headers '{"X-Forwarded-User": ["@{identity.email}"]}' \
+  --rule-settings-delete-headers X-Debug-Token X-Internal-Only
+```
+
+- `--rule-settings-add-headers` and `--rule-settings-set-headers`: The **Add** and **Overwrite** operations, as a JSON object that maps each header name to a list of values, or `@path/to/file.json`.
+- `--rule-settings-delete-headers`: The **Remove** operations, as one or more header names separated by spaces.
+- `--enabled true`: Turns on the policy. `cf` creates policies turned off unless you pass this flag.
 
 ### API
 
@@ -364,5 +386,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/tenant-control/#page","headline":"Modify HTTP request headers in Gateway","description":"Add, overwrite, and remove HTTP request headers in Gateway HTTP policies using static or dynamic values.","url":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/tenant-control/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/tenant-control/og.png?v=dfe395b03af7ef91","dateModified":"2026-10-15","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Headers"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/tenant-control/#page","headline":"Modify HTTP request headers in Gateway","description":"Add, overwrite, and remove HTTP request headers in Gateway HTTP policies using static or dynamic values.","url":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/tenant-control/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/tenant-control/og.png?v=dfe395b03af7ef91","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Headers"]}
 ```

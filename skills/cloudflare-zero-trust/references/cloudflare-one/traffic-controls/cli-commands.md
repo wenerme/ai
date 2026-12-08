@@ -443,7 +443,7 @@ cf zero-trust gateway lists update <list-id> [options]
 
 ## `zero-trust gateway locations`
 
-Create and manage [DNS locations](https://developers.cloudflare.com/cloudflare-one/traffic-controls/resolver-endpoints/) for networks and devices that send DNS queries to Gateway. `locations update` resets `--ecs-support` and `--dns64-enabled` to `false` and `--max-ttl-mode` to `inherit` if you omit them. Endpoint settings that you omit are kept.
+Create and manage [DNS locations](https://developers.cloudflare.com/cloudflare-one/traffic-controls/resolver-endpoints/) for networks and devices that send DNS queries to Gateway. `locations update` clears `--networks`, resets `--ecs-support` and `--dns64-enabled` to `false`, and resets `--max-ttl-mode` to `inherit` if you omit them. Endpoint settings that you omit are kept.
 
 ### `zero-trust gateway locations create`
 

@@ -210,6 +210,24 @@ To configure External Emergency Disconnect using the dashboard:
 
 All Cloudflare One Clients in your organization will now start polling the external endpoint and connect or disconnect based on the response payload.
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+Configure and turn on External Emergency Disconnect with [`cf zero-trust devices settings update`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cli-commands/#cf-zero-trust-devices-settings-update):
+
+```sh
+cf zero-trust devices settings update \
+  --external-emergency-signal-enabled true \
+  --external-emergency-signal-url "https://192.0.2.1:3333/status/disconnect" \
+  --external-emergency-signal-fingerprint DD4F4806C57A5BBAF1AA5B080F0541DA75DB468D0A1FE731310149500CCD8662 \
+  --external-emergency-signal-interval 1m
+```
+
+- `--external-emergency-signal-url`: The HTTPS URL from which to fetch the external disconnect signal. The URL must use an IPv4 or IPv6 address as the host.
+- `--external-emergency-signal-fingerprint`: The [SHA-256 fingerprint](#2-extract-the-sha-256-fingerprint) of the HTTPS server certificate.
+- `--external-emergency-signal-interval`: How often the Cloudflare One Client fetches the signal, as a duration such as `1m` or `2m30s`. The minimum is 30 seconds.
+
+This command only changes the settings that you pass. To review the current values, run `cf zero-trust devices settings get`.
+
 To configure External Emergency Disconnect using the API, send a `PATCH` request to the `/devices/settings` endpoint:
 
 <details>
@@ -388,6 +406,17 @@ If the external endpoint becomes unavailable or serves an invalid configuration,
 
 Cloudflare will propagate the new setting to clients, instructing them to stop polling and discard the cached emergency state.
 
+Turn off External Emergency Disconnect and remove the endpoint URL and fingerprint:
+
+```sh
+cf zero-trust devices settings update \
+  --external-emergency-signal-enabled false \
+  --external-emergency-signal-url "" \
+  --external-emergency-signal-fingerprint ""
+```
+
+Cloudflare will propagate the new settings to clients, instructing them to stop polling and discard the cached emergency state.
+
 Send a `PATCH` request with the endpoint URL and fingerprint set to empty strings:
 
 <details>
@@ -483,5 +512,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/settings/emergency-disconnect/#page","headline":"Emergency Disconnect","description":"Configure emergency disconnect for Cloudflare One Clients using external endpoints or local signal files independently from Cloudflare infrastructure.","url":"https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/settings/emergency-disconnect/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/settings/emergency-disconnect/og.png?v=edbc5d1548adca9a","dateModified":"2026-06-05","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["TLS","JSON"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/settings/emergency-disconnect/#page","headline":"Emergency Disconnect","description":"Configure emergency disconnect for Cloudflare One Clients using external endpoints or local signal files independently from Cloudflare infrastructure.","url":"https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/settings/emergency-disconnect/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/settings/emergency-disconnect/og.png?v=edbc5d1548adca9a","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["TLS","JSON"]}
 ```

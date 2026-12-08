@@ -21,8 +21,8 @@ See the following table as a guide for the URL to use in the following sections.
 
 | GitLab version | Container registry                                                                           | Container image URL |
 |:---------------|:---------------------------------------------------------------------------------------------|:--------------------|
-| 17.8 and later | <https://gitlab.com/gitlab-org/technical-writing/docs-gitlab-com/container_registry/8244403> | `registry.gitlab.com/gitlab-org/technical-writing/docs-gitlab-com/archives:<version>` |
-| 15.5 - 17.7    | <https://gitlab.com/gitlab-org/gitlab-docs/container_registry/3631228>                       | `registry.gitlab.com/gitlab-org/gitlab-docs/archives:<version>` |
+| 17.9 and later | <https://gitlab.com/gitlab-org/technical-writing/docs-gitlab-com/container_registry/8244403> | `registry.gitlab.com/gitlab-org/technical-writing/docs-gitlab-com/archives:<version>` |
+| 15.5 - 17.8    | <https://gitlab.com/gitlab-org/gitlab-docs/container_registry/3631228>                       | `registry.gitlab.com/gitlab-org/gitlab-docs/archives:<version>` |
 | 10.3 - 15.4    | <https://gitlab.com/gitlab-org/gitlab-docs/container_registry/631635>                        | `registry.gitlab.com/gitlab-org/gitlab-docs:<version>` |
 
 ## Documentation self-hosting options
@@ -33,7 +33,7 @@ To host the GitLab product documentation, you can use:
 - GitLab Pages
 - Your own web server
 
-The following examples use GitLab 17.8, but make sure to use the version that
+The following examples use GitLab 19.6, but make sure to use the version that
 corresponds to your GitLab instance.
 
 ### Self-host the product documentation with Docker
@@ -55,7 +55,7 @@ To run the GitLab product documentation website in a Docker container:
    - If you use plain Docker, run:
 
      ```shell
-     docker run --detach --name gitlab_docs -it --rm -p 4000:4000 registry.gitlab.com/gitlab-org/technical-writing/docs-gitlab-com/archives:17.8
+     docker run --detach --name gitlab_docs -it --rm -p 4000:4000 registry.gitlab.com/gitlab-org/technical-writing/docs-gitlab-com/archives:19.6
      ```
 
    - If you host your GitLab instance using
@@ -63,10 +63,9 @@ To run the GitLab product documentation website in a Docker container:
      add the following to your existing `docker-compose.yaml`:
 
      ```yaml
-     version: '3.6'
      services:
        gitlab_docs:
-         image: registry.gitlab.com/gitlab-org/technical-writing/docs-gitlab-com/archives:17.8
+         image: registry.gitlab.com/gitlab-org/technical-writing/docs-gitlab-com/archives:19.6
          hostname: 'docs.gitlab.example.com'
          ports:
            - '4000:4000'
@@ -75,7 +74,7 @@ To run the GitLab product documentation website in a Docker container:
      Then, pull the changes:
 
      ```shell
-     docker-compose up -d
+     docker compose up -d
      ```
 
 1. Visit `http://0.0.0.0:4000` to view the documentation website and verify that
@@ -101,7 +100,7 @@ To host the product documentation site with GitLab Pages:
 
    ```yaml
    pages:
-     image: registry.gitlab.com/gitlab-org/technical-writing/docs-gitlab-com/archives:17.8
+     image: registry.gitlab.com/gitlab-org/technical-writing/docs-gitlab-com/archives:19.6
      script:
        - mkdir public
        - cp -a /usr/share/nginx/html/* public/
@@ -124,7 +123,7 @@ To host the product documentation site with GitLab Pages:
 
 > [!note]
 > The website you create must be hosted under a subdirectory that matches
-> your installed GitLab version (for example, `17.8/`). The
+> your installed GitLab version (for example, `19.6/`). The
 > [Docker images](https://gitlab.com/gitlab-org/technical-writing/docs-gitlab-com/container_registry/8244403)
 > use this version by default.
 
@@ -135,28 +134,28 @@ the documentation wherever you want.
 The `html` directory should be served as is and it has the following structure:
 
 ```plaintext
-├── 17.8/
+├── 19.6/
 ├── index.html
 ```
 
 In this example:
 
-- `17.8/` is the directory where the documentation is hosted.
+- `19.6/` is the directory where the documentation is hosted.
 - `index.html` is a simple HTML file that redirects to the directory containing the documentation.
-  In this case, `17.8/`.
+  In this case, `19.6/`.
 
 To extract the HTML files of the documentation site:
 
 1. Create the container that holds the HTML files of the documentation website:
 
    ```shell
-   docker create -it --name gitlab_docs registry.gitlab.com/gitlab-org/technical-writing/docs-gitlab-com/archives:17.8
+   docker create -it --name gitlab_docs registry.gitlab.com/gitlab-org/technical-writing/docs-gitlab-com/archives:19.6
    ```
 
 1. Copy the website under `/srv/gitlab/`:
 
    ```shell
-   docker cp gitlab-docs:/usr/share/nginx/html /srv/gitlab/
+   docker cp gitlab_docs:/usr/share/nginx/html /srv/gitlab/
    ```
 
    You end up with a `/srv/gitlab/html/` directory that holds the documentation website.
@@ -180,12 +179,12 @@ name as the documentation URL. For example, if you used the
 
 You don't need to append the version. GitLab detects it and appends it to
 documentation URL requests as needed. For example, if your GitLab version is
-17.8:
+19.6:
 
-- The GitLab documentation URL becomes `http://0.0.0.0:4000/17.8/`.
+- The GitLab documentation URL becomes `http://0.0.0.0:4000/19.6/`.
 - The link in GitLab displays as `<instance_url>/help/administration/settings/help_page#destination-requirements`.
 - When you select the link, you are redirected to
-  `http://0.0.0.0:4000/17.8/administration/settings/help_page/#destination-requirements`.
+  `http://0.0.0.0:4000/19.6/administration/settings/help_page/#destination-requirements`.
 
 To test the setting, in GitLab, select a **Learn more** link. For example:
 
@@ -215,21 +214,20 @@ To upgrade to a later version [using Docker](#self-host-the-product-documentatio
      sudo docker rm gitlab_docs
      ```
 
-  1. Pull the new image. For example, 17.8:
+  1. Pull the new image. For example, 19.6:
 
      ```shell
-     docker run --detach --name gitlab_docs -it --rm -p 4000:4000 registry.gitlab.com/gitlab-org/technical-writing/docs-gitlab-com/archives:17.8
+     docker run --detach --name gitlab_docs -it --rm -p 4000:4000 registry.gitlab.com/gitlab-org/technical-writing/docs-gitlab-com/archives:19.6
      ```
 
 - If you use Docker Compose:
 
-  1. Change the version in `docker-compose.yaml`, for example 17.8:
+  1. Change the version in `docker-compose.yaml`, for example 19.6:
 
      ```yaml
-     version: '3.6'
      services:
        gitlab_docs:
-         image: registry.gitlab.com/gitlab-org/technical-writing/docs-gitlab-com/archives:17.8
+         image: registry.gitlab.com/gitlab-org/technical-writing/docs-gitlab-com/archives:19.6
          hostname: 'docs.gitlab.example.com'
          ports:
            - '4000:4000'
@@ -238,7 +236,7 @@ To upgrade to a later version [using Docker](#self-host-the-product-documentatio
   1. Pull the changes:
 
      ```shell
-     docker-compose up -d
+     docker compose up -d
      ```
 
 ### Upgrade using GitLab Pages
@@ -248,7 +246,7 @@ To upgrade to a later version [using GitLab Pages](#self-host-the-product-docume
 1. Edit your existing `.gitlab-ci.yml` file, and replace the `image` version number:
 
    ```yaml
-   image: registry.gitlab.com/gitlab-org/technical-writing/docs-gitlab-com/archives:17.8
+   image: registry.gitlab.com/gitlab-org/technical-writing/docs-gitlab-com/archives:19.6
    ```
 
 1. Commit the changes, push, and GitLab Pages pulls the new documentation site version.
@@ -260,7 +258,7 @@ To upgrade to a later version [using your own web-server](#self-host-the-product
 1. Copy the HTML files of the documentation site:
 
    ```shell
-   docker create -it --name gitlab_docs registry.gitlab.com/gitlab-org/technical-writing/docs-gitlab-com/archives:17.8
+   docker create -it --name gitlab_docs registry.gitlab.com/gitlab-org/technical-writing/docs-gitlab-com/archives:19.6
    docker cp gitlab_docs:/usr/share/nginx/html /srv/gitlab/
    docker rm -f gitlab_docs
    ```
@@ -268,7 +266,7 @@ To upgrade to a later version [using your own web-server](#self-host-the-product
 1. Optional. Remove the old site:
 
    ```shell
-   rm -r /srv/gitlab/html/17.8/
+   rm -r /srv/gitlab/html/19.5/
    ```
 
 ## Troubleshooting

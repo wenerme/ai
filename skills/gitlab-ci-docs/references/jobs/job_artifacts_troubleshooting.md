@@ -140,7 +140,7 @@ On GitLab.com:
 
 - Run the following [ChatOps](../chatops/_index.md) command:
 
-  ```ruby
+  ```plaintext
   /chatops gitlab run feature set ci_unlock_pipelines_extra_low true
   ```
 

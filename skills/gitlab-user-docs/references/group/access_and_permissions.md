@@ -344,10 +344,22 @@ LDAP user permissions can be manually overridden by an administrator. To overrid
 1. Optional. If the user you want to edit is displayed as having inherited membership,
    [filter the subgroup to show direct members](_index.md#filter-a-group) before
    overriding LDAP user permissions.
-1. In the row for the user you are editing, select the pencil () icon.
-1. Select **Edit permissions** in the dialog.
+1. In the  column of the user you are editing, select their current role.
+   The  drawer opens.
+1. From the  dropdown list, select a role to assign to the user.
+   A warning states that changing the role overrides the settings from the LDAP group sync.
+1. Select .
 
-Now you can edit the user's permissions from the **Members** page.
+The user's role is overridden, and the  page shows an
+ badge for the user.
+
+To revert the user to the role from the LDAP group sync:
+
+1. In the  column of the user, select their current role.
+1. From the  dropdown list, select .
+1. Select .
+
+The user's role is updated after the next LDAP synchronization.
 
 ## Set the default role that can use pipeline variables
 

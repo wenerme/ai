@@ -893,23 +893,23 @@ Graph API instead of IMAP. Set up an OAuth 2.0 application for Microsoft Graph
    ```yaml
    global:
      appConfig:
-     serviceDeskEmail:
-       enabled: true
-       address: "project_contact+%{key}@example.onmicrosoft.com"
-       user: "project_contact@example.onmicrosoft.com"
-       mailbox: inbox
-       inboxMethod: microsoft_graph
-       azureAdEndpoint: https://login.microsoftonline.com
-       graphEndpoint: https://graph.microsoft.com
-       tenantId: "YOUR-TENANT-ID"
-       clientId: "YOUR-CLIENT-ID"
-       clientSecret:
-         secret: service-desk-email-client-secret
-         key: secret
-       deliveryMethod: webhook
-       authToken:
-         secret: <name>-service-desk-email-auth-token
-         key: authToken
+       serviceDeskEmail:
+         enabled: true
+         address: "project_contact+%{key}@example.onmicrosoft.com"
+         user: "project_contact@example.onmicrosoft.com"
+         mailbox: inbox
+         inboxMethod: microsoft_graph
+         azureAdEndpoint: https://login.microsoftonline.com
+         graphEndpoint: https://graph.microsoft.com
+         tenantId: "YOUR-TENANT-ID"
+         clientId: "YOUR-CLIENT-ID"
+         clientSecret:
+           secret: service-desk-email-client-secret
+           key: secret
+         deliveryMethod: webhook
+         authToken:
+           secret: <name>-service-desk-email-auth-token
+           key: authToken
    ```
 
    For Microsoft Cloud for US Government or [other Azure deployments](https://learn.microsoft.com/en-us/graph/deployments),
@@ -918,11 +918,11 @@ Graph API instead of IMAP. Set up an OAuth 2.0 application for Microsoft Graph
    ```yaml
    global:
      appConfig:
-     serviceDeskEmail:
-       [..]
-       azureAdEndpoint: https://login.microsoftonline.us
-       graphEndpoint: https://graph.microsoft.us
-       [..]
+       serviceDeskEmail:
+         # ...
+         azureAdEndpoint: https://login.microsoftonline.us
+         graphEndpoint: https://graph.microsoft.us
+         # ...
    ```
 
 1. Save the file and apply the new values:

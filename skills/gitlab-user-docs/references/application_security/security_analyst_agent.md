@@ -5,6 +5,7 @@
 
 - [Introduced](https://gitlab.com/groups/gitlab-org/-/epics/19659) in GitLab 18.6.
 - [Generally available](https://gitlab.com/gitlab-org/gitlab/-/work_items/585273) in GitLab 18.8.
+- Checking scan coverage and applying security configuration profiles [added](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278139) in GitLab 19.7.
 
 The Security Analyst Agent is a specialized AI assistant that helps with vulnerability management
 and security analysis workflows in GitLab. It combines security expertise with deep knowledge of GitLab
@@ -20,6 +21,8 @@ Use the Security Analyst Agent when you need assistance with:
 - Security reporting: Generate summaries of security posture and remediation progress.
 - Remediation planning: Create actionable plans to address security vulnerabilities.
 - Security workflow automation: Streamline repetitive security assessment tasks.
+- Scan coverage: Check SAST, secret detection, and dependency scanning coverage,
+  and apply default [security configuration profiles](configuration/security_configuration_profiles.md) to close coverage gaps.
 
 The Security Analyst Agent understands GitLab-specific security implementations, including
 vulnerability states, severity levels, and security scanner outputs. It can interpret EPSS scores,
@@ -110,6 +113,10 @@ Then, to use the Security Analyst Agent:
 
 ## Example prompts
 
+- Scan coverage:
+  - "Improve security scan coverage for the group (group path)."
+  - "How is the security scan coverage for (project path)?"
+  - "Enable SAST for the group (group path)."
 - Vulnerability analysis:
   - "Show me all critical vulnerabilities in my project."
   - "List vulnerabilities with EPSS scores above 0.7 that are reachable."

@@ -57,6 +57,17 @@ You can choose to disable isolation for certain destinations or categories. The 
 
 When you isolate a website, you can also restrict what users do on that site. The following optional settings appear in the Gateway HTTP policy builder when you select the *Isolate* action. Configure these settings to [prevent data loss ↗︎](https://blog.cloudflare.com/data-protection-browser/) when users interact with untrusted websites in the remote browser — for example, to stop a user from copying confidential data out of an isolated internal application.
 
+To configure these settings with the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/), pass `--rule-settings-biso-admin-controls-version v2` and the following flags to [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create) or `rules update`. If you omit a flag, the setting uses its default.
+
+| Setting | Flag | Values |
+| --- | --- | --- |
+| [Copy](#copy-from-remote-to-client) | `--rule-settings-biso-admin-controls-copy` | `enabled` (*Allow*), `remote_only` (*Allow only within isolated browser*), `disabled` (*Do not allow*) |
+| [Paste](#paste-from-client-to-remote) | `--rule-settings-biso-admin-controls-paste` | `enabled`, `remote_only`, `disabled` |
+| [File downloads](#file-downloads) | `--rule-settings-biso-admin-controls-download` | `enabled`, `remote_only` (*View in remote browser*), `disabled` |
+| [File uploads](#file-uploads) | `--rule-settings-biso-admin-controls-upload` | `enabled`, `disabled` |
+| [Keyboard](#keyboard) | `--rule-settings-biso-admin-controls-keyboard` | `enabled`, `enable_read_only_actions` (*Allow read-only actions*), `disabled` |
+| [Printing](#printing) | `--rule-settings-biso-admin-controls-printing` | `enabled`, `disabled` |
+
 ### Copy (from remote to client)
 
 ```
@@ -170,6 +181,20 @@ Isolate security threats such as malware and phishing.
 | --- | --- | --- | --- |
 | Security Categories | in | *All security risks* | Isolate |
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+Create the policy with [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create). `cf` creates policies turned off unless you pass `--enabled true`:
+
+```sh
+cf zero-trust gateway rules create \
+  --name "Isolate all security threats" \
+  --description "Isolate security threats such as malware and phishing" \
+  --enabled true \
+  --action isolate \
+  --filters http \
+  --traffic 'any(http.request.uri.security_category[*] in {68 178 80 83 176 175 117 131 134 151 153})'
+```
+
 <details>
 
 <summary>
@@ -211,6 +236,16 @@ Isolate high risk content categories such as newly registered domains.
 | Selector | Operator | Value | Action |
 | --- | --- | --- | --- |
 | Content Categories | in | *Security Risks* | Isolate |
+
+```sh
+cf zero-trust gateway rules create \
+  --name "Isolate high risk content" \
+  --description "Isolate high risk content categories such as newly registered domains" \
+  --enabled true \
+  --action isolate \
+  --filters http \
+  --traffic 'any(http.request.uri.content_category[*] in {32 169 177 128})'
+```
 
 <details>
 
@@ -254,6 +289,16 @@ Isolate news and media sites, which are targets for malvertising attacks.
 | --- | --- | --- | --- |
 | Content Categories | in | *News and Media* | Isolate |
 
+```sh
+cf zero-trust gateway rules create \
+  --name "Isolate news and media" \
+  --description "Isolate news and media sites, which are targets for malvertising attacks" \
+  --enabled true \
+  --action isolate \
+  --filters http \
+  --traffic 'any(http.request.uri.content_category[*] in {122})'
+```
+
 <details>
 
 <summary>
@@ -295,6 +340,16 @@ Isolate content that has not been categorized by [Cloudflare Radar](https://deve
 | Selector | Operator | Value | Action |
 | --- | --- | --- | --- |
 | Content Categories | not in | *All content categories* | Isolate |
+
+```sh
+cf zero-trust gateway rules create \
+  --name "Isolate uncategorized content" \
+  --description "Isolate content not categorized by Cloudflare Radar" \
+  --enabled true \
+  --action isolate \
+  --filters http \
+  --traffic 'not(any(http.request.uri.content_category[*] in {2 67 125 133 3 75 183 89 182 6 90 91 144 150 7 70 74 76 79 92 96 100 106 107 116 120 121 122 127 139 156 164 99 9 101 137 10 103 146 11 12 77 98 108 110 111 118 126 129 172 168 113 33 179 166 15 115 119 124 141 161 17 85 87 102 157 135 138 180 162 140 142 32 169 177 128 22 73 82 88 148 23 24 181 71 72 173 78 84 86 94 97 104 105 114 174 93 130 132 136 147 149 154 158 152 26 69 184 81 95 109 123 145 155 159 160 163 165 167}))'
+```
 
 <details>
 
@@ -340,6 +395,22 @@ Isolate the use of ChatGPT.
 
 In **Configure policy settings**, you can customize restrictions for ChatGPT. For example, to prevent your users from inputting sensitive information, you can select **Disable copy / paste** and **Disable file uploads**.
 
+```sh
+cf zero-trust gateway rules create \
+  --name "Isolate ChatGPT" \
+  --description "Isolate the use of ChatGPT" \
+  --enabled true \
+  --action isolate \
+  --filters http \
+  --traffic 'any(app.ids[*] in {1199})' \
+  --rule-settings-biso-admin-controls-version v2 \
+  --rule-settings-biso-admin-controls-copy disabled \
+  --rule-settings-biso-admin-controls-paste disabled \
+  --rule-settings-biso-admin-controls-upload disabled
+```
+
+The `--rule-settings-biso-admin-controls-*` flags set the [policy settings](#policy-settings). This example prevents users from copying, pasting, and uploading files.
+
 <details>
 
 <summary>
@@ -383,5 +454,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/remote-browser-isolation/isolation-policies/#page","headline":"Isolation policies","description":"Reference information for Isolation policies in Browser Isolation.","url":"https://developers.cloudflare.com/cloudflare-one/remote-browser-isolation/isolation-policies/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/remote-browser-isolation/isolation-policies/og.png?v=8cb3e21a22a5bb11","dateModified":"2026-11-04","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["REST API"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/remote-browser-isolation/isolation-policies/#page","headline":"Isolation policies","description":"Reference information for Isolation policies in Browser Isolation.","url":"https://developers.cloudflare.com/cloudflare-one/remote-browser-isolation/isolation-policies/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/remote-browser-isolation/isolation-policies/og.png?v=8cb3e21a22a5bb11","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["REST API"]}
 ```

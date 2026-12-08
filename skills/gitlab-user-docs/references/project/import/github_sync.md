@@ -48,6 +48,9 @@ GitLab keeps the following updated from GitHub, and you can't modify them direct
 
 Wikis are imported once and are not kept updated.
 New reviews are copied during the next update.
+GitLab replaces the assignees of issues and merge requests with the GitHub assignees.
+An assignee removed on GitHub is removed in GitLab.
+Issues and merge requests keep one assignee unless your license allows several.
 
 ## Reconnect GitHub
 
@@ -101,8 +104,6 @@ When updates are stopped, you can make changes in GitLab.
 ## Known issues
 
 - Changes to existing milestones on GitHub are not copied.
-- Removing the assignee from a pull request on GitHub does not clear it on the merge request in GitLab.
-  Only the first assignee of a pull request is imported.
 - Review requests for teams on GitHub are not copied to merge requests.
   Only requests for individual users are copied.
 - A reviewer who already reviewed keeps their review state if GitHub requests their review again.

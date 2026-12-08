@@ -1007,6 +1007,10 @@ Each `image_result` includes:
 - `source_website_url`: The page where the image was found.
 - `thumbnail_url`: A thumbnail URL when available.
 - `caption`: A short caption or description when available.
+- `image_width` and `image_height`: The original image’s width and height in pixels.
+- `thumbnail_width` and `thumbnail_height`: The thumbnail’s width and height in pixels.
+
+Width and height are optional and may be returned independently. Dimensions come from the search index and may differ from the image’s current size.
 
 ```json
 {
@@ -1020,7 +1024,11 @@ Each `image_result` includes:
           "image_url": "https://cdn.example/golden-gate-sunset.jpg",
           "thumbnail_url": "https://cdn.example/golden-gate-sunset-thumb.jpg",
           "source_website_url": "https://example.com/source-page",
-          "caption": "Golden Gate Bridge at sunset"
+          "caption": "Golden Gate Bridge at sunset",
+          "image_width": 2400,
+          "image_height": 1600,
+          "thumbnail_width": 640,
+          "thumbnail_height": 427
         }
       ]
     }

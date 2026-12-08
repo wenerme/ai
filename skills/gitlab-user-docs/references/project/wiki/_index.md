@@ -316,6 +316,17 @@ Prerequisites:
 1. To rename the page, change the .
 1. Select .
 
+## Copy a link to a wiki page
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277979) in GitLab 19.7.
+
+To copy the URL of a wiki page to your clipboard:
+
+1. In the top bar, select  and find your project or group.
+1. In the left sidebar, select  > .
+1. Go to the page you want to share.
+1. In the upper right, select  (), then select .
+
 ## Export a wiki page
 
 You can export a wiki page as a PDF file:

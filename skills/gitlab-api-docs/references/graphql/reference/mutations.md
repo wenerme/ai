@@ -3978,7 +3978,7 @@ Should not be requested more than once per request.
 | ---- | ---- | ----------- |
 | `commit` | [`Commit`](objects.md#commit) | Commit after mutation. |
 | `commitPipelinePath` | [`String`](scalars.md#string) | ETag path for the commit's pipeline. |
-| `content` | [`[String!]`](scalars.md#string) | Contents of the commit. |
+| `content` | [`[String!]`](scalars.md#string) | Deprecated in GitLab 19.7. Not returned when any action uses `contentFile`. |
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
 
 ## `configureContainerScanning`
@@ -11611,6 +11611,7 @@ Deprecated in GitLab 17.5. Replaced by `WorkItem` type. For more information, se
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
+| `projectPath` | [`ID`](scalars.md#id) | Full path of the project the finding belongs to. Required when authenticating with a fine-grained access token. |
 | `securityFindingUuid` | [`String!`](scalars.md#string) | UUID of the Security::Finding whose token status should be refreshed (MR context). |
 
 ### `refreshSecurityFindingTokenStatus` fields {.no_toc}
@@ -12475,6 +12476,7 @@ Submits feedback on the latest AI assessment of a vulnerability, such as a false
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
+| `projectPath` | [`ID`](scalars.md#id) | Full path of the project the finding belongs to. Required when authenticating with a fine-grained access token. |
 | `uuid` | [`String!`](scalars.md#string) | UUID of the security finding to be used to create a merge request. |
 
 ### `securityFindingCreateMergeRequest` fields {.no_toc}
@@ -12496,6 +12498,7 @@ Submits feedback on the latest AI assessment of a vulnerability, such as a false
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
+| `projectPath` | [`ID`](scalars.md#id) | Full path of the project the finding belongs to. Required when authenticating with a fine-grained access token. |
 | `uuid` | [`String!`](scalars.md#string) | UUID of the security finding to be used to create a vulnerability. |
 
 ### `securityFindingCreateVulnerability` fields {.no_toc}
@@ -12515,6 +12518,7 @@ Submits feedback on the latest AI assessment of a vulnerability, such as a false
 | ---- | ---- | ----------- |
 | `comment` | [`String`](scalars.md#string) | Comment why finding should be dismissed (maximum 50,000 characters). |
 | `dismissalReason` | [`VulnerabilityDismissalReason`](enums.md#vulnerabilitydismissalreason) | Reason why finding should be dismissed. |
+| `projectPath` | [`ID`](scalars.md#id) | Full path of the project the finding belongs to. Required when authenticating with a fine-grained access token. |
 | `uuid` | [`String!`](scalars.md#string) | UUID of the finding to be dismissed. |
 
 ### `securityFindingDismiss` fields {.no_toc}
@@ -12595,6 +12599,7 @@ Submits feedback on the latest AI assessment of a vulnerability, such as a false
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `comment` | [`String`](scalars.md#string) | Comment that explains why the finding was reverted to detected status (maximum 50,000 characters). |
+| `projectPath` | [`ID`](scalars.md#id) | Full path of the project the finding belongs to. Required when authenticating with a fine-grained access token. |
 | `uuid` | [`String!`](scalars.md#string) | UUID of the finding to be dismissed. |
 
 ### `securityFindingRevertToDetected` fields {.no_toc}
@@ -12612,6 +12617,7 @@ Submits feedback on the latest AI assessment of a vulnerability, such as a false
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
+| `projectPath` | [`ID`](scalars.md#id) | Full path of the project the finding belongs to. Required when authenticating with a fine-grained access token. |
 | `severity` | [`VulnerabilitySeverity!`](enums.md#vulnerabilityseverity) | New severity value for the finding. |
 | `uuid` | [`String!`](scalars.md#string) | UUID of the finding to modify. |
 
@@ -13267,6 +13273,34 @@ Adds users to a spend profile. If a user is in another spend profile, the reques
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
 | `memberErrors` | [`[GitlabSubscriptionSpendProfileMemberError!]!`](objects.md#gitlabsubscriptionspendprofilemembererror) | Users who could not be added, and why. When not empty, no user was added. |
 | `movedMembers` | [`[GitlabSubscriptionSpendProfileMovedMember!]`](objects.md#gitlabsubscriptionspendprofilemovedmember) | Users moved from another spend profile, with the spend profile each came from. Null if the request failed. |
+| `spendProfile` | [`GitlabSubscriptionSpendProfile`](objects.md#gitlabsubscriptionspendprofile) | Spend profile after the mutation. |
+
+## `spendProfileMembersRemove`
+
+- Status: Experiment
+
+- Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.
+
+Removes users from a spend profile. Removed users count against the default spend profile, if there is one. The users do not need to exist or be members of the top-level group, so users who left can be removed. When `errors` is not empty, no user was removed. Available only when the `spend_profiles_graphql_api` feature flag is enabled. When disabled, returns a resource not available error.
+
+**Input type:** `SpendProfileMembersRemoveInput`
+
+### `spendProfileMembersRemove` arguments {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `id` | [`String!`](scalars.md#string) | ID of the spend profile. |
+| `namespacePath` | [`String`](scalars.md#string) | Path of the top-level group. Required on GitLab.com unless `organizationId` is given. Omit on GitLab Self-Managed and GitLab Dedicated. |
+| `organizationId` | [`OrganizationsOrganizationID`](scalars.md#organizationsorganizationid) | Global ID of the organization. GitLab.com only. |
+| `userIds` | [`[UserID!]!`](scalars.md#userid) | Global IDs of the users to remove, at most 500. |
+
+### `spendProfileMembersRemove` fields {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
+| `notMembers` | [`[GitlabSubscriptionSpendProfileMember!]`](objects.md#gitlabsubscriptionspendprofilemember) | Users not in the spend profile. The default spend profile has no members, so every user given for it is listed here. Null if the request failed. |
+| `removedMembers` | [`[GitlabSubscriptionSpendProfileMember!]`](objects.md#gitlabsubscriptionspendprofilemember) | Users removed from the spend profile. Null if the request failed. |
 | `spendProfile` | [`GitlabSubscriptionSpendProfile`](objects.md#gitlabsubscriptionspendprofile) | Spend profile after the mutation. |
 
 ## `spendProfileUpdate`

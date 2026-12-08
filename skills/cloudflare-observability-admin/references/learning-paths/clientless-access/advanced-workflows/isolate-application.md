@@ -38,6 +38,14 @@ Your browser must [allow third-party cookies](https://developers.cloudflare.com/
 1. In [Cloudflare One ↗︎](https://one.dash.cloudflare.com/), go to **Browser isolation** > **Browser isolation settings**.
 2. Turn on **Allow users to open a remote browser without the device client**.
 
+   To turn on this setting with the [Cloudflare CLI ( `cf`)](https://developers.cloudflare.com/cf/get-started/), run [`cf zero-trust gateway configurations edit`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-configurations-edit). This command replaces the whole `browser_isolation` settings group, so pass the current value of `settings.browser_isolation.non_identity_enabled` from `cf zero-trust gateway configurations get` to keep it:
+
+   ```sh
+   cf zero-trust gateway configurations edit \
+     --settings-browser-isolation-url-browser-isolation-enabled true \
+     --settings-browser-isolation-non-identity-enabled <CURRENT_VALUE>
+   ```
+
 3) Go to **Access controls** > **Applications**.
 4) Choose a [self-hosted application](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/self-hosted-public-app/) and select **Edit**.
 5) Go to **Policies**.

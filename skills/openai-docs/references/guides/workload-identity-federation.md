@@ -78,9 +78,9 @@ Choose the guide for the environment where your workload runs:
 
 
 
-OpenAI supports OIDC-compatible JWT subject tokens in the documented
-configurations, including SPIFFE JWT-SVIDs. For the OpenAI API, contact OpenAI
-support if your OIDC provider isn't listed. For Codex, choose **Custom OIDC** in
+If your OIDC issuer doesn't have a guide here, follow its documentation
+to get a workload token. For the OpenAI API, [configure a custom OIDC
+issuer](#configure-a-custom-oidc-issuer). For Codex, choose **Custom OIDC** in
 the OpenAI Admin Portal.
 
 Each OIDC provider guide explains how to issue and inspect a token. For Codex,
@@ -147,6 +147,30 @@ token's `iss` claim and **Custom OIDC discovery URL** to the host that publishes
 the provider's discovery document. OpenAI still checks the token against the
 configured issuer; the custom URL only determines where it retrieves discovery
 metadata and public signing keys.
+
+#### Configure a custom OIDC issuer
+
+OpenAI API workload identity federation supports custom OIDC issuers.
+
+1. Request a short-lived, signed JWT from your issuer with an audience
+   intended for OpenAI. Verify that the token meets the
+   [JWT requirements](https://developers.openai.com/api/reference/workload-identity-federation#jwt-subject-token-validation).
+2. Create a Workload Identity Provider with **Provider type** set to **OIDC**.
+   Set **OIDC Issuer URL** to the HTTPS URL in the token's `iss` claim and
+   **Audience** to the value your issuer includes in `aud` for OpenAI.
+3. Choose how OpenAI gets your issuer's public signing keys. For standard OIDC
+   discovery, OpenAI must be able to reach the discovery document and its
+   `jwks_uri` over public HTTPS. To specify a different discovery URL, select
+   **Use custom URL for OIDC discovery** when available and enter the public
+   HTTPS base URL or the full `/.well-known/openid-configuration` URL.
+   To upload keys, select **Use uploaded JWKS for token verification** and
+   update the uploaded keys when the issuer rotates them.
+4. [Create a service account mapping](#configure-a-service-account-mapping)
+   for the target project service account. Match a claim that identifies the
+   intended workload, such as an exact `sub` value.
+5. [Exchange a fresh JWT](https://developers.openai.com/api/reference/workload-identity-federation#exchange-a-jwt-subject-token)
+   using the Workload Identity Provider ID and service account ID. Use the
+   returned access token to call the OpenAI API.
 
 #### Transform token claims with CEL
 

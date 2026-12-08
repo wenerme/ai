@@ -81,10 +81,10 @@ This example shows the format of a GitLab-generated provenance statement:
           "CI_PIPELINE_ID": "576",
           "CI_PIPELINE_URL": "http://gitlab.example.com/root/repo_name/-/pipelines/576",
           "CI_JOB_ID": "412",
-          "CI_JOB_URL": "http://gitlab.example.com/root/repo_name/-/jobs/987",
+          "CI_JOB_URL": "http://gitlab.example.com/root/repo_name/-/jobs/412",
           "CI_JOB_NAME": "job_name",
           "CI_PROJECT_ID": "123",
-          "CI_PROJECT_NAME": "repo_name",
+          "CI_PROJECT_NAME": "repo_name"
         }
       },
       "internalParameters": {

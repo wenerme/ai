@@ -41,6 +41,7 @@ const deleteTool = createTool({
 const agent = new Agent({
   id: 'my-agent',
   name: 'My Agent',
+  instructions: 'You help users manage records.',
   model: '__GATEWAY_OPENAI_MODEL_LUNA__',
   tools: { deleteTool },
 })
@@ -184,6 +185,7 @@ const approvedFingerprints = new Set<string>()
 export const approvalBoundAgent = new Agent({
   id: 'approval-bound-agent',
   name: 'Approval Bound Agent',
+  instructions: 'You help users with refunds and record deletions.',
   model: '__GATEWAY_OPENAI_MODEL__',
   tools: { issueRefundTool, deleteRecordTool },
   hooks: {
@@ -244,6 +246,7 @@ The stream emits a `tool-call-suspended` chunk with a custom payload defined by 
 ```typescript
 const weatherTool = createTool({
   id: 'get-weather',
+  description: 'Gets the current weather for a location',
   inputSchema: z.object({
     location: z.string().optional(),
   }),
@@ -668,6 +671,7 @@ const dataAgent = new Agent({
   id: 'data-agent',
   name: 'Data Agent',
   description: 'Handles database queries and user data retrieval',
+  instructions: 'You look up users in the database.',
   model: '__GATEWAY_OPENAI_MODEL_LUNA__',
   tools: { findUserTool },
 })

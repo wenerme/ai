@@ -224,9 +224,8 @@ Some validation examples:
 
 Use these rules to prevent unintended consequences.
 
-- **Reject unsigned commits**: Commit [must be signed](signed_commits/_index.md). This rule
-  can block some legitimate commits [created in the Web IDE](#reject-unsigned-commits-and-the-web-ide),
-  and allow [unsigned commits created by GitLab to appear in commit history](#require-signed-commits).
+- **Reject unsigned commits**: Commit [must be signed](signed_commits/_index.md).
+  [Unsigned commits created in GitLab](#require-signed-commits) can still appear in commit history.
 - **Do not allow users to remove Git tags with `git push`**: Users cannot use `git push` to remove Git tags.
 
 ## Validate files
@@ -399,21 +398,6 @@ To enable the **Reject unsigned commits** push rule:
 1. Expand **Push rules**.
 1. Select **Reject unsigned commits**.
 1. Select **Save push rules**.
-
-### Reject unsigned commits and the Web IDE
-
-If a project has the **Reject unsigned commits** push rule, users cannot create commits through
-the GitLab Web IDE by default.
-
-To allow committing through the Web IDE in a project with this push rule, a GitLab administrator
-must disable the feature flag `reject_unsigned_commits_by_gitlab`:
-
-```ruby
-Feature.disable(:reject_unsigned_commits_by_gitlab)
-```
-
-When this feature flag is disabled, commits created in the Web IDE are allowed without signatures.
-For more information, see [enable or disable the feature](../../../administration/feature_flags/_index.md#enable-or-disable-the-feature).
 
 ## Reject commits that aren't DCO certified
 

@@ -609,6 +609,7 @@ Parameters:
 | `datadog_service`      | string  | no    | GitLab instance to tag all data from in Datadog. Can be used when managing several GitLab Self-Managed deployments. |
 | `datadog_site`         | string  | no    | Datadog site to send data to. To send data to the EU site, use `datadoghq.eu`. |
 | `datadog_tags`         | string  | no    | Custom tags in Datadog. Specify one tag per line in the format `key:value\nkey2:value2`. |
+| `datadog_exclude_pipeline_variables` | boolean | no | When enabled, pipeline variables are not sent to Datadog. Defaults to `false`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/642199) in GitLab 19.7. |
 | `archive_trace_events` | boolean | no    | When enabled, job logs are collected by Datadog and displayed along with pipeline execution traces. |
 | `use_inherited_settings` | boolean | no | Indicates whether to inherit the default settings. Defaults to `false`. |
 

@@ -51,6 +51,28 @@ To create a blocked content policy:
    - **Test specific content against your regular expression**: Enter a sample text and select **Test policy** to verify whether your policy catches the expected content.
 8. Select **Save**.
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Cloud Email Security: Write** permission.
+
+1. Create the policy with [`cf email-security content-policies create`](https://developers.cloudflare.com/cloudflare-one/email-security/cli-commands/#cf-email-security-content-policies-create):
+
+   ```sh
+   cf email-security content-policies create \
+     --name "Gift card scams" \
+     --pattern 'gift\s+cards?' \
+     --targets SUBJECT BODY \
+     --enabled true \
+     --notes "Block gift card requests"
+   ```
+
+   - `--targets`: The **Scope**. Use `SUBJECT`, `BODY`, or both.
+   - `--pattern`: The regular expression that defines the content to block.
+   - `--enabled`: **Activate policy**. Required.
+   - `--expires-at`: (Optional) The expiration date, as an RFC 3339 timestamp in the future.
+   - `--notes`: (Optional) **Note**.
+2. Note the `id` in the output. You need it to edit or delete the policy.
+
+`cf` does not test a pattern against sample content. To review potential matches before you save the policy, use the dashboard.
+
 ### Allowed regex modifiers
 
 When building your pattern, you can use the following regex modifiers:
@@ -82,6 +104,18 @@ To edit a blocked content policy:
 3. Edit the blocked content policy.
 4. Select **Save**.
 
+1) Find the ID of the policy:
+
+   ```sh
+   cf email-security content-policies list
+   ```
+
+2) Update the policy with [`cf email-security content-policies edit`](https://developers.cloudflare.com/cloudflare-one/email-security/cli-commands/#cf-email-security-content-policies-edit). Pass only the options you want to change. For example, to turn off the policy:
+
+   ```sh
+   cf email-security content-policies edit <POLICY_ID> --enabled false
+   ```
+
 ## Delete a blocked content policy
 
 To delete a blocked content policy:
@@ -96,6 +130,22 @@ To delete multiple blocked content policies at once:
 2. Select **Action**.
 3. Select **Delete**.
 
+To delete a blocked content policy, run [`cf email-security content-policies delete`](https://developers.cloudflare.com/cloudflare-one/email-security/cli-commands/#cf-email-security-content-policies-delete):
+
+```sh
+cf email-security content-policies delete <POLICY_ID>
+```
+
+To delete multiple policies at once, list their IDs in `--deletes`:
+
+```sh
+cf email-security content-policies bulk-apply \
+  --deletes '[{"id":"<POLICY_ID_1>"},{"id":"<POLICY_ID_2>"}]' \
+  --posts '[]' \
+  --patches '[]' \
+  --puts '[]'
+```
+
 Was this helpful?
 
 YesNo
@@ -105,5 +155,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/email-security/policies/inbound/blocked-content/#page","headline":"Blocked content","description":"Blocked content policies in Email Security.","url":"https://developers.cloudflare.com/cloudflare-one/email-security/policies/inbound/blocked-content/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/email-security/policies/inbound/blocked-content/og.png?v=0ba89d670994bba6","dateModified":"2026-11-10","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/email-security/policies/inbound/blocked-content/#page","headline":"Blocked content","description":"Blocked content policies in Email Security.","url":"https://developers.cloudflare.com/cloudflare-one/email-security/policies/inbound/blocked-content/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/email-security/policies/inbound/blocked-content/og.png?v=0ba89d670994bba6","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

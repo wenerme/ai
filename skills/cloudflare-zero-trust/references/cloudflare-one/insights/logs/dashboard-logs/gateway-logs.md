@@ -56,6 +56,29 @@ To customize what Gateway logs:
 1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Traffic settings**.
 2. Under **Traffic logging** > **Log traffic activity**, choose your preference for DNS, Network, and HTTP logs.
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+1. Get your current logging settings:
+
+   ```sh
+   cf zero-trust gateway logging get
+   ```
+
+2. Update the settings with [`cf zero-trust gateway logging update`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-logging-update). `logging update` replaces all logging settings, so pass the current `redact_pii` value from step 1 and the settings for every log type. For example, to only log blocked DNS queries and log all Network and HTTP traffic:
+
+   ```sh
+   cf zero-trust gateway logging update \
+     --redact-pii <CURRENT_REDACT_PII> \
+     --settings-by-rule-type-dns-log-all false \
+     --settings-by-rule-type-dns-log-blocks true \
+     --settings-by-rule-type-l4-log-all true \
+     --settings-by-rule-type-l4-log-blocks false \
+     --settings-by-rule-type-http-log-all true \
+     --settings-by-rule-type-http-log-blocks false
+   ```
+
+   For each log type ( `dns`, `l4` for Network, and `http`), set `log-all` to `true` to log all requests, or set `log-all` to `false` and `log-blocks` to `true` to only log blocked requests. To turn off logging, set both to `false`.
+
 These settings only apply to logs displayed in Cloudflare One. Logpush data is unaffected.
 
 ## DNS logs
@@ -334,5 +357,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/insights/logs/dashboard-logs/gateway-logs/#page","headline":"Gateway activity logs","description":"Review DNS queries, network traffic, and HTTP requests inspected by Gateway.","url":"https://developers.cloudflare.com/cloudflare-one/insights/logs/dashboard-logs/gateway-logs/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/insights/logs/dashboard-logs/gateway-logs/og.png?v=b9af668e39abd999","dateModified":"2026-12-04","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Logging"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/insights/logs/dashboard-logs/gateway-logs/#page","headline":"Gateway activity logs","description":"Review DNS queries, network traffic, and HTTP requests inspected by Gateway.","url":"https://developers.cloudflare.com/cloudflare-one/insights/logs/dashboard-logs/gateway-logs/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/insights/logs/dashboard-logs/gateway-logs/og.png?v=b9af668e39abd999","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Logging"]}
 ```

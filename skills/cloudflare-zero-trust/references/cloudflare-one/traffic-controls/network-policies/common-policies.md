@@ -35,6 +35,20 @@ To minimize the risk of [shadow IT](https://www.cloudflare.com/learning/access-m
 | --- | --- | --- | --- |
 | Application | in | *Artificial Intelligence* | Block |
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+Create the policy with [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create). `cf` creates policies turned off unless you pass `--enabled true`:
+
+```sh
+cf zero-trust gateway rules create \
+  --name "Block unauthorized applications" \
+  --description "Block access to unauthorized AI applications" \
+  --enabled true \
+  --action block \
+  --filters l4 \
+  --traffic 'any(app.type.ids[*] in {25})'
+```
+
 In the following API examples, `filters: ["l4"]` indicates that this is a network (Layer 4) policy.
 
 <details>
@@ -80,6 +94,17 @@ Configure access on a per user or group basis by adding [identity-based conditio
 | Application | in | *Salesforce* | And | Block |
 | User Group Names | in | *Contractors* |  | |
 
+```sh
+cf zero-trust gateway rules create \
+  --name "Check user identity" \
+  --description "Block access to Salesforce by temporary employees and contractors" \
+  --enabled true \
+  --action block \
+  --filters l4 \
+  --traffic 'any(app.ids[*] in {606})' \
+  --identity 'any(identity.groups.name[*] in {"Contractors"})'
+```
+
 <details>
 
 <summary>
@@ -124,6 +149,19 @@ In the following example, you can use a list of [device serial numbers](https://
 | --- | --- | --- | --- | --- |
 | SNI Domain | is | `internalapp.com` | And | Block |
 | Passed Device Posture Checks | not in | *Device serial numbers* |  | |
+
+Create the policy with [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create):
+
+```sh
+cf zero-trust gateway rules create \
+  --name "All-NET-ApplicationAccess-Allow" \
+  --description "Ensure access to the application comes from authorized WARP clients" \
+  --precedence 70 \
+  --action block \
+  --filters l4 \
+  --traffic 'any(net.sni.domains[*] == "internalapp.com")' \
+  --device-posture 'not(any(device_posture.checks.passed[*] in {"<DEVICE_SERIAL_NUMBERS_LIST_UUID>"}))'
+```
 
 <details>
 
@@ -190,6 +228,16 @@ Restrict user access to only the specific sites or applications configured in yo
 | Detected Protocol | is | *TLS* | And | Allow |
 | Destination Port | in | `80`, `443` |  | |
 
+```sh
+cf zero-trust gateway rules create \
+  --name "Allow HTTP and HTTPS traffic" \
+  --description "Restrict traffic to HTTP and HTTPS traffic" \
+  --enabled true \
+  --action allow \
+  --filters l4 \
+  --traffic 'net.detected_protocol == "tls" and net.dst.port in {80 443}'
+```
+
 <details>
 
 <summary>
@@ -229,6 +277,16 @@ curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/gateway/rules" \
 | Selector | Operator | Value | Action |
 | --- | --- | --- | --- |
 | Protocol | in | *TCP*, *UDP* | Block |
+
+```sh
+cf zero-trust gateway rules create \
+  --name "Block all other traffic" \
+  --description "Block all other traffic that is not HTTP or HTTPS" \
+  --enabled true \
+  --action block \
+  --filters l4 \
+  --traffic 'net.protocol in {"tcp" "udp"}'
+```
 
 <details>
 
@@ -272,6 +330,16 @@ If your organization blocks traffic by default with a Network policy and you wan
 | --- | --- | --- | --- | --- |
 | Detected Protocol | is | *TLS* | Or | Allow |
 | Detected Protocol | is | *HTTP* |  | |
+
+```sh
+cf zero-trust gateway rules create \
+  --name "Allow on inspect all ports" \
+  --description "Filter HTTPS traffic when using inspect all ports" \
+  --enabled true \
+  --action allow \
+  --filters l4 \
+  --traffic 'net.detected_protocol == "tls" or net.detected_protocol == "http"'
+```
 
 <details>
 
@@ -323,6 +391,16 @@ When using [source IP proxy endpoints](https://developers.cloudflare.com/cloudfl
 | Source IP | in | `203.0.113.0/24` | And | |
 | Destination IP | in | `10.0.0.0/8` |  | |
 
+```sh
+cf zero-trust gateway rules create \
+  --name "Allow proxy endpoint traffic from specific source IPs" \
+  --description "Allow traffic from proxy endpoint users with specific source IPs to reach private network" \
+  --enabled true \
+  --action allow \
+  --filters l4 \
+  --traffic 'proxy.endpoint in {"<SUBDOMAIN>.proxy.cloudflare-gateway.com"} and net.src.ip in {203.0.113.0/24} and net.dst.ip in {10.0.0.0/8}'
+```
+
 <details>
 
 <summary>
@@ -351,13 +429,13 @@ curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/gateway/rules" \
 		"filters": [
 				"l4"
 		],
-		"traffic": "net.proxy_endpoint.ids[*] in {\"<PROXY_ENDPOINT_ID>\"} and net.src.ip in {203.0.113.0/24} and net.dst.ip in {10.0.0.0/8}",
+		"traffic": "proxy.endpoint in {\"<SUBDOMAIN>.proxy.cloudflare-gateway.com\"} and net.src.ip in {203.0.113.0/24} and net.dst.ip in {10.0.0.0/8}",
 		"identity": "",
 		"device_posture": ""
 	}'
 ```
 
-Replace `<PROXY_ENDPOINT_ID>` with your proxy endpoint ID.
+Replace `<SUBDOMAIN>` with the subdomain of your proxy endpoint.
 
 #### 2. Block all other proxy endpoint traffic to private network
 
@@ -365,6 +443,16 @@ Replace `<PROXY_ENDPOINT_ID>` with your proxy endpoint ID.
 | --- | --- | --- | --- | --- |
 | Proxy Endpoint | in | *Proxy Endpoint* | And | Block |
 | Destination IP | in | `10.0.0.0/8` |  | |
+
+```sh
+cf zero-trust gateway rules create \
+  --name "Block all other proxy endpoint traffic" \
+  --description "Block any other proxy endpoint traffic from accessing the private network" \
+  --enabled true \
+  --action block \
+  --filters l4 \
+  --traffic 'proxy.endpoint in {"<SUBDOMAIN>.proxy.cloudflare-gateway.com"} and net.dst.ip in {10.0.0.0/8}'
+```
 
 <details>
 
@@ -394,13 +482,13 @@ curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/gateway/rules" \
 		"filters": [
 				"l4"
 		],
-		"traffic": "net.proxy_endpoint.ids[*] in {\"<PROXY_ENDPOINT_ID>\"} and net.dst.ip in {10.0.0.0/8}",
+		"traffic": "proxy.endpoint in {\"<SUBDOMAIN>.proxy.cloudflare-gateway.com\"} and net.dst.ip in {10.0.0.0/8}",
 		"identity": "",
 		"device_posture": ""
 	}'
 ```
 
-Replace `<PROXY_ENDPOINT_ID>` with your proxy endpoint ID.
+Replace `<SUBDOMAIN>` with the subdomain of your proxy endpoint.
 
 ### Authorization proxy endpoints
 
@@ -413,6 +501,16 @@ When using [authorization proxy endpoints](https://developers.cloudflare.com/clo
 | Proxy Endpoint | in | *Proxy Endpoint* | And | Allow |
 | Source IP | in | `203.0.113.0/24` | And | |
 | Destination IP | in | `10.0.0.0/8` |  | |
+
+```sh
+cf zero-trust gateway rules create \
+  --name "Allow authorized proxy endpoint traffic from specific source IPs" \
+  --description "Allow traffic from authorization proxy endpoint users with specific source IPs to reach private network" \
+  --enabled true \
+  --action allow \
+  --filters l4 \
+  --traffic 'proxy.endpoint in {"<SUBDOMAIN>.proxy.cloudflare-gateway.com"} and net.src.ip in {203.0.113.0/24} and net.dst.ip in {10.0.0.0/8}'
+```
 
 <details>
 
@@ -442,13 +540,13 @@ curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/gateway/rules" \
 		"filters": [
 				"l4"
 		],
-		"traffic": "net.proxy_endpoint.ids[*] in {\"<PROXY_ENDPOINT_ID>\"} and net.src.ip in {203.0.113.0/24} and net.dst.ip in {10.0.0.0/8}",
+		"traffic": "proxy.endpoint in {\"<SUBDOMAIN>.proxy.cloudflare-gateway.com\"} and net.src.ip in {203.0.113.0/24} and net.dst.ip in {10.0.0.0/8}",
 		"identity": "",
 		"device_posture": ""
 	}'
 ```
 
-Replace `<PROXY_ENDPOINT_ID>` with your proxy endpoint ID.
+Replace `<SUBDOMAIN>` with the subdomain of your proxy endpoint.
 
 #### 2. Block all other proxy endpoint traffic to private network
 
@@ -456,6 +554,16 @@ Replace `<PROXY_ENDPOINT_ID>` with your proxy endpoint ID.
 | --- | --- | --- | --- | --- |
 | Proxy Endpoint | in | *Proxy Endpoint* | And | Block |
 | Destination IP | in | `10.0.0.0/8` |  | |
+
+```sh
+cf zero-trust gateway rules create \
+  --name "Block all other authorized proxy endpoint traffic" \
+  --description "Block any other authorization proxy endpoint traffic from accessing the private network" \
+  --enabled true \
+  --action block \
+  --filters l4 \
+  --traffic 'proxy.endpoint in {"<SUBDOMAIN>.proxy.cloudflare-gateway.com"} and net.dst.ip in {10.0.0.0/8}'
+```
 
 <details>
 
@@ -485,13 +593,13 @@ curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/gateway/rules" \
 		"filters": [
 				"l4"
 		],
-		"traffic": "net.proxy_endpoint.ids[*] in {\"<PROXY_ENDPOINT_ID>\"} and net.dst.ip in {10.0.0.0/8}",
+		"traffic": "proxy.endpoint in {\"<SUBDOMAIN>.proxy.cloudflare-gateway.com\"} and net.dst.ip in {10.0.0.0/8}",
 		"identity": "",
 		"device_posture": ""
 	}'
 ```
 
-Replace `<PROXY_ENDPOINT_ID>` with your proxy endpoint ID.
+Replace `<SUBDOMAIN>` with the subdomain of your proxy endpoint.
 
 ## Restrict access to private networks
 
@@ -505,6 +613,17 @@ The following example consists of two policies: the first allows specific users 
 | --- | --- | --- | --- | --- |
 | Destination IP | in | `10.0.0.0/8` | And | Allow |
 | User Email | matches regex | `.*@example.com` |  | |
+
+```sh
+cf zero-trust gateway rules create \
+  --name "Allow company employees" \
+  --description "Allow any users with an organization email to reach the application" \
+  --enabled true \
+  --action allow \
+  --filters l4 \
+  --traffic 'net.dst.ip in {10.0.0.0/8}' \
+  --identity 'identity.email matches ".*@example.com"'
+```
 
 <details>
 
@@ -545,6 +664,16 @@ curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/gateway/rules" \
 | Selector | Operator | Value | Action |
 | --- | --- | --- | --- |
 | Destination IP | in | `10.0.0.0/8` | Block |
+
+```sh
+cf zero-trust gateway rules create \
+  --name "Block everyone else" \
+  --description "Block any other users from accessing the application" \
+  --enabled true \
+  --action block \
+  --filters l4 \
+  --traffic 'net.dst.ip in {10.0.0.0/8}'
+```
 
 <details>
 
@@ -592,6 +721,20 @@ Override traffic directed toward a specific IP address with a different IP addre
 | Override IP | Override Port |
 | --- | --- |
 | `1.1.1.1` | `80` |
+
+```sh
+cf zero-trust gateway rules create \
+  --name "Override example.com with 1.1.1.1" \
+  --description "Override a site's IP address with another IP" \
+  --enabled true \
+  --action l4_override \
+  --filters l4 \
+  --traffic 'net.dst.ip in {203.0.113.17} and net.dst.port == 80' \
+  --rule-settings-l4override-ip 1.1.1.1 \
+  --rule-settings-l4override-port 80
+```
+
+`--rule-settings-l4override-ip` and `--rule-settings-l4override-port` set the **Override IP** and **Override Port**.
 
 <details>
 
@@ -644,5 +787,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/common-policies/#page","headline":"Common policies","description":"Reference information for Common policies in Gateway.","url":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/common-policies/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/common-policies/og.png?v=db862f7c011c0758","dateModified":"2026-10-12","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["REST API","Private networks","Posture"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/common-policies/#page","headline":"Common policies","description":"Reference information for Common policies in Gateway.","url":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/common-policies/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/common-policies/og.png?v=db862f7c011c0758","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["REST API","Private networks","Posture"]}
 ```

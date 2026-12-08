@@ -43,6 +43,18 @@ Block the upload or download of files based on their type.
 | Upload File Types | in | *Microsoft Office Word Document (docx)* | And | Block |
 | Download File Types | in | *PDF (pdf)* |  | |
 
+Create the policy with [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create):
+
+```sh
+cf zero-trust gateway rules create \
+  --name "Block file types" \
+  --description "Block the upload or download of files based on their type" \
+  --enabled true \
+  --action block \
+  --filters http \
+  --traffic 'any(http.upload.file.types[*] in {"docx"}) and any(http.download.file.types[*] in {"pdf"})'
+```
+
 <details>
 
 <summary>

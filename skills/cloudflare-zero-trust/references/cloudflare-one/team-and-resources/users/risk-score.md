@@ -31,10 +31,34 @@ Cloudflare One assigns a risk score of Low, Medium, or High based on detections 
 
 To view a user's risk score:
 
-1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Teams & Resources**.
+1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Team & Resources**.
 2. Select **Users**.
 3. Select **Risk score** > **Risk scoring**.
 4. Select a user's name to view their instances of risk behaviors, if any. You can select an instance of a risk behavior to view the log associated with the detection.
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust: PII Read** permission.
+
+1. List the users with a risk score, along with their highest risk level ( `max_risk_level`) and number of risk events:
+
+   ```sh
+   cf zero-trust risk-scoring summary get
+   ```
+
+   Note the `user_id` of the user.
+2. Get the user's risk score and the risk events behind it with [`cf zero-trust risk-scoring get`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/cli-commands/#cf-zero-trust-risk-scoring-get):
+
+   ```sh
+   cf zero-trust risk-scoring get <USER_ID>
+   ```
+
+   The `risk_level` field shows the user's current risk score. Each entry in `events` lists the risk behavior ( `id` and `name`), its `risk_level`, and when it was detected.
+3. (Optional) To group the user's risk events by day and behavior, run:
+
+   ```sh
+   cf zero-trust risk-scoring event-clusters list --user-id <USER_ID>
+   ```
+
+   By default, this returns events from the last 7 days.
 
 Users that have had their risk score [cleared](#clear-a-users-risk-score) will not appear in the table unless they trigger another risk behavior.
 
@@ -42,11 +66,19 @@ Users that have had their risk score [cleared](#clear-a-users-risk-score) will n
 
 If required, you can reset risk scores for specific users. Once reset, users will not appear in the associated risk table until they trigger another risk behavior.
 
-1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Teams & Resources**.
+1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Team & Resources**.
 2. Select **Risk score** > **Risk scoring**.
 3. Select the user you want to clear the risk score for.
 4. In **User risk overview**, select **Reset user risk**.
 5. Select **Confirm**.
+
+Reset the user's risk score with [`cf zero-trust risk-scoring reset`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/cli-commands/#cf-zero-trust-risk-scoring-reset). This requires an API token with **Zero Trust Write** permission.
+
+```sh
+cf zero-trust risk-scoring reset <USER_ID>
+```
+
+To find the user ID, run `cf zero-trust risk-scoring summary get`. Add `-f` to skip the confirmation prompt.
 
 ### Send risk score to Okta
 
@@ -68,6 +100,38 @@ Next, configure Okta to receive your risk scores.
 3. Name your integration. In **Set up integration with**, choose *Well-known URL*.
 4. In **Well-known URL**, enter the well-known URL value provided by Cloudflare One.
 5. Select **Create**.
+
+First, configure Cloudflare One to send user risk scores to Okta. This requires an API token with **Zero Trust Write** permission.
+
+1. Set up the [Okta SSO integration](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/okta/).
+2. Find the ID of your Okta integration:
+
+   ```sh
+   cf zero-trust identity-providers list
+   ```
+
+3. Create the risk score integration with [`cf zero-trust risk-scoring integrations create`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/cli-commands/#cf-zero-trust-risk-scoring-integrations-create):
+
+   ```sh
+   cf zero-trust risk-scoring integrations create \
+     --integration-type Okta \
+     --tenant-url https://my-company.okta.com \
+     --reference-id <OKTA_IDP_ID>
+   ```
+
+   - `--tenant-url`: Your Okta domain. The domain must end in an Okta domain such as `.okta.com` or `.oktapreview.com`.
+   - `--reference-id`: The ID of your Okta integration in Cloudflare One.
+4. Copy the `well_known_url` value in the output.
+
+Next, configure Okta to receive your risk scores.
+
+1. On your Okta admin dashboard, go to **Security** > **Device Integrations**.
+2. Go to **Receive shared signals**, then select **Create stream**.
+3. Name your integration. In **Set up integration with**, choose *Well-known URL*.
+4. In **Well-known URL**, enter the `well_known_url` value.
+5. Select **Create**.
+
+To stop sending risk scores to Okta, delete the integration with `cf zero-trust risk-scoring integrations delete <INTEGRATION_ID>`. To find the integration ID, run `cf zero-trust risk-scoring integrations list`.
 
 For more information on configuring user risk score within Okta, refer to the [Okta documentation ↗︎](https://help.okta.com/oie/en-us/content/topics/itp/overview.htm).
 
@@ -108,12 +172,32 @@ When a risk behavior is disabled, monitoring for future activity will cease. Pre
 
 You can change the risk level for a behavior at any time.
 
-1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Teams & Resources**.
+1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Team & Resources**.
 2. Go to **Users**.
 3. Select **Risk score** > **Risk behaviors**.
 4. Select the risk behavior you want to modify.
 5. In the drop-down menu, choose your desired risk level.
 6. Select **Save**.
+
+Risk behaviors apply to every user in your account. Changing them requires an API token with **Zero Trust Write** permission.
+
+1. List the risk behaviors and their current settings:
+
+   ```sh
+   cf zero-trust risk-scoring behaviours get
+   ```
+
+   Each key in the `behaviors` object is a behavior ID, for example `imp_travel` for **Impossible travel**.
+2. Change the behavior's risk level with [`cf zero-trust risk-scoring behaviours single update`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/cli-commands/#cf-zero-trust-risk-scoring-behaviours-single-update):
+
+   ```sh
+   cf zero-trust risk-scoring behaviours single update imp_travel \
+     --enabled true \
+     --risk-level high
+   ```
+
+   - `--risk-level`: The new risk level: `info`, `low`, `medium`, or `high`.
+   - `--enabled`: Required. Pass `true` to keep the behavior turned on, or `false` to [disable it](#disable-risk-behaviors).
 
 ## Use risk scores in Access policies
 
@@ -126,6 +210,20 @@ To add a risk score requirement to an Access policy:
 3. Add a rule with the *User Risk Score* selector.
 4. For **Value**, select one or more risk levels (Low, Medium, High, or Unscored). The rule matches a user only when their current risk level is one of the selected values.
 5. Save the policy.
+
+Add a `user_risk_score` rule to a policy's `--include`, `--exclude`, or `--require` rules. The rule matches a user only when their current risk level is one of the listed values: `low`, `medium`, `high`, or `unscored`. This requires an API token with **Access: Apps and Policies Write** permission.
+
+For example, to create the policy in the [following example](#example-block-high-risk-users) with [`cf zero-trust access policies create`](https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-policies-create):
+
+```sh
+cf zero-trust access policies create \
+  --name "Block high-risk users" \
+  --decision allow \
+  --include '[{"email_domain": {"domain": "example.com"}}]' \
+  --exclude '[{"user_risk_score": {"user_risk_score": ["high"]}}]'
+```
+
+To add the rule to an existing policy, use `cf zero-trust access policies update`, which replaces the whole policy. Pass the policy's current settings along with the new rule.
 
 ### Example: Block high-risk users
 
@@ -149,5 +247,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/risk-score/#page","headline":"Risk score","description":"How Risk score works in Zero Trust.","url":"https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/risk-score/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/risk-score/og.png?v=5ce941479089b6d8","dateModified":"2026-11-16","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Okta","SentinelOne"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/risk-score/#page","headline":"Risk score","description":"How Risk score works in Zero Trust.","url":"https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/risk-score/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/risk-score/og.png?v=5ce941479089b6d8","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Okta","SentinelOne"]}
 ```

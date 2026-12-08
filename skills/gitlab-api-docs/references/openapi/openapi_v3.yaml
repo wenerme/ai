@@ -95,6 +95,8 @@ tags:
     url: https://docs.gitlab.com/user/duo_agent_platform/composite_identity/
 - name: Ai agent sessions
   description: Operations related to ai agent sessions.
+- name: Ai agent tool call evaluations
+  description: Operations related to ai agent tool call evaluations.
 - name: Alert management
   description: |-
     Use this API to interact with metric images for [alerts](https://docs.gitlab.com/operations/incident_management/alerts/).
@@ -596,6 +598,9 @@ tags:
     GitLab might change a note body before it saves it. For example, it runs and then removes
     quick actions.
 
+    The Discussions API does not support the `activity_filter` parameter. To filter comments and
+    system notes, use the `activity_filter` parameter of the Notes API.
+
     To create a thread on a merge request diff:
 
     1. Get the latest merge request diff version. The latest version is listed first in the versions
@@ -793,6 +798,16 @@ tags:
     `429 Too Many Requests` with the error
     `Query temporarily blocked due to repeated timeouts. Please try again later or narrow your search scope.`
 
+    Administrators can also limit the database time, across all databases, that GLQL queries use every
+    15 minutes, for each query, each user, and each unauthenticated IP address. The limits are set with
+    the `glql_db_seconds_per_query_limit`, `glql_db_seconds_per_user_limit`, and
+    `glql_db_seconds_per_ip_limit` application settings. GitLab Duo Agent Platform flows have their own
+    limit for each user, set by `glql_duo_db_seconds_per_user_limit`. Requests over these limits are
+    rejected only when the `enforce_glql_db_time_budgets` feature flag is enabled. The flag is disabled by
+    default. These limits are an experiment and might be replaced by a central cost-based rate limit. A rejected request
+    returns `429 Too Many Requests` with a `Retry-After` header. The `Retry-After` header is the full
+    15-minute window, so a limit can reset before then.
+
     `POST /glql` returns these status codes:
 
     - `200 OK`: the query ran successfully.
@@ -968,6 +983,14 @@ tags:
     Placeholder reassignment endpoints require the Owner role for the group. User contribution mapping is
     not supported when you import projects to a personal namespace. In that case, all contributions are
     assigned to the personal namespace owner and they cannot be reassigned.
+
+    Markdown uploads are rate limited for each user. By default, you can upload 10,240 MB of files in a
+    24-hour window that starts with your first upload. Uploads to all projects and groups count toward
+    the limit, including uploads in the UI and with the GraphQL API. Administrators can change the limit
+    with the `markdown_upload_limit_megabytes_per_day` application setting. After you reach the limit,
+    you receive `429 Too Many Requests`. The rate limit is behind a feature flag named
+    `markdown_uploads_rate_limit_enforce`, disabled by default. While the feature flag is disabled,
+    uploads over the limit are logged but not blocked.
   x-displayName: Groups
   externalDocs:
     url: https://docs.gitlab.com/api/groups/
@@ -1194,10 +1217,10 @@ tags:
     Use this API to render [Markdown](https://docs.gitlab.com/user/markdown/) content as HTML.
 
     All requests to this API must be [authenticated](https://docs.gitlab.com/api/rest/authentication/).
+    If you use an access token, it must have the `api` or `read_api` scope. If you use a fine-grained
+    personal access token, it must have the **Render** permission for the **Markdown** resource.
 
-    > [!note]
-    > The availability of this feature is controlled by a feature flag.
-    > This feature is available for testing, but not ready for production use.
+    Required authentication is behind a feature flag named `authenticate_markdown_api`, enabled by default.
   x-displayName: Markdown
   externalDocs:
     url: https://docs.gitlab.com/api/markdown/
@@ -1348,7 +1371,48 @@ tags:
   externalDocs:
     url: https://docs.gitlab.com/api/milestones/
 - name: Mobile push subscriptions
-  description: Operations related to mobile push subscriptions.
+  description: |-
+    Use this API to register mobile devices to receive push notifications for the authenticated user's
+    [to-do items](https://docs.gitlab.com/user/todos/). Every push notification corresponds to a to-do item.
+
+    Delivery can be limited to working hours with the `mobile_push_working_hours_*` user preferences.
+    To-dos created outside the working hours are not sent individually. One summary notification is sent
+    to every registered device when the working hours begin.
+
+    For a subscription with a content key, the push payload's `gitlab` object is
+    `{"version": 1, "type": "todo", "content": {"alg": "A256GCM", "v": 2, "iat": <unix seconds>, "ciphertext": "<base64>"}}`.
+    `ciphertext` is the strict base64 encoding of the 12-byte nonce, the AES-256-GCM ciphertext, and the
+    16-byte tag, sealed with the additional authenticated data
+    `"gitlab-mobile-push/2\n<device token, lowercase hex>\n<iat>"`. The plaintext is a JSON object with
+    `title`, `subtitle`, `body`, `thread_id`, and the `gitlab` object a `full` payload carries. The device
+    refuses an envelope whose `iat` is older than 3900 seconds.
+
+    The content is encrypted between the GitLab instance and the device. The instance holds the plaintext
+    and the device's key, so this is not end-to-end encryption:
+
+    - Protected: Apple Push Notification service, any relay between the instance and the device, and
+      device-side logs of the push payload. None of them see to-do content.
+    - Not protected: the GitLab instance itself. Anyone with the database and its Active Record
+      encryption secrets can recover every stored `content_key` and decrypt any captured payload.
+    - No forward secrecy: a device uses one key until it is replaced, so a leaked key opens every payload
+      sealed under it.
+
+    A device replaces its key whenever a registration answers `content_key` as `missing`. The instance
+    answers `missing` when no key is stored and when the stored key is older than 90 days. A key older
+    than 90 days still encrypts pushes until the device replaces it. Re-sending a stored key does not
+    renew it.
+
+    To force every device, or one user's devices, to register a new key, for example after the
+    instance's encryption secrets were exposed, administrators run the
+    `gitlab:mobile_push:clear_content_keys` Rake task, with an optional username. Until a device registers
+    again, its notifications use the `full` or `id_only` payload.
+
+    Pushes sealed under the previous key can still be in flight for up to 3900 seconds after a rotation.
+    The device keeps its previous key for that long and tries it when the current key does not open an
+    envelope. After that, an envelope sealed under the previous key shows the generic alert.
+  x-displayName: Mobile push subscriptions
+  externalDocs:
+    url: https://docs.gitlab.com/api/mobile_push_subscriptions/
 - name: Namespaces
   description: |-
     Use this API to interact with namespaces, a special resource category used to organize users and groups. For more information, see [namespaces](https://docs.gitlab.com/user/namespace/).
@@ -1364,6 +1428,14 @@ tags:
     - Create and modify comments on issues, merge requests, epics, snippets, commits, and wiki pages.
     - Retrieve [system-generated notes](https://docs.gitlab.com/user/project/system_notes/) about object changes.
     - Control visibility with confidential and internal flags.
+
+    Notes can be user comments or system notes about changes to an object, for example when the title
+    changes. The `system` attribute is `true` for system notes. To return only comments or only system
+    notes, use the `activity_filter` parameter on list endpoints:
+
+    - `all_notes` (default): Returns all notes.
+    - `only_comments`: Returns only user comments.
+    - `only_activity`: Returns only system notes.
 
     Note creation is rate limited for each user. Administrators set the number of `Create` requests
     allowed each minute with the `notes_create_limit` application setting. Default is `300`.
@@ -1906,6 +1978,14 @@ tags:
     Every call to the project statistics and project security settings endpoints must be authenticated.
     Project statistics count the number of times the project is cloned or pulled over HTTP. SSH fetches
     are not included.
+
+    Markdown uploads are rate limited for each user. By default, you can upload 10,240 MB of files in a
+    24-hour window that starts with your first upload. Uploads to all projects and groups count toward
+    the limit, including uploads in the UI and with the GraphQL API. Administrators can change the limit
+    with the `markdown_upload_limit_megabytes_per_day` application setting. After you reach the limit,
+    you receive `429 Too Many Requests`. The rate limit is behind a feature flag named
+    `markdown_uploads_rate_limit_enforce`, disabled by default. While the feature flag is disabled,
+    uploads over the limit are logged but not blocked.
   x-displayName: Projects
   externalDocs:
     url: https://docs.gitlab.com/api/projects/
@@ -2488,6 +2568,20 @@ tags:
     This API is an [experiment](https://docs.gitlab.com/policy/development_stages_support/#experiment).
     To share feedback, use [issue 639137](https://gitlab.com/gitlab-org/gitlab/-/work_items/639137).
 
+    ## Pagination
+
+    Collection endpoints use [keyset pagination](https://docs.gitlab.com/api/rest/#keyset-based-pagination).
+
+    Some collections stop paging after about 10,000 records.
+    The last page before that limit still returns the `X-Next-Cursor` and `Link` headers.
+    The next request returns `400 Bad Request` with the message `cursor is past the paging limit`.
+    This error means more records exist past the limit, not that you reached the end of the collection.
+    To read every work item, sort by `created_at`, `updated_at`, `title`, `due_date`, `relative_position`, or `weight`.
+
+    The limit applies to every other work item sort, and to emoji reactions, email participants, closing
+    and related merge requests, related branches, linked resources, to-do items, and feature flags.
+    No parameter gets past it.
+
     ## History
 
     - Endpoints to list and get work items [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/223591)
@@ -2511,6 +2605,9 @@ tags:
     - Endpoints to update and delete notes added in GitLab 19.6.
     - [Enabled on GitLab.com, GitLab Self-Managed, and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/work_items/588874)
       in GitLab 19.7.
+    - Endpoints with a paging limit
+      [return a cursor](https://gitlab.com/gitlab-org/gitlab/-/work_items/635479) at the limit
+      that leads to `400 Bad Request` in GitLab 19.7.
   x-displayName: Work items
   externalDocs:
     url: https://docs.gitlab.com/user/work_items/
@@ -14125,7 +14222,12 @@ paths:
     put:
       operationId: putApiV4GroupsIdDashEpicsEpicIid
       summary: Update an epic
-      description: Updates an epic
+      description: Updates an epic. This endpoint has a rate limit of 1,200 requests
+        per minute for each user by default. The limit is shared with other issue,
+        epic, and work item updates in the UI, the REST API, and GraphQL. Administrators
+        can change the limit with the `work_item_update_limit` application setting.
+        Exceeding the limit returns `429 Too Many Requests`. The rate limit is behind
+        a feature flag named `work_item_update_rate_limit`, disabled by default.
       tags:
       - Epics
       responses:
@@ -25262,7 +25364,9 @@ paths:
     post:
       operationId: postApiV4ProjectsIdIssuesNoteableIdNotes
       summary: Create an issue note
-      description: Creates a note for an issue.
+      description: Creates a note for an issue. This endpoint does not apply some
+        quick actions, such as `/status`. For these quick actions, `summary` includes
+        an error message.
       tags:
       - Notes
       responses:
@@ -55053,7 +55157,11 @@ paths:
       operationId: postApiV4ProjectsIdPagesDomains
       summary: Create Pages domain
       description: Creates a Pages domain in a specified project. You must have permissions
-        to create Pages domains.
+        to create Pages domains. This endpoint has a rate limit of 50 requests per
+        day for each user by default. Administrators can change the limit with the
+        `pages_domain_create_limit` application setting. Exceeding the limit returns
+        `429 Too Many Requests`. The rate limit is behind a feature flag named `pages_domain_rate_limits`,
+        disabled by default.
       tags:
       - GitLab Pages
       responses:
@@ -55188,7 +55296,11 @@ paths:
       operationId: putApiV4ProjectsIdPagesDomainsDomainVerify
       summary: Verify Pages domain
       description: Verifies a specified Pages domain in a project. You must have permissions
-        to update Pages domains. This feature was introduced in GitLab 17.7.
+        to update Pages domains. This endpoint has a rate limit of 5 requests per
+        minute for each user by default. Administrators can change the limit with
+        the `pages_domain_verify_limit` application setting. Exceeding the limit returns
+        `429 Too Many Requests`. The rate limit is behind a feature flag named `pages_domain_rate_limits`,
+        disabled by default. This feature was introduced in GitLab 17.7.
       tags:
       - GitLab Pages
       responses:
@@ -63164,7 +63276,8 @@ paths:
       description: Uploads a file to the specified project to be used in an issue
         or merge request description, or a comment. In the response, `full_path` is
         the absolute path to the file, and `url` can be used in Markdown contexts.
-        The link is expanded when the format in `markdown` is used.
+        The link is expanded when the format in `markdown` is used. You cannot upload
+        files to an archived project or a project pending deletion.
       tags:
       - Projects
       responses:
@@ -63910,7 +64023,9 @@ paths:
         returns `400 Bad Request`. To get statistics for all issues in a group or
         project, use the group or project issues statistics endpoint. This restriction
         is behind a feature flag named `restrict_global_issues_scope_all`, disabled
-        by default.
+        by default. The response always includes the number of all, closed, and opened
+        issues that match the filters. The `state` parameter has no effect on this
+        endpoint.
       tags:
       - Issues
       responses:
@@ -65261,7 +65376,9 @@ paths:
     get:
       operationId: getApiV4GroupsIdIssuesStatistics
       summary: Retrieve issues statistics for a group
-      description: Retrieves statistics for issues in a specified group.
+      description: Retrieves statistics for issues in a specified group. The response
+        always includes the number of all, closed, and opened issues that match the
+        filters. The `state` parameter has no effect on this endpoint.
       tags:
       - Groups
       responses:
@@ -66335,7 +66452,9 @@ paths:
     get:
       operationId: getApiV4ProjectsIdIssuesStatistics
       summary: Retrieve issues statistics for a project
-      description: Retrieves statistics for issues in a specified project.
+      description: Retrieves statistics for issues in a specified project. The response
+        always includes the number of all, closed, and opened issues that match the
+        filters. The `state` parameter has no effect on this endpoint.
       tags:
       - Projects
       responses:
@@ -66736,7 +66855,15 @@ paths:
         one of the following parameters is required for the request to be successful:
         `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`,
         `discussion_locked`, `due_date`, `issue_type`, `labels`, `milestone_id`, `state_event`,
-        `title`.'
+        `title`. The `lock_version` check covers only the title and description, so
+        changes to other attributes, like labels or assignees, do not cause conflicts.
+        After a `409 Conflict`, label and state changes in the same request might
+        already be applied. This endpoint has a rate limit of 1,200 requests per minute
+        for each user by default. The limit is shared with other issue, epic, and
+        work item updates in the UI, the REST API, and GraphQL. Administrators can
+        change the limit with the `work_item_update_limit` application setting. Exceeding
+        the limit returns `429 Too Many Requests`. The rate limit is behind a feature
+        flag named `work_item_update_rate_limit`, disabled by default.'
       tags:
       - Projects
       responses:
@@ -66852,7 +66979,12 @@ paths:
         is the source project or the user has insufficient permissions, an error message
         with status code `400` is returned. If a label or milestone with the same
         name also exists in the target project, it is then assigned to the issue being
-        moved.
+        moved. This endpoint has a rate limit of 100 requests per minute for each
+        user by default. The limit is shared with cloning issues and with moving and
+        cloning issues in the UI and GraphQL. Administrators can change the limit
+        with the `work_item_move_limit` application setting. Exceeding the limit returns
+        `429 Too Many Requests`. The rate limit is behind a feature flag named `work_item_move_rate_limit_enforce`,
+        disabled by default.
       tags:
       - Projects
       responses:
@@ -66894,7 +67026,12 @@ paths:
       description: Clones a specified issue to a project. Copies as much data as possible
         as long as the target project contains equivalent criteria, such as labels
         or milestones. If you have insufficient permissions, an error message with
-        status code `400` is returned.
+        status code `400` is returned. This endpoint has a rate limit of 100 requests
+        per minute for each user by default. The limit is shared with moving issues
+        and with moving and cloning issues in the UI and GraphQL. Administrators can
+        change the limit with the `work_item_move_limit` application setting. Exceeding
+        the limit returns `429 Too Many Requests`. The rate limit is behind a feature
+        flag named `work_item_move_rate_limit_enforce`, disabled by default.
       tags:
       - Projects
       responses:
@@ -112605,6 +112742,8 @@ components:
           type: string
         seat_usage_export_limit:
           type: string
+        third_party_agents_direct_access_limit:
+          type: string
         duo_workflow_oauth_application_id:
           type: string
         scan_execution_policies_action_limit:
@@ -121414,7 +121553,8 @@ components:
         content_key:
           type: string
           description: "`present` when a content key younger than 90 days is stored
-            for this device, `missing` otherwise."
+            for this device, `missing` otherwise. A client sends a new key when it
+            sees `missing`."
           enum:
           - missing
           - present
@@ -122882,7 +123022,8 @@ components:
           type: integer
           description: Version of the title and description, incremented when either
             changes. Pass it as `lock_version` when updating the issue to detect concurrent
-            title or description edits.
+            title or description edits. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/639799)
+            in GitLab 19.7.
           example: 3
     APIEntitiesIssuableMetricImage:
       type: object
@@ -126837,6 +126978,9 @@ components:
         ci_group_variables_count:
           type: integer
           example: 1000
+        ci_pipeline_schedule_variables_count:
+          type: integer
+          example: 1200
         ci_registered_group_runners:
           type: integer
           example: 1000
@@ -138065,6 +138209,11 @@ components:
           description: 'Maximum number of seat usage CSV exports per hour per user
             per top-level group. Default: `10`. Set to `0` to disable the rate limit.'
           nullable: true
+        third_party_agents_direct_access_limit:
+          type: integer
+          description: 'Maximum number of requests per minute per user to `POST /ai/third_party_agents/direct_access`.
+            Default: `50`. Set to `0` to disable the rate limit.'
+          nullable: true
         group_owners_can_manage_default_branch_protection:
           type: boolean
           description: If `true`, allows group owners to manage default branch protection
@@ -141679,7 +141828,7 @@ components:
                 name:
                   type: string
                   description: Name of the emoji.
-                  nullable: true
+                  minLength: 1
               required:
               - action
               - name
@@ -141802,8 +141951,16 @@ components:
                   type: integer
                   description: ID of the status to assign to the work item. The namespace
                     determines whether this resolves to a custom status or a system-defined
-                    status, as the two are mutually exclusive per namespace.
+                    status, as the two are mutually exclusive per namespace. Cannot
+                    be used with `name` or `state_event`.
                   nullable: true
+                name:
+                  type: string
+                  description: Name of the status to assign to the work item. Resolved
+                    case-insensitively against the work item's status lifecycle. Cannot
+                    be used with `status_id` or `state_event`. Introduced in GitLab
+                    19.7.
+                  minLength: 1
               nullable: true
             agent_plan:
               type: object
@@ -142051,7 +142208,7 @@ components:
                 name:
                   type: string
                   description: Name of the emoji.
-                  nullable: true
+                  minLength: 1
               required:
               - action
               - name
@@ -142174,8 +142331,16 @@ components:
                   type: integer
                   description: ID of the status to assign to the work item. The namespace
                     determines whether this resolves to a custom status or a system-defined
-                    status, as the two are mutually exclusive per namespace.
+                    status, as the two are mutually exclusive per namespace. Cannot
+                    be used with `name` or `state_event`.
                   nullable: true
+                name:
+                  type: string
+                  description: Name of the status to assign to the work item. Resolved
+                    case-insensitively against the work item's status lifecycle. Cannot
+                    be used with `status_id` or `state_event`. Introduced in GitLab
+                    19.7.
+                  minLength: 1
               nullable: true
             agent_plan:
               type: object
@@ -142423,7 +142588,7 @@ components:
                 name:
                   type: string
                   description: Name of the emoji.
-                  nullable: true
+                  minLength: 1
               required:
               - action
               - name
@@ -142546,8 +142711,16 @@ components:
                   type: integer
                   description: ID of the status to assign to the work item. The namespace
                     determines whether this resolves to a custom status or a system-defined
-                    status, as the two are mutually exclusive per namespace.
+                    status, as the two are mutually exclusive per namespace. Cannot
+                    be used with `name` or `state_event`.
                   nullable: true
+                name:
+                  type: string
+                  description: Name of the status to assign to the work item. Resolved
+                    case-insensitively against the work item's status lifecycle. Cannot
+                    be used with `status_id` or `state_event`. Introduced in GitLab
+                    19.7.
+                  minLength: 1
               nullable: true
             agent_plan:
               type: object
@@ -150888,7 +151061,8 @@ components:
           type: string
           description: A base64-encoded 32-byte key the device minted; with it, notification
             content is sent AES-256-GCM encrypted for the app's notification extension
-            and the alert is generic
+            and the alert is generic. Send it only when the response reports `content_key`
+            as `missing`.
           nullable: true
       required:
       - device_token
@@ -152581,6 +152755,10 @@ components:
           type: boolean
           description: When enabled, job logs are collected by Datadog and displayed
             along with pipeline execution traces.
+          nullable: true
+        datadog_exclude_pipeline_variables:
+          type: boolean
+          description: Exclude pipeline variables from the pipeline data sent to Datadog.
           nullable: true
         datadog_service:
           type: string
@@ -154722,18 +154900,15 @@ components:
       properties:
         people_report_url:
           type: string
-          description: URL of the Workday report that lists people. Paste the URL
-            exactly as Workday shows it. Must use HTTPS.
+          description: Workday report that lists people.
           nullable: true
         workforce_units_report_url:
           type: string
-          description: URL of the Workday report that lists workforce units. Paste
-            the URL exactly as Workday shows it. Must use HTTPS.
+          description: Workday report that lists supervisory organizations.
           nullable: true
         token_url:
           type: string
-          description: Token endpoint of the Workday API client. Paste the URL exactly
-            as Workday shows it. Must use HTTPS.
+          description: Token endpoint of the Workday API client.
           nullable: true
         client_id:
           type: string
@@ -155075,6 +155250,10 @@ components:
           type: boolean
           description: When enabled, job logs are collected by Datadog and displayed
             along with pipeline execution traces.
+          nullable: true
+        datadog_exclude_pipeline_variables:
+          type: boolean
+          description: Exclude pipeline variables from the pipeline data sent to Datadog.
           nullable: true
         datadog_service:
           type: string
@@ -157216,18 +157395,15 @@ components:
       properties:
         people_report_url:
           type: string
-          description: URL of the Workday report that lists people. Paste the URL
-            exactly as Workday shows it. Must use HTTPS.
+          description: Workday report that lists people.
           nullable: true
         workforce_units_report_url:
           type: string
-          description: URL of the Workday report that lists workforce units. Paste
-            the URL exactly as Workday shows it. Must use HTTPS.
+          description: Workday report that lists supervisory organizations.
           nullable: true
         token_url:
           type: string
-          description: Token endpoint of the Workday API client. Paste the URL exactly
-            as Workday shows it. Must use HTTPS.
+          description: Token endpoint of the Workday API client.
           nullable: true
         client_id:
           type: string
@@ -157569,6 +157745,10 @@ components:
           type: boolean
           description: When enabled, job logs are collected by Datadog and displayed
             along with pipeline execution traces.
+          nullable: true
+        datadog_exclude_pipeline_variables:
+          type: boolean
+          description: Exclude pipeline variables from the pipeline data sent to Datadog.
           nullable: true
         datadog_service:
           type: string
@@ -159710,18 +159890,15 @@ components:
       properties:
         people_report_url:
           type: string
-          description: URL of the Workday report that lists people. Paste the URL
-            exactly as Workday shows it. Must use HTTPS.
+          description: Workday report that lists people.
           nullable: true
         workforce_units_report_url:
           type: string
-          description: URL of the Workday report that lists workforce units. Paste
-            the URL exactly as Workday shows it. Must use HTTPS.
+          description: Workday report that lists supervisory organizations.
           nullable: true
         token_url:
           type: string
-          description: Token endpoint of the Workday API client. Paste the URL exactly
-            as Workday shows it. Must use HTTPS.
+          description: Token endpoint of the Workday API client.
           nullable: true
         client_id:
           type: string
@@ -165264,6 +165441,12 @@ components:
           type: integer
           description: Maximum number of CI/CD variables in a group. Default is `0`.
             [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/613419)
+            in GitLab 19.7.
+          nullable: true
+        ci_pipeline_schedule_variables_count:
+          type: integer
+          description: Maximum number of variables in a single pipeline schedule.
+            Default is `0`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267557)
             in GitLab 19.7.
           nullable: true
         ci_registered_group_runners:

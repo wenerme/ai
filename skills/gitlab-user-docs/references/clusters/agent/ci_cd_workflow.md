@@ -384,11 +384,6 @@ In this example:
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/467936) in GitLab 17.3 [with a feature flag](../../../administration/feature_flags/_index.md) named `kubernetes_agent_protected_branches`. Disabled by default.
 - [Generally available](https://gitlab.com/gitlab-org/gitlab/-/issues/467936) in GitLab 17.10. Feature flag `kubernetes_agent_protected_branches` removed.
 
-> [!flag]
-> The availability of this feature is controlled by a feature flag.
-> For more information, see the history.
-> This feature is available for testing, but not ready for production use.
-
 To restrict access to the agent to only jobs run on [protected branches](../../project/repository/branches/protected.md):
 
 - Add `protected_branches_only: true` to `ci_access.projects` or `ci_access.groups`.

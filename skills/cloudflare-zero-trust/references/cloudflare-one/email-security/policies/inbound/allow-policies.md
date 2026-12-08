@@ -219,6 +219,41 @@ To configure allow policies:
    - The expiration option is available to all Email security customers, regardless of plan.
 7. Select **Save**.
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Cloud Email Security: Write** permission.
+
+1. Create the allow policy with [`cf email-security allow-policies create`](https://developers.cloudflare.com/cloudflare-one/email-security/cli-commands/#cf-email-security-allow-policies-create):
+
+   ```sh
+   cf email-security allow-policies create \
+     --pattern "example.com" \
+     --pattern-type DOMAIN \
+     --is-regex false \
+     --is-acceptable-sender true \
+     --is-trusted-sender false \
+     --is-exempt-recipient false \
+     --verify-sender true \
+     --expires-at 2027-12-31T23:59:59Z \
+     --comments "Marketing platform"
+   ```
+
+   - `--pattern-type`: The **Rule type**. Use `EMAIL`, `DOMAIN`, or `IP`.
+   - `--is-regex`: Set to `true` if `--pattern` is a regular expression.
+   - `--is-acceptable-sender`, `--is-trusted-sender`, `--is-exempt-recipient`: The **Action**. Set one of these options to `true` for **Accept sender**, **Trust sender**, or **Exempt recipient**, and the others to `false`. All three options are required.
+   - `--verify-sender`: **Sender verification**. Required.
+   - `--expires-at`: (Optional) **Expires at**, as an RFC 3339 timestamp in the future.
+   - `--comments`: (Optional) **Notes**.
+2. Note the `id` in the output. You need it to edit or delete the policy.
+
+To create many allow policies at once, as you would with a CSV upload, use [`cf email-security allow-policies bulk-apply`](https://developers.cloudflare.com/cloudflare-one/email-security/cli-commands/#cf-email-security-allow-policies-bulk-apply). `--posts` takes a JSON array of policies with the same fields as `create`, in `snake_case`, for example `"pattern_type": "DOMAIN"`. `bulk-apply` also requires `--patches`, `--puts`, and `--deletes`, so pass an empty array for each one you do not use:
+
+```sh
+cf email-security allow-policies bulk-apply \
+  --posts @policies.json \
+  --patches '[]' \
+  --puts '[]' \
+  --deletes '[]'
+```
+
 <details>
 
 <summary>
@@ -300,6 +335,14 @@ To export specific allow policies:
 1. On the **Allow policies** page, select the allow policies you want to export.
 2. Select **Export to CSV**.
 
+To list your allow policies, run [`cf email-security allow-policies list`](https://developers.cloudflare.com/cloudflare-one/email-security/cli-commands/#cf-email-security-allow-policies-list):
+
+```sh
+cf email-security allow-policies list --per-page 1000
+```
+
+To filter the list, add options such as `--pattern-type EMAIL`, `--is-trusted-sender true`, or `--search "<TERM>"`. `cf` returns allow policies as JSON. It does not export them to CSV.
+
 ## Edit allow policy
 
 To edit an allow policy:
@@ -308,6 +351,20 @@ To edit an allow policy:
 2. Select the three dots > **Edit**.
 3. Edit the allow policy.
 4. Select **Save**.
+
+1) Find the ID of the allow policy:
+
+   ```sh
+   cf email-security allow-policies list --search "<PATTERN>"
+   ```
+
+2) Update the policy with [`cf email-security allow-policies edit`](https://developers.cloudflare.com/cloudflare-one/email-security/cli-commands/#cf-email-security-allow-policies-edit). Pass only the options you want to change:
+
+   ```sh
+   cf email-security allow-policies edit <POLICY_ID> \
+     --verify-sender true \
+     --comments "Updated notes"
+   ```
 
 ## Delete allow policy
 
@@ -323,6 +380,22 @@ To delete multiple allow policies at once:
 2. Select **Action**.
 3. Select **Delete**.
 
+To delete an allow policy, run [`cf email-security allow-policies delete`](https://developers.cloudflare.com/cloudflare-one/email-security/cli-commands/#cf-email-security-allow-policies-delete):
+
+```sh
+cf email-security allow-policies delete <POLICY_ID>
+```
+
+To delete multiple allow policies at once, list their IDs in `--deletes`:
+
+```sh
+cf email-security allow-policies bulk-apply \
+  --deletes '[{"id":"<POLICY_ID_1>"},{"id":"<POLICY_ID_2>"}]' \
+  --posts '[]' \
+  --patches '[]' \
+  --puts '[]'
+```
+
 Was this helpful?
 
 YesNo
@@ -332,5 +405,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/email-security/policies/inbound/allow-policies/#page","headline":"Allow policies","description":"Allow policies in Email Security.","url":"https://developers.cloudflare.com/cloudflare-one/email-security/policies/inbound/allow-policies/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/email-security/policies/inbound/allow-policies/og.png?v=f20916dc4dcf57cb","dateModified":"2026-11-10","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/email-security/policies/inbound/allow-policies/#page","headline":"Allow policies","description":"Allow policies in Email Security.","url":"https://developers.cloudflare.com/cloudflare-one/email-security/policies/inbound/allow-policies/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/email-security/policies/inbound/allow-policies/og.png?v=f20916dc4dcf57cb","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

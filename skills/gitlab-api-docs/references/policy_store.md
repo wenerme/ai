@@ -13,16 +13,20 @@ REST API to manage security policies stored in the policy store for organization
   - `set_setting` action [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/630210) in GitLab 19.6.
   - `project.before_settings_update`, `project.after_create`, and `project.after_transfer` triggers and the `[].kind` trigger attribute [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/634898) in GitLab 19.6.
   - `ai_agent.before_tool_call` trigger and `ask_user` action [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643202) in GitLab 19.7.
+  - `ai_agent.before_tool_call` trigger [changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/643207) in GitLab 19.7 to be listed only [with a feature flag](../administration/feature_flags/_index.md) named `ai_agent_tool_call_policies`. Disabled by default.
+  - Support for fine-grained personal access tokens [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278573) in GitLab 19.7.
 - Policy endpoints:
   - [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/604367) to persist policies to the database in GitLab 19.4.
   - `policy_rego` response attribute [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/616505) in GitLab 19.4.
   - `scope_dimensions` response attribute [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/623359) in GitLab 19.4.
   - `violation_details` response attribute [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/634898) in GitLab 19.7.
 - `lifecycle_state` filter [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/253089) in GitLab 19.4.
+- List policy endpoints [changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277753) in GitLab 19.7 to paginate with the `page_token` parameter and the `x-next-page-token` response header instead of the `page` parameter, and to reject a `per_page` value outside the allowed range.
 - Create and update policy endpoints:
   - Limits on `rules` and `actions` [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/612905) in GitLab 19.4.
   - Rego validation [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/618556) in GitLab 19.5.
   - Rule validation against the trigger's context [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/634898) in GitLab 19.7.
+  - Policies on the `ai_agent.before_tool_call` trigger [changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/643207) in GitLab 19.7 to require [a feature flag](../administration/feature_flags/_index.md) named `ai_agent_tool_call_policies`. Disabled by default.
 - Group endpoints [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/254842) in GitLab 19.5.
 
 > [!flag]
@@ -50,15 +54,23 @@ opted in, they return `403 Forbidden`.
 
 ## Catalogs
 
-The catalog endpoints describe what a policy can be built from, and return the same static
-content to every eligible caller.
+The catalog endpoints describe what a policy can be built from.
+They return the same content to every eligible caller, except that the triggers list depends on
+a feature flag.
 The caller must be an authenticated user whose organization has the `security_policies_v2`
 feature flag enabled.
-When this is not true, the endpoints return `404 Not Found`.
+If you use a [fine-grained personal access token](../auth/tokens/fine_grained_access_tokens_rest.md#organization),
+it must have the **Read** permission for the **Organization** resource.
+When any of these conditions is not met, the endpoints return `404 Not Found`.
 
 ### List all triggers
 
 Lists all triggers a policy can respond to.
+
+The `ai_agent.before_tool_call` trigger is listed only when the `ai_agent_tool_call_policies`
+feature flag is enabled for the whole instance.
+Enabling the flag for the caller's organization, or for each top-level group, is not enough,
+because an organization policy applies to every top-level group.
 
 ```plaintext
 GET /security/policy_store/triggers
@@ -276,6 +288,15 @@ Any other rule type, on create or on an update that changes the rules or moves t
 onto this trigger, returns `400 Bad Request`, for example
 `rule type environment cannot be used with trigger_type ai_agent.before_tool_call`.
 
+A policy on the `ai_agent.before_tool_call` trigger requires the `ai_agent_tool_call_policies`
+feature flag.
+For an organization policy, the flag must be enabled for the whole instance.
+For a group policy, the flag must be enabled for the top-level group.
+When the flag is not enabled, a create or update on this trigger returns `400 Bad Request`
+with `AI agent tool call policies are not available`.
+While the flag is not enabled, an update is also refused when the stored policy already uses
+this trigger.
+
 Send `rules` and `actions` as JSON with a `Content-Type: application/json` header.
 A form-encoded body can carry both arrays, but every value in one arrives as a string, so a
 `value` that is not a string cannot be expressed that way.
@@ -433,14 +454,19 @@ Supported attributes:
 | `id`              | integer | Yes      | ID of the organization. |
 | `lifecycle_state` | string  | No       | Return only `active` policies, only `disabled` policies, or `all` policies. Defaults to `active`. |
 | `namespace_ids`   | array   | No       | IDs of namespaces, usually a group and its ancestors. Returns only their policies and the organization-wide ones. Up to 21 unique IDs, and more return `400 Bad Request`. On GitLab.com, the default organization returns no organization-wide policies, and returns no policies without it. |
-| `page`            | integer | No       | Page of results to return. Defaults to `1`. |
-| `per_page`        | integer | No       | Number of results per page. Defaults to `20`, and any value above `100` is capped at `100`. |
+| `page_token`      | string  | No       | Token from the `x-next-page-token` header of the previous response. Omit it for the first page. Maximum of 1024 characters. |
+| `per_page`        | integer | No       | Number of results per page, from `1` to `100`. Defaults to `20`. A value outside that range returns `400 Bad Request`. |
 | `trigger_type`    | string  | No       | Return only the policies that respond to this trigger. One of the IDs returned by [List all triggers](#list-all-triggers). |
 
-This endpoint returns [paginated](rest/_index.md#offset-based-pagination) results. For
-performance reasons, it never returns the `x-total` or `x-total-pages` headers or the
-`rel="last"` `link`, regardless of how many policies the organization has: check
-`x-next-page` to find out whether another page follows.
+This endpoint returns paginated results. To get the next page, pass the value of the
+`x-next-page-token` response header as `page_token`. The last page has no
+`x-next-page-token` header.
+A request with the `page` attribute returns `400 Bad Request`.
+The `x-per-page` response header carries the page size.
+Apart from `x-next-page`, no other offset pagination headers are returned.
+
+For compatibility, the `x-next-page` response header carries the same token.
+Do not use its value as a page number.
 
 If successful, returns [`200 OK`](rest/troubleshooting.md#status-codes) and an array of
 [policy attributes](#response-attributes).
@@ -569,6 +595,9 @@ The following conditions return `400 Bad Request`:
 - `rules` or `actions` carries more than 5 entries.
 - An entry in `rules` or `actions` serializes to more than 4096 bytes.
 - A rule constrains a path or value the context of `trigger_type` does not allow.
+- `trigger_type` is `ai_agent.before_tool_call` and the `ai_agent_tool_call_policies` feature flag
+  is not enabled.
+  For details, see [rule and action attributes](#rule-and-action-attributes).
 - The policy is active, and the organization already holds 100 active policies for `trigger_type`.
 
 On GitLab.com, creating a policy in the default organization returns
@@ -664,6 +693,9 @@ The following conditions return `400 Bad Request`:
 - An entry in the replacement `rules` or `actions` serializes to more than 4096 bytes.
 - The replacement `rules`, or the stored rules under a new `trigger_type`, constrain a path or
   value the trigger's context does not allow.
+- The new or stored `trigger_type` is `ai_agent.before_tool_call` and the
+  `ai_agent_tool_call_policies` feature flag is not enabled.
+  For details, see [rule and action attributes](#rule-and-action-attributes).
 - The policy belongs to a group, and the new `trigger_type` is not one a group policy can use.
 - The change activates the policy, or moves an active policy to a new `trigger_type`, while the
   organization already holds 100 active policies for that trigger.
@@ -755,13 +787,19 @@ Supported attributes:
 | ----------------- | ----------------- | -------- | ----------- |
 | `id`              | integer or string | Yes      | ID or [URL-encoded path](rest/_index.md#namespaced-paths) of the group. |
 | `lifecycle_state` | string            | No       | Return only `active` policies, only `disabled` policies, or `all` policies. Defaults to `active`. |
-| `page`            | integer           | No       | Page of results to return. Defaults to `1`. |
-| `per_page`        | integer           | No       | Number of results per page. Defaults to `20`, and any value above `100` is capped at `100`. |
+| `page_token`      | string            | No       | Token from the `x-next-page-token` header of the previous response. Omit it for the first page. Maximum of 1024 characters. |
+| `per_page`        | integer           | No       | Number of results per page, from `1` to `100`. Defaults to `20`. A value outside that range returns `400 Bad Request`. |
 | `trigger_type`    | string            | No       | Return only the policies that respond to this trigger. One of the IDs returned by [List all triggers](#list-all-triggers). |
 
-This endpoint returns paginated results. For performance reasons, it never returns the
-`x-total` or `x-total-pages` headers or the `rel="last"` `link`, regardless of how many
-policies the group has: check `x-next-page` to find out whether another page follows.
+This endpoint returns paginated results. To get the next page, pass the value of the
+`x-next-page-token` response header as `page_token`. The last page has no
+`x-next-page-token` header.
+A request with the `page` attribute returns `400 Bad Request`.
+The `x-per-page` response header carries the page size.
+Apart from `x-next-page`, no other offset pagination headers are returned.
+
+For compatibility, the `x-next-page` response header carries the same token.
+Do not use its value as a page number.
 
 If successful, returns [`200 OK`](rest/troubleshooting.md#status-codes) and an array of
 [policy attributes](#response-attributes).
@@ -885,6 +923,9 @@ The following conditions return `400 Bad Request`:
 - `rules` or `actions` carries more than 5 entries.
 - An entry in `rules` or `actions` serializes to more than 4096 bytes.
 - A rule constrains a path or value the context of `trigger_type` does not allow.
+- `trigger_type` is `ai_agent.before_tool_call` and the `ai_agent_tool_call_policies` feature flag
+  is not enabled.
+  For details, see [rule and action attributes](#rule-and-action-attributes).
 - The `trigger_type` is not one a group policy can use.
 - The policy is active, and 100 active policies for `trigger_type` already belong to the group,
   its ancestors, its subgroups, and the organization.
@@ -975,6 +1016,9 @@ The following conditions return `400 Bad Request`:
 - An entry in the replacement `rules` or `actions` serializes to more than 4096 bytes.
 - The replacement `rules`, or the stored rules under a new `trigger_type`, constrain a path or
   value the trigger's context does not allow.
+- The new or stored `trigger_type` is `ai_agent.before_tool_call` and the
+  `ai_agent_tool_call_policies` feature flag is not enabled.
+  For details, see [rule and action attributes](#rule-and-action-attributes).
 - The new `trigger_type` is not one a group policy can use.
 - The change activates the policy, or moves an active policy to a new `trigger_type`, while 100
   active policies for that trigger already belong to the group, its ancestors, its subgroups, and

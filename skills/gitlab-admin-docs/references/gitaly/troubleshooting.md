@@ -433,16 +433,24 @@ and:
 
 ## Gitaly fails to fork processes stored on `noexec` file systems
 
-Applying the `noexec` option to a mount point (for example, `/var`) causes Gitaly to throw `permission denied` errors
-related to forking processes. For example:
+Applying the `noexec` option to a mount point (for example, `/var`) causes Gitaly to fail with `permission denied` errors
+when it tries to run its bundled binaries. For example:
 
-```shell
-fork/exec /var/opt/gitlab/gitaly/run/gitaly-2057/gitaly-git2go: permission denied
+```plaintext
+creating Git command factory: setting up Git execution environment: constructing Git environment: checking bundled Git binary "gitaly-git-mvcc": permission denied
 ```
 
 To resolve this, remove the `noexec` option from the file system mount. An alternative is to change the Gitaly runtime directory:
 
-1. Add `gitaly['runtime_dir'] = '<PATH_WITH_EXEC_PERM>'` to `/etc/gitlab/gitlab.rb` and specify a location without `noexec` set.
+1. In `/etc/gitlab/gitlab.rb`, set `runtime_dir` in `gitaly['configuration']` to a location without `noexec` set:
+
+   ```ruby
+   gitaly['configuration'] = {
+     # ...
+     runtime_dir: '<PATH_WITH_EXEC_PERM>',
+   }
+   ```
+
 1. Run `sudo gitlab-ctl reconfigure`.
 
 ## Commit signing fails with `invalid argument` or `invalid data`

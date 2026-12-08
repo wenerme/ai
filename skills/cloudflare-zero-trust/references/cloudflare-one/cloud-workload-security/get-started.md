@@ -94,16 +94,76 @@ Your account must have a [Zero Trust subscription](https://developers.cloudflare
    ```
 
    Select **Add policy** to save it.
+
+   Install the [Cloudflare CLI ( `cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Cloud Workload Security Write** permission.
+
+   Save the Rego source to a file named `cf-r2-no-public-access.rego`:
+
+   *cf-r2-no-public-access.regotxt*
+
+
+
+   ```txt
+   package policy.cf_r2_no_public_access
+
+   default valid := false
+
+   valid if {
+     input.http.request.body.enabled == false
+   }
+   ```
+
+   The policy permits the selected operation only when the request turns off public access. Create the policy with [`cf zero-trust cws policies create`](https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/cli-commands/#cf-zero-trust-cws-policies-create):
+
+   ```sh
+   cf zero-trust cws policies create \
+     --name restrict-r2-public-access \
+     --filter 'application.name == "Cloudflare" and application.service == "r2" and application.operation == "r2-put-bucket-public-policy"' \
+     --rego-source @cf-r2-no-public-access.rego \
+     --entrypoint valid
+   ```
+
+   Note the `id` in the output.
 3. ### Create a policy set
 
    Go to **Cloud Workload Security** > **Policy sets**. [Go to **Policy sets** ↗](https://dash.cloudflare.com/?to=/:account/one/cloud-workload-security/policy-sets)
 
-   Select **Add policy set** and name it `r2-private-buckets`. In **Policies**, select **Attach policy**, choose `restrict-r2-public-access`, and select **Attach policies**. Turn on **Enforce** for the policy. Leave **Workloads** empty for this walkthrough, then select **Add policy set**.
+   Select **Add policy set** and name it `r2-private-buckets`. In **Policies**, select **Attach policy**, choose `restrict-r2-public-access`, and select **Attach policies**.
+
+   Turn on **Enforce** for the policy. Leave **Workloads** empty for this walkthrough, then select **Add policy set**.
+
+   Create the policy set with [`cf zero-trust cws policy-sets create`](https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/cli-commands/#cf-zero-trust-cws-policy-sets-create). Replace `<POLICY_ID>` with the `id` of the policy, and set `enforce` to `true` to turn on **Enforce**:
+
+   ```sh
+   cf zero-trust cws policy-sets create \
+     --name r2-private-buckets \
+     --policies '[{"policy_id":"<POLICY_ID>","enforce":true}]'
+   ```
+
+   Note the `id` in the output.
 4. ### Create a deployment
 
    Go to **Cloud Workload Security** > **Deployments**. [Go to **Deployments** ↗](https://dash.cloudflare.com/?to=/:account/one/cloud-workload-security/deployments)
 
-   Select **Add deployment** and name it `cws-r2-test`. In **Policy sets**, select **Attach policy set**, choose `r2-private-buckets`, and select **Attach policy sets**. In **Deployment settings**, choose *Default allow* for **Default mode**. This permits requests outside the guardrail's filter. Select **Add deployment** to save it. Open the deployment and copy its **ID**. Also copy your [Cloudflare Account ID](https://developers.cloudflare.com/fundamentals/account/find-account-and-zone-ids/).
+   Select **Add deployment** and name it `cws-r2-test`. In **Policy sets**, select **Attach policy set**, choose `r2-private-buckets`, and select **Attach policy sets**.
+
+   In **Deployment settings**, choose *Default allow* for **Default mode**. This permits requests outside the guardrail's filter. Select **Add deployment** to save it.
+
+   Create the deployment with [`cf zero-trust cws deployments create`](https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/cli-commands/#cf-zero-trust-cws-deployments-create). Replace `<POLICY_SET_ID>` with the `id` of the policy set:
+
+   ```sh
+   cf zero-trust cws deployments create \
+     --name cws-r2-test \
+     --policy-set-ids <POLICY_SET_ID> \
+     --default-mode ALLOW \
+     --basic-auth-credential-ids
+   ```
+
+   `--default-mode ALLOW` corresponds to *Default allow*. `--basic-auth-credential-ids` is required. Pass it without a value to attach no credentials.
+
+   The `id` in the output is the deployment ID.
+
+   Open the deployment and copy its **ID**. Also copy your [Cloudflare Account ID](https://developers.cloudflare.com/fundamentals/account/find-account-and-zone-ids/).
 5. ### Create the proxy API token
 
    In the same account, go to **Manage account** > **Account API tokens**. [Go to **Account API tokens** ↗](https://dash.cloudflare.com/?to=/:account/api-tokens)
@@ -268,5 +328,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/get-started/#page","headline":"Get started","description":"Run a Cloud Workload Security proxy locally and test a policy that prevents public access to an R2 bucket.","url":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/get-started/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/get-started/og.png?v=a03497584ce80063","dateModified":"2026-10-19","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/get-started/#page","headline":"Get started","description":"Run a Cloud Workload Security proxy locally and test a policy that prevents public access to an R2 bucket.","url":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/get-started/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/get-started/og.png?v=a03497584ce80063","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

@@ -537,6 +537,7 @@ Parameters:
 | `datadog_tags`         | string  | no    | Custom tags in Datadog. Specify one tag per line in the format `key:value\nkey2:value2`                                                                                                 |
 | `datadog_ci_visibility` | boolean | no   | Enables collection of pipeline and job events in Datadog to display pipeline execution traces. |
 | `archive_trace_events` | boolean | no    | When enabled, job logs are collected by Datadog and displayed along with pipeline execution traces. Requires `datadog_ci_visibility` to be enabled. |
+| `datadog_exclude_pipeline_variables` | boolean | no | When enabled, pipeline variables are not sent to Datadog. Defaults to `false`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/642199) in GitLab 19.7. |
 | `use_inherited_settings` | boolean | no | Indicates whether or not to inherit default settings. Defaults to `false`. |
 
 ### Disable Datadog
@@ -801,10 +802,6 @@ GET /groups/:id/integrations/external-wiki
 - Offering: GitLab Self-Managed, GitLab Dedicated
 
 - `api_url` parameter [introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/599742) in GitLab 19.1.
-
-> [!flag]
-> On GitLab Self-Managed, by default this feature is available. To hide the feature, ask an administrator to [disable the feature flag](../administration/feature_flags/_index.md) named `git_guardian_integration`.
-> On GitLab.com, this feature is not available. On GitLab Dedicated, this feature is available.
 
 [GitGuardian](https://www.gitguardian.com/) is a cybersecurity service that detects sensitive data such as API keys
 and passwords in source code repositories.

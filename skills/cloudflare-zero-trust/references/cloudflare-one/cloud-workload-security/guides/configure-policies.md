@@ -38,6 +38,20 @@ Use separate workloads to [target security profiles for production and non-produ
    You can also use **Visual Builder** to select fields, operators, and values. Select an application before selecting its service or operation.
 4. Select **Add workload** to save the workload.
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Cloud Workload Security Write** permission.
+
+1. Create the workload with [`cf zero-trust cws workloads create`](https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/cli-commands/#cf-zero-trust-cws-workloads-create):
+
+   ```sh
+   cf zero-trust cws workloads create \
+     --name "cloudflare-api" \
+     --filter 'application.name == "Cloudflare"'
+   ```
+
+   - `--filter`: The Wirefilter expression that selects requests.
+   - `--description`: (Optional) A description of the workload.
+2. Note the `id` in the output. You need it to include or exclude the workload in a policy set.
+
 ## Create a policy
 
 Both **Filters** and **Rego source** are required.
@@ -71,6 +85,37 @@ A policy filter selects the requests that run its Rego check. The Rego source mu
    Use `input.http.request.body` to inspect parsed request content. For a request-body example, refer to the [R2 public-access guardrail](https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/get-started/#create-the-guardrail-policy).
 5. Select **Add policy** to save the policy. Correct any filter or Rego errors before continuing.
 
+1) Save the Rego source to a file:
+
+   *r2-read-only.regotxt*
+
+
+
+   ```txt
+   package policy.r2_read_only
+
+   default valid := false
+
+   valid if {
+     input.http.request.method == "GET"
+   }
+   ```
+
+2) Create the policy with [`cf zero-trust cws policies create`](https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/cli-commands/#cf-zero-trust-cws-policies-create):
+
+   ```sh
+   cf zero-trust cws policies create \
+     --name "r2-read-only" \
+     --filter 'application.name == "Cloudflare" and application.service == "r2"' \
+     --rego-source @r2-read-only.rego \
+     --entrypoint valid
+   ```
+
+   - `--filter`: The Wirefilter expression that selects the requests that run the Rego check.
+   - `--rego-source`: The Rego source, or `@` followed by the path to a file.
+   - `--entrypoint`: The rule that determines whether a request passes. Use `valid`. Required.
+3) Note the `id` in the output. You need it to add the policy to a policy set.
+
 ## Create a policy set
 
 A policy set groups policies and their workload scope. A request must match an included workload and must not match an excluded workload. Without included workloads, the set has no inclusion restriction.
@@ -84,12 +129,68 @@ A policy set groups policies and their workload scope. A request must match an i
 
 The policy filter still applies within the policy set's workload scope. A workload match does not bypass a policy filter.
 
+1. Create a JSON file that lists the policies and whether each one is enforced:
+
+   *policies.jsonjson*
+
+
+
+   ```json
+   [
+   	{ "policy_id": "<POLICY_ID_1>", "enforce": true },
+   	{ "policy_id": "<POLICY_ID_2>", "enforce": false }
+   ]
+   ```
+
+   `enforce` corresponds to **Enforce**. Set it to `false` to evaluate the policy without blocking on its result.
+2. Create the policy set with [`cf zero-trust cws policy-sets create`](https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/cli-commands/#cf-zero-trust-cws-policy-sets-create):
+
+   ```sh
+   cf zero-trust cws policy-sets create \
+     --name "r2-guardrails" \
+     --policies @policies.json \
+     --include-workload-ids <WORKLOAD_ID>
+   ```
+
+   - `--include-workload-ids`: (Optional) The workloads to include. If you omit this option, the set has no inclusion restriction.
+   - `--exclude-workload-ids`: (Optional) The workloads to exclude.
+3. Note the `id` in the output. You need it to attach the policy set to a deployment.
+
 ## Attach the set to a deployment
 
 1. In the Cloudflare dashboard, go to **Cloud Workload Security** > **Deployments** and open the deployment. [Go to **Deployments** ↗](https://dash.cloudflare.com/?to=/:account/one/cloud-workload-security/deployments)
 2. In **Policy sets**, select **Attach policy set**, choose the set, and select **Attach policy sets**.
 3. In **Deployment settings**, choose a **Default mode**. *Default allow* permits requests outside every policy's request scope. *Default block* blocks those requests.
 4. Select **Save**. Allow a configuration refresh interval before testing through the proxy.
+
+[`cf zero-trust cws deployments update`](https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/cli-commands/#cf-zero-trust-cws-deployments-update) replaces the whole deployment, so you must pass its current settings along with your changes.
+
+1. Get the current settings of the deployment:
+
+   ```sh
+   cf zero-trust cws deployments get <DEPLOYMENT_ID>
+   ```
+
+2. Update the deployment with its current values from step 1, and list every policy set to attach in `--policy-set-ids`:
+
+   ```sh
+   cf zero-trust cws deployments update <DEPLOYMENT_ID> \
+     --name "<NAME>" \
+     --description "<DESCRIPTION>" \
+     --policy-set-ids <EXISTING_POLICY_SET_ID> <POLICY_SET_ID> \
+     --default-mode <DEFAULT_MODE> \
+     --basic-auth-credential-ids <CREDENTIAL_ID> \
+     --domain-acl-id <DOMAIN_ACL_ID> \
+     --on-error-action <ON_ERROR_ACTION> \
+     --rego-raise-error <REGO_RAISE_ERROR> \
+     --tags '{"<KEY>":"<VALUE>"}'
+   ```
+
+   - `--default-mode`: **Default mode**. `ALLOW` permits requests outside every policy's request scope. `BLOCK` blocks them.
+   - `--basic-auth-credential-ids`: Required. List the IDs of the Basic Auth credentials to keep, or pass the option without a value for none.
+   - `--domain-acl-id`, `--description`, and `--tags`: Omit only if the deployment does not have them. Omitted values are cleared.
+   - `--on-error-action` and `--rego-raise-error`: If you omit them, they reset to `BLOCK` and `true`.
+3. Allow a configuration refresh interval before testing through the proxy.
 
 ### Default mode and enforcement
 
@@ -110,5 +211,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/guides/configure-policies/#page","headline":"Configure policies","description":"Define workloads and Rego policies, group them in policy sets, and attach them to a Cloud Workload Security deployment.","url":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/guides/configure-policies/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/guides/configure-policies/og.png?v=1c7edfa09308f8ca","dateModified":"2026-10-19","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/guides/configure-policies/#page","headline":"Configure policies","description":"Define workloads and Rego policies, group them in policy sets, and attach them to a Cloud Workload Security deployment.","url":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/guides/configure-policies/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/guides/configure-policies/og.png?v=1c7edfa09308f8ca","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

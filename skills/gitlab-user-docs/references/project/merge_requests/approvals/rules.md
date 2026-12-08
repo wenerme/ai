@@ -102,6 +102,7 @@ To delete a merge request approval rule:
 ## Multiple approval rules
 
 To enforce multiple approval rules on a merge request, add multiple default approval rules for a project.
+You can add any number of approval rules to a project or merge request.
 
 When an [eligible approver](#eligible-approvers) approves a merge request, it
 reduces the number of approvals left (the **Approvals** column) for all rules that the approver belongs to:

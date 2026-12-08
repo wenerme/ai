@@ -35,10 +35,20 @@ The valid range for any maximum TTL value is **60 to 36,000 seconds** (1 minute 
 
 The account-level setting applies to all DNS locations that do not have a per-location override.
 
-1. In [Zero Trust ↗︎](https://dash.cloudflare.com/one), go to **Traffic Policies** > **Traffic Settings**.
+1. In [Zero Trust ↗︎](https://dash.cloudflare.com/one), go to **Traffic controls** > **Traffic settings**.
 2. Under **Proxy and inspection**, find the **Configure time-to-live for DNS resolution** section.
 3. Enter a value in seconds (between 60 and 36,000).
 4. Select **Save**.
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+Set the account-level maximum TTL, in seconds, with [`cf zero-trust gateway configurations edit`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-configurations-edit):
+
+```sh
+cf zero-trust gateway configurations edit --settings-max-ttl-secs 3600
+```
+
+To check the current value, run `cf zero-trust gateway configurations get` and review `settings.max_ttl_secs`.
 
 ```sh
 curl --request PUT \
@@ -72,6 +82,31 @@ Each [DNS location](https://developers.cloudflare.com/cloudflare-one/traffic-con
    - **Do not set max value** - disables the TTL cap for this location.
    - **Custom** - enter a TTL value in seconds.
 5. Select **Save**.
+
+1) Get the current settings of the location:
+
+   ```sh
+   cf zero-trust gateway locations get <LOCATION_ID>
+   ```
+
+   To find the location ID, run `cf zero-trust gateway locations list`.
+2) Set the maximum TTL mode with [`cf zero-trust gateway locations update`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-locations-update). For example, to override the account-level value:
+
+   ```sh
+   cf zero-trust gateway locations update <LOCATION_ID> \
+     --name "<LOCATION_NAME>" \
+     --networks '[{"network":"<SOURCE_NETWORK>"}]' \
+     --ecs-support <ECS_SUPPORT> \
+     --dns64-enabled <DNS64_ENABLED> \
+     --max-ttl-mode override \
+     --max-ttl-ttl-secs 3600
+   ```
+
+   - `--networks`, `--ecs-support`, and `--dns64-enabled`: The location's current `networks`, `ecs_support`, and `dns64_enabled` values from step 1 ( `true` or `false` for the last two).
+   - `--max-ttl-mode`: `inherit`, `disabled`, or `override`.
+   - `--max-ttl-ttl-secs`: The custom TTL value in seconds. Required for `override`, and must be omitted for `inherit` and `disabled`.
+
+   `locations update` requires `--name`. It also clears `--networks` and resets `--ecs-support` and `--dns64-enabled` to `false` if you omit them, so pass their current values from step 1. Endpoint settings that you omit are kept.
 
 ```sh
 # Inherit account-level setting (default)
@@ -133,5 +168,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/dns-policies/maximum-dns-ttl/#page","headline":"Maximum DNS TTL","description":"Set a maximum time-to-live (TTL) for DNS responses returned by Gateway to ensure policy changes propagate faster.","url":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/dns-policies/maximum-dns-ttl/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/dns-policies/maximum-dns-ttl/og.png?v=c3ef561fd227d0ee","dateModified":"2026-10-12","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/dns-policies/maximum-dns-ttl/#page","headline":"Maximum DNS TTL","description":"Set a maximum time-to-live (TTL) for DNS responses returned by Gateway to ensure policy changes propagate faster.","url":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/dns-policies/maximum-dns-ttl/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/dns-policies/maximum-dns-ttl/og.png?v=c3ef561fd227d0ee","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

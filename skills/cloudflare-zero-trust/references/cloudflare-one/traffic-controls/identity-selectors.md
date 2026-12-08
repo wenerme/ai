@@ -116,7 +116,7 @@ Other policies
 
 </details>
 
-To force Gateway to match all email address variants, go to **Traffic policies** > **Traffic settings** > **Policy settings** and turn on **Match extended email addresses**. This setting applies to all firewall, egress, and resolver policies.
+To force Gateway to match all email address variants, go to **Traffic controls** > **Traffic settings** > **Policy settings** and turn on **Match extended email addresses**. This setting applies to all firewall, egress, and resolver policies. With the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/), run `cf zero-trust gateway configurations edit --settings-extended-email-matching-enabled true`.
 
 ## Identity-based selectors
 

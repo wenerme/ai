@@ -27,24 +27,28 @@ First, you must determine which value stream you want to use in the reporting.
 To request the configured value streams for a group, run:
 
 ```graphql
-group(fullPath: "your-group-path") {
-  valueStreams {
-    nodes {
-      id
-      name
+query {
+  group(fullPath: "your-group-path") {
+    valueStreams {
+      nodes {
+        id
+        name
+      }
     }
   }
 }
 ```
 
-Similarly, to request metrics for a project, run:
+Similarly, to request the configured value streams for a project, run:
 
 ```graphql
-project(fullPath: "your-project-path") {
-  valueStreams {
-    nodes {
-      id
-      name
+query {
+  project(fullPath: "your-project-path") {
+    valueStreams {
+      nodes {
+        id
+        name
+      }
     }
   }
 }
@@ -55,12 +59,14 @@ project(fullPath: "your-project-path") {
 To request metrics for stages of a value stream, run:
 
 ```graphql
-group(fullPath: "your-group-path") {
-  valueStreams(id: "your-value-stream-id") {
-    nodes {
-      stages {
-        id
-        name
+query {
+  group(fullPath: "your-group-path") {
+    valueStreams(id: "your-value-stream-id") {
+      nodes {
+        stages {
+          id
+          name
+        }
       }
     }
   }
@@ -76,24 +82,26 @@ Depending on how you want to consume the data, you can request metrics for one s
 Requesting metrics for the stage:
 
 ```graphql
-group(fullPath: "your-group-path") {
-  valueStreams(id: "your-value-stream-id") {
-    nodes {
-      stages(id: "your-stage-id") {
-        id
-        name
-        metrics(timeframe: { start: "2024-03-01", end: "2024-03-31" }) {
-          average {
-            value
-            unit
-          }
-          median {
-            value
-            unit
-          }
-          count {
-            value
-            unit
+query {
+  group(fullPath: "your-group-path") {
+    valueStreams(id: "your-value-stream-id") {
+      nodes {
+        stages(id: "your-stage-id") {
+          id
+          name
+          metrics(timeframe: { start: "2024-03-01", end: "2024-03-31" }) {
+            average {
+              value
+              unit
+            }
+            median {
+              value
+              unit
+            }
+            count {
+              value
+              unit
+            }
           }
         }
       }
@@ -116,28 +124,30 @@ The `metrics` node supports additional filtering options:
 Example request with filters:
 
 ```graphql
-group(fullPath: "your-group-path") {
-  valueStreams(id: "your-value-stream-id") {
-    nodes {
-      stages(id: "your-stage-id") {
-        id
-        name
-        metrics(
-          labelNames: ["backend"],
-          milestoneTitle: "17.0",
-          timeframe: { start: "2024-03-01", end: "2024-03-31" }
-        ) {
-          average {
-            value
-            unit
-          }
-          median {
-            value
-            unit
-          }
-          count {
-            value
-            unit
+query {
+  group(fullPath: "your-group-path") {
+    valueStreams(id: "your-value-stream-id") {
+      nodes {
+        stages(id: "your-stage-id") {
+          id
+          name
+          metrics(
+            labelNames: ["backend"],
+            milestoneTitle: "17.0",
+            timeframe: { start: "2024-03-01", end: "2024-03-31" }
+          ) {
+            average {
+              value
+              unit
+            }
+            median {
+              value
+              unit
+            }
+            count {
+              value
+              unit
+            }
           }
         }
       }

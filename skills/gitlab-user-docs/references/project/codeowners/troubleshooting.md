@@ -15,10 +15,6 @@ For more information about how the Code Owners feature handles errors, see [erro
 - [Enabled on GitLab.com](https://gitlab.com/gitlab-org/gitlab/-/issues/524437) in GitLab 18.1.
 - [Generally available](https://gitlab.com/gitlab-org/gitlab/-/issues/549626) in GitLab 18.2. Feature flag `accessible_code_owners_validation` removed.
 
-> [!flag]
-> The availability of this feature is controlled by a feature flag.
-> For more information, see the history.
-
 When viewing a [`CODEOWNERS` file](_index.md#codeowners-file), GitLab runs
 validations to help you find syntax and permission issues. If no syntax issues
 are found, GitLab:

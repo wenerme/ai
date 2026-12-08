@@ -19,7 +19,7 @@ While OpenSSH uses a restricted shell approach, `gitlab-sshd`:
 
 For more details about the implementation, see [the blog post](https://about.gitlab.com/blog/why-we-have-implemented-our-own-sshd-solution-on-gitlab-sass/).
 
-If you are considering switching from OpenSSH to `gitlab-sshd`, consider:
+Before you switch from OpenSSH to `gitlab-sshd`, consider:
 
 - PROXY protocol: `gitlab-sshd` supports the PROXY protocol, allowing it to run behind proxy
   servers like HAProxy. This feature is not enabled by default but [can be enabled](#proxy-protocol-support).
@@ -72,16 +72,16 @@ run on privileged port numbers lower than 1024. This means users must
 access Git with the `gitlab-sshd` port, or use a load balancer that
 directs SSH traffic to the `gitlab-sshd` port to hide this.
 
-Users may see host key warnings because the newly-generated host keys
+Users might see host key warnings because the newly generated host keys
 differ from the OpenSSH host keys. Consider disabling host key
 generation and copying the existing OpenSSH host keys into
 `/var/opt/gitlab/gitlab-sshd` if this is an issue.
 
 ### Helm chart (Kubernetes)
 
-The following instructions switch OpenSSH in favor of `gitlab-sshd`:
+The following instructions replace OpenSSH with `gitlab-sshd`:
 
-1. Set the `gitlab-shell` charts `sshDaemon` option to
+1. Set the `sshDaemon` option of the `gitlab-shell` chart to
    [`gitlab-sshd`](https://docs.gitlab.com/charts/charts/gitlab/gitlab-shell/#installation-command-line-options).
    For example:
 
@@ -106,9 +106,8 @@ You can [configure different ports in the Helm chart](https://docs.gitlab.com/ch
 
 By default, the instance configuration page (`/help/instance_configuration`) shows
 the fingerprints of the SSH host keys in `/etc/ssh`.
-If your SSH server uses host keys from a different directory, for example when
-`gitlab-sshd` serves Git over SSH, these fingerprints do not match the host keys
-that the SSH server serves.
+If your SSH server uses host keys from a different directory, these fingerprints
+do not match the host keys that the SSH server serves.
 
 To display the correct host key fingerprints on a self-compiled installation:
 

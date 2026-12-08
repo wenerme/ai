@@ -55,6 +55,38 @@ For help determining which data center to select for a packet capture, go to [ht
 
 The **Network packet captures** page displays a list of captures.
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Magic Firewall Packet Captures - Write PCAPs API** permission.
+
+1. Create a JSON file with the capture request. The following example requests a sample capture. Use `"type": "simple"` for sample captures.
+
+   *pcap.jsonjson*
+
+
+
+   ```json
+   {
+   	"type": "simple",
+   	"system": "magic-transit",
+   	"time_limit": 300,
+   	"packet_limit": 10000,
+   	"filter_v1": {
+   		"source_address": "192.0.2.1",
+   		"destination_address": "198.51.100.1",
+   		"destination_port": 80,
+   		"protocol": 6
+   	}
+   }
+   ```
+
+   For a full capture, set `type` to `full` and add `byte_limit`, `colo`, and `destination_conf` with the URI of a [validated bucket](https://developers.cloudflare.com/cloudflare-one/insights/network-visibility/diagnostics/buckets/). Leave `filter_v1` empty ( `{}`) to collect all packets without any filtering.
+2. Start the capture with `cf magic-transit pcaps create`:
+
+   ```sh
+   cf magic-transit pcaps create --body @pcap.json
+   ```
+
+   Note the `id` in the output. While the capture is in progress, its `status` is `pending`.
+
 The PCAPs API needs both `system` and `type` to be specified to start a capture. A PCAP's `system` is the product or logical subsystem where packets are captured, and a PCAP's `type` is how the captured packets are built into a PCAP file.
 
 Currently, you can only send one collect request per minute for sample PCAPs, and you can only have one running or pending full PCAP at a time.
@@ -193,6 +225,12 @@ The response is a JSON body that contains the details of the job running to buil
 2. Go to the **Diagnostics** tab.
 3. Locate your capture under **Network packet captures**.
 
+Get the capture by its ID and review the `status` field:
+
+```sh
+cf magic-transit pcaps get <PCAP_ID>
+```
+
 To check the status of a running job, send a request to the endpoint and specify the PCAP identifier. The PCAP identifier is received in the response of a collect request as shown in the previous step.
 
 ```bash
@@ -245,6 +283,14 @@ After your request finishes processing, you can download your packet captures.
 
 Packet captures are available to download when the **Status** displays **Success**.
 
+Download a sample capture after its `status` is `success`:
+
+```sh
+cf magic-transit pcaps download get <PCAP_ID> > download.pcap
+```
+
+For full captures, download the files from the bucket specified in `destination_conf`.
+
 Full captures can produce multiple PCAP files per capture because the capture can run across multiple machines at the data center. To merge these into a single file for analysis, refer to [Wireshark's mergecap documentation ↗︎](https://www.wireshark.org/docs/man-pages/mergecap.html).
 
 **Full PCAPs**
@@ -268,6 +314,12 @@ curl https://api.cloudflare.com/client/v4/accounts/{account_id}/pcaps/{pcap_id}/
 2. Go to the **Diagnostics** tab.
 
 The list of packet captures associated with your account displays under **Network packet captures**.
+
+List up to 50 completed and ongoing capture requests:
+
+```sh
+cf magic-transit pcaps list
+```
 
 To view a list of sent requests, use the following command:
 
@@ -312,5 +364,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/insights/network-visibility/diagnostics/packet-captures/#page","headline":"Packet captures","description":"Request, monitor, and download packet captures to diagnose network issues.","url":"https://developers.cloudflare.com/cloudflare-one/insights/network-visibility/diagnostics/packet-captures/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/insights/network-visibility/diagnostics/packet-captures/og.png?v=33f7f9f2cb22b410","dateModified":"2026-04-29","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Debugging"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/insights/network-visibility/diagnostics/packet-captures/#page","headline":"Packet captures","description":"Request, monitor, and download packet captures to diagnose network issues.","url":"https://developers.cloudflare.com/cloudflare-one/insights/network-visibility/diagnostics/packet-captures/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/insights/network-visibility/diagnostics/packet-captures/og.png?v=33f7f9f2cb22b410","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Debugging"]}
 ```

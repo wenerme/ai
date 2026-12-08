@@ -58,6 +58,18 @@ The Code Review Flow is available in the GitLab UI and through the REST API.
 Code Review Flow runs as a service account, which affects how its usage is billed.
 For more information, see [billing subjects for credit usage](../../../../../subscriptions/gitlab_credits.md#billing-subjects-for-credit-usage).
 
+### Review requests
+
+Code Review Flow starts when you request a review.
+If [automatic reviews](#automatic-reviews) are turned on, the flow can also start when you create a merge request, mark it ready, or push new commits.
+
+Only human users can request a review, either directly or through a flow they start.
+If a service account or bot requests a review on its own, no review starts, and no message explains why.
+If the author of a merge request is a service account or bot, the merge request does not get an automatic review.
+
+Code Review Flow does not use automations.
+You cannot create one, and none appears in  > .
+
 ### Request a review in the GitLab UI
 
 - Using a flow in a GitLab Duo Agentic Chat conversation [introduced](https://gitlab.com/groups/gitlab-org/-/work_items/20484) in GitLab 19.2 [with a feature flag](../../../../../administration/feature_flags/_index.md) named `agentic_foundational_flow_tool`. Enabled by default.

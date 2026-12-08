@@ -19,6 +19,19 @@ image: https://developers.cloudflare.com/api-shield/changelog/og.png?v=2e89db0c0
 
 [Subscribe to RSS](https://developers.cloudflare.com/changelog/rss/api-shield.xml)
 
+## 2026-12-07
+
+
+**Investigate learned schema violations with Schema analytics (beta)**
+
+Schema analytics is now available in beta for API Shield. You can inspect requests that violate automatically learned schema for a saved operation before enforcing schema validation.
+
+In **Web Assets** > **Operations**, open the details view for a saved operation to explore **Schema analytics**. You can track daily violation percentages, inspect observed violations grouped by request field and constraint alongside the current learned schema, and filter sampled request examples by field or constraint.
+
+Schema analytics is currently in beta and is read-only. Counts and request examples are estimates based on sampled data and include only violations against the automatically learned schema.
+
+For more information about schema learning and reviewing detections, refer to [Learn request schemas](https://developers.cloudflare.com/api-shield/management-and-monitoring/endpoint-management/schema-learning/) and [Analyze profile detections](https://developers.cloudflare.com/waf/detections/application-profiles/analyze-profile-detections/).
+
 ## 2026-11-11
 
 

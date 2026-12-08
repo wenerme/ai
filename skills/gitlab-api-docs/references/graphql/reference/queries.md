@@ -1800,7 +1800,7 @@ Get multiple package metadata advisories. This field is a [connection](objects.m
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `createdAfter` | [`ISO8601DateTime`](scalars.md#iso8601datetime) | Filter advisories created after the datetime. |
-| `identifiers` | [`[String!]!`](scalars.md#string) | Array of advisory identifiers. |
+| `identifiers` | [`[String!]!`](scalars.md#string) | Array of advisory identifiers. Maximum is 50. |
 | `updatedAfter` | [`ISO8601DateTime`](scalars.md#iso8601datetime) | Filter advisories updated after the datetime. |
 
 ## `packageMetadataAdvisory`
@@ -1819,6 +1819,16 @@ Get a package metadata advisory.
 | ---- | ---- | ----------- |
 | `id` | [`PackageMetadataAdvisoryID`](scalars.md#packagemetadataadvisoryid) | Global ID of the advisory. |
 | `identifier` | [`String`](scalars.md#string) | Identifier of the advisory. |
+
+## `packageMetadataAdvisorySyncStatus`
+
+- Status: Experiment
+
+- Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.
+
+Get the advisory sync status of the instance for each package type. Returns `null` if the `pm_advisory_graphql` feature flag is disabled or the instance has no Ultimate license.
+
+**Returns:** [`PackageMetadataAdvisorySyncStatus`](objects.md#packagemetadataadvisorysyncstatus)
 
 ## `pipelineExecutionSchedulePolicyTestRun`
 

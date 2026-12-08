@@ -60,9 +60,21 @@ flowchart TD
 
 To begin quarantining downloaded files, turn on file sandboxing:
 
-1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Traffic settings**.
+1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Traffic settings**.
 2. In **Policy settings**, turn on **Open previously unseen files in a sandbox environment**.
 3. (Optional) To block requests containing [non-scannable files](#non-scannable-files), select **Block requests for files that cannot be scanned**.
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+Turn on file sandboxing with [`cf zero-trust gateway configurations edit`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-configurations-edit):
+
+```sh
+cf zero-trust gateway configurations edit \
+  --settings-sandbox-enabled true \
+  --settings-sandbox-fallback-action block
+```
+
+`--settings-sandbox-fallback-action`: `block` to block requests containing [non-scannable files](#non-scannable-files), or `allow` to allow them.
 
 You can now create [Quarantine HTTP policies](https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/#quarantine) to determine what files to scan in the sandbox.
 
@@ -70,7 +82,7 @@ You can now create [Quarantine HTTP policies](https://developers.cloudflare.com/
 
 To test if file sandboxing is working, you can create a Quarantine policy that matches the [Cloudflare Sandbox Test ↗︎](https://sandbox.cloudflaredemos.com/):
 
-1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Firewall policies** > **HTTP**.
+1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Firewall policies** > **HTTP**.
 2. Select **Add a policy**.
 3. Add the following expression:
 
@@ -80,6 +92,22 @@ To test if file sandboxing is working, you can create a Quarantine policy that m
 4. In **Sandbox file types**, select *ZIP Archive (zip)*.
 5. From a device [connected to your Zero Trust organization](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/), open a browser and go to the [Cloudflare Sandbox Test ↗︎](https://sandbox.cloudflaredemos.com/).
 6. Select **Download Test File**.
+
+1) Create the Quarantine policy with [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create):
+
+   ```sh
+   cf zero-trust gateway rules create \
+     --name "Sandbox test" \
+     --enabled true \
+     --action quarantine \
+     --filters http \
+     --traffic 'http.request.host == "sandbox.cloudflaredemos.com"' \
+     --rule-settings-quarantine-file-types zip
+   ```
+
+   `--rule-settings-quarantine-file-types` sets the **Sandbox file types**. To sandbox more than one file type, separate the values with spaces.
+2) From a device [connected to your Zero Trust organization](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/), open a browser and go to the [Cloudflare Sandbox Test ↗︎](https://sandbox.cloudflaredemos.com/).
+3) Select **Download Test File**.
 
 Gateway will quarantine and scan the file, display an interstitial status page in the browser, then release the file for download.
 
@@ -133,5 +161,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/file-sandboxing/#page","headline":"File sandboxing","description":"How File sandboxing works in Gateway.","url":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/file-sandboxing/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/file-sandboxing/og.png?v=fa888ec90b5285bf","dateModified":"2026-10-12","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/file-sandboxing/#page","headline":"File sandboxing","description":"How File sandboxing works in Gateway.","url":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/file-sandboxing/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/file-sandboxing/og.png?v=fa888ec90b5285bf","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

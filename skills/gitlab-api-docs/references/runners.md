@@ -949,11 +949,11 @@ POST /runners
 | `description`      | string       | no       | Description of the runner |
 | `info`             | hash         | no       | Runner's metadata. You can include `name`, `version`, `revision`, `platform`, and `architecture`, but only `version`, `platform`, and `architecture` are displayed in the **Admin** area of the UI |
 | `active`           | boolean      | no       | Deprecated: Use `paused` instead. Specifies if the runner is allowed to receive new jobs |
-| `paused`           | boolean      | no       | Specifies if the runner should ignore new jobs |
-| `locked`           | boolean      | no       | Specifies if the runner should be locked for the current project |
-| `run_untagged`     | boolean      | no       | Specifies if the runner should handle untagged jobs |
+| `paused`           | boolean      | no       | Specifies if the runner should ignore new jobs. Default is `false`. |
+| `locked`           | boolean      | no       | Specifies if the runner should be locked for the current project. Default is `false`. |
+| `run_untagged`     | boolean      | no       | Specifies if the runner should handle untagged jobs. Default is `true`, even when you set `tag_list`. To run only tagged jobs, set to `false`. |
 | `tag_list`         | string array | no       | A list of runner tags |
-| `access_level`     | string       | no       | The access level of the runner; `not_protected` or `ref_protected` |
+| `access_level`     | string       | no       | The access level of the runner. Possible values: `not_protected` or `ref_protected`. Default is `not_protected`. |
 | `maximum_timeout`  | integer      | no       | Maximum timeout that limits the amount of time (in seconds) that runners can run jobs |
 | `maintainer_note`  | string       | no       | [Deprecated](https://gitlab.com/gitlab-org/gitlab/-/issues/350730), see `maintenance_note` |
 | `maintenance_note` | string       | no       | Free-form maintenance notes for the runner (1024 characters) |

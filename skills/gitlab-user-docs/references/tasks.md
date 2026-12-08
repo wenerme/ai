@@ -221,6 +221,10 @@ Prerequisites:
   - Be the author of the task and have the Guest, Reporter, Developer, or Maintainer role for the project.
   - Have the Planner or Owner role for the project.
 
+> [!warning]
+> Deleting a task is permanent and cannot be reversed.
+> In GitLab Ultimate, the audit event for the deletion is available only through [audit event streaming](compliance/audit_event_streaming.md).
+
 To delete a task:
 
 1. In the top bar, select **Search or go to** and find your project.

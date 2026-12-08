@@ -142,7 +142,7 @@ Prerequisites:
 
 ### Known limitations
 
-- The progress report only shows the amount of vulnerabilities that are eligable for resolution.
+- The progress report only shows the number of vulnerabilities that are eligible for resolution.
   If you select 10 vulnerabilities and three are eligible, the progress report only reports three.
 - Only one run of each flow can be active in a project at a time.
   The run belongs to the project, so a run started by another user also blocks a new run.

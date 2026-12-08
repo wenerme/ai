@@ -311,6 +311,13 @@ Prerequisites:
 
 - You must have the Owner role for a group.
 - If a group contains any projects, owners must be [allowed to delete projects](../../administration/settings/visibility_and_access_controls.md#restrict-project-deletion-to-administrators).
+- For a top-level group, no projects in the group or its subgroups can contain npm packages
+  scoped to the group path.
+  For example, for a group with the path `my-org`,
+  you must first [delete](../packages/package_registry/reduce_package_registry_storage.md#delete-a-package)
+  any `@my-org/package-name` packages.
+  Scheduling a group for deletion can change the group path,
+  and you cannot change the path of a group that contains these packages.
 
 To delete a group and its contents:
 

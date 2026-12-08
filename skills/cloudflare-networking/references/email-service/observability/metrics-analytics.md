@@ -147,13 +147,28 @@ The following are common GraphQL queries that you can use to retrieve informatio
 
 The [account-wide sending operations](#account-wide-sending-operations) example uses the variable `$accountTag` instead, which should be set to your Cloudflare account ID.
 
-Set `$start` and `$end` to dates in `YYYY-MM-DD` format. Both dates must fall within the past 31 days, the period for which metrics are retained.
+The format required for `$start` and `$end` depends on the variable type declared by each query. Both values must fall within the past 31 days, the retention window enforced across all Email Service datasets:
+
+- **Queries declaring `$start: Date!, $end: Date!`**: Pass dates in `YYYY-MM-DD` format (for example, `2026-03-01`). Timestamps are rejected for `Date` variables.
+- **Queries declaring `$start: Time!, $end: Time!`**: Pass ISO 8601 / RFC 3339 timestamps in `YYYY-MM-DDTHH:MM:SSZ` format (for example, `2026-03-01T00:00:00Z`). Bare dates without a time component are rejected for `Time` variables.
+
+*Variables (Date)json*
 
 ```json
 {
 	"zoneTag": "<YOUR_ZONE_ID>",
 	"start": "<START_DATE>",
 	"end": "<END_DATE>"
+}
+```
+
+*Variables (Time)json*
+
+```json
+{
+	"zoneTag": "<YOUR_ZONE_ID>",
+	"start": "<START_DATETIME>",
+	"end": "<END_DATETIME>"
 }
 ```
 
@@ -206,6 +221,16 @@ query EmailSendingByAccount($accountTag: string!, $start: Date!, $end: Date!) {
 }
 ```
 
+*Variablesjson*
+
+```json
+{
+	"accountTag": "<YOUR_ACCOUNT_ID>",
+	"start": "<START_DATE>",
+	"end": "<END_DATE>"
+}
+```
+
 #### Delivery failure analysis
 
 To investigate delivery failure causes for a specific date range, grouped by `errorCause` and `sendingDomain`:
@@ -233,7 +258,7 @@ query EmailDeliveryFailures($zoneTag: string!, $start: Date!, $end: Date!) {
 
 #### Hourly volume
 
-To query email sending volume grouped by hour, useful for identifying traffic patterns:
+To query email sending volume grouped by hour, useful for identifying traffic patterns, filter by `datetimeHour` (`Time!` timestamps in `YYYY-MM-DDTHH:MM:SSZ` format):
 
 ```graphql
 query EmailSendingHourlyVolume($zoneTag: string!, $start: Time!, $end: Time!) {
@@ -255,9 +280,19 @@ query EmailSendingHourlyVolume($zoneTag: string!, $start: Time!, $end: Time!) {
 }
 ```
 
+*Variablesjson*
+
+```json
+{
+	"zoneTag": "<YOUR_ZONE_ID>",
+	"start": "<START_DATETIME>",
+	"end": "<END_DATETIME>"
+}
+```
+
 #### Individual email events
 
-To query individual email events for troubleshooting specific delivery issues. This uses the `emailSendingAdaptive` dataset and filters by `datetime` (Time type):
+To query individual email events for troubleshooting specific delivery issues, use the `emailSendingAdaptive` dataset and filter by `datetime` (`Time!` timestamps in `YYYY-MM-DDTHH:MM:SSZ` format):
 
 ```graphql
 query RecentEmailEvents($zoneTag: string!, $start: Time!, $end: Time!) {
@@ -285,6 +320,16 @@ query RecentEmailEvents($zoneTag: string!, $start: Time!, $end: Time!) {
 			}
 		}
 	}
+}
+```
+
+*Variablesjson*
+
+```json
+{
+	"zoneTag": "<YOUR_ZONE_ID>",
+	"start": "<START_DATETIME>",
+	"end": "<END_DATETIME>"
 }
 ```
 
@@ -364,7 +409,7 @@ query EmailRoutingRuleActivity($zoneTag: string!, $start: Date!, $end: Date!) {
 
 #### Individual routing events
 
-To query individual routing events for troubleshooting:
+To query individual routing events for troubleshooting, use the `emailRoutingAdaptive` dataset and filter by `datetime` (`Time!` timestamps in `YYYY-MM-DDTHH:MM:SSZ` format):
 
 ```graphql
 query RecentRoutingEvents($zoneTag: string!, $start: Time!, $end: Time!) {
@@ -394,9 +439,19 @@ query RecentRoutingEvents($zoneTag: string!, $start: Time!, $end: Time!) {
 }
 ```
 
+*Variablesjson*
+
+```json
+{
+	"zoneTag": "<YOUR_ZONE_ID>",
+	"start": "<START_DATETIME>",
+	"end": "<END_DATETIME>"
+}
+```
+
 Note
 
-The `*AdaptiveGroups` datasets use `Date` type filters (`date_geq`, `date_leq`) for day-level filtering, or `Time` type filters (`datetimeHour_geq`, etc.) for finer granularity. The `*Adaptive` (events) datasets use `Time` type filters (`datetime_geq`, `datetime_leq`), for example `"2024-07-15T00:00:00Z"`.
+The `*AdaptiveGroups` datasets support `Date` type filters (`date_geq`, `date_leq`, in `YYYY-MM-DD` format such as `2026-03-01`) for day-level filtering, and `Time` type filters (`datetimeHour_geq`, `datetime_geq`, and similar, in ISO 8601 / RFC 3339 format such as `2026-03-01T00:00:00Z`) for finer granularity. The `*Adaptive` (events) datasets use `Time` type filters (`datetime_geq`, `datetime_leq`). All five datasets retain metrics for 31 days.
 
 ## Next steps
 
@@ -413,5 +468,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/email-service/observability/metrics-analytics/#page","headline":"Metrics and analytics","description":"Query Email Service sending metrics and delivery rates via the dashboard or GraphQL Analytics API.","url":"https://developers.cloudflare.com/email-service/observability/metrics-analytics/","inLanguage":"en","image":"https://developers.cloudflare.com/email-service/observability/metrics-analytics/og.png?v=4e1595332f3d6f1f","dateModified":"2026-11-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/email-service/observability/metrics-analytics/#page","headline":"Metrics and analytics","description":"Query Email Service sending metrics and delivery rates via the dashboard or GraphQL Analytics API.","url":"https://developers.cloudflare.com/email-service/observability/metrics-analytics/","inLanguage":"en","image":"https://developers.cloudflare.com/email-service/observability/metrics-analytics/og.png?v=4e1595332f3d6f1f","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

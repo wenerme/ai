@@ -62,7 +62,7 @@ query {
 
 The query returns the following output:
 
-```graphql
+```json
 {
   "data": {
     "group": {
@@ -126,7 +126,7 @@ query {
 
 The query returns the following output:
 
-```graphql
+```json
 {
   "data": {
     "group": {
@@ -326,7 +326,7 @@ query {
 
 The query returns the following output:
 
-```graphql
+```json
 {
   "data": {
     "group": {
@@ -433,7 +433,7 @@ query {
 
 The query returns the following output:
 
-```graphql
+```json
 {
   "data": {
     "group": {
@@ -536,7 +536,7 @@ query {
 
 The query returns the following output:
 
-```graphql
+```json
 {
   "data": {
     "group": {
@@ -552,7 +552,7 @@ The query returns the following output:
         "duoUsedCount": 714
       }
     }
-  },
+  }
 }
 ```
 
