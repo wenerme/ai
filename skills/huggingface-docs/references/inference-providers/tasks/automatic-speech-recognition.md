@@ -38,7 +38,7 @@ hf models ls --warm --pipeline-tag automatic-speech-recognition --sort trending_
 
 | Headers |   |    |
 | :--- | :--- | :--- |
-| **authorization** | _string_ | Authentication header in the form `'Bearer: hf_****'` when `hf_****` is a personal user access token with "Inference Providers" permission. You can generate one from [your settings page](https://huggingface.co/settings/tokens/new?ownUserPermissions=inference.serverless.write&tokenType=fineGrained). |
+| **authorization** | _string_ | Authentication header in the form `'Bearer hf_****'` when `hf_****` is a personal user access token with "Inference Providers" permission. You can generate one from [your settings page](https://huggingface.co/settings/tokens/new?ownUserPermissions=inference.serverless.write&tokenType=fineGrained). |
 
 | Payload |  |  |
 | :--- | :--- | :--- |
@@ -65,7 +65,7 @@ hf models ls --warm --pipeline-tag automatic-speech-recognition --sort trending_
 
 #### Response
 
-| Body |  |
+| Body |  |  |
 | :--- | :--- | :--- |
 | **text** | _string_ | The recognized text. |
 | **chunks** | _object[]_ | When returnTimestamps is enabled, chunks contains a list of audio chunks identified by the model. |

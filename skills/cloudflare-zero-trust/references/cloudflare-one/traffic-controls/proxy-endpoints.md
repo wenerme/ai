@@ -131,6 +131,60 @@ To add a <a href="#source-ip-endpoint">source IP endpoint</a>:
 
 </details>
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** and **Access: Apps and Policies Write** permissions.
+
+`cf zero-trust gateway proxy-endpoints create` only exposes `--kind` as a flag, so pass the endpoint details with `--body`.
+
+<details>
+
+<summary>
+
+Authorization endpoint
+
+</summary>
+
+To create an authorization endpoint:
+
+1. Create the proxy endpoint with <a href="https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-proxy-endpoints-create"><code>cf zero-trust gateway proxy-endpoints create</code></a>:
+
+   ```sh
+   cf zero-trust gateway proxy-endpoints create \
+     --body '{"name": "Identity proxy endpoint", "kind": "identity"}'
+   ```
+
+   Note the <code>subdomain</code> value in the output. You will use it to create the Access application.
+2. Create an Access application that associates the proxy endpoint with your <a href="https://developers.cloudflare.com/cloudflare-one/access-controls/policies/">Access policies</a>, using <a href="https://developers.cloudflare.com/cloudflare-one/access-controls/cli-commands/#cf-zero-trust-access-applications-create"><code>cf zero-trust access applications create</code></a>:
+
+   ```sh
+   cf zero-trust access applications create \
+     --body '{"domain": "<SUBDOMAIN>.proxy.cloudflare-gateway.com", "name": "Proxy Endpoint App", "session_duration": "12h", "type": "proxy_endpoint", "policies": [{"id": "<ACCESS_POLICY_ID>"}]}'
+   ```
+
+   Replace <code>&lt;SUBDOMAIN&gt;</code> with the subdomain from step 1 and <code>&lt;ACCESS_POLICY_ID&gt;</code> with the ID of an existing <a href="https://developers.cloudflare.com/cloudflare-one/access-controls/policies/">Access policy</a>.
+
+</details>
+
+<details>
+
+<summary>
+
+Source IP endpoint
+
+</summary>
+
+To create a source IP endpoint, run <a href="https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-proxy-endpoints-create"><code>cf zero-trust gateway proxy-endpoints create</code></a> with the source IP addresses of your devices in CIDR notation:
+
+```sh
+cf zero-trust gateway proxy-endpoints create \
+  --body '{"name": "Office proxy endpoint", "kind": "ip", "ips": ["192.0.2.0/24", "2001:db8::/32"]}'
+```
+
+Gateway limits the prefix length of source networks for proxy endpoints to <code>/8</code> for IPv4 networks and <code>/32</code> for IPv6 networks.
+
+The output includes the <code>subdomain</code> of the endpoint. Your Cloudflare proxy server domain is <code>&lt;SUBDOMAIN&gt;.proxy.cloudflare-gateway.com</code>.
+
+</details>
+
 <details>
 
 <summary>
@@ -325,6 +379,48 @@ To create a hosted PAC file:
    2. Follow the instructions in Cloudflare One to configure devices.
 6. Select **Create**.
 
+1) Write your PAC file. For example, the following PAC file sends traffic to a proxy endpoint, except for private IP addresses:
+
+   *proxy.pacjs*
+
+
+
+   ```js
+   function FindProxyForURL(url, host) {
+     // No proxy for private (RFC 1918) IP addresses (intranet sites)
+     if (
+       isInNet(dnsResolve(host), "10.0.0.0", "255.0.0.0") ||
+       isInNet(dnsResolve(host), "172.16.0.0", "255.240.0.0") ||
+       isInNet(dnsResolve(host), "192.168.0.0", "255.255.0.0")
+     ) {
+       return "DIRECT";
+     }
+     // Default proxy
+     return "HTTPS <SUBDOMAIN>.proxy.cloudflare-gateway.com:443";
+   }
+   ```
+
+   Replace `<SUBDOMAIN>` with the subdomain of your proxy endpoint. For more examples, refer to [PAC file best practices](https://developers.cloudflare.com/cloudflare-one/traffic-controls/proxy-endpoints/best-practices/).
+2) Create the hosted PAC file with [`cf zero-trust gateway pacfiles create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-pacfiles-create):
+
+   ```sh
+   cf zero-trust gateway pacfiles create \
+     --name "Office PAC file" \
+     --description "Route browser traffic to Gateway" \
+     --slug office-pac \
+     --contents @proxy.pac
+   ```
+
+   - `--contents`: The **PAC file JavaScript**, as a string or `@path/to/file.pac`.
+   - `--slug`: (Optional) The **URL slug**. If you omit it, Cloudflare generates one. The slug cannot be changed after creation.
+
+   The output includes the hosted PAC file `url`.
+3) To change the PAC file later, run `cf zero-trust gateway pacfiles update <PACFILE_ID> --name "<NAME>" --description "<DESCRIPTION>" --contents @proxy.pac`. `update` replaces the PAC file, so `--name`, `--description`, and `--contents` are required on every update.
+
+Note
+
+`cf` does not provide the PAC file templates or browser setup instructions that are available in the dashboard.
+
 Your hosted PAC file URL will be:
 
 ```txt
@@ -429,7 +525,15 @@ To get the domain of a proxy endpoint:
 2. Choose the proxy endpoint. Select **Edit**.
 3. In **Proxy Endpoint**, copy the domain.
 
-1) Use the [List proxy endpoints](https://developers.cloudflare.com/api/resources/zero_trust/subresources/gateway/subresources/proxy_endpoints/methods/list/) operation to get a list of your proxy endpoints and their details. For example:<details><summary>
+List your proxy endpoints with [`cf zero-trust gateway proxy-endpoints list`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-proxy-endpoints-list) and find the `subdomain` of the endpoint that you want to use:
+
+```sh
+cf zero-trust gateway proxy-endpoints list
+```
+
+The proxy endpoint's domain is `<SUBDOMAIN>.proxy.cloudflare-gateway.com`.
+
+1. Use the [List proxy endpoints](https://developers.cloudflare.com/api/resources/zero_trust/subresources/gateway/subresources/proxy_endpoints/methods/list/) operation to get a list of your proxy endpoints and their details. For example:<details><summary>
 
    Required API token permissions</summary>
 
@@ -461,8 +565,8 @@ At least one of the following <a href="https://developers.cloudflare.com/fundame
    }
    ```
 
-2) Find the proxy endpoint you want to use.
-3) Copy the value of the `subdomain` key.
+2. Find the proxy endpoint you want to use.
+3. Copy the value of the `subdomain` key.
 
 Using your proxy endpoint's domain, you can get the IP addresses assigned to the proxy endpoint:
 
@@ -540,6 +644,16 @@ You can modify proxy endpoint settings after creation.
 3. Select the three dots, then select **Configure**.
 4. Update the endpoint name or modify the allowed source IP addresses.
 5. Select **Save**.
+
+Update the endpoint name or the allowed source IP addresses with [`cf zero-trust gateway proxy-endpoints edit`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-proxy-endpoints-edit):
+
+```sh
+cf zero-trust gateway proxy-endpoints edit <PROXY_ENDPOINT_ID> \
+  --name "Office proxy endpoint" \
+  --ips 192.0.2.0/24 198.51.100.0/24
+```
+
+`--ips` replaces the list of allowed source IP addresses, so include every address that you want to keep. To get the endpoint ID, run `cf zero-trust gateway proxy-endpoints list`.
 
 ## Logs
 
@@ -625,5 +739,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/proxy-endpoints/#page","headline":"Proxy endpoints","description":"Proxy endpoints in Zero Trust networking.","url":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/proxy-endpoints/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/proxy-endpoints/og.png?v=dd16943525b64f64","dateModified":"2026-10-15","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["JavaScript"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/proxy-endpoints/#page","headline":"Proxy endpoints","description":"Proxy endpoints in Zero Trust networking.","url":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/proxy-endpoints/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/proxy-endpoints/og.png?v=dd16943525b64f64","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["JavaScript"]}
 ```

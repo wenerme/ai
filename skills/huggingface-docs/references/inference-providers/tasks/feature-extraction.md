@@ -2,6 +2,9 @@
 
 ## Feature Extraction
 
+> [!WARNING]
+> This page is deprecated. For creating and using embeddings, see the [Embeddings guide](https://huggingface.co/docs/inference-providers/guides/embeddings).
+
 Feature extraction is the task of converting a text into a vector (often called "embedding").
 
 Example applications:
@@ -38,7 +41,7 @@ hf models ls --warm --pipeline-tag feature-extraction --sort trending_score
 
 | Headers |   |    |
 | :--- | :--- | :--- |
-| **authorization** | _string_ | Authentication header in the form `'Bearer: hf_****'` when `hf_****` is a personal user access token with "Inference Providers" permission. You can generate one from [your settings page](https://huggingface.co/settings/tokens/new?ownUserPermissions=inference.serverless.write&tokenType=fineGrained). |
+| **authorization** | _string_ | Authentication header in the form `'Bearer hf_****'` when `hf_****` is a personal user access token with "Inference Providers" permission. You can generate one from [your settings page](https://huggingface.co/settings/tokens/new?ownUserPermissions=inference.serverless.write&tokenType=fineGrained). |
 
 | Payload |  |  |
 | :--- | :--- | :--- |
@@ -52,6 +55,6 @@ hf models ls --warm --pipeline-tag feature-extraction --sort trending_score
 
 #### Response
 
-| Body |  |
+| Body |  |  |
 | :--- | :--- | :--- |
 | **(array)** | _array[]_ | Output is an array of arrays. |

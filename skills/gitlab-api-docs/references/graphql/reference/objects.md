@@ -2386,6 +2386,7 @@ Artifact Registry an organization is activated for.
 | ---- | ---- | ----------- |
 | `createdAt` | [`Time`](scalars.md#time) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Timestamp the registry was provisioned, presented as the active-since date. `null` when the status is `unknown`. |
 | `id` | [`ID!`](scalars.md#id) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.5.Artifact Registry's UUID for the namespace mapped to the organization. Neither a GitLab namespace nor a GitLab global ID. Pass it as `resourceId` to the Artifact Registry role mutations. Present even when the status is `unknown`. |
+| `rpmSigningKey` | [`ArtifactRegistryRpmSigningKey`](#artifactregistryrpmsigningkey) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.RPM signing key of the namespace, read as the current user. Returns `null` when the `artifact_registry_go_debian_rpm` feature flag is disabled, when the status is `unknown`, when the ID is blank, `.`, `..`, or longer than 256 bytes, when Artifact Registry answers not found, or when Artifact Registry denies the current user access. Returns an error when Artifact Registry is unavailable, answers any other 4xx, or refuses the read because of the namespace state. Can be selected once per query.  <strong>Arguments for `rpmSigningKey`:</strong> <dl><dt>`id` ([`ID!`](scalars.md#id))</dt><dd>ID of the signing key in Artifact Registry.</dd></dl> |
 | `rpmSigningKeys` | [`ArtifactRegistryRpmSigningKeyConnection`](#artifactregistryrpmsigningkeyconnection) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.RPM signing keys of the namespace, in name order, read as the current user. Returns `null` when the `artifact_registry_go_debian_rpm` feature flag is disabled, when the status is `unknown`, when Artifact Registry cannot resolve the namespace, or when Artifact Registry refuses the read. Can be selected once per query. This field is a [connection](#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`. |
 | `slug` | [`String`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Registry slug, Artifact Registry's immutable identifier for the namespace. `null` when the status is `unknown`. |
 | `statistics` | [`ArtifactRegistryNamespaceStatistics`](#artifactregistrynamespacestatistics) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.5.Namespace-wide Artifact Registry statistics, read as the current user when this field is selected. `null` on any unresolved read, so an unavailable service or a drifted slug omits the figures rather than raising. The parent field returns `null` when the `artifact_registry_ui` feature flag is disabled, so this field is not reached. |
@@ -2973,6 +2974,8 @@ RPM signing key of an Artifact Registry namespace. RPM repositories select their
 | `fingerprint` | [`String!`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.OpenPGP v4 fingerprint of the signing key, as 40 uppercase hexadecimal characters. |
 | `id` | [`ID!`](scalars.md#id) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.ID of the signing key in Artifact Registry. |
 | `name` | [`String!`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Name of the signing key, unique among the RPM keys of the namespace. |
+| `publicKey` | [`String!`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.ASCII-armored OpenPGP public key of the signing key. |
+| `repositoriesCount` | [`Int!`](scalars.md#int) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Number of RPM repositories that select the key as primary or secondary. Includes deleted repositories until the purger removes them. The key cannot be deleted while the count is above zero. |
 
 ## `ArtifactRegistryRpmSigningKeyConnection`
 
@@ -6721,7 +6724,7 @@ Represents container virtual registry details.
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| `destroyContainerRegistryProtectionTagRule` | [`Boolean!`](scalars.md#boolean) | If `true`, the user can perform `destroy_container_registry_protection_tag_rule` on this resource. |
+| `destroyContainerRegistryProtectionTagRule` | [`Boolean!`](scalars.md#boolean) | If `true`, the user can perform `delete_container_registry_protection_tag_rule` on this resource. |
 
 ## `ContainerRegistryUpstreamWithRegistry`
 
@@ -14060,7 +14063,7 @@ Risk assessment for a merge request.
 | `criteriaFiles` | [`[MergeRequestRiskCriteriaFile!]!`](#mergerequestriskcriteriafile) | Criteria files that the assessment used, one for each layer. |
 | `duoWorkflowId` | [`Int`](scalars.md#int) | ID of the GitLab Duo workflow session that produced the assessment. |
 | `headSha` | [`String!`](scalars.md#string) | Head commit of the merge request when the assessment ran. |
-| `id` | [`MergeRequestsRiskAssessmentID!`](scalars.md#mergerequestsriskassessmentid) | ID of the assessment. |
+| `id` | [`GlobalID!`](scalars.md#globalid) | ID of the assessment. |
 | `riskLevel` | [`MergeRequestRiskLevel`](enums.md#mergerequestrisklevel) | Highest risk level of the assessed areas. Null until the assessment completes. |
 | `stale` | [`Boolean!`](scalars.md#boolean) | Whether the changes in the merge request differ from the ones that were assessed. A rebase that keeps the same changes does not make the assessment stale. |
 | `status` | [`MergeRequestRiskAssessmentStatus!`](enums.md#mergerequestriskassessmentstatus) | Status of the assessment. |
@@ -15884,6 +15887,7 @@ Represents a security advisory from package metadata sources.
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `advisoryXid` | [`String!`](scalars.md#string) | External ID of the advisory. |
+| `affectedPackages` | [`[PackageMetadataAffectedPackage!]!`](#packagemetadataaffectedpackage) | Packages that the advisory affects, with the affected versions and the fix. |
 | `createdAt` | [`Time!`](scalars.md#time) | Timestamp when the advisory was created. |
 | `cve` | [`String`](scalars.md#string) | CVE identifier if applicable. |
 | `cvssV2` | [`String`](scalars.md#string) | CVSS v2 vector string. |
@@ -15913,6 +15917,44 @@ Represents an identifier for a package metadata advisory.
 | `type` | [`String!`](scalars.md#string) | Type of identifier (for example, CVE, CWE, OSVDB, USN). |
 | `url` | [`String`](scalars.md#string) | URL of the identifier's documentation. |
 | `value` | [`String!`](scalars.md#string) | Value of the identifier, for matching purposes. |
+
+## `PackageMetadataAdvisorySync`
+
+Advisory sync of the instance for a package type.
+
+### `PackageMetadataAdvisorySync` fields {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `lastSyncedAt` | [`Time`](scalars.md#time) | Timestamp of the newest advisory data that the instance synced for the package type. Null when the instance has no synced advisory data for the package type, or a full sync is in progress. |
+| `purlType` | [`String!`](scalars.md#string) | Package URL (PURL) type, such as `npm`, `maven`, or `deb`. |
+| `status` | [`PackageMetadataAdvisorySyncState!`](enums.md#packagemetadataadvisorysyncstate) | Advisory sync state of the package type. |
+
+## `PackageMetadataAdvisorySyncStatus`
+
+Advisory sync status of the instance.
+
+### `PackageMetadataAdvisorySyncStatus` fields {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `purlTypes` | [`[PackageMetadataAdvisorySync!]!`](#packagemetadataadvisorysync) | Advisory sync of each package type that has advisory exports, sorted by package type.  <strong>Arguments for `purlTypes`:</strong> <dl><dt>`status` ([`[PackageMetadataAdvisorySyncState!]`](enums.md#packagemetadataadvisorysyncstate))</dt><dd>Return only the package types with these sync states. Maximum is 3.</dd></dl> |
+| `syncedRecently` | [`Boolean!`](scalars.md#boolean) | Indicates whether the newest advisory data of the enabled package types is at most 2 hours old. The advisory export runs every hour. False when no package type has synced data. |
+
+## `PackageMetadataAffectedPackage`
+
+Package that a security advisory affects, with the affected versions and the fix.
+
+### `PackageMetadataAffectedPackage` fields {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `affectedRange` | [`String!`](scalars.md#string) | Range of the affected versions of the package, such as `<8.0.0`. |
+| `distroVersion` | [`String`](scalars.md#string) | Operating system distribution of the affected package, such as `debian 12`. Null for packages that are not operating system packages. |
+| `fixedVersions` | [`[String!]`](scalars.md#string) | Versions of the package that fix the vulnerability. |
+| `packageName` | [`String!`](scalars.md#string) | Name of the affected package. |
+| `purlType` | [`String!`](scalars.md#string) | Package URL (PURL) type of the affected package, such as `npm`, `maven`, or `deb`. |
+| `solution` | [`String`](scalars.md#string) | Remediation for the affected package. |
 
 ## `PackagePermissions`
 
@@ -17162,10 +17204,11 @@ Catalogs available when creating a policy in the policy store.
 | ---- | ---- | ----------- |
 | `actions` | [`[PolicyStoreAction!]!`](#policystoreaction) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Actions available when creating a policy in the policy store. |
 | `impact` | [`GovernPolicyImpact`](#governpolicyimpact) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Impact of a policy before it is saved: the projects in its scope that violate its rules today. Available for an organization or a group. A project returns an error. Returns `null` when the current user cannot read the policies of the container. This field can be requested only once in any single query.  <strong>Arguments for `impact`:</strong> <dl><dt>`policyScope` ([`JSON`](scalars.md#json))</dt><dd>Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Authored scope of the policy. Mutually exclusive with scopeRego.</dd><dt>`rules` ([`[JSON!]!`](scalars.md#json))</dt><dd>Rules of the policy, at least one. No more than 1000 rules.</dd><dt>`scopeRego` ([`String`](scalars.md#string))</dt><dd>Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Rego expression scoping the policy. Mutually exclusive with policyScope.</dd></dl> |
-| `policies` | [`GovernPolicyConnection`](#governpolicyconnection) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Policies stored in the policy store for the organization, group, or project. For a group, organization-wide, ancestor, and descendant groups' policies are included. For a project, organization-wide policies and its ancestor groups' policies are included. Policies are not filtered by their scope. Only `first` and `after` are supported; page with `pageInfo.endCursor`. Cursor offsets are capped at 100000, so policies past that window cannot be paged. The `ids` argument cannot be combined with pagination arguments. Returns `null` when the current user cannot read the policies of the container. This field is a [connection](#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`.  <strong>Arguments for `policies`:</strong> <dl><dt>`ids` ([`[Int!]`](scalars.md#int))</dt><dd>Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Return only the policies with these IDs. Unknown IDs are ignored; an empty list returns no policies. Maximum is 1000 IDs.</dd><dt>`triggerType` ([`String`](scalars.md#string))</dt><dd>Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Return only the policies that respond to this trigger. Valid values are the ids in the policy store triggers catalog.</dd></dl> |
+| `policies` | [`GovernPolicyConnection`](#governpolicyconnection) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Policies stored in the policy store for the organization, group, or project. For a group, organization-wide, ancestor, and descendant groups' policies are included. For a project, organization-wide policies and its ancestor groups' policies are included. Policies are not filtered by their scope. Only `first` and `after` are supported; page with `pageInfo.endCursor`. Only the first 100000 policies can be paged. The `ids` argument cannot be combined with pagination arguments. Returns `null` when the current user cannot read the policies of the container. This field is a [connection](#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`.  <strong>Arguments for `policies`:</strong> <dl><dt>`ids` ([`[Int!]`](scalars.md#int))</dt><dd>Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Return only the policies with these IDs. Unknown IDs are ignored; an empty list returns no policies. Maximum is 1000 IDs.</dd><dt>`triggerType` ([`String`](scalars.md#string))</dt><dd>Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Return only the policies that respond to this trigger. Valid values are the ids in the policy store triggers catalog.</dd></dl> |
 | `policyEvaluations` | [`GovernPolicyEvaluationConnection`](#governpolicyevaluationconnection) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Recorded evaluations of the policies stored in the policy store for the organization, group, or project, newest first. For a group, evaluations of its own and descendant groups' policies are returned, plus evaluations of inherited policies recorded against the group's projects. Empty for a project. Pages are capped at 50 evaluations, because each evaluation carries an unpaginated list of violations. Returns `null` when the current user cannot read the policies of the container. This field is a [connection](#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`.  <strong>Arguments for `policyEvaluations`:</strong> <dl><dt>`evaluatedAfter` ([`Time`](scalars.md#time))</dt><dd>Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Return only the evaluations that ran at or after the given timestamp.</dd><dt>`evaluatedBefore` ([`Time`](scalars.md#time))</dt><dd>Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Return only the evaluations that ran at or before the given timestamp.</dd><dt>`mode` ([`GovernPolicyEvaluationMode`](enums.md#governpolicyevaluationmode))</dt><dd>Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Return only the evaluations that ran in the given enforcement mode.</dd><dt>`policyId` ([`Int`](scalars.md#int))</dt><dd>Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Return only the evaluations of the policy with the given ID.</dd><dt>`verdict` ([`GovernPolicyEvaluationVerdict`](enums.md#governpolicyevaluationverdict))</dt><dd>Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Return only the evaluations that produced the given verdict.</dd></dl> |
 | `rules` | [`[PolicyStoreRule!]!`](#policystorerule) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Rule kinds available when creating a policy in the policy store. |
-| `triggers` | [`[PolicyStoreTrigger!]!`](#policystoretrigger) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Triggers available when creating a policy in the policy store. |
+| `toolCallPresets` | [`[PolicyStoreToolCallPreset!]!`](#policystoretoolcallpreset) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Built-in AI tool call rules available when creating a policy on the `ai_agent.before_tool_call` trigger. |
+| `triggers` | [`[PolicyStoreTrigger!]!`](#policystoretrigger) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Triggers available when creating a policy in the policy store. Omits `ai_agent.before_tool_call` unless the `ai_agent_tool_call_policies` feature flag is enabled for the root group, or fully enabled for an organization. |
 
 ## `PolicyStoreAction`
 
@@ -17199,6 +17242,23 @@ Rule kind available when creating a policy in the policy store.
 | ---- | ---- | ----------- |
 | `id` | [`ID!`](scalars.md#id) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Identifier of the rule kind. |
 | `name` | [`String!`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Human-readable name of the rule kind. |
+
+## `PolicyStoreToolCallPreset`
+
+Built-in AI tool call rule available when creating a policy in the policy store.
+
+### `PolicyStoreToolCallPreset` fields {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `action` | [`String!`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Default action of the preset: `block` or `ask_user`. |
+| `description` | [`String!`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.What the preset matches. |
+| `enabled` | [`Boolean!`](scalars.md#boolean) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Indicates the preset is enabled by default. |
+| `id` | [`ID!`](scalars.md#id) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Stable identifier of the preset, kept as `preset_id` on rules created from it. |
+| `message` | [`String!`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Default message shown to the developer when the preset matches. |
+| `name` | [`String!`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Human-readable name of the preset. |
+| `target` | [`String!`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Kind of tool call the preset matches: `command`, `file`, or `mcp`. |
+| `value` | [`JSON!`](scalars.md#json) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Value of the `ai_tool_call_control` rule: its target, RE2 patterns, and file operations. |
 
 ## `PolicyStoreTrigger`
 
@@ -17283,7 +17343,7 @@ Representation of who is provided access to. For eg: User/Role/MemberRole.
 | `aiAgentIdentities` | [`AiAgentIdentityConnection`](#aiagentidentityconnection) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.External agents connected to the project through the GitLab CLI, most recently synced first. Returns none when the `ai_governance_sessions_api` feature flag is disabled. This field is a [connection](#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`.  <strong>Arguments for `aiAgentIdentities`:</strong> <dl><dt>`agentTypes` ([`[AiExternalAgentType!]`](enums.md#aiexternalagenttype))</dt><dd>Filter by agent types (maximum is 1000).</dd><dt>`status` ([`AiAgentIdentityStatus`](enums.md#aiagentidentitystatus))</dt><dd>Filter by status.</dd><dt>`userId` ([`UserID`](scalars.md#userid))</dt><dd>Filter to agents connected by the user with the given global ID.</dd></dl> |
 | `aiCatalogItem` | [`AiCatalogItem`](interfaces.md#aicatalogitem) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 18.5.AI Catalog item of the project.  <strong>Arguments for `aiCatalogItem`:</strong> <dl><dt>`id` ([`AiCatalogItemID!`](scalars.md#aicatalogitemid))</dt><dd>Global ID of the catalog item to find.</dd><dt>`showSoftDeleted` ([`Boolean`](scalars.md#boolean))</dt><dd>Whether to show the item if it has been soft-deleted. Defaults to `false`.</dd></dl> |
 | `aiCatalogItemConsumerForItem` | [`AiCatalogItemConsumer`](#aicatalogitemconsumer) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.0.AI Catalog item configuration for the given item in the project, including a configuration inherited from the project's top-level group. Inherited configurations are only included when the `ai_catalog_group_inherited_consumers` feature flag is enabled.  <strong>Arguments for `aiCatalogItemConsumerForItem`:</strong> <dl><dt>`id` ([`AiCatalogItemID!`](scalars.md#aicatalogitemid))</dt><dd>Global ID of the catalog item to return the configuration of.</dd><dt>`includeInherited` ([`Boolean`](scalars.md#boolean))</dt><dd>Include a configuration inherited from the project's top-level group, when the project has no configuration of its own. Defaults to `true`. Has no effect when the `ai_catalog_group_inherited_consumers` feature flag is disabled.</dd></dl> |
-| `aiCatalogItems` | [`AiCatalogItemConnection!`](#aicatalogitemconnection) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 18.6.AI Catalog items of the project. This field can be resolved for only one project in any single request. This field is a [connection](#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`.  <strong>Arguments for `aiCatalogItems`:</strong> <dl><dt>`allAvailable` ([`Boolean`](scalars.md#boolean))</dt><dd>Include public items from the AI Catalog.</dd><dt>`enabled` ([`Boolean`](scalars.md#boolean))</dt><dd>Include only items that are enabled or disabled in the project.</dd><dt>`itemTypes` ([`[AiCatalogItemType!]`](enums.md#aicatalogitemtype))</dt><dd>Types of items to retrieve.</dd><dt>`search` ([`String`](scalars.md#string))</dt><dd>Search items by name and description.</dd><dt>`sort` ([`AiCatalogItemsSort`](enums.md#aicatalogitemssort))</dt><dd>Sort order of items.</dd></dl> |
+| `aiCatalogItems` | [`AiCatalogItemConnection!`](#aicatalogitemconnection) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 18.6.AI Catalog items of the project. This field can be resolved for only one project in any single request. This field is a [connection](#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`.  <strong>Arguments for `aiCatalogItems`:</strong> <dl><dt>`allAvailable` ([`Boolean`](scalars.md#boolean))</dt><dd>Deprecated in GitLab 19.7. Use `managed`.</dd><dt>`enabled` ([`Boolean`](scalars.md#boolean))</dt><dd>Deprecated in GitLab 19.7. Use `enabledBy`.</dd><dt>`enabledBy` ([`[AiCatalogProjectItemEnabledBy!]`](enums.md#aicatalogprojectitemenabledby))</dt><dd>Return only items enabled in any of these ways, or not enabled at all when `NONE` is included. No filtering is applied when omitted or empty. Maximum is 1000 items.</dd><dt>`itemTypes` ([`[AiCatalogItemType!]`](enums.md#aicatalogitemtype))</dt><dd>Types of items to retrieve.</dd><dt>`managed` ([`Boolean`](scalars.md#boolean))</dt><dd>When `true`, return only items managed by the project. Otherwise, also include items from the AI Catalog that the project can enable.</dd><dt>`search` ([`String`](scalars.md#string))</dt><dd>Search items by name and description.</dd><dt>`sort` ([`AiCatalogItemsSort`](enums.md#aicatalogitemssort))</dt><dd>Sort order of items.</dd></dl> |
 | `aiFlowTriggers` | [`AiFlowTriggerTypeConnection`](#aiflowtriggertypeconnection) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 18.3.AI flow triggers of the project, including the triggers it inherits from its top-level group. This field can only be resolved for one project per request. This field is a [connection](#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`.  <strong>Arguments for `aiFlowTriggers`:</strong> <dl><dt>`active` ([`Boolean`](scalars.md#boolean))</dt><dd>Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.Filter AI flow triggers by whether they are active.</dd><dt>`eventType` ([`AiFlowTriggerEventType`](enums.md#aiflowtriggereventtype))</dt><dd>Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.Filter AI flow triggers by event type. `MERGE_REQUEST` also matches `MERGE_REQUEST_READY` and `MERGE_REQUEST_CODE_CONFLICT`.</dd><dt>`ids` ([`[AiFlowTriggerID!]`](scalars.md#aiflowtriggerid))</dt><dd>Filter AI flow triggers by IDs.</dd><dt>`kind` ([`AiFlowTriggerKind`](enums.md#aiflowtriggerkind))</dt><dd>Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.Filter AI flow triggers by kind.</dd><dt>`lastRunStatus` ([`AiFlowTriggerLastRunStatus`](enums.md#aiflowtriggerlastrunstatus))</dt><dd>Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.Filter AI flow triggers by the status of their last run.</dd><dt>`search` ([`String`](scalars.md#string))</dt><dd>Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.Search AI flow triggers by name, config path, or catalog item name. Maximum 255 characters.</dd><dt>`sort` ([`AiFlowTriggerSort`](enums.md#aiflowtriggersort))</dt><dd>Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.Sort AI flow triggers by the criteria.</dd></dl> |
 | `aiGovernanceMetrics` | [`AiGovernanceMetrics`](#aigovernancemetrics) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.3.Aggregated AI governance dashboard metrics. Returns null when the `ai_governance_dashboard` feature flag is disabled.  <strong>Arguments for `aiGovernanceMetrics`:</strong> <dl><dt>`agentClass` ([`AiGovernanceAgentClass`](enums.md#aigovernanceagentclass))</dt><dd>Agent class to segment the metrics by. Defaults to ALL.</dd><dt>`timeframe` ([`AiGovernanceMetricsTimeframe`](enums.md#aigovernancemetricstimeframe))</dt><dd>Time window for the metrics. Defaults to LAST_7_DAYS.</dd></dl> |
 | `aiGovernanceSessions` | [`AiGovernanceSessionConnection`](#aigovernancesessionconnection) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.5.AI sessions for the project, from GitLab Duo and external agents. Returns no sessions when the `ai_governance_sessions_api` feature flag is disabled. This field is a [connection](#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`.  <strong>Arguments for `aiGovernanceSessions`:</strong> <dl><dt>`agentClass` ([`AiGovernanceAgentClass`](enums.md#aigovernanceagentclass))</dt><dd>Filter sessions by agent class. Defaults to all agent classes.</dd><dt>`agentType` ([`String`](scalars.md#string))</dt><dd>Filter to sessions run by the agent type, for example `claude-code`.</dd><dt>`flowType` ([`String`](scalars.md#string))</dt><dd>Filter by flow type. A flow type without a version, such as `code_review`, also matches its versions, such as `code_review/v1`.</dd><dt>`id` ([`AiGovernanceSessionID`](scalars.md#aigovernancesessionid))</dt><dd>Global ID of the session. No default time window applies when given.</dd><dt>`not` ([`AiGovernanceSessionNegatedFilterInput`](input_objects.md#aigovernancesessionnegatedfilterinput))</dt><dd>Negated filter conditions.</dd><dt>`sessionStartedAfter` ([`Time`](scalars.md#time))</dt><dd>Return sessions started at or after the timestamp. Defaults to 180 days before `sessionStartedBefore`, or before now, and is moved up to that bound when it is earlier.</dd><dt>`sessionStartedBefore` ([`Time`](scalars.md#time))</dt><dd>Return sessions started at or before the timestamp. Defaults to now.</dd><dt>`toolName` ([`String`](scalars.md#string))</dt><dd>Filter to sessions that called the tool with the given name, as the tool calls card shows it. Requires ClickHouse. Maximum 255 characters.</dd><dt>`triggerEventType` ([`AiGovernanceSessionTriggerEventType`](enums.md#aigovernancesessiontriggereventtype))</dt><dd>Filter by the trigger event type that started the session. `NONE` returns sessions with no recorded trigger event.</dd><dt>`triggeredByUserId` ([`UserID`](scalars.md#userid))</dt><dd>Filter to sessions triggered by the user with the given global ID.</dd></dl> |
@@ -22452,6 +22512,18 @@ Represents a flag result for a vulnerability.
 
 Paginated collection of [`VulnerabilityFlag`](#vulnerabilityflag). See [Standard connection fields](#standard-connection-fields) for the fields available on every connection.
 
+## `VulnerabilityFunnelFeature`
+
+Feature that adds to a vulnerability resolution funnel without a step of its own.
+
+### `VulnerabilityFunnelFeature` fields {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `canEnable` | [`Boolean`](scalars.md#boolean) | Whether the current user can turn on the feature. Null when there is no single setting the user can act on, such as an aggregated group view. |
+| `name` | [`VulnerabilityFunnelFeatureName!`](enums.md#vulnerabilityfunnelfeaturename) | Name of the feature. |
+| `status` | [`VulnerabilityFunnelStepStatus!`](enums.md#vulnerabilityfunnelstepstatus) | Whether the feature is on (`AVAILABLE`), and if not, why. `UNAVAILABLE_UPSTREAM_DISABLED` means a feature it builds on, such as auto-remediation, is off. |
+
 ## `VulnerabilityFunnelStep`
 
 A step in the vulnerability resolution funnel.
@@ -22816,6 +22888,7 @@ Vulnerability resolution funnel for one report type.
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
+| `features` | [`[VulnerabilityFunnelFeature!]!`](#vulnerabilityfunnelfeature) | Features that add to the funnel without a step of their own. Empty when the report type has none. |
 | `reportType` | [`VulnerabilityReportType!`](enums.md#vulnerabilityreporttype) | Report type of the funnel. |
 | `steps` | [`[VulnerabilityFunnelStep!]!`](#vulnerabilityfunnelstep) | Steps of the funnel, in display order. |
 
@@ -23468,6 +23541,7 @@ Check permissions for the current user on a work item.
 | `cloneWorkItem` | [`Boolean!`](scalars.md#boolean) | If `true`, the user can perform `clone_work_item` on this resource. |
 | `createNote` | [`Boolean!`](scalars.md#boolean) | If `true`, the user can perform `create_note` on this resource. |
 | `deleteWorkItem` | [`Boolean!`](scalars.md#boolean) | If `true`, the user can perform `delete_work_item` on this resource. |
+| `generateWorkItemAgentPlan` | [`Boolean!`](scalars.md#boolean) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.If `true`, the user can generate a workplan for the work item. Use on single work item queries, as it is evaluated per project. |
 | `markNoteAsInternal` | [`Boolean!`](scalars.md#boolean) | If `true`, the user can perform `mark_note_as_internal` on this resource. |
 | `moveWorkItem` | [`Boolean!`](scalars.md#boolean) | If `true`, the user can perform `move_work_item` on this resource. |
 | `readWorkItem` | [`Boolean!`](scalars.md#boolean) | If `true`, the user can perform `read_work_item` on this resource. |

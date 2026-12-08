@@ -50,7 +50,7 @@ Once your private DNS servers are connected to Cloudflare, configure Gateway res
 
 For each region where you have a private DNS server:
 
-1. Go to **Traffic policies** > **Resolver policies**.
+1. Go to **Traffic controls** > **Resolver policies**.
 2. Select **Add a policy**.
 3. Name your policy based on the region (for example, `US Internal DNS`).
 4. Create an expression to match internal domains and users in that region. For example, to match users in the United States:
@@ -71,11 +71,40 @@ For each region where you have a private DNS server:
 | Domain | in | `internal.example.com` | And |
 | Source Country IP Geolocation | in | *Austria*, *Belgium*, *France*, *Germany*, *Netherlands* | |
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+1. Create a resolver policy for the first region with [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create). For example, to match users in the United States and send their queries to a primary and a backup DNS server:
+
+   ```sh
+   cf zero-trust gateway rules create \
+     --name "US Internal DNS" \
+     --enabled true \
+     --action resolve \
+     --filters dns_resolver \
+     --traffic 'any(dns.domains[*] in {"internal.example.com"}) and dns.src.geo.country in {"US"}' \
+     --rule-settings-dns-resolvers-ipv4 '[{"ip": "10.0.1.53", "route_through_private_network": true}, {"ip": "10.0.1.54", "route_through_private_network": true}]'
+   ```
+
+   - `--traffic`: The **Domain** and **Source Country IP Geolocation** conditions. Countries use two-letter ISO country codes.
+   - `--rule-settings-dns-resolvers-ipv4`: The custom DNS resolvers. `"route_through_private_network": true` is the *`<IP-address> - Private`* option.
+   - `--enabled true`: Turns on the policy. `cf` creates policies turned off unless you pass this flag.
+2. Repeat step 1 for each region where you have a private DNS server. For example, to create a policy to match users in the EU region:
+
+   ```sh
+   cf zero-trust gateway rules create \
+     --name "EU Internal DNS" \
+     --enabled true \
+     --action resolve \
+     --filters dns_resolver \
+     --traffic 'any(dns.domains[*] in {"internal.example.com"}) and dns.src.geo.country in {"AT" "BE" "FR" "DE" "NL"}' \
+     --rule-settings-dns-resolvers-ipv4 '[{"ip": "10.1.1.53", "route_through_private_network": true}]'
+   ```
+
 ### Create a fallback resolver policy
 
 Create a catch-all policy for users in regions without a dedicated DNS server, or if no policies match your traffic:
 
-1. Go to **Traffic policies** > **Resolver policies**.
+1. Go to **Traffic controls** > **Resolver policies**.
 2. Select **Add a policy**.
 3. Name your policy (for example, `Internal DNS Fallback`).
 4. Create an expression to match internal domains:
@@ -87,14 +116,43 @@ Create a catch-all policy for users in regions without a dedicated DNS server, o
 6. Enter the private IP address of your primary DNS server.
 7. Select **Create policy**.
 
+```sh
+cf zero-trust gateway rules create \
+  --name "Internal DNS Fallback" \
+  --enabled true \
+  --action resolve \
+  --filters dns_resolver \
+  --traffic 'any(dns.domains[*] in {"internal.example.com"})' \
+  --rule-settings-dns-resolvers-ipv4 '[{"ip": "<PRIMARY_DNS_SERVER_IP>", "route_through_private_network": true}]'
+```
+
 ## 3. Configure policy order
 
 Gateway will apply resolver policies based on [order of precedence](https://developers.cloudflare.com/cloudflare-one/traffic-controls/order-of-enforcement/#order-of-precedence). Ensure your policies are ordered from most specific to least specific:
 
-1. Go to **Traffic policies** > **Resolver policies**.
+1. Go to **Traffic controls** > **Resolver policies**.
 2. Use the drag handle to reorder policies:
    - Resolver policies with regional coverage first
    - Your fallback resolver policy last
+
+Lower `precedence` values are evaluated first. To review the current order, list your resolver policies sorted by precedence:
+
+```sh
+cf zero-trust gateway rules list --filter filters:dns_resolver --order-by precedence
+```
+
+To move a policy, update it with a new `--precedence` value, for example a higher value than your regional policies for the fallback policy. [`cf zero-trust gateway rules update`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-update) replaces the whole policy, so pass the policy's current settings along with `--precedence`:
+
+```sh
+cf zero-trust gateway rules update <RULE_ID> \
+  --name "Internal DNS Fallback" \
+  --enabled true \
+  --action resolve \
+  --filters dns_resolver \
+  --traffic 'any(dns.domains[*] in {"internal.example.com"})' \
+  --rule-settings-dns-resolvers-ipv4 '[{"ip": "<PRIMARY_DNS_SERVER_IP>", "route_through_private_network": true}]' \
+  --precedence <PRECEDENCE>
+```
 
 Gateway will apply the first matching policy. If no policies match your traffic, Gateway will apply the fallback resolver policy. The order between resolver policies with regional coverage does not matter.
 
@@ -144,5 +202,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/tutorials/regional-private-dns-resolver-policies/#page","headline":"Implement regional private DNS servers with Gateway resolver policies","description":"Configure Gateway resolver policies to route DNS queries to region-specific private DNS servers, enabling geo-steering for internal resources across multiple locations.","url":"https://developers.cloudflare.com/cloudflare-one/tutorials/regional-private-dns-resolver-policies/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/tutorials/regional-private-dns-resolver-policies/og.png?v=8a057daf93357048","dateModified":"2026-10-12","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["DNS","Geolocation","Private networks"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/tutorials/regional-private-dns-resolver-policies/#page","headline":"Implement regional private DNS servers with Gateway resolver policies","description":"Configure Gateway resolver policies to route DNS queries to region-specific private DNS servers, enabling geo-steering for internal resources across multiple locations.","url":"https://developers.cloudflare.com/cloudflare-one/tutorials/regional-private-dns-resolver-policies/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/tutorials/regional-private-dns-resolver-policies/og.png?v=8a057daf93357048","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["DNS","Geolocation","Private networks"]}
 ```

@@ -107,6 +107,32 @@ These limits are not set by default. Set a limit to `0` to disable it.
 
 You can also set these limits by using the [Plan limits API](../../api/plan_limits.md).
 
+## Limit pipeline schedule variables
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267557) in GitLab 19.7 [with a feature flag](../feature_flags/_index.md) named `ci_pipeline_schedule_variable_limits`. Enabled by default.
+
+> [!flag]
+> The availability of this feature is controlled by a feature flag.
+> For more information, see the history.
+
+You can limit the number of
+[pipeline schedule variables](../../ci/pipelines/schedules.md#pipeline-schedule-variable-limits)
+on a single schedule. This limit is checked every time a variable is added to a schedule.
+
+The size of each value is limited by [Limit CI/CD variable values](#limit-cicd-variable-values).
+
+To configure this limit:
+
+1. In the upper-right corner, select .
+1. In the left sidebar, select  > .
+1. Expand .
+1. Under , set a value for .
+1. Select **Save Default limits**.
+
+This limit is not set by default. Set it to `0` to disable it.
+
+You can also set this limit by using the [Plan limits API](../../api/plan_limits.md).
+
 ## Limit CycloneDX artifact size
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/248527) in GitLab 19.3.

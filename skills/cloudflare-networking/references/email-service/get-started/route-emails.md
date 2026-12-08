@@ -29,6 +29,10 @@ You must be using Cloudflare DNS to use Email Service.
 
 Before using Email Routing, configure your domain.
 
+Note
+
+If your domain already has `MX` records from another email provider, onboarding fails with error `2008` ("Non-Cloudflare MX records exist"). Follow [Move to Email Routing from another provider](https://developers.cloudflare.com/email-service/configuration/domains/#move-to-email-routing-from-another-provider) instead of onboarding directly.
+
 1. In the Cloudflare dashboard, go to **Compute** > **Email Service** > **Email Routing**. [Go to **Email Routing** ↗](https://dash.cloudflare.com/?to=/:account/email-service/routing)
 2. Select **Onboard Domain**.
 3. Choose a domain from your Cloudflare account. Optionally review the DNS records that Cloudflare will add to your root domain:
@@ -141,39 +145,39 @@ Because this Worker calls `message.forward()`, the forwarding address must be a 
 
    		// Route based on recipient
    		if (recipient.includes("support@")) {
-   			// Send auto-reply
-   			const msg = createMimeMessage();
+   			// Send auto-reply when the incoming email has a Message-ID
    			const messageId = message.headers.get("Message-ID");
    			if (messageId) {
+   				const msg = createMimeMessage();
    				// Email Service populates References automatically to preserve the full thread chain
    				msg.setHeader("In-Reply-To", messageId);
+   				msg.setSender({
+   					name: "Support Team",
+   					addr: `support@${YOUR_DOMAIN}`,
+   				});
+   				msg.setRecipient(message.from);
+   				msg.setSubject(`Re: ${subject}`);
+
+   				// Add plain text version
+   				msg.addMessage({
+   					contentType: "text/plain",
+   					data: "Thank you for contacting support. Your ticket number is 123.\n\nA member of our support team will get back to you shortly.",
+   				});
+
+   				// Add HTML version
+   				msg.addMessage({
+   					contentType: "text/html",
+   					data: "<p>Thank you for contacting support. Your ticket number is <strong>123</strong>.</p><p>A member of our support team will get back to you shortly.</p>",
+   				});
+
+   				const replyMessage = new EmailMessage(
+   					`support@${YOUR_DOMAIN}`,
+   					message.from,
+   					msg.asRaw(),
+   				);
+
+   				await message.reply(replyMessage);
    			}
-   			msg.setSender({
-   				name: "Support Team",
-   				addr: `support@${YOUR_DOMAIN}`,
-   			});
-   			msg.setRecipient(message.from);
-   			msg.setSubject(`Re: ${subject}`);
-
-   			// Add plain text version
-   			msg.addMessage({
-   				contentType: "text/plain",
-   				data: "Thank you for contacting support. Your ticket number is 123.\n\nA member of our support team will get back to you shortly.",
-   			});
-
-   			// Add HTML version
-   			msg.addMessage({
-   				contentType: "text/html",
-   				data: "<p>Thank you for contacting support. Your ticket number is <strong>123</strong>.</p><p>A member of our support team will get back to you shortly.</p>",
-   			});
-
-   			const replyMessage = new EmailMessage(
-   				`support@${YOUR_DOMAIN}`,
-   				message.from,
-   				msg.asRaw(),
-   			);
-
-   			await message.reply(replyMessage);
 
    			// Forward to support team
    			await message.forward(FORWARD_TO_EMAIL);
@@ -235,5 +239,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/email-service/get-started/route-emails/#page","headline":"Route emails","description":"Forward incoming emails to existing mailboxes or process them with Workers using Email Service.","url":"https://developers.cloudflare.com/email-service/get-started/route-emails/","inLanguage":"en","image":"https://developers.cloudflare.com/email-service/get-started/route-emails/og.png?v=8ea964ad5bdc8e19","dateModified":"2026-12-02","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/email-service/get-started/route-emails/#page","headline":"Route emails","description":"Forward incoming emails to existing mailboxes or process them with Workers using Email Service.","url":"https://developers.cloudflare.com/email-service/get-started/route-emails/","inLanguage":"en","image":"https://developers.cloudflare.com/email-service/get-started/route-emails/og.png?v=8ea964ad5bdc8e19","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

@@ -27,6 +27,24 @@ To view team submissions:
 2. Select **Email security** > **Submissions**.
 3. Select **Team submissions**.
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Cloud Email Security: Read** permission.
+
+To list team submissions, run [`cf email-security submissions list`](https://developers.cloudflare.com/cloudflare-one/email-security/cli-commands/#cf-email-security-submissions-list) with `--type TEAM`:
+
+```sh
+cf email-security submissions list --type TEAM --start 2026-01-01T00:00:00Z
+```
+
+To filter the list, add any of the following options:
+
+- `--start` and `--end`: **Date Range**, as ISO 8601 timestamps in UTC. Defaults to the last 30 days.
+- `--original-disposition`: **Original disposition**.
+- `--requested-disposition`: **Submitted as**.
+- `--outcome-disposition`: **Final disposition**.
+- `--status escalated`: Submissions that have been escalated.
+
+Dispositions use the values `MALICIOUS`, `SUSPICIOUS`, `SPOOF`, `SPAM`, `BULK`, and `NONE` (clean).
+
 ## Filter team submissions
 
 Select among the following filters:
@@ -57,5 +75,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/email-security/submissions/team-submissions/#page","headline":"Team submissions","description":"Team submissions in Email Security.","url":"https://developers.cloudflare.com/cloudflare-one/email-security/submissions/team-submissions/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/email-security/submissions/team-submissions/og.png?v=eaae5a8e57e4073c","dateModified":"2026-04-17","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/email-security/submissions/team-submissions/#page","headline":"Team submissions","description":"Team submissions in Email Security.","url":"https://developers.cloudflare.com/cloudflare-one/email-security/submissions/team-submissions/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/email-security/submissions/team-submissions/og.png?v=eaae5a8e57e4073c","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

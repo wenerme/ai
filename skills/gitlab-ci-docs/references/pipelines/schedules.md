@@ -108,6 +108,33 @@ To view the active pipeline schedules that you own across all your projects:
 1. Select .
 1. Scroll to .
 
+## Pipeline schedule variable limits
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267557) in GitLab 19.7 [with a feature flag](../../administration/feature_flags/_index.md) named `ci_pipeline_schedule_variable_limits`. Enabled by default.
+
+> [!flag]
+> The availability of this feature is controlled by a feature flag.
+> For more information, see the history.
+
+Pipeline schedule variables have
+[limits](../../administration/cicd/limits.md#limit-pipeline-schedule-variables).
+The two size limits are shared with every other kind of CI/CD variable.
+
+| Limit                           | GitLab.com | Default (GitLab Self-Managed and GitLab Dedicated) |
+|---------------------------------|------------|----------------------------------------------------|
+| Variables per schedule          | 1,200      | Not set                                            |
+| Value size                      | 128 KiB    | Not set                                            |
+| Value size, file type variables | 1 MiB      | Not set                                            |
+
+GitLab checks the count limit when you add a variable to a schedule, and the
+size limits when you change a variable value or type. When a limit is exceeded,
+the variable is not saved and an error names the limit, or the variable for a
+size limit.
+
+Existing data is not affected. A schedule that already holds more variables than
+the limit keeps working and can still be edited, and a variable whose stored
+value is already over the size limit keeps working until someone changes it.
+
 ## Related topics
 
 - [CI/CD pipelines](_index.md)

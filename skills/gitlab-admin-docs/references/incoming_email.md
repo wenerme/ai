@@ -113,11 +113,6 @@ and [allowed less secure apps to access the account](https://support.google.com/
 or [turn-on 2-step validation](https://support.google.com/accounts/answer/185839)
 and use [an application password](https://support.google.com/mail/answer/185833).
 
-If you want to use Office 365, and two-factor authentication is turned on, make sure
-you're using an
-[app password](https://support.microsoft.com/en-US/accounts-billing/work-school/create-app-passwords-for-your-work-or-school-account)
-instead of the regular password for the mailbox.
-
 To set up a basic Postfix mail server with IMAP access on Ubuntu, follow the
 [Postfix setup documentation](reply_by_email_postfix_setup.md).
 
@@ -596,6 +591,14 @@ incoming_email:
 
 #### Microsoft Office 365
 
+> [!note]
+> Exchange Online does not accept a password over IMAP.
+> Microsoft has permanently turned off
+> [Basic authentication in all tenants](https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/deprecation-of-basic-authentication-exchange-online).
+> The IMAP examples in this section sign in with a password, so they do not work with Exchange Online.
+> Use [Microsoft Graph](#microsoft-graph) instead.
+> The sub-addressing steps in this section also apply when you use Microsoft Graph.
+
 Example configurations for Microsoft Office 365 with IMAP turned on.
 
 ##### Sub-addressing mailbox
@@ -800,7 +803,7 @@ incoming_email:
 #### Microsoft Graph
 
 GitLab can read incoming email using the Microsoft Graph API instead of
-IMAP. Because [Microsoft is deprecating IMAP usage with Basic Authentication](https://techcommunity.microsoft.com/blog/exchange/announcing-oauth-2-0-support-for-imap-and-smtp-auth-protocols-in-exchange-online/1330432), the Microsoft Graph API is required for new Microsoft Exchange Online mailboxes.
+IMAP. Because Microsoft has turned off Basic authentication for IMAP in Exchange Online, the Microsoft Graph API is required for Exchange Online mailboxes.
 
 To configure GitLab for Microsoft Graph, you need to register an
 OAuth 2.0 application in your Azure Active Directory that has the

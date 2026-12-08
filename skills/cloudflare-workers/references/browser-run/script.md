@@ -39,6 +39,8 @@ Note
 
 The response of both `/script` and `/script/<sessionId>` includes the `X-Browser-Ms-Used` header, which reports the cumulative browser time since the session began. Refer to [Pricing](https://developers.cloudflare.com/browser-run/pricing/).
 
+It also includes the `cf-browser-script-library` header, which names the runner library and the version the script ran with, such as `@cloudflare/playwright@1.4.0` or `@cloudflare/puppeteer@2.0.0`, or `cdp` when you omit `library`. Browser Run sets it on the responses of a run, including `408` and `422`, and discards any value your script returns for it.
+
 ## Endpoint
 
 ```txt
@@ -227,7 +229,7 @@ From a [Worker](https://developers.cloudflare.com/workers/), configure a [browse
   "name": "browser-script-example",
   "main": "src/index.ts",
   // Set this to today's date
-  "compatibility_date": "2026-11-25",
+  "compatibility_date": "2026-12-07",
   "browser": {
     "binding": "BROWSER"
   }
@@ -238,7 +240,7 @@ From a [Worker](https://developers.cloudflare.com/workers/), configure a [browse
 name = "browser-script-example"
 main = "src/index.ts"
 # Set this to today's date
-compatibility_date = "2026-11-25"
+compatibility_date = "2026-12-07"
 
 [browser]
 binding = "BROWSER"
@@ -406,7 +408,7 @@ Both endpoints turn your function's return value into a response:
 | --- | --- |
 | JSON-serializable value | `200` with `{ "success": true, "result": <value> }` |
 | `null` or `undefined` | `200` with `{ "success": true, "result": null }` |
-| A `Response` with a JSON body | `200` with `{ "success": true, "result": <body> }`. Browser Run replaces the status your script set with `200` but keeps its headers. |
+| A `Response` with a JSON body | `200` with `{ "success": true, "result": <body> }`. Browser Run replaces the status your script set with `200` but keeps its headers, except the ones Browser Run sets itself. |
 | `ArrayBuffer`, typed array, or a non-JSON `Response` | Returned as is, with its own content type (`application/octet-stream` for binary values) and status. |
 
 A non-2xx response is treated as an error and rewritten to the [error format](#errors-and-timeouts). To report an application-level failure from your script, return a JSON value that describes it.
@@ -446,18 +448,17 @@ Errors use the standard error format:
 
 | Status | Endpoint | Meaning |
 | --- | --- | --- |
-| `400` | Both | Invalid JSON or request parameters, such as an unsupported `library`, an out-of-range `timeout` or `keep_alive`, an unknown body field, or an invalid `targetId`. With `browser=kitesurf`, also an [unsupported option](#run-a-script-on-kitesurf). |
+| `400` | Both | Invalid JSON or request parameters, such as an unsupported `library`, an out-of-range `timeout` or `keep_alive`, an unknown body field, or an invalid `targetId`. With `browser=kitesurf`, also an [unsupported option](#run-a-script-on-kitesurf), or Kitesurf not being available in the environment. |
 | `401` | Both | Authentication or account identification is missing. |
 | `404` | `/script/<sessionId>` | The session does not exist or `targetId` is not an open page in the session. |
 | `404` | `/script` | The new browser has no page to run in. |
 | `408` | Both | The script exceeded its `timeout`. |
 | `410` | `/script/<sessionId>` | The session has already been closed. |
 | `413` | Both | The request body exceeds 10 MiB. |
-| `422` | Both | The submitted function failed to compile, threw while running, or awaited a promise that can never resolve (for example, an event that was never emitted). Bound such waits with a timeout. |
+| `422` | Both | The submitted function failed to compile, threw while running, or awaited a promise that can never resolve (for example, an event that was never emitted). Bound such waits with a timeout. Also returned when the script returns a `Response` with a JSON content type whose body is not valid JSON, and for the same failures on `/script?browser=kitesurf`. |
 | `429` | `/script` | The account reached a Browser Run session rate, browser-time, or concurrency limit. Use the `Retry-After` header, if present, before retrying. |
-| `500` | Both | An unexpected execution or service failure. |
-| `502` | `/script?browser=kitesurf` | The Kitesurf script execution failed. |
-| `503` | `/script` | No browser was available to acquire, or Kitesurf is not available. |
+| `500` | Both | An unexpected execution or service failure, including a Kitesurf runner that could not be loaded. |
+| `503` | `/script` | No browser was available to acquire. |
 
 The `timeout` field caps the whole script run, not counting browser acquisition time. CDP commands also have an internal upper bound, so a command that never receives a reply fails instead of hanging indefinitely.
 
@@ -529,5 +530,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/browser-run/script/#page","headline":"Custom scripts","description":"Run your own Playwright, Puppeteer, or Chrome DevTools Protocol (CDP) automation in a Browser Run session with a single API request, using the /script endpoints.","url":"https://developers.cloudflare.com/browser-run/script/","inLanguage":"en","image":"https://developers.cloudflare.com/browser-run/script/og.png?v=448105e9a58f660d","dateModified":"2026-11-20","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/browser-run/script/#page","headline":"Custom scripts","description":"Run your own Playwright, Puppeteer, or Chrome DevTools Protocol (CDP) automation in a Browser Run session with a single API request, using the /script endpoints.","url":"https://developers.cloudflare.com/browser-run/script/","inLanguage":"en","image":"https://developers.cloudflare.com/browser-run/script/og.png?v=448105e9a58f660d","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

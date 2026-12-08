@@ -43,6 +43,12 @@ List Workspaces
 
   default: 20, minimum: 1, maximum: 1000
 
+- `user_profile_ids: optional array of string`
+
+  Only the Workspaces with one of these user profiles (`uprof_...`) attached. At most 10 IDs. `before_id` isn't accepted with this filter; page forward with `after_id`.
+
+  maxItems: 10
+
 ## Headers
 
 - `"anthropic-version": optional string`
@@ -178,7 +184,7 @@ curl https://api.anthropic.com/v1/organizations/workspaces \
 {
   "data": [
     {
-      "id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+      "id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
       "archived_at": "2024-11-01T23:59:27.427722Z",
       "compartment_id": "f8a7b6c5-4d3e-4f1a-8b9c-0d1e2f3a4b5c",
       "created_at": "2024-10-30T23:58:27.427722Z",

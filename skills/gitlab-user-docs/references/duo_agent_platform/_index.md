@@ -58,7 +58,7 @@ Features available on the Free tier require the purchase of [GitLab Credits](../
 | Feature | Free | Premium | Ultimate |
 |---------|---------|---------|---------|
 | [Agentic Chat](../gitlab_duo_chat/agentic_chat.md)  Answer complex questions and autonomously create and edit files. | Yes | Yes  | Yes |
-| [Code Suggestions](code_suggestions/_index.md)  Get AI-powered suggestions as you write code. | Yes | Yes  | Yes |
+| [Code Suggestions](../project/repository/code_suggestions/_index.md)  Get AI-powered suggestions as you write code. | Yes | Yes  | Yes |
 | [Custom agents](agents/custom.md)  Build team-specific agents for your unique development requirements. | Yes |  Yes  | Yes |
 | [External agents](agents/external.md)  Securely connect third-party integrations and tools to extend Agent Platform capabilities. | No |  Yes  | Yes |
 | [Planner Agent](agents/foundational_agents/planner.md)  Plan, prioritize, and track work. | Yes | Yes  | Yes |

@@ -101,7 +101,7 @@ Resolver policies do not automatically update when you change the virtual networ
 
 To create a resolver policy:
 
-1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Resolver policies**.
+1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Resolver policies**.
 2. Select **Add a policy**.
 3. Create an expression for your desired traffic. For example, you can resolve a hostname for an internal service:
 
@@ -117,6 +117,24 @@ To create a resolver policy:
 8. Select **Create policy**.
 
 Custom resolvers are saved to your account for future use. You can add up to 10 IPv4 and 10 IPv6 addresses to a policy.
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+Make sure your destination is not subject to [Local Domain Fallback](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/route-traffic/local-domains/#manage-local-domains). Then, create the resolver policy with [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create):
+
+```sh
+cf zero-trust gateway rules create \
+  --name "Example resolver policy" \
+  --enabled true \
+  --action resolve \
+  --filters dns_resolver \
+  --traffic 'dns.fqdn in {"internal.example.com"}' \
+  --rule-settings-dns-resolvers-ipv4 '[{"ip": "192.0.2.24", "port": 53, "route_through_private_network": true, "vnet_id": "<VIRTUAL_NETWORK_ID>"}]'
+```
+
+- `--filters dns_resolver` and `--action resolve`: Creates a resolver policy.
+- `--rule-settings-dns-resolvers-ipv4` and `--rule-settings-dns-resolvers-ipv6`: The custom DNS resolvers, as a JSON array or `@path/to/file.json`. For each resolver, set `ip`, an optional `port`, `route_through_private_network` ( `true` to route queries privately, `false` to route them publicly), and, for private resolvers, the `vnet_id` of the [virtual network](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/private-net/cloudflared/tunnel-virtual-networks/).
+- `--enabled true`: Turns on the policy. `cf` creates policies turned off unless you pass this flag.
 
 1. Add the following permission to your [`cloudflare_api_token` ↗︎](https://registry.terraform.io/providers/cloudflare/cloudflare/latest/docs/resources/api_token):
    - `Zero Trust Write`
@@ -183,11 +201,28 @@ By default, DNS requests that Gateway sends to your custom resolvers use shared 
 
 ### Enable dedicated egress on a resolver policy
 
-1. In the [Cloudflare One dashboard ↗︎](https://dash.cloudflare.com/one), go to **Traffic policies** > **Resolver policies**.
+1. In the [Cloudflare One dashboard ↗︎](https://dash.cloudflare.com/one), go to **Traffic controls** > **Resolver policies**.
 2. Create or edit a resolver policy that uses custom DNS resolvers.
 3. Under the custom resolver configuration, turn on **Use dedicated egress IPs for DNS requests to custom resolvers**.
 4. Select a **Primary IPv4**, **IPv6**, and optionally a **Secondary IPv4** address from the available dedicated egress IPs.
 5. Save the policy.
+
+### Cloudflare CLI (cf) configuration
+
+To configure dedicated egress on a resolver policy with the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/), add the `--rule-settings-egress-*` flags to [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create) or `rules update`:
+
+```sh
+cf zero-trust gateway rules create \
+  --name "Resolve example.com with dedicated egress" \
+  --enabled true \
+  --action resolve \
+  --filters dns_resolver \
+  --traffic 'any(dns.domains[*] in {"example.com"})' \
+  --rule-settings-dns-resolvers-ipv4 '[{"ip": "198.51.100.1"}]' \
+  --rule-settings-egress-ipv4 <PRIMARY_IPV4> \
+  --rule-settings-egress-ipv6 <IPV6_RANGE> \
+  --rule-settings-egress-ipv4-fallback <SECONDARY_IPV4>
+```
 
 ### API configuration
 
@@ -392,5 +427,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/resolver-policies/#page","headline":"Resolver policies","description":"Configure Resolver policies in Gateway.","url":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/resolver-policies/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/resolver-policies/og.png?v=885c64452cc4d3df","dateModified":"2026-10-12","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["DNS","IPv4","IPv6","QUIC"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/resolver-policies/#page","headline":"Resolver policies","description":"Configure Resolver policies in Gateway.","url":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/resolver-policies/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/resolver-policies/og.png?v=885c64452cc4d3df","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["DNS","IPv4","IPv6","QUIC"]}
 ```

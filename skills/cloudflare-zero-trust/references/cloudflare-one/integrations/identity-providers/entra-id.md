@@ -91,6 +91,43 @@ More narrow permissions may be used, however this is the set of permissions that
    - **Email claim**: Enter the Entra ID claim that you wish to use for user identification (for example, `preferred_username`).
    - **OIDC Claims**: Enter [custom OIDC claims](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/generic-oidc/#custom-oidc-claims) that you wish to add to your users' identity.
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Organizations, Identity Providers, and Groups Write** permission.
+
+1. Create a JSON file with the values that you obtained from Microsoft Entra ID:
+
+   *entra-id-idp.jsonjson*
+
+
+
+   ```json
+   {
+   	"name": "Entra ID example",
+   	"type": "azureAD",
+   	"config": {
+   		"client_id": "<APPLICATION_CLIENT_ID>",
+   		"client_secret": "<CLIENT_SECRET>",
+   		"directory_id": "<DIRECTORY_TENANT_ID>",
+   		"support_groups": true
+   	}
+   }
+   ```
+
+   You can also set the following optional `config` fields:
+   - `pkce_enabled`: Set to `true` to perform [PKCE ↗︎](https://www.oauth.com/oauth2-servers/pkce/) on all login attempts.
+   - `support_groups`: Corresponds to **Support Groups**. Allows Cloudflare to read a user's Entra ID group membership.
+   - `conditional_access_enabled`: Corresponds to **Entra ID Policy Sync**. Refer to our [Entra ID Conditional Access tutorial](https://developers.cloudflare.com/cloudflare-one/tutorials/entra-id-conditional-access/).
+   - `email_claim_name`: Corresponds to **Email claim**, for example `preferred_username`.
+   - `claims`: Corresponds to **OIDC Claims**. A list of [custom OIDC claims](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/generic-oidc/#custom-oidc-claims) that you wish to add to your users' identity.
+2. Add the identity provider with [`cf zero-trust identity-providers create`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-create):
+
+   ```sh
+   cf zero-trust identity-providers create --body @entra-id-idp.json
+   rm entra-id-idp.json
+   ```
+
+3. Note the `id` in the output. To [test](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/#test-idps-in-cloudflare-one) that your connection is working, select **Test** next to the identity provider in the dashboard.
+4. (Optional) To enable SCIM, refer to [Synchronize users and groups](#synchronize-users-and-groups).
+
 Make a `POST` request to the [Identity Providers](https://developers.cloudflare.com/api/resources/zero_trust/subresources/identity_providers/methods/create/) endpoint:
 
 <details>
@@ -191,16 +228,49 @@ Gateway evaluates identity-based policies against the [User Registry identity](h
 2. Find the Entra ID integration and select **Edit**.
 3. Turn on **Enable SCIM** and **Support groups**.
 4. (Optional) Configure the following settings:
-
-- **Enable user deprovisioning**: [Revoke a user's active session](https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/session-management/#per-user) when they are removed from the SCIM application in Entra ID. This will invalidate all active Access sessions and prompt for reauthentication for any [Cloudflare One Client session policies](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/client-sessions/).
-- **Remove user seat on deprovision**: [Remove a user's seat](https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/seat-management/) from your Cloudflare One account when they are removed from the SCIM application in Entra ID.
-- **SCIM identity update behavior**: Choose what happens in Cloudflare One when the user's identity updates in Entra ID.
-  - *Automatic identity updates*: Automatically update the [User Registry identity](https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/users/) when Entra ID sends an updated identity or group membership through SCIM. This identity is used for Gateway policies and Cloudflare One Client [device profiles](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/device-profiles/); Access will read the user's updated identity when they reauthenticate.
-  - *Group membership change reauthentication*: [Revoke a user's active session](https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/session-management/#per-user) when their group membership changes in Entra ID. This will invalidate all active Access sessions and prompt for reauthentication for any [Cloudflare One Client session policies](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/client-sessions/). Access will read the user's updated group membership when they reauthenticate.
-  - *No action*: Update the user's identity the next time they reauthenticate to Access or the Cloudflare One Client.
-
+   - **Enable user deprovisioning**: [Revoke a user's active session](https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/session-management/#per-user) when they are removed from the SCIM application in Entra ID. This will invalidate all active Access sessions and prompt for reauthentication for any [Cloudflare One Client session policies](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/client-sessions/).
+   - **Remove user seat on deprovision**: [Remove a user's seat](https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/seat-management/) from your Cloudflare One account when they are removed from the SCIM application in Entra ID.
+   - **SCIM identity update behavior**: Choose what happens in Cloudflare One when the user's identity updates in Entra ID.
+     - *Automatic identity updates*: Automatically update the [User Registry identity](https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/users/) when Entra ID sends an updated identity or group membership through SCIM. This identity is used for Gateway policies and Cloudflare One Client [device profiles](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/device-profiles/); Access will read the user's updated identity when they reauthenticate.
+     - *Group membership change reauthentication*: [Revoke a user's active session](https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/session-management/#per-user) when their group membership changes in Entra ID. This will invalidate all active Access sessions and prompt for reauthentication for any [Cloudflare One Client session policies](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/client-sessions/). Access will read the user's updated group membership when they reauthenticate.
+     - *No action*: Update the user's identity the next time they reauthenticate to Access or the Cloudflare One Client.
 5. Select **Regenerate Secret**. Copy the **SCIM Endpoint** and **SCIM Secret**. You will need to enter these values into Entra ID.
 6. Select **Save**.
+
+1) Save the current configuration of the Entra ID integration to a file:
+
+   ```sh
+   cf zero-trust identity-providers get <IDP_ID> > idp.json
+   ```
+
+   To find the IdP ID, run `cf zero-trust identity-providers list`.
+2) In `idp.json`, set `config.support_groups` to `true` and set the `scim_config` object. For example:
+
+   *idp.jsonjson*
+
+
+
+   ```json
+   "scim_config": {
+   	"enabled": true,
+   	"user_deprovision": true,
+   	"seat_deprovision": true,
+   	"identity_update_behavior": "automatic"
+   }
+   ```
+
+   - `user_deprovision`: Corresponds to **Enable user deprovisioning**.
+   - `seat_deprovision`: Corresponds to **Remove user seat on deprovision**.
+   - `identity_update_behavior`: Corresponds to **SCIM identity update behavior**. Use `automatic` (*Automatic identity updates*), `reauth` (*Group membership change reauthentication*), or `no_action` (*No action*).
+
+   Keep all other fields from the `get` output. You do not need to add the `client_secret`.
+3) Update the identity provider with [`cf zero-trust identity-providers update`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-update):
+
+   ```sh
+   cf zero-trust identity-providers update <IDP_ID> --body @idp.json
+   ```
+
+4) In the output, copy the `scim_base_url` (**SCIM Endpoint**) and `secret` (**SCIM Secret**) values from `scim_config`. You will need to enter these values into Entra ID. The secret is only shown when SCIM is first turned on. To regenerate the secret later, use the dashboard.
 
 The SCIM secret never expires, but you can manually regenerate the secret at any time.
 
@@ -364,5 +434,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/entra-id/#page","headline":"Microsoft Entra ID","description":"Microsoft Entra ID in Zero Trust integrations.","url":"https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/entra-id/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/entra-id/og.png?v=59032bf1015e0943","dateModified":"2026-10-12","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Microsoft Entra ID","SCIM"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/entra-id/#page","headline":"Microsoft Entra ID","description":"Microsoft Entra ID in Zero Trust integrations.","url":"https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/entra-id/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/entra-id/og.png?v=59032bf1015e0943","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Microsoft Entra ID","SCIM"]}
 ```

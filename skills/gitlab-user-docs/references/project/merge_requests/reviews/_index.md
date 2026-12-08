@@ -214,6 +214,10 @@ To read through and edit your review comments when you submit your review:
 1. Optional. Write a summary of your review. GitLab Premium and Ultimate users can select
    **Add summary** () to create a summary for you. Include any
    quick actions you want performed.
+1. Select .
+
+To submit your review later, select .
+Your comments stay pending, and GitLab applies your selected outcome only when you submit your review.
 
 ### Discard your pending review
 

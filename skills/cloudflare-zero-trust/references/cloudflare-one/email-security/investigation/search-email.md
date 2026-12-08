@@ -30,6 +30,27 @@ To screen through your email traffic:
 3. Select **Investigation**, then **Run new screen**.
 4. Choose between **Popular**, **Regular**, and **Advanced** screen methods. Refer to the explanation below to learn what each method does.
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Cloud Email Security: Read** permission.
+
+To search messages, run [`cf email-security investigate list`](https://developers.cloudflare.com/cloudflare-one/email-security/cli-commands/#cf-email-security-investigate-list) with the criteria you want to match. For example, to find malicious messages from the last seven days:
+
+```sh
+cf email-security investigate list \
+  --start 2026-01-01T00:00:00Z \
+  --end 2026-01-08T00:00:00Z \
+  --final-disposition MALICIOUS
+```
+
+Replace the timestamps with an ISO 8601 date range in UTC. If you omit `--start` and `--end`, the search covers the last 30 days. Common options include:
+
+- `--query`: A keyword matched against the sender, recipient, subject, attachment names and hashes, and message ID, like a regular screen.
+- `--final-disposition`: `MALICIOUS`, `SUSPICIOUS`, `SPOOF`, `SPAM`, `BULK`, or `NONE`.
+- `--message-action`: `MOVED`, `QUARANTINE_RELEASED`, or `PREVIEW`. Use `MOVED` to find moved emails.
+- `--sender`, `--recipient`, `--domain`, `--subject`, `--message-id`, `--alert-id`, and `--delivery-status`: Advanced screen criteria.
+- `--detections-only`: Set to `true` to return only messages with a detection.
+
+Results are paginated with a cursor. To get the next page, pass the `cursor` value from the `result_info:` line on standard error to `--cursor`. Each result includes the message `id`, which you need to view, move, or release the message.
+
 The results will be displayed on a table. The table allows you to review and take action on the messages that match your chosen screening criteria.
 
 ### Popular screen
@@ -103,6 +124,43 @@ To move messages:
 
 To move messages in bulk, select **Select all messages** > **Action** > **Move**.
 
+These commands require an API token with **Cloud Email Security: Write** permission.
+
+Caution
+
+Moving messages changes users' mailboxes. Confirm the message IDs before you run the command.
+
+1. [Search for the messages](#screen-criteria) with `cf email-security investigate list` and note the `id` of each message.
+2. Move the messages with [`cf email-security investigate move`](https://developers.cloudflare.com/cloudflare-one/email-security/cli-commands/#cf-email-security-investigate-move):
+
+   ```sh
+   cf email-security investigate move \
+     --ids <MESSAGE_ID_1> <MESSAGE_ID_2> \
+     --destination JunkEmail
+   ```
+
+   `--destination` takes one of the following folders:
+   - `Inbox`: **Inbox**
+   - `JunkEmail`: **Junk email**
+   - `DeletedItems`: **Trash**
+   - `RecoverableItemsDeletions`: **Soft delete (user recoverable)**
+   - `RecoverableItemsPurges`: **Hard delete (admin recoverable)**
+
+To release quarantined messages, run `cf email-security investigate release --ids <MESSAGE_ID>`.
+
+To move or release every message that matches a search, create a bulk action job with [`cf email-security bulk-actions create`](https://developers.cloudflare.com/cloudflare-one/email-security/cli-commands/#cf-email-security-bulk-actions-create). The job uses the same search criteria as `investigate list`, prefixed with `--search-params-`:
+
+```sh
+cf email-security bulk-actions create \
+  --action MOVE \
+  --destination JunkEmail \
+  --search-params-start 2026-01-01T00:00:00Z \
+  --search-params-end 2026-01-08T00:00:00Z \
+  --search-params-sender attacker@example.com
+```
+
+Check the progress of the job with `cf email-security bulk-actions get <JOB_ID>`.
+
 ## Find similar emails
 
 Each detection has an Email Detection Fingerprint (EDF) hash that Email security sends to the Search API to retrieve similar detections.
@@ -124,6 +182,17 @@ To export messages:
 3. Select **Export messages** on the pop-up message. You can export up to 500 messages from the dashboard. To export up to 1,000 matching messages, use the [API](https://developers.cloudflare.com/api/resources/email_security/subresources/investigate/methods/get/).
 
 To export messages in bulk, select **Select all messages** > **Export to CSV**.
+
+To export matching messages as JSON, run `cf email-security investigate list` with your search criteria and save the output to a file:
+
+```sh
+cf email-security investigate list \
+  --start 2026-01-01T00:00:00Z \
+  --end 2026-01-08T00:00:00Z \
+  --per-page 1000 > messages.json
+```
+
+Each request returns up to 1,000 messages. `cf` does not export messages to CSV.
 
 ## Email status
 
@@ -256,5 +325,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/email-security/investigation/search-email/#page","headline":"Search email","description":"Search email in Email Security.","url":"https://developers.cloudflare.com/cloudflare-one/email-security/investigation/search-email/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/email-security/investigation/search-email/og.png?v=78636b2a6d399afb","dateModified":"2026-12-04","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/email-security/investigation/search-email/#page","headline":"Search email","description":"Search email in Email Security.","url":"https://developers.cloudflare.com/cloudflare-one/email-security/investigation/search-email/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/email-security/investigation/search-email/og.png?v=78636b2a6d399afb","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

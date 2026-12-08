@@ -33,6 +33,28 @@ Each view belongs to one identity provider. Its resource counts describe that pr
 3. In **SCIM resources**, select the user or group count.
 4. Select **Users** or **Groups** to switch resource types.
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Organizations, Identity Providers, and Groups Read** permission.
+
+1. Find an identity provider with SCIM turned on:
+
+   ```sh
+   cf zero-trust identity-providers list --scim-enabled true
+   ```
+
+2. List the provider's SCIM users with [`cf zero-trust identity-providers scim users list`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-scim-users-list):
+
+   ```sh
+   cf zero-trust identity-providers scim users list --identity-provider-id <IDP_ID>
+   ```
+
+3. List the provider's SCIM groups with [`cf zero-trust identity-providers scim groups list`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-scim-groups-list):
+
+   ```sh
+   cf zero-trust identity-providers scim groups list --identity-provider-id <IDP_ID>
+   ```
+
+Both commands return up to 100 resources per page. Use `--page` and `--per-page` to page through results.
+
 ![SCIM users table with search controls and blurred personal information](https://developers.cloudflare.com/cdn-cgi/image/onerror=redirect,width=1132,height=960,format=webp/_astro/scim-population-viewer.CFxa6Ccp.png)
 
 The **Users** table shows each user's name, username, email, and active state when those attributes are available. The active state reflects the SCIM `active` attribute. It does not indicate recent user activity or whether the latest provisioning request succeeded.
@@ -45,6 +67,21 @@ The **Groups** table shows group names and IdP resource IDs.
 2. Choose a search field and enter a search value.
 3. Select **Search**. To remove the search, select **Clear**.
 
+Add a filter option to `scim users list` or `scim groups list`. For example:
+
+```sh
+cf zero-trust identity-providers scim users list \
+  --identity-provider-id <IDP_ID> \
+  --email user@example.com
+```
+
+| Resource type | Filter options |
+| --- | --- |
+| Users | `--username`, `--email`, `--name`, `--cf-resource-id`, `--idp-resource-id` |
+| Groups | `--name`, `--cf-resource-id`, `--idp-resource-id` |
+
+`cf` does not yet support the **Username contains** and **Name contains** searches. Use the dashboard.
+
 | Resource type | Search fields |
 | --- | --- |
 | Users | Username contains, Username, Email, Name, Cloudflare resource ID, IdP resource ID |
@@ -55,6 +92,13 @@ Use **Cloudflare resource ID** to match a resource with a [SCIM provisioning log
 ## Inspect resource details
 
 For a user or group, select **View details**. Switch between **Formatted** and **JSON** to inspect the stored resource.
+
+Get the stored resource by its Cloudflare resource ID:
+
+```sh
+cf zero-trust identity-providers scim users get <SCIM_USER_ID> --identity-provider-id <IDP_ID>
+cf zero-trust identity-providers scim groups get <SCIM_GROUP_ID> --identity-provider-id <IDP_ID>
+```
 
 Details include resource IDs, profile attributes, membership, and metadata when present. The SCIM `id` is the Cloudflare resource ID. The `externalId` is the IdP resource ID. Metadata timestamps describe when a resource was created or modified. They do not report whether the latest provisioning request succeeded.
 
@@ -71,6 +115,17 @@ Do not use population cleanup as a substitute for revoking access. To remove a u
 1. Find the user or group you want to remove.
 2. Open its context menu and select **Delete**.
 3. Check the resource name in the confirmation dialog, then select **Delete**.
+
+Deleting a resource requires an API token with **Access: Organizations, Identity Providers, and Groups Write** permission.
+
+1. Find the Cloudflare resource ID ( `id`) of the user or group with `scim users list` or `scim groups list`.
+2. Delete the resource with [`cf zero-trust identity-providers scim users delete`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-scim-users-delete) or `cf zero-trust identity-providers scim groups delete`:
+
+   ```sh
+   cf zero-trust identity-providers scim users delete <SCIM_USER_ID> --identity-provider-id <IDP_ID>
+   ```
+
+   The command prompts you to confirm. Add `-f` to skip the confirmation prompt.
 
 ## Query the population through the API
 
@@ -112,5 +167,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/scim-population-viewer/#page","headline":"View SCIM users and groups","description":"Inspect users, groups, and resource details provisioned through an identity provider in Cloudflare One.","url":"https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/scim-population-viewer/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/scim-population-viewer/og.png?v=f7ccff3b4663ad0c","dateModified":"2026-10-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["SCIM"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/scim-population-viewer/#page","headline":"View SCIM users and groups","description":"Inspect users, groups, and resource details provisioned through an identity provider in Cloudflare One.","url":"https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/scim-population-viewer/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/scim-population-viewer/og.png?v=f7ccff3b4663ad0c","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["SCIM"]}
 ```

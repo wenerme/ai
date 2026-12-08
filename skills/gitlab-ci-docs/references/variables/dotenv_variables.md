@@ -196,7 +196,8 @@ Use a separate artifact:
 build-job:
   stage: build
   script:
-    - echo '{"key": "value"}' > config.json
+    - |
+      echo '{"key": "value"}' > config.json
   artifacts:
     paths:
       - config.json

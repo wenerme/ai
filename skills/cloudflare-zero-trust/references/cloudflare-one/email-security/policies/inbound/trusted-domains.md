@@ -60,6 +60,35 @@ To configure a trusted domain:
    - **Upload trusted domain list**: You can upload a file no larger than 150 KB of multiple trusted domains. The file can only contain `Domain`, `Proximity`, `New`, `Is Regex`, and `Notes` fields. The first row must be a header row. Refer to [CSV uploads](#csv-uploads) for an example file.
 6. Select **Save**.
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Cloud Email Security: Write** permission.
+
+1. Add the trusted domain with [`cf email-security trusted-domains create`](https://developers.cloudflare.com/cloudflare-one/email-security/cli-commands/#cf-email-security-trusted-domains-create):
+
+   ```sh
+   cf email-security trusted-domains create \
+     --pattern "partner.example.com" \
+     --is-similarity true \
+     --is-recent false \
+     --is-regex false \
+     --comments "Partner domain"
+   ```
+
+   - `--is-similarity`: **Proximity domain**. Set to `true` to exempt a domain with similar spelling to your domains from Spoof dispositions. Required.
+   - `--is-recent`: **Recent domain**. Set to `true` to exempt a recently registered domain from Suspicious or Malicious dispositions. Required.
+   - `--is-regex`: Set to `true` if `--pattern` is a regular expression. Required.
+   - `--comments`: (Optional) **Notes**.
+2. Note the `id` in the output. You need it to edit or delete the trusted domain.
+
+To add many trusted domains at once, as you would with a CSV upload, use [`cf email-security trusted-domains bulk-apply`](https://developers.cloudflare.com/cloudflare-one/email-security/cli-commands/#cf-email-security-trusted-domains-bulk-apply). `--posts` takes a JSON array of trusted domains with the same fields as `create`, in `snake_case`. `bulk-apply` also requires `--patches`, `--puts`, and `--deletes`, so pass an empty array for each one you do not use:
+
+```sh
+cf email-security trusted-domains bulk-apply \
+  --posts @trusted-domains.json \
+  --patches '[]' \
+  --puts '[]' \
+  --deletes '[]'
+```
+
 ### CSV uploads
 
 You can upload a file no larger than 150 KB of multiple trusted domains. The file can only contain `Domain`, `Proximity`, `New`, `Is Regex`, and `Notes` fields. The first row must be a header row.
@@ -84,6 +113,14 @@ To export specific trusted domains:
 1. On the **Trusted domains** page, select the trusted domains you want to export.
 2. Select **Export to CSV**.
 
+To list your trusted domains, run [`cf email-security trusted-domains list`](https://developers.cloudflare.com/cloudflare-one/email-security/cli-commands/#cf-email-security-trusted-domains-list):
+
+```sh
+cf email-security trusted-domains list --per-page 1000
+```
+
+To filter the list, add options such as `--search "<TERM>"`. `cf` returns trusted domains as JSON. It does not export them to CSV.
+
 ## Edit trusted domains
 
 To edit a trusted domain:
@@ -92,6 +129,20 @@ To edit a trusted domain:
 2. Select the three dots > Edit.
 3. Edit the trusted domain.
 4. Select **Save**.
+
+1) Find the ID of the trusted domain:
+
+   ```sh
+   cf email-security trusted-domains list --search "<PATTERN>"
+   ```
+
+2) Update the trusted domain with [`cf email-security trusted-domains edit`](https://developers.cloudflare.com/cloudflare-one/email-security/cli-commands/#cf-email-security-trusted-domains-edit). Pass only the options you want to change:
+
+   ```sh
+   cf email-security trusted-domains edit <TRUSTED_DOMAIN_ID> \
+     --is-recent true \
+     --comments "Updated notes"
+   ```
 
 ## Delete trusted domains
 
@@ -107,6 +158,22 @@ To delete multiple trusted domains at once:
 2. Select **Action**.
 3. Select **Delete**.
 
+To delete a trusted domain, run [`cf email-security trusted-domains delete`](https://developers.cloudflare.com/cloudflare-one/email-security/cli-commands/#cf-email-security-trusted-domains-delete):
+
+```sh
+cf email-security trusted-domains delete <TRUSTED_DOMAIN_ID>
+```
+
+To delete multiple trusted domains at once, list their IDs in `--deletes`:
+
+```sh
+cf email-security trusted-domains bulk-apply \
+  --deletes '[{"id":"<TRUSTED_DOMAIN_ID_1>"},{"id":"<TRUSTED_DOMAIN_ID_2>"}]' \
+  --posts '[]' \
+  --patches '[]' \
+  --puts '[]'
+```
+
 Was this helpful?
 
 YesNo
@@ -116,5 +183,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/email-security/policies/inbound/trusted-domains/#page","headline":"Trusted domains","description":"Trusted domains in Email Security.","url":"https://developers.cloudflare.com/cloudflare-one/email-security/policies/inbound/trusted-domains/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/email-security/policies/inbound/trusted-domains/og.png?v=3650cf28658dd6ff","dateModified":"2026-09-22","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/email-security/policies/inbound/trusted-domains/#page","headline":"Trusted domains","description":"Trusted domains in Email Security.","url":"https://developers.cloudflare.com/cloudflare-one/email-security/policies/inbound/trusted-domains/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/email-security/policies/inbound/trusted-domains/og.png?v=3650cf28658dd6ff","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

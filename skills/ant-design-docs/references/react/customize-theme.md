@@ -225,7 +225,7 @@ import { theme } from 'antd';
 
 const { darkAlgorithm, compactAlgorithm } = theme;
 
-const theme = {
+const config = {
   algorithm: [darkAlgorithm, compactAlgorithm],
 };
 ```

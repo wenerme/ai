@@ -74,6 +74,57 @@ The workflow pages for managing findings and webhooks appear first, followed by 
 4. Follow the integration instructions in the dashboard.
 5. To run your first scan, select **Save integration**.
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **CASB Write** permission.
+
+`cf` supports integrations that do not require you to sign in to the third-party application, such as integrations that use a service account or API key. For integrations that use OAuth, use the dashboard.
+
+1. List the authentication methods for the application, and review the `payload_schema` of the method you want to use. The schema describes the credentials that the integration requires:
+
+   ```sh
+   cf zero-trust casb applications auth-methods list --application-id google_cloud_platform
+   ```
+
+   To list every application that CASB supports, run `cf zero-trust casb applications list`. If `human_interaction_required` is `true` for a method, use the dashboard.
+2. Create a JSON file with the credentials. For example, a Google Cloud Platform integration takes the contents of a service account JSON key:
+
+   *credentials.jsonjson*
+
+
+
+   ```json
+   {
+   	"service_account_credentials": {
+   		"type": "service_account",
+   		"project_id": "<PROJECT_ID>",
+   		"private_key_id": "<PRIVATE_KEY_ID>",
+   		"private_key": "<PRIVATE_KEY>",
+   		"client_email": "<CLIENT_EMAIL>",
+   		"client_id": "<CLIENT_ID>",
+   		"auth_uri": "https://accounts.google.com/o/oauth2/auth",
+   		"token_uri": "https://oauth2.googleapis.com/token",
+   		"auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+   		"client_x509_cert_url": "<CLIENT_X509_CERT_URL>"
+   	}
+   }
+   ```
+
+3. Create the integration with [`cf zero-trust casb integrations create`](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/cli-commands/#cf-zero-trust-casb-integrations-create):
+
+   ```sh
+   cf zero-trust casb integrations create \
+     --name "Google Cloud Platform" \
+     --application GOOGLE_CLOUD_PLATFORM \
+     --auth-method google_cloud_platform_service_account \
+     --use-cases casb \
+     --credentials @credentials.json
+   rm credentials.json
+   ```
+
+   - `--application`: The application, in uppercase, for example `GOOGLE_CLOUD_PLATFORM`.
+   - `--auth-method`: The `id` of the authentication method from step 1.
+   - `--use-cases`: Set to `casb`. To also allow CASB to remediate findings, add `auto_remediation`.
+   - `--dlp-profiles`: (Optional) The IDs of [DLP profiles](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-profiles/) to scan for.
+
 Terraform supports only integrations that do not use OAuth. The `cloudflare_zero_trust_casb_integration` resource requires version 5.27.0 or later of the [Cloudflare Terraform provider](https://developers.cloudflare.com/terraform/). Version 4 is not supported.
 
 1. Add the following permission to your [`cloudflare_api_token` ↗︎](https://registry.terraform.io/providers/cloudflare/cloudflare/latest/docs/resources/api_token):
@@ -103,5 +154,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"WebPage","@id":"https://developers.cloudflare.com/cloudflare-one/integrations/cloud-and-saas/#page","headline":"Cloud and SaaS integrations","description":"Cloud and SaaS integrations resources and guides for Zero Trust integrations.","url":"https://developers.cloudflare.com/cloudflare-one/integrations/cloud-and-saas/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/integrations/cloud-and-saas/og.png?v=4c0bebb8f8ca984e","dateModified":"2026-10-28","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"WebPage","@id":"https://developers.cloudflare.com/cloudflare-one/integrations/cloud-and-saas/#page","headline":"Cloud and SaaS integrations","description":"Cloud and SaaS integrations resources and guides for Zero Trust integrations.","url":"https://developers.cloudflare.com/cloudflare-one/integrations/cloud-and-saas/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/integrations/cloud-and-saas/og.png?v=4c0bebb8f8ca984e","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

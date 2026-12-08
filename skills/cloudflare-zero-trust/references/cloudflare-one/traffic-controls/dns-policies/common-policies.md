@@ -17,7 +17,7 @@ image: https://developers.cloudflare.com/cloudflare-one/traffic-controls/dns-pol
 
 # Common policies
 
-The following Cloudflare Gateway DNS policies are commonly used to secure DNS traffic. Each example includes both dashboard and API instructions that you can adapt for your organization.
+The following Cloudflare Gateway DNS policies are commonly used to secure DNS traffic. Each example includes dashboard, Cloudflare CLI (`cf`), and API instructions that you can adapt for your organization.
 
 For a baseline set of recommended policies, refer to [Secure your Internet traffic and SaaS apps](https://developers.cloudflare.com/learning-paths/secure-internet-traffic/build-dns-policies/recommended-dns-policies/).
 
@@ -30,6 +30,23 @@ This policy allows users to access official corporate domains. By deploying the 
 | Selector | Operator | Value | Action | Precedence |
 | --- | --- | --- | --- | --- |
 | Domain | in list | *Allowed domains* | Allow | 1 |
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+Create the policy with [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create). `cf` creates policies turned off unless you pass `--enabled true`:
+
+```sh
+cf zero-trust gateway rules create \
+  --name "Allow corporate domains" \
+  --description "Allow any internal corporate domains added to a list" \
+  --precedence 0 \
+  --enabled true \
+  --action allow \
+  --filters dns \
+  --traffic 'any(dns.domains[*] in $<LIST_UUID>)'
+```
+
+To get the IDs of your lists, run `cf zero-trust gateway lists list`.
 
 <details>
 
@@ -74,6 +91,19 @@ Block [security categories](https://developers.cloudflare.com/cloudflare-one/tra
 | Selector | Operator | Value | Action |
 | --- | --- | --- | --- |
 | Security Categories | in | *All security risks* | Block |
+
+Create the policy with [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create):
+
+```sh
+cf zero-trust gateway rules create \
+  --name "All-DNS-SecurityCategories-Blocklist" \
+  --description "Block security categories based on Cloudflare's threat intelligence" \
+  --precedence 20 \
+  --enabled true \
+  --action block \
+  --filters dns \
+  --traffic 'any(dns.security_category[*] in {68 178 80 83 176 175 117 131 134 151 153})'
+```
 
 <details>
 
@@ -129,6 +159,19 @@ The categories included in this policy are not always a security threat, but blo
 | Selector | Operator | Value | Action |
 | --- | --- | --- | --- |
 | Content Categories | in | *Questionable Content*, *Security Risks*, *Miscellaneous* | Block |
+
+Create the policy with [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create):
+
+```sh
+cf zero-trust gateway rules create \
+  --name "All-DNS-ContentCategories-Blocklist" \
+  --description "Block common content categories that may pose a risk" \
+  --precedence 30 \
+  --enabled true \
+  --action block \
+  --filters dns \
+  --traffic 'any(dns.content_category[*] in {17 85 87 102 157 135 138 180 162 32 169 177 128 15 115 119 124 141 161})'
+```
 
 <details>
 
@@ -193,6 +236,16 @@ With the [Request Context Categories](https://developers.cloudflare.com/cloudfla
 | --- | --- | --- | --- |
 | Request Context Category | is | *Present* | Block |
 
+```sh
+cf zero-trust gateway rules create \
+  --name "All-DNS-Bock-Category-Matches-In-Request" \
+  --description "Block all category matches in the request EDNS context" \
+  --enabled true \
+  --action block \
+  --filters dns \
+  --traffic 'dns.categories_in_request_context_matches'
+```
+
 <details>
 
 <summary>
@@ -251,6 +304,19 @@ To minimize the risk of [shadow IT](https://www.cloudflare.com/learning/access-m
 | --- | --- | --- | --- |
 | Application | in | *Artificial Intelligence* | Block |
 
+Create the policy with [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create):
+
+```sh
+cf zero-trust gateway rules create \
+  --name "All-DNS-Application-Blocklist" \
+  --description "Block access to unauthorized AI applications" \
+  --precedence 40 \
+  --enabled true \
+  --action block \
+  --filters dns \
+  --traffic 'any(app.type.ids[*] in {25})'
+```
+
 <details>
 
 <summary>
@@ -306,6 +372,16 @@ You can implement policies to block websites hosted in countries categorized as 
 | --- | --- | --- | --- |
 | Resolved Country IP Geolocation | in | *Afghanistan*, *Belarus*, *Congo (Kinshasa)*, *Cuba*, *Iran*, *Iraq*, *Korea, North*, *Myanmar*, *Russian Federation*, *Sudan*, *Syria*, *Ukraine*, *Zimbabwe* | Block |
 
+```sh
+cf zero-trust gateway rules create \
+  --name "Block banned countries" \
+  --description "Block access to banned countries" \
+  --enabled true \
+  --action block \
+  --filters dns \
+  --traffic 'any(dns.dst.geo.country[*] in {"AF" "BY" "CD" "CU" "IR" "IQ" "KP" "MM" "RU" "SD" "SY" "UA" "ZW"})'
+```
+
 <details>
 
 <summary>
@@ -349,6 +425,16 @@ Blocking [frequently misused ↗︎](https://www.spamhaus.org/statistics/tlds/) 
 | Domain | matches regex | `[.](rest\|hair\|top\|live\|cfd\|boats\|beauty\|mom\|skin\|okinawa)$` | Or | |
 | Domain | matches regex | `[.](zip\|mobi)$` |  | |
 
+```sh
+cf zero-trust gateway rules create \
+  --name "Block top-level domains" \
+  --description "Block top-level domains that are frequently used for malicious practices" \
+  --enabled true \
+  --action block \
+  --filters dns \
+  --traffic 'any(dns.domains[*] matches "[.](cn|ru)$") or any(dns.domains[*] matches "[.](rest|hair|top|live|cfd|boats|beauty|mom|skin|okinawa)$") or any(dns.domains[*] matches "[.](zip|mobi)$")'
+```
+
 <details>
 
 <summary>
@@ -389,7 +475,19 @@ To protect against [sophisticated phishing attacks ↗︎](https://blog.cloudfla
 | Selector | Operator | Value | Logic | Action |
 | --- | --- | --- | --- | --- |
 | Domain | not in list | *Corporate Domains* | And | Block |
-| Domain | matches regex | `.*okta.*\|.*cloudflare.*\|.*mfa.*\|.sso.*` |  | |
+| Domain | matches regex | `.*okta.*\|.*cloudflare.*\|.*mfa.*\|.*sso.*` |  | |
+
+```sh
+cf zero-trust gateway rules create \
+  --name "Block phishing attacks" \
+  --description "Block attempts to phish specific domains targeting your organization" \
+  --enabled true \
+  --action block \
+  --filters dns \
+  --traffic 'not(any(dns.domains[*] in $<LIST_UUID>)) and any(dns.domains[*] matches ".*okta.*|.*cloudflare.*|.*mfa.*|.*sso.*")'
+```
+
+To get the IDs of your lists, run `cf zero-trust gateway lists list`.
 
 <details>
 
@@ -419,7 +517,7 @@ curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/gateway/rules" \
 		"filters": [
 				"dns"
 		],
-		"traffic": "not(any(dns.domains[*] in $<LIST_UUID>)) and any(dns.domains[*] matches \".*okta.*\\|.*cloudflare.*\\|.*mfa.*\\|.sso.*\")",
+		"traffic": "not(any(dns.domains[*] in $<LIST_UUID>)) and any(dns.domains[*] matches \".*okta.*|.*cloudflare.*|.*mfa.*|.*sso.*\")",
 		"identity": ""
 	}'
 ```
@@ -433,6 +531,18 @@ To safeguard user privacy, some organizations will block tracking domains such a
 | Selector | Operator | Value | Action |
 | --- | --- | --- | --- |
 | Domain | in list | *Top tracking domains* | Block |
+
+```sh
+cf zero-trust gateway rules create \
+  --name "Block online tracking" \
+  --description "Block domains used for tracking at an OS level" \
+  --enabled true \
+  --action block \
+  --filters dns \
+  --traffic 'any(dns.domains[*] in $<LIST_UUID>)'
+```
+
+To get the IDs of your lists, run `cf zero-trust gateway lists list`.
 
 <details>
 
@@ -477,6 +587,18 @@ Block specific IP addresses that are known to be malicious or pose a threat to y
 | --- | --- | --- | --- |
 | Resolved IP | in list | *DShield* | Block |
 
+```sh
+cf zero-trust gateway rules create \
+  --name "Block malicious IPs" \
+  --description "Block specific IP addresses that are known to be malicious or pose a threat to your organization" \
+  --enabled true \
+  --action block \
+  --filters dns \
+  --traffic 'any(dns.resolved_ips[*] in $<LIST_UUID>)'
+```
+
+To get the IDs of your lists, run `cf zero-trust gateway lists list`.
+
 <details>
 
 <summary>
@@ -520,6 +642,16 @@ The CIPA (Children's Internet Protection Act) Filter is a collection of subcateg
 | --- | --- | --- | --- |
 | Content Categories | in | *CIPA Filter* | Block |
 
+```sh
+cf zero-trust gateway rules create \
+  --name "Turn on CIPA filter" \
+  --description "Block access to unwanted or harmful online content for children" \
+  --enabled true \
+  --action block \
+  --filters dns \
+  --traffic 'any(dns.content_category[*] in {182})'
+```
+
 <details>
 
 <summary>
@@ -560,6 +692,16 @@ SafeSearch is a feature of search engines that helps you filter explicit or offe
 | Selector | Operator | Value | Action |
 | --- | --- | --- | --- |
 | Content Categories | in | *Search Engines* | Safe Search |
+
+```sh
+cf zero-trust gateway rules create \
+  --name "Hide explicit search results" \
+  --description "Force SafeSearch on search engines to filter explicit or offensive content" \
+  --enabled true \
+  --action safesearch \
+  --filters dns \
+  --traffic 'any(dns.content_category[*] in {145})'
+```
 
 <details>
 
@@ -602,6 +744,17 @@ Configure access on a per user or group basis by adding [identity-based conditio
 | --- | --- | --- | --- | --- |
 | Application | in | *Salesforce* | And | Block |
 | User Group Names | in | `Contractors` |  | |
+
+```sh
+cf zero-trust gateway rules create \
+  --name "Check user identity" \
+  --description "Filter traffic based on a user identity group name" \
+  --enabled true \
+  --action block \
+  --filters dns \
+  --traffic 'any(app.ids[*] in {606})' \
+  --identity 'any(identity.groups.name[*] in {"Contractors"})'
+```
 
 <details>
 
@@ -649,6 +802,18 @@ The following example includes two policies. The first policy allows the specifi
 | Content Categories | in | *Social Networks* | And | Allow |
 | User Group Names | in | `Marketing` |  | |
 
+```sh
+cf zero-trust gateway rules create \
+  --name "Allow social media for Marketing" \
+  --description "Allow access to social media sites for users in the Marketing group" \
+  --precedence 1 \
+  --enabled true \
+  --action allow \
+  --filters dns \
+  --traffic 'any(dns.content_category[*] in {149})' \
+  --identity 'any(identity.groups.name[*] in {"Marketing"})'
+```
+
 <details>
 
 <summary>
@@ -688,6 +853,17 @@ curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/gateway/rules" \
 | Selector | Operator | Value | Action |
 | --- | --- | --- | --- |
 | Content Categories | in | *Social Networks* | Block |
+
+```sh
+cf zero-trust gateway rules create \
+  --name "Block social media" \
+  --description "Block social media for all other users" \
+  --precedence 2 \
+  --enabled true \
+  --action block \
+  --filters dns \
+  --traffic 'any(dns.content_category[*] in {149})'
+```
 
 <details>
 
@@ -741,6 +917,16 @@ Force users to connect with IPv4 by blocking `AAAA` (IPv6) record resolution.
 | --- | --- | --- | --- |
 | Query Record Type | is | *AAAA* | Block |
 
+```sh
+cf zero-trust gateway rules create \
+  --name "Force IPv4" \
+  --description "Force users to connect with IPv4 by blocking IPv6 resolution" \
+  --enabled true \
+  --action block \
+  --filters dns \
+  --traffic 'dns.query_rtype == "AAAA"'
+```
+
 <details>
 
 <summary>
@@ -781,6 +967,16 @@ Force users to connect with IPv6 by blocking `A` (IPv4) record resolution.
 | Selector | Operator | Value | Action |
 | --- | --- | --- | --- |
 | Query Record Type | is | *A* | Block |
+
+```sh
+cf zero-trust gateway rules create \
+  --name "Force IPv6" \
+  --description "Force users to connect with IPv6 by blocking IPv4 resolution" \
+  --enabled true \
+  --action block \
+  --filters dns \
+  --traffic 'dns.query_rtype == "A"'
+```
 
 <details>
 
@@ -824,5 +1020,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/dns-policies/common-policies/#page","headline":"Common policies","description":"Reference information for Common policies in Gateway.","url":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/dns-policies/common-policies/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/dns-policies/common-policies/og.png?v=db862f7c011c0758","dateModified":"2026-10-12","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["DNS","REST API","IPv4","IPv6"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/dns-policies/common-policies/#page","headline":"Common policies","description":"Reference information for Common policies in Gateway.","url":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/dns-policies/common-policies/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/dns-policies/common-policies/og.png?v=db862f7c011c0758","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["DNS","REST API","IPv4","IPv6"]}
 ```

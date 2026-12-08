@@ -46,6 +46,7 @@ Example response:
   "ci_job_variables_count": 0,
   "ci_project_variables_count": 0,
   "ci_group_variables_count": 0,
+  "ci_pipeline_schedule_variables_count": 0,
   "ci_registered_group_runners": 1000,
   "ci_registered_project_runners": 1000,
   "dotenv_size": 5120,
@@ -95,6 +96,7 @@ PUT /application/plan_limits
 | `ci_job_variables_count`       | integer | no       | Maximum number of job variables in a single job. Default value: `0`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/254701) in GitLab 19.6. |
 | `ci_project_variables_count`      | integer | no       | Maximum number of CI/CD variables in a project. Default value: `0`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/613420) in GitLab 19.7. |
 | `ci_group_variables_count`        | integer | no       | Maximum number of CI/CD variables in a group. Default value: `0`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/613419) in GitLab 19.7. |
+| `ci_pipeline_schedule_variables_count` | integer | no  | Maximum number of variables in a single pipeline schedule. Default value: `0`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267557) in GitLab 19.7. |
 | `ci_registered_group_runners`     | integer | no       | Maximum number of runners created or active in a group during the past seven days. |
 | `ci_registered_project_runners`   | integer | no       | Maximum number of runners created or active in a project during the past seven days. |
 | `dotenv_size`                     | integer | no       | Maximum size of a dotenv artifact in bytes. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/432529) in GitLab 17.1. |
@@ -144,6 +146,7 @@ Example response:
   "ci_job_variables_count": 0,
   "ci_project_variables_count": 0,
   "ci_group_variables_count": 0,
+  "ci_pipeline_schedule_variables_count": 0,
   "ci_registered_group_runners": 1000,
   "ci_registered_project_runners": 1000,
   "cargo_max_file_size": 5368709120,

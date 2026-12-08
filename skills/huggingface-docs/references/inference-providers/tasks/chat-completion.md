@@ -11,12 +11,12 @@ For Chat Completion models, we provide an interactive UI Playground for easier t
 
 - Quickly iterate on your prompts from the UI.
 - Set and override system, assistant and user messages.
-- Browse and select models currently available on the Inference API.
+- Browse and select models currently available on Inference Providers.
 - Compare the output of two models side-by-side.
 - Adjust requests parameters from the UI.
 - Easily switch between UI view and code snippets.
 
-<a href="https://huggingface.co/playground" target="blank"></a>
+<a href="https://huggingface.co/playground" target="_blank"></a>
 
 Access the Inference UI Playground and start exploring: [https://huggingface.co/playground](https://huggingface.co/playground)
 
@@ -48,7 +48,7 @@ conversational />
 
 | Headers |   |    |
 | :--- | :--- | :--- |
-| **authorization** | _string_ | Authentication header in the form `'Bearer: hf_****'` when `hf_****` is a personal user access token with "Inference Providers" permission. You can generate one from [your settings page](https://huggingface.co/settings/tokens/new?ownUserPermissions=inference.serverless.write&tokenType=fineGrained). |
+| **authorization** | _string_ | Authentication header in the form `'Bearer hf_****'` when `hf_****` is a personal user access token with "Inference Providers" permission. You can generate one from [your settings page](https://huggingface.co/settings/tokens/new?ownUserPermissions=inference.serverless.write&tokenType=fineGrained). |
 
 | Payload |  |  |
 | :--- | :--- | :--- |
@@ -121,7 +121,7 @@ conversational />
 Output type depends on the `stream` input parameter.
 If `stream` is `false` (default), the response will be a JSON object with the following fields:
 
-| Body |  |
+| Body |  |  |
 | :--- | :--- | :--- |
 | **choices** | _object[]_ |  |
 | **&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;finish_reason** | _string_ |  |
@@ -157,9 +157,9 @@ If `stream` is `false` (default), the response will be a JSON object with the fo
 | **&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;total_tokens** | _integer_ |  |
 
 If `stream` is `true`, generated tokens are returned as a stream, using Server-Sent Events (SSE).
-For more information about streaming, check out [this guide](https://huggingface.co/docs/text-generation-inference/conceptual/streaming).
+For more information about streaming, check out [this guide](../guides/streaming).
 
-| Body |  |
+| Body |  |  |
 | :--- | :--- | :--- |
 | **choices** | _object[]_ |  |
 | **&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;delta** | _unknown_ | One of the following: |

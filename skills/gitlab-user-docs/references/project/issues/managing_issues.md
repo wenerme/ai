@@ -485,6 +485,10 @@ Prerequisites:
 
 - You must have the Planner or Owner role for a project.
 
+> [!warning]
+> Deleting an issue is permanent and cannot be reversed.
+> In GitLab Ultimate, the audit event for the deletion is available only through [audit event streaming](../../compliance/audit_event_streaming.md).
+
 To delete an issue:
 
 1. In the top bar, select **Search or go to** and find your project.

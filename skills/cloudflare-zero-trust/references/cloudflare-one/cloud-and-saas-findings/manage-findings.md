@@ -34,6 +34,29 @@ To view details about the posture findings that CASB found:
 2. Choose **SaaS** or **Cloud**.
 3. To view details about a finding, select the finding name.
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **CASB Read** permission.
+
+1. List your posture findings with [`cf zero-trust casb findings list`](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/cli-commands/#cf-zero-trust-casb-findings-list):
+
+   ```sh
+   cf zero-trust casb findings list --type Posture --product Saas
+   ```
+
+   Use `--product Cloud` for cloud findings. To filter the list, add options such as `--severity High`, `--vendor GOOGLE_WORKSPACE`, `--integration-id <INTEGRATION_ID>`, or `--ignored true`. Note the `id` of the finding.
+2. Get the details of the finding:
+
+   ```sh
+   cf zero-trust casb findings get <FINDING_ID>
+   ```
+
+3. List the instances of the finding, one for each affected asset:
+
+   ```sh
+   cf zero-trust casb findings instances list --finding-id <FINDING_ID>
+   ```
+
+   To list hidden instances, add `--archived true`.
+
 Cloud & SaaS findings will display details about your posture finding, including the finding type, [severity level](#severity-levels), number of instances, associated integration, current status, and date detected. For more information on each instance of the finding, select **Manage**.
 
 To manage the finding's visibility, you can update the finding's [severity level](#severity-levels) or [hide the finding](#hide-findings) from view. You can also [send a posture finding instance to a webhook](#send-webhook). Some findings also provide a remediation guide to resolve the issue.
@@ -71,6 +94,16 @@ To view details about the content findings that CASB found:
 2. Choose **SaaS** or **Cloud**.
 3. To view details about a finding, select the finding name.
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **CASB Read** permission.
+
+List your content findings with [`cf zero-trust casb content list`](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/cli-commands/#cf-zero-trust-casb-content-list):
+
+```sh
+cf zero-trust casb content list
+```
+
+To filter the list, add options such as `--vendor MICROSOFT`, `--integration-id <INTEGRATION_ID>`, `--dlp-profile-id <DLP_PROFILE_ID>`, or `--search "<FILE_NAME>"`.
+
 Cloud & SaaS findings will display details about your content finding, including the file name, a link to the file, matching DLP profiles, associated integration, and date detected.
 
 AWS users can configure a [compute account](https://developers.cloudflare.com/cloudflare-one/integrations/cloud-and-saas/aws-s3/#compute-account) to scan for data security resources within their S3 resources.
@@ -105,6 +138,19 @@ After reviewing your findings, you may decide that certain posture findings are 
 
 The finding's status will change from **Active** to **Ignored**. CASB will continue to scan for these findings and report detections. You can change ignored findings back to **Active** with the same process at any time.
 
+This requires an API token with **CASB Write** permission.
+
+1. Find the `id` of the finding with `cf zero-trust casb findings list --ignored false`.
+2. Ignore the finding with [`cf zero-trust casb findings ignore`](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/cli-commands/#cf-zero-trust-casb-findings-ignore):
+
+   ```sh
+   cf zero-trust casb findings ignore --checks <FINDING_ID>
+   ```
+
+   To ignore several findings, list each ID after `--checks`.
+
+To move ignored findings back to **Active**, run `cf zero-trust casb findings unignore --checks <FINDING_ID>`.
+
 ### Hide an instance of a finding
 
 1. In [Cloudflare One ↗︎](https://one.dash.cloudflare.com), go to **Cloud & SaaS findings** > **Posture Findings**.
@@ -113,6 +159,22 @@ The finding's status will change from **Active** to **Ignored**. CASB will conti
 4. In the three-dot menu, select **Move to hidden**.
 
 The instance will be moved from **Active** to **Hidden** within the finding. If CASB detects the same issue for that asset again, it appears in the **Hidden** tab. You can move hidden instances back to the **Active** tab at any time.
+
+This requires an API token with **CASB Write** permission.
+
+1. Find the `id` of the instance:
+
+   ```sh
+   cf zero-trust casb findings instances list --finding-id <FINDING_ID>
+   ```
+
+2. Hide the instance with [`cf zero-trust casb findings instances archive`](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/cli-commands/#cf-zero-trust-casb-findings-instances-archive):
+
+   ```sh
+   cf zero-trust casb findings instances archive <FINDING_ID> --check-instances <INSTANCE_ID>
+   ```
+
+To move hidden instances back to **Active**, run `cf zero-trust casb findings instances unarchive <FINDING_ID> --check-instances <INSTANCE_ID>`.
 
 ## Send webhook
 
@@ -127,6 +189,19 @@ CASB webhooks currently support posture finding instances only.
 5. In the instance details panel, select **Send webhook**.
 6. Choose the webhook destination or destinations you want to use.
 7. Select **Send webhooks**.
+
+This requires an API token with **CASB Write** permission.
+
+1. Find the `id` of the instance with `cf zero-trust casb findings instances list --finding-id <FINDING_ID>`, and the `id` of each webhook with `cf zero-trust casb webhooks list`.
+2. Send the instance with [`cf zero-trust casb webhooks jobs create`](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/cli-commands/#cf-zero-trust-casb-webhooks-jobs-create):
+
+   ```sh
+   cf zero-trust casb webhooks jobs create \
+     --webhook-ids <WEBHOOK_ID> \
+     --finding-instance-ids <INSTANCE_ID>
+   ```
+
+   CASB creates one job for each combination of webhook and instance, up to 100 jobs per request.
 
 Cloudflare queues webhook sends in the background. A success message means that Cloudflare accepted the request for delivery.
 
@@ -156,6 +231,26 @@ To remediate a finding instance:
 2. Choose a finding whose type supports remediation, then select **Manage**.
 3. In **Active Instances**, select an instance.
 4. In **Remediation details**, choose a remediation action to take.
+
+This requires an API token with **CASB Write** permission.
+
+1. Find the `id` of the instance with `cf zero-trust casb findings instances list --finding-id <FINDING_ID>`.
+2. List the remediation actions available for the finding type, and note the `id` of the action to take:
+
+   ```sh
+   cf zero-trust casb finding-types remediation-types list --finding-type-id <FINDING_TYPE_ID>
+   ```
+
+   An empty list means that the finding type does not support remediation.
+3. Remediate the instance with [`cf zero-trust casb remediations jobs create`](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/cli-commands/#cf-zero-trust-casb-remediations-jobs-create):
+
+   ```sh
+   cf zero-trust casb remediations jobs create \
+     --remediation-type-id <REMEDIATION_TYPE_ID> \
+     --finding-instance-ids <INSTANCE_ID>
+   ```
+
+To check the status of remediation jobs, run `cf zero-trust casb remediations jobs list`.
 
 CASB will begin remediating the instance.
 
@@ -226,5 +321,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/manage-findings/#page","headline":"Manage findings","description":"Manage findings in Cloudflare One.","url":"https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/manage-findings/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/manage-findings/og.png?v=31d64742589b6a07","dateModified":"2026-10-06","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Compliance"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/manage-findings/#page","headline":"Manage findings","description":"Manage findings in Cloudflare One.","url":"https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/manage-findings/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/manage-findings/og.png?v=31d64742589b6a07","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Compliance"]}
 ```

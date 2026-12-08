@@ -30,13 +30,33 @@ You can use a time-based policy duration to set a specific time frame for the po
 
 To set a duration for a DNS policy:
 
-1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Firewall policies** > **DNS**.
+1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Firewall policies** > **DNS**.
 2. Create a new DNS policy or choose an existing policy and select **Edit**.
 3. In **Apply durations and schedules**, turn on **Policy duration**.
 4. In **Input method**, choose the type of duration:
    - Choose *Duration* and enter a specific amount of time until the policy turns off.
    - Choose *Exact end date* and enter a specific date and time in your account's time zone for the policy to turn off.
 5. Select **Save policy**.
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+Create a DNS policy with an expiration using [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create):
+
+```sh
+cf zero-trust gateway rules create \
+  --name "Allow gambling sites during event" \
+  --enabled true \
+  --action allow \
+  --filters dns \
+  --traffic 'any(dns.content_category[*] in {99})' \
+  --expiration-expires-at "<END_TIME>" \
+  --expiration-duration 360
+```
+
+- `--expiration-expires-at`: The **Exact end date**, as an ISO 8601 timestamp in UTC (for example, `2027-06-30T17:00:00Z`). `cf` requires this flag whenever you set an expiration.
+- `--expiration-duration`: (Optional) The **Duration** in minutes. Gateway uses this value when you reset the policy's duration.
+
+To add an expiration to an existing policy, use `cf zero-trust gateway rules update` with the same flags. `rules update` replaces the whole policy, so also pass the policy's current settings.
 
 When a policy turns off, it will remain off until you turn it back on.
 
@@ -50,6 +70,12 @@ For example, you can create a policy at 12:00 PM and set it to turn off after si
 
 When a policy's time duration expires, you can turn the policy back on for the duration you originally configured. To reset a policy's duration, select the policy and choose **Reset policy duration**.
 
+With `cf`, run [`cf zero-trust gateway rules reset-expiration`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-reset-expiration). The policy must have an `--expiration-duration`:
+
+```sh
+cf zero-trust gateway rules reset-expiration <RULE_ID>
+```
+
 For policies with an exact end time, you can change the time before the policy turns off. Once the policy reaches its exact end time, you will need to edit the policy and set a new end time. To set a new exact end time:
 
 1. Select the policy.
@@ -62,12 +88,31 @@ For policies with an exact end time, you can change the time before the policy t
 
 You can use Gateway to create a new DNS policy with a schedule or add a schedule to an existing policy.
 
-1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Firewall policies** > **DNS**.
+1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Firewall policies** > **DNS**.
 2. Create a new DNS policy or choose an existing policy and select **Edit**.
 3. In **Apply durations and schedules**, turn on **Policy schedule**.
 4. (Optional) In **Time Zone**, choose a time zone to apply the policy based on the time zone you select, regardless of the user's location. By default, Gateway will use the end user's time zone to apply the policy based on the local time of the user making the DNS query.
 5. In **Schedule template**, choose a preset schedule, or choose *Custom schedule* to define a custom schedule. You can choose up to three non-overlapping time ranges of 15 minute intervals.
 6. Select **Save policy**.
+
+Create a DNS policy with a schedule using [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create):
+
+```sh
+cf zero-trust gateway rules create \
+  --name "Block gambling sites on weekends" \
+  --enabled true \
+  --action block \
+  --filters dns \
+  --traffic 'any(dns.content_category[*] in {99})' \
+  --schedule-sat "08:00-17:00" \
+  --schedule-sun "08:00-17:00" \
+  --schedule-time-zone "Europe/Paris"
+```
+
+- `--schedule-mon` through `--schedule-sun`: The time ranges when the policy is active on each day, for example `"08:00-12:30,13:30-17:00"`. The policy is inactive on days that you omit.
+- `--schedule-time-zone`: (Optional) The **Time Zone**. If you omit it, Gateway uses the user's time zone.
+
+To find the IDs of other content categories, run [`cf zero-trust gateway categories list`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-categories-list).
 
 To schedule a policy with the API, use the [Create a Zero Trust Gateway rule endpoint](https://developers.cloudflare.com/api/resources/zero_trust/subresources/gateway/subresources/rules/methods/create/) with the `schedule` parameter set to your desired days of the week, times of day, and an optional time zone. For example:
 
@@ -103,7 +148,7 @@ curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/gateway/rules" \
 	}'
 ```
 
-The policy's schedule will appear in the Cloudflare dashboard under **Zero Trust** > **Traffic policies** > **Firewall policies** > **DNS** when you select the policy.
+The policy's schedule will appear in the Cloudflare dashboard under **Zero Trust** > **Traffic controls** > **Firewall policies** > **DNS** when you select the policy.
 
 ### How Gateway determines time zone
 
@@ -206,5 +251,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/dns-policies/timed-policies/#page","headline":"Timed DNS policies","description":"Reference information for Timed DNS policies in Gateway.","url":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/dns-policies/timed-policies/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/dns-policies/timed-policies/og.png?v=ace1fc034a909d82","dateModified":"2026-10-12","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["DNS","REST API"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/dns-policies/timed-policies/#page","headline":"Timed DNS policies","description":"Reference information for Timed DNS policies in Gateway.","url":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/dns-policies/timed-policies/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/dns-policies/timed-policies/og.png?v=ace1fc034a909d82","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["DNS","REST API"]}
 ```

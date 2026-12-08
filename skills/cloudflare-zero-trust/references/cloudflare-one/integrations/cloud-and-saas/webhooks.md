@@ -44,6 +44,46 @@ After you configure a webhook destination, you can test delivery from the **Webh
 7. (Optional) Select **Test delivery** to validate the destination before saving.
 8. Select **Save**.
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **CASB Write** permission.
+
+1. Save the headers to send to a file named `headers.json` so the token does not appear in your shell history:
+
+   *headers.jsonjson*
+
+
+
+   ```json
+   [{ "key": "Authorization", "value": "Bearer <TOKEN>" }]
+   ```
+
+2. (Optional) Test delivery to the destination before you create the webhook with [`cf zero-trust casb webhooks evaluate`](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/cli-commands/#cf-zero-trust-casb-webhooks-evaluate):
+
+   ```sh
+   cf zero-trust casb webhooks evaluate \
+     --destination-url https://example.com/webhook \
+     --authentication-type "Bearer Auth" \
+     --headers @headers.json
+   ```
+
+   The output includes `success` and the `status_code` that the destination returned.
+3. Create the webhook with [`cf zero-trust casb webhooks create`](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/cli-commands/#cf-zero-trust-casb-webhooks-create):
+
+   ```sh
+   cf zero-trust casb webhooks create \
+     --label "Send to SIEM" \
+     --destination-url https://example.com/webhook \
+     --authentication-type "Bearer Auth" \
+     --headers @headers.json
+   rm headers.json
+   ```
+
+   - `--label`: The webhook **Name**.
+   - `--authentication-type`: The **Authentication method**: `None`, `Basic Auth`, `Bearer Auth`, `Static Headers`, or `HMAC-Signing`.
+   - `--headers`: The headers to send. Header values are not returned in the output.
+   - `--signing-secret`: The signing secret, for `HMAC-Signing`. Save it to a file with no trailing newline and pass it as `@signing-secret.txt`, then delete the file.
+   - `--status`: (Optional) `enabled` or `disabled`. Defaults to `enabled`.
+4. Note the `id` in the output. You need it to update, delete, or send findings to the webhook.
+
 Make a `POST` request to the [Create a webhook](https://developers.cloudflare.com/api/resources/zero_trust/subresources/casb/subresources/posture/subresources/webhooks/methods/create/) endpoint:
 
 <details>
@@ -136,6 +176,27 @@ To update an existing webhook:
 To turn a webhook off or on, use the status toggle on the **Webhooks** page.
 
 To delete a webhook, open the webhook menu and select **Delete**.
+
+[`cf zero-trust casb webhooks update`](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/cli-commands/#cf-zero-trust-casb-webhooks-update) replaces the existing configuration, so pass `--label`, `--destination-url`, `--authentication-type`, and `--status` along with every header you want to keep. To keep a stored header value, pass its `key` without a `value`.
+
+For example, to turn a webhook off:
+
+```sh
+cf zero-trust casb webhooks update <WEBHOOK_ID> \
+  --label "Send to SIEM" \
+  --destination-url https://example.com/webhook \
+  --authentication-type "Bearer Auth" \
+  --headers '[{"key":"Authorization"}]' \
+  --status disabled
+```
+
+To test delivery to an existing webhook, run `cf zero-trust casb webhooks evaluate-existing <WEBHOOK_ID>`.
+
+To delete a webhook, run [`cf zero-trust casb webhooks delete`](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/cli-commands/#cf-zero-trust-casb-webhooks-delete):
+
+```sh
+cf zero-trust casb webhooks delete <WEBHOOK_ID>
+```
 
 To update a webhook, make a `PUT` request to the [Update a webhook](https://developers.cloudflare.com/api/resources/zero_trust/subresources/casb/subresources/posture/subresources/webhooks/methods/update/) endpoint with `label`, `destination_url`, `authentication_type`, and `status`. The request replaces the existing configuration, so include every header you want to keep. To keep a stored header value, send its `key` without a `value`.
 
@@ -249,6 +310,22 @@ After you configure one or more webhook destinations, you can send posture findi
 6. Choose the webhook destination or destinations you want to use.
 7. Select **Send webhooks**.
 
+1) Find the `id` of the finding with `cf zero-trust casb findings list --type Posture`, and then the `id` of the instance:
+
+   ```sh
+   cf zero-trust casb findings instances list --finding-id <FINDING_ID>
+   ```
+
+2) Send the instance to one or more webhooks with [`cf zero-trust casb webhooks jobs create`](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/cli-commands/#cf-zero-trust-casb-webhooks-jobs-create):
+
+   ```sh
+   cf zero-trust casb webhooks jobs create \
+     --webhook-ids <WEBHOOK_ID_1> <WEBHOOK_ID_2> \
+     --finding-instance-ids <INSTANCE_ID>
+   ```
+
+   CASB creates one job for each combination of webhook and instance, up to 100 jobs per request.
+
 Cloudflare queues webhook sends in the background. A success message means that Cloudflare accepted the request for delivery.
 
 For more information on finding workflows, refer to [Manage findings](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/manage-findings/).
@@ -295,5 +372,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/integrations/cloud-and-saas/webhooks/#page","headline":"Webhooks","description":"Configure CASB webhooks to send posture finding instances from Cloudflare One to external HTTPS endpoints.","url":"https://developers.cloudflare.com/cloudflare-one/integrations/cloud-and-saas/webhooks/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/integrations/cloud-and-saas/webhooks/og.png?v=46cd1f1731e2df87","dateModified":"2026-10-05","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/integrations/cloud-and-saas/webhooks/#page","headline":"Webhooks","description":"Configure CASB webhooks to send posture finding instances from Cloudflare One to external HTTPS endpoints.","url":"https://developers.cloudflare.com/cloudflare-one/integrations/cloud-and-saas/webhooks/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/integrations/cloud-and-saas/webhooks/og.png?v=46cd1f1731e2df87","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

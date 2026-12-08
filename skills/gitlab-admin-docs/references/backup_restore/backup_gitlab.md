@@ -752,7 +752,7 @@ For Linux package (Omnibus):
      'region' => 'eu-west-1',
      # Choose one authentication method
      # IAM Profile
-     'use_iam_profile' => true
+     'use_iam_profile' => true,
      # OR AWS Access and Secret key
      'aws_access_key_id' => 'AKIAKIAKI',
      'aws_secret_access_key' => 'secret123'

@@ -57,6 +57,16 @@ suspicious or malicious activity beyond known vulnerabilities.
 
 For details, see [Analyze dependencies for behaviors](experiment_libbehave_dependency.md).
 
+### CPE dependency scanning
+
+- Status: Experiment
+
+Common Platform Enumeration (CPE) dependency scanning scans a CycloneDX SBOM (for example,
+one provided by a supplier) and finds known vulnerabilities in components that are identified
+only by a CPE name, like firmware and devices.
+
+For more information, see [CPE dependency scanning](cpe-dependency-scanning.md).
+
 ## Comparison of scanning methods
 
 | Method                             | Status               | Trigger            | Best for                                                   |
@@ -65,6 +75,7 @@ For details, see [Analyze dependencies for behaviors](experiment_libbehave_depen
 | Continuous Dependency Scanning     | General Availability | Advisory DB update | Catching newly disclosed vulnerabilities without re-running pipelines |
 | Dependency Scanning with Gemnasium | Deprecated (17.9)    | Pipeline           | Existing projects pending migration                        |
 | Analyze dependencies for behaviors | Experiment           | Pipeline           | Detecting malicious package behavior                       |
+| CPE dependency scanning            | Experiment           | Pipeline           | Third-party SBOMs of firmware and devices                  |
 
 ## AI-native features
 

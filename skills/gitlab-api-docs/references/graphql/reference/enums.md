@@ -263,6 +263,16 @@ Transport types for MCP servers.
 | ----- | ----------- |
 | `HTTP` | HTTP transport. |
 
+## `AiCatalogProjectItemEnabledBy`
+
+Ways an AI Catalog item can be enabled in a project.
+
+| Value | Description |
+| ----- | ----------- |
+| `DIRECT` | Enabled directly in the project. |
+| `GROUP_INHERITANCE` | Enabled for all projects in the project's top-level group through group inheritance. Matches no items unless the `ai_catalog_group_inherited_consumers` feature flag is enabled. |
+| `NONE` | Not enabled in any of the other ways. |
+
 ## `AiCatalogTriggerConditionsMatch`
 
 Match strategy for a trigger conditions group.
@@ -4908,6 +4918,16 @@ Source of the package metadata advisory.
 | `GLAD` | Advisory from glad. |
 | `TRIVY_DB` | Advisory from trivy-db. |
 
+## `PackageMetadataAdvisorySyncState`
+
+Advisory sync state of the instance for a package type.
+
+| Value | Description |
+| ----- | ----------- |
+| `DISABLED` | Administrator did not enable the package type. |
+| `READY` | Package type is enabled, and the instance has synced advisory data for it. |
+| `SYNCING` | Package type is enabled, but the instance has no synced advisory data for it yet, or a full sync is in progress. |
+
 ## `PackageSort`
 
 Values for sorting package.
@@ -6405,6 +6425,7 @@ Name of the feature that the callout is for.
 | `PROJECT_REPOSITORY_LIMIT_ALERT_WARNING_THRESHOLD` | Callout feature name for project_repository_limit_alert_warning_threshold. |
 | `REACHED_SEAT_COUNT_THRESHOLD` | Callout feature name for reached_seat_count_threshold. |
 | `SCAN_COVERAGE_RECOMMENDATION_BANNER` | Callout feature name for scan_coverage_recommendation_banner. |
+| `TRIAL_FIRST_STEPS_CHECKLIST` | Callout feature name for trial_first_steps_checklist. |
 | `USAGE_QUOTA_TRIAL_ALERT` | Callout feature name for usage_quota_trial_alert. |
 | `USER_REACHED_LIMIT_FREE_PLAN_ALERT` | Callout feature name for user_reached_limit_free_plan_alert. |
 | `WEB_HOOK_DISABLED` | Callout feature name for web_hook_disabled. |
@@ -6677,6 +6698,14 @@ Status of a secret token found in a vulnerability.
 | `ACTIVE` | Token is active and can be exploited. |
 | `INACTIVE` | Token is inactive and cannot be exploited. |
 | `UNKNOWN` | Token status is unknown. |
+
+## `VulnerabilityFunnelFeatureName`
+
+Feature that adds to a vulnerability resolution funnel without a step of its own.
+
+| Value | Description |
+| ----- | ----------- |
+| `DEPENDENCY_BUMP_BREAKING_CHANGES` | GitLab Duo fixes breaking changes in auto-remediation merge requests. |
 
 ## `VulnerabilityFunnelStepKey`
 

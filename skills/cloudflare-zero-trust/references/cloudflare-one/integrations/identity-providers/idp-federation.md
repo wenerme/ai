@@ -48,6 +48,34 @@ The dashboard combines grant creation and sharing into a single flow. If a feder
 
 The IdP is shared to the selected accounts automatically. Each recipient account receives a read-only IdP connection that points to the bridge in the source account.
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Organizations, Identity Providers, and Groups Write** permission. Sharing the grant also requires permission to create resource shares in your Cloudflare Organization.
+
+1. Find the ID of the IdP you want to share:
+
+   ```sh
+   cf zero-trust identity-providers list
+   ```
+
+2. Create a federation grant with [`cf zero-trust identity-providers federation-grants create`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-federation-grants-create):
+
+   ```sh
+   cf zero-trust identity-providers federation-grants create --idp-id <IDP_ID>
+   ```
+
+   Note the grant `id` in the output. To list the federation grants in your account, run `cf zero-trust identity-providers federation-grants list`.
+3. Share the grant with `cf resource-sharing create`. To share the grant with one or more specific accounts, add one `recipient_account_id` entry per account to `--recipients`:
+
+   ```sh
+   cf resource-sharing create \
+     --name "Identity provider: OpenID Connect" \
+     --recipients '[{"recipient_account_id": "<RECIPIENT_ACCOUNT_ID>"}]' \
+     --resources '[{"resource_account_id": "<SOURCE_ACCOUNT_ID>", "resource_id": "<GRANT_ID>", "resource_type": "idp-federation-grant", "meta": {}}]'
+   ```
+
+   To share the grant with every account in your Organization, pass `--recipients '[{"organization_id": "<ORGANIZATION_ID>"}]'` instead.
+
+Each recipient account is automatically provisioned with a read-only IdP connection that points to the bridge.
+
 Sharing an IdP via the API is a two-step process: create a federation grant, then share it with specific accounts or your entire organization.
 
 #### 1. Create a federation grant
@@ -143,6 +171,22 @@ The dashboard handles both grant and share deletion in a single flow.
 3. Select **Unshare**.
 4. Confirm the action.
 
+1) Delete the federation grant with [`cf zero-trust identity-providers federation-grants delete`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-federation-grants-delete). Deleting the grant stops the sharing and removes the read-only IdP from recipient accounts.
+
+   ```sh
+   cf zero-trust identity-providers federation-grants delete <GRANT_ID>
+   ```
+
+   To find the grant ID, run `cf zero-trust identity-providers federation-grants list`.
+2) (Optional) Find and delete the share record:
+
+   ```sh
+   cf resource-sharing list --kind sent --resource-types idp-federation-grant
+   cf resource-sharing delete <SHARE_ID>
+   ```
+
+Both `delete` commands ask you to confirm. Add `-f` to skip the prompt.
+
 Unfederating an IdP via the API is a two-step process. Deleting the grant stops the sharing and removes the read-only IdP from recipient accounts. You can optionally clean up the share record afterward.
 
 #### 1. Delete the federation grant
@@ -175,5 +219,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/idp-federation/#page","headline":"IdP federation","description":"Share an identity provider across multiple Cloudflare accounts in your organization using IdP federation.","url":"https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/idp-federation/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/idp-federation/og.png?v=6d1342c4ba0a2282","dateModified":"2026-07-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["REST API"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/idp-federation/#page","headline":"IdP federation","description":"Share an identity provider across multiple Cloudflare accounts in your organization using IdP federation.","url":"https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/idp-federation/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/idp-federation/og.png?v=6d1342c4ba0a2282","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["REST API"]}
 ```

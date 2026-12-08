@@ -31,6 +31,17 @@ If **Passkeys** is already listed under **Identity providers**, select it to rev
 4. (Optional) Turn on **Automatically prompt on the login page** to open the browser's passkey prompt for returning users when they open the login page.
 5. Select **Save**.
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Access: Organizations, Identity Providers, and Groups Write** permission.
+
+Add passkeys as a login method with [`cf zero-trust identity-providers create`](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/cli-commands/#cf-zero-trust-identity-providers-create):
+
+```sh
+cf zero-trust identity-providers create \
+  --body '{"name": "Passkeys", "type": "passkeys", "config": {"login_page_auto_prompt": false}}'
+```
+
+Set `config.login_page_auto_prompt` to `true` to turn on **Automatically prompt on the login page**. To check whether passkeys are already configured, run `cf zero-trust identity-providers list` and look for an entry with `"type": "passkeys"`.
+
 Send a `POST` request to the [Identity Providers endpoint](https://developers.cloudflare.com/api/resources/zero_trust/subresources/identity_providers/methods/create/) with `type` set to `passkeys`. Use an [API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) with **Access: Organizations, Identity Providers, and Groups Write** permission.
 
 ```bash
@@ -100,6 +111,28 @@ Administrators can remove a passkey if a device is lost or a user needs to enrol
 3. In **Passkeys**, open the passkey's menu and select **Delete**.
 4. Confirm that you want to remove the passkey.
 
+This requires an API token with **Access: Users Write** permission.
+
+1. Find the user's ID:
+
+   ```sh
+   cf zero-trust access users list --email user@example.com
+   ```
+
+2. Get the IDs of the user's registered passkeys from the `passkeys` array:
+
+   ```sh
+   cf zero-trust access users last-seen-identity get <USER_ID>
+   ```
+
+3. Delete the passkey with [`cf zero-trust users passkeys delete`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/users/cli-commands/#cf-zero-trust-users-passkeys-delete):
+
+   ```sh
+   cf zero-trust users passkeys delete <PASSKEY_ID> --user-id <USER_ID>
+   ```
+
+   Add `-f` to skip the confirmation prompt.
+
 You can also [delete a user's passkey through the API](https://developers.cloudflare.com/api/resources/zero_trust/subresources/access/subresources/users/subresources/passkeys/methods/delete/).
 
 Deleting a registered passkey prevents Access from accepting it for future sign-ins. To end a user's active Access sessions, [revoke their sessions](https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/session-management/#revoke-user-sessions).
@@ -119,5 +152,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/passkeys/#page","headline":"Passkeys","description":"Configure passkeys as an Access login method, enroll a passkey, and manage or remove registered passkeys.","url":"https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/passkeys/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/passkeys/og.png?v=7a9d781f7be56e68","dateModified":"2026-11-06","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["REST API"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/passkeys/#page","headline":"Passkeys","description":"Configure passkeys as an Access login method, enroll a passkey, and manage or remove registered passkeys.","url":"https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/passkeys/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/passkeys/og.png?v=7a9d781f7be56e68","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["REST API"]}
 ```

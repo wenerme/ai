@@ -1,11 +1,11 @@
 ---
 title: "P Video 2 Pro Avatar を Comfy Router で使用する"
 description: "Comfy Router 経由で pruna/p-video-2-pro-avatar を呼び出します。エンドポイント、リクエストの形状、Router が返すレスポンスについて説明します。"
-translationSourceHash: 28d09f29
+translationSourceHash: e7e284e0
 translationFrom: development/comfy-router/models/pruna/p-video-2-pro-avatar/code.mdx
 translationBlockHashes:
-  "_intro": a407c429
-  "Quick start": 93cb01ab
+  "_intro": 442a3ea0
+  "Quick start": 717100d3
   "Schema": ef030170
   "Examples": c8e5029b
 ---
@@ -14,63 +14,17 @@ Comfy Router が Pruna から提供する `pruna/p-video-2-pro-avatar` の API �
 
 **入力:** 画像、オーディオ、テキスト · **出力:** ビデオ + オーディオ
 
+このモデルはキューのみでの実行に対応しています。以下のスニペットと同様に、`POST https://api.comfy.org/v2/models/pruna/p-video-2-pro-avatar/requests` にリクエストを送信し、結果をポーリングしてください。同期ルート（`POST /v2/models/pruna/p-video-2-pro-avatar`）は `403` / `not_enabled` を返します。[キュー配信](/ja/development/comfy-router/queue)では、ステータス、キャンセル、結果の取得について説明しています。
+
 ## クイックスタート
 
 [お使いの Comfy ワークスペース](https://platform.comfy.org/profile/api-keys?onboarding=router)でキーを作成し、`COMFY_API_KEY` としてエクスポートします。Python と TypeScript のスニペットは Comfy SDK(`pip install comfy-sdk` と `npm install @comfyorg/sdk`)を使用しています。cURL のスニペットは、同じ呼び出しを生の HTTP で行うものです。
 
 **モデル ID:** `pruna/p-video-2-pro-avatar`
 
-**エンドポイント:** `POST https://api.comfy.org/v2/models/pruna/p-video-2-pro-avatar`
+**エンドポイント:** `POST https://api.comfy.org/v2/models/pruna/p-video-2-pro-avatar/requests`
 
-  
-
-```python Python
-from comfy_sdk import Comfy
-
-# 環境変数から COMFY_API_KEY を読み取ります。
-# SDK は自動的に冪等性キーを作成し、自動リトライ時に再利用します。
-with Comfy() as client:
-    result = client.models.run(
-        "pruna/p-video-2-pro-avatar",
-        {
-            "input": {
-                "audio": "https://example.com/speech.mp3",
-                "image": "https://example.com/portrait.png",
-                "resolution": "768p",
-            },
-        },
-    )
-
-print(result)
-```
-
-```typescript TypeScript
-import { comfy } from "@comfyorg/sdk";
-
-// 環境変数から COMFY_API_KEY を読み取ります。
-// SDK は自動的に冪等性キーを作成し、自動リトライ時に再利用します。
-const { data } = await comfy.models.run("pruna/p-video-2-pro-avatar", {
-  input: {
-    audio: "https://example.com/speech.mp3",
-    image: "https://example.com/portrait.png",
-    resolution: "768p",
-  },
-});
-
-console.log(data);
-```
-
-```bash cURL
-curl https://api.comfy.org/v2/models/pruna/p-video-2-pro-avatar \
-  -H "X-API-Key: $COMFY_API_KEY" \
-  -H "Idempotency-Key: $(uuidgen)" \
-  -H "Content-Type: application/json" \
-  -d "{\"input\": {\"audio\":\"https://example.com/speech.mp3\",\"image\":\"https://example.com/portrait.png\",\"resolution\":\"768p\"}}"
-```
-
-  
-  
-同じボディを `POST https://api.comfy.org/v2/models/pruna/p-video-2-pro-avatar/requests` に送信します。Router は実行が受け付けられるとすぐに `201` と `request_id` を返し、結果は準備でき次第、このプロセスからでも別のプロセスからでも収集できます。[キューの配信](/ja/development/comfy-router/queue)では、ステータス、キャンセル、収集の流れを説明します。
+Router は実行が受け付けられるとすぐに `201` と `request_id` を返し、結果は準備でき次第、このプロセスからでも別のプロセスからでも収集できます。
 
 ```python Python
 import asyncio
@@ -147,8 +101,6 @@ curl -i https://api.comfy.org/v2/models/pruna/p-video-2-pro-avatar/requests/$REQ
 curl https://api.comfy.org/v2/models/pruna/p-video-2-pro-avatar/requests/$REQUEST_ID \
   -H "X-API-Key: $COMFY_API_KEY"
 ```
-
-  
 
 ## スキーマ
 

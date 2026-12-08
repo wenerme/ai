@@ -121,7 +121,7 @@ Example response:
     "verified": true,
     "verification_code": "1234567890abcdef",
     "enabled_until": "2020-04-12T14:32:00.000Z",
-    "auto_ssl_enabled": false,
+    "auto_ssl_enabled": false
   },
   {
     "domain": "ssl.domain.example",

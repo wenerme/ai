@@ -72,11 +72,24 @@ export default {
 Generate and send PDF documents as email attachments:
 
 ```typescript
+interface InvoiceData {
+	number: string;
+	customerName: string;
+	date: string;
+	dueDate: string;
+	total: number;
+}
+
+interface InvoiceRequest {
+	customerEmail: string;
+	invoiceData: InvoiceData;
+}
+
 async function sendInvoiceWithPDF(
 	request: Request,
 	env: Env,
 ): Promise<Response> {
-	const { customerEmail, invoiceData } = await request.json();
+	const { customerEmail, invoiceData } = await request.json<InvoiceRequest>();
 
 	// Generate PDF content
 	const pdfContent = generateInvoicePDF(invoiceData);
@@ -126,7 +139,7 @@ function escapePDFString(value: unknown): string {
 		.replace(/\n/g, "\\n");
 }
 
-function generateInvoicePDF(invoiceData: any): ArrayBuffer {
+function generateInvoicePDF(invoiceData: InvoiceData): Uint8Array {
 	// Minimal PDF 1.4 generator (in practice, use a proper PDF library)
 	const encoder = new TextEncoder();
 	const stream = [
@@ -187,7 +200,7 @@ function generateInvoicePDF(invoiceData: any): ArrayBuffer {
 		position += chunk.byteLength;
 	}
 
-	return pdf.buffer;
+	return pdf;
 }
 ```
 
@@ -196,11 +209,28 @@ function generateInvoicePDF(invoiceData: any): ArrayBuffer {
 Embed images directly in email content using Content-ID references:
 
 ```typescript
+interface ReportMetrics {
+	revenue: number;
+	users: number;
+	growth: number;
+}
+
+interface ReportData {
+	title: string;
+	period: string;
+	metrics: ReportMetrics;
+}
+
+interface ReportRequest {
+	recipientEmail: string;
+	reportData: ReportData;
+}
+
 async function sendReportWithImages(
 	request: Request,
 	env: Env,
 ): Promise<Response> {
-	const { recipientEmail, reportData } = await request.json();
+	const { recipientEmail, reportData } = await request.json<ReportRequest>();
 
 	// Generate chart and logo images as SVG
 	const chartImage = generateChartImage(reportData);
@@ -260,7 +290,7 @@ async function sendReportWithImages(
 	);
 }
 
-function generateChartImage(reportData: any): ArrayBuffer {
+function generateChartImage(reportData: ReportData): Uint8Array {
 	// Generate simple SVG chart (in practice, use a chart library)
 	const chartSVG = `
     <svg width="400" height="200" xmlns="http://www.w3.org/2000/svg">
@@ -273,10 +303,10 @@ function generateChartImage(reportData: any): ArrayBuffer {
     </svg>
   `;
 
-	return new TextEncoder().encode(chartSVG).buffer;
+	return new TextEncoder().encode(chartSVG);
 }
 
-function getCompanyLogo(): ArrayBuffer {
+function getCompanyLogo(): Uint8Array {
 	// Simple SVG logo
 	const logoSVG = `
     <svg width="200" height="60" xmlns="http://www.w3.org/2000/svg">
@@ -286,7 +316,7 @@ function getCompanyLogo(): ArrayBuffer {
     </svg>
   `;
 
-	return new TextEncoder().encode(logoSVG).buffer;
+	return new TextEncoder().encode(logoSVG);
 }
 ```
 
@@ -300,12 +330,16 @@ async function sendEmailWithUpload(
 	env: Env,
 ): Promise<Response> {
 	const formData = await request.formData();
-	const file = formData.get("file") as File;
-	const recipientEmail = formData.get("email") as string;
-	const message = formData.get("message") as string;
-	const senderName = (formData.get("senderName") as string) || "Someone";
+	const file = formData.get("file");
+	const recipientEmail = formData.get("email");
+	const messageEntry = formData.get("message");
+	const senderNameEntry = formData.get("senderName");
 
-	if (!file || !recipientEmail) {
+	if (
+		!(file instanceof File) ||
+		typeof recipientEmail !== "string" ||
+		!recipientEmail
+	) {
 		return new Response(
 			JSON.stringify({
 				error: "Missing required fields: file and email",
@@ -313,6 +347,12 @@ async function sendEmailWithUpload(
 			{ status: 400 },
 		);
 	}
+
+	const message = typeof messageEntry === "string" ? messageEntry : "";
+	const senderName =
+		typeof senderNameEntry === "string" && senderNameEntry
+			? senderNameEntry
+			: "Someone";
 
 	// Validate file
 	const validation = validateFile(file);
@@ -458,5 +498,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/email-service/examples/email-sending/email-attachments/#page","headline":"Email attachments","description":"Handle different types of email attachments including PDFs, inline images, and file uploads with validation and encoding.","url":"https://developers.cloudflare.com/email-service/examples/email-sending/email-attachments/","inLanguage":"en","image":"https://developers.cloudflare.com/email-service/examples/email-sending/email-attachments/og.png?v=55b81084399408df","dateModified":"2026-11-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/email-service/examples/email-sending/email-attachments/#page","headline":"Email attachments","description":"Handle different types of email attachments including PDFs, inline images, and file uploads with validation and encoding.","url":"https://developers.cloudflare.com/email-service/examples/email-sending/email-attachments/","inLanguage":"en","image":"https://developers.cloudflare.com/email-service/examples/email-sending/email-attachments/og.png?v=55b81084399408df","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

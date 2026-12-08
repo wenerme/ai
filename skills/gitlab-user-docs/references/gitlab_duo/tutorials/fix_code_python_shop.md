@@ -16,7 +16,7 @@ a [Python](https://www.python.org/) web application with a database backend
 that meets these requirements.
 
 You'll use [GitLab Duo Agentic Chat](../../gitlab_duo_chat/agentic_chat.md)
-and [GitLab Duo Code Suggestions](../../duo_agent_platform/code_suggestions/_index.md)
+and [GitLab Duo Code Suggestions](../../project/repository/code_suggestions/_index.md)
 to help you:
 
 - Set up an organized Python project with standard directories and essential files.
@@ -129,7 +129,7 @@ To use Code Suggestions:
    - To reject a suggestion, press <kbd>Esc</kbd>.
    - To ignore a suggestion, keep typing as you usually would.
 
-For more information, see the [Code Suggestions](../../duo_agent_platform/code_suggestions/_index.md) documentation.
+For more information, see [Code Suggestions](../../project/repository/code_suggestions/_index.md).
 
 Now that you know how to use Chat and Code Suggestions, let's start building the
 web application. First, you will create an organized Python project structure.

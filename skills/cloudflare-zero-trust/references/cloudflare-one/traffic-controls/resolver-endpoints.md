@@ -39,9 +39,37 @@ To add a DNS location to Gateway:
    - **DoH endpoint filtering & authentication** lets you restrict DNS resolution to only valid identities or user tokens in addition to IPv4/IPv6 addresses.
 8. Select **Continue**.
 9. Review the settings for your DNS location, then choose **Done**.
+10. Change the DNS resolvers on your router, browser, or OS by following the setup instructions in the UI.
+11. Select **Go to DNS Location**. Your location will appear in your list of locations.
 
-10) Change the DNS resolvers on your router, browser, or OS by following the setup instructions in the UI.
-11) Select **Go to DNS Location**. Your location will appear in your list of locations.
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+1. Create the DNS location with [`cf zero-trust gateway locations create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-locations-create):
+
+   ```sh
+   cf zero-trust gateway locations create \
+     --name "Office network" \
+     --endpoints-ipv4-enabled true \
+     --networks '[{"network": "<PUBLIC_IPV4_ADDRESS>/32"}]' \
+     --endpoints-ipv6-enabled true \
+     --endpoints-doh-enabled true \
+     --endpoints-dot-enabled true \
+     --ecs-support true
+   ```
+
+   - `--endpoints-ipv4-enabled`, `--endpoints-ipv6-enabled`, `--endpoints-doh-enabled`, and `--endpoints-dot-enabled`: The [DNS endpoints](https://developers.cloudflare.com/cloudflare-one/traffic-controls/resolver-endpoints/#dns-endpoints) that resolve your organization's DNS queries.
+   - `--networks`: The source IPv4 addresses of the network. Required for the IPv4 endpoint unless you use a [dedicated DNS resolver IP](https://developers.cloudflare.com/cloudflare-one/traffic-controls/resolver-endpoints/dns-resolver-ips/#dns-resolver-ip).
+   - `--endpoints-doh-networks`, `--endpoints-dot-networks`, and `--endpoints-ipv6-networks`: (Optional) Source IP filtering for each endpoint, as a JSON array, for example `'[{"network": "2001:db8::/32"}]'`.
+   - `--endpoints-doh-require-token`: (Optional) Requires a valid user identity or token for DNS over HTTPS queries.
+   - `--ecs-support`: The **Enable EDNS client subnet** setting.
+   - `--client-default`: The **Set as Default DNS Location** setting.
+   - `--dns64-enabled`: The **Enable DNS64** setting.
+2. Change the DNS resolvers on your router, browser, or OS. The output of the previous command includes the values to use:
+   - `ipv4_destination` and `ipv4_destination_backup`: The IPv4 DNS resolver addresses.
+   - `ip`: The IPv6 DNS resolver address.
+   - `doh_subdomain`: The unique subdomain of your DNS over HTTPS and DNS over TLS hostnames, `<DOH_SUBDOMAIN>.cloudflare-gateway.com`.
+
+   To get these values later, run `cf zero-trust gateway locations list`.
 
 You can now apply [DNS policies](https://developers.cloudflare.com/cloudflare-one/traffic-controls/dns-policies/) to your location using the [Location selector](https://developers.cloudflare.com/cloudflare-one/traffic-controls/dns-policies/#location).
 
@@ -127,5 +155,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/resolver-endpoints/#page","headline":"Resolver endpoints","description":"Configure resolver endpoints in Cloudflare One.","url":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/resolver-endpoints/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/resolver-endpoints/og.png?v=f6c4ad99df2a34b5","dateModified":"2026-11-16","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["IPv6"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/resolver-endpoints/#page","headline":"Resolver endpoints","description":"Configure resolver endpoints in Cloudflare One.","url":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/resolver-endpoints/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/resolver-endpoints/og.png?v=f6c4ad99df2a34b5","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["IPv6"]}
 ```

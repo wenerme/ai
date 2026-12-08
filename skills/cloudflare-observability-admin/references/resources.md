@@ -471,8 +471,6 @@ Products
 
 [**DNS persistence** Maintain consistent DNS responses for load balanced hostnames.](https://developers.cloudflare.com/load-balancing/additional-options/dns-persistence/)
 
-[**Load shedding** Use load shedding to prevent an at-risk endpoint from becoming unhealthy and starting the failover process.](https://developers.cloudflare.com/load-balancing/additional-options/load-shedding/)
-
 [**Perform planned maintenance** When you change application settings or add new assets, you will likely want to make these changes on one endpoint at a time. Going endpoint by endpoint reduces the risk of changes and ensures a more consistent user experience.](https://developers.cloudflare.com/load-balancing/additional-options/planned-maintenance/)
 
 [**Kentik** Kentik is a network observability company that helps detect attacks on your network and triggers Cloudflare's Magic Transit to begin advertisement. The example scenario includes two mitigations, one which pulls the advertisement from the router and a second mitigation that makes an API call to Cloudflare.](https://developers.cloudflare.com/magic-transit/partners/kentik/)

@@ -222,7 +222,7 @@ curl --fail-with-body -sS "$PROJECTS_URL/$PROJECT_ID" \
 
 
 
-Connect your own AWS S3 bucket, Azure Blob container, Google Cloud Storage bucket, or Oracle Cloud Infrastructure (OCI) Object Storage bucket to an OpenAI project. Follow the setup steps for your cloud, then register and validate the connection.
+Connect your own AWS S3 bucket, Azure Blob container, Google Cloud Storage bucket, or Oracle Cloud Infrastructure (OCI) Object Storage bucket to an OpenAI project. Follow the setup steps for your cloud, then register and validate the connection. To route records to storage for individual customers through your own HTTPS service, go directly to [Option 3: Set up a custom endpoint](#option-3-set-up-a-custom-endpoint).
 
 ZDR with PSP is enabled per project. Once enabled, the PSP policy applies to all API traffic in that project, including requests to models that do not otherwise require PSP. To use ZDR without PSP for eligible models, send those requests through a separate project configured for ZDR without PSP.
 
@@ -629,7 +629,7 @@ Continue to **Register your storage**.
 
 ### Register your storage
 
-Select an eligible base data retention policy for the project. Private Safety Processing can be used with Zero Data Retention or Modified Abuse Monitoring, and the selected policy remains active while Private Safety Processing uses your connected storage. After completing the cloud setup above, register and validate your storage using the API console (option 1) or the Management API (option 2).
+Select an eligible base data retention policy for the project. Private Safety Processing can be used with Zero Data Retention or Modified Abuse Monitoring, and the selected policy remains active while Private Safety Processing uses your connected storage. For a cloud storage connection, use the API console (option 1) or the Management API (option 2). For a custom endpoint, follow option 3.
 
 
 
@@ -844,6 +844,507 @@ curl --fail-with-body -sS \
   "$OPENAI_STORAGE_URL/$EXTERNAL_STORAGE_ID" \
   -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
   -H "OpenAI-Organization: $OPENAI_ORG_ID"
+```
+
+
+
+
+
+
+
+
+<a id="option-3-set-up-a-custom-endpoint"></a>
+
+
+
+#### Option 3: Set up a custom endpoint
+
+
+
+Use a custom endpoint to route encrypted safety records to separate storage for each customer. Your application sends a routing key with each Responses API request. When PSP selects a record for retention, OpenAI sends the encrypted bytes, the routing key, and the registered storage geography to your HTTPS service. Your service chooses the destination and retrieves the record by ID during a safety review.
+
+
+
+
+![A custom endpoint uses the routing key to store an encrypted safety record in the customer's bucket, then retrieves the record by ID for review.](https://developers.openai.com/images/platform/guides/private-safety-processing/custom-endpoint.webp)
+
+
+
+
+
+
+
+![A custom endpoint uses the routing key to store an encrypted safety record in the customer's bucket, then retrieves the record by ID for review.](https://developers.openai.com/images/platform/guides/private-safety-processing/custom-endpoint-dark.webp)
+
+
+
+
+##### 1. Register your endpoint
+
+Use an organization Admin API key to [set the project's base retention policy](#2-set-the-base-retention-policy) explicitly to `zero_data_retention` or `modified_abuse_monitoring`. Then [register the endpoint](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/external_storage/methods/create) for that project with the `api.external_storage.write` permission.
+
+Set `endpoint_url` to an HTTPS base URL without credentials, a query string, or a fragment. OpenAI appends the callback paths to this URL. For a global project, specify the storage `geography`. For a regional project, the geography defaults to the assigned region. If you specify it, use the assigned geography.
+
+The following request registers a destination in Europe for a global project. Replace the project ID and base URL with your own, and use the [API host for your project](#1-prepare-your-api-settings).
+
+```http snippet=reference reason="HTTP registration request"
+POST /v1/organization/external_storage HTTP/1.1
+Host: api.openai.com
+Authorization: Bearer <OPENAI_ADMIN_KEY>
+Content-Type: application/json
+
+{
+  "project_id": "proj_123",
+  "provider": {
+    "type": "custom_endpoint",
+    "endpoint_url": "https://storage.example.com/custom-endpoint",
+    "geography": "EU"
+  }
+}
+```
+
+
+The response includes a registration `id` such as `extstorage_abc123` and a `pending` status. **Save `provider.signing_secret` in your secret manager now.** OpenAI returns the full secret only when you create the registration. Your service needs it to verify each callback.
+
+##### 2. Set up the three callback routes
+
+Deploy all three routes under the registered base URL before requesting validation. OpenAI sends requests directly to these routes and doesn't follow redirects. [Verify the signature](#verify-requests-from-openai) before processing each request.
+
+The examples below use fixed timestamps and the example secret `whsec_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=`. To test these signatures, set your test clock to the timestamp in each request. The write and read examples use the literal bytes `example-ciphertext` to illustrate a binary record.
+
+**Validation.** OpenAI sends a signed JSON challenge to `POST {endpoint_url}/v1/validate`.
+
+```http snippet=reference reason="Signed validation request"
+POST /custom-endpoint/v1/validate HTTP/1.1
+Host: storage.example.com
+Content-Type: application/json
+webhook-id: probe_a81f907c2b6d4e13a5709f28c6103eb4
+webhook-timestamp: 1793880000
+webhook-signature: v1,R2MM/gN/BbBWiq51ShHlMTY/D8Qlsd2nuzWyZUNirm4=
+
+{"challenge": "a81f907c2b6d4e13a5709f28c6103eb4"}
+```
+
+
+After verification, parse the JSON and return `200 OK` with the same `challenge`.
+
+```http snippet=reference reason="Validation response"
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"challenge":"a81f907c2b6d4e13a5709f28c6103eb4"}
+```
+
+
+**Write.** OpenAI sends the record to `POST {endpoint_url}/v1/records` as `multipart/form-data`. The `geo` field contains the registered geography, and `storage_routing[routing_key]` contains the key from the Responses request. Each line of the example multipart body ends with `\r\n`, including the closing boundary.
+
+```http snippet=reference reason="Signed multipart write request"
+POST /custom-endpoint/v1/records HTTP/1.1
+Host: storage.example.com
+Content-Type: multipart/form-data; boundary=custom-endpoint-example
+webhook-id: cobj_456
+webhook-timestamp: 1793880060
+webhook-signature: v1,tm7Q8HHab/KpfiuWtkcKjOkwp6OEwTZGyKx7Ie3DRKM=
+
+--custom-endpoint-example
+Content-Disposition: form-data; name="type"
+
+record.write
+--custom-endpoint-example
+Content-Disposition: form-data; name="id"
+
+cobj_456
+--custom-endpoint-example
+Content-Disposition: form-data; name="geo"
+
+EU
+--custom-endpoint-example
+Content-Disposition: form-data; name="storage_routing[routing_key]"
+
+customer_1
+--custom-endpoint-example
+Content-Disposition: form-data; name="expires_at"
+
+1796472060
+--custom-endpoint-example
+Content-Disposition: form-data; name="ciphertext"; filename="record.bin"
+Content-Type: application/octet-stream
+
+example-ciphertext
+--custom-endpoint-example--
+```
+
+
+After verification, check that `type` is `record.write` and `id` matches `webhook-id`. Use the routing key and geography to select an authorized destination for this customer. Store the `ciphertext` bytes and associate the record ID with that destination. Delete the record at `expires_at`, a Unix timestamp in seconds.
+
+Return `202 Accepted` with the same `id` once you've stored the record or durably queued it for storage. OpenAI can retry a write after a network error or a retryable HTTP response. If you've already accepted this ID for this registration, return the same receipt.
+
+```http snippet=reference reason="Write receipt"
+HTTP/1.1 202 Accepted
+Content-Type: application/json
+
+{"id":"cobj_456"}
+```
+
+
+**Read.** During a safety review, OpenAI requests the record by ID at `GET {endpoint_url}/v1/records/{id}/content`. Use the mapping you saved on write because the read carries only the record ID.
+
+```http snippet=reference reason="Signed record retrieval request"
+GET /custom-endpoint/v1/records/cobj_456/content HTTP/1.1
+Host: storage.example.com
+webhook-id: cobj_456
+webhook-timestamp: 1793883600
+webhook-signature: v1,PYSp9wJfLMP9tl+6O476HMV+8wuFZ/q6X/gPirSbdBQ=
+```
+
+
+After verification, look up the ID within this registration and apply your access policy. For an authorized read of an unexpired record, return `200 OK` with the original ciphertext bytes as `application/octet-stream`. Disable compression on this route so OpenAI receives the exact bytes you accepted.
+
+```http snippet=reference reason="Binary record retrieval response"
+HTTP/1.1 200 OK
+Content-Type: application/octet-stream
+
+example-ciphertext
+```
+
+
+Return `403 Forbidden` if your policy denies access, `404 Not Found` for an unknown record, or `410 Gone` for an expired record.
+
+##### Verify requests from OpenAI
+
+OpenAI signs each callback with HMAC-SHA256. Remove the `whsec_` prefix from the registration's secret and Base64-decode the rest to get the key. The signature covers the bytes of `{webhook-id}.{webhook-timestamp}.` followed by the content for that method.
+
+- For `POST`, use the exact body bytes before parsing JSON or multipart data. Include all whitespace, boundaries, and binary data.
+- For `GET`, use `GET` followed by one space and the original public path. Preserve the registered prefix and all `%XX` escapes. For the read above, use `GET /custom-endpoint/v1/records/cobj_456/content`. If you use a reverse proxy, preserve that path through verification.
+
+Compare `v1,` followed by the Base64-encoded digest with the signatures in `webhook-signature` using a constant-time comparison. To limit replay, reject timestamps outside a short window. Return `401 Unauthorized` if verification fails.
+
+The following examples allow a five-minute difference between the signed timestamp and your server's clock. The TypeScript example accepts a Fetch API `Request` in Node.js, and the Python example accepts a FastAPI `Request`. For helpers that take a `body` argument, pass the raw bytes from your HTTP framework.
+
+Verify a callback signature
+
+```typescript
+import { createHmac, timingSafeEqual } from "node:crypto";
+
+async function verifyCallback(request: Request, secret: string) {
+  const headers = request.headers;
+  const id = headers.get("webhook-id");
+  const timestamp = headers.get("webhook-timestamp");
+  const signatures = headers.get("webhook-signature");
+  if (!id || !timestamp || !signatures || !/^\d+$/.test(timestamp))
+    return false;
+
+  // A short time window limits how long someone can replay a signed request.
+  if (Math.abs(Math.floor(Date.now() / 1000) - Number(timestamp)) > 300)
+    return false;
+
+  // The whsec_ prefix identifies the secret. The rest encodes the HMAC key.
+  if (!secret.startsWith("whsec_")) return false;
+  const encoded = secret.slice("whsec_".length);
+  const key = Buffer.from(encoded, "base64");
+  if (key.length !== 32 || key.toString("base64") !== encoded) return false;
+  // GET signs the public path. POST signs the body before any parsing.
+  let signedContent: string | Uint8Array;
+  if (request.method === "GET") {
+    signedContent = "GET " + new URL(request.url).pathname;
+  } else if (request.method === "POST") {
+    signedContent = new Uint8Array(await request.clone().arrayBuffer());
+  } else {
+    return false;
+  }
+  const digest = createHmac("sha256", key)
+    .update(`${id}.${timestamp}.`)
+    .update(signedContent)
+    .digest("base64");
+
+  // Accept any matching v1 signature using a constant-time comparison.
+  const expected = Buffer.from(`v1,${digest}`);
+  return signatures.split(/\s+/).some((value) => {
+    const candidate = Buffer.from(value);
+    return (
+      candidate.length === expected.length &&
+      timingSafeEqual(candidate, expected)
+    );
+  });
+}
+```
+
+```python
+import base64
+import hashlib
+import hmac
+import time
+
+from fastapi import Request
+
+
+async def verify_callback(request: Request, secret: str) -> bool:
+    headers = request.headers
+    delivery_id = headers.get("webhook-id")
+    timestamp = headers.get("webhook-timestamp", "")
+    signatures = headers.get("webhook-signature")
+    if (
+        not delivery_id
+        or not signatures
+        or not (timestamp.isascii() and timestamp.isdecimal())
+    ):
+        return False
+
+    # A short time window limits how long someone can replay a signed request.
+    if abs(int(time.time()) - float(timestamp)) > 300:
+        return False
+
+    # The whsec_ prefix identifies the secret. The rest encodes the HMAC key.
+    if not secret.startswith("whsec_"):
+        return False
+    try:
+        key = base64.b64decode(secret.removeprefix("whsec_"), validate=True)
+    except ValueError:
+        return False
+    if len(key) != 32:
+        return False
+    mac = hmac.new(key, f"{delivery_id}.{timestamp}.".encode(), hashlib.sha256)
+    # GET signs the encoded public path. POST signs the body before any parsing.
+    if request.method == "GET":
+        path = request.scope.get("raw_path")
+        if not path:
+            return False
+        mac.update(b"GET " + path)
+    elif request.method == "POST":
+        mac.update(await request.body())
+    else:
+        return False
+
+    # Accept any matching v1 signature using a constant-time comparison.
+    expected = b"v1," + base64.b64encode(mac.digest())
+    return any(
+        hmac.compare_digest(value.encode(), expected) for value in signatures.split()
+    )
+```
+
+```go
+package main
+
+import (
+	"crypto/hmac"
+	"crypto/sha256"
+	"encoding/base64"
+	"net/http"
+	"strconv"
+	"strings"
+	"time"
+)
+
+// body contains the original bytes read from r.Body before any parsing.
+func verifyCallback(r *http.Request, body []byte, secret string) bool {
+	id := r.Header.Get("webhook-id")
+	timestamp := r.Header.Get("webhook-timestamp")
+	signatures := r.Header.Get("webhook-signature")
+	seconds, err := strconv.ParseUint(timestamp, 10, 63)
+	now := time.Now().Unix()
+	if id == "" || signatures == "" || err != nil || int64(seconds) < now-300 || int64(seconds) > now+300 {
+		return false
+	}
+
+	encoded, ok := strings.CutPrefix(secret, "whsec_")
+	key, err := base64.StdEncoding.DecodeString(encoded)
+	if !ok || err != nil || len(key) != 32 {
+		return false
+	}
+	mac := hmac.New(sha256.New, key)
+	mac.Write([]byte(id + "." + timestamp + "."))
+	switch r.Method {
+	case http.MethodGet:
+		mac.Write([]byte("GET " + r.URL.EscapedPath()))
+	case http.MethodPost:
+		mac.Write(body)
+	default:
+		return false
+	}
+
+	expected := "v1," + base64.StdEncoding.EncodeToString(mac.Sum(nil))
+	for _, signature := range strings.Fields(signatures) {
+		if hmac.Equal([]byte(signature), []byte(expected)) {
+			return true
+		}
+	}
+	return false
+}
+```
+
+```java
+import java.nio.charset.StandardCharsets;
+import java.security.GeneralSecurityException;
+import java.security.MessageDigest;
+import java.time.Instant;
+import java.util.Base64;
+import java.util.Map;
+import javax.crypto.Mac;
+import javax.crypto.spec.SecretKeySpec;
+
+public final class PspVerifyCallbackExample {
+  // Pass lowercase header names, the encoded public path, and the unparsed body.
+  public static boolean verifyCallback(
+      String method, String path, Map<String, String> headers, byte[] body, String secret)
+      throws GeneralSecurityException {
+    String id = headers.getOrDefault("webhook-id", "");
+    String timestamp = headers.getOrDefault("webhook-timestamp", "");
+    String signatures = headers.getOrDefault("webhook-signature", "");
+    if (id.isEmpty() || signatures.isEmpty() || !timestamp.matches("[0-9]+")) return false;
+
+    long now = Instant.now().getEpochSecond();
+    byte[] key;
+    try {
+      long seconds = Long.parseLong(timestamp);
+      if (seconds < now - 300 || seconds > now + 300) return false;
+      if (!secret.startsWith("whsec_")) return false;
+      key = Base64.getDecoder().decode(secret.substring("whsec_".length()));
+      if (key.length != 32) return false;
+    } catch (IllegalArgumentException e) {
+      return false;
+    }
+
+    Mac mac = Mac.getInstance("HmacSHA256");
+    mac.init(new SecretKeySpec(key, "HmacSHA256"));
+    mac.update((id + "." + timestamp + ".").getBytes(StandardCharsets.UTF_8));
+    switch (method) {
+      case "GET" -> mac.update(("GET " + path).getBytes(StandardCharsets.UTF_8));
+      case "POST" -> mac.update(body);
+      default -> {
+        return false;
+      }
+    }
+
+    byte[] expected =
+        ("v1," + Base64.getEncoder().encodeToString(mac.doFinal()))
+            .getBytes(StandardCharsets.UTF_8);
+    for (String signature : signatures.split("\\s+")) {
+      if (MessageDigest.isEqual(expected, signature.getBytes(StandardCharsets.UTF_8))) return true;
+    }
+    return false;
+  }
+
+}
+```
+
+```csharp
+using System.Globalization;
+using System.Security.Cryptography;
+using System.Text;
+
+namespace OpenAI.Docs.Examples.Psp;
+
+internal static class VerifyCallbackExample
+{
+    // Pass lowercase header names, the encoded public path, and the unparsed body.
+    public static bool VerifyCallback(string method, string path, IReadOnlyDictionary<string, string> headers, byte[] body, string secret)
+    {
+        if (!headers.TryGetValue("webhook-id", out var id) || string.IsNullOrEmpty(id) ||
+            !headers.TryGetValue("webhook-signature", out var signatures) ||
+            !headers.TryGetValue("webhook-timestamp", out var timestamp))
+            return false;
+
+        long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+        if (!long.TryParse(timestamp, NumberStyles.None, CultureInfo.InvariantCulture, out var seconds) ||
+            seconds < now - 300 || seconds > now + 300)
+            return false;
+
+        const string prefix = "whsec_";
+        byte[] key = new byte[32];
+        if (!secret.StartsWith(prefix, StringComparison.Ordinal) ||
+            !Convert.TryFromBase64String(secret[prefix.Length..], key, out int size) || size != key.Length)
+            return false;
+
+        using var mac = IncrementalHash.CreateHMAC(HashAlgorithmName.SHA256, key);
+        mac.AppendData(Encoding.UTF8.GetBytes($"{id}.{timestamp}."));
+        switch (method)
+        {
+            case "GET":
+                mac.AppendData(Encoding.UTF8.GetBytes("GET " + path));
+                break;
+            case "POST":
+                mac.AppendData(body);
+                break;
+            default:
+                return false;
+        }
+
+        var expected = Encoding.UTF8.GetBytes("v1," + Convert.ToBase64String(mac.GetHashAndReset()));
+        foreach (var signature in signatures.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries))
+        {
+            if (CryptographicOperations.FixedTimeEquals(expected, Encoding.UTF8.GetBytes(signature)))
+                return true;
+        }
+        return false;
+    }
+
+}
+```
+
+```ruby
+require "base64"
+require "openssl"
+
+# Pass lowercase header names, the encoded public path, and the unparsed body.
+def verify_callback(method:, path:, headers:, body:, secret:)
+  id = headers["webhook-id"]
+  timestamp = headers["webhook-timestamp"]
+  signatures = headers["webhook-signature"]
+  return false if id.to_s.empty? || signatures.to_s.empty? || !timestamp&.match?(/\A[0-9]+\z/)
+  return false if (Time.now.to_i - timestamp.to_i).abs > 300
+
+  return false unless secret.start_with?("whsec_")
+
+  key = Base64.strict_decode64(secret.delete_prefix("whsec_"))
+  return false unless key.bytesize == 32
+
+  mac = OpenSSL::HMAC.new(key, "SHA256")
+  mac << "#{id}.#{timestamp}."
+  case method
+  when "GET" then mac << "GET #{path}"
+  when "POST" then mac << body
+  else return false
+  end
+
+  expected = "v1," + Base64.strict_encode64(mac.digest)
+  signatures.split.any? { |value| OpenSSL.secure_compare(value, expected) }
+rescue ArgumentError
+  false
+end
+```
+
+
+##### 3. Request validation
+
+With the routes deployed and the signing secret configured, [request validation](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/external_storage/methods/validate) using the registration ID from step 1. Send an empty body.
+
+```http snippet=reference reason="Management API validation request"
+POST /v1/organization/external_storage/extstorage_abc123/validate HTTP/1.1
+Host: api.openai.com
+Authorization: Bearer <OPENAI_ADMIN_KEY>
+Content-Length: 0
+```
+
+
+OpenAI calls your validation route and checks the echoed challenge. Confirm that the returned registration has `"status": "validated"`. Successful validation enables PSP for the project.
+
+##### 4. Include a routing key on each Responses request
+
+Call the [Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create) with a project API key and a model available to your project. Set `storage_routing.routing_key` to an opaque string of 1 to 128 characters that your service recognizes. Choose the key in your application based on the authenticated customer. PSP needs the key to write any record selected for retention.
+
+```http snippet=reference reason="Responses request with a storage routing key"
+POST /v1/responses HTTP/1.1
+Host: api.openai.com
+Authorization: Bearer <OPENAI_PROJECT_KEY>
+Content-Type: application/json
+
+{
+  "model": "<model-id>",
+  "input": "Summarize this account update.",
+  "storage_routing": {
+    "routing_key": "customer_1"
+  }
+}
 ```
 
 

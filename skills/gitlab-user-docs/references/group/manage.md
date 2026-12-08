@@ -71,9 +71,13 @@ To change your group path (group URL):
 1. Select **Change group URL**.
 
 > [!warning]
-> It is not possible to rename a namespace if it contains a
-> project with [Container Registry](../packages/container_registry/_index.md) tags,
+> You cannot change the path of a namespace that contains a
+> project with [container registry](../packages/container_registry/_index.md) tags,
 > because the project cannot be moved.
+>
+> You cannot change the path of a top-level group if any project in the group or its subgroups
+> contains npm packages scoped to the group path, such as `@my-org/package-name`
+> for a group with the path `my-org`.
 >
 > To ensure that groups with thousands of subgroups get processed correctly, you should test the path change in a test environment.
 > Consider increasing the [Puma worker timeout](../../administration/operations/puma.md#change-the-worker-timeout) temporarily.

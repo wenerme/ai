@@ -1175,14 +1175,17 @@ This throttle is separate from the upload and download limits, and you cannot co
 ## Commits and Files API limits
 
 - Introduced in GitLab 18.7.
+- [Added](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/246405) support for the GraphQL `commitCreate` mutation in GitLab 19.7.
 
 The Commits and Files APIs enforce maximum size and rate limits on the following endpoints:
 
 - `POST /projects/:id/repository/commits` - [Create a commit](../api/commits.md#create-a-commit)
 - `POST /projects/:id/repository/files/:file_path` - [Create a file in a repository](../api/repository_files.md#create-a-file-in-a-repository)
 - `PUT /projects/:id/repository/files/:file_path` - [Update a file in a repository](../api/repository_files.md#update-a-file-in-a-repository)
-- **Maximum request size**: Requests that exceed this limit receive
-  a `413 Request Entity Too Large` error with the following message: `RequestBody: upload failed: the upload size <size> is over maximum of 314572800 bytes: entity is too large`. The default is 300 MB (314,572,800 bytes).
+- [`commitCreate`](../api/graphql/reference/mutations.md#commitcreate) GraphQL mutation, for files uploaded with the `contentFile` argument
+- **Maximum request size**: Requests that exceed this limit receive an error. The default is 300 MB (314,572,800 bytes).
+  - REST API: `413 Request Entity Too Large` error with message: `RequestBody: upload failed: the upload size <size> is over maximum of 314572800 bytes: entity is too large`.
+  - GraphQL API: top-level error with message: `total contentFile size is too long (<size>). The maximum size is 300 MiB.`
 - **Rate limit**: 3 requests per 30 seconds for requests above 20 MB.
 
 The maximum request size is configurable on GitLab Self-Managed by setting the `GITLAB_COMMITS_MAX_REQUEST_SIZE_BYTES` environment variable. This variable sets the maximum request size in bytes. Instructions on how to set an environment variable can be found in [HTTP Request Limits](#http-request-limits).

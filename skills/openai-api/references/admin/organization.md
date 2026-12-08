@@ -6143,7 +6143,7 @@ curl -X POST https://api.openai.com/v1/organization/external_storage \
   "provider": {
     "type": "custom_endpoint",
     "endpoint_url": "https://storage.example.com",
-    "signing_secret": "whsec_ZXhhbXBsZS1vbmx5LW5vdC1hLXNpZ25pbmcta2V5ISE=",
+    "signing_secret": "whsec_...ISE=",
     "signing_secret_hint": "whsec_...ISE="
   },
   "geography": "US",

@@ -132,6 +132,26 @@ To create a custom service-to-service integration:
 7) In **Polling frequency**, choose how often Cloudflare One should query the external API for information.
 8) Select **Test and save**. The test checks if Cloudflare can authenticate to the API URL using the provided Access credentials.
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+1. Save the service token **Client Secret** to a file named `access-client-secret.txt` so the value does not appear in your shell history. `cf` sends the file contents exactly, so make sure the file does not end with a newline. Then add the service provider with [`cf zero-trust devices posture integrations create`](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cli-commands/#cf-zero-trust-devices-posture-integrations-create):
+
+   ```sh
+   cf zero-trust devices posture integrations create \
+     --name "Custom posture provider" \
+     --type custom_s2s \
+     --integration-config-access-client-id "<ACCESS_CLIENT_ID>" \
+     --integration-config-access-client-secret @access-client-secret.txt \
+     --integration-config-api-url "https://api.example.com" \
+     --interval 1h
+   rm access-client-secret.txt
+   ```
+
+   - `--integration-config-access-client-id` and `--integration-config-access-client-secret`: The Access service token used to authenticate to your external API.
+   - `--integration-config-api-url`: The external API endpoint that Cloudflare will query for posture information. For more information, refer to [External API requirements](#external-api-requirements).
+   - `--interval`: The **Polling frequency**, in minutes ( `m`) or hours ( `h`), for example `30m` or `1h`.
+2. Note the `id` in the output. `create` tests the credentials before it saves the integration, and returns an error if Cloudflare cannot reach the service provider.
+
 Next, [configure a device posture check](#4-configure-the-posture-check) to determine if a given posture score constitutes a pass or fail.
 
 ### 4. Configure the posture check
@@ -161,5 +181,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/integrations/service-providers/custom/#page","headline":"Custom device posture integration","description":"Configure custom device posture checks in Cloudflare One using a service-to-service integration.","url":"https://developers.cloudflare.com/cloudflare-one/integrations/service-providers/custom/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/integrations/service-providers/custom/og.png?v=d0be19807fed83b3","dateModified":"2026-04-17","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Posture","REST API","JSON"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/integrations/service-providers/custom/#page","headline":"Custom device posture integration","description":"Configure custom device posture checks in Cloudflare One using a service-to-service integration.","url":"https://developers.cloudflare.com/cloudflare-one/integrations/service-providers/custom/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/integrations/service-providers/custom/og.png?v=d0be19807fed83b3","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Posture","REST API","JSON"]}
 ```

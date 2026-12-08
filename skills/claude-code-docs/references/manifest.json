@@ -25,9 +25,9 @@
   },
   "agent-view.md": {
     "url": "https://code.claude.com/docs/en/agent-view",
-    "lastModified": "Sat, 05 Dec 2026 18:14:03 GMT",
-    "size": 142225,
-    "updatedAt": "2026-12-05T18:47:09.732Z"
+    "lastModified": "Mon, 07 Dec 2026 23:24:24 GMT",
+    "size": 141799,
+    "updatedAt": "2026-12-07T23:46:22.251Z"
   },
   "agents.md": {
     "url": "https://code.claude.com/docs/en/agents",
@@ -103,9 +103,9 @@
   },
   "auto-mode-classifier-billing.md": {
     "url": "https://code.claude.com/docs/en/auto-mode-classifier-billing",
-    "lastModified": "Sun, 29 Nov 2026 01:44:13 GMT",
-    "size": 7423,
-    "updatedAt": "2026-11-29T06:59:59.608Z"
+    "lastModified": "Mon, 07 Dec 2026 23:24:28 GMT",
+    "size": 7948,
+    "updatedAt": "2026-12-07T23:46:26.632Z"
   },
   "auto-mode-config.md": {
     "url": "https://code.claude.com/docs/en/auto-mode-config",
@@ -127,15 +127,15 @@
   },
   "changelog.md": {
     "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
-    "etag": "W/\"c2f4e562fe33927a18b5621405f20bb3c52969568140d4c222aec545210d2b5e\"",
-    "size": 1558559,
-    "updatedAt": "2026-12-05T07:20:42.154Z"
+    "etag": "W/\"f99fb08575bb762d7498d0bca258de4064263199ee5448f1204d88b90bcfe4c7\"",
+    "size": 1575377,
+    "updatedAt": "2026-12-07T23:47:23.866Z"
   },
   "channels.md": {
     "url": "https://code.claude.com/docs/en/channels",
-    "lastModified": "Thu, 03 Dec 2026 11:01:34 GMT",
-    "size": 23311,
-    "updatedAt": "2026-12-03T12:30:12.330Z"
+    "lastModified": "Mon, 07 Dec 2026 23:24:30 GMT",
+    "size": 23348,
+    "updatedAt": "2026-12-07T23:46:28.481Z"
   },
   "channels-reference.md": {
     "url": "https://code.claude.com/docs/en/channels-reference",
@@ -193,9 +193,9 @@
   },
   "claude-code-on-the-web.md": {
     "url": "https://code.claude.com/docs/en/claude-code-on-the-web",
-    "lastModified": "Thu, 03 Dec 2026 11:01:31 GMT",
-    "size": 50361,
-    "updatedAt": "2026-12-03T12:30:15.722Z"
+    "lastModified": "Mon, 07 Dec 2026 23:24:24 GMT",
+    "size": 50079,
+    "updatedAt": "2026-12-07T23:46:31.876Z"
   },
   "claude-directory.md": {
     "url": "https://code.claude.com/docs/en/claude-directory",
@@ -217,9 +217,9 @@
   },
   "claude-projects.md": {
     "url": "https://code.claude.com/docs/en/claude-projects",
-    "lastModified": "Thu, 03 Dec 2026 21:02:26 GMT",
-    "size": 69200,
-    "updatedAt": "2026-12-04T00:52:17.341Z"
+    "lastModified": "Mon, 07 Dec 2026 23:24:32 GMT",
+    "size": 69141,
+    "updatedAt": "2026-12-07T23:46:33.216Z"
   },
   "claude-security.md": {
     "url": "https://code.claude.com/docs/en/claude-security",
@@ -253,9 +253,9 @@
   },
   "code-review.md": {
     "url": "https://code.claude.com/docs/en/code-review",
-    "lastModified": "Thu, 03 Dec 2026 10:40:45 GMT",
-    "size": 10592,
-    "updatedAt": "2026-12-03T12:30:19.086Z"
+    "lastModified": "Mon, 07 Dec 2026 23:24:38 GMT",
+    "size": 10634,
+    "updatedAt": "2026-12-07T23:46:35.237Z"
   },
   "code-review-costs.md": {
     "url": "https://code.claude.com/docs/en/code-review-costs",
@@ -265,15 +265,15 @@
   },
   "code-review-customize.md": {
     "url": "https://code.claude.com/docs/en/code-review-customize",
-    "lastModified": "Thu, 03 Dec 2026 10:46:07 GMT",
-    "size": 17716,
-    "updatedAt": "2026-12-03T12:30:19.749Z"
+    "lastModified": "Mon, 07 Dec 2026 23:24:22 GMT",
+    "size": 17533,
+    "updatedAt": "2026-12-07T23:46:35.904Z"
   },
   "code-review-local.md": {
     "url": "https://code.claude.com/docs/en/code-review-local",
-    "lastModified": "Thu, 03 Dec 2026 11:01:32 GMT",
-    "size": 14189,
-    "updatedAt": "2026-12-03T12:30:20.082Z"
+    "lastModified": "Mon, 07 Dec 2026 23:25:19 GMT",
+    "size": 14615,
+    "updatedAt": "2026-12-07T23:46:36.250Z"
   },
   "code-review-pull-requests.md": {
     "url": "https://code.claude.com/docs/en/code-review-pull-requests",
@@ -313,9 +313,9 @@
   },
   "computer-use.md": {
     "url": "https://code.claude.com/docs/en/computer-use",
-    "lastModified": "Sat, 05 Dec 2026 04:50:13 GMT",
-    "size": 13108,
-    "updatedAt": "2026-12-05T07:19:56.333Z"
+    "lastModified": "Mon, 07 Dec 2026 23:24:37 GMT",
+    "size": 12793,
+    "updatedAt": "2026-12-07T23:46:38.587Z"
   },
   "context-window.md": {
     "url": "https://code.claude.com/docs/en/context-window",
@@ -337,9 +337,9 @@
   },
   "cross-session-messaging.md": {
     "url": "https://code.claude.com/docs/en/cross-session-messaging",
-    "lastModified": "Wed, 02 Dec 2026 21:06:00 GMT",
-    "size": 37145,
-    "updatedAt": "2026-12-02T21:16:38.744Z"
+    "lastModified": "Mon, 07 Dec 2026 23:24:24 GMT",
+    "size": 37104,
+    "updatedAt": "2026-12-07T23:46:39.926Z"
   },
   "data-usage.md": {
     "url": "https://code.claude.com/docs/en/data-usage",
@@ -361,9 +361,9 @@
   },
   "desktop.md": {
     "url": "https://code.claude.com/docs/en/desktop",
-    "lastModified": "Sat, 05 Dec 2026 04:50:10 GMT",
-    "size": 276217,
-    "updatedAt": "2026-12-05T07:19:59.057Z"
+    "lastModified": "Mon, 07 Dec 2026 23:24:28 GMT",
+    "size": 276553,
+    "updatedAt": "2026-12-07T23:46:41.286Z"
   },
   "desktop-ios-simulator.md": {
     "url": "https://code.claude.com/docs/en/desktop-ios-simulator",
@@ -403,15 +403,15 @@
   },
   "env-vars.md": {
     "url": "https://code.claude.com/docs/en/env-vars",
-    "lastModified": "Sun, 06 Dec 2026 16:46:40 GMT",
-    "size": 194808,
-    "updatedAt": "2026-12-06T18:41:57.123Z"
+    "lastModified": "Mon, 07 Dec 2026 23:24:30 GMT",
+    "size": 194781,
+    "updatedAt": "2026-12-07T23:46:43.650Z"
   },
   "errors.md": {
     "url": "https://code.claude.com/docs/en/errors",
-    "lastModified": "Sun, 06 Dec 2026 16:50:23 GMT",
-    "size": 656698,
-    "updatedAt": "2026-12-06T18:41:57.520Z"
+    "lastModified": "Mon, 07 Dec 2026 23:24:29 GMT",
+    "size": 655922,
+    "updatedAt": "2026-12-07T23:46:44.046Z"
   },
   "fast-mode.md": {
     "url": "https://code.claude.com/docs/en/fast-mode",
@@ -499,9 +499,9 @@
   },
   "hooks.md": {
     "url": "https://code.claude.com/docs/en/hooks",
-    "lastModified": "Sat, 05 Dec 2026 04:50:14 GMT",
-    "size": 299963,
-    "updatedAt": "2026-12-05T07:20:06.952Z"
+    "lastModified": "Mon, 07 Dec 2026 23:24:22 GMT",
+    "size": 299943,
+    "updatedAt": "2026-12-07T23:46:49.109Z"
   },
   "hooks-guide.md": {
     "url": "https://code.claude.com/docs/en/hooks-guide",
@@ -517,9 +517,9 @@
   },
   "interactive-mode.md": {
     "url": "https://code.claude.com/docs/en/interactive-mode",
-    "lastModified": "Thu, 03 Dec 2026 12:30:33 GMT",
-    "size": 79542,
-    "updatedAt": "2026-12-03T12:30:33.997Z"
+    "lastModified": "Mon, 07 Dec 2026 23:24:34 GMT",
+    "size": 79594,
+    "updatedAt": "2026-12-07T23:46:50.120Z"
   },
   "jetbrains.md": {
     "url": "https://code.claude.com/docs/en/jetbrains",
@@ -559,9 +559,9 @@
   },
   "llm-gateway-protocol.md": {
     "url": "https://code.claude.com/docs/en/llm-gateway-protocol",
-    "lastModified": "Thu, 03 Dec 2026 10:37:04 GMT",
-    "size": 55802,
-    "updatedAt": "2026-12-03T12:30:36.363Z"
+    "lastModified": "Mon, 07 Dec 2026 23:24:30 GMT",
+    "size": 56843,
+    "updatedAt": "2026-12-07T23:46:52.469Z"
   },
   "llm-gateway-rollout.md": {
     "url": "https://code.claude.com/docs/en/llm-gateway-rollout",
@@ -583,9 +583,9 @@
   },
   "mcp.md": {
     "url": "https://code.claude.com/docs/en/mcp",
-    "lastModified": "Sun, 06 Dec 2026 16:45:28 GMT",
-    "size": 191057,
-    "updatedAt": "2026-12-06T18:42:07.358Z"
+    "lastModified": "Mon, 07 Dec 2026 23:24:25 GMT",
+    "size": 190950,
+    "updatedAt": "2026-12-07T23:46:53.822Z"
   },
   "mcp-quickstart.md": {
     "url": "https://code.claude.com/docs/en/mcp-quickstart",
@@ -613,15 +613,15 @@
   },
   "model-config.md": {
     "url": "https://code.claude.com/docs/en/model-config",
-    "lastModified": "Sat, 05 Dec 2026 04:51:23 GMT",
-    "size": 142443,
-    "updatedAt": "2026-12-05T07:20:13.447Z"
+    "lastModified": "Mon, 07 Dec 2026 23:24:21 GMT",
+    "size": 142806,
+    "updatedAt": "2026-12-07T23:46:55.504Z"
   },
   "monitoring-usage.md": {
     "url": "https://code.claude.com/docs/en/monitoring-usage",
-    "lastModified": "Sat, 05 Dec 2026 04:50:17 GMT",
-    "size": 186706,
-    "updatedAt": "2026-12-05T07:20:13.803Z"
+    "lastModified": "Mon, 07 Dec 2026 23:24:29 GMT",
+    "size": 188169,
+    "updatedAt": "2026-12-07T23:46:55.854Z"
   },
   "network-config.md": {
     "url": "https://code.claude.com/docs/en/network-config",
@@ -631,9 +631,9 @@
   },
   "output-styles.md": {
     "url": "https://code.claude.com/docs/en/output-styles",
-    "lastModified": "Mon, 30 Nov 2026 23:19:56 GMT",
-    "size": 16865,
-    "updatedAt": "2026-11-30T23:19:56.783Z"
+    "lastModified": "Mon, 07 Dec 2026 23:24:21 GMT",
+    "size": 16782,
+    "updatedAt": "2026-12-07T23:46:56.525Z"
   },
   "overview.md": {
     "url": "https://code.claude.com/docs/en/overview",
@@ -643,9 +643,9 @@
   },
   "permission-modes.md": {
     "url": "https://code.claude.com/docs/en/permission-modes",
-    "lastModified": "Sun, 06 Dec 2026 16:46:08 GMT",
-    "size": 122926,
-    "updatedAt": "2026-12-06T18:42:10.779Z"
+    "lastModified": "Mon, 07 Dec 2026 23:24:24 GMT",
+    "size": 123337,
+    "updatedAt": "2026-12-07T23:46:57.202Z"
   },
   "permissions.md": {
     "url": "https://code.claude.com/docs/en/permissions",
@@ -715,9 +715,9 @@
   },
   "remote-control.md": {
     "url": "https://code.claude.com/docs/en/remote-control",
-    "lastModified": "Thu, 03 Dec 2026 10:55:38 GMT",
-    "size": 66570,
-    "updatedAt": "2026-12-03T12:30:55.297Z"
+    "lastModified": "Mon, 07 Dec 2026 23:24:29 GMT",
+    "size": 66428,
+    "updatedAt": "2026-12-07T23:47:11.353Z"
   },
   "routines.md": {
     "url": "https://code.claude.com/docs/en/routines",
@@ -733,9 +733,9 @@
   },
   "sandboxing.md": {
     "url": "https://code.claude.com/docs/en/sandboxing",
-    "lastModified": "Sat, 05 Dec 2026 18:17:17 GMT",
-    "size": 111673,
-    "updatedAt": "2026-12-05T18:48:00.566Z"
+    "lastModified": "Mon, 07 Dec 2026 23:24:29 GMT",
+    "size": 111571,
+    "updatedAt": "2026-12-07T23:47:12.360Z"
   },
   "scheduled-tasks.md": {
     "url": "https://code.claude.com/docs/en/scheduled-tasks",
@@ -823,9 +823,9 @@
   },
   "settings-reference.md": {
     "url": "https://code.claude.com/docs/en/settings-reference",
-    "lastModified": "Sat, 05 Dec 2026 18:11:06 GMT",
-    "size": 474681,
-    "updatedAt": "2026-12-05T18:48:05.871Z"
+    "lastModified": "Mon, 07 Dec 2026 23:24:28 GMT",
+    "size": 474640,
+    "updatedAt": "2026-12-07T23:47:17.426Z"
   },
   "setup.md": {
     "url": "https://code.claude.com/docs/en/setup",
@@ -841,21 +841,21 @@
   },
   "ship-command.md": {
     "url": "https://code.claude.com/docs/en/ship-command",
-    "lastModified": "Thu, 03 Dec 2026 10:40:59 GMT",
-    "size": 27138,
-    "updatedAt": "2026-12-03T12:31:02.377Z"
+    "lastModified": "Mon, 07 Dec 2026 23:24:24 GMT",
+    "size": 27380,
+    "updatedAt": "2026-12-07T23:47:18.428Z"
   },
   "ship-command-troubleshooting.md": {
     "url": "https://code.claude.com/docs/en/ship-command-troubleshooting",
-    "lastModified": "Sun, 06 Dec 2026 17:23:28 GMT",
-    "size": 26969,
-    "updatedAt": "2026-12-06T18:42:32.494Z"
+    "lastModified": "Mon, 07 Dec 2026 23:24:53 GMT",
+    "size": 30202,
+    "updatedAt": "2026-12-07T23:47:18.760Z"
   },
   "skills.md": {
     "url": "https://code.claude.com/docs/en/skills",
-    "lastModified": "Sat, 05 Dec 2026 04:50:13 GMT",
-    "size": 112188,
-    "updatedAt": "2026-12-05T07:20:37.317Z"
+    "lastModified": "Mon, 07 Dec 2026 23:24:28 GMT",
+    "size": 112208,
+    "updatedAt": "2026-12-07T23:47:19.103Z"
   },
   "statusline.md": {
     "url": "https://code.claude.com/docs/en/statusline",
@@ -865,9 +865,9 @@
   },
   "sub-agents.md": {
     "url": "https://code.claude.com/docs/en/sub-agents",
-    "lastModified": "Sat, 05 Dec 2026 18:07:51 GMT",
-    "size": 114526,
-    "updatedAt": "2026-12-05T18:48:08.245Z"
+    "lastModified": "Mon, 07 Dec 2026 23:24:21 GMT",
+    "size": 114375,
+    "updatedAt": "2026-12-07T23:47:19.781Z"
   },
   "terminal-config.md": {
     "url": "https://code.claude.com/docs/en/terminal-config",
@@ -883,9 +883,9 @@
   },
   "tools-reference.md": {
     "url": "https://code.claude.com/docs/en/tools-reference",
-    "lastModified": "Sat, 05 Dec 2026 04:49:51 GMT",
-    "size": 99379,
-    "updatedAt": "2026-12-05T07:20:39.026Z"
+    "lastModified": "Mon, 07 Dec 2026 23:24:25 GMT",
+    "size": 99561,
+    "updatedAt": "2026-12-07T23:47:20.794Z"
   },
   "troubleshoot-install.md": {
     "url": "https://code.claude.com/docs/en/troubleshoot-install",
@@ -907,15 +907,15 @@
   },
   "voice-dictation.md": {
     "url": "https://code.claude.com/docs/en/voice-dictation",
-    "lastModified": "Thu, 03 Dec 2026 11:01:42 GMT",
-    "size": 22396,
-    "updatedAt": "2026-12-03T12:31:06.108Z"
+    "lastModified": "Mon, 07 Dec 2026 23:24:39 GMT",
+    "size": 22505,
+    "updatedAt": "2026-12-07T23:47:22.136Z"
   },
   "vs-code.md": {
     "url": "https://code.claude.com/docs/en/vs-code",
-    "lastModified": "Thu, 03 Dec 2026 21:03:55 GMT",
-    "size": 111460,
-    "updatedAt": "2026-12-04T00:53:07.463Z"
+    "lastModified": "Mon, 07 Dec 2026 23:24:36 GMT",
+    "size": 111429,
+    "updatedAt": "2026-12-07T23:47:22.479Z"
   },
   "web-quickstart.md": {
     "url": "https://code.claude.com/docs/en/web-quickstart",
@@ -931,9 +931,9 @@
   },
   "worktrees.md": {
     "url": "https://code.claude.com/docs/en/worktrees",
-    "lastModified": "Thu, 03 Dec 2026 10:35:01 GMT",
-    "size": 45461,
-    "updatedAt": "2026-12-03T12:31:07.482Z"
+    "lastModified": "Mon, 07 Dec 2026 23:24:48 GMT",
+    "size": 45439,
+    "updatedAt": "2026-12-07T23:47:23.482Z"
   },
   "zero-data-retention.md": {
     "url": "https://code.claude.com/docs/en/zero-data-retention",

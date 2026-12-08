@@ -25,7 +25,7 @@ Use a standard naming convention when building all policies. Policy names should
 
 To create a new HTTP policy:
 
-1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic policies** > **Firewall policies**.
+1. In the [Cloudflare dashboard ↗︎](https://dash.cloudflare.com/), go to **Zero Trust** > **Traffic controls** > **Firewall policies**.
 2. In the **HTTP** tab, select **Add a policy**.
 3. Name the policy.
 4. Under **Traffic**, build a logical expression that defines the traffic you want to match.
@@ -35,12 +35,44 @@ To create a new HTTP policy:
    | --- | --- | --- | --- |
    | Application | in | *Do Not Inspect* | Do Not Inspect |
 
-   Cloudflare also recommends adding a policy to block [known threats](https://developers.cloudflare.com/cloudflare-one/traffic-controls/domain-categories/#security-categories) such as Command & Control, Botnet and Malware based on Cloudflare's threat intelligence:
+   Cloudflare also recommends adding a policy to block [known threats](https://developers.cloudflare.com/cloudflare-one/traffic-controls/domain-categories/#security-categories) such as Command & Control, Botnet, and Malware based on Cloudflare's threat intelligence:
 
    | Selector | Operator | Value | Action |
    | --- | --- | --- | --- |
    | Security Categories | in | *All security risks* | Block |
 6. Select **Create policy**.
+
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Zero Trust Write** permission.
+
+1. Create the policy with [`cf zero-trust gateway rules create`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-rules-create). For example, if you have configured TLS decryption, some applications that use [embedded certificates](https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/tls-decryption/#inspection-limitations) may not support HTTP inspection, such as some Google products. You can create a policy to bypass inspection for these applications:
+
+   ```sh
+   cf zero-trust gateway rules create \
+     --name "Do not inspect applications" \
+     --description "Bypass TLS decryption for unsupported applications" \
+     --precedence 0 \
+     --enabled true \
+     --action off \
+     --filters http \
+     --traffic 'any(app.type.ids[*] in {16})'
+   ```
+
+   - `--filters http`: Creates an HTTP policy.
+   - `--action off`: The **Do Not Inspect** action.
+   - `--enabled true`: Turns on the policy. `cf` creates policies turned off unless you pass this flag.
+2. Cloudflare also recommends adding a policy to block [known threats](https://developers.cloudflare.com/cloudflare-one/traffic-controls/domain-categories/#security-categories) such as Command & Control, Botnet, and Malware based on Cloudflare's threat intelligence:
+
+   ```sh
+   cf zero-trust gateway rules create \
+     --name "Block known risks" \
+     --description "Block all default Cloudflare HTTP security categories" \
+     --enabled true \
+     --action block \
+     --filters http \
+     --traffic 'any(http.request.uri.security_category[*] in {68 178 80 83 176 175 117 131 134 151 153})'
+   ```
+
+   To get the IDs of other security and content categories, run [`cf zero-trust gateway categories list`](https://developers.cloudflare.com/cloudflare-one/traffic-controls/cli-commands/#cf-zero-trust-gateway-categories-list).
 
 1) [Create an API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) with the following permissions:
 
@@ -88,7 +120,7 @@ At least one of the following <a href="https://developers.cloudflare.com/fundame
 
    The API will respond with a summary of the policy and the result of your request.
 
-   Cloudflare also recommends adding a policy to block [known threats](https://developers.cloudflare.com/cloudflare-one/traffic-controls/domain-categories/#security-categories) such as Command & Control, Botnet and Malware based on Cloudflare's threat intelligence:<details><summary>
+   Cloudflare also recommends adding a policy to block [known threats](https://developers.cloudflare.com/cloudflare-one/traffic-controls/domain-categories/#security-categories) such as Command & Control, Botnet, and Malware based on Cloudflare's threat intelligence:<details><summary>
 
    Required API token permissions</summary>
 

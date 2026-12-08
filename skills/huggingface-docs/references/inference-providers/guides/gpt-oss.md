@@ -17,7 +17,7 @@ export HF_TOKEN="your_token_here"
 ```
 
 > [!TIP]
-> 💡 Pro tip: All users can purchase credits for pay‑as‑you‑go access. Upgrade to [Hugging Face PRO](https://huggingface.co/pro) for $2 in monthly credits!
+> 💡 Pro tip: All users can purchase credits for pay‑as‑you‑go access. Upgrade to [Hugging Face PRO](https://huggingface.co/subscribe/pro) for $2 in monthly credits!
 
 2. Install the official OpenAI SDK.
 
@@ -175,7 +175,7 @@ console.log(response.choices[0].message);
 </hfoption>
 </hfoptions>
 
-For structured tasks like data extraction, you can force the model to return a valid JSON object using the `response_format` parameter. We use the Fireworks AI provider.
+For structured tasks like data extraction, you can force the model to return a valid JSON object using the `response_format` parameter. We use the Together AI provider.
 
 <hfoptions id="structured">
 <hfoption id="python">
@@ -193,7 +193,7 @@ client = OpenAI(
 
 # Force the model to output a JSON object
 response = client.chat.completions.create(
-    model="openai/gpt-oss-120b:fireworks-ai",
+    model="openai/gpt-oss-120b:together",
     messages=[
         {
             "role": "system",
@@ -241,7 +241,7 @@ const openai = new OpenAI({
 
 // Force the model to output a JSON object
 const response = await openai.chat.completions.create({
-  model: "openai/gpt-oss-120b:fireworks-ai",
+  model: "openai/gpt-oss-120b:together",
   messages: [
     {
       role: "system",
@@ -282,7 +282,7 @@ With just a few lines of code, you can start using gpt-oss models with Hugging F
 
 ## Responses API
 
-Inference Providers implements the **OpenAI-compatible Responses API**, the most advanced interface for chat-based models. It supports streaming, structured outputs, tool calling, reasoning effort controls (low, medium, hard), and Remote MCP calls to delegate tasks to external services.
+Inference Providers implements the **OpenAI-compatible Responses API**, the most advanced interface for chat-based models. It supports streaming, structured outputs, tool calling, reasoning effort controls (low, medium, high), and Remote MCP calls to delegate tasks to external services.
 
 Key Advantages:
 - Agent-Oriented Design: The API is specifically built to simplify workflows for agentic tasks. It has a native framework for integrating complex tool use, such as Remote MCP calls.
@@ -294,7 +294,7 @@ Key Advantages:
 
 ### Stream responses
 
-Unlike traditional text streaming, the Responses API uses a system of semantic events for streaming. This means the stream is not just raw text, but a series of structured event objects. Each event has a type, so you can listen for the specific events you care about, such as content being added (`output_text.delta`) or the message being completed (`completed`). The example below shows how to iterate through these events and print the content as it arrives.
+Unlike traditional text streaming, the Responses API uses a system of semantic events for streaming. This means the stream is not just raw text, but a series of structured event objects. Each event has a type, so you can listen for the specific events you care about, such as content being added (`response.output_text.delta`) or the message being completed (`response.completed`). The example below shows how to iterate through these events and print the content as it arrives.
 
 <hfoptions id="stream">
 <hfoption id="python">
@@ -310,7 +310,7 @@ client = OpenAI(
 
 # Set stream=True to receive a stream of semantic events
 stream = client.responses.create(
-    model="openai/gpt-oss-120b:fireworks-ai",
+    model="openai/gpt-oss-120b:together",
     input="Tell me a short story about a robot who discovers music.",
     stream=True,
 )
@@ -334,7 +334,7 @@ const openai = new OpenAI({
 
 // Set stream=true to receive a stream of semantic events
 const stream = await openai.responses.create({
-  model: "openai/gpt-oss-120b:fireworks-ai",
+  model: "openai/gpt-oss-120b:together",
   input: "Tell me a short story about a robot who discovers music.",
   stream: true,
 });
@@ -384,7 +384,7 @@ tools = [
 ]
 
 response = client.responses.create(
-    model="openai/gpt-oss-120b:fireworks-ai",
+    model="openai/gpt-oss-120b:together",
     tools=tools,
     input="What is the weather like in Boston today?",
     tool_choice="auto",
@@ -425,7 +425,7 @@ const tools = [
 ];
 
 const response = await openai.responses.create({
-  model: "openai/gpt-oss-120b:fireworks-ai",
+  model: "openai/gpt-oss-120b:together",
   tools,
   input: "What is the weather like in Boston today?",
   tool_choice: "auto",
@@ -454,7 +454,7 @@ client = OpenAI(
 )
 
 response = client.responses.create(
-    model="openai/gpt-oss-120b:fireworks-ai",
+    model="openai/gpt-oss-120b:together",
     input="What transport protocols are supported in the 2025-03-26 version of the MCP spec?",
     tools=[
         {
@@ -482,7 +482,7 @@ const openai = new OpenAI({
 });
 
 const response = await openai.responses.create({
-  model: "openai/gpt-oss-120b:fireworks-ai",
+  model: "openai/gpt-oss-120b:together",
   input:
     "What transport protocols are supported in the 2025-03-26 version of the MCP spec?",
   tools: [
@@ -503,7 +503,7 @@ console.log(response);
 
 ### Reasoning Effort
 
-You can also control the model's "thinking" time with the `reasoning` parameter. The following example nudges the model to spend a medium amount of effort on the answer.
+You can also control the model's "thinking" time with the `reasoning` parameter. The following example nudges the model to spend a low amount of effort on the answer.
 
 <hfoptions id="reasoning">
 <hfoption id="python">
@@ -518,7 +518,7 @@ client = OpenAI(
 )
 
 response = client.responses.create(
-    model="openai/gpt-oss-120b:fireworks-ai",
+    model="openai/gpt-oss-120b:together",
     instructions="You are a helpful assistant.",
     input="Say hello to the world.",
     reasoning={
@@ -542,7 +542,7 @@ const openai = new OpenAI({
 });
 
 const response = await openai.responses.create({
-  model: "openai/gpt-oss-120b:fireworks-ai",
+  model: "openai/gpt-oss-120b:together",
   instructions: "You are a helpful assistant.",
   input: "Say hello to the world.",
   reasoning: {

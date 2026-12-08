@@ -325,8 +325,8 @@ This issue can be worked around in the following ways:
       name: $SECURE_ANALYZERS_PREFIX/$APISEC_IMAGE:$APISEC_VERSION$APISEC_IMAGE_SUFFIX
       docker:
         user: root
-   before_script:
-     - whoami
+    before_script:
+      - whoami
   ```
 
   _Example job console output:_

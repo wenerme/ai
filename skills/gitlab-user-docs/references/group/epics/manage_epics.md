@@ -255,6 +255,10 @@ Prerequisites:
 
 - You must have the Planner or Owner role for the epic's group.
 
+> [!warning]
+> Deleting an epic is permanent and cannot be reversed.
+> In GitLab Ultimate, the audit event for the deletion is available only through [audit event streaming](../../compliance/audit_event_streaming.md).
+
 To delete an epic:
 
 1. In the upper-right corner, select  (), then **Delete epic**.

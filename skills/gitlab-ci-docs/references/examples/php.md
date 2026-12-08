@@ -10,12 +10,8 @@ using the Shell executor.
 
 ## Test PHP projects using the Docker executor
 
-While it is possible to test PHP apps on any system, this would require manual
-configuration from the developer. You can overcome this by using the
-official [PHP Docker image](https://hub.docker.com/_/php) found in Docker Hub.
-
-This allows you to test PHP projects against different versions of PHP.
-However, you still need to configure some things manually.
+Use the official [PHP Docker image](https://hub.docker.com/_/php) from Docker Hub to test PHP projects
+against different PHP versions without manually configuring each system.
 
 As with every job, you need to create a valid `.gitlab-ci.yml` describing the
 build environment.
@@ -27,7 +23,7 @@ For more information about what an image is, see
 Start by adding the image to your `.gitlab-ci.yml`:
 
 ```yaml
-image: php:5.6
+image: php:8.5
 ```
 
 The official images are great, but they lack a few testing tools.
@@ -39,9 +35,6 @@ repository with the following content:
 
 ```shell
 #!/bin/bash
-
-# You need to install dependencies only for Docker
-[[ ! -e /.dockerenv ]] && exit 0
 
 set -xe
 
@@ -58,9 +51,8 @@ chmod +x /usr/local/bin/phpunit
 docker-php-ext-install pdo_mysql
 ```
 
-You might wonder what `docker-php-ext-install` is. In short, it is a script
-provided by the official PHP Docker image that you can use to install
-extensions. For more information read [the documentation](https://hub.docker.com/_/php).
+The official PHP Docker image provides the `docker-php-ext-install` script.
+Use it to install PHP extensions.
 
 Now that you have created the script with the prerequisites for your build
 environment, you can add it to `.gitlab-ci.yml`:
@@ -70,7 +62,7 @@ before_script:
   - bash ci/docker_install.sh > /dev/null
 ```
 
-Last step, run the actual tests using `phpunit`:
+Run the tests with `phpunit`:
 
 ```yaml
 test:app:
@@ -78,15 +70,14 @@ test:app:
     - phpunit --configuration phpunit_myapp.xml
 ```
 
-Finally, commit your files and push them to GitLab to see your build succeeding
-(or failing).
+Commit your files and push them to GitLab to run your tests.
 
 The final `.gitlab-ci.yml` should look similar to this:
 
 ```yaml
 default:
   # Select image from https://hub.docker.com/_/php
-  image: php:5.6
+  image: php:8.5
   before_script:
     # Install dependencies
     - bash ci/docker_install.sh > /dev/null
@@ -107,18 +98,21 @@ default:
     # Install dependencies
     - bash ci/docker_install.sh > /dev/null
 
-# Test PHP5.6
-test:5.6:
-  image: php:5.6
+# Test PHP 8.4
+test:8.4:
+  image: php:8.4
   script:
     - phpunit --configuration phpunit_myapp.xml
 
-# Test PHP7.0 (good luck with that)
-test:7.0:
-  image: php:7.0
+# Test PHP 8.5
+test:8.5:
+  image: php:8.5
   script:
     - phpunit --configuration phpunit_myapp.xml
 ```
+
+The `docker_install.sh` script installs the latest PHPUnit release, which might not support
+older PHP versions.
 
 ### Custom PHP configuration in Docker builds
 
@@ -136,12 +130,12 @@ before_script:
 The shell executor runs your job in a terminal session on your server. To test
 your projects, you must first ensure that all dependencies are installed.
 
-For example, in a VM running Debian 8, first update the cache, and then install
-`phpunit` and `php5-mysql`:
+For example, on a Debian server, first update the cache, and then install
+`phpunit` and `php-mysql`:
 
 ```shell
 sudo apt-get update -y
-sudo apt-get install -y phpunit php5-mysql
+sudo apt-get install -y phpunit php-mysql
 ```
 
 Next, add the following snippet to your `.gitlab-ci.yml`:
@@ -156,14 +150,14 @@ Finally, push to GitLab and let the tests begin!
 
 ### Test against different PHP versions in Shell builds
 
-The [phpenv](https://github.com/phpenv/phpenv) project allows you to manage different versions of PHP
+You can use [phpenv](https://github.com/phpenv/phpenv) to manage different versions of PHP,
 each with its own configuration. Use phpenv when testing PHP projects
 with the Shell executor.
 
-You have to install it on your build machine under the `gitlab-runner`
-user following [the upstream installation guide](https://github.com/phpenv/phpenv#installation).
+Install phpenv on your build machine under the `gitlab-runner`
+user by following the [phpenv installation guide](https://github.com/phpenv/phpenv#installation).
 
-Using phpenv also allows you to configure the PHP environment with:
+You can also configure the PHP environment with phpenv:
 
 ```shell
 phpenv config-add my_config.ini
@@ -179,7 +173,7 @@ phpenv config-add my_config.ini
 
 ### Install custom extensions
 
-Because this is a pretty bare installation of the PHP environment, you may need
+Because this is a bare installation of the PHP environment, you might need
 some extensions that are not present on the build machine.
 
 To install additional extensions, execute:
@@ -188,23 +182,13 @@ To install additional extensions, execute:
 pecl install <extension>
 ```
 
-It's not advised to add this to `.gitlab-ci.yml`. You should execute this
-command once, only to set up the build environment.
+Do not add this command to `.gitlab-ci.yml`.
+Run it once on the build machine to set up the build environment.
 
 ## Extend your tests
 
-### Using `atoum`
-
-Instead of PHPUnit, you can use any other tool to run unit tests. For example
-you can use [`atoum`](https://github.com/atoum/atoum):
-
-```yaml
-test:atoum:
-  before_script:
-    - wget http://downloads.atoum.org/nightly/mageekguy.atoum.phar
-  script:
-    - php mageekguy.atoum.phar
-```
+The following examples show how to install dependencies with Composer
+and how to run your tests with a different tool.
 
 ### Using Composer
 
@@ -222,12 +206,27 @@ default:
       - vendor/
   before_script:
     # Install composer dependencies
-    - wget https://composer.github.io/installer.sig -O - -q | tr -d '\n' > installer.sig
+    - curl --silent --show-error "https://composer.github.io/installer.sig" | tr --delete '\n' > installer.sig
     - php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
     - php -r "if (hash_file('SHA384', 'composer-setup.php') === file_get_contents('installer.sig')) { echo 'Installer verified'; } else { echo 'Installer corrupt'; unlink('composer-setup.php'); } echo PHP_EOL;"
     - php composer-setup.php
     - php -r "unlink('composer-setup.php'); unlink('installer.sig');"
     - php composer.phar install
+```
+
+### Using `atoum`
+
+Instead of PHPUnit, you can use any other tool to run unit tests. For example
+you can use [`atoum`](https://github.com/atoum/atoum). Add `atoum/atoum` to the
+development dependencies of your project with Composer, then run it in a job.
+
+The `atoum` job requires the Composer `before_script` from the previous section,
+which installs `atoum` into the `vendor/` directory:
+
+```yaml
+test:atoum:
+  script:
+    - vendor/bin/atoum
 ```
 
 ## Access private packages or dependencies
@@ -237,19 +236,15 @@ the [SSH keys](../jobs/ssh_keys.md) to clone it.
 
 ## Use databases or other services
 
-Most of the time, you need a running database for your tests to
-run. If you're using the Docker executor, you can leverage Docker to
-link to other containers. With GitLab Runner, this can be achieved by defining
-a `service`.
-
-This functionality is covered in [the CI services](../services/_index.md)
-documentation.
+Most tests need a running database.
+If you use the Docker executor, define a [`service`](../services/_index.md)
+to run the database in a linked container.
 
 ## Example project
 
-For your convenience, there is an [Example PHP Project](https://gitlab.com/gitlab-examples/php)
-that runs on [GitLab.com](https://gitlab.com) using publicly available
+The [Example PHP Project](https://gitlab.com/gitlab-examples/php)
+runs on [GitLab.com](https://gitlab.com) using publicly available
 [instance runners](../runners/_index.md).
 
-Want to hack on it? Fork it, commit, and push your changes. Within a few
-moments the changes are picked by a public runner and the job begins.
+Fork the project, commit, and push your changes.
+An instance runner picks up the changes and starts the job.

@@ -2,6 +2,7 @@
 > - Full documentation index: https://aistudio.google.com/llms.txt
 > - Gemini Docs MCP server (consistent live info): https://gemini-api-docs-mcp.dev
 > - Coding agent skills & setup guide: https://aistudio.google.com/docs/coding-agents.md
+> - Step-by-step agent setup instructions: https://aistudio.google.com/docs/agent-setup-prompt.md
 
 # Rate limits
 
@@ -74,20 +75,25 @@ error. To resolve this:
 
 ## Usage tiers  {% id="usage-tiers" %}
 
-Rate limits are tied to the project's usage tier. As your API usage and spending
-increase, you'll be automatically upgraded to a higher tier with increased rate
-limits.
+Rate limits are tied to your billing account's usage tier. As you meet the
+qualification criteria, your account upgrades automatically to a higher tier
+with higher rate limits.
 
-The qualifications for Tiers 2 and 3 are based on the total cumulative spending
-on Google Cloud services (including, but not limited to, the Gemini API) for the
-billing account linked to your project.
+* **Prepay:** Upgrades to Tiers 2 and 3 are based on total credits added to your
+  Prepay balance (manual purchases and auto-reloads, minus any chargebacks or
+  reversals). Credits count as soon as the payment clears. You don't need to
+  spend them first, and there is no waiting period.
+* **Postpay:** Qualifications for Tiers 2 and 3 are based on total cumulative
+  payments on Google Cloud services (including, but not limited to, the Gemini
+  API) and time elapsed since the first successful payment for the billing
+  account linked to your project.
 
-| Usage tier | Qualification | [Billing tier cap](/docs/billing#tier-spend-caps) |
-| :--- | :--- | :--- |
-| **Free** | [Active project](/docs/api-key#google-cloud-projects) or free trial; some projects need [verification](/docs/verification) | N/A |
-| **Tier 1** | [Set up and link an active billing account](/docs/billing#setup-billing) | $250 |
-| **Tier 2** | Paid $100 + 3 days from first successful payment | $2,000 |
-| **Tier 3** | Paid $1,000 + 30 days from first successful payment | $20,000 - $100,000+ |
+| Usage tier | [Prepay](/docs/billing#prepay) qualification | [Postpay](/docs/billing#postpay) qualification | [Billing tier cap](/docs/billing#tier-spend-caps) |
+| :--- | :--- | :--- | :--- |
+| **Free** | [Active project](/docs/api-key#google-cloud-projects) or free trial; some projects need [verification](/docs/verification) | Same as Prepay | N/A |
+| **Tier 1** | [Set up billing](/docs/billing#setup-billing) and add at least $5 to your Prepay balance | [Set up and link an active billing account](/docs/billing#setup-billing) | $250 |
+| **Tier 2** | Add $100 total to your Prepay balance (no waiting period) | Paid $100 + 3 days from first successful payment | $2,000 |
+| **Tier 3** | Add $1,000 total to your Prepay balance (no waiting period) | Paid $1,000 + 30 days from first successful payment | $20,000 - $100,000+ |
 
 While meeting the stated qualification criteria is generally
 sufficient for approval, in rare cases an upgrade request may be denied based on
@@ -285,22 +291,22 @@ The following standard interactive rate limits apply to
   ---
 
   * Tier 1
-  * 1,500
-  * 1,000,000
-  * 50,000
+  * 4,500
+  * 3,000,000
+  * 150,000
 
   ---
 
   * Tier 2
-  * 5,000
-  * 4,000,000
+  * 15,000
+  * 12,000,000
   * Unlimited
 
   ---
 
   * Tier 3
-  * 15,000
-  * 10,000,000
+  * 90,000
+  * 60,000,000
   * Unlimited
 {% /table %}
 
@@ -686,16 +692,25 @@ limits, separate from the non-batch API calls.
 To transition from the Free tier to a paid tier, you must first
 [set up billing in AI Studio](/docs/billing).
 
-Once your project meets the [specified criteria](/docs/rate-limits#usage-tiers), it will be
-automatically upgraded to the next tier. Tier upgrades from the Free to Tier 1
-will typically take effect instantly, and subsequent tier upgrades will take
-effect within 10 minutes. Navigate to the [Projects page](https://aistudio.google.com/projects) in AI Studio to check your tiers.
+Once your billing account meets the [specified criteria](/docs/rate-limits#usage-tiers),
+it upgrades automatically to the next tier. On Prepay, adding enough credits to
+reach Tier 2 ($100 total) or Tier 3 ($1,000 total) triggers the upgrade with no
+waiting period once the payment clears. Card payments typically clear right
+away, while bank transfers can take several days. Upgrades from Free to Tier 1
+typically take effect instantly, and subsequent tier upgrades usually reflect
+within 10 minutes. Navigate to the
+[Projects page](https://aistudio.google.com/projects) or
+[Billing page](https://aistudio.google.com/billing) in AI Studio to check your
+tiers.
 
 ## Request a rate limit increase  {% id="request-rate-limit-increase" %}
 
 Each model variation has an associated rate limit (requests per minute, RPM).
 For details on those rate limits, see the
 [AI Studio Rate Limit](https://aistudio.google.com/rate-limit) page.
+
+If you need an unlimited billing tier cap or custom rate limits beyond Tier 3,
+submit a request using the form below.
 
 {% button href="https://forms.gle/ETzX94k8jf7iSotH9" variant="primary" %}Request paid tier rate limit increase{% /button %}
 

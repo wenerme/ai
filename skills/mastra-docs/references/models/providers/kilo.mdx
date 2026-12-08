@@ -408,8 +408,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1048568,
     "maxOutput": 131072,
-    "inputCost": 0.85,
-    "outputCost": 2.65
+    "inputCost": 0.8,
+    "outputCost": 2.5
   },
   {
     "model": "kilo/amazon/nova-2-lite-v1",
@@ -724,7 +724,7 @@ for await (const chunk of stream.textStream) {
     "outputCost": 10
   },
   {
-    "model": "kilo/baidu/ernie-5.5-flash-preview:free",
+    "model": "kilo/baidu/ernie-5.5-flash-preview",
     "imageInput": false,
     "audioInput": false,
     "videoInput": false,
@@ -732,8 +732,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1024000,
     "maxOutput": 921600,
-    "inputCost": null,
-    "outputCost": null
+    "inputCost": 0.28,
+    "outputCost": 1.13
   },
   {
     "model": "kilo/baidu/ernie-light-dt-1.0-intl",
@@ -1692,8 +1692,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 131072,
     "maxOutput": 32768,
-    "inputCost": 0.06,
-    "outputCost": 0.18
+    "inputCost": 0.12,
+    "outputCost": 0.36
   },
   {
     "model": "kilo/inference-net/schematron-v2-small",
@@ -2112,8 +2112,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 524288,
-    "inputCost": 0.15,
-    "outputCost": 0.6
+    "inputCost": 0.135,
+    "outputCost": 0.54
   },
   {
     "model": "kilo/minimax/minimax-m4",
@@ -4847,7 +4847,7 @@ for await (const chunk of stream.textStream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1048576,
-    "maxOutput": 64000,
+    "maxOutput": 262144,
     "inputCost": 0.834,
     "outputCost": 2.501
   },

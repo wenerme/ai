@@ -1402,6 +1402,7 @@ This log is located in the following locations:
 ### Tool call fields
 
 - `gitaly_calls` and `gitaly_duration_s` fields for tool calls [added](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271952) in GitLab 19.7.
+- `redis_calls`, `redis_duration_s`, and other Redis fields for tool calls [added](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277059) in GitLab 19.7.
 
 Each tool call logs one line with `event_name` set to `tools_call`, `message` set to
 `MCP tool call`, and `ai_component` set to `mcp_server`.
@@ -1475,6 +1476,13 @@ Both fields are absent when:
 
 - The tool made no Gitaly calls.
 - GitLab rejects the call before the tool runs.
+
+When a tool uses Redis, the `tools_call` line includes Redis fields that cover only the Redis
+calls the tool made. The fields don't include Redis calls made before the tool runs.
+The fields have the same names as in `api_json.log`, for example `redis_calls`,
+`redis_duration_s`, and per-instance fields such as `redis_cache_calls`.
+GitLab leaves out fields whose value did not change.
+Calls that GitLab rejects before the tool runs have no Redis fields.
 
 For tool calls from a GitLab Duo Agent Platform session, the `tools_call` line has a `meta.duo_workflow_id`
 field with the session ID. Workhorse reports this value, and GitLab does not verify it.

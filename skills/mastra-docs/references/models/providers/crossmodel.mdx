@@ -5,7 +5,7 @@ description: "Browse CrossModel model IDs, capabilities, context windows, and pr
 
 # [CrossModel logo]CrossModel
 
-Access 76 CrossModel models through Mastra's model router. Authentication is handled automatically using the `CROSSMODEL_API_KEY` environment variable.
+Access 78 CrossModel models through Mastra's model router. Authentication is handled automatically using the `CROSSMODEL_API_KEY` environment variable.
 
 Learn more in the [CrossModel documentation](https://www.crossmodel.ai/docs).
 
@@ -398,6 +398,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 512000,
     "inputCost": 0.33,
     "outputCost": 1.32
+  },
+  {
+    "model": "crossmodel/minimax/minimax-m4",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": true,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1000000,
+    "maxOutput": 262144,
+    "inputCost": 0.8,
+    "outputCost": 3.1
   },
   {
     "model": "crossmodel/moonshot/kimi-k2.6",
@@ -950,6 +962,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 128000,
     "inputCost": 0.15,
     "outputCost": 0.5
+  },
+  {
+    "model": "crossmodel/z-ai/glm-5.4",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": true,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1000000,
+    "maxOutput": 128000,
+    "inputCost": 1.2,
+    "outputCost": 4.4
   }
 ]}
 />
@@ -990,7 +1014,7 @@ const agent = new Agent({
   model: ({ requestContext }) => {
     const useAdvanced = requestContext.get("task") === "complex";
     return useAdvanced
-      ? "crossmodel/z-ai/glm-5.3-flash"
+      ? "crossmodel/z-ai/glm-5.4"
       : "crossmodel/anthropic/claude-fable-5";
   }
 });

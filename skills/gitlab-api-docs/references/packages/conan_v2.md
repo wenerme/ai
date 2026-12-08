@@ -6,9 +6,6 @@
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/519741) in GitLab 17.11 [with a feature flag](../../administration/feature_flags/_index.md) named `conan_package_revisions_support`. Disabled by default.
 - [Enabled on GitLab.com](https://gitlab.com/groups/gitlab-org/-/work_items/14896) in GitLab 18.3. Feature flag `conan_package_revisions_support` removed.
 
-> [!flag]
-> The availability of this feature is controlled by a feature flag. For more information, see the history.
-
 Use this API to interact with the [Conan v2 package manager](../../user/packages/conan_2_repository/_index.md).
 For Conan v1 operations, see [Conan v1 API](conan_v1.md).
 

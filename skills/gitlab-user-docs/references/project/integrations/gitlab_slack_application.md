@@ -87,7 +87,6 @@ A top-level group is available in the dropdown list when:
 - The group is not archived or scheduled for deletion.
 - The group does not have the GitLab for Slack app yet, of its own or inherited.
   To change an existing installation, [install the app from the group settings](#install-from-the-group-or-project-settings).
-- On GitLab Self-Managed and GitLab Dedicated, beta and experimental features are turned on for the instance.
 
 The dropdown list shows up to 100 groups.
 If your group is not listed, install the app from the group settings instead.
@@ -150,13 +149,11 @@ Alternatively, you can [configure the integration](https://about.gitlab.com/solu
 - [Enabled on GitLab.com, GitLab Self-Managed, and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/254087) in GitLab 19.4.
 - Feature flag `slack_duo_agent` [removed](https://gitlab.com/gitlab-org/gitlab/-/work_items/592185) in GitLab 19.6.
 - Direct messages and the Slack top bar agent [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/606312) in GitLab 19.5 [with a feature flag](../../../administration/feature_flags/_index.md) named `slack_duo_agent_app`. Disabled by default.
+- Feature flag `slack_duo_agent_app` [removed](https://gitlab.com/gitlab-org/gitlab/-/work_items/632074) in GitLab 19.7.
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/638482) from experiment to limited availability on GitLab.com in GitLab 19.6.
   On GitLab Self-Managed and GitLab Dedicated, this feature is still an experiment.
-
-> [!flag]
-> The availability of this feature is controlled by a feature flag.
-> For more information, see the history.
-> On GitLab Self-Managed and GitLab Dedicated, this feature is available for testing, but not ready for production use.
+- [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/638482) to no longer require beta and experimental
+  features on GitLab Self-Managed and GitLab Dedicated in GitLab 19.7.
 
 > [!note]
 > If you use multiple Slack installations without Slack Enterprise Grid, Slack rate limits GitLab Duo to 15 conversation objects in each minute.
@@ -214,11 +211,6 @@ Prerequisites:
 - [Turn on GitLab Duo](../../gitlab_duo/turn_on_off.md) and the
   [GitLab Duo Agent Platform](../../duo_agent_platform/turn_on_off.md#turn-gitlab-duo-agent-platform-on-or-off)
   in the top-level group.
-- On GitLab Self-Managed:
-  - An administrator must enable the `slack_duo_group` and `slack_duo_api_flow`
-    [feature flags](../../../administration/feature_flags/_index.md).
-  - [Turn on beta and experimental features](../../gitlab_duo/turn_on_off.md#turn-on-beta-and-experimental-features)
-    for the instance.
 
 To set up GitLab Duo in Slack:
 
@@ -238,6 +230,7 @@ only an administrator can
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/633566) in GitLab 19.6 [with a feature flag](../../../administration/feature_flags/_index.md) named `slack_duo_group`. Disabled by default.
   Also requires the `slack_duo_api_flow` feature flag. Disabled by default.
 - [Enabled on GitLab.com](https://gitlab.com/gitlab-org/gitlab/-/work_items/638482) in GitLab 19.6.
+- [Enabled on GitLab Self-Managed and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/work_items/638482) in GitLab 19.7.
 
 > [!flag]
 > On GitLab Self-Managed, the availability of this feature is controlled by feature flags.
@@ -397,8 +390,9 @@ GitLab Duo requires the following additional GitLab for Slack app permissions:
 | `reactions:write`   | Adds emoji reactions to messages to indicate agent lifecycle status. |
 
 New installations receive the permissions that are available for your GitLab instance automatically.
-The `assistant:write`, `im:history`, and `mpim:history` permissions are available only when the
-`slack_duo_agent_app` feature flag is enabled. For more information, see the history.
+On GitLab Self-Managed and GitLab Dedicated, an administrator must first
+[update the GitLab for Slack app](../../../administration/settings/slack_app.md#update-the-gitlab-for-slack-app)
+from the latest manifest file.
 Existing installations receive new permissions only after you
 [reinstall the GitLab for Slack app](#reinstall-the-gitlab-for-slack-app).
 
@@ -486,7 +480,7 @@ To configure Slack notifications:
 1. Optional. In the **Notification settings** section:
    - Select the **Notify only broken pipelines** checkbox
      to receive notifications for failed pipelines only.
-   - Select the **Notify only when status changes** checkbox
+   - Select the **Notify only when pipeline status changes** checkbox
      to receive notifications only when the pipeline status for the ref changes.
    - From the **Branches for which notifications are to be sent** dropdown list,
      select the branches you want to receive notifications for.
@@ -557,4 +551,5 @@ GitLab sends a notification when someone:
 - Removes all reviewers.
 
 Except when someone removes all reviewers, the notification names the affected reviewers.
+Adding yourself as a reviewer, including when you approve or submit a review, does not send a notification.
 Other changes to a merge request, like a new title or description, do not send a notification.

@@ -242,10 +242,12 @@ Your options are:
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/618088) in GitLab 19.5 with a [feature flag](../../administration/feature_flags/_index.md) named `duo_auto_mode`. Enabled by default.
   - Introduced in [GitLab Duo CLI](https://gitlab.com/gitlab-org/editor-extensions/gitlab-lsp/-/releases/v9.22.0) 9.22.0.
+- **Auto mode** setting [changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/639780) to **On by default** in GitLab 19.7, except for existing GitLab Dedicated instances.
 
 > [!flag]
 > The availability of this feature is controlled by a feature flag.
 > For more information, see the history.
+> If an administrator turns the flag on after it was off, auto mode is available wherever the **Auto mode** setting allows it.
 
 In auto mode, GitLab Duo can use tools without asking for approval.
 Where your settings allow it, GitLab Duo can perform the following actions:
@@ -275,11 +277,26 @@ For more information, see
 >
 > For more information, see [security considerations for editor extensions](../../editor_extensions/security_considerations.md).
 
-#### Turn on auto mode
+#### Turn auto mode on or off
 
-The  setting is off by default.
-Auto mode must be turned on for your instance, group, or project before you can use it.
+The  setting is  for the instance.
 Groups inherit the setting from the instance, and subgroups and projects inherit the setting from their parent group.
+To stop users from using auto mode, turn it off for your instance, group, or project.
+
+When you upgrade to GitLab 19.7 or later:
+
+- If the instance setting was , it changes to .
+  Groups and projects that inherited the old default change to on.
+- If the instance setting was , it does not change.
+- On an existing GitLab Dedicated instance, the instance setting does not change.
+- Groups and projects that were turned on, or set to , keep their setting.
+- A subgroup or project that was turned off while its parent group was on keeps its setting.
+- A group set to  with nothing above it turned on changes to inherit the instance setting.
+  To keep auto mode off, set the group to  before you upgrade.
+- Groups and projects change while a background migration runs, so for a while some can still show
+  .
+
+For more information, see the [upgrade notes](../../update/versions/gitlab_19_changes.md#gitlab-duo-cli-auto-mode-on-by-default).
 
 ### Instance
 
@@ -287,7 +304,7 @@ Prerequisites:
 
 - Administrator access.
 
-To turn on auto mode for an instance:
+To set auto mode for an instance:
 
 1. In the upper-right corner, select .
 1. In the left sidebar, select .
@@ -304,7 +321,7 @@ Prerequisites:
 
 - The Owner role for the group.
 
-To turn on auto mode for a group:
+To set auto mode for a group:
 
 1. In the top bar, select  and find your group.
 1. Select  > .
@@ -323,12 +340,12 @@ Prerequisites:
 
 - The Maintainer or Owner role for the project.
 
-To turn on auto mode for a project:
+To set auto mode for a project:
 
 1. In the top bar, select  and find your project.
 1. Select  > .
 1. Expand .
-1. Turn on the  toggle.
+1. Turn the  toggle on or off.
 1. Select .
 
 #### Use auto mode

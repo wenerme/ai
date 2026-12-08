@@ -62,6 +62,34 @@ To edit a pattern, go to the pattern you want to edit, select the three dots, th
 
 To delete a pattern, go to the pattern you want to delete, select the three dots, then **Delete**.
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **Cloud Email Security: Write** permission.
+
+1. Add the pattern with [`cf email-security url-ignore-patterns create`](https://developers.cloudflare.com/cloudflare-one/email-security/cli-commands/#cf-email-security-url-ignore-patterns-create):
+
+   ```sh
+   cf email-security url-ignore-patterns create \
+     --pattern '.*\.example\.com' \
+     --comments "Internal links"
+   ```
+
+   - `--pattern`: A valid IP, URL, or regular expression, up to 512 characters.
+   - `--comments`: (Optional) A note that describes why the pattern is ignored.
+2. Note the `id` in the output. You need it to edit or delete the pattern.
+
+To edit a pattern, run [`cf email-security url-ignore-patterns edit`](https://developers.cloudflare.com/cloudflare-one/email-security/cli-commands/#cf-email-security-url-ignore-patterns-edit) with the options you want to change:
+
+```sh
+cf email-security url-ignore-patterns edit <PATTERN_ID> --pattern '.*\.example\.net'
+```
+
+To delete a pattern, run [`cf email-security url-ignore-patterns delete`](https://developers.cloudflare.com/cloudflare-one/email-security/cli-commands/#cf-email-security-url-ignore-patterns-delete):
+
+```sh
+cf email-security url-ignore-patterns delete <PATTERN_ID>
+```
+
+To find a pattern ID, run `cf email-security url-ignore-patterns list`.
+
 Was this helpful?
 
 YesNo
@@ -71,5 +99,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/email-security/settings/detection-settings/configure-link-actions/#page","headline":"Configure link actions","description":"Configure link actions in Email Security.","url":"https://developers.cloudflare.com/cloudflare-one/email-security/settings/detection-settings/configure-link-actions/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/email-security/settings/detection-settings/configure-link-actions/og.png?v=e2e308da2171bdec","dateModified":"2026-09-28","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/email-security/settings/detection-settings/configure-link-actions/#page","headline":"Configure link actions","description":"Configure link actions in Email Security.","url":"https://developers.cloudflare.com/cloudflare-one/email-security/settings/detection-settings/configure-link-actions/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/email-security/settings/detection-settings/configure-link-actions/og.png?v=e2e308da2171bdec","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

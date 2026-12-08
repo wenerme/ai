@@ -138,3 +138,67 @@ To manually configure a GitLab OpenTofu Report artifact:
    plan output present in the pipeline logs:
 
    [Terraform plan logs]
+
+## Check OpenTofu or Terraform plans with Open Policy Agent
+
+You can use [Open Policy Agent (OPA)](https://www.openpolicyagent.org/docs/latest/terraform/)
+in a CI/CD job to evaluate OpenTofu or Terraform plan files against Rego policies
+before changes merge.
+
+If you use the OpenTofu CI/CD component, use its
+[`policy-enforcement` template](https://gitlab.com/components/opentofu#policy-enforcement-with-open-policy-agent-opa-experimental).
+To add a policy check job without the component:
+
+1. Export the plan file to JSON in your `plan` job and save it as a job artifact:
+
+   ```yaml
+   plan:
+     stage: build
+     script:
+       - tofu plan -out=plan.cache
+       - tofu show -json plan.cache > plan-full.json
+     artifacts:
+       paths:
+         - plan-full.json
+       access: none
+   ```
+
+   For Terraform, replace `tofu` with `terraform`.
+   If this job also uploads an OpenTofu report for the merge request widget,
+   set `access` to `developer` or `maintainer` so the widget can show plan information.
+
+1. In your repository, create a Rego policy file in a `policy/` directory, for example
+   `policy/terraform.rego`.
+   This example policy fails the check when the plan deletes any resource:
+
+   ```rego
+   package terraform.analysis
+
+   import rego.v1
+
+   deny contains msg if {
+     some rc in input.resource_changes
+     "delete" in rc.change.actions
+     msg := sprintf("Deletion is not allowed for resource %s", [rc.address])
+   }
+   ```
+
+1. Add a policy check job to your `.gitlab-ci.yml` file that evaluates the JSON plan
+   with `opa eval`:
+
+   ```yaml
+   policy_check:
+     stage: test
+     image:
+       name: openpolicyagent/opa:<OPA_VERSION>-debug
+       entrypoint: [""]
+     needs:
+       - plan
+     script:
+       - opa eval --data policy/ --input plan-full.json --fail-defined "data.terraform.analysis.deny[_]"
+   ```
+
+If any `deny` rule matches, the `policy_check` job fails with a non-zero exit code.
+To block merging when policy checks fail,
+[require a successful pipeline for merge](../../project/merge_requests/auto_merge.md#require-a-successful-pipeline-for-merge)
+in your project settings.

@@ -2,7 +2,7 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-Use this guide to update an application that uses the `openai` gem. The SDK requires Ruby 3.3.0 or later. Update the gem version in your `Gemfile`, run `bundle update openai`, and run your application's tests and type checker.
+Use this guide to update an application that uses the `openai` gem. The SDK still requires Ruby 3.3.0 or later. Update the gem version in your `Gemfile`, run `bundle update openai`, and run your application's tests and type checker.
 
 ## Migrate off Assistants and Threads
 
@@ -14,7 +14,9 @@ Follow the [Assistants migration guide](https://developers.openai.com/api/docs/a
 
 ## Remove Videos and Sora 2 calls
 
-Remove `client.videos` calls, polling and download jobs, Videos type annotations, and Batch inputs targeting `/v1/videos`. The Videos API and Sora 2 model IDs have retired. For stored `video.completed` or `video.failed` webhook events, read the video ID with `event[:data][:id]` after verification.
+Remove `client.videos` calls, polling and download jobs, Videos type annotations, and Batch inputs targeting `/v1/videos`. The Videos API and Sora 2 model IDs have retired.
+
+The SDK still decodes stored `video.completed` and `video.failed` webhook events as hashes. After verifying the signature, read the video ID with `event[:data][:id]`.
 
 ## Use the full compacted history
 
@@ -50,4 +52,4 @@ Replace `GPT_4_VISION_PREVIEW`, `GPT_3_5_TURBO_0613`, and `GPT_3_5_TURBO_16K_061
 - To send an SDK request model as keyword arguments, pass `**params.to_hash`. Construct a nested SDK object when you need typed readers for fields in a nested hash.
 - Decisions keeps the released `DecisionInputMessage::User`, `DecisionInputMessage::Developer`, `DecisionInputMessage::System`, and `DecisionInputMessage::Assistant` constructors.
 
-For Ruby code examples, read the [SDK migration guide](https://github.com/openai/openai-ruby/blob/v1.0.0/docs/MIGRATION_1.0.0.md).
+For Ruby code examples, read the [SDK migration guide](https://github.com/openai/openai-ruby/blob/main/docs/MIGRATION_1.0.0.md).

@@ -210,6 +210,59 @@ When you create a custom finding type with the API or Terraform, you provide the
 7. Select **Validate**. Resolve each validation error before continuing.
 8. Select **Create finding type**.
 
+Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) and sign in with `cf auth login`, or set `CLOUDFLARE_API_TOKEN` to an API token with **CASB Write** permission.
+
+1. Find the asset vendor and asset class to evaluate:
+
+   ```sh
+   cf zero-trust casb asset-schemas list
+   ```
+
+   To list the fields of an asset class, run `cf zero-trust casb asset-schemas get <ASSET_CLASS>`.
+2. Save the Rego expression to a file. Do not include a package declaration or import statements:
+
+   *disabled-user.regotxt*
+
+
+
+   ```txt
+   default result := "pass"
+
+   result := "fail" if {
+   	input.asset.isEnabled == false
+   }
+   ```
+
+3. Validate the finding type with [`cf zero-trust casb finding-types validate`](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/cli-commands/#cf-zero-trust-casb-finding-types-validate):
+
+   ```sh
+   cf zero-trust casb finding-types validate \
+     --name "Disabled Microsoft user" \
+     --description "Detects Microsoft users whose account is disabled" \
+     --severity Medium \
+     --asset-vendor MICROSOFT \
+     --asset-class MicrosoftUser \
+     --expression @disabled-user.rego \
+     --applies-to-all-integrations true
+   ```
+
+   The output shows `"valid": true` if the expression compiles. Otherwise, `errors` lists each problem with its line and column. Like **Validate** in the dashboard, this does not run the expression against asset data.
+4. Create the finding type with [`cf zero-trust casb finding-types create`](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/cli-commands/#cf-zero-trust-casb-finding-types-create), using the same options:
+
+   ```sh
+   cf zero-trust casb finding-types create \
+     --name "Disabled Microsoft user" \
+     --description "Detects Microsoft users whose account is disabled" \
+     --severity Medium \
+     --asset-vendor MICROSOFT \
+     --asset-class MicrosoftUser \
+     --expression @disabled-user.rego \
+     --applies-to-all-integrations true
+   ```
+
+   To limit the finding type to specific integrations, set `--applies-to-all-integrations false` and add `--integration-ids <INTEGRATION_ID_1> <INTEGRATION_ID_2>`.
+5. Note the `id` in the output. You need it to edit or delete the finding type, or to use it in a [CASB policy](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/policies/).
+
 1) (Optional) Check the finding type before you create it. Make a `POST` request to the [Validate a custom finding type](https://developers.cloudflare.com/api/resources/zero_trust/subresources/casb/subresources/posture/subresources/finding_types/methods/validate/) endpoint with the same body you will use to create it. The response lists any errors in the Rego expression or the request. Like **Validate** in the dashboard, it does not run the expression against asset data.
 2) Make a `POST` request to the [Create a finding type](https://developers.cloudflare.com/api/resources/zero_trust/subresources/casb/subresources/posture/subresources/finding_types/methods/create/) endpoint. Provide the Rego expression in `expression`, without a package declaration or import statements:<details><summary>
 
@@ -289,6 +342,14 @@ To confirm that a custom finding type is detecting matches, check its finding in
 3. Refer to the **Instances** column to confirm that matches have been found. The **Instances** column shows how many assets currently match.
 4. Select **Manage** to view the matching assets.
 
+List the findings for the custom finding type, and review the instance count of each:
+
+```sh
+cf zero-trust casb findings list --finding-type-ids <FINDING_TYPE_ID>
+```
+
+To view the matching assets, run `cf zero-trust casb findings instances list --finding-id <FINDING_ID>`.
+
 Note
 
 CASB evaluates assets only when it receives asset creations or updates. Assets that have not changed since the finding type was created are not evaluated, so they do not appear in **Instances**.
@@ -362,6 +423,15 @@ The original "Sensitive group open to outsiders" keeps running unchanged. For th
 
 The duplicate finding type is a separate custom finding type. Changes to the duplicate do not affect the original finding type.
 
+1. Get the finding type that you want to copy, and note its `severity`, `asset_vendor`, `asset_class`, `expression`, and integration scope:
+
+   ```sh
+   cf zero-trust casb finding-types get <FINDING_TYPE_ID>
+   ```
+
+2. Save the `expression` to a file, for example `copy.rego`, and change it as needed.
+3. Validate and create the copy with `cf zero-trust casb finding-types validate` and `cf zero-trust casb finding-types create`, as in [Create a custom finding type](#create-a-custom-finding-type). Use a new `--name`.
+
 ### Edit a custom finding type
 
 Only the following fields can be edited after a custom finding type is created:
@@ -379,6 +449,17 @@ To change the provider, asset class, or Rego expression, [duplicate the finding 
 2. In the custom finding type menu, select **Edit**.
 3. Update the name, description, severity, or integration scope.
 4. Select **Save**.
+
+Run [`cf zero-trust casb finding-types update`](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/cli-commands/#cf-zero-trust-casb-finding-types-update). `update` replaces the finding type, so pass every value you want to keep. `--applies-to-all-integrations` is required, and omitted values such as `--description` are cleared:
+
+```sh
+cf zero-trust casb finding-types update <FINDING_TYPE_ID> \
+  --name "Disabled Microsoft user" \
+  --description "Detects disabled Microsoft users in the finance tenant" \
+  --severity High \
+  --applies-to-all-integrations false \
+  --integration-ids <INTEGRATION_ID>
+```
 
 Make a `PUT` request to the [Update a finding type](https://developers.cloudflare.com/api/resources/zero_trust/subresources/casb/subresources/posture/subresources/finding_types/methods/update/) endpoint. `applies_to_all_integrations` is required. You can also update `name`, `description`, `severity`, and `integration_ids`:
 
@@ -424,6 +505,14 @@ Changing `asset_vendor`, `asset_class`, or `expression` replaces the custom find
 1. In [Cloudflare One ↗︎](https://one.dash.cloudflare.com), go to **Cloud & SaaS findings** > **Finding types library**.
 2. In the custom finding type menu, select **Delete**.
 3. Confirm the deletion.
+
+Run [`cf zero-trust casb finding-types delete`](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/cli-commands/#cf-zero-trust-casb-finding-types-delete):
+
+```sh
+cf zero-trust casb finding-types delete <FINDING_TYPE_ID>
+```
+
+If a CASB policy uses the finding type, the command fails with a `409 Conflict` error. [Delete the policy](https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/policies/#edit-turn-off-or-delete-a-policy) first.
 
 Make a `DELETE` request to the [Delete a finding type](https://developers.cloudflare.com/api/resources/zero_trust/subresources/casb/subresources/posture/subresources/finding_types/methods/delete/) endpoint:
 
@@ -592,5 +681,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/custom-finding-types/#page","headline":"Custom finding types","description":"Define your own posture finding types with Rego in Cloudflare CASB.","url":"https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/custom-finding-types/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/custom-finding-types/og.png?v=25f252b39abecfe2","dateModified":"2026-11-12","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Compliance"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/custom-finding-types/#page","headline":"Custom finding types","description":"Define your own posture finding types with Rego in Cloudflare CASB.","url":"https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/custom-finding-types/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/cloud-and-saas-findings/custom-finding-types/og.png?v=25f252b39abecfe2","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Compliance"]}
 ```

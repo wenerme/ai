@@ -5,7 +5,7 @@ description: "Browse Novita AI model IDs, capabilities, context windows, and pri
 
 # [Novita AI logo]Novita AI
 
-Access 73 Novita AI models through Mastra's model router. Authentication is handled automatically using the `NOVITA_API_KEY` environment variable.
+Access 75 Novita AI models through Mastra's model router. Authentication is handled automatically using the `NOVITA_API_KEY` environment variable.
 
 Learn more in the [Novita AI documentation](https://novita.ai/docs/guides/introduction).
 
@@ -700,6 +700,18 @@ for await (const chunk of stream.textStream) {
     "outputCost": 6
   },
   {
+    "model": "novita-ai/qwen/qwen4-35b-a3b",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": true,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1000000,
+    "maxOutput": 128000,
+    "inputCost": 0.057,
+    "outputCost": 0.339
+  },
+  {
     "model": "novita-ai/qwen/qwen4-max",
     "imageInput": true,
     "audioInput": false,
@@ -722,6 +734,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 256000,
     "inputCost": 0.2,
     "outputCost": 1.15
+  },
+  {
+    "model": "novita-ai/stepfun/step-5",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": true,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1000000,
+    "maxOutput": 64000,
+    "inputCost": 1,
+    "outputCost": 2.7
   },
   {
     "model": "novita-ai/stepfun/step-5-preview",

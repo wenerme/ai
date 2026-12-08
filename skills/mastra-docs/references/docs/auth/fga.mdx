@@ -36,7 +36,7 @@ const mastra = new Mastra({
     auth: new MastraAuthWorkos({
       /* ... */
       fetchMemberships: true,
-      mapUserToResourceId: user => user.teamId,
+      mapUserToResourceId: user => user.organizationId,
     }),
     fga: new MastraFGAWorkos({
       resourceMapping: {
@@ -115,7 +115,7 @@ const mastra = new Mastra({
   server: {
     auth: new MastraAuthWorkos({
       /* ... */
-      mapUserToResourceId: user => user.teamId,
+      mapUserToResourceId: user => user.organizationId,
     }),
     storedResources: {
       scope: true,

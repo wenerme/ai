@@ -2,20 +2,11 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-Choose the Realtime model you are building with. For GPT-Live, use [Prompting GPT-Live](https://developers.openai.com/api/docs/guides/live-prompting).
+Choose a Realtime model based on how much reasoning your voice agent needs and your latency budget. For GPT-Live, use [Prompting GPT-Live](https://developers.openai.com/api/docs/guides/live-prompting).
 
-
-
-
-
-
-
-`gpt-realtime-2` is our state-of-the-art reasoning voice model for low-latency speech-to-speech applications. It can think before it speaks, follow instructions more reliably, use a larger context window, and call tools with greater precision than earlier realtime models.
-
-To take advantage of these gains, design prompts with more intent. Explicitly define the assistant's responsibilities, decision points, tool-calling behavior, and guardrails: what it should do, when it should do it, and what it should avoid.
-
-Start simple. Do not over-prompt upfront. Begin with a minimal prompt, run
-  evaluations, then add instructions only for behaviors that fail in testing.
+Start with a short prompt that defines the agent's job, when to call tools,
+  and when to ask for confirmation. Run evaluations and add instructions for the
+  behaviors that fail.
 
 ## Choose a model
 
@@ -29,12 +20,12 @@ Start simple. Do not over-prompt upfront. Begin with a minimal prompt, run
   </thead>
   <tbody>
     <tr>
-      <td style={{ whiteSpace: "nowrap" }}>
-        [`gpt-realtime-2`](https://developers.openai.com/api/docs/models/gpt-realtime-2)
+      <td>
+        [`gpt-realtime-2.1`](https://developers.openai.com/api/docs/models/gpt-realtime-2.1)
       </td>
       <td>
-        You need the strongest realtime reasoning, tool use, and instruction
-        following.
+        Your agent needs to reason through complex requests and decide which
+        tools to call.
       </td>
       <td>
         Tune reasoning effort, preambles, tool policies, exact entity capture,
@@ -42,7 +33,20 @@ Start simple. Do not over-prompt upfront. Begin with a minimal prompt, run
       </td>
     </tr>
     <tr>
-      <td style={{ whiteSpace: "nowrap" }}>
+      <td>
+        [`gpt-realtime-2.1-mini`](https://developers.openai.com/api/docs/models/gpt-realtime-2.1-mini)
+      </td>
+      <td>
+        You need faster, lower-cost voice interactions with reasoning and tool
+        use.
+      </td>
+      <td>
+        Keep replies short. Specify when to call a tool and which details to
+        confirm first.
+      </td>
+    </tr>
+    <tr>
+      <td>
         [`gpt-realtime-1.5`](https://developers.openai.com/api/docs/models/gpt-realtime-1.5)
       </td>
       <td>You need a fast, reliable non-reasoning speech-to-speech model.</td>
@@ -53,6 +57,8 @@ Start simple. Do not over-prompt upfront. Begin with a minimal prompt, run
     </tr>
   </tbody>
 </table>
+
+
 
 ## Realtime 2.0 Prompting Guide
 
@@ -125,13 +131,13 @@ In the [Voice expression playground](https://developers.openai.com/api/docs/guid
 
 Start with `low` for most production voice agents. Tune up or down based on task complexity, latency tolerance, and failure cost.
 
-| Effort    | Use when                                            | Example                                                                 |
-| --------- | --------------------------------------------------- | ----------------------------------------------------------------------- |
-| `minimal` | Lowest latency matters most and the task is simple. | Smart-home commands, timers, simple calendar checks.                    |
-| `low`     | You need responsiveness plus basic reasoning.       | Customer support, order lookup, simple policy questions.                |
-| `medium`  | The assistant must reason through multi-step tasks. | Technical support, diagnostics, complex routing.                        |
-| `high`    | Deeper reasoning materially improves success.       | High-precision workflows, escalation decisions, tasks with constraints. |
-| `xhigh`   | Maximum reasoning is worth added latency and cost.  | Complex planning, critical triage, high-stakes tool orchestration.      |
+| Effort    | Use when                                                         | Example                                                                 |
+| --------- | ---------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `minimal` | Lowest latency matters most and the task needs little reasoning. | Smart-home commands, timers, calendar checks.                           |
+| `low`     | You need responsiveness plus basic reasoning.                    | Customer support, order lookup, routine policy questions.               |
+| `medium`  | The assistant must reason through multi-step tasks.              | Technical support, diagnostics, complex routing.                        |
+| `high`    | Deeper reasoning materially improves success.                    | High-precision workflows, escalation decisions, tasks with constraints. |
+| `xhigh`   | Maximum reasoning is worth added latency and cost.               | Complex planning, critical triage, high-stakes tool orchestration.      |
 
 Beyond the API setting, steer the model on when and how much to reason.
 
@@ -387,7 +393,7 @@ Do not say "I'm here," "I didn't catch that," "Take your time," or "Let me know 
 Resume normal responses only when the user clearly addresses you or asks for help.
 ```
 
-Use this for non-addressed audio, not for unclear user requests. If the user is clearly speaking to the assistant but the content is unintelligible, ask for clarification instead.
+Use this for non-addressed audio, not for unclear user requests. If the user is addressing the assistant but you can’t understand the request, ask for clarification instead.
 
 ## Use message channels deliberately
 
@@ -566,13 +572,13 @@ For numeric identifiers, read the value back digit by digit. Reading the value a
 
 Example:
 
-> Assistant: Just to confirm, I heard 8... 3... 5... 2... 1. Is that right?
+> Assistant: Just to confirm, I heard 8… 3… 5… 2… 1. Is that right?
 
 If the user corrects one character or digit, repeat the full corrected value before calling the tool.
 
 Example:
 
-> Assistant: Got it. I have 8... 3... 5... 7... 1. Is that correct?
+> Assistant: Got it. I have 8… 3… 5… 7… 1. Is that correct?
 
 ```text
 ## Exact Identifier Confirmation
@@ -904,7 +910,7 @@ When migrating from earlier realtime models, treat the prompt as a behavior surf
 3. Audit tool names, parameters, enums, JSON schemas, and other settings to make sure they match the expected implementation.
 4. Remove stale examples. Add short examples for happy paths, ambiguity, interruptions, tool calls, and fallback behavior.
 5. Compare representative conversations before and after migration. Check for regressions against an existing eval and document intentional behavior changes.
-6. Run a final consistency pass. Confirm the prompt clearly separates hard requirements, defaults, tool rules, safety rules, and fallback behavior.
+6. Run a final consistency pass. Confirm the prompt separates hard requirements, defaults, tool rules, safety rules, and fallback behavior.
 7. Run evals, inspect representative failures, and iterate on the prompt until the target behaviors are reliable.
 
   
@@ -932,14 +938,14 @@ Realtime models benefit from prompting techniques that wouldn't directly apply t
 - **Control language**: Pin output to a target language if you see unwanted language switching.
 - **Reduce repetition**: Add a Variety rule to reduce robotic phrasing.
 - **Use capitalized text for emphasis**: Capitalizing key rules makes them stand out and easier for the model to follow.
-- **Convert non-text rules to text**: instead of writing "IF x > 3 THEN ESCALATE", write, "IF MORE THAN THREE FAILURES THEN ESCALATE".
+- **Convert non-text rules to text**: Replace `IF x > 3 THEN ESCALATE` with `IF MORE THAN THREE FAILURES THEN ESCALATE`.
 
 ## Prompt Structure
 
 Organizing your prompt makes it easier for the model to understand context and stay consistent across turns. It also makes it easier for you to iterate and modify problematic sections.
 
 - **What it does**: Use clear, labeled sections in your system prompt so the model can find and follow them. Keep each section focused on one thing.
-- **How to adapt**: Add domain-specific sections (e.g., Compliance, Brand Policy). Remove sections you don’t need (e.g., Reference Pronunciations if not struggling with pronunciation).
+- **How to adapt**: Add sections for your domain, such as compliance or brand policy. Remove sections you don’t need, such as reference pronunciations if the model already pronounces names correctly.
 
 Example
 
@@ -1136,7 +1142,7 @@ The realtime model can follow sample phrases closely to stay on-brand, but it ma
 
 - **When to use**: Outputs recycle the same openings, fillers, or sentence patterns across turns or sessions.
 - **What it does**: Adds a variety constraint—discourages repeated phrases, nudges synonyms and alternate sentence structures, and keeps required terms intact.
-- **How to adapt**: Tune strictness (e.g., “don’t reuse the same opener more than once every N turns”), whitelist must-keep phrases (legal/compliance/brand), and allow tighter phrasing where consistency matters.
+- **How to adapt**: Set a limit on repetition, such as “Don’t reuse the same opener more than once every N turns.” Exempt required legal or brand wording.
 
 #### Example
 
@@ -1205,7 +1211,7 @@ Earlier realtime preview:
 Realtime S2S can blur or merge digits/letters when reading back key info (phone, credit card, order IDs). Explicit character-by-character confirmation prevents mishearing and drives clearer synthesis.
 
 - **When to use**: If the model struggles to capture or read back phone numbers, card numbers, 2FA codes, order IDs, serials, addresses, unit numbers, or mixed alphanumeric strings.
-- **What it does**: Forces the model to speak one character at a time with separators, then confirm with the user and reconfirm after corrections. Optionally uses a phonetic disambiguator for letters (e.g., “A as in Alpha”).
+- **What it does**: The model reads out one character at a time and asks the user to confirm the sequence, then confirms it again after any correction. It can use a word to distinguish similar letters, as in “A as in Alpha.”
 
 #### Example (general instruction section)
 
@@ -1341,7 +1347,7 @@ These are the responses **after** applying the instruction using `gpt-realtime-1
 
 
 
-  In this example, the model asks for clarification after my _(very)_ loud cough and unclear audio.
+  In this example, the model asks for clarification after my loud cough and unclear audio.
 
 ### Background Music or Sounds
 
@@ -1723,7 +1729,7 @@ tools = [
 
 Sometimes the model might ask for confirmation before a tool call. For some use cases, this can lead to poor experience for the end user since the model is not being proactive.
 
-- **When to use**: The agent asks for permission before obvious tool calls.
+- **When to use**: The agent asks for permission before tool calls that don’t require confirmation.
 - **What it does**: Removes unnecessary confirmation loops.
 
 #### Example
@@ -1784,7 +1790,7 @@ _Tip: If a tool call can fail unpredictably, add clear failure-handling instruct
 
 You can fine-tune how the model behaves for specific tools instead of applying one global rule. For example, you may want READ tools to be called proactively, while WRITE tools require explicit confirmation.
 
-- **When to use**: Global instructions for proactiveness, confirmation, or preambles don’t suit every tool.
+- **When to use**: General rules for when to act, ask for confirmation, or give a preamble don’t suit every tool.
 - **What it does**: Adds per-tool behavior rules that define whether the model should call the tool immediately, confirm first, or speak a preamble before the call.
 
 #### Example
@@ -1832,13 +1838,13 @@ A practical fix is to make the tool output look like a normal tool result and ma
 
 - **When to use:** A tool returns **long or complex structured content** (multi-sentence instructions, handoff packets, IDs/links, policy summaries, multi-step procedures, etc.) and you observe **truncation, paraphrasing, dropped fields, reordering, or the model blending in its own preamble/commentary**.
 
-- **What it does:** Wraps the tool output in a **small, explicit JSON envelope** (e.g., `response_text` plus flags like `require_repeat_verbatim`, `format`, or `content_type`) so the response looks more **in-distribution** and the expected realization behavior is **machine-clear**.
+- **What it does:** Puts the text to read in `response_text` and specifies how to read it with fields such as `require_repeat_verbatim`, `format`, and `content_type`.
 
-- **How to adapt:** Keep the schema **minimal and stable**. Clearly document the expected tool output shape in both your **Tools instructions** and next to the **tool definition** (e.g., “If `require_repeat_verbatim` is true, output exactly `response_text` and nothing else,” or “Render `response_text` as-is; do not add, omit, or reorder fields from the tool output.”).
+- **How to adapt:** Keep the schema **minimal and stable**. Document the expected output in the tool instructions and next to the tool definition. For example, “If `require_repeat_verbatim` is true, output exactly `response_text` and nothing else.”
 
 #### Examples
 
-#### Example: raw string (more error-prone)
+#### Example: Raw string (more error-prone)
 
 Tool returns:
 
@@ -1854,7 +1860,7 @@ Model sometimes says:
 
 - Adds extra commentary (“Can I help with anything else?”)
 
-#### Example: wrapped JSON (more in-distribution, more reliable)
+#### Example: Wrapped JSON (more in-distribution, more reliable)
 
 Tool returns:
 
@@ -1867,9 +1873,9 @@ Tool returns:
 
 Because this looks like a typical tool result (JSON object), the model generally has an easier time:
 
-- recognizing what the “authoritative” content is (response_text)
+- recognizing what the “authoritative” content is (`response_text`)
 
-- understanding the realization constraint (require_repeat_verbatim)
+- determining whether to repeat it verbatim (`require_repeat_verbatim`)
 
 - reproducing the tool output cleanly, without truncation or extra commentary
 
@@ -1877,7 +1883,7 @@ Because this looks like a typical tool result (JSON object), the model generally
 
 In many voice setups, the realtime model acts as the responder (speaks to the user) while a stronger text model acts as the thinker (does planning, policy lookups, SOP completion). Text replies are not automatically good for speech, so the responder must rephrase the thinker’s text into an audio-friendly response before generating audio.
 
-- **When to use**: When the responder’s spoken output sounds robotic, too long, or awkward after receiving a thinker response.
+- **When to use**: When the response sounds robotic, too long, or awkward after receiving a thinker response.
 - **What it does**: Adds clear instructions that guide the responder to rephrase the thinker’s text into a short, natural, speech-first reply.
 - **How to adapt**: Tweak phrasing style, openers, and brevity limits to match your use case expectations.
 
@@ -1924,7 +1930,7 @@ Here’s an example without the rephrasing instruction:
 
 Here’s the same example with the rephrasing instruction:
 
-> Assistant: Just finished checking that—your credit card balance is thirty-two million three hundred twenty-three thousand two hundred thirty-two dollars in your favor. Your last payment was processed on August first. Does that match what you expected?
+> Assistant: Just finished checking that—your credit card balance is thirty-two million three hundred twenty-three thousand two hundred thirty-two dollars in your favor. Does that match what you expected?
 
 ### Common Tools
 
@@ -2133,7 +2139,7 @@ Two common patterns for managing complex scenarios are:
 
 #### Conversation Flow as State Machine
 
-Define your conversation as a JSON structure that encodes both states and transitions. This makes it easy to reason about coverage, identify edge cases, and track changes over time. Since it’s stored as code, you can version, diff, and extend it as your flow evolves. A state machine also gives you fine-grained control over exactly how and when the conversation moves from one state to another.
+Define your conversation as a JSON structure that encodes both states and transitions. Use it to check coverage, identify edge cases, and track changes over time. Since it’s stored as code, you can version, diff, and extend it as your flow evolves. A state machine also gives you fine-grained control over exactly how and when the conversation moves from one state to another.
 
 #### Example
 

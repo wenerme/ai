@@ -455,8 +455,9 @@ Attributes for defining a CI/CD variable.
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `action` | [`CommitActionMode!`](enums.md#commitactionmode) | Action to perform: create, delete, move, update, or chmod. |
-| `content` | [`String`](scalars.md#string) | Content of the file. |
-| `encoding` | [`CommitEncoding`](enums.md#commitencoding) | Encoding of the file. Default is text. |
+| `content` | [`String`](scalars.md#string) | Deprecated in GitLab 19.7. Use `contentFile`. |
+| `contentFile` | [`Upload`](scalars.md#upload) | Content of the file, provided as a file upload. See [GraphQL file uploads documentation](https://docs.gitlab.com/api/graphql/getting_started/#file-uploads). |
+| `encoding` | [`CommitEncoding`](enums.md#commitencoding) | Deprecated in GitLab 19.7. Use `contentFile`. |
 | `executeFilemode` | [`Boolean`](scalars.md#boolean) | Enables/disables the execute flag on the file. |
 | `filePath` | [`String!`](scalars.md#string) | Full path to the file. |
 | `lastCommitId` | [`String`](scalars.md#string) | Last known file commit ID. |

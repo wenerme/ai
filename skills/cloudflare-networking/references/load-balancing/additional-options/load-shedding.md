@@ -4,9 +4,9 @@ agent:
   endpoint: "https://developers.cloudflare.com/.well-known/search?q={query}"
   method: "GET"
   documentation: "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"
-description: Use load shedding to prevent an at-risk endpoint from becoming unhealthy and starting the failover process.
+description: Shed traffic from an at-risk pool automatically based on endpoint-reported load, or manually by a fixed percentage, before endpoints fail.
 title: Load shedding
-image: https://developers.cloudflare.com/load-balancing/additional-options/load-shedding/og.png?v=7eeeb3241dba14f2
+image: https://developers.cloudflare.com/load-balancing/additional-options/load-shedding/og.png?v=ba45c4888762e7d3
 ---
 
 [Skip to content](#main-content)
@@ -17,32 +17,161 @@ image: https://developers.cloudflare.com/load-balancing/additional-options/load-
 
 # Load shedding
 
-Use load shedding to prevent an at-risk endpoint from [becoming unhealthy](https://developers.cloudflare.com/load-balancing/understand-basics/health-details/) and starting the failover process.
+Use load shedding to prevent an at-risk endpoint from [becoming unhealthy](https://developers.cloudflare.com/load-balancing/understand-basics/health-details/) and starting the failover process. Once you configure load shedding on a pool, Cloudflare diverts a share of traffic to other pools according to your load shedding settings and the load balancer's [steering policy](https://developers.cloudflare.com/load-balancing/understand-basics/traffic-steering/steering-policies/).
 
-Once you configure load shedding on a pool, that pool will begin diverting traffic to other pools according to your load shedding settings and the load balancer's [steering policy](https://developers.cloudflare.com/load-balancing/understand-basics/traffic-steering/steering-policies/).
+Cloudflare Load Balancing supports two load shedding modes. A pool uses one mode at a time:
 
-## Step 1 — Identify at-risk endpoints
+| Mode | How the shed percentage is set | Sheds existing sessions | Supported shedding policies | Configuration |
+| --- | --- | --- | --- | --- |
+| [Dynamic](#dynamic-load-shedding) | Automatically adjusted from endpoint-reported load | No | Random | API |
+| [Static](#static-load-shedding) | Fixed percentage set manually | Optional (`session_percent`) | Random, IP hash | Dashboard, API |
 
-Using your internal metrics, identify endpoints at risk of reaching their failure threshold.
+## Dynamic load shedding
 
-- If your endpoint is seeing increased traffic but is not yet at risk of failure, start with [Step 2](#step-2--shed-default-traffic-from-a-pool).
-- If your endpoint is about to fail, start with [Step 4](#step-4--shed-additional-traffic-optional).
+Dynamic load shedding lets your endpoints tell Cloudflare when they are under load. Each endpoint reports its current load in the `CF-Origin-Load-Factor` header of its health monitor responses. When a pool's load passes a target you set, Cloudflare sheds a share of that pool's traffic to the next pool and adjusts the shed percentage as reported load rises and falls.
 
-## Step 2 — Shed default traffic from a pool
+### How dynamic load shedding works
 
-Once you have identified an at-risk endpoint, shed a small amount of **Default** traffic from that endpoint's pool. This traffic is not affiliated with existing [Session affinity](https://developers.cloudflare.com/load-balancing/understand-basics/session-affinity/) sessions.
+When a pool uses dynamic load shedding, Cloudflare does the following:
 
-Configure load shedding via the [dashboard](#configure-via-dashboard) or the [API](#configure-via-api).
+1. Health monitors read the `CF-Origin-Load-Factor` header from each endpoint's response.
+2. For each region, Cloudflare averages the values reported by the pool's endpoints. Endpoints with a higher [weight](https://developers.cloudflare.com/load-balancing/understand-basics/traffic-steering/origin-level-steering/#weights) count more toward the average.
+3. Cloudflare smooths each regional average over time. A short spike in reported load does not cause a sudden traffic shift.
+4. When the smoothed load passes your target load, Cloudflare sheds a share of new requests from the pool. Shed requests go to the next pool, according to your load balancer's [steering policy](https://developers.cloudflare.com/load-balancing/understand-basics/traffic-steering/steering-policies/). For example, with [Dynamic steering](https://developers.cloudflare.com/load-balancing/understand-basics/traffic-steering/steering-policies/dynamic-steering/), shed requests go to the next fastest pool by round-trip time (RTT).
+5. As reported load falls, the shed percentage falls with it. Shedding stops when the load returns to the target or below it.
 
-### Configure via dashboard
+#### Shed percentage
 
-To enable load shedding for a specific pool via the dashboard:
+Cloudflare calculates the shed percentage with this formula:
 
-1. Go to **Load Balancing**.
+```txt
+shed percentage = scaling_factor × (current load − target_load)
+```
+
+For example, with a `target_load` of `80` and a `scaling_factor` of `2`, a current load of `90` sheds 20% of requests. A current load of `80` or lower sheds nothing.
+
+Cloudflare caps the shed percentage at 95%. A pool always keeps at least 5% of the requests that would otherwise reach it.
+
+#### Regional and global load
+
+Cloudflare calculates a separate load value for each region that monitors the pool. A request uses the load for the region of the data center that handles it. A high reading in one region does not shed traffic in other regions.
+
+If no regional value exists for that region, Cloudflare uses a global value instead. The global value is the most recently updated regional value. For example, this happens when a request arrives in a region outside the pool's [health monitor regions](https://developers.cloudflare.com/load-balancing/monitors/#health-monitor-regions).
+
+Pools that use **All Regions** or **All Data Centers** get a load value for every region.
+
+#### Reported load values
+
+Cloudflare reads the header only from responses to HTTP and HTTPS health monitors. Monitors in a [Monitor Group](https://developers.cloudflare.com/load-balancing/monitors/monitor-groups/) set to monitoring only do not contribute load. Cloudflare handles header values as follows:
+
+| Header value | Behavior |
+| --- | --- |
+| Zero or a positive number, such as `0`, `90`, or `75.5` | Included in the load average |
+| Negative number | Ignored |
+| Not a number | Ignored |
+| Missing or empty | Ignored. The endpoint is treated as not reporting load. |
+
+Cloudflare includes load from every endpoint that returns a valid header, even if its health check fails. Endpoints that do not report load are left out of the average.
+
+### Before you begin
+
+Make sure your pool meets these requirements:
+
+- The pool has an HTTP or HTTPS [monitor](https://developers.cloudflare.com/load-balancing/monitors/) or [Monitor Group](https://developers.cloudflare.com/load-balancing/monitors/monitor-groups/) attached.
+- If the pool uses a Monitor Group, at least one HTTP or HTTPS monitor in the group is enabled and not set to monitoring only.
+- Your endpoints return the `CF-Origin-Load-Factor` header on health monitor responses.
+
+### Prepare your endpoints
+
+Configure each endpoint to return the `CF-Origin-Load-Factor` header on responses to health monitor requests. Set the value to a number that represents the endpoint's current load. Use the same scale as your target load. For example, use a percentage of capacity on a `0` to `100` scale.
+
+<details>
+
+<summary>
+
+Example health monitor response
+
+</summary>
+
+```txt
+HTTP/1.1 200 OK
+Content-Type: application/json
+CF-Origin-Load-Factor: 90
+```
+
+</details>
+
+Return the header only on health monitor responses. Cloudflare reads load only from those responses.
+
+### Configure dynamic load shedding
+
+To turn on dynamic load shedding, set the pool's `load_shedding` object with an [Edit Pool](https://developers.cloudflare.com/api/resources/load_balancers/subresources/pools/methods/edit/) request:
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Load Balancing: Monitors and Pools Write</code>
+
+</details>
+
+*Patch Poolbash*
+
+```bash
+curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/load_balancers/pools/$POOL_ID" \
+	--request PATCH \
+	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+	--json '{
+		"load_shedding": {
+				"mode": "dynamic",
+				"target_load": 80,
+				"scaling_factor": 2
+		}
+	}'
+```
+
+The `load_shedding` object accepts these fields in dynamic mode:
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `mode` | `string` | Yes | Set to `dynamic`. |
+| `target_load` | `number` | Yes | The load at which shedding begins. Must be `0` or greater. |
+| `scaling_factor` | `number` | Yes | How much traffic to shed for each unit of load over the target. Must be greater than `0`. |
+| `default_policy` | `string` | No | Only `random` is supported. Defaults to `random`. |
+
+In dynamic mode, you cannot set `default_percent`, `session_percent`, or `session_policy`.
+
+#### Choose a target load and scaling factor
+
+- **Target load**: set this a little below the load at which your endpoints start to degrade. Shedding begins as soon as the smoothed load passes it.
+- **Scaling factor**: a higher value sheds more traffic for the same excess load. Start low and increase it if shedding is too slow to protect your endpoints.
+
+### Dynamic mode behavior
+
+- **Session affinity**: dynamic load shedding does not shed requests that belong to an existing [session affinity](https://developers.cloudflare.com/load-balancing/understand-basics/session-affinity/) session. To shed existing sessions, use [static load shedding](#static-load-shedding).
+- **Shedding policy**: dynamic load shedding sheds requests at random, according to the calculated shed percentage. It does not support the IP hash policy.
+- **Missing load data**: if Cloudflare has no load data for a pool — for example, when no endpoint returns the header — the pool does not shed traffic and receives its normal share of traffic.
+
+## Static load shedding
+
+With static load shedding, you set a fixed shed percentage and adjust it manually. Use static load shedding when you want direct control over the shed percentage, need the IP hash shedding policy, or need to shed existing [session affinity](https://developers.cloudflare.com/load-balancing/understand-basics/session-affinity/) sessions.
+
+### Configure static load shedding
+
+Use your internal metrics to identify endpoints at risk of reaching their failure threshold. Start by shedding a small share of **Default** traffic, which is not affiliated with existing session affinity sessions.
+
+1. In the Cloudflare dashboard, go to the **Load Balancing** page. [Go to **Load Balancing** ↗](https://dash.cloudflare.com/?to=/:account/load-balancing)
 2. Select the **Pools** tab.
 3. On a pool, select **Edit**.
 4. Open the **Configure Load Shedding** dropdown.
-5. For **Default traffic**, select a **Policy** and a **Shed %**:
+5. For **Default traffic**, select a **Policy** and a **Shed %**.
+6. Select **Save**.
 
 <details>
 
@@ -54,8 +183,8 @@ Policy options
 
 When shedding **Default traffic**, you have two **Policy** options:
 
-- **Random**: Randomly sheds the percentage of requests specified in the *Shed %*. Distributes traffic more accurately, but may cause requests from the same IP to hit different endpoints.
-- **IP hash**: Sheds the percentage of IP address hash space specified in the *Shed %*. Ensures requests from the same IP will hit the same endpoint, but may shed a significantly higher or lower percentage of requests.
+- **Random**: randomly sheds the percentage of requests specified in the *Shed %*. Distributes traffic more accurately, but may cause requests from the same IP to hit different endpoints.
+- **IP hash**: sheds the percentage of IP address hash space specified in the *Shed %*. Ensures requests from the same IP hit the same endpoint, but may shed a significantly higher or lower percentage of requests.
 
 For more guidance on choosing a policy, refer to <a href="#shedding-policies">Shedding policies</a>.
 
@@ -69,96 +198,105 @@ Shed %
 
 </summary>
 
-When choosing a **Shed %**, start with a small percentage and increase gradually. Particularly if you choose the <a href="#shedding-policies">IP hash shedding policy</a>, you might shed more traffic than expected.
+When choosing a **Shed %**, start with a small percentage and increase gradually. If you choose the <a href="#shedding-policies">IP hash shedding policy</a>, you might shed more traffic than expected.
 
 </details>
 
-### Configure via API
-
-To enable load shedding for a specific pool via the API, [update the values](https://developers.cloudflare.com/api/resources/load_balancers/subresources/pools/methods/update/) for the pool's `load_shedding` object.
+To turn on static load shedding, set the pool's `load_shedding` object with an [Edit Pool](https://developers.cloudflare.com/api/resources/load_balancers/subresources/pools/methods/edit/) request. Omit `mode` when configuring static load shedding:
 
 <details>
 
 <summary>
 
-Example request
+Required API token permissions
 
 </summary>
 
-*Requestbash*
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
-```bash
-curl --request PATCH \
-"https://api.cloudflare.com/client/v4/accounts/{account_id}/load_balancers/pools/{pool_id}" \
---header "Authorization: Bearer <API_TOKEN>" \
---header "Content-Type: application/json" \
---data-binary '{
-  "load_shedding": {
-    "default_percent": 20,
-    "default_policy": "random",
-    "session_percent": 0,
-    "session_policy": "hash"
-  }
-}'
-```
+- <code>Load Balancing: Monitors and Pools Write</code>
 
 </details>
 
-For more guidance on choosing a shedding policy, see [Shedding policies](#shedding-policies).
+*Patch Poolbash*
 
-## Step 3 — Monitor traffic
+```bash
+curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/load_balancers/pools/$POOL_ID" \
+	--request PATCH \
+	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+	--json '{
+		"load_shedding": {
+				"default_percent": 20,
+				"default_policy": "random",
+				"session_percent": 0,
+				"session_policy": "hash"
+		}
+	}'
+```
 
-Once you have started shedding default traffic, evaluate the effects by reviewing the [**Overview** metrics](https://developers.cloudflare.com/load-balancing/reference/load-balancing-analytics/) in Load Balancing analytics. Based on these numbers and your internal metrics, you will know whether you need to divert additional traffic from the pool.
+The `load_shedding` object accepts these fields in static mode:
 
-If you see increased traffic to a pool, you may need to shed additional traffic. Pools shed a percentage of total traffic, so any increase in total traffic will also increase the traffic reaching your pool.
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `default_percent` | `number` | No | Percentage of default traffic to shed, from `0` to `100`. |
+| `default_policy` | `string` | No | Policy for default traffic: `random` or `hash`. Defaults to `random` when `default_percent` is greater than `0`. |
+| `session_percent` | `number` | No | Percentage of existing session affinity traffic to shed, from `0` to `100`. |
+| `session_policy` | `string` | No | Policy for session affinity traffic. Only `hash` is supported. Defaults to `hash` when `session_percent` is greater than `0`. |
 
-## Step 4 — Shed additional traffic (optional)
+For more guidance on choosing a policy, refer to [Shedding policies](#shedding-policies).
 
-If you need to shed additional pool traffic:
+### Monitor and adjust traffic
 
-1. Follow the steps outlined in [Step 2](#step-2--shed-default-traffic-from-a-pool).
-   - In the dashboard, increase the **Shed %** for **Default traffic** and/or **Session affinity traffic**.
-   - For the API, increase the value for `default_percent` and/or `session_percent`.
+After you turn on static load shedding, evaluate the effects by reviewing the [**Overview** metrics](https://developers.cloudflare.com/load-balancing/reference/load-balancing-analytics/) in Load Balancing analytics alongside your internal metrics.
 
-Since shedding **Session Affinity traffic** will disrupt [existing sessions](https://developers.cloudflare.com/load-balancing/understand-basics/session-affinity/) and may degrade the customer experience, only enable this option if your pool is in imminent danger of becoming unhealthy or your pool has a high percentage of traffic related to existing sessions. For more guidance, see [Shedding policies](#shedding-policies).
+Pools shed a fixed percentage of total traffic, so an increase in total traffic still increases the traffic reaching your pool. If your pool remains under pressure:
 
-## Step 5 — Disable load shedding
-
-Once an endpoint is no longer at risk, remove load shedding from the pool.
-
-To remove load shedding in the dashboard, perform the same steps as [Configure load shedding via the dashboard](#configure-via-dashboard) but set the **Shed %** to `0` for both **Default traffic** and **Session affinity traffic**.
-
-To remove load shedding via the API, perform the same steps as [Configure load shedding via the API](#configure-via-api) but set the `load_shedding` object to `null`.
-
-## Additional notes
+- Increase **Shed %** for **Default traffic** ( `default_percent` in the API).
+- If your pool is in imminent danger of becoming unhealthy or carries a high share of existing sessions, increase **Shed %** for **Session affinity traffic** ( `session_percent` in the API). Shedding session affinity traffic disrupts [existing sessions](https://developers.cloudflare.com/load-balancing/understand-basics/session-affinity/) and may degrade the user experience.
 
 ### Shedding policies
 
-For **Default traffic**, you have two choices for shedding policy.
+For **Default traffic** in static mode, you can choose between two shedding policies. Dynamic load shedding supports only **Random**.
 
 A *Random* policy:
 
 - Randomly sheds the percentage of requests specified in the *Shed %*.
 - Distributes traffic more accurately because it sheds at the request level.
-- May cause requests from the same IP to hit different endpoints, potentially leading to cache misses, inconsistent latency, or session disruption for [DNS-only load balancers](https://developers.cloudflare.com/load-balancing/understand-basics/proxy-modes/#dns-only-load-balancing).
+- May cause requests from the same IP to hit different endpoints, which can lead to cache misses, inconsistent latency, or session disruption for [DNS-only load balancers](https://developers.cloudflare.com/load-balancing/understand-basics/proxy-modes/#dns-only-load-balancing).
 
 An *IP hash* policy:
 
 - Sheds the percentage of IP address hash space specified in the *Shed %*.
-- Ensures requests from the same IP will hit the same endpoint, which will increase cache hits, provide consistent latency, and preserve sessions.
-- Can over- or under-shed requests, since hashing does not guarantee a perfectly even IP distribution and individual IPs may be responsible for different percentages of your requests.
+- Ensures requests from the same IP hit the same endpoint, which increases cache hits, provides consistent latency, and preserves sessions.
+- Can over- or under-shed requests, because hashing does not guarantee an even IP distribution and individual IPs may send different shares of your requests.
 
-Choose a *Random* policy when you want a more accurate distribution of raw requests and an *IP hash* policy when you want to prevent a single IP from flapping between different endpoints.
+Choose a *Random* policy when you want a more accurate distribution of raw requests, and an *IP hash* policy when you want to prevent a single IP from flapping between different endpoints.
 
-For **Session Affinity traffic**, you can only use an *IP hash* policy since these requests relate to existing sessions. Only increase the *Shed %* if you are comfortable disrupting [existing sessions](https://developers.cloudflare.com/load-balancing/understand-basics/session-affinity/).
+For **Session affinity traffic**, you can only use an *IP hash* policy because these requests belong to existing sessions. Increase the *Shed %* only if you are willing to disrupt [existing sessions](https://developers.cloudflare.com/load-balancing/understand-basics/session-affinity/).
+
+## Turn off or switch load shedding modes
+
+- **Turn off via API** (dynamic or static): send an [Edit Pool](https://developers.cloudflare.com/api/resources/load_balancers/subresources/pools/methods/edit/) request with `load_shedding` set to `null`.
+- **Turn off via dashboard** (static): follow the dashboard steps in [Configure static load shedding](#configure-static-load-shedding) and set **Shed %** to `0` for both **Default traffic** and **Session affinity traffic**.
+- **Switch between dynamic and static modes**: first set `load_shedding` to `null`, then send the new configuration.
+
+## Additional behavior
 
 ### Fallback pools
 
-If all pools within a load balancer have *Load shedding* enabled, some traffic will go to the fallback pool. To prevent any traffic from reaching the fallback pool, ensure at least one pool within the load balancer **does not** have load shedding enabled.
+Cloudflare does not shed traffic from the [fallback pool](https://developers.cloudflare.com/load-balancing/understand-basics/health-details/#fallback-pools). If every other pool sheds a request, the request goes to the fallback pool. To keep traffic off the fallback pool, make sure at least one other pool does not shed.
 
 ### Pools in multiple load balancers
 
-If you enable load shedding on a pool, it will shed the same percentage of traffic across all your load balancers. If you need an endpoint to shed different percentages of traffic for different load balancers, put that endpoint in multiple pools.
+Load shedding is configured per pool. A pool sheds the same share of traffic in every load balancer that uses it. If you need an endpoint to shed different shares of traffic for different load balancers, place that endpoint in separate pools.
+
+## Related resources
+
+- [Monitors](https://developers.cloudflare.com/load-balancing/monitors/)
+- [Monitor Groups](https://developers.cloudflare.com/load-balancing/monitors/monitor-groups/)
+- [How endpoints and pools become unhealthy](https://developers.cloudflare.com/load-balancing/understand-basics/health-details/)
+- [Traffic steering](https://developers.cloudflare.com/load-balancing/understand-basics/traffic-steering/)
+- [Load Balancing analytics](https://developers.cloudflare.com/load-balancing/reference/load-balancing-analytics/)
 
 Was this helpful?
 
@@ -169,5 +307,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/load-balancing/additional-options/load-shedding/#page","headline":"Load shedding","description":"Use load shedding to prevent an at-risk endpoint from becoming unhealthy and starting the failover process.","url":"https://developers.cloudflare.com/load-balancing/additional-options/load-shedding/","inLanguage":"en","image":"https://developers.cloudflare.com/load-balancing/additional-options/load-shedding/og.png?v=7eeeb3241dba14f2","dateModified":"2026-05-05","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/load-balancing/additional-options/load-shedding/#page","headline":"Load shedding","description":"Shed traffic from an at-risk pool automatically based on endpoint-reported load, or manually by a fixed percentage, before endpoints fail.","url":"https://developers.cloudflare.com/load-balancing/additional-options/load-shedding/","inLanguage":"en","image":"https://developers.cloudflare.com/load-balancing/additional-options/load-shedding/og.png?v=ba45c4888762e7d3","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```
