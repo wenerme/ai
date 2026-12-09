@@ -521,7 +521,7 @@ Instead of the Linux package-bundled PostgreSQL, PgBouncer, and Consul service d
 
 Use a reputable provider that runs a [supported PostgreSQL version](../../install/requirements.md#postgresql). These services are known to work well:
 
-- [Google Cloud SQL](https://cloud.google.com/sql/docs/postgres/high-availability#normal).
+- [Google Cloud SQL](https://docs.cloud.google.com/sql/docs/postgres/high-availability#normal).
 - [Amazon RDS](https://aws.amazon.com/rds/).
 
 For more information, including guidance on high availability and database load balancing, see:
@@ -1316,7 +1316,7 @@ There are many third-party solutions for PostgreSQL HA. The solution selected mu
 > In this setup, the specs of the main database setup should not have to be changed because the impact should be
 > minimal.
 
-A reputable provider or solution should be used for this. [Google Cloud SQL](https://cloud.google.com/sql/docs/postgres/high-availability#normal)
+A reputable provider or solution should be used for this. [Google Cloud SQL](https://docs.cloud.google.com/sql/docs/postgres/high-availability#normal)
 and [Amazon RDS](https://aws.amazon.com/rds/) are known to work. However, Amazon Aurora is incompatible with load balancing enabled by default from
 [14.4.0](https://archives.docs.gitlab.com/17.3/ee/update/versions/gitlab_14_changes/#1440).
 

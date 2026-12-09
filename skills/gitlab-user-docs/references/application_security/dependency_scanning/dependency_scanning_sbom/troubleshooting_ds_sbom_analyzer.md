@@ -57,6 +57,49 @@ to [capture service container logs](../../../../ci/services/_index.md#capturing-
 If necessary, you can [disable dependency resolution](_index.md#disable-dependency-resolution) and
 use a manually generated lockfile instead.
 
+## Warning: SBOM is marked as an incomplete dependency graph
+
+The `dependency-scanning` job succeeds, but the CI/CD job log contains a warning similar to:
+
+```plaintext
+gradle could not resolve ["commons-collections:commons-collections" "org.apache.logging.log4j:log4j-core"] in lib/gradle.graph.txt: the SBOM is missing these dependencies and is marked as an incomplete dependency graph
+```
+
+For a `gradle-html-dependency-report.js` file, the warning starts with `project has dependency resolution failures`.
+
+This warning means that Gradle could not resolve some dependencies when the dependency graph
+export was generated.
+Gradle exits successfully in this case, so the job that generated the export also succeeds.
+For the effect on the scan results, see
+[incomplete dependency graphs](_index.md#incomplete-dependency-graphs).
+
+Common causes are:
+
+- The repository that hosts the dependency is unreachable from the job, or requires credentials
+  that the job does not have.
+- The dependency, or the requested version, does not exist in the repositories configured for the project.
+
+To resolve this issue:
+
+1. Find the reason for the failure. The output of `gradle dependencies` does not include the reason.
+   To print the reason, run the `dependencyInsight` task in the same environment as the job
+   that generated the dependency graph export:
+
+   ```shell
+   gradle dependencyInsight --dependency <group>:<name> --configuration <configuration>
+   ```
+
+   The configuration is the section of the dependency graph export that lists the dependency as `FAILED`,
+   for example, `runtimeClasspath`.
+   For a subproject, run `gradle :<subproject>:dependencyInsight` with the same options.
+
+1. Fix the cause. For example, correct the dependency coordinates, or give the job access to
+   the repository and the credentials the repository requires.
+   If the [dependency resolution](_index.md#dependency-resolution) job cannot access the repository,
+   [generate `gradle.graph.txt` in your own build job](_index.md#gradle-dependencies-task) instead.
+1. Run a new pipeline.
+   When Gradle resolves all dependencies, the warning is not logged and the SBOM is not marked as incomplete.
+
 ## Dependency scanning job succeeds but produces no reports
 
 If the dependency scanning job completes successfully but does not produce any SBOM or dependency

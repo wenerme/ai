@@ -148,6 +148,7 @@ Included products
 
 </summary>
 
+- <a href="https://developers.cloudflare.com/agent-readiness/">Agent Readiness</a><a href="https://developers.cloudflare.com/changelog/rss/agent-readiness.xml">Subscribe to RSS</a>
 - <a href="https://developers.cloudflare.com/ai-crawl-control/">AI Crawl Control</a><a href="https://developers.cloudflare.com/changelog/rss/ai-crawl-control.xml">Subscribe to RSS</a>
 - <a href="https://developers.cloudflare.com/analytics/">Analytics</a><a href="https://developers.cloudflare.com/changelog/rss/analytics.xml">Subscribe to RSS</a>
 - <a href="https://developers.cloudflare.com/api/">API documentation</a><a href="https://developers.cloudflare.com/changelog/rss/api.xml">Subscribe to RSS</a>

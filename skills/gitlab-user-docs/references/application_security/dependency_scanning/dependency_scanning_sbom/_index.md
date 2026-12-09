@@ -185,6 +185,39 @@ The following CycloneDX SBOMs are created as job artifacts:
     └── gl-sbom-packagist-composer.cdx.json
 ```
 
+#### Incomplete dependency graphs
+
+A dependency graph export is incomplete when the package manager could not resolve some of the
+dependencies of the project.
+For example, `gradle dependencies` marks each dependency that Gradle could not resolve as `FAILED`
+and still exits successfully.
+
+When a `gradle.graph.txt` or `gradle-html-dependency-report.js` file contains unresolved dependencies:
+
+- The dependency scanning job succeeds and reports the dependencies that Gradle resolved.
+- The CI/CD job log contains a warning that names the unresolved dependencies.
+- The SBOM created for that file has the `gitlab:dependency_scanning:incomplete_graph` property
+  set to `true` in its `metadata`.
+  SBOMs created for complete dependency graphs do not have this property.
+
+The SBOM might not include the unresolved dependencies or the dependencies they require.
+Vulnerabilities in dependencies that are missing from the SBOM are not reported for that pipeline.
+
+GitLab does not use this property when it processes the scan results.
+On the default branch, existing vulnerabilities in the missing dependencies are marked as
+[no longer detected](../../vulnerabilities/_index.md#vulnerability-is-no-longer-detected).
+A [vulnerability management policy](../../policies/vulnerability_management_policy.md) that
+automatically resolves vulnerabilities can change their status to
+.
+The vulnerabilities are detected again in the next pipeline in which Gradle resolves the missing dependencies.
+When GitLab detects a resolved vulnerability again, it sets the status to .
+
+If you [exclude development and test dependencies](#exclude-development-and-test-dependencies),
+dependencies that are unresolved only in test configurations do not mark the SBOM as incomplete.
+
+To make the dependency graph complete, see
+[troubleshooting an incomplete dependency graph](troubleshooting_ds_sbom_analyzer.md#warning-sbom-is-marked-as-an-incomplete-dependency-graph).
+
 ### Dependency scanning report
 
 The dependency scanning analyzer generates a dependency scanning report that documents all
@@ -1041,6 +1074,7 @@ The following limitations apply for Gradle projects:
 
 - Wrapper requirement: When a Gradle wrapper (`gradlew`) is present, it must reference a valid `gradle-wrapper.jar`. If no wrapper is present, the job uses the system `gradle`.
 - Plugin and version compatibility: Projects that require specific Gradle plugins, custom toolchains, or Java versions other than Java 17 might fail. Override the resolution image (`spec:inputs:gradle_resolution_image`) with one that contains the required build environment.
+- Unresolved dependencies: `gradle dependencies` exits successfully even when Gradle cannot resolve some dependencies, for example, when a repository is unreachable from the resolution job or requires credentials. The resolution job succeeds, and the SBOM is marked as an [incomplete dependency graph](#incomplete-dependency-graphs).
 
 #### Python resolution known issues
 
@@ -1199,6 +1233,10 @@ build:
       - "**/gradle.graph.txt"
 ```
 
+If Gradle cannot resolve some dependencies, `gradle dependencies` marks them as `FAILED` in
+`gradle.graph.txt` and still exits successfully.
+In this case, the SBOM is marked as an [incomplete dependency graph](#incomplete-dependency-graphs).
+
 #### Dependency lock plugin
 
 > [!warning]
@@ -1336,7 +1374,8 @@ allprojects {
 
 > [!note]
 > The dependency report may indicate that dependencies for some configurations `FAILED` to be
-> resolved. In this case dependency scanning logs a warning but does not fail the job. If you prefer
+> resolved. In this case dependency scanning logs a warning and marks the SBOM as an
+> [incomplete dependency graph](#incomplete-dependency-graphs), but does not fail the job. If you prefer
 > to have the pipeline fail if resolution failures are reported, add the following extra steps to the
 > `build` example above.
 

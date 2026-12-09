@@ -672,6 +672,7 @@ Project permissions for [container registry](packages/_index.md):
 | Push container registry images                                                                   |       |         |          |                  |     ✓     |     ✓      |   ✓   |
 | Delete container registry images                                                                 |       |         |          |                  |     ✓     |     ✓      |   ✓   |
 | Manage cleanup policies                                                                          |       |         |          |                  |           |     ✓      |   ✓   |
+| View [repository](packages/container_registry/container_repository_protection_rules.md) and [tag](packages/container_registry/protected_container_tags.md) protection rules |       |         |          |        ✓         |           |     ✓      |   ✓   |
 | Create [tag protection](packages/container_registry/protected_container_tags.md) rules           |       |         |          |                  |           |     ✓      |   ✓   |
 | Create [immutable tag protection](packages/container_registry/immutable_container_tags.md) rules |       |         |          |                  |           |            |   ✓   |
 
@@ -685,6 +686,7 @@ Project permissions for [package registry](packages/_index.md):
 | Publish packages                        |       |         |          |                  |     ✓     |     ✓      |   ✓   |
 | Delete packages                         |       |         |          |                  |           |     ✓      |   ✓   |
 | Delete files associated with a package  |       |         |          |                  |           |     ✓      |   ✓   |
+| View [package protection rules](packages/package_registry/package_protection_rules.md) |       |         |          |        ✓         |           |     ✓      |   ✓   |
 
 [^project-packages-guest-role-limited]: On GitLab Self-Managed, users with the Guest role are able to perform this action only on public
     and internal projects (not on private projects). [External users](../administration/external_users.md)

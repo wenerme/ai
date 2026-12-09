@@ -19,9 +19,17 @@ Monitor AI agent sessions, audit logs, and developer exposure across your organi
 -  card:
   - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/629070) in GitLab 19.5 [with a feature flag](../../administration/feature_flags/_index.md) named `ai_governance_skillguard_widget`. Disabled by default.
   - Side panel for skills, with , [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/637212) in GitLab 19.6 [with a feature flag](../../administration/feature_flags/_index.md) named `ai_governance_dashboard_side_panels`. Disabled by default.
+  - Side panel for skills [enabled on GitLab.com, GitLab Self-Managed, and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/work_items/643580) in GitLab 19.7.
   - Empty card messages and  [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/637873) in GitLab 19.7.
   - [Changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/274297) to beta in GitLab 19.7.
+  - [Enabled on GitLab.com, GitLab Self-Managed, and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/work_items/642569) in GitLab 19.7.
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/635619) to require AI Governance in GitLab 19.7 [with a feature flag](../../administration/feature_flags/_index.md) named `ai_governance_session_gate`. Disabled by default.
+- Summary tiles, dashboard sections, and new card titles:
+  - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/274320) in GitLab 19.7 [with a feature flag](../../administration/feature_flags/_index.md) named `ai_governance_dashboard_ga_layout`. Disabled by default.
+  - [Enabled on GitLab.com, GitLab Self-Managed, and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/work_items/643581) in GitLab 19.7.
+- Side panels for card items:
+  - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269500) in GitLab 19.6 [with a feature flag](../../administration/feature_flags/_index.md) named `ai_governance_dashboard_side_panels`. Disabled by default.
+  - [Enabled on GitLab.com, GitLab Self-Managed, and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/work_items/643580) in GitLab 19.7.
 
 > [!flag]
 > The availability of some tiles and cards on this page is controlled by feature flags.
@@ -53,18 +61,17 @@ Prerequisites:
   with the `read_agent_artifacts` permission.
   Without it, the **Dashboard** tab shows a message instead of the dashboard.
 - On GitLab Self-Managed and GitLab Dedicated, [ClickHouse is configured and enabled for analytics](../../integration/clickhouse.md#enable-clickhouse-for-analytics).
-  Without it, the **Total number of tool calls** tile, the tool call cards, and the
-  **Agents by provider** card show an empty state.
+  Without it, the  tile does not show, and the tool call cards
+  and the  card show an empty state.
 - [AI Governance turned on](externally-connected-agents.md#turn-on-ai-governance) for the group or project.
   It is off by default.
   This prerequisite applies only when the `ai_governance_session_gate` feature flag is enabled.
-  Without AI Governance, the key performance indicator (KPI) tiles and most cards show no data.
-  The **MCP servers** card and the GitLab Duo agents in the **Most used agents** card still show data.
+  Without AI Governance, the summary tiles and most cards show no data.
+  The  card still shows data.
 - [](ai-audit-events.md#enable-ai-audit-event-storage) turned on
   for the group or project.
   The setting is off by default.
-  Without it, the **Total number of tool calls** tile, the tool call cards, and the audit event count
-  on the **Recent agent sessions** card show no data.
+  Without it, the  tile and the tool call cards show no data.
 
 For a click-through demo, see [AI Governance Dashboard](https://click-through-demo-generator-v-2-d63870.gitlab.io/demos/ai-governance/).
 
@@ -78,82 +85,138 @@ For a click-through demo, see [AI Governance Dashboard](https://click-through-de
 
 Two controls at the top of the dashboard filter the tiles and most cards:
 
-- **Show**: The agents to include:
-  - **All agents** (default): GitLab Duo Agent Platform agents and connected agents.
-  - **DAP**: GitLab Duo Agent Platform agents.
-  - **Connected**: Connected agents.
-- **Date range**: **Last 7 days** (default) or **Last 30 days**.
+- : The agents to include:
+  -  (default): GitLab Duo Agent Platform agents and connected agents.
+  - : GitLab Duo Agent Platform agents.
+  - : Connected agents.
+- :  (default) or
+  .
 
-Most cards that ignore the date range say so below their list.
+Cards that follow the date range show it below their title.
 
-## Key performance indicator (KPI) tiles
+## Summary tiles
 
-The dashboard header shows up to three KPI tiles. Each tile displays a count for the
-selected date range and a sparkline showing the daily trend. The tile also shows
-the change compared to the previous period of the same length.
+The top of the dashboard shows up to four summary tiles.
+Each tile sums up a section of the dashboard. To go to that section, select the tile.
 
-### Total number of agents
+- : The number of distinct agent instances with at least
+  one session in the selected date range. An agent instance is unique per user, project, namespace,
+  agent type, and environment. A connected agent instance is unique per user, project, agent type,
+  and agent identity. GitLab Duo Agentic Chat conversations are not counted.
+- : The number of distinct developers who used AI agents
+  in the selected date range.
+- : The number of open SkillGuard findings.
+  This tile shows only when the
+  [](#most-vulnerable-skills) card is available.
+- : The number of times agents invoked a tool in the
+  selected date range. Every invocation counts, so a tool called 10 times adds 10.
 
-The **Total number of agents** tile shows the number of distinct active agent
-instances in the selected date range. An agent instance is unique per user,
-project, namespace, agent type, and environment. A connected agent instance is
-unique per user, project, agent type, and agent identity. GitLab Duo Agentic Chat
-conversations are excluded from this count.
+The  and  tiles
+also show the change from the previous period of the same length, as a percentage.
 
-### Total number of agent sessions
+The bottom of a tile lists what to review:
 
-The **Total number of agent sessions** tile shows the total number of agent
-workflow sessions in the selected date range. This includes all DAP workflow
-types: IDE, web, chat, and ambient sessions. Agentic Chat is included. With **All agents**
-or **Connected**, the tile also counts sessions of connected agents.
+- : The number of findings with critical severity,
+  shown as malicious skills.
+- : The number of destructive tool calls.
 
-### Total number of tool calls
-
-The **Total number of tool calls** tile shows the number of times agents invoked
-a tool in the selected date range. Every invocation counts, so a tool called 10
-times adds 10. The tile counts tool calls from GitLab Duo agents and from connected agents
-that report them, such as Claude Code.
+A tile with nothing to review shows .
 
 ## Data cards
 
-Below the KPI tiles, data cards provide breakdowns of agent activity.
+Below the summary tiles, the dashboard groups its cards into sections, one for each tile:
 
-### Agents by provider
+- :
+  [](#agents-by-type),
+  [](#most-active-projects), and
+  [](#agent-sessions-to-review).
+- :
+  [](#most-active-users).
+- :
+  [](#most-vulnerable-skills).
+- :
+  [](#mcp-servers),
+  [](#tool-calls-by-risk), and
+  [](#most-called-tools).
 
-The **Agents by provider** card shows a ring chart of the
+A section shows only when at least one of its cards is available.
+When you select an item on a card, the item opens in a [side panel](#side-panels).
+
+### Agents by type
+
+The  card shows a ring chart of the
 distinct developers who used AI agents in the selected date range. The total is
-in the center of the chart. The slices depend on the **Show** control:
+in the center of the chart. The slices depend on the  control:
 
-- With **All agents**, one slice per agent product, such as **GitLab Duo**, **Claude**,
+- With , one slice per agent product, such as **GitLab Duo**, **Claude**,
   **Cursor**, or **OpenCode**.
-- With **DAP**, one slice per GitLab Duo Agent Platform flow type, such as chat, code review, or
-  software development.
-- With **Connected**, one slice per connected agent type.
+- With , one slice per GitLab Duo Agent Platform flow type,
+  such as chat, code review, or software development.
+- With , one slice per connected agent type.
+
+Sessions from an agent that GitLab doesn't recognize appear in an  slice.
+With , sessions without a flow type appear in .
 
 Hover over a slice to see its developer count and its share of all developers. A
 developer who used two agents is counted in both slices, so the shares can add up
 to more than 100%.
 
-Select **View all agents** to open the group's **Agents** page.
+Select a slice to see the sessions of that agent in a side panel.
+To open the sessions in the  tab, select
+.
 
-### Top tools by calls
+### Most active projects
 
-The **Top tools by calls** card lists the 10 tools that agents invoked most
-often in the selected date range, with the number of calls for each. The card
-follows the **Show** control and the date range.
+The  card shows the five projects
+with the most agent sessions in the selected date range. Use this to identify which
+projects have the highest volume of AI agent activity.
 
-Select **View tool management** to open the **Tool management** tab, where you set
-what each tool is allowed to do.
+Select a project to see its sessions in a side panel.
 
-### Tool calls by action
+### Agent sessions to review
 
-The **Tool calls by action** card shows a ring chart of the tool calls in the
+The  card lists the five latest agent sessions
+in the selected date range. It follows the  control.
+
+Each row shows the session ID, the agent that ran the session, the user who triggered it,
+and the project. The agent is **GitLab Duo**, a connected agent such as **Claude** or **Cursor**,
+or **GitLab MCP server**.
+
+Select a session to see its details in a side panel.
+To open the [AI audit event report](ai-audit-events.md), select
+.
+
+### Most active users
+
+The  card shows the five users with the most
+agent sessions in the selected date range. Use this to understand which developers are most
+actively using AI agents.
+
+Select a user to see their sessions in a side panel.
+
+### MCP servers
+
+The  card lists Model Context Protocol (MCP) servers
+registered for your group. Blocked servers are marked .
+The card ignores the date range and the  control.
+
+If you can view the  tab, select a server to see its details
+in a side panel. From the panel, you can
+[block or allow the server](tool-governance.md#block-model-context-protocol-mcp-servers).
+To see all servers in the  tab, select .
+
+The card lists registered servers only. It does not show how often each server
+is used.
+
+### Tool calls by risk
+
+The  card shows a ring chart of the tool calls in the
 selected date range, grouped by the action type of the tool:
 
-- **Read**
-- **Write**
-- **Destructive**
-- **Unclassified**, for tools with no known action type.
+-
+-
+-
+- , for tools with no known action type.
 
 For GitLab Duo agents, the action type comes from **Tool management**. For
 connected agents such as Claude Code, Cursor, Codex, and OpenCode, the action type comes from
@@ -163,52 +226,18 @@ a reviewed list of each agent's known tools. Tools that are not on that list are
 The total number of calls is in the center of the chart. The legend shows each
 action's share.
 
-Select **View tool registry** to open the **Tool management** tab.
+To open the  tab, select .
 
-### Recent agent sessions
+### Most called tools
 
-The **Recent agent sessions** card lists the latest agent sessions from the last 180 days, newest first.
-It ignores the date range. It follows the **Show** control.
+The  card lists the 10 tools that agents invoked most
+often in the selected date range, with the number of calls for each. A colored square shows the
+action type of each tool. The card follows the  control and the
+date range.
 
-The card lists sessions from GitLab Duo and from connected agents. Each row
-shows the agent that ran the session, such as **GitLab Duo**, **Claude (glab)**,
-**Cursor (glab)**, or **Claude (Compliance API)**, and the number of audit
-events the session produced.
-
-Select a GitLab Duo session to open it in the
-[AI audit event report](ai-audit-events.md). Select a connected agent session to
-open the report without opening a session. Select **View all audit logs** to open
-the full report.
-
-### Most used agents
-
-The **Most used agents** card lists the agents used most in your group over the
-last 30 days, with the project each agent belongs to. The ranking always covers
-30 days, whatever date range you select.
-
-### Most active developers using agents
-
-The **Most active developers using agents** card shows the top users by agent session count
-over the selected date range. Use this to understand which developers are most
-actively using AI agents.
-
-### Top projects by agent sessions
-
-The **Top projects by agent sessions** card shows the top projects
-by agent session count over the selected date range. Use this to identify which
-projects have the highest volume of AI agent activity.
-
-### MCP servers
-
-The **MCP servers** card lists the Model Context Protocol (MCP) servers
-registered for your group, with their status. Use this to see which external
-MCP servers your agents can reach.
-
-To read a server's full description, hover over or focus the truncated
-description text.
-
-The card lists registered servers only. It does not show how often each server
-is used.
+Select a tool to see the sessions that called it in a side panel.
+To open the  tab, where you set what each tool is allowed
+to do, select .
 
 ### Most vulnerable skills
 
@@ -225,8 +254,10 @@ The  card shows the AI agent skill files that
 flagged in your group or project.
 The card ignores the date range and the  control.
 
-On GitLab.com, SkillGuard is in limited beta, and GitLab turns it on for selected top-level groups.
+SkillGuard is in limited beta.
+On GitLab.com, GitLab turns on SkillGuard for selected top-level groups.
 To join, contact your GitLab account team.
+SkillGuard is not available on GitLab Dedicated.
 
 The card:
 
@@ -247,7 +278,7 @@ When the card has no findings, a message explains why:
 | Message | Meaning |
 | ------- | ------- |
 |  | The top-level group does not have a subscription that includes SkillGuard. |
-|  | SkillGuard is not turned on for the top-level group yet. On GitLab.com, GitLab turns it on. On GitLab Self-Managed, an administrator turns on the `skillguard_scan_flow` and `skillguard_analyzer` feature flags. |
+|  | SkillGuard is not turned on for the top-level group yet. On GitLab.com, GitLab turns it on. On GitLab Self-Managed, an administrator turns on the `skillguard_scan_flow` and `skillguard_analyzer` feature flags. SkillGuard is not available on GitLab Dedicated. |
 |  | No project has the SkillGuard profile, or the SkillGuard flow is off. |
 |  | SkillGuard is on, but no scan has produced a report yet. |
 |  | No scan has produced a report, and a scan failed. |
@@ -300,7 +331,6 @@ Each scan consumes [GitLab Credits](../../subscriptions/gitlab_credits.md).
 > [!flag]
 > The availability of the side panel is controlled by a feature flag.
 > For more information, see the history.
-> This feature is available for testing, but not ready for production use.
 
 When the side panel is available, a skill you select on the card opens in a side panel.
 The panel shows:
@@ -328,6 +358,22 @@ GitLab then opens a merge request titled `Remove the <skill> skill flagged by Sk
 and links the merge request to the vulnerability.
 The skill stays in the repository until the merge request merges.
 After the merge request merges, the panel shows .
+
+## Side panels
+
+> [!flag]
+> The availability of side panels is controlled by a feature flag.
+> For more information, see the history.
+
+When you select an item on a card, the item opens in a side panel:
+
+- A slice on the  card, a project, a user, or a tool
+  opens the sessions for that item. To see the details of a session, select it.
+- A session opens its details and audit events.
+- An MCP server opens its status, description, connection, transport protocol, and
+  authentication method.
+- A skill opens its SkillGuard finding.
+  For more information, see [review and remove a flagged skill](#review-and-remove-a-flagged-skill).
 
 ## Related topics
 

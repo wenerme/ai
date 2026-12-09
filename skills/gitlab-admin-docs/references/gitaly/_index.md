@@ -70,7 +70,7 @@ We typically see:
 - Around 500 writes per second, with peaks of over 3000 writes per second.
 
 The majority of the Gitaly fleet as of the time of writing are `t2d-standard-32` instances
-with `pd-ssd` disks. The [advertised](https://cloud.google.com/compute/docs/disks/performance#t2d_instances)
+with `pd-ssd` disks. The [advertised](https://docs.cloud.google.com/compute/docs/disks/performance#t2d-instances)
 maximum write and read IOPS are 60,000.
 
 GitLab.com also employs stricter [concurrency limits](concurrency_limiting.md) on expensive

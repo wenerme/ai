@@ -56,6 +56,8 @@ After you confirm your organization structure:
 - Users who are members of a transferred group or project become organization members.
 - You receive an email when the transfer is ready. Larger groups take longer to transfer.
 - Any user with the Owner role in all of the transferred top-level groups becomes an organization administrator.
+  Users who get the Owner role after the transfer do not become organization administrators.
+  To make them organization administrators, see [manage organization administrator access](#manage-organization-administrator-access).
 - Links to [security policy projects](../application_security/policies/enforcement/security_policy_projects.md#link-to-a-security-policy-project)
   that cross the boundary of a transferred top-level group are removed.
 
@@ -117,8 +119,11 @@ The following table lists the actions available to each user type:
 | Transfer a top-level group into the organization | Yes | No |
 | Leave the organization | Yes | Yes |
 | Purchase organization-scoped products | Yes | No |
-| Assign organization product roles | Yes | No |
+| [Assign organization product roles](organization_access.md) | Yes | No[^product-roles] |
 | Manage all groups and projects[^owner-role] | Yes | No |
+
+[^product-roles]: An organization regular user with the Artifact Admin role can change and remove
+    Artifact Central roles, but cannot invite members.
 
 [^owner-role]: Organization administrators implicitly have the Owner role in all groups and projects
     in the organization. They don't appear in the group or project members list.

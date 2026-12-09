@@ -301,7 +301,7 @@ To enable the gossip protocol:
    sudo gitlab-ctl reconfigure
    ```
 
-To [enable encryption in an existing datacenter](https://developer.hashicorp.com/consul/docs/security/encryption#enable-on-an-existing-consul-datacenter),
+To [enable encryption in an existing datacenter](https://developer.hashicorp.com/consul/docs/secure/encryption/gossip/enable#enable-gossip-encryption-on-an-existing-datacenter),
 manually set these options for a rolling update.
 
 ## Upgrade the Consul nodes
@@ -395,7 +395,7 @@ sudo gitlab-ctl restart consul
 ### Consul nodes unable to communicate
 
 By default, Consul attempts to
-[bind](https://developer.hashicorp.com/consul/docs/agent/config/config-files#bind_addr) to `0.0.0.0`, but
+[bind](https://developer.hashicorp.com/consul/docs/reference/agent/configuration-file/general#bind_addr) to `0.0.0.0`, but
 it advertises the first private IP address on the node for other Consul nodes
 to communicate with it. If the other nodes cannot communicate with a node on
 this address, then the cluster has a failed status.

@@ -79,7 +79,24 @@ tags:
   externalDocs:
     url: https://docs.gitlab.com/api/jobs/
 - name: Ai agent audit events
-  description: Operations related to ai agent audit events.
+  description: |-
+    Use this API to send audit events for an external agent session in a project. Each request accepts
+    a batch of up to 500 events. GitLab validates the events and removes duplicates. GitLab stores or
+    streams the events only when storage or streaming of AI audit events is turned on.
+
+    > [!note]
+    > The availability of this feature is controlled by a feature flag.
+    > While the feature flag is disabled, requests return `404 Not Found`.
+    > This feature is available for testing, but not ready for production use.
+
+    ## History
+
+    - Endpoint to send audit events for external agent sessions introduced in GitLab 19.3
+      [with a feature flag](https://docs.gitlab.com/administration/feature_flags/) named `ai_agent_session_tracking`.
+      Disabled by default.
+    - Endpoint to send audit events for external agent sessions
+      [enabled by default](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/261046) in GitLab 19.5.
+  x-displayName: AI agent audit events
 - name: Ai agent identities
   description: |-
     Use this API to register an external agent identity for a project, so that agent
@@ -94,9 +111,38 @@ tags:
   externalDocs:
     url: https://docs.gitlab.com/user/duo_agent_platform/composite_identity/
 - name: Ai agent sessions
-  description: Operations related to ai agent sessions.
+  description: |-
+    Use this API to create, complete, and list external agent sessions in a project.
+
+    > [!note]
+    > The availability of this feature is controlled by a feature flag.
+    > While the feature flag is disabled, requests return `404 Not Found`.
+    > This feature is available for testing, but not ready for production use.
+
+    ## History
+
+    - Endpoints to create, complete, and list external agent sessions introduced in GitLab 19.3
+      [with a feature flag](https://docs.gitlab.com/administration/feature_flags/) named `ai_agent_session_tracking`.
+      Disabled by default.
+    - Endpoints to create, complete, and list external agent sessions
+      [enabled by default](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/261046) in GitLab 19.5.
+  x-displayName: AI agent sessions
 - name: Ai agent tool call evaluations
-  description: Operations related to ai agent tool call evaluations.
+  description: |-
+    Use this API to check whether policies allow, require confirmation for, or deny a tool call
+    before an external agent runs it.
+
+    > [!note]
+    > The availability of this feature is controlled by a feature flag.
+    > While the feature flag is disabled, requests return `404 Not Found`.
+    > This feature is available for testing, but not ready for production use.
+
+    ## History
+
+    - Endpoint to evaluate tool calls introduced in GitLab 19.7
+      [with a feature flag](https://docs.gitlab.com/administration/feature_flags/) named `ai_agent_tool_call_policies`.
+      Disabled by default.
+  x-displayName: AI agent tool call evaluations
 - name: Alert management
   description: |-
     Use this API to interact with metric images for [alerts](https://docs.gitlab.com/operations/incident_management/alerts/).
@@ -1795,10 +1841,11 @@ tags:
     url: https://docs.gitlab.com/api/pipelines/
 - name: Plan limits
   description: |-
-    Use this API to retrieve and change the application limits of a subscription plan.
+    Use this API to view and change the [application limits](https://docs.gitlab.com/administration/instance_limits/) for your instance.
 
-    The available plans depend on the GitLab edition. In the Community Edition, only the `default` plan
-    exists. The Enterprise Edition has additional plans.
+    On GitLab Self-Managed and GitLab Dedicated, all limits are set on the `default` plan.
+    These limits are instance settings and do not depend on your subscription tier.
+    Other plans exist only for GitLab.com.
 
     These endpoints require administrator access to the instance.
   x-displayName: Plan limits
@@ -2562,10 +2609,9 @@ tags:
     > [!note]
     > The availability of these endpoints is controlled by the `work_item_rest_api` feature flag.
     > For more information, see the history.
-    > These endpoints are available for testing, but not ready for production use.
     > If the flag is disabled, every endpoint except the list endpoints returns `404 Not Found`.
 
-    This API is an [experiment](https://docs.gitlab.com/policy/development_stages_support/#experiment).
+    This API is in [beta](https://docs.gitlab.com/policy/development_stages_support/#beta).
     To share feedback, use [issue 639137](https://gitlab.com/gitlab-org/gitlab/-/work_items/639137).
 
     ## Pagination
@@ -2609,6 +2655,8 @@ tags:
     - Endpoints with a paging limit
       [return a cursor](https://gitlab.com/gitlab-org/gitlab/-/work_items/635479) at the limit
       that leads to `400 Bad Request` in GitLab 19.7.
+    - [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/644752) from experiment to
+      [beta](https://docs.gitlab.com/policy/development_stages_support/#beta) in GitLab 19.7.
   x-displayName: Work items
   externalDocs:
     url: https://docs.gitlab.com/user/work_items/
@@ -3312,14 +3360,14 @@ paths:
       operationId: postApiV4TokenExchange
       summary: Issue a short-lived JWT for a single modular-service audience
       description: Issues a short-lived RS256 JWT scoped to one modular-service audience
-        (such as the Artifact Registry). Claims include the requesting user id (sub),
-        organization id, and deployment realm (saas / self-managed). When called with
-        a CI/CD ID token, the claims also carry its build metadata, a target_audience
-        claim in the ID token names the audience, and an ID token older than 15 minutes
-        is refused. Presented to the corresponding backend and verified against the
-        instance JWKS. The response uses the RFC 8693 names. token and access_token
-        have the same value, with access_token preferred where possible. For an audience
-        bound to a resource, such as gitlab-repositories, pass the resource and optionally
+        (such as Artifact Central). Claims include the requesting user id (sub), organization
+        id, and deployment realm (saas / self-managed). When called with a CI/CD ID
+        token, the claims also carry its build metadata, a target_audience claim in
+        the ID token names the audience, and an ID token older than 15 minutes is
+        refused. Presented to the corresponding backend and verified against the instance
+        JWKS. The response uses the RFC 8693 names. token and access_token have the
+        same value, with access_token preferred where possible. For an audience bound
+        to a resource, such as gitlab-repositories, pass the resource and optionally
         a scope. The token then stores the grant in authorization_details (RFC 9396).
         The request is refused unless the caller and the credential allow every requested
         action. A resource that is missing, not visible to the caller or of the wrong
@@ -13288,7 +13336,7 @@ paths:
           default: 20
         in: query
         example: 20
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
       x-gitlab-tier: premium
   "/api/v4/projects/{id}/-/work_items/{work_item_iid}/feature_flags":
     get:
@@ -13352,7 +13400,7 @@ paths:
           default: 20
         in: query
         example: 20
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
       x-gitlab-tier: premium
   "/api/v4/groups/{id}/-/work_items/{work_item_iid}/feature_flags":
     get:
@@ -13416,7 +13464,7 @@ paths:
           default: 20
         in: query
         example: 20
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
       x-gitlab-tier: premium
   "/api/v4/groups/{id}/epic_boards":
     get:
@@ -32049,7 +32097,7 @@ paths:
           default: 20
         in: query
         example: 20
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/projects/{id}/-/work_items/{work_item_iid}/email_participants":
     get:
       operationId: getApiV4ProjectsIdDashWorkItemsWorkItemIidEmailParticipants
@@ -32120,7 +32168,7 @@ paths:
           default: 20
         in: query
         example: 20
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/groups/{id}/-/work_items/{work_item_iid}/email_participants":
     get:
       operationId: getApiV4GroupsIdDashWorkItemsWorkItemIidEmailParticipants
@@ -32191,7 +32239,7 @@ paths:
           default: 20
         in: query
         example: 20
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes":
     get:
       operationId: getApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotes
@@ -32261,7 +32309,7 @@ paths:
           default: 20
         in: query
         example: 20
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
     post:
       operationId: postApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotes
       summary: Create a note in a discussion on a work item.
@@ -32314,7 +32362,7 @@ paths:
           application/json:
             schema:
               "$ref": "#/components/schemas/postApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequest"
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}":
     get:
       operationId: getApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId
@@ -32368,7 +32416,7 @@ paths:
         schema:
           type: integer
         in: path
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
     put:
       operationId: putApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId
       summary: Update a note in a discussion on a work item.
@@ -32427,7 +32475,7 @@ paths:
           application/json:
             schema:
               "$ref": "#/components/schemas/putApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequest"
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
     delete:
       operationId: deleteApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId
       summary: Delete a note from a discussion on a work item.
@@ -32478,7 +32526,7 @@ paths:
         schema:
           type: integer
         in: path
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes":
     get:
       operationId: getApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotes
@@ -32547,7 +32595,7 @@ paths:
           default: 20
         in: query
         example: 20
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
     post:
       operationId: postApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotes
       summary: Create a note in a discussion on a work item in a project.
@@ -32599,7 +32647,7 @@ paths:
           application/json:
             schema:
               "$ref": "#/components/schemas/postApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequest"
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}":
     get:
       operationId: getApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId
@@ -32652,7 +32700,7 @@ paths:
         schema:
           type: integer
         in: path
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
     put:
       operationId: putApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId
       summary: Update a note in a discussion on a work item in a project.
@@ -32711,7 +32759,7 @@ paths:
           application/json:
             schema:
               "$ref": "#/components/schemas/putApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequest"
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
     delete:
       operationId: deleteApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId
       summary: Delete a note from a discussion on a work item in a project.
@@ -32761,7 +32809,7 @@ paths:
         schema:
           type: integer
         in: path
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes":
     get:
       operationId: getApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotes
@@ -32830,7 +32878,7 @@ paths:
           default: 20
         in: query
         example: 20
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
     post:
       operationId: postApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotes
       summary: Create a note in a discussion on a work item in a group.
@@ -32882,7 +32930,7 @@ paths:
           application/json:
             schema:
               "$ref": "#/components/schemas/postApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesRequest"
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}":
     get:
       operationId: getApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId
@@ -32935,7 +32983,7 @@ paths:
         schema:
           type: integer
         in: path
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
     put:
       operationId: putApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId
       summary: Update a note in a discussion on a work item in a group.
@@ -32994,7 +33042,7 @@ paths:
           application/json:
             schema:
               "$ref": "#/components/schemas/putApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteIdRequest"
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
     delete:
       operationId: deleteApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId
       summary: Delete a note from a discussion on a work item in a group.
@@ -33044,7 +33092,7 @@ paths:
         schema:
           type: integer
         in: path
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions":
     get:
       operationId: getApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussions
@@ -33132,7 +33180,7 @@ paths:
           default: 20
         in: query
         example: 20
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
     post:
       operationId: postApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussions
       summary: Create a discussion on a work item.
@@ -33178,7 +33226,7 @@ paths:
           application/json:
             schema:
               "$ref": "#/components/schemas/postApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsRequest"
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}":
     get:
       operationId: getApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionId
@@ -33226,7 +33274,7 @@ paths:
         schema:
           type: string
         in: path
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
     put:
       operationId: putApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionId
       summary: Resolve or unresolve a discussion on a work item.
@@ -33279,7 +33327,7 @@ paths:
           application/json:
             schema:
               "$ref": "#/components/schemas/putApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequest"
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions":
     get:
       operationId: getApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussions
@@ -33366,7 +33414,7 @@ paths:
           default: 20
         in: query
         example: 20
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
     post:
       operationId: postApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussions
       summary: Create a discussion on a work item in a project.
@@ -33412,7 +33460,7 @@ paths:
           application/json:
             schema:
               "$ref": "#/components/schemas/postApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsRequest"
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}":
     get:
       operationId: getApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionId
@@ -33459,7 +33507,7 @@ paths:
         schema:
           type: string
         in: path
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
     put:
       operationId: putApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionId
       summary: Resolve or unresolve a discussion on a work item in a project.
@@ -33511,7 +33559,7 @@ paths:
           application/json:
             schema:
               "$ref": "#/components/schemas/putApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequest"
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions":
     get:
       operationId: getApiV4GroupsIdDashWorkItemsWorkItemIidDiscussions
@@ -33598,7 +33646,7 @@ paths:
           default: 20
         in: query
         example: 20
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
     post:
       operationId: postApiV4GroupsIdDashWorkItemsWorkItemIidDiscussions
       summary: Create a discussion on a work item in a group.
@@ -33644,7 +33692,7 @@ paths:
           application/json:
             schema:
               "$ref": "#/components/schemas/postApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsRequest"
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}":
     get:
       operationId: getApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionId
@@ -33691,7 +33739,7 @@ paths:
         schema:
           type: string
         in: path
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
     put:
       operationId: putApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionId
       summary: Resolve or unresolve a discussion on a work item in a group.
@@ -33743,7 +33791,7 @@ paths:
           application/json:
             schema:
               "$ref": "#/components/schemas/putApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdRequest"
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/notes":
     get:
       operationId: getApiV4NamespacesIdDashWorkItemsWorkItemIidNotes
@@ -33842,7 +33890,7 @@ paths:
           default: 20
         in: query
         example: 20
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
     post:
       operationId: postApiV4NamespacesIdDashWorkItemsWorkItemIidNotes
       summary: Create a note on a work item.
@@ -33888,7 +33936,7 @@ paths:
           application/json:
             schema:
               "$ref": "#/components/schemas/postApiV4NamespacesIdDashWorkItemsWorkItemIidNotesRequest"
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/notes/{note_id}":
     get:
       operationId: getApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteId
@@ -33935,7 +33983,7 @@ paths:
         schema:
           type: integer
         in: path
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
     put:
       operationId: putApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteId
       summary: Update a note on a work item.
@@ -33987,7 +34035,7 @@ paths:
           application/json:
             schema:
               "$ref": "#/components/schemas/putApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteIdRequest"
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
     delete:
       operationId: deleteApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteId
       summary: Delete a note on a work item.
@@ -34031,7 +34079,7 @@ paths:
         schema:
           type: integer
         in: path
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/projects/{id}/-/work_items/{work_item_iid}/notes":
     get:
       operationId: getApiV4ProjectsIdDashWorkItemsWorkItemIidNotes
@@ -34129,7 +34177,7 @@ paths:
           default: 20
         in: query
         example: 20
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
     post:
       operationId: postApiV4ProjectsIdDashWorkItemsWorkItemIidNotes
       summary: Create a note on a work item in a project.
@@ -34175,7 +34223,7 @@ paths:
           application/json:
             schema:
               "$ref": "#/components/schemas/postApiV4ProjectsIdDashWorkItemsWorkItemIidNotesRequest"
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/projects/{id}/-/work_items/{work_item_iid}/notes/{note_id}":
     get:
       operationId: getApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteId
@@ -34222,7 +34270,7 @@ paths:
         schema:
           type: integer
         in: path
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
     put:
       operationId: putApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteId
       summary: Update a note on a work item.
@@ -34274,7 +34322,7 @@ paths:
           application/json:
             schema:
               "$ref": "#/components/schemas/putApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteIdRequest"
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
     delete:
       operationId: deleteApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteId
       summary: Delete a note on a work item.
@@ -34318,7 +34366,7 @@ paths:
         schema:
           type: integer
         in: path
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/groups/{id}/-/work_items/{work_item_iid}/notes":
     get:
       operationId: getApiV4GroupsIdDashWorkItemsWorkItemIidNotes
@@ -34416,7 +34464,7 @@ paths:
           default: 20
         in: query
         example: 20
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
     post:
       operationId: postApiV4GroupsIdDashWorkItemsWorkItemIidNotes
       summary: Create a note on a work item in a group.
@@ -34462,7 +34510,7 @@ paths:
           application/json:
             schema:
               "$ref": "#/components/schemas/postApiV4GroupsIdDashWorkItemsWorkItemIidNotesRequest"
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/groups/{id}/-/work_items/{work_item_iid}/notes/{note_id}":
     get:
       operationId: getApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteId
@@ -34509,7 +34557,7 @@ paths:
         schema:
           type: integer
         in: path
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
     put:
       operationId: putApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteId
       summary: Update a note on a work item.
@@ -34561,7 +34609,7 @@ paths:
           application/json:
             schema:
               "$ref": "#/components/schemas/putApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteIdRequest"
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
     delete:
       operationId: deleteApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteId
       summary: Delete a note on a work item.
@@ -34605,7 +34653,7 @@ paths:
         schema:
           type: integer
         in: path
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/current_user_todos":
     get:
       operationId: getApiV4NamespacesIdDashWorkItemsWorkItemIidCurrentUserTodos
@@ -34680,7 +34728,7 @@ paths:
           default: 20
         in: query
         example: 20
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/projects/{id}/-/work_items/{work_item_iid}/current_user_todos":
     get:
       operationId: getApiV4ProjectsIdDashWorkItemsWorkItemIidCurrentUserTodos
@@ -34754,7 +34802,7 @@ paths:
           default: 20
         in: query
         example: 20
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/groups/{id}/-/work_items/{work_item_iid}/current_user_todos":
     get:
       operationId: getApiV4GroupsIdDashWorkItemsWorkItemIidCurrentUserTodos
@@ -34828,7 +34876,7 @@ paths:
           default: 20
         in: query
         example: 20
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/related_merge_requests":
     get:
       operationId: getApiV4NamespacesIdDashWorkItemsWorkItemIidRelatedMergeRequests
@@ -34892,7 +34940,7 @@ paths:
           default: 20
         in: query
         example: 20
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/projects/{id}/-/work_items/{work_item_iid}/related_merge_requests":
     get:
       operationId: getApiV4ProjectsIdDashWorkItemsWorkItemIidRelatedMergeRequests
@@ -34955,7 +35003,7 @@ paths:
           default: 20
         in: query
         example: 20
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/groups/{id}/-/work_items/{work_item_iid}/related_merge_requests":
     get:
       operationId: getApiV4GroupsIdDashWorkItemsWorkItemIidRelatedMergeRequests
@@ -35018,7 +35066,7 @@ paths:
           default: 20
         in: query
         example: 20
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/related_branches":
     get:
       operationId: getApiV4NamespacesIdDashWorkItemsWorkItemIidRelatedBranches
@@ -35083,7 +35131,7 @@ paths:
           default: 20
         in: query
         example: 20
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/projects/{id}/-/work_items/{work_item_iid}/related_branches":
     get:
       operationId: getApiV4ProjectsIdDashWorkItemsWorkItemIidRelatedBranches
@@ -35146,7 +35194,7 @@ paths:
           default: 20
         in: query
         example: 20
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/groups/{id}/-/work_items/{work_item_iid}/related_branches":
     get:
       operationId: getApiV4GroupsIdDashWorkItemsWorkItemIidRelatedBranches
@@ -35209,7 +35257,7 @@ paths:
           default: 20
         in: query
         example: 20
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/closing_merge_requests":
     get:
       operationId: getApiV4NamespacesIdDashWorkItemsWorkItemIidClosingMergeRequests
@@ -35273,7 +35321,7 @@ paths:
           default: 20
         in: query
         example: 20
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/projects/{id}/-/work_items/{work_item_iid}/closing_merge_requests":
     get:
       operationId: getApiV4ProjectsIdDashWorkItemsWorkItemIidClosingMergeRequests
@@ -35336,7 +35384,7 @@ paths:
           default: 20
         in: query
         example: 20
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/groups/{id}/-/work_items/{work_item_iid}/closing_merge_requests":
     get:
       operationId: getApiV4GroupsIdDashWorkItemsWorkItemIidClosingMergeRequests
@@ -35399,7 +35447,7 @@ paths:
           default: 20
         in: query
         example: 20
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/award_emoji":
     get:
       operationId: getApiV4NamespacesIdDashWorkItemsWorkItemIidAwardEmoji
@@ -35463,7 +35511,7 @@ paths:
           default: 20
         in: query
         example: 20
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/projects/{id}/-/work_items/{work_item_iid}/award_emoji":
     get:
       operationId: getApiV4ProjectsIdDashWorkItemsWorkItemIidAwardEmoji
@@ -35526,7 +35574,7 @@ paths:
           default: 20
         in: query
         example: 20
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/groups/{id}/-/work_items/{work_item_iid}/award_emoji":
     get:
       operationId: getApiV4GroupsIdDashWorkItemsWorkItemIidAwardEmoji
@@ -35589,7 +35637,7 @@ paths:
           default: 20
         in: query
         example: 20
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/linked_resources":
     get:
       operationId: getApiV4NamespacesIdDashWorkItemsWorkItemIidLinkedResources
@@ -35653,7 +35701,7 @@ paths:
           default: 20
         in: query
         example: 20
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/projects/{id}/-/work_items/{work_item_iid}/linked_resources":
     get:
       operationId: getApiV4ProjectsIdDashWorkItemsWorkItemIidLinkedResources
@@ -35716,7 +35764,7 @@ paths:
           default: 20
         in: query
         example: 20
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/groups/{id}/-/work_items/{work_item_iid}/linked_resources":
     get:
       operationId: getApiV4GroupsIdDashWorkItemsWorkItemIidLinkedResources
@@ -35779,7 +35827,7 @@ paths:
           default: 20
         in: query
         example: 20
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/linked_items":
     get:
       operationId: getApiV4NamespacesIdDashWorkItemsWorkItemIidLinkedItems
@@ -35884,7 +35932,7 @@ paths:
           default: 20
         in: query
         example: 20
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/projects/{id}/-/work_items/{work_item_iid}/linked_items":
     get:
       operationId: getApiV4ProjectsIdDashWorkItemsWorkItemIidLinkedItems
@@ -35988,7 +36036,7 @@ paths:
           default: 20
         in: query
         example: 20
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/groups/{id}/-/work_items/{work_item_iid}/linked_items":
     get:
       operationId: getApiV4GroupsIdDashWorkItemsWorkItemIidLinkedItems
@@ -36092,7 +36140,7 @@ paths:
           default: 20
         in: query
         example: 20
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/children":
     get:
       operationId: getApiV4NamespacesIdDashWorkItemsWorkItemIidChildren
@@ -36188,7 +36236,7 @@ paths:
           default: 20
         in: query
         example: 20
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/children/{child_id}":
     post:
       operationId: postApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildId
@@ -36254,7 +36302,7 @@ paths:
         schema:
           type: integer
         in: path
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
     delete:
       operationId: deleteApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildId
       summary: Detach a child work item.
@@ -36304,7 +36352,7 @@ paths:
         schema:
           type: integer
         in: path
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
     put:
       operationId: putApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildId
       summary: Reorder a child work item.
@@ -36365,7 +36413,7 @@ paths:
           application/json:
             schema:
               "$ref": "#/components/schemas/putApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildIdRequest"
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/projects/{id}/-/work_items/{work_item_iid}/children":
     get:
       operationId: getApiV4ProjectsIdDashWorkItemsWorkItemIidChildren
@@ -36461,7 +36509,7 @@ paths:
           default: 20
         in: query
         example: 20
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/projects/{id}/-/work_items/{work_item_iid}/children/{child_id}":
     post:
       operationId: postApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenChildId
@@ -36527,7 +36575,7 @@ paths:
         schema:
           type: integer
         in: path
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
     delete:
       operationId: deleteApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenChildId
       summary: Detach a child work item from a work item in a project.
@@ -36576,7 +36624,7 @@ paths:
         schema:
           type: integer
         in: path
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
     put:
       operationId: putApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenChildId
       summary: Reorder a child work item in a project.
@@ -36637,7 +36685,7 @@ paths:
           application/json:
             schema:
               "$ref": "#/components/schemas/putApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenChildIdRequest"
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/groups/{id}/-/work_items/{work_item_iid}/children":
     get:
       operationId: getApiV4GroupsIdDashWorkItemsWorkItemIidChildren
@@ -36733,7 +36781,7 @@ paths:
           default: 20
         in: query
         example: 20
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/groups/{id}/-/work_items/{work_item_iid}/children/{child_id}":
     post:
       operationId: postApiV4GroupsIdDashWorkItemsWorkItemIidChildrenChildId
@@ -36799,7 +36847,7 @@ paths:
         schema:
           type: integer
         in: path
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
     delete:
       operationId: deleteApiV4GroupsIdDashWorkItemsWorkItemIidChildrenChildId
       summary: Detach a child work item from a work item in a group.
@@ -36848,7 +36896,7 @@ paths:
         schema:
           type: integer
         in: path
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
     put:
       operationId: putApiV4GroupsIdDashWorkItemsWorkItemIidChildrenChildId
       summary: Reorder a child work item in a group.
@@ -36909,7 +36957,7 @@ paths:
           application/json:
             schema:
               "$ref": "#/components/schemas/putApiV4GroupsIdDashWorkItemsWorkItemIidChildrenChildIdRequest"
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}":
     get:
       operationId: getApiV4NamespacesIdDashWorkItemsWorkItemIid
@@ -36970,7 +37018,7 @@ paths:
           type: string
           nullable: true
         in: query
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
     patch:
       operationId: patchApiV4NamespacesIdDashWorkItemsWorkItemIid
       summary: Update a work item.
@@ -37018,7 +37066,7 @@ paths:
           application/json:
             schema:
               "$ref": "#/components/schemas/patchApiV4NamespacesIdDashWorkItemsWorkItemIidRequest"
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
     delete:
       operationId: deleteApiV4NamespacesIdDashWorkItemsWorkItemIid
       summary: Delete a work item.
@@ -37057,7 +37105,7 @@ paths:
         schema:
           type: integer
         in: path
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/projects/{id}/-/work_items/{work_item_iid}":
     get:
       operationId: getApiV4ProjectsIdDashWorkItemsWorkItemIid
@@ -37118,7 +37166,7 @@ paths:
           type: string
           nullable: true
         in: query
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
     patch:
       operationId: patchApiV4ProjectsIdDashWorkItemsWorkItemIid
       summary: Update a work item in a project.
@@ -37166,7 +37214,7 @@ paths:
           application/json:
             schema:
               "$ref": "#/components/schemas/patchApiV4ProjectsIdDashWorkItemsWorkItemIidRequest"
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
     delete:
       operationId: deleteApiV4ProjectsIdDashWorkItemsWorkItemIid
       summary: Delete a work item in a project.
@@ -37204,7 +37252,7 @@ paths:
         schema:
           type: integer
         in: path
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/groups/{id}/-/work_items/{work_item_iid}":
     get:
       operationId: getApiV4GroupsIdDashWorkItemsWorkItemIid
@@ -37265,7 +37313,7 @@ paths:
           type: string
           nullable: true
         in: query
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
     patch:
       operationId: patchApiV4GroupsIdDashWorkItemsWorkItemIid
       summary: Update a work item in a group.
@@ -37313,7 +37361,7 @@ paths:
           application/json:
             schema:
               "$ref": "#/components/schemas/patchApiV4GroupsIdDashWorkItemsWorkItemIidRequest"
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
     delete:
       operationId: deleteApiV4GroupsIdDashWorkItemsWorkItemIid
       summary: Delete a work item in a group.
@@ -37351,7 +37399,7 @@ paths:
         schema:
           type: integer
         in: path
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/namespaces/{id}/-/work_items":
     get:
       operationId: getApiV4NamespacesIdDashWorkItems
@@ -38406,7 +38454,7 @@ paths:
           nullable: true
           default: false
         in: query
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
     post:
       operationId: postApiV4NamespacesIdDashWorkItems
       summary: Create a work item.
@@ -38446,7 +38494,7 @@ paths:
           application/json:
             schema:
               "$ref": "#/components/schemas/postApiV4NamespacesIdDashWorkItemsRequest"
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/projects/{id}/-/work_items":
     get:
       operationId: getApiV4ProjectsIdDashWorkItems
@@ -39476,7 +39524,7 @@ paths:
           type: string
           nullable: true
         in: query
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
     post:
       operationId: postApiV4ProjectsIdDashWorkItems
       summary: Create a work item in a project.
@@ -39516,7 +39564,7 @@ paths:
           application/json:
             schema:
               "$ref": "#/components/schemas/postApiV4ProjectsIdDashWorkItemsRequest"
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/groups/{id}/-/work_items":
     get:
       operationId: getApiV4GroupsIdDashWorkItems
@@ -40571,7 +40619,7 @@ paths:
           nullable: true
           default: false
         in: query
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
     post:
       operationId: postApiV4GroupsIdDashWorkItems
       summary: Create a work item in a group.
@@ -40611,7 +40659,7 @@ paths:
           application/json:
             schema:
               "$ref": "#/components/schemas/postApiV4GroupsIdDashWorkItemsRequest"
-      x-gitlab-lifecycle: experiment
+      x-gitlab-lifecycle: beta
   "/api/v4/web_commits/public_key":
     get:
       operationId: getApiV4WebCommitsPublicKey
@@ -61734,6 +61782,8 @@ paths:
           description: Forbidden
         '404':
           description: Not found
+        '429':
+          description: Too many requests
         '400':
           description: Bad Request
       parameters:
@@ -100685,13 +100735,16 @@ components:
           example: 40
         access_level_description:
           type: string
-          description: Human-readable description of the access level.
+          description: Human-readable description of the access level. The name of
+            a group or deploy key you cannot view is replaced by a generic label.
           example: Maintainers
         deploy_key_id:
           type: integer
-          description: ID of the deploy key with access.
+          description: ID of the deploy key with access, or null if you cannot view
+            the deploy key.
           format: int64
           example: 1
+          nullable: true
         user_id:
           type: integer
           description: ID of the user with access. Premium and Ultimate only.
@@ -100699,9 +100752,11 @@ components:
           example: 1
         group_id:
           type: integer
-          description: ID of the group with access. Premium and Ultimate only.
+          description: ID of the group with access, or null if you cannot view the
+            group. Premium and Ultimate only.
           format: int64
           example: 1
+          nullable: true
         member_role_id:
           type: integer
           description: ID of the custom member role with access. Ultimate only.
@@ -101000,11 +101055,6 @@ components:
           type: string
           description: Human-readable description of the access level.
           example: Maintainers
-        deploy_key_id:
-          type: integer
-          description: ID of the deploy key with access.
-          format: int64
-          example: 1
         user_id:
           type: integer
           description: ID of the user with access. Premium and Ultimate only.
@@ -101015,14 +101065,6 @@ components:
           description: ID of the group with access. Premium and Ultimate only.
           format: int64
           example: 1
-        member_role_id:
-          type: integer
-          description: ID of the custom member role with access. Ultimate only.
-          format: int64
-          example: 42
-        member_role_name:
-          type: string
-          example: Lead Developer
         group_inheritance_type:
           type: integer
           example: 0
@@ -103458,6 +103500,9 @@ components:
         read_admin_cicd:
           type: boolean
           default: false
+        read_container_registry_protection_rule:
+          type: boolean
+          default: false
         read_crm_contact:
           type: boolean
           default: false
@@ -103465,6 +103510,9 @@ components:
           type: boolean
           default: false
         read_admin_groups:
+          type: boolean
+          default: false
+        read_package_protection_rule:
           type: boolean
           default: false
         read_admin_projects:
@@ -109287,6 +109335,24 @@ components:
           type: string
           format: date-time
           example: '2022-01-31T15:10:45.080Z'
+    APIEntitiesAdminModelLink:
+      type: object
+      properties:
+        type:
+          type: string
+          description: 'Type of the link. Possible values: `view_model` (page of the
+            resource that owns the record), `model_docs` (documentation of the record''s
+            feature), or `troubleshooting` (Geo troubleshooting documentation). The
+            `troubleshooting` link is present only when Geo is enabled.'
+          example: view_model
+        text:
+          type: string
+          description: Text to display for the link.
+          example: View project
+        link:
+          type: string
+          description: URL of the link.
+          example: https://gitlab.example.com/admin/projects/gitlab-org/gitlab
     APIEntitiesAdminModel:
       type: object
       properties:
@@ -109310,6 +109376,12 @@ components:
           type: integer
           description: Size of the object, if available.
           example: 123
+        links:
+          type: array
+          description: Links related to the record. Includes only the links that apply
+            to the record. Returned only by the endpoints for a single record.
+          items:
+            "$ref": "#/components/schemas/APIEntitiesAdminModelLink"
         checksum_information:
           type: object
           properties:
@@ -112000,6 +112072,8 @@ components:
           type: string
         discussions_resolve_limit:
           type: string
+        merge_request_closes_issues_request_limit:
+          type: string
         merge_request_diff_download_request_limit:
           type: string
         merge_request_notes_index_unauthenticated_limit:
@@ -112730,7 +112804,15 @@ components:
           type: string
         scanned_resources_pipelines_query_limit:
           type: string
+        vulnerability_bulk_dismiss_per_minute_limit:
+          type: string
+        vulnerability_bulk_dismiss_per_hour_limit:
+          type: string
         merge_train_removal_limit_per_user:
+          type: string
+        vulnerability_severity_override_per_minute_limit:
+          type: string
+        vulnerability_severity_override_per_hour_limit:
           type: string
         orbit_query_limit:
           type: string
@@ -127673,7 +127755,7 @@ components:
         organization_id:
           type: integer
           description: ID of the organization to mint the token for. Required for
-            Artifact Registry when the caller belongs to more than one.
+            Artifact Central when the caller belongs to more than one.
           nullable: true
         resource:
           type: string
@@ -130946,6 +131028,12 @@ components:
           description: Read CI/CD details for runners and jobs in the Admin Area.
           nullable: true
           default: false
+        read_container_registry_protection_rule:
+          type: boolean
+          description: Allows read-only access to container registry repository and
+            tag protection rules, including immutable tag rules.
+          nullable: true
+          default: false
         read_crm_contact:
           type: boolean
           description: Read CRM contact.
@@ -130959,6 +131047,12 @@ components:
         read_admin_groups:
           type: boolean
           description: Read group details in the Admin Area.
+          nullable: true
+          default: false
+        read_package_protection_rule:
+          type: boolean
+          description: Allows read-only access to package protection rules in the
+            package registry.
           nullable: true
           default: false
         read_admin_projects:
@@ -131275,6 +131369,12 @@ components:
           description: Read CI/CD details for runners and jobs in the Admin Area.
           nullable: true
           default: false
+        read_container_registry_protection_rule:
+          type: boolean
+          description: Allows read-only access to container registry repository and
+            tag protection rules, including immutable tag rules.
+          nullable: true
+          default: false
         read_crm_contact:
           type: boolean
           description: Read CRM contact.
@@ -131288,6 +131388,12 @@ components:
         read_admin_groups:
           type: boolean
           description: Read group details in the Admin Area.
+          nullable: true
+          default: false
+        read_package_protection_rule:
+          type: boolean
+          description: Allows read-only access to package protection rules in the
+            package registry.
           nullable: true
           default: false
         read_admin_projects:
@@ -134471,9 +134577,10 @@ components:
         expires_at:
           type: string
           format: date
-          description: Date when the impersonation token expires. If omitted, the
-            token does not expire, which is accepted only when [token expiry is not
-            enforced](https://docs.gitlab.com/user/profile/personal_access_tokens/#access-token-expiration).
+          description: Date when the impersonation token expires. If omitted and the
+            token requires an expiration date, defaults to the [maximum allowable
+            lifetime limit](https://docs.gitlab.com/user/profile/personal_access_tokens/#access-token-expiration).
+            If not required, the token does not expire.
           nullable: true
         scopes:
           type: array
@@ -135601,6 +135708,13 @@ components:
           type: integer
           description: Maximum size of the Terraform state file in bytes. Set to `0`
             for unlimited size.
+          nullable: true
+        merge_request_closes_issues_request_limit:
+          type: integer
+          description: 'Maximum number of requests per minute to list the issues a
+            merge request closes, for each user, or for each IP address for unauthenticated
+            requests. Applies to projects with an external issue tracker. Default:
+            `2500`. Set to `0` to disable the rate limit. Introduced in GitLab 19.7.'
           nullable: true
         merge_request_notes_index_unauthenticated_limit:
           type: integer
@@ -138094,6 +138208,17 @@ components:
             `scannedResources` or `scannedResourcesCount` GraphQL fields are requested.
             Default: `0`, which disables the rate limit.'
           nullable: true
+        vulnerability_bulk_dismiss_per_minute_limit:
+          type: integer
+          description: 'Maximum number of `vulnerabilitiesDismiss` GraphQL mutation
+            calls per minute for each user. Default: `0`, which disables the rate
+            limit.'
+          nullable: true
+        vulnerability_bulk_dismiss_per_hour_limit:
+          type: integer
+          description: 'Maximum number of `vulnerabilitiesDismiss` GraphQL mutation
+            calls per hour for each user. Default: `0`, which disables the rate limit.'
+          nullable: true
         issues_analytics_limit:
           type: integer
           description: 'Maximum number of issue analytics chart requests a user can
@@ -138112,6 +138237,18 @@ components:
           type: integer
           description: 'Maximum number of merge requests a user can remove from merge
             trains per minute. Default: `30`. Set to `0` to disable the rate limit.'
+          nullable: true
+        vulnerability_severity_override_per_minute_limit:
+          type: integer
+          description: 'Maximum number of `vulnerabilitiesSeverityOverride` GraphQL
+            mutation calls per minute for each user. Default: `0`, which disables
+            the rate limit.'
+          nullable: true
+        vulnerability_severity_override_per_hour_limit:
+          type: integer
+          description: 'Maximum number of `vulnerabilitiesSeverityOverride` GraphQL
+            mutation calls per hour for each user. Default: `0`, which disables the
+            rate limit.'
           nullable: true
         orbit_query_limit:
           type: integer

@@ -272,7 +272,7 @@ module "<module>" {
 ### From a project
 
 To reference a Terraform module using a project source,
-use the [fetching archives over HTTP](https://developer.hashicorp.com/terraform/language/modules/sources#fetching-archives-over-http) source type provided by Terraform.
+use the [fetching archives over HTTP](https://developer.hashicorp.com/terraform/language/block/module#http-urls) source type provided by Terraform.
 
 You can provide authentication tokens (job tokens, personal access tokens, or deploy tokens) for `terraform` in your `~/.netrc` file:
 

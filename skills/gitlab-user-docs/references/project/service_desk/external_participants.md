@@ -118,6 +118,12 @@ To see a list of all external participants:
 
 - [Generally available](https://gitlab.com/gitlab-org/gitlab/-/issues/350460) in GitLab 18.10. Feature flag `issue_email_participants` removed.
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/266746) in GitLab 19.6 for tasks.
+- Identity verification requirement [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278760) in GitLab 19.7 [with a feature flag](../../../administration/feature_flags/_index.md) named `service_desk_external_participants_identity_verification`. Disabled by default.
+- Identity verification requirement [enabled on GitLab.com](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278760) in GitLab 19.7.
+
+> [!flag]
+> The availability of the identity verification requirement is controlled by a feature flag.
+> For more information, see the history.
 
 Add an external participant using the [`/add_email` quick action](../quick_actions.md#add_email) when you want
 to include them in the conversation at any time.
@@ -133,6 +139,10 @@ email for the comment that contains the `/add_email` quick action.
 Prerequisites:
 
 - You must have the Planner, Reporter, Developer, Maintainer, or Owner role for the project.
+- [Service Desk](configure.md) must be turned on for the project.
+- On GitLab.com, you must have a [verified identity](../../../security/identity_verification.md) if both apply:
+  - Your account was created on or after December 10, 2026.
+  - The top-level group or personal namespace is on the Free tier (including a free trial) or in the GitLab for Open Source Program.
 
 To add an external participant to an incident, issue, ticket, or task:
 

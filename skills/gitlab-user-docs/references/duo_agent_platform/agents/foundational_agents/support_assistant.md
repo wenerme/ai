@@ -16,7 +16,7 @@ The Support Assistant is a specialized agent that helps you:
 The Support Assistant helps diagnose GitLab problems. For other issues,
 the Support Assistant tries to point you to the correct team.
 
-For more information on the Support Assistant, see the [agent configuration YAML file](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/blob/main/duo_workflow_service/agent_platform/v1/flows/configs/support_assistant/1.0.0.yml).
+For more information on the Support Assistant, see the [agent configuration files](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/tree/main/duo_workflow_service/agent_platform/v1/flows/configs/support_assistant).
 
 ## Use the Support Assistant
 
@@ -37,9 +37,14 @@ To use the Support Assistant:
    questions as the agent diagnoses the cause. To get the best results from
    your request:
 
-   - Lead with the symptom and the impact. For example, "Builds have been failing
-     since this morning and are blocking all merges" gives more to work with than
-     "CI is broken".
+   - Lead with the symptom and the impact. For example:
+
+     > Builds have been failing since this morning and are blocking all merges
+
+     This request gives more to work with than:
+
+     > CI is broken
+
    - Include the exact error message (with any secrets redacted) and the error
      code, if there is one.
    - Say what you have already tried, so the agent does not suggest the same
@@ -53,9 +58,46 @@ To use the Support Assistant:
 
 ### Example prompts
 
-- "My pipeline keeps failing intermittently with no clear error. Where do I start?"
-- "Dependency scanning isn't reporting any vulnerabilities for my project."
-- "I'm getting 403 errors when calling the API with a personal access token."
-- "Our Geo secondary is way behind the primary. Is this a known issue?"
-- "I need to open a support ticket for slow Gitaly performance. What should I include?"
-- "Which diagnostic archive should I collect for a Helm-based GitLab Self-Managed install?"
+- > My pipeline keeps failing intermittently with no clear error. Where do I start?
+- > Dependency scanning isn't reporting any vulnerabilities for my project.
+- > I'm getting 403 errors when calling the API with a personal access token.
+- > Our Geo secondary is way behind the primary. Is this a known issue?
+- > I need to open a support ticket for slow Gitaly performance. What should I include?
+- > Which diagnostic archive should I collect for a Helm-based GitLab Self-Managed install?
+
+## GitLab Support knowledge base search
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268540) in GitLab 19.7.
+
+The Support Assistant can search the [GitLab Support knowledge base](https://support.gitlab.com)
+for known issues and workarounds.
+
+For each search, the GitLab Duo Agent Platform service sends only the search terms to `support.gitlab.com`.
+The agent writes the search terms from your conversation, so the terms can include details you shared.
+The service does not send your conversation, your user account, or details about your GitLab instance.
+
+If you use the GitLab-hosted AI Gateway, the GitLab Support knowledge base search is on.
+To turn off the search, [turn off the Support Assistant](_index.md#turn-foundational-agents-on-or-off).
+
+You cannot create [tool governance](../../../ai-governance/tool-governance.md) rules for the GitLab Support knowledge base search.
+
+### Turn knowledge base search on or off for a self-hosted AI Gateway
+
+If you [self-host the AI Gateway](../../../../install/install_ai_gateway.md),
+the GitLab Support knowledge base search is off by default.
+
+Prerequisites:
+
+- AI Gateway 19.7 or later.
+- Outbound HTTPS access from the GitLab Duo Agent Platform service to `support.gitlab.com`.
+
+To turn on GitLab Support knowledge base search:
+
+1. For the GitLab Duo Agent Platform service, set the environment variable
+   `AIGW_SUPPORT_KB_SEARCH__ENABLED` to `true`.
+1. Restart the GitLab Duo Agent Platform service.
+
+To turn off GitLab Support knowledge base search:
+
+1. Remove the `AIGW_SUPPORT_KB_SEARCH__ENABLED` variable or set it to `false`.
+1. Restart the GitLab Duo Agent Platform service.

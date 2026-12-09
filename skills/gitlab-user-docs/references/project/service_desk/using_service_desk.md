@@ -165,9 +165,19 @@ attachments are sent as part of the email. In other cases, the email contains li
 
 ## Convert a regular issue to a Service Desk ticket
 
+- Identity verification requirement [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278760) in GitLab 19.7 [with a feature flag](../../../administration/feature_flags/_index.md) named `service_desk_external_participants_identity_verification`. Disabled by default.
+- Identity verification requirement [enabled on GitLab.com](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278760) in GitLab 19.7.
+
+> [!flag]
+> The availability of the identity verification requirement is controlled by a feature flag.
+> For more information, see the history.
+
 Prerequisites:
 
 - Service Desk must be [set up for the project](configure.md).
+- On GitLab.com, you must have a [verified identity](../../../security/identity_verification.md) if both apply:
+  - Your account was created on or after December 10, 2026.
+  - The top-level group or personal namespace is on the Free tier (including a free trial) or in the GitLab for Open Source Program.
 
 Use the quick action `/convert_to_ticket external-ticket-author@example.com` to convert any regular issue
 into a Service Desk ticket. This assigns the provided email address as the external author of the ticket

@@ -37,7 +37,7 @@ Let's walk through each of these options.
 [Sub-addressing](https://en.wikipedia.org/wiki/Email_address#Sub-addressing) is
 a mail server feature where any email to `user+arbitrary_tag@example.com` ends up
 in the mailbox for `user@example.com` . It is supported by providers such as
-Gmail, Google Apps, Yahoo! Mail, Outlook.com, and iCloud, and the
+Gmail, Google Workspace, Yahoo! Mail, Outlook.com, and iCloud, and the
 [Postfix mail server](reply_by_email_postfix_setup.md), which you can run on-premises.
 Microsoft Exchange Server [does not support sub-addressing](#microsoft-exchange-server),
 and Microsoft Office 365 [does not support sub-addressing by default](#microsoft-office-365).
@@ -107,11 +107,14 @@ containing the following headers:
 
 ## Set it up
 
-If you want to use Gmail / Google Apps for incoming email, make sure you have
-[IMAP access enabled](https://support.google.com/mail/answer/7126229)
-and [allowed less secure apps to access the account](https://support.google.com/accounts/answer/6010255)
-or [turn-on 2-step validation](https://support.google.com/accounts/answer/185839)
-and use [an application password](https://support.google.com/mail/answer/185833).
+If you want to use Gmail or Google Workspace for incoming email:
+
+- Use an [app password](https://support.google.com/mail/answer/185833) as the email account password.
+  App passwords require [2-Step Verification](https://support.google.com/accounts/answer/185839),
+  and might not be available for work or school accounts, or for accounts with Advanced Protection.
+- For Google Workspace, a Google Workspace administrator must
+  [turn on IMAP access](https://support.google.com/a/answer/10547014).
+  IMAP is always turned on for personal Gmail accounts.
 
 To set up a basic Postfix mail server with IMAP access on Ubuntu, follow the
 [Postfix setup documentation](reply_by_email_postfix_setup.md).
@@ -854,6 +857,31 @@ gitlab_rails['incoming_email_inbox_options'] = {
 }
 ```
 
+Example for self-compiled installations:
+
+```yaml
+incoming_email:
+    enabled: true
+
+    # The email address including the %{key} placeholder that will be replaced to reference the
+    # item being replied to. This %{key} should be included in its entirety within the email
+    # address and not replaced by another value.
+    # For example: emailaddress+%{key}@example.onmicrosoft.com.
+    # The placeholder must appear in the "user" part of the address (before the `@`).
+    address: "incoming+%{key}@example.onmicrosoft.com"
+
+    # Email account username
+    user: "incoming@example.onmicrosoft.com"
+    delete_after_delivery: false
+
+    inbox_method: microsoft_graph
+    inbox_options:
+      tenant_id: "<YOUR-TENANT-ID>"
+      client_id: "<YOUR-CLIENT-ID>"
+      client_secret: "<YOUR-CLIENT-SECRET>"
+      poll_interval: 60  # Optional
+```
+
 For Microsoft Cloud for US Government or [other Azure deployments](https://learn.microsoft.com/en-us/graph/deployments), configure the `azure_ad_endpoint` and `graph_endpoint` settings.
 
 - Example for Microsoft Cloud for US Government:
@@ -868,8 +896,6 @@ gitlab_rails['incoming_email_inbox_options'] = {
    'poll_interval': 60  # Optional
 }
 ```
-
-The Microsoft Graph API is not yet supported in self-compiled installations. See [issue 326169](https://gitlab.com/gitlab-org/gitlab/-/issues/326169) for more details.
 
 ### Use encrypted credentials
 

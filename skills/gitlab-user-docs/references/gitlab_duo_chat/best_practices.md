@@ -10,73 +10,59 @@ then follow up with related questions to refine the scope. Build context through
 
 For example, you might ask:
 
-```plaintext
-c# start project best practices
-```
+> c# start project best practices
 
 Then follow up with:
 
-```plaintext
-Please show the project structure for the C# project.
-```
+> Please show the project structure for the C# project.
 
 With GitLab Duo Agentic Chat, you can have a conversation that includes multiple projects.
+For example:
 
-```plaintext
-Tell me the difference between project A and project B.
-```
+> Tell me the difference between project A and project B.
 
 ## Refine the prompt
 
 For better responses, provide more context up front.
 Think through the full scope of what you need help with and include it in one prompt.
+For example:
 
-```plaintext
-How can I get started creating an empty C# console application in VS Code?
-Please show a .gitignore and .gitlab-ci.yml configuration with steps for C#,
-and add security scanning for GitLab.
-```
+> How can I get started creating an empty C# console application in VS Code?
+> Please show a `.gitignore` and `.gitlab-ci.yml` configuration with steps for C#,
+> and add security scanning for GitLab.
 
 Or, with Agentic Chat:
 
-```plaintext
-Create an empty C# console application.
-Show a .gitignore and .gitlab-ci.yml configuration with steps for C#,
-and add security scanning for GitLab.
-```
+> Create an empty C# console application.
+> Show a `.gitignore` and `.gitlab-ci.yml` configuration with steps for C#,
+> and add security scanning for GitLab.
 
 ## Follow prompt patterns
 
 Structure prompts as problem statement, request for help, then add specificity.
 Don't feel you must ask everything up front.
+For example:
 
-```plaintext
-I need to fulfill compliance requirements. How can I get started with Codeowners and approval rules?
-```
+> I need to fulfill compliance requirements. How can I get started with Code Owners and approval rules?
 
 Then ask:
 
-```plaintext
-Please show an example for Codeowners with different teams: backend, frontend, release managers.
-```
+> Please show an example for Code Owners with different teams: backend, frontend, release managers.
 
 Or, with Agentic Chat:
 
-```plaintext
-Create Codeowners with different teams: backend, frontend, release managers.
-
-The group names are "backend-dev," "frontend-dev," and "release-man."
-```
+> Create a `CODEOWNERS` file with different teams: backend, frontend, release managers.
+>
+> The group names are `backend-dev`, `frontend-dev`, and `release-man`.
 
 ## Use low-context communication
 
 Even if code is selected, provide context as if none is visible.
 Be specific on factors like language, framework, and requirements.
+For example:
 
-```plaintext
-When implementing a pure virtual function in an inherited C++ class,
-should I use virtual function override, or just function override?
-```
+> When implementing a pure virtual function in an inherited C++ class,
+> should I use virtual function override, or just function override?
 
 This context is less important when you use Agentic Chat because it autonomously searches,
 retrieves, and combines information from multiple sources. However, you should
@@ -85,30 +71,24 @@ still be explicit to help Chat work as efficiently as possible.
 ## Repeat yourself
 
 Try rephrasing a question if you get an unexpected or strange response. Add more context.
+For example:
 
-```plaintext
-How can I get started creating an C# application in VS Code?
-```
+> How can I get started creating a C# application in VS Code?
 
 Follow up with:
 
-```plaintext
-How can I get started creating an empty C# console application in VS Code?
-```
+> How can I get started creating an empty C# console application in VS Code?
 
 Or, with Agentic Chat:
 
-```plaintext
-Create an empty C# console application in my test project.
-```
+> Create an empty C# console application in my test project.
 
 ## Be patient
 
 Avoid yes/no questions. Start general, then provide specifics as needed.
+For example:
 
-```plaintext
-Explain labels in GitLab. Provide an example for efficient usage with issue boards.
-```
+> Explain labels in GitLab. Provide an example for efficient usage with issue boards.
 
 ## Reset when needed
 
@@ -117,16 +97,13 @@ Use `/reset` if Chat gets stuck on a wrong track.
 ## Refine slash command prompts
 
 Go beyond the basic slash command. Use slash commands with more specific suggestions.
+For example:
 
-```plaintext
-/refactor into a multi-line written string. Show different approaches for all C++ standards.
-```
+> `/refactor` into a multi-line written string. Show different approaches for all C++ standards.
 
 Or:
 
-```plaintext
-/explain why this code has multiple vulnerabilities
-```
+> `/explain` why this code has multiple vulnerabilities
 
 Although slash commands still work for Agentic Chat, they are not as critical
 as they are in GitLab Duo Non-Agentic Chat.

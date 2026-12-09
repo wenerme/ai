@@ -646,7 +646,6 @@ Supported attributes:
 | `push_events_branch_filter`                 | String            | No       | Trigger hook on push events for matching branches only. |
 | `releases_events`                           | Boolean           | No       | Trigger hook on release events. |
 | `resource_access_token_events`              | Boolean           | No       | Trigger hook on project access token expiry events. |
-| `service_access_tokens_expiration_enforced` | Boolean           | No       | Require service account access tokens to have an expiration date. |
 | `signing_token`                             | String            | No       | HMAC signing token used to compute the `webhook-signature` header. Must be in `whsec_<base64>` format encoding a 32-byte key. Not returned in the response. |
 | `subgroup_events`                           | Boolean           | No       | Trigger hook on subgroup events. |
 | `tag_push_events`                           | Boolean           | No       | Trigger hook on tag push events. |

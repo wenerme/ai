@@ -44,6 +44,7 @@ You can create a [custom role](_index.md) by adding one or more custom permissio
 |:-----------|:------------|:--------------|:------|:-----------|
 | Pull Container Image | Grants the ability to pull images from the container registry | [`pull_container_image`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/245417) | Group, Project | GitLab [19.6](https://gitlab.com/gitlab-org/gitlab/-/work_items/391760) |
 | Push Container Image | Grants the ability to push images to the container registry | [`push_container_image`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/245417) | Project | GitLab [19.6](https://gitlab.com/gitlab-org/gitlab/-/work_items/391760) |
+| View container registry protection rules | Allows read-only access to container registry repository and tag protection rules, including immutable tag rules. | [`read_container_registry_protection_rule`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278079) | Project | GitLab [19.8](https://gitlab.com/gitlab-org/gitlab/-/work_items/640730) |
 
 ## Continuous delivery
 
@@ -86,6 +87,7 @@ You can create a [custom role](_index.md) by adding one or more custom permissio
 | Permission | Description | API Attribute | Scope | Introduced |
 |:-----------|:------------|:--------------|:------|:-----------|
 | Delete packages | Delete packages and package files in the package registry. | [`destroy_package`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/240943) | Group, Project | GitLab [19.2](https://gitlab.com/gitlab-org/gitlab/-/work_items/592019) |
+| View package protection rules | Allows read-only access to package protection rules in the package registry. | [`read_package_protection_rule`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278079) | Project | GitLab [19.8](https://gitlab.com/gitlab-org/gitlab/-/work_items/640729) |
 
 ## Runner
 

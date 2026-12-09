@@ -284,7 +284,9 @@ Example response:
 }
 ```
 
-When [multiple approval rules](../ci/environments/deployment_approvals.md#add-multiple-approval-rules) are configured, deployments created by users on GitLab Premium or Ultimate include the `approval_summary` property:
+When [multiple approval rules](../ci/environments/deployment_approvals.md#add-multiple-approval-rules) are configured, deployments created by users on GitLab Premium or Ultimate include the `approval_summary` property.
+If a rule's approver is a group you can't view, that rule's `group_id` and `access_level_description` are `null`.
+Each rule's `deployment_approvals` array contains only the approvals for this deployment:
 
 ```json
 {

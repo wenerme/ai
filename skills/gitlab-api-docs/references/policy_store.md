@@ -28,6 +28,7 @@ REST API to manage security policies stored in the policy store for organization
   - Rule validation against the trigger's context [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/634898) in GitLab 19.7.
   - Policies on the `ai_agent.before_tool_call` trigger [changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/643207) in GitLab 19.7 to require [a feature flag](../administration/feature_flags/_index.md) named `ai_agent_tool_call_policies`. Disabled by default.
 - Group endpoints [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/254842) in GitLab 19.5.
+- AI tool call policy snapshot endpoint [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/634678) in GitLab 19.7 [with a feature flag](../administration/feature_flags/_index.md) named `ai_tool_call_policy_snapshot`. Disabled by default.
 
 > [!flag]
 > The availability of this feature is controlled by a feature flag.
@@ -1080,4 +1081,119 @@ Example request:
 ```shell
 curl --request DELETE --header "PRIVATE-TOKEN: <your_access_token>" \
   --url "https://gitlab.example.com/api/v4/groups/5/security/policy_store/1"
+```
+
+## Project AI tool call policy snapshot
+
+Use the project endpoint to retrieve the AI tool call policies that apply to a project,
+compiled into patterns that a coding agent harness, such as the GitLab CLI, can match
+against tool calls without a policy engine.
+In this endpoint, `id` is the ID or [URL-encoded path](rest/_index.md#namespaced-paths) of the project.
+
+Prerequisites:
+
+- The `ai_tool_call_policy_snapshot` feature flag must be enabled for the project.
+- The project's top-level group must have opted in to the policy store experiment.
+- You must have at least the Developer role for the project.
+
+The endpoint returns `404 Not Found` when the feature flag is not enabled for the project,
+or when you cannot access a private project.
+It returns `403 Forbidden` when you do not have permission to read the project's policies,
+or when the project's top-level group has not opted in.
+
+### Retrieve the AI tool call policy snapshot of a project
+
+Retrieves the `ai_agent.before_tool_call` policies that GitLab enforces on a project.
+The snapshot includes the active policies of the project's organization and of the
+project's ancestor groups, and leaves out a policy whose structured scope excludes the project.
+On GitLab.com, for a project in the default organization, the snapshot does not include
+organization-wide policies.
+GitLab still enforces them.
+A policy whose scope is written directly as Rego, or cannot be evaluated, is included.
+The snapshot holds only policies in `enforce` mode with a `block` or `ask_user` action.
+
+```plaintext
+GET /projects/:id/security/policy_store/ai_tool_call_snapshot
+```
+
+Supported attributes:
+
+| Attribute | Type              | Required | Description |
+| --------- | ----------------- | -------- | ----------- |
+| `id`      | integer or string | Yes      | ID or [URL-encoded path](rest/_index.md#namespaced-paths) of the project. |
+
+If successful, returns [`200 OK`](rest/troubleshooting.md#status-codes) and the following
+response attributes:
+
+| Attribute                             | Type    | Description |
+| ------------------------------------- | ------- | ----------- |
+| `generated_at`                        | string  | When the snapshot was compiled, in ISO 8601 format. |
+| `policies`                            | array   | Policies that apply to the project and have at least one rule a harness can match. |
+| `policies[].action`                   | string  | Action that decides a matching tool call: `block` or `ask_user`. When a policy has both, `block`. |
+| `policies[].id`                       | integer | ID of the policy. |
+| `policies[].message`                  | string  | Message to show when the policy matches. The message of the deciding action, or a default message. |
+| `policies[].mode`                     | string  | Enforcement mode of the policy. Always `enforce`. |
+| `policies[].name`                     | string  | Name of the policy. |
+| `policies[].rules`                    | array   | The `ai_tool_call_control` rules of the policy. |
+| `policies[].rules[].blocked_patterns` | array   | For a `command` rule, the regular expressions matched against the command line. |
+| `policies[].rules[].input_patterns`   | array   | For an `mcp` rule, the regular expressions matched against the MCP tool input. Omitted when empty. |
+| `policies[].rules[].operations`       | array   | For a `file` rule, the file operations the rule applies to: `read`, `write`, `edit`, `delete`, or `any` for every operation. |
+| `policies[].rules[].path_patterns`    | array   | For a `file` rule, the regular expressions matched against the file path. |
+| `policies[].rules[].rule_index`       | integer | Position of the rule in the policy's `rules`. |
+| `policies[].rules[].server_patterns`  | array   | For an `mcp` rule, the regular expressions matched against the MCP server name. Omitted when empty. |
+| `policies[].rules[].target`           | string  | What the rule matches: `command`, `file`, or `mcp`. |
+| `policies[].rules[].tool_patterns`    | array   | For an `mcp` rule, the regular expressions matched against the MCP tool name. Omitted when empty. |
+| `policies[].version`                  | integer | Version of the policy. |
+| `project`                             | object  | The project the snapshot is for. |
+| `project.full_path`                   | string  | Full path of the project. |
+| `project.id`                          | integer | ID of the project. |
+| `schema_version`                      | integer | Version of the snapshot format: `2`. |
+| `skipped_rules`                       | array   | Rules a harness cannot match, such as `custom` rules, so they are enforced only by GitLab. |
+| `skipped_rules[].policy_id`           | integer | ID of the policy the rule belongs to. |
+| `skipped_rules[].rule_index`          | integer | Position of the rule in the policy's `rules`. |
+| `skipped_rules[].type`                | string  | Type of the rule, for example `custom`. |
+
+The pattern lists are cleaned as GitLab reads them: blank and non-string entries are removed,
+and the remaining entries are deduplicated and sorted.
+GitLab cleans a file path before matching it, for example `a/../b/.env` becomes `b/.env`,
+so a harness must clean the path the same way.
+
+When no policy applies to the project, the endpoint still returns `200 OK`, with empty
+`policies` and `skipped_rules` arrays.
+It does the same while the `ai_agent_tool_call_policies` feature flag is disabled for the
+project's top-level group, because GitLab then enforces no tool call policies.
+
+If more policies apply than the endpoint can compile, returns `422 Unprocessable Entity`.
+
+Example request:
+
+```shell
+curl --request GET --header "PRIVATE-TOKEN: <your_access_token>" \
+  --url "https://gitlab.example.com/api/v4/projects/7/security/policy_store/ai_tool_call_snapshot"
+```
+
+Example response:
+
+```json
+{
+  "schema_version": 2,
+  "generated_at": "2026-12-07T10:15:00Z",
+  "project": { "id": 7, "full_path": "my-group/my-project" },
+  "policies": [
+    {
+      "id": 12,
+      "version": 1,
+      "name": "Keep pipelines",
+      "mode": "enforce",
+      "action": "block",
+      "message": "Pipelines are kept for audit.",
+      "rules": [
+        { "rule_index": 0, "target": "command", "blocked_patterns": ["(^|[;&|]\\s*)glab\\s+ci\\s+delete(\\s|$)"] }
+      ]
+    }
+  ],
+  "skipped_rules": [
+    { "policy_id": 12, "rule_index": 1, "type": "custom" }
+  ]
+}
 ```

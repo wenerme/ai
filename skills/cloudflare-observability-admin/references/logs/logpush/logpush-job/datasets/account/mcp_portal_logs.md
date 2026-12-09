@@ -31,6 +31,12 @@ Type: `string`
 
 IP address of the client that initiated the request.
 
+## CodeModeEnabled
+
+Type: `bool`
+
+Indicates whether the request used Code Mode.
+
 ## ColoCode
 
 Type: `string`

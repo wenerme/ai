@@ -124,6 +124,9 @@ for each merge request.
 If the job fails repeatedly, for example because Gitaly is unavailable,
 GitLab stops retrying and marks the schedule as failed.
 The refs then remain in the repository and continue to count toward its size.
+GitLab automatically retries failed schedules at most once a week, up to 11 times.
+After the last retry, the schedule stays failed.
+To retry a schedule immediately, or after the last automatic retry, use the Rails console.
 
 Users with access to the [Rails console](../../../administration/operations/rails_console.md)
 can make failed schedules eligible for cleanup again. The hourly job picks them up and

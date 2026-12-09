@@ -662,8 +662,8 @@ Access type of an AI tool rule.
 | Value | Description |
 | ----- | ----------- |
 | `BACKGROUND_ACCESS` | Background-flow surface access. |
+| `EXTERNAL_SURFACE_ACCESS` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.External surfaces for GitLab Duo access, such as GitLab Duo in Slack. |
 | `LOCAL_ACCESS` | Local or IDE surface access. |
-| `MESSAGING_ACCESS` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.External surfaces for GitLab Duo access, such as GitLab Duo in Slack. |
 | `WEB_ACCESS` | Web surface access. |
 
 ## `AiToolActionType`
@@ -1603,6 +1603,17 @@ High-level lifecycle status of a continuous deployment release (version set).
 | `ROLLED_BACK` | Release was redeployed to an environment after a newer release had already run there. |
 | `SUPERSEDED` | Release has been replaced, in at least one environment, by a newer release. |
 
+## `CiCatalogBundledResourceSort`
+
+Values for sorting bundled catalog resources.
+
+| Value | Description |
+| ----- | ----------- |
+| `LATEST_RELEASED_AT_ASC` | Latest release date by ascending order. |
+| `LATEST_RELEASED_AT_DESC` | Latest release date by descending order. |
+| `NAME_ASC` | Name by ascending order. |
+| `NAME_DESC` | Name by descending order. |
+
 ## `CiCatalogResourceProjectUsageSort`
 
 Values for sorting projects that use components from a catalog resource.
@@ -2040,6 +2051,44 @@ Values for sorting variables.
 | `ENV_VAR` | Env var type. |
 | `FILE` | File type. |
 
+## `CiVariablesSecretsMigrationFailureReason`
+
+Reason a secret could not be created from a CI/CD variable.
+
+| Value | Description |
+| ----- | ----------- |
+| `ACCESS_LOST` | User who runs the migration can no longer manage CI/CD variables or create secrets. |
+| `CREATE_FAILED` | Secrets manager rejected the secret. A partly created secret may exist. |
+| `ENTITLEMENT_BLOCKED` | GitLab Secrets Manager subscription no longer allows creating secrets. |
+| `INTERRUPTED` | Migration stopped before the secret was created. If the secret was being created, a partly created secret may exist. |
+| `OPENBAO_UNAVAILABLE` | Secrets manager could not be reached or did not respond in time. A partly created secret may exist. |
+| `PROJECT_INACTIVE` | Project was archived or marked for deletion. |
+| `SECRETS_MANAGER_INACTIVE` | Secrets manager of the project was disabled. |
+| `SECRET_EXISTS` | Secret with the same name already exists. |
+| `SECRET_OPERATION_IN_PROGRESS` | Another secret operation on the project was in progress. |
+| `VARIABLE_CHANGED` | Variable was deleted, or changed so that it can no longer be migrated as selected. |
+
+## `CiVariablesSecretsMigrationItemState`
+
+State of one CI/CD variable in a migration to secrets.
+
+| Value | Description |
+| ----- | ----------- |
+| `CREATED` | Secret was created. |
+| `CREATING` | Secret is being created. |
+| `FAILED` | Secret could not be created. |
+| `WAITING` | Secret is not created yet. |
+
+## `CiVariablesSecretsMigrationRunState`
+
+State of a migration of CI/CD variables to secrets.
+
+| Value | Description |
+| ----- | ----------- |
+| `FINISHED` | Every selected variable was processed. |
+| `INTERRUPTED` | Background jobs of the migration made no progress for 15 minutes. A delayed job can still resume it, and starting a migration replaces it. |
+| `RUNNING` | Secrets are being created. |
+
 ## `CiVariablesSecretsMigrationScanStatus`
 
 Status of the Secret Detection scan of CI/CD variables.
@@ -2049,6 +2098,21 @@ Status of the Secret Detection scan of CI/CD variables.
 | `FAILED` | Latest scan failed. Rule matches, if any, come from the last scan that finished. |
 | `FINISHED` | Scan finished. |
 | `SCANNING` | Results are not ready yet. |
+
+## `CiVariablesSecretsMigrationStartErrorReason`
+
+Reason a migration of CI/CD variables to secrets did not start.
+
+| Value | Description |
+| ----- | ----------- |
+| `ACCESS_LOST` | User cannot manage CI/CD variables or create secrets. |
+| `ENTITLEMENT_BLOCKED` | GitLab Secrets Manager subscription does not allow creating secrets. |
+| `INVALID_SECRET_NAMES` | Secret name is not valid, is given twice, or is already the name of a secret. |
+| `INVALID_VARIABLES` | Selected variable is gone, changed, selected twice, or can no longer be migrated with the chosen branch. |
+| `PROJECT_INACTIVE` | Project is archived or pending deletion. |
+| `RUN_IN_PROGRESS` | Another migration of the project is running. |
+| `SECRETS_LIMIT_EXCEEDED` | Selection does not fit in the number of secrets the project can still add. |
+| `SECRETS_MANAGER_INACTIVE` | Secrets manager of the project is not active. |
 
 ## `CodeFlowNodeType`
 
@@ -2588,6 +2652,25 @@ Weight of the data visualization palette.
 | `WEIGHT_800` | 800 weight. |
 | `WEIGHT_900` | 900 weight. |
 | `WEIGHT_950` | 950 weight. |
+
+## `DependencyFirewallEnforcementState`
+
+What the dependency firewall does for a top-level group.
+
+| Value | Description |
+| ----- | ----------- |
+| `ENFORCING` | Dependency firewall enforces its rules. |
+| `MONITORING` | Dependency firewall does not enforce its rules. |
+
+## `DependencyFirewallMonitoringReason`
+
+Why the dependency firewall of a top-level group is monitoring instead of enforcing.
+
+| Value | Description |
+| ----- | ----------- |
+| `CREDITS_EXHAUSTED` | Credits were used up. |
+| `TOGGLE_OFF` | Setting was turned off. |
+| `TRIAL_ENDED` | Trial ended. |
 
 ## `DependencyFirewallRuleType`
 
@@ -3278,6 +3361,7 @@ Type of budget cap that caused a user to be blocked.
 | `DAILY_FLAT_USER_CAP` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Blocked by the flat per-user daily cap. |
 | `DAILY_USER_OVERRIDE_CAP` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Blocked by a per-user daily override cap. |
 | `FLAT_USER_CAP` | Blocked by the flat per-user cap. |
+| `SPEND_PROFILE_SHARED_CAP` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Blocked by the shared cap of the user's spend profile. |
 | `USER_OVERRIDE_CAP` | Blocked by a per-user override cap. |
 
 ## `GitlabSubscriptionUsageUserSort`
@@ -4187,8 +4271,10 @@ Member role permission.
 | `READ_AGENT_ARTIFACTS` | Read GitLab Duo Agent Platform artifacts, including audit events and session metadata, that are exposed through the agent artifacts dashboard. |
 | `READ_CODE` | Allows read-only access to the source code in the user interface. Does not allow users to edit or download repository archives, clone or pull repositories, view source code in an IDE, or view merge requests for private projects. You can download individual files because read-only access inherently grants the ability to make a local copy of the file. |
 | `READ_COMPLIANCE_DASHBOARD` | Read compliance capabilities including adherence, violations, and frameworks for groups and projects. |
+| `READ_CONTAINER_REGISTRY_PROTECTION_RULE` | Allows read-only access to container registry repository and tag protection rules, including immutable tag rules. |
 | `READ_CRM_CONTACT` | Read CRM contact. |
 | `READ_DEPENDENCY` | Allows read-only access to the dependencies and licenses. |
+| `READ_PACKAGE_PROTECTION_RULE` | Allows read-only access to package protection rules in the package registry. |
 | `READ_RUNNERS` | Allows read-only access to group or project runners, including the runner fleet dashboard. |
 | `READ_SECURITY_ATTRIBUTE` | Allows read-only access to the security categories and attributes. |
 | `READ_SECURITY_SCAN_PROFILES` | Read security scan profiles. |
@@ -4239,8 +4325,10 @@ Member role standard permission.
 | `READ_AGENT_ARTIFACTS` | Read GitLab Duo Agent Platform artifacts, including audit events and session metadata, that are exposed through the agent artifacts dashboard. |
 | `READ_CODE` | Allows read-only access to the source code in the user interface. Does not allow users to edit or download repository archives, clone or pull repositories, view source code in an IDE, or view merge requests for private projects. You can download individual files because read-only access inherently grants the ability to make a local copy of the file. |
 | `READ_COMPLIANCE_DASHBOARD` | Read compliance capabilities including adherence, violations, and frameworks for groups and projects. |
+| `READ_CONTAINER_REGISTRY_PROTECTION_RULE` | Allows read-only access to container registry repository and tag protection rules, including immutable tag rules. |
 | `READ_CRM_CONTACT` | Read CRM contact. |
 | `READ_DEPENDENCY` | Allows read-only access to the dependencies and licenses. |
+| `READ_PACKAGE_PROTECTION_RULE` | Allows read-only access to package protection rules in the package registry. |
 | `READ_RUNNERS` | Allows read-only access to group or project runners, including the runner fleet dashboard. |
 | `READ_SECURITY_ATTRIBUTE` | Allows read-only access to the security categories and attributes. |
 | `READ_SECURITY_SCAN_PROFILES` | Read security scan profiles. |

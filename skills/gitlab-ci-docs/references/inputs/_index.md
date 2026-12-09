@@ -77,7 +77,11 @@ With `spec:inputs`:
 - Inputs are evaluated and populated when the configuration is fetched during pipeline creation.
 - A string that uses an input, like `echo $[[ inputs.input-id ]]`, must be less than 1 MB.
 - An interpolation block, like `$[[ inputs.input-id ]]`, must be less than 1 KB.
-- Inputs can use CI/CD variables, but have the same [variable limitations as the `include` keyword](../yaml/includes.md#use-variables-with-include).
+- CI/CD variables are not expanded in the `spec:inputs` section.
+  For example, a `$VARIABLE` in `default` is kept as literal text,
+  and a `$VARIABLE` in `rules:if` evaluates to `null`.
+  To expand variables in an input value, use the [`expand_vars`](#expand_vars) function
+  where you use the input.
 - If the file that defines `spec:inputs` also contains job definitions, add a YAML document
   separator (`---`) after the header.
 

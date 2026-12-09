@@ -584,7 +584,7 @@ If a rootless build fails with a permission error, check the following:
 
 On a Kubernetes runner, an AppArmor-related mount permission error can also block rootless
 containers. For more information, see
-[AppArmor mount permission errors on the Kubernetes executor](https://docs.gitlab.com/runner/executors/kubernetes/troubleshooting/#error-failed-to-share-mount-point-permission-denied).
+[AppArmor mount permission errors on the Kubernetes executor](https://docs.gitlab.com/runner/executors/kubernetes/troubleshooting/#error-failed-to-share-mount-point--permission-denied).
 
 If the failure matches the following error, the runner security policy is blocking a system call
 that rootless BuildKit requires.

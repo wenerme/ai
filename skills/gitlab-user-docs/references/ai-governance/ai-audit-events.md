@@ -10,6 +10,9 @@ Browse and filter a unified record of GitLab Duo agent activity for compliance a
 - Per-tab permissions [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/264808) in GitLab 19.6.
 - Feature flag `agent_artifacts_page` removed in GitLab 19.6.
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/635619) to require AI Governance in GitLab 19.7 [with a feature flag](../../administration/feature_flags/_index.md) named `ai_governance_session_gate`. Disabled by default.
+-  tab:
+  - [Renamed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275878) from **Audit events** in GitLab 19.7 [with a feature flag](../../administration/feature_flags/_index.md) named `ai_governance_dashboard_ga_layout`. Disabled by default.
+  - [Enabled on GitLab.com, GitLab Self-Managed, and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/work_items/643581) in GitLab 19.7.
 
 > [!warning]
 > This feature is in [beta](../../policy/development_stages_support.md).
@@ -40,13 +43,13 @@ For more information, see [session events for external agents connected with the
 ## View AI audit events
 
 AI audit events are available on the **Governance** page as the
-**Audit events** tab.
+ tab.
 
 Prerequisites:
 
 - You have the Owner or Security Manager role for the top-level group or project, or a custom role
   with the `read_agent_artifacts` permission.
-  Without it, the **Audit events** tab shows a message instead of the events.
+  Without it, the  tab shows a message instead of the events.
 - [AI Governance turned on](externally-connected-agents.md#turn-on-ai-governance) for the group or project.
   It is off by default.
   This prerequisite applies only when the `ai_governance_session_gate` feature flag is enabled.
@@ -58,23 +61,39 @@ To view AI audit events for a group:
 
 1. In the top bar, select **Search or go to** and find your top-level group.
 1. In the left sidebar, select **AI** > **Governance**.
-1. Select the **Audit events** tab.
+1. Select the  tab.
 
 The tab displays a list of agent sessions. Each row shows:
 
-- The agent type (workflow definition).
+- The session ID.
+- The agent that ran the session.
+- The user who triggered the session.
 - The project the session ran in.
-- The number of audit events in the session.
-- The session start time.
 
 ## Filter sessions
 
+-  filter [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/261757) in GitLab 19.6 [with a feature flag](../../administration/feature_flags/_index.md) named `ai_governance_audit_events_filters`. Disabled by default.
+-  filter [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/263159) in GitLab 19.7 [with a feature flag](../../administration/feature_flags/_index.md) named `ai_governance_audit_events_filters`. Disabled by default.
+-  and  filters [enabled on GitLab.com, GitLab Self-Managed, and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/work_items/644848) in GitLab 19.7.
+
+> [!flag]
+> The availability of the Agent and Tool filters is controlled by a feature flag.
+> For more information, see the history.
+
 You can filter the session list to narrow results:
 
-- **Project**: Filter by project path, or exclude a specific project.
-- **Date range**: Filter sessions created after or before a specific date.
-- **Triggered by**: Filter by the user who triggered the session, or exclude a specific user.
-- **Flow type**: Filter by flow type, or exclude a specific flow type.
+-  and :
+  Filter sessions created after or before a specific date.
+- : Filter by project path, or exclude a specific project.
+- : Filter by the user who triggered the session,
+  or exclude a specific user.
+- : Filter by  or
+   agents.
+- : Filter by flow type, or exclude a specific flow type.
+- : Filter by connected agent, such as Claude, Cursor, or Codex.
+- : Filter to sessions that called a tool.
+  On GitLab Self-Managed and GitLab Dedicated, requires
+  [ClickHouse for analytics](../../integration/clickhouse.md#enable-clickhouse-for-analytics).
 
 ## View session details
 
@@ -90,6 +109,34 @@ Some flows, such as
 keep only metadata about their sessions. For these flows, audit events record metadata
 like status, timing, model, and tool names, but no prompts, responses, or tool content.
 
+## View compliance violations from agent actions
+
+- Tier: Ultimate
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278624) in GitLab 19.7 [with a feature flag](../../administration/feature_flags/_index.md) named `ai_compliance_violation_detection`. Disabled by default.
+
+> [!flag]
+> The availability of this feature is controlled by a feature flag.
+> For more information, see the history.
+> This feature is available for testing, but not ready for production use.
+
+When an agent's tool call violates a control in a compliance framework applied to the project,
+GitLab records a [compliance violation](../compliance/compliance_center/compliance_violations_report.md#violations-from-ai-agent-actions)
+and an `ai_compliance_violation_detected` event in the session.
+
+Prerequisites:
+
+- You must have the Owner or Security Manager role for the top-level group or project,
+  or a custom role with the `read_agent_artifacts` and `read_compliance_dashboard` permissions.
+
+To view the violations of a tool call:
+
+1. [View the session details](#view-session-details).
+1. Select the **Tool invoked** event of the tool call.
+
+The  section lists each violation with its status and violated control.
+To open a violation, select .
+
 ## Enable AI audit event storage
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/603892) in GitLab 19.2.
@@ -97,9 +144,14 @@ like status, timing, model, and tool names, but no prompts, responses, or tool c
 
 AI audit event storage is disabled by default.
 You must explicitly enable storage
-before agent session data is written to the database or ClickHouse,
+before agent session data is written to the database
 or to the [`audit_json.log`](../../administration/logs/_index.md#audit_jsonlog) file.
 Disabling storage does not affect real-time streaming of AI audit events.
+
+ClickHouse is not required to store AI audit events.
+When [ClickHouse for analytics](../../integration/clickhouse.md#enable-clickhouse-for-analytics) is turned on,
+GitLab stores the events in ClickHouse.
+Otherwise, GitLab stores the events in the PostgreSQL database.
 
 The setting cascades from instance to group to project:
 
@@ -167,7 +219,8 @@ Prerequisites:
   [Always Deny](tool-governance.md#always-deny-enforcement) blocks.
   On GitLab.com, a personal namespace has no group on which to turn AI Governance on,
   so GitLab records nothing for the calls that a personal namespace receives.
-- For events to appear in the **Audit events** tab, [AI audit event storage](#enable-ai-audit-event-storage)
+- For events to appear in the  tab,
+  [AI audit event storage](#enable-ai-audit-event-storage)
   must be turned on for the group or project that receives them.
 
 ### Recorded events
@@ -249,11 +302,11 @@ To view MCP server sessions:
 
 1. In the top bar, select **Search or go to** and find your top-level group.
 1. In the left sidebar, select **AI** > **Governance**.
-1. Select the **Audit events** tab.
+1. Select the  tab.
 1. Select a session to open the session details panel.
 
 MCP server sessions appear with the sessions from other agents.
-In the **AI Item** column and in the session details panel,
+In the  column and in the session details panel,
 GitLab shows the name of the client when it recognizes the agent.
 Otherwise, GitLab shows **GitLab MCP server**.
 
@@ -278,7 +331,7 @@ GitLab records these events when AI audit events are streamed or stored:
   is turned on, GitLab streams the events.
   Streaming does not depend on storage.
 - When [AI audit event storage](#enable-ai-audit-event-storage) is turned on for the project,
-  the events appear in the **Audit events** tab.
+  the events appear in the  tab.
   Without storage, streamed events don't appear there.
 
 ### Recorded session events
@@ -343,6 +396,55 @@ Events that occurred before the session ended, or in the five minutes after it e
 These events include events that `glab` sends again, and events from the last turn that `glab` sends
 just after it marks the session as completed.
 The five minutes also allow for a difference between the clocks of your computer and GitLab.
+
+## Activity events for external agents connected with the GitLab CLI
+
+Besides the session events, `glab` sends the activity of each session as AI audit events:
+
+| Event | Recorded for |
+|-------|--------------|
+| `ai_user_input_received` | A prompt you type. |
+| `ai_tool_invoked` | A tool call. |
+| `ai_tool_response_received` | A tool call that succeeded. For Codex, every tool call result, because Codex does not record whether a call succeeded. |
+| `ai_tool_execution_failed` | A tool call that failed. |
+| `ai_llm_response_received` | A response from the model. |
+
+Where they can, these events use the field names of GitLab Duo Agent Platform events.
+Their `outcome`, `agent_initiated`, and `duration_s` fields match the events of the GitLab MCP server instead.
+Each event has the following fields in its `details` object, when the agent records them.
+For the differences between agents, see [data that is sent](externally-connected-agents.md#data-that-is-sent).
+
+| Field | Events | Description |
+|-------|--------|-------------|
+| `agent_name` | All | The agent: `claude-code`, `opencode`, `cursor`, or `codex`. |
+| `ip_address` | All | The IP address of the computer that sent the event. |
+| `input_type` | `ai_user_input_received` | Always `message`. |
+| `content` | `ai_user_input_received` | The prompt. Prompts over 8 KB are truncated. |
+| `content_length` | `ai_user_input_received` | The length of the full prompt, in characters. |
+| `content_truncated` | `ai_user_input_received` | `true` when the prompt is truncated, or removed so that the event fits the size limit. |
+| `tool_name` | Tool events | The name of the tool. |
+| `tool_namespace` | Tool events | Codex only. The group of the tool, as Codex records it. For example, the MCP server that provides it. |
+| `tool_call_id` | Tool events | The ID of the tool call. The result of a call has the same ID as the call. |
+| `tool_args` | `ai_tool_invoked` | The arguments of the tool call. Arguments that are not a JSON object are sent as `{"input": <arguments>}`. Arguments over 8 KB, arguments that are not valid JSON, and arguments in an event that would otherwise exceed the size limit are replaced with `{"omitted": "arguments exceeded size limit"}`. |
+| `agent_initiated` | Tool events | Always `true`. |
+| `outcome` | Tool events | `pending` for `ai_tool_invoked`. For a result, `success`, `error`, or the outcome the agent records, such as `completed` for Codex. |
+| `duration_s` | `ai_tool_response_received`, `ai_tool_execution_failed` | How long the tool call took, in seconds. |
+| `error_message` | `ai_tool_execution_failed` | The first 255 characters of the error. |
+| `response_content` | `ai_tool_response_received`, `ai_tool_execution_failed`, `ai_llm_response_received` | The tool output or the text of the response. Text over 16 KB keeps only its first and last 8 KB, or less if the event would otherwise exceed 32 KB. |
+| `response_length` | `ai_tool_response_received`, `ai_tool_execution_failed` | The length of the full tool output, in characters. |
+| `response_content_bytes` | `ai_tool_response_received`, `ai_tool_execution_failed`, `ai_llm_response_received` | The size of the full tool output or response text, in bytes. |
+| `response_content_truncated` | `ai_tool_response_received`, `ai_tool_execution_failed`, `ai_llm_response_received` | `true` when `response_content` is cut. |
+| `model_name` | `ai_llm_response_received` | The model that wrote the response. |
+| `finish_reason` | `ai_llm_response_received` | Why the model stopped, as the agent records it. For example, `end_turn` or `tool_use`. |
+| `prompt_token_count` | `ai_llm_response_received` | The number of input tokens, as the agent records it. For Claude Code, this number excludes the tokens in `cache_read_input_tokens` and `cache_creation_input_tokens`. For Codex, it includes the tokens in `cache_read_input_tokens`. |
+| `completion_token_count` | `ai_llm_response_received` | The number of output tokens. |
+| `cache_read_input_tokens` | `ai_llm_response_received` | The number of input tokens read from the cache. |
+| `cache_creation_input_tokens` | `ai_llm_response_received` | The number of input tokens written to the cache. |
+
+`glab` replaces common secret formats with a marker before it sends these fields.
+When a top-level group keeps only the metadata of these events, GitLab removes `content`,
+`tool_args`, `response_content`, and `error_message` before it stores or streams them.
+Events that GitLab stored or streamed before the group changed the setting keep their content.
 
 ## Event attribution with composite identity
 

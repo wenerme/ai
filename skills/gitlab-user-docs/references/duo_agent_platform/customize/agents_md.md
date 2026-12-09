@@ -59,13 +59,13 @@ instructions. Previously existing conversations do not.
 
   ```yaml
   components:
-  - name: "my_agent"
-     type: AgentComponent
-     prompt_id: "my_prompt"
-     inputs:
-     - from: "context:inputs.user_rule"
-        as: "agents_dot_md"
-      optional: true
+    - name: "my_agent"
+      type: AgentComponent
+      prompt_id: "my_prompt"
+      inputs:
+        - from: "context:inputs.user_rule"
+          as: "agents_dot_md"
+          optional: true
   ```
 
   By setting `optional: true`, the flow gracefully handles cases where no `AGENTS.md` file exists.

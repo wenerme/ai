@@ -163,15 +163,11 @@ For example:
 
 - To list the subagents:
 
-  ```plaintext
-  @duo-developer-<namespace> list the workspace subagents you can delegate to and post them here.
-  ```
+  > `@duo-developer-<namespace>` list the workspace subagents you can delegate to and post them here.
 
 - To delegate a task:
 
-  ```plaintext
-  @duo-developer-<namespace> delegate the review of these changes to the reviewer subagent.
-  ```
+  > `@duo-developer-<namespace>` delegate the review of these changes to the reviewer subagent.
 
 ### GitLab Duo CLI
 
@@ -190,7 +186,9 @@ In GitLab Duo CLI 10.2.0 or later, you can also use the `/agents` command:
    The request does not include a task.
    To include one, use `/agents <subagent-name> <task>`.
 
-For example, to delegate a review to the `reviewer` subagent, enter `/agents reviewer review the changes on this branch`.
+For example, to delegate a review to the `reviewer` subagent, enter:
+
+> `/agents reviewer` review the changes on this branch
 
 The `/agents` dialog lists only the subagents whose files have a valid structure.
 The dialog does not check the other requirements and limits, so a listed subagent can still

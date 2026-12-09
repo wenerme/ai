@@ -50,15 +50,10 @@ To use the GitLab Duo CLI in interactive mode:
 
    For example:
 
-   ```plaintext
-   What is this repository about?
-
-   Which issues need my attention?
-
-   Help me implement issue 15.
-
-   The pipelines in MR 23 are failing. Please help me fix them.
-   ```
+   - > What is this repository about?
+   - > Which issues need my attention?
+   - > Help me implement issue 15.
+   - > The pipelines in MR 23 are failing. Please help me fix them.
 
 To cancel a response while the GitLab Duo CLI is working, press <kbd>Escape</kbd>.
 The GitLab Duo CLI stops the current operation and returns to the prompt.
@@ -601,21 +596,15 @@ To use an image as context, the image must meet the following requirements:
 
 You can ask GitLab Duo CLI to fix a UI bug shown in a screenshot attached to an issue:
 
-```plaintext
-Look at the screenshot attached to issue 1234 and fix the alignment bug it shows.
-```
+> Look at the screenshot attached to issue 1234 and fix the alignment bug it shows.
 
 You can ask GitLab Duo CLI to explain an architecture diagram:
 
-```plaintext
-Read docs/architecture.png, explain the data flow, and identify any single points of failure.
-```
+> Read `docs/architecture.png`, explain the data flow, and identify any single points of failure.
 
 You can ask GitLab Duo CLI to turn a whiteboard photo into a design document:
 
-```plaintext
-Read whiteboard.jpg and turn it into a design document in docs/design.md.
-```
+> Read `whiteboard.jpg` and turn it into a design document in `docs/design.md`.
 
 ## Select a model
 

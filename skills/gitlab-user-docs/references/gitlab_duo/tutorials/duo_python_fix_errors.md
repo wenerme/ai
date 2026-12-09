@@ -35,25 +35,28 @@ To write the test cases:
 
 1. Open Chat in your IDE and enter:
 
-   ```plaintext
-   I need to write comprehensive tests for a Flask API for a bookstore inventory.
-   Here's the current minimal test file:
-
-   import pytest
-
-   def test_dummy():
-       """A dummy test that always passes."""
-       assert True
-
-   Can you help me write proper tests for the application? The API has routes for:
-   - GET /books - Get all books
-   - GET /books/<id> - Get a specific book
-   - POST /books - Add a new book
-   - PUT /books/<id> - Update a book
-   - DELETE /books/<id> - Delete a book
-
-   I want to test both successful operations and error handling.
-   ```
+   > I need to write comprehensive tests for a Flask API for a bookstore inventory.
+   > Here's the current minimal test file:
+   >
+   > ````plaintext
+   > ```
+   > import pytest
+   >
+   > def test_dummy():
+   >     """A dummy test that always passes."""
+   >     assert True
+   > ```
+   > ````
+   >
+   > Can you help me write proper tests for the application? The API has routes for:
+   >
+   > - `GET /books` - Get all books
+   > - `GET /books/<id>` - Get a specific book
+   > - `POST /books` - Add a new book
+   > - `PUT /books/<id>` - Update a book
+   > - `DELETE /books/<id>` - Delete a book
+   >
+   > I want to test both successful operations and error handling.
 
 1. Review the response from Chat. You should receive a comprehensive
    test plan including setup code, fixture definitions, and test functions for each route.
@@ -62,41 +65,32 @@ To write the test cases:
 
    - Try to get a better understanding of the test fixture design:
 
-     ```plaintext
-     Can you explain why you're using these specific fixtures? What's the benefit of
-     separating the app fixture from the client fixture?
-     ```
+     > Can you explain why you're using these specific fixtures? What's the benefit of
+     > separating the app fixture from the client fixture?
 
    - Ask Chat to help you understand how to test specific error conditions:
 
-     ```plaintext
-     I'm particularly concerned about error handling for the POST and PUT routes.
-     Can you enhance the tests to include more edge cases like invalid data types
-     and missing required fields?
-     ```
+     > I'm particularly concerned about error handling for the POST and PUT routes.
+     > Can you enhance the tests to include more edge cases like invalid data types
+     > and missing required fields?
 
    - For more specific guidance on Flask testing, use the `/help` command:
 
-     ```plaintext
-     /help Flask testing with pytest
-     ```
+     > `/help` Flask testing with pytest
 
    - Ask Chat to suggest a way to make the tests run faster:
 
-     ```plaintext
-     These tests seem comprehensive but might be slow when running the full suite.
-     Are there any optimizations you'd suggest for the test setup?
-     ```
+     > These tests seem comprehensive but might be slow when running the full suite.
+     > Are there any optimizations you'd suggest for the test setup?
 
 1. Amend the test plan as needed. After you are happy with the plan, ask Chat for
    a complete implementation of the test file:
 
-   ```plaintext
-   Based on the test plan, provide a complete implementation of the test_shop.py file that includes:
-   1. Fixtures for setting up a test client and database
-   2. Tests for each endpoint with both successful and error cases
-   3. Proper cleanup after tests
-   ```
+   > Based on the test plan, provide a complete implementation of the `test_shop.py` file that includes:
+   >
+   > 1. Fixtures for setting up a test client and database
+   > 1. Tests for each endpoint with both successful and error cases
+   > 1. Proper cleanup after tests
 
 1. Copy the suggested implementation into your `tests/test_shop.py` file. Depending
    on how you amended the test plan, the implementation should look similar to the following:
@@ -457,34 +451,26 @@ Now, you will use Chat to help implement validation rules for the `Article` clas
 
 1. Open Chat in your IDE and enter:
 
-   ```plaintext
-   How can I implement data validation rules for the Article class? I need to
-   validate name as a non-empty string, price as a positive integer, quantity as
-   a non-negative integer, and handle any validation errors.
-   ```
+   > How can I implement data validation rules for the `Article` class? I need to
+   > validate name as a non-empty string, price as a positive integer, quantity as
+   > a non-negative integer, and handle any validation errors.
 
 1. Review the response. Consider asking follow-up questions to iterate the response:
 
    - Ask Chat to explain a specific part of the validation implementation:
 
-     ```plaintext
-     Can you explain how the ValidationError class works in this implementation?
-     Why is it defined as an inner class rather than separately?
-     ```
+     > Can you explain how the `ValidationError` class works in this implementation?
+     > Why is it defined as an inner class rather than separately?
 
    - Request Chat to suggest a more efficient approach to validation:
 
-     ```plaintext
-     The validation logic in the constructor feels verbose. Is there a more efficient
-     way to handle the validation, perhaps using Python decorators or a validation library?
-     ```
+     > The validation logic in the constructor feels verbose. Is there a more efficient
+     > way to handle the validation, perhaps using Python decorators or a validation library?
 
    - Ask Chat to refactor the validation code:
 
-     ```plaintext
-     Can you refactor the validation code to make it more maintainable? Perhaps
-     extract the validation logic into separate methods?
-     ```
+     > Can you refactor the validation code to make it more maintainable? Perhaps
+     > extract the validation logic into separate methods?
 
 1. Review the refactored code response and implement the improved Article class.
    It should be similar to the following:
@@ -777,35 +763,27 @@ application configuration.
 1. Open the `app/__init__.py` file in your IDE.
 1. Open Chat in your IDE and enter:
 
-   ```plaintext
-   I need to improve this Flask application initialization code, specifically
-   the security configuration and environment variable handling defined in the
-   `create_app` function.
-   ```
+   > I need to improve this Flask application initialization code, specifically
+   > the security configuration and environment variable handling defined in the
+   > `create_app` function.
 
 1. Review the response. Consider asking follow-up questions to improve the `create_app` function:
 
    - Ask for specific security improvements:
 
-     ```plaintext
-     What are the best practices for handling secret keys in a Flask application?
-     How should I generate and manage them differently between development and production environments?
-     ```
+     > What are the best practices for handling secret keys in a Flask application?
+     > How should I generate and manage them differently between development and production environments?
 
    - Ask about Flask application structure best practices:
 
-     ```plaintext
-     Are there any architectural improvements you'd suggest for this Flask application
-     beyond configuration handling? How would professional Flask applications structure
-     this differently?
-     ```
+     > Are there any architectural improvements you'd suggest for this Flask application
+     > beyond configuration handling? How would professional Flask applications structure
+     > this differently?
 
    - Ask for an explanation of the implications of the configuration choices:
 
-     ```plaintext
-     Can you explain the security implications of these configuration choices?
-     What other Flask configuration settings should I be aware of for a secure deployment?
-     ```
+     > Can you explain the security implications of these configuration choices?
+     > What other Flask configuration settings should I be aware of for a secure deployment?
 
 1. Based on the response, improve the `create_app` function. Depending on the follow-up
    questions you asked, the function should look similar to the following:
@@ -856,10 +834,8 @@ application configuration.
    environment variables for the database path instead of hardcoding it. Enter the
    following into Chat.
 
-   ```plaintext
-   How can I update create_app to properly handle test configuration and use
-   environment variables
-   ```
+   > How can I update `create_app` to properly handle test configuration and use
+   > environment variables
 
 1. Review the generated code and adjust as necessary. It should look similar to
    the following:
@@ -945,10 +921,8 @@ application configuration.
 1. Optional. Ask Chat for security best practices regarding environment variables
    to further improve the configuration handling:
 
-   ```plaintext
-   /security What are the best practices for handling environment variables and
-   sensitive configuration in a Flask application?
-   ```
+   > What are the best practices for handling environment variables and
+   > sensitive configuration in a Flask application?
 
    Use the provided guidance to further improve your configuration handling.
 

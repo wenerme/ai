@@ -110,7 +110,7 @@ az role assignment create --assignee $appId --role "Key Vault Secrets User" --sc
 You can find your subscription ID in:
 
 - The [Azure Portal](https://learn.microsoft.com/en-us/azure/azure-portal/get-subscription-tenant-id#find-your-azure-subscription).
-- The [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/manage-azure-subscriptions-azure-cli#get-the-active-subscription).
+- The [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/manage-azure-subscriptions-azure-cli?view=azure-cli-latest#get-subscription-information).
 
 ### `The secrets provider can not be found. Check your CI/CD variables and try again.` message
 

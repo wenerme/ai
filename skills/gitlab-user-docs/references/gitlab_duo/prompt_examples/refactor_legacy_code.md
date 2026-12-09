@@ -20,15 +20,14 @@ Analyze, plan, and implement by using GitLab Duo Chat and Code Suggestions.
 
 Use GitLab Duo Chat to understand the current state. Select the code you want to refactor, then ask:
 
-```plaintext
-Analyze the [ClassName] in [file_path]. Focus on:
-1. Current methods and their complexity
-2. Performance bottlenecks
-3. Areas where readability can be improved
-4. Potential design patterns that could be applied
-
-Provide specific examples from the code and suggest applicable refactoring patterns.
-```
+> Analyze the `[ClassName]` in `[file_path]`. Focus on:
+>
+> 1. Current methods and their complexity
+> 1. Performance bottlenecks
+> 1. Areas where readability can be improved
+> 1. Potential design patterns that could be applied
+>
+> Provide specific examples from the code and suggest applicable refactoring patterns.
 
 Expected outcome: Detailed analysis with specific improvement suggestions.
 
@@ -36,16 +35,14 @@ Expected outcome: Detailed analysis with specific improvement suggestions.
 
 Use GitLab Duo Chat to create a structured proposal.
 
-```plaintext
-Based on your analysis of [ClassName], create a refactoring plan:
-
-1. Outline the new structure
-2. Suggest new method names and their purposes
-3. Identify any new classes or modules needed
-4. Explain how this improves [performance/readability/maintainability]
-
-Format as a structured plan with clear before/after comparisons.
-```
+> Based on your analysis of `[ClassName]`, create a refactoring plan:
+>
+> 1. Outline the new structure
+> 1. Suggest new method names and their purposes
+> 1. Identify any new classes or modules needed
+> 1. Explain how this improves `[performance/readability/maintainability]`
+>
+> Format as a structured plan with clear before/after comparisons.
 
 Expected outcome: Step-by-step refactoring roadmap.
 
@@ -53,16 +50,14 @@ Expected outcome: Step-by-step refactoring roadmap.
 
 Use GitLab Duo Chat to generate the refactored code. Then apply the code and use Code Suggestions to help with syntax.
 
-```plaintext
-Implement the refactoring plan for [ClassName]:
-
-1. Create the new [language] file following our coding standards
-2. Include detailed comments explaining changes
-3. Update [related_file] to use the new structure
-4. Write tests for the new implementation
-
-Follow [style_guide] and document any design decisions.
-```
+> Implement the refactoring plan for `[ClassName]`:
+>
+> 1. Create the new `[language]` file following our coding standards
+> 1. Include detailed comments explaining changes
+> 1. Update `[related_file]` to use the new structure
+> 1. Write tests for the new implementation
+>
+> Follow `[style_guide]` and document any design decisions.
 
 Expected outcome: Complete refactored code with tests.
 

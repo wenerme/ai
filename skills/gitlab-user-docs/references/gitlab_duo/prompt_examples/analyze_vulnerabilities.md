@@ -24,17 +24,15 @@ by using GitLab Duo Chat, Vulnerability Explanation, and Vulnerability Resolutio
 Go to the vulnerability report for your project.
 For each high or critical vulnerability, use Vulnerability Explanation to explain the issue. Then, use GitLab Duo Chat to ask follow-up questions.
 
-```plaintext
-Based on the earlier vulnerability explanation:
-
-1. What specific security risk does this pose?
-2. How could this be exploited in our [application_type]?
-3. What data or systems could be compromised?
-4. Is this a true positive or likely false positive?
-5. What is the realistic business impact?
-
-Consider our application stack: [technology_stack] and deployment environment: [environment_details].
-```
+> Based on the earlier vulnerability explanation:
+>
+> 1. What specific security risk does this pose?
+> 1. How could this be exploited in our `[application_type]`?
+> 1. What data or systems could be compromised?
+> 1. Is this a true positive or likely false positive?
+> 1. What is the realistic business impact?
+>
+> Consider our application stack: `[technology_stack]` and deployment environment: `[environment_details]`.
 
 Expected outcome: Clear explanation of each vulnerability's real-world impact and how it could be exploited.
 
@@ -42,19 +40,18 @@ Expected outcome: Clear explanation of each vulnerability's real-world impact an
 
 Use GitLab Duo Chat to analyze multiple vulnerabilities together and create a priority matrix.
 
-```plaintext
-Based on these vulnerability explanations, help me prioritize fixes:
-
-[paste_vulnerability_summaries]
-
-Create a priority matrix considering:
-1. Exploitability (how easy to exploit)
-2. Business impact (what gets compromised)
-3. Exposure level (public-facing vs internal)
-4. Fix complexity (simple patch vs major changes)
-
-Rank as Critical/High/Medium/Low priority with justification.
-```
+> Based on these vulnerability explanations, help me prioritize fixes:
+>
+> `[paste_vulnerability_summaries]`
+>
+> Create a priority matrix considering:
+>
+> 1. Exploitability (how easy to exploit)
+> 1. Business impact (what gets compromised)
+> 1. Exposure level (public-facing vs internal)
+> 1. Fix complexity (simple patch vs major changes)
+>
+> Rank as Critical/High/Medium/Low priority with justification.
 
 Expected outcome: Prioritized vulnerability list with business-focused risk assessment.
 
@@ -62,17 +59,15 @@ Expected outcome: Prioritized vulnerability list with business-focused risk asse
 
 For high-priority vulnerabilities, use Vulnerability Resolution or Chat to get specific remediation guidance.
 
-```plaintext
-Provide a detailed remediation plan for this [vulnerability_type]:
-
-1. Immediate steps to reduce risk
-2. Code changes needed (with examples)
-3. Configuration updates required
-4. Testing approach to verify the fix
-5. Timeline estimate for implementation
-
-Focus on [security_framework] compliance and our [coding_standards].
-```
+> Provide a detailed remediation plan for this `[vulnerability_type]`:
+>
+> 1. Immediate steps to reduce risk
+> 1. Code changes needed (with examples)
+> 1. Configuration updates required
+> 1. Testing approach to verify the fix
+> 1. Timeline estimate for implementation
+>
+> Focus on `[security_framework]` compliance and our `[coding_standards]`.
 
 Expected outcome: Actionable remediation plans with specific implementation steps.
 

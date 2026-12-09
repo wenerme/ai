@@ -62,14 +62,9 @@ unless the project's merge requests are public.
 
 Examples:
 
-```plaintext
-Create a merge request in project gitlab-org/gitlab titled "Bug fix broken specs"
-from branch "fix/specs-broken" into "master" and enable squash
-```
-
-```plaintext
-Update merge request 42 in project gitlab-org/gitlab to add the "bug" label and close it
-```
+- > Create a merge request in project `gitlab-org/gitlab` titled "Bug fix broken specs"
+  > from branch `fix/specs-broken` into `master` and enable squash
+- > Update merge request 42 in project `gitlab-org/gitlab` to add the "bug" label and close it
 
 ```plaintext
 Mark my to-dos on merge request 42 in project gitlab-org/gitlab as done
@@ -144,9 +139,7 @@ is `null` until mergeability has been checked. Read the base `conflicts` field t
 
 Example:
 
-```plaintext
-Get merge request 15 in project gitlab-org/gitlab with its commits
-```
+> Get merge request 15 in project `gitlab-org/gitlab` with its commits
 
 ## `list_merge_requests`
 
@@ -184,9 +177,7 @@ across resource types, use `search`.
 
 Example:
 
-```plaintext
-List my open merge requests in gitlab-org/gitlab
-```
+> List my open merge requests in `gitlab-org/gitlab`
 
 ## `get_merge_request_commits`
 
@@ -207,9 +198,7 @@ Retrieves the list of commits in a specific GitLab merge request.
 
 Example:
 
-```plaintext
-Show me all commits in merge request 42 from project 123
-```
+> Show me all commits in merge request 42 from project 123
 
 ## `get_merge_request_diffs`
 
@@ -231,9 +220,7 @@ Retrieves the diffs for a specific GitLab merge request.
 
 Example:
 
-```plaintext
-What files were changed in merge request 25 in the gitlab project?
-```
+> What files were changed in merge request 25 in the `gitlab` project?
 
 ## `get_merge_request_pipelines`
 
@@ -252,9 +239,7 @@ Retrieves the pipelines for a specific GitLab merge request.
 
 Example:
 
-```plaintext
-Show me all pipelines for merge request 42 in project gitlab-org/gitlab
-```
+> Show me all pipelines for merge request 42 in project `gitlab-org/gitlab`
 
 ## `get_merge_request_conflicts`
 
@@ -282,9 +267,7 @@ has not been checked yet, or when a branch or diff ref is missing.
 
 Example:
 
-```plaintext
-Show the conflicts for merge request 42 in project gitlab-org/gitlab
-```
+> Show the conflicts for merge request 42 in project `gitlab-org/gitlab`
 
 ## `get_merge_request_notes`
 
@@ -313,14 +296,13 @@ Each note also lists up to 20 of its suggestions. Each suggestion has a numeric 
 
 Example:
 
-```plaintext
-Show me all comments on merge request 5 in project gitlab-org/gitlab
-```
+> Show me all comments on merge request 5 in project `gitlab-org/gitlab`
 
 ## `save_merge_request_review`
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/605881) in GitLab 19.4.
 - `update_note` method [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/592244) in GitLab 19.6.
+- `resolvable` parameter [added](https://gitlab.com/gitlab-org/gitlab/-/work_items/644694) in GitLab 19.7.
 
 Writes merge request review artifacts as the authenticated user. Each call performs
 exactly one operation, selected with the `method` parameter:
@@ -341,6 +323,9 @@ Responses from `post_duo_review`, `approve`, and `unapprove` include the merge r
 current `diff_head_sha`, so you can tell whether a standing approval or review still covers
 the latest commits.
 
+For `create_note`, the response includes `discussion_id`.
+When `resolvable: true` creates a thread, the response also includes `resolvable`.
+
 | Parameter           | Type    | Required | Description |
 |---------------------|---------|----------|-------------|
 | `url`               | string  | No       | URL of the GitLab merge request, or a comment link ending in `#note_<id>`. Required if `project_id` and `merge_request_iid` are missing. |
@@ -350,6 +335,7 @@ the latest commits.
 | `body`              | string  | No       | Note text. Required for `create_note`, `reply_discussion`, `create_diff_note`, and `update_note`. Lines cannot start with `/` to avoid triggering quick actions (for example, `/merge`). |
 | `discussion_id`     | string  | No       | Discussion to act on. Required for `reply_discussion` and `resolve_discussion`. Accepts a global ID or a bare discussion ID. |
 | `note_id`           | integer | No | Note to act on. Required for `update_note` unless `url` includes the comment anchor (`#note_<id>`). Accepts the integer note ID returned by `create_note`. To edit a note found with `get_merge_request` and `include: ["notes"]`, pass its `webUrl` as `url`. The note must belong to the specified merge request. Comments on the merge request's commits are not supported. |
+| `resolvable`        | boolean | No       | For `create_note`, set `true` to start a resolvable thread. Omitted or `false` creates a plain comment. Not accepted for replies or other methods. |
 | `internal`          | boolean | No       | For `create_note`, marks the note as internal. |
 | `resolved`          | boolean | No       | For `resolve_discussion`: `true` resolves, `false` unresolves. Required for that method. |
 | `old_path`          | string  | No       | For `create_diff_note`, the file path before the change. Provide `old_path` or `new_path`, or both. |
@@ -364,9 +350,7 @@ the latest commits.
 
 Example:
 
-```plaintext
-Review merge request 42 in project gitlab-org/gitlab and leave your findings as diff comments with a summary
-```
+> Review merge request 42 in project `gitlab-org/gitlab` and leave your findings as diff comments with a summary
 
 ## `accept_merge_request`
 
@@ -395,9 +379,7 @@ status `already_scheduled`.
 
 Example:
 
-```plaintext
-Merge merge request 42 in project gitlab-org/gitlab once its checks pass, and remove the source branch
-```
+> Merge merge request 42 in project `gitlab-org/gitlab` once its checks pass, and remove the source branch
 
 ## `apply_suggestion`
 
@@ -437,6 +419,4 @@ The call fails with one of the following statuses:
 
 Example:
 
-```plaintext
-Apply suggestion 123
-```
+> Apply suggestion 123

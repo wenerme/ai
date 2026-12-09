@@ -3241,6 +3241,20 @@ Supported attributes:
 | `id`           | integer or string | Yes      | The ID or [URL-encoded path of the project](rest/_index.md#namespaced-paths). |
 | `expires_at`   | string            | No       | Share expiration date in ISO 8601 format. For example, `2016-09-26`. |
 
+If the project's group has the
+[`share_with_group_lock` setting](../user/project/members/sharing_projects_groups.md#prevent-a-project-from-being-shared-with-groups)
+enabled, the request returns [`400 Bad Request`](rest/troubleshooting.md#status-codes) with this response:
+
+```json
+{
+  "message": "The project cannot be shared with a group because the `share_with_group_lock` setting is enabled"
+}
+```
+
+On Premium and Ultimate, an instance-wide LDAP or SAML membership lock can also block sharing a project
+in a group. In this case, the request returns `400 Bad Request` with the message
+`The project sharing with group is disabled`.
+
 ### Delete a shared project link in a group
 
 Unshares a project from a specified group. Returns `204` and no content on success.

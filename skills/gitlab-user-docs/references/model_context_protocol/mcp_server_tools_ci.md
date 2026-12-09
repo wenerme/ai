@@ -55,27 +55,19 @@ Examples:
 
 - Get a pipeline:
 
-  ```plaintext
-  Get the status of pipeline 12345 in project gitlab-org/gitlab
-  ```
+  > Get the status of pipeline 12345 in project `gitlab-org/gitlab`
 
 - Get a pipeline's failed jobs:
 
-  ```plaintext
-  Show me the failed jobs in pipeline 12345 for project gitlab-org/gitlab
-  ```
+  > Show me the failed jobs in pipeline 12345 for project `gitlab-org/gitlab`
 
 - Get a pipeline's downstream pipelines:
 
-  ```plaintext
-  Show me the downstream pipelines triggered by pipeline 12345 in project gitlab-org/gitlab
-  ```
+  > Show me the downstream pipelines triggered by pipeline 12345 in project `gitlab-org/gitlab`
 
 - Get the artifacts a pipeline produced:
 
-  ```plaintext
-  List the artifacts of pipeline 12345 in project gitlab-org/gitlab
-  ```
+  > List the artifacts of pipeline 12345 in project `gitlab-org/gitlab`
 
 ## `get_pipeline_jobs`
 
@@ -98,9 +90,7 @@ Retrieves the jobs for a specific GitLab CI/CD pipeline.
 
 Example:
 
-```plaintext
-Show me all jobs in pipeline 12345 for project gitlab-org/gitlab
-```
+> Show me all jobs in pipeline 12345 for project `gitlab-org/gitlab`
 
 ## `get_job`
 
@@ -143,27 +133,19 @@ Examples:
 
 - Get a job's metadata:
 
-  ```plaintext
-  Get the status of job 88 in project gitlab-org/gitlab
-  ```
+  > Get the status of job 88 in project `gitlab-org/gitlab`
 
 - Get a job's log:
 
-  ```plaintext
-  Show me the log output for job 88 in project gitlab-org/gitlab
-  ```
+  > Show me the log output for job 88 in project `gitlab-org/gitlab`
 
 - Get the end of a job's log:
 
-  ```plaintext
-  Show me the last 32 KiB of log output for job 88 in project gitlab-org/gitlab
-  ```
+  > Show me the last 32 KiB of log output for job 88 in project `gitlab-org/gitlab`
 
 - Get a job's artifacts:
 
-  ```plaintext
-  What artifacts did job 88 in project gitlab-org/gitlab produce?
-  ```
+  > What artifacts did job 88 in project `gitlab-org/gitlab` produce?
 
 ## `get_artifact_file`
 
@@ -195,21 +177,15 @@ Examples:
 
 - Read a test report from a job's artifacts:
 
-  ```plaintext
-  Read coverage/index.html from the artifacts of job 88 in project gitlab-org/gitlab
-  ```
+  > Read `coverage/index.html` from the artifacts of job 88 in project `gitlab-org/gitlab`
 
 - Investigate a failed end-to-end test:
 
-  ```plaintext
-  Find the JUnit report in the artifacts of job 88 in gitlab-org/gitlab and summarize the failures
-  ```
+  > Find the JUnit report in the artifacts of job 88 in `gitlab-org/gitlab` and summarize the failures
 
 - Read a report artifact that is not in the archive:
 
-  ```plaintext
-  Read the sast report of job 88 in gitlab-org/gitlab
-  ```
+  > Read the SAST report of job 88 in `gitlab-org/gitlab`
 
 ## `list_pipelines`
 
@@ -236,9 +212,7 @@ The default order (`id`, `desc`) returns pipelines with the highest ID first. ID
 
 Example:
 
-```plaintext
-List all failed pipelines on the main branch for project gitlab-org/gitlab
-```
+> List all failed pipelines on the main branch for project `gitlab-org/gitlab`
 
 ## `list_pipeline_schedules`
 
@@ -257,9 +231,7 @@ The response includes `inputs` only for the schedule owner and users with the Ma
 
 Example:
 
-```plaintext
-List active pipeline schedules for project gitlab-org/gitlab
-```
+> List active pipeline schedules for project `gitlab-org/gitlab`
 
 ## `save_pipeline`
 
@@ -290,33 +262,23 @@ Examples:
 
 - Create a pipeline:
 
-  ```plaintext
-  Create a pipeline on the main branch for project gitlab-org/gitlab
-  ```
+  > Create a pipeline on the main branch for project `gitlab-org/gitlab`
 
 - Create a pipeline for a merge request:
 
-  ```plaintext
-  Create a pipeline for merge request 42 in project gitlab-org/gitlab
-  ```
+  > Create a pipeline for merge request 42 in project `gitlab-org/gitlab`
 
 - Retry a pipeline:
 
-  ```plaintext
-  Retry failed jobs in pipeline 12345 for project gitlab-org/gitlab
-  ```
+  > Retry failed jobs in pipeline 12345 for project `gitlab-org/gitlab`
 
 - Cancel a pipeline:
 
-  ```plaintext
-  Cancel pipeline 12345 in project gitlab-org/gitlab
-  ```
+  > Cancel pipeline 12345 in project `gitlab-org/gitlab`
 
 - Rename a pipeline:
 
-  ```plaintext
-  Rename pipeline 12345 to "Nightly security scan" in project gitlab-org/gitlab
-  ```
+  > Rename pipeline 12345 to "Nightly security scan" in project `gitlab-org/gitlab`
 
 ## `save_pipeline_job`
 
@@ -361,9 +323,7 @@ Returns the following job details:
 
 Example:
 
-```plaintext
-Check job 12345 in project example/my-project, then play it with DEPLOY_ENV set to staging
-```
+> Check job 12345 in project `example/my-project`, then play it with `DEPLOY_ENV` set to staging
 
 ## `delete_pipeline`
 
@@ -393,9 +353,7 @@ instead. To list pipelines, use the [`list_pipelines`](#list_pipelines) tool ins
 
 Example:
 
-```plaintext
-Delete pipeline 12345 in project gitlab-org/gitlab
-```
+> Delete pipeline 12345 in project `gitlab-org/gitlab`
 
 ## `validate_ci_file`
 
@@ -417,9 +375,7 @@ Prerequisites:
 
 Example:
 
-```plaintext
-Check whether this CI/CD configuration is valid for project gitlab-org/gitlab before I commit it
-```
+> Check whether this CI/CD configuration is valid for project `gitlab-org/gitlab` before I commit it
 
 ## `manage_pipeline`
 
@@ -446,6 +402,4 @@ pipeline, use the `delete_pipeline` tool.
 
 Example:
 
-```plaintext
-Rename pipeline 12345 to "My deploy pipeline" in project gitlab-org/gitlab
-```
+> Rename pipeline 12345 to "My deploy pipeline" in project `gitlab-org/gitlab`

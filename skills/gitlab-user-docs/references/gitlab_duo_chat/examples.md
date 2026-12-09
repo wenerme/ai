@@ -10,6 +10,7 @@
 
 - Updated default LLM to Claude Sonnet 4.5 in GitLab 18.6.
 - Access to GitLab Duo Non-Agentic Chat removed for GitLab Duo Core customers on May 21, 2026 as part of GitLab 19.0, with a feature flag named `no_duo_classic_for_duo_core_users`. Enabled by default.
+- Feature flag `no_duo_classic_for_duo_core_users` [removed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276794) in GitLab 19.7.
 
 GitLab Duo Chat can help you perform a variety of tasks, including:
 
@@ -21,7 +22,9 @@ GitLab Duo Chat can help you perform a variety of tasks, including:
 
 The examples on this page, including the [slash commands](#gitlab-duo-chat-slash-commands), are deliberately generic.
 You might receive more useful responses from Chat by asking questions that are specific to your current goal.
-For example, `How does the clean_missing_data function in data_cleaning.py decide which rows to drop?`.
+For example:
+
+> How does the `clean_missing_data` function in `data_cleaning.py` decide which rows to drop?
 
 For additional practical examples, see the [GitLab Duo use cases](../gitlab_duo/use_cases.md).
 
@@ -57,8 +60,8 @@ If you do not have access to Agentic Chat and therefore the GitLab Duo Agent Pla
 
 You can ask questions about how GitLab works. Things like:
 
-- `Explain the concept of a 'fork' in a concise manner.`
-- `Provide step-by-step instructions on how to reset a user's password.`
+- > Explain the concept of a 'fork' in a concise manner.
+- > Provide step-by-step instructions on how to reset a user's password.
 
 GitLab Duo Chat uses the GitLab documentation from the [GitLab repository](https://gitlab.com/gitlab-org/gitlab/-/tree/master/doc) as source.
 
@@ -81,9 +84,12 @@ To keep Chat up to date with the documentation, its knowledge base is updated da
 
 You can ask about a specific GitLab issue. For example:
 
-- `Generate a summary for the issue identified via this link: <link to your issue>`
-- When you are viewing an issue in GitLab, you can ask `Generate a concise summary of the current issue.`
-- `How can I improve the description of <link to your issue> so that readers understand the value and problems to be solved?`
+- > Generate a summary for the issue identified with this link: `<link to your issue>`
+- > How can I improve the description of `<link to your issue>` so that readers understand the value and problems to be solved?
+
+When you are viewing an issue in GitLab, you can ask:
+
+- > Generate a concise summary of the current issue.
 
 > [!note]
 > If the issue contains a large amount of text (more than 40,000 words), GitLab Duo Chat might not be able to consider every word. The AI model has a limit to the amount of input it can process at one time.
@@ -105,9 +111,12 @@ For tips on how GitLab Duo Chat can improve your productivity with issues and ep
 
 You can ask about a specific GitLab epic. For example:
 
-- `Generate a summary for the epic identified via this link: <link to your epic>`
-- When you are viewing an epic in GitLab, you can ask `Generate a concise summary of the opened epic.`
-- `What are the unique use cases raised by commenters in <link to your epic>?`
+- > Generate a summary for the epic identified with this link: `<link to your epic>`
+- > What are the unique use cases raised by commenters in `<link to your epic>`?
+
+When you are viewing an epic in GitLab, you can ask:
+
+- > Generate a concise summary of the opened epic.
 
 > [!note]
 > If the epic contains a large amount of text (more than 40,000 words), GitLab Duo Chat might not be able to consider every word. The AI model has a limit to the amount of input it can process at one time.
@@ -133,10 +142,10 @@ You can ask GitLab about the merge request you're viewing. You can ask about:
 
 While in the merge request, open Chat and type your question. For example:
 
-- `Why was the .vue file changed?`
-- `What do the reviewers say about this merge request?`
-- `How can this merge request be improved?`
-- `Which files and changes should I review first?`
+- > Why was the `.vue` file changed?
+- > What do the reviewers say about this merge request?
+- > How can this merge request be improved?
+- > Which files and changes should I review first?
 
 ## Ask about a specific commit
 
@@ -151,9 +160,12 @@ While in the merge request, open Chat and type your question. For example:
 
 You can ask about a specific GitLab commit. For example:
 
-- `Generate a summary for the commit identified with this link: <link to your commit>`
-- `How can I improve the description of this commit?`
-- When you are viewing a commit in GitLab, you can ask `Generate a summary of the current commit.`
+- > Generate a summary for the commit identified with this link: `<link to your commit>`
+- > How can I improve the description of this commit?
+
+When you are viewing a commit in GitLab, you can ask:
+
+- > Generate a summary of the current commit.
 
 ## Ask about a specific pipeline job
 
@@ -168,10 +180,13 @@ You can ask about a specific GitLab commit. For example:
 
 You can ask about a specific GitLab pipeline job. For example:
 
-- `Generate a summary for the pipeline job identified via this link: <link to your pipeline job>`
-- `Can you suggest ways to fix this failed pipeline job?`
-- `What are the main steps executed in this pipeline job?`
-- When you are viewing a pipeline job in GitLab, you can ask `Generate a summary of the current pipeline job.`
+- > Generate a summary for the pipeline job identified with this link: `<link to your pipeline job>`
+- > Can you suggest ways to fix this failed pipeline job?
+- > What are the main steps executed in this pipeline job?
+
+When you are viewing a pipeline job in GitLab, you can ask:
+
+- > Generate a summary of the current pipeline job.
 
 ## Ask about a specific work item
 
@@ -185,9 +200,12 @@ You can ask about a specific GitLab pipeline job. For example:
 
 You can ask about a specific GitLab work item. For example:
 
-- `Generate a summary for the work item identified via this link: <link to your work item>`
-- When you are viewing a work item in GitLab, you can ask `Generate a concise summary of the current work item.`
-- `How can I improve the description of <link to your work item> so that readers understand the value and problems to be solved?`
+- > Generate a summary for the work item identified with this link: `<link to your work item>`
+- > How can I improve the description of `<link to your work item>` so that readers understand the value and problems to be solved?
+
+When you are viewing a work item in GitLab, you can ask:
+
+- > Generate a concise summary of the current work item.
 
 > [!note]
 > If the work item contains a large amount of text (more than 40,000 words), GitLab Duo Chat might not be able to consider every word. The AI model has a limit to the amount of input it can process at one time.
@@ -215,14 +233,14 @@ You can ask GitLab Duo Chat to explain selected code:
 
 You can also add additional instructions to be considered. For example:
 
-- `/explain the performance`
-- `/explain focus on the algorithm`
-- `/explain the performance gains or losses using this code`
-- `/explain the object inheritance` (classes, object-oriented)
-- `/explain why a static variable is used here` (C++)
-- `/explain how this function would cause a segmentation fault` (C)
-- `/explain how concurrency works in this context` (Go)
-- `/explain how the request reaches the client` (REST API, database)
+- > `/explain` the performance
+- > `/explain` focus on the algorithm
+- > `/explain` the performance gains or losses using this code
+- > `/explain` the object inheritance (classes, object-oriented)
+- > `/explain` why a static variable is used here (C++)
+- > `/explain` how this function would cause a segmentation fault (C)
+- > `/explain` how concurrency works in this context (Go)
+- > `/explain` how the request reaches the client (REST API, database)
 
 For more information, see:
 
@@ -250,19 +268,17 @@ In the GitLab UI, you can also explain code in:
 You can ask GitLab Duo Chat questions about code by pasting that code into
 the Chat window. For example:
 
-```plaintext
-Provide a clear explanation of this Ruby code: def sum(a, b) a + b end.
-Describe what this code does and how it works.
-```
+> Provide a clear explanation of this Ruby code: `def sum(a, b) a + b end`.
+> Describe what this code does and how it works.
 
 You can also ask Chat to generate code. For example:
 
-- `Write a Ruby function that prints 'Hello, World!' when called.`
-- `Develop a JavaScript program that simulates a two-player Tic-Tac-Toe game. Provide both game logic and user interface, if applicable.`
-- `Create a regular expression for parsing IPv4 and IPv6 addresses in Python.`
-- `Generate code for parsing a syslog log file in Java. Use regular expressions when possible, and store the results in a hash map.`
-- `Create a product-consumer example with threads and shared memory in C++. Use atomic locks when possible.`
-- `Generate Rust code for high performance gRPC calls. Provide a source code example for a server and client.`
+- > Write a Ruby function that prints `'Hello, World!'` when called.
+- > Develop a JavaScript program that simulates a two-player Tic-Tac-Toe game. Provide both game logic and user interface, if applicable.
+- > Create a regular expression for parsing IPv4 and IPv6 addresses in Python.
+- > Generate code for parsing a syslog log file in Java. Use regular expressions when possible, and store the results in a hash map.
+- > Create a product-consumer example with threads and shared memory in C++. Use atomic locks when possible.
+- > Generate Rust code for high performance gRPC calls. Provide a source code example for a server and client.
 
 ## Ask follow-up questions
 
@@ -279,13 +295,21 @@ You can ask follow-up questions to delve deeper into the topic or task at hand.
 This helps you get more detailed and precise responses tailored to your specific needs,
 whether it's for further clarification, elaboration, or additional assistance.
 
-A follow-up to the question `Write a Ruby function that prints 'Hello, World!' when called` could be:
+For example, if you ask:
 
-- `Can you also explain how I can call and execute this Ruby function in a typical Ruby environment, such as the command line?`
+> Write a Ruby function that prints `'Hello, World!'` when called
 
-A follow-up to the question `How to start a C# project?` could be:
+A follow-up question could be:
 
-- `Can you also explain how to add a .gitignore and .gitlab-ci.yml file for C#?`
+> Can you also explain how I can call and execute this Ruby function in a typical Ruby environment, such as the command line?
+
+If you ask:
+
+> How to start a C# project?
+
+A follow-up question could be:
+
+> Can you also explain how to add a `.gitignore` and `.gitlab-ci.yml` file for C#?
 
 ## Ask about errors
 
@@ -298,13 +322,17 @@ A follow-up to the question `How to start a C# project?` could be:
 - [Enabled](https://gitlab.com/groups/gitlab-org/-/work_items/15227) for [self-hosted model configuration](../../administration/gitlab_duo_self_hosted/_index.md#self-hosted-ai-gateway-and-llms) as well as the [default GitLab external AI vendor configuration](../../administration/gitlab_duo_self_hosted/_index.md#gitlabcom-ai-gateway-with-default-gitlab-external-vendor-llms) in GitLab 17.9.
 - Changed to include GitLab Duo Core add-on in GitLab 18.0.
 
-Programming languages that require compiling the source code may throw cryptic error messages. Similarly, a script or a web application could throw a stack trace. You can ask GitLab Duo Chat by prefixing the copied error message with, for example, `Explain this error message:`. Add the specific context, like the programming language.
+Programming languages that require compiling the source code may throw cryptic error messages. Similarly, a script or a web application could throw a stack trace. You can ask GitLab Duo Chat by prefixing the copied error message with, for example:
 
-- `Explain this error message in Java: Int and system cannot be resolved to a type`
-- `Explain when this C function would cause a segmentation fault: sqlite3_prepare_v2()`
-- `Explain what would cause this error in Python: ValueError: invalid literal for int()`
-- `Why is "this" undefined in VueJS? Provide common error cases, and explain how to avoid them.`
-- `How to debug a Ruby on Rails stacktrace? Share common strategies and an example exception.`
+> Explain this error message:
+
+Add the specific context, like the programming language:
+
+- > Explain this error message in Java: `Int and system cannot be resolved to a type`
+- > Explain when this C function would cause a segmentation fault: `sqlite3_prepare_v2()`
+- > Explain what would cause this error in Python: `ValueError: invalid literal for int()`
+- > Why is `this` undefined in VueJS? Provide common error cases, and explain how to avoid them.
+- > How to debug a Ruby on Rails stacktrace? Share common strategies and an example exception.
 
 ## Ask about specific files in the IDE
 
@@ -337,8 +365,8 @@ To do this:
 
 For example, if you are developing an e-commerce app, you can add the `cart_service.py` and `checkout_flow.js` files to Chat's context and ask:
 
-- `How does checkout_flow.js interact with cart_service.py? Generate a sequence diagram using Mermaid.`
-- `Can you extend the checkout process by showing products related to the ones in the user's cart? I want to move the checkout logic to the backend before proceeding. Generate the Python backend code and change the frontend code to work with the new backend.`
+- > How does `checkout_flow.js` interact with `cart_service.py`? Generate a sequence diagram using Mermaid.
+- > Can you extend the checkout process by showing products related to the ones in the user's cart? I want to move the checkout logic to the backend before proceeding. Generate the Python backend code and change the frontend code to work with the new backend.
 
 > [!note]
 > You cannot use [Quick Chat](_index.md#in-an-editor-window) to add files or ask questions about files added for Chat's context.
@@ -364,12 +392,19 @@ You can ask GitLab Duo Chat to refactor selected code:
 
 You can include additional instructions to be considered. For example:
 
-- Use a specific coding pattern, for example `/refactor with ActiveRecord` or `/refactor into a class providing static functions`.
-- Use a specific library, for example `/refactor using mysql`.
-- Use a specific function/algorithm, for example `/refactor into a stringstream with multiple lines` in C++.
-- Refactor to a different programming language, for example `/refactor to TypeScript`.
-- Focus on performance, for example `/refactor improving performance`.
-- Focus on potential vulnerabilities, for example `/refactor avoiding memory leaks and exploits`.
+- Use a specific coding pattern, for example:
+  - > `/refactor` with ActiveRecord
+  - > `/refactor` into a class providing static functions
+- Use a specific library, for example:
+  - > `/refactor` using MySQL
+- Use a specific function/algorithm, for example in C++:
+  - > `/refactor` into a stringstream with multiple lines
+- Refactor to a different programming language, for example:
+  - > `/refactor` to TypeScript
+- Focus on performance, for example:
+  - > `/refactor` improving performance
+- Focus on potential vulnerabilities, for example:
+  - > `/refactor` avoiding memory leaks and exploits
 
 `/refactor` uses [Repository X-Ray](../project/repository/code_suggestions/repository_xray.md) to deliver more accurate, context-aware suggestions.
 
@@ -401,11 +436,17 @@ You can ask GitLab Duo Chat to fix selected code:
 
 You can include additional instructions to be considered. For example:
 
-- Focus on grammar and typos, for example, `/fix grammar mistakes and typos`.
-- Focus on a concrete algorithm or problem description, for example, `/fix duplicate database inserts` or `/fix race conditions`.
-- Focus on potential bugs that are not directly visible, for example, `/fix potential bugs`.
-- Focus on code performance problems, for example, `/fix performance problems`.
-- Focus on fixing the build when the code does not compile, for example, `/fix the build`.
+- Focus on grammar and typos, for example:
+  - > `/fix` grammar mistakes and typos
+- Focus on a concrete algorithm or problem description, for example:
+  - > `/fix` duplicate database inserts
+  - > `/fix` race conditions
+- Focus on potential bugs that are not directly visible, for example:
+  - > `/fix` potential bugs
+- Focus on code performance problems, for example:
+  - > `/fix` performance problems
+- Focus on fixing the build when the code does not compile, for example:
+  - > `/fix` the build
 
 `/fix` uses [Repository X-Ray](../project/repository/code_suggestions/repository_xray.md) to deliver more accurate, context-aware suggestions.
 
@@ -430,10 +471,15 @@ You can ask GitLab Duo Chat to create tests for the selected code:
 
 You can include additional instructions to be considered. For example:
 
-- Use a specific test framework, for example `/tests using the Boost.test framework` (C++) or `/tests using Jest` (JavaScript).
-- Focus on extreme test cases, for example `/tests focus on extreme cases, force regression testing`.
-- Focus on performance, for example `/tests focus on performance`.
-- Focus on regressions and potential exploits, for example `/tests focus on regressions and potential exploits`.
+- Use a specific test framework, for example:
+  - > `/tests` using the Boost.test framework (C++)
+  - > `/tests` using Jest (JavaScript)
+- Focus on extreme test cases, for example:
+  - > `/tests` focus on extreme cases, force regression testing
+- Focus on performance, for example:
+  - > `/tests` focus on performance
+- Focus on regressions and potential exploits, for example:
+  - > `/tests` focus on regressions and potential exploits
 
 `/tests` uses [Repository X-Ray](../project/repository/code_suggestions/repository_xray.md) to deliver more accurate, context-aware suggestions.
 
@@ -457,16 +503,20 @@ For more information, see [Use GitLab Duo Chat in VS Code](_index.md#use-gitlab-
 
 You can ask GitLab Duo Chat to create a CI/CD configuration:
 
-- `Create a .gitlab-ci.yml configuration file for testing and building a Ruby on Rails application in a GitLab CI/CD pipeline.`
-- `Create a CI/CD configuration for building and linting a Python application.`
-- `Create a CI/CD configuration to build and test Rust code.`
-- `Create a CI/CD configuration for C++. Use gcc as compiler, and cmake as build tool.`
-- `Create a CI/CD configuration for VueJS. Use npm, and add SAST security scanning.`
-- `Generate a security scanning pipeline configuration, optimized for Java.`
+- > Create a `.gitlab-ci.yml` configuration file for testing and building a Ruby on Rails application in a GitLab CI/CD pipeline.
+- > Create a CI/CD configuration for building and linting a Python application.
+- > Create a CI/CD configuration to build and test Rust code.
+- > Create a CI/CD configuration for C++. Use gcc as compiler, and cmake as build tool.
+- > Create a CI/CD configuration for VueJS. Use npm, and add SAST security scanning.
+- > Generate a security scanning pipeline configuration, optimized for Java.
 
-You can also ask to explain specific job errors by copy-pasting the error message, prefixed with `Explain this CI/CD job error message, in the context of <language>:`:
+You can also ask to explain specific job errors by copy-pasting the error message, prefixed with:
 
-- `Explain this CI/CD job error message in the context of a Go project: build.sh: line 14: go command not found`
+> Explain this CI/CD job error message, in the context of `<language>`:
+
+For example:
+
+> Explain this CI/CD job error message in the context of a Go project: `build.sh: line 14: go command not found`
 
 Alternatively, you can use GitLab Duo Root Cause Analysis to [troubleshoot failed CI/CD jobs](#troubleshoot-failed-cicd-jobs-with-root-cause-analysis).
 

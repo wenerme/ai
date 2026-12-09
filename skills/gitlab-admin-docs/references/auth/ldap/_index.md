@@ -1358,7 +1358,7 @@ You can find more details on the expected behavior of user updates in our [LDAP 
 
 ## Google Secure LDAP
 
-[Google Cloud Identity](https://cloud.google.com/identity/) provides a Secure
+[Google Cloud Identity](https://docs.cloud.google.com/identity/docs) provides a Secure
 LDAP service that can be configured with GitLab for authentication and group sync.
 See [Google Secure LDAP](google_secure_ldap.md) for detailed configuration instructions.
 

@@ -12,6 +12,7 @@
 - Work item status change triggers, and workplan support when you assign the flow, [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/633027) in GitLab 19.6.
 - Work item labels and milestone on the merge request [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/636766) in GitLab 19.7.
 - Merge request that closes the work item [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/642283) in GitLab 19.7.
+- Workplan support when you mention the flow on a work item [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/638204) in GitLab 19.7.
 
 The Developer Flow helps you work more efficiently across issues and merge requests.
 You can use the Developer Flow to:
@@ -78,15 +79,19 @@ Depending on the issue or merge request content and the amount of context you pr
 
 For example:
 
-```plaintext
-@duo-developer-<namespace> research approaches for implementing pagination
-on the /users endpoint, then create a draft MR with the most
-promising approach.
-```
+> `@duo-developer-<namespace>` research approaches for implementing pagination
+> on the `/users` endpoint, then create a draft MR with the most
+> promising approach.
 
 The Developer Flow responds with a link to its session.
 
 Alternatively, to monitor progress, in the left sidebar, select **AI** > **Sessions**.
+
+When you mention the flow on a work item that has a workplan,
+the flow gets the workplan.
+If you ask the flow to implement the work item, it follows the workplan.
+For any other request, it uses the workplan only as context.
+Mentions on merge requests do not include a workplan.
 
 ### Generate a merge request from an issue
 
@@ -261,11 +266,11 @@ The same practices that help a human collaborator apply here:
 When you mention Duo Developer in a discussion, tell it exactly
 what you want it to do. For example:
 
-- "Create a draft merge request that implements pagination for the `/api/users` endpoint."
-- "Address the review feedback on this merge request."
-- "Split the logging changes into a separate merge request."
-- "Research approaches for migrating this service to gRPC and post your findings here."
-- "There are merge conflicts on this merge request. Please resolve them."
+- > Create a draft merge request that implements pagination for the `/api/users` endpoint.
+- > Address the review feedback on this merge request.
+- > Split the logging changes into a separate merge request.
+- > Research approaches for migrating this service to gRPC and post your findings here.
+- > There are merge conflicts on this merge request. Please resolve them.
 
 Without explicit instructions, the flow chooses its own approach,
 which might not match your expectations.
@@ -310,38 +315,30 @@ Add query parameters for per page size limit (default 5, max 20).
 After reviewing a merge request, you can mention the Developer Flow
 to address your feedback. For example, in a review comment on a specific line:
 
-```plaintext
-@duo-developer-<namespace> move this validation logic into the `BaseService` class
-in `app/services/base_service.rb` instead of duplicating it here.
-```
+> `@duo-developer-<namespace>` move this validation logic into the `BaseService` class
+> in `app/services/base_service.rb` instead of duplicating it here.
 
 You can also submit a full review and then mention the Developer Flow
 to address all open threads:
 
-```plaintext
-@duo-developer-<namespace> please address the review feedback on this MR.
-```
+> `@duo-developer-<namespace>` please address the review feedback on this MR.
 
 ### Split a merge request
 
 If a merge request has grown too large, you can ask the Developer Flow
 to extract part of it into a separate merge request:
 
-```plaintext
-@duo-developer-<namespace> the logging changes in this MR are out of scope.
-Split them into a separate MR.
-```
+> `@duo-developer-<namespace>` the logging changes in this MR are out of scope.
+> Split them into a separate MR.
 
 ### Research an implementation approach
 
 You can ask the Developer Flow to investigate a problem and report back
 before making any changes:
 
-```plaintext
-@duo-developer-<namespace> research whether the `PUT /api/users` endpoint also needs
-rate limiting like we added to the `POST /api/users` endpoint.
-Post your findings here.
-```
+> `@duo-developer-<namespace>` research whether the `PUT /api/users` endpoint also needs
+> rate limiting like we added to the `POST /api/users` endpoint.
+> Post your findings here.
 
 ### Use images as context
 
@@ -351,21 +348,15 @@ Name the image in your prompt.
 
 You can ask the Developer Flow to fix a UI bug shown in a screenshot attached to an issue:
 
-```plaintext
-Look at the screenshot attached to issue 1234 and fix the alignment bug it shows.
-```
+> Look at the screenshot attached to issue 1234 and fix the alignment bug it shows.
 
 You can ask the Developer Flow to explain an architecture diagram:
 
-```plaintext
-Read docs/architecture.png, explain the data flow, and identify any single points of failure.
-```
+> Read `docs/architecture.png`, explain the data flow, and identify any single points of failure.
 
 You can ask the Developer Flow to turn a whiteboard photo into a design document:
 
-```plaintext
-Read whiteboard.jpg and turn it into a design document in docs/design.md.
-```
+> Read `whiteboard.jpg` and turn it into a design document in `docs/design.md`.
 
 ### Use the Developer Flow in Agentic Chat
 
@@ -373,8 +364,8 @@ You can use the Developer Flow in an Agentic Chat conversation to
 complete different tasks:
 
 - To accomplish a coding goal, you can enter the following:
-  - `Use the developer flow to resolve this code review feedback.`
-  - `Use the developer flow to update this dependency.`
+  - > Use the developer flow to resolve this code review feedback.
+  - > Use the developer flow to update this dependency.
 - To resolve an issue by opening a merge request, you can enter the following:
-  - `Resolve this issue.`
-  - `Open a merge request to resolve this issue.`
+  - > Resolve this issue.
+  - > Open a merge request to resolve this issue.

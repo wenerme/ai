@@ -373,6 +373,18 @@ Example response:
 }
 ```
 
+On Premium and Ultimate, when adding a single user, if the group's `membership_lock` setting or an
+instance-wide LDAP or SAML membership lock blocks the addition, the request returns
+[`405 Method Not Allowed`](rest/troubleshooting.md#status-codes) with this response:
+
+```json
+{
+  "message": "Members cannot be added because membership is locked"
+}
+```
+
+The instance-wide lock exempts administrators and service accounts added by users who can manage them.
+
 > [!note]
 > If [administrator approval for role promotions](../administration/settings/sign_up_restrictions.md#turn-on-administrator-approval-for-role-promotions) is turned on, membership requests that promote existing users into a billable role require administrator approval.
 

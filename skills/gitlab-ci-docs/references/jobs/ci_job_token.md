@@ -588,12 +588,17 @@ If you cannot upgrade Git, configure the group to use the
 
 #### Job token rejected after the instance token prefix changes
 
-If an administrator changes or removes a configured instance token prefix while jobs are
-running, GitLab rejects the JWT format job tokens of those jobs. Legacy format job tokens
-are not affected. For more information, see
+In GitLab 19.6 and earlier, GitLab rejects JWT format job tokens of running jobs if an administrator
+changes or removes the instance token prefix.
+The same happens if an administrator turns off the `custom_prefix_for_all_token_types` feature flag.
+Legacy format job tokens are not affected.
+For more information, see
 [issue 636985](https://gitlab.com/gitlab-org/gitlab/-/issues/636985).
 
-To avoid this issue, change the instance token prefix when no jobs are running.
+To avoid this issue, upgrade to GitLab 19.7 or later.
+In GitLab 19.6 and earlier, change the instance token prefix or turn off the feature flag
+only when no jobs are running.
+In GitLab 19.7 and later, the issue still occurs if the previous instance token prefix contains a hyphen.
 
 #### Error: `403 Forbidden` in long-running jobs
 

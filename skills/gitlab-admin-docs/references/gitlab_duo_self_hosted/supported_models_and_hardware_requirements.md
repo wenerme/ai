@@ -54,8 +54,8 @@ Any models supported on GitLab.com should also work on GitLab Duo Self-Hosted.
 | Claude 5 | [Claude Haiku 5.5](https://www.anthropic.com/claude-haiku-5-5) | Claude |  Full functionality |  Full functionality |  Full functionality |  Full functionality |
 | GLM | [GLM-5.1-FP8](https://huggingface.co/zai-org/GLM-5.1-FP8) | General |  Limited functionality |  Limited functionality |  Full functionality |  Full functionality |
 | GLM | [GLM-5.3](https://huggingface.co/zai-org/GLM-5.3) | General |  Limited functionality |  Limited functionality |  Full functionality |  Full functionality |
-| GPT | [GPT-5.1](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure?view=foundry-classic&pivots=azure-openai&tabs=global-standard-aoai%2Cglobal-standard#gpt-51) | GPT |  Full functionality |  Full functionality |  Full functionality |  Full functionality |
-| GPT | [GPT-5.2](https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/models-sold-directly-by-azure?view=foundry-classic&pivots=azure-openai&tabs=global-standard-aoai%2Cglobal-standard#gpt-52) | GPT |  Full functionality |  Full functionality |  Full functionality |  Full functionality |
+| GPT | [GPT-5.1](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure?view=foundry-classic&pivots=azure-openai&tabs=global-standard-aoai%2Cglobal-standard#gpt-51) | GPT |  Full functionality |  Full functionality |  Full functionality |  Full functionality |
+| GPT | [GPT-5.2](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure?view=foundry-classic&pivots=azure-openai&tabs=global-standard-aoai%2Cglobal-standard#gpt-52) | GPT |  Full functionality |  Full functionality |  Full functionality |  Full functionality |
 | GPT | [GPT-5.5](https://developers.openai.com/api/docs/models/gpt-5.5) | GPT |  Full functionality |  Full functionality |  Full functionality |  Full functionality |
 | GPT | [GPT-5.6 Luna](https://developers.openai.com/api/docs/models/gpt-5.6-luna) | GPT |  Full functionality |  Full functionality |  Full functionality |  Full functionality |
 | GPT | [GPT-5.6 Terra](https://developers.openai.com/api/docs/models/gpt-5.6-terra) | GPT |  Full functionality |  Full functionality |  Full functionality |  Full functionality |
@@ -131,6 +131,16 @@ such as Llama 3, Mixtral, and Codestral.
 GitLab does not test Code Review Flow with every model family, so reviews might fail or return low-quality findings.
 Models with limited functionality for GitLab Duo Agent Platform in the [supported models table](#supported-models)
 do not receive GitLab support for Code Review Flow.
+
+Code Review Flow uses the **Agentic Code Review** model setting.
+After you [turn on self-hosted beta models and features](configure_duo_features.md#turn-on-self-hosted-beta-models-and-features),
+you can select separate models for Lite and Standard reviews.
+GitLab has not tested Standard reviews with self-hosted models.
+
+To use a self-hosted model for [Standard reviews](../../user/duo_agent_platform/flows/foundational_flows/code_review/_index.md#review-level), select one for them.
+They do not default to the model you select for Lite reviews.
+Without a self-hosted model, Standard reviews use a GitLab-managed model with an online license, and fail with an offline license.
+If you select , Standard reviews fail with any license.
 
 Code Review Flow requires a model endpoint that supports [tool calling](#tool-calling-requirements).
 

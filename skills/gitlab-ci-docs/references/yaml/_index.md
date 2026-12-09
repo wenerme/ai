@@ -2285,6 +2285,11 @@ If the commit history changes for these files, a new cache key is computed and a
 - The cache `key` is a SHA computed from the most recent commit for each specified file.
 - If a file doesn't exist, it's ignored in the key calculation.
 - If none of the specified files exist, the fallback key is `default`.
+- Paths use the [path pattern syntax of Git](https://git-scm.com/docs/gitglossary#def_pathspec),
+  not the wildcard patterns that [`cache:key:files`](#cachekeyfiles) uses.
+  In Git path patterns, `*` also matches `/`.
+  For example, `*.lock` matches `.lock` files in all directories,
+  and `**/package.json` does not match a `package.json` file in the root directory.
 - Cannot be used together with [`cache:key:files`](#cachekeyfiles) in the same cache configuration.
 
 ---
@@ -4243,6 +4248,9 @@ Use `needs:parallel:matrix` to execute jobs out-of-order depending on paralleliz
 
 - The identifiers and values must be selected from the identifiers and values defined in the `parallel:matrix` job.
 - You can use [matrix expressions](matrix_expressions.md).
+- If the needed job uses an [alias](#parallelmatrix), you can reference the matrix value
+  by either its full value or its alias. `needs:parallel:matrix` does not support the
+  `value`/`alias` hash form.
 
 **Example of `needs:parallel:matrix`**:
 
@@ -4548,6 +4556,8 @@ This example creates 5 jobs that run in parallel, named `test 1/5` to `test 5/5`
 
 #### `parallel:matrix`
 
+- Matrix value aliases [introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/285853) in GitLab 19.7 [with a flag](../../administration/feature_flags/_index.md) named `ci_parallel_matrix_value_alias`. Disabled by default.
+
 Use `parallel:matrix` to run a job multiple times in parallel in a single pipeline,
 but with different variable values for each instance of the job.
 
@@ -4558,7 +4568,8 @@ Multiple runners must exist, or a single runner must be configured to run multip
 **Supported values**: An array of hashes of variables:
 
 - The matrix identifiers, which become the variable names, can use only numbers, letters, and underscores (`_`).
-- The values must be either a string, or an array of strings.
+- Each value must be a string, a hash with `value` and `alias` keys, or an array of these.
+  Use an alias to shorten the generated job name while keeping the full value in the CI/CD variable.
 - The number of permutations cannot exceed 200.
 
 **Example of `parallel:matrix`**:
@@ -4591,11 +4602,37 @@ for `PROVIDER` and `STACK`:
 - `deploystacks: [vultr, data]`
 - `deploystacks: [vultr, processing]`
 
+**Example of `parallel:matrix` with value aliases**:
+
+```yaml
+build:
+  stage: build
+  script:
+    - bin/build
+  parallel:
+    matrix:
+      - OS: [ubuntu, alpine]
+        IMAGE:
+          - value: registry.example.com/builder-u20:0.0.3
+            alias: u20
+          - registry.example.com/builder-u22:0.0.1
+```
+
+The example generates 4 parallel `build` jobs. The `u20` alias replaces
+the matching value in the generated job names, but the `IMAGE` CI/CD variable
+still contains the full value in each job:
+
+- `build: [ubuntu, u20]`
+- `build: [ubuntu, registry.example.com/builder-u22:0.0.1]`
+- `build: [alpine, u20]`
+- `build: [alpine, registry.example.com/builder-u22:0.0.1]`
+
 **Additional details**:
 
 - `parallel:matrix` jobs add the matrix values to the job names to differentiate
   the jobs from each other. However, long values can cause job names to exceed the
   255-character limit. For more information, see [epic 11791](https://gitlab.com/groups/gitlab-org/-/work_items/11791).
+  Use `value` and `alias` to keep the job name short while the CI/CD variable keeps the full value.
 - Matrix variable values are available as CI/CD variables in [`rules:if`](#rulesif) expressions.
   For more information, see [Use matrix variables in `rules:if`](../jobs/job_control.md#use-matrix-variables-in-rulesif).
 - You cannot create multiple matrix configurations with the same values but different names.
@@ -4614,6 +4651,10 @@ for `PROVIDER` and `STACK`:
         - OS2: [ubuntu]
           PROVIDER: [aws, gcp]
   ```
+
+- When you use aliases, the generated job names must still be unique.
+  If two matrix entries resolve to the same combination of values and aliases,
+  the pipeline fails with a `generates duplicate job names` error.
 
 **Related topics**:
 
@@ -5918,7 +5959,7 @@ Use `secrets` to specify [CI/CD secrets](../secrets/_index.md) to:
 
 #### `secrets:vault`
 
-Use `secrets:vault` to specify secrets provided by a [HashiCorp Vault](https://www.vaultproject.io/).
+Use `secrets:vault` to specify secrets provided by a [HashiCorp Vault](https://developer.hashicorp.com/vault).
 
 **Keyword type**: Job keyword. You can use it only as part of a job.
 

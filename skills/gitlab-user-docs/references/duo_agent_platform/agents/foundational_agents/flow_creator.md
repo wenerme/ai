@@ -52,15 +52,15 @@ To use the Flow Creator in the GitLab UI:
 ## Example prompts
 
 - Create a flow:
-  - "Create a flow that summarizes an issue when I am assigned to it."
-  - "Create a flow that adds a label to new issues based on the issue description."
-  - "Create a flow that asks me for approval before it comments on a merge request."
+  - > Create a flow that summarizes an issue when I am assigned to it.
+  - > Create a flow that adds a label to new issues based on the issue description.
+  - > Create a flow that asks me for approval before it comments on a merge request.
 - Debug a flow:
-  - "Why does this flow configuration fail validation? `<flow YAML>`"
-  - "This flow never stops running. What is wrong with it? `<flow YAML>`"
+  - > Why does this flow configuration fail validation? `<flow YAML>`
+  - > This flow never stops running. What is wrong with it? `<flow YAML>`
 - Understand how flows work:
-  - "How do I pass the branch name into my flow?"
-  - "Which component do I use to ask the user for input in the middle of a flow?"
+  - > How do I pass the branch name into my flow?
+  - > Which component do I use to ask the user for input in the middle of a flow?
 
 ## Known issues
 

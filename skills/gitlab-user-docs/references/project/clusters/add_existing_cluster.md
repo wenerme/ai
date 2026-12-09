@@ -50,7 +50,7 @@ To add an existing EKS cluster, you need:
 To add an existing GKE cluster, you need:
 
 - The `container.clusterRoleBindings.create` permission to create a cluster
-  role binding. You can follow the [Google Cloud documentation](https://cloud.google.com/iam/docs/granting-changing-revoking-access)
+  role binding. You can follow the [Google Cloud documentation](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access)
   to grant access.
 
 ## How to add an existing cluster

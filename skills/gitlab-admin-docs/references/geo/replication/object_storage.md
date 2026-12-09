@@ -108,7 +108,7 @@ have automatic replication between the bucket used by the primary site and
 the bucket used by secondary sites.
 
 If you are using Google Cloud Storage, consider using
-[Multi-Regional Storage](https://cloud.google.com/storage/docs/storage-classes#multi-regional).
+[Multi-Regional Storage](https://docs.cloud.google.com/storage/docs/locations#location-mr).
 Or you can use the [Storage Transfer Service](https://docs.cloud.google.com/storage-transfer/docs/overview),
 although this only supports daily synchronization.
 

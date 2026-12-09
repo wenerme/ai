@@ -138,7 +138,10 @@ To trigger a flow from Chat:
 1. On the GitLab Duo sidebar, open a new or existing Chat conversation.
 1. In the Chat message box, enter `/` at the start of your message.
 1. In the **Flows** section, select a flow. The command is the flow name in slug format, with a `/flow:` prefix. For example, a flow named `Security scanner` becomes `/flow:security-scanner`. If two flows in a project have names that produce the same command, a numeric ID is appended to the second command.
-1. Optional. After the command, enter the goal for the flow. For example, `/flow:security-scanner check the auth module`.
+1. Optional. After the command, enter the goal for the flow. For example:
+
+   > `/flow:security-scanner` check the auth module
+
 1. Press <kbd>Enter</kbd> or select **Send**.
 
 #### Start a long-running task with the `/goal` command
@@ -179,9 +182,7 @@ To start a long-running task:
    A **Goal** label appears in the message box.
 1. Describe what you want done. For example:
 
-   ```plaintext
-   Fix the failing tests in spec/models/user_spec.rb
-   ```
+   > Fix the failing tests in `spec/models/user_spec.rb`
 
 1. Press <kbd>Enter</kbd> or select **Send**.
 
@@ -529,6 +530,7 @@ After you create a conversation with an agent:
 - Instance setting to allow file attachments [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269169) in GitLab 19.6.
 - Group setting to allow file attachments [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268362) in GitLab 19.6.
 - Instance and group settings to allow file attachments [turned on by default](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276527) in GitLab 19.7.
+- [Enabled on GitLab.com, GitLab Self-Managed, and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278535) in GitLab 19.7.
 
 > [!flag]
 > The availability of this feature is controlled by a feature flag.
@@ -539,6 +541,13 @@ For example, you can attach a screenshot of an error message or a UI design.
 
 Chat sends your images and message to the model provider.
 Do not attach images that contain sensitive information.
+
+GitLab stores the images you attach with the conversation, so they still show after you reload the page.
+GitLab deletes them when the conversation is deleted or archived.
+
+[Geo](../../administration/geo/_index.md) does not replicate attached images to secondary sites.
+After a failover, images attached before the failover do not show.
+For more information, see [issue 639618](https://gitlab.com/gitlab-org/gitlab/-/work_items/639618).
 
 ### Supported formats and limits
 
@@ -556,6 +565,8 @@ These restrictions also apply:
 - Chat does not support other file types, like PDF, GIF, and HEIC.
 - You can attach images only in the GitLab UI, not in editor extensions.
 - Because of the total size limit, a message cannot contain five images of the maximum size.
+- Chat sends an image to the model only with the message you attach it to.
+  To ask about the image in a later message, attach it again.
 
 ### Allow file attachments for an instance
 

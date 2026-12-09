@@ -92,7 +92,7 @@ For information about configuring DAST for a specific application or environment
 After you configure DAST for a single project, you can extend the configuration to other projects:
 
 - Take care if your pipeline is configured to deploy to the same web server in each run. Running a DAST scan while a server is being updated leads to inaccurate and non-deterministic results.
-- Configure runners to use the [always pull policy](https://docs.gitlab.com/runner/executors/docker/#using-the-always-pull-policy) to run the latest versions of the analyzers.
+- Configure runners to use the [always pull policy](https://docs.gitlab.com/runner/executors/docker/#set-the-always-pull-policy) to run the latest versions of the analyzers.
 - By default, DAST downloads all artifacts defined by previous jobs in the pipeline. If
   your DAST job does not rely on `environment_url.txt` to define the URL under test or any other files created
   in previous jobs, you shouldn't download artifacts. To avoid downloading

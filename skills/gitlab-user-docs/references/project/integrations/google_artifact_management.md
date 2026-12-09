@@ -18,7 +18,7 @@ After you connect the Google Artifact Registry to your project, you can view, pu
 Prerequisites:
 
 - You must have the Maintainer or Owner role for the GitLab project.
-- You must have the [permissions needed](https://cloud.google.com/iam/docs/granting-changing-revoking-access#required-permissions) to manage access to the Google Cloud project with the Artifact Registry repository.
+- You must have the [permissions needed](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access#required-permissions) to manage access to the Google Cloud project with the Artifact Registry repository.
 - A [workload identity federation](../../../integration/google_cloud_iam.md) (WLIF) pool and provider must be configured to authenticate to Google Cloud.
 - A [Google Artifact Registry repository](https://docs.cloud.google.com/artifact-registry/docs/repositories) with the following configuration:
   - [Docker](https://docs.cloud.google.com/artifact-registry/docs/supported-formats) format.
@@ -31,7 +31,7 @@ To connect a Google Artifact Registry repository to a GitLab project:
 1. Select **Google Artifact Management**.
 1. Under **Enable integration**, select the **Active** checkbox.
 1. Complete the fields:
-   - **Google Cloud project ID**: The [Google Cloud project ID](https://cloud.google.com/resource-manager/docs/creating-managing-projects#identifying_projects) where the Artifact Registry repository is located.
+   - **Google Cloud project ID**: The [Google Cloud project ID](https://docs.cloud.google.com/resource-manager/docs/creating-managing-projects#identifiers) where the Artifact Registry repository is located.
    - **Repository name**: The name of the Artifact Registry repository.
    - **Repository location**: The [Google Cloud location](https://cloud.google.com/about/locations) of the Artifact Registry repository.
 1. Follow the onscreen instructions to set up the Google Cloud Identity and Access Management (IAM) policies. For more information about the types of policies, see [IAM policies](#iam-policies).
@@ -50,7 +50,7 @@ To view the list of images in the connected Artifact Registry repository in the 
 1. In the top bar, select **Search or go to** and find your project.
 1. In the left sidebar, select **Deploy** > **Google Artifact Registry**.
 1. To view the image details, select an image.
-1. To view the image in the Google Cloud console, select **Open in Google Cloud**. You must have the [required permissions](https://cloud.google.com/artifact-registry/docs/repositories/list-repos#required_roles) to view that Artifact Registry repository.
+1. To view the image in the Google Cloud console, select **Open in Google Cloud**. You must have the [required permissions](https://docs.cloud.google.com/artifact-registry/docs/repositories/list-repos#required_roles) to view that Artifact Registry repository.
 
 ## CI/CD
 
@@ -81,14 +81,14 @@ Your Google Cloud project must have specific IAM policies to use the Google Arti
 When you [set up this integration](#set-up-the-google-artifact-registry-in-a-gitlab-project), on-screen instructions
 provide the steps to create the following IAM policies in your Google Cloud project:
 
-- Grant [Artifact Registry Reader](https://cloud.google.com/iam/docs/understanding-roles#artifactregistry.reader) role to GitLab project members with [Guest](../../permissions.md#roles) role or above.
-- Grant [Artifact Registry Writer](https://cloud.google.com/iam/docs/understanding-roles#artifactregistry.writer) role to GitLab project members with [Developer](../../permissions.md#roles) role or above.
+- Grant [Artifact Registry Reader](https://docs.cloud.google.com/iam/docs/roles-permissions/artifactregistry#artifactregistry.reader) role to GitLab project members with [Guest](../../permissions.md#roles) role or above.
+- Grant [Artifact Registry Writer](https://docs.cloud.google.com/iam/docs/roles-permissions/artifactregistry#artifactregistry.writer) role to GitLab project members with [Developer](../../permissions.md#roles) role or above.
 
 To create these IAM policies manually, use the following `gcloud` commands. Replace these values:
 
-- `<your_google_cloud_project_id>` with the [ID](https://cloud.google.com/resource-manager/docs/creating-managing-projects#identifying_projects) of the Google Cloud project where the Artifact Registry repository is located.
+- `<your_google_cloud_project_id>` with the [ID](https://docs.cloud.google.com/resource-manager/docs/creating-managing-projects#identifiers) of the Google Cloud project where the Artifact Registry repository is located.
 - `<your_workload_identity_pool_id>` with the ID of the workload identity pool. This is the same value used for the [Google Cloud IAM integration](../../../integration/google_cloud_iam.md).
-- `<your_google_cloud_project_number>` with the [number](https://cloud.google.com/resource-manager/docs/creating-managing-projects#identifying_projects) of the Google Cloud project where the workload identity pool is located. This is the same value used for the [Google Cloud IAM integration](../../../integration/google_cloud_iam.md).
+- `<your_google_cloud_project_number>` with the [number](https://docs.cloud.google.com/resource-manager/docs/creating-managing-projects#identifiers) of the Google Cloud project where the workload identity pool is located. This is the same value used for the [Google Cloud IAM integration](../../../integration/google_cloud_iam.md).
 
 ```shell
 gcloud projects add-iam-policy-binding '<your_google_cloud_project_id>' \
@@ -132,7 +132,7 @@ list-images:
 
 #### Pull an image with Docker
 
-The following example shows how to set up authentication for Docker with the [standalone Docker credential helper](https://cloud.google.com/artifact-registry/docs/docker/authentication#standalone-helper) provided by Google.
+The following example shows how to set up authentication for Docker with the [standalone Docker credential helper](https://docs.cloud.google.com/artifact-registry/docs/docker/authentication#standalone-helper) provided by Google.
 
 ```yaml
 pull-image:
@@ -175,7 +175,7 @@ Using the `upload-artifact-registry` component simplifies copying images to Arti
 
 #### Copy an image by using Docker
 
-In the following example, the `gcloud` CLI is used to set up the Docker authentication, as an alternative to the [standalone Docker credential helper](https://cloud.google.com/artifact-registry/docs/docker/authentication#standalone-helper).
+In the following example, the `gcloud` CLI is used to set up the Docker authentication, as an alternative to the [standalone Docker credential helper](https://docs.cloud.google.com/artifact-registry/docs/docker/authentication#standalone-helper).
 
 ```yaml
 copy-image:

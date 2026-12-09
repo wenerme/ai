@@ -20,17 +20,15 @@ Select code, generate tests, and refine coverage by using GitLab Duo Chat and Co
 
 Select the function or class you want to test, then use GitLab Duo Chat to generate tests.
 
-```plaintext
-Generate tests for the selected [function_name/ClassName] by using [test_framework]:
-
-1. Include test cases for normal operation
-2. Add edge cases and error conditions
-3. Test boundary values and invalid inputs
-4. Follow [testing_conventions] for our project
-5. Include setup and teardown if needed
-
-Make the tests comprehensive but readable.
-```
+> Generate tests for the selected `[function_name/ClassName]` by using `[test_framework]`:
+>
+> 1. Include test cases for normal operation
+> 1. Add edge cases and error conditions
+> 1. Test boundary values and invalid inputs
+> 1. Follow `[testing_conventions]` for our project
+> 1. Include setup and teardown if needed
+>
+> Make the tests comprehensive but readable.
 
 Expected outcome: Complete test file with multiple test cases covering different scenarios.
 
@@ -38,15 +36,14 @@ Expected outcome: Complete test file with multiple test cases covering different
 
 Review the generated tests and ask for specific improvements.
 
-```plaintext
-Review the generated tests and:
-1. Add any missing edge cases for [specific_functionality]
-2. Improve test names to be more descriptive
-3. Add comments explaining complex test scenarios
-4. Ensure tests follow [specific_style_guide]
-
-Focus on making tests maintainable and clear.
-```
+> Review the generated tests and:
+>
+> 1. Add any missing edge cases for `[specific_functionality]`
+> 1. Improve test names to be more descriptive
+> 1. Add comments explaining complex test scenarios
+> 1. Ensure tests follow `[specific_style_guide]`
+>
+> Focus on making tests maintainable and clear.
 
 Expected outcome: Polished test file with clear, comprehensive coverage.
 

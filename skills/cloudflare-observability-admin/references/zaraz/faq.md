@@ -151,6 +151,14 @@ gtag("event", "conversion", {
 
 The Conversion ID is the first part of `send_to` parameter, without the `AW-`. In the above example it would be `123456789`. The Conversion Label is the second part of the `send_to` parameter, therefore `AbC-D_efG-h12_34-567` in the above example. When setting up your Google Ads conversions through Zaraz, take the information from the original scripts you were asked to implement.
 
+### Real User Monitoring
+
+#### How do I switch RUM from Zaraz back to Web Analytics?
+
+First, [disable the Cloudflare Real User Monitoring tool in Zaraz](https://developers.cloudflare.com/zaraz/custom-actions/edit-tools-and-actions/#enable-or-disable-a-tool). If you use [Preview & Publish Workflow](https://developers.cloudflare.com/zaraz/history/preview-mode/), select **Publish** to make that change live before switching modes in Web Analytics. This prevents both loaders from running at the same time.
+
+In **Web Analytics** > **Manage site**, select **Enable** or **Enable, excluding visitor data in the EU (EEA, GB, CH)**, then select **Update**. Web Analytics injects the beacon independently of Zaraz consent settings.
+
 ### Custom HTML
 
 #### Can I use Google Tag Manager together with Zaraz?
@@ -196,5 +204,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/zaraz/faq/#page","headline":"FAQ","description":"Answers to common questions about Cloudflare Zaraz.","url":"https://developers.cloudflare.com/zaraz/faq/","inLanguage":"en","image":"https://developers.cloudflare.com/zaraz/faq/og.png?v=77364ec97d841f15","dateModified":"2026-04-16","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/zaraz/faq/#page","headline":"FAQ","description":"Answers to common questions about Cloudflare Zaraz.","url":"https://developers.cloudflare.com/zaraz/faq/","inLanguage":"en","image":"https://developers.cloudflare.com/zaraz/faq/og.png?v=77364ec97d841f15","dateModified":"2026-12-09","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

@@ -154,7 +154,7 @@ az role assignment create --assignee $appId --role Reader --scope /subscriptions
 You can find your subscription ID in:
 
 - The [Azure Portal](https://learn.microsoft.com/en-us/azure/azure-portal/get-subscription-tenant-id#find-your-azure-subscription).
-- The [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/manage-azure-subscriptions-azure-cli#get-the-active-subscription).
+- The [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/manage-azure-subscriptions-azure-cli?view=azure-cli-latest#get-subscription-information).
 
 The previous command grants read-only permissions to the entire subscription. For more information on applying the principle of least privilege in the context of your organization, read [Best practices for Entra ID roles](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/best-practices).
 

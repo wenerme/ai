@@ -60,6 +60,11 @@ To add a custom domain for a group:
    - **Certificate**: Select a certificate option:
      - If you do not have or do not want to use an SSL/TLS certificate, select
        **Automatic certificate management using Let's Encrypt**.
+       Let's Encrypt can issue a certificate only if the domain points to GitLab Pages.
+       Otherwise, the certificate request fails.
+       Users with the Maintainer or Owner role for the linked project might get a failure email.
+       The failure does not affect domain verification.
+       For more information, see [issue 416152](https://gitlab.com/gitlab-org/gitlab/-/issues/416152).
      - If you want to provide your own SSL/TLS certificate, select
        **Manually enter certificate information**.
 
@@ -109,6 +114,19 @@ From here, you can:
 - View the TXT verification entry.
 - Retry verification.
 - Edit the certificate settings.
+
+You cannot edit a certificate that you entered manually.
+To replace the certificate, use the [Pages domains API](../../api/pages_domains.md#update-pages-domain)
+to update the domain in the linked project with the new certificate and key.
+You must have the Maintainer or Owner role for the linked project.
+
+On GitLab.com, projects force HTTPS for GitLab Pages by default.
+If the linked project does not force HTTPS, you can also replace the certificate in the UI:
+
+1. Next to the certificate, select .
+1. When prompted, select .
+1. Enter the new certificate and key.
+1. Select .
 
 ### Delete group domains
 
@@ -181,9 +199,8 @@ reduce the security footprint of your users.
 - [Disable SSH Keys](../ssh_advanced.md#disable-ssh-keys-for-enterprise-users).
 - [Disable two-factor authentication](../../security/two_factor_authentication.md#enterprise-users).
 
-Before you disable password authentication, consider adding a user with the Owner role who is
-not an enterprise user of the group. This user can still sign in if your identity provider becomes
-unavailable.
+Before you disable password authentication, [set up emergency access](../group/saml_sso/_index.md#set-up-emergency-access-to-group-settings)
+so you can still change the SAML SSO settings if your identity provider becomes unavailable.
 
 ### Restrict personal snippets
 
@@ -362,6 +379,28 @@ To enable the Extension Marketplace for enterprise users:
 If a user does not have an **Enterprise** badge, a group Owner cannot disable or reset 2FA for their
 account. Instead, the Owner should tell the enterprise user to consider available
 [recovery options](../profile/account/two_factor_authentication_troubleshooting.md#recovery-options-and-2fa-reset).
+
+### Error: `Certificate must be present if HTTPS-only is enabled`
+
+When you remove a manually entered certificate from a group domain, you might get an error that states:
+
+```plaintext
+Certificate must be present if HTTPS-only is enabled, Key must be present if HTTPS-only is enabled
+```
+
+This issue occurs when the project linked to the domain forces HTTPS for GitLab Pages.
+For more information, see [issue 588685](https://gitlab.com/gitlab-org/gitlab/-/issues/588685).
+
+To resolve this issue, replace the certificate with the Pages domains API, as described in
+Edit group domains.
+
+If you cannot use the API:
+
+1. [Delete the group domain](#delete-group-domains).
+1. [Add the group domain](#add-group-domains) again with the new certificate.
+   GitLab generates a new verification code.
+1. In your domain provider DNS settings, replace the `TXT` record with the new verification code.
+1. Verify the domain.
 
 ## Related topics
 

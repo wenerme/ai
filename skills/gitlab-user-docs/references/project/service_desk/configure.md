@@ -508,6 +508,16 @@ Prerequisites:
 - You already have a Microsoft 365 account.
 - You can create new accounts for your tenant.
 
+> [!warning]
+> This setup signs in to SMTP with an app password, which uses Basic authentication.
+> Microsoft turns off Basic authentication for SMTP AUTH by default for existing tenants
+> at the end of December 2026.
+> After that, an administrator must allow it for the tenant,
+> or the custom email address cannot send email.
+> SMTP AUTH also does not work when security defaults are turned on,
+> or when an authentication policy blocks Basic authentication for SMTP.
+> For a proposal to support Microsoft Graph for custom email addresses, see [issue 458473](https://gitlab.com/gitlab-org/gitlab/-/issues/458473).
+
 To configure a custom Service Desk email address with Microsoft 365:
 
 1. [Configure a Microsoft 365 account](#configure-a-microsoft-365-account).
@@ -527,25 +537,14 @@ In [Microsoft 365 admin center](https://admin.microsoft.com/Adminportal/Home#/ho
    1. Select **Add a user** and follow the instructions on the screen.
 1. In Microsoft Entra (previously named Active Directory), turn on two-factor authentication for the account.
 1. [Allow users to create app passwords](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-mfa-app-passwords).
-1. Turn on **Authenticated SMTP** for the account.
+1. Turn on **Authenticated SMTP** for this mailbox only.
+   The mailbox setting takes precedence over the organization setting,
+   so you don't need to turn on SMTP AUTH for the whole organization.
    1. Select the account from the list.
    1. In the drawer select **Mail**.
    1. Below **Email apps** select **Manage email apps**.
    1. Check **Authenticated SMTP** and select **Save changes**.
 1. Depending on your overall Exchange online configuration you might need to configure the following:
-   1. Use Azure Cloud Shell to allow SMTP client authentication:
-
-      ```powershell
-      Set-TransportConfig -SmtpClientAuthenticationDisabled $false
-      ```
-
-   1. Use Azure Cloud Shell to allow
-      [legacy TLS clients using SMTP AUTH](https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/opt-in-exchange-online-endpoint-for-legacy-tls-using-smtp-auth):
-
-      ```powershell
-      Set-TransportConfig -AllowLegacyTLSClients $true
-      ```
-
    1. If you want to forward to an external recipient, see this guide on how to turn on
       [external email forwarding](https://learn.microsoft.com/en-gb/defender-office-365/outbound-spam-policies-external-email-forwarding).
       You might also want to [create an outbound anti-spam policy](https://security.microsoft.com/antispam)

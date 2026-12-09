@@ -55,7 +55,7 @@ uses to run CI/CD jobs.
 
 By default, the executor pulls images from [Docker Hub](https://hub.docker.com/).
 However, you can configure the registry location in the `gitlab-runner/config.toml` file.
-For example, you can set the [Docker pull policy](https://docs.gitlab.com/runner/executors/docker/#how-pull-policies-work)
+For example, you can set the [Docker pull policy](https://docs.gitlab.com/runner/executors/docker/#configure-how-runners-pull-images)
 to use local images.
 
 For more information about images and Docker Hub, see
@@ -562,4 +562,4 @@ and manual credential management.
            - Dockerfile
    ```
 
-1. [Register the runner](https://docs.gitlab.com/runner/register/#docker).
+1. [Register the runner](https://docs.gitlab.com/runner/register/#register-with-a-runner-authentication-token).

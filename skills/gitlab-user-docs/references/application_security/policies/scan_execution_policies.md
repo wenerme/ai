@@ -515,6 +515,14 @@ The following settings are supported by the `scan_settings` parameter:
 |-------|------|----------|-----------------|-------------|-----------|
 | `ignore_default_before_after_script` | `boolean` | false | `true`, `false` | `false` | Specifies whether to exclude any default `before_script` and `after_script` definitions in the pipeline configuration from the scan job. |
 
+A project's `.gitlab-ci.yml` file can define a `default.before_script` or `default.after_script`
+that applies to every job in the pipeline, including the job created by a scan execution policy.
+Set `ignore_default_before_after_script` to `true` to prevent a project-level default
+`before_script` or `after_script` from affecting the policy's scan job, so the job runs with a
+consistent, isolated environment regardless of the project's pipeline configuration.
+New scan execution policies created in the policy editor set this value automatically.
+If an existing policy does not set this value, add it manually to get the same behavior.
+
 ## CI/CD variables
 
 > [!warning]
@@ -540,6 +548,21 @@ DEFAULT_SAST_EXCLUDED_PATHS: spec, test, tests, tmp
 DS_EXCLUDED_ANALYZERS: ''
 ADVANCED_SAST_PARTIAL_SCAN: false
 ```
+
+### Variables ignored in scan jobs
+
+Scan jobs enforced by a scan execution policy ignore the following variables when they come from
+pipeline, pipeline schedule, manual job, or dotenv variables:
+
+- Variables that select the analyzer image: `SECURE_ANALYZERS_PREFIX`, `CI_TEMPLATE_REGISTRY_HOST`,
+  and the scanner-specific `*_ANALYZER_IMAGE`, image tag, version, and image suffix variables.
+- All variables that start with `GIT_`, for example `GIT_STRATEGY`, `GIT_DEPTH`, and
+  `GIT_SUBMODULE_STRATEGY`. These variables control how the job checks out the repository.
+
+To change these variables, set them as project, group, or instance CI/CD variables, or in the
+`variables` of the scan action. For example, use this approach to set a custom registry in an
+[offline environment](../offline_deployments/_index.md), or to set `GIT_STRATEGY: fetch` for
+container scanning. Regular jobs and pipeline execution policy jobs are not affected.
 
 ## Policy scope schema
 

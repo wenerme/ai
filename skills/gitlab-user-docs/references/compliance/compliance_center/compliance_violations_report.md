@@ -33,8 +33,48 @@ The following compliance controls are supported for violation detection:
 - `minimum_approvals_required_2`
 - `merge_request_prevent_author_approval`
 - `merge_request_prevent_committers_approval`
+- `delete_tools_require_approval`, for AI agent actions
 
 For more information about compliance controls, see [Compliance frameworks](../compliance_frameworks/_index.md).
+
+### Violations from AI agent actions
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278624) in GitLab 19.7 [with a feature flag](../../../administration/feature_flags/_index.md) named `ai_compliance_violation_detection`. Disabled by default.
+
+> [!flag]
+> The availability of this feature is controlled by a feature flag.
+> For more information, see the history.
+> This feature is available for testing, but not ready for production use.
+
+GitLab detects violations from the actions of
+[GitLab Duo Agent Platform](../../duo_agent_platform/_index.md) agents.
+When an agent runs a Delete-category tool without an approval prompt, because a tool rule
+pre-approved it, and a framework applied to the project includes the
+`delete_tools_require_approval` control, GitLab records a violation for that tool call.
+Calls approved by a person, a session approval, auto mode, or a PreToolUse hook, and calls
+with no recorded approval, do not raise a violation.
+
+A violation is based on how the tool call was approved when it ran.
+Later changes to the [tool governance](../../ai-governance/tool-governance.md) rules
+do not change or remove the violation.
+GitLab records one violation for each tool call and control.
+
+For each violation, GitLab also records an `ai_compliance_violation_detected`
+AI audit event in the agent session.
+
+GitLab detects these violations only when [AI audit event storage](../../ai-governance/ai-audit-events.md#enable-ai-audit-event-storage)
+is turned on for the project.
+
+GitLab does not detect violations for:
+
+- Tool calls that external agents make through the GitLab MCP server or the GitLab CLI.
+- Agent sessions that do not run in a project.
+
+In the report, the  column shows
+ and the agent session.
+On the violation details page, the AI audit event shows the tool call.
+To view the AI audit event, you must have the Owner or Security Manager role
+for the top-level group or project, or a custom role with the `read_agent_artifacts` permission.
 
 ## View the compliance violations report
 
@@ -145,11 +185,15 @@ Export a CSV report of compliance violations for all projects in a group. The ex
 - Framework
 - Compliance Control
 - Compliance Requirement
+- Audit Event ID
 - Audit Event Author
 - Audit Event Type
 - Audit Event Name
 - Audit Event Message
 - Project ID
+
+For a violation from an AI agent action,
+**Audit Event ID** contains the ID of the AI audit event, and the other audit event columns are empty.
 
 Reports:
 

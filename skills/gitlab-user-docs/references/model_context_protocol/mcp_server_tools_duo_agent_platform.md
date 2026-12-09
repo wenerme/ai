@@ -90,13 +90,8 @@ Foundational chat agents have no triggers.
 
 Examples:
 
-```plaintext
-Which Duo flows can I run in gitlab-org/gitlab?
-```
-
-```plaintext
-Why didn't the review flow run on my merge request in gitlab-org/gitlab?
-```
+- > Which Duo flows can I run in `gitlab-org/gitlab`?
+- > Why didn't the review flow run on my merge request in `gitlab-org/gitlab`?
 
 ## `start_duo_session`
 
@@ -155,9 +150,7 @@ The response includes `poll_after_seconds` as a hint for how long to wait before
 
 Example:
 
-```plaintext
-Fix the flaky spec in issue #1234 and open an MR in gitlab-org/gitlab
-```
+> Fix the flaky spec in issue #1234 and open an MR in `gitlab-org/gitlab`
 
 ## `list_duo_sessions`
 
@@ -195,9 +188,7 @@ If more pages exist, the response includes `pageInfo.endCursor` that you can pas
 
 Example:
 
-```plaintext
-List my active Duo Agent Platform sessions in gitlab-org/gitlab
-```
+> List my active Duo Agent Platform sessions in `gitlab-org/gitlab`
 
 ## `get_duo_session`
 
@@ -243,9 +234,7 @@ days are not retained, so the tool cannot identify if the agent ran the session.
 
 Example:
 
-```plaintext
-Check the status of Duo session 42
-```
+> Check the status of Duo session 42
 
 ## `send_duo_session_input`
 
@@ -271,10 +260,5 @@ delay; use `get_duo_session` with the same `workflow_id` to follow progress.
 
 Examples:
 
-```plaintext
-Approve the plan for Duo session 42
-```
-
-```plaintext
-Reject the plan for Duo session 42 and ask it to also add tests
-```
+- > Approve the plan for Duo session 42
+- > Reject the plan for Duo session 42 and ask it to also add tests

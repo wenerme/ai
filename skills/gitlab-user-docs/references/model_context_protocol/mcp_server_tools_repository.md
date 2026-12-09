@@ -28,9 +28,7 @@ Adds a branch to a GitLab project from a source ref.
 
 Example:
 
-```plaintext
-Create a branch named feature/x from main in project gitlab-org/gitlab
-```
+> Create a branch named `feature/x` from `main` in project `gitlab-org/gitlab`
 
 ## `fork_repository`
 
@@ -59,9 +57,7 @@ permission to fork the project.
 
 Example:
 
-```plaintext
-Fork gitlab-org/gitlab-test into my personal namespace
-```
+> Fork `gitlab-org/gitlab-test` into my personal namespace
 
 ## `list_branches`
 
@@ -78,9 +74,7 @@ Lists the branches of a GitLab project, optionally filtered by name.
 
 Example:
 
-```plaintext
-List branches in gitlab-org/gitlab whose names contain "release"
-```
+> List branches in `gitlab-org/gitlab` whose names contain "release"
 
 ## `get_repository_file`
 
@@ -116,9 +110,7 @@ Files that a project excludes from GitLab Duo context also return an error.
 
 Example:
 
-```plaintext
-Show me app/models/user.rb from the main branch of my-group/my-project
-```
+> Show me `app/models/user.rb` from the main branch of `my-group/my-project`
 
 ## `list_repository_tree`
 
@@ -142,9 +134,7 @@ Each call returns up to 100 entries. When `pageInfo.hasNextPage` is `true`, pass
 
 Example:
 
-```plaintext
-List the files under app/services in gitlab-org/gitlab on the default branch
-```
+> List the files under `app/services` in `gitlab-org/gitlab` on the default branch
 
 ## `get_commit`
 
@@ -168,9 +158,7 @@ With `full_patch`, it returns the patch text.
 
 Example:
 
-```plaintext
-Show me commit abc123 in gitlab-org/gitlab with its diff stats
-```
+> Show me commit abc123 in `gitlab-org/gitlab` with its diff stats
 
 ## `list_commits`
 
@@ -200,9 +188,7 @@ and must not exceed `10` when `with_stats` is set.
 
 Example:
 
-```plaintext
-List commits to app/models in gitlab-org/gitlab since 2026-08-01 by Alex
-```
+> List commits to `app/models` in `gitlab-org/gitlab` since 2026-08-01 by Alex
 
 ## `list_releases`
 
@@ -239,9 +225,7 @@ download an asset, use the `url` from `assets.links`.
 
 Example:
 
-```plaintext
-List the most recent releases for project gitlab-org/gitlab
-```
+> List the most recent releases for project `gitlab-org/gitlab`
 
 ## `list_tags`
 
@@ -272,9 +256,7 @@ To read the full commit a tag points at, use the `get_commit` tool.
 
 Example:
 
-```plaintext
-List the most recent tags for the gitlab-org/gitlab project
-```
+> List the most recent tags for the `gitlab-org/gitlab` project
 
 ## `add_commit`
 
@@ -316,7 +298,5 @@ Partial edits are not supported for binary files or for files stored in LFS.
 
 Example:
 
-```plaintext
-In project gitlab-org/gitlab, create README.md on branch "docs-update"
-with the content "# New title" and commit message "Add README"
-```
+> In project `gitlab-org/gitlab`, create `README.md` on branch `docs-update`
+> with the content "# New title" and commit message "Add README"

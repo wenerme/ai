@@ -14,7 +14,7 @@ Use this API to manage [issues](../user/project/issues/_index.md). You can:
 - Control access and visibility with authorization checks.
 
 > [!note]
-> The work items REST API is available as an [experiment](../policy/development_stages_support.md#experiment).
+> The work items REST API is available in [beta](../policy/development_stages_support.md#beta).
 > Use it to manage issues, tasks, epics, and other work item types with one API.
 > For more information, see the [work items REST API](https://api.gitlab.com/rest/#tag/work-items).
 > To share feedback, use [issue 639137](https://gitlab.com/gitlab-org/gitlab/-/work_items/639137).

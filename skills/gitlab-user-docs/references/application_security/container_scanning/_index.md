@@ -417,10 +417,10 @@ and `CS_REGISTRY_PASSWORD` CI/CD variables.
 > [!note]
 > Scanning images in an external private registry is not supported when FIPS mode is enabled.
 
-For example, to scan an image in Google Container Registry:
+For example, to scan an image in Google Artifact Registry:
 
 1. Add a CI/CD variable for `GCP_CREDENTIALS` containing the JSON key, as described in the
-   [Google Cloud Platform Container Registry documentation](https://cloud.google.com/container-registry/docs/advanced-authentication#json-key).
+   [Google Artifact Registry documentation](https://docs.cloud.google.com/artifact-registry/docs/docker/authentication#json-key).
 
    - The value of the variable might not fit the masking requirements for the mask variable option,
      so the value could be exposed in the job logs.
@@ -699,7 +699,7 @@ see [getting started](#getting-started).
 
 By default the runner pulls container images from the GitLab container registry even if a local
 copy is available. If you prefer to use only local container images, you can change the
-[`pull_policy` can be set to `if-not-present`](https://docs.gitlab.com/runner/executors/docker/#using-the-if-not-present-pull-policy).
+[`pull_policy` can be set to `if-not-present`](https://docs.gitlab.com/runner/executors/docker/#set-the-if-not-present-pull-policy).
 However, you should keep the `pull_policy` setting to the default unless you have good reason to
 change it.
 

@@ -580,9 +580,8 @@ You can disable password authentication for all [enterprise users](../../enterpr
 - A personal access token for the GitLab API and Git with HTTP Basic Authentication unless the group has [disabled personal access tokens for enterprise users](../../profile/personal_access_tokens.md#disable-personal-access-tokens-for-enterprise-users).
 
 If your identity provider becomes unavailable, enterprise users cannot sign in to the GitLab UI.
-To reduce the risk of losing access, consider adding a user with the Owner role
-who is not an enterprise user of the group.
-This user can sign in with a password and change the SAML SSO settings.
+To keep access to the SAML SSO settings, [set up emergency access](#set-up-emergency-access-to-group-settings)
+before you disable password authentication.
 
 To disable password and passkey authentication for enterprise users:
 
@@ -714,6 +713,55 @@ immediately. If the user:
   hours until the identity provider session times out.
 - Is signed out, they cannot access the group after being removed from the
   identity provider.
+
+### Set up emergency access to group settings
+
+If your identity provider is unavailable, or your SAML configuration or certificate stops working,
+members cannot sign in through SSO. To keep access to the SAML SSO settings, set up an account
+with the Owner role that signs in with a password instead of SSO.
+
+When [SSO-only for web activity](#sso-only-for-web-activity-enforcement) is enforced, this account
+can access the top-level group without SSO, but not its subgroups and projects.
+This access is enough to change the SAML SSO settings.
+
+Prerequisites:
+
+- You must have the Owner role for the top-level group.
+
+To set up emergency access:
+
+1. Choose a GitLab.com account with a primary email address outside your group's
+   [verified domains](../../enterprise_user/_index.md#manage-group-domains).
+   This account is not an enterprise user, so it can sign in with a password even if you
+   [disable password authentication for enterprise users](#disable-password-and-passkey-authentication-for-enterprise-users).
+   If your group [restricts membership by email domain](../access_and_permissions.md#restrict-group-access-by-domain),
+   the account's email domain must be in the allowlist.
+   You cannot add the most popular public email domains, such as `gmail.com`, to the allowlist.
+   Use an email address on another domain that you control.
+1. Turn on [two-factor authentication](../../profile/account/two_factor_authentication.md#enable-two-factor-authentication)
+   for the account.
+1. Add the account to the top-level group with the Owner role. Assign the role directly, not
+   through a [SAML Group Link](group_sync.md).
+   If the  checkbox is selected, you can add only users with a linked SAML identity.
+   Add the account before you select this checkbox, or turn off enforcement while you add the account:
+   1. In the top bar, select  and find your top-level group.
+   1. In the left sidebar, select  > .
+   1. Clear the  checkbox.
+      Clearing it also clears the  checkbox.
+   1. Select .
+   1. Add the account to the group.
+   1. Select the web activity checkbox again.
+      If the Git and Dependency Proxy checkbox was selected before, select it again.
+   1. Select .
+1. Do not sign in to the account through SSO, and do not provision it with SCIM.
+   Group sync runs when a user signs in through SSO, and can
+   [lower the role of an Owner](group_sync.md#automatic-member-removal) who is not the last Owner.
+1. Test the account:
+   1. Sign in with the password and two-factor authentication.
+   1. In the top bar, select  and find your top-level group.
+   1. In the left sidebar, select  > .
+
+   The SAML SSO settings page opens, and GitLab does not prompt you to sign in through SSO.
 
 ### Repository mirroring with SSO enforcement
 

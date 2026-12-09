@@ -127,64 +127,64 @@ Then, to use the Planner Agent:
 ## Example prompts
 
 - Prioritization:
-  - "Help me prioritize work items in my backlog with the label `<label name>` using the RICE
-    framework."
-  - "Use MoSCoW to categorize features in this work item with the criteria `<criteria>` based on
-    customer impact: `<URL>`"
-  - "Rank these work items by strategic value for Q1: `<URLs>`"
-  - "Compare these features using an effort versus impact matrix: `<URLs>`"
-  - "Which child items on this work item should I remove from the current scope to meet the
-    deadline? `<URL>`"
+  - > Help me prioritize work items in my backlog with the label `<label name>` using the RICE
+    > framework.
+  - > Use MoSCoW to categorize features in this work item with the criteria `<criteria>` based on
+    > customer impact: `<URL>`
+  - > Rank these work items by strategic value for Q1: `<URLs>`
+  - > Compare these features using an effort versus impact matrix: `<URLs>`
+  - > Which child items on this work item should I remove from the current scope to meet the
+    > deadline? `<URL>`
 - Work breakdown:
-  - "Break down this initiative into key features we need to deliver: `<URL>`"
-  - "What tasks are needed to implement this work item? `<URL>`"
-  - "What would be the MVP version of this feature? `<URL>`"
-  - "How should we sequence the features in this work item? `<URL>`"
-  - "Suggest a phased approach for this project: `<URL>`"
+  - > Break down this initiative into key features we need to deliver: `<URL>`
+  - > What tasks are needed to implement this work item? `<URL>`
+  - > What would be the MVP version of this feature? `<URL>`
+  - > How should we sequence the features in this work item? `<URL>`
+  - > Suggest a phased approach for this project: `<URL>`
 - Status reporting:
-  - "Provide a status update and progress report for this work item, including all child items:
-    `<URL>`"
-  - "Generate an executive summary of this work item's progress: `<URL>`"
-  - "Summarize blockers and mitigation plans for leadership: `<URL>`"
-  - "Write a stakeholder update on this initiative's health: `<URL>`"
+  - > Provide a status update and progress report for this work item, including all child items:
+    > `<URL>`
+  - > Generate an executive summary of this work item's progress: `<URL>`
+  - > Summarize blockers and mitigation plans for leadership: `<URL>`
+  - > Write a stakeholder update on this initiative's health: `<URL>`
 - Content creation:
-  - "Draft a memo for this initiative including objectives, success criteria, and key stakeholders:
-    `<URL>`"
-  - "Draft a technical requirements work item for this including API needs, data models, and
-    integration points: `<URL>`"
-  - "Write a dependency map narrative explaining the relationships and sequencing between these
-    work items: `<URLs>`"
-  - "Generate a risk assessment for this epic identifying potential blockers and mitigation
-    strategies: `<URL>`"
-  - "Estimate implementation effort for this work item, including development time, testing, and
-    potential blockers: `<URL>`"
+  - > Draft a memo for this initiative including objectives, success criteria, and key stakeholders:
+    > `<URL>`
+  - > Draft a technical requirements work item for this including API needs, data models, and
+    > integration points: `<URL>`
+  - > Write a dependency map narrative explaining the relationships and sequencing between these
+    > work items: `<URLs>`
+  - > Generate a risk assessment for this epic identifying potential blockers and mitigation
+    > strategies: `<URL>`
+  - > Estimate implementation effort for this work item, including development time, testing, and
+    > potential blockers: `<URL>`
 - Dependency analysis:
-  - "What work should we defer in this work item to reduce scope? `<URL>`"
-  - "Help me prioritize technical debt against new features."
+  - > What work should we defer in this work item to reduce scope? `<URL>`
+  - > Help me prioritize technical debt against new features.
 - Planning sessions:
-  - "Group these work items into logical release themes: `<URLs>`"
-  - "What work items have missed their due dates?"
+  - > Group these work items into logical release themes: `<URLs>`
+  - > What work items have missed their due dates?
 - Backlog management:
-  - "Find stale work items that have not been updated in 6 months."
-  - "Identify duplicate or similar work items in this project."
-  - "Show work items assigned to me."
+  - > Find stale work items that have not been updated in 6 months.
+  - > Identify duplicate or similar work items in this project.
+  - > Show work items assigned to me.
 - Saved views:
-  - "Summarize the work items in this saved view: `<URL>`"
-  - "Which work items in this saved view are unassigned? `<URL>`"
+  - > Summarize the work items in this saved view: `<URL>`
+  - > Which work items in this saved view are unassigned? `<URL>`
 - Content editing:
-  - "Close this work item as completed and create a new retrospective work item documenting
-    what went well and what needs improvement: `<URL>`"
-  - "Mark this work item as blocked by these items: `<URLs>`"
-  - "Link these work items as related: `<URLs>`"
+  - > Close this work item as completed and create a new retrospective work item documenting
+    > what went well and what needs improvement: `<URL>`
+  - > Mark this work item as blocked by these items: `<URLs>`
+  - > Link these work items as related: `<URLs>`
 - To-do management:
-  - "Add a to-do for this work item: `<URL>`"
-  - "Mark all my to-dos as done for this work item: `<URL>`"
+  - > Add a to-do for this work item: `<URL>`
+  - > Mark all my to-dos as done for this work item: `<URL>`
 - Graph-based context (requires [Orbit](https://docs.gitlab.com/orbit/)):
-  - "Find epics similar to this one that have already shipped: `<URL>`"
-  - "How were similar initiatives broken down in the past for this work item: `<URL>`"
-  - "Is anyone already tracking work related to this idea?"
-  - "Which contributors have worked on areas related to this epic? `<URL>`"
-  - "What other work items across projects might this one depend on? `<URL>`"
+  - > Find epics similar to this one that have already shipped: `<URL>`
+  - > How were similar initiatives broken down in the past for this work item: `<URL>`
+  - > Is anyone already tracking work related to this idea?
+  - > Which contributors have worked on areas related to this epic? `<URL>`
+  - > What other work items across projects might this one depend on? `<URL>`
 
 ## Known issues
 

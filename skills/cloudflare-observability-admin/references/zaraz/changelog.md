@@ -19,6 +19,10 @@ image: https://developers.cloudflare.com/zaraz/changelog/og.png?v=3992ed62772679
 
 [Subscribe to RSS](https://developers.cloudflare.com/zaraz/changelog/index.xml)
 
+## 2026-12-09
+
+- **Cloudflare RUM**: You can now add Cloudflare Real User Monitoring (RUM) from the Zaraz tool catalog.
+
 ## 2025-02-11
 
 - **Logpush**: Add Logpush support for Zaraz

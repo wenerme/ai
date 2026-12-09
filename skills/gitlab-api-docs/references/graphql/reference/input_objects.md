@@ -61,6 +61,20 @@ information, see the [GraphQL input types documentation](https://graphql.org/lea
 | `namespaceId` | [`NamespaceID`](scalars.md#namespaceid) | Global ID of the namespace the user is acting on. |
 | `resourceId` | [`AiModelID!`](scalars.md#aimodelid) | Global ID of the resource to mutate. |
 
+## `AiCatalogItemConsumerVariableInput`
+
+Attributes for a variable of an AI catalog item configuration.
+
+### `AiCatalogItemConsumerVariableInput` arguments {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `destroy` | [`Boolean`](scalars.md#boolean) | Set to true to delete the variable. |
+| `id` | [`AiCatalogItemConsumerVariableID`](scalars.md#aicatalogitemconsumervariableid) | ID of the variable to update or destroy. Omit to create one. |
+| `key` | [`String`](scalars.md#string) | Name of the variable. Maximum 255 characters. |
+| `masked` | [`Boolean`](scalars.md#boolean) | Masks the value in job logs. Default is true for new variables. |
+| `value` | [`String`](scalars.md#string) | Value of the variable. Omit to keep the current value. |
+
 ## `AiCatalogTriggerConditionsGroupInput`
 
 Group of rules for a set of trigger conditions.
@@ -221,6 +235,16 @@ Input type for filtering projects by analyzer type and status.
 | ---- | ---- | ----------- |
 | `analyzerType` | [`AnalyzerTypeEnum!`](enums.md#analyzertypeenum) | Type of analyzer to filter by. |
 | `status` | [`AnalyzerStatusEnum!`](enums.md#analyzerstatusenum) | Status of the analyzer to filter by. |
+
+## `ArtifactRegistryDebianSettingsInput`
+
+Writable signing key of a Debian Artifact Registry repository.
+
+### `ArtifactRegistryDebianSettingsInput` arguments {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `signingKeyId` | [`ID`](scalars.md#id) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.ID of the signing key that signs the repository, in Artifact Registry. Not a GitLab global ID. Omit `debianSettings` to select the namespace default key. |
 
 ## `ArtifactRegistryRemoteCredentialsInput`
 
@@ -385,8 +409,8 @@ Input for a single tool rule update within a bulk operation.
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `backgroundAccess` | [`AiBackgroundToolPermission`](enums.md#aibackgroundtoolpermission) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.3.Permission mode for the background-flow surface. Omitting the field sets it to null, clearing any existing value. |
+| `externalSurfaceAccess` | [`AiToolPermission`](enums.md#aitoolpermission) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Permission mode for External surfaces for GitLab Duo, such as GitLab Duo in Slack. Omitting the field sets it to null, clearing any existing value. When the `duo_tool_governance_messaging_surface` feature flag is disabled, the value must match the stored value. |
 | `localAccess` | [`AiToolPermission`](enums.md#aitoolpermission) | Permission mode for local or IDE surface. Omitting the field sets it to null, clearing any existing value. |
-| `messagingAccess` | [`AiToolPermission`](enums.md#aitoolpermission) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Permission mode for External surfaces for GitLab Duo, such as GitLab Duo in Slack. Omitting the field keeps the stored value. Null clears it. |
 | `toolId` | [`String!`](scalars.md#string) | Tool name string identifying the tool to update. For example, "create_issue". |
 | `webAccess` | [`AiToolPermission`](enums.md#aitoolpermission) | Permission mode for web surface. Omitting the field sets it to null, clearing any existing value. |
 
@@ -448,6 +472,18 @@ Attributes for defining a CI/CD variable.
 | `key` | [`String!`](scalars.md#string) | Name of the variable. |
 | `value` | [`String!`](scalars.md#string) | Value of the variable. |
 | `variableType` | [`CiVariableType`](enums.md#civariabletype) | Type of variable. |
+
+## `CiVariablesSecretsMigrationVariableInput`
+
+CI/CD variable to migrate to a secret.
+
+### `CiVariablesSecretsMigrationVariableInput` arguments {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `branch` | [`String`](scalars.md#string) | Branch the secret is limited to: `*` for all branches, or one of `branchOptions`. Defaults to the `defaultBranch` of the variable. |
+| `secretName` | [`String!`](scalars.md#string) | Name of the secret. Can contain only letters, digits, and underscores, up to 255 characters. Must differ from the other secret names in the migration and from the names of existing secrets. |
+| `variableId` | [`CiVariableID!`](scalars.md#civariableid) | Global ID of the project CI/CD variable. |
 
 ## `CommitAction`
 
@@ -748,6 +784,15 @@ Represents an escalation rule.
 | `oncallScheduleIid` | [`ID`](scalars.md#id) | On-call schedule to notify. |
 | `status` | [`EscalationRuleStatus!`](enums.md#escalationrulestatus) | Status required to prevent the rule from activating. |
 | `username` | [`String`](scalars.md#string) | Username of the user to notify. |
+
+## `FindingCustomRiskScoresSetInput`
+
+### `FindingCustomRiskScoresSetInput` arguments {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `findingUuid` | [`String!`](scalars.md#string) | UUID of the vulnerability finding. |
+| `riskScore` | [`Float`](scalars.md#float) | Custom risk score for the finding, from 0.0 to 100.0. Rounded to one decimal place. Pass null to remove. |
 
 ## `FindingDueDatesSetInput`
 

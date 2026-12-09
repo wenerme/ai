@@ -52,9 +52,9 @@ Only the [Google Artifact Management integration](../user/project/integrations/g
 is supported.
 The script creates IAM policies to access Google Artifact Registry:
 
-- [Artifact Registry Reader](https://cloud.google.com/artifact-registry/docs/access-control#roles)
+- [Artifact Registry Reader](https://docs.cloud.google.com/artifact-registry/docs/access-control#roles)
   role is granted to members with at least Reporter role
-- [Artifact Registry Writer](https://cloud.google.com/artifact-registry/docs/access-control#roles)
+- [Artifact Registry Writer](https://docs.cloud.google.com/artifact-registry/docs/access-control#roles)
   role is granted to members with at least Developer role
 
 Supported attributes:

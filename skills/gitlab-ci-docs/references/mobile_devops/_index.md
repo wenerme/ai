@@ -15,7 +15,7 @@ GitLab Mobile DevOps integrates key mobile development capabilities into the Git
 ## Build environments
 
 For complete control over the build environment, you can use [GitLab-hosted runners](../runners/_index.md),
-or set up [self-managed runners](https://docs.gitlab.com/runner/#use-self-managed-runners).
+or set up [self-managed runners](https://docs.gitlab.com/runner/#self-managed-runners).
 
 ## Code signing
 

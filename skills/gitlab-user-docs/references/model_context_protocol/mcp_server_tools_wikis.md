@@ -32,9 +32,7 @@ If more pages exist, the response includes an `end_cursor` you can pass as `afte
 
 Example:
 
-```plaintext
-List the wiki pages in gitlab-org/gitlab
-```
+> List the wiki pages in `gitlab-org/gitlab`
 
 ## `get_wiki_page`
 
@@ -62,6 +60,4 @@ and `system_instruction` states the `offset` and `line_byte_offset` to use for t
 
 Example:
 
-```plaintext
-Get the home wiki page in gitlab-org/gitlab
-```
+> Get the home wiki page in `gitlab-org/gitlab`

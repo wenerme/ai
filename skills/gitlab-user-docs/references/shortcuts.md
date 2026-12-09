@@ -42,6 +42,7 @@ These shortcuts are available in most areas of GitLab:
 | <kbd>g</kbd>, then <kbd>x</kbd>    | Toggle between [GitLab](https://gitlab.com/) and [GitLab Next](https://next.gitlab.com/) (GitLab.com only). |
 | <kbd>.</kbd>                       | Open the [Web IDE](project/web_ide/_index.md). |
 | <kbd>d</kbd>                       | Open GitLab Duo Chat |
+| <kbd>Command</kbd>+<kbd>/</kbd> or <kbd>Control</kbd>+<kbd>/</kbd> | Show or hide the right sidebar on pages that have a sidebar toggle, like issues and jobs. |
 
 Additionally, the following shortcuts are available when editing text in text
 fields (for example, comments, replies, issue descriptions, and merge request
