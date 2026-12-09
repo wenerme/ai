@@ -99,7 +99,7 @@ To lock GitLab Duo off for a subgroup:
 
 1. In the upper-right corner, select **Admin**.
 1. In the left sidebar, select **GitLab Duo**.
-1. In the **GitLab Duo Core** section, select **Change configuration**.
+1. Select .
 1. In the **Group Duo availability** section, select **Show groups**, then find the subgroup.
 1. In the row for the subgroup, under **GitLab Duo availability**, select **Always off**.
 
@@ -113,7 +113,7 @@ To clear the admin lock for a subgroup:
 
 1. In the upper-right corner, select **Admin**.
 1. In the left sidebar, select **GitLab Duo**.
-1. In the **GitLab Duo Core** section, select **Change configuration**.
+1. Select .
 1. In the **Group Duo availability** section, find the subgroup.
 1. In the row for the subgroup, select **Reset override**.
 
@@ -338,7 +338,7 @@ To change GitLab Duo Core availability for a top-level group:
 1. Select **Settings** > **GitLab Duo**.
 1. Select **Change configuration**.
 1. Under **GitLab Duo availability**, select an option.
-1. Under **GitLab Duo Core**, select or clear the **Turn on features for GitLab Duo Core** checkbox.
+1. Under **GitLab Duo Core**, select or clear the  checkbox.
    If you selected **Always off** for GitLab Duo availability, you cannot access
    this setting.
 1. Select **Save changes**.
@@ -360,7 +360,7 @@ To change GitLab Duo Core availability for an instance:
 1. In the left sidebar, select **GitLab Duo**.
 1. Select **Change configuration**.
 1. Under **GitLab Duo availability**, select an option.
-1. Under **GitLab Duo Core**, select or clear the **Turn on features for GitLab Duo Core** checkbox.
+1. Under **GitLab Duo Core**, select or clear the  checkbox.
    If you selected **Always off** for GitLab Duo availability, you cannot access
    this setting.
 1. Select **Save changes**.

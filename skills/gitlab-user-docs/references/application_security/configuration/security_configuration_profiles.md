@@ -20,6 +20,8 @@ For an overview, see [Introducing security configuration profiles](https://www.y
 
 When you apply a profile to a group, GitLab applies it to each project in the group and its subgroups.
 Profiles are not attached to the group itself, so projects that you add to the group later do not get the profile.
+To cover them, [apply the profile](#apply-profiles) again.
+For dependency scanning, SAST, and secret detection profiles, you can also use the [Scanner Enablement Wizard](scanner_enablement_wizard.md#quick-setup).
 
 You can use two kinds of profiles:
 

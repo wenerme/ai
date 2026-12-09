@@ -3,10 +3,11 @@
 - Tier: Free, Premium, Ultimate
 - Offering: GitLab Self-Managed, GitLab Dedicated
 
-Use this API to interact with the application limits for your existing subscription plan.
+Use this API to view and change the [application limits](../administration/instance_limits.md) for your instance.
 
-The existing plans depend on the GitLab edition. In the Community Edition, only the plan `default`
-is available. In the Enterprise Edition, additional plans are available as well.
+On GitLab Self-Managed and GitLab Dedicated, all limits are set on the `default` plan.
+These limits are instance settings and do not depend on your subscription tier.
+Other plans exist only for GitLab.com.
 
 Prerequisites:
 

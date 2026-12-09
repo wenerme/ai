@@ -273,7 +273,7 @@ Instead of the Linux package-bundled PostgreSQL, PgBouncer, and Consul service d
 
 Use a reputable provider that runs a [supported PostgreSQL version](../../install/requirements.md#postgresql). These services are known to work well:
 
-- [Google Cloud SQL](https://cloud.google.com/sql/docs/postgres/high-availability#normal).
+- [Google Cloud SQL](https://docs.cloud.google.com/sql/docs/postgres/high-availability#normal).
 - [Amazon RDS](https://aws.amazon.com/rds/).
 
 For more information, including guidance on high availability and database load balancing, see:

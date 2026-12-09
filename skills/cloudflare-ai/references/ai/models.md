@@ -23,7 +23,7 @@ is deprecated, removed, or not found. Choose an available model from the catalog
 
 Task TypesCapabilitiesProvidersAuthorsNewest first
 
-We found 326 modelsClear filters
+We found 327 modelsClear filters
 
 ## Compare models
 
@@ -645,6 +645,12 @@ Compare
 
 - Third-party
 - +1
+
+Compare
+
+[![Google logo](https://examples.aig.cloudflare.com/provider-icons/google/brand-475df4ceb2e4354e.svg)![Google logo](https://examples.aig.cloudflare.com/provider-icons/google/brand-dark-553c4f8d640e5a3c.svg)<h3>nano-banana-3</h3>GoogleText-to-Image Google's Nano Banana 3 image generation and editing model, the successor to Nano Banana 2.1. Combine up to 14 reference images, edit with plain-language instructions, render legible text, ground images in live Google Search results, generate transparent PNGs, choose how much the model thinks, and output up to 8K.](https://developers.cloudflare.com/ai/models/google/nano-banana-3/)
+
+- Third-party
 
 Compare
 

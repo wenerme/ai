@@ -46,13 +46,15 @@ The agent gathers context from your current project and tier before it responds,
 
 Use these prompts to get started:
 
-- `Help me get started with GitLab.`
-- `I'm migrating from GitHub — where should I begin?`
-- `Set up security scanning for this project.`
-- `What should I do next to get more value out of GitLab?`
-- `What features am I missing on my current tier?`
-- `Help me convert my Jenkins pipeline to GitLab CI/CD.`
-- `Help me get started with compliance frameworks.` (Ultimate)
+- > Help me get started with GitLab.
+- > I'm migrating from GitHub. Where should I begin?
+- > Set up security scanning for this project.
+- > What should I do next to get more value out of GitLab?
+- > What features am I missing on my current tier?
+- > Help me convert my Jenkins pipeline to GitLab CI/CD.
+- GitLab Ultimate only:
+
+  > Help me get started with compliance frameworks.
 
 ## Known issues
 

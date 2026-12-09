@@ -5,7 +5,7 @@ description: "Browse Prime Inference model IDs, capabilities, context windows, a
 
 # [Prime Inference logo]Prime Inference
 
-Access 78 Prime Inference models through Mastra's model router. Authentication is handled automatically using the `PRIME_API_KEY` environment variable.
+Access 76 Prime Inference models through Mastra's model router. Authentication is handled automatically using the `PRIME_API_KEY` environment variable.
 
 Learn more in the [Prime Inference documentation](https://docs.primeintellect.ai).
 
@@ -388,18 +388,6 @@ for await (const chunk of stream.textStream) {
     "outputCost": 1.5
   },
   {
-    "model": "prime/mistralai/mistral-nemo",
-    "imageInput": false,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": false,
-    "contextWindow": 131072,
-    "maxOutput": 16384,
-    "inputCost": 0.165,
-    "outputCost": 0.17
-  },
-  {
     "model": "prime/mistralai/mistral-small-2603",
     "imageInput": true,
     "audioInput": false,
@@ -410,18 +398,6 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 209715,
     "inputCost": 0.165,
     "outputCost": 0.66
-  },
-  {
-    "model": "prime/mistralai/mixtral-8x22b-instruct",
-    "imageInput": false,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": false,
-    "contextWindow": 65536,
-    "maxOutput": 52428,
-    "inputCost": 2.2,
-    "outputCost": 6.6
   },
   {
     "model": "prime/moonshotai/kimi-k3",

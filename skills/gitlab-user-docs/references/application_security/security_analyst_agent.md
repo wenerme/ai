@@ -118,34 +118,34 @@ Then, to use the Security Analyst Agent:
   - "How is the security scan coverage for (project path)?"
   - "Enable SAST for the group (group path)."
 - Vulnerability analysis:
-  - "Show me all critical vulnerabilities in my project."
-  - "List vulnerabilities with EPSS scores above 0.7 that are reachable."
-  - "Which SAST findings should I prioritize based on exploitability?"
-  - "Analyze the security impact of vulnerabilities in (component name)."
-  - "Compare vulnerability trends between this release and the previous one."
+  - > Show me all critical vulnerabilities in my project.
+  - > List vulnerabilities with EPSS scores above 0.7 that are reachable.
+  - > Which SAST findings should I prioritize based on exploitability?
+  - > Analyze the security impact of vulnerabilities in `<component name>`.
+  - > Compare vulnerability trends between this release and the previous one.
 - Risk assessment:
-  - "What's the business risk of these container scanning findings?"
-  - "Help me assess if this dependency vulnerability affects our use case."
-  - "Evaluate the severity of vulnerabilities that cross trust boundaries."
-  - "Which vulnerabilities pose the highest risk to production?"
+  - > What's the business risk of these container scanning findings?
+  - > Help me assess if this dependency vulnerability affects our use case.
+  - > Evaluate the severity of vulnerabilities that cross trust boundaries.
+  - > Which vulnerabilities pose the highest risk to production?
 - Triage and management:
-  - "Dismiss all dependency scanning vulnerabilities marked as false positives with unreachable code."
-  - "Confirm all container scanning vulnerabilities with known exploits."
-  - "Update severity to HIGH for all vulnerabilities that cross trust boundaries."
-  - "Show me vulnerabilities dismissed in the past week, with their reasoning."
-  - "Revert vulnerability status back to detected for re-assessment."
+  - > Dismiss all dependency scanning vulnerabilities marked as false positives with unreachable code.
+  - > Confirm all container scanning vulnerabilities with known exploits.
+  - > Update severity to `HIGH` for all vulnerabilities that cross trust boundaries.
+  - > Show me vulnerabilities dismissed in the past week, with their reasoning.
+  - > Revert vulnerability status back to detected for re-assessment.
 - Issue management:
-  - "Create issues for all confirmed high-severity SAST vulnerabilities and assign them to recent committers."
-  - "Link vulnerability (vulnerability ID) to issue (issue ID) for tracking remediation."
-  - "Generate remediation tasks for critical infrastructure vulnerabilities."
-  - "Create a security epic to track all authentication-related vulnerabilities."
+  - > Create issues for all confirmed high-severity SAST vulnerabilities and assign them to recent committers.
+  - > Link vulnerability `<vulnerability ID>` to issue `<issue ID>` for tracking remediation.
+  - > Generate remediation tasks for critical infrastructure vulnerabilities.
+  - > Create a security epic to track all authentication-related vulnerabilities.
 - Reporting and compliance:
-  - "Generate an executive summary of our current security posture."
-  - "Draft a compliance report showing remediation progress."
-  - "Summarize security findings for the security review board."
-  - "Create a timeline for addressing all high-severity findings."
+  - > Generate an executive summary of our current security posture.
+  - > Draft a compliance report showing remediation progress.
+  - > Summarize security findings for the security review board.
+  - > Create a timeline for addressing all high-severity findings.
 - Remediation guidance:
-  - "Suggest remediation approaches for these SQL injection vulnerabilities."
-  - "What's the recommended fix for this container base image vulnerability?"
-  - "Help me prioritize security patches for the next sprint."
-  - "Provide guidance on secure coding practices to prevent these issues."
+  - > Suggest remediation approaches for these SQL injection vulnerabilities.
+  - > What's the recommended fix for this container base image vulnerability?
+  - > Help me prioritize security patches for the next sprint.
+  - > Provide guidance on secure coding practices to prevent these issues.

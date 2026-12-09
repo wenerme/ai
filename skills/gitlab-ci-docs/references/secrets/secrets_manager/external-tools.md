@@ -251,7 +251,7 @@ curl --silent --request POST \
 ```
 
 Reference the script from an `external` data source, configure the Vault provider, then read the secret
-with an [ephemeral resource](https://developer.hashicorp.com/terraform/language/resources/ephemeral):
+with an [ephemeral resource](https://developer.hashicorp.com/terraform/language/manage-sensitive-data/ephemeral):
 
 ```hcl
 data "external" "gitlab_secrets_token" {

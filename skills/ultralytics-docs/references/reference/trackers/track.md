@@ -14,6 +14,14 @@ keywords: Ultralytics, YOLO, object tracking, track.py, on_predict_start, on_pre
 
 <hr>
 
+## ::: ultralytics.trackers.track.on_predict_batch_start
+
+<hr>
+
+## ::: ultralytics.trackers.track._frame_dt
+
+<hr>
+
 ## ::: ultralytics.trackers.track.on_predict_postprocess_end
 
 <hr>

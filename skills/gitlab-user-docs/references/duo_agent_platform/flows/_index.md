@@ -71,7 +71,8 @@ To view a history of flows you've run in your project:
 ## Customize flows with `AGENTS.md`
 
 Use `AGENTS.md` files to provide context and instructions for GitLab Duo to follow while executing
-foundational and custom flows.
+foundational and custom flows, excluding Code Review Flow.
+To customize Code Review Flow, use [custom review instructions](../customize/review_instructions.md).
 
 For more information, see [`AGENTS.md` customization files](../customize/agents_md.md).
 

@@ -32,8 +32,8 @@ The [backup command](backup_gitlab.md) uses `pg_dump`, which is [not appropriate
 
 ### Google
 
-Schedule [automated daily backups of Google Cloud SQL data](https://cloud.google.com/sql/docs/postgres/backup-recovery/backing-up#schedulebackups).
-Daily backups [can be retained](https://cloud.google.com/sql/docs/postgres/backup-recovery/backups#retention) for up to one year, and transaction logs can be retained for 7 days by default for point-in-time recovery.
+Schedule [automated daily backups of Google Cloud SQL data](https://docs.cloud.google.com/sql/docs/postgres/backup-recovery/manage-standard-backups#schedulebackups).
+Daily backups [can be retained](https://docs.cloud.google.com/sql/docs/postgres/backup-recovery/backups#backup-retention) for up to one year, and transaction logs can be retained for 7 days by default for point-in-time recovery.
 
 ### Configure backup of object storage data
 

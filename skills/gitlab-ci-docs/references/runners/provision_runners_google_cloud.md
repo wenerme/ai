@@ -21,8 +21,8 @@ Prerequisites:
 
 - For group runners: Owner role for the group.
 - For project runners: Maintainer role for the project.
-- For your Google Cloud Platform project: [Owner](https://cloud.google.com/iam/docs/understanding-roles#owner) IAM role.
-- [Billing enabled](https://cloud.google.com/billing/docs/how-to/verify-billing-enabled#confirm_billing_is_enabled_on_a_project)
+- For your Google Cloud Platform project: [Owner](https://docs.cloud.google.com/iam/docs/roles-overview#basic) IAM role.
+- [Billing enabled](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled#confirm_billing_is_enabled_on_a_project)
   for your Google Cloud Platform project.
 - A working [`gcloud` CLI tool](https://docs.cloud.google.com/sdk/docs/install-sdk) authenticated with the
   IAM role on the Google Cloud project.

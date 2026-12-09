@@ -85,7 +85,7 @@ For more details, see the [pipeline security report](../detect/security_scanning
 
 To get the most out of API security testing, follow these recommendations:
 
-- Configure runners to use the [always pull policy](https://docs.gitlab.com/runner/executors/docker/#using-the-always-pull-policy) to run the latest versions of the analyzers.
+- Configure runners to use the [always pull policy](https://docs.gitlab.com/runner/executors/docker/#set-the-always-pull-policy) to run the latest versions of the analyzers.
 - By default, API security testing downloads all artifacts defined by previous jobs in the pipeline.
   If your DAST job does not rely on `environment_url.txt` to define the URL under test or any other
   files created in previous jobs, you should not download artifacts. To avoid downloading artifacts,

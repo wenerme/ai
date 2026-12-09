@@ -177,7 +177,7 @@ If some Pageview-based events were not sent due to a lack of consent, they can b
 
 ### Restricting consent checks based on location
 
-You can combine multiple features of Zaraz to effectively disable Consent Management for some visitors. For example, if you would like to use it only for visitors from the EU, you can disable the automatic showing of the consent modal and add a Custom HTML tool with the following script:
+You can configure Zaraz to prompt for consent based on location. To prompt visitors from the European Economic Area (EEA), the United Kingdom, and Switzerland, turn off automatic display of the consent modal and add a Custom HTML tool with the following script:
 
 ```html
 <script>
@@ -187,10 +187,20 @@ function getCookie(name) {
 }
 
 function handleZarazConsentAPIReady() {
-  const consent_cookie = getCookie("cf_consent")
-  const isEUCountry = "{{system.device.location.isEUCountry}}" === "1"
-  if (!consent_cookie) {
-    if (isEUCountry) {
+  const consentCookie = getCookie("cf_consent")
+  const euFlag = "{{system.device.location.isEUCountry}}"
+  const rawCountry = "{{system.device.location.country}}"
+  const country = rawCountry.trim().toUpperCase()
+  const isEUCountry = euFlag === "1"
+  const isAdditionalCountry = ["IS", "LI", "NO", "GB", "CH"].includes(country)
+  const isKnownEUFlag = ["1", "0", "false", ""].includes(euFlag)
+  const isUnknownLocation =
+    !isKnownEUFlag ||
+    !/^[A-Z]{2}$/.test(country) ||
+    ["XX", "T1"].includes(country)
+
+  if (!consentCookie) {
+    if (isEUCountry || isAdditionalCountry || isUnknownLocation) {
       zaraz.consent.modal = true
     } else {
       zaraz.consent.setAll(true)
@@ -199,7 +209,7 @@ function handleZarazConsentAPIReady() {
   }
 }
 
-if (zaraz.consent?.APIReady) {
+if (window.zaraz?.consent?.APIReady) {
   handleZarazConsentAPIReady()
 } else {
   document.addEventListener("zarazConsentAPIReady", handleZarazConsentAPIReady)
@@ -207,9 +217,11 @@ if (zaraz.consent?.APIReady) {
 </script>
 ```
 
-Note: If you've customized the cookie name for the Consent Manager, use that customized name instead of "cf\_consent" in the snippet above.
+If you customized the cookie name for the Consent Manager, use that customized name instead of `cf_consent` in the snippet.
 
-By letting this Custom HTML tool to run without consent requirements, the modal will appear to all EU visitors, while for other visitors consent will be automatically granted. The `{{ system.device.location.isEUCountry }}` property will be `1` if the visitor is from an EU country and `0` otherwise. You can use any other property or variable to customize the Consent Management behavior in a similar manner, such as `{{ system.device.location.country }}` to restrict consent checks based on country code.
+Allow this Custom HTML tool to run without consent requirements. For visitors without a consent cookie, the script shows the consent modal in the EEA, the United Kingdom, and Switzerland. For other known locations, the script grants consent automatically.
+
+The `{{ system.device.location.isEUCountry }}` property returns `1` for visitors in the European Union (EU) and `0` for all other visitors. The script also checks `{{ system.device.location.country }}` for Iceland (`IS`), Liechtenstein (`LI`), and Norway (`NO`), which are in the EEA but not in the EU, as well as the United Kingdom (`GB`) and Switzerland (`CH`). The modal also appears if the country code is `XX` (unknown) or `T1` (Tor), or if either location property has an unexpected value.
 
 Was this helpful?
 
@@ -220,5 +232,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/zaraz/consent-management/api/#page","headline":"Consent API","description":"Control consent programmatically with the Zaraz Consent API.","url":"https://developers.cloudflare.com/zaraz/consent-management/api/","inLanguage":"en","image":"https://developers.cloudflare.com/zaraz/consent-management/api/og.png?v=1de90255bee0ae0d","dateModified":"2026-04-16","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/zaraz/consent-management/api/#page","headline":"Consent API","description":"Control consent programmatically with the Zaraz Consent API.","url":"https://developers.cloudflare.com/zaraz/consent-management/api/","inLanguage":"en","image":"https://developers.cloudflare.com/zaraz/consent-management/api/og.png?v=1de90255bee0ae0d","dateModified":"2026-12-09","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

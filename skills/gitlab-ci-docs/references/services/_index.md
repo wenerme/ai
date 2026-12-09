@@ -454,7 +454,7 @@ In addition to the `build` and `helper` containers, six more containers are crea
     alpine_edge for service alpine:edge is invalid DNS. a lowercase RFC 1123 subdomain must consist of lower
     case alphanumeric characters, '-' or '.', and must start and end with an alphanumeric character (e.g.
     'example.com', regex used for validation is '[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*').
-    Check https://docs.gitlab.com/runner/shells/index/#shell-profile-loading for more information.
+    Check https://docs.gitlab.com/runner/shells/#shell-profile-loading for more information.
     ```
 
 ## Using `services` with `docker run` (Docker-in-Docker) side-by-side

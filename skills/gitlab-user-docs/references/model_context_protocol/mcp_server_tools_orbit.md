@@ -40,6 +40,4 @@ For more information, see [select tool groups](mcp_server.md#select-tool-groups-
 
 Example:
 
-```plaintext
-Use GitLab Orbit to list the 5 most recently updated projects in my group.
-```
+> Use GitLab Orbit to list the 5 most recently updated projects in my group.

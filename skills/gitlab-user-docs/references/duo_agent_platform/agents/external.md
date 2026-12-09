@@ -482,15 +482,13 @@ Prerequisites:
 
 - You must have the Developer, Maintainer, or Owner role for the project.
 - For GitLab-managed external agents and custom external agents created in the AI Catalog, the external agent must be enabled in your project.
-- To allow the agent to push to agent-created branches (branches starting with ^duo/(fix|feature|refactor|docs/).*`), you might have to create [branch rules](../../project/repository/branches/branch_rules.md).
+- To allow the agent to push to agent-created branches (branches starting with `^duo/(fix|feature|refactor|docs)/.*`), you might have to create [branch rules](../../project/repository/branches/branch_rules.md).
 
 1. In your project, open an issue, merge request, or epic.
 1. Mention, assign, or request a review from the service account user.
    For example:
 
-   ```plaintext
-   @service-account-username Can you help analyze this code change?
-   ```
+   > `@service-account-username` Can you help analyze this code change?
 
 1. After the external agent has completed the task, you see a confirmation, and either a
    ready-to-merge change or an inline comment.

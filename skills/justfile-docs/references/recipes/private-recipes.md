@@ -44,3 +44,12 @@ Available recipes:
 
 This is useful for helper recipes which are only meant to be used as
 dependencies of other recipes.
+
+Use `--include-private` to include private recipes in listings:
+
+```console
+$ just --list --include-private
+Available recipes:
+    bar # [alias: b]
+    foo
+```

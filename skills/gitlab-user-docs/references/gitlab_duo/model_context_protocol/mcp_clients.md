@@ -355,8 +355,11 @@ with the related MCP server.
 
 To trigger re-authentication:
 
-- Ask GitLab Duo a question that requires data from that MCP server
-  (for example, `What are the issues in my Jira project?` for Atlassian).
+- Ask GitLab Duo a question that requires data from that MCP server.
+  For example, for Atlassian:
+
+  > What are the issues in my Jira project?
+
   The authentication flow starts automatically.
 
 ## Use GitLab Duo features with MCP

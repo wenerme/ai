@@ -1444,6 +1444,7 @@ Tool calls also record a `gl_root_namespace_id` field with the ID of the top-lev
 of the project or group that the tool call targets. The field is empty if the tool does not target
 a project or group. The field is also empty if GitLab cannot find the project or group that the
 tool call names, for example because it does not exist or the lookup failed.
+The field is also empty when the caller cannot read the project or group.
 GitLab Community Edition always leaves the field empty.
 
 The `initialize` and `tools_call` lines include `mcp_client_name` and `mcp_client_version` fields when the

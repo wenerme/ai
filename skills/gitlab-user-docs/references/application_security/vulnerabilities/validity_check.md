@@ -75,7 +75,7 @@ Validity checks support the following secret types:
 - Routable GitLab Runner authentication tokens
 - GitLab Kubernetes agent tokens
 - Routable GitLab Kubernetes agent tokens
-- GitLab SCIM OAuth tokens
+- GitLab group SCIM OAuth tokens
 - GitLab CI/CD job tokens
 - GitLab incoming email tokens
 - GitLab feed tokens (v2)
@@ -84,14 +84,17 @@ Validity checks support the following secret types:
 - GitLab workspace tokens
 - GitLab Runner controller tokens
 - Routable GitLab Runner controller tokens
+- GitLab OAuth application secrets
 
 **External service tokens:**
 
 - Adafruit IO keys
 - Anthropic API keys
 - Asana personal access tokens
+- Atlassian organization API keys
 - AWS IAM long-term access key IDs (beginning with `AKIA`)
 - Beamer API tokens
+- Bitbucket Cloud repository access tokens
 - Brevo API keys
 - Contentful personal access tokens
 - Datadog API keys
@@ -175,6 +178,14 @@ API access with an IP allowlist, a live key might show as inactive because Mailg
 A Brevo API key on an account that restricts API access to authorized IP addresses shows as possibly
 active, because Brevo rejects requests from other addresses.
 
+GitLab OAuth application secrets, GitLab feed tokens (v2), and GitLab group SCIM OAuth tokens that start with an
+[instance token prefix](../../../administration/settings/account_and_limit_settings.md#instance-token-prefix)
+show as possibly active, even when they are active. A fix is proposed in
+[issue 645306](https://gitlab.com/gitlab-org/gitlab/-/work_items/645306).
+
+Bitbucket Cloud project and workspace access tokens share the repository access token format and
+might show as possibly active.
+
 ### Configure outbound network access
 
 Validity checks are not supported in offline environments. This feature requires outbound
@@ -185,6 +196,8 @@ for each partner's validation API.
 The supported URLs are:
 
 - `https://api.anthropic.com/v1/models`
+- `https://api.atlassian.com/admin/v1/orgs`
+- `https://api.bitbucket.org/2.0/user/workspaces`
 - `https://api.brevo.com/v3/account`
 - `https://api.ca.onfido.com/v3.6/applicants`
 - `https://api.contentful.com/users/me`
@@ -299,10 +312,14 @@ This might be because:
 
 - The secret validation job hasn't run.
 - The secret type is not supported by validity checks.
-- There was a problem connecting to the token provider.
+- GitLab could not connect to the token provider.
+- The token is a GitLab OAuth application secret, feed token (v2), or group SCIM OAuth token that starts
+  with an instance token prefix.
 
 To resolve this issue, re-run the `secret_detection` job. If the status persists after a few attempts,
 you might need to validate the secret manually.
+For the prefixed GitLab token types in the previous list, the status does not change when you re-run the job.
+Validate the secret manually instead.
 
 Unless you're certain the token isn't active, you should revoke and replace possibly active secrets as soon as possible.
 

@@ -93,6 +93,94 @@ To turn on the dependency firewall:
 To turn off the firewall, repeat the steps for your offering and turn the setting off. Existing
 policies are preserved, but the firewall stops evaluating packages.
 
+## Upgrade from GitLab 19.5
+
+- Offering: GitLab Self-Managed
+
+GitLab 19.6 removed the `vulnerability` rule type and changed the dependency firewall feature
+flags. After an upgrade from GitLab 19.5, a `policy.yml` file that contains a `vulnerability`
+rule fails validation. GitLab then stops applying the other policies in that file, such as
+scan execution policies. The dependency firewall policies saved on GitLab 19.5 keep their other
+rules until the next policy sync, and the firewall skips their `vulnerability` rules. A policy
+sync while `policy.yml` on the default branch contains a `vulnerability` rule deletes the saved
+policies of the file. The firewall then stops applying those policies and allows the packages
+that they blocked or warned about. A sync starts within a minute when you merge to the
+security policy project or resynchronize the policies. A push to any branch, including a branch
+that converts the rules, can start one in the next 10 minutes.
+
+Before you create policies on GitLab 19.5,
+[enable the feature flags](../../../administration/feature_flags/_index.md) named
+`dependency_firewall_phase2` and `dependency_firewall_risk_severity_rule`. With both flags,
+the  card in rule mode creates
+`risk_severity` rules instead of `vulnerability` rules. Without `dependency_firewall_phase2`, the
+editor has only YAML mode, and its default policy contains a `vulnerability` rule. In either
+mode, check `policy.yml` for `type: vulnerability` before you upgrade.
+
+Prerequisites:
+
+- Administrator access.
+- Permission to merge changes to each security policy project.
+
+To upgrade from GitLab 19.5:
+
+1. Before you upgrade, in the `.gitlab/security-policies/policy.yml` file of each
+   security policy project, replace each `vulnerability` rule with a
+   [`risk_severity` rule](#risk-severity-rules). GitLab 19.5 enforces `risk_severity` rules even
+   when `dependency_firewall_risk_severity_rule` is turned off, so the converted rules keep
+   blocking or warning until you upgrade.
+
+   - For a `denied` rule with the `low` severity or higher, add a `denied` entry with
+     `threshold: 0` for its severity and for each higher severity.
+   - For an `allowed` rule with the `low` severity or higher, add a `denied` entry with
+     `threshold: 0` for each severity higher than its severity. If its severity is `critical`,
+     delete the rule, because it never blocks a package. If it is the only rule in the policy,
+     delete the policy instead, because a policy must have at least one rule.
+   - If the rule uses the `info` or `unknown` severity, add `denied` entries for `critical`,
+     `high`, `medium`, and `low`. `risk_severity` rules do not count `info` or `unknown`
+     vulnerabilities.
+   - Keep the `exceptions` of the rule.
+   - A policy can have only one `risk_severity` rule. If the policy already has one, add the
+     entries to that rule instead. List each severity once, with the lower of the two thresholds.
+     The `exceptions` of a `risk_severity` rule apply to all of its entries.
+
+   For example, replace this rule, which denies packages with a high or critical vulnerability:
+
+   ```yaml
+   rules:
+     - type: vulnerability
+       denied:
+         - severity: high
+   ```
+
+   With this rule:
+
+   ```yaml
+   rules:
+     - type: risk_severity
+       denied:
+         - severity: critical
+           threshold: 0
+         - severity: high
+           threshold: 0
+   ```
+
+1. Upgrade GitLab.
+1. Enable the feature flag named `dependency_firewall_access`, for the instance or for each
+   top-level group, the same way you enabled `dependency_firewall_phase1`. This flag replaces
+   `dependency_firewall_phase1`. Until you enable it, the dependency firewall is turned off.
+1. On GitLab 19.6 only, to show the new dashboard for groups, also enable the feature flag named
+   `dependency_firewall_group_prevented_stats`. GitLab 19.7 and later do not use this flag.
+
+If you already upgraded, enable the feature flags first, then complete the first step on your
+current version. On GitLab 19.6 and later, GitLab saves dependency firewall policy changes only
+while `dependency_firewall_access` is enabled. If you converted the rules on GitLab 19.6 or later
+while the flag was turned off, enabling the flag does not save them. The firewall allows the
+packages that the old `vulnerability` rules matched. If a policy sync deleted the saved
+policies, the firewall also allows the packages that their other rules matched. To save the
+converted rules,
+[resynchronize the policies](../policies/_index.md#resynchronize-policies-with-the-graphql-api)
+of each group or project that the security policy project is linked to.
+
 ## Use the dependency firewall
 
 Run your package manager through the GitLab CLI to check each package against your policies. You

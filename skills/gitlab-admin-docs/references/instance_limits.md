@@ -1108,6 +1108,14 @@ If you require more mirrors, you can:
 
 In addition to application-based limits, GitLab.com is configured to use Cloudflare's standard DDoS protection and Spectrum to protect Git over SSH. Cloudflare terminates client TLS connections but is not application aware and cannot be used for limits tied to users or groups. Cloudflare page rules and rate limits are configured with Terraform. These configurations are not public because they include security and abuse implementations that detect malicious activities and making them public would undermine those operations.
 
+During an active DDoS attack, automatic mitigation by Cloudflare can briefly block legitimate
+requests that share network traits with the attack, such as traffic from shared corporate proxy
+or egress networks.
+These blocks usually last a few minutes.
+If Cloudflare blocks your requests, check the [GitLab status page](https://status.gitlab.com/)
+and open a [support ticket](https://support.gitlab.com/) that includes the Cloudflare Ray ID.
+The Ray ID is on the block page and in the `CF-RAY` response header.
+
 ## Container Repository tag deletion limit
 
 Container repository tags are in the container registry, so each tag deletion triggers network requests to the container registry. Because of this, we limit the number of tags that a single API call can delete to 20.

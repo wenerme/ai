@@ -32,7 +32,7 @@ To complete this tutorial:
 
 ## Create the Google Cloud workload identity pool
 
-[Create a new Google Cloud workload identity pool](https://cloud.google.com/iam/docs/workload-identity-federation-with-other-clouds#create_the_workload_identity_pool_and_provider) with the following options:
+[Create a new Google Cloud workload identity pool](https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-other-clouds#create_the_workload_identity_pool_and_provider) with the following options:
 
 - : Human-friendly name for the workload identity pool, such as `GitLab`.
 - : Unique ID in the Google Cloud project for the workload identity pool,
@@ -44,7 +44,7 @@ Create a single pool per GitLab installation per Google Cloud project. If you ha
 
 ## Create a workload identity provider
 
-[Create a new Google Cloud workload identity provider](https://cloud.google.com/iam/docs/workload-identity-federation-with-other-clouds#create_the_workload_identity_pool_and_provider)
+[Create a new Google Cloud workload identity provider](https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-other-clouds#create_the_workload_identity_pool_and_provider)
 inside the workload identity pool created in the previous step, using the following options:
 
 - : OpenID Connect (OIDC).
@@ -69,14 +69,14 @@ inside the workload identity pool created in the previous step, using the follow
   | `google.subject` | `assertion.sub` |
   | `attribute.X` | `assertion.X` |
 
-  You can also [build complex attributes](https://cloud.google.com/iam/docs/workload-identity-federation#mapping)
+  You can also [build complex attributes](https://docs.cloud.google.com/iam/docs/workload-identity-federation#mapping)
   using Common Expression Language (CEL).
 
   You must map every attribute that you want to use for permission granting. For example, if you want to map permissions in the next step based on the user's email address, you must map `attribute.user_email` to `assertion.user_email`.
 
 > [!warning]
 > For projects hosted on GitLab.com, GCP requires you to
-> [limit access to only tokens issued by your GitLab group](https://cloud.google.com/iam/docs/workload-identity-federation-with-deployment-pipelines#gitlab-saas_2).
+> [limit access to only tokens issued by your GitLab group](https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-deployment-pipelines#gitlab-saas_2).
 
 ## Grant permissions for Service Account impersonation
 
@@ -92,7 +92,7 @@ To grant your GitLab CI/CD job permissions on Google Cloud, you must:
    service account on Google Cloud resources. These permissions vary significantly based on
    your use case. In general, grant this service account the permissions on your Google Cloud
    project and resources you want your GitLab CI/CD job to use. For example, if you needed to upload a file to a Google Cloud Storage bucket in your GitLab CI/CD job, you would grant this Service Account the `roles/storage.objectCreator` role on your Cloud Storage bucket.
-1. [Grant the external identity permissions](https://cloud.google.com/iam/docs/workload-identity-federation-with-other-clouds#impersonate)
+1. [Grant the external identity permissions](https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-other-clouds#impersonation)
    to impersonate that Service Account. This step enables a GitLab CI/CD job to authorize
    to Google Cloud by using Service Account impersonation. This step grants an IAM permission
    on the Service Account itself, giving the external identity permissions to act as that

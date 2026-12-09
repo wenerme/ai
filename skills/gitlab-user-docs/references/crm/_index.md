@@ -53,6 +53,12 @@ By default, contacts are sourced from a work item's top-level group.
 The contact source for a group applies to all subgroups,
 unless they have a contact source configured.
 
+Prerequisites:
+
+- The Owner role for the group or subgroup.
+- The Planner, Reporter, Developer, Maintainer, or Owner role for the source group.
+- [Customer relations turned on](#enable-customer-relations-management-crm) for the source group.
+
 To configure the contact source for a group or subgroup:
 
 1. In the top bar, select **Search or go to** and find your group or subgroup.
@@ -268,10 +274,18 @@ or its contact source remains unchanged, work items retain their contacts.
 
 When you move a group and its contact source changes:
 
-- All unique contacts and organizations are migrated to the new top-level group.
+- All unique contacts and organizations are migrated to the new contact source.
 - Contacts that already exist (by email address) are deemed duplicates and deleted.
 - Organizations that already exist (by name) are deemed duplicates and deleted.
 - All work items retain their contacts or are updated to point at contacts with the same email address.
 
-If you do not have permission to create contacts and organizations in the new
-top-level group, the group transfer fails.
+The group transfer fails if you do not have permission to:
+
+- View contacts and organizations in the current contact source.
+- Create contacts and organizations in the new contact source.
+
+If the current contact source has contacts or organizations, the transfer also fails when
+customer relations is turned off for either contact source.
+To move the group, an Owner of that contact source must first
+[turn on customer relations](#enable-customer-relations-management-crm).
+After the move, they can turn it off again.

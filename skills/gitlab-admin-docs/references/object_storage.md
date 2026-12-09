@@ -365,7 +365,7 @@ Here are the valid connection parameters for GCS:
 | `google_project`             | GCP project name. | `gcp-project-12345` |
 | `google_json_key_location`   | JSON key path.    | `/path/to/gcp-project-12345-abcde.json` |
 | `google_json_key_string`     | JSON key string.  | `{ "type": "service_account", "project_id": "example-project-382839", ... }` |
-| `google_application_default` | Set to `true` to use [Google Cloud Application Default Credentials](https://cloud.google.com/docs/authentication#adc) to locate service account credentials. | |
+| `google_application_default` | Set to `true` to use [Google Cloud Application Default Credentials](https://docs.cloud.google.com/docs/authentication#adc) to locate service account credentials. | |
 | `universe_domain`            | Universe domain to use for Google Cloud requests. Use this to connect to [Google Cloud Dedicated](https://cloud.google.com/sovereign-cloud) or other non-default universe domains. | `googleapis.com` |
 
 GitLab reads the value of `google_json_key_location`, then `google_json_key_string`, and finally, `google_application_default`.
@@ -377,7 +377,7 @@ see the [Cloud Storage authentication documentation](https://docs.cloud.google.c
 #### Google Cloud Application Default Credentials
 
 [Google Cloud Application Default Credentials (ADC)](https://docs.cloud.google.com/docs/authentication/application-default-credentials) are typically
-used with GitLab to use the default service account or [Workload Identity Federation](https://cloud.google.com/iam/docs/workload-identity-federation).
+used with GitLab to use the default service account or [Workload Identity Federation](https://docs.cloud.google.com/iam/docs/workload-identity-federation).
 Set `google_application_default` to `true` and omit `google_json_key_location` and `google_json_key_string`.
 
 If you use ADC, be sure that:
@@ -385,7 +385,7 @@ If you use ADC, be sure that:
 - The service account that you use has the
   [`iam.serviceAccounts.signBlob` permission](https://docs.cloud.google.com/iam/docs/reference/credentials/rest/v1/projects.serviceAccounts/signBlob).
   Typically this is done by granting the `Service Account Token Creator` role to the service account.
-- If you are using Google Compute virtual machines, ensure they have the [correct access scopes to access Google Cloud APIs](https://cloud.google.com/compute/docs/access/create-enable-service-accounts-for-instances#changeserviceaccountandscopes). If the machines do not have the right scope, the error logs may show:
+- If you are using Google Compute virtual machines, ensure they have the [correct access scopes to access Google Cloud APIs](https://docs.cloud.google.com/compute/docs/instances/change-service-account#changeserviceaccountandscopes). If the machines do not have the right scope, the error logs may show:
 
   ```shell
   Google::Apis::ClientError (insufficientPermissions: Request had insufficient authentication scopes.)

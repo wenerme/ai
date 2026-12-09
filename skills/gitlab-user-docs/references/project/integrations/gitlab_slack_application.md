@@ -335,8 +335,11 @@ Prerequisites:
 To use GitLab Duo in Slack:
 
 1. Invite the app to a channel with `/invite @GitLab`.
-1. In the Slack channel or in a thread in the channel, type `@GitLab` followed by your request
-   (for example, `@GitLab create an issue to track this bug`).
+1. In the Slack channel or in a thread in the channel, type `@GitLab` followed by your request.
+   For example:
+
+   > `@GitLab` create an issue to track this bug
+
 1. The first time you type `@GitLab`, GitLab sends you a private reply with a link to connect your GitLab account.
    Select the link, and follow the prompts to connect your Slack and GitLab accounts.
 1. In Slack, type `@GitLab` followed by your request again.

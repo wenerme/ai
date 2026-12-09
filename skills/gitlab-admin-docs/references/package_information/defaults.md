@@ -53,7 +53,7 @@ See the table below for the list of ports that the Linux package assigns by defa
 | Registry exporter         | No            | Port             |               | `5001`          |
 
 [^additional-service-ports]: If using additional Consul functionality, more ports may need to be opened. See the
-    [official documentation](https://developer.hashicorp.com/consul/docs/install/ports#ports-table) for the list.
+    [official documentation](https://developer.hashicorp.com/consul/docs/reference/architecture/ports) for the list.
 
 Legend:
 

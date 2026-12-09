@@ -73,6 +73,8 @@ each hour from an IP address:
 - Requests from the [GitLab for Slack app](../project/integrations/gitlab_slack_application.md)
 - Requests that [trigger a pipeline with a pipeline trigger token](../../ci/triggers/_index.md)
 - Webhook deliveries that GitHub sends to a project with GitHub continuous sync enabled
+- API requests that list or download
+  [GitLab-maintained CI/CD components](../../ci/components/_index.md#verified-component-creators)
 - [Alerts](../../operations/incident_management/integrations.md) that monitoring tools send to an
   alert integration endpoint
 

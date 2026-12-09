@@ -37,14 +37,13 @@ For more information, see [select tool groups](mcp_server.md#select-tool-groups-
 
 Example:
 
-```plaintext
-List critical and high severity vulnerabilities in project gitlab-org/gitlab
-```
+> List critical and high severity vulnerabilities in project `gitlab-org/gitlab`
 
 ## `get_vulnerability`
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/251243) in GitLab 19.4.
 - Output fields `dismissalReason`, `stateComment`, `confirmedBy`, and `dismissedBy` [added](https://gitlab.com/gitlab-org/gitlab/-/work_items/640194) in GitLab 19.7.
+- `url` parameter and integer `vulnerability_id` values [added](https://gitlab.com/gitlab-org/gitlab/-/work_items/633052) in GitLab 19.7.
 
 Returns comprehensive details for a single vulnerability, including title, state, description,
 severity, identifiers, and the context behind its state (dismissal reason, state comment,
@@ -61,65 +60,60 @@ these nested objects need their own permission:
 
 Without these permissions, the tool still succeeds but returns `null` for those fields.
 
-| Parameter          | Type   | Required | Description |
-|--------------------|--------|----------|-------------|
-| `vulnerability_id` | string | Yes      | Numeric ID of the vulnerability (for example, `567`). |
+Provide `url` or `vulnerability_id`.
+
+| Parameter          | Type              | Required | Description |
+|--------------------|-------------------|----------|-------------|
+| `vulnerability_id` | integer or string | No       | Numeric ID of the vulnerability (for example, `567`). |
+| `url`              | string            | No       | URL of the vulnerability (for example, `https://gitlab.example.com/namespace/project/-/security/vulnerabilities/567`). |
 
 Example:
 
-```plaintext
-Get full details for vulnerability 567
-```
+> Get full details for vulnerability 567
 
 ## `save_vulnerability`
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/613026) in GitLab 19.4.
+- `url` parameter and integer `vulnerability_id` values [added](https://gitlab.com/gitlab-org/gitlab/-/work_items/633052) in GitLab 19.7.
 
 Performs write operations on a vulnerability in a GitLab project.
 
 This tool is listed only when the licensed feature is available for you.
 For more information, see [select tool groups](mcp_server.md#select-tool-groups-toolsets).
 
-| Parameter            | Type   | Required | Description |
-|----------------------|--------|----------|-------------|
-| `action`             | string | Yes      | Operation to perform. One of `dismiss`, `confirm`, `revert_to_detected`, `update_severity`, or `create_issue`. |
-| `vulnerability_id`   | string | Yes      | Numeric ID of the vulnerability (for example, `567`). |
-| `comment`            | string | No       | Explanation for the action. Required when `action` is `update_severity`. |
-| `dismissal_reason`   | string | No       | Reason for dismissal. One of `ACCEPTABLE_RISK`, `FALSE_POSITIVE`, `MITIGATING_CONTROL`, `USED_IN_TESTS`, or `NOT_APPLICABLE`. Use only when `action` is `dismiss`. |
-| `severity`           | string | No       | New severity level. One of `INFO`, `UNKNOWN`, `LOW`, `MEDIUM`, `HIGH`, or `CRITICAL`. Required when `action` is `update_severity`. |
-| `project_full_path`  | string | No       | Full path of the project (for example, `namespace/project`). Required when `action` is `create_issue`. |
+Provide `url` or `vulnerability_id`.
+
+| Parameter            | Type              | Required | Description |
+|----------------------|-------------------|----------|-------------|
+| `action`             | string            | Yes      | Operation to perform. One of `dismiss`, `confirm`, `revert_to_detected`, `update_severity`, or `create_issue`. |
+| `vulnerability_id`   | integer or string | No       | Numeric ID of the vulnerability (for example, `567`). |
+| `url`                | string            | No       | URL of the vulnerability (for example, `https://gitlab.example.com/namespace/project/-/security/vulnerabilities/567`). |
+| `comment`            | string            | No       | Explanation for the action. Required when `action` is `update_severity`. |
+| `dismissal_reason`   | string            | No       | Reason for dismissal. One of `ACCEPTABLE_RISK`, `FALSE_POSITIVE`, `MITIGATING_CONTROL`, `USED_IN_TESTS`, or `NOT_APPLICABLE`. Use only when `action` is `dismiss`. |
+| `severity`           | string            | No       | New severity level. One of `INFO`, `UNKNOWN`, `LOW`, `MEDIUM`, `HIGH`, or `CRITICAL`. Required when `action` is `update_severity`. |
+| `project_full_path`  | string            | No       | Full path of the project (for example, `namespace/project`). Required when `action` is `create_issue`. |
 
 Examples:
 
 - Dismiss a vulnerability:
 
-  ```plaintext
-  Dismiss vulnerability 123 with reason FALSE_POSITIVE
-  ```
+  > Dismiss vulnerability 123 with reason `FALSE_POSITIVE`
 
 - Confirm a vulnerability:
 
-  ```plaintext
-  Mark vulnerability 456 as confirmed
-  ```
+  > Mark vulnerability 456 as confirmed
 
 - Revert to detected:
 
-  ```plaintext
-  Revert vulnerability 789 back to detected state
-  ```
+  > Revert vulnerability 789 back to detected state
 
 - Update severity:
 
-  ```plaintext
-  Change severity of vulnerability 321 to CRITICAL with comment "Reassessed based on new intel"
-  ```
+  > Change severity of vulnerability 321 to `CRITICAL` with comment "Reassessed based on new intel"
 
 - Create an issue:
 
-  ```plaintext
-  Create an issue for vulnerability 654 in project gitlab-org/gitlab
-  ```
+  > Create an issue for vulnerability 654 in project `gitlab-org/gitlab`
 
 ## `attach_scan_profile`
 
@@ -138,6 +132,4 @@ For more information, see [select tool groups](mcp_server.md#select-tool-groups-
 
 Example:
 
-```plaintext
-Attach `gid://gitlab/Security::ScanProfile/1` to all projects under `gid://gitlab/Group/1`.
-```
+> Attach `gid://gitlab/Security::ScanProfile/1` to all projects under `gid://gitlab/Group/1`.

@@ -135,6 +135,11 @@ To view your group access tokens:
 Active and usable access tokens are stored in the **Active group access tokens** section.
 Expired, rotated, or revoked tokens are stored in the **Inactive group access tokens** section.
 
+The token list does not show who created a token.
+On GitLab Premium and Ultimate, users with the Owner role for the group can find who created a token
+in the [group audit events](../../compliance/audit_events.md#group-audit-events).
+Look for the `group_access_token_created` event.
+
 ## Rotate a group access token
 
 - Ability to view expired and revoked tokens [introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/462217) in GitLab 17.3 [with a feature flag](../../../administration/feature_flags/_index.md) named `retain_resource_access_token_user_after_revoke`. Disabled by default.

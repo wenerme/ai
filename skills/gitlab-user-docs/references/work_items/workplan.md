@@ -152,6 +152,8 @@ Prerequisites:
 
 - The Developer, Maintainer, or Owner role for the project.
 - Workplan generation [set up](#set-up-workplan-generation).
+- [GitLab Credits](../../subscriptions/gitlab_credits.md) available. The flow does not consume
+  credits, but cannot start without them.
 
 To generate a workplan with GitLab Duo:
 
@@ -222,6 +224,8 @@ Prerequisites:
 
 - The Developer, Maintainer, or Owner role for the project.
 - Workplan generation [set up](#set-up-workplan-generation).
+- [GitLab Credits](../../subscriptions/gitlab_credits.md) available. The flow does not consume
+  credits, but cannot start without them.
 
 To regenerate a workplan:
 
@@ -515,3 +519,38 @@ To implement a work item without a workplan:
 - [Planner Agent](../duo_agent_platform/agents/foundational_agents/planner.md)
 - [Description templates](../project/description_templates.md)
 - [Work items](_index.md)
+
+## Troubleshooting
+
+When you work with workplans, you might encounter the following issues.
+
+### Workplan generation is not available
+
+ and the other workplan generation actions might not be available,
+even though you [set up workplan generation](#set-up-workplan-generation).
+To find out why, hover over the unavailable action.
+The message names the first setting that is turned off for the project.
+
+GitLab Duo can generate a workplan only when all of these settings are turned on for the project:
+
+- GitLab Duo
+- Flow execution
+- Foundational flows
+- The  flow
+
+To change these settings, see
+[turn foundational flows on or off](../duo_agent_platform/flows/foundational_flows/_index.md#turn-foundational-flows-on-or-off).
+
+When you change the foundational flow settings for a top-level group, GitLab copies the change
+to each subgroup and project in background jobs.
+In a large group, the change can take a long time to reach every project.
+Until the change reaches a project, the project keeps its previous settings.
+For more information, see
+[service account and automation setup](../duo_agent_platform/flows/foundational_flows/_index.md#service-account-and-automation-setup).
+
+While you wait for the change to reach the project:
+
+- Saving the top-level group settings again does not make the change reach projects faster.
+- Adding the flow's service account to the group or project yourself does not make
+   available.
+  GitLab adds the service account for you.

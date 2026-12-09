@@ -149,7 +149,12 @@ Examples:
 
 Additional details:
 
+- This quick action is available only when [Service Desk is set up](service_desk/configure.md)
+  for the project.
+  On GitLab Self-Managed, the instance must also have
+  [incoming email](../../administration/incoming_email.md) configured with email sub-addressing or a catch-all mailbox.
 - Not supported in [issue templates](description_templates.md).
+- On GitLab.com, you might have to [verify your identity](../../security/identity_verification.md).
 - For more information, see [email participants](service_desk/external_participants.md).
 
 ### `approve`
@@ -650,6 +655,7 @@ Additional details:
   for the project.
   On GitLab Self-Managed, the instance must also have
   [incoming email](../../administration/incoming_email.md) configured with email sub-addressing or a catch-all mailbox.
+- On GitLab.com, you might have to [verify your identity](../../security/identity_verification.md).
 - For more information, see [convert a regular issue to a Service Desk ticket](service_desk/using_service_desk.md#convert-a-regular-issue-to-a-service-desk-ticket).
 
 ### `copy_metadata`

@@ -3,7 +3,7 @@
 - Tier: Free, Premium, Ultimate
 - Offering: GitLab.com, GitLab Self-Managed, GitLab Dedicated
 
-[HashiCorp Vault](https://www.vaultproject.io/) is a secrets management solution which
+[HashiCorp Vault](https://developer.hashicorp.com/vault) is a secrets management solution which
 can be used to safely manage and store passwords, credentials, certificates, and more. A Vault
 installation could be leveraged to provide a single secure data store for credentials
 used in your applications, GitLab CI/CD jobs, and more. It could also serve as a way of

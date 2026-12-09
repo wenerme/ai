@@ -240,7 +240,8 @@ This rule enforces the defined actions based on security scan findings.
 
 ### `scanner_with_attributes` object
 
-- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/584704) in GitLab 18.10 [with a feature flag](../../../administration/feature_flags/_index.md) named `atomic_scanner_rule_criteria`. Enabled by default. [Generally available](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/230346) in GitLab 18.11. Feature flag removed.
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/584704) in GitLab 18.10 [with a feature flag](../../../administration/feature_flags/_index.md) named `atomic_scanner_rule_criteria`. Enabled by default.
+- [Generally available](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/230346) in GitLab 18.11. Feature flag `atomic_scanner_rule_criteria` removed.
 
 When a scanner is specified as an object instead of a string, each scanner type is evaluated independently with its own criteria. Any field not specified at the scanner level falls back to the setting defined by the rule-level value.
 

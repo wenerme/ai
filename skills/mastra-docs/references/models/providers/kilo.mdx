@@ -5,7 +5,7 @@ description: "Browse Kilo Gateway model IDs, capabilities, context windows, and 
 
 # [Kilo Gateway logo]Kilo Gateway
 
-Access 466 Kilo Gateway models through Mastra's model router. Authentication is handled automatically using the `KILO_API_KEY` environment variable.
+Access 471 Kilo Gateway models through Mastra's model router. Authentication is handled automatically using the `KILO_API_KEY` environment variable.
 
 Learn more in the [Kilo Gateway documentation](https://kilo.ai).
 
@@ -1115,8 +1115,8 @@ for await (const chunk of stream.textStream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1048576,
-    "maxOutput": 384000,
-    "inputCost": 0.0503,
+    "maxOutput": 393216,
+    "inputCost": 0.12,
     "outputCost": 0.48
   },
   {
@@ -1492,6 +1492,18 @@ for await (const chunk of stream.textStream) {
     "outputCost": 7.5
   },
   {
+    "model": "kilo/google/gemini-nano-banana-3",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 131072,
+    "maxOutput": 65536,
+    "inputCost": 1.5,
+    "outputCost": 7.5
+  },
+  {
     "model": "kilo/google/gemini-omni-1.1-flash",
     "imageInput": true,
     "audioInput": false,
@@ -1571,7 +1583,7 @@ for await (const chunk of stream.textStream) {
     "toolUsage": false,
     "reasoning": false,
     "contextWindow": 131072,
-    "maxOutput": 16384,
+    "maxOutput": 131072,
     "inputCost": 0.04,
     "outputCost": 0.05
   },
@@ -1584,8 +1596,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 262144,
     "maxOutput": 32768,
-    "inputCost": 0.04455,
-    "outputCost": 0.16335
+    "inputCost": 0.0433,
+    "outputCost": 0.159
   },
   {
     "model": "kilo/google/gemma-4-26b-a4b-it:tee",
@@ -1596,8 +1608,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 262144,
     "maxOutput": 65536,
-    "inputCost": 0.045,
-    "outputCost": 0.165
+    "inputCost": 0.0433,
+    "outputCost": 0.159
   },
   {
     "model": "kilo/google/gemma-4-31b-it",
@@ -2056,6 +2068,30 @@ for await (const chunk of stream.textStream) {
     "outputCost": 0.5
   },
   {
+    "model": "kilo/meta/muse-ember-1.1",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 1048576,
+    "inputCost": null,
+    "outputCost": null
+  },
+  {
+    "model": "kilo/meta/muse-ember-1.1:free",
+    "imageInput": true,
+    "audioInput": true,
+    "videoInput": true,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 524288,
+    "inputCost": null,
+    "outputCost": null
+  },
+  {
     "model": "kilo/meta/muse-glimmer-30b",
     "imageInput": true,
     "audioInput": false,
@@ -2220,8 +2256,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 524288,
-    "inputCost": 0.1875,
-    "outputCost": 0.75
+    "inputCost": 0.15,
+    "outputCost": 0.6
   },
   {
     "model": "kilo/minimax/minimax-m4",
@@ -2566,8 +2602,8 @@ for await (const chunk of stream.textStream) {
     "videoInput": true,
     "toolUsage": true,
     "reasoning": true,
-    "contextWindow": 1048576,
-    "maxOutput": 1048576,
+    "contextWindow": 770000,
+    "maxOutput": 770000,
     "inputCost": 4,
     "outputCost": 20
   },
@@ -2675,7 +2711,7 @@ for await (const chunk of stream.textStream) {
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 262144,
-    "maxOutput": 128000,
+    "maxOutput": 16384,
     "inputCost": 0.25,
     "outputCost": 2
   },
@@ -4240,6 +4276,18 @@ for await (const chunk of stream.textStream) {
     "outputCost": 1.5
   },
   {
+    "model": "kilo/qwen/qwen3.5-27b:tee",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": true,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 262144,
+    "maxOutput": 65536,
+    "inputCost": 0.18,
+    "outputCost": 1.5
+  },
+  {
     "model": "kilo/qwen/qwen3.5-35b-a3b",
     "imageInput": true,
     "audioInput": false,
@@ -4332,7 +4380,19 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 262144,
     "maxOutput": 65536,
-    "inputCost": 0.25,
+    "inputCost": 0.249,
+    "outputCost": 2.43
+  },
+  {
+    "model": "kilo/qwen/qwen3.6-27b:tee",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": true,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 262144,
+    "maxOutput": 65536,
+    "inputCost": 0.249,
     "outputCost": 2.43
   },
   {
@@ -4428,6 +4488,18 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 262144,
     "maxOutput": 131072,
+    "inputCost": 0.034,
+    "outputCost": 1.25
+  },
+  {
+    "model": "kilo/qwen/qwen3.8-27b:tee",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": true,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 262144,
+    "maxOutput": 65536,
     "inputCost": 0.034,
     "outputCost": 1.25
   },
@@ -4792,18 +4864,6 @@ for await (const chunk of stream.textStream) {
     "outputCost": null
   },
   {
-    "model": "kilo/stealth/tinsel-alpha",
-    "imageInput": true,
-    "audioInput": true,
-    "videoInput": true,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 1048576,
-    "maxOutput": 943718,
-    "inputCost": null,
-    "outputCost": null
-  },
-  {
     "model": "kilo/stepfun/step-3.7-flash",
     "imageInput": true,
     "audioInput": false,
@@ -5028,8 +5088,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 65536,
-    "inputCost": 0.02475,
-    "outputCost": 0.099
+    "inputCost": 0.0241,
+    "outputCost": 0.0965
   },
   {
     "model": "kilo/thinkingmachines/inkling-2-mini:tee",
@@ -5040,8 +5100,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 262144,
     "maxOutput": 65536,
-    "inputCost": 0.025,
-    "outputCost": 0.1
+    "inputCost": 0.0241,
+    "outputCost": 0.0965
   },
   {
     "model": "kilo/thinkingmachines/inkling-2-small",

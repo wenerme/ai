@@ -241,7 +241,7 @@ The following guide assumes that:
    Depending on your network configuration, the suggested addresses may
    be incorrect. If your primary and secondary sites connect over a local
    area network, or a virtual network connecting availability zones like the
-   [Amazon VPC](https://aws.amazon.com/vpc/) or the [Google VPC](https://cloud.google.com/vpc/),
+   [Amazon VPC](https://aws.amazon.com/vpc/) or the [Google VPC](https://cloud.google.com/vpc),
    you should use the secondary site's private address for `postgresql['md5_auth_cidr_addresses']`.
 
    Edit `/etc/gitlab/gitlab.rb` and add the following, replacing the IP
@@ -546,15 +546,18 @@ changed any defaults, configure the script accordingly (replacing any directorie
 
    Replication slot names must only contain lowercase letters, numbers, and the underscore character.
 
-   When prompted, enter the plaintext password you set up for the `gitlab_replicator`
-   user in the first step.
-
    ```shell
    gitlab-ctl replicate-geo-database \
       --slot-name=<secondary_site_name> \
       --host=<primary_site_ip> \
       --sslmode=verify-ca
    ```
+
+   When prompted:
+
+   1. To confirm that you want to replace the secondary site database, enter `replicate`.
+   1. Enter the plaintext password you set up for the `gitlab_replicator`
+      user in the first step.
 
    > [!note]
    > If you have generated custom PostgreSQL certificates, you need to use

@@ -388,6 +388,28 @@ To change a vulnerability's status from its Vulnerability Page:
 Details of the status change, including who made the change and when, are recorded in the
 **Activity** section of the vulnerability page.
 
+## Comment on a vulnerability
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/273800) in GitLab 19.7 [with a feature flag](../../../administration/feature_flags/_index.md) named `vulnerability_top_level_comments`. Enabled by default.
+
+> [!flag]
+> The availability of this feature is controlled by a feature flag.
+> For more information, see the history.
+
+Add a comment to a vulnerability without changing its status.
+
+Prerequisites:
+
+- The Security Manager, Developer, Maintainer, or Owner role for the project.
+
+To comment on a vulnerability:
+
+1. In the top bar, select  and find your project.
+1. In the left sidebar, select  > .
+1. Select the vulnerability's description.
+1. At the bottom of the  section, enter your comment.
+1. Select .
+
 ## Set a due date for a vulnerability
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/266271) in GitLab 19.6.

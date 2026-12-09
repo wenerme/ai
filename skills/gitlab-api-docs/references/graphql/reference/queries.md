@@ -605,6 +605,26 @@ Instance level AI-related data. Admins only.
 
 **Returns:** [`AiInstanceUsageData`](objects.md#aiinstanceusagedata)
 
+## `artifactCentralRoleAssignments`
+
+- Status: Experiment
+
+- Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.3.
+
+Direct Artifact Registry role assignments on the given resources. Returns only roles assigned on a resource itself, not members who inherit access from a membership on an ancestor namespace, so it is not a complete list of everyone who can access the resource.
+
+Artifact Central name for `artifactRegistryRoleAssignments`, added ahead of the rename so both names work during the switch. This field is a [connection](objects.md#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`.
+
+**Returns:** [`ArtifactRegistryRoleAssignmentConnection`](objects.md#artifactregistryroleassignmentconnection)
+
+### `artifactCentralRoleAssignments` arguments {.no_toc}
+
+| Name | Type | Description | Default |
+| ---- | ---- | ----------- | ------- |
+| `assigneeIds` | [`[UserID!]`](scalars.md#userid) | Global IDs of users to read direct role assignments on repositories for, at most 20. Cannot be combined with `resourceIds`. The organization owner and admins of the Artifact Registry namespace may use it. | `[]` |
+| `resourceIds` | [`[String!]`](scalars.md#string) | UUIDs of the Artifact Registry resources to read role assignments for. Empty reads the whole organization, which only the organization owner may do. | `[]` |
+| `roles` | [`[ArtifactRegistryRole!]`](enums.md#artifactregistryrole) | Only return assignments for these roles. | `[]` |
+
 ## `artifactRegistryRoleAssignments`
 
 - Status: Experiment
@@ -690,6 +710,23 @@ CI related settings that apply to the entire instance.
 
 **Returns:** [`CiApplicationSettings`](objects.md#ciapplicationsettings)
 
+## `ciCatalogBundledResource`
+
+- Status: Experiment
+
+- Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.
+
+GitLab-maintained bundled CI/CD Catalog resource available on the current cell, found by its server FQDN and full path.
+
+**Returns:** [`CiCatalogBundledResource`](objects.md#cicatalogbundledresource)
+
+### `ciCatalogBundledResource` arguments {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `fullPath` | [`ID!`](scalars.md#id) | Full path of the bundled catalog resource (for example, `components/sast`). |
+| `serverFqdn` | [`String!`](scalars.md#string) | FQDN of the GitLab instance that maintains the bundled catalog resource. |
+
 ## `ciCatalogBundledResources`
 
 - Status: Experiment
@@ -699,6 +736,13 @@ CI related settings that apply to the entire instance.
 GitLab-maintained bundled CI/CD Catalog resources available on the current cell. This field is a [connection](objects.md#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`.
 
 **Returns:** [`CiCatalogBundledResourceConnection`](objects.md#cicatalogbundledresourceconnection)
+
+### `ciCatalogBundledResources` arguments {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `search` | [`String`](scalars.md#string) | Search term to filter the bundled catalog resources by name or description. |
+| `sort` | [`CiCatalogBundledResourceSort`](enums.md#cicatalogbundledresourcesort) | Sort bundled catalog resources by given criteria. Defaults to the order they were added. |
 
 ## `ciCatalogResource`
 
@@ -731,6 +775,7 @@ All CI/CD Catalog resources under a common namespace, visible to an authorized u
 
 | Name | Type | Description | Default |
 | ---- | ---- | ----------- | ------- |
+| `excludeVerificationLevel` | [`CiCatalogResourceVerificationLevel`](enums.md#cicatalogresourceverificationlevel) | Exclude catalog resources with the given verification level. |  |
 | `groupIds` | [`[GroupID!]`](scalars.md#groupid) | Filter catalog resources to those whose project namespace matches one of the given groups. |  |
 | `minAccessLevel` | [`AccessLevelEnum`](enums.md#accesslevelenum) | Minimum access level required for the user on the catalog resource project. |  |
 | `scope` | [`CiCatalogResourceScope`](enums.md#cicatalogresourcescope) | Scope of the returned catalog resources. | `ALL` |

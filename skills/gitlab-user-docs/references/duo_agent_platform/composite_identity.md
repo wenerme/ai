@@ -35,7 +35,8 @@ The composite identity is important because it helps ensure:
   that links agent actions back to the person who initiated them.
 
 For example, when you ask an agent to create tests for your code,
-the resulting commits will show they were created by the service account on your behalf.
+the service account is the author of the commits that the agent creates with Git on a runner, and you are the committer.
+For more information, see [commit author and committer](#commit-author-and-committer).
 
 ## Where composite identity is used
 
@@ -57,13 +58,12 @@ Composite identity does not apply to:
 
 The token that authenticates requests is a composite of two identities:
 
-- Primary author: The human user who started the agent or flow.
+- Human user: The user who started the agent or flow.
   The human user's `id` is included in the scopes of the token by using a [dynamic scope](https://github.com/doorkeeper-gem/doorkeeper/pull/1739).
-- Secondary author: A [service account](../profile/service_accounts.md),
+- Service account: A [service account](../profile/service_accounts.md),
   which is the owner of the token and has the Developer role.
 
-This composite identity ensures that any activities authored by the GitLab Duo Agent Platform are
-attributed to the human user, while preventing
+This composite identity prevents
 [privilege escalation](https://en.wikipedia.org/wiki/Privilege_escalation) by either the human user or the service account.
 
 ## Composite identity workflow
@@ -95,6 +95,19 @@ The composite identity is part of the workflow.
      Some users can access every project in a group, like administrators or
      users with the Owner role for the top-level group.
      For these users, the projects the service account is a member of set the limit on what the flow can access.
+
+## Commit author and committer
+
+When a flow that uses composite identity creates a commit with Git on a runner,
+GitLab sets the author and committer of the commit from the two identities in the token.
+
+| Commit field | Value |
+|--------------|-------|
+| Author       | The name and commit email of the service account. |
+| Committer    | The name and commit email of the user who started the flow. For a flow that an automation starts on a merge conflict or a merged merge request, the merge request author. |
+
+In the commit history, the service account in the author field distinguishes commits made by agents
+from commits made by users.
 
 ## Investigate activity by a service account
 
@@ -165,11 +178,13 @@ These frameworks typically require that a user cannot author code changes and ap
 
 ### Understanding the attribution model
 
-Even though the service account creates the commits and opens the merge request, the human user
-is considered the author because:
+Even though the service account opens the merge request, the human user
+is the author of the merge request because:
 
 - The human user directed the service account to create the changes.
 - From a compliance perspective, prompting an AI system to write code is equivalent to writing the code yourself.
 - The service account acts as a proxy for the human user's intent.
 
-This attribution applies to authorship only. It does not determine [who is billed for usage](../../subscriptions/gitlab_credits.md#billing-subjects-for-credit-usage).
+This attribution applies to the merge request only.
+Commits that the flow creates with Git on a runner keep the service account as the author.
+The attribution also does not determine [who is billed for usage](../../subscriptions/gitlab_credits.md#billing-subjects-for-credit-usage).

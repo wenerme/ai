@@ -66,9 +66,7 @@ item has no agent plan. Tools that list work items do not return agent plan cont
 
 Example:
 
-```plaintext
-Get issue 42 in project gitlab-org/gitlab with its related merge requests
-```
+> Get issue 42 in project `gitlab-org/gitlab` with its related merge requests
 
 ## `get_workitem_notes`
 
@@ -94,9 +92,7 @@ Retrieves all notes (comments) for a specific GitLab work item.
 
 Example:
 
-```plaintext
-Show me all comments on work item 42 in project gitlab-org/gitlab
-```
+> Show me all comments on work item 42 in project `gitlab-org/gitlab`
 
 ## `get_work_item_types`
 
@@ -118,9 +114,7 @@ alongside the project.
 
 Example:
 
-```plaintext
-List the work item types available in the gitlab-org group
-```
+> List the work item types available in the `gitlab-org` group
 
 ## `link_work_items`
 
@@ -140,9 +134,7 @@ Links a work item to one or more other work items with a relationship type.
 
 Example:
 
-```plaintext
-Mark work item 42 in project gitlab-org/gitlab as blocked by work item 40
-```
+> Mark work item 42 in project `gitlab-org/gitlab` as blocked by work item 40
 
 ## `get_saved_view_work_items`
 
@@ -165,9 +157,7 @@ includes the display settings of the saved view.
 
 Example:
 
-```plaintext
-Show me the work items in this saved view: <URL>
-```
+> Show me the work items in this saved view: `<URL>`
 
 ## `list_work_item_saved_views`
 
@@ -191,9 +181,7 @@ To get the filters and work items of one saved view, pass its `id` to [`get_save
 
 Example:
 
-```plaintext
-List the saved views in group gitlab-org
-```
+> List the saved views in group `gitlab-org`
 
 ## `save_work_item`
 
@@ -244,9 +232,7 @@ one. Send only the fields you intend to set, and omit the rest. The tool names
 
 Example:
 
-```plaintext
-Create a task "Update the onboarding guide" in project gitlab-org/gitlab and assign it to me
-```
+> Create a task "Update the onboarding guide" in project `gitlab-org/gitlab` and assign it to me
 
 ## `list_work_items`
 
@@ -287,9 +273,7 @@ Use `get_work_item` to read one work item in depth.
 
 Example:
 
-```plaintext
-List my open tasks in the gitlab-org group updated this month.
-```
+> List my open tasks in the `gitlab-org` group updated this month.
 
 ## `create_issue`
 
@@ -318,10 +302,8 @@ Creates a new issue in a GitLab project.
 
 Example:
 
-```plaintext
-Create a new issue titled "Fix login bug" in project 123 with description
-"Users cannot log in with special characters in password"
-```
+> Create a new issue titled "Fix login bug" in project 123 with description
+> "Users cannot log in with special characters in password"
 
 ## `get_issue`
 
@@ -340,6 +322,4 @@ Retrieves detailed information about a specific GitLab issue.
 
 Example:
 
-```plaintext
-Get details for issue 42 in project 123
-```
+> Get details for issue 42 in project 123

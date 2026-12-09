@@ -26,7 +26,7 @@ You can configure some PostgreSQL settings for the specific database, rather tha
 
 - You might limit configuration to specific databases when hosting multiple databases on the same server.
 - For guidance on where to apply configuration, consult your database administrator or vendor.
-- For GCP Cloud SQL, you can set `statement_timeout` on a specific database or user, but not [as a database flag](https://cloud.google.com/sql/docs/postgres/flags#list-flags-postgres).
+- For GCP Cloud SQL, you can set `statement_timeout` on a specific database or user, but not [as a database flag](https://docs.cloud.google.com/sql/docs/postgres/flags#list-flags-postgres).
   For example: `ALTER DATABASE gitlab SET statement_timeout = '60s';`
 
 ## Plan your database connections

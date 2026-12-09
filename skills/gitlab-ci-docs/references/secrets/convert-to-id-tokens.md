@@ -32,7 +32,7 @@ To follow along, you must have:
 - CI/CD jobs that retrieve secrets from Vault with `CI_JOB_JWT`.
 
 > [!note]
-> In Vault 1.17 and later, [JWT auth login requires bound audiences on the role](https://developer.hashicorp.com/vault/docs/upgrading/upgrade-to-1.17.x#jwt-auth-login-requires-bound-audiences-on-the-role)
+> In Vault 1.17 and later, [JWT auth login requires bound audiences on the role](https://developer.hashicorp.com/vault/docs/v1.17.x/upgrading/upgrade-to-1.17.x#jwt-auth-login-requires-bound-audiences-on-the-role)
 > when the JWT contains an `aud` claim. The `aud` claim can be a single string or a list of strings.
 
 ## Migrate JWT roles to a new auth path

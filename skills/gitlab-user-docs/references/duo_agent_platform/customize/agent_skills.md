@@ -67,13 +67,13 @@ GitLab Duo supports the following types of skills:
 
   ```yaml
   components:
-  - name: "my_agent"
-     type: AgentComponent
-     prompt_id: "my_prompt"
-     inputs:
-     - from: "context:inputs.workspace_agent_skills"
-        as: "workspace_agent_skills"
-      optional: true
+    - name: "my_agent"
+      type: AgentComponent
+      prompt_id: "my_prompt"
+      inputs:
+        - from: "context:inputs.workspace_agent_skills"
+          as: "workspace_agent_skills"
+          optional: true
   ```
 
   By setting `optional: true`, the flow gracefully handles cases where no agent skills exist.

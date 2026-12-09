@@ -341,7 +341,7 @@ To avoid this issue, you can use the Azure AD integration, which:
 - Is not limited to 150 groups.
 - Uses the Microsoft Graph API to obtain all user memberships.
   The [Graph API endpoint](https://learn.microsoft.com/en-us/graph/api/user-list-transitivememberof?view=graph-rest-1.0&tabs=http#http-request) accepts only a
-  [user object ID](https://learn.microsoft.com/en-us/partner-center/find-ids-and-domain-names#find-the-user-object-id) or
+  [user object ID](https://learn.microsoft.com/en-us/partner-center/account-settings/find-ids-and-domain-names#find-the-user-object-id) or
   [userPrincipalName](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/plan-connect-userprincipalname#what-is-userprincipalname)
   as the [Azure-configured](_index.md#azure) Unique User Identifier (Name identifier) attribute.
 - Supports only Group Links configured with group unique identifiers (like `12345678-9abc-def0-1234-56789abcde`)

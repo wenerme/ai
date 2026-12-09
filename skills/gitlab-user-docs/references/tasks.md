@@ -469,18 +469,18 @@ This setting is remembered and affects all issues, tasks, epics, objectives, and
 ## Hide the right sidebar
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/181184) in GitLab 17.10.
+- [Moved](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275811) from the actions menu to the page header in GitLab 19.7.
 
 Task attributes are shown in a sidebar to the right of the description when space allows.
 To hide the sidebar and increase space for the description:
 
-1. On a task, in the upper-right corner, select **More actions** ().
-1. Select **Hide sidebar**.
+- On a task, in the upper-right corner, select  ().
 
 This setting is remembered and affects all issues, tasks, epics, objectives, and key results.
 
-To show the sidebar again:
+To show the sidebar again, select  ().
 
-- Repeat the previous steps and select **Show sidebar**.
+On narrow screens, the sidebar appears below the description, and you cannot hide it.
 
 ## View task system notes
 

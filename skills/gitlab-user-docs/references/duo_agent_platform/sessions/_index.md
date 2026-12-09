@@ -187,6 +187,46 @@ To review and respond to an agent checkpoint:
    - **Reject**: Stop the flow execution immediately.
    - **Modify**: Send feedback or a suggestion to the agent. The agent returns to the checkpoint for another review.
 
+## Session capsules
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268367) in GitLab 19.7 as an
+  [experiment](../../../policy/development_stages_support.md#experiment)
+  [with a feature flag](../../../administration/feature_flags/_index.md) named
+  `duo_workflow_session_capsules`. Disabled by default.
+  - [Introduced](https://gitlab.com/gitlab-org/editor-extensions/gitlab-lsp/-/releases/v10.5.0) in GitLab Duo CLI 10.5.0.
+
+> [!flag]
+> The availability of this feature is controlled by a feature flag.
+> For more information, see the history.
+
+When you resume a session that runs on a runner, the flow continues in a new pipeline.
+That pipeline starts from a fresh clone of the repository, so any work the previous job
+did not push is lost.
+
+To keep that work, the job saves it as a session capsule when it ends.
+When the session resumes, the new job restores the latest capsule and continues from there.
+
+Session capsules:
+
+- Can be up to 100 MB.
+- Are deleted 30 days after they are created, regardless of session activity.
+- Are not saved for sessions that are finished, failed, or stopped, because those sessions
+  cannot be resumed.
+- Are not saved by flows that keep only session metadata.
+- Are not saved by flows that set
+  [`coding_environment`](../flows/custom_flows_schema.md#coding_environment) to `none`,
+  because those flows do not clone the repository.
+
+Session capsules require GitLab Duo CLI 10.5.0 or later.
+If you use a [custom image](../flows/execution/images.md#use-a-custom-image) that includes the GitLab Duo CLI,
+make sure it includes version 10.5.0 or later.
+
+On GitLab Self-Managed, session capsules are stored on disk unless you configure object storage
+for them.
+If your instance uses the
+[consolidated form](../../../administration/object_storage.md#configure-a-single-storage-connection-for-all-object-types-consolidated-form)
+of object storage, session capsules are stored there and require a bucket for the `duo_session_capsules` object type.
+
 ## Session retention
 
 Sessions are automatically deleted 30 days after the last activity.

@@ -658,12 +658,12 @@ For more information, see [billing subjects for credit usage](../../../subscript
 
 ## Troubleshooting
 
-### Error: `Event types contains event types not supported`
+### Error: `Event types include some types that this foundational flow does not support`
 
 When you create or edit an automation for a foundational flow, you might get this error:
 
 ```plaintext
-Event types contains event types not supported by this foundational flow
+Event types include some types that this foundational flow does not support
 ```
 
 The automation includes an event type that the flow does not accept.

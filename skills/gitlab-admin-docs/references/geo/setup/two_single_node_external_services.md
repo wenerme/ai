@@ -411,7 +411,7 @@ to grant additional roles to your tracking database user (by default, this is
 
 - Amazon RDS requires the [`rds_superuser`](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.PostgreSQL.CommonDBATasks.html#Appendix.PostgreSQL.CommonDBATasks.Roles) role.
 - Azure Database for PostgreSQL requires the [`azure_pg_admin`](https://learn.microsoft.com/en-us/azure/postgresql/single-server/how-to-create-users#how-to-create-additional-admin-users-in-azure-database-for-postgresql) role.
-- Google Cloud SQL requires the [`cloudsqlsuperuser`](https://cloud.google.com/sql/docs/postgres/users#default-users) role.
+- Google Cloud SQL requires the [`cloudsqlsuperuser`](https://docs.cloud.google.com/sql/docs/postgres/users#default-users) role.
 
 Additional roles are needed for the installation of extensions during installation and upgrades. As an alternative,
 [install the required extensions manually](../../postgresql/extensions.md).

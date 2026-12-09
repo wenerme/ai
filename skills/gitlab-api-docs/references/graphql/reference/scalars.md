@@ -42,6 +42,12 @@ A `AiCatalogItemConsumerID` is a global ID. It is encoded as a string.
 
 An example `AiCatalogItemConsumerID` is: `"gid://gitlab/Ai::Catalog::ItemConsumer/1"`.
 
+## `AiCatalogItemConsumerVariableID`
+
+A `AiCatalogItemConsumerVariableID` is a global ID. It is encoded as a string.
+
+An example `AiCatalogItemConsumerVariableID` is: `"gid://gitlab/Ai::Catalog::ItemConsumerVariable/1"`.
+
 ## `AiCatalogItemID`
 
 A `AiCatalogItemID` is a global ID. It is encoded as a string.
@@ -394,6 +400,18 @@ A `CiBuildID` is a global ID. It is encoded as a string.
 
 An example `CiBuildID` is: `"gid://gitlab/Ci::Build/1"`.
 
+## `CiCatalogBundledResourcesComponentID`
+
+A `CiCatalogBundledResourcesComponentID` is a global ID. It is encoded as a string.
+
+An example `CiCatalogBundledResourcesComponentID` is: `"gid://gitlab/Ci::Catalog::BundledResources::Component/1"`.
+
+## `CiCatalogBundledResourcesVersionID`
+
+A `CiCatalogBundledResourcesVersionID` is a global ID. It is encoded as a string.
+
+An example `CiCatalogBundledResourcesVersionID` is: `"gid://gitlab/Ci::Catalog::BundledResources::Version/1"`.
+
 ## `CiCatalogResourceID`
 
 A `CiCatalogResourceID` is a global ID. It is encoded as a string.
@@ -475,6 +493,12 @@ An example `CiSubscriptionsProjectID` is: `"gid://gitlab/Ci::Subscriptions::Proj
 A `CiTriggerID` is a global ID. It is encoded as a string.
 
 An example `CiTriggerID` is: `"gid://gitlab/Ci::Trigger/1"`.
+
+## `CiVariableID`
+
+A `CiVariableID` is a global ID. It is encoded as a string.
+
+An example `CiVariableID` is: `"gid://gitlab/Ci::Variable/1"`.
 
 ## `ClustersAgentID`
 
@@ -1499,6 +1523,18 @@ An example `SbomComponentVersionID` is: `"gid://gitlab/Sbom::ComponentVersion/1"
 A `SbomOccurrenceID` is a global ID. It is encoded as a string.
 
 An example `SbomOccurrenceID` is: `"gid://gitlab/Sbom::Occurrence/1"`.
+
+## `SecretsManagementCiVariablesMigrationItemID`
+
+A `SecretsManagementCiVariablesMigrationItemID` is a global ID. It is encoded as a string.
+
+An example `SecretsManagementCiVariablesMigrationItemID` is: `"gid://gitlab/SecretsManagement::CiVariablesMigration::Item/1"`.
+
+## `SecretsManagementCiVariablesMigrationRunID`
+
+A `SecretsManagementCiVariablesMigrationRunID` is a global ID. It is encoded as a string.
+
+An example `SecretsManagementCiVariablesMigrationRunID` is: `"gid://gitlab/SecretsManagement::CiVariablesMigration::Run/1"`.
 
 ## `SecurityAscpComponentID`
 

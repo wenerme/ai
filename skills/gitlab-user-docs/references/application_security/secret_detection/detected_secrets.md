@@ -145,7 +145,7 @@ If you want to add a new secret detection rule, you can [propose new detection r
 | Asana client secret                               | Asana Client Secret                           | Yes | No | No | No | None |
 | Asana Personal Access Token V1                    | AsanaPersonalAccessTokenV1                    | Yes | No | Yes | Yes | GitLab Secret Scanning |
 | Asana Personal Access Token V2                    | AsanaPersonalAccessTokenV2                    | Yes | No | Yes | Yes | GitLab Secret Scanning |
-| Atlassian admin API key / Bitbucket repository access token | AtlassianApiKey                               | Yes | No | Yes | No | None |
+| Atlassian admin API key / Bitbucket repository access token | AtlassianApiKey                               | Yes | No | Yes | Yes | GitLab Secret Scanning |
 | Atlassian API token                               | Atlassian API token                           | Yes | No | No | No | None |
 | Atlassian user API token                          | AtlassianUserApiToken                         | Yes | No | Yes | No | None |
 | Auth0 Application Client Secret                   | Auth0ApplicationClientSecret                  | Yes | No | No | No | None |

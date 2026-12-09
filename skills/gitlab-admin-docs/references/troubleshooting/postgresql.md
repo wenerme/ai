@@ -357,4 +357,4 @@ Deploying PostgreSQL on an Azure Database for PostgreSQL - Flexible Server may r
 extension "btree_gist" is not allow-listed for "azure_pg_admin" users in Azure Database for PostgreSQL
 ```
 
-To resolve this error, [allow-list the extension](https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-extensions#how-to-use-postgresql-extensions) prior to install.
+To resolve this error, [allow-list the extension](https://learn.microsoft.com/en-us/azure/postgresql/extensions/how-to-allow-extensions) prior to install.

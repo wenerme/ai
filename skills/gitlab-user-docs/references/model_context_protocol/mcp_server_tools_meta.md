@@ -22,6 +22,4 @@ Returns the current version of the GitLab MCP server.
 
 Example:
 
-```plaintext
-What version of the GitLab MCP server am I connected to?
-```
+> What version of the GitLab MCP server am I connected to?

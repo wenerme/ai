@@ -100,6 +100,10 @@ To export a usage report:
 1. Review the report period and seat usage, then select **Export JSON**.
 1. Upload the downloaded file to the Customers Portal.
 
+Before you move the instance to an online license, export and upload a final usage report.
+After the move, you cannot export a usage report.
+You cannot upload usage from days that you did not export.
+
 ## Upload a usage report
 
 Prerequisites:

@@ -16,10 +16,7 @@ Use GitLab Duo Chat to ask questions about your code, get help with GitLab, and 
 - [Added](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/201721) to GitLab Duo Core in GitLab 18.3.
 - [Updated default LLM](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/issues/1541) to Claude Sonnet 4.5 in GitLab 18.6.
 - Access to GitLab Duo Non-Agentic Chat removed for GitLab Duo Core customers on May 21, 2026 as part of GitLab 19.0, with a feature flag named `no_duo_classic_for_duo_core_users`. Enabled by default.
-
-> [!flag]
-> The removal of access for GitLab Duo Core customers is controlled by a feature flag.
-> For more information, see the history.
+- Feature flag `no_duo_classic_for_duo_core_users` [removed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276794) in GitLab 19.7.
 
 GitLab Duo Chat is an AI assistant that accelerates development with
 contextual, conversational AI. This non-agentic Chat:
@@ -157,7 +154,9 @@ To use GitLab Duo Chat in the Web IDE on GitLab:
 1. In the message box, enter your question and press <kbd>Enter</kbd> or select **Send**.
 
 If you have selected code in the editor, this selection is included with your question to GitLab Duo Chat.
-For example, you can select code and ask Chat, `Can you simplify this?`.
+For example, you can select code and ask Chat:
+
+> Can you simplify this?
 
 ### Check configuration diagnostics
 
@@ -192,7 +191,9 @@ To use GitLab Duo Chat in the GitLab for VS Code extension:
 1. In the message box, enter your question and press <kbd>Enter</kbd> or select **Send**.
 
 If you have selected code in the editor, this selection is included with your question to GitLab Duo Chat.
-For example, you can select code and ask Chat, `Can you simplify this?`.
+For example, you can select code and ask Chat:
+
+> Can you simplify this?
 
 ### Use Chat while working in the editor window
 
@@ -253,7 +254,9 @@ To use GitLab Duo Chat in the GitLab for Visual Studio extension:
      1. Select **Explain selected code** or **Generate Tests**.
 1. In the message box, enter your question and press <kbd>Enter</kbd> or select **Send**.
 
-If you have selected code in the editor, this selection is sent along with your question to the AI. This way you can ask questions about this code selection. For instance, `Could you refactor this?`.
+If you have selected code in the editor, this selection is sent along with your question to the AI. This way you can ask questions about this code selection. For instance:
+
+> Could you refactor this?
 
 ## Use GitLab Duo Chat in JetBrains IDEs
 

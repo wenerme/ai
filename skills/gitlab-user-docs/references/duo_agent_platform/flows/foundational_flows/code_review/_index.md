@@ -9,7 +9,8 @@
 - LLM for GitLab 19.0 or earlier: [Default LLM](../../../../gitlab_duo/model_selection.md#default-models) for GitLab Duo Code Review, the non-agentic version.
 - On GitLab.com, [select a different model](../../../model_selection.md#select-a-model-for-a-feature) using the **Agentic Code Review** settings.
 - On GitLab Self-Managed and GitLab Dedicated, [select a different model](../../../../../administration/gitlab_duo/model_selection.md#select-a-model-for-code-review-flow) using the setting appropriate for your GitLab version.
-- Available on [GitLab Duo with self-hosted models](../../../../../administration/gitlab_duo_self_hosted/_index.md) for Lite reviews only.
+- Available on [GitLab Duo with self-hosted models](../../../../../administration/gitlab_duo_self_hosted/_index.md).
+  GitLab has not tested Standard reviews with self-hosted models.
   You can select [model families that GitLab does not test with Code Review Flow](../../../../../administration/gitlab_duo_self_hosted/supported_models_and_hardware_requirements.md#code-review-flow).
 
 - Introduced as [a beta](../../../../../policy/development_stages_support.md) in GitLab [18.7](https://gitlab.com/groups/gitlab-org/-/epics/18645) [with a feature flag](../../../../../administration/feature_flags/_index.md) named `duo_code_review_on_agent_platform`. Disabled by default.
@@ -19,6 +20,7 @@
 - LLM [updated](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/merge_requests/6422) to Claude Sonnet 5 Vertex on August 6, 2026.
 - LLM [updated](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/merge_requests/7238) to Claude Sonnet 5.5 Gemini Enterprise Agent Platform on October 5, 2026.
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273964) in GitLab 19.7 to check the **Agentic Code Review** setting for self-hosted models instead of **Agents & flows**. Code Review Flow now runs with every model family that setting accepts, not just General, GPT, Claude, or Qwen.
+- [Changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271061) to bill users instead of namespaces in GitLab 19.7.
 
 > [!note]
 > Depending on your add-on and group settings, GitLab runs one of two code review features:
@@ -55,8 +57,9 @@ This flow:
 
 The Code Review Flow is available in the GitLab UI and through the REST API.
 
-Code Review Flow runs as a service account, which affects how its usage is billed.
-For more information, see [billing subjects for credit usage](../../../../../subscriptions/gitlab_credits.md#billing-subjects-for-credit-usage).
+Code Review Flow usage is billed to the user who requests the review.
+For automatic reviews, usage is billed to the merge request author.
+For more information, see [GitLab Credits and usage billing](../../../../../subscriptions/gitlab_credits.md).
 
 ### Review requests
 
@@ -444,6 +447,8 @@ When a user creates a merge request, GitLab Duo automatically reviews it unless:
 - It contains no changes. For GitLab Duo to review the merge request, add changes to it.
 - It matches one or more exclusion rules you set. For GitLab Duo to review the merge request,
   manually request a review.
+
+Usage for automatic reviews is billed to the merge request author.
 
 Automatic reviews are turned on by default for groups:
 

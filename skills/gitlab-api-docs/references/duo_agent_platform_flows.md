@@ -171,7 +171,7 @@ query {
 }
 ```
 
-The `id` field is a Global ID in the format `gid://gitlab/AiCatalogItemConsumer/<numeric_id>`.
+The `id` field is a Global ID in the format `gid://gitlab/Ai::Catalog::ItemConsumer/<numeric_id>`.
 Use the numeric suffix as the `ai_catalog_item_consumer_id` value.
 
 Example request using a built-in flow type:
@@ -238,6 +238,73 @@ Example response:
   "gitlab_url": "https://gitlab.example.com"
 }
 ```
+
+### Set flow variables
+
+- Status: Beta
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/602887) as a [beta](../policy/development_stages_support.md#beta) in GitLab 19.7 [with a flag](../administration/feature_flags/_index.md) named `ai_catalog_flow_variables`. Disabled by default.
+
+> [!flag]
+> The availability of this feature is controlled by a feature flag.
+> For more information, see the history.
+
+To pass a credential, such as an API token for an external service, to a catalog-configured flow,
+set a flow variable on the flow with the GraphQL API.
+The variable is available as an environment variable in the jobs of that flow in that project.
+
+Prerequisites:
+
+- The Maintainer or Owner role for the project.
+- The ID of the flow configuration. To get it, see [look up the consumer ID](#look-up-the-consumer-id).
+
+To set flow variables, use the `aiCatalogItemConsumerUpdate` mutation with the `variables` argument.
+For the variable attributes, see
+[`AiCatalogItemConsumerVariableInput`](graphql/reference/input_objects.md#aicatalogitemconsumervariableinput).
+
+```graphql
+mutation {
+  aiCatalogItemConsumerUpdate(input: {
+    id: "gid://gitlab/Ai::Catalog::ItemConsumer/<consumer_id>",
+    variables: [{ key: "SENTRY_TOKEN", value: "<token>", masked: true }]
+  }) {
+    errors
+    itemConsumer { variables { id key masked } }
+  }
+}
+```
+
+To update or delete a variable, pass its `id`, and `destroy: true` to delete it.
+To unmask an existing variable, include its `value` in the same request that sets `masked` to `false`.
+The API never returns the value of a masked variable.
+
+The following rules apply to flow variables:
+
+- Values are stored encrypted.
+- A flow can have at most 20 variables in a project.
+- Values are masked in the job log by default.
+  A masked value must have at least eight characters and no spaces.
+- Variables apply to one flow in one project.
+  Other flows, and the same flow enabled in another project, do not receive them.
+- You cannot set variables on a flow enabled for a top-level group.
+  Set the variables on the flow in each project that needs them.
+- Names that GitLab, the runner, or the job shell relies on are reserved, such as
+  names that start with `CI_`, `GITLAB_`, `GIT_`, `DUO_`, `FF_`, or `LD_`, or `PATH`,
+  `HOME`, `HTTP_PROXY`, `HTTPS_PROXY`, `ALL_PROXY`, and `NO_PROXY`.
+  Names are not case-sensitive.
+- When a flow variable has the same name as a CI/CD variable or ID token that GitLab
+  sets for the job, the GitLab value is used.
+  Variables from project integrations, such as Harbor, are the exception:
+  a flow variable with the same name replaces the integration variable.
+- External agents and flows that run only on GitLab-hosted runners do not support flow variables.
+
+Masking hides a value in the job log only. The agent can read every flow variable, so a value
+can reach the session output or the model's context, for example through prompt injection.
+Anyone who can run the flow can also ask the agent to write a value to a comment or a commit.
+Give a flow only the credentials it needs, with the narrowest scope the external service allows.
+
+To let the flow call an external service, add the service's domain to the
+[network policy](../user/duo_agent_platform/environment_sandbox.md#configure-a-network-policy).
 
 ### Check the status of a flow
 

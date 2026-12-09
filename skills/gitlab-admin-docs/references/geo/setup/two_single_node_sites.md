@@ -454,7 +454,10 @@ To replicate the database:
       --sslmode=verify-ca
    ```
 
-   When prompted, enter the plaintext password you set up for the `gitlab_replicator`.
+   When prompted:
+
+   1. To confirm that you want to replace the secondary site database, enter `replicate`.
+   1. Enter the plaintext password you set up for the `gitlab_replicator` user.
 
 The replication process is complete.
 

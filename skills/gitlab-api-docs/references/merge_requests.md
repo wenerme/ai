@@ -3499,7 +3499,16 @@ The [notes](notes.md) resource creates comments.
 
 ## List issues that close on merge
 
+- Rate limit [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268860) in GitLab 19.7 [with a feature flag](../administration/feature_flags/_index.md) named `merge_request_closes_issues_rate_limit`. Disabled by default.
+
+> [!flag]
+> The availability of the rate limit is controlled by a feature flag. For more information, see the history.
+
 List issues that would close when a merge request is merged.
+
+When the project uses an [external issue tracker](../integration/external-issue-tracker.md),
+requests to this endpoint count toward the
+[merge request closing issues rate limit](../rate_limits/_index.md#api-and-rails-console).
 
 ```plaintext
 GET /projects/:id/merge_requests/:merge_request_iid/closes_issues

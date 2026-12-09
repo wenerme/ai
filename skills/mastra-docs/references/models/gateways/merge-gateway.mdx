@@ -1,11 +1,11 @@
 ---
 title: "Merge Gateway | Models"
-description: "Browse 216 Merge Gateway model IDs and learn how to configure authentication and use the gateway in TypeScript with Mastra's model router."
+description: "Browse 221 Merge Gateway model IDs and learn how to configure authentication and use the gateway in TypeScript with Mastra's model router."
 ---
 
 # [Merge Gateway logo]Merge Gateway
 
-Merge Gateway aggregates models from multiple providers with enhanced features like rate limiting and failover. Access 216 models through Mastra's model router.
+Merge Gateway aggregates models from multiple providers with enhanced features like rate limiting and failover. Access 221 models through Mastra's model router.
 
 Learn more in the [Merge Gateway documentation](https://docs.merge.dev/merge-gateway).
 
@@ -18,7 +18,7 @@ const agent = new Agent({
   id: "my-agent",
   name: "My Agent",
   instructions: "You are a helpful assistant",
-  model: "merge-gateway/anthropic/claude-fable-5"
+  model: "merge-gateway/amazon/ergo-1.0"
 });
 ```
 
@@ -39,6 +39,11 @@ ANTHROPIC_API_KEY=ant-...
 
 | Model |
 |-------|
+| `amazon/ergo-1.0` |
+| `amazon/nova-2-lite` |
+| `amazon/nova-lite` |
+| `amazon/nova-micro` |
+| `amazon/nova-pro` |
 | `anthropic/claude-fable-5` |
 | `anthropic/claude-fable-5-1` |
 | `anthropic/claude-fable-5-2` |

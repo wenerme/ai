@@ -374,31 +374,39 @@ using a custom prefix include:
 - Leaked tokens are more easily identifiable during security scans.
 - Reduced risk of token confusion between different instances.
 
-> [!warning]
-> By default, client-side secret detection, secret push protection, and pipeline secret detection do
-> not detect tokens that have a custom prefix. This might result in an increase in false negatives.
-> However, you can
-> [customize pipeline secret detection](../../user/application_security/secret_detection/pipeline/configure.md#customize-analyzer-rulesets)
-> to detect these tokens.
+GitLab adds the instance token prefix and a hyphen in front of the standard token prefix.
+For example, with the instance token prefix `example`, personal access tokens start with `example-glpat-`.
+Client-side secret detection, secret push protection, and pipeline secret detection detect these tokens.
+
+If you set an instance token prefix, new personal, project, and group access tokens ignore the
+[personal access token prefix](#personal-access-token-prefix).
 
 Custom token prefixes apply only to the following tokens:
 
-- [CI/CD Job Tokens](../../security/tokens/_index.md#cicd-job-tokens)
+- [CI/CD Job Tokens](../../security/tokens/_index.md#cicd-job-tokens) in the JWT format
 - [Cluster agent tokens](../../security/tokens/_index.md#gitlab-cluster-agent-tokens)
 - [Deploy tokens](../../user/project/deploy_tokens/_index.md)
 - [Feature flags client tokens](../../operations/feature_flags.md#get-access-credentials)
 - [Feed tokens](../../security/tokens/_index.md#feed-token)
 - [Incoming email tokens](../../security/tokens/_index.md#incoming-email-token)
+- [Job-scoped runner tokens](../../security/tokens/_index.md#token-prefixes)
 - [OAuth application secrets](../../integration/oauth_provider.md)
 - [Personal access tokens](../../user/profile/personal_access_tokens.md)
 - [Pipeline trigger tokens](../../ci/triggers/_index.md#create-a-pipeline-trigger-token)
-- [Runner authentication tokens](../../security/tokens/_index.md#runner-authentication-tokens)
+- [Runner authentication tokens](../../security/tokens/_index.md#runner-authentication-tokens),
+  except tokens of runners registered with a registration token, which start with `glrtr-`
+- [Runner controller tokens](../../api/runner_controller_tokens.md)
 - [SCIM tokens](../../security/tokens/_index.md#token-prefixes)
 - [Workspace tokens](../../security/tokens/_index.md#workspace-token)
 
+GitLab Runner 19.5 and later recognize runner authentication tokens and CI/CD job tokens that have an instance token prefix.
+With earlier versions, running `gitlab-runner unregister` on one host deletes the runner for every host that shares it.
+Different runners can also share caches and build directories.
+
 Prerequisites:
 
-- You must have administrator access to the instance.
+- Administrator access.
+- GitLab Runner 19.5 or later.
 
 To set a custom token prefix:
 

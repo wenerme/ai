@@ -66,6 +66,13 @@ Context exclusions apply to code suggestions and chat, where GitLab Duo controls
 When an agent runs, context exclusions are best-effort only. For more information, see
 [context exclusion limitations](#context-exclusion-limitations).
 
+Code Review Flow also applies context exclusions before a review starts.
+The flow removes excluded files from the merge request diffs and does not fetch the contents of
+excluded files.
+However, a Standard review can read more files during the review, and one of its tools,
+`gitlab_api_get`, does not check for exclusions.
+For more information, see [contextual awareness](flows/foundational_flows/code_review/_index.md#contextual-awareness).
+
 Prerequisites:
 
 - The Maintainer or Owner role for the project.
@@ -95,7 +102,8 @@ The exclusions for a project can be up to 64 KiB in total.
 | Tool or environment | Limitation |
 |---------------------|------------|
 | Agent shell commands | Exclusions do not apply to shell commands. |
-| `grep` tool | The tool might return content from excluded files. |
+| `grep` tool | With a self-hosted AI Gateway 19.5 or earlier, the tool might return content from excluded files. |
+| `gitlab_api_get` tool | The tool does not check for exclusions. Standard reviews in Code Review Flow can use this tool to read files and diffs. |
 | Case-insensitive file systems, like the defaults on Windows and macOS | A path with different capitalization might not match an exclusion. |
 | `get_merge_request` tool in the [GitLab MCP server](../model_context_protocol/mcp_server.md) | The tool might return commit diffs that include content from excluded files. The server does not check for exclusions when it fetches diffs. |
 | `add_commit` tool in the GitLab MCP server | The `move` action does not apply the exclusion check to the source path. An agent with push access could move an excluded file to a non-excluded path and then read it. |

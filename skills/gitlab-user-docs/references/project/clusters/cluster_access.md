@@ -64,7 +64,7 @@ GitLab creates the following resources for ABAC clusters.
 
 ## Security of runners
 
-Runners have the [privileged mode](https://docs.gitlab.com/runner/executors/docker/#the-privileged-mode)
+Runners have the [privileged mode](https://docs.gitlab.com/runner/executors/docker/#privileged-mode)
 enabled by default, which allows them to execute special commands and run
 Docker in Docker. This functionality is needed to run some of the
 [Auto DevOps](../../../topics/autodevops/_index.md)

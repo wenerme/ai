@@ -396,6 +396,8 @@ File type variables:
   - The CI/CD variable key as the environment variable name.
   - The CI/CD variable value saved to a temporary file.
   - The path to the temporary file as the environment variable value.
+- Use their value, not the file path, when GitLab uses them outside job scripts,
+  for example for pipeline configuration in `rules:if` or `environment:url`.
 
 Use file type CI/CD variables for tools that need a file as input.
 

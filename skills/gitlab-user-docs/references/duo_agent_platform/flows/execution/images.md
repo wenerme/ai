@@ -39,7 +39,7 @@ The following table lists the current pinned versions:
 | `git-lfs`                             | UBI 9 stock                                             |
 | Node.js                               | 24 (UBI 9 module stream `nodejs:24`)                    |
 | `npm`                                 | Bundled with Node.js 24                                 |
-| `@gitlab/duo-cli`                     | 10.5.0                                                  |
+| `@gitlab/duo-cli`                     | 10.7.0                                                  |
 | `glab` (GitLab CLI)                   | 1.135.0                                                 |
 | `oras` (OCI registry client)          | 1.4.0 (GitHub release, SHA-256 pinned)                  |
 | `@anthropic-ai/sandbox-runtime` (SRT) | 0.0.83 (via npm)                                        |
@@ -177,14 +177,14 @@ To configure flows for an offline environment:
    [GitLab package registry](https://gitlab.com/gitlab-org/editor-extensions/gitlab-lsp/-/packages):
 
    ```shell
-   curl --location "https://gitlab.com/api/v4/projects/46519181/packages/generic/duo-cli/10.5.0/duo-linux-x64" \
+   curl --location "https://gitlab.com/api/v4/projects/46519181/packages/generic/duo-cli/10.7.0/duo-linux-x64" \
      --output duo-linux-x64
    ```
 
 1. Build a custom image that includes the binary:
 
    ```dockerfile
-   FROM registry.gitlab.com/gitlab-org/duo-workflow/default-docker-image/workflow-generic-image:v0.4.4
+   FROM registry.gitlab.com/gitlab-org/duo-workflow/default-docker-image/workflow-generic-image:v0.4.9
    COPY duo-linux-x64 /usr/local/bin/duo
    RUN chmod +x /usr/local/bin/duo
    ```
@@ -332,7 +332,7 @@ The following table lists the current pinned versions:
 | `git-lfs`                             | UBI 9 stock                                                |
 | Node.js                               | 24 (UBI 9 module stream `nodejs:24`)                       |
 | `npm`                                 | Bundled with Node.js 24                                    |
-| `@gitlab/duo-cli`                     | 10.5.0                                                     |
+| `@gitlab/duo-cli`                     | 10.7.0                                                     |
 | `glab` (GitLab CLI)                   | 1.135.0                                                    |
 | `oras` (OCI registry client)          | 1.4.0 (GitHub release, SHA-256 pinned)                     |
 | `@anthropic-ai/sandbox-runtime` (SRT) | 0.0.83 (via npm)                                           |

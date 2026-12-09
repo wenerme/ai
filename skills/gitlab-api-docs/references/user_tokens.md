@@ -329,7 +329,7 @@ Supported attributes:
 | `user_id`    | integer | yes      | ID of user account |
 | `name`       | string  | yes      | Name of impersonation token |
 | `description`| string  | no       | Description of impersonation token |
-| `expires_at` | date    | yes      | Expiration date of the impersonation token in ISO format (`YYYY-MM-DD`). If undefined, the date is set to the [maximum allowable lifetime limit](../user/profile/personal_access_tokens.md#access-token-expiration). |
+| `expires_at` | date    | no       | Expiration date of the impersonation token in ISO format (`YYYY-MM-DD`). If undefined and the token requires an expiration date, defaults to the [maximum allowable lifetime limit](../user/profile/personal_access_tokens.md#access-token-expiration). If not required, the token has no expiration date. |
 | `scopes`     | array   | Conditional | Array of approved scopes. For a list of possible values, see [access token scopes](../security/tokens/access_token_scopes.md). Required if `granular_scopes` is not provided. Cannot be used with `granular_scopes`. |
 | `granular_scopes` | array | Conditional | Fine-grained scopes of the token, one object for each scope. Required if `scopes` is not provided. Cannot be used with `scopes`. |
 | `granular_scopes[].access` | string | yes | Resources the scope grants access to. One of `personal_projects`, `all_memberships`, `selected_memberships`, `user`, or `instance`. |

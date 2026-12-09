@@ -274,6 +274,34 @@ with a different value in each:
 - `deploystacks: [gcp]`
 - `deploystacks: [vultr]`
 
+### Shorten parallel matrix job names with aliases
+
+Long matrix values can cause job names to exceed the 255-character limit.
+Use an [alias](../yaml/_index.md#parallelmatrix) to shorten the generated job name.
+The job's CI/CD variable still contains the full value. For example:
+
+```yaml
+build:
+  stage: build
+  script:
+    - bin/build
+  parallel:
+    matrix:
+      - OS: [ubuntu, alpine]
+        IMAGE:
+          - value: registry.example.com/builder-u20:0.0.3
+            alias: u20
+          - registry.example.com/builder-u22:0.0.1
+```
+
+This example generates these jobs, with `u20` used in the job name instead of the full
+registry path, while `$IMAGE` still resolves to the full value in each job:
+
+- `build: [ubuntu, u20]`
+- `build: [ubuntu, registry.example.com/builder-u22:0.0.1]`
+- `build: [alpine, u20]`
+- `build: [alpine, registry.example.com/builder-u22:0.0.1]`
+
 ### Run a matrix of parallel trigger jobs
 
 You can run a [trigger](../yaml/_index.md#trigger) job multiple times in parallel in a single pipeline,

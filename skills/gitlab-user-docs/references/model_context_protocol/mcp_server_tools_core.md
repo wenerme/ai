@@ -36,9 +36,7 @@ so you can avoid setting fields the type does not support when calling `save_wor
 
 Example:
 
-```plaintext
-What is the default branch of gitlab-org/gitlab?
-```
+> What is the default branch of `gitlab-org/gitlab`?
 
 ## `save_project`
 
@@ -65,9 +63,7 @@ provided, the project is created in the authenticated user's personal namespace.
 
 Example:
 
-```plaintext
-Create a new private project called "my-app" in the gitlab-org group
-```
+> Create a new private project called "my-app" in the `gitlab-org` group
 
 ## `get_user`
 
@@ -88,9 +84,7 @@ The response returns the user's numeric `id`, `username`, `name`, `state`, and `
 
 Example:
 
-```plaintext
-What is my GitLab user ID?
-```
+> What is my GitLab user ID?
 
 ## `get_group`
 
@@ -119,9 +113,7 @@ To discover groups, use `list_groups`.
 
 Example:
 
-```plaintext
-What is the ID and visibility of gitlab-org/quality?
-```
+> What is the ID and visibility of `gitlab-org/quality`?
 
 ## `list_groups`
 
@@ -145,9 +137,7 @@ Archived groups and groups pending deletion are excluded.
 
 Example:
 
-```plaintext
-List the subgroups of gitlab-org
-```
+> List the subgroups of `gitlab-org`
 
 ## `list_projects`
 
@@ -176,9 +166,7 @@ narrowed the listing to that group only.
 
 Example:
 
-```plaintext
-List my projects
-```
+> List my projects
 
 ## `list_project_members`
 
@@ -203,9 +191,7 @@ If more pages exist, the response `metadata` includes an `end_cursor` you can pa
 
 Example:
 
-```plaintext
-Who are the maintainers of gitlab-org/gitlab?
-```
+> Who are the maintainers of `gitlab-org/gitlab`?
 
 ## `list_todos`
 
@@ -236,9 +222,7 @@ To-do item, author, project, and group IDs are returned as numbers (unwrapped fr
 
 Example:
 
-```plaintext
-Which merge requests am I asked to review?
-```
+> Which merge requests am I asked to review?
 
 ## `save_todo`
 
@@ -259,9 +243,7 @@ for example `mentioned`), `state`, and `targetUrl`.
 
 Example:
 
-```plaintext
-Mark as done the to-do items for merge requests I have already reviewed.
-```
+> Mark as done the to-do items for merge requests I have already reviewed.
 
 ## `list_user_events`
 
@@ -284,9 +266,7 @@ limited commit details.
 
 Example:
 
-```plaintext
-List recent events for user john_doe
-```
+> List recent events for user `john_doe`
 
 ## `list_milestones`
 
@@ -308,18 +288,20 @@ Lists milestones in a GitLab project or group.
 
 Example:
 
-```plaintext
-List the open milestones in project gitlab-org/gitlab
-```
+> List the open milestones in project `gitlab-org/gitlab`
 
 ## `save_note`
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/241114) in GitLab 19.2.
 - [Replaced](https://gitlab.com/gitlab-org/gitlab/-/work_items/605848) `create_merge_request_note` and `create_workitem_note` tools in GitLab 19.4. Both original tool names continue to work as aliases.
 - `method` and `resolved` parameters [added](https://gitlab.com/gitlab-org/gitlab/-/work_items/617756) in GitLab 19.5. `body` is no longer required for every call.
+- `resolvable` parameter [added](https://gitlab.com/gitlab-org/gitlab/-/work_items/644694) in GitLab 19.7.
 
 Adds a comment to a GitLab merge request or work item, replies to an existing discussion thread,
 or resolves or unresolves a discussion thread, as the authenticated user.
+
+For `create_note`, the response includes `note.discussion.id`.
+When `resolvable: true` creates a thread, the response also includes `note.resolvable`.
 
 | Parameter           | Type    | Required | Description |
 |---------------------|---------|----------|-------------|
@@ -330,6 +312,7 @@ or resolves or unresolves a discussion thread, as the authenticated user.
 | `work_item_iid`     | integer | No       | Internal ID of the work item. Provide with `project_id` or `group_id`. Mutually exclusive with `merge_request_iid`. |
 | `method`            | string  | No       | The write operation to perform: `create_note`, `reply_discussion`, or `resolve_discussion`[^resolve-discussion]. Defaults to `create_note`, or to `reply_discussion` when `discussion_id` is given. Fill only the parameters listed for the chosen method; other parameters are rejected. |
 | `body`              | string  | No       | Content of the note. Required for `create_note` and `reply_discussion`. Lines cannot start with `/` to avoid triggering quick actions (for example, `/merge`). |
+| `resolvable`        | boolean | No       | For `create_note` on merge requests, set `true` to start a resolvable thread. Omitted or `false` creates a plain comment. `true` is rejected for work items, including issues and epics. Not accepted for replies or other methods. |
 | `internal`          | boolean | No       | Marks the note as internal (visible only to members with at least the Reporter role). Default is `false`. |
 | `discussion_id`     | string  | No       | Discussion to reply to (`reply_discussion`) or to resolve or unresolve (`resolve_discussion`). Accepts the global ID (in the format `gid://gitlab/Discussion/<id>`) or the bare `<id>`. If missing, creates a new top-level note. |
 | `resolved`          | boolean | No       | `true` resolves the discussion, `false` unresolves it. Required for `resolve_discussion`. |
@@ -341,21 +324,15 @@ Examples:
 
 - Comment on a merge request:
 
-  ```plaintext
-  Reply "Thanks, fixed in the latest push" to merge request 42 in project gitlab-org/gitlab
-  ```
+  > Reply "Thanks, fixed in the latest push" to merge request 42 in project `gitlab-org/gitlab`
 
 - Comment on a work item:
 
-  ```plaintext
-  Add a comment "This looks good to me" to work item 42 in project gitlab-org/gitlab
-  ```
+  > Add a comment "This looks good to me" to work item 42 in project `gitlab-org/gitlab`
 
 - Resolve a discussion on a work item:
 
-  ```plaintext
-  Resolve the open discussion about the acceptance criteria on work item 42 in project gitlab-org/gitlab
-  ```
+  > Resolve the open discussion about the acceptance criteria on work item 42 in project `gitlab-org/gitlab`
 
 ## `search`
 
@@ -383,9 +360,7 @@ Available scopes depend on the [search type](../search/_index.md).
 
 Example:
 
-```plaintext
-Search issues for "flaky test" across GitLab
-```
+> Search issues for "flaky test" across GitLab
 
 ## `search_labels`
 
@@ -410,9 +385,7 @@ Results from multiple terms form one list without duplicate labels.
 
 Example:
 
-```plaintext
-Show me all labels in project gitlab-org/gitlab
-```
+> Show me all labels in project `gitlab-org/gitlab`
 
 ## `semantic_search`
 
@@ -456,9 +429,7 @@ interested in rather than using generic keywords or specific function or variabl
 
 Example:
 
-```plaintext
-How are authorizations managed in this project?
-```
+> How are authorizations managed in this project?
 
 ## `get_pages_content`
 
@@ -493,6 +464,4 @@ files, such as images, are not returned.
 
 Example:
 
-```plaintext
-Read https://mygroup.gitlab.io/myproject/docs/api/ and summarize the authentication section
-```
+> Read `https://mygroup.gitlab.io/myproject/docs/api/` and summarize the authentication section
