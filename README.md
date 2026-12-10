@@ -1484,7 +1484,7 @@ Use when implementing React state management with Zustand, including context-sco
 
 ## Stats
 
-> 133 skills, 61377 files, 637 MiB total
+> 133 skills, 61381 files, 637 MiB total
 
 | Skill | Files | Size |
 |-------|-------|------|
@@ -1512,7 +1512,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [bun-ffi-interop-pattern](./skills/bun-ffi-interop-pattern/SKILL.md) | 1 | 4.8 KiB |
 | [caddy-docs](./skills/caddy-docs/SKILL.md) | 82 | 667 KiB |
 | [chrome-devtools](./skills/chrome-devtools/SKILL.md) | 1 | 4.7 KiB |
-| [claude-code-docs](./skills/claude-code-docs/SKILL.md) | 162 | 8.8 MiB |
+| [claude-code-docs](./skills/claude-code-docs/SKILL.md) | 162 | 8.9 MiB |
 | [clickhouse-docs](./skills/clickhouse-docs/SKILL.md) | 1105 | 10 MiB |
 | [cloudflare-ai](./skills/cloudflare-ai/SKILL.md) | 1764 | 16 MiB |
 | [cloudflare-data](./skills/cloudflare-data/SKILL.md) | 335 | 3.2 MiB |
@@ -1523,10 +1523,10 @@ Use when implementing React state management with Zustand, including context-sco
 | [cloudflare-workers](./skills/cloudflare-workers/SKILL.md) | 913 | 10 MiB |
 | [cloudflare-zero-trust](./skills/cloudflare-zero-trust/SKILL.md) | 982 | 22 MiB |
 | [codex-docs](./skills/codex-docs/SKILL.md) | 164 | 1.4 MiB |
-| [comfyui-docs](./skills/comfyui-docs/SKILL.md) | 14657 | 92 MiB |
+| [comfyui-docs](./skills/comfyui-docs/SKILL.md) | 14658 | 92 MiB |
 | [daisyui-v5](./skills/daisyui-v5/SKILL.md) | 3 | 61 KiB |
 | [deepseek-docs](./skills/deepseek-docs/SKILL.md) | 71 | 640 KiB |
-| [doris-docs](./skills/doris-docs/SKILL.md) | 1700 | 11 MiB |
+| [doris-docs](./skills/doris-docs/SKILL.md) | 1702 | 11 MiB |
 | [duckdb-clients](./skills/duckdb-clients/SKILL.md) | 83 | 1.4 MiB |
 | [duckdb-data](./skills/duckdb-data/SKILL.md) | 27 | 151 KiB |
 | [duckdb-dev](./skills/duckdb-dev/SKILL.md) | 29 | 136 KiB |
@@ -1547,7 +1547,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [gitlab-ci-docs](./skills/gitlab-ci-docs/SKILL.md) | 176 | 2.1 MiB |
 | [gitlab-user-docs](./skills/gitlab-user-docs/SKILL.md) | 935 | 9.4 MiB |
 | [glab-cli](./skills/glab-cli/SKILL.md) | 5 | 22 KiB |
-| [glab-docs](./skills/glab-docs/SKILL.md) | 354 | 736 KiB |
+| [glab-docs](./skills/glab-docs/SKILL.md) | 355 | 739 KiB |
 | [google-ai-api](./skills/google-ai-api/SKILL.md) | 13 | 621 KiB |
 | [google-ai-docs](./skills/google-ai-docs/SKILL.md) | 108 | 3.4 MiB |
 | [grafana-docs](./skills/grafana-docs/SKILL.md) | 640 | 7.1 MiB |

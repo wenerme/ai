@@ -137,10 +137,7 @@ For `object_attributes.action`, use one of the following values for each scope:
 
 Merge request `update` events send a notification only when
 [reviewers change](../user/project/integrations/gitlab_slack_application.md#trigger-notifications-for-reviewer-changes).
-These notifications are behind a [feature flag](../administration/feature_flags/_index.md)
-named `chat_notify_reviewer_change`. Disabled by default.
-When that flag is enabled, excluding `update` on `merge_request` also excludes
-reviewer change notifications.
+Excluding `update` on `merge_request` also excludes reviewer change notifications.
 
 Empty values (`null`, `""`, `[]`) are not allowed.
 Email fields and label fields are not filterable.

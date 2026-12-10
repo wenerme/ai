@@ -430,11 +430,12 @@ invoked, regardless of individual tool governance settings or user approvals.
 > Enforcement of MCP server blocks is controlled by a feature flag.
 > For more information, see the history.
 >
-> The **MCP Registry** tab, used to block MCP servers, is part of
+> The  tab, used to block MCP servers, is part of
 > [MCP servers in the AI Catalog](../gitlab_duo/model_context_protocol/ai_catalog_mcp_servers.md).
 > That feature is an experiment and its availability is controlled with the `ai_catalog_mcp_servers`
-> feature flag. The flag is disabled by default. If MCP servers in the AI Catalog is not available to
-> you, the **MCP Registry** tab is not available and you can't block servers.
+> feature flag. The flag is disabled by default. If MCP servers in the AI Catalog is not available,
+> the  tab shows a message that explains why
+> and who can turn on the feature, if anyone. You can't block servers.
 >
 > The `ai_catalog_mcp_servers` feature flag is separate from the `mcp_server_block_enforcement`
 > feature flag, which controls whether blocks take effect.
