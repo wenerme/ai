@@ -215,9 +215,6 @@ it again.
 
 To mark the registries:
 
-1. Wait until the secondary site has created a registry for every record. In the **Admin** area, on the **Geo** > **Sites** page, the
-   number of registries for each data type should match the primary site. The task only marks registries that exist,
-   and counts replicable records without one as `no_registry_row`.
 1. On the secondary site, run the task without `DRY_RUN` first. It only reads, and its output shows how many
    registries it would mark:
 
@@ -230,16 +227,20 @@ To mark the registries:
    other counters give the reasons registries were left out. `planned_ids` is the number of records the task
    looked at, and `not_eligible` counts the ones whose registry Geo already synced, failed, or started.
    `not_replicable` counts records Geo does not replicate to this site, for example merge request diffs stored
-   in the database. They never get a registry.
-1. Run the task again with `DRY_RUN=false`:
+   in the database. They never get a registry. `no_registry_row` counts records the secondary site has not
+   created a registry for yet.
+1. Run the task again with `DRY_RUN=false`. It first creates the missing registries, the ones counted as
+   `no_registry_row`, and then marks them with the others. `created_rows` is the number of registries it created.
+   A created registry that does not meet the conditions stays pending for the usual sync.
+   The task also creates registries for records created after `CUTOFF`, as Geo would. It does not mark them and
+   counts them as `not_found_or_after_cutoff`, so `created_rows` can be higher than `updated`.
 
    ```shell
    sudo GEO_NODE_NAME="<secondary site name>" CUTOFF="2026-01-10T08:00:00Z" DRY_RUN=false \
      gitlab-rake geo:tools:mark_object_storage_registries_synced
    ```
 
-You can rerun the task. It skips registries that were already marked or that Geo synced meanwhile. Rerun it when
-`no_registry_row` was above zero, after the missing registries exist.
+You can rerun the task. It skips registries that were already marked or that Geo synced meanwhile.
 
 If the task stops while it marks registries, a rerun does not check the registries it already marked again.
 Geo reverifies them after the primary checksums each record again, in the primary site's

@@ -2104,6 +2104,30 @@ Deletes a container tag, identified by its name. Applies only to container repos
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
 | `repository` | [`ArtifactRegistryRepository`](objects.md#artifactregistryrepository) | Repository holding the deleted tag. A tag delete moves no repository counter. Null when the deletion was not accepted. |
 
+## `artifactRegistryDebianSigningKeyCreate`
+
+- Status: Experiment
+
+- Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.
+
+Generates a Debian signing key in the Artifact Registry namespace of the organization. The first key of the namespace becomes its default. Returns a top-level error with `retry_after` in its extensions when Artifact Registry is busy generating other keys. A namespace lookup that fails because Artifact Registry is unavailable returns the same error without `retry_after`. Not available if the `artifact_registry_ui` or `artifact_registry_go_debian_rpm` feature flag is disabled.
+
+**Input type:** `ArtifactRegistryDebianSigningKeyCreateInput`
+
+### `artifactRegistryDebianSigningKeyCreate` arguments {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `algorithm` | [`ArtifactRegistryDebianSigningKeyAlgorithm`](enums.md#artifactregistrydebiansigningkeyalgorithm) | Algorithm of the key. Defaults to `RSA3072` in Artifact Registry. |
+| `name` | [`String!`](scalars.md#string) | Name of the key, 1 to 64 characters from `a-z`, `0-9`, `-` and `_`, unique among the Debian keys of the namespace. Cannot be changed after creation. |
+
+### `artifactRegistryDebianSigningKeyCreate` fields {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
+| `signingKey` | [`ArtifactRegistryDebianSigningKey`](objects.md#artifactregistrydebiansigningkey) | Signing key created. Null when the creation was not applied. |
+
 ## `artifactRegistryDisable`
 
 - Status: Experiment

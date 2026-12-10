@@ -1,2 +1,13 @@
 duckdb-*/references/** whitespace=-trailing-space
 argocd-docs/references/** whitespace=-trailing-space
+aliyun-bailian-docs/references/** whitespace=-trailing-space
+aliyun-bailian-docs/references/qwen-api-via-dashscope.md whitespace=-trailing-space,-space-before-tab
+aliyun-bailian-docs/references/qwen-api-via-openai-chat-completions.md whitespace=-trailing-space,-space-before-tab
+aliyun-bailian-docs/references/text-generation.md whitespace=-trailing-space,-space-before-tab
+deepseek-docs/references/** whitespace=-trailing-space
+kimi-docs/references/** whitespace=-trailing-space
+mimo-docs/references/** whitespace=-trailing-space
+minimax-docs/references/** whitespace=-trailing-space
+stepfun-docs/references/** whitespace=-trailing-space
+volcengine-ark-docs/references/** whitespace=-trailing-space
+zhipu-docs/references/** whitespace=-trailing-space

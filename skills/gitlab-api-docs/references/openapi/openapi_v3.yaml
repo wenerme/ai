@@ -113964,10 +113964,10 @@ components:
           description: Whether the current user can manage the work item, for example
             set its weight, iteration, health status, or severity.
           example: true
-        admin_parent_link:
+        update_work_item_hierarchy:
           type: boolean
-          description: Whether the current user can add or remove the parent and child
-            items of the work item.
+          description: Whether the current user can add, remove, or reorder the parent
+            and child items of the work item.
           example: true
         set_work_item_metadata:
           type: boolean

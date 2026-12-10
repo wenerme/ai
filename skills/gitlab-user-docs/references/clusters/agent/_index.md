@@ -79,8 +79,6 @@ Use this workflow:
 - When you have pipeline-driven processes.
 - When you need to migrate to the agent, but the GitOps workflow doesn't support your use case.
 
-This workflow has a weaker security model. You should not use a CI/CD workflow for production deployments.
-
 ## Agent connection technical details
 
 The agent opens a bidirectional channel to KAS for communication.

@@ -2540,6 +2540,7 @@ Debian signing key of an Artifact Registry namespace. Debian repositories select
 | `fingerprint` | [`String!`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.OpenPGP v4 fingerprint of the signing key, as 40 uppercase hexadecimal characters. |
 | `id` | [`ID!`](scalars.md#id) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.ID of the signing key in Artifact Registry. |
 | `name` | [`String!`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Name of the signing key, unique among the Debian keys of the namespace. |
+| `publicKey` | [`String!`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.ASCII-armored OpenPGP public key of the signing key. |
 | `repositoriesCount` | [`Int!`](scalars.md#int) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Number of Debian repositories that use the signing key, including deleted repositories Artifact Registry has not purged yet. |
 
 ## `ArtifactRegistryDebianSigningKeyConnection`
@@ -23844,7 +23845,7 @@ Check permissions for the current user on a work item.
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| `adminParentLink` | [`Boolean!`](scalars.md#boolean) | If `true`, the user can perform `admin_parent_link` on this resource. |
+| `adminParentLink` | [`Boolean!`](scalars.md#boolean) | Deprecated in GitLab 19.7. Renamed. Use `WorkItemPermissions.updateWorkItemHierarchy` instead. |
 | `adminWorkItem` | [`Boolean!`](scalars.md#boolean) | If `true`, the user can perform `admin_work_item` on this resource. |
 | `adminWorkItemLink` | [`Boolean!`](scalars.md#boolean) | If `true`, the user can perform `admin_work_item_link` on this resource. |
 | `blockedWorkItems` | [`Boolean`](scalars.md#boolean) | If `true`, the user can perform `blocked_work_items` on the work item. |
@@ -23859,6 +23860,7 @@ Check permissions for the current user on a work item.
 | `setWorkItemMetadata` | [`Boolean!`](scalars.md#boolean) | If `true`, the user can perform `set_work_item_metadata` on this resource. |
 | `summarizeComments` | [`Boolean!`](scalars.md#boolean) | If `true`, the user can perform `summarize_comments` on this resource. |
 | `updateWorkItem` | [`Boolean!`](scalars.md#boolean) | If `true`, the user can perform `update_work_item` on this resource. |
+| `updateWorkItemHierarchy` | [`Boolean!`](scalars.md#boolean) | If `true`, the user can perform `update_work_item_hierarchy` on this resource. |
 
 ## `WorkItemRelatedBranch`
 

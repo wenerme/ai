@@ -541,10 +541,7 @@ To trigger a [notification event](#notification-events) for a group mention, use
 ### Trigger notifications for reviewer changes
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/517047) in GitLab 19.5 [with a feature flag](../../../administration/feature_flags/_index.md) named `chat_notify_reviewer_change`. Disabled by default.
-
-> [!flag]
-> The availability of this feature is controlled by a feature flag.
-> For more information, see the history.
+- [Generally available](https://gitlab.com/gitlab-org/gitlab/-/work_items/605434) in GitLab 19.7. Feature flag `chat_notify_reviewer_change` removed.
 
 To receive these notifications, turn on the **Merge request** [notification event](#notification-events).
 GitLab sends a notification when someone:
