@@ -1,0 +1,3863 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Channel API",
+    "version": "2026-10-30",
+    "description": "Channel API v0：将固定版本的 Agent 接入飞书、企业微信、钉钉和个人微信。提供创建、分页查询、详情、有限配置更新、删除以及飞书和个人微信扫码会话创建和查询。连接异步建立；201 仅表示配置保存成功。"
+  },
+  "servers": [
+    {
+      "url": "https://agent-api.bigmodel.cn/api",
+      "description": "生产环境"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "Channel",
+      "description": "渠道管理；Agent 运行仍通过 Managed Session 和 Events API。"
+    }
+  ],
+  "paths": {
+    "/agent/forward/v0/channels": {
+      "post": {
+        "tags": [
+          "Channel"
+        ],
+        "summary": "创建 Channel",
+        "description": "创建 Channel，将固定版本的 Agent 绑定到飞书、企业微信、钉钉或个人微信；201 仅表示保存成功，连接异步建立，凭据永不回显。",
+        "operationId": "forwardPostChannels",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ForwardZaiVersion"
+          },
+          {
+            "$ref": "#/components/parameters/ForwardZaiBeta"
+          },
+          {
+            "name": "x-coding-plan",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "true"
+            },
+            "description": "仅创建 Channel 时使用。小写字符串 true 选择 Coding Plan，省略或其他值按量计费。创建后不能修改，响应不回显计费方式。"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "预检与配置保存成功，初始连接状态 disconnected；不代表可收发消息。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForwardChannel"
+                },
+                "examples": {
+                  "feishu": {
+                    "summary": "飞书",
+                    "value": {
+                      "id": "channel_feishu_xxx",
+                      "type": "channel",
+                      "channel_type": "feishu",
+                      "name": "飞书 Channel xxx",
+                      "template": {
+                        "agent": {
+                          "type": "agent",
+                          "id": "agent_xxx",
+                          "version": 3
+                        },
+                        "environment_id": "env_xxx",
+                        "vault_ids": [],
+                        "file_ids": [],
+                        "memory_stores": []
+                      },
+                      "enabled": true,
+                      "binding_status": "bound",
+                      "connection_status": "disconnected",
+                      "channel_config": {
+                        "response_options": {
+                          "include_tool_calls": false,
+                          "include_process": false,
+                          "card_output": true
+                        },
+                        "private_memory_store_enabled": false,
+                        "group_prompt_template": null,
+                        "group_reply_in_thread": true
+                      },
+                      "last_error": null,
+                      "created_at": "2026-10-30T00:00:00.000Z",
+                      "updated_at": "2026-10-30T00:00:00.000Z"
+                    }
+                  },
+                  "wecom": {
+                    "summary": "企业微信",
+                    "value": {
+                      "id": "channel_wecom_xxx",
+                      "type": "channel",
+                      "channel_type": "wecom",
+                      "name": "企业微信 Channel xxx",
+                      "template": {
+                        "agent": {
+                          "type": "agent",
+                          "id": "agent_xxx",
+                          "version": 3
+                        },
+                        "environment_id": "env_xxx",
+                        "vault_ids": [],
+                        "file_ids": [],
+                        "memory_stores": []
+                      },
+                      "enabled": true,
+                      "binding_status": "bound",
+                      "connection_status": "disconnected",
+                      "channel_config": {
+                        "response_options": {
+                          "include_tool_calls": false,
+                          "include_process": false,
+                          "card_output": true
+                        },
+                        "private_memory_store_enabled": false,
+                        "group_prompt_template": null
+                      },
+                      "last_error": null,
+                      "created_at": "2026-10-30T00:00:00.000Z",
+                      "updated_at": "2026-10-30T00:00:00.000Z"
+                    }
+                  },
+                  "dingtalk": {
+                    "summary": "钉钉",
+                    "value": {
+                      "id": "channel_dingtalk_xxx",
+                      "type": "channel",
+                      "channel_type": "dingtalk",
+                      "name": "钉钉 Channel xxx",
+                      "template": {
+                        "agent": {
+                          "type": "agent",
+                          "id": "agent_xxx",
+                          "version": 3
+                        },
+                        "environment_id": "env_xxx",
+                        "vault_ids": [],
+                        "file_ids": [],
+                        "memory_stores": []
+                      },
+                      "enabled": true,
+                      "binding_status": "bound",
+                      "connection_status": "disconnected",
+                      "channel_config": {
+                        "response_options": {
+                          "include_tool_calls": false,
+                          "include_process": false,
+                          "card_output": true
+                        },
+                        "private_memory_store_enabled": false,
+                        "group_prompt_template": null,
+                        "card_template_id": "xxx.schema",
+                        "card_content_key": "content"
+                      },
+                      "last_error": null,
+                      "created_at": "2026-10-30T00:00:00.000Z",
+                      "updated_at": "2026-10-30T00:00:00.000Z"
+                    }
+                  },
+                  "wechat": {
+                    "summary": "个人微信",
+                    "value": {
+                      "id": "channel_wechat_xxx",
+                      "type": "channel",
+                      "channel_type": "wechat",
+                      "name": "个人微信 Channel xxx",
+                      "template": {
+                        "agent": {
+                          "type": "agent",
+                          "id": "agent_xxx",
+                          "version": 3
+                        },
+                        "environment_id": "env_xxx",
+                        "vault_ids": [],
+                        "file_ids": [],
+                        "memory_stores": []
+                      },
+                      "enabled": true,
+                      "binding_status": "unbound",
+                      "connection_status": "disconnected",
+                      "channel_config": {
+                        "response_options": {
+                          "include_tool_calls": false,
+                          "include_process": false,
+                          "card_output": true
+                        },
+                        "private_memory_store_enabled": false,
+                        "group_prompt_template": null
+                      },
+                      "last_error": null,
+                      "created_at": "2026-10-30T00:00:00.000Z",
+                      "updated_at": "2026-10-30T00:00:00.000Z"
+                    }
+                  },
+                  "feishu_qr": {
+                    "summary": "飞书等待扫码绑定",
+                    "value": {
+                      "id": "channel_feishu_xxx",
+                      "type": "channel",
+                      "channel_type": "feishu",
+                      "name": "飞书 Channel xxx",
+                      "template": {
+                        "agent": {
+                          "type": "agent",
+                          "id": "agent_xxx",
+                          "version": 3
+                        },
+                        "environment_id": "env_xxx",
+                        "vault_ids": [],
+                        "file_ids": [],
+                        "memory_stores": []
+                      },
+                      "enabled": true,
+                      "binding_status": "unbound",
+                      "connection_status": "disconnected",
+                      "channel_config": {
+                        "response_options": {
+                          "include_tool_calls": false,
+                          "include_process": false,
+                          "card_output": true
+                        },
+                        "private_memory_store_enabled": false,
+                        "group_prompt_template": null,
+                        "group_reply_in_thread": true
+                      },
+                      "last_error": null,
+                      "created_at": "2026-10-30T00:00:00.000Z",
+                      "updated_at": "2026-10-30T00:00:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Schema、凭据或渠道字段不合法。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForwardAgentErrorResponse"
+                },
+                "example": {
+                  "type": "error",
+                  "error": {
+                    "type": "invalid_request_error",
+                    "message": "Schema、凭据或渠道字段不合法。",
+                    "details": {}
+                  },
+                  "request_id": "req_xxx"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "指定 Agent version 不存在。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForwardAgentErrorResponse"
+                },
+                "example": {
+                  "type": "error",
+                  "error": {
+                    "type": "not_found_error",
+                    "message": "指定 Agent version 不存在。",
+                    "details": {}
+                  },
+                  "request_id": "req_xxx"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "机器人已有绑定或 Memory Store 已归档。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForwardAgentErrorResponse"
+                },
+                "example": {
+                  "type": "error",
+                  "error": {
+                    "type": "conflict_error",
+                    "message": "机器人已有绑定或 Memory Store 已归档。",
+                    "details": {}
+                  },
+                  "request_id": "req_xxx"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "账号或全局请求频率超限。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForwardAgentErrorResponse"
+                },
+                "example": {
+                  "type": "error",
+                  "error": {
+                    "type": "rate_limit_error",
+                    "message": "账号或全局请求频率超限。",
+                    "details": {}
+                  },
+                  "request_id": "req_xxx"
+                }
+              }
+            },
+            "headers": {
+              "retry-after": {
+                "description": "建议等待的相对秒数。503 并发预检忙时可为 1。",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "ratelimit-limit": {
+                "description": "当前桶容量。",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "ratelimit-remaining": {
+                "description": "剩余容量，拒绝时为 0。",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "ratelimit-reset": {
+                "description": "恢复一个请求额度所需的相对秒数。",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "x-ratelimit-scope": {
+                "description": "仅全局限流时返回 global。",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "owner 或资源预检失败，未创建 Channel。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForwardAgentErrorResponse"
+                },
+                "example": {
+                  "type": "error",
+                  "error": {
+                    "type": "api_error",
+                    "message": "owner 或资源预检失败，未创建 Channel。",
+                    "details": {}
+                  },
+                  "request_id": "req_xxx"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "渠道探测未返回有效机器人身份。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForwardAgentErrorResponse"
+                },
+                "example": {
+                  "type": "error",
+                  "error": {
+                    "type": "api_error",
+                    "message": "渠道探测未返回有效机器人身份。",
+                    "details": {}
+                  },
+                  "request_id": "req_xxx"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "渠道暂时不可用、并发预检忙或依赖不可用。飞书扫码依赖未配置时也可能返回 503。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForwardAgentErrorResponse"
+                },
+                "example": {
+                  "type": "error",
+                  "error": {
+                    "type": "api_error",
+                    "message": "渠道暂时不可用、并发预检忙或依赖不可用。",
+                    "details": {}
+                  },
+                  "request_id": "req_xxx"
+                }
+              }
+            },
+            "headers": {
+              "retry-after": {
+                "description": "建议等待的相对秒数。503 并发预检忙时可为 1。",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ForwardChannelCreateRequest"
+              },
+              "examples": {
+                "feishu": {
+                  "summary": "飞书应用凭据",
+                  "value": {
+                    "channel_type": "feishu",
+                    "name": "飞书 Channel xxx",
+                    "template": {
+                      "agent": "agent_xxx",
+                      "environment_id": "env_xxx"
+                    },
+                    "channel_config": {
+                      "credentials": {
+                        "app_id": "xxx",
+                        "app_secret": "xxx"
+                      },
+                      "group_reply_in_thread": true
+                    }
+                  }
+                },
+                "wecom": {
+                  "summary": "企业微信",
+                  "value": {
+                    "channel_type": "wecom",
+                    "name": "企业微信 Channel xxx",
+                    "template": {
+                      "agent": "agent_xxx",
+                      "environment_id": "env_xxx"
+                    },
+                    "channel_config": {
+                      "credentials": {
+                        "bot_id": "xxx",
+                        "secret": "xxx"
+                      }
+                    }
+                  }
+                },
+                "dingtalk": {
+                  "summary": "钉钉",
+                  "value": {
+                    "channel_type": "dingtalk",
+                    "name": "钉钉 Channel xxx",
+                    "template": {
+                      "agent": "agent_xxx",
+                      "environment_id": "env_xxx"
+                    },
+                    "channel_config": {
+                      "credentials": {
+                        "client_id": "xxx",
+                        "client_secret": "xxx"
+                      },
+                      "card_template_id": "xxx.schema",
+                      "card_content_key": "content"
+                    }
+                  }
+                },
+                "wechat": {
+                  "summary": "个人微信",
+                  "value": {
+                    "channel_type": "wechat",
+                    "name": "个人微信 Channel xxx",
+                    "template": {
+                      "agent": "agent_xxx",
+                      "environment_id": "env_xxx"
+                    },
+                    "channel_config": {}
+                  }
+                },
+                "feishu_qr": {
+                  "summary": "飞书扫码绑定",
+                  "value": {
+                    "channel_type": "feishu",
+                    "name": "飞书 Channel xxx",
+                    "template": {
+                      "agent": "agent_xxx",
+                      "environment_id": "env_xxx"
+                    },
+                    "channel_config": {}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/channel/create",
+          "metadata": {
+            "sidebarTitle": "创建 Channel",
+            "description": "创建 Channel，将固定版本的 Agent 绑定到飞书、企业微信、钉钉或个人微信；201 仅表示保存成功，连接异步建立，凭据永不回显。",
+            "og:description": "创建 Channel，将固定版本的 Agent 绑定到飞书、企业微信、钉钉或个人微信；201 仅表示保存成功，连接异步建立，凭据永不回显。"
+          },
+          "content": "## 请求协议\n\n所有请求携带 Bearer 凭据、`zai-version: 2026-05-26` 和 `zai-beta: managed-agents-2026-09-22`；也支持 `managed-agents-2026-05-26`，多个 Beta 值用逗号分隔并包含任一受支持值。JSON 请求设置 `Content-Type: application/json`。创建 Channel 时，按量计费可省略 `x-coding-plan`。使用 Coding Plan 时，在创建请求中传 `x-coding-plan: true`（小写字符串）。计费方式在创建时固定，后续 PATCH 无法切换，Channel 响应也不回显该设置。\n\n## 选择渠道与凭据\n\n| channel_type | 渠道 | 接入方式与专属配置 |\n| --- | --- | --- |\n| `feishu` | 飞书 | 已有应用同时传 `app_id/app_secret`；扫码方式省略整个 `credentials`，创建后[申请二维码](/api-reference/channel/qr-create)。可设置 `group_reply_in_thread` |\n| `wecom` | 企业微信 | 智能机器人长连接的 `bot_id/secret` |\n| `dingtalk` | 钉钉 | 应用 `client_id/client_secret`；可设置已发布互动卡片模板 |\n| `wechat` | 个人微信 | 不传 credentials，创建后[扫码绑定](/api-reference/channel/qr-create) |\n\n企业微信不接受群机器人 Webhook URL、CorpID 或 AgentId。钉钉凭据对应开放平台的 Client ID/AppKey 与 Client Secret/AppSecret。不同渠道的专属字段不能混用；未知字段或错误类型返回 400。\n\n不同接入方式的请求示例可在右侧示例选择器切换。准备机器人、完整接入命令和真实消息验证见[接入聊天渠道](/cn/managed-agents/channels)。字段、默认值、响应和错误码以本页自动生成的接口定义为准。\n\n若需在聊天中创建定时任务，在 `channel_config` 中设置 `schedules_enabled: true`。默认关闭，已有渠道也可[更新开关](/api-reference/channel/update)。\n\n### 通过 API 创建待扫码的飞书 Channel\n\n将下面的 Agent ID 和环境 ID 替换成自己的值，作为本接口的请求体。省略整个 `credentials` 表示选择扫码；使用已有飞书应用时请同时提供 App ID 和 App Secret。收到 201 后保存 Channel ID，再用它[申请二维码](/api-reference/channel/qr-create)，根据 `session_key` [查询绑定结果](/api-reference/channel/qr-get)。如果返回扫码服务未配置，使用已有应用的凭据接入。\n\n```json\n{\"channel_type\":\"feishu\",\"name\":\"飞书客服\",\"template\":{\"agent\":\"agent_xxx\",\"environment_id\":\"env_xxx\"},\"channel_config\":{}}\n```\n\n## 资源与组合校验\n\n调用 Create API 的身份必须具有目标 Agent 的 owner 权限。Agent、Environment、Vault、File 和 Memory Store 必须属于同一账号；资源 ID 均在 trim 后为 1–128 字符。Agent 字符串或省略 version 时，创建时解析并固定当前版本，后续更新 Agent 不会改变已有 Channel。\n\n序列化后的 `channel_config` 配置 JSON 不得超过 65,535 UTF-8 字节，超限返回 400。凭据中的标识字段 trim 后为 1–256 字符；Secret 为 1–4096 字符且不 trim。凭据对象还受加密存储的组合长度上限约束，单字段长度合法也可能因组合过长返回 400，不能只按单字段长度判断。\n\n群聊模板的占位符、钉钉卡片字段格式及 Memory Store 挂载总数等跨字段校验见相应字段说明。owner 或资源预检调用失败时返回 500，不创建 Channel。\n\n## 创建后状态与错误\n\n201 只表示预检和保存成功，初始连接状态为 disconnected；个人微信和选择扫码的飞书初始 unbound，须继续扫码。调用[获取 Channel](/api-reference/channel/get)检查绑定、连接状态和 last_error，并发送真实消息验证。连接成功与消息处理、文本和附件送达分别判断。\n\n同一账号默认最多 5 个 Create 预检在途；繁忙时返回 503 和 `Retry-After: 1`，不排队。这与请求频率超限的 429 不同。502 在本接口表示渠道探测未返回有效机器人身份；[二维码创建接口](/api-reference/channel/qr-create)的无效二维码响应或渲染失败也可能返回 502。\n\n## 请求限流\n\n同一账号的不同 API Key 共享请求频率额度。GET（含扫码查询）计入 read，POST/PATCH/DELETE（含扫码创建）计入 write。下表为默认值，实际额度以服务响应为准。\n\n| 类别 | 账号容量 | 账号每秒补充 | 全局容量 | 全局每秒补充 |\n| --- | ---: | ---: | ---: | ---: |\n| read | 100 | 50 | 1000 | 500 |\n| write | 20 | 10 | 400 | 200 |\n\n429 响应携带 `ratelimit-limit`、`ratelimit-remaining`、`ratelimit-reset` 和 `retry-after`；后两项为相对秒数，全局限流另带 `x-ratelimit-scope: global`。并发预检忙返回 503，不属于 429。\n"
+        }
+      },
+      "get": {
+        "tags": [
+          "Channel"
+        ],
+        "summary": "列出 Channel",
+        "description": "分页列出当前账号的四类公开 Channel，data[] 可以混合返回 Feishu、WeCom、DingTalk、WeChat。不提供渠道平台、Agent 或状态过滤。",
+        "operationId": "forwardGetChannels",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ForwardZaiVersion"
+          },
+          {
+            "$ref": "#/components/parameters/ForwardZaiBeta"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "每页数量。",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "required": false,
+            "description": "排序方向。",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "default": "desc"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "上一页返回的不透明游标；不能解析或自行拼接。next_page 只表示当前排序方向的下一页。",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "请求成功。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForwardChannelPage"
+                },
+                "example": {
+                  "data": [
+                    {
+                      "id": "channel_feishu_xxx",
+                      "type": "channel",
+                      "channel_type": "feishu",
+                      "name": "飞书 Channel xxx",
+                      "template": {
+                        "agent": {
+                          "type": "agent",
+                          "id": "agent_xxx",
+                          "version": 3
+                        },
+                        "environment_id": "env_xxx",
+                        "vault_ids": [],
+                        "file_ids": [],
+                        "memory_stores": []
+                      },
+                      "enabled": true,
+                      "binding_status": "bound",
+                      "connection_status": "disconnected",
+                      "channel_config": {
+                        "response_options": {
+                          "include_tool_calls": false,
+                          "include_process": false,
+                          "card_output": true
+                        },
+                        "private_memory_store_enabled": false,
+                        "group_prompt_template": null,
+                        "group_reply_in_thread": true
+                      },
+                      "last_error": null,
+                      "created_at": "2026-10-30T00:00:00.000Z",
+                      "updated_at": "2026-10-30T00:00:00.000Z"
+                    },
+                    {
+                      "id": "channel_wecom_xxx",
+                      "type": "channel",
+                      "channel_type": "wecom",
+                      "name": "企业微信 Channel xxx",
+                      "template": {
+                        "agent": {
+                          "type": "agent",
+                          "id": "agent_xxx",
+                          "version": 3
+                        },
+                        "environment_id": "env_xxx",
+                        "vault_ids": [],
+                        "file_ids": [],
+                        "memory_stores": []
+                      },
+                      "enabled": true,
+                      "binding_status": "bound",
+                      "connection_status": "disconnected",
+                      "channel_config": {
+                        "response_options": {
+                          "include_tool_calls": false,
+                          "include_process": false,
+                          "card_output": true
+                        },
+                        "private_memory_store_enabled": false,
+                        "group_prompt_template": null
+                      },
+                      "last_error": null,
+                      "created_at": "2026-10-30T00:00:00.000Z",
+                      "updated_at": "2026-10-30T00:00:00.000Z"
+                    },
+                    {
+                      "id": "channel_dingtalk_xxx",
+                      "type": "channel",
+                      "channel_type": "dingtalk",
+                      "name": "钉钉 Channel xxx",
+                      "template": {
+                        "agent": {
+                          "type": "agent",
+                          "id": "agent_xxx",
+                          "version": 3
+                        },
+                        "environment_id": "env_xxx",
+                        "vault_ids": [],
+                        "file_ids": [],
+                        "memory_stores": []
+                      },
+                      "enabled": true,
+                      "binding_status": "bound",
+                      "connection_status": "disconnected",
+                      "channel_config": {
+                        "response_options": {
+                          "include_tool_calls": false,
+                          "include_process": false,
+                          "card_output": true
+                        },
+                        "private_memory_store_enabled": false,
+                        "group_prompt_template": null,
+                        "card_template_id": "xxx.schema",
+                        "card_content_key": "content"
+                      },
+                      "last_error": null,
+                      "created_at": "2026-10-30T00:00:00.000Z",
+                      "updated_at": "2026-10-30T00:00:00.000Z"
+                    },
+                    {
+                      "id": "channel_wechat_xxx",
+                      "type": "channel",
+                      "channel_type": "wechat",
+                      "name": "个人微信 Channel xxx",
+                      "template": {
+                        "agent": {
+                          "type": "agent",
+                          "id": "agent_xxx",
+                          "version": 3
+                        },
+                        "environment_id": "env_xxx",
+                        "vault_ids": [],
+                        "file_ids": [],
+                        "memory_stores": []
+                      },
+                      "enabled": true,
+                      "binding_status": "unbound",
+                      "connection_status": "disconnected",
+                      "channel_config": {
+                        "response_options": {
+                          "include_tool_calls": false,
+                          "include_process": false,
+                          "card_output": true
+                        },
+                        "private_memory_store_enabled": false,
+                        "group_prompt_template": null
+                      },
+                      "last_error": null,
+                      "created_at": "2026-10-30T00:00:00.000Z",
+                      "updated_at": "2026-10-30T00:00:00.000Z"
+                    }
+                  ],
+                  "next_page": null
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求字段或类型不合法。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForwardAgentErrorResponse"
+                },
+                "example": {
+                  "type": "error",
+                  "error": {
+                    "type": "invalid_request_error",
+                    "message": "请求字段或类型不合法。",
+                    "details": {}
+                  },
+                  "request_id": "req_xxx"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "账号或全局请求频率超限。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForwardAgentErrorResponse"
+                },
+                "example": {
+                  "type": "error",
+                  "error": {
+                    "type": "rate_limit_error",
+                    "message": "账号或全局请求频率超限。",
+                    "details": {}
+                  },
+                  "request_id": "req_xxx"
+                }
+              }
+            },
+            "headers": {
+              "retry-after": {
+                "description": "建议等待的相对秒数。503 并发预检忙时可为 1。",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "ratelimit-limit": {
+                "description": "当前桶容量。",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "ratelimit-remaining": {
+                "description": "剩余容量，拒绝时为 0。",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "ratelimit-reset": {
+                "description": "恢复一个请求额度所需的相对秒数。",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "x-ratelimit-scope": {
+                "description": "仅全局限流时返回 global。",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/channel/list",
+          "metadata": {
+            "sidebarTitle": "列出 Channel",
+            "description": "分页列出当前账号的四类公开 Channel，data[] 可以混合返回 Feishu、WeCom、DingTalk、WeChat。不提供渠道平台、Agent 或状态过滤。",
+            "og:description": "分页列出当前账号的四类公开 Channel，data[] 可以混合返回 Feishu、WeCom、DingTalk、WeChat。不提供渠道平台、Agent 或状态过滤。"
+          },
+          "content": "| 参数 | 默认值 | 规则 |\n| --- | --- | --- |\n| `limit` | `20` | 整数，1–100 |\n| `order` | `desc` | 只允许 `asc` / `desc` |\n| `page` | 无 | 上次返回的 opaque cursor（不透明游标），不得解析或自拼 |\n\n`next_page` 仅表示当前排序方向的下一页；为 null 表示没有下一页。翻页保持原排序方向。\n\n## 安全响应\n\n所有元素返回固定版本的 `template`、绑定/连接状态、`last_error` 及安全 `channel_config`，不回显 credentials、扫码 token、平台消息 ID、内部 Session ID 或计费字段。\n\n| 渠道 | channel_config 返回字段 |\n| --- | --- |\n| 所有渠道 | `response_options`、`private_memory_store_enabled`、`group_prompt_template`（微信固定 null） |\n| Feishu | 另返回 `group_reply_in_thread`，默认 false |\n| DingTalk | 另返回 `card_template_id`（默认 null）、`card_content_key`（默认 content） |\n| WeCom / WeChat | 不返回飞书或钉钉专属字段 |\n\n## 请求示例\n\n```bash\ncurl --request GET \"https://agent-api.bigmodel.cn/api/agent/forward/v0/channels\" \\\n  --header \"Authorization: Bearer $ZHIPUAI_API_KEY\" \\\n  --header \"zai-version: 2026-05-26\" \\\n  --header \"zai-beta: managed-agents-2026-09-22\" --get --data-urlencode \"limit=20\" --data-urlencode \"order=desc\"\n```\n\n状态含义见[获取 Channel](/api-reference/channel/get)，限流规则见[创建 Channel](/api-reference/channel/create)。\n"
+        }
+      }
+    },
+    "/agent/forward/v0/channels/{channelId}": {
+      "get": {
+        "tags": [
+          "Channel"
+        ],
+        "summary": "获取 Channel",
+        "description": "读取指定 Channel 的固定 Agent 版本、配置、绑定状态、连接状态和最近连接错误。凭据、扫码 token、平台消息 ID、内部 Session ID 和计费字段不回显。",
+        "operationId": "forwardGetChannelsByChannelId",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ForwardZaiVersion"
+          },
+          {
+            "$ref": "#/components/parameters/ForwardZaiBeta"
+          },
+          {
+            "name": "channelId",
+            "in": "path",
+            "required": true,
+            "description": "channelId 资源标识。",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "请求成功。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForwardChannel"
+                },
+                "examples": {
+                  "feishu": {
+                    "summary": "飞书",
+                    "value": {
+                      "id": "channel_feishu_xxx",
+                      "type": "channel",
+                      "channel_type": "feishu",
+                      "name": "飞书 Channel xxx",
+                      "template": {
+                        "agent": {
+                          "type": "agent",
+                          "id": "agent_xxx",
+                          "version": 3
+                        },
+                        "environment_id": "env_xxx",
+                        "vault_ids": [],
+                        "file_ids": [],
+                        "memory_stores": []
+                      },
+                      "enabled": true,
+                      "binding_status": "bound",
+                      "connection_status": "disconnected",
+                      "channel_config": {
+                        "response_options": {
+                          "include_tool_calls": false,
+                          "include_process": false,
+                          "card_output": true
+                        },
+                        "private_memory_store_enabled": false,
+                        "group_prompt_template": null,
+                        "group_reply_in_thread": true
+                      },
+                      "last_error": null,
+                      "created_at": "2026-10-30T00:00:00.000Z",
+                      "updated_at": "2026-10-30T00:00:00.000Z"
+                    }
+                  },
+                  "wecom": {
+                    "summary": "企业微信",
+                    "value": {
+                      "id": "channel_wecom_xxx",
+                      "type": "channel",
+                      "channel_type": "wecom",
+                      "name": "企业微信 Channel xxx",
+                      "template": {
+                        "agent": {
+                          "type": "agent",
+                          "id": "agent_xxx",
+                          "version": 3
+                        },
+                        "environment_id": "env_xxx",
+                        "vault_ids": [],
+                        "file_ids": [],
+                        "memory_stores": []
+                      },
+                      "enabled": true,
+                      "binding_status": "bound",
+                      "connection_status": "disconnected",
+                      "channel_config": {
+                        "response_options": {
+                          "include_tool_calls": false,
+                          "include_process": false,
+                          "card_output": true
+                        },
+                        "private_memory_store_enabled": false,
+                        "group_prompt_template": null
+                      },
+                      "last_error": null,
+                      "created_at": "2026-10-30T00:00:00.000Z",
+                      "updated_at": "2026-10-30T00:00:00.000Z"
+                    }
+                  },
+                  "dingtalk": {
+                    "summary": "钉钉",
+                    "value": {
+                      "id": "channel_dingtalk_xxx",
+                      "type": "channel",
+                      "channel_type": "dingtalk",
+                      "name": "钉钉 Channel xxx",
+                      "template": {
+                        "agent": {
+                          "type": "agent",
+                          "id": "agent_xxx",
+                          "version": 3
+                        },
+                        "environment_id": "env_xxx",
+                        "vault_ids": [],
+                        "file_ids": [],
+                        "memory_stores": []
+                      },
+                      "enabled": true,
+                      "binding_status": "bound",
+                      "connection_status": "disconnected",
+                      "channel_config": {
+                        "response_options": {
+                          "include_tool_calls": false,
+                          "include_process": false,
+                          "card_output": true
+                        },
+                        "private_memory_store_enabled": false,
+                        "group_prompt_template": null,
+                        "card_template_id": "xxx.schema",
+                        "card_content_key": "content"
+                      },
+                      "last_error": null,
+                      "created_at": "2026-10-30T00:00:00.000Z",
+                      "updated_at": "2026-10-30T00:00:00.000Z"
+                    }
+                  },
+                  "wechat": {
+                    "summary": "个人微信",
+                    "value": {
+                      "id": "channel_wechat_xxx",
+                      "type": "channel",
+                      "channel_type": "wechat",
+                      "name": "个人微信 Channel xxx",
+                      "template": {
+                        "agent": {
+                          "type": "agent",
+                          "id": "agent_xxx",
+                          "version": 3
+                        },
+                        "environment_id": "env_xxx",
+                        "vault_ids": [],
+                        "file_ids": [],
+                        "memory_stores": []
+                      },
+                      "enabled": true,
+                      "binding_status": "unbound",
+                      "connection_status": "disconnected",
+                      "channel_config": {
+                        "response_options": {
+                          "include_tool_calls": false,
+                          "include_process": false,
+                          "card_output": true
+                        },
+                        "private_memory_store_enabled": false,
+                        "group_prompt_template": null
+                      },
+                      "last_error": null,
+                      "created_at": "2026-10-30T00:00:00.000Z",
+                      "updated_at": "2026-10-30T00:00:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "资源不存在、已删除或不属于当前账号。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForwardAgentErrorResponse"
+                },
+                "example": {
+                  "type": "error",
+                  "error": {
+                    "type": "not_found_error",
+                    "message": "资源不存在、已删除或不属于当前账号。",
+                    "details": {}
+                  },
+                  "request_id": "req_xxx"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "账号或全局请求频率超限。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForwardAgentErrorResponse"
+                },
+                "example": {
+                  "type": "error",
+                  "error": {
+                    "type": "rate_limit_error",
+                    "message": "账号或全局请求频率超限。",
+                    "details": {}
+                  },
+                  "request_id": "req_xxx"
+                }
+              }
+            },
+            "headers": {
+              "retry-after": {
+                "description": "建议等待的相对秒数。503 并发预检忙时可为 1。",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "ratelimit-limit": {
+                "description": "当前桶容量。",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "ratelimit-remaining": {
+                "description": "剩余容量，拒绝时为 0。",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "ratelimit-reset": {
+                "description": "恢复一个请求额度所需的相对秒数。",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "x-ratelimit-scope": {
+                "description": "仅全局限流时返回 global。",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/channel/get",
+          "metadata": {
+            "sidebarTitle": "获取 Channel",
+            "description": "读取指定 Channel 的固定 Agent 版本、配置、绑定状态、连接状态和最近连接错误。凭据、扫码 token、平台消息 ID、内部 Session ID 和计费字段不回显。",
+            "og:description": "读取指定 Channel 的固定 Agent 版本、配置、绑定状态、连接状态和最近连接错误。凭据、扫码 token、平台消息 ID、内部 Session ID 和计费字段不回显。"
+          },
+          "content": "## 状态\n\n| 字段/值 | 含义 |\n| --- | --- |\n| `binding_status: unbound` | 选择扫码的飞书或个人微信尚未确认绑定 |\n| `binding_status: pending` | 扫码绑定处理中，继续查询扫码会话并完成手机确认 |\n| `binding_status: bound` | 已绑定；使用有效应用凭据的渠道通常创建后即为此状态 |\n| `connection_status: disconnected` | 尚未建立连接，正常创建初始状态 |\n| `connection_status: connecting` | 连接中 |\n| `connection_status: connected` | 已建立连接 |\n| `connection_status: error` | 连接错误，查看 `last_error` |\n\nWeChat 创建后先调用[创建扫码会话](/api-reference/channel/qr-create)，再[查询扫码会话](/api-reference/channel/qr-get)直到 confirmed，随后查询此接口确认 bound / connected。扫码或绑定完成与连接完成分别判断。\n\n`connected` 只表示连接已建立；平台是否投递消息、Agent 是否成功处理以及最终文本/附件是否送达，需要分别验证。`last_error` 主要反映连接问题，不能单独证明某轮执行成功。\n\n## 渠道专属输出\n\n四渠道均返回 `response_options`、`private_memory_store_enabled`、`group_prompt_template`；WeChat 的群聊模板固定 null。仅 Feishu 返回 `group_reply_in_thread`，仅 DingTalk 返回 `card_template_id` / `card_content_key`。WeCom / WeChat 不返回这些专属字段。返回结构与 Create、List.data[] 和 PATCH 成功响应一致。\n\n## 请求示例\n\n```bash\ncurl --request GET \"https://agent-api.bigmodel.cn/api/agent/forward/v0/channels/$CHANNEL_ID\" \\\n  --header \"Authorization: Bearer $ZHIPUAI_API_KEY\" \\\n  --header \"zai-version: 2026-05-26\" \\\n  --header \"zai-beta: managed-agents-2026-09-22\"\n```\n\n不存在、已删除或不属于当前账号的 Channel 返回 404。限流规则见[创建 Channel](/api-reference/channel/create)。\n"
+        }
+      },
+      "delete": {
+        "tags": [
+          "Channel"
+        ],
+        "summary": "删除 Channel",
+        "description": "软删除并归档 Channel，停止连接、后续消息处理和发送，清除渠道凭据。删除是解除接入，不是暂停；不提供恢复此 Channel 的操作。",
+        "operationId": "forwardDeleteChannelsByChannelId",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ForwardZaiVersion"
+          },
+          {
+            "$ref": "#/components/parameters/ForwardZaiBeta"
+          },
+          {
+            "name": "channelId",
+            "in": "path",
+            "required": true,
+            "description": "channelId 资源标识。",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "请求成功。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForwardChannelDeleted"
+                },
+                "example": {
+                  "id": "channel_xxx",
+                  "deleted": true
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "资源不存在、已删除或不属于当前账号。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForwardAgentErrorResponse"
+                },
+                "example": {
+                  "type": "error",
+                  "error": {
+                    "type": "not_found_error",
+                    "message": "资源不存在、已删除或不属于当前账号。",
+                    "details": {}
+                  },
+                  "request_id": "req_xxx"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "账号或全局请求频率超限。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForwardAgentErrorResponse"
+                },
+                "example": {
+                  "type": "error",
+                  "error": {
+                    "type": "rate_limit_error",
+                    "message": "账号或全局请求频率超限。",
+                    "details": {}
+                  },
+                  "request_id": "req_xxx"
+                }
+              }
+            },
+            "headers": {
+              "retry-after": {
+                "description": "建议等待的相对秒数。503 并发预检忙时可为 1。",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "ratelimit-limit": {
+                "description": "当前桶容量。",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "ratelimit-remaining": {
+                "description": "剩余容量，拒绝时为 0。",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "ratelimit-reset": {
+                "description": "恢复一个请求额度所需的相对秒数。",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "x-ratelimit-scope": {
+                "description": "仅全局限流时返回 global。",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/channel/delete",
+          "metadata": {
+            "sidebarTitle": "删除 Channel",
+            "description": "软删除并归档 Channel，停止连接、后续消息处理和发送，清除渠道凭据。删除是解除接入，不是暂停；不提供恢复此 Channel 的操作。",
+            "og:description": "软删除并归档 Channel，停止连接、后续消息处理和发送，清除渠道凭据。删除是解除接入，不是暂停；不提供恢复此 Channel 的操作。"
+          },
+          "content": "已有 Managed Session、Memory Store、审计记录和已挂载资源保留。已发出的远端请求可能已在平台侧完成；删除后原连接处理方不会继续登记结果或回复，不能把删除视为远端请求已取消。\n\n复用飞书、企业微信或钉钉机器人前，先完成旧 Channel 删除并释放绑定，再用合法凭据创建新 Channel。复用个人微信绑定账号时，需要重建 Channel 并重新扫码，不能导入旧 token。新 Channel 使用新 ID，不自动迁移旧 Session 或历史。\n\n## 请求示例\n\n```bash\ncurl --request DELETE \"https://agent-api.bigmodel.cn/api/agent/forward/v0/channels/$CHANNEL_ID\" \\\n  --header \"Authorization: Bearer $ZHIPUAI_API_KEY\" \\\n  --header \"zai-version: 2026-05-26\" \\\n  --header \"zai-beta: managed-agents-2026-09-22\"\n```\n\n成功 200 返回 `{ \"id\": \"channel_xxx\", \"deleted\": true }`。不存在、已删除或不属于当前账号返回 404，重复删除也返回 404。限流规则见[创建 Channel](/api-reference/channel/create)。\n"
+        }
+      },
+      "patch": {
+        "tags": [
+          "Channel"
+        ],
+        "summary": "更新 Channel 配置",
+        "description": "切换 Channel 绑定的同一 Agent 版本，可选择让已有聊天在下一条消息时升级；也可局部更新渠道定时开关及适用的群聊、飞书话题和钉钉卡片设置。成功返回更新后的 Channel。",
+        "operationId": "forwardPatchChannelsByChannelId",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ForwardZaiVersion"
+          },
+          {
+            "$ref": "#/components/parameters/ForwardZaiBeta"
+          },
+          {
+            "name": "channelId",
+            "in": "path",
+            "required": true,
+            "description": "channelId 资源标识。",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "请求成功。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForwardChannel"
+                },
+                "examples": {
+                  "feishu": {
+                    "summary": "飞书",
+                    "value": {
+                      "id": "channel_feishu_xxx",
+                      "type": "channel",
+                      "channel_type": "feishu",
+                      "name": "飞书 Channel xxx",
+                      "template": {
+                        "agent": {
+                          "type": "agent",
+                          "id": "agent_xxx",
+                          "version": 3
+                        },
+                        "environment_id": "env_xxx",
+                        "vault_ids": [],
+                        "file_ids": [],
+                        "memory_stores": []
+                      },
+                      "enabled": true,
+                      "binding_status": "bound",
+                      "connection_status": "disconnected",
+                      "channel_config": {
+                        "response_options": {
+                          "include_tool_calls": false,
+                          "include_process": false,
+                          "card_output": true
+                        },
+                        "private_memory_store_enabled": false,
+                        "group_prompt_template": null,
+                        "group_reply_in_thread": true
+                      },
+                      "last_error": null,
+                      "created_at": "2026-10-30T00:00:00.000Z",
+                      "updated_at": "2026-10-30T00:00:00.000Z"
+                    }
+                  },
+                  "wecom": {
+                    "summary": "企业微信",
+                    "value": {
+                      "id": "channel_wecom_xxx",
+                      "type": "channel",
+                      "channel_type": "wecom",
+                      "name": "企业微信 Channel xxx",
+                      "template": {
+                        "agent": {
+                          "type": "agent",
+                          "id": "agent_xxx",
+                          "version": 3
+                        },
+                        "environment_id": "env_xxx",
+                        "vault_ids": [],
+                        "file_ids": [],
+                        "memory_stores": []
+                      },
+                      "enabled": true,
+                      "binding_status": "bound",
+                      "connection_status": "disconnected",
+                      "channel_config": {
+                        "response_options": {
+                          "include_tool_calls": false,
+                          "include_process": false,
+                          "card_output": true
+                        },
+                        "private_memory_store_enabled": false,
+                        "group_prompt_template": null
+                      },
+                      "last_error": null,
+                      "created_at": "2026-10-30T00:00:00.000Z",
+                      "updated_at": "2026-10-30T00:00:00.000Z"
+                    }
+                  },
+                  "dingtalk": {
+                    "summary": "钉钉",
+                    "value": {
+                      "id": "channel_dingtalk_xxx",
+                      "type": "channel",
+                      "channel_type": "dingtalk",
+                      "name": "钉钉 Channel xxx",
+                      "template": {
+                        "agent": {
+                          "type": "agent",
+                          "id": "agent_xxx",
+                          "version": 3
+                        },
+                        "environment_id": "env_xxx",
+                        "vault_ids": [],
+                        "file_ids": [],
+                        "memory_stores": []
+                      },
+                      "enabled": true,
+                      "binding_status": "bound",
+                      "connection_status": "disconnected",
+                      "channel_config": {
+                        "response_options": {
+                          "include_tool_calls": false,
+                          "include_process": false,
+                          "card_output": true
+                        },
+                        "private_memory_store_enabled": false,
+                        "group_prompt_template": null,
+                        "card_template_id": "xxx.schema",
+                        "card_content_key": "content"
+                      },
+                      "last_error": null,
+                      "created_at": "2026-10-30T00:00:00.000Z",
+                      "updated_at": "2026-10-30T00:00:00.000Z"
+                    }
+                  },
+                  "wechat": {
+                    "summary": "个人微信",
+                    "value": {
+                      "id": "channel_wechat_xxx",
+                      "type": "channel",
+                      "channel_type": "wechat",
+                      "name": "个人微信 Channel xxx",
+                      "template": {
+                        "agent": {
+                          "type": "agent",
+                          "id": "agent_xxx",
+                          "version": 3
+                        },
+                        "environment_id": "env_xxx",
+                        "vault_ids": [],
+                        "file_ids": [],
+                        "memory_stores": []
+                      },
+                      "enabled": true,
+                      "binding_status": "unbound",
+                      "connection_status": "disconnected",
+                      "channel_config": {
+                        "response_options": {
+                          "include_tool_calls": false,
+                          "include_process": false,
+                          "card_output": true
+                        },
+                        "private_memory_store_enabled": false,
+                        "group_prompt_template": null
+                      },
+                      "last_error": null,
+                      "created_at": "2026-10-30T00:00:00.000Z",
+                      "updated_at": "2026-10-30T00:00:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求字段或类型不合法。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForwardAgentErrorResponse"
+                },
+                "example": {
+                  "type": "error",
+                  "error": {
+                    "type": "invalid_request_error",
+                    "message": "请求字段或类型不合法。",
+                    "details": {}
+                  },
+                  "request_id": "req_xxx"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Channel 或目标 Agent 版本不存在，或资源对当前账号不可见。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForwardAgentErrorResponse"
+                },
+                "example": {
+                  "type": "error",
+                  "error": {
+                    "type": "not_found_error",
+                    "message": "资源不存在、已删除或不属于当前账号。",
+                    "details": {}
+                  },
+                  "request_id": "req_xxx"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "账号或全局请求频率超限。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForwardAgentErrorResponse"
+                },
+                "example": {
+                  "type": "error",
+                  "error": {
+                    "type": "rate_limit_error",
+                    "message": "账号或全局请求频率超限。",
+                    "details": {}
+                  },
+                  "request_id": "req_xxx"
+                }
+              }
+            },
+            "headers": {
+              "retry-after": {
+                "description": "建议等待的相对秒数。503 并发预检忙时可为 1。",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "ratelimit-limit": {
+                "description": "当前桶容量。",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "ratelimit-remaining": {
+                "description": "剩余容量，拒绝时为 0。",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "ratelimit-reset": {
+                "description": "恢复一个请求额度所需的相对秒数。",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "x-ratelimit-scope": {
+                "description": "仅全局限流时返回 global。",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "并发修改冲突，或目标 Agent 当前不可用。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForwardAgentErrorResponse"
+                },
+                "example": {
+                  "type": "error",
+                  "error": {
+                    "type": "conflict_error",
+                    "message": "并发归档或更新冲突。",
+                    "details": {}
+                  },
+                  "request_id": "req_xxx"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ForwardChannelPatchRequest"
+              },
+              "examples": {
+                "version": {
+                  "summary": "仅更新绑定版本",
+                  "value": {
+                    "template": {
+                      "agent": {
+                        "version": 4
+                      }
+                    }
+                  }
+                },
+                "handoff": {
+                  "summary": "让已有聊天跟随升级",
+                  "value": {
+                    "template": {
+                      "agent": {
+                        "version": 4,
+                        "upgrade_existing_sessions": true
+                      }
+                    }
+                  }
+                },
+                "group": {
+                  "summary": "群聊模板",
+                  "value": {
+                    "channel_config": {
+                      "group_prompt_template": "{{context_note}}\n{{messages}}"
+                    }
+                  }
+                },
+                "feishu": {
+                  "summary": "飞书话题",
+                  "value": {
+                    "channel_config": {
+                      "group_reply_in_thread": true
+                    }
+                  }
+                },
+                "dingtalk": {
+                  "summary": "钉钉卡片",
+                  "value": {
+                    "channel_config": {
+                      "card_template_id": "xxx.schema",
+                      "card_content_key": "content"
+                    }
+                  }
+                },
+                "schedule": {
+                  "summary": "开启渠道定时任务",
+                  "value": {
+                    "channel_config": {
+                      "schedules_enabled": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/channel/update",
+          "metadata": {
+            "sidebarTitle": "更新 Channel 配置",
+            "description": "切换 Channel 绑定的同一 Agent 版本，可选择让已有聊天在下一条消息时升级；也可局部更新渠道定时开关及适用的群聊、飞书话题和钉钉卡片设置。成功返回更新后的 Channel。",
+            "og:description": "切换 Channel 绑定的同一 Agent 版本，可选择让已有聊天在下一条消息时升级；也可局部更新渠道定时开关及适用的群聊、飞书话题和钉钉卡片设置。成功返回更新后的 Channel。"
+          },
+          "content": "## 升级版本的生效范围\n\n四种渠道均可更新绑定版本。只传 `version` 时，新会话使用目标版本。希望已有聊天跟随时，同时传 `upgrade_existing_sessions: true`。HTTP 200 表示绑定与升级标记已保存，可回读 `template.agent.version`。已有聊天在后续消息到达时，归档符合条件的旧 Session，创建使用目标版本的新 Session。旧会话忙时交接顺延。操作和验收见[接入聊天渠道](/cn/managed-agents/channels#升级渠道绑定的-agent-版本)。\n\n升级时建议使用该 Channel 当前绑定的 API Key。使用同一所有者的另一把 Key 提交 PATCH 可能同时更新 Key 绑定；只想读取配置时使用 GET。\n\n## 渠道设置\n\n| channel_config 字段 | 适用渠道 | 类型与效果 |\n| --- | --- | --- |\n| `schedules_enabled` | 四种渠道 | boolean；开启后可在聊天使用定时指令或自然语言，见[使用步骤](/cn/managed-agents/channels#需要定时回发时先开启渠道定时任务) |\n| `group_prompt_template` | Feishu / WeCom / DingTalk | string 自定义，null 恢复默认 |\n| `group_reply_in_thread` | 仅 Feishu | boolean；true 开启普通群话题回复，false 关闭 |\n| `card_template_id` | 仅 DingTalk | string 设置已发布模板；null 关闭 |\n| `card_content_key` | 仅 DingTalk | string 指定 Markdown 正文变量；null 恢复 content |\n\n## 校验与状态码\n\n- 更新版本使用 `template.agent.version`（正整数）。`upgrade_existing_sessions` 必须是布尔值，与版本号同传并放在 `template.agent` 中。传入 `channel_config` 时至少填写一个设置。未知字段或类型错误返回 400。\n- 非 Feishu 传 `group_reply_in_thread` 返回 400，即使值为 false；该字段不接受 null。\n- 非 DingTalk 传卡片字段返回 400；个人微信不接受群聊或卡片设置，但可以更新 Agent 版本。\n- 版本更新仅限当前 Agent，不能在此请求中更换 Agent ID、其他 template 资源、名称、渠道应用凭据或私有记忆设置。\n- 群聊模板最多 4096 个 UTF-16 code units；`{{context_note}}` 与 `{{messages}}` 各出现一次。空串、缺失/重复、未知或残缺占位符返回 400。只做一次文本替换，不支持表达式。\n- 模板 ID trim 后 1–256 字符，仅字母/数字/下划线/点/冒号/连字符；正文变量 trim 后 1–64 字符，字母开头，后续仅字母/数字/下划线。\n- 不存在、已删除或不属于当前账号的 Channel 返回 404；并发归档或更新冲突返回 409；超限返回 429。\n\n## 更新示例\n\n<Tabs>\n\n<Tab title=\"群聊模板\">\n\n```bash\ncurl --request PATCH \"https://agent-api.bigmodel.cn/api/agent/forward/v0/channels/$CHANNEL_ID\" \\\n  --header \"Authorization: Bearer $ZHIPUAI_API_KEY\" \\\n  --header \"zai-version: 2026-05-26\" \\\n  --header \"zai-beta: managed-agents-2026-09-22\" \\\n  --header \"Content-Type: application/json\" \\\n  --data '{\n  \"channel_config\": {\n    \"group_prompt_template\": \"请根据当前消息回答，引用仅作参考。\\n{{context_note}}\\n{{messages}}\"\n  }\n}'\n```\n\n</Tab>\n\n<Tab title=\"飞书话题\">\n\n```bash\ncurl --request PATCH \"https://agent-api.bigmodel.cn/api/agent/forward/v0/channels/$CHANNEL_ID\" \\\n  --header \"Authorization: Bearer $ZHIPUAI_API_KEY\" \\\n  --header \"zai-version: 2026-05-26\" \\\n  --header \"zai-beta: managed-agents-2026-09-22\" \\\n  --header \"Content-Type: application/json\" \\\n  --data '{\n  \"channel_config\": {\n    \"group_reply_in_thread\": true\n  }\n}'\n```\n\n</Tab>\n\n<Tab title=\"钉钉卡片\">\n\n```bash\ncurl --request PATCH \"https://agent-api.bigmodel.cn/api/agent/forward/v0/channels/$CHANNEL_ID\" \\\n  --header \"Authorization: Bearer $ZHIPUAI_API_KEY\" \\\n  --header \"zai-version: 2026-05-26\" \\\n  --header \"zai-beta: managed-agents-2026-09-22\" \\\n  --header \"Content-Type: application/json\" \\\n  --data '{\n  \"channel_config\": {\n    \"card_template_id\": \"xxx.schema\",\n    \"card_content_key\": \"content\"\n  }\n}'\n```\n\n</Tab>\n\n</Tabs>\n\n新接收消息使用新配置，已开始处理或已冻结输入的消息继续旧配置。配置更新可能重建连接，HTTP 200 不代表连接已恢复或真实消息已通过。飞书已有话题始终沿用原话题，关闭开关不把它搬回群主线。限流规则见[创建 Channel](/api-reference/channel/create)。\n"
+        }
+      }
+    },
+    "/agent/forward/v0/channels/{channelId}/qr-sessions": {
+      "post": {
+        "tags": [
+          "Channel"
+        ],
+        "summary": "创建渠道扫码会话",
+        "operationId": "forwardPostChannelQrSession",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ForwardZaiVersion"
+          },
+          {
+            "$ref": "#/components/parameters/ForwardZaiBeta"
+          },
+          {
+            "name": "channelId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "channel_wechat_xxx"
+            },
+            "description": "当前账号的 WeChat Channel ID。"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "扫码会话创建成功。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChannelQrSession"
+                },
+                "examples": {
+                  "feishu": {
+                    "summary": "飞书",
+                    "value": {
+                      "type": "channel_qr_session",
+                      "session_key": "chqr_xxx",
+                      "channel_id": "channel_feishu_example",
+                      "provider": "feishu",
+                      "status": "waiting",
+                      "qr_code": "data:image/png;base64,xxx",
+                      "expires_at": "2026-10-30T00:08:00.000Z",
+                      "confirmed_at": null,
+                      "created_at": "2026-10-30T00:00:00.000Z",
+                      "updated_at": "2026-10-30T00:00:00.000Z"
+                    }
+                  },
+                  "wechat": {
+                    "summary": "个人微信",
+                    "value": {
+                      "type": "channel_qr_session",
+                      "session_key": "chqr_xxx",
+                      "channel_id": "channel_wechat_xxx",
+                      "provider": "wechat",
+                      "status": "waiting",
+                      "qr_code": "data:image/png;base64,xxx",
+                      "expires_at": "2026-10-30T00:08:00.000Z",
+                      "confirmed_at": null,
+                      "created_at": "2026-10-30T00:00:00.000Z",
+                      "updated_at": "2026-10-30T00:00:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求字段或类型不合法。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForwardAgentErrorResponse"
+                },
+                "example": {
+                  "type": "error",
+                  "error": {
+                    "type": "invalid_request_error",
+                    "message": "请求字段或类型不合法。",
+                    "details": {}
+                  },
+                  "request_id": "req_xxx"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "资源不存在、已删除或不属于当前账号。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForwardAgentErrorResponse"
+                },
+                "example": {
+                  "type": "error",
+                  "error": {
+                    "type": "not_found_error",
+                    "message": "资源不存在、已删除或不属于当前账号。",
+                    "details": {}
+                  },
+                  "request_id": "req_xxx"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "账号或全局请求频率超限。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForwardAgentErrorResponse"
+                },
+                "example": {
+                  "type": "error",
+                  "error": {
+                    "type": "rate_limit_error",
+                    "message": "账号或全局请求频率超限。",
+                    "details": {}
+                  },
+                  "request_id": "req_xxx"
+                }
+              }
+            },
+            "headers": {
+              "retry-after": {
+                "description": "建议等待的相对秒数。503 并发预检忙时可为 1。",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "ratelimit-limit": {
+                "description": "当前桶容量。",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "ratelimit-remaining": {
+                "description": "剩余容量，拒绝时为 0。",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "ratelimit-reset": {
+                "description": "恢复一个请求额度所需的相对秒数。",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "x-ratelimit-scope": {
+                "description": "仅全局限流时返回 global。",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "渠道类型不支持扫码，或签发期间区域已变更。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForwardAgentErrorResponse"
+                },
+                "example": {
+                  "type": "error",
+                  "error": {
+                    "type": "conflict_error",
+                    "message": "QR binding requires a WeChat or Feishu Channel",
+                    "details": {}
+                  },
+                  "request_id": "req_xxx"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "二维码响应无效或渲染异常。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForwardAgentErrorResponse"
+                },
+                "example": {
+                  "type": "error",
+                  "error": {
+                    "type": "api_error",
+                    "message": "二维码响应无效或渲染异常。",
+                    "details": {}
+                  },
+                  "request_id": "req_xxx"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "对应渠道的扫码服务未配置，或依赖暂时不可用。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForwardAgentErrorResponse"
+                },
+                "example": {
+                  "type": "error",
+                  "error": {
+                    "type": "api_error",
+                    "message": "二维码服务或依赖不可用。",
+                    "details": {}
+                  },
+                  "request_id": "req_xxx"
+                }
+              }
+            },
+            "headers": {
+              "retry-after": {
+                "description": "建议等待的相对秒数。503 并发预检忙时可为 1。",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/channel/qr-create",
+          "metadata": {
+            "sidebarTitle": "创建渠道扫码会话",
+            "description": "为飞书或个人微信 Channel 创建扫码会话。请求体可省略或传 {}。返回二维码和 session_key，供接入方展示及查询。",
+            "og:description": "为飞书或个人微信 Channel 创建扫码会话。请求体可省略或传 {}。返回二维码和 session_key，供接入方展示及查询。"
+          },
+          "content": "沿用 Channel API 的 Bearer 认证、`zai-version: 2026-05-26` 和 `zai-beta: managed-agents-2026-09-22`；也支持 `managed-agents-2026-05-26`，多个 Beta 值用逗号分隔并包含任一受支持值。发送 JSON 时设 `Content-Type: application/json`。扫码 POST / GET 分别计入 write / read 限流。\n\n## 状态与响应字段\n\n| 字段 | 说明 |\n| --- | --- |\n| `type` | 固定 channel_qr_session |\n| `session_key` | 扫码会话 ID |\n| `channel_id` | 所属 Channel |\n| `provider` | feishu 或 wechat |\n| `status` | waiting / scanned / confirmed / expired / denied / error |\n| `qr_code` | PNG data URL；仅有效 waiting/scanned 状态可用，终态或过期后 null |\n| `expires_at` | 以本次返回的过期时间为准 |\n| `confirmed_at` | 手机端确认时间或 null |\n| `created_at` / `updated_at` | 时间戳 |\n| `error` | 仅 error 状态可能返回的安全提示 |\n\n轮询直到 confirmed、expired、denied 或 error。waiting 和 scanned 均表示本次绑定还未完成。`scanned` 只表示已扫码，不表示确认成功。请用户用对应的飞书或个人微信账号扫码确认，轮询到 confirmed 后，再调用[获取 Channel](/api-reference/channel/get)确认 `binding_status=bound` 与 `connection_status=connected`。\n\n新建二维码使旧扫码会话失效；已有绑定以服务端确认状态为准。重建 WeChat Channel 后必须重新扫码，不能导入旧 bot token，也不能绕过微信安全验证。二维码只交给计划绑定账号的持有人，不要发送到群聊或共享文档。响应示例的二维码数据用 xxx 占位，不能用于扫码。\n\n如果返回 `feishu_tenant_region_mismatch`，请核对扫码账号所属区域；若返回 `feishu_app_not_ready`，请核对企业审批和应用发布状态。若服务返回 503，请先检查对应渠道的扫码依赖是否已配置或可用。\n\n## 请求示例\n\n```bash\ncurl --request POST \"https://agent-api.bigmodel.cn/api/agent/forward/v0/channels/$CHANNEL_ID/qr-sessions\" \\\n  --header \"Authorization: Bearer $ZHIPUAI_API_KEY\" \\\n  --header \"zai-version: 2026-05-26\" \\\n  --header \"zai-beta: managed-agents-2026-09-22\" \\\n  --header \"Content-Type: application/json\" \\\n  --data '{}'\n```\n\n[下一步：查询扫码会话](/api-reference/channel/qr-get)。接入流程见[飞书扫码绑定](/cn/managed-agents/channels#通过-api-扫码绑定飞书)和[个人微信](/cn/managed-agents/channels#接入个人微信)。\n"
+        },
+        "requestBody": {
+          "required": false,
+          "description": "只允许空 body 或 {}；其他内容返回 400。",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+              },
+              "example": {}
+            }
+          }
+        },
+        "description": "为飞书或个人微信 Channel 创建扫码会话。请求体可省略或传 {}。返回二维码和 session_key，供接入方展示及查询。"
+      }
+    },
+    "/agent/forward/v0/channels/{channelId}/qr-sessions/{session_key}": {
+      "get": {
+        "tags": [
+          "Channel"
+        ],
+        "summary": "查询渠道扫码会话",
+        "operationId": "forwardGetChannelQrSession",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ForwardZaiVersion"
+          },
+          {
+            "$ref": "#/components/parameters/ForwardZaiBeta"
+          },
+          {
+            "name": "channelId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "channel_wechat_xxx"
+            },
+            "description": "当前账号的 WeChat Channel ID。"
+          },
+          {
+            "name": "session_key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "chqr_xxx"
+            },
+            "description": "本 Channel 扫码会话 ID。"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "扫码会话详情。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChannelQrSession"
+                },
+                "examples": {
+                  "feishu": {
+                    "summary": "飞书",
+                    "value": {
+                      "type": "channel_qr_session",
+                      "session_key": "chqr_xxx",
+                      "channel_id": "channel_feishu_example",
+                      "provider": "feishu",
+                      "status": "confirmed",
+                      "qr_code": null,
+                      "expires_at": "2026-10-30T00:08:00.000Z",
+                      "confirmed_at": "2026-10-30T00:01:00.000Z",
+                      "created_at": "2026-10-30T00:00:00.000Z",
+                      "updated_at": "2026-10-30T00:01:00.000Z"
+                    }
+                  },
+                  "wechat": {
+                    "summary": "个人微信",
+                    "value": {
+                      "type": "channel_qr_session",
+                      "session_key": "chqr_xxx",
+                      "channel_id": "channel_wechat_xxx",
+                      "provider": "wechat",
+                      "status": "confirmed",
+                      "qr_code": null,
+                      "expires_at": "2026-10-30T00:08:00.000Z",
+                      "confirmed_at": "2026-10-30T00:01:00.000Z",
+                      "created_at": "2026-10-30T00:00:00.000Z",
+                      "updated_at": "2026-10-30T00:01:00.000Z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求字段或类型不合法。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForwardAgentErrorResponse"
+                },
+                "example": {
+                  "type": "error",
+                  "error": {
+                    "type": "invalid_request_error",
+                    "message": "请求字段或类型不合法。",
+                    "details": {}
+                  },
+                  "request_id": "req_xxx"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "资源不存在、已删除或不属于当前账号。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForwardAgentErrorResponse"
+                },
+                "example": {
+                  "type": "error",
+                  "error": {
+                    "type": "not_found_error",
+                    "message": "资源不存在、已删除或不属于当前账号。",
+                    "details": {}
+                  },
+                  "request_id": "req_xxx"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "账号或全局请求频率超限。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForwardAgentErrorResponse"
+                },
+                "example": {
+                  "type": "error",
+                  "error": {
+                    "type": "rate_limit_error",
+                    "message": "账号或全局请求频率超限。",
+                    "details": {}
+                  },
+                  "request_id": "req_xxx"
+                }
+              }
+            },
+            "headers": {
+              "retry-after": {
+                "description": "建议等待的相对秒数。503 并发预检忙时可为 1。",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "ratelimit-limit": {
+                "description": "当前桶容量。",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "ratelimit-remaining": {
+                "description": "剩余容量，拒绝时为 0。",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "ratelimit-reset": {
+                "description": "恢复一个请求额度所需的相对秒数。",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "x-ratelimit-scope": {
+                "description": "仅全局限流时返回 global。",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "扫码查询依赖暂时不可用。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForwardAgentErrorResponse"
+                },
+                "example": {
+                  "type": "error",
+                  "error": {
+                    "type": "api_error",
+                    "message": "扫码查询依赖暂时不可用。",
+                    "details": {}
+                  },
+                  "request_id": "req_xxx"
+                }
+              }
+            },
+            "headers": {
+              "retry-after": {
+                "description": "建议等待的相对秒数。503 并发预检忙时可为 1。",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/channel/qr-get",
+          "metadata": {
+            "sidebarTitle": "查询渠道扫码会话",
+            "description": "查询属于当前账号及指定飞书或个人微信 Channel 的扫码会话。根据 status 判断是否确认绑定。",
+            "og:description": "查询属于当前账号及指定飞书或个人微信 Channel 的扫码会话。根据 status 判断是否确认绑定。"
+          },
+          "content": "沿用 Channel API 的 Bearer 认证、`zai-version: 2026-05-26` 和 `zai-beta: managed-agents-2026-09-22`；也支持 `managed-agents-2026-05-26`，多个 Beta 值用逗号分隔并包含任一受支持值。发送 JSON 时设 `Content-Type: application/json`。扫码 POST / GET 分别计入 write / read 限流。\n\n## 状态与响应字段\n\n| 字段 | 说明 |\n| --- | --- |\n| `type` | 固定 channel_qr_session |\n| `session_key` | 扫码会话 ID |\n| `channel_id` | 所属 Channel |\n| `provider` | feishu 或 wechat |\n| `status` | waiting / scanned / confirmed / expired / denied / error |\n| `qr_code` | PNG data URL；仅有效 waiting/scanned 状态可用，终态或过期后 null |\n| `expires_at` | 以本次返回的过期时间为准 |\n| `confirmed_at` | 手机端确认时间或 null |\n| `created_at` / `updated_at` | 时间戳 |\n| `error` | 仅 error 状态可能返回的安全提示 |\n\n轮询直到 confirmed、expired、denied 或 error。waiting 和 scanned 均表示本次绑定还未完成。`scanned` 只表示已扫码，不表示确认成功。请用户用对应的飞书或个人微信账号扫码确认，轮询到 confirmed 后，再调用[获取 Channel](/api-reference/channel/get)确认 `binding_status=bound` 与 `connection_status=connected`。\n\n新建二维码使旧扫码会话失效；已有绑定以服务端确认状态为准。重建 WeChat Channel 后必须重新扫码，不能导入旧 bot token，也不能绕过微信安全验证。二维码只交给计划绑定账号的持有人，不要发送到群聊或共享文档。响应示例使用确认后的终态，不包含真实二维码。\n\n如果返回 `feishu_tenant_region_mismatch`，请核对扫码账号所属区域；若返回 `feishu_app_not_ready`，请核对企业审批和应用发布状态。若服务返回 503，请先检查对应渠道的扫码依赖是否已配置或可用。\n\n## 请求示例\n\n```bash\ncurl --request GET \"https://agent-api.bigmodel.cn/api/agent/forward/v0/channels/$CHANNEL_ID/qr-sessions/$QR_SESSION_KEY\" \\\n  --header \"Authorization: Bearer $ZHIPUAI_API_KEY\" \\\n  --header \"zai-version: 2026-05-26\" \\\n  --header \"zai-beta: managed-agents-2026-09-22\"\n```\n\n[重新创建扫码会话](/api-reference/channel/qr-create)。接入流程见[飞书扫码绑定](/cn/managed-agents/channels#通过-api-扫码绑定飞书)和[个人微信](/cn/managed-agents/channels#接入个人微信)。\n"
+        },
+        "description": "查询属于当前账号及指定飞书或个人微信 Channel 的扫码会话。根据 status 判断是否确认绑定。"
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ForwardAgentErrorResponse": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "error"
+            ]
+          },
+          "error": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "authentication_error",
+                  "permission_error",
+                  "invalid_request_error",
+                  "not_found_error",
+                  "conflict_error",
+                  "rate_limit_error",
+                  "api_error"
+                ]
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "required": [
+              "type",
+              "message",
+              "details"
+            ],
+            "additionalProperties": false
+          },
+          "request_id": {
+            "type": "string",
+            "example": "req_xxx"
+          }
+        },
+        "required": [
+          "type",
+          "error",
+          "request_id"
+        ],
+        "additionalProperties": false
+      },
+      "ForwardChannelAgentInput": {
+        "oneOf": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "description": "Agent ID，trim 后 1–128 字符；Create 解析并固定当前版本。",
+            "example": "agent_xxx",
+            "maxLength": 128
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "agent"
+                ]
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "description": "当前身份可访问的 Agent ID；trim 后 1–128 字符。",
+                "example": "agent_xxx",
+                "maxLength": 128
+              },
+              "version": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "正整数，必须属于当前 Agent；省略时创建并固定当前版本。指定版本不存在返回 404；资源预检调用失败返回 500。",
+                "example": 3
+              }
+            },
+            "required": [
+              "type",
+              "id"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "ForwardChannelAgent": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "agent"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "example": "agent_xxx"
+          },
+          "version": {
+            "type": "integer",
+            "example": 3
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "ForwardChannelTemplateInput": {
+        "type": "object",
+        "properties": {
+          "agent": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ForwardChannelAgentInput"
+              }
+            ],
+            "description": "Channel 使用的 Managed Agent；创建时固定版本。"
+          },
+          "environment_id": {
+            "type": "string",
+            "description": "当前账号未归档的 Environment ID；trim 后 1–128 字符。",
+            "minLength": 1,
+            "maxLength": 128,
+            "example": "env_xxx"
+          },
+          "vault_ids": {
+            "type": "array",
+            "maxItems": 20,
+            "default": [],
+            "items": {
+              "type": "string",
+              "description": "资源 ID；trim 后 1–128 字符。",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "description": "默认 []，最多 20 项，服务端按 ID 去重；每个 ID trim 后为 1–128 字符，资源须属于当前账号。"
+          },
+          "file_ids": {
+            "type": "array",
+            "maxItems": 20,
+            "default": [],
+            "items": {
+              "type": "string",
+              "description": "资源 ID；trim 后 1–128 字符。",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "description": "默认 []，最多 20 项，服务端按 ID 去重；每个 ID trim 后为 1–128 字符，资源须属于当前账号。"
+          },
+          "memory_stores": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ForwardChannelMemoryStore"
+            },
+            "maxItems": 8,
+            "description": "默认 []，最多 8 项；memory_store_id 不得重复。Store 须属于当前账号且未归档；与自动创建的私有 Memory Store 合计最多 8 个。已归档 Store 返回 409，资源预检调用失败返回 500。",
+            "default": []
+          }
+        },
+        "required": [
+          "agent",
+          "environment_id"
+        ],
+        "additionalProperties": false,
+        "description": "Channel 固定资源模板。调用 Create API 的身份必须具有目标 Agent 的 owner 权限；所有资源须属于同一账号。资源 ID 均在 trim 后为 1–128 字符。模型、工具、MCP 与 Skills 由固定 Agent 版本定义，不接受临时覆盖。"
+      },
+      "ForwardChannelTemplate": {
+        "type": "object",
+        "properties": {
+          "agent": {
+            "$ref": "#/components/schemas/ForwardChannelAgent"
+          },
+          "environment_id": {
+            "type": "string",
+            "example": "env_xxx",
+            "description": "当前账号未归档的 Environment ID；trim 后 1–128 字符。"
+          },
+          "vault_ids": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "string",
+              "description": "资源 ID；trim 后 1–128 字符。"
+            },
+            "example": [
+              "vault_xxx"
+            ],
+            "description": "默认 []，最多 20 项，服务端按 ID 去重；每个 ID trim 后为 1–128 字符，资源须属于当前账号。"
+          },
+          "file_ids": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "string",
+              "description": "资源 ID；trim 后 1–128 字符。"
+            },
+            "example": [
+              "file_xxx"
+            ],
+            "description": "默认 []，最多 20 项，服务端按 ID 去重；每个 ID trim 后为 1–128 字符，资源须属于当前账号。"
+          },
+          "memory_stores": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ForwardChannelMemoryStore"
+            },
+            "maxItems": 8,
+            "description": "共享 Memory Store；ID 不可重复，与自动创建的私有 Store 合计最多挂载 8 个。"
+          }
+        },
+        "required": [
+          "agent",
+          "environment_id",
+          "vault_ids",
+          "file_ids",
+          "memory_stores"
+        ],
+        "additionalProperties": false
+      },
+      "ForwardFeishuCredentials": {
+        "type": "object",
+        "properties": {
+          "app_id": {
+            "type": "string",
+            "description": "飞书机器人/应用标识；trim 后 1–256 字符。",
+            "minLength": 1,
+            "maxLength": 256,
+            "example": "xxx"
+          },
+          "app_secret": {
+            "type": "string",
+            "description": "飞书 Secret，1–4096 字符；不 trim，仅写入，永不回显。",
+            "minLength": 1,
+            "maxLength": 4096,
+            "writeOnly": true,
+            "example": "xxx"
+          }
+        },
+        "required": [
+          "app_id",
+          "app_secret"
+        ],
+        "additionalProperties": false,
+        "description": "标识字段 trim 后 1–256 字符，Secret 1–4096 字符且不 trim。凭据对象另有加密存储的组合长度上限，组合过长返回 400；凭据永不回显。"
+      },
+      "ForwardChannelResponseOptionsInput": {
+        "type": "object",
+        "properties": {
+          "include_tool_calls": {
+            "type": "boolean",
+            "default": false,
+            "description": "展示公开工具名称、状态和返回项数；不展示工具原始参数或结果。"
+          },
+          "include_process": {
+            "type": "boolean",
+            "default": false,
+            "description": "展示公开 Agent 过程正文，不展示隐藏推理。最终回复取本轮最后一条非空 agent.message。"
+          },
+          "card_output": {
+            "type": "boolean",
+            "default": true,
+            "description": "启用渠道卡片或流式展示；false 时仅发送最终文本。钉钉还需有效互动卡片模板；个人微信始终仅最终回复。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ForwardChannelResponseOptions": {
+        "type": "object",
+        "properties": {
+          "include_tool_calls": {
+            "type": "boolean",
+            "default": false,
+            "description": "展示公开工具名称、状态和返回项数；不展示工具原始参数或结果。"
+          },
+          "include_process": {
+            "type": "boolean",
+            "default": false,
+            "description": "展示公开 Agent 过程正文，不展示隐藏推理。最终回复取本轮最后一条非空 agent.message。"
+          },
+          "card_output": {
+            "type": "boolean",
+            "default": true,
+            "description": "启用渠道卡片或流式展示；false 时仅发送最终文本。钉钉还需有效互动卡片模板；个人微信始终仅最终回复。"
+          }
+        },
+        "required": [
+          "include_tool_calls",
+          "include_process",
+          "card_output"
+        ],
+        "additionalProperties": false
+      },
+      "ForwardChannelConfigInput": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/ForwardFeishuChannelConfigInput"
+          },
+          {
+            "$ref": "#/components/schemas/ForwardWeComChannelConfigInput"
+          },
+          {
+            "$ref": "#/components/schemas/ForwardDingTalkChannelConfigInput"
+          },
+          {
+            "$ref": "#/components/schemas/ForwardWeChatChannelConfigInput"
+          }
+        ],
+        "description": "必须匹配 channel_type 对应的严格配置；个人微信及选择扫码绑定的飞书允许空对象。"
+      },
+      "ForwardChannelConfig": {
+        "type": "object",
+        "properties": {
+          "response_options": {
+            "$ref": "#/components/schemas/ForwardChannelResponseOptions"
+          },
+          "private_memory_store_enabled": {
+            "type": "boolean"
+          },
+          "group_prompt_template": {
+            "type": "string",
+            "description": "群聊提示模板；所有渠道均返回。WeChat 固定为 null，不接受配置。",
+            "nullable": true,
+            "maxLength": 4096
+          },
+          "group_reply_in_thread": {
+            "type": "boolean",
+            "default": false,
+            "description": "仅 Feishu。true 时普通群 @ 后在触发消息下创建话题回复；false 直接回复。已有话题沿用原话题，私聊不受影响；不扩大历史权限。"
+          },
+          "card_template_id": {
+            "type": "string",
+            "description": "仅 DingTalk；已发布且该应用可访问的互动卡片模板 ID。trim 后 1–256 字符，只含字母、数字、下划线、点、冒号、连字符；null 关闭模板。",
+            "nullable": true,
+            "default": null,
+            "pattern": "^\\s*[A-Za-z0-9_.:-]{1,256}\\s*$"
+          },
+          "card_content_key": {
+            "type": "string",
+            "description": "仅 DingTalk；绑定 Markdown 正文的变量名，默认 content。trim 后 1–64 字符，字母开头，后续仅字母、数字或下划线。",
+            "default": "content",
+            "pattern": "^\\s*[A-Za-z][A-Za-z0-9_]{0,63}\\s*$"
+          },
+          "schedules_enabled": {
+            "type": "boolean",
+            "description": "启用时返回 true。缺省表示未启用。"
+          }
+        },
+        "required": [
+          "response_options",
+          "private_memory_store_enabled",
+          "group_prompt_template"
+        ],
+        "additionalProperties": false,
+        "description": "安全输出：所有渠道返回三个通用字段；Feishu 另返回 group_reply_in_thread；DingTalk 另返回 card_template_id/card_content_key。WeCom/WeChat 不返回其他渠道专属字段。凭据永不返回。"
+      },
+      "ForwardChannelCreateRequest": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/ForwardFeishuChannelCreateRequest"
+          },
+          {
+            "$ref": "#/components/schemas/ForwardWeComChannelCreateRequest"
+          },
+          {
+            "$ref": "#/components/schemas/ForwardDingTalkChannelCreateRequest"
+          },
+          {
+            "$ref": "#/components/schemas/ForwardWeChatChannelCreateRequest"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "channel_type",
+          "mapping": {
+            "feishu": "#/components/schemas/ForwardFeishuChannelCreateRequest",
+            "wecom": "#/components/schemas/ForwardWeComChannelCreateRequest",
+            "dingtalk": "#/components/schemas/ForwardDingTalkChannelCreateRequest",
+            "wechat": "#/components/schemas/ForwardWeChatChannelCreateRequest"
+          }
+        },
+        "description": "按 channel_type 选择配置。所有对象均为严格 Schema，未知、跨渠道字段或类型错误返回 400。"
+      },
+      "ForwardChannel": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/ForwardFeishuChannel"
+          },
+          {
+            "$ref": "#/components/schemas/ForwardWeComChannel"
+          },
+          {
+            "$ref": "#/components/schemas/ForwardDingTalkChannel"
+          },
+          {
+            "$ref": "#/components/schemas/ForwardWeChatChannel"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "channel_type",
+          "mapping": {
+            "feishu": "#/components/schemas/ForwardFeishuChannel",
+            "wecom": "#/components/schemas/ForwardWeComChannel",
+            "dingtalk": "#/components/schemas/ForwardDingTalkChannel",
+            "wechat": "#/components/schemas/ForwardWeChatChannel"
+          }
+        },
+        "description": "固定 Agent 版本和渠道安全配置。不回显 credentials、扫码 token、平台消息 ID、内部 Session ID 或计费字段。"
+      },
+      "ForwardChannelPage": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ForwardChannel"
+            }
+          },
+          "next_page": {
+            "type": "string",
+            "nullable": true,
+            "description": "当前排序方向的下一页不透明游标；没有下一页为 null。不得解析或自行拼接。"
+          }
+        },
+        "required": [
+          "data",
+          "next_page"
+        ],
+        "additionalProperties": false,
+        "example": {
+          "data": [
+            {
+              "id": "channel_feishu_xxx",
+              "type": "channel",
+              "channel_type": "feishu",
+              "name": "飞书 Channel xxx",
+              "template": {
+                "agent": {
+                  "type": "agent",
+                  "id": "agent_xxx",
+                  "version": 3
+                },
+                "environment_id": "env_xxx",
+                "vault_ids": [],
+                "file_ids": [],
+                "memory_stores": []
+              },
+              "enabled": true,
+              "binding_status": "bound",
+              "connection_status": "disconnected",
+              "channel_config": {
+                "response_options": {
+                  "include_tool_calls": false,
+                  "include_process": false,
+                  "card_output": true
+                },
+                "private_memory_store_enabled": false,
+                "group_prompt_template": null,
+                "group_reply_in_thread": true
+              },
+              "last_error": null,
+              "created_at": "2026-10-30T00:00:00.000Z",
+              "updated_at": "2026-10-30T00:00:00.000Z"
+            },
+            {
+              "id": "channel_wecom_xxx",
+              "type": "channel",
+              "channel_type": "wecom",
+              "name": "企业微信 Channel xxx",
+              "template": {
+                "agent": {
+                  "type": "agent",
+                  "id": "agent_xxx",
+                  "version": 3
+                },
+                "environment_id": "env_xxx",
+                "vault_ids": [],
+                "file_ids": [],
+                "memory_stores": []
+              },
+              "enabled": true,
+              "binding_status": "bound",
+              "connection_status": "disconnected",
+              "channel_config": {
+                "response_options": {
+                  "include_tool_calls": false,
+                  "include_process": false,
+                  "card_output": true
+                },
+                "private_memory_store_enabled": false,
+                "group_prompt_template": null
+              },
+              "last_error": null,
+              "created_at": "2026-10-30T00:00:00.000Z",
+              "updated_at": "2026-10-30T00:00:00.000Z"
+            },
+            {
+              "id": "channel_dingtalk_xxx",
+              "type": "channel",
+              "channel_type": "dingtalk",
+              "name": "钉钉 Channel xxx",
+              "template": {
+                "agent": {
+                  "type": "agent",
+                  "id": "agent_xxx",
+                  "version": 3
+                },
+                "environment_id": "env_xxx",
+                "vault_ids": [],
+                "file_ids": [],
+                "memory_stores": []
+              },
+              "enabled": true,
+              "binding_status": "bound",
+              "connection_status": "disconnected",
+              "channel_config": {
+                "response_options": {
+                  "include_tool_calls": false,
+                  "include_process": false,
+                  "card_output": true
+                },
+                "private_memory_store_enabled": false,
+                "group_prompt_template": null,
+                "card_template_id": "xxx.schema",
+                "card_content_key": "content"
+              },
+              "last_error": null,
+              "created_at": "2026-10-30T00:00:00.000Z",
+              "updated_at": "2026-10-30T00:00:00.000Z"
+            },
+            {
+              "id": "channel_wechat_xxx",
+              "type": "channel",
+              "channel_type": "wechat",
+              "name": "个人微信 Channel xxx",
+              "template": {
+                "agent": {
+                  "type": "agent",
+                  "id": "agent_xxx",
+                  "version": 3
+                },
+                "environment_id": "env_xxx",
+                "vault_ids": [],
+                "file_ids": [],
+                "memory_stores": []
+              },
+              "enabled": true,
+              "binding_status": "unbound",
+              "connection_status": "disconnected",
+              "channel_config": {
+                "response_options": {
+                  "include_tool_calls": false,
+                  "include_process": false,
+                  "card_output": true
+                },
+                "private_memory_store_enabled": false,
+                "group_prompt_template": null
+              },
+              "last_error": null,
+              "created_at": "2026-10-30T00:00:00.000Z",
+              "updated_at": "2026-10-30T00:00:00.000Z"
+            }
+          ],
+          "next_page": null
+        }
+      },
+      "ForwardChannelDeleted": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "channel_xxx"
+          },
+          "deleted": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "deleted"
+        ],
+        "additionalProperties": false,
+        "example": {
+          "id": "channel_xxx",
+          "deleted": true
+        }
+      },
+      "ForwardChannelMemoryStore": {
+        "type": "object",
+        "properties": {
+          "memory_store_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "example": "memstore_xxx",
+            "description": "Memory Store ID；trim 后 1–128 字符，须属于当前账号且未归档。"
+          },
+          "access": {
+            "type": "string",
+            "enum": [
+              "read_only",
+              "read_write"
+            ],
+            "default": "read_write"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "memory_store_id"
+        ]
+      },
+      "ForwardChannelPatchRequest": {
+        "type": "object",
+        "properties": {
+          "channel_config": {
+            "type": "object",
+            "properties": {
+              "group_prompt_template": {
+                "type": "string",
+                "description": "群聊提示模板；仅 Feishu / WeCom / DingTalk 可写入，WeChat 禁止。null 恢复默认。最多 4096 个 UTF-16 code units；{{context_note}} 与 {{messages}} 必须各出现一次，空串、缺失/重复/未知或残缺占位符返回 400。只做一次文本替换，不支持表达式。",
+                "nullable": true,
+                "maxLength": 4096
+              },
+              "group_reply_in_thread": {
+                "type": "boolean",
+                "default": false,
+                "description": "仅 Feishu。true 时普通群 @ 后在触发消息下创建话题回复；false 直接回复。已有话题沿用原话题，私聊不受影响；不扩大历史权限。"
+              },
+              "card_template_id": {
+                "type": "string",
+                "description": "仅 DingTalk；已发布且该应用可访问的互动卡片模板 ID。trim 后 1–256 字符，只含字母、数字、下划线、点、冒号、连字符；null 关闭模板。",
+                "nullable": true,
+                "default": null,
+                "pattern": "^\\s*[A-Za-z0-9_.:-]{1,256}\\s*$"
+              },
+              "card_content_key": {
+                "type": "string",
+                "description": "仅 DingTalk；绑定 Markdown 正文的变量名，默认 content。trim 后 1–64 字符，字母开头，后续仅字母、数字或下划线。 null 恢复默认 content。",
+                "default": "content",
+                "pattern": "^\\s*[A-Za-z][A-Za-z0-9_]{0,63}\\s*$",
+                "nullable": true
+              },
+              "schedules_enabled": {
+                "type": "boolean",
+                "description": "true 开启本渠道定时任务，false 关闭并停止已有的渠道定时任务。省略时保持原值。"
+              }
+            },
+            "additionalProperties": false,
+            "minProperties": 1
+          },
+          "template": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "agent"
+            ],
+            "properties": {
+              "agent": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "version"
+                ],
+                "properties": {
+                  "version": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "同一 Agent 已保存的目标版本，必须是正整数。"
+                  },
+                  "upgrade_existing_sessions": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "可选的一次性参数，须与 version 同传。为 true 时，版本较低的已有聊天将在后续消息到达且旧会话空闲时交接到目标版本。响应不回显此参数。"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "可在 template.agent 指定版本，并可同时提交 channel_config。传入 channel_config 时至少填写一个适用于该渠道的设置。Agent ID 和其他 template 资源在创建时固定。"
+      },
+      "ForwardChannelType": {
+        "type": "string",
+        "description": "渠道平台：feishu（飞书）、wecom（企业微信）、dingtalk（钉钉）、wechat（个人微信）。",
+        "enum": [
+          "feishu",
+          "wecom",
+          "dingtalk",
+          "wechat"
+        ]
+      },
+      "ForwardChannelCommonConfigInput": {
+        "type": "object",
+        "properties": {
+          "response_options": {
+            "$ref": "#/components/schemas/ForwardChannelResponseOptionsInput"
+          },
+          "private_memory_store_enabled": {
+            "type": "boolean",
+            "default": false,
+            "description": "自动为会话范围创建并挂载私有 Memory Store；创建后不可修改。与 template.memory_stores 合计最多 8 个。"
+          },
+          "schedules_enabled": {
+            "type": "boolean",
+            "default": false,
+            "description": "开启后，用户可在当前聊天中创建和管理定时任务；缺省关闭。"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ForwardFeishuChannelConfigInput": {
+        "type": "object",
+        "properties": {
+          "response_options": {
+            "$ref": "#/components/schemas/ForwardChannelResponseOptionsInput"
+          },
+          "private_memory_store_enabled": {
+            "type": "boolean",
+            "default": false,
+            "description": "自动为会话范围创建并挂载私有 Memory Store；创建后不可修改。与 template.memory_stores 合计最多 8 个。"
+          },
+          "credentials": {
+            "$ref": "#/components/schemas/ForwardFeishuCredentials"
+          },
+          "group_prompt_template": {
+            "type": "string",
+            "description": "群聊提示模板；仅 Feishu / WeCom / DingTalk 可写入，WeChat 禁止。null 恢复默认。最多 4096 个 UTF-16 code units；{{context_note}} 与 {{messages}} 必须各出现一次，空串、缺失/重复/未知或残缺占位符返回 400。只做一次文本替换，不支持表达式。",
+            "nullable": true,
+            "maxLength": 4096
+          },
+          "group_reply_in_thread": {
+            "type": "boolean",
+            "default": false,
+            "description": "仅 Feishu。true 时普通群 @ 后在触发消息下创建话题回复；false 直接回复。已有话题沿用原话题，私聊不受影响；不扩大历史权限。"
+          },
+          "schedules_enabled": {
+            "type": "boolean",
+            "default": false,
+            "description": "开启后，用户可在当前聊天中创建和管理定时任务；缺省关闭。"
+          }
+        },
+        "additionalProperties": false,
+        "description": "使用已有飞书应用时，credentials 同时提供 app_id 和 app_secret。通过 API 扫码绑定时省略 credentials，先创建未绑定的 Channel，再申请二维码。飞书创建配置；未知字段、类型错误和跨渠道字段返回 400。序列化后的配置 JSON 不得超过 65,535 UTF-8 字节，超限返回 400。",
+        "title": "飞书"
+      },
+      "ForwardWeComCredentials": {
+        "type": "object",
+        "properties": {
+          "bot_id": {
+            "type": "string",
+            "description": "企业微信智能机器人的 Bot ID，对应长连接 API 配置页的 Bot ID；trim 后 1–256 字符。不接受 CorpID、AgentId 或群机器人 Webhook URL。",
+            "minLength": 1,
+            "maxLength": 256,
+            "example": "xxx"
+          },
+          "secret": {
+            "type": "string",
+            "description": "同一企业微信智能机器人长连接 API 配置页的 Secret，不是普通自建应用 Secret；1–4096 字符，不 trim，仅写入，永不回显。",
+            "minLength": 1,
+            "maxLength": 4096,
+            "writeOnly": true,
+            "example": "xxx"
+          }
+        },
+        "required": [
+          "bot_id",
+          "secret"
+        ],
+        "additionalProperties": false,
+        "description": "标识字段 trim 后 1–256 字符，Secret 1–4096 字符且不 trim。凭据对象另有加密存储的组合长度上限，组合过长返回 400；凭据永不回显。"
+      },
+      "ForwardWeComChannelConfigInput": {
+        "type": "object",
+        "properties": {
+          "response_options": {
+            "$ref": "#/components/schemas/ForwardChannelResponseOptionsInput"
+          },
+          "private_memory_store_enabled": {
+            "type": "boolean",
+            "default": false,
+            "description": "自动为会话范围创建并挂载私有 Memory Store；创建后不可修改。与 template.memory_stores 合计最多 8 个。"
+          },
+          "credentials": {
+            "$ref": "#/components/schemas/ForwardWeComCredentials"
+          },
+          "group_prompt_template": {
+            "type": "string",
+            "description": "群聊提示模板；仅 Feishu / WeCom / DingTalk 可写入，WeChat 禁止。null 恢复默认。最多 4096 个 UTF-16 code units；{{context_note}} 与 {{messages}} 必须各出现一次，空串、缺失/重复/未知或残缺占位符返回 400。只做一次文本替换，不支持表达式。",
+            "nullable": true,
+            "maxLength": 4096
+          },
+          "schedules_enabled": {
+            "type": "boolean",
+            "default": false,
+            "description": "开启后，用户可在当前聊天中创建和管理定时任务；缺省关闭。"
+          }
+        },
+        "required": [
+          "credentials"
+        ],
+        "additionalProperties": false,
+        "description": "企业微信创建配置；未知字段、类型错误和跨渠道字段返回 400。序列化后的配置 JSON 不得超过 65,535 UTF-8 字节，超限返回 400。",
+        "title": "企业微信"
+      },
+      "ForwardDingTalkCredentials": {
+        "type": "object",
+        "properties": {
+          "client_id": {
+            "type": "string",
+            "description": "钉钉机器人/应用标识；trim 后 1–256 字符。",
+            "minLength": 1,
+            "maxLength": 256,
+            "example": "xxx"
+          },
+          "client_secret": {
+            "type": "string",
+            "description": "钉钉 Secret，1–4096 字符；不 trim，仅写入，永不回显。",
+            "minLength": 1,
+            "maxLength": 4096,
+            "writeOnly": true,
+            "example": "xxx"
+          }
+        },
+        "required": [
+          "client_id",
+          "client_secret"
+        ],
+        "additionalProperties": false,
+        "description": "标识字段 trim 后 1–256 字符，Secret 1–4096 字符且不 trim。凭据对象另有加密存储的组合长度上限，组合过长返回 400；凭据永不回显。"
+      },
+      "ForwardDingTalkChannelConfigInput": {
+        "type": "object",
+        "properties": {
+          "response_options": {
+            "$ref": "#/components/schemas/ForwardChannelResponseOptionsInput"
+          },
+          "private_memory_store_enabled": {
+            "type": "boolean",
+            "default": false,
+            "description": "自动为会话范围创建并挂载私有 Memory Store；创建后不可修改。与 template.memory_stores 合计最多 8 个。"
+          },
+          "credentials": {
+            "$ref": "#/components/schemas/ForwardDingTalkCredentials"
+          },
+          "group_prompt_template": {
+            "type": "string",
+            "description": "群聊提示模板；仅 Feishu / WeCom / DingTalk 可写入，WeChat 禁止。null 恢复默认。最多 4096 个 UTF-16 code units；{{context_note}} 与 {{messages}} 必须各出现一次，空串、缺失/重复/未知或残缺占位符返回 400。只做一次文本替换，不支持表达式。",
+            "nullable": true,
+            "maxLength": 4096
+          },
+          "card_template_id": {
+            "type": "string",
+            "description": "仅 DingTalk；已发布且该应用可访问的互动卡片模板 ID。trim 后 1–256 字符，只含字母、数字、下划线、点、冒号、连字符；null 关闭模板。",
+            "nullable": true,
+            "default": null,
+            "pattern": "^\\s*[A-Za-z0-9_.:-]{1,256}\\s*$"
+          },
+          "card_content_key": {
+            "type": "string",
+            "description": "仅 DingTalk；绑定 Markdown 正文的变量名，默认 content。trim 后 1–64 字符，字母开头，后续仅字母、数字或下划线。",
+            "default": "content",
+            "pattern": "^\\s*[A-Za-z][A-Za-z0-9_]{0,63}\\s*$"
+          },
+          "schedules_enabled": {
+            "type": "boolean",
+            "default": false,
+            "description": "开启后，用户可在当前聊天中创建和管理定时任务；缺省关闭。"
+          }
+        },
+        "required": [
+          "credentials"
+        ],
+        "additionalProperties": false,
+        "description": "钉钉创建配置；未知字段、类型错误和跨渠道字段返回 400。序列化后的配置 JSON 不得超过 65,535 UTF-8 字节，超限返回 400。",
+        "title": "钉钉"
+      },
+      "ForwardWeChatChannelConfigInput": {
+        "type": "object",
+        "properties": {
+          "response_options": {
+            "$ref": "#/components/schemas/ForwardChannelResponseOptionsInput"
+          },
+          "private_memory_store_enabled": {
+            "type": "boolean",
+            "default": false,
+            "description": "自动为会话范围创建并挂载私有 Memory Store；创建后不可修改。与 template.memory_stores 合计最多 8 个。"
+          },
+          "schedules_enabled": {
+            "type": "boolean",
+            "default": false,
+            "description": "开启后，用户可在当前聊天中创建和管理定时任务；缺省关闭。"
+          }
+        },
+        "additionalProperties": false,
+        "description": "个人微信创建配置；未知字段、类型错误和跨渠道字段返回 400。创建时不传 credentials 或任何群聊、话题、卡片字段；后续扫码绑定。序列化后的配置 JSON 不得超过 65,535 UTF-8 字节，超限返回 400。",
+        "title": "个人微信"
+      },
+      "ForwardFeishuChannelCreateRequest": {
+        "type": "object",
+        "properties": {
+          "channel_type": {
+            "type": "string",
+            "description": "固定为 feishu。",
+            "enum": [
+              "feishu"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "名称；trim 后 1–128 字符。",
+            "example": "Channel xxx"
+          },
+          "template": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ForwardChannelTemplateInput"
+              }
+            ],
+            "description": "收到消息后创建 Managed Session 所用的固定模板。"
+          },
+          "channel_config": {
+            "$ref": "#/components/schemas/ForwardFeishuChannelConfigInput"
+          }
+        },
+        "required": [
+          "channel_type",
+          "name",
+          "template",
+          "channel_config"
+        ],
+        "additionalProperties": false,
+        "example": {
+          "channel_type": "feishu",
+          "name": "飞书 Channel xxx",
+          "template": {
+            "agent": "agent_xxx",
+            "environment_id": "env_xxx"
+          },
+          "channel_config": {
+            "credentials": {
+              "app_id": "xxx",
+              "app_secret": "xxx"
+            },
+            "group_reply_in_thread": true
+          }
+        },
+        "title": "飞书"
+      },
+      "ForwardWeComChannelCreateRequest": {
+        "type": "object",
+        "properties": {
+          "channel_type": {
+            "type": "string",
+            "description": "固定为 wecom。",
+            "enum": [
+              "wecom"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "名称；trim 后 1–128 字符。",
+            "example": "Channel xxx"
+          },
+          "template": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ForwardChannelTemplateInput"
+              }
+            ],
+            "description": "收到消息后创建 Managed Session 所用的固定模板。"
+          },
+          "channel_config": {
+            "$ref": "#/components/schemas/ForwardWeComChannelConfigInput"
+          }
+        },
+        "required": [
+          "channel_type",
+          "name",
+          "template",
+          "channel_config"
+        ],
+        "additionalProperties": false,
+        "example": {
+          "channel_type": "wecom",
+          "name": "企业微信 Channel xxx",
+          "template": {
+            "agent": "agent_xxx",
+            "environment_id": "env_xxx"
+          },
+          "channel_config": {
+            "credentials": {
+              "bot_id": "xxx",
+              "secret": "xxx"
+            }
+          }
+        },
+        "title": "企业微信"
+      },
+      "ForwardDingTalkChannelCreateRequest": {
+        "type": "object",
+        "properties": {
+          "channel_type": {
+            "type": "string",
+            "description": "固定为 dingtalk。",
+            "enum": [
+              "dingtalk"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "名称；trim 后 1–128 字符。",
+            "example": "Channel xxx"
+          },
+          "template": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ForwardChannelTemplateInput"
+              }
+            ],
+            "description": "收到消息后创建 Managed Session 所用的固定模板。"
+          },
+          "channel_config": {
+            "$ref": "#/components/schemas/ForwardDingTalkChannelConfigInput"
+          }
+        },
+        "required": [
+          "channel_type",
+          "name",
+          "template",
+          "channel_config"
+        ],
+        "additionalProperties": false,
+        "example": {
+          "channel_type": "dingtalk",
+          "name": "钉钉 Channel xxx",
+          "template": {
+            "agent": "agent_xxx",
+            "environment_id": "env_xxx"
+          },
+          "channel_config": {
+            "credentials": {
+              "client_id": "xxx",
+              "client_secret": "xxx"
+            },
+            "card_template_id": "xxx.schema",
+            "card_content_key": "content"
+          }
+        },
+        "title": "钉钉"
+      },
+      "ForwardWeChatChannelCreateRequest": {
+        "type": "object",
+        "properties": {
+          "channel_type": {
+            "type": "string",
+            "description": "固定为 wechat。",
+            "enum": [
+              "wechat"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "名称；trim 后 1–128 字符。",
+            "example": "Channel xxx"
+          },
+          "template": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ForwardChannelTemplateInput"
+              }
+            ],
+            "description": "收到消息后创建 Managed Session 所用的固定模板。"
+          },
+          "channel_config": {
+            "$ref": "#/components/schemas/ForwardWeChatChannelConfigInput"
+          }
+        },
+        "required": [
+          "channel_type",
+          "name",
+          "template",
+          "channel_config"
+        ],
+        "additionalProperties": false,
+        "example": {
+          "channel_type": "wechat",
+          "name": "个人微信 Channel xxx",
+          "template": {
+            "agent": "agent_xxx",
+            "environment_id": "env_xxx"
+          },
+          "channel_config": {}
+        },
+        "title": "个人微信"
+      },
+      "ForwardFeishuChannelConfig": {
+        "type": "object",
+        "properties": {
+          "response_options": {
+            "$ref": "#/components/schemas/ForwardChannelResponseOptions"
+          },
+          "private_memory_store_enabled": {
+            "type": "boolean"
+          },
+          "group_prompt_template": {
+            "type": "string",
+            "description": "群聊提示模板；所有渠道均返回。WeChat 固定为 null，不接受配置。",
+            "nullable": true,
+            "maxLength": 4096
+          },
+          "group_reply_in_thread": {
+            "type": "boolean",
+            "default": false,
+            "description": "仅 Feishu。true 时普通群 @ 后在触发消息下创建话题回复；false 直接回复。已有话题沿用原话题，私聊不受影响；不扩大历史权限。"
+          },
+          "schedules_enabled": {
+            "type": "boolean",
+            "description": "启用时返回 true。缺省表示未启用。"
+          }
+        },
+        "required": [
+          "response_options",
+          "private_memory_store_enabled",
+          "group_prompt_template",
+          "group_reply_in_thread"
+        ],
+        "additionalProperties": false,
+        "title": "飞书"
+      },
+      "ForwardFeishuChannel": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "channel_xxx"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "channel"
+            ]
+          },
+          "channel_type": {
+            "type": "string",
+            "description": "渠道平台。",
+            "enum": [
+              "feishu"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "example": "Channel xxx"
+          },
+          "template": {
+            "$ref": "#/components/schemas/ForwardChannelTemplate"
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "新建 Channel 固定为 true。",
+            "example": true
+          },
+          "binding_status": {
+            "type": "string",
+            "description": "扫码渠道可经历 unbound、pending、bound。绑定状态与连接状态分开查看。",
+            "example": "bound"
+          },
+          "connection_status": {
+            "type": "string",
+            "description": "异步连接状态。disconnected 尚未建立；connecting 连接中；connected 已连接；error 查看 last_error。",
+            "enum": [
+              "disconnected",
+              "connecting",
+              "connected",
+              "error"
+            ],
+            "example": "disconnected"
+          },
+          "channel_config": {
+            "$ref": "#/components/schemas/ForwardFeishuChannelConfig"
+          },
+          "last_error": {
+            "type": "object",
+            "nullable": true,
+            "additionalProperties": true,
+            "example": null,
+            "description": "最近连接错误的安全提示，正常时为 null；不能仅凭该字段判断某轮 Agent 执行是否成功。"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "创建时间。"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "更新时间。"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "channel_type",
+          "name",
+          "template",
+          "enabled",
+          "binding_status",
+          "connection_status",
+          "channel_config",
+          "last_error",
+          "created_at",
+          "updated_at"
+        ],
+        "additionalProperties": false,
+        "example": {
+          "id": "channel_feishu_xxx",
+          "type": "channel",
+          "channel_type": "feishu",
+          "name": "飞书 Channel xxx",
+          "template": {
+            "agent": {
+              "type": "agent",
+              "id": "agent_xxx",
+              "version": 3
+            },
+            "environment_id": "env_xxx",
+            "vault_ids": [],
+            "file_ids": [],
+            "memory_stores": []
+          },
+          "enabled": true,
+          "binding_status": "bound",
+          "connection_status": "disconnected",
+          "channel_config": {
+            "response_options": {
+              "include_tool_calls": false,
+              "include_process": false,
+              "card_output": true
+            },
+            "private_memory_store_enabled": false,
+            "group_prompt_template": null,
+            "group_reply_in_thread": true
+          },
+          "last_error": null,
+          "created_at": "2026-10-30T00:00:00.000Z",
+          "updated_at": "2026-10-30T00:00:00.000Z"
+        },
+        "title": "飞书"
+      },
+      "ForwardWeComChannelConfig": {
+        "type": "object",
+        "properties": {
+          "response_options": {
+            "$ref": "#/components/schemas/ForwardChannelResponseOptions"
+          },
+          "private_memory_store_enabled": {
+            "type": "boolean"
+          },
+          "group_prompt_template": {
+            "type": "string",
+            "description": "群聊提示模板；所有渠道均返回。WeChat 固定为 null，不接受配置。",
+            "nullable": true,
+            "maxLength": 4096
+          },
+          "schedules_enabled": {
+            "type": "boolean",
+            "description": "启用时返回 true。缺省表示未启用。"
+          }
+        },
+        "required": [
+          "response_options",
+          "private_memory_store_enabled",
+          "group_prompt_template"
+        ],
+        "additionalProperties": false,
+        "title": "企业微信"
+      },
+      "ForwardWeComChannel": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "channel_xxx"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "channel"
+            ]
+          },
+          "channel_type": {
+            "type": "string",
+            "description": "渠道平台。",
+            "enum": [
+              "wecom"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "example": "Channel xxx"
+          },
+          "template": {
+            "$ref": "#/components/schemas/ForwardChannelTemplate"
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "新建 Channel 固定为 true。",
+            "example": true
+          },
+          "binding_status": {
+            "type": "string",
+            "description": "扫码渠道可经历 unbound、pending、bound。绑定状态与连接状态分开查看。",
+            "example": "bound"
+          },
+          "connection_status": {
+            "type": "string",
+            "description": "异步连接状态。disconnected 尚未建立；connecting 连接中；connected 已连接；error 查看 last_error。",
+            "enum": [
+              "disconnected",
+              "connecting",
+              "connected",
+              "error"
+            ],
+            "example": "disconnected"
+          },
+          "channel_config": {
+            "$ref": "#/components/schemas/ForwardWeComChannelConfig"
+          },
+          "last_error": {
+            "type": "object",
+            "nullable": true,
+            "additionalProperties": true,
+            "example": null,
+            "description": "最近连接错误的安全提示，正常时为 null；不能仅凭该字段判断某轮 Agent 执行是否成功。"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "创建时间。"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "更新时间。"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "channel_type",
+          "name",
+          "template",
+          "enabled",
+          "binding_status",
+          "connection_status",
+          "channel_config",
+          "last_error",
+          "created_at",
+          "updated_at"
+        ],
+        "additionalProperties": false,
+        "example": {
+          "id": "channel_wecom_xxx",
+          "type": "channel",
+          "channel_type": "wecom",
+          "name": "企业微信 Channel xxx",
+          "template": {
+            "agent": {
+              "type": "agent",
+              "id": "agent_xxx",
+              "version": 3
+            },
+            "environment_id": "env_xxx",
+            "vault_ids": [],
+            "file_ids": [],
+            "memory_stores": []
+          },
+          "enabled": true,
+          "binding_status": "bound",
+          "connection_status": "disconnected",
+          "channel_config": {
+            "response_options": {
+              "include_tool_calls": false,
+              "include_process": false,
+              "card_output": true
+            },
+            "private_memory_store_enabled": false,
+            "group_prompt_template": null
+          },
+          "last_error": null,
+          "created_at": "2026-10-30T00:00:00.000Z",
+          "updated_at": "2026-10-30T00:00:00.000Z"
+        },
+        "title": "企业微信"
+      },
+      "ForwardDingTalkChannelConfig": {
+        "type": "object",
+        "properties": {
+          "response_options": {
+            "$ref": "#/components/schemas/ForwardChannelResponseOptions"
+          },
+          "private_memory_store_enabled": {
+            "type": "boolean"
+          },
+          "group_prompt_template": {
+            "type": "string",
+            "description": "群聊提示模板；所有渠道均返回。WeChat 固定为 null，不接受配置。",
+            "nullable": true,
+            "maxLength": 4096
+          },
+          "card_template_id": {
+            "type": "string",
+            "description": "仅 DingTalk；已发布且该应用可访问的互动卡片模板 ID。trim 后 1–256 字符，只含字母、数字、下划线、点、冒号、连字符；null 关闭模板。",
+            "nullable": true,
+            "default": null,
+            "pattern": "^\\s*[A-Za-z0-9_.:-]{1,256}\\s*$"
+          },
+          "card_content_key": {
+            "type": "string",
+            "description": "仅 DingTalk；绑定 Markdown 正文的变量名，默认 content。trim 后 1–64 字符，字母开头，后续仅字母、数字或下划线。",
+            "default": "content",
+            "pattern": "^\\s*[A-Za-z][A-Za-z0-9_]{0,63}\\s*$"
+          },
+          "schedules_enabled": {
+            "type": "boolean",
+            "description": "启用时返回 true。缺省表示未启用。"
+          }
+        },
+        "required": [
+          "response_options",
+          "private_memory_store_enabled",
+          "group_prompt_template",
+          "card_template_id",
+          "card_content_key"
+        ],
+        "additionalProperties": false,
+        "title": "钉钉"
+      },
+      "ForwardDingTalkChannel": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "channel_xxx"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "channel"
+            ]
+          },
+          "channel_type": {
+            "type": "string",
+            "description": "渠道平台。",
+            "enum": [
+              "dingtalk"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "example": "Channel xxx"
+          },
+          "template": {
+            "$ref": "#/components/schemas/ForwardChannelTemplate"
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "新建 Channel 固定为 true。",
+            "example": true
+          },
+          "binding_status": {
+            "type": "string",
+            "description": "扫码渠道可经历 unbound、pending、bound。绑定状态与连接状态分开查看。",
+            "example": "bound"
+          },
+          "connection_status": {
+            "type": "string",
+            "description": "异步连接状态。disconnected 尚未建立；connecting 连接中；connected 已连接；error 查看 last_error。",
+            "enum": [
+              "disconnected",
+              "connecting",
+              "connected",
+              "error"
+            ],
+            "example": "disconnected"
+          },
+          "channel_config": {
+            "$ref": "#/components/schemas/ForwardDingTalkChannelConfig"
+          },
+          "last_error": {
+            "type": "object",
+            "nullable": true,
+            "additionalProperties": true,
+            "example": null,
+            "description": "最近连接错误的安全提示，正常时为 null；不能仅凭该字段判断某轮 Agent 执行是否成功。"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "创建时间。"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "更新时间。"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "channel_type",
+          "name",
+          "template",
+          "enabled",
+          "binding_status",
+          "connection_status",
+          "channel_config",
+          "last_error",
+          "created_at",
+          "updated_at"
+        ],
+        "additionalProperties": false,
+        "example": {
+          "id": "channel_dingtalk_xxx",
+          "type": "channel",
+          "channel_type": "dingtalk",
+          "name": "钉钉 Channel xxx",
+          "template": {
+            "agent": {
+              "type": "agent",
+              "id": "agent_xxx",
+              "version": 3
+            },
+            "environment_id": "env_xxx",
+            "vault_ids": [],
+            "file_ids": [],
+            "memory_stores": []
+          },
+          "enabled": true,
+          "binding_status": "bound",
+          "connection_status": "disconnected",
+          "channel_config": {
+            "response_options": {
+              "include_tool_calls": false,
+              "include_process": false,
+              "card_output": true
+            },
+            "private_memory_store_enabled": false,
+            "group_prompt_template": null,
+            "card_template_id": "xxx.schema",
+            "card_content_key": "content"
+          },
+          "last_error": null,
+          "created_at": "2026-10-30T00:00:00.000Z",
+          "updated_at": "2026-10-30T00:00:00.000Z"
+        },
+        "title": "钉钉"
+      },
+      "ForwardWeChatChannelConfig": {
+        "type": "object",
+        "properties": {
+          "response_options": {
+            "$ref": "#/components/schemas/ForwardChannelResponseOptions"
+          },
+          "private_memory_store_enabled": {
+            "type": "boolean"
+          },
+          "group_prompt_template": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              null
+            ],
+            "description": "WeChat 固定为 null。"
+          },
+          "schedules_enabled": {
+            "type": "boolean",
+            "description": "启用时返回 true。缺省表示未启用。"
+          }
+        },
+        "required": [
+          "response_options",
+          "private_memory_store_enabled",
+          "group_prompt_template"
+        ],
+        "additionalProperties": false,
+        "title": "个人微信"
+      },
+      "ForwardWeChatChannel": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "channel_xxx"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "channel"
+            ]
+          },
+          "channel_type": {
+            "type": "string",
+            "description": "渠道平台。",
+            "enum": [
+              "wechat"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "example": "Channel xxx"
+          },
+          "template": {
+            "$ref": "#/components/schemas/ForwardChannelTemplate"
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "新建 Channel 固定为 true。",
+            "example": true
+          },
+          "binding_status": {
+            "type": "string",
+            "description": "扫码渠道可经历 unbound、pending、bound。绑定状态与连接状态分开查看。",
+            "example": "bound"
+          },
+          "connection_status": {
+            "type": "string",
+            "description": "异步连接状态。disconnected 尚未建立；connecting 连接中；connected 已连接；error 查看 last_error。",
+            "enum": [
+              "disconnected",
+              "connecting",
+              "connected",
+              "error"
+            ],
+            "example": "disconnected"
+          },
+          "channel_config": {
+            "$ref": "#/components/schemas/ForwardWeChatChannelConfig"
+          },
+          "last_error": {
+            "type": "object",
+            "nullable": true,
+            "additionalProperties": true,
+            "example": null,
+            "description": "最近连接错误的安全提示，正常时为 null；不能仅凭该字段判断某轮 Agent 执行是否成功。"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "创建时间。"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "更新时间。"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "channel_type",
+          "name",
+          "template",
+          "enabled",
+          "binding_status",
+          "connection_status",
+          "channel_config",
+          "last_error",
+          "created_at",
+          "updated_at"
+        ],
+        "additionalProperties": false,
+        "example": {
+          "id": "channel_wechat_xxx",
+          "type": "channel",
+          "channel_type": "wechat",
+          "name": "个人微信 Channel xxx",
+          "template": {
+            "agent": {
+              "type": "agent",
+              "id": "agent_xxx",
+              "version": 3
+            },
+            "environment_id": "env_xxx",
+            "vault_ids": [],
+            "file_ids": [],
+            "memory_stores": []
+          },
+          "enabled": true,
+          "binding_status": "unbound",
+          "connection_status": "disconnected",
+          "channel_config": {
+            "response_options": {
+              "include_tool_calls": false,
+              "include_process": false,
+              "card_output": true
+            },
+            "private_memory_store_enabled": false,
+            "group_prompt_template": null
+          },
+          "last_error": null,
+          "created_at": "2026-10-30T00:00:00.000Z",
+          "updated_at": "2026-10-30T00:00:00.000Z"
+        },
+        "title": "个人微信"
+      },
+      "ChannelQrSession": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "固定资源类型。",
+            "enum": [
+              "channel_qr_session"
+            ]
+          },
+          "session_key": {
+            "type": "string",
+            "description": "扫码会话 ID。",
+            "example": "chqr_xxx"
+          },
+          "channel_id": {
+            "type": "string",
+            "description": "所属 Channel。",
+            "example": "channel_wechat_xxx"
+          },
+          "provider": {
+            "type": "string",
+            "description": "生成本次绑定二维码的渠道。",
+            "enum": [
+              "wechat",
+              "feishu"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "description": "scanned 只表示已扫码；confirmed 表示手机端确认成功，仍需查询 Channel 状态。",
+            "enum": [
+              "waiting",
+              "scanned",
+              "confirmed",
+              "expired",
+              "denied",
+              "error"
+            ]
+          },
+          "qr_code": {
+            "type": "string",
+            "description": "PNG data URL，仅有效 waiting/scanned 状态返回；终态或过期为 null。不要公开到群聊或共享文档。",
+            "nullable": true
+          },
+          "expires_at": {
+            "type": "string",
+            "description": "本次二维码的过期时间，以服务端返回值为准。",
+            "format": "date-time"
+          },
+          "confirmed_at": {
+            "type": "string",
+            "description": "确认时间，未确认时为 null。",
+            "format": "date-time",
+            "nullable": true
+          },
+          "created_at": {
+            "type": "string",
+            "description": "创建时间。",
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "description": "更新时间。",
+            "format": "date-time"
+          },
+          "error": {
+            "type": "object",
+            "nullable": true,
+            "additionalProperties": true,
+            "description": "终态 error 时可能返回 code 和 message，例如飞书应用未就绪或租户区域不匹配。"
+          }
+        },
+        "required": [
+          "type",
+          "session_key",
+          "channel_id",
+          "provider",
+          "status",
+          "qr_code",
+          "expires_at",
+          "confirmed_at",
+          "created_at",
+          "updated_at"
+        ],
+        "additionalProperties": false,
+        "example": {
+          "type": "channel_qr_session",
+          "session_key": "chqr_xxx",
+          "channel_id": "channel_wechat_xxx",
+          "provider": "wechat",
+          "status": "confirmed",
+          "qr_code": null,
+          "expires_at": "2026-10-30T00:08:00.000Z",
+          "confirmed_at": "2026-10-30T00:01:00.000Z",
+          "created_at": "2026-10-30T00:00:00.000Z",
+          "updated_at": "2026-10-30T00:01:00.000Z"
+        }
+      }
+    },
+    "parameters": {
+      "ForwardZaiVersion": {
+        "name": "zai-version",
+        "in": "header",
+        "required": true,
+        "description": "Channel API v0 基础协议标识，固定为 2026-05-26。",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "2026-05-26"
+          ],
+          "default": "2026-05-26",
+          "example": "2026-05-26"
+        }
+      },
+      "ForwardZaiBeta": {
+        "name": "zai-beta",
+        "in": "header",
+        "required": true,
+        "description": "支持 managed-agents-2026-09-22 与 managed-agents-2026-05-26。多个值用逗号分隔，至少包含其中一个。两者的 Channel 返回格式相同。",
+        "schema": {
+          "type": "string",
+          "default": "managed-agents-2026-09-22",
+          "example": "managed-agents-2026-09-22"
+        }
+      }
+    },
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "标准的 HTTP Bearer 认证方式，在 [API Keys](https://bigmodel.cn/usercenter/proj-mgmt/apikeys) 页面获取密钥。"
+      }
+    }
+  }
+}

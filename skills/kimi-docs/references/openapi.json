@@ -1,0 +1,5928 @@
+{
+	"openapi": "3.1.0",
+	"info": {
+		"title": "Moonshot AI API",
+		"version": "1.0.0",
+		"description": "Moonshot AI / Kimi 大语言模型服务 API"
+	},
+	"servers": [
+		{
+			"url": "https://api.moonshot.cn",
+			"description": "生产环境"
+		}
+	],
+	"components": {
+		"securitySchemes": {
+			"bearerAuth": {
+				"type": "http",
+				"scheme": "bearer",
+				"description": "Authorization 请求头需要一个 Bearer 令牌。使用 MOONSHOT_API_KEY 作为令牌。这是一个服务端密钥，请在 [API 密钥页面](https://platform.kimi.com/console/api-keys) 生成。"
+			}
+		},
+		"schemas": {
+			"Message": {
+				"type": "object",
+				"properties": {
+					"role": {
+						"type": "string",
+						"enum": [
+							"system",
+							"user",
+							"assistant",
+							"tool"
+						],
+						"example": "user",
+						"description": "消息发送者的角色，支持 system、user、assistant、tool"
+					},
+					"content": {
+						"oneOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "array",
+								"items": {
+									"oneOf": [
+										{
+											"title": "text",
+											"type": "object",
+											"properties": {
+												"type": {
+													"type": "string",
+													"enum": [
+														"text"
+													]
+												},
+												"text": {
+													"type": "string"
+												}
+											},
+											"required": [
+												"type",
+												"text"
+											]
+										},
+										{
+											"title": "image_url",
+											"type": "object",
+											"properties": {
+												"type": {
+													"type": "string",
+													"enum": [
+														"image_url"
+													]
+												},
+												"image_url": {
+													"oneOf": [
+														{
+															"type": "object",
+															"properties": {
+																"url": {
+																	"type": "string"
+																}
+															},
+															"required": [
+																"url"
+															]
+														},
+														{
+															"type": "string"
+														}
+													]
+												}
+											},
+											"required": [
+												"type",
+												"image_url"
+											]
+										},
+										{
+											"title": "video_url",
+											"type": "object",
+											"properties": {
+												"type": {
+													"type": "string",
+													"enum": [
+														"video_url"
+													]
+												},
+												"video_url": {
+													"oneOf": [
+														{
+															"type": "object",
+															"properties": {
+																"url": {
+																	"type": "string"
+																}
+															},
+															"required": [
+																"url"
+															]
+														},
+														{
+															"type": "string"
+														}
+													]
+												}
+											},
+											"required": [
+												"type",
+												"video_url"
+											]
+										}
+									]
+								}
+							}
+						],
+						"example": "你好",
+						"description": "消息内容。可以是纯文本字符串，也可以是包含 text/image_url/video_url 类型的对象数组（用于多模态输入）"
+					},
+					"name": {
+						"type": "string",
+						"default": null,
+						"description": "消息发送者的名称（可选）"
+					},
+					"partial": {
+						"type": "boolean",
+						"default": false,
+						"description": "在最后一条 assistant 消息中设置为 true 以启用 Partial Mode"
+					}
+				},
+				"required": [
+					"role",
+					"content"
+				]
+			},
+			"ToolDefinition": {
+				"type": "object",
+				"properties": {
+					"type": {
+						"type": "string",
+						"enum": [
+							"function"
+						]
+					},
+					"function": {
+						"type": "object",
+						"properties": {
+							"name": {
+								"type": "string",
+								"description": "函数名称。必须符合正则表达式：^[a-zA-Z_][a-zA-Z0-9-_]{0,127}$",
+								"pattern": "^[a-zA-Z_][a-zA-Z0-9-_]{0,127}$"
+							},
+							"description": {
+								"type": "string",
+								"description": "函数功能描述"
+							},
+							"parameters": {
+								"type": "object",
+								"description": "函数参数，JSON Schema 格式。需符合 [MFJS（Moonshot Flavored JSON Schema）规范](https://github.com/MoonshotAI/walle/blob/main/docs/mfjs-spec.zh.md)。",
+								"additionalProperties": true
+							},
+							"strict": {
+								"type": "boolean",
+								"default": true,
+								"description": "是否严格按 parameters schema 约束工具调用参数的输出。默认为 true。设为 false 时仅保证输出为合法 JSON 对象，不强制约束内部结构。"
+							}
+						},
+						"required": [
+							"name",
+							"parameters"
+						]
+					}
+				},
+				"required": [
+					"type",
+					"function"
+				]
+			},
+			"KimiK3DynamicToolMessage": {
+				"type": "object",
+				"description": "通过 tools 字段声明后续对话可用的工具。role 必须为 system，且不能包含 content 字段。",
+				"properties": {
+					"role": {
+						"type": "string",
+						"enum": [
+							"system"
+						],
+						"description": "动态加载工具消息的角色，固定为 system"
+					},
+					"tools": {
+						"type": "array",
+						"description": "从该消息位置开始可供模型调用的工具列表",
+						"items": {
+							"$ref": "#/components/schemas/ToolDefinition"
+						}
+					}
+				},
+				"required": [
+					"role",
+					"tools"
+				],
+				"additionalProperties": false
+			},
+			"KimiK3Message": {
+				"oneOf": [
+					{
+						"title": "标准消息",
+						"$ref": "#/components/schemas/Message"
+					},
+					{
+						"title": "动态工具消息",
+						"$ref": "#/components/schemas/KimiK3DynamicToolMessage"
+					}
+				],
+				"description": "支持标准对话消息和用于动态加载工具的 system 消息。"
+			},
+			"ChatRequestCommon": {
+				"type": "object",
+				"properties": {
+					"logprobs": {
+						"type": "boolean",
+						"default": false,
+						"description": "是否返回输出 Token 的对数概率。设置为 true 时，在响应 message 的 logprobs 字段中返回每个输出 Token 的对数概率信息"
+					},
+					"top_logprobs": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 20,
+						"description": "指定在每个 Token 位置返回概率最高的候选 Token 数量（0-20），各候选 Token 附带对数概率。使用此参数时必须将 logprobs 设置为 true"
+					},
+					"prediction": {
+						"type": "object",
+						"description": "Predicted Output 配置。当模型响应的大部分内容可以提前预知时（例如重新生成仅有少量修改的文件），可显著降低响应延迟",
+						"properties": {
+							"type": {
+								"type": "string",
+								"enum": [
+									"content"
+								],
+								"description": "预测内容类型，当前仅支持 content"
+							},
+							"content": {
+								"oneOf": [
+									{
+										"type": "string"
+									},
+									{
+										"type": "array",
+										"items": {
+											"type": "object"
+										}
+									}
+								],
+								"description": "需要模型匹配的静态预测内容，例如正在重新生成的文本文件内容。可以是 string，也可以是 array[object]（数组元素仅支持 type 为 text 的文本内容）"
+							}
+						}
+					},
+					"max_tokens": {
+						"type": "integer",
+						"deprecated": true,
+						"description": "已弃用，请使用 max_completion_tokens"
+					},
+					"max_completion_tokens": {
+						"type": "integer",
+						"description": "聊天补全生成的最大 Token 数量。默认值因模型而异：Kimi K3 系列（kimi-k3.1-pro、kimi-k3.1-pro-highspeed、kimi-k3）默认为 131072，最大可设置为 1048576。如果结果达到最大 Token 数而未结束，finish reason 将为 \"length\"；否则为 \"stop\"。此值为期望返回的 Token 长度，而非输入加输出的总长度。如果输入 Token 数（`prompt_tokens`）与 `max_completion_tokens` 之和超过模型上下文窗口，API 会根据剩余上下文空间自动调低本次请求的生成上限，并继续处理请求。输入 Token 数本身必须小于模型上下文窗口。"
+					},
+					"response_format": {
+						"type": "object",
+						"description": "控制模型输出格式。默认值为 {\"type\": \"text\"}，即纯文本输出。设置为 {\"type\": \"json_object\"} 可启用 JSON 模式，确保输出为合法 JSON 对象（需在 prompt 中引导模型输出 JSON 并指定格式）。设置为 {\"type\": \"json_schema\"} 可启用 Structured Output，按指定的 JSON Schema 约束输出结构（推荐，需配合 json_schema 字段使用）。如果您在使用 JSON Schema 时遇到校验问题，欢迎到 walle GitHub Issues (https://github.com/MoonshotAI/walle/issues) 提交反馈。",
+						"properties": {
+							"type": {
+								"type": "string",
+								"enum": [
+									"text",
+									"json_object",
+									"json_schema"
+								],
+								"description": "输出格式类型。text：默认，纯文本输出；json_object：保证输出为合法 JSON 对象；json_schema：按指定 JSON Schema 约束输出（推荐，需配合 json_schema 字段使用）"
+							},
+							"json_schema": {
+								"type": "object",
+								"description": "当 type 为 json_schema 时使用，定义输出应遵循的 JSON Schema",
+								"properties": {
+									"name": {
+										"type": "string",
+										"description": "Schema 名称，用于标识"
+									},
+									"strict": {
+										"type": "boolean",
+										"default": true,
+										"description": "是否严格按 schema 约束输出。默认为 true。为 true 时 schema 需符合 MFJS 规范，不符合会返回错误或 warning；为 false 时仅保证输出为合法 JSON 对象，不强制约束内部结构。"
+									},
+									"schema": {
+										"type": "object",
+										"description": "JSON Schema 对象，定义输出应遵循的结构。需符合 MFJS（Moonshot Flavored JSON Schema）规范。可使用 walle CLI 工具自检：go install github.com/moonshotai/walle/cmd/walle@latest && walle -schema '你的schema' -level strict",
+										"additionalProperties": true
+									}
+								},
+								"required": [
+									"name",
+									"schema"
+								]
+							}
+						}
+					},
+					"stop": {
+						"oneOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "array",
+								"items": {
+									"type": "string"
+								},
+								"maxItems": 5
+							}
+						],
+						"default": null,
+						"description": "停用词，完全匹配时将停止输出。匹配到的词本身不会被输出。最多允许 5 个字符串，每个不超过 32 字节"
+					},
+					"stream": {
+						"type": "boolean",
+						"default": false,
+						"description": "是否以流式方式返回响应，默认 false"
+					},
+					"stream_options": {
+						"type": "object",
+						"description": "流式响应选项",
+						"properties": {
+							"include_usage": {
+								"type": "boolean",
+								"default": false,
+								"description": "如果设置，将在 data: [DONE] 消息之前额外发送一个 chunk。该 chunk 的 usage 字段显示整个请求的 Token 使用统计，choices 字段为空数组。其他所有 chunk 也会包含 usage 字段，但值为 null。注意：如果流中断，可能无法收到包含总 Token 用量的最终 chunk"
+							}
+						}
+					},
+					"tools": {
+						"type": "array",
+						"description": "模型可调用的工具列表",
+						"items": {
+							"$ref": "#/components/schemas/ToolDefinition"
+						}
+					},
+					"prompt_cache_key": {
+						"type": "string",
+						"default": null,
+						"description": "用于缓存相似请求的响应以优化缓存命中率。对于 Coding Agent，通常是代表单个会话的 session id 或 task id；退出并恢复会话时应保持不变。对于 Kimi Code Plan，此字段为必填以提高缓存命中率。对于其他多轮对话 Agent，也建议使用此字段"
+					},
+					"prompt_cache_options": {
+						"type": "object",
+						"description": "上下文缓存写入选项。不传时默认开启缓存写入（5m 档）：系统自动将请求前缀写入 5m 档缓存",
+						"properties": {
+							"mode": {
+								"type": "string",
+								"enum": [
+									"implicit"
+								],
+								"default": "implicit",
+								"description": "缓存写入模式，仅支持 implicit：自动将请求前缀写入缓存"
+							},
+							"ttl": {
+								"type": "string",
+								"enum": [
+									"5m",
+									"1h"
+								],
+								"default": "5m",
+								"description": "缓存写入的有效期，5m 与 1h 两档缓存相互独立。相同前缀的请求在有效期内命中后，缓存有效期按原 TTL 刷新"
+							}
+						}
+					},
+					"safety_identifier": {
+						"type": "string",
+						"description": "用于检测可能违反使用政策的用户的稳定标识符。应为唯一标识每个用户的字符串。建议对用户名或邮箱进行哈希处理以避免发送可识别信息"
+					},
+					"tool_choice": {
+						"oneOf": [
+							{
+								"type": "string",
+								"enum": [
+									"auto",
+									"none",
+									"required"
+								],
+								"description": "auto：模型自行决定是否调用工具；none：不调用工具；required：强制调用工具"
+							},
+							{
+								"type": "object",
+								"description": "强制调用指定工具",
+								"properties": {
+									"type": {
+										"type": "string",
+										"enum": [
+											"function"
+										]
+									},
+									"function": {
+										"type": "object",
+										"properties": {
+											"name": {
+												"type": "string",
+												"description": "要调用的函数名称"
+											}
+										},
+										"required": [
+											"name"
+										]
+									}
+								},
+								"required": [
+									"type",
+									"function"
+								]
+							}
+						],
+						"description": "控制模型是否调用工具。`auto`（默认）：模型自行决定是否调用工具；`none`：不调用工具；`required`：强制调用工具；也可传入特定函数对象强制调用指定工具。"
+					}
+				}
+			},
+			"ChatRequestBase": {
+				"type": "object",
+				"properties": {
+					"logprobs": {
+						"type": "boolean",
+						"default": false,
+						"description": "是否返回输出 Token 的对数概率。设置为 true 时，在响应 message 的 logprobs 字段中返回每个输出 Token 的对数概率信息"
+					},
+					"top_logprobs": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 20,
+						"description": "指定在每个 Token 位置返回概率最高的候选 Token 数量（0-20），各候选 Token 附带对数概率。使用此参数时必须将 logprobs 设置为 true"
+					},
+					"prediction": {
+						"type": "object",
+						"description": "Predicted Output 配置。当模型响应的大部分内容可以提前预知时（例如重新生成仅有少量修改的文件），可显著降低响应延迟",
+						"properties": {
+							"type": {
+								"type": "string",
+								"enum": [
+									"content"
+								],
+								"description": "预测内容类型，当前仅支持 content"
+							},
+							"content": {
+								"oneOf": [
+									{
+										"type": "string"
+									},
+									{
+										"type": "array",
+										"items": {
+											"type": "object"
+										}
+									}
+								],
+								"description": "需要模型匹配的静态预测内容，例如正在重新生成的文本文件内容。可以是 string，也可以是 array[object]（数组元素仅支持 type 为 text 的文本内容）"
+							}
+						}
+					},
+					"messages": {
+						"type": "array",
+						"description": "包含迄今为止对话的消息列表。每个元素格式为 {\"role\": \"user\", \"content\": \"你好\"}。role 支持 system、user、assistant、tool 其一，content 不得为空。content 字段可以是 string，也可以是 array[object]（用于多模态输入）",
+						"items": {
+							"$ref": "#/components/schemas/Message"
+						}
+					},
+					"max_tokens": {
+						"type": "integer",
+						"deprecated": true,
+						"description": "已弃用，请使用 max_completion_tokens"
+					},
+					"max_completion_tokens": {
+						"type": "integer",
+						"description": "聊天补全生成的最大 Token 数量。默认值因模型而异：Kimi K3 系列（kimi-k3.1-pro、kimi-k3.1-pro-highspeed、kimi-k3）默认为 131072，最大可设置为 1048576。如果结果达到最大 Token 数而未结束，finish reason 将为 \"length\"；否则为 \"stop\"。此值为期望返回的 Token 长度，而非输入加输出的总长度。如果输入 Token 数（`prompt_tokens`）与 `max_completion_tokens` 之和超过模型上下文窗口，API 会根据剩余上下文空间自动调低本次请求的生成上限，并继续处理请求。输入 Token 数本身必须小于模型上下文窗口。"
+					},
+					"response_format": {
+						"type": "object",
+						"description": "控制模型输出格式。默认值为 {\"type\": \"text\"}，即纯文本输出。设置为 {\"type\": \"json_object\"} 可启用 JSON 模式，确保输出为合法 JSON 对象（需在 prompt 中引导模型输出 JSON 并指定格式）。设置为 {\"type\": \"json_schema\"} 可启用 Structured Output，按指定的 JSON Schema 约束输出结构（推荐，需配合 json_schema 字段使用）。如果您在使用 JSON Schema 时遇到校验问题，欢迎到 walle GitHub Issues (https://github.com/MoonshotAI/walle/issues) 提交反馈。",
+						"properties": {
+							"type": {
+								"type": "string",
+								"enum": [
+									"text",
+									"json_object",
+									"json_schema"
+								],
+								"description": "输出格式类型。text：默认，纯文本输出；json_object：保证输出为合法 JSON 对象；json_schema：按指定 JSON Schema 约束输出（推荐，需配合 json_schema 字段使用）"
+							},
+							"json_schema": {
+								"type": "object",
+								"description": "当 type 为 json_schema 时使用，定义输出应遵循的 JSON Schema",
+								"properties": {
+									"name": {
+										"type": "string",
+										"description": "Schema 名称，用于标识"
+									},
+									"strict": {
+										"type": "boolean",
+										"default": true,
+										"description": "是否严格按 schema 约束输出。默认为 true。为 true 时 schema 需符合 MFJS 规范，不符合会返回错误或 warning；为 false 时仅保证输出为合法 JSON 对象，不强制约束内部结构。"
+									},
+									"schema": {
+										"type": "object",
+										"description": "JSON Schema 对象，定义输出应遵循的结构。需符合 MFJS（Moonshot Flavored JSON Schema）规范。可使用 walle CLI 工具自检：go install github.com/moonshotai/walle/cmd/walle@latest && walle -schema '你的schema' -level strict",
+										"additionalProperties": true
+									}
+								},
+								"required": [
+									"name",
+									"schema"
+								]
+							}
+						}
+					},
+					"stop": {
+						"oneOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "array",
+								"items": {
+									"type": "string"
+								},
+								"maxItems": 5
+							}
+						],
+						"default": null,
+						"description": "停用词，完全匹配时将停止输出。匹配到的词本身不会被输出。最多允许 5 个字符串，每个不超过 32 字节"
+					},
+					"stream": {
+						"type": "boolean",
+						"default": false,
+						"description": "是否以流式方式返回响应，默认 false"
+					},
+					"stream_options": {
+						"type": "object",
+						"description": "流式响应选项",
+						"properties": {
+							"include_usage": {
+								"type": "boolean",
+								"default": false,
+								"description": "如果设置，将在 data: [DONE] 消息之前额外发送一个 chunk。该 chunk 的 usage 字段显示整个请求的 Token 使用统计，choices 字段为空数组。其他所有 chunk 也会包含 usage 字段，但值为 null。注意：如果流中断，可能无法收到包含总 Token 用量的最终 chunk"
+							}
+						}
+					},
+					"tools": {
+						"type": "array",
+						"description": "模型可调用的工具列表",
+						"items": {
+							"$ref": "#/components/schemas/ToolDefinition"
+						}
+					},
+					"prompt_cache_key": {
+						"type": "string",
+						"default": null,
+						"description": "用于缓存相似请求的响应以优化缓存命中率。对于 Coding Agent，通常是代表单个会话的 session id 或 task id；退出并恢复会话时应保持不变。对于 Kimi Code Plan，此字段为必填以提高缓存命中率。对于其他多轮对话 Agent，也建议使用此字段"
+					},
+					"prompt_cache_options": {
+						"type": "object",
+						"description": "上下文缓存写入选项。不传时默认开启缓存写入（5m 档）：系统自动将请求前缀写入 5m 档缓存",
+						"properties": {
+							"mode": {
+								"type": "string",
+								"enum": [
+									"implicit"
+								],
+								"default": "implicit",
+								"description": "缓存写入模式，仅支持 implicit：自动将请求前缀写入缓存"
+							},
+							"ttl": {
+								"type": "string",
+								"enum": [
+									"5m",
+									"1h"
+								],
+								"default": "5m",
+								"description": "缓存写入的有效期，5m 与 1h 两档缓存相互独立。相同前缀的请求在有效期内命中后，缓存有效期按原 TTL 刷新"
+							}
+						}
+					},
+					"safety_identifier": {
+						"type": "string",
+						"description": "用于检测可能违反使用政策的用户的稳定标识符。应为唯一标识每个用户的字符串。建议对用户名或邮箱进行哈希处理以避免发送可识别信息"
+					},
+					"tool_choice": {
+						"oneOf": [
+							{
+								"type": "string",
+								"enum": [
+									"auto",
+									"none",
+									"required"
+								],
+								"description": "auto：模型自行决定是否调用工具；none：不调用工具；required：强制调用工具"
+							},
+							{
+								"type": "object",
+								"description": "强制调用指定工具",
+								"properties": {
+									"type": {
+										"type": "string",
+										"enum": [
+											"function"
+										]
+									},
+									"function": {
+										"type": "object",
+										"properties": {
+											"name": {
+												"type": "string",
+												"description": "要调用的函数名称"
+											}
+										},
+										"required": [
+											"name"
+										]
+									}
+								},
+								"required": [
+									"type",
+									"function"
+								]
+							}
+						],
+						"description": "控制模型是否调用工具。`auto`（默认）：模型自行决定是否调用工具；`none`：不调用工具；`required`：强制调用工具；也可传入特定函数对象强制调用指定工具。"
+					}
+				},
+				"required": [
+					"messages"
+				]
+			},
+			"KimiK3ChatRequestBase": {
+				"allOf": [
+					{
+						"$ref": "#/components/schemas/ChatRequestCommon"
+					},
+					{
+						"type": "object",
+						"properties": {
+							"messages": {
+								"type": "array",
+								"description": "对话消息列表。",
+								"items": {
+									"$ref": "#/components/schemas/KimiK3Message"
+								}
+							},
+							"reasoning_effort": {
+								"type": "string",
+								"enum": [
+									"low",
+									"high",
+									"max"
+								],
+								"default": "max",
+								"description": "Kimi K3 系列始终启用思考，并开启 Preserved Thinking。推理强度支持 low、high 和 max，默认为 max。"
+							}
+						},
+						"required": [
+							"messages"
+						]
+					}
+				]
+			},
+			"KimiK31ProChatRequest": {
+				"title": "kimi-k3.1-pro 系列",
+				"allOf": [
+					{
+						"$ref": "#/components/schemas/KimiK3ChatRequestBase"
+					},
+					{
+						"type": "object",
+						"properties": {
+							"model": {
+								"type": "string",
+								"description": "模型 ID",
+								"enum": [
+									"kimi-k3.1-pro",
+									"kimi-k3.1-pro-highspeed"
+								],
+								"default": "kimi-k3.1-pro"
+							}
+						},
+						"required": [
+							"model"
+						]
+					}
+				]
+			},
+			"KimiK3ChatRequest": {
+				"title": "kimi-k3",
+				"allOf": [
+					{
+						"$ref": "#/components/schemas/KimiK3ChatRequestBase"
+					},
+					{
+						"type": "object",
+						"properties": {
+							"model": {
+								"type": "string",
+								"description": "模型 ID",
+								"enum": [
+									"kimi-k3"
+								],
+								"default": "kimi-k3"
+							}
+						},
+						"required": [
+							"model"
+						]
+					}
+				]
+			},
+			"KimiK26ChatRequest": {
+				"title": "kimi-k2.6",
+				"deprecated": true,
+				"description": "已停止向新注册用户开放。2026 年 11 月 1 日前注册的用户可继续使用，预计于 2026 年 12 月底全面下线。",
+				"allOf": [
+					{
+						"$ref": "#/components/schemas/ChatRequestBase"
+					},
+					{
+						"type": "object",
+						"properties": {
+							"model": {
+								"type": "string",
+								"description": "模型 ID",
+								"enum": [
+									"kimi-k2.6"
+								],
+								"default": "kimi-k2.6"
+							},
+							"thinking": {
+								"type": "object",
+								"description": "控制 kimi-k2.6 模型是否启用思考能力，以及是否完整保留多轮对话中的 reasoning_content。可选参数，默认值为 {\"type\": \"enabled\"}。",
+								"properties": {
+									"type": {
+										"type": "string",
+										"enum": [
+											"enabled",
+											"disabled"
+										],
+										"description": "启用或禁用思考能力"
+									},
+									"keep": {
+										"type": [
+											"string",
+											"null"
+										],
+										"enum": [
+											"all",
+											null
+										],
+										"description": "控制是否保留历史对话轮次（previous turns）的 reasoning_content，从而启用 Preserved Thinking。默认为 `null`，即不保留历史轮次的思考内容。\n\n- `null`（默认）或不传：服务端会忽略历史 turns 的 reasoning_content。\n- `\"all\"`：保留历史 turns 的 reasoning_content 并随上下文一同提供给模型，启用 Preserved Thinking。使用时需把每一轮历史 assistant 消息中的 reasoning_content 原样保留在 messages 中。推荐与 `type: \"enabled\"` 搭配使用。\n- 注意：该参数只影响历史轮次的 reasoning_content；不改变模型在当前 turn 内是否产生/输出思考内容（由 `type` 控制）。关于使用方式的最佳实践，详见 [Preserved Thinking](/guide/use-thinking-models#preserved-thinking)。"
+									}
+								},
+								"required": [
+									"type"
+								],
+								"additionalProperties": false
+							}
+						},
+						"required": [
+							"model"
+						]
+					}
+				]
+			},
+			"KimiK27CodeChatRequest": {
+				"title": "kimi-k2.7-code",
+				"deprecated": true,
+				"description": "已停止向新注册用户开放。2026 年 11 月 1 日前注册的用户可继续使用，预计于 2026 年 12 月底全面下线。",
+				"allOf": [
+					{
+						"$ref": "#/components/schemas/ChatRequestBase"
+					},
+					{
+						"type": "object",
+						"properties": {
+							"model": {
+								"type": "string",
+								"description": "模型 ID。可选 `kimi-k2.7-code` 或其高速版 `kimi-k2.7-code-highspeed`；两者为同一模型、参数完全一致，高速版输出速度约 180 Tokens/s（短上下文场景可达 260 Tokens/s）。",
+								"enum": [
+									"kimi-k2.7-code",
+									"kimi-k2.7-code-highspeed"
+								],
+								"default": "kimi-k2.7-code"
+							},
+							"thinking": {
+								"type": "object",
+								"description": "控制 kimi-k2.7-code 模型是否启用思考能力，以及是否完整保留多轮对话中的 reasoning_content。可选参数，默认值为 {\"type\": \"enabled\", \"keep\": \"all\"}。\n\n与 kimi-k2.6 的差异：\n- `type` 仅支持 `\"enabled\"`。与 kimi-k2.6 不同，不支持 `\"disabled\"` — 传入会报错。该模型始终开启思考。\n- `keep` 仅接受合法值 `\"all\"`；不传或传 `\"all\"` 时服务端均按 `\"all\"` 处理，传入其他非法值会报错。因此该模型始终启用 Preserved Thinking。",
+								"properties": {
+									"type": {
+										"type": "string",
+										"enum": [
+											"enabled"
+										],
+										"description": "启用思考能力。对 kimi-k2.7-code 仅接受 `\"enabled\"`；传入 `\"disabled\"` 会报错。这与同时支持 `\"disabled\"` 的 kimi-k2.6 不同。"
+									},
+									"keep": {
+										"type": [
+											"string",
+											"null"
+										],
+										"enum": [
+											"all",
+											null
+										],
+										"description": "控制是否保留历史对话轮次（previous turns）的 reasoning_content，从而启用 Preserved Thinking。\n\n- 对 kimi-k2.7-code，该参数仅接受合法值 `\"all\"`：传 `\"all\"`、传 `null` 或不传表现完全一致，服务端均按 `\"all\"` 处理 — 始终保留历史轮次的 reasoning_content；传入其他非法值会报错。这与 kimi-k2.6 不同，k2.6 默认为 `null`（除非显式设为 `\"all\"`，否则不保留历史思考）。\n- 由于 Preserved Thinking 始终开启，请把每一轮历史 assistant 消息中的 reasoning_content 原样保留在 messages 中。\n- 注意：该参数只影响历史轮次的 reasoning_content；不改变模型在当前 turn 内是否产生/输出思考内容（由 `type` 控制）。关于使用方式的最佳实践，详见 [Preserved Thinking](/guide/use-thinking-models#preserved-thinking)。"
+									}
+								},
+								"required": [
+									"type"
+								],
+								"additionalProperties": false
+							}
+						},
+						"required": [
+							"model"
+						]
+					}
+				]
+			},
+			"ChatCompletionResponse": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string",
+						"description": "补全结果的唯一标识符"
+					},
+					"object": {
+						"type": "string",
+						"description": "对象类型",
+						"example": "chat.completion"
+					},
+					"created": {
+						"type": "integer",
+						"description": "补全创建时的 Unix 时间戳"
+					},
+					"model": {
+						"type": "string",
+						"description": "用于补全的模型"
+					},
+					"choices": {
+						"type": "array",
+						"description": "补全选项列表",
+						"items": {
+							"type": "object",
+							"properties": {
+								"index": {
+									"type": "integer"
+								},
+								"message": {
+									"type": "object",
+									"properties": {
+										"role": {
+											"type": "string",
+											"enum": [
+												"assistant"
+											]
+										},
+										"content": {
+											"type": [
+												"string",
+												"null"
+											],
+											"description": "助手的消息内容"
+										},
+										"tool_calls": {
+											"type": "array",
+											"description": "模型发起的工具调用",
+											"items": {
+												"type": "object",
+												"properties": {
+													"id": {
+														"type": "string"
+													},
+													"type": {
+														"type": "string",
+														"enum": [
+															"function"
+														]
+													},
+													"function": {
+														"type": "object",
+														"properties": {
+															"name": {
+																"type": "string"
+															},
+															"arguments": {
+																"type": "string",
+																"description": "函数参数的 JSON 字符串"
+															}
+														}
+													}
+												}
+											}
+										},
+										"reasoning_content": {
+											"type": [
+												"string",
+												"null"
+											],
+											"description": "推理过程（仅在思考模式启用时返回）"
+										}
+									}
+								},
+								"finish_reason": {
+									"type": "string",
+									"enum": [
+										"stop",
+										"length",
+										"tool_calls"
+									]
+								}
+							}
+						}
+					},
+					"usage": {
+						"type": "object",
+						"properties": {
+							"prompt_tokens": {
+								"type": "integer",
+								"description": "提示中的 Token 数量"
+							},
+							"completion_tokens": {
+								"type": "integer",
+								"description": "补全中的 Token 数量"
+							},
+							"total_tokens": {
+								"type": "integer",
+								"description": "使用的总 Token 数量"
+							},
+							"cached_tokens": {
+								"type": "integer",
+								"description": "命中缓存的 Token 数量"
+							},
+							"prompt_tokens_details": {
+								"type": "object",
+								"description": "输入 Token 的分类明细。cached_tokens、cache_write_tokens 与未缓存部分互斥，三者之和等于 prompt_tokens",
+								"properties": {
+									"cached_tokens": {
+										"type": "integer",
+										"description": "命中缓存的 Token 数量"
+									},
+									"cache_write_tokens": {
+										"type": "integer",
+										"description": "本次写入缓存的 Token 数量。按写入时的 TTL 计费，详见 prompt_cache_options"
+									}
+								}
+							}
+						}
+					}
+				}
+			},
+			"ChatCompletionChunk": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string",
+						"description": "补全结果的唯一标识符"
+					},
+					"object": {
+						"type": "string",
+						"description": "对象类型",
+						"example": "chat.completion.chunk"
+					},
+					"created": {
+						"type": "integer",
+						"description": "补全创建时的 Unix 时间戳"
+					},
+					"model": {
+						"type": "string",
+						"description": "用于补全的模型"
+					},
+					"choices": {
+						"type": "array",
+						"description": "补全选项列表",
+						"items": {
+							"$ref": "#/components/schemas/ChoiceDelta"
+						}
+					},
+					"usage": {
+						"type": [
+							"object",
+							"null"
+						],
+						"description": "Token 使用统计。包含 usage 的最终 chunk 中为对象，其他 chunk 中为 null",
+						"properties": {
+							"prompt_tokens": {
+								"type": "integer",
+								"description": "提示中的 Token 数量"
+							},
+							"completion_tokens": {
+								"type": "integer",
+								"description": "补全中的 Token 数量"
+							},
+							"total_tokens": {
+								"type": "integer",
+								"description": "使用的总 Token 数量"
+							},
+							"cached_tokens": {
+								"type": "integer",
+								"description": "命中缓存的 Token 数量"
+							},
+							"prompt_tokens_details": {
+								"type": "object",
+								"description": "输入 Token 的分类明细。cached_tokens、cache_write_tokens 与未缓存部分互斥，三者之和等于 prompt_tokens",
+								"properties": {
+									"cached_tokens": {
+										"type": "integer",
+										"description": "命中缓存的 Token 数量"
+									},
+									"cache_write_tokens": {
+										"type": "integer",
+										"description": "本次写入缓存的 Token 数量。按写入时的 TTL 计费，详见 prompt_cache_options"
+									}
+								}
+							}
+						}
+					}
+				}
+			},
+			"ChoiceDelta": {
+				"type": "object",
+				"properties": {
+					"index": {
+						"type": "integer",
+						"description": "选项索引"
+					},
+					"delta": {
+						"type": "object",
+						"description": "增量内容对象",
+						"properties": {
+							"role": {
+								"type": "string",
+								"description": "消息角色（仅在首个 chunk 中出现）"
+							},
+							"content": {
+								"type": "string",
+								"description": "消息内容片段"
+							},
+							"tool_calls": {
+								"type": "array",
+								"description": "模型发起的工具调用片段",
+								"items": {
+									"type": "object",
+									"properties": {
+										"id": {
+											"type": "string"
+										},
+										"type": {
+											"type": "string",
+											"enum": [
+												"function"
+											]
+										},
+										"function": {
+											"type": "object",
+											"properties": {
+												"name": {
+													"type": "string"
+												},
+												"arguments": {
+													"type": "string",
+													"description": "函数参数的 JSON 字符串"
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					},
+					"finish_reason": {
+						"type": [
+							"string",
+							"null"
+						],
+						"enum": [
+							"stop",
+							"length",
+							"tool_calls",
+							null
+						],
+						"description": "停止原因，仅在最后一个 chunk 中出现"
+					},
+					"usage": {
+						"type": "object",
+						"description": "Token 使用统计（可选）",
+						"properties": {
+							"prompt_tokens": {
+								"type": "integer",
+								"description": "提示中的 Token 数量"
+							},
+							"completion_tokens": {
+								"type": "integer",
+								"description": "补全中的 Token 数量"
+							},
+							"total_tokens": {
+								"type": "integer",
+								"description": "使用的总 Token 数量"
+							}
+						}
+					}
+				}
+			},
+			"ResponsesRequest": {
+				"type": "object",
+				"required": [
+					"model",
+					"input"
+				],
+				"properties": {
+					"model": {
+						"type": "string",
+						"description": "使用的模型 ID。本接口当前支持 `kimi-k3.1-pro`、`kimi-k3.1-pro-highspeed` 和 `kimi-k3`。",
+						"example": "kimi-k3.1-pro"
+					},
+					"input": {
+						"description": "本次请求的输入。传字符串等价于一条 user 消息；传数组时按顺序给出带类型的 item，可包含历史对话、工具调用与工具结果。",
+						"oneOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "array",
+								"items": {
+									"$ref": "#/components/schemas/ResponsesInputItem"
+								}
+							}
+						]
+					},
+					"instructions": {
+						"type": "string",
+						"description": "顶层系统指令，作为最靠前的指令生效。"
+					},
+					"stream": {
+						"type": "boolean",
+						"default": false,
+						"description": "为 true 时以 SSE 事件流返回响应。"
+					},
+					"max_output_tokens": {
+						"type": "integer",
+						"description": "本次响应最多生成的 Token 数量。Kimi K3 系列（`kimi-k3.1-pro`、`kimi-k3.1-pro-highspeed`、`kimi-k3`）默认为 131072，最大可设置为 1048576。此值为期望返回的 Token 长度，而非输入加输出的总长度。达到上限时 `status` 为 `incomplete`，`incomplete_details.reason` 为 `max_output_tokens`。"
+					},
+					"reasoning": {
+						"type": "object",
+						"description": "推理相关配置。",
+						"properties": {
+							"effort": {
+								"type": "string",
+								"enum": [
+									"low",
+									"high",
+									"max"
+								],
+								"default": "max",
+								"description": "推理强度。档位越高，模型推理越充分，通常也会带来更高的延迟与推理 Token 消耗。"
+							}
+						}
+					},
+					"text": {
+						"type": "object",
+						"description": "输出文本配置。",
+						"properties": {
+							"format": {
+								"type": "object",
+								"required": [
+									"type",
+									"schema"
+								],
+								"description": "用 JSON Schema 约束输出结构。",
+								"properties": {
+									"type": {
+										"type": "string",
+										"enum": [
+											"json_schema"
+										]
+									},
+									"name": {
+										"type": "string",
+										"description": "Schema 名称，缺省为 `output`。"
+									},
+									"schema": {
+										"type": "object",
+										"description": "描述输出结构的 JSON Schema。"
+									},
+									"strict": {
+										"type": "boolean",
+										"description": "是否严格按 Schema 约束输出。"
+									}
+								}
+							}
+						}
+					},
+					"tools": {
+						"type": "array",
+						"description": "模型可调用的工具列表。",
+						"items": {
+							"$ref": "#/components/schemas/ResponsesTool"
+						}
+					},
+					"tool_choice": {
+						"$ref": "#/components/schemas/ResponsesToolChoice"
+					},
+					"include": {
+						"type": "array",
+						"items": {
+							"type": "string",
+							"enum": [
+								"web_search_call.results",
+								"web_search_call.action.sources"
+							]
+						},
+						"description": "要额外返回的字段，仅在使用 `web_search` 工具时有效。`web_search_call.action.sources` 返回搜索命中的网页来源；`web_search_call.results` 返回图片搜索结果。"
+					},
+					"prompt_cache_key": {
+						"type": "string",
+						"description": "上下文缓存标识，同一会话使用相同取值可提升缓存命中率。"
+					},
+					"prompt_cache_options": {
+						"type": "object",
+						"description": "上下文缓存写入选项。不传时默认开启缓存写入（5m 档）：系统自动将请求前缀写入 5m 档缓存",
+						"properties": {
+							"mode": {
+								"type": "string",
+								"enum": [
+									"implicit"
+								],
+								"default": "implicit",
+								"description": "缓存写入模式，仅支持 implicit：自动将请求前缀写入缓存"
+							},
+							"ttl": {
+								"type": "string",
+								"enum": [
+									"5m",
+									"1h"
+								],
+								"default": "5m",
+								"description": "缓存写入的有效期，5m 与 1h 两档缓存相互独立。相同前缀的请求在有效期内命中后，缓存有效期按原 TTL 刷新"
+							}
+						}
+					},
+					"safety_identifier": {
+						"type": "string",
+						"description": "用于检测可能违反使用政策的用户的稳定标识符。应为唯一标识每个用户的字符串。建议对用户名或邮箱进行哈希处理以避免发送可识别信息"
+					}
+				}
+			},
+			"ResponsesInputItem": {
+				"description": "input 数组的元素，按 `type` 区分。省略 `type` 时按 `message` 处理。",
+				"oneOf": [
+					{
+						"$ref": "#/components/schemas/ResponsesMessageItem"
+					},
+					{
+						"$ref": "#/components/schemas/ResponsesReasoningItem"
+					},
+					{
+						"$ref": "#/components/schemas/ResponsesFunctionCallItem"
+					},
+					{
+						"$ref": "#/components/schemas/ResponsesFunctionCallOutputItem"
+					},
+					{
+						"$ref": "#/components/schemas/ResponsesCustomToolCallItem"
+					},
+					{
+						"$ref": "#/components/schemas/ResponsesCustomToolCallOutputItem"
+					},
+					{
+						"$ref": "#/components/schemas/ResponsesWebSearchCallItem"
+					},
+					{
+						"$ref": "#/components/schemas/ResponsesAdditionalToolsItem"
+					}
+				]
+			},
+			"ResponsesMessageItem": {
+				"type": "object",
+				"title": "消息",
+				"description": "一条对话消息。`type` 可省略。",
+				"required": [
+					"role",
+					"content"
+				],
+				"properties": {
+					"type": {
+						"type": "string",
+						"enum": [
+							"message"
+						]
+					},
+					"role": {
+						"type": "string",
+						"enum": [
+							"user",
+							"assistant",
+							"developer"
+						],
+						"description": "消息角色。`developer` 按系统指令处理。"
+					},
+					"content": {
+						"description": "消息内容，字符串或 content part 数组。",
+						"oneOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "array",
+								"items": {
+									"$ref": "#/components/schemas/ResponsesInputContentPart"
+								}
+							}
+						]
+					},
+					"status": {
+						"type": "string",
+						"enum": [
+							"completed"
+						]
+					}
+				}
+			},
+			"ResponsesReasoningItem": {
+				"type": "object",
+				"title": "推理",
+				"description": "回放上一轮的推理内容。`content` 优先于 `summary`。",
+				"required": [
+					"type"
+				],
+				"properties": {
+					"type": {
+						"type": "string",
+						"enum": [
+							"reasoning"
+						]
+					},
+					"id": {
+						"type": "string"
+					},
+					"summary": {
+						"type": "array",
+						"items": {
+							"type": "object",
+							"required": [
+								"type",
+								"text"
+							],
+							"properties": {
+								"type": {
+									"type": "string",
+									"enum": [
+										"summary_text"
+									]
+								},
+								"text": {
+									"type": "string"
+								}
+							}
+						}
+					},
+					"content": {
+						"type": "array",
+						"items": {
+							"type": "object",
+							"required": [
+								"type",
+								"text"
+							],
+							"properties": {
+								"type": {
+									"type": "string",
+									"enum": [
+										"reasoning_text"
+									]
+								},
+								"text": {
+									"type": "string"
+								}
+							}
+						}
+					},
+					"status": {
+						"type": "string",
+						"enum": [
+							"completed"
+						]
+					}
+				}
+			},
+			"ResponsesFunctionCallItem": {
+				"type": "object",
+				"title": "函数调用",
+				"description": "回放一次函数调用。",
+				"required": [
+					"type",
+					"call_id",
+					"name",
+					"arguments"
+				],
+				"properties": {
+					"type": {
+						"type": "string",
+						"enum": [
+							"function_call"
+						]
+					},
+					"id": {
+						"type": "string"
+					},
+					"call_id": {
+						"type": "string",
+						"description": "与对应 `function_call_output` 配对的调用 ID。"
+					},
+					"name": {
+						"type": "string"
+					},
+					"namespace": {
+						"type": "string",
+						"description": "工具所属的命名空间，调用命名空间工具时返回。"
+					},
+					"arguments": {
+						"type": "string",
+						"description": "函数参数的 JSON 字符串。"
+					},
+					"status": {
+						"type": "string",
+						"enum": [
+							"completed"
+						]
+					}
+				}
+			},
+			"ResponsesFunctionCallOutputItem": {
+				"type": "object",
+				"title": "函数调用结果",
+				"description": "函数调用的执行结果。",
+				"required": [
+					"type",
+					"call_id",
+					"output"
+				],
+				"properties": {
+					"type": {
+						"type": "string",
+						"enum": [
+							"function_call_output"
+						]
+					},
+					"call_id": {
+						"type": "string",
+						"description": "与对应 `function_call` 相同的调用 ID。"
+					},
+					"output": {
+						"description": "工具返回的内容。",
+						"oneOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "array",
+								"items": {
+									"$ref": "#/components/schemas/ResponsesInputContentPart"
+								}
+							}
+						]
+					},
+					"status": {
+						"type": "string",
+						"enum": [
+							"completed"
+						]
+					}
+				}
+			},
+			"ResponsesCustomToolCallItem": {
+				"type": "object",
+				"title": "自定义工具调用",
+				"description": "回放一次自定义工具调用。",
+				"required": [
+					"type",
+					"call_id",
+					"name",
+					"input"
+				],
+				"properties": {
+					"type": {
+						"type": "string",
+						"enum": [
+							"custom_tool_call"
+						]
+					},
+					"id": {
+						"type": "string"
+					},
+					"call_id": {
+						"type": "string",
+						"description": "与对应 `custom_tool_call_output` 配对的调用 ID。"
+					},
+					"name": {
+						"type": "string"
+					},
+					"namespace": {
+						"type": "string",
+						"description": "工具所属的命名空间，调用命名空间工具时返回。"
+					},
+					"input": {
+						"type": "string",
+						"description": "模型生成的自由文本输入。"
+					},
+					"status": {
+						"type": "string",
+						"enum": [
+							"completed"
+						]
+					}
+				}
+			},
+			"ResponsesCustomToolCallOutputItem": {
+				"type": "object",
+				"title": "自定义工具调用结果",
+				"description": "自定义工具调用的执行结果。",
+				"required": [
+					"type",
+					"call_id",
+					"output"
+				],
+				"properties": {
+					"type": {
+						"type": "string",
+						"enum": [
+							"custom_tool_call_output"
+						]
+					},
+					"call_id": {
+						"type": "string",
+						"description": "与对应 `custom_tool_call` 相同的调用 ID。"
+					},
+					"output": {
+						"description": "工具返回的内容。",
+						"oneOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "array",
+								"items": {
+									"$ref": "#/components/schemas/ResponsesInputContentPart"
+								}
+							}
+						]
+					},
+					"status": {
+						"type": "string",
+						"enum": [
+							"completed"
+						]
+					}
+				}
+			},
+			"ResponsesWebSearchCallItem": {
+				"type": "object",
+				"title": "联网搜索调用",
+				"description": "回放上一轮的联网搜索调用。仅用于保留历史，转换时会被忽略；搜索结果已包含在其后的 assistant 消息中。",
+				"required": [
+					"type"
+				],
+				"properties": {
+					"type": {
+						"type": "string",
+						"enum": [
+							"web_search_call"
+						]
+					},
+					"id": {
+						"type": "string"
+					},
+					"status": {
+						"type": "string",
+						"enum": [
+							"completed"
+						]
+					},
+					"action": {
+						"type": "object",
+						"properties": {
+							"type": {
+								"type": "string",
+								"enum": [
+									"search"
+								]
+							},
+							"query": {
+								"type": "string"
+							}
+						}
+					}
+				}
+			},
+			"ResponsesAdditionalToolsItem": {
+				"type": "object",
+				"title": "动态工具",
+				"description": "在对话中途追加可调用的工具，作用范围从该 item 所在位置开始。",
+				"required": [
+					"type",
+					"role",
+					"tools"
+				],
+				"properties": {
+					"type": {
+						"type": "string",
+						"enum": [
+							"additional_tools"
+						]
+					},
+					"id": {
+						"type": "string"
+					},
+					"role": {
+						"type": "string",
+						"enum": [
+							"developer"
+						]
+					},
+					"tools": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/ResponsesTool"
+						}
+					}
+				}
+			},
+			"ResponsesInputContentPart": {
+				"description": "content 数组的元素，按 `type` 区分。",
+				"oneOf": [
+					{
+						"type": "object",
+						"title": "输入文本",
+						"required": [
+							"type",
+							"text"
+						],
+						"properties": {
+							"type": {
+								"type": "string",
+								"enum": [
+									"input_text"
+								]
+							},
+							"text": {
+								"type": "string"
+							}
+						}
+					},
+					{
+						"type": "object",
+						"title": "输入图片",
+						"required": [
+							"type",
+							"image_url"
+						],
+						"properties": {
+							"type": {
+								"type": "string",
+								"enum": [
+									"input_image"
+								]
+							},
+							"image_url": {
+								"type": "string",
+								"description": "图片的 data URL，例如 `data:image/png;base64,<base64>`。不支持公网 http(s) URL。"
+							},
+							"detail": {
+								"type": "string",
+								"enum": [
+									"auto",
+									"low",
+									"high",
+									"original"
+								]
+							}
+						}
+					},
+					{
+						"type": "object",
+						"title": "输出文本",
+						"description": "回放 assistant 历史文本时使用。",
+						"required": [
+							"type",
+							"text"
+						],
+						"properties": {
+							"type": {
+								"type": "string",
+								"enum": [
+									"output_text"
+								]
+							},
+							"text": {
+								"type": "string"
+							}
+						}
+					}
+				]
+			},
+			"ResponsesTool": {
+				"description": "工具定义，按 `type` 区分。支持 `function`、`custom`（仅 `apply_patch`）、`namespace` 与 `web_search`，其他工具类型不支持。",
+				"oneOf": [
+					{
+						"$ref": "#/components/schemas/ResponsesFunctionTool"
+					},
+					{
+						"$ref": "#/components/schemas/ResponsesCustomTool"
+					},
+					{
+						"$ref": "#/components/schemas/ResponsesNamespaceTool"
+					},
+					{
+						"$ref": "#/components/schemas/ResponsesWebSearchTool"
+					}
+				],
+				"discriminator": {
+					"propertyName": "type",
+					"mapping": {
+						"function": "#/components/schemas/ResponsesFunctionTool",
+						"custom": "#/components/schemas/ResponsesCustomTool",
+						"namespace": "#/components/schemas/ResponsesNamespaceTool",
+						"web_search": "#/components/schemas/ResponsesWebSearchTool"
+					}
+				}
+			},
+			"ResponsesFunctionTool": {
+				"type": "object",
+				"title": "函数工具",
+				"description": "用 JSON Schema 描述参数的函数工具。",
+				"required": [
+					"type",
+					"name"
+				],
+				"properties": {
+					"type": {
+						"type": "string",
+						"enum": [
+							"function"
+						]
+					},
+					"name": {
+						"type": "string",
+						"description": "函数名称。必须符合正则表达式：^[a-zA-Z_][a-zA-Z0-9-_]{0,127}$",
+						"pattern": "^[a-zA-Z_][a-zA-Z0-9-_]{0,127}$"
+					},
+					"description": {
+						"type": "string"
+					},
+					"parameters": {
+						"type": "object",
+						"description": "描述函数参数的 JSON Schema。"
+					},
+					"strict": {
+						"type": "boolean"
+					}
+				}
+			},
+			"ResponsesCustomTool": {
+				"type": "object",
+				"title": "自定义工具",
+				"description": "接收自由文本输入的自定义工具。当前仅支持名为 `apply_patch` 的自定义工具，且必须提供 `grammar` + `lark` 格式定义；模型调用时在 output 中返回 `custom_tool_call` item。",
+				"required": [
+					"type",
+					"name",
+					"format"
+				],
+				"properties": {
+					"type": {
+						"type": "string",
+						"enum": [
+							"custom"
+						]
+					},
+					"name": {
+						"type": "string",
+						"enum": [
+							"apply_patch"
+						],
+						"description": "工具名称，当前仅支持 `apply_patch`。"
+					},
+					"description": {
+						"type": "string"
+					},
+					"format": {
+						"type": "object",
+						"description": "输入格式约束。当前仅支持 `grammar` 类型与 `lark` 语法。",
+						"required": [
+							"type",
+							"syntax",
+							"definition"
+						],
+						"properties": {
+							"type": {
+								"type": "string",
+								"enum": [
+									"grammar"
+								]
+							},
+							"syntax": {
+								"type": "string",
+								"enum": [
+									"lark"
+								]
+							},
+							"definition": {
+								"type": "string",
+								"description": "Lark 语法定义。"
+							}
+						}
+					}
+				}
+			},
+			"ResponsesNamespaceTool": {
+				"type": "object",
+				"title": "命名空间工具",
+				"description": "把一组函数工具或自定义工具收纳到同一个命名空间下。",
+				"required": [
+					"type",
+					"name",
+					"description",
+					"tools"
+				],
+				"properties": {
+					"type": {
+						"type": "string",
+						"enum": [
+							"namespace"
+						]
+					},
+					"name": {
+						"type": "string"
+					},
+					"description": {
+						"type": "string"
+					},
+					"tools": {
+						"type": "array",
+						"items": {
+							"oneOf": [
+								{
+									"$ref": "#/components/schemas/ResponsesFunctionTool"
+								},
+								{
+									"$ref": "#/components/schemas/ResponsesCustomTool"
+								}
+							]
+						}
+					}
+				}
+			},
+			"ResponsesWebSearchTool": {
+				"type": "object",
+				"title": "联网搜索工具",
+				"description": "由服务端执行的联网搜索工具。加入后服务端会先根据输入判断是否需要搜索；需要时执行搜索并把结果注入模型上下文，同时在 output 中返回一个 `web_search_call` item。每个请求最多包含一个 `web_search` 工具。`search_context_size`、`blocked_domains`、`filters.blocked_domains` 不支持，传入会返回 `invalid_request_error`；`user_location`、`external_web_access`、`indexed_web_access` 会被忽略。",
+				"required": [
+					"type"
+				],
+				"properties": {
+					"type": {
+						"type": "string",
+						"enum": [
+							"web_search"
+						]
+					},
+					"filters": {
+						"type": "object",
+						"description": "搜索范围过滤。",
+						"properties": {
+							"allowed_domains": {
+								"type": "array",
+								"items": {
+									"type": "string"
+								},
+								"maxItems": 100,
+								"description": "仅在这些域名内搜索，最多 100 个。"
+							}
+						}
+					},
+					"search_content_types": {
+						"type": "array",
+						"items": {
+							"type": "string",
+							"enum": [
+								"text",
+								"image"
+							]
+						},
+						"default": [
+							"text"
+						],
+						"description": "搜索结果类型，默认仅 `text`。包含 `image` 时会额外执行图片搜索。"
+					},
+					"image_settings": {
+						"type": "object",
+						"description": "图片搜索设置，仅在 `search_content_types` 包含 `image` 时生效。",
+						"properties": {
+							"max_results": {
+								"type": "integer",
+								"minimum": 1,
+								"maximum": 10,
+								"default": 3,
+								"description": "最多返回的图片数量。"
+							},
+							"caption": {
+								"type": "boolean",
+								"default": false,
+								"description": "是否为图片生成说明文字。"
+							}
+						}
+					}
+				}
+			},
+			"ResponsesToolChoice": {
+				"type": "string",
+				"enum": [
+					"auto"
+				],
+				"description": "控制工具调用行为。取 `auto` 时由模型自行决定是否调用工具。"
+			},
+			"ResponsesResponse": {
+				"type": "object",
+				"description": "一次模型响应。",
+				"properties": {
+					"id": {
+						"type": "string",
+						"description": "响应的唯一标识符。",
+						"example": "resp_68f0c1c2d3e4f5a6b7c8d9e0"
+					},
+					"object": {
+						"type": "string",
+						"enum": [
+							"response"
+						]
+					},
+					"created_at": {
+						"type": "integer",
+						"description": "响应创建时的 Unix 时间戳。"
+					},
+					"completed_at": {
+						"type": [
+							"integer",
+							"null"
+						],
+						"description": "响应结束时的 Unix 时间戳。`status` 为 `completed` 或 `incomplete` 时给出，为 `in_progress` 或 `failed` 时是 `null`。"
+					},
+					"status": {
+						"type": "string",
+						"enum": [
+							"in_progress",
+							"completed",
+							"incomplete",
+							"failed"
+						],
+						"description": "响应状态。流式的起手快照为 `in_progress`。"
+					},
+					"model": {
+						"type": "string",
+						"description": "产生本次响应的模型。"
+					},
+					"output": {
+						"type": "array",
+						"description": "输出 item 数组，顺序为 web_search_call（如有）、reasoning、message、工具调用。",
+						"items": {
+							"$ref": "#/components/schemas/ResponsesOutputItem"
+						}
+					},
+					"usage": {
+						"oneOf": [
+							{
+								"$ref": "#/components/schemas/ResponsesUsage"
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"incomplete_details": {
+						"type": [
+							"object",
+							"null"
+						],
+						"description": "`status` 为 `incomplete` 时给出原因。",
+						"properties": {
+							"reason": {
+								"type": "string",
+								"enum": [
+									"max_output_tokens",
+									"content_filter"
+								]
+							}
+						}
+					},
+					"error": {
+						"type": [
+							"object",
+							"null"
+						],
+						"description": "`status` 为 `failed` 时给出错误信息。",
+						"properties": {
+							"code": {
+								"type": "string"
+							},
+							"message": {
+								"type": "string"
+							}
+						}
+					},
+					"instructions": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"reasoning": {
+						"type": [
+							"object",
+							"null"
+						]
+					},
+					"text": {
+						"type": [
+							"object",
+							"null"
+						]
+					},
+					"tools": {
+						"type": [
+							"array",
+							"null"
+						],
+						"items": {
+							"$ref": "#/components/schemas/ResponsesTool"
+						}
+					},
+					"tool_choice": {
+						"oneOf": [
+							{
+								"$ref": "#/components/schemas/ResponsesToolChoice"
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"max_output_tokens": {
+						"type": [
+							"integer",
+							"null"
+						]
+					},
+					"temperature": {
+						"type": [
+							"number",
+							"null"
+						]
+					},
+					"top_p": {
+						"type": [
+							"number",
+							"null"
+						]
+					},
+					"metadata": {
+						"type": [
+							"object",
+							"null"
+						]
+					},
+					"parallel_tool_calls": {
+						"type": "boolean"
+					},
+					"service_tier": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"store": {
+						"type": "boolean",
+						"description": "固定为 `false`。"
+					},
+					"background": {
+						"type": [
+							"boolean",
+							"null"
+						],
+						"description": "固定为 `false`。"
+					},
+					"previous_response_id": {
+						"type": [
+							"string",
+							"null"
+						],
+						"description": "固定为 `null`。"
+					},
+					"conversation": {
+						"type": [
+							"object",
+							"null"
+						],
+						"description": "固定为 `null`。"
+					},
+					"prompt_cache_options": {
+						"type": "object",
+						"description": "服务端实际应用的上下文缓存写入选项。当请求省略 prompt_cache_options 时，以此处返回的 mode 和 ttl 为准",
+						"properties": {
+							"mode": {
+								"type": "string",
+								"enum": [
+									"implicit"
+								],
+								"description": "实际应用的写入模式"
+							},
+							"ttl": {
+								"type": "string",
+								"enum": [
+									"5m",
+									"1h"
+								],
+								"description": "实际应用的缓存有效期"
+							}
+						}
+					}
+				}
+			},
+			"ResponsesOutputItem": {
+				"description": "output 数组的元素，按 `type` 区分。",
+				"oneOf": [
+					{
+						"$ref": "#/components/schemas/ResponsesOutputReasoningItem"
+					},
+					{
+						"$ref": "#/components/schemas/ResponsesOutputMessageItem"
+					},
+					{
+						"$ref": "#/components/schemas/ResponsesOutputFunctionCallItem"
+					},
+					{
+						"$ref": "#/components/schemas/ResponsesOutputCustomToolCallItem"
+					},
+					{
+						"$ref": "#/components/schemas/ResponsesOutputWebSearchCallItem"
+					}
+				],
+				"discriminator": {
+					"propertyName": "type",
+					"mapping": {
+						"reasoning": "#/components/schemas/ResponsesOutputReasoningItem",
+						"message": "#/components/schemas/ResponsesOutputMessageItem",
+						"function_call": "#/components/schemas/ResponsesOutputFunctionCallItem",
+						"custom_tool_call": "#/components/schemas/ResponsesOutputCustomToolCallItem",
+						"web_search_call": "#/components/schemas/ResponsesOutputWebSearchCallItem"
+					}
+				}
+			},
+			"ResponsesOutputReasoningItem": {
+				"type": "object",
+				"title": "推理",
+				"description": "模型的推理内容。",
+				"properties": {
+					"type": {
+						"type": "string",
+						"enum": [
+							"reasoning"
+						]
+					},
+					"id": {
+						"type": "string",
+						"example": "rs_68f0c1c2d3e4f5a6b7c8d9e0"
+					},
+					"summary": {
+						"type": "array",
+						"description": "推理内容。",
+						"items": {
+							"type": "object",
+							"properties": {
+								"type": {
+									"type": "string",
+									"enum": [
+										"summary_text"
+									]
+								},
+								"text": {
+									"type": "string"
+								}
+							}
+						}
+					},
+					"encrypted_content": {
+						"type": [
+							"string",
+							"null"
+						],
+						"description": "固定为 `null`。"
+					},
+					"status": {
+						"type": "string",
+						"enum": [
+							"in_progress",
+							"completed"
+						]
+					}
+				}
+			},
+			"ResponsesOutputMessageItem": {
+				"type": "object",
+				"title": "消息",
+				"description": "模型的文本回复。",
+				"properties": {
+					"type": {
+						"type": "string",
+						"enum": [
+							"message"
+						]
+					},
+					"id": {
+						"type": "string",
+						"example": "msg_68f0c1c2d3e4f5a6b7c8d9e0"
+					},
+					"role": {
+						"type": "string",
+						"enum": [
+							"assistant"
+						]
+					},
+					"content": {
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"type": {
+									"type": "string",
+									"enum": [
+										"output_text"
+									]
+								},
+								"text": {
+									"type": "string"
+								},
+								"annotations": {
+									"type": "array",
+									"items": {}
+								}
+							}
+						}
+					},
+					"status": {
+						"type": "string",
+						"enum": [
+							"in_progress",
+							"completed"
+						]
+					}
+				}
+			},
+			"ResponsesOutputFunctionCallItem": {
+				"type": "object",
+				"title": "函数调用",
+				"description": "模型发起的函数调用。",
+				"properties": {
+					"type": {
+						"type": "string",
+						"enum": [
+							"function_call"
+						]
+					},
+					"id": {
+						"type": "string",
+						"example": "fc_68f0c1c2d3e4f5a6b7c8d9e0"
+					},
+					"call_id": {
+						"type": "string",
+						"description": "回传结果时在 `function_call_output` 中使用该值。"
+					},
+					"name": {
+						"type": "string"
+					},
+					"namespace": {
+						"type": "string",
+						"description": "调用命名空间工具时返回。"
+					},
+					"arguments": {
+						"type": "string",
+						"description": "函数参数的 JSON 字符串。"
+					},
+					"status": {
+						"type": "string",
+						"enum": [
+							"in_progress",
+							"completed"
+						]
+					}
+				}
+			},
+			"ResponsesOutputCustomToolCallItem": {
+				"type": "object",
+				"title": "自定义工具调用",
+				"description": "模型发起的自定义工具调用。",
+				"properties": {
+					"type": {
+						"type": "string",
+						"enum": [
+							"custom_tool_call"
+						]
+					},
+					"id": {
+						"type": "string",
+						"example": "ctc_68f0c1c2d3e4f5a6b7c8d9e0"
+					},
+					"call_id": {
+						"type": "string",
+						"description": "回传结果时在 `custom_tool_call_output` 中使用该值。"
+					},
+					"name": {
+						"type": "string"
+					},
+					"namespace": {
+						"type": "string",
+						"description": "调用命名空间工具时返回。"
+					},
+					"input": {
+						"type": "string",
+						"description": "模型生成的自由文本输入。"
+					},
+					"status": {
+						"type": "string",
+						"enum": [
+							"in_progress",
+							"completed"
+						]
+					}
+				}
+			},
+			"ResponsesOutputWebSearchCallItem": {
+				"type": "object",
+				"title": "联网搜索调用",
+				"description": "服务端执行的联网搜索调用。仅在请求包含 `web_search` 工具且服务端判断需要搜索时返回，位于 output 数组最前面。",
+				"properties": {
+					"type": {
+						"type": "string",
+						"enum": [
+							"web_search_call"
+						]
+					},
+					"id": {
+						"type": "string",
+						"example": "ws_68f0c1c2d3e4f5a6b7c8d9e0"
+					},
+					"status": {
+						"type": "string",
+						"enum": [
+							"in_progress",
+							"completed"
+						]
+					},
+					"action": {
+						"type": "object",
+						"description": "本次搜索的动作。",
+						"properties": {
+							"type": {
+								"type": "string",
+								"enum": [
+									"search"
+								]
+							},
+							"query": {
+								"type": "string",
+								"description": "实际使用的搜索关键词。"
+							},
+							"sources": {
+								"type": "array",
+								"description": "搜索命中的网页来源。仅在 `include` 包含 `web_search_call.action.sources` 时返回。",
+								"items": {
+									"type": "object",
+									"properties": {
+										"type": {
+											"type": "string",
+											"enum": [
+												"url"
+											]
+										},
+										"url": {
+											"type": "string"
+										},
+										"title": {
+											"type": "string"
+										}
+									}
+								}
+							}
+						}
+					},
+					"results": {
+						"type": "array",
+						"description": "图片搜索结果。仅在 `include` 包含 `web_search_call.results` 且 `search_content_types` 包含 `image` 时返回。",
+						"items": {
+							"type": "object",
+							"properties": {
+								"type": {
+									"type": "string",
+									"enum": [
+										"image_result"
+									]
+								},
+								"image_url": {
+									"type": "string"
+								},
+								"thumbnail_url": {
+									"type": "string"
+								},
+								"source_website_url": {
+									"type": "string"
+								},
+								"caption": {
+									"type": "string",
+									"description": "图片说明文字，仅在开启 `image_settings.caption` 时返回。"
+								}
+							}
+						}
+					}
+				}
+			},
+			"ResponsesUsage": {
+				"type": "object",
+				"description": "本次响应的 Token 用量。",
+				"properties": {
+					"input_tokens": {
+						"type": "integer",
+						"description": "输入 Token 数量，含命中缓存的部分。"
+					},
+					"input_tokens_details": {
+						"type": "object",
+						"properties": {
+							"cached_tokens": {
+								"type": "integer",
+								"description": "命中上下文缓存的 Token 数量。"
+							},
+							"cache_write_tokens": {
+								"type": "integer",
+								"description": "写入上下文缓存的 Token 数量。"
+							}
+						}
+					},
+					"output_tokens": {
+						"type": "integer",
+						"description": "输出 Token 数量，含推理 Token。"
+					},
+					"output_tokens_details": {
+						"type": "object",
+						"properties": {
+							"reasoning_tokens": {
+								"type": "integer",
+								"description": "推理消耗的 Token 数量。"
+							}
+						}
+					},
+					"total_tokens": {
+						"type": "integer",
+						"description": "总 Token 数量。"
+					}
+				}
+			},
+			"ResponsesStreamEvent": {
+				"type": "object",
+				"description": "`stream: true` 时返回的单个 SSE 事件。SSE 帧形如 `event: <type>` 加 `data: <json>`，事件体的其余字段随 `type` 变化。",
+				"required": [
+					"type",
+					"sequence_number"
+				],
+				"properties": {
+					"type": {
+						"type": "string",
+						"enum": [
+							"response.created",
+							"response.in_progress",
+							"response.output_item.added",
+							"response.output_item.done",
+							"response.content_part.added",
+							"response.content_part.done",
+							"response.output_text.delta",
+							"response.output_text.done",
+							"response.reasoning_summary_part.added",
+							"response.reasoning_summary_part.done",
+							"response.reasoning_summary_text.delta",
+							"response.reasoning_summary_text.done",
+							"response.function_call_arguments.delta",
+							"response.function_call_arguments.done",
+							"response.custom_tool_call_input.delta",
+							"response.custom_tool_call_input.done",
+							"response.web_search_call.in_progress",
+							"response.web_search_call.searching",
+							"response.web_search_call.completed",
+							"response.completed",
+							"response.incomplete",
+							"response.failed",
+							"error"
+						]
+					},
+					"sequence_number": {
+						"type": "integer",
+						"description": "事件序号，从 0 开始单调递增。"
+					}
+				}
+			},
+			"BalanceResponse": {
+				"type": "object",
+				"properties": {
+					"code": {
+						"type": "integer",
+						"description": "响应码。0 表示成功。"
+					},
+					"data": {
+						"type": "object",
+						"properties": {
+							"available_balance": {
+								"type": "number",
+								"format": "float",
+								"description": "可用余额（单位：人民币元），包含现金余额和代金券余额。当小于等于 0 时，用户无法调用推理 API",
+								"example": 49.58894
+							},
+							"voucher_balance": {
+								"type": "number",
+								"format": "float",
+								"description": "代金券余额（单位：人民币元），不可为负",
+								"example": 46.58893
+							},
+							"cash_balance": {
+								"type": "number",
+								"format": "float",
+								"description": "现金余额（单位：人民币元），可为负值表示欠费。当为负值时，available_balance 等于 voucher_balance 的值",
+								"example": 3.00001
+							}
+						},
+						"required": [
+							"available_balance",
+							"voucher_balance",
+							"cash_balance"
+						]
+					},
+					"scode": {
+						"type": "string",
+						"description": "状态码",
+						"example": "0x0"
+					},
+					"status": {
+						"type": "boolean",
+						"description": "请求状态",
+						"example": true
+					}
+				},
+				"required": [
+					"code",
+					"data",
+					"scode",
+					"status"
+				]
+			},
+			"EstimateTokenRequest": {
+				"type": "object",
+				"properties": {
+					"model": {
+						"type": "string",
+						"description": "模型 ID",
+						"default": "kimi-k3.1-pro",
+						"enum": [
+							"kimi-k3.1-pro",
+							"kimi-k3.1-pro-highspeed",
+							"kimi-k3",
+							"kimi-k2.7-code",
+							"kimi-k2.7-code-highspeed",
+							"kimi-k2.6"
+						]
+					},
+					"messages": {
+						"type": "array",
+						"description": "包含迄今为止对话的消息列表。每个元素格式为 {\"role\": \"user\", \"content\": \"你好\"}。role 支持 system、user、assistant、tool 其一，content 不得为空",
+						"items": {
+							"$ref": "#/components/schemas/Message"
+						}
+					}
+				},
+				"required": [
+					"model",
+					"messages"
+				]
+			},
+			"EstimateTokenResponse": {
+				"type": "object",
+				"properties": {
+					"data": {
+						"type": "object",
+						"properties": {
+							"total_tokens": {
+								"type": "integer",
+								"description": "估算的总 Token 数量",
+								"example": 80
+							}
+						},
+						"required": [
+							"total_tokens"
+						]
+					}
+				},
+				"required": [
+					"data"
+				]
+			},
+			"SignatureVerifyRequest": {
+				"type": "object",
+				"properties": {
+					"nonce": {
+						"type": "string",
+						"description": "调用模型接口时通过 `X-Msh-Request-Nonce` 请求头发送的 nonce，需与原值完全一致。",
+						"minLength": 1,
+						"example": "7d929748-0ae6-41c2-ab5d-a186498ad721"
+					},
+					"timestamp": {
+						"type": "integer",
+						"format": "int64",
+						"description": "模型接口响应头 `Msh-Request-Timestamp` 返回的 Unix 毫秒时间戳。",
+						"minimum": 1,
+						"example": 1786338000123
+					},
+					"model": {
+						"type": "string",
+						"description": "调用模型接口时请求体中的 `model` 值，需与原值完全一致。",
+						"minLength": 1,
+						"example": "kimi-k3.1-pro"
+					},
+					"signature": {
+						"type": "string",
+						"description": "模型接口响应头 `Msh-Request-Signature` 返回的签名 token。",
+						"minLength": 1,
+						"example": "reqsigv1_<opaque-token>"
+					}
+				},
+				"required": [
+					"nonce",
+					"timestamp",
+					"model",
+					"signature"
+				]
+			},
+			"SignatureVerifyResponse": {
+				"type": "object",
+				"properties": {
+					"valid": {
+						"type": "boolean",
+						"description": "签名是否有效。`true` 表示该签名由 Kimi API 签发，且与提交的 nonce、timestamp、model 完全匹配；否则为 `false`。",
+						"example": true
+					}
+				},
+				"required": [
+					"valid"
+				]
+			},
+			"FileObject": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string",
+						"description": "文件唯一标识符"
+					},
+					"object": {
+						"type": "string",
+						"description": "对象类型",
+						"example": "file"
+					},
+					"bytes": {
+						"type": "integer",
+						"description": "文件大小（字节）"
+					},
+					"created_at": {
+						"type": "integer",
+						"description": "文件创建时的 Unix 时间戳"
+					},
+					"filename": {
+						"type": "string",
+						"description": "原始文件名"
+					},
+					"purpose": {
+						"type": "string",
+						"description": "上传文件时指定的用途。file-extract：抽取文本类文件（如 pdf、doc、txt 等）的内容，不支持图片；image：上传图片，用于视觉理解；video：上传视频，用于视频理解；batch：上传 JSONL 文件，用于批处理任务",
+						"enum": [
+							"file-extract",
+							"image",
+							"video",
+							"batch"
+						]
+					},
+					"status": {
+						"type": "string",
+						"description": "文件处理状态",
+						"example": "ready"
+					},
+					"status_details": {
+						"type": "string",
+						"description": "处理失败或返回警告时的额外状态详情"
+					}
+				},
+				"required": [
+					"id",
+					"object",
+					"bytes",
+					"created_at",
+					"filename",
+					"purpose",
+					"status"
+				]
+			},
+			"FileListResponse": {
+				"type": "object",
+				"properties": {
+					"object": {
+						"type": "string",
+						"example": "list"
+					},
+					"data": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/FileObject"
+						}
+					}
+				},
+				"required": [
+					"object",
+					"data"
+				]
+			},
+			"FileDeleteResponse": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string",
+						"description": "已删除文件的标识符"
+					},
+					"object": {
+						"type": "string",
+						"example": "file"
+					},
+					"deleted": {
+						"type": "boolean",
+						"description": "文件是否删除成功"
+					}
+				},
+				"required": [
+					"id",
+					"object",
+					"deleted"
+				]
+			},
+			"BatchCreateRequest": {
+				"type": "object",
+				"properties": {
+					"input_file_id": {
+						"type": "string",
+						"description": "输入文件的 ID，必须是通过 purpose=\"batch\" 上传的 .jsonl 文件"
+					},
+					"endpoint": {
+						"type": "string",
+						"description": "请求端点，目前仅支持 /v1/chat/completions",
+						"enum": [
+							"/v1/chat/completions"
+						]
+					},
+					"completion_window": {
+						"type": "string",
+						"description": "任务处理的时间窗口，支持语义化格式如 12h、1d、3d，最小 12h，最大 7d"
+					},
+					"metadata": {
+						"type": "object",
+						"description": "自定义元数据，最多 16 个键值对，key 最长 64 字符，value 最长 512 字符",
+						"additionalProperties": {
+							"type": "string",
+							"maxLength": 512
+						}
+					}
+				},
+				"required": [
+					"input_file_id",
+					"endpoint",
+					"completion_window"
+				]
+			},
+			"BatchRequestCounts": {
+				"type": "object",
+				"properties": {
+					"completed": {
+						"type": "integer",
+						"description": "已完成的请求数量"
+					},
+					"failed": {
+						"type": "integer",
+						"description": "失败的请求数量"
+					},
+					"total": {
+						"type": "integer",
+						"description": "总请求数量"
+					}
+				},
+				"required": [
+					"completed",
+					"failed",
+					"total"
+				]
+			},
+			"BatchObject": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string",
+						"description": "批处理任务的唯一标识符"
+					},
+					"object": {
+						"type": "string",
+						"description": "对象类型，固定为 batch",
+						"example": "batch"
+					},
+					"endpoint": {
+						"type": "string",
+						"description": "请求端点"
+					},
+					"input_file_id": {
+						"type": "string",
+						"description": "输入文件 ID"
+					},
+					"completion_window": {
+						"type": "string",
+						"description": "任务处理时间窗口"
+					},
+					"status": {
+						"type": "string",
+						"description": "当前状态：validating（校验中）、failed（校验失败）、in_progress（执行中）、finalizing（准备结果中）、completed（已完成）、expired（已过期）、cancelling（取消中）、cancelled（已取消）",
+						"enum": [
+							"validating",
+							"failed",
+							"in_progress",
+							"finalizing",
+							"completed",
+							"expired",
+							"cancelling",
+							"cancelled"
+						]
+					},
+					"output_file_id": {
+						"type": [
+							"string",
+							"null"
+						],
+						"description": "处理成功的结果文件 ID"
+					},
+					"error_file_id": {
+						"type": [
+							"string",
+							"null"
+						],
+						"description": "处理失败的错误文件 ID"
+					},
+					"created_at": {
+						"type": "integer",
+						"description": "创建时间（Unix 时间戳）"
+					},
+					"in_progress_at": {
+						"type": [
+							"integer",
+							"null"
+						],
+						"description": "开始执行时间（Unix 时间戳）"
+					},
+					"expires_at": {
+						"type": [
+							"integer",
+							"null"
+						],
+						"description": "过期时间（Unix 时间戳）"
+					},
+					"finalizing_at": {
+						"type": [
+							"integer",
+							"null"
+						],
+						"description": "开始准备结果的时间（Unix 时间戳）"
+					},
+					"completed_at": {
+						"type": [
+							"integer",
+							"null"
+						],
+						"description": "完成时间（Unix 时间戳）"
+					},
+					"failed_at": {
+						"type": [
+							"integer",
+							"null"
+						],
+						"description": "校验失败时间（Unix 时间戳）"
+					},
+					"cancelling_at": {
+						"type": [
+							"integer",
+							"null"
+						],
+						"description": "发起取消时间（Unix 时间戳）"
+					},
+					"cancelled_at": {
+						"type": [
+							"integer",
+							"null"
+						],
+						"description": "取消完成时间（Unix 时间戳）"
+					},
+					"request_counts": {
+						"$ref": "#/components/schemas/BatchRequestCounts"
+					},
+					"metadata": {
+						"type": [
+							"object",
+							"null"
+						],
+						"description": "自定义元数据",
+						"additionalProperties": {
+							"type": "string"
+						}
+					}
+				},
+				"required": [
+					"id",
+					"object",
+					"endpoint",
+					"input_file_id",
+					"completion_window",
+					"status",
+					"created_at",
+					"request_counts"
+				]
+			},
+			"BatchListResponse": {
+				"type": "object",
+				"properties": {
+					"object": {
+						"type": "string",
+						"example": "list"
+					},
+					"data": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/BatchObject"
+						}
+					},
+					"has_more": {
+						"type": "boolean",
+						"description": "是否还有更多数据"
+					}
+				},
+				"required": [
+					"object",
+					"data"
+				]
+			},
+			"ToolsSearchRequest": {
+				"type": "object",
+				"properties": {
+					"text_query": {
+						"type": "string",
+						"description": "搜索查询文本，不能为空。"
+					},
+					"timeout_seconds": {
+						"type": "integer",
+						"minimum": 1,
+						"maximum": 60,
+						"description": "搜索超时时间，单位秒，取值范围 1-60。不传则不设置单独超时。"
+					},
+					"limit": {
+						"type": "integer",
+						"minimum": 1,
+						"maximum": 20,
+						"default": 5,
+						"description": "最多返回结果数，默认 5，取值范围 1-20。"
+					},
+					"include_content": {
+						"type": "boolean",
+						"default": false,
+						"description": "是否在结果项 text 中返回网页正文，默认 false。"
+					}
+				},
+				"required": [
+					"text_query"
+				]
+			},
+			"ToolsSearchResponse": {
+				"type": "object",
+				"properties": {
+					"search_results": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/ToolsSearchResult"
+						},
+						"description": "搜索结果列表；无结果时为空数组。"
+					}
+				},
+				"required": [
+					"search_results"
+				]
+			},
+			"ToolsSearchResult": {
+				"type": "object",
+				"properties": {
+					"authority": {
+						"type": "string",
+						"description": "来源权威性等级。"
+					},
+					"date": {
+						"type": "string",
+						"description": "搜索结果日期。"
+					},
+					"icon": {
+						"type": "string",
+						"description": "站点图标 URL。"
+					},
+					"mime": {
+						"type": "string",
+						"description": "内容 MIME 类型。"
+					},
+					"site_name": {
+						"type": "string",
+						"description": "站点名称。"
+					},
+					"snippet": {
+						"type": "string",
+						"description": "搜索结果摘要。"
+					},
+					"text": {
+						"type": "string",
+						"description": "网页正文内容；include_content=true 时返回，为 false 时为空字符串。"
+					},
+					"title": {
+						"type": "string",
+						"description": "搜索结果标题。"
+					},
+					"url": {
+						"type": "string",
+						"description": "搜索结果链接。"
+					}
+				},
+				"required": [
+					"authority",
+					"date",
+					"icon",
+					"mime",
+					"site_name",
+					"snippet",
+					"text",
+					"title",
+					"url"
+				]
+			},
+			"ToolsSearchProRequest": {
+				"type": "object",
+				"properties": {
+					"text_query": {
+						"type": "string",
+						"description": "搜索查询文本，不能为空。"
+					},
+					"timeout_seconds": {
+						"type": "integer",
+						"minimum": 1,
+						"maximum": 60,
+						"description": "搜索超时时间，单位秒，取值范围 1-60。不传则不设置单独超时。"
+					},
+					"limit": {
+						"type": "integer",
+						"minimum": 1,
+						"maximum": 20,
+						"default": 5,
+						"description": "最多返回结果数，默认 5，取值范围 1-20。"
+					},
+					"sites": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						},
+						"maxItems": 5,
+						"description": "站点约束，多个站点按 OR 处理，最多 5 个；单条不能为空，且不能包含空白字符或括号。"
+					},
+					"time_window": {
+						"$ref": "#/components/schemas/ToolsSearchTimeWindow"
+					}
+				},
+				"required": [
+					"text_query"
+				]
+			},
+			"ToolsSearchTimeWindow": {
+				"type": "object",
+				"description": "历史时间窗约束。start 与 end 均按周期第一天归一化后比较，start 不得晚于 end。",
+				"properties": {
+					"start": {
+						"type": "string",
+						"description": "起始时间下限，格式 YYYY / YYYY-MM / YYYY-MM-DD。"
+					},
+					"end": {
+						"type": "string",
+						"description": "结束时间上限，格式 YYYY / YYYY-MM / YYYY-MM-DD。"
+					}
+				}
+			},
+			"ToolsSearchProResponse": {
+				"type": "object",
+				"properties": {
+					"search_results": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/ToolsSearchProResult"
+						},
+						"description": "搜索结果列表；无结果时为空数组。"
+					}
+				},
+				"required": [
+					"search_results"
+				]
+			},
+			"ToolsSearchProResult": {
+				"type": "object",
+				"properties": {
+					"authority": {
+						"type": "string",
+						"description": "来源权威性等级。"
+					},
+					"date": {
+						"type": "string",
+						"description": "搜索结果日期。"
+					},
+					"icon": {
+						"type": "string",
+						"description": "站点图标 URL。"
+					},
+					"mime": {
+						"type": "string",
+						"description": "内容 MIME 类型。"
+					},
+					"site_name": {
+						"type": "string",
+						"description": "站点名称。"
+					},
+					"snippet": {
+						"type": "string",
+						"description": "搜索结果摘要。"
+					},
+					"title": {
+						"type": "string",
+						"description": "搜索结果标题。"
+					},
+					"url": {
+						"type": "string",
+						"description": "搜索结果链接。"
+					},
+					"chunks": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/ToolsSearchProChunk"
+						},
+						"description": "结构化正文片段，按页面聚合；无正文时为空数组。"
+					}
+				},
+				"required": [
+					"authority",
+					"date",
+					"icon",
+					"mime",
+					"site_name",
+					"snippet",
+					"title",
+					"url",
+					"chunks"
+				]
+			},
+			"ToolsSearchProChunk": {
+				"type": "object",
+				"properties": {
+					"text": {
+						"type": "string",
+						"description": "正文片段内容。"
+					},
+					"score": {
+						"type": "number",
+						"format": "float",
+						"description": "正文片段与查询词的相关性得分。"
+					}
+				},
+				"required": [
+					"text",
+					"score"
+				]
+			},
+			"ToolsFetchRequest": {
+				"type": "object",
+				"properties": {
+					"url": {
+						"type": "string",
+						"format": "uri",
+						"description": "要抓取的网页 URL，仅支持 http 和 https 协议。"
+					}
+				},
+				"required": [
+					"url"
+				]
+			},
+			"ToolsFetchResponse": {
+				"type": "object",
+				"properties": {
+					"url": {
+						"type": "string",
+						"description": "抓取 URL。"
+					},
+					"markdown": {
+						"type": "string",
+						"description": "抓取结果的 Markdown 内容；文本与图片按在页面中出现的顺序拼接，图片以 `![imageN](url)` 形式占位。"
+					},
+					"title": {
+						"type": "string",
+						"description": "页面标题。"
+					}
+				},
+				"required": [
+					"url",
+					"markdown",
+					"title"
+				]
+			},
+			"ErrorResponse": {
+				"type": "object",
+				"properties": {
+					"error": {
+						"type": "object",
+						"properties": {
+							"message": {
+								"type": "string",
+								"description": "描述错误原因的错误消息"
+							},
+							"type": {
+								"type": "string",
+								"description": "错误类型"
+							},
+							"code": {
+								"type": "string",
+								"description": "错误码"
+							}
+						},
+						"required": [
+							"message"
+						]
+					}
+				},
+				"required": [
+					"error"
+				]
+			},
+			"MessagesTextBlockParam": {
+				"type": "object",
+				"properties": {
+					"type": {
+						"type": "string",
+						"enum": [
+							"text"
+						]
+					},
+					"text": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"type",
+					"text"
+				]
+			},
+			"MessagesMessageParam": {
+				"type": "object",
+				"properties": {
+					"role": {
+						"type": "string",
+						"enum": [
+							"user",
+							"assistant"
+						],
+						"example": "user",
+						"description": "消息角色，支持 user、assistant。系统提示请使用顶层 `system` 字段。"
+					},
+					"content": {
+						"oneOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "array",
+								"items": {
+									"oneOf": [
+										{
+											"title": "text",
+											"type": "object",
+											"properties": {
+												"type": {
+													"type": "string",
+													"enum": [
+														"text"
+													]
+												},
+												"text": {
+													"type": "string",
+													"description": "文本内容"
+												}
+											},
+											"required": [
+												"type",
+												"text"
+											]
+										},
+										{
+											"title": "image",
+											"type": "object",
+											"properties": {
+												"type": {
+													"type": "string",
+													"enum": [
+														"image"
+													]
+												},
+												"source": {
+													"type": "object",
+													"description": "图片来源。`type` 为 `base64` 时需同时提供 `media_type` 与 `data`；`type` 为 `url` 时通过 `url` 传入 `ms://<file_id>` 文件引用。",
+													"properties": {
+														"type": {
+															"type": "string",
+															"enum": [
+																"base64",
+																"url"
+															]
+														},
+														"media_type": {
+															"type": "string",
+															"enum": [
+																"image/jpeg",
+																"image/png",
+																"image/gif",
+																"image/webp"
+															],
+															"description": "图片 MIME 类型，仅 `type=base64` 时需要"
+														},
+														"data": {
+															"type": "string",
+															"description": "base64 编码的图片内容，仅 `type=base64` 时需要"
+														},
+														"url": {
+															"type": "string",
+															"description": "通过文件 ID 引用已上传的图片，格式为 `ms://<file_id>`，仅 `type=url` 时需要。上传方式见[上传文件](/api/files-upload)。"
+														}
+													},
+													"required": [
+														"type"
+													]
+												}
+											},
+											"required": [
+												"type",
+												"source"
+											]
+										},
+										{
+											"title": "thinking",
+											"type": "object",
+											"description": "模型的推理过程。多轮对话时请把响应中的 thinking 块（含 `signature`）原样放回 assistant 消息中。",
+											"properties": {
+												"type": {
+													"type": "string",
+													"enum": [
+														"thinking"
+													]
+												},
+												"thinking": {
+													"type": "string",
+													"description": "推理内容"
+												},
+												"signature": {
+													"type": "string",
+													"description": "推理内容的签名，回传时需原样保留"
+												}
+											},
+											"required": [
+												"type",
+												"thinking"
+											]
+										},
+										{
+											"title": "tool_use",
+											"type": "object",
+											"description": "模型发起的工具调用（出现在 assistant 消息中）",
+											"properties": {
+												"type": {
+													"type": "string",
+													"enum": [
+														"tool_use"
+													]
+												},
+												"id": {
+													"type": "string",
+													"description": "工具调用 ID，提交结果时需与 `tool_use_id` 对应"
+												},
+												"name": {
+													"type": "string",
+													"description": "工具名称"
+												},
+												"input": {
+													"type": "object",
+													"description": "工具入参",
+													"additionalProperties": true
+												}
+											},
+											"required": [
+												"type",
+												"id",
+												"name",
+												"input"
+											]
+										},
+										{
+											"title": "tool_result",
+											"type": "object",
+											"description": "工具执行结果（出现在 user 消息中）",
+											"properties": {
+												"type": {
+													"type": "string",
+													"enum": [
+														"tool_result"
+													]
+												},
+												"tool_use_id": {
+													"type": "string",
+													"description": "对应 tool_use 块的 `id`"
+												},
+												"content": {
+													"oneOf": [
+														{
+															"type": "string"
+														},
+														{
+															"type": "array",
+															"items": {
+																"oneOf": [
+																	{
+																		"title": "text",
+																		"type": "object",
+																		"properties": {
+																			"type": {
+																				"type": "string",
+																				"enum": [
+																					"text"
+																				]
+																			},
+																			"text": {
+																				"type": "string",
+																				"description": "文本内容"
+																			}
+																		},
+																		"required": [
+																			"type",
+																			"text"
+																		]
+																	},
+																	{
+																		"title": "image",
+																		"type": "object",
+																		"properties": {
+																			"type": {
+																				"type": "string",
+																				"enum": [
+																					"image"
+																				]
+																			},
+																			"source": {
+																				"type": "object",
+																				"description": "图片来源。`type` 为 `base64` 时需同时提供 `media_type` 与 `data`；`type` 为 `url` 时通过 `url` 传入 `ms://<file_id>` 文件引用。",
+																				"properties": {
+																					"type": {
+																						"type": "string",
+																						"enum": [
+																							"base64",
+																							"url"
+																						]
+																					},
+																					"media_type": {
+																						"type": "string",
+																						"enum": [
+																							"image/jpeg",
+																							"image/png",
+																							"image/gif",
+																							"image/webp"
+																						],
+																						"description": "图片 MIME 类型，仅 `type=base64` 时需要"
+																					},
+																					"data": {
+																						"type": "string",
+																						"description": "base64 编码的图片内容，仅 `type=base64` 时需要"
+																					},
+																					"url": {
+																						"type": "string",
+																						"description": "通过文件 ID 引用已上传的图片，格式为 `ms://<file_id>`，仅 `type=url` 时需要。上传方式见[上传文件](/api/files-upload)。"
+																					}
+																				},
+																				"required": [
+																					"type"
+																				]
+																			}
+																		},
+																		"required": [
+																			"type",
+																			"source"
+																		]
+																	}
+																]
+															}
+														}
+													],
+													"description": "工具返回内容，可为字符串或 text / image 块数组"
+												}
+											},
+											"required": [
+												"type",
+												"tool_use_id",
+												"content"
+											]
+										}
+									]
+								}
+							}
+						],
+						"example": "你好",
+						"description": "消息内容。可以是纯文本字符串，也可以是内容块数组（text / image / thinking / tool_use / tool_result）。"
+					}
+				},
+				"required": [
+					"role",
+					"content"
+				]
+			},
+			"MessagesTool": {
+				"type": "object",
+				"properties": {
+					"type": {
+						"type": "string",
+						"enum": [
+							"custom"
+						],
+						"description": "工具类型，可省略"
+					},
+					"name": {
+						"type": "string",
+						"description": "工具名称。必须符合正则表达式：^[a-zA-Z_][a-zA-Z0-9-_]{0,127}$",
+						"pattern": "^[a-zA-Z_][a-zA-Z0-9-_]{0,127}$"
+					},
+					"description": {
+						"type": "string",
+						"description": "工具功能描述"
+					},
+					"input_schema": {
+						"type": "object",
+						"description": "工具入参的 JSON Schema，顶层 `type` 必须为 `object`。需符合 [MFJS（Moonshot Flavored JSON Schema）规范](https://github.com/MoonshotAI/walle/blob/main/docs/mfjs-spec.zh.md)。",
+						"additionalProperties": true
+					}
+				},
+				"required": [
+					"name",
+					"input_schema"
+				]
+			},
+			"MessagesToolChoice": {
+				"type": "object",
+				"description": "控制模型是否调用工具。`auto`（默认）：模型自行决定；`any`：强制调用任意工具；`none`：不调用工具。",
+				"properties": {
+					"type": {
+						"type": "string",
+						"enum": [
+							"auto",
+							"any",
+							"none"
+						],
+						"default": "auto"
+					}
+				},
+				"required": [
+					"type"
+				]
+			},
+			"MessagesRequest": {
+				"title": "Kimi K3 系列",
+				"type": "object",
+				"properties": {
+					"model": {
+						"type": "string",
+						"description": "使用的模型 ID。本接口当前支持 `kimi-k3.1-pro`、`kimi-k3.1-pro-highspeed` 和 `kimi-k3`。",
+						"enum": [
+							"kimi-k3.1-pro",
+							"kimi-k3.1-pro-highspeed",
+							"kimi-k3"
+						],
+						"default": "kimi-k3.1-pro"
+					},
+					"messages": {
+						"type": "array",
+						"description": "对话消息列表。若最后一条为 assistant 消息，模型会从该消息内容之后继续生成（Partial Mode）。",
+						"items": {
+							"$ref": "#/components/schemas/MessagesMessageParam"
+						}
+					},
+					"max_tokens": {
+						"type": "integer",
+						"minimum": 1,
+						"description": "本次生成的最大 Token 数，必填。达到上限而未结束时 `stop_reason` 为 `max_tokens`。"
+					},
+					"system": {
+						"oneOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "array",
+								"items": {
+									"$ref": "#/components/schemas/MessagesTextBlockParam"
+								}
+							}
+						],
+						"description": "系统提示，可为字符串或 text 块数组"
+					},
+					"stream": {
+						"type": "boolean",
+						"default": false,
+						"description": "是否以 Server-Sent Events 流式返回，默认 false"
+					},
+					"stop_sequences": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						},
+						"maxItems": 5,
+						"description": "停用词，完全匹配时停止输出，匹配到的词本身不会被输出。最多 5 个，每个不超过 32 字节。"
+					},
+					"tools": {
+						"type": "array",
+						"description": "模型可调用的工具列表",
+						"items": {
+							"$ref": "#/components/schemas/MessagesTool"
+						}
+					},
+					"tool_choice": {
+						"$ref": "#/components/schemas/MessagesToolChoice"
+					},
+					"metadata": {
+						"type": "object",
+						"properties": {
+							"user_id": {
+								"type": "string",
+								"description": "标识终端用户或会话的稳定 ID，用于提高缓存命中率与滥用检测。建议使用哈希后的值，不要传入可识别个人身份的信息。对 Coding Agent 建议传 session id 并在会话期间保持不变。"
+							}
+						}
+					},
+					"cache_control": {
+						"type": "object",
+						"description": "上下文缓存写入选项，仅在顶层传入时生效，messages 消息体内的 cache_control 标记会被忽略。不传时默认按 5m TTL 读写缓存",
+						"properties": {
+							"type": {
+								"type": "string",
+								"enum": [
+									"ephemeral"
+								],
+								"description": "缓存类型，固定为 ephemeral"
+							},
+							"ttl": {
+								"type": "string",
+								"enum": [
+									"5m",
+									"1h"
+								],
+								"default": "5m",
+								"description": "缓存写入的有效期，5m 与 1h 两档缓存相互独立。相同前缀的请求在有效期内命中后，缓存有效期按原 TTL 刷新"
+							}
+						},
+						"required": [
+							"type"
+						]
+					},
+					"output_config": {
+						"type": "object",
+						"description": "输出配置：推理强度与结构化输出",
+						"properties": {
+							"effort": {
+								"type": "string",
+								"enum": [
+									"low",
+									"high",
+									"max"
+								],
+								"default": "max",
+								"description": "推理强度，支持 low、high、max，默认 max。切换档位会破坏前缀缓存命中，建议在会话开始前确定。"
+							},
+							"format": {
+								"type": "object",
+								"description": "结构化输出。设置后模型输出严格遵循给定 JSON Schema 的 JSON。",
+								"properties": {
+									"type": {
+										"type": "string",
+										"enum": [
+											"json_schema"
+										]
+									},
+									"schema": {
+										"type": "object",
+										"description": "输出需遵循的 JSON Schema",
+										"additionalProperties": true
+									}
+								},
+								"required": [
+									"type",
+									"schema"
+								]
+							}
+						}
+					}
+				},
+				"required": [
+					"model",
+					"messages",
+					"max_tokens"
+				]
+			},
+			"MessagesResponse": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string",
+						"description": "本次响应的唯一标识符"
+					},
+					"type": {
+						"type": "string",
+						"enum": [
+							"message"
+						],
+						"example": "message"
+					},
+					"role": {
+						"type": "string",
+						"enum": [
+							"assistant"
+						]
+					},
+					"model": {
+						"type": "string",
+						"description": "请求中指定的模型"
+					},
+					"content": {
+						"type": "array",
+						"description": "内容块列表，顺序为 thinking → text → tool_use",
+						"items": {
+							"oneOf": [
+								{
+									"title": "thinking",
+									"type": "object",
+									"properties": {
+										"type": {
+											"type": "string",
+											"enum": [
+												"thinking"
+											]
+										},
+										"thinking": {
+											"type": "string"
+										},
+										"signature": {
+											"type": "string"
+										}
+									},
+									"required": [
+										"type",
+										"thinking"
+									]
+								},
+								{
+									"title": "text",
+									"type": "object",
+									"properties": {
+										"type": {
+											"type": "string",
+											"enum": [
+												"text"
+											]
+										},
+										"text": {
+											"type": "string"
+										}
+									},
+									"required": [
+										"type",
+										"text"
+									]
+								},
+								{
+									"title": "tool_use",
+									"type": "object",
+									"properties": {
+										"type": {
+											"type": "string",
+											"enum": [
+												"tool_use"
+											]
+										},
+										"id": {
+											"type": "string"
+										},
+										"name": {
+											"type": "string"
+										},
+										"input": {
+											"type": "object",
+											"additionalProperties": true
+										}
+									},
+									"required": [
+										"type",
+										"id",
+										"name",
+										"input"
+									]
+								}
+							]
+						}
+					},
+					"stop_reason": {
+						"type": [
+							"string",
+							"null"
+						],
+						"enum": [
+							"end_turn",
+							"max_tokens",
+							"tool_use",
+							"refusal",
+							null
+						],
+						"description": "停止原因。`end_turn`：自然结束（含命中 `stop_sequences`）；`max_tokens`：达到 max_tokens 上限；`tool_use`：模型发起工具调用；`refusal`：触发内容安全审查。"
+					},
+					"stop_sequence": {
+						"type": [
+							"string",
+							"null"
+						],
+						"description": "匹配到的停用词"
+					},
+					"usage": {
+						"type": "object",
+						"description": "Token 用量",
+						"properties": {
+							"input_tokens": {
+								"type": "integer",
+								"description": "输入 Token 数（不含命中缓存与写入缓存的部分）。总输入 = input_tokens + cache_read_input_tokens + cache_creation_input_tokens"
+							},
+							"output_tokens": {
+								"type": "integer",
+								"description": "输出 Token 数（含推理 Token）"
+							},
+							"cache_read_input_tokens": {
+								"type": "integer",
+								"description": "命中缓存的输入 Token 数"
+							},
+							"cache_creation_input_tokens": {
+								"type": "integer",
+								"description": "写入缓存的输入 Token 数"
+							},
+							"cache_creation": {
+								"type": "object",
+								"description": "缓存写入按 TTL 的明细",
+								"properties": {
+									"ephemeral_5m_input_tokens": {
+										"type": "integer",
+										"description": "写入 5m 档缓存的输入 Token 数"
+									},
+									"ephemeral_1h_input_tokens": {
+										"type": "integer",
+										"description": "写入 1h 档缓存的输入 Token 数"
+									}
+								},
+								"required": [
+									"ephemeral_5m_input_tokens",
+									"ephemeral_1h_input_tokens"
+								]
+							},
+							"output_tokens_details": {
+								"type": "object",
+								"properties": {
+									"thinking_tokens": {
+										"type": "integer",
+										"description": "输出 Token 中用于推理的部分"
+									}
+								}
+							}
+						}
+					}
+				}
+			},
+			"MessagesStreamEvent": {
+				"oneOf": [
+					{
+						"title": "message_start",
+						"type": "object",
+						"properties": {
+							"type": {
+								"type": "string",
+								"enum": [
+									"message_start"
+								]
+							},
+							"message": {
+								"$ref": "#/components/schemas/MessagesResponse"
+							}
+						},
+						"required": [
+							"type",
+							"message"
+						]
+					},
+					{
+						"title": "content_block_start",
+						"type": "object",
+						"properties": {
+							"type": {
+								"type": "string",
+								"enum": [
+									"content_block_start"
+								]
+							},
+							"index": {
+								"type": "integer"
+							},
+							"content_block": {
+								"oneOf": [
+									{
+										"title": "thinking",
+										"type": "object",
+										"properties": {
+											"type": {
+												"type": "string",
+												"enum": [
+													"thinking"
+												]
+											},
+											"thinking": {
+												"type": "string"
+											},
+											"signature": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"type",
+											"thinking"
+										]
+									},
+									{
+										"title": "text",
+										"type": "object",
+										"properties": {
+											"type": {
+												"type": "string",
+												"enum": [
+													"text"
+												]
+											},
+											"text": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"type",
+											"text"
+										]
+									},
+									{
+										"title": "tool_use",
+										"type": "object",
+										"properties": {
+											"type": {
+												"type": "string",
+												"enum": [
+													"tool_use"
+												]
+											},
+											"id": {
+												"type": "string"
+											},
+											"name": {
+												"type": "string"
+											},
+											"input": {
+												"type": "object",
+												"additionalProperties": true
+											}
+										},
+										"required": [
+											"type",
+											"id",
+											"name",
+											"input"
+										]
+									}
+								]
+							}
+						},
+						"required": [
+							"type",
+							"index",
+							"content_block"
+						]
+					},
+					{
+						"title": "content_block_delta",
+						"type": "object",
+						"properties": {
+							"type": {
+								"type": "string",
+								"enum": [
+									"content_block_delta"
+								]
+							},
+							"index": {
+								"type": "integer"
+							},
+							"delta": {
+								"type": "object",
+								"properties": {
+									"type": {
+										"type": "string",
+										"enum": [
+											"text_delta",
+											"thinking_delta",
+											"signature_delta",
+											"input_json_delta"
+										]
+									},
+									"text": {
+										"type": "string",
+										"description": "`text_delta` 的文本片段"
+									},
+									"thinking": {
+										"type": "string",
+										"description": "`thinking_delta` 的推理片段"
+									},
+									"signature": {
+										"type": "string",
+										"description": "`signature_delta` 的签名"
+									},
+									"partial_json": {
+										"type": "string",
+										"description": "`input_json_delta` 的工具入参 JSON 片段，需拼接后解析"
+									}
+								},
+								"required": [
+									"type"
+								]
+							}
+						},
+						"required": [
+							"type",
+							"index",
+							"delta"
+						]
+					},
+					{
+						"title": "content_block_stop",
+						"type": "object",
+						"properties": {
+							"type": {
+								"type": "string",
+								"enum": [
+									"content_block_stop"
+								]
+							},
+							"index": {
+								"type": "integer"
+							}
+						},
+						"required": [
+							"type",
+							"index"
+						]
+					},
+					{
+						"title": "message_delta",
+						"type": "object",
+						"properties": {
+							"type": {
+								"type": "string",
+								"enum": [
+									"message_delta"
+								]
+							},
+							"delta": {
+								"type": "object",
+								"properties": {
+									"stop_reason": {
+										"type": [
+											"string",
+											"null"
+										],
+										"enum": [
+											"end_turn",
+											"max_tokens",
+											"tool_use",
+											"refusal",
+											null
+										],
+										"description": "停止原因。`end_turn`：自然结束（含命中 `stop_sequences`）；`max_tokens`：达到 max_tokens 上限；`tool_use`：模型发起工具调用；`refusal`：触发内容安全审查。"
+									},
+									"stop_sequence": {
+										"type": [
+											"string",
+											"null"
+										]
+									}
+								}
+							},
+							"usage": {
+								"type": "object",
+								"properties": {
+									"input_tokens": {
+										"type": "integer",
+										"description": "输入 Token 数（不含命中缓存与写入缓存的部分）。总输入 = input_tokens + cache_read_input_tokens + cache_creation_input_tokens"
+									},
+									"output_tokens": {
+										"type": "integer",
+										"description": "输出 Token 数（含推理 Token）"
+									},
+									"cache_read_input_tokens": {
+										"type": "integer",
+										"description": "命中缓存的输入 Token 数"
+									},
+									"cache_creation_input_tokens": {
+										"type": "integer",
+										"description": "写入缓存的输入 Token 数"
+									},
+									"cache_creation": {
+										"type": "object",
+										"description": "缓存写入按 TTL 的明细",
+										"properties": {
+											"ephemeral_5m_input_tokens": {
+												"type": "integer",
+												"description": "写入 5m 档缓存的输入 Token 数"
+											},
+											"ephemeral_1h_input_tokens": {
+												"type": "integer",
+												"description": "写入 1h 档缓存的输入 Token 数"
+											}
+										},
+										"required": [
+											"ephemeral_5m_input_tokens",
+											"ephemeral_1h_input_tokens"
+										]
+									},
+									"output_tokens_details": {
+										"type": "object",
+										"properties": {
+											"thinking_tokens": {
+												"type": "integer",
+												"description": "输出 Token 中用于推理的部分"
+											}
+										}
+									}
+								}
+							}
+						},
+						"required": [
+							"type",
+							"delta"
+						]
+					},
+					{
+						"title": "message_stop",
+						"type": "object",
+						"properties": {
+							"type": {
+								"type": "string",
+								"enum": [
+									"message_stop"
+								]
+							}
+						},
+						"required": [
+							"type"
+						]
+					}
+				],
+				"description": "流式事件。每个 SSE 帧的 `event` 与 `data.type` 一致，顺序为 message_start → (content_block_start → content_block_delta… → content_block_stop)… → message_delta → message_stop。"
+			},
+			"MessagesErrorResponse": {
+				"type": "object",
+				"properties": {
+					"type": {
+						"type": "string",
+						"enum": [
+							"error"
+						]
+					},
+					"error": {
+						"type": "object",
+						"properties": {
+							"type": {
+								"type": "string",
+								"description": "错误类型，取值见[错误说明](/api/errors)"
+							},
+							"message": {
+								"type": "string",
+								"description": "描述错误原因的错误消息"
+							}
+						},
+						"required": [
+							"type",
+							"message"
+						]
+					},
+					"request_id": {
+						"type": "string",
+						"description": "请求 ID，反馈问题时请附上"
+					}
+				},
+				"required": [
+					"type",
+					"error"
+				]
+			}
+		}
+	},
+	"paths": {
+		"/v1/models": {
+			"get": {
+				"summary": "列出模型",
+				"description": "列出当前可用的所有模型。",
+				"tags": [
+					"Models"
+				],
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "模型列表",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"object": {
+											"type": "string",
+											"example": "list"
+										},
+										"data": {
+											"type": "array",
+											"items": {
+												"type": "object",
+												"properties": {
+													"id": {
+														"type": "string",
+														"description": "模型 ID",
+														"example": "kimi-k3.1-pro"
+													},
+													"object": {
+														"type": "string",
+														"example": "model"
+													},
+													"created": {
+														"type": "integer",
+														"description": "创建时间戳"
+													},
+													"owned_by": {
+														"type": "string",
+														"example": "moonshot"
+													},
+													"context_length": {
+														"type": "integer",
+														"description": "最大上下文长度（tokens）"
+													},
+													"supports_image_in": {
+														"type": "boolean",
+														"description": "是否支持图片输入"
+													},
+													"supports_video_in": {
+														"type": "boolean",
+														"description": "是否支持视频输入"
+													},
+													"supports_reasoning": {
+														"type": "boolean",
+														"description": "是否支持深度思考"
+													}
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "未授权 - API 密钥无效或缺失",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"/v1/users/me/balance": {
+			"get": {
+				"summary": "查询余额",
+				"description": "查询您在 Kimi 开放平台上的可用余额、代金券余额和现金余额。",
+				"tags": [
+					"Billing"
+				],
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "余额信息",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/BalanceResponse"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "未授权 - API 密钥无效或缺失",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					},
+					"500": {
+						"description": "服务器错误",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"/v1/files": {
+			"post": {
+				"summary": "上传文件",
+				"description": "上传文件用于文本类文件的内容提取、图片理解或视频理解。file-extract 仅支持文本类文件（如 pdf、doc、txt 等）的内容抽取；图片理解请使用 purpose=image。",
+				"tags": [
+					"Files"
+				],
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"multipart/form-data": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"file": {
+										"type": "string",
+										"format": "binary",
+										"description": "要上传的文件"
+									},
+									"purpose": {
+										"type": "string",
+										"enum": [
+											"file-extract",
+											"image",
+											"video",
+											"batch"
+										],
+										"description": "指定上传文件的处理方式。file-extract：抽取文本类文件（如 pdf、doc、txt 等）的内容，不支持图片；image：上传图片，用于视觉理解；video：上传视频，用于视频理解；batch：上传 JSONL 文件，用于批处理任务"
+									}
+								},
+								"required": [
+									"file",
+									"purpose"
+								]
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "已上传文件的元数据",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/FileObject"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "请求错误 - 上传参数无效",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "未授权 - API 密钥无效或缺失",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					},
+					"500": {
+						"description": "服务器错误",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					}
+				}
+			},
+			"get": {
+				"summary": "文件列表",
+				"description": "列出当前用户上传的所有文件。",
+				"tags": [
+					"Files"
+				],
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "已上传文件列表",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/FileListResponse"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "未授权 - API 密钥无效或缺失",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					},
+					"500": {
+						"description": "服务器错误",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"/v1/files/{file_id}": {
+			"get": {
+				"summary": "获取文件信息",
+				"description": "获取指定已上传文件的元数据。",
+				"tags": [
+					"Files"
+				],
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"name": "file_id",
+						"in": "path",
+						"required": true,
+						"description": "文件标识符",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "文件元数据",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/FileObject"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "未授权 - API 密钥无效或缺失",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "文件未找到",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					},
+					"500": {
+						"description": "服务器错误",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					}
+				}
+			},
+			"delete": {
+				"summary": "删除文件",
+				"description": "删除一个已上传的文件。",
+				"tags": [
+					"Files"
+				],
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"name": "file_id",
+						"in": "path",
+						"required": true,
+						"description": "文件标识符",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "删除结果",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/FileDeleteResponse"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "未授权 - API 密钥无效或缺失",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "文件未找到",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					},
+					"500": {
+						"description": "服务器错误",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"/v1/files/{file_id}/content": {
+			"get": {
+				"summary": "获取文件内容",
+				"description": "获取以 `file-extract` 用途上传的文件的提取内容，返回 Markdown 格式文本。",
+				"tags": [
+					"Files"
+				],
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"name": "file_id",
+						"in": "path",
+						"required": true,
+						"description": "文件标识符",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "提取的文件内容",
+						"content": {
+							"text/plain": {
+								"schema": {
+									"type": "string",
+									"description": "提取的文件内容（Markdown 格式文本）"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "未授权 - API 密钥无效或缺失",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "文件未找到",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					},
+					"500": {
+						"description": "服务器错误",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"/v1/chat/completions": {
+			"post": {
+				"summary": "创建聊天补全",
+				"description": "为聊天消息创建补全结果。支持标准聊天、Partial Mode 和 Tool Use（函数调用）。",
+				"tags": [
+					"Chat"
+				],
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"name": "X-Msh-Request-Nonce",
+						"in": "header",
+						"required": false,
+						"description": "客户端生成的随机 nonce（推荐使用 UUID v4），携带后即开启请求签名：Kimi API 会在响应头中返回 `Msh-Request-Timestamp` 与 `Msh-Request-Signature`，用于事后证明该请求确实由 Kimi API 处理。只允许一个非空的 Header 值；值不合法时请求照常执行，但不返回上述响应头。详见[校验请求签名](/api/signatures-verify)。",
+						"schema": {
+							"type": "string",
+							"minLength": 1,
+							"example": "7d929748-0ae6-41c2-ab5d-a186498ad721"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"$ref": "#/components/schemas/KimiK31ProChatRequest"
+									},
+									{
+										"$ref": "#/components/schemas/KimiK3ChatRequest"
+									},
+									{
+										"$ref": "#/components/schemas/KimiK27CodeChatRequest"
+									},
+									{
+										"$ref": "#/components/schemas/KimiK26ChatRequest"
+									}
+								],
+								"discriminator": {
+									"propertyName": "model",
+									"mapping": {
+										"kimi-k3.1-pro": "#/components/schemas/KimiK31ProChatRequest",
+										"kimi-k3.1-pro-highspeed": "#/components/schemas/KimiK31ProChatRequest",
+										"kimi-k3": "#/components/schemas/KimiK3ChatRequest",
+										"kimi-k2.7-code": "#/components/schemas/KimiK27CodeChatRequest",
+										"kimi-k2.7-code-highspeed": "#/components/schemas/KimiK27CodeChatRequest",
+										"kimi-k2.6": "#/components/schemas/KimiK26ChatRequest"
+									}
+								}
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "聊天补全响应",
+						"headers": {
+							"Msh-Request-Timestamp": {
+								"description": "Kimi API 接受本次请求时的 Unix 毫秒时间戳。仅当请求携带合法的 `X-Msh-Request-Nonce` 时返回。",
+								"schema": {
+									"type": "integer",
+									"format": "int64",
+									"example": 1786338000123
+								}
+							},
+							"Msh-Request-Signature": {
+								"description": "以 `reqsigv1_` 为前缀的签名 token，由 Kimi API 基于 nonce、timestamp 和请求中的 `model` 签发，可通过 `POST /v1/signatures/verify` 校验。仅当请求携带合法的 `X-Msh-Request-Nonce` 时返回。",
+								"schema": {
+									"type": "string",
+									"example": "reqsigv1_<opaque-token>"
+								}
+							}
+						},
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ChatCompletionResponse"
+								}
+							},
+							"text/event-stream": {
+								"schema": {
+									"$ref": "#/components/schemas/ChatCompletionChunk"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "请求错误 - 参数无效",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "未授权 - API 密钥无效或缺失",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					},
+					"500": {
+						"description": "服务器错误",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"/v1/responses": {
+			"post": {
+				"summary": "创建一次模型响应",
+				"description": "创建一次模型响应。传入文本或图片，生成文本或 JSON 输出；也可以让模型调用你定义的函数工具。`stream` 为 `true` 时以 SSE 事件流返回。",
+				"tags": [
+					"Responses"
+				],
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"name": "X-Msh-Request-Nonce",
+						"in": "header",
+						"required": false,
+						"description": "客户端生成的随机 nonce（推荐使用 UUID v4），携带后即开启请求签名：Kimi API 会在响应头中返回 `Msh-Request-Timestamp` 与 `Msh-Request-Signature`，用于事后证明该请求确实由 Kimi API 处理。只允许一个非空的 Header 值；值不合法时请求照常执行，但不返回上述响应头。详见[校验请求签名](/api/signatures-verify)。",
+						"schema": {
+							"type": "string",
+							"minLength": 1,
+							"example": "7d929748-0ae6-41c2-ab5d-a186498ad721"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/ResponsesRequest"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "响应创建成功",
+						"headers": {
+							"Msh-Request-Timestamp": {
+								"description": "Kimi API 接受本次请求时的 Unix 毫秒时间戳。仅当请求携带合法的 `X-Msh-Request-Nonce` 时返回。",
+								"schema": {
+									"type": "integer",
+									"format": "int64",
+									"example": 1786338000123
+								}
+							},
+							"Msh-Request-Signature": {
+								"description": "以 `reqsigv1_` 为前缀的签名 token，由 Kimi API 基于 nonce、timestamp 和请求中的 `model` 签发，可通过 `POST /v1/signatures/verify` 校验。仅当请求携带合法的 `X-Msh-Request-Nonce` 时返回。",
+								"schema": {
+									"type": "string",
+									"example": "reqsigv1_<opaque-token>"
+								}
+							}
+						},
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ResponsesResponse"
+								}
+							},
+							"text/event-stream": {
+								"schema": {
+									"$ref": "#/components/schemas/ResponsesStreamEvent"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "请求错误 - 参数无效",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "未授权 - API 密钥无效或缺失",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					},
+					"403": {
+						"description": "无权访问该资源",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					},
+					"429": {
+						"description": "请求过于频繁或额度不足",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					},
+					"500": {
+						"description": "服务器错误",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"/anthropic/v1/messages": {
+			"post": {
+				"summary": "Messages API",
+				"description": "以 Anthropic Messages API 兼容的格式调用 Kimi 模型，支持流式输出、工具调用、图片输入、思考与结构化输出。",
+				"tags": [
+					"Messages"
+				],
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"name": "X-Msh-Request-Nonce",
+						"in": "header",
+						"required": false,
+						"description": "客户端生成的随机 nonce（推荐使用 UUID v4），携带后即开启请求签名：Kimi API 会在响应头中返回 `Msh-Request-Timestamp` 与 `Msh-Request-Signature`，用于事后证明该请求确实由 Kimi API 处理。只允许一个非空的 Header 值；值不合法时请求照常执行，但不返回上述响应头。详见[校验请求签名](/api/signatures-verify)。",
+						"schema": {
+							"type": "string",
+							"minLength": 1,
+							"example": "7d929748-0ae6-41c2-ab5d-a186498ad721"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/MessagesRequest"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "消息响应",
+						"headers": {
+							"Msh-Request-Timestamp": {
+								"description": "Kimi API 接受本次请求时的 Unix 毫秒时间戳。仅当请求携带合法的 `X-Msh-Request-Nonce` 时返回。",
+								"schema": {
+									"type": "integer",
+									"format": "int64",
+									"example": 1786338000123
+								}
+							},
+							"Msh-Request-Signature": {
+								"description": "以 `reqsigv1_` 为前缀的签名 token，由 Kimi API 基于 nonce、timestamp 和请求中的 `model` 签发，可通过 `POST /v1/signatures/verify` 校验。仅当请求携带合法的 `X-Msh-Request-Nonce` 时返回。",
+								"schema": {
+									"type": "string",
+									"example": "reqsigv1_<opaque-token>"
+								}
+							}
+						},
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/MessagesResponse"
+								}
+							},
+							"text/event-stream": {
+								"schema": {
+									"$ref": "#/components/schemas/MessagesStreamEvent"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "请求错误 - 参数无效",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/MessagesErrorResponse"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "未授权 - API 密钥无效或缺失",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					},
+					"500": {
+						"description": "服务器错误",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/MessagesErrorResponse"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"/v1/tokenizers/estimate-token-count": {
+			"post": {
+				"summary": "估算 Token 数量",
+				"description": "估算给定消息和模型所需的 Token 数量。输入结构与聊天补全几乎相同。",
+				"tags": [
+					"Utilities"
+				],
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/EstimateTokenRequest"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "Token 数量估算结果",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/EstimateTokenResponse"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "请求错误 - 参数无效",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "未授权 - API 密钥无效或缺失",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					},
+					"500": {
+						"description": "服务器错误",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"/v1/signatures/verify": {
+			"post": {
+				"summary": "校验请求签名",
+				"description": "校验 Chat Completions、Responses 或 Messages API 响应头中返回的请求签名，用于证明该请求确实由 Kimi API 处理且请求的是指定模型，而非被转发到其他服务。提交调用时使用的 nonce、响应头中的 timestamp、请求的 model 以及 signature，签名与这三个属性完全一致时返回 `valid: true`，否则返回 `valid: false`。",
+				"tags": [
+					"Utilities"
+				],
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/SignatureVerifyRequest"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "校验结果",
+						"headers": {
+							"Cache-Control": {
+								"description": "固定为 `no-store`，校验结果不应被缓存。",
+								"schema": {
+									"type": "string",
+									"example": "no-store"
+								}
+							}
+						},
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/SignatureVerifyResponse"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "请求错误 - 参数无效或缺少必填字段",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "未授权 - API 密钥无效或缺失",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					},
+					"429": {
+						"description": "请求过于频繁",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					},
+					"500": {
+						"description": "服务器错误",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"/v1/tools/search": {
+			"post": {
+				"summary": "联网搜索 Basic",
+				"description": "发起一次网页搜索，返回标题、摘要、站点、链接等结构化搜索结果。请求成功且返回结果数大于 0 时计费一次，失败或无结果不计费，详见[联网搜索定价](/pricing/tools)。",
+				"tags": [
+					"Tools"
+				],
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/ToolsSearchRequest"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "搜索结果",
+						"headers": {
+							"X-Msh-Track-Id": {
+								"description": "请求 ID；请求携带同名头时沿用，否则由服务端生成。排查问题时请提供该 ID。",
+								"schema": {
+									"type": "string"
+								}
+							},
+							"X-Msh-Chat-Id": {
+								"description": "会话 ID，固定为 `toolgw-{X-Msh-Track-Id}`；排查问题时请一并提供。",
+								"schema": {
+									"type": "string"
+								}
+							}
+						},
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ToolsSearchResponse"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "请求错误 - 参数无效或缺少必填字段",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "未授权 - API 密钥无效或缺失（直接返回状态码，无错误响应体）"
+					},
+					"403": {
+						"description": "禁止访问 - 账号未激活或已停用（直接返回状态码，无错误响应体）"
+					},
+					"408": {
+						"description": "客户端取消请求",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					},
+					"429": {
+						"description": "请求过于频繁 - 触发频率或并发限制，或限速服务暂不可用",
+						"headers": {
+							"X-RateLimit-Limit": {
+								"description": "当前触发的限速额度。",
+								"schema": {
+									"type": "string"
+								}
+							},
+							"X-RateLimit-Remaining": {
+								"description": "当前窗口内剩余可用额度。",
+								"schema": {
+									"type": "string"
+								}
+							},
+							"X-RateLimit-Reset": {
+								"description": "限速窗口重置时间（Unix 秒级时间戳；触发每秒请求数限制时返回）。",
+								"schema": {
+									"type": "string"
+								}
+							}
+						},
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					},
+					"500": {
+						"description": "服务器错误",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					},
+					"502": {
+						"description": "服务暂时不可用，请稍后重试",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					},
+					"504": {
+						"description": "请求超时",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"/v1/tools/search_pro": {
+			"post": {
+				"summary": "联网搜索 Pro",
+				"description": "在联网搜索 Basic 之上支持站点与时间范围约束，并为每个结果返回结构化正文片段（chunks）。请求成功且返回结果数大于 0 时计费一次，失败或无结果不计费，详见[联网搜索定价](/pricing/tools)。",
+				"tags": [
+					"Tools"
+				],
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/ToolsSearchProRequest"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "搜索结果（含正文片段）",
+						"headers": {
+							"X-Msh-Track-Id": {
+								"description": "请求 ID；请求携带同名头时沿用，否则由服务端生成。排查问题时请提供该 ID。",
+								"schema": {
+									"type": "string"
+								}
+							},
+							"X-Msh-Chat-Id": {
+								"description": "会话 ID，固定为 `toolgw-{X-Msh-Track-Id}`；排查问题时请一并提供。",
+								"schema": {
+									"type": "string"
+								}
+							}
+						},
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ToolsSearchProResponse"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "请求错误 - 参数无效或缺少必填字段",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "未授权 - API 密钥无效或缺失（直接返回状态码，无错误响应体）"
+					},
+					"403": {
+						"description": "禁止访问 - 账号未激活或已停用（直接返回状态码，无错误响应体）"
+					},
+					"408": {
+						"description": "客户端取消请求",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					},
+					"429": {
+						"description": "请求过于频繁 - 触发频率或并发限制，或限速服务暂不可用",
+						"headers": {
+							"X-RateLimit-Limit": {
+								"description": "当前触发的限速额度。",
+								"schema": {
+									"type": "string"
+								}
+							},
+							"X-RateLimit-Remaining": {
+								"description": "当前窗口内剩余可用额度。",
+								"schema": {
+									"type": "string"
+								}
+							},
+							"X-RateLimit-Reset": {
+								"description": "限速窗口重置时间（Unix 秒级时间戳；触发每秒请求数限制时返回）。",
+								"schema": {
+									"type": "string"
+								}
+							}
+						},
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					},
+					"500": {
+						"description": "服务器错误",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					},
+					"502": {
+						"description": "服务暂时不可用，请稍后重试",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					},
+					"504": {
+						"description": "请求超时",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"/v1/tools/fetch": {
+			"post": {
+				"summary": "网页抓取",
+				"description": "抓取指定 URL 的网页内容，返回页面标题与 Markdown 格式正文（文本与图片按序拼接）。仅支持 http 和 https 协议。请求成功且抓取到正文内容时计费一次，失败或无内容不计费，详见[联网搜索定价](/pricing/tools)。",
+				"tags": [
+					"Tools"
+				],
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/ToolsFetchRequest"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "抓取结果",
+						"headers": {
+							"X-Msh-Track-Id": {
+								"description": "请求 ID；请求携带同名头时沿用，否则由服务端生成。排查问题时请提供该 ID。",
+								"schema": {
+									"type": "string"
+								}
+							},
+							"X-Msh-Chat-Id": {
+								"description": "会话 ID，固定为 `toolgw-{X-Msh-Track-Id}`；排查问题时请一并提供。",
+								"schema": {
+									"type": "string"
+								}
+							}
+						},
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ToolsFetchResponse"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "请求错误 - 参数无效或 URL 不合法",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "未授权 - API 密钥无效或缺失（直接返回状态码，无错误响应体）"
+					},
+					"403": {
+						"description": "禁止访问 - 账号未激活或已停用（无错误响应体），或 URL 触发安全风控（返回 security_risk 错误）",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "未找到可提取的正文内容（markdown_not_found）",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					},
+					"408": {
+						"description": "客户端取消请求",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					},
+					"429": {
+						"description": "请求过于频繁 - 触发频率或并发限制，或限速服务暂不可用",
+						"headers": {
+							"X-RateLimit-Limit": {
+								"description": "当前触发的限速额度。",
+								"schema": {
+									"type": "string"
+								}
+							},
+							"X-RateLimit-Remaining": {
+								"description": "当前窗口内剩余可用额度。",
+								"schema": {
+									"type": "string"
+								}
+							},
+							"X-RateLimit-Reset": {
+								"description": "限速窗口重置时间（Unix 秒级时间戳；触发每秒请求数限制时返回）。",
+								"schema": {
+									"type": "string"
+								}
+							}
+						},
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					},
+					"500": {
+						"description": "服务器错误",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					},
+					"502": {
+						"description": "服务暂时不可用，请稍后重试",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					},
+					"504": {
+						"description": "请求超时",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"/v1/batches": {
+			"post": {
+				"summary": "创建批处理任务",
+				"description": "创建一个批处理任务。需要先通过文件接口上传一个 purpose=\"batch\" 的 JSONL 文件，然后使用返回的 file_id 创建任务。",
+				"tags": [
+					"Batch"
+				],
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/BatchCreateRequest"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "已创建的批处理任务",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/BatchObject"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "请求错误 - 参数无效",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "未授权 - API 密钥无效或缺失",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					},
+					"500": {
+						"description": "服务器错误",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					}
+				}
+			},
+			"get": {
+				"summary": "列出批处理任务",
+				"description": "列出当前组织的批处理任务。",
+				"tags": [
+					"Batch"
+				],
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"name": "after",
+						"in": "query",
+						"required": false,
+						"description": "分页游标，传入上一页最后一个 batch 的 ID",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "limit",
+						"in": "query",
+						"required": false,
+						"description": "每页数量，默认 20",
+						"schema": {
+							"type": "integer",
+							"default": 20
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "批处理任务列表",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/BatchListResponse"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "未授权 - API 密钥无效或缺失",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					},
+					"500": {
+						"description": "服务器错误",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"/v1/batches/{batch_id}": {
+			"get": {
+				"summary": "获取批处理任务详情",
+				"description": "获取指定批处理任务的状态和详细信息。",
+				"tags": [
+					"Batch"
+				],
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"name": "batch_id",
+						"in": "path",
+						"required": true,
+						"description": "批处理任务的 ID",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "批处理任务详情",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/BatchObject"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "未授权 - API 密钥无效或缺失",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "批处理任务未找到",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					},
+					"500": {
+						"description": "服务器错误",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"/v1/batches/{batch_id}/cancel": {
+			"post": {
+				"summary": "取消批处理任务",
+				"description": "取消一个正在进行的批处理任务。取消后，任务状态将先变为 cancelling，最终变为 cancelled。仅 validating、in_progress、finalizing 状态的任务可以取消。",
+				"tags": [
+					"Batch"
+				],
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"name": "batch_id",
+						"in": "path",
+						"required": true,
+						"description": "批处理任务的 ID",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "已取消的批处理任务",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/BatchObject"
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "请求错误 - 任务状态不允许取消",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "未授权 - API 密钥无效或缺失",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "批处理任务未找到",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					},
+					"500": {
+						"description": "服务器错误",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	},
+	"webhooks": {}
+}

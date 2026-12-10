@@ -2,6 +2,7 @@
   "$comment": "Manual source mapping for skills synced via custom scripts or hand-maintained. skills.json handles rsync-based external skills separately.",
   "sources": {
     "alpine-aports-docs": { "repo": "alpinelinux/aports", "host": "gitlab.alpinelinux.org" },
+    "aliyun-bailian-docs": { "url": "https://help.aliyun.com/zh/model-studio/what-is-model-studio/llms.txt" },
     "aliyun-cli-docs": { "url": "https://help.aliyun.com/zh/cli/" },
     "ant-design-docs": { "repo": "ant-design/ant-design", "path": "docs", "ref": "master" },
     "anthropic-agent-sdk": { "repo": "anthropics/anthropic-sdk-python" },
@@ -31,6 +32,7 @@
     "codex-docs": { "repo": "openai/codex" },
     "comfyui-docs": { "repo": "Comfy-Org/docs" },
     "daisyui-v5": { "url": "https://daisyui.com" },
+    "deepseek-docs": { "url": "https://api-docs.deepseek.com/zh-cn/sitemap.xml" },
     "duckdb-clients": { "repo": "duckdb/duckdb-web", "path": "docs/current/clients" },
     "duckdb-data": { "repo": "duckdb/duckdb-web", "path": "docs/current/data" },
     "duckdb-dev": { "repo": "duckdb/duckdb-web", "path": "docs/current/dev" },
@@ -62,6 +64,7 @@
     "immich-docs": { "repo": "immich-app/immich" },
     "justfile-docs": { "repo": "casey/just" },
     "k3s-docs": { "repo": "k3s-io/docs" },
+    "kimi-docs": { "url": "https://platform.kimi.com/docs/llms.txt" },
     "lark-node-sdk": { "repo": "larksuite/node-sdk" },
     "linear-docs": { "url": "https://linear.app/llms.txt" },
     "litellm-docs": { "repo": "BerriAI/litellm" },
@@ -71,6 +74,8 @@
     "mastra-docs": { "repo": "mastra-ai/mastra" },
     "mihomo-docs": { "repo": "MetaCubeX/Meta-Docs" },
     "mikroorm-docs": { "repo": "mikro-orm/mikro-orm" },
+    "mimo-docs": { "url": "https://mimo.mi.com/llms.txt" },
+    "minimax-docs": { "url": "https://platform.minimax.cn/docs/llms.txt" },
     "nats-docs": { "repo": "nats-io/nats.docs" },
     "openai-api": { "url": "https://platform.openai.com/docs" },
     "openai-docs": { "url": "https://platform.openai.com/docs" },
@@ -87,6 +92,7 @@
     "sling-cli": { "url": "https://docs.slingdata.io" },
     "slopus-happy-docs": { "repo": "slopus/happy" },
     "stash-docs": { "url": "https://stash.wiki/" },
+    "stepfun-docs": { "url": "https://platform.stepfun.com/docs/llms.txt" },
     "storybook-docs": { "repo": "storybookjs/storybook", "path": "docs", "ref": "next" },
     "swift-ms-docs": { "repo": "modelscope/swift" },
     "tea-cli": { "url": "https://gitea.com/gitea/tea" },
@@ -98,8 +104,10 @@
     "vite-docs": { "repo": "vitejs/vite" },
     "vitest-docs": { "repo": "vitest-dev/vitest" },
     "vllm-docs": { "repo": "vllm-project/vllm" },
+    "volcengine-ark-docs": { "url": "https://ark.volcengine.com/llms.txt" },
     "wails-docs": { "repo": "wailsapp/wails" },
     "waku-docs": { "repo": "wakujs/waku", "path": "docs" },
-    "zellij-docs": { "repo": "zellij-org/zellij-org.github.io", "path": "docs" }
+    "zellij-docs": { "repo": "zellij-org/zellij-org.github.io", "path": "docs" },
+    "zhipu-docs": { "url": "https://docs.bigmodel.cn/llms.txt" }
   }
 }

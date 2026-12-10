@@ -20,6 +20,14 @@ update-anthropic-docs:
 update-openai-docs:
     bun scripts/fetch-openai-docs.ts
 
+# Test and refresh selected providers' official Markdown/API specs. Manual, not part of `just update`.
+test-provider-docs:
+    bun test scripts/fetch-provider-docs.test.ts
+
+[positional-arguments]
+update-provider-docs +providers: test-provider-docs
+    bun scripts/fetch-provider-docs.ts "$@"
+
 # Fetch OpenRouter docs
 update-openrouter-docs:
     bun scripts/fetch-openrouter-docs.ts

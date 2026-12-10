@@ -10,12 +10,13 @@ npx skills add wenerme/ai --skill <skill-name>
 <!--region skills-->
 ## Skills
 
-> 125 skills available
+> 133 skills available
 
 | Skill | Description | Source |
 |-------|-------------|--------|
 | [agent-browser](./skills/agent-browser/SKILL.md) | Browser automation CLI for AI agents. Use when the user needs to interact with websites, including navigating pages,... | [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) |
 | [ai-sdk](./skills/ai-sdk/SKILL.md) | Answer questions about the AI SDK and help build AI-powered features. Use when developers: (1) Ask about AI SDK... | [vercel/ai](https://github.com/vercel/ai) |
+| [aliyun-bailian-docs](./skills/aliyun-bailian-docs/SKILL.md) | Use when integrating Alibaba Cloud Model Studio China (百炼, DashScope, Qwen or 千问), including model selection, regional... | [help.aliyun.com](https://help.aliyun.com/zh/model-studio/what-is-model-studio/llms.txt) |
 | [aliyun-cli-docs](./skills/aliyun-cli-docs/SKILL.md) | Use when working with Alibaba Cloud CLI (`aliyun`): installing/updating, plugin commands, `aliyun configure`... | [help.aliyun.com](https://help.aliyun.com/zh/cli/) |
 | [alpine-aports-docs](./skills/alpine-aports-docs/SKILL.md) | USE THIS SKILL WHEN maintaining Alpine Linux packages (aports): writing APKBUILDs, abuild workflow, apk package... | [alpinelinux/aports](https://gitlab.alpinelinux.org/alpinelinux/aports) |
 | [ant-design-docs](./skills/ant-design-docs/SKILL.md) | Use when working with Ant Design React (`antd`) official docs in Chinese: getting started, ConfigProvider, theme tokens,... | [ant-design/ant-design/docs](https://github.com/ant-design/ant-design/tree/master/docs) |
@@ -50,6 +51,7 @@ npx skills add wenerme/ai --skill <skill-name>
 | [codex-docs](./skills/codex-docs/SKILL.md) | USE THIS SKILL WHEN working with OpenAI Codex CLI, Codex App, or Codex Cloud: configuration (config.toml), approval... | [openai/codex](https://github.com/openai/codex) |
 | [comfyui-docs](./skills/comfyui-docs/SKILL.md) | ComfyUI documentation — node-based Stable Diffusion GUI and workflow engine. Covers 67 built-in nodes (CheckpointLoader,... | [Comfy-Org/docs](https://github.com/Comfy-Org/docs) |
 | [daisyui-v5](./skills/daisyui-v5/SKILL.md) | USE THIS SKILL WHEN writing HTML/JSX with daisyUI v5, Tailwind CSS 4 component library. Covers installation, component... | [daisyui.com](https://daisyui.com) |
+| [deepseek-docs](./skills/deepseek-docs/SKILL.md) | Use when integrating the hosted DeepSeek API, comparing its Chat Completions, Responses and Anthropic Messages... | [api-docs.deepseek.com](https://api-docs.deepseek.com/zh-cn/sitemap.xml) |
 | [doris-docs](./skills/doris-docs/SKILL.md) | Use when working with Apache Doris: table design, data models (Duplicate/Unique/Aggregate), partitioning, bucketing, SQL... | [apache/doris-website](https://github.com/apache/doris-website) |
 | [duckdb-clients](./skills/duckdb-clients/SKILL.md) | Use when integrating DuckDB through C, CLI, C++, Go, Java, Node.js, ODBC, Python, R, Rust, WebAssembly, ADBC, or... | [duckdb/duckdb-web/docs/current/clients](https://github.com/duckdb/duckdb-web/tree/main/docs/current/clients) |
 | [duckdb-data](./skills/duckdb-data/SKILL.md) | Use when importing, exporting, reading, writing, or bulk-loading CSV, JSON, Parquet, Iceberg, or other data in DuckDB. | [duckdb/duckdb-web/docs/current/data](https://github.com/duckdb/duckdb-web/tree/main/docs/current/data) |
@@ -83,6 +85,7 @@ npx skills add wenerme/ai --skill <skill-name>
 | [immich-docs](./skills/immich-docs/SKILL.md) | Immich documentation — self-hosted photo/video management. Covers installation (Docker, Kubernetes, Synology, TrueNAS,... | [immich-app/immich](https://github.com/immich-app/immich) |
 | [justfile-docs](./skills/justfile-docs/SKILL.md) | justfile (just) documentation — a command runner with make-inspired syntax. Covers recipes (parameters, dependencies,... | [casey/just](https://github.com/casey/just) |
 | [k3s-docs](./skills/k3s-docs/SKILL.md) | K3s documentation — lightweight Kubernetes for IoT/edge. Covers installation (air-gap, private registry, HA),... | [k3s-io/docs](https://github.com/k3s-io/docs) |
+| [kimi-docs](./skills/kimi-docs/SKILL.md) | Use when integrating the mainland China Kimi API from Moonshot AI (月之暗面), including Chat Completions, Responses,... | [platform.kimi.com](https://platform.kimi.com/docs/llms.txt) |
 | [lark-node-sdk](./skills/lark-node-sdk/SKILL.md) | Use when developing with Lark/Feishu Open Platform using @larksuiteoapi/node-sdk, including API calls, event handling,... | [larksuite/node-sdk](https://github.com/larksuite/node-sdk) |
 | [linear-docs](./skills/linear-docs/SKILL.md) | Use when working with Linear product workflows, issues, projects, cycles, initiatives, views, integrations, workspace... | [linear.app](https://linear.app/llms.txt) |
 | [litellm-docs](./skills/litellm-docs/SKILL.md) | LiteLLM documentation — unified Python SDK and proxy server for 100+ LLM providers (OpenAI, Anthropic, Google, Azure,... | [BerriAI/litellm](https://github.com/BerriAI/litellm) |
@@ -94,6 +97,8 @@ npx skills add wenerme/ai --skill <skill-name>
 | [mihomo-docs](./skills/mihomo-docs/SKILL.md) | mihomo (Clash Meta) 文档 — 高性能代理内核，支持 VMess/VLESS/Trojan/Hysteria2/Shadowsocks/WireGuard/TUIC/SSH/MASQUE/AnyTLS 等协议。覆盖完整... | [MetaCubeX/Meta-Docs](https://github.com/MetaCubeX/Meta-Docs) |
 | [mikro-orm-v6-to-v7](./skills/mikro-orm-v6-to-v7/SKILL.md) | Use when upgrading @mikro-orm packages from v6 to v7, fixing v7 runtime/type errors (decorator SyntaxError,... |  |
 | [mikroorm-docs](./skills/mikroorm-docs/SKILL.md) | MikroORM v7 documentation — TypeScript ORM for SQL and MongoDB with Data Mapper, Unit of Work, and Identity Map... | [mikro-orm/mikro-orm](https://github.com/mikro-orm/mikro-orm) |
+| [mimo-docs](./skills/mimo-docs/SKILL.md) | Use when integrating Xiaomi MiMo API models, including OpenAI Chat Completions, Responses and Anthropic Messages, tool... | [mimo.mi.com](https://mimo.mi.com/llms.txt) |
+| [minimax-docs](./skills/minimax-docs/SKILL.md) | Use when integrating mainland China MiniMax text models, including its OpenAI Chat Completions, Responses and Anthropic... | [platform.minimax.cn](https://platform.minimax.cn/docs/llms.txt) |
 | [model-reference](./skills/model-reference/SKILL.md) | Use when looking up or comparing current AI model IDs, lifecycle, context/output limits, pricing, modalities,... |  |
 | [nats-docs](./skills/nats-docs/SKILL.md) | Use when working with NATS: core messaging, subjects, request-reply, queue groups, JetStream streams/consumers/KV/object... | [nats-io/nats.docs](https://github.com/nats-io/nats.docs) |
 | [openai-api](./skills/openai-api/SKILL.md) | Use when working with the OpenAI REST API: Responses API, Chat Completions, audio transcription/speech, embeddings,... | [platform.openai.com](https://platform.openai.com/docs) |
@@ -117,6 +122,7 @@ npx skills add wenerme/ai --skill <skill-name>
 | [sling-cli](./skills/sling-cli/SKILL.md) | Use when moving data between databases, files, or APIs with the sling CLI; configuring connections, writing replication... | [docs.slingdata.io](https://docs.slingdata.io) |
 | [slopus-happy-docs](./skills/slopus-happy-docs/SKILL.md) | Happy Coder (happy-coder) documentation — mobile and web client for Claude Code & Codex with end-to-end encryption.... | [slopus/happy](https://github.com/slopus/happy) |
 | [stash-docs](./skills/stash-docs/SKILL.md) | Use when configuring or troubleshooting Stash on iOS, macOS, tvOS, or visionOS, including Clash-compatible YAML, proxy... | [stash.wiki](https://stash.wiki/) |
+| [stepfun-docs](./skills/stepfun-docs/SKILL.md) | Use when integrating the mainland China StepFun API (阶跃星辰), including Step models, Chat Completions, Responses,... | [platform.stepfun.com](https://platform.stepfun.com/docs/llms.txt) |
 | [storybook-docs](./skills/storybook-docs/SKILL.md) | Use when building, configuring, upgrading, testing, documenting, or publishing Storybook component workbenches,... | [storybookjs/storybook/docs](https://github.com/storybookjs/storybook/tree/next/docs) |
 | [swift-ms-docs](./skills/swift-ms-docs/SKILL.md) | USE THIS SKILL WHEN working with ms-swift (ModelScope Swift): fine-tuning LLMs/VLMs, LoRA/QLoRA/DoRA training, GRPO... | [modelscope/swift](https://github.com/modelscope/swift) |
 | [tea-cli](./skills/tea-cli/SKILL.md) | tea CLI documentation — Gitea's official command-line tool. Covers login/auth, issues, pull requests (checkout, merge,... | [gitea.com](https://gitea.com/gitea/tea) |
@@ -131,6 +137,7 @@ npx skills add wenerme/ai --skill <skill-name>
 | [vite-docs](./skills/vite-docs/SKILL.md) | Vite documentation — next-generation frontend build tool. Covers configuration (shared, server, build, preview, SSR, dep... | [vitejs/vite](https://github.com/vitejs/vite) |
 | [vitest-docs](./skills/vitest-docs/SKILL.md) | Vitest documentation — next-generation testing framework powered by Vite. Covers test API (describe, test, expect, vi,... | [vitest-dev/vitest](https://github.com/vitest-dev/vitest) |
 | [vllm-docs](./skills/vllm-docs/SKILL.md) | Use when working with vLLM inference engine: OpenAI-compatible serving, model deployment, quantization (AWQ, GPTQ, FP8,... | [vllm-project/vllm](https://github.com/vllm-project/vllm) |
+| [volcengine-ark-docs](./skills/volcengine-ark-docs/SKILL.md) | Use when integrating Volcengine Ark (火山方舟) APIs for Doubao or Seed models in mainland China, including model endpoints,... | [ark.volcengine.com](https://ark.volcengine.com/llms.txt) |
 | [wails-docs](./skills/wails-docs/SKILL.md) | Wails documentation — build desktop applications using Go and web technologies (HTML/CSS/JS). Covers installation,... | [wailsapp/wails](https://github.com/wailsapp/wails) |
 | [waku-docs](./skills/waku-docs/SKILL.md) | Use when working with Waku, the React 19 framework for React Server Components: file-system routing, createPages... | [wakujs/waku/docs](https://github.com/wakujs/waku/tree/main/docs) |
 | [wode-db-schema-pattern](./skills/wode-db-schema-pattern/SKILL.md) | Use when designing, creating, or modifying PostgreSQL table schemas in the Wode project, including ID strategy,... |  |
@@ -138,6 +145,7 @@ npx skills add wenerme/ai --skill <skill-name>
 | [writing-skills](./skills/writing-skills/SKILL.md) | Use when creating new skills, editing existing skills, or verifying skills work before deployment | [obra/superpowers](https://github.com/obra/superpowers) |
 | [zellij-docs](./skills/zellij-docs/SKILL.md) | Use when configuring, scripting, or troubleshooting zellij — including layouts (KDL), keybindings, sessions, CLI... | [zellij-org/zellij-org.github.io/docs](https://github.com/zellij-org/zellij-org.github.io/tree/main/docs) |
 | [zellij-session-manager](./skills/zellij-session-manager/SKILL.md) | Use when the user requests Zellij, a command must persist after the current tool call, or an existing Zellij... |  |
+| [zhipu-docs](./skills/zhipu-docs/SKILL.md) | Use when integrating the mainland China Zhipu BigModel platform (智谱开放平台, GLM), including chat and Responses, function... | [docs.bigmodel.cn](https://docs.bigmodel.cn/llms.txt) |
 | [zustand-mutative-pattern](./skills/zustand-mutative-pattern/SKILL.md) | Use when implementing React state management with Zustand, including context-scoped stores, mutative updates, or actions... |  |
 
 <details>
@@ -158,6 +166,16 @@ npx skills add wenerme/ai --skill ai-sdk
 ```
 
 Answer questions about the AI SDK and help build AI-powered features. Use when developers: (1) Ask about AI SDK functions like generateText, streamText, ToolLoopAgent, embed, or tools, (2) Want to build AI agents, chatbots, RAG systems, or text generation features, (3) Have questions about AI providers (OpenAI, Anthropic, Google, etc.), streaming, tool calling, structured output, or embeddings, (4) Use React hooks like useChat or useCompletion. Triggers on: "AI SDK", "Vercel AI SDK", "generateText", "streamText", "add AI to my app", "build an agent", "tool calling", "structured output", "useChat".
+
+</details>
+<details>
+<summary><code>aliyun-bailian-docs</code></summary>
+
+```bash
+npx skills add wenerme/ai --skill aliyun-bailian-docs
+```
+
+Use when integrating Alibaba Cloud Model Studio China (百炼, DashScope, Qwen or 千问), including model selection, regional endpoints, Chat Completions, Responses, Anthropic Messages, native DashScope, tool calls and rate limits.
 
 </details>
 <details>
@@ -501,6 +519,16 @@ USE THIS SKILL WHEN writing HTML/JSX with daisyUI v5, Tailwind CSS 4 component l
 
 </details>
 <details>
+<summary><code>deepseek-docs</code></summary>
+
+```bash
+npx skills add wenerme/ai --skill deepseek-docs
+```
+
+Use when integrating the hosted DeepSeek API, comparing its Chat Completions, Responses and Anthropic Messages endpoints, or checking models, pricing, thinking, tool calls, caching, streaming, rate limits and errors.
+
+</details>
+<details>
 <summary><code>doris-docs</code></summary>
 
 ```bash
@@ -834,6 +862,16 @@ K3s documentation — lightweight Kubernetes for IoT/edge. Covers installation (
 
 </details>
 <details>
+<summary><code>kimi-docs</code></summary>
+
+```bash
+npx skills add wenerme/ai --skill kimi-docs
+```
+
+Use when integrating the mainland China Kimi API from Moonshot AI (月之暗面), including Chat Completions, Responses, Anthropic Messages, tool calls, files, batch, caching, rate limits and errors.
+
+</details>
+<details>
 <summary><code>lark-node-sdk</code></summary>
 
 ```bash
@@ -941,6 +979,26 @@ npx skills add wenerme/ai --skill mikroorm-docs
 ```
 
 MikroORM v7 documentation — TypeScript ORM for SQL and MongoDB with Data Mapper, Unit of Work, and Identity Map patterns. Covers entity definition (decorators, EntitySchema, defineEntity), relationships (1:1, M:1, 1:M, M:N), query builder (Kysely-based), migrations, seeding, caching, embeddables, inheritance mapping, serialization, virtual/view entities, composite keys, JSON properties, transactions, streaming, filters, events, folder-based discovery, NestJS/Next.js integration, and upgrading from v6 to v7. USE THIS SKILL WHEN the user asks about MikroORM entities, relationships, query builder, migrations, EntityManager, Unit of Work, or v7 upgrade.
+
+</details>
+<details>
+<summary><code>mimo-docs</code></summary>
+
+```bash
+npx skills add wenerme/ai --skill mimo-docs
+```
+
+Use when integrating Xiaomi MiMo API models, including OpenAI Chat Completions, Responses and Anthropic Messages, tool use, thinking, structured output, multimodal input, speech, batch and API errors.
+
+</details>
+<details>
+<summary><code>minimax-docs</code></summary>
+
+```bash
+npx skills add wenerme/ai --skill minimax-docs
+```
+
+Use when integrating mainland China MiniMax text models, including its OpenAI Chat Completions, Responses and Anthropic Messages APIs, tools, reasoning, prompt caching, model lists, SDK usage and rate limits.
 
 </details>
 <details>
@@ -1174,6 +1232,16 @@ Use when configuring or troubleshooting Stash on iOS, macOS, tvOS, or visionOS, 
 
 </details>
 <details>
+<summary><code>stepfun-docs</code></summary>
+
+```bash
+npx skills add wenerme/ai --skill stepfun-docs
+```
+
+Use when integrating the mainland China StepFun API (阶跃星辰), including Step models, Chat Completions, Responses, Anthropic Messages, tool calls, structured output, vision, audio, files and API errors.
+
+</details>
+<details>
 <summary><code>storybook-docs</code></summary>
 
 ```bash
@@ -1314,6 +1382,16 @@ Use when working with vLLM inference engine: OpenAI-compatible serving, model de
 
 </details>
 <details>
+<summary><code>volcengine-ark-docs</code></summary>
+
+```bash
+npx skills add wenerme/ai --skill volcengine-ark-docs
+```
+
+Use when integrating Volcengine Ark (火山方舟) APIs for Doubao or Seed models in mainland China, including model endpoints, Chat Completions, Responses, Anthropic Messages, reasoning, tool calls and errors.
+
+</details>
+<details>
 <summary><code>wails-docs</code></summary>
 
 ```bash
@@ -1384,6 +1462,16 @@ Use when the user requests Zellij, a command must persist after the current tool
 
 </details>
 <details>
+<summary><code>zhipu-docs</code></summary>
+
+```bash
+npx skills add wenerme/ai --skill zhipu-docs
+```
+
+Use when integrating the mainland China Zhipu BigModel platform (智谱开放平台, GLM), including chat and Responses, function calling, multimodal models, embeddings, reranking, managed agents, Coding Plan, pricing and API errors.
+
+</details>
+<details>
 <summary><code>zustand-mutative-pattern</code></summary>
 
 ```bash
@@ -1396,12 +1484,13 @@ Use when implementing React state management with Zustand, including context-sco
 
 ## Stats
 
-> 125 skills, 60736 files, 626 MiB total
+> 133 skills, 61377 files, 637 MiB total
 
 | Skill | Files | Size |
 |-------|-------|------|
 | [agent-browser](./skills/agent-browser/SKILL.md) | 1 | 3.2 KiB |
 | [ai-sdk](./skills/ai-sdk/SKILL.md) | 1 | 5.7 KiB |
+| [aliyun-bailian-docs](./skills/aliyun-bailian-docs/SKILL.md) | 23 | 2.4 MiB |
 | [aliyun-cli-docs](./skills/aliyun-cli-docs/SKILL.md) | 27 | 183 KiB |
 | [alpine-aports-docs](./skills/alpine-aports-docs/SKILL.md) | 7 | 41 KiB |
 | [ant-design-docs](./skills/ant-design-docs/SKILL.md) | 106 | 606 KiB |
@@ -1436,6 +1525,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [codex-docs](./skills/codex-docs/SKILL.md) | 164 | 1.4 MiB |
 | [comfyui-docs](./skills/comfyui-docs/SKILL.md) | 14657 | 92 MiB |
 | [daisyui-v5](./skills/daisyui-v5/SKILL.md) | 3 | 61 KiB |
+| [deepseek-docs](./skills/deepseek-docs/SKILL.md) | 71 | 640 KiB |
 | [doris-docs](./skills/doris-docs/SKILL.md) | 1700 | 11 MiB |
 | [duckdb-clients](./skills/duckdb-clients/SKILL.md) | 83 | 1.4 MiB |
 | [duckdb-data](./skills/duckdb-data/SKILL.md) | 27 | 151 KiB |
@@ -1469,6 +1559,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [immich-docs](./skills/immich-docs/SKILL.md) | 79 | 509 KiB |
 | [justfile-docs](./skills/justfile-docs/SKILL.md) | 115 | 170 KiB |
 | [k3s-docs](./skills/k3s-docs/SKILL.md) | 59 | 2.0 MiB |
+| [kimi-docs](./skills/kimi-docs/SKILL.md) | 82 | 1.1 MiB |
 | [lark-node-sdk](./skills/lark-node-sdk/SKILL.md) | 1 | 5.8 KiB |
 | [linear-docs](./skills/linear-docs/SKILL.md) | 137 | 2.0 MiB |
 | [litellm-docs](./skills/litellm-docs/SKILL.md) | 1 | 2.8 KiB |
@@ -1480,6 +1571,8 @@ Use when implementing React state management with Zustand, including context-sco
 | [mihomo-docs](./skills/mihomo-docs/SKILL.md) | 185 | 568 KiB |
 | [mikro-orm-v6-to-v7](./skills/mikro-orm-v6-to-v7/SKILL.md) | 5 | 37 KiB |
 | [mikroorm-docs](./skills/mikroorm-docs/SKILL.md) | 87 | 1.4 MiB |
+| [mimo-docs](./skills/mimo-docs/SKILL.md) | 43 | 687 KiB |
+| [minimax-docs](./skills/minimax-docs/SKILL.md) | 32 | 563 KiB |
 | [model-reference](./skills/model-reference/SKILL.md) | 17 | 67 KiB |
 | [nats-docs](./skills/nats-docs/SKILL.md) | 6 | 42 KiB |
 | [openai-api](./skills/openai-api/SKILL.md) | 717 | 46 MiB |
@@ -1503,6 +1596,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [sling-cli](./skills/sling-cli/SKILL.md) | 3 | 14 KiB |
 | [slopus-happy-docs](./skills/slopus-happy-docs/SKILL.md) | 77 | 880 KiB |
 | [stash-docs](./skills/stash-docs/SKILL.md) | 83 | 400 KiB |
+| [stepfun-docs](./skills/stepfun-docs/SKILL.md) | 88 | 771 KiB |
 | [storybook-docs](./skills/storybook-docs/SKILL.md) | 851 | 4.1 MiB |
 | [swift-ms-docs](./skills/swift-ms-docs/SKILL.md) | 1 | 4.0 KiB |
 | [tea-cli](./skills/tea-cli/SKILL.md) | 26 | 83 KiB |
@@ -1517,6 +1611,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [vite-docs](./skills/vite-docs/SKILL.md) | 59 | 563 KiB |
 | [vitest-docs](./skills/vitest-docs/SKILL.md) | 239 | 1.5 MiB |
 | [vllm-docs](./skills/vllm-docs/SKILL.md) | 195 | 2.2 MiB |
+| [volcengine-ark-docs](./skills/volcengine-ark-docs/SKILL.md) | 26 | 1012 KiB |
 | [wails-docs](./skills/wails-docs/SKILL.md) | 57 | 318 KiB |
 | [waku-docs](./skills/waku-docs/SKILL.md) | 40 | 325 KiB |
 | [wode-db-schema-pattern](./skills/wode-db-schema-pattern/SKILL.md) | 2 | 8.8 KiB |
@@ -1524,6 +1619,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [writing-skills](./skills/writing-skills/SKILL.md) | 10 | 107 KiB |
 | [zellij-docs](./skills/zellij-docs/SKILL.md) | 91 | 860 KiB |
 | [zellij-session-manager](./skills/zellij-session-manager/SKILL.md) | 1 | 19 KiB |
+| [zhipu-docs](./skills/zhipu-docs/SKILL.md) | 276 | 4.6 MiB |
 | [zustand-mutative-pattern](./skills/zustand-mutative-pattern/SKILL.md) | 2 | 12 KiB |
 
 <!--endregion-->
