@@ -34,7 +34,8 @@ To use the Agent Platform:
 
 - Have [GitLab Duo turned on](turn_on_off.md#turn-gitlab-duo-on-or-off).
 - If you do not have GitLab Duo Pro or Enterprise,
-  have [GitLab Duo Core turned on](turn_on_off.md#turn-gitlab-duo-core-on-or-off) for the top-level group or instance.
+  have [GitLab Duo Core turned on](turn_on_off.md#turn-gitlab-duo-core-on-or-off) for the instance,
+  or  turned on for the top-level group.
 - In GitLab 18.9 and earlier, you cannot use the Agent Platform with the GitLab Duo Enterprise add-on.
   To use the Agent Platform with GitLab Duo Enterprise, upgrade to GitLab 18.10 or later.
 - Depending on your GitLab version:

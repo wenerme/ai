@@ -115,7 +115,7 @@ Prerequisites:
 1. In the top bar, select **Search or go to** and find your top-level group.
 1. Select **Settings** > **GitLab Duo**.
 1. Select **Change configuration**.
-1. Under **Flow execution** > **Allow foundational flows**, clear the **Code Review Flow** checkbox
+1. Under , in the  list, clear the  checkbox
    and then select it again.
 1. In the confirmation dialog, select **Enable Code Review Flow**.
 
@@ -127,12 +127,13 @@ Prerequisites:
 - [Code Review Flow](../../duo_agent_platform/flows/foundational_flows/code_review/_index.md#prerequisites)
   turned on and configured correctly for the instance.
 
-1. In the top bar, select **Search or go to** and find your group or subgroup.
+1. In the top bar, select  and find your top-level group.
 1. Select **Settings** > **General**.
 1. Expand **GitLab Duo features**.
-1. Under **Flow execution**, clear the **Code Review Flow** checkbox, and select **Save changes**.
-1. Expand **GitLab Duo features** again and, under **Flow execution**, select the **Code Review Flow**
-   checkbox.
+1. Under , in the  list, clear the
+   checkbox, and select .
+1. Expand  again and, in the  list, select the
+    checkbox.
 1. In the confirmation dialog, select **Enable Code Review Flow**.
 1. Select **Save changes**.
 
@@ -184,7 +185,7 @@ Prerequisites:
 
 - The Developer, Maintainer, or Owner role for the project.
 - The [prerequisites for the GitLab Duo Agent Platform](../../duo_agent_platform/_index.md#prerequisites).
-- **Allow foundational flows** and **Developer** turned on [for the top-level group](../../duo_agent_platform/flows/foundational_flows/_index.md#turn-foundational-flows-on-or-off).
+-  turned on and  selected under  [for the top-level group](../../duo_agent_platform/flows/foundational_flows/_index.md#turn-foundational-flows-on-or-off).
 - [Push rules configured to allow a service account](../../duo_agent_platform/troubleshooting.md#configure-push-rules-to-allow-a-service-account).
 - [Your own runners configured](../../duo_agent_platform/flows/execution/_index.md#configure-runners-to-execute-flows), or [GitLab hosted runners](../../../ci/runners/hosted_runners/_index.md) turned on for your project.
 

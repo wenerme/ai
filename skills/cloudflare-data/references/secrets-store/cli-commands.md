@@ -79,7 +79,7 @@ cf secrets-store secrets list [options]
 - `--per-page` `number` Number of objects to return per page.
 - `--search` `string` Search secrets using a filter string, filtering across name and comment.
 - `--order` `"name" | "comment" | "created" | "modified" | "status"` Order secrets by values in the given field.
-- `--scopes` `"workers" | "ai_gateway" | "dex" | "access" | "containers" | "websearch"` Only secrets with the given scopes will be returned.
+- `--scopes` `"workers" | "ai_gateway" | "dex" | "access" | "containers" | "websearch" | "agents"` Only secrets with the given scopes will be returned.
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -217,6 +217,7 @@ cf secrets-store stores list [options]
 - `--page` `number` Page number.
 - `--per-page` `number` Number of objects to return per page.
 - `--order` `"name" | "created" | "modified"` Order stores by values in the given field.
+- `--search` `string` Search stores using a filter string, filtering across name.
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing

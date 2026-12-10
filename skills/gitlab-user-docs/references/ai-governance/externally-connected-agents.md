@@ -51,7 +51,7 @@ Sessions in folders without such a remote are not sent.
   - 1.125.0 or later for OpenCode, with OpenCode 1.4 or later.
   - 1.129.0 or later for `glab minder` commands, which replaced `glab govern`.
 - At least the Developer role for the project.
-- **Allow external agents** turned on for the top-level group. It is on by default.
+-  turned on for the top-level group. It is on by default.
   The setting belongs to the AI Catalog
   [external agents](../duo_agent_platform/agents/external.md#turn-external-agents-on-or-off)
   that run in CI/CD pipelines, and it also controls session capture.
@@ -74,7 +74,7 @@ Sessions in folders without such a remote are not sent.
 > [!flag]
 > The availability of this prerequisite is controlled by a feature flag.
 > For more information, see the history.
-> When the flag is disabled, GitLab checks only **Allow external agents** for the top-level group,
+> When the flag is disabled, GitLab checks only  for the top-level group,
 > and you do not need to turn on AI Governance to capture sessions.
 
 AI Governance is off by default. When the `ai_governance_session_gate` feature flag is enabled,
@@ -342,7 +342,7 @@ Sessions already sent to GitLab stay on the dashboard.
 |---------|-------|------------|
 | `glab minder doctor` reports a failed check. | The setup on this computer is incomplete. | Follow the fix that the check prints. |
 | The last-run line of `glab minder doctor` says governance is not enabled for a project. | [AI Governance](#turn-on-ai-governance) is not turned on for the group or project, or the project is in a personal namespace on GitLab.com. GitLab reports this only when the `ai_governance_session_gate` feature flag is enabled. | Ask a group Owner or, on GitLab Self-Managed and GitLab Dedicated, an administrator to turn it on. Projects in a personal namespace on GitLab.com are not supported. |
-| `glab minder audit sync --all` prints a `403 Forbidden` warning, or `glab minder doctor` shows it as the last run's error. | Your role on the project is below Developer, the group does not have GitLab Duo Agent Platform, **Allow external agents** is turned off for the top-level group or the project is in a personal namespace on GitLab.com (both when the `ai_governance_session_gate` feature flag is disabled), or a group Owner revoked this computer's agent identity. For Claude Code and OpenCode in a fork checkout, the session went to the upstream project. | Check the role and the settings with a group Owner or, on GitLab Self-Managed and GitLab Dedicated, an administrator. In a fork checkout, run `glab repo set-default` and choose the project the sessions should go to. |
+| `glab minder audit sync --all` prints a `403 Forbidden` warning, or `glab minder doctor` shows it as the last run's error. | Your role on the project is below Developer, the group does not have GitLab Duo Agent Platform,  is turned off for the top-level group or the project is in a personal namespace on GitLab.com (both when the `ai_governance_session_gate` feature flag is disabled), or a group Owner revoked this computer's agent identity. For Claude Code and OpenCode in a fork checkout, the session went to the upstream project. | Check the role and the settings with a group Owner or, on GitLab Self-Managed and GitLab Dedicated, an administrator. In a fork checkout, run `glab repo set-default` and choose the project the sessions should go to. |
 | A session appears, but has no events or tool calls. | **Store AI audit events** is turned off for the group or project. | Turn the setting on. You need the Owner or Security Manager role. Events from before the change are not recorded. |
 | A session was sent, but is not on the dashboard. | The dashboard reads data that is processed in the background, or the filters exclude the session. | Set  to  or , check the date range, then wait a few minutes and reload the page. |
 | A session is never sent, for example after the agent created a project. | The folder the agent ran in, such as your home folder, has no remote that points to a GitLab instance that `glab` is signed in to. `glab` sends a session to the project of that folder, not to projects that the agent creates, forks, or clones. | Start the agent in a clone of the GitLab project that the session is for. |

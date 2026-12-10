@@ -92,10 +92,8 @@ To view Service Desk tickets:
 - Custom fields for tickets [enabled on GitLab.com, GitLab Self-Managed, and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/work_items/630485) in GitLab 19.6.
 - Status for tickets [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/580398) in GitLab 19.6 [with a feature flag](../../../administration/feature_flags/_index.md) named
   `work_item_ticket_migration`. Enabled by default.
-
-> [!flag]
-> The availability of this feature is controlled by a feature flag.
-> For more information, see the history.
+- Custom fields and status for tickets [generally available](https://gitlab.com/groups/gitlab-org/-/work_items/10772) in GitLab 19.7.
+  Feature flag `work_item_ticket_migration` removed.
 
 Tickets are a work item type, so they support these work item features:
 

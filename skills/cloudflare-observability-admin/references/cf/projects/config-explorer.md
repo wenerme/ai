@@ -25,9 +25,9 @@ To learn how to structure a project's configuration, refer to [Programmatic conf
 
 Select a highlighted line to show its type and description below it.
 
-Generated from `@cloudflare/config`1.0.0-rc.5
+Generated from `@cloudflare/config`1.0.0
 
-defineConfig6 optionsWorker21 optionsBindings39 optionsTriggers5 optionsExports7 options
+defineConfig6 optionsWorker21 optionsBindings40 optionsTriggers5 optionsExports7 options
 
 Expand allCopy
 
@@ -47,13 +47,13 @@ import \* as entrypoint from "./src/index" with { type: "cf-worker" };
 
 <code>isPreview: boolean</code>
 
-Whether the config is being evaluated for a Preview build.
+Whether the config is evaluated for a <a href="https://developers.cloudflare.com/workers/previews/">Preview</a>.
 
 <code>mode</code>Context value<a href="#config-reference-config-configcontext-ispreview">Link to mode</a>
 
 <code>mode: string | undefined</code>
 
-The mode the config is being evaluated in. Set via the <code>--mode</code> CLI flag. In Vite the mode defaults to <code>development</code> in <code>vite dev</code> and <code>production</code> in <code>vite build</code> (<a href="https://vite.dev/guide/env-and-mode.html#modes">more info</a>). In Wrangler the mode defaults to <code>undefined</code>.
+The <a href="https://developers.cloudflare.com/cf/projects/cloudflare-config/#select-a-mode">mode</a> that the config is evaluated in, such as <code>"staging"</code>, set with the <code>--mode</code> flag. Without the flag, Vite defaults to <code>"development"</code> when developing and <code>"production"</code> when building, the Vitest integration defaults to <code>"test"</code>, and other tools leave it <code>undefined</code>.
 
 </details>
 
@@ -67,7 +67,7 @@ The mode the config is being evaluated in. Set via the <code>--mode</code> CLI f
 
 <code>accountId?: string</code>
 
-This is the ID of the account associated with your zone. It can also be specified through the <code>CLOUDFLARE_ACCOUNT_ID</code> environment variable.
+The ID of the Cloudflare account to use. The <code>CLOUDFLARE_ACCOUNT_ID</code> environment variable takes precedence, but a deploy fails if they differ.
 
 </details>
 
@@ -81,7 +81,9 @@ This is the ID of the account associated with your zone. It can also be specifie
 
 <code>complianceRegion?: "public" | "fedramp-high"</code>
 
-The compliance boundary in which commands should operate. When omitted, this can be supplied through <code>CLOUDFLARE_COMPLIANCE_REGION</code>.
+The compliance region to use for API requests. The <code>CLOUDFLARE_COMPLIANCE_REGION</code> environment variable takes precedence.
+
+Default: <code>"public"</code>
 
 </details>
 
@@ -95,7 +97,7 @@ The compliance boundary in which commands should operate. When omitted, this can
 
 <code>worker?: ConfigInput&lt;WorkerConfig&gt;</code>
 
-The Worker defined by this configuration.
+The project's Worker.
 
 </details>
 
@@ -109,7 +111,7 @@ The Worker defined by this configuration.
 
 <code>name: string</code>
 
-The name of your Worker.
+The name of the Worker.
 
 </details>
 
@@ -123,7 +125,7 @@ The name of your Worker.
 
 <code>entrypoint?: string | WorkerModule</code>
 
-The entrypoint module that will be executed. May be either a path string (e.g. <code>"./src/index.ts"</code>) or a module namespace imported with the <code>cf-worker</code> import attribute.
+The Worker's entrypoint module. Import it with the <code>cf-worker</code> import attribute so that types are inferred from it, or set its path. Omit it for a Worker that only serves static assets.
 
 </details>
 
@@ -137,7 +139,7 @@ The entrypoint module that will be executed. May be either a path string (e.g. <
 
 <code>compatibilityDate: string</code>
 
-A date in the form yyyy-mm-dd, which will be used to determine which version of the Workers runtime is used. More details at <a href="https://developers.cloudflare.com/workers/configuration/compatibility-dates">https://developers.cloudflare.com/workers/configuration/compatibility-dates</a>
+The <a href="https://developers.cloudflare.com/workers/configuration/compatibility-dates/">compatibility date</a> in <code>yyyy-mm-dd</code> format. The Worker gets the runtime behavior changes made up to this date.
 
 </details>
 
@@ -153,7 +155,7 @@ A date in the form yyyy-mm-dd, which will be used to determine which version of 
 
 <code>containers?: ConfigInput&lt;ContainerConfig&gt;[]</code>
 
-Container applications defined by this configuration.
+The project's <a href="https://developers.cloudflare.com/containers/">Container</a> applications. Link each one to a Durable Object with the <code>container</code> option of <code>exports.durableObject()</code>.
 
 </details>
 
@@ -175,7 +177,7 @@ import \* as entrypoint from "./src/index" with { type: "cf-worker" };
 
 <code>mode: string | undefined</code>
 
-The mode the config is being evaluated in. Set via the <code>--mode</code> CLI flag. In Vite the mode defaults to <code>development</code> in <code>vite dev</code> and <code>production</code> in <code>vite build</code> (<a href="https://vite.dev/guide/env-and-mode.html#modes">more info</a>). In Wrangler the mode defaults to <code>undefined</code>.
+The <a href="https://developers.cloudflare.com/cf/projects/cloudflare-config/#select-a-mode">mode</a> that the config is evaluated in, such as <code>"staging"</code>, set with the <code>--mode</code> flag. Without the flag, Vite defaults to <code>"development"</code> when developing and <code>"production"</code> when building, the Vitest integration defaults to <code>"test"</code>, and other tools leave it <code>undefined</code>.
 
 </details>
 
@@ -189,7 +191,7 @@ The mode the config is being evaluated in. Set via the <code>--mode</code> CLI f
 
 <code>worker?: ConfigInput&lt;WorkerConfig&gt;</code>
 
-The Worker defined by this configuration.
+The project's Worker.
 
 </details>
 
@@ -203,7 +205,7 @@ The Worker defined by this configuration.
 
 <code>name: string</code>
 
-The name of your Worker.
+The name of the Worker.
 
 </details>
 
@@ -217,7 +219,7 @@ The name of your Worker.
 
 <code>compatibilityDate: string</code>
 
-A date in the form yyyy-mm-dd, which will be used to determine which version of the Workers runtime is used. More details at <a href="https://developers.cloudflare.com/workers/configuration/compatibility-dates">https://developers.cloudflare.com/workers/configuration/compatibility-dates</a>
+The <a href="https://developers.cloudflare.com/workers/configuration/compatibility-dates/">compatibility date</a> in <code>yyyy-mm-dd</code> format. The Worker gets the runtime behavior changes made up to this date.
 
 </details>
 
@@ -231,9 +233,7 @@ A date in the form yyyy-mm-dd, which will be used to determine which version of 
 
 <code>compatibilityFlags?: string[]</code>
 
-A list of flags that enable features from upcoming features of the Workers runtime, usually used together with <code>compatibilityDate</code>. More details at <a href="https://developers.cloudflare.com/workers/configuration/compatibility-flags/">https://developers.cloudflare.com/workers/configuration/compatibility-flags/</a>
-
-Default: <code>[]</code>
+<a href="https://developers.cloudflare.com/workers/configuration/compatibility-flags/">Compatibility flags</a> that turn individual runtime behavior changes on or off, regardless of <code>compatibilityDate</code>.
 
 </details>
 
@@ -247,7 +247,7 @@ Default: <code>[]</code>
 
 <code>entrypoint?: string | WorkerModule</code>
 
-The entrypoint module that will be executed. May be either a path string (e.g. <code>"./src/index.ts"</code>) or a module namespace imported with the <code>cf-worker</code> import attribute.
+The Worker's entrypoint module. Import it with the <code>cf-worker</code> import attribute so that types are inferred from it, or set its path. Omit it for a Worker that only serves static assets.
 
 </details>
 
@@ -259,9 +259,9 @@ The entrypoint module that will be executed. May be either a path string (e.g. <
 
 <code>assets</code>Optional<a href="#config-reference-worker-workerconfig-assets">Link to assets</a>
 
-<code>assets?: { /** How to handle HTML requests. */ htmlHandling?: "auto-trailing-slash" | "drop-trailing-slash" | "force-trailing-slash" | "none"; /** How to handle requests that do not match an asset. */ notFoundHandling?: "single-page-application" | "404-page" | "none"; /** * The public URL prefix under which the application is served. */ basePath?: string; /** * Matches will be routed to the User Worker, and matches to negative rules will go to the Asset Worker. * * Can also be `true`, indicating that every request should be routed to the User Worker. */ runWorkerFirst?: string[] | boolean; }</code>
+<code>assets?: { /** * How requests for HTML files are handled. Refer to * [HTML handling](https://developers.cloudflare.com/workers/static-assets/routing/advanced/html-handling/). * * @default "auto-trailing-slash" */ htmlHandling?: "auto-trailing-slash" | "drop-trailing-slash" | "force-trailing-slash" | "none"; /** * How requests that do not match an asset are handled. Refer to * [Routing behavior](https://developers.cloudflare.com/workers/static-assets/#routing-behavior). * * @default "none" */ notFoundHandling?: "single-page-application" | "404-page" | "none"; /** * The URL path prefix that assets are served from, such as `"/docs"`. * Refer to * [Serving a subdirectory](https://developers.cloudflare.com/workers/static-assets/routing/advanced/serving-a-subdirectory/). * * @default "/" */ basePath?: string; /** * Whether requests * [invoke the Worker first](https://developers.cloudflare.com/workers/static-assets/routing/worker-script/#run-your-worker-script-first), * before assets are matched. `true` applies to all requests, and path * patterns to matching requests. Patterns prefixed with `!` are excluded. * * @default false * * @example * ```ts * runWorkerFirst: ["/api/*", "!/api/docs/*"] * ``` */ runWorkerFirst?: string[] | boolean; }</code>
 
-Specify the directory of static assets to deploy/serve. More details at <a href="https://developers.cloudflare.com/workers/frameworks/">https://developers.cloudflare.com/workers/frameworks/</a> For reference, see <a href="https://developers.cloudflare.com/workers/wrangler/configuration/#assets">https://developers.cloudflare.com/workers/wrangler/configuration/#assets</a>
+How requests are routed to the Worker's <a href="https://developers.cloudflare.com/workers/static-assets/">static assets</a>. The build tool determines which files are assets.
 
 </details>
 
@@ -275,7 +275,9 @@ Specify the directory of static assets to deploy/serve. More details at <a href=
 
 <code>htmlHandling?: "auto-trailing-slash" | "drop-trailing-slash" | "force-trailing-slash" | "none"</code>
 
-How to handle HTML requests.
+How requests for HTML files are handled. Refer to <a href="https://developers.cloudflare.com/workers/static-assets/routing/advanced/html-handling/">HTML handling</a>.
+
+Default: <code>"auto-trailing-slash"</code>
 
 </details>
 
@@ -291,7 +293,7 @@ How to handle HTML requests.
 
 <code>domains?: Array&lt;string | CustomDomain&gt;</code>
 
-Custom domains that your Worker should be published to. Strings serve production traffic only. Objects select production, Preview traffic, or both; at least one must be enabled. Domain settings are applied when deploying the parent Worker. Preview uploads use the parent's existing hosting without applying domains. For reference, see <a href="https://developers.cloudflare.com/workers/wrangler/configuration/#types-of-routes">https://developers.cloudflare.com/workers/wrangler/configuration/#types-of-routes</a>
+<a href="https://developers.cloudflare.com/workers/configuration/routing/custom-domains/">Custom domains</a> that serve the Worker. A string serves production traffic. Use a <code>CustomDomain</code> object to also, or only, serve Previews. Domain settings are applied when the Worker is deployed. Preview uploads use the existing domains without applying them.
 
 </details>
 
@@ -305,7 +307,7 @@ Custom domains that your Worker should be published to. Strings serve production
 
 <code>triggers?: Trigger[]</code>
 
-Event triggers — fetch routes, queue consumers, cron schedules, Email Routing addresses, and raw sockets — that invoke this Worker. Construct entries with <code>triggers.fetch(...)</code>, <code>triggers.queue(...)</code>, <code>triggers.scheduled(...)</code>, <code>triggers.email(...)</code>, or <code>triggers.connect(...)</code>. For reference, see <a href="https://developers.cloudflare.com/workers/wrangler/configuration/#triggers">https://developers.cloudflare.com/workers/wrangler/configuration/#triggers</a>
+Event triggers that invoke the Worker: fetch routes, queue consumers, cron schedules, Email Routing addresses, and raw sockets. Create entries with <code>triggers.fetch()</code>, <code>triggers.queue()</code>, <code>triggers.scheduled()</code>, <code>triggers.email()</code>, or <code>triggers.connect()</code>. Refer to <a href="https://developers.cloudflare.com/cf/projects/cloudflare-config/#declare-triggers">Declare triggers</a>.
 
 </details>
 
@@ -319,7 +321,7 @@ Event triggers — fetch routes, queue consumers, cron schedules, Email Routing 
 
 <code>scheduled(options: ScheduledTriggerOptions): ScheduledTrigger;</code>
 
-Scheduled (cron) trigger — invokes this Worker on the given schedules. More details here <a href="https://developers.cloudflare.com/workers/platform/cron-triggers">https://developers.cloudflare.com/workers/platform/cron-triggers</a>
+A trigger that invokes the Worker's <code>scheduled()</code> handler on a <a href="https://developers.cloudflare.com/workers/configuration/cron-triggers/">cron schedule</a>.
 
 <details>
 
@@ -330,7 +332,7 @@ Scheduled (cron) trigger — invokes this Worker on the given schedules. More de
 <dl>
 
 <dt><code>schedule: string</code></dt>
-<dd>A "cron" definition to trigger a Worker's "scheduled" function. Lets you call Workers periodically, much like a cron job. More details here <a href="https://developers.cloudflare.com/workers/platform/cron-triggers">https://developers.cloudflare.com/workers/platform/cron-triggers</a></dd>
+<dd>The <a href="https://developers.cloudflare.com/workers/configuration/cron-triggers/#supported-cron-expressions">cron expression</a> that sets the schedule, such as <code>"0 * * * *"</code>.</dd>
 
 </dl></details>
 
@@ -348,7 +350,7 @@ Scheduled (cron) trigger — invokes this Worker on the given schedules. More de
 
 <code>schedule: string</code>
 
-A "cron" definition to trigger a Worker's "scheduled" function. Lets you call Workers periodically, much like a cron job. More details here <a href="https://developers.cloudflare.com/workers/platform/cron-triggers">https://developers.cloudflare.com/workers/platform/cron-triggers</a>
+The <a href="https://developers.cloudflare.com/workers/configuration/cron-triggers/#supported-cron-expressions">cron expression</a> that sets the schedule, such as <code>"0 * * * *"</code>.
 
 </details>
 
@@ -364,11 +366,9 @@ A "cron" definition to trigger a Worker's "scheduled" function. Lets you call Wo
 
 <code>tailConsumers</code>Optional<a href="#config-reference-worker-workerconfig-tailconsumers">Link to tailConsumers</a>
 
-<code>tailConsumers?: Array&lt;{ /** The name of the service tail events will be forwarded to. */ worker: string; }&gt;</code>
+<code>tailConsumers?: Array&lt;{ /** The name of the Tail Worker. */ worker: string; }&gt;</code>
 
-A list of Tail Workers that are bound to this Worker. Each consumer receives this Worker's tail events through its <code>tail()</code> handler. For reference, see <a href="https://developers.cloudflare.com/workers/observability/logs/tail-workers/">https://developers.cloudflare.com/workers/observability/logs/tail-workers/</a>
-
-Default: <code>[]</code>
+<a href="https://developers.cloudflare.com/workers/observability/logs/tail-workers/">Tail Workers</a> that receive the Worker's tail events in their <code>tail()</code> handler.
 
 </details>
 
@@ -384,7 +384,7 @@ Default: <code>[]</code>
 
 <code>worker: string</code>
 
-The name of the service tail events will be forwarded to.
+The name of the Tail Worker.
 
 </details>
 
@@ -400,9 +400,9 @@ The name of the service tail events will be forwarded to.
 
 <code>cache</code>Optional<a href="#config-reference-worker-workerconfig-cache">Link to cache</a>
 
-<code>cache?: { /** If cache is enabled for this Worker. */ enabled: boolean; /** Whether cached assets may be reused across Worker versions. */ crossVersionCache?: boolean; }</code>
+<code>cache?: { /** Whether caching is enabled. */ enabled: boolean; /** * Whether cached responses are shared between Worker versions. * * @default false */ crossVersionCache?: boolean; }</code>
 
-Specify the cache behavior of the Worker.
+<a href="https://developers.cloudflare.com/workers/cache/configuration/">Workers Cache</a> settings for the Worker.
 
 </details>
 
@@ -416,7 +416,7 @@ Specify the cache behavior of the Worker.
 
 <code>enabled: boolean</code>
 
-If cache is enabled for this Worker.
+Whether caching is enabled.
 
 </details>
 
@@ -430,7 +430,9 @@ If cache is enabled for this Worker.
 
 <code>crossVersionCache?: boolean</code>
 
-Whether cached assets may be reused across Worker versions.
+Whether cached responses are shared between Worker versions.
+
+Default: <code>false</code>
 
 </details>
 
@@ -444,9 +446,9 @@ Whether cached assets may be reused across Worker versions.
 
 <code>placement</code>Optional<a href="#config-reference-worker-workerconfig-placement">Link to placement</a>
 
-<code>placement?: { mode: "off" | "smart"; hint?: string; } | { mode?: "targeted"; region: string; } | { mode?: "targeted"; host: string; } | { mode?: "targeted"; hostname: string; }</code>
+<code>placement?: { /** The placement mode. */ mode: "off" | "smart"; /** A location hint that Smart Placement uses to place the Worker. */ hint?: string; } | { /** The placement mode. */ mode?: "targeted"; /** * The cloud region to run the Worker near, such as `"aws:us-east-1"`. */ region: string; } | { /** The placement mode. */ mode?: "targeted"; /** * The host and port to run the Worker near, such as * `"db.example.com:5432"`. */ host: string; } | { /** The placement mode. */ mode?: "targeted"; /** The hostname to run the Worker near, such as `"api.example.com"`. */ hostname: string; }</code>
 
-Specify how the Worker should be located to minimize round-trip time. More details: <a href="https://developers.cloudflare.com/workers/platform/smart-placement/">https://developers.cloudflare.com/workers/platform/smart-placement/</a>
+<a href="https://developers.cloudflare.com/workers/configuration/placement/">Placement</a> settings, which control where the Worker runs.
 
 </details>
 
@@ -460,7 +462,7 @@ Specify how the Worker should be located to minimize round-trip time. More detai
 
 <code>mode: "off" | "smart"</code>
 
-The type definition does not include a description.
+The placement mode.
 
 </details>
 
@@ -474,9 +476,9 @@ The type definition does not include a description.
 
 <code>limits</code>Optional<a href="#config-reference-worker-workerconfig-limits">Link to limits</a>
 
-<code>limits?: { /** Maximum allowed CPU time for a Worker's invocation in milliseconds. */ cpuMs?: number; /** Maximum allowed number of fetch requests that a Worker's invocation can execute. */ subrequests?: number; }</code>
+<code>limits?: { /** The maximum CPU time per invocation, in milliseconds. */ cpuMs?: number; /** The maximum number of subrequests per invocation. */ subrequests?: number; }</code>
 
-Specify limits for runtime behavior. Only supported for the "standard" Usage Model. For reference, see <a href="https://developers.cloudflare.com/workers/wrangler/configuration/#limits">https://developers.cloudflare.com/workers/wrangler/configuration/#limits</a>
+<a href="https://developers.cloudflare.com/workers/platform/limits/">Limits</a> for each invocation of the Worker. They are enforced when deployed, not during local development.
 
 </details>
 
@@ -490,7 +492,7 @@ Specify limits for runtime behavior. Only supported for the "standard" Usage Mod
 
 <code>cpuMs?: number</code>
 
-Maximum allowed CPU time for a Worker's invocation in milliseconds.
+The maximum CPU time per invocation, in milliseconds.
 
 </details>
 
@@ -504,7 +506,7 @@ Maximum allowed CPU time for a Worker's invocation in milliseconds.
 
 <code>subrequests?: number</code>
 
-Maximum allowed number of fetch requests that a Worker's invocation can execute.
+The maximum number of subrequests per invocation.
 
 </details>
 
@@ -520,7 +522,9 @@ Maximum allowed number of fetch requests that a Worker's invocation can execute.
 
 <code>logpush?: boolean</code>
 
-Send Trace Events from this Worker to Workers Logpush. This will not configure a corresponding Logpush job automatically. For more information about Workers Logpush, see: <a href="https://blog.cloudflare.com/logpush-for-workers/">https://blog.cloudflare.com/logpush-for-workers/</a>
+Whether the Worker's trace events are sent to <a href="https://developers.cloudflare.com/workers/observability/logs/logpush/">Workers Logpush</a>. This does not create a Logpush job.
+
+Default: <code>false</code>
 
 </details>
 
@@ -532,9 +536,9 @@ Send Trace Events from this Worker to Workers Logpush. This will not configure a
 
 <code>observability</code>Optional<a href="#config-reference-worker-workerconfig-observability">Link to observability</a>
 
-<code>observability?: { /** If observability is enabled for this Worker. */ enabled?: boolean; /** The sampling rate. */ headSamplingRate?: number; /** * Whether query strings are removed from request URLs in logs and traces. * * @default false */ redactQueryString?: boolean; /** Real-time Issues settings for this Worker. */ issues?: { /** Whether real-time Issues are enabled. */ enabled?: boolean; }; logs?: { enabled?: boolean; /** The sampling rate. */ headSamplingRate?: number; /** Set to false to disable invocation logs. */ invocationLogs?: boolean; /** * If logs should be persisted to the Cloudflare observability platform where they can be queried in the dashboard. * * @default true */ persist?: boolean; /** * What destinations logs emitted from the Worker should be sent to. * * @default [] */ destinations?: string[]; }; traces?: { enabled?: boolean; /** The sampling rate. */ headSamplingRate?: number; /** * If traces should be persisted to the Cloudflare observability platform where they can be queried in the dashboard. * * @default true */ persist?: boolean; /** * What destinations traces emitted from the Worker should be sent to. * * @default [] */ destinations?: string[]; }; }</code>
+<code>observability?: { /** Whether logs are enabled. Shorthand for `logs.enabled`. */ enabled?: boolean; /** * The fraction of requests that are logged, from `0` to `1`. * * @default 1 */ headSamplingRate?: number; /** * Whether query strings are removed from request URLs in logs and traces. * * @default false */ redactQueryString?: boolean; /** [Workers Issues](https://developers.cloudflare.com/workers/observability/issues/) settings. */ issues?: { /** Whether Issues are enabled. */ enabled?: boolean; }; /** * [Workers Logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/) * settings. */ logs?: { /** Whether logs are enabled. */ enabled?: boolean; /** * The fraction of requests that are logged, from `0` to `1`. * * @default 1 */ headSamplingRate?: number; /** * Whether [invocation logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/#invocation-logs) * are recorded. * * @default true */ invocationLogs?: boolean; /** * Whether logs are stored by Cloudflare, where they can be queried in the * dashboard. * * @default true */ persist?: boolean; /** * The names of the * [OpenTelemetry destinations](https://developers.cloudflare.com/workers/observability/opentelemetry-export/) * that logs are exported to. */ destinations?: string[]; }; /** * [Tracing](https://developers.cloudflare.com/workers/observability/traces/) * settings. */ traces?: { /** Whether traces are enabled. */ enabled?: boolean; /** * The fraction of requests that are traced, from `0` to `1`. * * @default 1 */ headSamplingRate?: number; /** * Whether traces are stored by Cloudflare, where they can be queried in * the dashboard. * * @default true */ persist?: boolean; /** * The names of the * [OpenTelemetry destinations](https://developers.cloudflare.com/workers/observability/opentelemetry-export/) * that traces are exported to. */ destinations?: string[]; }; }</code>
 
-Specify the observability behavior of the Worker. For reference, see <a href="https://developers.cloudflare.com/workers/wrangler/configuration/#observability">https://developers.cloudflare.com/workers/wrangler/configuration/#observability</a>
+<a href="https://developers.cloudflare.com/workers/observability/">Observability</a> settings for the Worker's logs and traces.
 
 </details>
 
@@ -548,7 +552,7 @@ Specify the observability behavior of the Worker. For reference, see <a href="ht
 
 <code>enabled?: boolean</code>
 
-If observability is enabled for this Worker.
+Whether logs are enabled. Shorthand for <code>logs.enabled</code>.
 
 </details>
 
@@ -560,9 +564,9 @@ If observability is enabled for this Worker.
 
 <code>logs</code>Optional<a href="#config-reference-worker-workerconfig-observability-logs">Link to logs</a>
 
-<code>logs?: { enabled?: boolean; /** The sampling rate. */ headSamplingRate?: number; /** Set to false to disable invocation logs. */ invocationLogs?: boolean; /** * If logs should be persisted to the Cloudflare observability platform where they can be queried in the dashboard. * * @default true */ persist?: boolean; /** * What destinations logs emitted from the Worker should be sent to. * * @default [] */ destinations?: string[]; }</code>
+<code>logs?: { /** Whether logs are enabled. */ enabled?: boolean; /** * The fraction of requests that are logged, from `0` to `1`. * * @default 1 */ headSamplingRate?: number; /** * Whether [invocation logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/#invocation-logs) * are recorded. * * @default true */ invocationLogs?: boolean; /** * Whether logs are stored by Cloudflare, where they can be queried in the * dashboard. * * @default true */ persist?: boolean; /** * The names of the * [OpenTelemetry destinations](https://developers.cloudflare.com/workers/observability/opentelemetry-export/) * that logs are exported to. */ destinations?: string[]; }</code>
 
-The type definition does not include a description.
+<a href="https://developers.cloudflare.com/workers/observability/logs/workers-logs/">Workers Logs</a> settings.
 
 </details>
 
@@ -576,7 +580,7 @@ The type definition does not include a description.
 
 <code>persist?: boolean</code>
 
-If logs should be persisted to the Cloudflare observability platform where they can be queried in the dashboard.
+Whether logs are stored by Cloudflare, where they can be queried in the dashboard.
 
 Default: <code>true</code>
 
@@ -592,9 +596,9 @@ Default: <code>true</code>
 
 <code>traces</code>Optional<a href="#config-reference-worker-workerconfig-observability-traces">Link to traces</a>
 
-<code>traces?: { enabled?: boolean; /** The sampling rate. */ headSamplingRate?: number; /** * If traces should be persisted to the Cloudflare observability platform where they can be queried in the dashboard. * * @default true */ persist?: boolean; /** * What destinations traces emitted from the Worker should be sent to. * * @default [] */ destinations?: string[]; }</code>
+<code>traces?: { /** Whether traces are enabled. */ enabled?: boolean; /** * The fraction of requests that are traced, from `0` to `1`. * * @default 1 */ headSamplingRate?: number; /** * Whether traces are stored by Cloudflare, where they can be queried in * the dashboard. * * @default true */ persist?: boolean; /** * The names of the * [OpenTelemetry destinations](https://developers.cloudflare.com/workers/observability/opentelemetry-export/) * that traces are exported to. */ destinations?: string[]; }</code>
 
-The type definition does not include a description.
+<a href="https://developers.cloudflare.com/workers/observability/traces/">Tracing</a> settings.
 
 </details>
 
@@ -608,7 +612,7 @@ The type definition does not include a description.
 
 <code>persist?: boolean</code>
 
-If traces should be persisted to the Cloudflare observability platform where they can be queried in the dashboard.
+Whether traces are stored by Cloudflare, where they can be queried in the dashboard.
 
 Default: <code>true</code>
 
@@ -626,9 +630,9 @@ Default: <code>true</code>
 
 <code>access</code>Optional<a href="#config-reference-worker-workerconfig-access">Link to access</a>
 
-<code>access?: { /** Local development simulation of Cloudflare Access authentication. */ dev?: { /** The Access application audience tag (`aud`). */ aud: string; /** Mock identity returned by `ctx.access.getIdentity()`. */ identity?: Record&lt;string, unknown&gt;; }; }</code>
+<code>access?: { /** * Simulated Access authentication for * [local development](https://developers.cloudflare.com/workers/configuration/cloudflare-access/#test-ctxaccess-locally). */ dev?: { /** The Access application audience tag (`aud`). */ aud: string; /** The identity returned by `ctx.access.getIdentity()`. */ identity?: Record&lt;string, unknown&gt;; }; }</code>
 
-Cloudflare Access configuration for this Worker.
+<a href="https://developers.cloudflare.com/workers/configuration/cloudflare-access/">Cloudflare Access</a> settings for the Worker.
 
 </details>
 
@@ -640,9 +644,9 @@ Cloudflare Access configuration for this Worker.
 
 <code>dev</code>Optional<a href="#config-reference-worker-workerconfig-access-dev">Link to dev</a>
 
-<code>dev?: { /** The Access application audience tag (`aud`). */ aud: string; /** Mock identity returned by `ctx.access.getIdentity()`. */ identity?: Record&lt;string, unknown&gt;; }</code>
+<code>dev?: { /** The Access application audience tag (`aud`). */ aud: string; /** The identity returned by `ctx.access.getIdentity()`. */ identity?: Record&lt;string, unknown&gt;; }</code>
 
-Local development simulation of Cloudflare Access authentication.
+Simulated Access authentication for <a href="https://developers.cloudflare.com/workers/configuration/cloudflare-access/#test-ctxaccess-locally">local development</a>.
 
 </details>
 
@@ -672,9 +676,9 @@ The Access application audience tag (<code>aud</code>).
 
 <code>images</code>Optional<a href="#config-reference-worker-workerconfig-images">Link to images</a>
 
-<code>images?: { /** Configures `/cdn-cgi/image/...` URL transformations for this Worker. */ urlTransformations?: { /** * Whether URL transformations are enabled. Set to `false` to disable * them, overriding any zone-level setting. */ enabled: boolean; /** * Hostnames that images may be fetched from, in addition to the * Worker's own zone, without a protocol (e.g. `"images.example.com"` * or `"*.example.com"`). Use `["*"]` to allow any origin. At most 10 * entries. */ allowedOrigins?: string[]; }; }</code>
+<code>images?: { /** * Settings for * [transformation URLs](https://developers.cloudflare.com/images/optimization/transformations/url/#worker-configuration) * under `/cdn-cgi/image/`. */ urlTransformations?: { /** * Whether transformation URLs are enabled. Set it to `false` to disable * them, overriding any zone setting. */ enabled: boolean; /** * The origins that source images can be fetched from, without the * protocol, such as `"images.example.com"`, `"*.example.com"`, or * `"images.example.com/uploads/"`. When set, only these origins are * allowed, and the Worker's own zone is not implied. `["*"]` allows any * origin, which lets anyone use the Worker to transform images from any * site. Up to 10 entries. */ allowedOrigins?: string[]; }; }</code>
 
-Cloudflare Images configuration for this Worker. The Images binding itself is declared in <code>env</code>.
+<a href="https://developers.cloudflare.com/images/">Cloudflare Images</a> settings for the Worker. To use Images from the Worker's code, add an Images binding to <code>env</code>.
 
 </details>
 
@@ -686,9 +690,9 @@ Cloudflare Images configuration for this Worker. The Images binding itself is de
 
 <code>urlTransformations</code>Optional<a href="#config-reference-worker-workerconfig-images-urltransformations">Link to urlTransformations</a>
 
-<code>urlTransformations?: { /** * Whether URL transformations are enabled. Set to `false` to disable * them, overriding any zone-level setting. */ enabled: boolean; /** * Hostnames that images may be fetched from, in addition to the * Worker's own zone, without a protocol (e.g. `"images.example.com"` * or `"*.example.com"`). Use `["*"]` to allow any origin. At most 10 * entries. */ allowedOrigins?: string[]; }</code>
+<code>urlTransformations?: { /** * Whether transformation URLs are enabled. Set it to `false` to disable * them, overriding any zone setting. */ enabled: boolean; /** * The origins that source images can be fetched from, without the * protocol, such as `"images.example.com"`, `"*.example.com"`, or * `"images.example.com/uploads/"`. When set, only these origins are * allowed, and the Worker's own zone is not implied. `["*"]` allows any * origin, which lets anyone use the Worker to transform images from any * site. Up to 10 entries. */ allowedOrigins?: string[]; }</code>
 
-Configures <code>/cdn-cgi/image/...</code> URL transformations for this Worker.
+Settings for <a href="https://developers.cloudflare.com/images/optimization/transformations/url/#worker-configuration">transformation URLs</a> under <code>/cdn-cgi/image/</code>.
 
 </details>
 
@@ -702,7 +706,7 @@ Configures <code>/cdn-cgi/image/...</code> URL transformations for this Worker.
 
 <code>enabled: boolean</code>
 
-Whether URL transformations are enabled. Set to <code>false</code> to disable them, overriding any zone-level setting.
+Whether transformation URLs are enabled. Set it to <code>false</code> to disable them, overriding any zone setting.
 
 </details>
 
@@ -716,7 +720,7 @@ Whether URL transformations are enabled. Set to <code>false</code> to disable th
 
 <code>allowedOrigins?: string[]</code>
 
-Hostnames that images may be fetched from, in addition to the Worker's own zone, without a protocol (e.g. <code>"images.example.com"</code> or <code>"*.example.com"</code>). Use <code>["*"]</code> to allow any origin. At most 10 entries.
+The origins that source images can be fetched from, without the protocol, such as <code>"images.example.com"</code>, <code>"*.example.com"</code>, or <code>"images.example.com/uploads/"</code>. When set, only these origins are allowed, and the Worker's own zone is not implied. <code>["*"]</code> allows any origin, which lets anyone use the Worker to transform images from any site. Up to 10 entries.
 
 </details>
 
@@ -734,9 +738,7 @@ Hostnames that images may be fetched from, in addition to the Worker's own zone,
 
 <code>workersDev?: boolean</code>
 
-Whether we use <code>&lt;name&gt;.&lt;subdomain&gt;.workers.dev</code> to test and deploy your Worker. For reference, see <a href="https://developers.cloudflare.com/workers/wrangler/configuration/#workersdev">https://developers.cloudflare.com/workers/wrangler/configuration/#workersdev</a>
-
-Default: <code>true</code>
+Whether the Worker is served on its <a href="https://developers.cloudflare.com/workers/configuration/routing/workers-dev/"><code>workers.dev</code></a> URL, <code>&lt;name&gt;.&lt;subdomain&gt;.workers.dev</code>. Defaults to <code>true</code> when the Worker has no fetch triggers or <code>domains</code>, and <code>false</code> otherwise.
 
 </details>
 
@@ -750,9 +752,7 @@ Default: <code>true</code>
 
 <code>previewUrls?: boolean</code>
 
-Whether we use <code>&lt;version&gt;-&lt;name&gt;.&lt;subdomain&gt;.workers.dev</code> to serve Preview URLs for your Worker.
-
-Default: <code>false</code>
+Whether <a href="https://developers.cloudflare.com/workers/versions-and-deployments/version-urls/">Version URLs</a>, such as <code>&lt;version-prefix&gt;-&lt;name&gt;.&lt;subdomain&gt;.workers.dev</code>, and <code>workers.dev</code> Preview URLs are enabled. Defaults to the value of <code>workersDev</code>.
 
 </details>
 
@@ -764,11 +764,9 @@ Default: <code>false</code>
 
 <code>experimental</code>Optional<a href="#config-reference-worker-workerconfig-experimental">Link to experimental</a>
 
-<code>experimental?: { /** * A list of Streaming Tail Workers that are bound to this Worker. Each * consumer receives this Worker's tail events through its * `tailStream()` handler. * * @default [] */ streamingTailConsumers?: Array&lt;{ /** The name of the service streaming tail events will be forwarded to. */ worker: string; }&gt;; /** * Designates this Worker as an internal-only "first-party" Worker. * * @internal */ firstPartyWorker?: boolean; }</code>
+<code>experimental?: { /** * [Tail Workers](https://developers.cloudflare.com/workers/observability/logs/tail-workers/) * that receive the Worker's tail events in their `tailStream()` handler. */ streamingTailConsumers?: Array&lt;{ /** The name of the Tail Worker. */ worker: string; }&gt;; /** * Whether the Worker is an internal-only first-party Worker. * * @internal */ firstPartyWorker?: boolean; }</code>
 
-Experimental features. Fields here may change or be removed without a major version bump.
-
-Default: <code>{}</code>
+Experimental features. They may change or be removed without a major version bump.
 
 </details>
 
@@ -780,11 +778,9 @@ Default: <code>{}</code>
 
 <code>streamingTailConsumers</code>Optional<a href="#config-reference-worker-workerconfig-experimental-streamingtailconsumers">Link to streamingTailConsumers</a>
 
-<code>streamingTailConsumers?: Array&lt;{ /** The name of the service streaming tail events will be forwarded to. */ worker: string; }&gt;</code>
+<code>streamingTailConsumers?: Array&lt;{ /** The name of the Tail Worker. */ worker: string; }&gt;</code>
 
-A list of Streaming Tail Workers that are bound to this Worker. Each consumer receives this Worker's tail events through its <code>tailStream()</code> handler.
-
-Default: <code>[]</code>
+<a href="https://developers.cloudflare.com/workers/observability/logs/tail-workers/">Tail Workers</a> that receive the Worker's tail events in their <code>tailStream()</code> handler.
 
 </details>
 
@@ -800,7 +796,7 @@ Default: <code>[]</code>
 
 <code>worker: string</code>
 
-The name of the service streaming tail events will be forwarded to.
+The name of the Tail Worker.
 
 </details>
 
@@ -818,11 +814,9 @@ The name of the service streaming tail events will be forwarded to.
 
 <code>unsafe</code>Optional<a href="#config-reference-worker-workerconfig-unsafe">Link to unsafe</a>
 
-<code>unsafe?: { /** * Arbitrary key/value pairs that will be included in the uploaded metadata. Values specified * here will always be applied to metadata last, so can add new or override existing fields. */ metadata?: Record&lt;string, unknown&gt;; /** * Used for internal capnp uploads for the Workers runtime. */ capnp?: { basePath: string; sourceSchemas: string[]; compiledSchema?: never; } | { basePath?: never; sourceSchemas?: never; compiledSchema: string; }; }</code>
+<code>unsafe?: { /** * Fields added to the Worker's upload metadata, which override fields set * by the rest of the config. */ metadata?: Record&lt;string, unknown&gt;; /** * Cap'n Proto schemas to upload with the Worker, as source schemas or a * compiled schema. */ capnp?: { /** The directory that `sourceSchemas` are resolved from. */ basePath: string; /** The paths of the `.capnp` source schemas. */ sourceSchemas: string[]; compiledSchema?: never; } | { basePath?: never; sourceSchemas?: never; /** The path of a compiled schema. */ compiledSchema: string; }; }</code>
 
-"Unsafe" tables for runtime features that aren't directly supported by this configuration. Values are forwarded verbatim in the Worker's upload metadata.
-
-Default: <code>{}</code>
+Worker settings that this config does not model, passed through without validation.
 
 </details>
 
@@ -836,7 +830,7 @@ Default: <code>{}</code>
 
 <code>metadata?: Record&lt;string, unknown&gt;</code>
 
-Arbitrary key/value pairs that will be included in the uploaded metadata. Values specified here will always be applied to metadata last, so can add new or override existing fields.
+Fields added to the Worker's upload metadata, which override fields set by the rest of the config.
 
 </details>
 
@@ -852,7 +846,7 @@ Arbitrary key/value pairs that will be included in the uploaded metadata. Values
 
 <code>env?: Record&lt;string, Binding | false | null | undefined&gt;</code>
 
-Bindings exposed on the Worker's <code>env</code> object. Construct entries with <code>bindings.kv(...)</code>, <code>bindings.r2(...)</code>, etc. Entries set to <code>false</code>, <code>null</code>, or <code>undefined</code> are omitted, which allows bindings to be included conditionally.
+Bindings on the Worker's <code>env</code> object, keyed by name. Create entries with the <code>bindings</code> methods, such as <code>bindings.kv()</code>. Entries set to <code>false</code>, <code>null</code>, or <code>undefined</code> are omitted, so bindings can be included conditionally. Refer to <a href="https://developers.cloudflare.com/cf/projects/cloudflare-config/#declare-bindings">Declare bindings</a>.
 
 </details>
 
@@ -866,7 +860,7 @@ Bindings exposed on the Worker's <code>env</code> object. Construct entries with
 
 <code>text&lt;T extends string&gt;(value: T): TextBinding&lt;T&gt;;</code>
 
-Inline string value made available to the Worker on <code>env</code> under the binding name. For reference, see <a href="https://developers.cloudflare.com/workers/wrangler/configuration/#environment-variables">https://developers.cloudflare.com/workers/wrangler/configuration/#environment-variables</a>
+A text <a href="https://developers.cloudflare.com/workers/configuration/environment-variables/">environment variable</a>.
 
 </details>
 
@@ -880,7 +874,7 @@ Inline string value made available to the Worker on <code>env</code> under the b
 
 <code>d1(options?: D1BindingOptions): D1Binding;</code>
 
-Binding to a D1 database. For reference, see <a href="https://developers.cloudflare.com/workers/wrangler/configuration/#d1-databases">https://developers.cloudflare.com/workers/wrangler/configuration/#d1-databases</a>
+A binding to a <a href="https://developers.cloudflare.com/d1/worker-api/">D1 database</a>.
 
 <details>
 
@@ -891,13 +885,13 @@ Binding to a D1 database. For reference, see <a href="https://developers.cloudfl
 <dl>
 
 <dt><code>id?: string</code></dt>
-<dd>The UUID of this D1 database (not required).</dd>
+<dd>The ID of the database.</dd>
 
 <dt><code>name?: string</code></dt>
-<dd>The name of this D1 database.</dd>
+<dd>The name of the database.</dd>
 
 <dt><code>jurisdiction?: string</code></dt>
-<dd>The jurisdiction where an automatically provisioned D1 database will be created.</dd>
+<dd>The jurisdiction that an automatically provisioned database is created in.</dd>
 
 <dt><code>dev?: BindingDevOptions</code></dt>
 <dd>Options that only apply during local development.</dd></dl></details>
@@ -916,7 +910,7 @@ Binding to a D1 database. For reference, see <a href="https://developers.cloudfl
 
 <code>name?: string</code>
 
-The name of this D1 database.
+The name of the database.
 
 </details>
 
@@ -932,7 +926,7 @@ The name of this D1 database.
 
 <code>r2(options?: R2BindingOptions): R2Binding;</code>
 
-Binding to an R2 bucket. For reference, see <a href="https://developers.cloudflare.com/workers/wrangler/configuration/#r2-buckets">https://developers.cloudflare.com/workers/wrangler/configuration/#r2-buckets</a>
+A binding to an <a href="https://developers.cloudflare.com/r2/api/workers/workers-api-reference/">R2 bucket</a>.
 
 <details>
 
@@ -943,13 +937,13 @@ Binding to an R2 bucket. For reference, see <a href="https://developers.cloudfla
 <dl>
 
 <dt><code>name?: string</code></dt>
-<dd>The name of this R2 bucket at the edge.</dd>
+<dd>The name of the bucket.</dd>
 
 <dt><code>jurisdiction?: string</code></dt>
-<dd>The jurisdiction that the bucket exists in. Default if not present.</dd>
+<dd>The jurisdiction that the bucket is in.</dd>
 
-<dt><code>dev?: BindingDevOptions &amp; { /** EXPERIMENTAL: credentials for the local S3-compatible endpoint. */ experimentalS3Credentials?: { accessKeyId: string; secretAccessKey: string; }; }</code></dt>
-<dd>Settings that only apply to local development.</dd></dl></details>
+<dt><code>dev?: BindingDevOptions &amp; { /** * Credentials for the local S3-compatible endpoint. This option is * experimental. */ experimentalS3Credentials?: { /** The access key ID. */ accessKeyId: string; /** The secret access key. */ secretAccessKey: string; }; }</code></dt>
+<dd>Options that only apply during local development.</dd></dl></details>
 
 
 
@@ -965,7 +959,7 @@ Binding to an R2 bucket. For reference, see <a href="https://developers.cloudfla
 
 <code>name?: string</code>
 
-The name of this R2 bucket at the edge.
+The name of the bucket.
 
 </details>
 
@@ -983,7 +977,7 @@ The name of this R2 bucket at the edge.
 
 <code>exports?: Record&lt;string, Export&gt;</code>
 
-Configuration for named exports declared by the Worker. Each entry's key is the exported class name; the value configures the export. - Construct entries with <code>exports.durableObject(...)</code>. - Declares Durable Object classes exported from this Worker. For more information about Durable Objects, see the documentation at <a href="https://developers.cloudflare.com/workers/learning/using-durable-objects">https://developers.cloudflare.com/workers/learning/using-durable-objects</a>. For reference, see <a href="https://developers.cloudflare.com/workers/wrangler/configuration/#durable-objects">https://developers.cloudflare.com/workers/wrangler/configuration/#durable-objects</a>. - Construct entries with <code>exports.workflow(...)</code>. - Declares Workflows defined by this Worker. For more information about Workflows, see the documentation at <a href="https://developers.cloudflare.com/workflows/">https://developers.cloudflare.com/workflows/</a>.
+Settings for the Worker's exports, keyed by export name: <code>default</code> or the name of an exported class. Create entries with <code>exports.worker()</code>, <code>exports.durableObject()</code>, or <code>exports.workflow()</code>. Refer to <a href="https://developers.cloudflare.com/cf/projects/cloudflare-config/#declare-exports">Declare exports</a>.
 
 </details>
 
@@ -997,7 +991,7 @@ Configuration for named exports declared by the Worker. Each entry's key is the 
 
 <code>worker(options?: WorkerEntrypointExportOptions): WorkerEntrypointExport;</code>
 
-Declares a WorkerEntrypoint export defined by this Worker.
+An <a href="https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/rpc/#named-entrypoints">entrypoint</a> that the Worker exports, either the default export or a <code>WorkerEntrypoint</code> class.
 
 <details>
 
@@ -1007,10 +1001,8 @@ Declares a WorkerEntrypoint export defined by this Worker.
 
 <dl>
 
-<dt><code>cache?: { /** Whether cache is enabled for this entrypoint. */ enabled: boolean; }</code></dt>
-<dd></dd>
-
-</dl></details>
+<dt><code>cache?: { /** Whether caching is enabled. */ enabled: boolean; }</code></dt>
+<dd><a href="https://developers.cloudflare.com/workers/cache/configuration/#per-entrypoint-caching">Workers Cache</a> settings for the entrypoint, which override the Worker's <code>cache</code> settings.</dd></dl></details>
 
 
 
@@ -1024,9 +1016,9 @@ Declares a WorkerEntrypoint export defined by this Worker.
 
 <code>cache</code>Optional<a href="#config-reference-worker-exports-worker-default-cache">Link to cache</a>
 
-<code>cache?: { /** Whether cache is enabled for this entrypoint. */ enabled: boolean; }</code>
+<code>cache?: { /** Whether caching is enabled. */ enabled: boolean; }</code>
 
-The type definition does not include a description.
+<a href="https://developers.cloudflare.com/workers/cache/configuration/#per-entrypoint-caching">Workers Cache</a> settings for the entrypoint, which override the Worker's <code>cache</code> settings.
 
 </details>
 
@@ -1040,7 +1032,7 @@ The type definition does not include a description.
 
 <code>enabled: boolean</code>
 
-Whether cache is enabled for this entrypoint.
+Whether caching is enabled.
 
 </details>
 
@@ -1058,7 +1050,7 @@ Whether cache is enabled for this entrypoint.
 
 <code>durableObject&lt;TContainer extends ContainerDefinition | undefined = undefined&gt;(options: DurableObjectCreatedExportOptions&lt;TContainer&gt;): DurableObjectCreatedExport&lt;TContainer&gt;;</code>
 
-Declares a Durable Object class defined by this Worker. For more information about Durable Objects, see the documentation at <a href="https://developers.cloudflare.com/workers/learning/using-durable-objects">https://developers.cloudflare.com/workers/learning/using-durable-objects</a> For reference, see <a href="https://developers.cloudflare.com/workers/wrangler/configuration/#durable-objects">https://developers.cloudflare.com/workers/wrangler/configuration/#durable-objects</a>
+A <a href="https://developers.cloudflare.com/durable-objects/reference/durable-objects-migrations/#define-a-durable-object-class">Durable Object</a> class that the Worker exports.
 
 <details>
 
@@ -1069,16 +1061,16 @@ Declares a Durable Object class defined by this Worker. For more information abo
 <dl>
 
 <dt><code>state?: "created"</code></dt>
-<dd></dd>
+<dd>The lifecycle state of the class.</dd>
 
 <dt><code>storage: "sqlite"</code></dt>
-<dd>Selects the SQLite-backed storage engine (recommended for new classes).</dd>
+<dd>The SQLite storage backend, recommended for new classes.</dd>
 
 <dt><code>container?: TContainer</code></dt>
-<dd>Attach a Container application to this Durable Object by config reference.</dd>
+<dd>The Container application to attach to the Durable Object, from <code>defineContainer()</code>.</dd>
 
 <dt><code>storage: "legacy-kv"</code></dt>
-<dd>Selects the legacy key-value storage engine.</dd></dl></details>
+<dd>The key-value storage backend, for namespaces that already use it.</dd></dl></details>
 
 
 
@@ -1094,7 +1086,7 @@ Declares a Durable Object class defined by this Worker. For more information abo
 
 <code>storage: "sqlite"</code>
 
-Selects the SQLite-backed storage engine (recommended for new classes).
+The SQLite storage backend, recommended for new classes.
 
 </details>
 
@@ -1124,7 +1116,7 @@ export default defineConfig({
 
 <code>worker?: ConfigInput&lt;WorkerConfig&gt;</code>
 
-The Worker defined by this configuration.
+The project's Worker.
 
 </details>
 
@@ -1138,7 +1130,7 @@ The Worker defined by this configuration.
 
 <code>name: string</code>
 
-The name of your Worker.
+The name of the Worker.
 
 </details>
 
@@ -1152,7 +1144,7 @@ The name of your Worker.
 
 <code>entrypoint?: string | WorkerModule</code>
 
-The entrypoint module that will be executed. May be either a path string (e.g. <code>"./src/index.ts"</code>) or a module namespace imported with the <code>cf-worker</code> import attribute.
+The Worker's entrypoint module. Import it with the <code>cf-worker</code> import attribute so that types are inferred from it, or set its path. Omit it for a Worker that only serves static assets.
 
 </details>
 
@@ -1166,7 +1158,7 @@ The entrypoint module that will be executed. May be either a path string (e.g. <
 
 <code>compatibilityDate: string</code>
 
-A date in the form yyyy-mm-dd, which will be used to determine which version of the Workers runtime is used. More details at <a href="https://developers.cloudflare.com/workers/configuration/compatibility-dates">https://developers.cloudflare.com/workers/configuration/compatibility-dates</a>
+The <a href="https://developers.cloudflare.com/workers/configuration/compatibility-dates/">compatibility date</a> in <code>yyyy-mm-dd</code> format. The Worker gets the runtime behavior changes made up to this date.
 
 </details>
 
@@ -1180,7 +1172,7 @@ A date in the form yyyy-mm-dd, which will be used to determine which version of 
 
 <code>env?: Record&lt;string, Binding | false | null | undefined&gt;</code>
 
-Bindings exposed on the Worker's <code>env</code> object. Construct entries with <code>bindings.kv(...)</code>, <code>bindings.r2(...)</code>, etc. Entries set to <code>false</code>, <code>null</code>, or <code>undefined</code> are omitted, which allows bindings to be included conditionally.
+Bindings on the Worker's <code>env</code> object, keyed by name. Create entries with the <code>bindings</code> methods, such as <code>bindings.kv()</code>. Entries set to <code>false</code>, <code>null</code>, or <code>undefined</code> are omitted, so bindings can be included conditionally. Refer to <a href="https://developers.cloudflare.com/cf/projects/cloudflare-config/#declare-bindings">Declare bindings</a>.
 
 </details>
 
@@ -1194,7 +1186,7 @@ Bindings exposed on the Worker's <code>env</code> object. Construct entries with
 
 <code>agentMemory(options: AgentMemoryBindingOptions): AgentMemoryBinding;</code>
 
-Agent Memory namespace binding. Each binding is scoped to a namespace and allows agents to persist and recall memory.
+A binding to an <a href="https://developers.cloudflare.com/agent-memory/api/workers-api/">Agent Memory</a> namespace, which agents use to persist and recall memory.
 
 <details>
 
@@ -1205,7 +1197,7 @@ Agent Memory namespace binding. Each binding is scoped to a namespace and allows
 <dl>
 
 <dt><code>namespace: string</code></dt>
-<dd>The user-chosen namespace name. Must exist in Cloudflare at deploy time.</dd>
+<dd>The name of the namespace, which must exist when the Worker is deployed.</dd>
 
 <dt><code>dev?: BindingDevOptions</code></dt>
 <dd>Options that only apply during local development.</dd></dl></details>
@@ -1224,7 +1216,7 @@ Agent Memory namespace binding. Each binding is scoped to a namespace and allows
 
 <code>namespace: string</code>
 
-The user-chosen namespace name. Must exist in Cloudflare at deploy time.
+The name of the namespace, which must exist when the Worker is deployed.
 
 </details>
 
@@ -1240,7 +1232,7 @@ The user-chosen namespace name. Must exist in Cloudflare at deploy time.
 
 <code>ai&lt;TAiModelList extends AiModelListType = AiModels&gt;(options?: AiBindingOptions): TypedAiBinding&lt;TAiModelList&gt;;</code>
 
-Binding to the Workers AI project. For reference, see <a href="https://developers.cloudflare.com/workers/wrangler/configuration/#workers-ai">https://developers.cloudflare.com/workers/wrangler/configuration/#workers-ai</a>
+A binding to <a href="https://developers.cloudflare.com/workers-ai/configuration/bindings/">Workers AI</a>.
 
 <details>
 
@@ -1267,7 +1259,7 @@ Binding to the Workers AI project. For reference, see <a href="https://developer
 
 <code>aiSearch(options: AiSearchBindingOptions): AiSearchBinding;</code>
 
-AI Search instance binding. Each binding is bound directly to a single pre-existing instance within the "default" namespace.
+A binding to an <a href="https://developers.cloudflare.com/ai-search/api/search/workers-binding/">AI Search</a> instance in the <code>"default"</code> namespace.
 
 <details>
 
@@ -1278,7 +1270,7 @@ AI Search instance binding. Each binding is bound directly to a single pre-exist
 <dl>
 
 <dt><code>name: string</code></dt>
-<dd>The user-chosen instance name. Must exist in Cloudflare at deploy time.</dd>
+<dd>The name of the instance, which must exist when the Worker is deployed.</dd>
 
 <dt><code>dev?: BindingDevOptions</code></dt>
 <dd>Options that only apply during local development.</dd></dl></details>
@@ -1297,7 +1289,7 @@ AI Search instance binding. Each binding is bound directly to a single pre-exist
 
 <code>name: string</code>
 
-The user-chosen instance name. Must exist in Cloudflare at deploy time.
+The name of the instance, which must exist when the Worker is deployed.
 
 </details>
 
@@ -1313,7 +1305,7 @@ The user-chosen instance name. Must exist in Cloudflare at deploy time.
 
 <code>aiSearchNamespace(options: AiSearchNamespaceBindingOptions): AiSearchNamespaceBinding;</code>
 
-AI Search namespace binding. Each binding is scoped to a namespace and allows dynamic instance CRUD within it.
+A binding to an <a href="https://developers.cloudflare.com/ai-search/api/namespaces/workers-binding/">AI Search namespace</a>, which can create and manage the instances in it.
 
 <details>
 
@@ -1324,7 +1316,7 @@ AI Search namespace binding. Each binding is scoped to a namespace and allows dy
 <dl>
 
 <dt><code>namespace: string</code></dt>
-<dd>The user-chosen namespace name. Must exist in Cloudflare at deploy time.</dd>
+<dd>The name of the namespace, which must exist when the Worker is deployed.</dd>
 
 <dt><code>dev?: BindingDevOptions</code></dt>
 <dd>Options that only apply during local development.</dd></dl></details>
@@ -1343,7 +1335,7 @@ AI Search namespace binding. Each binding is scoped to a namespace and allows dy
 
 <code>namespace: string</code>
 
-The user-chosen namespace name. Must exist in Cloudflare at deploy time.
+The name of the namespace, which must exist when the Worker is deployed.
 
 </details>
 
@@ -1359,7 +1351,7 @@ The user-chosen namespace name. Must exist in Cloudflare at deploy time.
 
 <code>analyticsEngineDataset(options?: AnalyticsEngineDatasetBindingOptions): AnalyticsEngineDatasetBinding;</code>
 
-Binding to an Analytics Engine dataset. For reference, see <a href="https://developers.cloudflare.com/workers/wrangler/configuration/#analytics-engine-datasets">https://developers.cloudflare.com/workers/wrangler/configuration/#analytics-engine-datasets</a>
+A binding to an <a href="https://developers.cloudflare.com/analytics/analytics-engine/">Analytics Engine</a> dataset.
 
 <details>
 
@@ -1370,7 +1362,7 @@ Binding to an Analytics Engine dataset. For reference, see <a href="https://deve
 <dl>
 
 <dt><code>name?: string</code></dt>
-<dd>The name of this dataset to write to.</dd>
+<dd>The name of the dataset to write to.</dd>
 
 <dt><code>dev?: BindingDevOptions</code></dt>
 <dd>Options that only apply during local development.</dd></dl></details>
@@ -1389,7 +1381,7 @@ Binding to an Analytics Engine dataset. For reference, see <a href="https://deve
 
 <code>artifacts(options: ArtifactsBindingOptions): ArtifactsBinding;</code>
 
-Binding to an Artifacts instance. Artifacts provides git-compatible file storage on Cloudflare Workers.
+A binding to an <a href="https://developers.cloudflare.com/artifacts/api/workers-binding/">Artifacts</a> namespace, which provides Git-compatible file storage.
 
 <details>
 
@@ -1400,7 +1392,7 @@ Binding to an Artifacts instance. Artifacts provides git-compatible file storage
 <dl>
 
 <dt><code>namespace: string</code></dt>
-<dd>The namespace to use.</dd>
+<dd>The name of the namespace.</dd>
 
 <dt><code>dev?: BindingDevOptions</code></dt>
 <dd>Options that only apply during local development.</dd></dl></details>
@@ -1419,7 +1411,7 @@ Binding to an Artifacts instance. Artifacts provides git-compatible file storage
 
 <code>namespace: string</code>
 
-The namespace to use.
+The name of the namespace.
 
 </details>
 
@@ -1435,7 +1427,7 @@ The namespace to use.
 
 <code>assets(): AssetsBinding;</code>
 
-Binding to the Worker's static assets. For reference, see <a href="https://developers.cloudflare.com/workers/wrangler/configuration/#assets">https://developers.cloudflare.com/workers/wrangler/configuration/#assets</a>
+A binding to the Worker's <a href="https://developers.cloudflare.com/workers/static-assets/binding/">static assets</a>.
 
 </details>
 
@@ -1449,7 +1441,7 @@ Binding to the Worker's static assets. For reference, see <a href="https://devel
 
 <code>browser(options?: BrowserBindingOptions): BrowserBinding;</code>
 
-Binding to a headless browser usable from the Worker. For reference, see <a href="https://developers.cloudflare.com/workers/wrangler/configuration/#browser-rendering">https://developers.cloudflare.com/workers/wrangler/configuration/#browser-rendering</a>
+A binding to a headless browser in <a href="https://developers.cloudflare.com/browser-run/reference/browser-binding-api/">Browser Run</a>.
 
 <details>
 
@@ -1476,7 +1468,7 @@ Binding to a headless browser usable from the Worker. For reference, see <a href
 
 <code>analyticsSql(options?: AnalyticsSqlBindingOptions): AnalyticsSqlBinding;</code>
 
-Binding to Analytics SQL. For reference, see <a href="https://developers.cloudflare.com/workers/wrangler/configuration/#analytics-sql">https://developers.cloudflare.com/workers/wrangler/configuration/#analytics-sql</a>
+A binding to <a href="https://developers.cloudflare.com/workers/runtime-apis/bindings/analytics-sql/">Analytics SQL</a> for querying analytics datasets.
 
 <details>
 
@@ -1503,7 +1495,7 @@ Binding to Analytics SQL. For reference, see <a href="https://developers.cloudfl
 
 <code>d1(options?: D1BindingOptions): D1Binding;</code>
 
-Binding to a D1 database. For reference, see <a href="https://developers.cloudflare.com/workers/wrangler/configuration/#d1-databases">https://developers.cloudflare.com/workers/wrangler/configuration/#d1-databases</a>
+A binding to a <a href="https://developers.cloudflare.com/d1/worker-api/">D1 database</a>.
 
 <details>
 
@@ -1514,13 +1506,13 @@ Binding to a D1 database. For reference, see <a href="https://developers.cloudfl
 <dl>
 
 <dt><code>id?: string</code></dt>
-<dd>The UUID of this D1 database (not required).</dd>
+<dd>The ID of the database.</dd>
 
 <dt><code>name?: string</code></dt>
-<dd>The name of this D1 database.</dd>
+<dd>The name of the database.</dd>
 
 <dt><code>jurisdiction?: string</code></dt>
-<dd>The jurisdiction where an automatically provisioned D1 database will be created.</dd>
+<dd>The jurisdiction that an automatically provisioned database is created in.</dd>
 
 <dt><code>dev?: BindingDevOptions</code></dt>
 <dd>Options that only apply during local development.</dd></dl></details>
@@ -1539,7 +1531,7 @@ Binding to a D1 database. For reference, see <a href="https://developers.cloudfl
 
 <code>dispatchNamespace(options?: DispatchNamespaceBindingOptions): DispatchNamespaceBinding;</code>
 
-Binding to a Workers for Platforms dispatch namespace. For reference, see <a href="https://developers.cloudflare.com/workers/wrangler/configuration/#dispatch-namespace-bindings-workers-for-platforms">https://developers.cloudflare.com/workers/wrangler/configuration/#dispatch-namespace-bindings-workers-for-platforms</a>
+A binding to a <a href="https://developers.cloudflare.com/cloudflare-for-platforms/workers-for-platforms/configuration/dynamic-dispatch/">Workers for Platforms</a> dispatch namespace.
 
 <details>
 
@@ -1550,10 +1542,10 @@ Binding to a Workers for Platforms dispatch namespace. For reference, see <a hre
 <dl>
 
 <dt><code>namespace?: string</code></dt>
-<dd>The namespace to bind to.</dd>
+<dd>The name of the dispatch namespace.</dd>
 
-<dt><code>outbound?: { /** Name of the Worker handling the outbound requests. */ worker: string; /** (Optional) List of parameter names, for sending context from your dispatch Worker to the outbound handler. */ parameters?: string[]; }</code></dt>
-<dd>Details about the outbound Worker which will handle outbound requests from your namespace.</dd>
+<dt><code>outbound?: { /** The name of the outbound Worker. */ worker: string; /** * The names of parameters that the dispatch Worker can send to the outbound * Worker. */ parameters?: string[]; }</code></dt>
+<dd>The <a href="https://developers.cloudflare.com/cloudflare-for-platforms/workers-for-platforms/configuration/outbound-workers/">outbound Worker</a> that handles outbound requests from Workers in the namespace.</dd>
 
 <dt><code>dev?: BindingDevOptions</code></dt>
 <dd>Options that only apply during local development.</dd></dl></details>
@@ -1572,7 +1564,7 @@ Binding to a Workers for Platforms dispatch namespace. For reference, see <a hre
 
 <code>durableObject&lt;TWorker extends WorkerReference, TExportName extends DurableObjectExportName&lt;TWorker&gt;&gt;(options: DurableObjectBindingOptions&lt;TWorker, TExportName&gt;): DurableObjectBinding&lt;TWorker, TExportName&gt;;</code>
 
-Binding to a Durable Object class. <code>worker</code> is the name or config of the Worker that defines the class; <code>exportName</code> is the exported class name. For reference, see <a href="https://developers.cloudflare.com/workers/wrangler/configuration/#durable-objects">https://developers.cloudflare.com/workers/wrangler/configuration/#durable-objects</a>
+A binding to a <a href="https://developers.cloudflare.com/durable-objects/api/">Durable Object</a> class.
 
 <details>
 
@@ -1583,7 +1575,7 @@ Binding to a Durable Object class. <code>worker</code> is the name or config of 
 <dl>
 
 <dt><code>worker: TWorker</code></dt>
-<dd>The name or config of the Worker that defines the Durable Object class.</dd>
+<dd>The name or definition of the Worker that exports the class. Pass the definition for typed bindings. For this Worker's own exports, use <code>ctx.exports</code> instead.</dd>
 
 <dt><code>exportName: TExportName</code></dt>
 <dd>The exported class name of the Durable Object.</dd></dl></details>
@@ -1602,7 +1594,7 @@ Binding to a Durable Object class. <code>worker</code> is the name or config of 
 
 <code>worker: TWorker</code>
 
-The name or config of the Worker that defines the Durable Object class.
+The name or definition of the Worker that exports the class. Pass the definition for typed bindings. For this Worker's own exports, use <code>ctx.exports</code> instead.
 
 </details>
 
@@ -1632,7 +1624,7 @@ The exported class name of the Durable Object.
 
 <code>flagship(options?: FlagshipBindingOptions): FlagshipBinding;</code>
 
-Binding to a Flagship feature-flag service.
+A binding to a <a href="https://developers.cloudflare.com/flagship/binding/">Flagship</a> app for evaluating feature flags.
 
 <details>
 
@@ -1643,7 +1635,7 @@ Binding to a Flagship feature-flag service.
 <dl>
 
 <dt><code>id?: string</code></dt>
-<dd>The Flagship app ID to bind to.</dd>
+<dd>The ID of the Flagship app.</dd>
 
 <dt><code>dev?: BindingDevOptions</code></dt>
 <dd>Options that only apply during local development.</dd></dl></details>
@@ -1662,7 +1654,7 @@ Binding to a Flagship feature-flag service.
 
 <code>realtimeKit(options: RealtimeKitBindingOptions): RealtimeKitBinding$1;</code>
 
-Binding to a RealtimeKit app.
+A binding to a <a href="https://developers.cloudflare.com/realtime/realtimekit/">RealtimeKit</a> app.
 
 <details>
 
@@ -1673,10 +1665,10 @@ Binding to a RealtimeKit app.
 <dl>
 
 <dt><code>id: string</code></dt>
-<dd>The ID of the RealtimeKit app to bind to.</dd>
+<dd>The ID of the RealtimeKit app.</dd>
 
 <dt><code>dev?: BindingDevOptions</code></dt>
-<dd>RealtimeKit has no local simulator. Set remote to true to use the remote app during development.</dd></dl></details>
+<dd>Options that only apply during local development. RealtimeKit has no local simulator, so set <code>remote</code> to <code>true</code> to use the remote app.</dd></dl></details>
 
 
 
@@ -1692,7 +1684,7 @@ Binding to a RealtimeKit app.
 
 <code>id: string</code>
 
-The ID of the RealtimeKit app to bind to.
+The ID of the RealtimeKit app.
 
 </details>
 
@@ -1708,7 +1700,7 @@ The ID of the RealtimeKit app to bind to.
 
 <code>hyperdrive(options: HyperdriveBindingOptions): HyperdriveBinding;</code>
 
-Binding to a Hyperdrive configuration. For reference, see <a href="https://developers.cloudflare.com/workers/wrangler/configuration/#hyperdrive">https://developers.cloudflare.com/workers/wrangler/configuration/#hyperdrive</a>
+A binding to a <a href="https://developers.cloudflare.com/hyperdrive/">Hyperdrive</a> configuration.
 
 <details>
 
@@ -1754,7 +1746,7 @@ The ID of the Hyperdrive configuration.
 
 <code>images(options?: ImagesBindingOptions): ImagesBinding$1;</code>
 
-Binding to Cloudflare Images. For reference, see <a href="https://developers.cloudflare.com/workers/wrangler/configuration/#images">https://developers.cloudflare.com/workers/wrangler/configuration/#images</a>
+A binding to <a href="https://developers.cloudflare.com/images/optimization/binding/">Cloudflare Images</a>.
 
 <details>
 
@@ -1781,7 +1773,7 @@ Binding to Cloudflare Images. For reference, see <a href="https://developers.clo
 
 <code>json&lt;T extends Json&gt;(value: T): JsonBinding&lt;T&gt;;</code>
 
-Inline JSON value made available to the Worker on <code>env</code> under the binding name.
+A JSON <a href="https://developers.cloudflare.com/workers/configuration/environment-variables/">environment variable</a>.
 
 </details>
 
@@ -1795,7 +1787,7 @@ Inline JSON value made available to the Worker on <code>env</code> under the bin
 
 <code>kv&lt;TKey extends string = string&gt;(options?: KvBindingOptions): TypedKvBinding&lt;TKey&gt;;</code>
 
-Binding to a Workers KV namespace. For reference, see <a href="https://developers.cloudflare.com/workers/wrangler/configuration/#kv-namespaces">https://developers.cloudflare.com/workers/wrangler/configuration/#kv-namespaces</a>
+A binding to a <a href="https://developers.cloudflare.com/kv/api/">Workers KV</a> namespace.
 
 <details>
 
@@ -1825,7 +1817,7 @@ Binding to a Workers KV namespace. For reference, see <a href="https://developer
 
 <code>logfwdr(options: LogfwdrBindingOptions): LogfwdrBinding;</code>
 
-Binding for forwarding logs to logfwdr.
+A binding that forwards logs to logfwdr.
 
 <details>
 
@@ -1836,7 +1828,7 @@ Binding for forwarding logs to logfwdr.
 <dl>
 
 <dt><code>destination: string</code></dt>
-<dd>The destination for this logged message.</dd></dl></details>
+<dd>The destination to forward logs to.</dd></dl></details>
 
 
 
@@ -1852,7 +1844,7 @@ Binding for forwarding logs to logfwdr.
 
 <code>destination: string</code>
 
-The destination for this logged message.
+The destination to forward logs to.
 
 </details>
 
@@ -1868,7 +1860,7 @@ The destination for this logged message.
 
 <code>media(options?: MediaBindingOptions): MediaBinding$1;</code>
 
-Binding to Cloudflare Media Transformations.
+A binding to <a href="https://developers.cloudflare.com/stream/transform-videos/bindings/">Media Transformations</a>.
 
 <details>
 
@@ -1887,6 +1879,33 @@ Binding to Cloudflare Media Transformations.
 
 <details>
 
+<summary>MY_OTLP: bindings.otlp(), (otlp reference)</summary>
+
+
+
+<code>otlp</code>Builder<a href="#config-reference-bindings-bindings-otlp-default">Link to otlp</a>
+
+<code>otlp(options?: OtlpBindingOptions): OtlpBinding;</code>
+
+Binding that sends OpenTelemetry (OTLP) traces from the Worker to Observability.
+
+<details>
+
+<summary>Options (1)</summary>
+
+
+
+<dl>
+
+<dt><code>dev?: BindingDevOptions</code></dt>
+<dd>OTLP has no local simulator. Set remote to true to send traces to Observability during development.</dd></dl></details>
+
+
+
+</details>
+
+<details>
+
 <summary>MY_MTLS_CERTIFICATE: bindings.mtlsCertificate({ (mtlsCertificate reference)</summary>
 
 
@@ -1895,7 +1914,7 @@ Binding to Cloudflare Media Transformations.
 
 <code>mtlsCertificate(options: MtlsCertificateBindingOptions): MtlsCertificateBinding;</code>
 
-Binding to an uploaded mTLS certificate. For reference, see <a href="https://developers.cloudflare.com/workers/wrangler/configuration/#mtls-certificates">https://developers.cloudflare.com/workers/wrangler/configuration/#mtls-certificates</a>
+A binding to an uploaded <a href="https://developers.cloudflare.com/workers/runtime-apis/bindings/mtls/">mTLS certificate</a>.
 
 <details>
 
@@ -1906,7 +1925,7 @@ Binding to an uploaded mTLS certificate. For reference, see <a href="https://dev
 <dl>
 
 <dt><code>id: string</code></dt>
-<dd>The UUID of the uploaded mTLS certificate.</dd>
+<dd>The ID of the uploaded certificate.</dd>
 
 <dt><code>dev?: BindingDevOptions</code></dt>
 <dd>Options that only apply during local development.</dd></dl></details>
@@ -1925,7 +1944,7 @@ Binding to an uploaded mTLS certificate. For reference, see <a href="https://dev
 
 <code>id: string</code>
 
-The UUID of the uploaded mTLS certificate.
+The ID of the uploaded certificate.
 
 </details>
 
@@ -1941,21 +1960,18 @@ The UUID of the uploaded mTLS certificate.
 
 <code>pipeline&lt;TRecord extends PipelineRecord = PipelineRecord&gt;(options: PipelineBindingOptions): TypedPipelineBinding&lt;TRecord&gt;;</code>
 
-Binding to a Cloudflare Pipeline.
+A binding that writes to a <a href="https://developers.cloudflare.com/basin-pipelines/streams/writing-to-streams/">Pipelines stream</a>.
 
 <details>
 
-<summary>Options (3)</summary>
+<summary>Options (2)</summary>
 
 
 
 <dl>
 
 <dt><code>streamId: string</code></dt>
-<dd>The ID of the Pipelines stream to write to</dd>
-
-<dt><code>name?: never</code></dt>
-<dd></dd>
+<dd>The ID of the stream to write to.</dd>
 
 <dt><code>dev?: BindingDevOptions</code></dt>
 <dd>Options that only apply during local development.</dd></dl></details>
@@ -1974,7 +1990,7 @@ Binding to a Cloudflare Pipeline.
 
 <code>streamId: string</code>
 
-The ID of the Pipelines stream to write to
+The ID of the stream to write to.
 
 </details>
 
@@ -1990,24 +2006,21 @@ The ID of the Pipelines stream to write to
 
 <code>k2(options: K2BindingOptions): K2Binding;</code>
 
-A producer binding to a K2 stream created using the Dashboard or API.
+A producer binding to a <a href="https://developers.cloudflare.com/k2/features/produce/#produce-from-a-worker">K2</a> stream.
 
 <details>
 
-<summary>Options (3)</summary>
+<summary>Options (2)</summary>
 
 
 
 <dl>
 
 <dt><code>id: string</code></dt>
-<dd>The ID of the K2 stream to write to</dd>
-
-<dt><code>stream?: never</code></dt>
-<dd></dd>
+<dd>The ID of the stream to write to.</dd>
 
 <dt><code>dev?: BindingDevOptions</code></dt>
-<dd>Always uses the real stream in development. Set remote to true to suppress the usage warning; false is unsupported.</dd></dl></details>
+<dd>Options that only apply during local development. The binding always uses the remote stream, so set <code>remote</code> to <code>true</code> to suppress the warning. <code>false</code> is not supported.</dd></dl></details>
 
 
 
@@ -2023,7 +2036,7 @@ A producer binding to a K2 stream created using the Dashboard or API.
 
 <code>id: string</code>
 
-The ID of the K2 stream to write to
+The ID of the stream to write to.
 
 </details>
 
@@ -2039,7 +2052,7 @@ The ID of the K2 stream to write to
 
 <code>oidcToken(options: OidcTokenBindingOptions): OidcTokenBinding$1;</code>
 
-Binding that issues short-lived OpenID Connect tokens for the Worker's identity, for one audience.
+A binding that issues short-lived OpenID Connect tokens for the Worker's identity.
 
 <details>
 
@@ -2050,10 +2063,10 @@ Binding that issues short-lived OpenID Connect tokens for the Worker's identity,
 <dl>
 
 <dt><code>audience: string</code></dt>
-<dd>The <code>aud</code> claim of every token the binding issues: 1 to 2048 printable ASCII characters, with no whitespace.</dd>
+<dd>The audience (<code>aud</code> claim) of the tokens that the binding issues. It must be 1 to 2048 printable ASCII characters, with no whitespace.</dd>
 
 <dt><code>alg?: "ES256" | "RS256"</code></dt>
-<dd>The JWS algorithm that signs the tokens. Defaults to ES256; use RS256 for verifiers that only accept RS256.</dd></dl></details>
+<dd>The JWS algorithm that signs the tokens. Use <code>"RS256"</code> for verifiers that only accept RS256.</dd></dl></details>
 
 
 
@@ -2069,7 +2082,7 @@ Binding that issues short-lived OpenID Connect tokens for the Worker's identity,
 
 <code>audience: string</code>
 
-The <code>aud</code> claim of every token the binding issues: 1 to 2048 printable ASCII characters, with no whitespace.
+The audience (<code>aud</code> claim) of the tokens that the binding issues. It must be 1 to 2048 printable ASCII characters, with no whitespace.
 
 </details>
 
@@ -2085,7 +2098,7 @@ The <code>aud</code> claim of every token the binding issues: 1 to 2048 printabl
 
 <code>queue&lt;TBody = unknown&gt;(options?: QueueBindingOptions): TypedQueueBinding&lt;TBody&gt;;</code>
 
-Producer binding to a Cloudflare Queue. For reference, see <a href="https://developers.cloudflare.com/workers/wrangler/configuration/#queues">https://developers.cloudflare.com/workers/wrangler/configuration/#queues</a>
+A producer binding to a <a href="https://developers.cloudflare.com/queues/configuration/javascript-apis/">queue</a>.
 
 <details>
 
@@ -2096,7 +2109,7 @@ Producer binding to a Cloudflare Queue. For reference, see <a href="https://deve
 <dl>
 
 <dt><code>name?: string</code></dt>
-<dd>The name of this Queue.</dd>
+<dd>The name of the queue.</dd>
 
 <dt><code>deliveryDelay?: number</code></dt>
 <dd>The number of seconds to wait before delivering a message.</dd>
@@ -2118,7 +2131,7 @@ Producer binding to a Cloudflare Queue. For reference, see <a href="https://deve
 
 <code>r2(options?: R2BindingOptions): R2Binding;</code>
 
-Binding to an R2 bucket. For reference, see <a href="https://developers.cloudflare.com/workers/wrangler/configuration/#r2-buckets">https://developers.cloudflare.com/workers/wrangler/configuration/#r2-buckets</a>
+A binding to an <a href="https://developers.cloudflare.com/r2/api/workers/workers-api-reference/">R2 bucket</a>.
 
 <details>
 
@@ -2129,13 +2142,13 @@ Binding to an R2 bucket. For reference, see <a href="https://developers.cloudfla
 <dl>
 
 <dt><code>name?: string</code></dt>
-<dd>The name of this R2 bucket at the edge.</dd>
+<dd>The name of the bucket.</dd>
 
 <dt><code>jurisdiction?: string</code></dt>
-<dd>The jurisdiction that the bucket exists in. Default if not present.</dd>
+<dd>The jurisdiction that the bucket is in.</dd>
 
-<dt><code>dev?: BindingDevOptions &amp; { /** EXPERIMENTAL: credentials for the local S3-compatible endpoint. */ experimentalS3Credentials?: { accessKeyId: string; secretAccessKey: string; }; }</code></dt>
-<dd>Settings that only apply to local development.</dd></dl></details>
+<dt><code>dev?: BindingDevOptions &amp; { /** * Credentials for the local S3-compatible endpoint. This option is * experimental. */ experimentalS3Credentials?: { /** The access key ID. */ accessKeyId: string; /** The secret access key. */ secretAccessKey: string; }; }</code></dt>
+<dd>Options that only apply during local development.</dd></dl></details>
 
 
 
@@ -2151,7 +2164,7 @@ Binding to an R2 bucket. For reference, see <a href="https://developers.cloudfla
 
 <code>rateLimit(options: RateLimitBindingOptions): RateLimitBinding;</code>
 
-Binding to a rate limiter.
+A binding to a <a href="https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/">rate limiter</a>.
 
 <details>
 
@@ -2162,10 +2175,10 @@ Binding to a rate limiter.
 <dl>
 
 <dt><code>namespace: string</code></dt>
-<dd>The namespace ID for this rate limiter.</dd>
+<dd>The ID of the rate limiting namespace.</dd>
 
-<dt><code>simple: { /** The maximum number of requests allowed in the time period. */ limit: number; /** The time period in seconds (10 for ten seconds, 60 for one minute). */ period: 10 | 60; }</code></dt>
-<dd>Simple rate limiting configuration.</dd></dl></details>
+<dt><code>simple: { /** The maximum number of requests allowed in the time period. */ limit: number; /** The length of the period, in seconds. */ period: 10 | 60; }</code></dt>
+<dd>The rate limit to apply.</dd></dl></details>
 
 
 
@@ -2181,7 +2194,7 @@ Binding to a rate limiter.
 
 <code>namespace: string</code>
 
-The namespace ID for this rate limiter.
+The ID of the rate limiting namespace.
 
 </details>
 
@@ -2193,9 +2206,9 @@ The namespace ID for this rate limiter.
 
 <code>simple</code>Required<a href="#config-reference-bindings-bindings-ratelimit-default-simple">Link to simple</a>
 
-<code>simple: { /** The maximum number of requests allowed in the time period. */ limit: number; /** The time period in seconds (10 for ten seconds, 60 for one minute). */ period: 10 | 60; }</code>
+<code>simple: { /** The maximum number of requests allowed in the time period. */ limit: number; /** The length of the period, in seconds. */ period: 10 | 60; }</code>
 
-Simple rate limiting configuration.
+The rate limit to apply.
 
 </details>
 
@@ -2223,7 +2236,7 @@ The maximum number of requests allowed in the time period.
 
 <code>period: 10 | 60</code>
 
-The time period in seconds (10 for ten seconds, 60 for one minute).
+The length of the period, in seconds.
 
 </details>
 
@@ -2241,7 +2254,7 @@ The time period in seconds (10 for ten seconds, 60 for one minute).
 
 <code>secret(): SecretBinding;</code>
 
-Declares a secret that is required by your Worker, exposed on <code>env</code> under the binding name. When defined, this binding: - Replaces .dev.vars/.env/process.env inference for type generation - Enables local dev validation with warnings for missing secrets For reference, see <a href="https://developers.cloudflare.com/workers/wrangler/configuration/#secrets-configuration-property">https://developers.cloudflare.com/workers/wrangler/configuration/#secrets-configuration-property</a>
+A <a href="https://developers.cloudflare.com/workers/configuration/secrets/">secret</a> that the Worker requires. Secret values are set outside the config.
 
 </details>
 
@@ -2255,7 +2268,7 @@ Declares a secret that is required by your Worker, exposed on <code>env</code> u
 
 <code>secretsStoreSecret(options: SecretsStoreSecretBindingOptions): SecretsStoreSecretBinding;</code>
 
-Binding to a Secrets Store secret.
+A binding to a <a href="https://developers.cloudflare.com/secrets-store/integrations/workers/">Secrets Store</a> secret.
 
 <details>
 
@@ -2266,10 +2279,10 @@ Binding to a Secrets Store secret.
 <dl>
 
 <dt><code>storeId: string</code></dt>
-<dd>ID of the secret store.</dd>
+<dd>The ID of the Secrets Store.</dd>
 
 <dt><code>secretName: string</code></dt>
-<dd>Name of the secret.</dd></dl></details>
+<dd>The name of the secret.</dd></dl></details>
 
 
 
@@ -2285,7 +2298,7 @@ Binding to a Secrets Store secret.
 
 <code>storeId: string</code>
 
-ID of the secret store.
+The ID of the Secrets Store.
 
 </details>
 
@@ -2299,7 +2312,7 @@ ID of the secret store.
 
 <code>secretName: string</code>
 
-Name of the secret.
+The name of the secret.
 
 </details>
 
@@ -2315,7 +2328,7 @@ Name of the secret.
 
 <code>sendEmail(options?: SendEmailBindingOptions): SendEmailBinding;</code>
 
-Binding for sending email from inside the Worker. For reference, see <a href="https://developers.cloudflare.com/workers/wrangler/configuration/#email-bindings">https://developers.cloudflare.com/workers/wrangler/configuration/#email-bindings</a>
+A binding for <a href="https://developers.cloudflare.com/email-service/configuration/send-bindings/">sending email</a> from the Worker.
 
 <details>
 
@@ -2326,7 +2339,7 @@ Binding for sending email from inside the Worker. For reference, see <a href="ht
 <dl>
 
 <dt><code>destinationAddress: string</code></dt>
-<dd>If this binding should be restricted to a specific verified address.</dd>
+<dd>The only verified address that the binding can send email to.</dd>
 
 <dt><code>allowedDestinationAddresses?: never</code></dt>
 <dd></dd>
@@ -2335,10 +2348,10 @@ Binding for sending email from inside the Worker. For reference, see <a href="ht
 <dd></dd>
 
 <dt><code>allowedDestinationAddresses: string[]</code></dt>
-<dd>If this binding should be restricted to a set of verified addresses.</dd>
+<dd>The only verified addresses that the binding can send email to.</dd>
 
 <dt><code>allowedSenderAddresses?: string[]</code></dt>
-<dd>If this binding should be restricted to a set of sender addresses.</dd>
+<dd>The only addresses that the binding can send email from.</dd>
 
 <dt><code>dev?: BindingDevOptions</code></dt>
 <dd>Options that only apply during local development.</dd></dl></details>
@@ -2357,7 +2370,7 @@ Binding for sending email from inside the Worker. For reference, see <a href="ht
 
 <code>destinationAddress: string</code>
 
-If this binding should be restricted to a specific verified address.
+The only verified address that the binding can send email to.
 
 </details>
 
@@ -2373,7 +2386,7 @@ If this binding should be restricted to a specific verified address.
 
 <code>stream(options?: StreamBindingOptions): StreamBinding$1;</code>
 
-Binding to Cloudflare Stream.
+A binding to <a href="https://developers.cloudflare.com/stream/manage-video-library/bindings/">Cloudflare Stream</a>.
 
 <details>
 
@@ -2400,7 +2413,7 @@ Binding to Cloudflare Stream.
 
 <code>text&lt;T extends string&gt;(value: T): TextBinding&lt;T&gt;;</code>
 
-Inline string value made available to the Worker on <code>env</code> under the binding name. For reference, see <a href="https://developers.cloudflare.com/workers/wrangler/configuration/#environment-variables">https://developers.cloudflare.com/workers/wrangler/configuration/#environment-variables</a>
+A text <a href="https://developers.cloudflare.com/workers/configuration/environment-variables/">environment variable</a>.
 
 </details>
 
@@ -2414,7 +2427,7 @@ Inline string value made available to the Worker on <code>env</code> under the b
 
 <code>vectorize(options: VectorizeBindingOptions): VectorizeBinding;</code>
 
-Binding to a Vectorize index. For reference, see <a href="https://developers.cloudflare.com/workers/wrangler/configuration/#vectorize-indexes">https://developers.cloudflare.com/workers/wrangler/configuration/#vectorize-indexes</a>
+A binding to a <a href="https://developers.cloudflare.com/vectorize/reference/client-api/">Vectorize</a> index.
 
 <details>
 
@@ -2425,7 +2438,7 @@ Binding to a Vectorize index. For reference, see <a href="https://developers.clo
 <dl>
 
 <dt><code>name: string</code></dt>
-<dd>The name of the Vectorize index.</dd>
+<dd>The name of the index.</dd>
 
 <dt><code>dev?: BindingDevOptions</code></dt>
 <dd>Options that only apply during local development.</dd></dl></details>
@@ -2444,7 +2457,7 @@ Binding to a Vectorize index. For reference, see <a href="https://developers.clo
 
 <code>name: string</code>
 
-The name of the Vectorize index.
+The name of the index.
 
 </details>
 
@@ -2460,7 +2473,7 @@ The name of the Vectorize index.
 
 <code>versionMetadata(): VersionMetadataBinding;</code>
 
-Binding to the Worker version's metadata.
+A binding to the Worker version's <a href="https://developers.cloudflare.com/workers/runtime-apis/bindings/version-metadata/">metadata</a>.
 
 </details>
 
@@ -2474,7 +2487,7 @@ Binding to the Worker version's metadata.
 
 <code>vpcNetwork(options: VpcNetworkBindingOptions): VpcNetworkBinding;</code>
 
-Binding to a VPC network.
+A binding to a <a href="https://developers.cloudflare.com/workers-vpc/configuration/vpc-networks/">VPC network</a>.
 
 <details>
 
@@ -2485,7 +2498,7 @@ Binding to a VPC network.
 <dl>
 
 <dt><code>tunnelId: string</code></dt>
-<dd>The tunnel ID of the Cloudflare Tunnel to route traffic through. Mutually exclusive with <code>networkId</code>.</dd>
+<dd>The ID of the Cloudflare Tunnel to route traffic through. Mutually exclusive with <code>networkId</code>.</dd>
 
 <dt><code>networkId?: never</code></dt>
 <dd></dd>
@@ -2497,7 +2510,7 @@ Binding to a VPC network.
 <dd></dd>
 
 <dt><code>networkId: string</code></dt>
-<dd>The network ID to route traffic through. Mutually exclusive with <code>tunnelId</code>.</dd>
+<dd>The ID of the network to route traffic through. Mutually exclusive with <code>tunnelId</code>.</dd>
 
 </dl></details>
 
@@ -2515,7 +2528,7 @@ Binding to a VPC network.
 
 <code>tunnelId: string</code>
 
-The tunnel ID of the Cloudflare Tunnel to route traffic through. Mutually exclusive with <code>networkId</code>.
+The ID of the Cloudflare Tunnel to route traffic through. Mutually exclusive with <code>networkId</code>.
 
 </details>
 
@@ -2531,7 +2544,7 @@ The tunnel ID of the Cloudflare Tunnel to route traffic through. Mutually exclus
 
 <code>vpcService(options: VpcServiceBindingOptions): VpcServiceBinding;</code>
 
-Binding to a VPC service.
+A binding to a <a href="https://developers.cloudflare.com/workers-vpc/configuration/vpc-services/">VPC service</a>.
 
 <details>
 
@@ -2542,7 +2555,7 @@ Binding to a VPC service.
 <dl>
 
 <dt><code>id: string</code></dt>
-<dd>The service ID of the VPC connectivity service.</dd>
+<dd>The ID of the VPC service.</dd>
 
 <dt><code>dev?: BindingDevOptions</code></dt>
 <dd>Options that only apply during local development.</dd></dl></details>
@@ -2561,7 +2574,7 @@ Binding to a VPC service.
 
 <code>id: string</code>
 
-The service ID of the VPC connectivity service.
+The ID of the VPC service.
 
 </details>
 
@@ -2577,7 +2590,7 @@ The service ID of the VPC connectivity service.
 
 <code>worker&lt;TWorker extends WorkerReference, TExportName extends WorkerEntrypointExportName&lt;TWorker&gt; | undefined = undefined&gt;(options: WorkerBindingOptions&lt;TWorker, TExportName&gt;): WorkerBinding&lt;TWorker, NoInfer&lt;TExportName&gt;&gt;;</code>
 
-Service binding (Worker-to-Worker). <code>worker</code> is the name or config of the bound Worker; <code>exportName</code> selects a named <code>WorkerEntrypoint</code> export (defaults to the default export). For reference, see <a href="https://developers.cloudflare.com/workers/wrangler/configuration/#service-bindings">https://developers.cloudflare.com/workers/wrangler/configuration/#service-bindings</a>
+A binding to a <a href="https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/">Worker</a>.
 
 <details>
 
@@ -2588,13 +2601,13 @@ Service binding (Worker-to-Worker). <code>worker</code> is the name or config of
 <dl>
 
 <dt><code>worker: TWorker</code></dt>
-<dd>The name or config of the bound Worker.</dd>
+<dd>The name or definition of the Worker to bind to. Pass the definition for typed bindings. For this Worker's own exports, use <code>ctx.exports</code> instead.</dd>
 
 <dt><code>exportName?: TExportName</code></dt>
-<dd>The named export to bind to (defaults to the default export).</dd>
+<dd>The name of the export to bind to. Defaults to the default export.</dd>
 
 <dt><code>props?: Record&lt;string, unknown&gt;</code></dt>
-<dd>Optional properties that will be made available to the service via <code>ctx.props</code>.</dd>
+<dd>Properties made available to the bound Worker as <code>ctx.props</code>.</dd>
 
 <dt><code>dev?: BindingDevOptions</code></dt>
 <dd>Options that only apply during local development.</dd></dl></details>
@@ -2613,7 +2626,7 @@ Service binding (Worker-to-Worker). <code>worker</code> is the name or config of
 
 <code>worker: TWorker</code>
 
-The name or config of the bound Worker.
+The name or definition of the Worker to bind to. Pass the definition for typed bindings. For this Worker's own exports, use <code>ctx.exports</code> instead.
 
 </details>
 
@@ -2629,7 +2642,7 @@ The name or config of the bound Worker.
 
 <code>workerLoader(): WorkerLoaderBinding;</code>
 
-Binding to a Worker Loader.
+A binding to a <a href="https://developers.cloudflare.com/workers/runtime-apis/bindings/worker-loader/">Worker Loader</a>.
 
 </details>
 
@@ -2643,7 +2656,7 @@ Binding to a Worker Loader.
 
 <code>workflow&lt;TWorker extends WorkerReference, TExportName extends WorkflowExportName&lt;TWorker&gt;&gt;(options: WorkflowBindingOptions&lt;TWorker, TExportName&gt;): WorkflowBinding&lt;TWorker, NoInfer&lt;TExportName&gt;&gt;;</code>
 
-Create a Workflow binding. <code>worker</code> may be a Worker config reference or a Worker name. <code>exportName</code> must be a valid <code>WorkflowEntrypoint</code> export for the given Worker.
+A binding to a <a href="https://developers.cloudflare.com/workflows/build/workers-api/">Workflow</a>.
 
 <details>
 
@@ -2657,7 +2670,7 @@ Create a Workflow binding. <code>worker</code> may be a Worker config reference 
 <dd>The name of the Workflow.</dd>
 
 <dt><code>worker: TWorker</code></dt>
-<dd>The name or config of the Worker that defines the Workflow.</dd>
+<dd>The name or definition of the Worker that exports the Workflow. Pass the definition for typed bindings. For this Worker's own exports, use <code>ctx.exports</code> instead.</dd>
 
 <dt><code>exportName: TExportName</code></dt>
 <dd>The exported class name of the Workflow.</dd></dl></details>
@@ -2690,7 +2703,7 @@ The name of the Workflow.
 
 <code>worker: TWorker</code>
 
-The name or config of the Worker that defines the Workflow.
+The name or definition of the Worker that exports the Workflow. Pass the definition for typed bindings. For this Worker's own exports, use <code>ctx.exports</code> instead.
 
 </details>
 
@@ -2734,7 +2747,7 @@ export default defineConfig({
 
 <code>worker?: ConfigInput&lt;WorkerConfig&gt;</code>
 
-The Worker defined by this configuration.
+The project's Worker.
 
 </details>
 
@@ -2748,7 +2761,7 @@ The Worker defined by this configuration.
 
 <code>name: string</code>
 
-The name of your Worker.
+The name of the Worker.
 
 </details>
 
@@ -2762,7 +2775,7 @@ The name of your Worker.
 
 <code>entrypoint?: string | WorkerModule</code>
 
-The entrypoint module that will be executed. May be either a path string (e.g. <code>"./src/index.ts"</code>) or a module namespace imported with the <code>cf-worker</code> import attribute.
+The Worker's entrypoint module. Import it with the <code>cf-worker</code> import attribute so that types are inferred from it, or set its path. Omit it for a Worker that only serves static assets.
 
 </details>
 
@@ -2776,7 +2789,7 @@ The entrypoint module that will be executed. May be either a path string (e.g. <
 
 <code>compatibilityDate: string</code>
 
-A date in the form yyyy-mm-dd, which will be used to determine which version of the Workers runtime is used. More details at <a href="https://developers.cloudflare.com/workers/configuration/compatibility-dates">https://developers.cloudflare.com/workers/configuration/compatibility-dates</a>
+The <a href="https://developers.cloudflare.com/workers/configuration/compatibility-dates/">compatibility date</a> in <code>yyyy-mm-dd</code> format. The Worker gets the runtime behavior changes made up to this date.
 
 </details>
 
@@ -2790,7 +2803,7 @@ A date in the form yyyy-mm-dd, which will be used to determine which version of 
 
 <code>triggers?: Trigger[]</code>
 
-Event triggers — fetch routes, queue consumers, cron schedules, Email Routing addresses, and raw sockets — that invoke this Worker. Construct entries with <code>triggers.fetch(...)</code>, <code>triggers.queue(...)</code>, <code>triggers.scheduled(...)</code>, <code>triggers.email(...)</code>, or <code>triggers.connect(...)</code>. For reference, see <a href="https://developers.cloudflare.com/workers/wrangler/configuration/#triggers">https://developers.cloudflare.com/workers/wrangler/configuration/#triggers</a>
+Event triggers that invoke the Worker: fetch routes, queue consumers, cron schedules, Email Routing addresses, and raw sockets. Create entries with <code>triggers.fetch()</code>, <code>triggers.queue()</code>, <code>triggers.scheduled()</code>, <code>triggers.email()</code>, or <code>triggers.connect()</code>. Refer to <a href="https://developers.cloudflare.com/cf/projects/cloudflare-config/#declare-triggers">Declare triggers</a>.
 
 </details>
 
@@ -2804,7 +2817,7 @@ Event triggers — fetch routes, queue consumers, cron schedules, Email Routing 
 
 <code>fetch(options: FetchTriggerOptions): FetchTrigger;</code>
 
-Fetch trigger — a route that your Worker should be published to. For reference, see <a href="https://developers.cloudflare.com/workers/wrangler/configuration/#types-of-routes">https://developers.cloudflare.com/workers/wrangler/configuration/#types-of-routes</a>
+A trigger that invokes the Worker's <code>fetch()</code> handler for requests that match a <a href="https://developers.cloudflare.com/workers/configuration/routing/routes/">route</a>.
 
 <details>
 
@@ -2815,10 +2828,10 @@ Fetch trigger — a route that your Worker should be published to. For reference
 <dl>
 
 <dt><code>pattern: string</code></dt>
-<dd>A route that your Worker should be published to. For reference, see <a href="https://developers.cloudflare.com/workers/wrangler/configuration/#types-of-routes">https://developers.cloudflare.com/workers/wrangler/configuration/#types-of-routes</a></dd>
+<dd>The <a href="https://developers.cloudflare.com/workers/configuration/routing/routes/">route</a> pattern, such as <code>"example.com/*"</code>.</dd>
 
 <dt><code>zone?: string</code></dt>
-<dd>The DNS zone the pattern is attached to. Required when the pattern is ambiguous.</dd></dl></details>
+<dd>The name or ID of the zone that the pattern belongs to. Required when the pattern is ambiguous.</dd></dl></details>
 
 
 
@@ -2834,7 +2847,7 @@ Fetch trigger — a route that your Worker should be published to. For reference
 
 <code>pattern: string</code>
 
-A route that your Worker should be published to. For reference, see <a href="https://developers.cloudflare.com/workers/wrangler/configuration/#types-of-routes">https://developers.cloudflare.com/workers/wrangler/configuration/#types-of-routes</a>
+The <a href="https://developers.cloudflare.com/workers/configuration/routing/routes/">route</a> pattern, such as <code>"example.com/*"</code>.
 
 </details>
 
@@ -2848,7 +2861,7 @@ A route that your Worker should be published to. For reference, see <a href="htt
 
 <code>zone?: string</code>
 
-The DNS zone the pattern is attached to. Required when the pattern is ambiguous.
+The name or ID of the zone that the pattern belongs to. Required when the pattern is ambiguous.
 
 </details>
 
@@ -2864,7 +2877,7 @@ The DNS zone the pattern is attached to. Required when the pattern is ambiguous.
 
 <code>queue(options: QueueConsumerTriggerOptions): QueueConsumerTrigger;</code>
 
-Queue consumer trigger — invokes this Worker when messages arrive on the named queue. For reference, see <a href="https://developers.cloudflare.com/workers/wrangler/configuration/#queues">https://developers.cloudflare.com/workers/wrangler/configuration/#queues</a>
+A trigger that invokes the Worker's <code>queue()</code> handler when messages arrive on a <a href="https://developers.cloudflare.com/queues/">queue</a>.
 
 <details>
 
@@ -2875,10 +2888,10 @@ Queue consumer trigger — invokes this Worker when messages arrive on the named
 <dl>
 
 <dt><code>name: string</code></dt>
-<dd>The name of the queue from which this consumer should consume.</dd>
+<dd>The name of the queue to consume.</dd>
 
 <dt><code>deadLetterQueue?: string</code></dt>
-<dd>The queue to send messages that failed to be consumed.</dd>
+<dd>The name of the <a href="https://developers.cloudflare.com/queues/configuration/dead-letter-queues/">dead letter queue</a> for messages that fail to be consumed.</dd>
 
 <dt><code>maxBatchSize?: number</code></dt>
 <dd>The maximum number of messages per batch.</dd>
@@ -2887,7 +2900,7 @@ Queue consumer trigger — invokes this Worker when messages arrive on the named
 <dd>The maximum number of seconds to wait to fill a batch with messages.</dd>
 
 <dt><code>maxConcurrency?: number</code></dt>
-<dd>The maximum number of concurrent consumer Worker invocations. Leaving this unset will allow your consumer to scale to the maximum concurrency needed to keep up with the message backlog.</dd>
+<dd>The maximum number of concurrent consumer invocations. If unset, the consumer scales to keep up with the message backlog. Refer to <a href="https://developers.cloudflare.com/queues/configuration/consumer-concurrency/">Consumer concurrency</a>.</dd>
 
 <dt><code>maxRetries?: number</code></dt>
 <dd>The maximum number of retries for each message.</dd>
@@ -2896,7 +2909,7 @@ Queue consumer trigger — invokes this Worker when messages arrive on the named
 <dd>The number of seconds to wait before retrying a message.</dd>
 
 <dt><code>visibilityTimeoutMs?: number</code></dt>
-<dd>The number of milliseconds to wait for pulled messages to become visible again.</dd></dl></details>
+<dd>The number of milliseconds before pulled messages become visible again.</dd></dl></details>
 
 
 
@@ -2912,7 +2925,7 @@ Queue consumer trigger — invokes this Worker when messages arrive on the named
 
 <code>name: string</code>
 
-The name of the queue from which this consumer should consume.
+The name of the queue to consume.
 
 </details>
 
@@ -2942,7 +2955,7 @@ The maximum number of messages per batch.
 
 <code>scheduled(options: ScheduledTriggerOptions): ScheduledTrigger;</code>
 
-Scheduled (cron) trigger — invokes this Worker on the given schedules. More details here <a href="https://developers.cloudflare.com/workers/platform/cron-triggers">https://developers.cloudflare.com/workers/platform/cron-triggers</a>
+A trigger that invokes the Worker's <code>scheduled()</code> handler on a <a href="https://developers.cloudflare.com/workers/configuration/cron-triggers/">cron schedule</a>.
 
 <details>
 
@@ -2953,7 +2966,7 @@ Scheduled (cron) trigger — invokes this Worker on the given schedules. More de
 <dl>
 
 <dt><code>schedule: string</code></dt>
-<dd>A "cron" definition to trigger a Worker's "scheduled" function. Lets you call Workers periodically, much like a cron job. More details here <a href="https://developers.cloudflare.com/workers/platform/cron-triggers">https://developers.cloudflare.com/workers/platform/cron-triggers</a></dd>
+<dd>The <a href="https://developers.cloudflare.com/workers/configuration/cron-triggers/#supported-cron-expressions">cron expression</a> that sets the schedule, such as <code>"0 * * * *"</code>.</dd>
 
 </dl></details>
 
@@ -2971,7 +2984,7 @@ Scheduled (cron) trigger — invokes this Worker on the given schedules. More de
 
 <code>schedule: string</code>
 
-A "cron" definition to trigger a Worker's "scheduled" function. Lets you call Workers periodically, much like a cron job. More details here <a href="https://developers.cloudflare.com/workers/platform/cron-triggers">https://developers.cloudflare.com/workers/platform/cron-triggers</a>
+The <a href="https://developers.cloudflare.com/workers/configuration/cron-triggers/#supported-cron-expressions">cron expression</a> that sets the schedule, such as <code>"0 * * * *"</code>.
 
 </details>
 
@@ -2987,7 +3000,7 @@ A "cron" definition to trigger a Worker's "scheduled" function. Lets you call Wo
 
 <code>email(options: EmailTriggerOptions): EmailTrigger;</code>
 
-Email trigger — invokes this Worker for the configured Email Routing addresses.
+A trigger that invokes the Worker's <code>email()</code> handler for email that <a href="https://developers.cloudflare.com/email-service/configuration/email-routing-addresses/">Email Routing</a> receives at the given addresses.
 
 <details>
 
@@ -2998,7 +3011,7 @@ Email trigger — invokes this Worker for the configured Email Routing addresses
 <dl>
 
 <dt><code>addresses: string[]</code></dt>
-<dd>Inbound Email Routing addresses handled by this Worker. Each entry is a literal recipient address (e.g. <code>"support@example.com"</code>) or a <code>*@domain</code> catch-all (e.g. <code>"*@example.com"</code>).</dd>
+<dd>The <a href="https://developers.cloudflare.com/email-service/configuration/email-routing-addresses/">Email Routing</a> addresses that the Worker handles. Each entry is a recipient address, such as <code>"support@example.com"</code>, or a catch-all, such as <code>"*@example.com"</code>.</dd>
 
 </dl></details>
 
@@ -3016,7 +3029,7 @@ Email trigger — invokes this Worker for the configured Email Routing addresses
 
 <code>addresses: string[]</code>
 
-Inbound Email Routing addresses handled by this Worker. Each entry is a literal recipient address (e.g. <code>"support@example.com"</code>) or a <code>*@domain</code> catch-all (e.g. <code>"*@example.com"</code>).
+The <a href="https://developers.cloudflare.com/email-service/configuration/email-routing-addresses/">Email Routing</a> addresses that the Worker handles. Each entry is a recipient address, such as <code>"support@example.com"</code>, or a catch-all, such as <code>"*@example.com"</code>.
 
 </details>
 
@@ -3032,7 +3045,7 @@ Inbound Email Routing addresses handled by this Worker. Each entry is a literal 
 
 <code>connect(options: ConnectTriggerOptions): ConnectTrigger;</code>
 
-Connect trigger — invokes this Worker's <code>connect(socket, env, ctx)</code> handler for raw socket connections received on the configured protocol/port.
+A trigger that invokes the Worker's <a href="https://developers.cloudflare.com/workers/runtime-apis/handlers/connect/"><code>connect()</code> handler</a> for TCP or UDP connections on a port.
 
 <details>
 
@@ -3046,13 +3059,13 @@ Connect trigger — invokes this Worker's <code>connect(socket, env, ctx)</code>
 <dd>The port to listen on.</dd>
 
 <dt><code>address?: string</code></dt>
-<dd>The address to bind to. Defaults to <code>127.0.0.1</code>.</dd>
+<dd>The address to bind to.</dd>
 
 <dt><code>protocol: "tcp"</code></dt>
-<dd></dd>
+<dd>The transport protocol.</dd>
 
 <dt><code>protocol: "udp"</code></dt>
-<dd></dd>
+<dd>The transport protocol.</dd>
 
 <dt><code>idleTimeoutMs?: number</code></dt>
 <dd>The idle timeout in milliseconds after which a peer flow is closed.</dd>
@@ -3074,7 +3087,7 @@ Connect trigger — invokes this Worker's <code>connect(socket, env, ctx)</code>
 
 <code>protocol: "tcp"</code>
 
-The type definition does not include a description.
+The transport protocol.
 
 </details>
 
@@ -3118,7 +3131,7 @@ export default defineConfig({
 
 <code>worker?: ConfigInput&lt;WorkerConfig&gt;</code>
 
-The Worker defined by this configuration.
+The project's Worker.
 
 </details>
 
@@ -3132,7 +3145,7 @@ The Worker defined by this configuration.
 
 <code>name: string</code>
 
-The name of your Worker.
+The name of the Worker.
 
 </details>
 
@@ -3146,7 +3159,7 @@ The name of your Worker.
 
 <code>entrypoint?: string | WorkerModule</code>
 
-The entrypoint module that will be executed. May be either a path string (e.g. <code>"./src/index.ts"</code>) or a module namespace imported with the <code>cf-worker</code> import attribute.
+The Worker's entrypoint module. Import it with the <code>cf-worker</code> import attribute so that types are inferred from it, or set its path. Omit it for a Worker that only serves static assets.
 
 </details>
 
@@ -3160,7 +3173,7 @@ The entrypoint module that will be executed. May be either a path string (e.g. <
 
 <code>compatibilityDate: string</code>
 
-A date in the form yyyy-mm-dd, which will be used to determine which version of the Workers runtime is used. More details at <a href="https://developers.cloudflare.com/workers/configuration/compatibility-dates">https://developers.cloudflare.com/workers/configuration/compatibility-dates</a>
+The <a href="https://developers.cloudflare.com/workers/configuration/compatibility-dates/">compatibility date</a> in <code>yyyy-mm-dd</code> format. The Worker gets the runtime behavior changes made up to this date.
 
 </details>
 
@@ -3174,7 +3187,7 @@ A date in the form yyyy-mm-dd, which will be used to determine which version of 
 
 <code>exports?: Record&lt;string, Export&gt;</code>
 
-Configuration for named exports declared by the Worker. Each entry's key is the exported class name; the value configures the export. - Construct entries with <code>exports.durableObject(...)</code>. - Declares Durable Object classes exported from this Worker. For more information about Durable Objects, see the documentation at <a href="https://developers.cloudflare.com/workers/learning/using-durable-objects">https://developers.cloudflare.com/workers/learning/using-durable-objects</a>. For reference, see <a href="https://developers.cloudflare.com/workers/wrangler/configuration/#durable-objects">https://developers.cloudflare.com/workers/wrangler/configuration/#durable-objects</a>. - Construct entries with <code>exports.workflow(...)</code>. - Declares Workflows defined by this Worker. For more information about Workflows, see the documentation at <a href="https://developers.cloudflare.com/workflows/">https://developers.cloudflare.com/workflows/</a>.
+Settings for the Worker's exports, keyed by export name: <code>default</code> or the name of an exported class. Create entries with <code>exports.worker()</code>, <code>exports.durableObject()</code>, or <code>exports.workflow()</code>. Refer to <a href="https://developers.cloudflare.com/cf/projects/cloudflare-config/#declare-exports">Declare exports</a>.
 
 </details>
 
@@ -3188,7 +3201,7 @@ Configuration for named exports declared by the Worker. Each entry's key is the 
 
 <code>durableObject&lt;TContainer extends ContainerDefinition | undefined = undefined&gt;(options: DurableObjectCreatedExportOptions&lt;TContainer&gt;): DurableObjectCreatedExport&lt;TContainer&gt;;</code>
 
-Declares a Durable Object class defined by this Worker. For more information about Durable Objects, see the documentation at <a href="https://developers.cloudflare.com/workers/learning/using-durable-objects">https://developers.cloudflare.com/workers/learning/using-durable-objects</a> For reference, see <a href="https://developers.cloudflare.com/workers/wrangler/configuration/#durable-objects">https://developers.cloudflare.com/workers/wrangler/configuration/#durable-objects</a>
+A <a href="https://developers.cloudflare.com/durable-objects/reference/durable-objects-migrations/#define-a-durable-object-class">Durable Object</a> class that the Worker exports.
 
 <details>
 
@@ -3199,16 +3212,16 @@ Declares a Durable Object class defined by this Worker. For more information abo
 <dl>
 
 <dt><code>state?: "created"</code></dt>
-<dd></dd>
+<dd>The lifecycle state of the class.</dd>
 
 <dt><code>storage: "sqlite"</code></dt>
-<dd>Selects the SQLite-backed storage engine (recommended for new classes).</dd>
+<dd>The SQLite storage backend, recommended for new classes.</dd>
 
 <dt><code>container?: TContainer</code></dt>
-<dd>Attach a Container application to this Durable Object by config reference.</dd>
+<dd>The Container application to attach to the Durable Object, from <code>defineContainer()</code>.</dd>
 
 <dt><code>storage: "legacy-kv"</code></dt>
-<dd>Selects the legacy key-value storage engine.</dd></dl></details>
+<dd>The key-value storage backend, for namespaces that already use it.</dd></dl></details>
 
 
 
@@ -3224,7 +3237,7 @@ Declares a Durable Object class defined by this Worker. For more information abo
 
 <code>storage: "sqlite"</code>
 
-Selects the SQLite-backed storage engine (recommended for new classes).
+The SQLite storage backend, recommended for new classes.
 
 </details>
 
@@ -3240,7 +3253,7 @@ Selects the SQLite-backed storage engine (recommended for new classes).
 
 <code>durableObject(options: DurableObjectDeletedExportOptions): DurableObjectDeletedExport;</code>
 
-Retire a provisioned Durable Object namespace whose class has been removed from code.
+A deleted Durable Object class, whose namespace and data are <a href="https://developers.cloudflare.com/durable-objects/reference/durable-objects-migrations/#delete-a-durable-object-class">permanently deleted</a>.
 
 <details>
 
@@ -3251,9 +3264,7 @@ Retire a provisioned Durable Object namespace whose class has been removed from 
 <dl>
 
 <dt><code>state: "deleted"</code></dt>
-<dd></dd>
-
-</dl></details>
+<dd>The lifecycle state of the class.</dd></dl></details>
 
 
 
@@ -3269,7 +3280,7 @@ Retire a provisioned Durable Object namespace whose class has been removed from 
 
 <code>state: "deleted"</code>
 
-The type definition does not include a description.
+The lifecycle state of the class.
 
 </details>
 
@@ -3285,7 +3296,7 @@ The type definition does not include a description.
 
 <code>durableObject(options: DurableObjectRenamedExportOptions): DurableObjectRenamedExport;</code>
 
-Rename a provisioned Durable Object namespace's class.
+A Durable Object class <a href="https://developers.cloudflare.com/durable-objects/reference/durable-objects-migrations/#rename-a-durable-object-class">renamed</a> to the live class named by <code>renamedTo</code>.
 
 <details>
 
@@ -3296,10 +3307,12 @@ Rename a provisioned Durable Object namespace's class.
 <dl>
 
 <dt><code>state: "renamed"</code></dt>
-<dd></dd>
+<dd>The lifecycle state of the class.</dd>
 
 <dt><code>renamedTo: string</code></dt>
-<dd>The destination class name. Must be a valid JavaScript identifier and must appear as a live (<code>state: "created"</code>) <code>durableObject</code> entry in the same <code>exports</code> map.</dd></dl></details>
+<dd>The new name of the class, which must have a live entry in <code>exports</code>.</dd>
+
+</dl></details>
 
 
 
@@ -3315,7 +3328,7 @@ Rename a provisioned Durable Object namespace's class.
 
 <code>state: "renamed"</code>
 
-The type definition does not include a description.
+The lifecycle state of the class.
 
 </details>
 
@@ -3329,7 +3342,7 @@ The type definition does not include a description.
 
 <code>renamedTo: string</code>
 
-The destination class name. Must be a valid JavaScript identifier and must appear as a live (<code>state: "created"</code>) <code>durableObject</code> entry in the same <code>exports</code> map.
+The new name of the class, which must have a live entry in <code>exports</code>.
 
 </details>
 
@@ -3345,7 +3358,7 @@ The destination class name. Must be a valid JavaScript identifier and must appea
 
 <code>durableObject(options: DurableObjectTransferredExportOptions): DurableObjectTransferredExport;</code>
 
-Transfer ownership of a Durable Object namespace to another Worker in the same account.
+A Durable Object class whose namespace is <a href="https://developers.cloudflare.com/durable-objects/reference/durable-objects-migrations/#transfer-a-durable-object-class-between-workers">transferred</a> to another Worker in the same account. The other Worker must first deploy an <code>"expecting-transfer"</code> entry.
 
 <details>
 
@@ -3356,10 +3369,10 @@ Transfer ownership of a Durable Object namespace to another Worker in the same a
 <dl>
 
 <dt><code>state: "transferred"</code></dt>
-<dd></dd>
+<dd>The lifecycle state of the class.</dd>
 
 <dt><code>transferredTo: string</code></dt>
-<dd>The destination Worker. Must reference a Worker in the same account.</dd></dl></details>
+<dd>The name of the Worker to transfer the namespace to.</dd></dl></details>
 
 
 
@@ -3375,7 +3388,7 @@ Transfer ownership of a Durable Object namespace to another Worker in the same a
 
 <code>state: "transferred"</code>
 
-The type definition does not include a description.
+The lifecycle state of the class.
 
 </details>
 
@@ -3389,7 +3402,7 @@ The type definition does not include a description.
 
 <code>transferredTo: string</code>
 
-The destination Worker. Must reference a Worker in the same account.
+The name of the Worker to transfer the namespace to.
 
 </details>
 
@@ -3405,7 +3418,7 @@ The destination Worker. Must reference a Worker in the same account.
 
 <code>durableObject&lt;TContainer extends ContainerDefinition | undefined = undefined&gt;(options: DurableObjectExpectingTransferExportOptions&lt;TContainer&gt;): DurableObjectExpectingTransferExport&lt;TContainer&gt;;</code>
 
-Prepare to receive cross-Worker Durable Object transfer. The source Worker must follow up with a deployment containing a <code>transferred</code> export to commit the transfer.
+A Durable Object class that <a href="https://developers.cloudflare.com/durable-objects/reference/durable-objects-migrations/#transfer-a-durable-object-class-between-workers">receives</a> a namespace from another Worker. It becomes a live class when the other Worker deploys its <code>"transferred"</code> entry.
 
 <details>
 
@@ -3416,19 +3429,19 @@ Prepare to receive cross-Worker Durable Object transfer. The source Worker must 
 <dl>
 
 <dt><code>state: "expecting-transfer"</code></dt>
-<dd></dd>
+<dd>The lifecycle state of the class.</dd>
 
 <dt><code>transferFrom: string</code></dt>
-<dd>The source Worker for the two-phase cross-Worker transfer.</dd>
+<dd>The name of the Worker to transfer the namespace from.</dd>
 
 <dt><code>storage: "sqlite"</code></dt>
-<dd>Selects the SQLite-backed storage engine (recommended for new classes).</dd>
+<dd>The SQLite storage backend, recommended for new classes.</dd>
 
 <dt><code>container?: TContainer</code></dt>
-<dd>Attach a Container application to this Durable Object by config reference.</dd>
+<dd>The Container application to attach to the Durable Object, from <code>defineContainer()</code>.</dd>
 
 <dt><code>storage: "legacy-kv"</code></dt>
-<dd>Selects the legacy key-value storage engine.</dd></dl></details>
+<dd>The key-value storage backend, for namespaces that already use it.</dd></dl></details>
 
 
 
@@ -3444,7 +3457,7 @@ Prepare to receive cross-Worker Durable Object transfer. The source Worker must 
 
 <code>state: "expecting-transfer"</code>
 
-The type definition does not include a description.
+The lifecycle state of the class.
 
 </details>
 
@@ -3458,7 +3471,7 @@ The type definition does not include a description.
 
 <code>storage: "sqlite"</code>
 
-Selects the SQLite-backed storage engine (recommended for new classes).
+The SQLite storage backend, recommended for new classes.
 
 </details>
 
@@ -3472,7 +3485,7 @@ Selects the SQLite-backed storage engine (recommended for new classes).
 
 <code>transferFrom: string</code>
 
-The source Worker for the two-phase cross-Worker transfer.
+The name of the Worker to transfer the namespace from.
 
 </details>
 
@@ -3488,7 +3501,7 @@ The source Worker for the two-phase cross-Worker transfer.
 
 <code>worker(options?: WorkerEntrypointExportOptions): WorkerEntrypointExport;</code>
 
-Declares a WorkerEntrypoint export defined by this Worker.
+An <a href="https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/rpc/#named-entrypoints">entrypoint</a> that the Worker exports, either the default export or a <code>WorkerEntrypoint</code> class.
 
 <details>
 
@@ -3498,10 +3511,8 @@ Declares a WorkerEntrypoint export defined by this Worker.
 
 <dl>
 
-<dt><code>cache?: { /** Whether cache is enabled for this entrypoint. */ enabled: boolean; }</code></dt>
-<dd></dd>
-
-</dl></details>
+<dt><code>cache?: { /** Whether caching is enabled. */ enabled: boolean; }</code></dt>
+<dd><a href="https://developers.cloudflare.com/workers/cache/configuration/#per-entrypoint-caching">Workers Cache</a> settings for the entrypoint, which override the Worker's <code>cache</code> settings.</dd></dl></details>
 
 
 
@@ -3515,9 +3526,9 @@ Declares a WorkerEntrypoint export defined by this Worker.
 
 <code>cache</code>Optional<a href="#config-reference-exports-exports-worker-default-cache">Link to cache</a>
 
-<code>cache?: { /** Whether cache is enabled for this entrypoint. */ enabled: boolean; }</code>
+<code>cache?: { /** Whether caching is enabled. */ enabled: boolean; }</code>
 
-The type definition does not include a description.
+<a href="https://developers.cloudflare.com/workers/cache/configuration/#per-entrypoint-caching">Workers Cache</a> settings for the entrypoint, which override the Worker's <code>cache</code> settings.
 
 </details>
 
@@ -3531,7 +3542,7 @@ The type definition does not include a description.
 
 <code>enabled: boolean</code>
 
-Whether cache is enabled for this entrypoint.
+Whether caching is enabled.
 
 </details>
 
@@ -3549,7 +3560,7 @@ Whether cache is enabled for this entrypoint.
 
 <code>workflow(options: WorkflowExportOptions): WorkflowExport;</code>
 
-Declares a Workflow defined by this Worker. The export's key must name a class that extends <code>WorkflowEntrypoint</code>. For more information about Workflows, see the documentation at <a href="https://developers.cloudflare.com/workflows/">https://developers.cloudflare.com/workflows/</a>
+A <a href="https://developers.cloudflare.com/workflows/build/workers-api/#declare-workflows-in-exports">Workflow</a> that the Worker exports. The export must be a class that extends <code>WorkflowEntrypoint</code>.
 
 <details>
 
@@ -3560,25 +3571,25 @@ Declares a Workflow defined by this Worker. The export's key must name a class t
 <dl>
 
 <dt><code>events?: ArtifactsEventSubscription[]</code></dt>
-<dd>Events that automatically start this Workflow. Only Artifacts events are currently supported.</dd>
+<dd>The <a href="https://developers.cloudflare.com/artifacts/guides/event-subscriptions/">Artifacts events</a> that start instances of the Workflow.</dd>
 
 <dt><code>name: string</code></dt>
-<dd>The name of the Workflow. It identifies the Workflow's instances and must be unique within the account.</dd>
+<dd>The name of the Workflow.</dd>
 
-<dt><code>limits?: { /** Maximum number of steps a single Workflow instance may run. */ steps?: number; }</code></dt>
-<dd></dd>
+<dt><code>limits?: { /** * The maximum number of * [steps](https://developers.cloudflare.com/workflows/build/workers-api/#workflow-step-limits) * that an instance can run. */ steps?: number; }</code></dt>
+<dd>Limits for instances of the Workflow.</dd>
 
-<dt><code>concurrency?: { /** Maximum number of Workflow instances that can run concurrently. */ limit?: number; }</code></dt>
-<dd></dd>
+<dt><code>concurrency?: { /** * The maximum number of instances that can * [run at the same time](https://developers.cloudflare.com/workflows/build/concurrency-limits/#per-workflow-concurrency-limits). */ limit?: number; }</code></dt>
+<dd>Concurrency settings for the Workflow.</dd>
 
 <dt><code>schedules?: string | string[]</code></dt>
-<dd>Cron schedule(s) that automatically trigger Workflow instances.</dd>
+<dd><a href="https://developers.cloudflare.com/workflows/build/trigger-workflows/#schedule-a-workflow-directly">Cron schedules</a> that start instances of the Workflow.</dd>
 
-<dt><code>defaultRetention?: { /** How long to retain instances that completed successfully or were terminated. */ successRetention?: number | string; /** How long to retain errored instances. */ errorRetention?: number | string; }</code></dt>
-<dd>Default retention for instances of this Workflow, applied when an instance does not set its own retention. Accepts milliseconds or a duration string such as <code>"3 days"</code>.</dd>
+<dt><code>defaultRetention?: { /** * The retention period for instances that completed successfully or were * terminated. */ successRetention?: number | string; /** The retention period for instances that errored. */ errorRetention?: number | string; }</code></dt>
+<dd>The <a href="https://developers.cloudflare.com/workflows/build/workers-api/#default-instance-retention">default retention</a> for instances of the Workflow, used when an instance does not set its own. Values are milliseconds or a duration string, such as <code>"3 days"</code>.</dd>
 
 <dt><code>jurisdiction?: (typeof WORKFLOW_JURISDICTIONS)[number]</code></dt>
-<dd>Jurisdiction that the Workflow's instances run and store their data in. It is set when the Workflow is created and cannot be changed afterwards.</dd></dl></details>
+<dd>The <a href="https://developers.cloudflare.com/workflows/reference/data-location/">jurisdiction</a> that the Workflow's instances run and store data in. It cannot be changed after the Workflow is created.</dd></dl></details>
 
 
 
@@ -3594,7 +3605,7 @@ Declares a Workflow defined by this Worker. The export's key must name a class t
 
 <code>name: string</code>
 
-The name of the Workflow. It identifies the Workflow's instances and must be unique within the account.
+The name of the Workflow.
 
 </details>
 
@@ -3606,9 +3617,9 @@ The name of the Workflow. It identifies the Workflow's instances and must be uni
 
 <code>limits</code>Optional<a href="#config-reference-exports-exports-workflow-default-limits">Link to limits</a>
 
-<code>limits?: { /** Maximum number of steps a single Workflow instance may run. */ steps?: number; }</code>
+<code>limits?: { /** * The maximum number of * [steps](https://developers.cloudflare.com/workflows/build/workers-api/#workflow-step-limits) * that an instance can run. */ steps?: number; }</code>
 
-The type definition does not include a description.
+Limits for instances of the Workflow.
 
 </details>
 
@@ -3622,7 +3633,7 @@ The type definition does not include a description.
 
 <code>steps?: number</code>
 
-Maximum number of steps a single Workflow instance may run.
+The maximum number of <a href="https://developers.cloudflare.com/workflows/build/workers-api/#workflow-step-limits">steps</a> that an instance can run.
 
 </details>
 

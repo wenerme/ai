@@ -19,6 +19,21 @@ image: https://developers.cloudflare.com/cloudflare-one/changelog/access/og.png?
 
 [Subscribe to RSS](https://developers.cloudflare.com/changelog/rss/access.xml)
 
+## 2026-12-09
+
+
+**Make paths public without a standalone Access Bypass app**
+
+You can make a health check or webhook endpoint public without creating a second Access application. Add a public path override to a hostname on your existing self-hosted application. For example, make `app.example.com/health` public while keeping the rest of the application protected.
+
+Matching requests skip Access authentication and policy checks, even if a catch-all Access application would otherwise match. Use an exact pattern such as `/health` for a single path or `/assets/*` for paths under `/assets/`. An exact pattern does not include a trailing slash or any subpaths.
+
+To get started, edit a self-hosted application and go to **Destinations** > **Manage public paths**.
+
+![Manage public paths dialog with /health and /assets/\* listed for app.example.com](https://developers.cloudflare.com/cdn-cgi/image/onerror=redirect,width=600,height=388,format=webp/_astro/public-path-overrides.Bo9i-B2V.png)
+
+For setup and verification steps, refer to [Make specific paths public](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/self-hosted-public-app/#make-specific-paths-public).
+
 ## 2026-11-18
 
 

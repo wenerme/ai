@@ -37,13 +37,13 @@ The following tables cover common public codes. Use the [API schema](https://dev
 | --- | --- |
 | `unauthorized` | The SFU App Secret was not accepted. Check the backend's bearer header and that its secret belongs to the selected app. Correct authorization before retrying. |
 | `not_found` | The SFU app was not found. Check the App ID. For a newly created app, follow the response's propagation guidance before retrying. This code concerns the app, rather than a missing publication. |
-| `decoding_error` | The request could not be decoded or validated. Check JSON and field types. For `datachannels/establish`, this code can also describe a transport setup failure. Check its setup state using the guidance following this table. |
+| `decoding_error` | The request body could not be decoded or validated. Check the JSON and required fields. |
 | `invalid_params` | A field, value, combination, or request limit is invalid. Check the operation's schema and description. Correct the request before retrying. |
 | `payload_too_large` | A `tracks/new` or `/renegotiate` request exceeds the body-size limit. Reduce the request size while preserving complete generated SDP and per-session ordering. |
 
 ### DataChannel transport setup errors
 
-A valid JSON request to `datachannels/establish` can still receive `decoding_error` when transport setup fails. Check that the request targets the intended session and that DataChannel transport has not already been negotiated. Finish any pending offer/answer exchange before another mutation. Do not repeat establish as a connection-state check.
+Use `server-events` as the initial DataChannel name. If `datachannels/establish` returns HTTP `409` with `datachannel_transport_already_established`, transport is already established. Once the endpoint is connected, add application channels with `datachannels/new`. If the setup response was lost mid-negotiation, follow [recovery for the interrupted exchange](https://developers.cloudflare.com/realtime/sfu/concepts/negotiation/#retry-and-reconnect).
 
 Use the [complete message recipe](https://developers.cloudflare.com/realtime/sfu/get-started/connection-patterns/#send-messages-between-two-endpoints) for a new connection, or [add DataChannels to an existing media connection](https://developers.cloudflare.com/realtime/sfu/get-started/connection-patterns/#add-datachannels-to-a-media-connection).
 
@@ -51,7 +51,7 @@ Use the [complete message recipe](https://developers.cloudflare.com/realtime/sfu
 
 | Code | Meaning and next action |
 | --- | --- |
-| `session_error` | With HTTP `425`, complete connection setup. If the PeerConnection has failed or closed, [create a new session](https://developers.cloudflare.com/realtime/sfu/concepts/sessions-tracks/#resource-lifetime) instead. With HTTP `410`, create a new session and reconnect. |
+| `session_error` | With HTTP `425`, finish setup if the endpoint is still connecting. If setup failed, the PeerConnection closed, or inspection returns HTTP `410`, [discard the session ID](https://developers.cloudflare.com/realtime/sfu/concepts/sessions-tracks/#resource-lifetime). Create a replacement only if you need to reconnect. |
 | `invalid_session_description` | SDP cannot be accepted, or the offer/answer order is wrong. Check the generated SDP, transceivers, `mid` values, codec support, and which session expects the answer. Complete the outstanding exchange and serialize later mutations. Do not replay an answer after its exchange has finished. |
 
 HTTP `406` alone does not establish that requests overlapped. Inspect the public error and endpoint state. [Negotiation and session lifecycle](https://developers.cloudflare.com/realtime/sfu/concepts/negotiation/) explains the full exchange boundary and concurrent handlers.
@@ -111,12 +111,14 @@ For endpoint configuration, packet formats, and recovery, follow the [WebSocket 
 
 ## Service errors and retries
 
+If a session inspection returns HTTP `503`, retry with bounded backoff only while the endpoint is connected and you still need the snapshot. If the connection has ended, discard its session ID.
+
 | Code | Meaning and next action |
 | --- | --- |
-| `retryable_transient_error` | The API explicitly identifies a retryable failure. Retry the failed operation with bounded backoff through the session's ordering mechanism. Preserve successful results from other operations. |
-| `temporarily_unavailable_error` | The service is temporarily unavailable. Wait before another attempt. Retain successful allocations and reconcile an uncertain mutation outcome before repeating resource creation. |
+| `retryable_transient_error` | A temporary failure interrupted the request. For mutations, follow the recovery steps for that operation before retrying. |
+| `temporarily_unavailable_error` | The service is temporarily unavailable. For an interrupted mutation, follow recovery for that operation before repeating the request. |
 | `transport_unavailable_error` | Media transport setup could not complete. A later attempt may succeed. Bound retries and check whether the session is still usable before continuing. |
-| `backend_error` | The service could not obtain or supply a required result. Retain resource state and sanitized diagnostic context. Inspect unresolved operations before starting another mutation. |
+| `backend_error` | The service could not supply a required result. Preserve successful items and follow recovery for the interrupted operation before starting another mutation. |
 | `internal_error` | The API could not classify the failure more specifically. Check operation inputs and current session/resource state. Preserve diagnostics. This code does not prescribe automatic resource recreation. |
 
 Retry failed items individually instead of repeating a partially successful creation batch. A timeout with no response leaves the result uncertain. Follow [retry and reconnect guidance](https://developers.cloudflare.com/realtime/sfu/concepts/negotiation/#retry-and-reconnect), and retain [diagnostic context](https://developers.cloudflare.com/realtime/sfu/observability/#record-useful-context) for persistent failures.
@@ -130,5 +132,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/realtime/sfu/observability/error-codes/#page","headline":"Error codes","description":"Look up public Realtime SFU API errors and find the next action for request, session, media, DataChannel, or adapter failures.","url":"https://developers.cloudflare.com/realtime/sfu/observability/error-codes/","inLanguage":"en","image":"https://developers.cloudflare.com/realtime/sfu/observability/error-codes/og.png?v=fc4833b6a85814e6","dateModified":"2026-11-13","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/realtime/sfu/observability/error-codes/#page","headline":"Error codes","description":"Look up public Realtime SFU API errors and find the next action for request, session, media, DataChannel, or adapter failures.","url":"https://developers.cloudflare.com/realtime/sfu/observability/error-codes/","inLanguage":"en","image":"https://developers.cloudflare.com/realtime/sfu/observability/error-codes/og.png?v=fc4833b6a85814e6","dateModified":"2026-12-09","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

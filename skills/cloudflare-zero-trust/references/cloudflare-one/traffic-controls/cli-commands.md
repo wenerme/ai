@@ -51,7 +51,7 @@ cf zero-trust gateway rules create [options]
   Specify the rule description.
 - `--device-posture` `string` default:
 
-  Specify the wirefilter expression used for device posture check. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
+  Specify the wirefilter expression used for device posture check. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. Reference a device-posture-section policy profile with expand("\<profile\_id>"). The profile must belong to the same account and support the rule's filters.
 - `--enabled` `boolean` default: false
 
   Specify whether the rule is enabled.
@@ -60,12 +60,12 @@ cf zero-trust gateway rules create [options]
 - `--filters` `string` Specify the protocol or layer to evaluate the traffic, identity, and device posture expressions. Can only contain a single value.
 - `--identity` `string` default:
 
-  Specify the wirefilter expression used for identity matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
+  Specify the wirefilter expression used for identity matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. Reference an identity-section policy profile with expand("\<profile\_id>"). The profile must belong to the same account and support the rule's filters.
 - `--name` `string` required
 
   Specify the rule name.
 - `--precedence` `number` Set the order of your rules. Lower values indicate higher precedence. At each processing phase, evaluate applicable rules in ascending order of this value. Refer to [Order of enforcement](http://developers.cloudflare.com/learning-paths/secure-internet-traffic/understand-policies/order-of-enforcement/#manage-precedence-with-terraform) to manage precedence via Terraform.
-- `--rule-settings-add-headers` `string` Add custom headers to allowed requests as key-value pairs. Use header names as keys that map to arrays of header values. Header values may contain `@{selector.name}` variable references that are interpolated at the edge. Use `@@{` to escape a literal `@{`. A maximum of 20 header operations (add + set + delete) is allowed per policy. Each header name may not exceed 256 bytes and each header value may not exceed 4 KB. Settable only for `http` rules with the action set to `allow`. Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": \[string]}.
+- `--rule-settings-add-headers` `string` Add custom headers to allowed requests as key-value pairs. Use header names as keys that map to arrays of header values. Header values may contain `@{selector.name}` variable references that are interpolated at the edge. Use `@@{` to escape a literal `@{`. A maximum of 20 header operations (add + set + delete) is allowed per policy. Each header name may not exceed 256 bytes and each header value may not exceed 4 KB. Settable only for `http` rules with the action set to `allow`. Provide as a JSON object. Shape: {"\<key>": \[string]}.
 - `--rule-settings-allow-child-bypass` `boolean` Set to enable MSP children to bypass this rule. Only parent MSP accounts can set this. this rule. Settable for all types of rules.
 - `--rule-settings-biso-admin-controls-copy` `"enabled" | "disabled" | "remote_only"` Configure copy behavior. If set to remote\_only, users cannot copy isolated content from the remote browser to the local clipboard. If this field is absent, copying remains enabled. Applies only when version == "v2".
 - `--rule-settings-biso-admin-controls-dcp` `boolean` Set to false to enable copy-pasting. Only applies when `version == "v1"`.
@@ -88,8 +88,8 @@ cf zero-trust gateway rules create [options]
 - `--rule-settings-check-session-duration` `string` Sets the required session freshness threshold. The API returns a normalized version of this value.
 - `--rule-settings-check-session-enforce` `boolean` Enable session enforcement.
 - `--rule-settings-delete-headers` `string` Remove headers from allowed requests by name. A maximum of 20 header operations (add + set + delete) is allowed per policy. Each header name may not exceed 256 bytes. Settable only for `http` rules with the action set to `allow`.
-- `--rule-settings-dns-resolvers-ipv4` `string` The rule\_settings.dns\_resolvers.ipv4 field. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"ip": string, "port"?: number, "route\_through\_private\_network"?: boolean, "vnet\_id"?: string}]. ? marks optional keys.
-- `--rule-settings-dns-resolvers-ipv6` `string` The rule\_settings.dns\_resolvers.ipv6 field. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"ip": string, "port"?: number, "route\_through\_private\_network"?: boolean, "vnet\_id"?: string}]. ? marks optional keys.
+- `--rule-settings-dns-resolvers-ipv4` `string` The rule\_settings.dns\_resolvers.ipv4 field. Provide as a JSON array of objects. Shape: \[{"ip": string, "port"?: number, "route\_through\_private\_network"?: boolean, "vnet\_id"?: string}]. ? marks optional keys.
+- `--rule-settings-dns-resolvers-ipv6` `string` The rule\_settings.dns\_resolvers.ipv6 field. Provide as a JSON array of objects. Shape: \[{"ip": string, "port"?: number, "route\_through\_private\_network"?: boolean, "vnet\_id"?: string}]. ? marks optional keys.
 - `--rule-settings-egress-ipv4` `string` Specify the IPv4 address to use for egress.
 - `--rule-settings-egress-ipv4-fallback` `string` Specify the fallback IPv4 address to use for egress when the primary IPv4 fails. Set '0.0.0.0' to indicate local egress via WARP IPs.
 - `--rule-settings-egress-ipv6` `string` Specify the IPv6 range to use for egress.
@@ -115,7 +115,7 @@ cf zero-trust gateway rules create [options]
 - `--rule-settings-resolve-dns-internally-fallback` `"none" | "public_dns"` Specify the fallback behavior to apply when the internal DNS response code differs from 'NOERROR' or when the response data contains only CNAME records for 'A' or 'AAAA' queries.
 - `--rule-settings-resolve-dns-internally-view-id` `string` Specify the internal DNS view identifier to pass to the internal DNS service.
 - `--rule-settings-resolve-dns-through-cloudflare` `boolean` Enable to send queries that match the policy to Cloudflare's default 1.1.1.1 DNS resolver. Cannot set when 'dns\_resolvers' specified or 'resolve\_dns\_internally' is set. Only valid when a rule's action set to 'resolve'. Settable only for `dns_resolver` rules.
-- `--rule-settings-set-headers` `string` Replace existing headers on allowed requests with the specified key-value pairs. If a header does not exist, it is added. Header values may contain `@{selector.name}` variable references that are interpolated at the edge. Use `@@{` to escape a literal `@{`. A maximum of 20 header operations (add + set + delete) is allowed per policy. Each header name may not exceed 256 bytes and each header value may not exceed 4 KB. Settable only for `http` rules with the action set to `allow`. Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": \[string]}.
+- `--rule-settings-set-headers` `string` Replace existing headers on allowed requests with the specified key-value pairs. If a header does not exist, it is added. Header values may contain `@{selector.name}` variable references that are interpolated at the edge. Use `@@{` to escape a literal `@{`. A maximum of 20 header operations (add + set + delete) is allowed per policy. Each header name may not exceed 256 bytes and each header value may not exceed 4 KB. Settable only for `http` rules with the action set to `allow`. Provide as a JSON object. Shape: {"\<key>": \[string]}.
 - `--rule-settings-untrusted-cert-action` `"pass_through" | "block" | "error"` Defines the action performed when an untrusted certificate seen. The default action an error with HTTP code 526.
 - `--schedule-fri` `string` Specify the time intervals when the rule is active on Fridays, in the increasing order from 00:00-24:00. If this parameter omitted, the rule is deactivated on Fridays. API returns a formatted version of this string, which may cause Terraform drift if a unformatted value is used.
 - `--schedule-mon` `string` Specify the time intervals when the rule is active on Mondays, in the increasing order from 00:00-24:00(capped at maximum of 6 time splits). If this parameter omitted, the rule is deactivated on Mondays. API returns a formatted version of this string, which may cause Terraform drift if a unformatted value is used.
@@ -127,7 +127,7 @@ cf zero-trust gateway rules create [options]
 - `--schedule-wed` `string` Specify the time intervals when the rule is active on Wednesdays, in the increasing order from 00:00-24:00. If this parameter omitted, the rule is deactivated on Wednesdays. API returns a formatted version of this string, which may cause Terraform drift if a unformatted value is used.
 - `--traffic` `string` default:
 
-  Specify the wirefilter expression used for traffic matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
+  Specify the wirefilter expression used for traffic matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. Reference a traffic-section policy profile with expand("\<profile\_id>"). The profile must belong to the same account and support the rule's filters.
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -224,17 +224,17 @@ cf zero-trust gateway rules update <rule-id> [options]
 
   Specify the action to perform when the associated traffic, identity, and device posture expressions either absent or evaluate to `true`.
 - `--description` `string` Specify the rule description.
-- `--device-posture` `string` Specify the wirefilter expression used for device posture check. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
+- `--device-posture` `string` Specify the wirefilter expression used for device posture check. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. Reference a device-posture-section policy profile with expand("\<profile\_id>"). The profile must belong to the same account and support the rule's filters.
 - `--enabled` `boolean` Specify whether the rule is enabled.
 - `--expiration-duration` `number` Defines the default duration a policy active in minutes. Must set in order to use the `reset_expiration` endpoint on this rule.
 - `--expiration-expires-at` `string` The expiration.expires\_at field
 - `--filters` `string` Specify the protocol or layer to evaluate the traffic, identity, and device posture expressions. Can only contain a single value.
-- `--identity` `string` Specify the wirefilter expression used for identity matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
+- `--identity` `string` Specify the wirefilter expression used for identity matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. Reference an identity-section policy profile with expand("\<profile\_id>"). The profile must belong to the same account and support the rule's filters.
 - `--name` `string` required
 
   Specify the rule name.
 - `--precedence` `number` Set the order of your rules. Lower values indicate higher precedence. At each processing phase, evaluate applicable rules in ascending order of this value. Refer to [Order of enforcement](http://developers.cloudflare.com/learning-paths/secure-internet-traffic/understand-policies/order-of-enforcement/#manage-precedence-with-terraform) to manage precedence via Terraform.
-- `--rule-settings-add-headers` `string` Add custom headers to allowed requests as key-value pairs. Use header names as keys that map to arrays of header values. Header values may contain `@{selector.name}` variable references that are interpolated at the edge. Use `@@{` to escape a literal `@{`. A maximum of 20 header operations (add + set + delete) is allowed per policy. Each header name may not exceed 256 bytes and each header value may not exceed 4 KB. Settable only for `http` rules with the action set to `allow`. Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": \[string]}.
+- `--rule-settings-add-headers` `string` Add custom headers to allowed requests as key-value pairs. Use header names as keys that map to arrays of header values. Header values may contain `@{selector.name}` variable references that are interpolated at the edge. Use `@@{` to escape a literal `@{`. A maximum of 20 header operations (add + set + delete) is allowed per policy. Each header name may not exceed 256 bytes and each header value may not exceed 4 KB. Settable only for `http` rules with the action set to `allow`. Provide as a JSON object. Shape: {"\<key>": \[string]}.
 - `--rule-settings-allow-child-bypass` `boolean` Set to enable MSP children to bypass this rule. Only parent MSP accounts can set this. this rule. Settable for all types of rules.
 - `--rule-settings-biso-admin-controls-copy` `"enabled" | "disabled" | "remote_only"` Configure copy behavior. If set to remote\_only, users cannot copy isolated content from the remote browser to the local clipboard. If this field is absent, copying remains enabled. Applies only when version == "v2".
 - `--rule-settings-biso-admin-controls-dcp` `boolean` Set to false to enable copy-pasting. Only applies when `version == "v1"`.
@@ -257,8 +257,8 @@ cf zero-trust gateway rules update <rule-id> [options]
 - `--rule-settings-check-session-duration` `string` Sets the required session freshness threshold. The API returns a normalized version of this value.
 - `--rule-settings-check-session-enforce` `boolean` Enable session enforcement.
 - `--rule-settings-delete-headers` `string` Remove headers from allowed requests by name. A maximum of 20 header operations (add + set + delete) is allowed per policy. Each header name may not exceed 256 bytes. Settable only for `http` rules with the action set to `allow`.
-- `--rule-settings-dns-resolvers-ipv4` `string` The rule\_settings.dns\_resolvers.ipv4 field. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"ip": string, "port"?: number, "route\_through\_private\_network"?: boolean, "vnet\_id"?: string}]. ? marks optional keys.
-- `--rule-settings-dns-resolvers-ipv6` `string` The rule\_settings.dns\_resolvers.ipv6 field. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"ip": string, "port"?: number, "route\_through\_private\_network"?: boolean, "vnet\_id"?: string}]. ? marks optional keys.
+- `--rule-settings-dns-resolvers-ipv4` `string` The rule\_settings.dns\_resolvers.ipv4 field. Provide as a JSON array of objects. Shape: \[{"ip": string, "port"?: number, "route\_through\_private\_network"?: boolean, "vnet\_id"?: string}]. ? marks optional keys.
+- `--rule-settings-dns-resolvers-ipv6` `string` The rule\_settings.dns\_resolvers.ipv6 field. Provide as a JSON array of objects. Shape: \[{"ip": string, "port"?: number, "route\_through\_private\_network"?: boolean, "vnet\_id"?: string}]. ? marks optional keys.
 - `--rule-settings-egress-ipv4` `string` Specify the IPv4 address to use for egress.
 - `--rule-settings-egress-ipv4-fallback` `string` Specify the fallback IPv4 address to use for egress when the primary IPv4 fails. Set '0.0.0.0' to indicate local egress via WARP IPs.
 - `--rule-settings-egress-ipv6` `string` Specify the IPv6 range to use for egress.
@@ -284,7 +284,7 @@ cf zero-trust gateway rules update <rule-id> [options]
 - `--rule-settings-resolve-dns-internally-fallback` `"none" | "public_dns"` Specify the fallback behavior to apply when the internal DNS response code differs from 'NOERROR' or when the response data contains only CNAME records for 'A' or 'AAAA' queries.
 - `--rule-settings-resolve-dns-internally-view-id` `string` Specify the internal DNS view identifier to pass to the internal DNS service.
 - `--rule-settings-resolve-dns-through-cloudflare` `boolean` Enable to send queries that match the policy to Cloudflare's default 1.1.1.1 DNS resolver. Cannot set when 'dns\_resolvers' specified or 'resolve\_dns\_internally' is set. Only valid when a rule's action set to 'resolve'. Settable only for `dns_resolver` rules.
-- `--rule-settings-set-headers` `string` Replace existing headers on allowed requests with the specified key-value pairs. If a header does not exist, it is added. Header values may contain `@{selector.name}` variable references that are interpolated at the edge. Use `@@{` to escape a literal `@{`. A maximum of 20 header operations (add + set + delete) is allowed per policy. Each header name may not exceed 256 bytes and each header value may not exceed 4 KB. Settable only for `http` rules with the action set to `allow`. Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": \[string]}.
+- `--rule-settings-set-headers` `string` Replace existing headers on allowed requests with the specified key-value pairs. If a header does not exist, it is added. Header values may contain `@{selector.name}` variable references that are interpolated at the edge. Use `@@{` to escape a literal `@{`. A maximum of 20 header operations (add + set + delete) is allowed per policy. Each header name may not exceed 256 bytes and each header value may not exceed 4 KB. Settable only for `http` rules with the action set to `allow`. Provide as a JSON object. Shape: {"\<key>": \[string]}.
 - `--rule-settings-untrusted-cert-action` `"pass_through" | "block" | "error"` Defines the action performed when an untrusted certificate seen. The default action an error with HTTP code 526.
 - `--schedule-fri` `string` Specify the time intervals when the rule is active on Fridays, in the increasing order from 00:00-24:00. If this parameter omitted, the rule is deactivated on Fridays. API returns a formatted version of this string, which may cause Terraform drift if a unformatted value is used.
 - `--schedule-mon` `string` Specify the time intervals when the rule is active on Mondays, in the increasing order from 00:00-24:00(capped at maximum of 6 time splits). If this parameter omitted, the rule is deactivated on Mondays. API returns a formatted version of this string, which may cause Terraform drift if a unformatted value is used.
@@ -294,7 +294,7 @@ cf zero-trust gateway rules update <rule-id> [options]
 - `--schedule-time-zone` `string` Specify the time zone for rule evaluation. When a [valid time zone city name](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones#List) is provided, Gateway always uses the current time for that time zone. When this parameter is omitted, Gateway uses the time zone determined from the user's IP address. Colo time zone is used when the user's IP address does not resolve to a location.
 - `--schedule-tue` `string` Specify the time intervals when the rule is active on Tuesdays, in the increasing order from 00:00-24:00. If this parameter omitted, the rule is deactivated on Tuesdays. API returns a formatted version of this string, which may cause Terraform drift if a unformatted value is used.
 - `--schedule-wed` `string` Specify the time intervals when the rule is active on Wednesdays, in the increasing order from 00:00-24:00. If this parameter omitted, the rule is deactivated on Wednesdays. API returns a formatted version of this string, which may cause Terraform drift if a unformatted value is used.
-- `--traffic` `string` Specify the wirefilter expression used for traffic matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
+- `--traffic` `string` Specify the wirefilter expression used for traffic matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. Reference a traffic-section policy profile with expand("\<profile\_id>"). The profile must belong to the same account and support the rule's filters.
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -313,7 +313,7 @@ cf zero-trust gateway lists create [options]
 ```
 
 - `--description` `string` Provide the list description.
-- `--items` `string` Add items to the list. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"description"?: string, "value"?: string}]. ? marks optional keys.
+- `--items` `string` Add items to the list. Provide as a JSON array of objects. Shape: \[{"description"?: string, "value"?: string}]. ? marks optional keys.
 - `--name` `string` required
 
   Specify the list name.
@@ -354,7 +354,7 @@ cf zero-trust gateway lists edit <list-id> [options]
 - `<LIST-ID>` `string` required
 
   Identify the API resource with a UUID.
-- `--append` `string` Add items to the list. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"description"?: string, "value"?: string}]. ? marks optional keys.
+- `--append` `string` Add items to the list. Provide as a JSON array of objects. Shape: \[{"description"?: string, "value"?: string}]. ? marks optional keys.
 - `--remove` `string` Lists of item values you want to remove.
 - `--dry-run` `boolean` default: false
 
@@ -432,7 +432,7 @@ cf zero-trust gateway lists update <list-id> [options]
 
   Identify the API resource with a UUID.
 - `--description` `string` Provide the list description.
-- `--items` `string` Add items to the list. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"description"?: string, "value"?: string}]. ? marks optional keys.
+- `--items` `string` Add items to the list. Provide as a JSON array of objects. Shape: \[{"description"?: string, "value"?: string}]. ? marks optional keys.
 - `--name` `string` required
 
   Specify the list name.
@@ -464,19 +464,19 @@ cf zero-trust gateway locations create [options]
 
   Indicate whether the location must resolve EDNS queries.
 - `--endpoints-doh-enabled` `boolean` Indicate whether the DOH endpoint is enabled for this location.
-- `--endpoints-doh-networks` `string` Specify the list of allowed source IP network ranges for this endpoint. When the list is empty, the endpoint allows all source IPs. The list takes effect only if the endpoint is enabled for this location. Provide as a JSON array of objects, null, or @path/to/file.json. Shape: \[{"network": string}].
+- `--endpoints-doh-networks` `string` Specify the list of allowed source IP network ranges for this endpoint. When the list is empty, the endpoint allows all source IPs. The list takes effect only if the endpoint is enabled for this location. Provide as a JSON array of objects or null. Shape: \[{"network": string}].
 - `--endpoints-doh-require-token` `boolean` Specify whether the DOH endpoint requires user identity authentication.
 - `--endpoints-dot-enabled` `boolean` Indicate whether the DOT endpoint is enabled for this location.
-- `--endpoints-dot-networks` `string` Specify the list of allowed source IP network ranges for this endpoint. When the list is empty, the endpoint allows all source IPs. The list takes effect only if the endpoint is enabled for this location. Provide as a JSON array of objects, null, or @path/to/file.json. Shape: \[{"network": string}].
+- `--endpoints-dot-networks` `string` Specify the list of allowed source IP network ranges for this endpoint. When the list is empty, the endpoint allows all source IPs. The list takes effect only if the endpoint is enabled for this location. Provide as a JSON array of objects or null. Shape: \[{"network": string}].
 - `--endpoints-ipv4-enabled` `boolean` Indicate whether the IPv4 endpoint is enabled for this location.
 - `--endpoints-ipv6-enabled` `boolean` Indicate whether the IPV6 endpoint is enabled for this location.
-- `--endpoints-ipv6-networks` `string` Specify the list of allowed source IPv6 network ranges for this endpoint. When the list is empty, the endpoint allows all source IPs. The list takes effect only if the endpoint is enabled for this location. Provide as a JSON array of objects, null, or @path/to/file.json. Shape: \[{"network": string}].
+- `--endpoints-ipv6-networks` `string` Specify the list of allowed source IPv6 network ranges for this endpoint. When the list is empty, the endpoint allows all source IPs. The list takes effect only if the endpoint is enabled for this location. Provide as a JSON array of objects or null. Shape: \[{"network": string}].
 - `--max-ttl-mode` `"inherit" | "override" | "disabled"` `inherit` uses the account `max_ttl_secs`. `override` uses this location's `ttl_secs`. `disabled` leaves returned TTLs unchanged.
 - `--max-ttl-ttl-secs` `number` Location-specific cap on DNS response TTLs, in seconds. Required when `mode` is `override`. Must be omitted when `mode` is `inherit` or `disabled`.
 - `--name` `string` required
 
   Specify the location name.
-- `--networks` `string` Specify the list of network ranges from which requests at this location originate. The list takes effect only if it is non-empty and the IPv4 endpoint is enabled for this location. Provide as a JSON array of objects, null, or @path/to/file.json. Shape: \[{"network": string}].
+- `--networks` `string` Specify the list of network ranges from which requests at this location originate. The list takes effect only if it is non-empty and the IPv4 endpoint is enabled for this location. Provide as a JSON array of objects or null. Shape: \[{"network": string}].
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -558,19 +558,19 @@ cf zero-trust gateway locations update <location-id> [options]
 - `--dns-destination-ips-id` `string` Specify the identifier of the pair of IPv4 addresses assigned to this location. When creating a location, if this field is absent or set to null, the pair of shared IPv4 addresses (0e4a32c6-6fb8-4858-9296-98f51631e8e6) is auto-assigned. When updating a location, if this field is absent or set to null, the pre-assigned pair remains unchanged.
 - `--ecs-support` `boolean` Indicate whether the location must resolve EDNS queries.
 - `--endpoints-doh-enabled` `boolean` Indicate whether the DOH endpoint is enabled for this location.
-- `--endpoints-doh-networks` `string` Specify the list of allowed source IP network ranges for this endpoint. When the list is empty, the endpoint allows all source IPs. The list takes effect only if the endpoint is enabled for this location. Provide as a JSON array of objects, null, or @path/to/file.json. Shape: \[{"network": string}].
+- `--endpoints-doh-networks` `string` Specify the list of allowed source IP network ranges for this endpoint. When the list is empty, the endpoint allows all source IPs. The list takes effect only if the endpoint is enabled for this location. Provide as a JSON array of objects or null. Shape: \[{"network": string}].
 - `--endpoints-doh-require-token` `boolean` Specify whether the DOH endpoint requires user identity authentication.
 - `--endpoints-dot-enabled` `boolean` Indicate whether the DOT endpoint is enabled for this location.
-- `--endpoints-dot-networks` `string` Specify the list of allowed source IP network ranges for this endpoint. When the list is empty, the endpoint allows all source IPs. The list takes effect only if the endpoint is enabled for this location. Provide as a JSON array of objects, null, or @path/to/file.json. Shape: \[{"network": string}].
+- `--endpoints-dot-networks` `string` Specify the list of allowed source IP network ranges for this endpoint. When the list is empty, the endpoint allows all source IPs. The list takes effect only if the endpoint is enabled for this location. Provide as a JSON array of objects or null. Shape: \[{"network": string}].
 - `--endpoints-ipv4-enabled` `boolean` Indicate whether the IPv4 endpoint is enabled for this location.
 - `--endpoints-ipv6-enabled` `boolean` Indicate whether the IPV6 endpoint is enabled for this location.
-- `--endpoints-ipv6-networks` `string` Specify the list of allowed source IPv6 network ranges for this endpoint. When the list is empty, the endpoint allows all source IPs. The list takes effect only if the endpoint is enabled for this location. Provide as a JSON array of objects, null, or @path/to/file.json. Shape: \[{"network": string}].
+- `--endpoints-ipv6-networks` `string` Specify the list of allowed source IPv6 network ranges for this endpoint. When the list is empty, the endpoint allows all source IPs. The list takes effect only if the endpoint is enabled for this location. Provide as a JSON array of objects or null. Shape: \[{"network": string}].
 - `--max-ttl-mode` `"inherit" | "override" | "disabled"` `inherit` uses the account `max_ttl_secs`. `override` uses this location's `ttl_secs`. `disabled` leaves returned TTLs unchanged.
 - `--max-ttl-ttl-secs` `number` Location-specific cap on DNS response TTLs, in seconds. Required when `mode` is `override`. Must be omitted when `mode` is `inherit` or `disabled`.
 - `--name` `string` required
 
   Specify the location name.
-- `--networks` `string` Specify the list of network ranges from which requests at this location originate. The list takes effect only if it is non-empty and the IPv4 endpoint is enabled for this location. Provide as a JSON array of objects, null, or @path/to/file.json. Shape: \[{"network": string}].
+- `--networks` `string` Specify the list of network ranges from which requests at this location originate. The list takes effect only if it is non-empty and the IPv4 endpoint is enabled for this location. Provide as a JSON array of objects or null. Shape: \[{"network": string}].
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -922,7 +922,7 @@ cf zero-trust gateway configurations edit [options]
 - `--settings-inspection-mode` `"static" | "dynamic"` Define the proxy inspection mode. 1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443). 2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.
 - `--settings-max-ttl-secs` `number` Account-level cap on DNS response TTLs, in seconds. Gateway rewrites DNS responses so returned record TTLs do not exceed this value. Null means no cap. Each DNS location can inherit, override, or disable it through the location `max_ttl` setting.
 - `--settings-protocol-detection-enabled` `boolean` Specify whether to detect protocols from the initial bytes of client traffic.
-- `--settings-regions` `string` Specify per-region TLS interception and certificate settings for Gateway, keyed by Data Localization Suite region key. Relies on the Zero Trust account region setting ( `GET`/ `PUT /accounts/{account_id}/zerotrust/region`) - the account must select a region before Gateway applies these settings for it. Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": {...}}.
+- `--settings-regions` `string` Specify per-region TLS interception and certificate settings for Gateway, keyed by Data Localization Suite region key. Relies on the Zero Trust account region setting ( `GET`/ `PUT /accounts/{account_id}/zerotrust/region`) - the account must select a region before Gateway applies these settings for it. Provide as a JSON object. Shape: {"\<key>": {...}}.
 - `--settings-sandbox-enabled` `boolean` Specify whether to enable the sandbox.
 - `--settings-sandbox-fallback-action` `"allow" | "block"` Specify the action to take when the system cannot scan the file.
 - `--settings-tls-decrypt-enabled` `boolean` Specify whether to inspect encrypted HTTP traffic.
@@ -983,7 +983,7 @@ cf zero-trust gateway configurations update [options]
 - `--settings-inspection-mode` `"static" | "dynamic"` Define the proxy inspection mode. 1. static: Gateway applies static inspection to HTTP on TCP(80). With TLS decryption on, Gateway inspects HTTPS traffic on TCP(443) and UDP(443). 2. dynamic: Gateway applies protocol detection to inspect HTTP and HTTPS traffic on any port. TLS decryption must remain on to inspect HTTPS traffic.
 - `--settings-max-ttl-secs` `number` Account-level cap on DNS response TTLs, in seconds. Gateway rewrites DNS responses so returned record TTLs do not exceed this value. Null means no cap. Each DNS location can inherit, override, or disable it through the location `max_ttl` setting.
 - `--settings-protocol-detection-enabled` `boolean` Specify whether to detect protocols from the initial bytes of client traffic.
-- `--settings-regions` `string` Specify per-region TLS interception and certificate settings for Gateway, keyed by Data Localization Suite region key. Relies on the Zero Trust account region setting ( `GET`/ `PUT /accounts/{account_id}/zerotrust/region`) - the account must select a region before Gateway applies these settings for it. Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": {...}}.
+- `--settings-regions` `string` Specify per-region TLS interception and certificate settings for Gateway, keyed by Data Localization Suite region key. Relies on the Zero Trust account region setting ( `GET`/ `PUT /accounts/{account_id}/zerotrust/region`) - the account must select a region before Gateway applies these settings for it. Provide as a JSON object. Shape: {"\<key>": {...}}.
 - `--settings-sandbox-enabled` `boolean` Specify whether to enable the sandbox.
 - `--settings-sandbox-fallback-action` `"allow" | "block"` Specify the action to take when the system cannot scan the file.
 - `--settings-tls-decrypt-enabled` `boolean` Specify whether to inspect encrypted HTTP traffic.

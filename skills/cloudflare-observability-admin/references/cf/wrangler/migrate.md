@@ -19,10 +19,6 @@ image: https://developers.cloudflare.com/cf/wrangler/migrate/og.png?v=28973f624b
 
 `cf migrate` converts a Wrangler configuration file to `cloudflare.config.ts` and adds `cf` to your project. It handles most of the conversion, then lists the items that you finish by hand. This page covers the whole migration: preview, run, resolve follow-up items, finish the project, validate, and deploy.
 
-Release candidate
-
-`cf` 1.0 is in release candidate. The configuration format, Build Output, and the commands that develop and deploy projects are stable. A small number of less commonly used API commands can still change before 1.0.
-
 The examples on this page migrate `orders-api`, a Worker with a D1 database, a queue, a cron trigger, a route, and a Durable Object:
 
 ```jsonc
@@ -158,15 +154,15 @@ To adopt the Vite bundler in a plain Worker project that does not use a framewor
 npmyarnpnpm
 
 ```
-npm i -D vite @cloudflare/vite-plugin@rc
+npm i -D vite @cloudflare/vite-plugin@2
 ```
 
 ```
-yarn add -D vite @cloudflare/vite-plugin@rc
+yarn add -D vite @cloudflare/vite-plugin@2
 ```
 
 ```
-pnpm add -D vite @cloudflare/vite-plugin@rc
+pnpm add -D vite @cloudflare/vite-plugin@2
 ```
 
 Then create `vite.config.ts`:
@@ -182,7 +178,7 @@ export default defineConfig({
 });
 ```
 
-If the project already uses the Cloudflare Vite plugin, install `@cloudflare/vite-plugin@rc` in the same way. Version 2.0 reads `cloudflare.config.ts` and has no `configPath` option. Remove `configPath` if `vite.config.ts` passes it to `cloudflare()`. `cf` supports the latest release of the Cloudflare Vite plugin 2.0.
+If the project already uses the Cloudflare Vite plugin, install `@cloudflare/vite-plugin@2` in the same way. Version 2.0 reads `cloudflare.config.ts` and has no `configPath` option. Remove `configPath` if `vite.config.ts` passes it to `cloudflare()`. `cf` supports the latest release of the Cloudflare Vite plugin 2.0.
 
 ## Run the migration
 
@@ -359,6 +355,8 @@ cf build --mode staging
 cf deploy --mode staging
 ```
 
+`cf` does not use `CLOUDFLARE_ENV` to select a mode. If your scripts or CI set `CLOUDFLARE_ENV=staging` for Wrangler, pass `--mode staging` to each `cf` command that needs that mode. Setting `CLOUDFLARE_ENV` alone leaves the command's default mode unchanged.
+
 A required item that applies to the top-level configuration appears again for each environment that inherits it.
 
 Without `--mode`, the Wrangler bundler uses the `default` branch. The Vite bundler uses the `development` mode for `cf dev` and `production` for `cf build` and `cf deploy`. With the Vite bundler, an environment named `production` or `development` would be selected without `--mode`, so `cf migrate` marks it as required. Rename that `case`, for example to `"prod"`, and pass the new name with `--mode`.
@@ -426,8 +424,6 @@ export default defineConfig({
 ```
 
 On earlier versions of the Cloudflare Vite plugin, set `build.sourcemap` to `true` to generate source maps.
-
-How `cf migrate` reports source maps can change before 1.0.
 
 ### D1 migrations
 
@@ -670,5 +666,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cf/wrangler/migrate/#page","headline":"Migrate a Wrangler project","description":"Convert a Wrangler project to cf with cf migrate, resolve the follow-up items, and deploy it with cloudflare.config.ts.","url":"https://developers.cloudflare.com/cf/wrangler/migrate/","inLanguage":"en","image":"https://developers.cloudflare.com/cf/wrangler/migrate/og.png?v=28973f624b22bb97","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cf/wrangler/migrate/#page","headline":"Migrate a Wrangler project","description":"Convert a Wrangler project to cf with cf migrate, resolve the follow-up items, and deploy it with cloudflare.config.ts.","url":"https://developers.cloudflare.com/cf/wrangler/migrate/","inLanguage":"en","image":"https://developers.cloudflare.com/cf/wrangler/migrate/og.png?v=28973f624b22bb97","dateModified":"2026-12-09","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

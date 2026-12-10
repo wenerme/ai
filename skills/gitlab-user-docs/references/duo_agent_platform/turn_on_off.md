@@ -5,6 +5,9 @@ Control GitLab Duo Agent Platform availability for groups, projects, and instanc
 - Tier: Premium, Ultimate
 - Offering: GitLab.com, GitLab Self-Managed, GitLab Dedicated
 
+- Group settings layout and options [changed](https://gitlab.com/groups/gitlab-org/-/work_items/23651) in GitLab 19.6 [with a feature flag](../../administration/feature_flags/_index.md) named `duo_group_agent_readiness_settings`. Disabled by default.
+  - [Enabled on GitLab.com, GitLab Self-Managed, and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/work_items/630145) in GitLab 19.7.
+
 GitLab Duo Agent Platform is on by default.
 Agent Platform includes a [set of features](_index.md).
 
@@ -24,6 +27,8 @@ To configure tool governance for Agent Platform, see [agent tool governance](../
 - Tier: [Free](../../subscriptions/gitlab_credits.md#for-the-free-tier), Premium, Ultimate
 
 - Available on the Free tier on GitLab.com with GitLab Credits in GitLab 18.10.
+- For top-level groups, the  checkbox [renamed](https://gitlab.com/groups/gitlab-org/-/work_items/23651) to  in GitLab 19.6 [with a feature flag](../../administration/feature_flags/_index.md) named `duo_group_agent_readiness_settings`. Disabled by default.
+  - [Enabled on GitLab.com](https://gitlab.com/gitlab-org/gitlab/-/work_items/630145) in GitLab 19.7.
 
 Prerequisites:
 
@@ -34,16 +39,12 @@ To turn Agent Platform on or off for a top-level group:
 1. In the top bar, select **Search or go to** and find your top-level group.
 1. Select **Settings** > **GitLab Duo**.
 1. Select **Change configuration**.
-1. Under **GitLab Duo Agent Platform**, select or clear the **Turn on GitLab Duo Agentic Chat, agents, and flows** checkbox.
+1. Under , turn the  toggle on or off.
 1. Select **Save changes**.
 
 Agent Platform availability changes for all subgroups and projects.
 
-When Agent Platform is turned off, the following features are hidden:
-
-- Related settings for flows and
-  [foundational agents](agents/foundational_agents/_index.md#turn-foundational-agents-on-or-off).
-- The AI Catalog.
+When Agent Platform is turned off, agents and flows cannot run in the group, and the AI Catalog is hidden.
 
 ### On GitLab Self-Managed
 
@@ -92,7 +93,7 @@ To lock GitLab Duo on for a top-level group:
 1. In the top bar, select **Search or go to** and find your top-level group.
 1. In the left sidebar, select **Settings** > **GitLab Duo**.
 1. Select **Change configuration**.
-1. Under **GitLab Duo availability**, select **Always on**.
+1. Under , from the  dropdown list, select .
 1. Select **Save changes**.
 
 GitLab Duo is locked on for all subgroups and projects.
@@ -144,7 +145,7 @@ To change GitLab Duo availability for a top-level group:
 1. In the top bar, select **Search or go to** and find your top-level group.
 1. Select **Settings** > **GitLab Duo**.
 1. Select **Change configuration**.
-1. Under **GitLab Duo availability**, select an option.
+1. Under , from the  dropdown list, select an option.
 1. Select **Save changes**.
 
 GitLab Duo availability changes for all subgroups and projects.
@@ -160,7 +161,7 @@ To change GitLab Duo availability for a group or subgroup:
 1. In the top bar, select **Search or go to** and find your group or subgroup.
 1. Select **Settings** > **General**.
 1. Expand **GitLab Duo features**.
-1. Under **GitLab Duo availability**, select an option.
+1. Under , from the  dropdown list, select an option.
 1. Select **Save changes**.
 
 GitLab Duo availability changes for all subgroups and projects.
@@ -210,7 +211,7 @@ To change GitLab Duo availability for a group or subgroup:
 1. In the top bar, select **Search or go to** and find your group or subgroup.
 1. Select **Settings** > **General**.
 1. Expand **GitLab Duo features**.
-1. Under **GitLab Duo availability**, select an option.
+1. Under , from the  dropdown list, select an option.
 1. Select **Save changes**.
 
 GitLab Duo availability changes for all subgroups and projects.
@@ -244,6 +245,8 @@ when you upgrade to GitLab 18.0 or later, to use GitLab Duo Core, you must turn 
 - Tier: [Free](../../subscriptions/gitlab_credits.md#for-the-free-tier), Premium, Ultimate
 
 - Available on the Free tier on GitLab.com with GitLab Credits in GitLab 18.10.
+- For top-level groups, the  checkbox [renamed](https://gitlab.com/groups/gitlab-org/-/work_items/23651) to  in GitLab 19.6 [with a feature flag](../../administration/feature_flags/_index.md) named `duo_group_agent_readiness_settings`. Disabled by default.
+  - [Enabled on GitLab.com](https://gitlab.com/gitlab-org/gitlab/-/work_items/630145) in GitLab 19.7.
 
 Prerequisites:
 
@@ -254,10 +257,8 @@ To change GitLab Duo Core availability for a top-level group:
 1. In the top bar, select **Search or go to** and find your top-level group.
 1. Select **Settings** > **GitLab Duo**.
 1. Select **Change configuration**.
-1. Under **GitLab Duo availability**, select an option.
-1. Under **GitLab Duo Core**, select or clear the  checkbox.
-   If you selected **Always off** for GitLab Duo availability, you cannot access
-   this setting.
+1. Under , turn the  toggle on or off.
+   If Agent Platform is off, you cannot change this setting.
 1. Select **Save changes**.
 
 It might take up to 10 minutes for the change to take effect.
@@ -303,7 +304,7 @@ To turn on GitLab Duo experiment and beta features for a top-level group:
 1. In the top bar, select **Search or go to** and find your group.
 1. In the left sidebar, select **Settings** > **GitLab Duo**.
 1. Select **Change configuration**.
-1. Under **Feature preview**, select **Turn on experiment and beta GitLab Duo features**.
+1. Under , in the  section, select .
 1. Select **Save changes**.
 
 This setting [cascades to all projects](../project/merge_requests/approvals/settings.md#cascade-settings-from-the-instance-or-top-level-group)

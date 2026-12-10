@@ -117,7 +117,10 @@ When the business logic scan profile is applied to a project, a scan runs on eac
   of an open merge request.
 - The scan starts after the pipeline succeeds. If the pipeline fails, or the project has no CI/CD
   pipelines, no scan runs.
-- The scan checks only the files the merge request adds or modifies.
+- The scan checks the files the merge request adds or modifies. For some merge requests, like
+  those with more than 400 added or modified files or an unreadable diff, the scan runs on the
+  whole repository instead and is billed at the whole-repository rate. For details, see
+  [known issues](#known-issues).
 - The user who ran the pipeline must be a human user with at least the Developer role and access
   to GitLab Duo Agent Platform.
 
@@ -129,7 +132,7 @@ These merge requests are not scanned:
   account.
 - Merge train pipelines, and merge request pipelines that a newer commit has replaced.
 
-Because a merge request scan checks only the changed files, it is a partial scan, like GitLab
+A merge request scan that checks only the changed files is a partial scan, like GitLab
 Advanced SAST [diff-based scanning](../sast/gitlab_advanced_sast.md#diff-based-scanning).
 Vulnerabilities in files that it did not scan are not reported as fixed.
 
@@ -250,9 +253,15 @@ Business logic scanning has the following known issues:
 - A top-level group can run at most 20 business logic scans at the same time. Full scans and
   merge request scans count toward the same limit. Another scan is refused with a message until
   one of the running scans finishes. GitLab can adjust the limit.
-- When a merge request changes more than 400 files, or its diff is too large to collect, the scan
-  does not limit itself to the changed files. It runs a full scan of the repository instead, and
-  the result is not a partial scan.
+- A scan runs on the whole repository instead of only the changed files in these cases:
+
+  - The merge request adds or modifies more than 400 files.
+  - The merge request diff cannot be read.
+  - The path of an added or modified file contains spaces, commas, or semicolons.
+  - The scan cannot check out the merge request's source branch.
+
+  A comment on the merge request says when an automatic scan runs on the whole repository, at
+  most once a day for each merge request. The scan is billed at the whole-repository rate.
 - A scan reviews up to a fixed number of file groups, set by `BL_SCAN_EFFORT`: 62 for `low`
   (the default), 150 for `standard`, and 400 for `high`. A file group is up to eight related files
   that the scan reviews together, such as a request handler and the files near it. Each entry point
@@ -275,7 +284,8 @@ Business logic scanning has the following known issues:
 
 Each scan is a GitLab Duo Agent Platform session, and consumes
 [GitLab Credits](../../../subscriptions/gitlab_credits.md). A scan of a large merge request, or of a
-whole repository, uses more than a scan of a small change.
+whole repository, uses more than a scan of a small change. For more information, see
+[when a merge request scan is billed at the whole-repository rate](#known-issues).
 
 ## Feedback
 

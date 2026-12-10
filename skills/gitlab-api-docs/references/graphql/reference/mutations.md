@@ -2508,6 +2508,23 @@ Makes an RPM signing key the default of the Artifact Registry namespace of the o
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
 | `signingKey` | [`ArtifactRegistryRpmSigningKey`](objects.md#artifactregistryrpmsigningkey) | Signing key, now the default. Null when the change was not applied. |
 
+## `artifactRegistryStartTrial`
+
+- Status: Experiment
+
+- Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.
+
+Starts the Artifact Registry trial of the current organization. Requires an organization owner. On GitLab Self-Managed and GitLab Dedicated, starts the trial of the whole instance and requires an administrator. The organization must have exactly one top-level group. Returns a resource-not-available error if the `artifact_registry_ui` or `artifact_registry_trial` feature flag is disabled.
+
+**Input type:** `ArtifactRegistryStartTrialInput`
+
+### `artifactRegistryStartTrial` fields {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
+| `trial` | [`ArtifactRegistryTrial`](objects.md#artifactregistrytrial) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Trial after it started. Null when the trial did not start, or when it started but CustomersDot does not report it yet. Read `organization.artifactRegistryTrial` again in that case. |
+
 ## `artifactRegistryUpstreamRepositoryDissociate`
 
 - Status: Experiment
@@ -16437,6 +16454,7 @@ Creates a work item.
 | `descriptionWidget` | [`WorkItemWidgetDescriptionInput`](input_objects.md#workitemwidgetdescriptioninput) | Input for description widget. |
 | `developmentWidget` | [`WorkItemWidgetDevelopmentCreateInput`](input_objects.md#workitemwidgetdevelopmentcreateinput) | Input for development widget. |
 | `discussionsToResolve` | [`WorkItemResolveDiscussionsInput`](input_objects.md#workitemresolvediscussionsinput) | Information required to resolve discussions in a noteable, when the work item is created. |
+| `escalationStatusWidget` | [`WorkItemWidgetEscalationStatusInput`](input_objects.md#workitemwidgetescalationstatusinput) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Input for escalation status widget. |
 | `healthStatusWidget` | [`WorkItemWidgetHealthStatusInput`](input_objects.md#workitemwidgethealthstatusinput) | Input for health status widget. |
 | `hierarchyWidget` | [`WorkItemWidgetHierarchyCreateInput`](input_objects.md#workitemwidgethierarchycreateinput) | Input for hierarchy widget. |
 | `iterationWidget` | [`WorkItemWidgetIterationInput`](input_objects.md#workitemwidgetiterationinput) | Iteration widget of the work item. |
@@ -17144,6 +17162,7 @@ Updates a work item by Global ID.
 | `currentUserTodosWidget` | [`WorkItemWidgetCurrentUserTodosInput`](input_objects.md#workitemwidgetcurrentusertodosinput) | Input for to-dos widget. |
 | `customFieldsWidget` | [`[WorkItemWidgetCustomFieldValueInputType!]`](input_objects.md#workitemwidgetcustomfieldvalueinputtype) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 17.10.Input for custom fields widget. |
 | `descriptionWidget` | [`WorkItemWidgetDescriptionInput`](input_objects.md#workitemwidgetdescriptioninput) | Input for description widget. |
+| `escalationStatusWidget` | [`WorkItemWidgetEscalationStatusInput`](input_objects.md#workitemwidgetescalationstatusinput) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Input for escalation status widget. |
 | `healthStatusWidget` | [`WorkItemWidgetHealthStatusInput`](input_objects.md#workitemwidgethealthstatusinput) | Input for health status widget. |
 | `hierarchyWidget` | [`WorkItemWidgetHierarchyUpdateInput`](input_objects.md#workitemwidgethierarchyupdateinput) | Input for hierarchy widget. |
 | `id` | [`WorkItemID!`](scalars.md#workitemid) | Global ID of the work item. |

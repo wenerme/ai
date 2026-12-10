@@ -41,16 +41,16 @@ cf email-security allow-policies bulk-apply [options]
 
 - `--deletes` `string` required
 
-  IDs of the allow policies to delete. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"id": string}].
+  IDs of the allow policies to delete. Provide as a JSON array of objects. Shape: \[{"id": string}].
 - `--patches` `string` required
 
-  Partial updates to apply — each entry carries the policy's ID and only the fields to change. Provide as a JSON array of objects or @path/to/file.json. Shape: \[({"comments"?: (string | null), "expires\_at"?: (string | null), "is\_acceptable\_sender"?: boolean, "is\_exempt\_recipient"?: boolean, "is\_recipient"?: boolean, ...more} & {"id": string})]. ? marks optional keys.
+  Partial updates to apply — each entry carries the policy's ID and only the fields to change. Provide as a JSON array of objects. Shape: \[({"comments"?: (string | null), "expires\_at"?: (string | null), "is\_acceptable\_sender"?: boolean, "is\_exempt\_recipient"?: boolean, "is\_recipient"?: boolean, ...more} & {"id": string})]. ? marks optional keys.
 - `--posts` `string` required
 
-  Allow policies to create. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"is\_acceptable\_sender": boolean, "is\_exempt\_recipient": boolean, "is\_regex": boolean, "is\_trusted\_sender": boolean, "pattern": string, ...more}].
+  Allow policies to create. Provide as a JSON array of objects. Shape: \[{"is\_acceptable\_sender": boolean, "is\_exempt\_recipient": boolean, "is\_regex": boolean, "is\_trusted\_sender": boolean, "pattern": string, ...more}].
 - `--puts` `string` required
 
-  Full replacements to apply — each entry carries the policy's ID and every field of its new value. Provide as a JSON array of objects or @path/to/file.json. Shape: \[({"is\_acceptable\_sender": boolean, "is\_exempt\_recipient": boolean, "is\_regex": boolean, "is\_trusted\_sender": boolean, "pattern": string, ...more} & {"id": string})].
+  Full replacements to apply — each entry carries the policy's ID and every field of its new value. Provide as a JSON array of objects. Shape: \[({"is\_acceptable\_sender": boolean, "is\_exempt\_recipient": boolean, "is\_regex": boolean, "is\_trusted\_sender": boolean, "pattern": string, ...more} & {"id": string})].
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -251,16 +251,16 @@ cf email-security block-senders bulk-apply [options]
 
 - `--deletes` `string` required
 
-  IDs of the blocked sender patterns to delete. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"id": string}].
+  IDs of the blocked sender patterns to delete. Provide as a JSON array of objects. Shape: \[{"id": string}].
 - `--patches` `string` required
 
-  Partial updates to apply — each entry carries the pattern's ID and only the fields to change. Provide as a JSON array of objects or @path/to/file.json. Shape: \[({"comments"?: (string | null), "expires\_at"?: (string | null), "is\_regex"?: boolean, "pattern"?: string, "pattern\_type"?: "EMAIL" | "DOMAIN" | "IP" | ...more} & {"id": string})]. ? marks optional keys.
+  Partial updates to apply — each entry carries the pattern's ID and only the fields to change. Provide as a JSON array of objects. Shape: \[({"comments"?: (string | null), "expires\_at"?: (string | null), "is\_regex"?: boolean, "pattern"?: string, "pattern\_type"?: "EMAIL" | "DOMAIN" | "IP" | ...more} & {"id": string})]. ? marks optional keys.
 - `--posts` `string` required
 
-  Blocked sender patterns to create. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"is\_regex": boolean, "pattern": string, "pattern\_type": "EMAIL" | "DOMAIN" | "IP" | ...more, "comments"?: (string | null), "expires\_at"?: (string | null)}]. ? marks optional keys.
+  Blocked sender patterns to create. Provide as a JSON array of objects. Shape: \[{"is\_regex": boolean, "pattern": string, "pattern\_type": "EMAIL" | "DOMAIN" | "IP" | ...more, "comments"?: (string | null), "expires\_at"?: (string | null)}]. ? marks optional keys.
 - `--puts` `string` required
 
-  Full replacements to apply — each entry carries the pattern's ID and every field of its new value. Provide as a JSON array of objects or @path/to/file.json. Shape: \[({"is\_regex": boolean, "pattern": string, "pattern\_type": "EMAIL" | "DOMAIN" | "IP" | ...more, "comments"?: (string | null), "expires\_at"?: (string | null)} & {"id": string})]. ? marks optional keys.
+  Full replacements to apply — each entry carries the pattern's ID and every field of its new value. Provide as a JSON array of objects. Shape: \[({"is\_regex": boolean, "pattern": string, "pattern\_type": "EMAIL" | "DOMAIN" | "IP" | ...more, "comments"?: (string | null), "expires\_at"?: (string | null)} & {"id": string})]. ? marks optional keys.
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -420,16 +420,16 @@ cf email-security trusted-domains bulk-apply [options]
 
 - `--deletes` `string` required
 
-  IDs of the trusted domain patterns to delete. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"id": string}].
+  IDs of the trusted domain patterns to delete. Provide as a JSON array of objects. Shape: \[{"id": string}].
 - `--patches` `string` required
 
-  Partial updates to apply — each entry carries the pattern's ID and only the fields to change. Provide as a JSON array of objects or @path/to/file.json. Shape: \[({"comments"?: (string | null), "is\_recent"?: boolean, "is\_regex"?: boolean, "is\_similarity"?: boolean, "pattern"?: string} & {"id": string})]. ? marks optional keys.
+  Partial updates to apply — each entry carries the pattern's ID and only the fields to change. Provide as a JSON array of objects. Shape: \[({"comments"?: (string | null), "is\_recent"?: boolean, "is\_regex"?: boolean, "is\_similarity"?: boolean, "pattern"?: string} & {"id": string})]. ? marks optional keys.
 - `--posts` `string` required
 
-  Trusted domain patterns to create. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"is\_recent": boolean, "is\_regex": boolean, "is\_similarity": boolean, "pattern": string, "comments"?: (string | null)}]. ? marks optional keys.
+  Trusted domain patterns to create. Provide as a JSON array of objects. Shape: \[{"is\_recent": boolean, "is\_regex": boolean, "is\_similarity": boolean, "pattern": string, "comments"?: (string | null)}]. ? marks optional keys.
 - `--puts` `string` required
 
-  Full replacements to apply — each entry carries the pattern's ID and every field of its new value. Provide as a JSON array of objects or @path/to/file.json. Shape: \[({"is\_recent": boolean, "is\_regex": boolean, "is\_similarity": boolean, "pattern": string, "comments"?: (string | null)} & {"id": string})]. ? marks optional keys.
+  Full replacements to apply — each entry carries the pattern's ID and every field of its new value. Provide as a JSON array of objects. Shape: \[({"is\_recent": boolean, "is\_regex": boolean, "is\_similarity": boolean, "pattern": string, "comments"?: (string | null)} & {"id": string})]. ? marks optional keys.
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -581,16 +581,16 @@ cf email-security content-policies bulk-apply [options]
 
 - `--deletes` `string` required
 
-  IDs of the content policies to delete. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"id": string}].
+  IDs of the content policies to delete. Provide as a JSON array of objects. Shape: \[{"id": string}].
 - `--patches` `string` required
 
-  Partial updates to apply — each entry carries the policy's ID and only the fields to change. Provide as a JSON array of objects or @path/to/file.json. Shape: \[({"enabled"?: boolean, "expires\_at"?: (string | null), "name"?: string, "notes"?: (string | null), "pattern"?: string, ...more} & {"id": string})]. ? marks optional keys.
+  Partial updates to apply — each entry carries the policy's ID and only the fields to change. Provide as a JSON array of objects. Shape: \[({"enabled"?: boolean, "expires\_at"?: (string | null), "name"?: string, "notes"?: (string | null), "pattern"?: string, ...more} & {"id": string})]. ? marks optional keys.
 - `--posts` `string` required
 
-  Content policies to create. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"enabled": boolean, "name": string, "pattern": string, "targets": \["SUBJECT" | "BODY"], "expires\_at"?: (string | null), ...more}]. ? marks optional keys.
+  Content policies to create. Provide as a JSON array of objects. Shape: \[{"enabled": boolean, "name": string, "pattern": string, "targets": \["SUBJECT" | "BODY"], "expires\_at"?: (string | null), ...more}]. ? marks optional keys.
 - `--puts` `string` required
 
-  Full replacements to apply — each entry carries the policy's ID and every field of its new value. Provide as a JSON array of objects or @path/to/file.json. Shape: \[({"enabled": boolean, "name": string, "pattern": string, "targets": \["SUBJECT" | "BODY"], "expires\_at"?: (string | null), ...more} & {"id": string})]. ? marks optional keys.
+  Full replacements to apply — each entry carries the policy's ID and every field of its new value. Provide as a JSON array of objects. Shape: \[({"enabled": boolean, "name": string, "pattern": string, "targets": \["SUBJECT" | "BODY"], "expires\_at"?: (string | null), ...more} & {"id": string})]. ? marks optional keys.
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -808,16 +808,16 @@ cf email-security url-ignore-patterns bulk-apply [options]
 
 - `--deletes` `string` required
 
-  IDs of the URL ignore patterns to delete. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"id": string}].
+  IDs of the URL ignore patterns to delete. Provide as a JSON array of objects. Shape: \[{"id": string}].
 - `--patches` `string` required
 
-  Partial updates to apply — each entry carries the pattern's ID and only the fields to change. Provide as a JSON array of objects or @path/to/file.json. Shape: \[({"comments"?: (string | null), "pattern"?: string} & {"id": string})]. ? marks optional keys.
+  Partial updates to apply — each entry carries the pattern's ID and only the fields to change. Provide as a JSON array of objects. Shape: \[({"comments"?: (string | null), "pattern"?: string} & {"id": string})]. ? marks optional keys.
 - `--posts` `string` required
 
-  URL ignore patterns to create. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"pattern": string, "comments"?: (string | null)}]. ? marks optional keys.
+  URL ignore patterns to create. Provide as a JSON array of objects. Shape: \[{"pattern": string, "comments"?: (string | null)}]. ? marks optional keys.
 - `--puts` `string` required
 
-  Full replacements to apply — each entry carries the pattern's ID and every field of its new value. Provide as a JSON array of objects or @path/to/file.json. Shape: \[({"pattern": string, "comments"?: (string | null)} & {"id": string})]. ? marks optional keys.
+  Full replacements to apply — each entry carries the pattern's ID and every field of its new value. Provide as a JSON array of objects. Shape: \[({"pattern": string, "comments"?: (string | null)} & {"id": string})]. ? marks optional keys.
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -1028,16 +1028,16 @@ cf email-security domains bulk-apply [options]
 
 - `--deletes` `string` required
 
-  IDs of the domains to remove protection from. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"id": string}].
+  IDs of the domains to remove protection from. Provide as a JSON array of objects. Shape: \[{"id": string}].
 - `--patches` `string` required
 
-  Partial updates to apply — each entry carries the domain's ID and only the fields to change. Provide as a JSON array of objects or @path/to/file.json. Shape: \[({"allowed\_delivery\_modes"?: \["DIRECT" | "BCC" | "JOURNAL" | ...more], "drop\_dispositions"?: \["MALICIOUS" | "MALICIOUS-BEC" | "SUSPICIOUS" | ...more], "folder"?: ("AllItems" | "Inbox" | null), ...more} & {"id": string})]. ? marks optional keys.
+  Partial updates to apply — each entry carries the domain's ID and only the fields to change. Provide as a JSON array of objects. Shape: \[({"allowed\_delivery\_modes"?: \["DIRECT" | "BCC" | "JOURNAL" | ...more], "drop\_dispositions"?: \["MALICIOUS" | "MALICIOUS-BEC" | "SUSPICIOUS" | ...more], "folder"?: ("AllItems" | "Inbox" | null), ...more} & {"id": string})]. ? marks optional keys.
 - `--posts` `string` required
 
-  Domains to add protection for. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"allowed\_delivery\_modes": \["DIRECT" | "BCC" | "JOURNAL" | ...more], "domain": string, "drop\_dispositions": \["MALICIOUS" | "MALICIOUS-BEC" | "SUSPICIOUS" | ...more], "ip\_restrictions": \[string], ...more}].
+  Domains to add protection for. Provide as a JSON array of objects. Shape: \[{"allowed\_delivery\_modes": \["DIRECT" | "BCC" | "JOURNAL" | ...more], "domain": string, "drop\_dispositions": \["MALICIOUS" | "MALICIOUS-BEC" | "SUSPICIOUS" | ...more], "ip\_restrictions": \[string], ...more}].
 - `--puts` `string` required
 
-  Full replacements to apply — each entry carries the domain's ID and every field of its new value. Provide as a JSON array of objects or @path/to/file.json. Shape: \[({"allowed\_delivery\_modes": \["DIRECT" | "BCC" | "JOURNAL" | ...more], "drop\_dispositions": \["MALICIOUS" | "MALICIOUS-BEC" | "SUSPICIOUS" | ...more], "ip\_restrictions": \[string], ...more} & {"id": string})].
+  Full replacements to apply — each entry carries the domain's ID and every field of its new value. Provide as a JSON array of objects. Shape: \[({"allowed\_delivery\_modes": \["DIRECT" | "BCC" | "JOURNAL" | ...more], "drop\_dispositions": \["MALICIOUS" | "MALICIOUS-BEC" | "SUSPICIOUS" | ...more], "ip\_restrictions": \[string], ...more} & {"id": string})].
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -1533,7 +1533,7 @@ cf email-security submissions create [options]
 
 - `--messages` `string` required
 
-  The messages field. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"alert\_id": string, "expected\_disposition": "MALICIOUS" | "SUSPICIOUS" | "SPOOF" | ...more, "escalated\_submission\_id"?: string}]. ? marks optional keys.
+  The messages field. Provide as a JSON array of objects. Shape: \[{"alert\_id": string, "expected\_disposition": "MALICIOUS" | "SUSPICIOUS" | "SPOOF" | ...more, "escalated\_submission\_id"?: string}]. ? marks optional keys.
 - `--type` `"reclassification" | "missed_detection"` required
 
   The type field

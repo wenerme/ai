@@ -4,7 +4,7 @@ agent:
   endpoint: "https://developers.cloudflare.com/.well-known/search?q={query}"
   method: "GET"
   documentation: "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"
-description: Scope Cloudflare member permissions to individual Gateway traffic policies and lists instead of granting account-wide access.
+description: Scope Cloudflare member permissions to individual Gateway policies, lists, and traffic profiles instead of granting account-wide access.
 title: Granular permissions for Gateway
 image: https://developers.cloudflare.com/cloudflare-one/traffic-controls/granular-permissions/og.png?v=327dde7bf2ec3aef
 ---
@@ -17,7 +17,7 @@ image: https://developers.cloudflare.com/cloudflare-one/traffic-controls/granula
 
 # Granular permissions for Gateway
 
-You can scope Cloudflare member permissions to individual Gateway [traffic policies](https://developers.cloudflare.com/cloudflare-one/traffic-controls/) and [lists](https://developers.cloudflare.com/cloudflare-one/traffic-controls/expression-syntax/#selectors-by-field-type), instead of granting account-wide access to every Gateway resource. For example, you can let a security analyst manage a specific set of HTTP policies without exposing DNS policies or account-wide configuration.
+You can scope Cloudflare member permissions to individual Gateway [traffic policies](https://developers.cloudflare.com/cloudflare-one/traffic-controls/), [lists](https://developers.cloudflare.com/cloudflare-one/reusable-components/lists/), and [traffic profiles](https://developers.cloudflare.com/cloudflare-one/traffic-controls/traffic-profiles/), instead of granting account-wide access to every Gateway resource. For example, you can let a security analyst manage a specific set of HTTP policies without exposing DNS policies or account-wide configuration.
 
 Granular permissions are a parallel layer to [account-scoped roles](https://developers.cloudflare.com/fundamentals/manage-members/roles/#account-scoped-roles) and do not replace them. Members who already hold an account-level role like `Cloudflare Gateway` or `Cloudflare Zero Trust` continue to have write access to every Gateway resource in the account.
 
@@ -41,12 +41,13 @@ These roles appear in the [roles reference](https://developers.cloudflare.com/fu
 
 ## Resource-scoped roles
 
-In addition to account-level roles, you can grant members access to **specific individual policies or lists**. For example, you can allow a team member to edit one HTTP isolation policy without exposing any other policies in the account.
+In addition to account-level roles, you can grant members access to **specific individual policies, lists, or profiles**. For example, you can allow a team member to edit one HTTP isolation policy without exposing any other policies in the account.
 
-Resource-scoped roles cover read and edit access to existing resources. They do not grant the ability to create new policies or lists. To create new resources, a member needs an account-level role.
+Resource-scoped roles cover read and edit access to existing resources. They do not grant the ability to create new policies, lists, or profiles. To create new resources, a member needs an account-level role.
 
 Gateway supports resource-scoped permissions for:
 
+- **Individual Gateway traffic profiles**, allowing a member to read or edit an existing profile.
 - **Individual Gateway lists**, allowing a member to edit a specific list used in policy expressions.
 - **Individual Gateway policies**, allowing a member to edit a specific traffic policy. This applies to all policy families:
   - DNS policies
@@ -61,12 +62,12 @@ Resource-scoped Gateway permissions do not include DNS locations. DNS locations 
 
 ## How it works
 
-For any API request on a specific Gateway policy or list, access is granted if the principal has **either**:
+For any API request on a specific Gateway policy, list, or profile, access is granted if the principal has **either**:
 
 - An account-level role that covers the resource (for example, `Zero Trust HTTP Policies Admin`, `Cloudflare Gateway`, or `Cloudflare Zero Trust`), **or**
-- A [resource-scoped role](https://developers.cloudflare.com/fundamentals/manage-members/roles/#resource-scoped-roles) bound to that specific policy or list.
+- A [resource-scoped role](https://developers.cloudflare.com/fundamentals/manage-members/roles/#resource-scoped-roles) bound to that specific policy, list, or profile.
 
-[Listing endpoints](#resource-enumeration) return only the policies and lists the principal has at least read access to.
+[Listing endpoints](#resource-enumeration) return only the policies, lists, and profiles the principal has at least read access to.
 
 ## Grant a granular permission
 
@@ -91,8 +92,17 @@ Listing endpoints are authorization-aware. When a principal calls a listing endp
 | --- | --- | --- |
 | `/accounts/{account_id}/gateway/rules` | `GET` | Gateway policies the principal can read or manage. |
 | `/accounts/{account_id}/gateway/lists` | `GET` | Gateway lists the principal can read or manage. |
+| `/accounts/{account_id}/gateway/profiles` | `GET` | Gateway traffic profiles the principal can read or manage. |
 
 Members with an account-level role that covers Gateway continue to see all resources in the account.
+
+## Traffic profiles
+
+You can grant read or edit access to individual [traffic profiles](https://developers.cloudflare.com/cloudflare-one/traffic-controls/traffic-profiles/). Resource-scoped access applies to existing profiles. Creating a profile requires an account-level role that permits profile creation.
+
+Profile and policy permissions are independent. A member who can edit a profile can change the conditions of every policy that references it, including policies they cannot edit directly. Review profile references before delegating edit access.
+
+`GET /accounts/{account_id}/gateway/profiles` returns profiles the caller can read. The references endpoint returns the total reference count, while policy details are limited to policies the caller can read.
 
 ## Browser Isolation policies
 
@@ -123,5 +133,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/granular-permissions/#page","headline":"Granular permissions for Gateway","description":"Scope Cloudflare member permissions to individual Gateway traffic policies and lists instead of granting account-wide access.","url":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/granular-permissions/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/granular-permissions/og.png?v=327dde7bf2ec3aef","dateModified":"2026-10-12","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/granular-permissions/#page","headline":"Granular permissions for Gateway","description":"Scope Cloudflare member permissions to individual Gateway policies, lists, and traffic profiles instead of granting account-wide access.","url":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/granular-permissions/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/traffic-controls/granular-permissions/og.png?v=327dde7bf2ec3aef","dateModified":"2026-12-09","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

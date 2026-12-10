@@ -55,6 +55,26 @@ Sharing is on for a domain unless you turn it off. Turning it off stops Cloudfla
 2. Go to **Agent Readiness** > **Overview**.
 3. On the **Share site and page insights** card, toggle the switch on or off.
 
+Before you begin, [install the Cloudflare CLI and sign in](https://developers.cloudflare.com/cf/get-started/).
+
+Replace `example.com` with your domain or zone ID.
+
+Check the current state:
+
+```sh
+cf zones settings get site_insights_sharing --zone example.com
+```
+
+Modify the setting:
+
+```sh
+cf zones settings edit site_insights_sharing \
+  --zone example.com \
+  --body '{"value": "on"}'
+```
+
+Valid values are `"on"` and `"off"`.
+
 You can read or update the `site_insights_sharing` zone setting using the Zone Settings API.
 
 Required API token permissions:
@@ -89,7 +109,7 @@ resource "cloudflare_zone_setting" "site_insights_sharing" {
 }
 ```
 
-## What information is shared?
+## What information is shared
 
 Cloudflare shares insights at two levels: about a domain as a whole, and about individual pages. Insights are derived from network traffic, observations of page content, and public information about the domain. The set of insights can change over time, and this page lists what is shared today.
 
@@ -113,8 +133,8 @@ Not every insight is available for every page and domain. Some information may b
 
 Cloudflare filters addresses before sharing them:
 
-- Query strings, e.g. `example.com/store?token=579B34` is shared as `example.com/store`
-- Addresses that appear to contain personal details or one-time codes, such as unsubscribe or password-reset links, e.g. `example.com/reset/8f3k2p9x`
+- Query strings (for example, `example.com/store?token=579B34` is shared as `example.com/store`)
+- Addresses that appear to contain personal details or one-time codes, such as unsubscribe or password-reset links (for example, `example.com/reset/8f3k2p9x`)
 - Addresses that are not pages, such as scripts, styles, images, redirects, and many API endpoints
 
 Filtering is best effort. It will not catch every address that was meant for one person, and it can leave out pages you would want included. Insights are also not a complete list of the pages on your site.
@@ -160,5 +180,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agent-readiness/features/page-insights/#page","headline":"Share site and page insights","description":"Control whether Cloudflare shares site and page insights to help search and AI services discover your pages and keep up as they change.","url":"https://developers.cloudflare.com/agent-readiness/features/page-insights/","inLanguage":"en","image":"https://developers.cloudflare.com/agent-readiness/features/page-insights/og.png?v=7f37b19ec86f6021","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agent-readiness/features/page-insights/#page","headline":"Share site and page insights","description":"Control whether Cloudflare shares site and page insights to help search and AI services discover your pages and keep up as they change.","url":"https://developers.cloudflare.com/agent-readiness/features/page-insights/","inLanguage":"en","image":"https://developers.cloudflare.com/agent-readiness/features/page-insights/og.png?v=7f37b19ec86f6021","dateModified":"2026-12-09","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

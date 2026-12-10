@@ -27,9 +27,10 @@ Creates an account-scoped concurrency key. Limits count steps still in flight fr
 cf workflows concurrency create [options]
 ```
 
+- `--grouped` `boolean` Whether the limit applies to each group value separately. A step names a grouped key as `{ key, group }`. Set on creation and never changes.
 - `--limit` `number` required
 
-  Maximum number of steps that may concurrently hold this key.
+  Maximum number of steps that may concurrently hold this key. On a grouped key this applies to each group value separately.
 - `--name` `string` required
 
   Unique (per account) name of the concurrency key. Referenced by workflow steps via step config.
@@ -69,7 +70,7 @@ cf workflows concurrency edit <key-id> [options]
   Identifier of the concurrency key.
 - `--limit` `number` required
 
-  Maximum number of steps that may concurrently hold this key.
+  Maximum number of steps that may concurrently hold this key. On a grouped key this applies to each group value separately.
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -187,8 +188,8 @@ cf workflows instances create <workflow-name> [options]
 
   Workflow name
 - `--instance-id` `string` The system reserves IDs that consist of the `cf_` prefix and exactly 64 lowercase hexadecimal characters.
-- `--instance-retention-error` `string` Specifies the duration in milliseconds or as a string like '5 minutes'. Accepts a JSON scalar or plain string, or @path/to/file.
-- `--instance-retention-success` `string` Specifies the duration in milliseconds or as a string like '5 minutes'. Accepts a JSON scalar or plain string, or @path/to/file.
+- `--instance-retention-error` `string` Specifies the duration in milliseconds or as a string like '5 minutes'. Accepts a JSON scalar or plain string.
+- `--instance-retention-success` `string` Specifies the duration in milliseconds or as a string like '5 minutes'. Accepts a JSON scalar or plain string.
 - `--location-hint` `"wnam" | "weur" | "enam" | "eeur" | "apac" | "apac-ne" | "apac-se" | "oc" | "sam" | "afr" | "me"` The location\_hint field
 - `--params` `string` JSON-encoded event payload passed into the new instance.
 - `--dry-run` `boolean` default: false
@@ -439,8 +440,8 @@ Updates only the account-level Workflows settings fields present in the request 
 cf workflows settings edit [options]
 ```
 
-- `--default-retention-error-retention` `string` Specifies the duration in milliseconds or as a string like '5 minutes'. Accepts a JSON scalar or plain string, or @path/to/file.
-- `--default-retention-success-retention` `string` Specifies the duration in milliseconds or as a string like '5 minutes'. Accepts a JSON scalar or plain string, or @path/to/file.
+- `--default-retention-error-retention` `string` Specifies the duration in milliseconds or as a string like '5 minutes'. Accepts a JSON scalar or plain string.
+- `--default-retention-success-retention` `string` Specifies the duration in milliseconds or as a string like '5 minutes'. Accepts a JSON scalar or plain string.
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing

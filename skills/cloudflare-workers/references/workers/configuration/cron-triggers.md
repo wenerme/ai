@@ -115,16 +115,18 @@ Defines the default export of <code>cloudflare.config.ts</code>. Pass a configur
 <dl>
 
 <dt><code>accountId?: string</code></dt>
-<dd>This is the ID of the account associated with your zone. It can also be specified through the <code>CLOUDFLARE_ACCOUNT_ID</code> environment variable.</dd>
+<dd>The ID of the Cloudflare account to use. The <code>CLOUDFLARE_ACCOUNT_ID</code> environment variable takes precedence, but a deploy fails if they differ.</dd>
 
 <dt><code>complianceRegion?: "public" | "fedramp-high"</code></dt>
-<dd>The compliance boundary in which commands should operate. When omitted, this can be supplied through <code>CLOUDFLARE_COMPLIANCE_REGION</code>.</dd>
+<dd>The compliance region to use for API requests. The <code>CLOUDFLARE_COMPLIANCE_REGION</code> environment variable takes precedence.</dd>
 
 <dt><code>worker?: ConfigInput&lt;WorkerConfig&gt;</code></dt>
-<dd>The Worker defined by this configuration.</dd>
+<dd>The project's Worker.</dd>
 
 <dt><code>containers?: ConfigInput&lt;ContainerConfig&gt;[]</code></dt>
-<dd>Container applications defined by this configuration.</dd></dl></details>
+<dd>The project's <a href="https://developers.cloudflare.com/containers/">Container</a> applications. Link each one to a Durable Object with the <code>container</code> option of <code>exports.durableObject()</code>.</dd>
+
+</dl></details>
 
 
 
@@ -140,7 +142,7 @@ Defines the default export of <code>cloudflare.config.ts</code>. Pass a configur
 
 <code>worker?: ConfigInput&lt;WorkerConfig&gt;</code>
 
-The Worker defined by this configuration.
+The project's Worker.
 
 </details>
 
@@ -154,7 +156,7 @@ The Worker defined by this configuration.
 
 <code>name: string</code>
 
-The name of your Worker.
+The name of the Worker.
 
 </details>
 
@@ -168,7 +170,7 @@ The name of your Worker.
 
 <code>entrypoint?: string | WorkerModule</code>
 
-The entrypoint module that will be executed. May be either a path string (e.g. <code>"./src/index.ts"</code>) or a module namespace imported with the <code>cf-worker</code> import attribute.
+The Worker's entrypoint module. Import it with the <code>cf-worker</code> import attribute so that types are inferred from it, or set its path. Omit it for a Worker that only serves static assets.
 
 </details>
 
@@ -182,7 +184,7 @@ The entrypoint module that will be executed. May be either a path string (e.g. <
 
 <code>compatibilityDate: string</code>
 
-A date in the form yyyy-mm-dd, which will be used to determine which version of the Workers runtime is used. More details at <a href="https://developers.cloudflare.com/workers/configuration/compatibility-dates">https://developers.cloudflare.com/workers/configuration/compatibility-dates</a>
+The <a href="https://developers.cloudflare.com/workers/configuration/compatibility-dates/">compatibility date</a> in <code>yyyy-mm-dd</code> format. The Worker gets the runtime behavior changes made up to this date.
 
 </details>
 
@@ -196,13 +198,13 @@ A date in the form yyyy-mm-dd, which will be used to determine which version of 
 
 <code>triggers?: Trigger[]</code>
 
-Event triggers — fetch routes, queue consumers, cron schedules, Email Routing addresses, and raw sockets — that invoke this Worker. Construct entries with <code>triggers.fetch(...)</code>, <code>triggers.queue(...)</code>, <code>triggers.scheduled(...)</code>, <code>triggers.email(...)</code>, or <code>triggers.connect(...)</code>. For reference, see <a href="https://developers.cloudflare.com/workers/wrangler/configuration/#triggers">https://developers.cloudflare.com/workers/wrangler/configuration/#triggers</a>
+Event triggers that invoke the Worker: fetch routes, queue consumers, cron schedules, Email Routing addresses, and raw sockets. Create entries with <code>triggers.fetch()</code>, <code>triggers.queue()</code>, <code>triggers.scheduled()</code>, <code>triggers.email()</code>, or <code>triggers.connect()</code>. Refer to <a href="https://developers.cloudflare.com/cf/projects/cloudflare-config/#declare-triggers">Declare triggers</a>.
 
 <code>scheduled</code>Builder<a href="#cron-triggers-config-workerconfig-triggers">Link to scheduled</a>
 
 <code>scheduled(options: ScheduledTriggerOptions): ScheduledTrigger;</code>
 
-Scheduled (cron) trigger — invokes this Worker on the given schedules. More details here <a href="https://developers.cloudflare.com/workers/platform/cron-triggers">https://developers.cloudflare.com/workers/platform/cron-triggers</a>
+A trigger that invokes the Worker's <code>scheduled()</code> handler on a <a href="https://developers.cloudflare.com/workers/configuration/cron-triggers/">cron schedule</a>.
 
 <details>
 
@@ -213,7 +215,7 @@ Scheduled (cron) trigger — invokes this Worker on the given schedules. More de
 <dl>
 
 <dt><code>schedule: string</code></dt>
-<dd>A "cron" definition to trigger a Worker's "scheduled" function. Lets you call Workers periodically, much like a cron job. More details here <a href="https://developers.cloudflare.com/workers/platform/cron-triggers">https://developers.cloudflare.com/workers/platform/cron-triggers</a></dd>
+<dd>The <a href="https://developers.cloudflare.com/workers/configuration/cron-triggers/#supported-cron-expressions">cron expression</a> that sets the schedule, such as <code>"0 * * * *"</code>.</dd>
 
 </dl></details>
 
@@ -223,7 +225,7 @@ Scheduled (cron) trigger — invokes this Worker on the given schedules. More de
 
 <code>schedule: string</code>
 
-A "cron" definition to trigger a Worker's "scheduled" function. Lets you call Workers periodically, much like a cron job. More details here <a href="https://developers.cloudflare.com/workers/platform/cron-triggers">https://developers.cloudflare.com/workers/platform/cron-triggers</a>
+The <a href="https://developers.cloudflare.com/workers/configuration/cron-triggers/#supported-cron-expressions">cron expression</a> that sets the schedule, such as <code>"0 * * * *"</code>.
 
 </details>
 

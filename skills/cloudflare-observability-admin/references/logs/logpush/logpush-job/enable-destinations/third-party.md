@@ -24,6 +24,7 @@ Here you can find a list of partners that have developed integrations with Logpu
 - [Exabeam](https://docs.exabeam.com/en/cloud-connectors/all/configuration/133717-cloudflare-cloud-connector.html)
 - [Sekoia](https://docs.sekoia.io/integration/categories/network/cloudflare-http-requests/)
 - [Dynatrace](https://docs.dynatrace.com/docs/analyze-explore-automate/logs/lma-log-ingestion/lma-push-logs-with-cloudflare)
+- [Sazabi](https://docs.sazabi.com/catalogs/integrations/cloudflare)
 
 Was this helpful?
 

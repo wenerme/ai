@@ -240,7 +240,7 @@ cf vectorize vectors query <index-name> [options]
 - `<INDEX-NAME>` `string` required
 
   Index name
-- `--filter` `string` A metadata filter expression used to limit nearest neighbor results. Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": unknown}.
+- `--filter` `string` A metadata filter expression used to limit nearest neighbor results. Provide as a JSON object. Shape: {"\<key>": unknown}.
 - `--return-metadata` `"none" | "indexed" | "all"` default: none
 
   Whether to return no metadata, indexed metadata or all metadata associated with the closest vectors.

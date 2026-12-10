@@ -266,24 +266,24 @@ cf browser-run quick-action accessibility-tree [options]
 - `--cache-ttl` `number` Cache TTL default is 5s. Set to 0 to disable.
 - `--browser` `"kitesurf"` Rendering backend. Set to `kitesurf` to use Kitesurf (beta).
 - `--action-timeout` `number` The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error.
-- `--add-script-tag` `string` Adds a script element into the page with the desired URL or content. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"content"?: string, "id"?: string, "type"?: string, "url"?: string}]. ? marks optional keys.
-- `--add-style-tag` `string` Adds a `&lt;link rel="stylesheet"&gt;` tag into the page with the desired URL or a `&lt;style type="text/css"&gt;` tag with the content. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"content"?: string, "url"?: string}]. ? marks optional keys.
+- `--add-script-tag` `string` Adds a script element into the page with the desired URL or content. Provide as a JSON array of objects. Shape: \[{"content"?: string, "id"?: string, "type"?: string, "url"?: string}]. ? marks optional keys.
+- `--add-style-tag` `string` Adds a `&lt;link rel="stylesheet"&gt;` tag into the page with the desired URL or a `&lt;style type="text/css"&gt;` tag with the content. Provide as a JSON array of objects. Shape: \[{"content"?: string, "url"?: string}]. ? marks optional keys.
 - `--allow-request-pattern` `string` Only allow requests that match the provided regex patterns, eg. '/^.\*.(css)'. Reject rules are applied first.
 - `--allow-resource-types` `string` Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first.
 - `--authenticate-password` `string` The authenticate.password field
 - `--authenticate-username` `string` The authenticate.username field
 - `--best-attempt` `boolean` Attempt to proceed when 'awaited' events fail or timeout.
-- `--cookies` `string` Check [options](https://pptr.dev/api/puppeteer.page.setcookie). Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"name": string, "value": string, "domain"?: string, "expires"?: number, "httpOnly"?: boolean, ...more}]. ? marks optional keys.
+- `--cookies` `string` Check [options](https://pptr.dev/api/puppeteer.page.setcookie). Provide as a JSON array of objects. Shape: \[{"name": string, "value": string, "domain"?: string, "expires"?: number, "httpOnly"?: boolean, ...more}]. ? marks optional keys.
 - `--emulate-media-type` `string` The emulateMediaType field
 - `--goto-options-referer` `string` The gotoOptions.referer field
 - `--goto-options-referrer-policy` `string` The gotoOptions.referrerPolicy field
 - `--goto-options-timeout` `number` The gotoOptions.timeout field
-- `--html` `string` Set the content of the page, eg: `&lt;h1&gt;Hello World!!&lt;/h1&gt;`. Either `html` or `url` must be set.
+- `--html` `string` Set the content of the page, eg: `&lt;h1&gt;Hello World!!&lt;/h1&gt;`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.
 - `--interesting-only` `boolean` The interestingOnly field
 - `--reject-request-pattern` `string` Block undesired requests that match the provided regex patterns, eg. '/^.\*.(css)'.
 - `--reject-resource-types` `string` Block undesired requests that match the provided resource types, eg. 'image' or 'script'.
 - `--root` `string` The root field
-- `--set-extra-httpheaders` `string` The setExtraHTTPHeaders field. Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": string}.
+- `--set-extra-httpheaders` `string` The setExtraHTTPHeaders field. Provide as a JSON object. Shape: {"\<key>": string}.
 - `--set-java-script-enabled` `boolean` The setJavaScriptEnabled field
 - `--url` `string` URL to navigate to, eg. `https://example.com`.
 - `--user-agent` `string` default: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36
@@ -316,22 +316,22 @@ cf browser-run quick-action content [options]
 - `--cache-ttl` `number` Cache TTL default is 5s. Set to 0 to disable.
 - `--browser` `"kitesurf"` Rendering backend. Set to `kitesurf` to use Kitesurf (beta).
 - `--action-timeout` `number` The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error.
-- `--add-script-tag` `string` Adds a script element into the page with the desired URL or content. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"content"?: string, "id"?: string, "type"?: string, "url"?: string}]. ? marks optional keys.
-- `--add-style-tag` `string` Adds a `&lt;link rel="stylesheet"&gt;` tag into the page with the desired URL or a `&lt;style type="text/css"&gt;` tag with the content. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"content"?: string, "url"?: string}]. ? marks optional keys.
+- `--add-script-tag` `string` Adds a script element into the page with the desired URL or content. Provide as a JSON array of objects. Shape: \[{"content"?: string, "id"?: string, "type"?: string, "url"?: string}]. ? marks optional keys.
+- `--add-style-tag` `string` Adds a `&lt;link rel="stylesheet"&gt;` tag into the page with the desired URL or a `&lt;style type="text/css"&gt;` tag with the content. Provide as a JSON array of objects. Shape: \[{"content"?: string, "url"?: string}]. ? marks optional keys.
 - `--allow-request-pattern` `string` Only allow requests that match the provided regex patterns, eg. '/^.\*.(css)'. Reject rules are applied first.
 - `--allow-resource-types` `string` Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first.
 - `--authenticate-password` `string` The authenticate.password field
 - `--authenticate-username` `string` The authenticate.username field
 - `--best-attempt` `boolean` Attempt to proceed when 'awaited' events fail or timeout.
-- `--cookies` `string` Check [options](https://pptr.dev/api/puppeteer.page.setcookie). Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"name": string, "value": string, "domain"?: string, "expires"?: number, "httpOnly"?: boolean, ...more}]. ? marks optional keys.
+- `--cookies` `string` Check [options](https://pptr.dev/api/puppeteer.page.setcookie). Provide as a JSON array of objects. Shape: \[{"name": string, "value": string, "domain"?: string, "expires"?: number, "httpOnly"?: boolean, ...more}]. ? marks optional keys.
 - `--emulate-media-type` `string` The emulateMediaType field
 - `--goto-options-referer` `string` The gotoOptions.referer field
 - `--goto-options-referrer-policy` `string` The gotoOptions.referrerPolicy field
 - `--goto-options-timeout` `number` The gotoOptions.timeout field
-- `--html` `string` Set the content of the page, eg: `&lt;h1&gt;Hello World!!&lt;/h1&gt;`. Either `html` or `url` must be set.
+- `--html` `string` Set the content of the page, eg: `&lt;h1&gt;Hello World!!&lt;/h1&gt;`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.
 - `--reject-request-pattern` `string` Block undesired requests that match the provided regex patterns, eg. '/^.\*.(css)'.
 - `--reject-resource-types` `string` Block undesired requests that match the provided resource types, eg. 'image' or 'script'.
-- `--set-extra-httpheaders` `string` The setExtraHTTPHeaders field. Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": string}.
+- `--set-extra-httpheaders` `string` The setExtraHTTPHeaders field. Provide as a JSON object. Shape: {"\<key>": string}.
 - `--set-java-script-enabled` `boolean` The setJavaScriptEnabled field
 - `--url` `string` URL to navigate to, eg. `https://example.com`.
 - `--user-agent` `string` default: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36
@@ -364,26 +364,26 @@ cf browser-run quick-action json [options]
 - `--cache-ttl` `number` Cache TTL default is 5s. Set to 0 to disable.
 - `--browser` `"kitesurf"` Rendering backend. Set to `kitesurf` to use Kitesurf (beta).
 - `--action-timeout` `number` The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error.
-- `--add-script-tag` `string` Adds a script element into the page with the desired URL or content. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"content"?: string, "id"?: string, "type"?: string, "url"?: string}]. ? marks optional keys.
-- `--add-style-tag` `string` Adds a `&lt;link rel="stylesheet"&gt;` tag into the page with the desired URL or a `&lt;style type="text/css"&gt;` tag with the content. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"content"?: string, "url"?: string}]. ? marks optional keys.
+- `--add-script-tag` `string` Adds a script element into the page with the desired URL or content. Provide as a JSON array of objects. Shape: \[{"content"?: string, "id"?: string, "type"?: string, "url"?: string}]. ? marks optional keys.
+- `--add-style-tag` `string` Adds a `&lt;link rel="stylesheet"&gt;` tag into the page with the desired URL or a `&lt;style type="text/css"&gt;` tag with the content. Provide as a JSON array of objects. Shape: \[{"content"?: string, "url"?: string}]. ? marks optional keys.
 - `--allow-request-pattern` `string` Only allow requests that match the provided regex patterns, eg. '/^.\*.(css)'. Reject rules are applied first.
 - `--allow-resource-types` `string` Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first.
 - `--authenticate-password` `string` The authenticate.password field
 - `--authenticate-username` `string` The authenticate.username field
 - `--best-attempt` `boolean` Attempt to proceed when 'awaited' events fail or timeout.
-- `--cookies` `string` Check [options](https://pptr.dev/api/puppeteer.page.setcookie). Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"name": string, "value": string, "domain"?: string, "expires"?: number, "httpOnly"?: boolean, ...more}]. ? marks optional keys.
-- `--custom-ai` `string` Optional list of custom AI models to use for the request. The models will be tried in the order provided, and in case a model returns an error, the next one will be used as fallback. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"model": string, "authorization"?: string}]. ? marks optional keys.
+- `--cookies` `string` Check [options](https://pptr.dev/api/puppeteer.page.setcookie). Provide as a JSON array of objects. Shape: \[{"name": string, "value": string, "domain"?: string, "expires"?: number, "httpOnly"?: boolean, ...more}]. ? marks optional keys.
+- `--custom-ai` `string` Optional list of custom AI models to use for the request. The models will be tried in the order provided, and in case a model returns an error, the next one will be used as fallback. Provide as a JSON array of objects. Shape: \[{"model": string, "authorization"?: string}]. ? marks optional keys.
 - `--emulate-media-type` `string` The emulateMediaType field
 - `--goto-options-referer` `string` The gotoOptions.referer field
 - `--goto-options-referrer-policy` `string` The gotoOptions.referrerPolicy field
 - `--goto-options-timeout` `number` The gotoOptions.timeout field
-- `--html` `string` Set the content of the page, eg: `&lt;h1&gt;Hello World!!&lt;/h1&gt;`. Either `html` or `url` must be set.
+- `--html` `string` Set the content of the page, eg: `&lt;h1&gt;Hello World!!&lt;/h1&gt;`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.
 - `--prompt` `string` The prompt field
 - `--reject-request-pattern` `string` Block undesired requests that match the provided regex patterns, eg. '/^.\*.(css)'.
 - `--reject-resource-types` `string` Block undesired requests that match the provided resource types, eg. 'image' or 'script'.
-- `--response-format-json-schema` `string` Schema for the response format. More information here: https://developers.cloudflare.com/workers-ai/json-mode/. Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": unknown}.
+- `--response-format-json-schema` `string` Schema for the response format. More information here: https://developers.cloudflare.com/workers-ai/json-mode/. Provide as a JSON object. Shape: {"\<key>": unknown}.
 - `--response-format-type` `string` The response\_format.type field
-- `--set-extra-httpheaders` `string` The setExtraHTTPHeaders field. Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": string}.
+- `--set-extra-httpheaders` `string` The setExtraHTTPHeaders field. Provide as a JSON object. Shape: {"\<key>": string}.
 - `--set-java-script-enabled` `boolean` The setJavaScriptEnabled field
 - `--url` `string` URL to navigate to, eg. `https://example.com`.
 - `--user-agent` `string` default: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36
@@ -416,14 +416,14 @@ cf browser-run quick-action links [options]
 - `--cache-ttl` `number` Cache TTL default is 5s. Set to 0 to disable.
 - `--browser` `"kitesurf"` Rendering backend. Set to `kitesurf` to use Kitesurf (beta).
 - `--action-timeout` `number` The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error.
-- `--add-script-tag` `string` Adds a script element into the page with the desired URL or content. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"content"?: string, "id"?: string, "type"?: string, "url"?: string}]. ? marks optional keys.
-- `--add-style-tag` `string` Adds a `&lt;link rel="stylesheet"&gt;` tag into the page with the desired URL or a `&lt;style type="text/css"&gt;` tag with the content. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"content"?: string, "url"?: string}]. ? marks optional keys.
+- `--add-script-tag` `string` Adds a script element into the page with the desired URL or content. Provide as a JSON array of objects. Shape: \[{"content"?: string, "id"?: string, "type"?: string, "url"?: string}]. ? marks optional keys.
+- `--add-style-tag` `string` Adds a `&lt;link rel="stylesheet"&gt;` tag into the page with the desired URL or a `&lt;style type="text/css"&gt;` tag with the content. Provide as a JSON array of objects. Shape: \[{"content"?: string, "url"?: string}]. ? marks optional keys.
 - `--allow-request-pattern` `string` Only allow requests that match the provided regex patterns, eg. '/^.\*.(css)'. Reject rules are applied first.
 - `--allow-resource-types` `string` Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first.
 - `--authenticate-password` `string` The authenticate.password field
 - `--authenticate-username` `string` The authenticate.username field
 - `--best-attempt` `boolean` Attempt to proceed when 'awaited' events fail or timeout.
-- `--cookies` `string` Check [options](https://pptr.dev/api/puppeteer.page.setcookie). Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"name": string, "value": string, "domain"?: string, "expires"?: number, "httpOnly"?: boolean, ...more}]. ? marks optional keys.
+- `--cookies` `string` Check [options](https://pptr.dev/api/puppeteer.page.setcookie). Provide as a JSON array of objects. Shape: \[{"name": string, "value": string, "domain"?: string, "expires"?: number, "httpOnly"?: boolean, ...more}]. ? marks optional keys.
 - `--emulate-media-type` `string` The emulateMediaType field
 - `--exclude-external-links` `boolean` default: false
 
@@ -431,10 +431,10 @@ cf browser-run quick-action links [options]
 - `--goto-options-referer` `string` The gotoOptions.referer field
 - `--goto-options-referrer-policy` `string` The gotoOptions.referrerPolicy field
 - `--goto-options-timeout` `number` The gotoOptions.timeout field
-- `--html` `string` Set the content of the page, eg: `&lt;h1&gt;Hello World!!&lt;/h1&gt;`. Either `html` or `url` must be set.
+- `--html` `string` Set the content of the page, eg: `&lt;h1&gt;Hello World!!&lt;/h1&gt;`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.
 - `--reject-request-pattern` `string` Block undesired requests that match the provided regex patterns, eg. '/^.\*.(css)'.
 - `--reject-resource-types` `string` Block undesired requests that match the provided resource types, eg. 'image' or 'script'.
-- `--set-extra-httpheaders` `string` The setExtraHTTPHeaders field. Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": string}.
+- `--set-extra-httpheaders` `string` The setExtraHTTPHeaders field. Provide as a JSON object. Shape: {"\<key>": string}.
 - `--set-java-script-enabled` `boolean` The setJavaScriptEnabled field
 - `--url` `string` URL to navigate to, eg. `https://example.com`.
 - `--user-agent` `string` default: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36
@@ -470,22 +470,22 @@ cf browser-run quick-action markdown [options]
 - `--cache-ttl` `number` Cache TTL default is 5s. Set to 0 to disable.
 - `--browser` `"kitesurf"` Rendering backend. Set to `kitesurf` to use Kitesurf (beta).
 - `--action-timeout` `number` The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error.
-- `--add-script-tag` `string` Adds a script element into the page with the desired URL or content. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"content"?: string, "id"?: string, "type"?: string, "url"?: string}]. ? marks optional keys.
-- `--add-style-tag` `string` Adds a `&lt;link rel="stylesheet"&gt;` tag into the page with the desired URL or a `&lt;style type="text/css"&gt;` tag with the content. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"content"?: string, "url"?: string}]. ? marks optional keys.
+- `--add-script-tag` `string` Adds a script element into the page with the desired URL or content. Provide as a JSON array of objects. Shape: \[{"content"?: string, "id"?: string, "type"?: string, "url"?: string}]. ? marks optional keys.
+- `--add-style-tag` `string` Adds a `&lt;link rel="stylesheet"&gt;` tag into the page with the desired URL or a `&lt;style type="text/css"&gt;` tag with the content. Provide as a JSON array of objects. Shape: \[{"content"?: string, "url"?: string}]. ? marks optional keys.
 - `--allow-request-pattern` `string` Only allow requests that match the provided regex patterns, eg. '/^.\*.(css)'. Reject rules are applied first.
 - `--allow-resource-types` `string` Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first.
 - `--authenticate-password` `string` The authenticate.password field
 - `--authenticate-username` `string` The authenticate.username field
 - `--best-attempt` `boolean` Attempt to proceed when 'awaited' events fail or timeout.
-- `--cookies` `string` Check [options](https://pptr.dev/api/puppeteer.page.setcookie). Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"name": string, "value": string, "domain"?: string, "expires"?: number, "httpOnly"?: boolean, ...more}]. ? marks optional keys.
+- `--cookies` `string` Check [options](https://pptr.dev/api/puppeteer.page.setcookie). Provide as a JSON array of objects. Shape: \[{"name": string, "value": string, "domain"?: string, "expires"?: number, "httpOnly"?: boolean, ...more}]. ? marks optional keys.
 - `--emulate-media-type` `string` The emulateMediaType field
 - `--goto-options-referer` `string` The gotoOptions.referer field
 - `--goto-options-referrer-policy` `string` The gotoOptions.referrerPolicy field
 - `--goto-options-timeout` `number` The gotoOptions.timeout field
-- `--html` `string` Set the content of the page, eg: `&lt;h1&gt;Hello World!!&lt;/h1&gt;`. Either `html` or `url` must be set.
+- `--html` `string` Set the content of the page, eg: `&lt;h1&gt;Hello World!!&lt;/h1&gt;`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.
 - `--reject-request-pattern` `string` Block undesired requests that match the provided regex patterns, eg. '/^.\*.(css)'.
 - `--reject-resource-types` `string` Block undesired requests that match the provided resource types, eg. 'image' or 'script'.
-- `--set-extra-httpheaders` `string` The setExtraHTTPHeaders field. Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": string}.
+- `--set-extra-httpheaders` `string` The setExtraHTTPHeaders field. Provide as a JSON object. Shape: {"\<key>": string}.
 - `--set-java-script-enabled` `boolean` The setJavaScriptEnabled field
 - `--url` `string` URL to navigate to, eg. `https://example.com`.
 - `--user-agent` `string` default: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36
@@ -518,29 +518,29 @@ cf browser-run quick-action pdf [options]
 - `--cache-ttl` `number` Cache TTL default is 5s. Set to 0 to disable.
 - `--browser` `"kitesurf"` Rendering backend. Set to `kitesurf` to use Kitesurf (beta).
 - `--action-timeout` `number` The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error.
-- `--add-script-tag` `string` Adds a script element into the page with the desired URL or content. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"content"?: string, "id"?: string, "type"?: string, "url"?: string}]. ? marks optional keys.
-- `--add-style-tag` `string` Adds a `&lt;link rel="stylesheet"&gt;` tag into the page with the desired URL or a `&lt;style type="text/css"&gt;` tag with the content. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"content"?: string, "url"?: string}]. ? marks optional keys.
+- `--add-script-tag` `string` Adds a script element into the page with the desired URL or content. Provide as a JSON array of objects. Shape: \[{"content"?: string, "id"?: string, "type"?: string, "url"?: string}]. ? marks optional keys.
+- `--add-style-tag` `string` Adds a `&lt;link rel="stylesheet"&gt;` tag into the page with the desired URL or a `&lt;style type="text/css"&gt;` tag with the content. Provide as a JSON array of objects. Shape: \[{"content"?: string, "url"?: string}]. ? marks optional keys.
 - `--allow-request-pattern` `string` Only allow requests that match the provided regex patterns, eg. '/^.\*.(css)'. Reject rules are applied first.
 - `--allow-resource-types` `string` Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first.
 - `--authenticate-password` `string` The authenticate.password field
 - `--authenticate-username` `string` The authenticate.username field
 - `--best-attempt` `boolean` Attempt to proceed when 'awaited' events fail or timeout.
-- `--cookies` `string` Check [options](https://pptr.dev/api/puppeteer.page.setcookie). Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"name": string, "value": string, "domain"?: string, "expires"?: number, "httpOnly"?: boolean, ...more}]. ? marks optional keys.
+- `--cookies` `string` Check [options](https://pptr.dev/api/puppeteer.page.setcookie). Provide as a JSON array of objects. Shape: \[{"name": string, "value": string, "domain"?: string, "expires"?: number, "httpOnly"?: boolean, ...more}]. ? marks optional keys.
 - `--emulate-media-type` `string` The emulateMediaType field
 - `--goto-options-referer` `string` The gotoOptions.referer field
 - `--goto-options-referrer-policy` `string` The gotoOptions.referrerPolicy field
 - `--goto-options-timeout` `number` The gotoOptions.timeout field
-- `--html` `string` Set the content of the page, eg: `&lt;h1&gt;Hello World!!&lt;/h1&gt;`. Either `html` or `url` must be set.
+- `--html` `string` Set the content of the page, eg: `&lt;h1&gt;Hello World!!&lt;/h1&gt;`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.
 - `--pdf-options-display-header-footer` `boolean` Whether to show the header and footer.
 - `--pdf-options-footer-template` `string` HTML template for the print footer.
 - `--pdf-options-format` `"letter" | "legal" | "tabloid" | "ledger" | "a0" | "a1" | "a2" | "a3" | "a4" | "a5" | "a6"` Paper format. Takes priority over width and height if set.
 - `--pdf-options-header-template` `string` HTML template for the print header.
-- `--pdf-options-height` `string` Sets the height of paper. Can be a number or string with unit. Accepts a JSON scalar or plain string, or @path/to/file.
+- `--pdf-options-height` `string` Sets the height of paper. Can be a number or string with unit. Accepts a JSON scalar or plain string.
 - `--pdf-options-landscape` `boolean` Whether to print in landscape orientation.
-- `--pdf-options-margin-bottom` `string` The pdfOptions.margin.bottom field. Accepts a JSON scalar or plain string, or @path/to/file.
-- `--pdf-options-margin-left` `string` The pdfOptions.margin.left field. Accepts a JSON scalar or plain string, or @path/to/file.
-- `--pdf-options-margin-right` `string` The pdfOptions.margin.right field. Accepts a JSON scalar or plain string, or @path/to/file.
-- `--pdf-options-margin-top` `string` The pdfOptions.margin.top field. Accepts a JSON scalar or plain string, or @path/to/file.
+- `--pdf-options-margin-bottom` `string` The pdfOptions.margin.bottom field. Accepts a JSON scalar or plain string.
+- `--pdf-options-margin-left` `string` The pdfOptions.margin.left field. Accepts a JSON scalar or plain string.
+- `--pdf-options-margin-right` `string` The pdfOptions.margin.right field. Accepts a JSON scalar or plain string.
+- `--pdf-options-margin-top` `string` The pdfOptions.margin.top field. Accepts a JSON scalar or plain string.
 - `--pdf-options-omit-background` `boolean` Hides default white background and allows generating pdfs with transparency.
 - `--pdf-options-outline` `boolean` Generate document outline.
 - `--pdf-options-page-ranges` `string` Paper ranges to print, e.g. '1-5, 8, 11-13'.
@@ -549,10 +549,10 @@ cf browser-run quick-action pdf [options]
 - `--pdf-options-scale` `number` Scales the rendering of the web page. Amount must be between 0.1 and 2.
 - `--pdf-options-tagged` `boolean` Generate tagged (accessible) PDF.
 - `--pdf-options-timeout` `number` Timeout in milliseconds.
-- `--pdf-options-width` `string` Sets the width of paper. Can be a number or string with unit. Accepts a JSON scalar or plain string, or @path/to/file.
+- `--pdf-options-width` `string` Sets the width of paper. Can be a number or string with unit. Accepts a JSON scalar or plain string.
 - `--reject-request-pattern` `string` Block undesired requests that match the provided regex patterns, eg. '/^.\*.(css)'.
 - `--reject-resource-types` `string` Block undesired requests that match the provided resource types, eg. 'image' or 'script'.
-- `--set-extra-httpheaders` `string` The setExtraHTTPHeaders field. Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": string}.
+- `--set-extra-httpheaders` `string` The setExtraHTTPHeaders field. Provide as a JSON object. Shape: {"\<key>": string}.
 - `--set-java-script-enabled` `boolean` The setJavaScriptEnabled field
 - `--url` `string` URL to navigate to, eg. `https://example.com`.
 - `--user-agent` `string` default: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36
@@ -588,25 +588,25 @@ cf browser-run quick-action scrape [options]
 - `--cache-ttl` `number` Cache TTL default is 5s. Set to 0 to disable.
 - `--browser` `"kitesurf"` Rendering backend. Set to `kitesurf` to use Kitesurf (beta).
 - `--action-timeout` `number` The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error.
-- `--add-script-tag` `string` Adds a script element into the page with the desired URL or content. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"content"?: string, "id"?: string, "type"?: string, "url"?: string}]. ? marks optional keys.
-- `--add-style-tag` `string` Adds a `&lt;link rel="stylesheet"&gt;` tag into the page with the desired URL or a `&lt;style type="text/css"&gt;` tag with the content. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"content"?: string, "url"?: string}]. ? marks optional keys.
+- `--add-script-tag` `string` Adds a script element into the page with the desired URL or content. Provide as a JSON array of objects. Shape: \[{"content"?: string, "id"?: string, "type"?: string, "url"?: string}]. ? marks optional keys.
+- `--add-style-tag` `string` Adds a `&lt;link rel="stylesheet"&gt;` tag into the page with the desired URL or a `&lt;style type="text/css"&gt;` tag with the content. Provide as a JSON array of objects. Shape: \[{"content"?: string, "url"?: string}]. ? marks optional keys.
 - `--allow-request-pattern` `string` Only allow requests that match the provided regex patterns, eg. '/^.\*.(css)'. Reject rules are applied first.
 - `--allow-resource-types` `string` Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first.
 - `--authenticate-password` `string` The authenticate.password field
 - `--authenticate-username` `string` The authenticate.username field
 - `--best-attempt` `boolean` Attempt to proceed when 'awaited' events fail or timeout.
-- `--cookies` `string` Check [options](https://pptr.dev/api/puppeteer.page.setcookie). Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"name": string, "value": string, "domain"?: string, "expires"?: number, "httpOnly"?: boolean, ...more}]. ? marks optional keys.
+- `--cookies` `string` Check [options](https://pptr.dev/api/puppeteer.page.setcookie). Provide as a JSON array of objects. Shape: \[{"name": string, "value": string, "domain"?: string, "expires"?: number, "httpOnly"?: boolean, ...more}]. ? marks optional keys.
 - `--elements` `string` required
 
-  The elements field. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"selector": string}].
+  The elements field. Provide as a JSON array of objects. Shape: \[{"selector": string}].
 - `--emulate-media-type` `string` The emulateMediaType field
 - `--goto-options-referer` `string` The gotoOptions.referer field
 - `--goto-options-referrer-policy` `string` The gotoOptions.referrerPolicy field
 - `--goto-options-timeout` `number` The gotoOptions.timeout field
-- `--html` `string` Set the content of the page, eg: `&lt;h1&gt;Hello World!!&lt;/h1&gt;`. Either `html` or `url` must be set.
+- `--html` `string` Set the content of the page, eg: `&lt;h1&gt;Hello World!!&lt;/h1&gt;`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.
 - `--reject-request-pattern` `string` Block undesired requests that match the provided regex patterns, eg. '/^.\*.(css)'.
 - `--reject-resource-types` `string` Block undesired requests that match the provided resource types, eg. 'image' or 'script'.
-- `--set-extra-httpheaders` `string` The setExtraHTTPHeaders field. Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": string}.
+- `--set-extra-httpheaders` `string` The setExtraHTTPHeaders field. Provide as a JSON object. Shape: {"\<key>": string}.
 - `--set-java-script-enabled` `boolean` The setJavaScriptEnabled field
 - `--url` `string` URL to navigate to, eg. `https://example.com`.
 - `--user-agent` `string` default: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36
@@ -639,19 +639,19 @@ cf browser-run quick-action screenshot [options]
 - `--cache-ttl` `number` Cache TTL default is 5s. Set to 0 to disable.
 - `--browser` `"kitesurf"` Rendering backend. Set to `kitesurf` to use Kitesurf (beta).
 - `--action-timeout` `number` The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error.
-- `--add-script-tag` `string` Adds a script element into the page with the desired URL or content. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"content"?: string, "id"?: string, "type"?: string, "url"?: string}]. ? marks optional keys.
-- `--add-style-tag` `string` Adds a `&lt;link rel="stylesheet"&gt;` tag into the page with the desired URL or a `&lt;style type="text/css"&gt;` tag with the content. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"content"?: string, "url"?: string}]. ? marks optional keys.
+- `--add-script-tag` `string` Adds a script element into the page with the desired URL or content. Provide as a JSON array of objects. Shape: \[{"content"?: string, "id"?: string, "type"?: string, "url"?: string}]. ? marks optional keys.
+- `--add-style-tag` `string` Adds a `&lt;link rel="stylesheet"&gt;` tag into the page with the desired URL or a `&lt;style type="text/css"&gt;` tag with the content. Provide as a JSON array of objects. Shape: \[{"content"?: string, "url"?: string}]. ? marks optional keys.
 - `--allow-request-pattern` `string` Only allow requests that match the provided regex patterns, eg. '/^.\*.(css)'. Reject rules are applied first.
 - `--allow-resource-types` `string` Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first.
 - `--authenticate-password` `string` The authenticate.password field
 - `--authenticate-username` `string` The authenticate.username field
 - `--best-attempt` `boolean` Attempt to proceed when 'awaited' events fail or timeout.
-- `--cookies` `string` Check [options](https://pptr.dev/api/puppeteer.page.setcookie). Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"name": string, "value": string, "domain"?: string, "expires"?: number, "httpOnly"?: boolean, ...more}]. ? marks optional keys.
+- `--cookies` `string` Check [options](https://pptr.dev/api/puppeteer.page.setcookie). Provide as a JSON array of objects. Shape: \[{"name": string, "value": string, "domain"?: string, "expires"?: number, "httpOnly"?: boolean, ...more}]. ? marks optional keys.
 - `--emulate-media-type` `string` The emulateMediaType field
 - `--goto-options-referer` `string` The gotoOptions.referer field
 - `--goto-options-referrer-policy` `string` The gotoOptions.referrerPolicy field
 - `--goto-options-timeout` `number` The gotoOptions.timeout field
-- `--html` `string` Set the content of the page, eg: `&lt;h1&gt;Hello World!!&lt;/h1&gt;`. Either `html` or `url` must be set.
+- `--html` `string` Set the content of the page, eg: `&lt;h1&gt;Hello World!!&lt;/h1&gt;`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.
 - `--reject-request-pattern` `string` Block undesired requests that match the provided regex patterns, eg. '/^.\*.(css)'.
 - `--reject-resource-types` `string` Block undesired requests that match the provided resource types, eg. 'image' or 'script'.
 - `--screenshot-options-capture-beyond-viewport` `boolean` The screenshotOptions.captureBeyondViewport field
@@ -669,7 +669,7 @@ cf browser-run quick-action screenshot [options]
 - `--screenshot-options-type` `"png" | "jpeg" | "webp"` The screenshotOptions.type field
 - `--scroll-page` `boolean` The scrollPage field
 - `--selector` `string` The selector field
-- `--set-extra-httpheaders` `string` The setExtraHTTPHeaders field. Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": string}.
+- `--set-extra-httpheaders` `string` The setExtraHTTPHeaders field. Provide as a JSON object. Shape: {"\<key>": string}.
 - `--set-java-script-enabled` `boolean` The setJavaScriptEnabled field
 - `--url` `string` URL to navigate to, eg. `https://example.com`.
 - `--user-agent` `string` default: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36
@@ -696,7 +696,7 @@ cf browser-run quick-action screenshot [options]
 
 ### `browser-run quick-action snapshot`
 
-Capture at least two formats from one prepared page: HTML, screenshot, Markdown, accessibility tree, PDF, links, scrape, or JSON. Defaults to HTML and screenshot. Format-specific options use the same fields as standalone actions. Scrape requires elements. An origin 304 returns HTTP 200 with an empty result and meta.status 304, without captures or AI work, and is not cached. JSON snapshots share one actionTimeout budget across navigation, captures, retries, and AI (default 60 seconds, maximum 120 seconds). Other snapshots retain existing timeout behavior. Formats use a fixed capture order, not array order; a live page may change between captures. Any format failure fails the request.
+Capture at least two formats from one prepared page: HTML, screenshot, Markdown, accessibility tree, PDF, links, scrape, or JSON. Defaults to HTML and screenshot. Format-specific options use the same fields as standalone actions. Scrape requires elements. JSON snapshots share one actionTimeout budget across navigation, captures, retries, and AI (default 60 seconds, maximum 120 seconds). Other snapshots retain existing timeout behavior. Formats use a fixed capture order, not array order; a live page may change between captures. Any format failure fails the request.
 
 ```sh
 cf browser-run quick-action snapshot [options]
@@ -705,16 +705,16 @@ cf browser-run quick-action snapshot [options]
 - `--cache-ttl` `number` Cache TTL default is 5s. Set to 0 to disable.
 - `--browser` `"kitesurf"` Rendering backend. Set to `kitesurf` to use Kitesurf (beta).
 - `--action-timeout` `number` The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error.
-- `--add-script-tag` `string` Adds a script element into the page with the desired URL or content. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"content"?: string, "id"?: string, "type"?: string, "url"?: string}]. ? marks optional keys.
-- `--add-style-tag` `string` Adds a `&lt;link rel="stylesheet"&gt;` tag into the page with the desired URL or a `&lt;style type="text/css"&gt;` tag with the content. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"content"?: string, "url"?: string}]. ? marks optional keys.
+- `--add-script-tag` `string` Adds a script element into the page with the desired URL or content. Provide as a JSON array of objects. Shape: \[{"content"?: string, "id"?: string, "type"?: string, "url"?: string}]. ? marks optional keys.
+- `--add-style-tag` `string` Adds a `&lt;link rel="stylesheet"&gt;` tag into the page with the desired URL or a `&lt;style type="text/css"&gt;` tag with the content. Provide as a JSON array of objects. Shape: \[{"content"?: string, "url"?: string}]. ? marks optional keys.
 - `--allow-request-pattern` `string` Only allow requests that match the provided regex patterns, eg. '/^.\*.(css)'. Reject rules are applied first.
 - `--allow-resource-types` `string` Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first.
 - `--authenticate-password` `string` The authenticate.password field
 - `--authenticate-username` `string` The authenticate.username field
 - `--best-attempt` `boolean` Attempt to proceed when 'awaited' events fail or timeout.
-- `--cookies` `string` Check [options](https://pptr.dev/api/puppeteer.page.setcookie). Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"name": string, "value": string, "domain"?: string, "expires"?: number, "httpOnly"?: boolean, ...more}]. ? marks optional keys.
-- `--custom-ai` `string` Optional list of custom AI models to use for the request. The models will be tried in the order provided, and in case a model returns an error, the next one will be used as fallback. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"model": string, "authorization"?: string}]. ? marks optional keys.
-- `--elements` `string` The elements field. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"selector": string}].
+- `--cookies` `string` Check [options](https://pptr.dev/api/puppeteer.page.setcookie). Provide as a JSON array of objects. Shape: \[{"name": string, "value": string, "domain"?: string, "expires"?: number, "httpOnly"?: boolean, ...more}]. ? marks optional keys.
+- `--custom-ai` `string` Optional list of custom AI models to use for the request. The models will be tried in the order provided, and in case a model returns an error, the next one will be used as fallback. Provide as a JSON array of objects. Shape: \[{"model": string, "authorization"?: string}]. ? marks optional keys.
+- `--elements` `string` The elements field. Provide as a JSON array of objects. Shape: \[{"selector": string}].
 - `--emulate-media-type` `string` The emulateMediaType field
 - `--exclude-external-links` `boolean` default: false
 
@@ -723,18 +723,18 @@ cf browser-run quick-action snapshot [options]
 - `--goto-options-referer` `string` The gotoOptions.referer field
 - `--goto-options-referrer-policy` `string` The gotoOptions.referrerPolicy field
 - `--goto-options-timeout` `number` The gotoOptions.timeout field
-- `--html` `string` Set the content of the page, eg: `&lt;h1&gt;Hello World!!&lt;/h1&gt;`. Either `html` or `url` must be set.
+- `--html` `string` Set the content of the page, eg: `&lt;h1&gt;Hello World!!&lt;/h1&gt;`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.
 - `--interesting-only` `boolean` The interestingOnly field
 - `--pdf-options-display-header-footer` `boolean` Whether to show the header and footer.
 - `--pdf-options-footer-template` `string` HTML template for the print footer.
 - `--pdf-options-format` `"letter" | "legal" | "tabloid" | "ledger" | "a0" | "a1" | "a2" | "a3" | "a4" | "a5" | "a6"` Paper format. Takes priority over width and height if set.
 - `--pdf-options-header-template` `string` HTML template for the print header.
-- `--pdf-options-height` `string` Sets the height of paper. Can be a number or string with unit. Accepts a JSON scalar or plain string, or @path/to/file.
+- `--pdf-options-height` `string` Sets the height of paper. Can be a number or string with unit. Accepts a JSON scalar or plain string.
 - `--pdf-options-landscape` `boolean` Whether to print in landscape orientation.
-- `--pdf-options-margin-bottom` `string` The pdfOptions.margin.bottom field. Accepts a JSON scalar or plain string, or @path/to/file.
-- `--pdf-options-margin-left` `string` The pdfOptions.margin.left field. Accepts a JSON scalar or plain string, or @path/to/file.
-- `--pdf-options-margin-right` `string` The pdfOptions.margin.right field. Accepts a JSON scalar or plain string, or @path/to/file.
-- `--pdf-options-margin-top` `string` The pdfOptions.margin.top field. Accepts a JSON scalar or plain string, or @path/to/file.
+- `--pdf-options-margin-bottom` `string` The pdfOptions.margin.bottom field. Accepts a JSON scalar or plain string.
+- `--pdf-options-margin-left` `string` The pdfOptions.margin.left field. Accepts a JSON scalar or plain string.
+- `--pdf-options-margin-right` `string` The pdfOptions.margin.right field. Accepts a JSON scalar or plain string.
+- `--pdf-options-margin-top` `string` The pdfOptions.margin.top field. Accepts a JSON scalar or plain string.
 - `--pdf-options-omit-background` `boolean` Hides default white background and allows generating pdfs with transparency.
 - `--pdf-options-outline` `boolean` Generate document outline.
 - `--pdf-options-page-ranges` `string` Paper ranges to print, e.g. '1-5, 8, 11-13'.
@@ -743,11 +743,11 @@ cf browser-run quick-action snapshot [options]
 - `--pdf-options-scale` `number` Scales the rendering of the web page. Amount must be between 0.1 and 2.
 - `--pdf-options-tagged` `boolean` Generate tagged (accessible) PDF.
 - `--pdf-options-timeout` `number` Timeout in milliseconds.
-- `--pdf-options-width` `string` Sets the width of paper. Can be a number or string with unit. Accepts a JSON scalar or plain string, or @path/to/file.
+- `--pdf-options-width` `string` Sets the width of paper. Can be a number or string with unit. Accepts a JSON scalar or plain string.
 - `--prompt` `string` The prompt field
 - `--reject-request-pattern` `string` Block undesired requests that match the provided regex patterns, eg. '/^.\*.(css)'.
 - `--reject-resource-types` `string` Block undesired requests that match the provided resource types, eg. 'image' or 'script'.
-- `--response-format-json-schema` `string` Schema for the response format. More information here: https://developers.cloudflare.com/workers-ai/json-mode/. Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": unknown}.
+- `--response-format-json-schema` `string` Schema for the response format. More information here: https://developers.cloudflare.com/workers-ai/json-mode/. Provide as a JSON object. Shape: {"\<key>": unknown}.
 - `--response-format-type` `string` The response\_format.type field
 - `--root` `string` The root field
 - `--screenshot-options-capture-beyond-viewport` `boolean` The screenshotOptions.captureBeyondViewport field
@@ -764,7 +764,7 @@ cf browser-run quick-action snapshot [options]
 - `--screenshot-options-type` `"png" | "jpeg" | "webp"` The screenshotOptions.type field
 - `--scroll-page` `boolean` The scrollPage field
 - `--selector` `string` The selector field
-- `--set-extra-httpheaders` `string` The setExtraHTTPHeaders field. Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": string}.
+- `--set-extra-httpheaders` `string` The setExtraHTTPHeaders field. Provide as a JSON object. Shape: {"\<key>": string}.
 - `--set-java-script-enabled` `boolean` The setJavaScriptEnabled field
 - `--url` `string` URL to navigate to, eg. `https://example.com`.
 - `--user-agent` `string` default: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36

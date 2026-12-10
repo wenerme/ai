@@ -28,10 +28,9 @@ storage options, and restoration process. For more information, see [Back up Git
 
 ## Restore GitLab
 
-The procedures to back up your GitLab instance vary based on your
+The procedures to restore your GitLab instance vary based on your
 deployment's specific configuration and usage patterns.
 Factors such as data types, storage locations, and volume influence the restoration process.
-
 For more information, see [Restore GitLab](restore_gitlab.md).
 
 ## Migrate to a new server

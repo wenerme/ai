@@ -114,6 +114,7 @@ Audit event types belong to the following product categories.
 
 | Type name | Event triggered when | Saved to database | Introduced in | Scope |
 |:----------|:---------------------|:------------------|:--------------|:------|
+| [`artifact_registry_instance_trial_start`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272745) | Triggered when the instance-wide Artifact Registry trial is started on a GitLab Self-Managed or GitLab Dedicated instance | Yes | GitLab [19.7](https://gitlab.com/gitlab-org/gitlab/-/work_items/641098) | Instance |
 | [`artifact_registry_repository_artifacts_deleted`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272332) | Deletion of every artifact in an Artifact Central repository is requested through the GitLab UI or GraphQL API | Yes | GitLab [19.7](https://gitlab.com/gitlab-org/ops/artifact-registry/-/work_items/718) | Group, Instance |
 | [`artifact_registry_repository_created`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272332) | An Artifact Central repository is created through the GitLab UI or GraphQL API | Yes | GitLab [19.7](https://gitlab.com/gitlab-org/ops/artifact-registry/-/work_items/718) | Group, Instance |
 | [`artifact_registry_repository_deleted`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272332) | An Artifact Central repository and every artifact it holds are deleted through the GitLab UI or GraphQL API | Yes | GitLab [19.7](https://gitlab.com/gitlab-org/ops/artifact-registry/-/work_items/718) | Group, Instance |

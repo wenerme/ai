@@ -58,19 +58,19 @@ cf r2 buckets cors get <bucket-name> [options]
 
   Validate and show what would happen without executing
 
-### `r2 buckets cors update`
+### `r2 buckets cors replace`
 
 Replaces the Cross-Origin Resource Sharing (CORS) rules for an R2 bucket. Rules specify which origins, methods, and headers are allowed for browser requests to objects in the bucket.
 
 ```sh
-cf r2 buckets cors update <bucket-name> [options]
+cf r2 buckets cors replace <bucket-name> [options]
 ```
 
 - `<BUCKET-NAME>` `string` required
 
   Name of the bucket.
 - `--cf-r2-jurisdiction` `string` Jurisdiction where objects in this bucket are guaranteed to be stored.
-- `--rules` `string` The rules field. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"allowed": {...}, "exposeHeaders"?: \[string], "id"?: string, "maxAgeSeconds"?: number}]. ? marks optional keys.
+- `--rules` `string` The rules field. Provide as a JSON array of objects. Shape: \[{"allowed": {...}, "exposeHeaders"?: \[string], "id"?: string, "maxAgeSeconds"?: number}]. ? marks optional keys.
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -169,6 +169,29 @@ cf r2 buckets domains custom delete <domain> [options]
 
   Skip confirmation (useful in scripts and CI)
 
+### `r2 buckets domains custom edit`
+
+Edit the configuration for a custom domain on an existing R2 bucket.
+
+```sh
+cf r2 buckets domains custom edit <domain> [options]
+```
+
+- `<DOMAIN>` `string` required
+
+  Name of the custom domain.
+- `--bucket-name` `string` required
+
+  Name of the bucket.
+- `--cf-r2-jurisdiction` `string` Jurisdiction where objects in this bucket are guaranteed to be stored.
+- `--ciphers` `string` An allowlist of ciphers for TLS termination. These ciphers must be in the BoringSSL format.
+- `--enabled` `boolean` Whether to enable public bucket access at the specified custom domain.
+- `--min-tls` `"1.0" | "1.1" | "1.2" | "1.3"` Minimum TLS Version the custom domain will accept for incoming connections. If not set, defaults to previous value.
+- `--dry-run` `boolean` default: false
+
+  Validate and show what would happen without executing
+- `--body` `string` Raw JSON request body (bypasses individual flags)
+
 ### `r2 buckets domains custom get`
 
 Get the configuration for a custom domain on an existing R2 bucket.
@@ -204,29 +227,6 @@ cf r2 buckets domains custom list [options]
 
   Validate and show what would happen without executing
 
-### `r2 buckets domains custom update`
-
-Edit the configuration for a custom domain on an existing R2 bucket.
-
-```sh
-cf r2 buckets domains custom update <domain> [options]
-```
-
-- `<DOMAIN>` `string` required
-
-  Name of the custom domain.
-- `--bucket-name` `string` required
-
-  Name of the bucket.
-- `--cf-r2-jurisdiction` `string` Jurisdiction where objects in this bucket are guaranteed to be stored.
-- `--ciphers` `string` An allowlist of ciphers for TLS termination. These ciphers must be in the BoringSSL format.
-- `--enabled` `boolean` Whether to enable public bucket access at the specified custom domain.
-- `--min-tls` `"1.0" | "1.1" | "1.2" | "1.3"` Minimum TLS Version the custom domain will accept for incoming connections. If not set, defaults to previous value.
-- `--dry-run` `boolean` default: false
-
-  Validate and show what would happen without executing
-- `--body` `string` Raw JSON request body (bypasses individual flags)
-
 ### `r2 buckets domains managed get`
 
 Gets the R2 bucket's managed r2.dev domain and whether public access is enabled. The r2.dev domain is rate-limited and intended for development use.
@@ -243,12 +243,12 @@ cf r2 buckets domains managed get <bucket-name> [options]
 
   Validate and show what would happen without executing
 
-### `r2 buckets domains managed update`
+### `r2 buckets domains managed replace`
 
 Enables or disables public access to the R2 bucket through its managed r2.dev domain. Custom domain access is unaffected. The r2.dev domain is rate-limited and intended for development use.
 
 ```sh
-cf r2 buckets domains managed update <bucket-name> [options]
+cf r2 buckets domains managed replace <bucket-name> [options]
 ```
 
 - `<BUCKET-NAME>` `string` required
@@ -284,6 +284,29 @@ cf r2 buckets edit <bucket-name> [options]
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
+
+### `r2 buckets event-notifications create`
+
+Creates rules that send notifications for matching R2 object events to the specified Cloudflare Queue. Rules can filter objects by key prefix and suffix. New rules are added to any existing rules for the queue; a rule that overlaps an existing rule is rejected.
+
+```sh
+cf r2 buckets event-notifications create <queue-id> [options]
+```
+
+- `<QUEUE-ID>` `string` required
+
+  ID of the Cloudflare Queue that receives notifications for matching R2 object events.
+- `--bucket-name` `string` required
+
+  Name of the bucket.
+- `--cf-r2-jurisdiction` `string` Jurisdiction where objects in this bucket are guaranteed to be stored.
+- `--rules` `string` required
+
+  Array of rules to drive notifications. Provide as a JSON array of objects. Shape: \[{"actions": \["PutObject" | "CopyObject" | "DeleteObject" | ...more], "description"?: string, "prefix"?: string, "suffix"?: string}]. ? marks optional keys.
+- `--dry-run` `boolean` default: false
+
+  Validate and show what would happen without executing
+- `--body` `string` Raw JSON request body (bypasses individual flags)
 
 ### `r2 buckets event-notifications delete`
 
@@ -343,29 +366,6 @@ cf r2 buckets event-notifications list [options]
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
-
-### `r2 buckets event-notifications update`
-
-Creates rules that send notifications for matching R2 object events to the specified Cloudflare Queue. Rules can filter objects by key prefix and suffix. New rules are added to any existing rules for the queue; a rule that overlaps an existing rule is rejected.
-
-```sh
-cf r2 buckets event-notifications update <queue-id> [options]
-```
-
-- `<QUEUE-ID>` `string` required
-
-  ID of the Cloudflare Queue that receives notifications for matching R2 object events.
-- `--bucket-name` `string` required
-
-  Name of the bucket.
-- `--cf-r2-jurisdiction` `string` Jurisdiction where objects in this bucket are guaranteed to be stored.
-- `--rules` `string` required
-
-  Array of rules to drive notifications. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"actions": \["PutObject" | "CopyObject" | "DeleteObject" | ...more], "description"?: string, "prefix"?: string, "suffix"?: string}]. ? marks optional keys.
-- `--dry-run` `boolean` default: false
-
-  Validate and show what would happen without executing
-- `--body` `string` Raw JSON request body (bypasses individual flags)
 
 ### `r2 buckets get`
 
@@ -465,19 +465,19 @@ cf r2 buckets lifecycle get <bucket-name> [options]
 
   Validate and show what would happen without executing
 
-### `r2 buckets lifecycle update`
+### `r2 buckets lifecycle replace`
 
 Replaces the object lifecycle rules for an R2 bucket. Rules match object-key prefixes and can expire objects, abort incomplete multipart uploads, or transition objects to Infrequent Access storage.
 
 ```sh
-cf r2 buckets lifecycle update <bucket-name> [options]
+cf r2 buckets lifecycle replace <bucket-name> [options]
 ```
 
 - `<BUCKET-NAME>` `string` required
 
   Name of the bucket.
 - `--cf-r2-jurisdiction` `string` Jurisdiction where objects in this bucket are guaranteed to be stored.
-- `--rules` `string` The rules field. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"conditions": {...}, "enabled": boolean, "id": string, "abortMultipartUploadsTransition"?: {...}, "deleteObjectsTransition"?: {...}, ...more}]. ? marks optional keys.
+- `--rules` `string` The rules field. Provide as a JSON array of objects. Shape: \[{"conditions": {...}, "enabled": boolean, "id": string, "abortMultipartUploadsTransition"?: {...}, "deleteObjectsTransition"?: {...}, ...more}]. ? marks optional keys.
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -520,12 +520,12 @@ cf r2 buckets local-uploads get <bucket-name>
 
   Validate and show what would happen without executing
 
-### `r2 buckets local-uploads update`
+### `r2 buckets local-uploads replace`
 
 Enables or disables Local Uploads for an R2 bucket in the default jurisdiction. When enabled, object data is written near the client before being asynchronously copied to the bucket's primary region. Disabling Local Uploads allows existing replication to finish.
 
 ```sh
-cf r2 buckets local-uploads update <bucket-name> [options]
+cf r2 buckets local-uploads replace <bucket-name> [options]
 ```
 
 - `<BUCKET-NAME>` `string` required
@@ -574,19 +574,19 @@ cf r2 buckets locks get <bucket-name> [options]
 
   Validate and show what would happen without executing
 
-### `r2 buckets locks update`
+### `r2 buckets locks replace`
 
 Replaces the lock rules for an R2 bucket. Enabled rules prevent matching objects from being overwritten or deleted for a duration, until a date, or indefinitely. Rules apply to existing and newly uploaded objects.
 
 ```sh
-cf r2 buckets locks update <bucket-name> [options]
+cf r2 buckets locks replace <bucket-name> [options]
 ```
 
 - `<BUCKET-NAME>` `string` required
 
   Name of the bucket.
 - `--cf-r2-jurisdiction` `string` Jurisdiction where objects in this bucket are guaranteed to be stored.
-- `--rules` `string` The rules field. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"condition": {...}, "enabled": boolean, "id": string, "prefix"?: string}]. ? marks optional keys.
+- `--rules` `string` The rules field. Provide as a JSON array of objects. Shape: \[{"condition": {...}, "enabled": boolean, "id": string, "prefix"?: string}]. ? marks optional keys.
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -643,17 +643,17 @@ cf r2 buckets sippy enable <bucket-name> [options]
 - `--destination-secret-access-key` `string` Value of a Cloudflare API token. This is the value labelled "Secret Access Key" when creating an API. token from the [R2 dashboard](https://dash.cloudflare.com/?to=/:account/r2/api-tokens). Sippy will use this token when writing objects to R2, so it is best to scope this token to the bucket you're enabling Sippy for.
 - `--source-access-key-id` `string` Access Key ID of an IAM credential (ideally scoped to a single S3 bucket).
 - `--source-bucket` `string` Variant descriptions:
-  - Name of the AWS S3 bucket.
-  - Name of the GCS bucket.
+  - Name of the AWS S3 bucket. 3-255 characters of letters, digits, `.`, `_` and `-`, starting and ending with a letter or digit, with no adjacent periods.
+  - Name of the GCS bucket. Lowercase letters, digits, `.`, `_` and `-`, starting and ending with a letter or digit, with no adjacent periods; at least 3 and at most 63 characters, or 222 characters for dot-separated names with labels of at most 63 characters.
 - `--source-provider` `"aws" | "gcs" | "s3" | "azure"` The source.provider field
-- `--source-region` `string` AWS region containing the source S3 bucket.
+- `--source-region` `string` AWS region containing the source S3 bucket, in AWS region format (for example `us-east-1`).
 - `--source-secret-access-key` `string` Secret Access Key of an IAM credential (ideally scoped to a single S3 bucket).
 - `--source-client-email` `string` Client email of an IAM credential (ideally scoped to a single GCS bucket).
 - `--source-private-key` `string` Private Key of an IAM credential (ideally scoped to a single GCS bucket).
-- `--source-bucket-url` `string` URL to the S3-compatible API of the bucket.
+- `--source-bucket-url` `string` URL to the S3-compatible API of the bucket. Must be an `https://` URL. It must not contain credentials, a query string or a fragment, and its hostname must not be an R2 or Cloudflare-internal host, `localhost`, a `.local`/ `.localdomain`/ `.internal`/ `.arpa` name, a single-label name, or a private, loopback, link-local or reserved IP address literal. A URL containing `cloudflarestorage.com` anywhere is also rejected. Hostnames are not resolved during validation. Redirects from the source are only followed to URLs that meet the same rules.
 - `--source-account-key` `string` Access key for the Azure Storage account. Mutually exclusive with sasToken.
-- `--source-account-name` `string` Name of the Azure Storage account.
-- `--source-container` `string` Name of the Azure Blob Storage container.
+- `--source-account-name` `string` Name of the Azure Storage account. 3-24 lowercase letters and digits.
+- `--source-container` `string` Name of the Azure Blob Storage container. 3-63 lowercase letters, digits and single hyphens, starting and ending with a letter or digit, or one of `$root`, `$web`, `$logs`.
 - `--source-sas-token` `string` Shared Access Signature token for the Azure Storage account. Mutually exclusive with accountKey.
 - `--dry-run` `boolean` default: false
 
@@ -799,12 +799,13 @@ Generate short-lived S3-compatible credentials scoped to a bucket and permitted 
 
 ### `r2 temporary-credentials create`
 
-Creates temporary access credentials on a bucket that can be optionally scoped to prefixes or objects. The credentials grant either a permission level or an explicit list of S3 actions.
+Creates temporary access credentials on a bucket that can be optionally scoped to prefixes or objects. The credentials grant either a permission level or an explicit list of S3 actions. Set `cf-r2-jurisdiction` to the bucket's jurisdiction; without the header the default jurisdiction is used. Credentials created for a non-default jurisdiction only work on that jurisdiction's S3 endpoint.
 
 ```sh
 cf r2 temporary-credentials create [options]
 ```
 
+- `--cf-r2-jurisdiction` `string` Jurisdiction where objects in this bucket are guaranteed to be stored.
 - `--actions` `string` S3 actions allowed on the credentials; requests for any other action are denied. For example, `["GetObject", "HeadObject"]` allows reading objects without listing them. Exactly one of `permission` or `actions` must be provided. The parent token must have Object Read & Write permission if any action writes, and Object Read otherwise.
 - `--bucket` `string` required
 

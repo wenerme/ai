@@ -35,16 +35,16 @@ cf ai-search chat-completions <instance-id> [options]
   Namespace to use for this operation.
 - `--ai-search-options-cache-cache-threshold` `"super_strict_match" | "close_enough" | "flexible_friend" | "anything_goes"` The ai\_search\_options.cache.cache\_threshold field
 - `--ai-search-options-cache-enabled` `boolean` The ai\_search\_options.cache.enabled field
-- `--ai-search-options-custom-metadata` `string` Metadata added to AI Gateway logs for requests this operation triggers. Accepts up to 2 string, number, or boolean entries. Reserved keys: 'ai-search', 'task', 'origin', and any key beginning with 'cf.'. Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": (string | number | boolean)}.
+- `--ai-search-options-custom-metadata` `string` Metadata added to AI Gateway logs for requests this operation triggers. Accepts up to 2 string, number, or boolean entries. Reserved keys: 'ai-search', 'task', 'origin', and any key beginning with 'cf.'. Provide as a JSON object. Shape: {"\<key>": (string | number | boolean)}.
 - `--ai-search-options-query-rewrite-enabled` `boolean` The ai\_search\_options.query\_rewrite.enabled field
 - `--ai-search-options-query-rewrite-model` `string` A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model.
 - `--ai-search-options-query-rewrite-rewrite-prompt` `string` The ai\_search\_options.query\_rewrite.rewrite\_prompt field
 - `--ai-search-options-reranking-enabled` `boolean` The ai\_search\_options.reranking.enabled field
 - `--ai-search-options-reranking-match-threshold` `number` Minimum reranker relevance score a chunk must reach to be returned. When omitted, falls back to the instance-level score\_threshold, then to 0.4.
 - `--ai-search-options-reranking-model` `string` The ai\_search\_options.reranking.model field
-- `--ai-search-options-retrieval-boost-by` `string` Metadata fields to boost search results by. Overrides the instance-level boost\_by config. Direction defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom\_metadata field. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"field": string, "direction"?: "asc" | "desc" | "exists" | ...more}]. ? marks optional keys.
+- `--ai-search-options-retrieval-boost-by` `string` Metadata fields to boost search results by. Overrides the instance-level boost\_by config. Direction defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom\_metadata field. Provide as a JSON array of objects. Shape: \[{"field": string, "direction"?: "asc" | "desc" | "exists" | ...more}]. ? marks optional keys.
 - `--ai-search-options-retrieval-context-expansion` `number` The ai\_search\_options.retrieval.context\_expansion field
-- `--ai-search-options-retrieval-filters` `string` The ai\_search\_options.retrieval.filters field. Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": unknown}.
+- `--ai-search-options-retrieval-filters` `string` The ai\_search\_options.retrieval.filters field. Provide as a JSON object. Shape: {"\<key>": unknown}.
 - `--ai-search-options-retrieval-fusion-method` `"max" | "rrf"` The ai\_search\_options.retrieval.fusion\_method field
 - `--ai-search-options-retrieval-keyword-match-mode` `"and" | "or"` Controls which documents become candidates for BM25 scoring. 'and' restricts candidates to documents containing all query terms; 'or' includes any document containing at least one term and ranks results according to BM25 relevance. When omitted, falls back to the instance-level retrieval\_options.keyword\_match\_mode, then to 'and'.
 - `--ai-search-options-retrieval-match-threshold` `number` Minimum similarity score a chunk must reach to be returned. When omitted, falls back to the instance-level score\_threshold, then to 0.4.
@@ -53,7 +53,7 @@ cf ai-search chat-completions <instance-id> [options]
 - `--ai-search-options-retrieval-return-on-failure` `boolean` The ai\_search\_options.retrieval.return\_on\_failure field
 - `--messages` `string` required
 
-  The messages field. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"content": (string | \[{...}] | null), "role": "system" | "developer" | "user" | ...more, "\<key>": unknown}].
+  The messages field. Provide as a JSON array of objects. Shape: \[{"content": (string | \[{...}] | null), "role": "system" | "developer" | "user" | ...more, "\<key>": unknown}].
 - `--model` `string` A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model.
 - `--stream` `boolean` The stream field
 - `--dry-run` `boolean` default: false
@@ -93,7 +93,7 @@ cf ai-search create <id> [options]
 
   The chunk\_overlap field
 - `--chunk-size` `number` The chunk\_size field
-- `--custom-metadata` `string` The custom\_metadata field. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"data\_type": "text" | "number" | "boolean" | ...more, "field\_name": string}].
+- `--custom-metadata` `string` The custom\_metadata field. Provide as a JSON array of objects. Shape: \[{"data\_type": "text" | "number" | "boolean" | ...more, "field\_name": string}].
 - `--embedding-model` `string` The embedding\_model field
 - `--fusion-method` `"max" | "rrf"` default: rrf
 
@@ -102,7 +102,7 @@ cf ai-search create <id> [options]
 - `--index-method-keyword` `boolean` Enable keyword (BM25) storage backend.
 - `--index-method-vector` `boolean` Enable vector (embedding) storage backend.
 - `--indexing-options-file-summary` `boolean` Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false.
-- `--indexing-options-keyword-tokenizer` `"porter" | "trigram"` Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.
+- `--indexing-options-keyword-tokenizer` `"porter" | "trigram"` Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.
 - `--indexing-options-use-ocr` `boolean` Enables OCR ingestion for PDFs and images. Changing this triggers a full re-index. Defaults to false.
 - `--max-num-results` `number` default: 10
 
@@ -126,7 +126,7 @@ cf ai-search create <id> [options]
 
   The reranking field
 - `--reranking-model` `string` The reranking\_model field
-- `--retrieval-options-boost-by` `string` Metadata fields to boost search results by. Each entry specifies a metadata field and an optional direction. Direction defaults to 'asc' for numeric/datetime fields and 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom\_metadata field. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"field": string, "direction"?: "asc" | "desc" | "exists" | ...more}]. ? marks optional keys.
+- `--retrieval-options-boost-by` `string` Metadata fields to boost search results by. Each entry specifies a metadata field and an optional direction. Direction defaults to 'asc' for numeric/datetime fields and 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom\_metadata field. Provide as a JSON array of objects. Shape: \[{"field": string, "direction"?: "asc" | "desc" | "exists" | ...more}]. ? marks optional keys.
 - `--retrieval-options-keyword-match-mode` `"and" | "or"` Controls which documents become candidates for BM25 scoring. 'and' restricts candidates to documents containing all query terms; 'or' includes any document containing at least one term and ranks results according to BM25 relevance. When omitted on an update, the existing stored value stays unchanged; when never set, search falls back to 'and'.
 - `--rewrite-model` `string` A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model.
 - `--rewrite-query` `boolean` default: false
@@ -146,9 +146,9 @@ cf ai-search create <id> [options]
 - `--source-params-web-crawler-discover-options-limit` `number` Maximum number of pages to crawl (1-100000).
 - `--source-params-web-crawler-discover-options-max-age` `number` Maximum content age in seconds to accept (0–604800).
 - `--source-params-web-crawler-discover-options-source` `"all" | "sitemaps" | "links"` Where the crawler looks for URLs: 'sitemaps' reads sitemap XML only, 'links' follows page links only, 'all' does both.
-- `--source-params-web-crawler-parse-options-browser-rendering-wait-until` `"load" | "domcontentloaded" | "networkidle0" | "networkidle2"` Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.
-- `--source-params-web-crawler-parse-options-content-selector` `string` List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"path": string, "selector": string}].
-- `--source-params-web-crawler-parse-options-include-headers` `string` Up to 5 custom HTTP headers sent with each crawl request. Names must use RFC-7230 token characters, excluding spaces, colons, and control characters. Values must use HTAB and printable ASCII only, excluding CR and LF. Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": string}.
+- `--source-params-web-crawler-parse-options-browser-rendering-wait-until` `"load" | "domcontentloaded" | "networkidle0" | "networkidle2"` Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.
+- `--source-params-web-crawler-parse-options-content-selector` `string` List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays. Provide as a JSON array of objects. Shape: \[{"path": string, "selector": string}].
+- `--source-params-web-crawler-parse-options-include-headers` `string` Up to 5 custom HTTP headers sent with each crawl request. Names must use RFC-7230 token characters, excluding spaces, colons, and control characters. Values must use HTAB and printable ASCII only, excluding CR and LF. Provide as a JSON object. Shape: {"\<key>": string}.
 - `--source-params-web-crawler-parse-options-include-images` `boolean` The source\_params.web\_crawler.parse\_options.include\_images field
 - `--source-params-web-crawler-parse-options-specific-sitemaps` `string` List of specific sitemap URLs to use for crawling. Only valid when parse\_type is 'sitemap'.
 - `--source-params-web-crawler-parse-options-use-browser-rendering` `boolean` The source\_params.web\_crawler.parse\_options.use\_browser\_rendering field
@@ -584,7 +584,7 @@ cf ai-search multi-chat-completions [options]
   Namespace to use for this operation.
 - `--ai-search-options-cache-cache-threshold` `"super_strict_match" | "close_enough" | "flexible_friend" | "anything_goes"` The ai\_search\_options.cache.cache\_threshold field
 - `--ai-search-options-cache-enabled` `boolean` The ai\_search\_options.cache.enabled field
-- `--ai-search-options-custom-metadata` `string` Metadata added to AI Gateway logs for requests this operation triggers. Accepts up to 2 string, number, or boolean entries. Reserved keys: 'ai-search', 'task', 'origin', and any key beginning with 'cf.'. Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": (string | number | boolean)}.
+- `--ai-search-options-custom-metadata` `string` Metadata added to AI Gateway logs for requests this operation triggers. Accepts up to 2 string, number, or boolean entries. Reserved keys: 'ai-search', 'task', 'origin', and any key beginning with 'cf.'. Provide as a JSON object. Shape: {"\<key>": (string | number | boolean)}.
 - `--ai-search-options-instance-ids` `string` required
 
   The ai\_search\_options.instance\_ids field
@@ -594,9 +594,9 @@ cf ai-search multi-chat-completions [options]
 - `--ai-search-options-reranking-enabled` `boolean` The ai\_search\_options.reranking.enabled field
 - `--ai-search-options-reranking-match-threshold` `number` Minimum reranker relevance score a chunk must reach to be returned. When omitted, falls back to the instance-level score\_threshold, then to 0.4.
 - `--ai-search-options-reranking-model` `string` The ai\_search\_options.reranking.model field
-- `--ai-search-options-retrieval-boost-by` `string` Metadata fields to boost search results by. Overrides the instance-level boost\_by config. Direction defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom\_metadata field. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"field": string, "direction"?: "asc" | "desc" | "exists" | ...more}]. ? marks optional keys.
+- `--ai-search-options-retrieval-boost-by` `string` Metadata fields to boost search results by. Overrides the instance-level boost\_by config. Direction defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom\_metadata field. Provide as a JSON array of objects. Shape: \[{"field": string, "direction"?: "asc" | "desc" | "exists" | ...more}]. ? marks optional keys.
 - `--ai-search-options-retrieval-context-expansion` `number` The ai\_search\_options.retrieval.context\_expansion field
-- `--ai-search-options-retrieval-filters` `string` The ai\_search\_options.retrieval.filters field. Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": unknown}.
+- `--ai-search-options-retrieval-filters` `string` The ai\_search\_options.retrieval.filters field. Provide as a JSON object. Shape: {"\<key>": unknown}.
 - `--ai-search-options-retrieval-fusion-method` `"max" | "rrf"` The ai\_search\_options.retrieval.fusion\_method field
 - `--ai-search-options-retrieval-keyword-match-mode` `"and" | "or"` Controls which documents become candidates for BM25 scoring. 'and' restricts candidates to documents containing all query terms; 'or' includes any document containing at least one term and ranks results according to BM25 relevance. When omitted, falls back to the instance-level retrieval\_options.keyword\_match\_mode, then to 'and'.
 - `--ai-search-options-retrieval-match-threshold` `number` Minimum score a chunk must reach to be returned. When omitted, each instance's chunks are filtered by that instance's score\_threshold, capped at the lower of the first instance's score\_threshold and 0.4.
@@ -605,7 +605,7 @@ cf ai-search multi-chat-completions [options]
 - `--ai-search-options-retrieval-return-on-failure` `boolean` The ai\_search\_options.retrieval.return\_on\_failure field
 - `--messages` `string` required
 
-  The messages field. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"content": (string | \[{...}] | null), "role": "system" | "developer" | "user" | ...more, "\<key>": unknown}].
+  The messages field. Provide as a JSON array of objects. Shape: \[{"content": (string | \[{...}] | null), "role": "system" | "developer" | "user" | ...more, "\<key>": unknown}].
 - `--model` `string` A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model.
 - `--stream` `boolean` The stream field
 - `--dry-run` `boolean` default: false
@@ -627,7 +627,7 @@ cf ai-search multi-search [query] [options]
   Namespace to use for this operation.
 - `--ai-search-options-cache-cache-threshold` `"super_strict_match" | "close_enough" | "flexible_friend" | "anything_goes"` The ai\_search\_options.cache.cache\_threshold field
 - `--ai-search-options-cache-enabled` `boolean` The ai\_search\_options.cache.enabled field
-- `--ai-search-options-custom-metadata` `string` Metadata added to AI Gateway logs for requests this operation triggers. Accepts up to 2 string, number, or boolean entries. Reserved keys: 'ai-search', 'task', 'origin', and any key beginning with 'cf.'. Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": (string | number | boolean)}.
+- `--ai-search-options-custom-metadata` `string` Metadata added to AI Gateway logs for requests this operation triggers. Accepts up to 2 string, number, or boolean entries. Reserved keys: 'ai-search', 'task', 'origin', and any key beginning with 'cf.'. Provide as a JSON object. Shape: {"\<key>": (string | number | boolean)}.
 - `--ai-search-options-instance-ids` `string` required
 
   The ai\_search\_options.instance\_ids field
@@ -637,16 +637,16 @@ cf ai-search multi-search [query] [options]
 - `--ai-search-options-reranking-enabled` `boolean` The ai\_search\_options.reranking.enabled field
 - `--ai-search-options-reranking-match-threshold` `number` Minimum reranker relevance score a chunk must reach to be returned. When omitted, falls back to the instance-level score\_threshold, then to 0.4.
 - `--ai-search-options-reranking-model` `string` The ai\_search\_options.reranking.model field
-- `--ai-search-options-retrieval-boost-by` `string` Metadata fields to boost search results by. Overrides the instance-level boost\_by config. Direction defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom\_metadata field. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"field": string, "direction"?: "asc" | "desc" | "exists" | ...more}]. ? marks optional keys.
+- `--ai-search-options-retrieval-boost-by` `string` Metadata fields to boost search results by. Overrides the instance-level boost\_by config. Direction defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom\_metadata field. Provide as a JSON array of objects. Shape: \[{"field": string, "direction"?: "asc" | "desc" | "exists" | ...more}]. ? marks optional keys.
 - `--ai-search-options-retrieval-context-expansion` `number` The ai\_search\_options.retrieval.context\_expansion field
-- `--ai-search-options-retrieval-filters` `string` The ai\_search\_options.retrieval.filters field. Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": unknown}.
+- `--ai-search-options-retrieval-filters` `string` The ai\_search\_options.retrieval.filters field. Provide as a JSON object. Shape: {"\<key>": unknown}.
 - `--ai-search-options-retrieval-fusion-method` `"max" | "rrf"` The ai\_search\_options.retrieval.fusion\_method field
 - `--ai-search-options-retrieval-keyword-match-mode` `"and" | "or"` Controls which documents become candidates for BM25 scoring. 'and' restricts candidates to documents containing all query terms; 'or' includes any document containing at least one term and ranks results according to BM25 relevance. When omitted, falls back to the instance-level retrieval\_options.keyword\_match\_mode, then to 'and'.
 - `--ai-search-options-retrieval-match-threshold` `number` Minimum score a chunk must reach to be returned. When omitted, each instance's chunks are filtered by that instance's score\_threshold, capped at 0.4.
 - `--ai-search-options-retrieval-max-num-results` `number` Maximum number of merged results to return. When omitted, defaults to the sum of the searched instances' max\_num\_results (each falling back to 10), up to 50.
 - `--ai-search-options-retrieval-retrieval-type` `"vector" | "keyword" | "hybrid"` The ai\_search\_options.retrieval.retrieval\_type field
 - `--ai-search-options-retrieval-return-on-failure` `boolean` The ai\_search\_options.retrieval.return\_on\_failure field
-- `--messages` `string` OpenAI-compatible message array. For multimodal queries, set the last user message's `content` to an array of typed parts: `[{type:'text', text:'…'}, {type:'image_url', image_url:{url:'…'}}]`. Image inputs require the RAG's embedding\_model to declare 'image' in supported\_modalities. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"content": (string | \[{...}] | null), "role": "system" | "developer" | "user" | ...more, "\<key>": unknown}].
+- `--messages` `string` OpenAI-compatible message array. For multimodal queries, set the last user message's `content` to an array of typed parts: `[{type:'text', text:'…'}, {type:'image_url', image_url:{url:'…'}}]`. Image inputs require the RAG's embedding\_model to declare 'image' in supported\_modalities. Provide as a JSON array of objects. Shape: \[{"content": (string | \[{...}] | null), "role": "system" | "developer" | "user" | ...more, "\<key>": unknown}].
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -793,23 +793,23 @@ cf ai-search search <instance-id> [query] [options]
   Namespace to use for this operation.
 - `--ai-search-options-cache-cache-threshold` `"super_strict_match" | "close_enough" | "flexible_friend" | "anything_goes"` The ai\_search\_options.cache.cache\_threshold field
 - `--ai-search-options-cache-enabled` `boolean` The ai\_search\_options.cache.enabled field
-- `--ai-search-options-custom-metadata` `string` Metadata added to AI Gateway logs for requests this operation triggers. Accepts up to 2 string, number, or boolean entries. Reserved keys: 'ai-search', 'task', 'origin', and any key beginning with 'cf.'. Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": (string | number | boolean)}.
+- `--ai-search-options-custom-metadata` `string` Metadata added to AI Gateway logs for requests this operation triggers. Accepts up to 2 string, number, or boolean entries. Reserved keys: 'ai-search', 'task', 'origin', and any key beginning with 'cf.'. Provide as a JSON object. Shape: {"\<key>": (string | number | boolean)}.
 - `--ai-search-options-query-rewrite-enabled` `boolean` The ai\_search\_options.query\_rewrite.enabled field
 - `--ai-search-options-query-rewrite-model` `string` A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model.
 - `--ai-search-options-query-rewrite-rewrite-prompt` `string` The ai\_search\_options.query\_rewrite.rewrite\_prompt field
 - `--ai-search-options-reranking-enabled` `boolean` The ai\_search\_options.reranking.enabled field
 - `--ai-search-options-reranking-match-threshold` `number` Minimum reranker relevance score a chunk must reach to be returned. When omitted, falls back to the instance-level score\_threshold, then to 0.4.
 - `--ai-search-options-reranking-model` `string` The ai\_search\_options.reranking.model field
-- `--ai-search-options-retrieval-boost-by` `string` Metadata fields to boost search results by. Overrides the instance-level boost\_by config. Direction defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom\_metadata field. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"field": string, "direction"?: "asc" | "desc" | "exists" | ...more}]. ? marks optional keys.
+- `--ai-search-options-retrieval-boost-by` `string` Metadata fields to boost search results by. Overrides the instance-level boost\_by config. Direction defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom\_metadata field. Provide as a JSON array of objects. Shape: \[{"field": string, "direction"?: "asc" | "desc" | "exists" | ...more}]. ? marks optional keys.
 - `--ai-search-options-retrieval-context-expansion` `number` The ai\_search\_options.retrieval.context\_expansion field
-- `--ai-search-options-retrieval-filters` `string` The ai\_search\_options.retrieval.filters field. Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": unknown}.
+- `--ai-search-options-retrieval-filters` `string` The ai\_search\_options.retrieval.filters field. Provide as a JSON object. Shape: {"\<key>": unknown}.
 - `--ai-search-options-retrieval-fusion-method` `"max" | "rrf"` The ai\_search\_options.retrieval.fusion\_method field
 - `--ai-search-options-retrieval-keyword-match-mode` `"and" | "or"` Controls which documents become candidates for BM25 scoring. 'and' restricts candidates to documents containing all query terms; 'or' includes any document containing at least one term and ranks results according to BM25 relevance. When omitted, falls back to the instance-level retrieval\_options.keyword\_match\_mode, then to 'and'.
 - `--ai-search-options-retrieval-match-threshold` `number` Minimum similarity score a chunk must reach to be returned. When omitted, falls back to the instance-level score\_threshold, then to 0.4.
 - `--ai-search-options-retrieval-max-num-results` `number` Maximum number of results to return. When omitted, falls back to the instance-level max\_num\_results, then to 10.
 - `--ai-search-options-retrieval-retrieval-type` `"vector" | "keyword" | "hybrid"` The ai\_search\_options.retrieval.retrieval\_type field
 - `--ai-search-options-retrieval-return-on-failure` `boolean` The ai\_search\_options.retrieval.return\_on\_failure field
-- `--messages` `string` OpenAI-compatible message array. For multimodal queries, set the last user message's `content` to an array of typed parts: `[{type:'text', text:'…'}, {type:'image_url', image_url:{url:'…'}}]`. Image inputs require the RAG's embedding\_model to declare 'image' in supported\_modalities. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"content": (string | \[{...}] | null), "role": "system" | "developer" | "user" | ...more, "\<key>": unknown}].
+- `--messages` `string` OpenAI-compatible message array. For multimodal queries, set the last user message's `content` to an array of typed parts: `[{type:'text', text:'…'}, {type:'image_url', image_url:{url:'…'}}]`. Image inputs require the RAG's embedding\_model to declare 'image' in supported\_modalities. Provide as a JSON array of objects. Shape: \[{"content": (string | \[{...}] | null), "role": "system" | "developer" | "user" | ...more, "\<key>": unknown}].
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -954,13 +954,13 @@ cf ai-search update <instance-id> [options]
 - `--chunk` `boolean` The chunk field
 - `--chunk-overlap` `number` The chunk\_overlap field
 - `--chunk-size` `number` The chunk\_size field
-- `--custom-metadata` `string` The custom\_metadata field. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"data\_type": "text" | "number" | "boolean" | ...more, "field\_name": string}].
+- `--custom-metadata` `string` The custom\_metadata field. Provide as a JSON array of objects. Shape: \[{"data\_type": "text" | "number" | "boolean" | ...more, "field\_name": string}].
 - `--embedding-model` `string` The embedding\_model field
 - `--fusion-method` `"max" | "rrf"` The fusion\_method field
 - `--index-method-keyword` `boolean` Enable keyword (BM25) storage backend.
 - `--index-method-vector` `boolean` Enable vector (embedding) storage backend.
 - `--indexing-options-file-summary` `boolean` Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false.
-- `--indexing-options-keyword-tokenizer` `"porter" | "trigram"` Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter.
+- `--indexing-options-keyword-tokenizer` `"porter" | "trigram"` Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer.
 - `--indexing-options-use-ocr` `boolean` Enables OCR ingestion for PDFs and images. Changing this triggers a full re-index. Defaults to false.
 - `--max-num-results` `number` The max\_num\_results field
 - `--metadata-created-from-aisearch-wizard` `boolean` The metadata.created\_from\_aisearch\_wizard field
@@ -981,7 +981,7 @@ cf ai-search update <instance-id> [options]
 - `--public-endpoint-params-search-endpoint-disabled` `boolean` Disable search endpoint for this public endpoint.
 - `--reranking` `boolean` The reranking field
 - `--reranking-model` `string` The reranking\_model field
-- `--retrieval-options-boost-by` `string` Metadata fields to boost search results by. Each entry specifies a metadata field and an optional direction. Direction defaults to 'asc' for numeric/datetime fields and 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom\_metadata field. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"field": string, "direction"?: "asc" | "desc" | "exists" | ...more}]. ? marks optional keys.
+- `--retrieval-options-boost-by` `string` Metadata fields to boost search results by. Each entry specifies a metadata field and an optional direction. Direction defaults to 'asc' for numeric/datetime fields and 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom\_metadata field. Provide as a JSON array of objects. Shape: \[{"field": string, "direction"?: "asc" | "desc" | "exists" | ...more}]. ? marks optional keys.
 - `--retrieval-options-keyword-match-mode` `"and" | "or"` Controls which documents become candidates for BM25 scoring. 'and' restricts candidates to documents containing all query terms; 'or' includes any document containing at least one term and ranks results according to BM25 relevance. When omitted on an update, the existing stored value stays unchanged; when never set, search falls back to 'and'.
 - `--rewrite-model` `string` A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model.
 - `--rewrite-query` `boolean` The rewrite\_query field
@@ -999,9 +999,9 @@ cf ai-search update <instance-id> [options]
 - `--source-params-web-crawler-discover-options-limit` `number` Maximum number of pages to crawl (1-100000).
 - `--source-params-web-crawler-discover-options-max-age` `number` Maximum content age in seconds to accept (0–604800).
 - `--source-params-web-crawler-discover-options-source` `"all" | "sitemaps" | "links"` Where the crawler looks for URLs: 'sitemaps' reads sitemap XML only, 'links' follows page links only, 'all' does both.
-- `--source-params-web-crawler-parse-options-browser-rendering-wait-until` `"load" | "domcontentloaded" | "networkidle0" | "networkidle2"` Page load event Browser Rendering waits for before capturing content. Defaults to `networkidle2` when omitted. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.
-- `--source-params-web-crawler-parse-options-content-selector` `string` List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"path": string, "selector": string}].
-- `--source-params-web-crawler-parse-options-include-headers` `string` Up to 5 custom HTTP headers sent with each crawl request. Names must use RFC-7230 token characters, excluding spaces, colons, and control characters. Values must use HTAB and printable ASCII only, excluding CR and LF. Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": string}.
+- `--source-params-web-crawler-parse-options-browser-rendering-wait-until` `"load" | "domcontentloaded" | "networkidle0" | "networkidle2"` Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with `parse_options` default to `networkidle0` when this is omitted. When unset, per-page rendering uses `networkidle2` and discover-mode `/crawl` uses Browser Rendering's default. An update that omits `source_params` keeps the stored value, while one that replaces `source_params` without it clears it. Use `load` or `domcontentloaded` for pages that keep network connections open and never reach network idle. Ignored when `use_browser_rendering` is false.
+- `--source-params-web-crawler-parse-options-content-selector` `string` List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays. Provide as a JSON array of objects. Shape: \[{"path": string, "selector": string}].
+- `--source-params-web-crawler-parse-options-include-headers` `string` Up to 5 custom HTTP headers sent with each crawl request. Names must use RFC-7230 token characters, excluding spaces, colons, and control characters. Values must use HTAB and printable ASCII only, excluding CR and LF. Provide as a JSON object. Shape: {"\<key>": string}.
 - `--source-params-web-crawler-parse-options-include-images` `boolean` The source\_params.web\_crawler.parse\_options.include\_images field
 - `--source-params-web-crawler-parse-options-specific-sitemaps` `string` List of specific sitemap URLs to use for crawling. Only valid when parse\_type is 'sitemap'.
 - `--source-params-web-crawler-parse-options-use-browser-rendering` `boolean` The source\_params.web\_crawler.parse\_options.use\_browser\_rendering field

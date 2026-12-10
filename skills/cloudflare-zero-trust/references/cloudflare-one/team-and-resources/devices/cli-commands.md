@@ -86,7 +86,7 @@ cf zero-trust devices update <device-id> [options]
 - `<DEVICE-ID>` `string` required
 
   Device ID
-- `--tags` `string` Replaces all tags assigned to the physical device. An empty object removes all tags. Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": string}.
+- `--tags` `string` Replaces all tags assigned to the physical device. An empty object removes all tags. Provide as a JSON object. Shape: {"\<key>": string}.
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -277,7 +277,7 @@ cf zero-trust devices posture rules create [options]
 - `--input-network-status` `"connected" | "disconnected" | "disconnecting" | "connecting"` Network status of device.
 - `--input-operational-state` `"na" | "partially_disabled" | "auto_fully_disabled" | "fully_disabled" | "auto_partially_disabled" | "disabled_error" | "db_corruption"` Agent operational state.
 - `--input-score` `number` A value between 0-100 assigned to devices set by the 3rd party posture provider.
-- `--match` `string` The conditions that the client must match to run the rule. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"platform"?: "windows" | "mac" | "linux" | ...more}]. ? marks optional keys.
+- `--match` `string` The conditions that the client must match to run the rule. Provide as a JSON array of objects. Shape: \[{"platform"?: "windows" | "mac" | "linux" | ...more}]. ? marks optional keys.
 - `--name` `string` required
 
   The name of the device posture rule.
@@ -404,7 +404,7 @@ cf zero-trust devices posture rules update <rule-id> [options]
 - `--input-network-status` `"connected" | "disconnected" | "disconnecting" | "connecting"` Network status of device.
 - `--input-operational-state` `"na" | "partially_disabled" | "auto_fully_disabled" | "fully_disabled" | "auto_partially_disabled" | "disabled_error" | "db_corruption"` Agent operational state.
 - `--input-score` `number` A value between 0-100 assigned to devices set by the 3rd party posture provider.
-- `--match` `string` The conditions that the client must match to run the rule. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"platform"?: "windows" | "mac" | "linux" | ...more}]. ? marks optional keys.
+- `--match` `string` The conditions that the client must match to run the rule. Provide as a JSON array of objects. Shape: \[{"platform"?: "windows" | "mac" | "linux" | ...more}]. ? marks optional keys.
 - `--name` `string` required
 
   The name of the device posture rule.
@@ -864,7 +864,7 @@ cf zero-trust devices deployment-groups create [options]
 - `--policy-ids` `string` Contains an optional list of policy IDs assigned to a group.
 - `--version-config` `string` required
 
-  Contains at least one version configuration. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"target\_environment": (string | null), "version": string}].
+  Contains at least one version configuration. Provide as a JSON array of objects. Shape: \[{"target\_environment": (string | null), "version": string}].
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -930,7 +930,7 @@ cf zero-trust devices deployment-groups update <group-id> [options]
   Group ID
 - `--name` `string` A user-friendly name for the deployment group.
 - `--policy-ids` `string` Replaces the entire list of policy IDs.
-- `--version-config` `string` Replaces the entire version\_config array. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"target\_environment": (string | null), "version": string}].
+- `--version-config` `string` Replaces the entire version\_config array. Provide as a JSON array of objects. Shape: \[{"target\_environment": (string | null), "version": string}].
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing

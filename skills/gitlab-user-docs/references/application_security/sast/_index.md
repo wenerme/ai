@@ -476,6 +476,15 @@ Languages supported only by Semgrep-based analyzers:
 - PHP
 - Ruby
 
+GitLab tracks findings from other analyzers and file types by file path and line number only.
+This group includes findings from IaC scanning in YAML, Dockerfile, and Terraform files.
+When one of these findings moves to a different line, GitLab reports a new finding and no longer
+detects the original, so a dismissal or other status change on the original finding does not
+carry over.
+Advanced vulnerability tracking for IaC scanning is proposed in
+[issue 421147](https://gitlab.com/gitlab-org/gitlab/-/work_items/421147) and
+[issue 641999](https://gitlab.com/gitlab-org/gitlab/-/work_items/641999).
+
 Support for more languages and analyzers is tracked in [epic 5144](https://gitlab.com/groups/gitlab-org/-/epics/5144).
 
 For more information, see the confidential project `https://gitlab.com/gitlab-org/security-products/post-analyzers/tracking-calculator`. The content of this project is available only to GitLab team members.

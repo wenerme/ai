@@ -81,7 +81,6 @@ The following settings are available:
 Prerequisites:
 
 - You must be an administrator.
-- The group or one of its subgroups or projects must not be shared externally.
 
 To turn on restricted access:
 

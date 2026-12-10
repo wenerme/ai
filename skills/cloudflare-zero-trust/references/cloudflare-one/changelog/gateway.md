@@ -19,6 +19,17 @@ image: https://developers.cloudflare.com/cloudflare-one/changelog/gateway/og.png
 
 [Subscribe to RSS](https://developers.cloudflare.com/changelog/rss/gateway.xml)
 
+## 2026-12-09
+
+
+**Reuse Gateway policy conditions with traffic profiles**
+
+Cloudflare Gateway now supports **traffic profiles**, named groups of selector conditions that you can reuse across policies. For example, define your office IP ranges or a set of device posture checks once, then reference that profile wherever those conditions apply. Update the profile to update every referencing policy.
+
+Each profile contains conditions from one section: traffic, identity, or device posture. The profile editor shows compatible policy types and the policies using the profile. You can also detach a profile from an individual policy to keep its current conditions and edit them independently.
+
+To get started, go to **Traffic controls** > **Traffic profiles** in Cloudflare One, or refer to [Traffic profiles](https://developers.cloudflare.com/cloudflare-one/traffic-controls/traffic-profiles/).
+
 ## 2026-12-08
 
 

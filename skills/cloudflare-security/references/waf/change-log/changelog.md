@@ -4,7 +4,7 @@ agent:
   endpoint: "https://developers.cloudflare.com/.well-known/search?q={query}"
   method: "GET"
   documentation: "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"
-description: We have deployed an updated prompt injection detection model for AI Security for Apps, with improved detection of prompt injection attempts.
+description: "This release introduces new Microsoft HTTP.sys and Microsoft ASP.NET security advisory mapped rules in the Cloudflare Managed Ruleset and the Cloudflare Free Ruleset. It also renames an existing rule in each ruleset to identify CVE-2026-142748, with no change to its detection or action. Supplementary information around the security advisories covered is available through Zero Wire iis2bleed: HTTP.sys over-read leaks IIS web.config and, on some sites, leads to code execution and .NET Framework flaw lets unauthenticated attackers run code through ASP.NET applications."
 title: Changelog
 image: https://developers.cloudflare.com/og-docs.png
 ---
@@ -14,6 +14,36 @@ image: https://developers.cloudflare.com/og-docs.png
 # Changelog
 
 [Subscribe to RSS](https://developers.cloudflare.com/changelog/rss/waf.xml)
+
+## 2026-12-09
+
+
+**WAF Emergency Release - 2026-12-09**
+
+This release introduces new Microsoft HTTP.sys and Microsoft ASP.NET security advisory mapped rules in the Cloudflare Managed Ruleset and the Cloudflare Free Ruleset. It also renames an existing rule in each ruleset to identify [CVE-2026-142748 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-142748), with no change to its detection or action. Supplementary information around the security advisories covered is available through Zero Wire [iis2bleed: HTTP.sys over-read leaks IIS web.config and, on some sites, leads to code execution ↗︎](https://radar.cloudflare.com/zero-wire/iis2bleed-http-sys-over-read) and [.NET Framework flaw lets unauthenticated attackers run code through ASP.NET applications ↗︎](https://radar.cloudflare.com/zero-wire/dotnet-framework-aspnet-iis-rce).
+
+| Ruleset | Rule ID | Legacy Rule ID | Description | Previous Action | New Action | Comments |
+| --- | --- | --- | --- | --- | --- | --- |
+| Cloudflare Free Ruleset | ...9b19a3c6 | N/A | Code Injection - Anomalous URL Path | Block | N/A | Rule description and metadata updated to Microsoft ASP.NET - Code Injection - CVE: [CVE-2026-142748 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-142748) |
+| Cloudflare Free Ruleset | ...667b7886 | N/A | Microsoft ASP.NET - Code Injection - CVE: [CVE-2026-142748 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-142748) - 2 | N/A | Block | This is a new detection. |
+| Cloudflare Free Ruleset | ...0b5dd1c7 | N/A | Microsoft HTTP.sys - Information Disclosure - CVE: [CVE-2026-145705 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-145705) | N/A | Block | This is a new detection. |
+| Cloudflare Free Ruleset | ...1cff6050 | N/A | Microsoft HTTP.sys - Information Disclosure - CVE: [CVE-2026-145705 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-145705) - 2 | N/A | Block | This is a new detection. |
+| Cloudflare Managed Ruleset | ...e82384ae | N/A | Code Injection - Anomalous URL Path | Block | N/A | Rule description and metadata updated to Microsoft ASP.NET - Code Injection - CVE: [CVE-2026-142748 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-142748) |
+| Cloudflare Managed Ruleset | ...2fb9f299 | N/A | Microsoft ASP.NET - Code Injection - CVE: [CVE-2026-142748 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-142748) - 2 | N/A | Block | This is a new detection. |
+| Cloudflare Managed Ruleset | ...19b07483 | N/A | Microsoft HTTP.sys - Information Disclosure - CVE: [CVE-2026-145705 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-145705) | N/A | Block | This is a new detection. |
+| Cloudflare Managed Ruleset | ...45fe2401 | N/A | Microsoft HTTP.sys - Information Disclosure - CVE: [CVE-2026-145705 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-145705) - 2 | N/A | Block | This is a new detection. |
+
+## 2026-12-09
+
+
+**WAF Release - 2026-12-09**
+
+This release moves a new detection from Log to Block and merges a beta rule into its original rule.
+
+| Ruleset | Rule ID | Legacy Rule ID | Description | Previous Action | New Action | Comments |
+| --- | --- | --- | --- | --- | --- | --- |
+| Cloudflare Managed Ruleset | ...c85ea8a1 | N/A | Microsoft ASP.NET - Deserialization - CVE: [CVE-2026-131914 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-131914) | Log | Block | This is a new detection. |
+| Cloudflare Managed Ruleset | ...6f1885f2 | N/A | Atlassian - Arbitrary File Access - CVE: [CVE-2026-21589 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-21589) - Beta | Log | Block | This rule is merged into the original rule "Atlassian - Arbitrary File Access - CVE: [CVE-2026-21589 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-21589)" (ID: ...e919cd31). |
 
 ## 2026-12-08
 
@@ -25,6 +55,18 @@ We have deployed an updated prompt injection detection model for AI Security for
 As a result of this improvement, some changes in observed values of [`cf.llm.prompt.injection_score`](https://developers.cloudflare.com/ruleset-engine/rules-language/fields/reference/cf.llm.prompt.injection_score/) are expected.
 
 For more information, refer to [Prompt injection detection](https://developers.cloudflare.com/waf/detections/ai-security-for-apps/prompt-injection/).
+
+## 2026-12-08
+
+
+**WAF Emergency Release - 2026-12-08**
+
+This release includes emergency updates to the Cloudflare Managed Ruleset and the Cloudflare Free Ruleset to address newly discovered vulnerabilities.
+
+| Ruleset | Rule ID | Legacy Rule ID | Description | Previous Action | New Action | Comments |
+| --- | --- | --- | --- | --- | --- | --- |
+| Cloudflare Free Ruleset | ...9b19a3c6 | N/A | Code Injection - Anomalous URL Path | N/A | Block | This is a new detection. |
+| Cloudflare Managed Ruleset | ...e82384ae | N/A | Code Injection - Anomalous URL Path | Block | N/A | This is a new detection. |
 
 ## 2026-12-01
 
@@ -378,76 +420,8 @@ For background, refer to the [full transaction detection announcement ↗︎](ht
 
 For supported actions, fields, and limits, refer to [Response firewall](https://developers.cloudflare.com/waf/response-firewall/).
 
-## 2026-10-14
-
-
-**WAF Release - 2026-10-14 - Emergency**
-
-This emergency release adds a new managed rule to block active exploitation of a critical remote code execution (RCE) vulnerability found in popular web frameworks.
-
-**Key Findings**
-
-Key Findings
-
-- Generic Rules - Remote Code Execution: Attackers can execute arbitrary system commands with web server privileges by sending malicious input containing invalid path sequences during request processing.
-
-| Ruleset | Rule ID | Legacy Rule ID | Description | Previous Action | New Action | Comments |
-| --- | --- | --- | --- | --- | --- | --- |
-| Cloudflare Managed Ruleset | ...fd1bf420 | N/A | Generic Rules - Remote Code Execution | N/A | Block | This is a new detection. |
-
-## 2026-10-12
-
-
-**WAF Release - 2026-10-12**
-
-This release introduces new detections to mitigate recent vulnerabilities affecting TanStack and Atlassian products.
-
-**Key Findings**
-
-- [CVE-2026-102989 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-102989): A reflected Cross-Site Scripting (XSS) vulnerability affecting TanStack. Unauthenticated attackers can exploit this flaw to inject malicious scripts into web pages viewed by other users, potentially leading to session hijacking or unauthorized actions.
-- [CVE-2026-21589 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-21589): An arbitrary file access vulnerability affecting Atlassian products. Threat actors can exploit this flaw to read unauthorized files on the target system, risking the exposure of sensitive configuration data.
-
-| Ruleset | Rule ID | Legacy Rule ID | Description | Previous Action | New Action | Comments |
-| --- | --- | --- | --- | --- | --- | --- |
-| Cloudflare Managed Ruleset | ...02751ef3 | N/A | Generic Rules - Template Injection - 2 - Beta | Disabled | Disabled | This rule is merged into the original rule "Generic Rules - Template Injection - 2" (ID: ...d3ed0123). |
-| Cloudflare Managed Ruleset | ...4ee560b2 | N/A | TanStack - Reflected XSS - CVE: [CVE-2026-102989 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-102989) | N/A | Block | This is a new detection. |
-| Cloudflare Managed Ruleset | ...e919cd31 | N/A | Atlassian - Arbitrary File Access - CVE: [CVE-2026-21589 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-21589) | N/A | Block | This is a new detection. |
-
-## 2026-10-09
-
-
-**Failed detections field available in Rules**
-
-You can now use `cf.appsec.request.failed_detections` to control how your rules handle requests when a security detection reports a failure.
-
-The field is an `Array<String>` of detection IDs that reports failures from content scanning, WAF attack score, attack signature detection, leaked credentials detection, and AI prompt detections for personally identifiable information (PII), prompt injection, custom topics, and unsafe topics.
-
-The field does not alter the existing behavior of detections. Use it in rules to choose how to handle requests with reported failures.
-
-When no failures are reported, the field returns `[]`. You can use it on all plans, but your plan must still include the detections and rule features you want to use.
-
-Supported rules:
-
-- Custom rules at the zone and account levels
-- Rate limiting rules at the zone and account levels
-- Request Header Transform Rules at the zone level
-
-Match any reported failure:
-
-```txt
-len(cf.appsec.request.failed_detections) gt 0
-```
-
-Match a reported leaked credentials detection failure:
-
-```txt
-any(cf.appsec.request.failed_detections[*] eq "waf_credential_check")
-```
-
-For more information, refer to the [Failed detections field reference](https://developers.cloudflare.com/ruleset-engine/rules-language/fields/reference/cf.appsec.request.failed_detections/).
-
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/waf/change-log/changelog/#page","headline":"Changelog","description":"We have deployed an updated prompt injection detection model for AI Security for Apps, with improved detection of prompt injection attempts.","url":"https://developers.cloudflare.com/waf/change-log/changelog/","inLanguage":"en","image":"https://developers.cloudflare.com/og-docs.png","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/waf/change-log/changelog/#page","headline":"Changelog","description":"This release introduces new Microsoft HTTP.sys and Microsoft ASP.NET security advisory mapped rules in the Cloudflare Managed Ruleset and the Cloudflare Free Ruleset. It also renames an existing rule in each ruleset to identify CVE-2026-142748, with no change to its detection or action. Supplementary information around the security advisories covered is available through Zero Wire iis2bleed: HTTP.sys over-read leaks IIS web.config and, on some sites, leads to code execution and .NET Framework flaw lets unauthenticated attackers run code through ASP.NET applications.","url":"https://developers.cloudflare.com/waf/change-log/changelog/","inLanguage":"en","image":"https://developers.cloudflare.com/og-docs.png","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

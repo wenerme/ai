@@ -110,6 +110,9 @@ These filters are available for work items:
 - Weight
   - Operators: `is`, `is not`
 
+The  and  dropdown lists show only active users.
+To filter by a blocked or deactivated user, type their username without the `@`, then press <kbd>Enter</kbd>.
+
 To access filters you've used recently, on the left side of the filter bar, select the
  () dropdown list.
 

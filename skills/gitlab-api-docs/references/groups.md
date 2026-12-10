@@ -569,9 +569,18 @@ GET /groups?search=foobar
 
 ### List projects
 
+- Keyset pagination [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278611) in GitLab 19.7 [with a flag](../administration/feature_flags/_index.md) named `keyset_pagination_on_group_projects_api`. Disabled by default.
+
+> [!flag]
+> The availability of keyset pagination is controlled by a feature flag.
+> For more information, see the history.
+
 List projects in a group. When accessed without authentication, only public projects are returned.
 
 By default, this request returns 20 results at a time because the API results [are paginated](rest/_index.md#pagination).
+To list all projects in a large group, use [keyset-based pagination](rest/_index.md#keyset-based-pagination) with `order_by=id`.
+For groups with many subgroups or projects, keyset pages with `include_subgroups=true` can read a cached list of the group's projects.
+A project created in or moved into the group in the last few minutes can be missing until that list is refreshed.
 
 The first page always returns an exact `X-Total` and `X-Total-Pages`. On later pages, GitLab can reuse a count
 from the last 15 minutes, so the totals can be up to 15 minutes old.
@@ -587,6 +596,8 @@ Parameters:
 | `id`                          | integer or string | yes      | The ID or [URL-encoded path](rest/_index.md#namespaced-paths) of the group. |
 | `active`                      | boolean        | no       | Limit by project status. When `true`, returns active projects. When `false`, returns projects that are archived or marked for deletion. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/218053) in GitLab 18.8. |
 | `archived`                    | boolean        | no       | Limit by archived status. |
+| `id_after`                    | integer        | no       | Limit results to projects with IDs greater than the specified ID. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278611) in GitLab 19.7. |
+| `id_before`                   | integer        | no       | Limit results to projects with IDs less than the specified ID. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278611) in GitLab 19.7. |
 | `visibility`                  | string         | no       | Limit by visibility `public`, `internal`, or `private`. |
 | `order_by`                    | string         | no       | Return projects ordered by `id`, `name`, `path`, `created_at`, `updated_at`, `similarity`[^orders-results-similarity], `star_count` or `last_activity_at` fields. Default is `created_at`. |
 | `sort`                        | string         | no       | Return projects sorted in `asc` or `desc` order. Default is `desc`. |

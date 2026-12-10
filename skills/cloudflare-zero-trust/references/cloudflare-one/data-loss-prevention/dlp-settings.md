@@ -88,7 +88,7 @@ To configure payload log masking:
    - **Partial Mask:** Reveals 25% of the matched content while masking the remainder. For example, `***-**-6789`.
    - **Clear Text:** Stores the full, unmasked match for detailed investigation. For example, `123-45-6789`.
 
-Use `cf zero-trust dlp settings edit --payload-logging-masking-level <level>` to set the account-level masking behavior. The supported values in `cf` v1.0.0-rc.7 are `full`, `partial`, `clear`, and `default`. See [DLP CLI commands](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/cli-commands/#account-settings-validators-and-limits).
+Use `cf zero-trust dlp settings edit --payload-logging-masking-level <level>` to set the account-level masking behavior. The supported values in `cf` are `full`, `partial`, `clear`, and `default`. See [DLP CLI commands](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/cli-commands/#account-settings-validators-and-limits).
 
 Note
 
@@ -112,7 +112,7 @@ To migrate:
 4. For each profile with OCR or AI context analysis enabled, edit the profile and turn off the profile-level settings.
 5. Select **Save profile**.
 
-For account-level settings, `cf zero-trust dlp settings edit` exposes `--ocr` and `--ai-context-analysis`. Custom profile create/update exposes `--ocr-enabled` and `--ai-context-enabled`. These flags are shown in `cf` v1.0.0-rc.7 help; see [DLP CLI commands](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/cli-commands/).
+For account-level settings, `cf zero-trust dlp settings edit` exposes `--ocr` and `--ai-context-analysis`. Custom profile create/update exposes `--ocr-enabled` and `--ai-context-enabled`. For details, refer to [DLP CLI commands](https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/cli-commands/).
 
 Was this helpful?
 
@@ -123,5 +123,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-settings/#page","headline":"DLP settings","description":"Configure account-level DLP settings.","url":"https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-settings/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-settings/og.png?v=44b09be5872ffb4c","dateModified":"2026-12-04","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-settings/#page","headline":"DLP settings","description":"Configure account-level DLP settings.","url":"https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-settings/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-settings/og.png?v=44b09be5872ffb4c","dateModified":"2026-12-09","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

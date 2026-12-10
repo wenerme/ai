@@ -17,10 +17,6 @@ image: https://developers.cloudflare.com/workers/vite-plugin/existing-worker/og.
 
 # Add a Vite frontend to an existing Worker
 
-Vite plugin v2 beta
-
-This guide uses [Vite plugin v2 beta](https://developers.cloudflare.com/workers/vite-plugin/v2-beta/) and the [cf CLI](https://developers.cloudflare.com/cf/). For the stable plugin, refer to the [React SPA with an API tutorial](https://developers.cloudflare.com/workers/vite-plugin/tutorial/).
-
 You can serve a Vite single-page application, HTTP API, and WebSocket endpoint through one development server and one deployed Worker. Keep the existing Worker source and point the frontend's Cloudflare configuration at it:
 
 ```text
@@ -35,22 +31,18 @@ project/
 
 From `frontend`, install Vite plugin v2 and `cf`:
 
-npmyarnpnpmbun
+npmyarnpnpm
 
 ```
-npm i -D @cloudflare/vite-plugin@beta cf
-```
-
-```
-yarn add -D @cloudflare/vite-plugin@beta cf
+npm i -D @cloudflare/vite-plugin@2 cf
 ```
 
 ```
-pnpm add -D @cloudflare/vite-plugin@beta cf
+yarn add -D @cloudflare/vite-plugin@2 cf
 ```
 
 ```
-bun add -d @cloudflare/vite-plugin@beta cf
+pnpm add -D @cloudflare/vite-plugin@2 cf
 ```
 
 Run both Vite and `cf` from that directory so they use the same configuration and Build Output directory.
@@ -131,5 +123,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/vite-plugin/existing-worker/#page","headline":"Add a Vite frontend to an existing Worker","description":"Serve a Vite SPA, API, and WebSocket endpoint from an existing Worker with a sibling frontend directory.","url":"https://developers.cloudflare.com/workers/vite-plugin/existing-worker/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/vite-plugin/existing-worker/og.png?v=e5fa0a402557c5fe","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/vite-plugin/existing-worker/#page","headline":"Add a Vite frontend to an existing Worker","description":"Serve a Vite SPA, API, and WebSocket endpoint from an existing Worker with a sibling frontend directory.","url":"https://developers.cloudflare.com/workers/vite-plugin/existing-worker/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/vite-plugin/existing-worker/og.png?v=e5fa0a402557c5fe","dateModified":"2026-12-09","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

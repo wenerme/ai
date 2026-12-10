@@ -5,7 +5,7 @@ description: "Browse DevPass (LLM Gateway) model IDs, capabilities, context wind
 
 # [DevPass (LLM Gateway) logo]DevPass (LLM Gateway)
 
-Access 222 DevPass (LLM Gateway) models through Mastra's model router. Authentication is handled automatically using the `LLMGATEWAY_API_KEY` environment variable.
+Access 223 DevPass (LLM Gateway) models through Mastra's model router. Authentication is handled automatically using the `LLMGATEWAY_API_KEY` environment variable.
 
 Learn more in the [DevPass (LLM Gateway) documentation](https://llmgateway.io/docs).
 
@@ -384,8 +384,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1050000,
     "maxOutput": 1050000,
-    "inputCost": 0.0776,
-    "outputCost": 0.58685
+    "inputCost": 0.04365,
+    "outputCost": 0.2619
   },
   {
     "model": "llmgateway/deepseek-v4.1-flash-1017-ultrafast",
@@ -432,8 +432,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1050000,
     "maxOutput": 1050000,
-    "inputCost": 0.0776,
-    "outputCost": 0.58685
+    "inputCost": 0.04365,
+    "outputCost": 0.2619
   },
   {
     "model": "llmgateway/deepseek-v4.1-flash-uncensored",
@@ -672,8 +672,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 262144,
     "maxOutput": 32768,
-    "inputCost": 0.06499,
-    "outputCost": 0.2813
+    "inputCost": 0.0873,
+    "outputCost": 0.2619
   },
   {
     "model": "llmgateway/gemma-4-31b-it",
@@ -864,8 +864,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 131072,
-    "inputCost": 0.582,
-    "outputCost": 1.94
+    "inputCost": 0.605,
+    "outputCost": 2.123
   },
   {
     "model": "llmgateway/glm-5.2-fast",
@@ -912,8 +912,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 131072,
-    "inputCost": 0.07,
-    "outputCost": 0.245
+    "inputCost": 0.08,
+    "outputCost": 0.2
   },
   {
     "model": "llmgateway/glm-5.3-flash-cybersecurity",
@@ -1405,7 +1405,7 @@ for await (const chunk of stream.textStream) {
     "contextWindow": 131072,
     "maxOutput": 32766,
     "inputCost": 0.0291,
-    "outputCost": 0.1455
+    "outputCost": 0.1649
   },
   {
     "model": "llmgateway/gpt-oss-20b",
@@ -1742,6 +1742,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 1048576,
     "inputCost": 5,
     "outputCost": 28
+  },
+  {
+    "model": "llmgateway/kimi-k3.1-pro-cyber",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 1048576,
+    "inputCost": 2,
+    "outputCost": 10
   },
   {
     "model": "llmgateway/kimi-k3.1-pro-highspeed",
@@ -2556,8 +2568,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 262144,
-    "inputCost": 0.05,
-    "outputCost": 0.3
+    "inputCost": 0.0388,
+    "outputCost": 0.291
   },
   {
     "model": "llmgateway/qwen4-max",

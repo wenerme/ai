@@ -57,7 +57,7 @@ cf zero-trust dex tests create [options]
 - `--name` `string` required
 
   The name of the DEX test. Must be unique.
-- `--target-policies` `string` DEX rules targeted by this test. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"id": string, "default"?: boolean, "name"?: string}]. ? marks optional keys.
+- `--target-policies` `string` DEX rules targeted by this test. Provide as a JSON array of objects. Shape: \[{"id": string, "default"?: boolean, "name"?: string}]. ? marks optional keys.
 - `--targeted` `boolean` The targeted field
 - `--dry-run` `boolean` default: false
 
@@ -168,7 +168,7 @@ cf zero-trust dex tests update <dex-test-id> [options]
 - `--name` `string` required
 
   The name of the DEX test. Must be unique.
-- `--target-policies` `string` DEX rules targeted by this test. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"id": string, "default"?: boolean, "name"?: string}]. ? marks optional keys.
+- `--target-policies` `string` DEX rules targeted by this test. Provide as a JSON array of objects. Shape: \[{"id": string, "default"?: boolean, "name"?: string}]. ? marks optional keys.
 - `--targeted` `boolean` The targeted field
 - `--dry-run` `boolean` default: false
 
@@ -286,7 +286,7 @@ cf zero-trust dex commands create [options]
 
 - `--commands` `string` required
 
-  List of device-level commands to execute. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"device\_id": string, "type": "pcap" | "speed-test" | "warp-diag", "user\_email": string, "args"?: {...}, "registration\_id"?: string}]. ? marks optional keys.
+  List of device-level commands to execute. Provide as a JSON array of objects. Shape: \[{"device\_id": string, "type": "pcap" | "speed-test" | "warp-diag", "user\_email": string, "args"?: {...}, "registration\_id"?: string}]. ? marks optional keys.
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing

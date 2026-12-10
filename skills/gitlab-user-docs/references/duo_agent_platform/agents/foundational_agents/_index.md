@@ -64,12 +64,23 @@ A custom agent is created. To use it, you must [turn it on](../custom.md#turn-on
 
 ## Turn foundational agents on or off
 
+- Foundational agent settings for top-level groups [changed](https://gitlab.com/groups/gitlab-org/-/work_items/23651) to remove the option for individual agents to follow the default, in GitLab 19.6 [with a feature flag](../../../../administration/feature_flags/_index.md) named `duo_group_agent_readiness_settings`. Disabled by default.
+  - [Enabled on GitLab.com](https://gitlab.com/gitlab-org/gitlab/-/work_items/630145) in GitLab 19.7.
+- For top-level groups, the default status for newly released foundational agents [changed](https://gitlab.com/groups/gitlab-org/-/work_items/23651) to off in GitLab 19.7 [with a feature flag](../../../../administration/feature_flags/_index.md) named `duo_group_agent_readiness_settings`. Enabled by default.
+
+> [!flag]
+> The change to foundational agent settings for top-level groups is controlled by a feature flag.
+> For more information, see the history.
+
 By default, foundational agents are turned on.
 You can turn them on or off for a top-level group (namespace) or for an instance.
 
-If you turn foundational agents off by default:
+If you turn foundational agents off:
 
-- Foundational agents that use the default configuration, including newly released agents, are turned off.
+- For a top-level group, all foundational agents are turned off, including individual agents
+  you previously turned on.
+- For an instance, foundational agents that follow the default setting are turned off. This includes
+  newly released agents. Agents set to  stay on.
 - You can still use the default GitLab Duo Agent.
 
 ### For GitLab.com
@@ -81,13 +92,12 @@ Prerequisites:
 1. In the top bar, select **Search or go to** and find your group.
 1. In the left sidebar, select **Settings** > **GitLab Duo**.
 1. Select **Change configuration**.
-1. Under **Foundational agents**, for **Default availability**, select one of the following:
-   - **On**
-   - **Off**
-1. Under **Availability settings**, for each agent, select one of the following:
-   - **On**
-   - **Off**
-   - **Use default (On)** or **Use default (Off)**
+1. Under , turn the  toggle on or off.
+1. Under , select the checkbox for each agent you want to turn on,
+   or select .
+
+   Agents that GitLab releases after you save these settings are not turned on automatically.
+   These agents have a  badge until you next save.
 1. Select **Save changes**.
 
 These settings apply to:

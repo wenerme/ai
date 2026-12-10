@@ -64,6 +64,9 @@ For more information about extension support, see [version compatibility](#versi
 
 ## Allow external MCP tools
 
+- For top-level groups, the  checkbox [renamed](https://gitlab.com/groups/gitlab-org/-/work_items/23651) to  in GitLab 19.6 [with a feature flag](../../../administration/feature_flags/_index.md) named `duo_group_agent_readiness_settings`. Disabled by default.
+  - [Enabled on GitLab.com, GitLab Self-Managed, and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/work_items/630145) in GitLab 19.7.
+
 Allow the IDE to access external MCP tools in the top-level group where GitLab Duo is configured.
 
 > [!note]
@@ -82,7 +85,7 @@ To allow your local environment to access external MCP tools on GitLab.com:
 1. In the top bar, select **Search or go to** and find your group.
 1. In the left sidebar, select **Settings** > **GitLab Duo**.
 1. Select **Change configuration**.
-1. Under **External MCP tools**, select the **Allow external MCP tools** checkbox.
+1. Under , turn the  toggle on.
 1. Select **Save changes**.
 
 ### On GitLab Self-Managed
@@ -92,7 +95,7 @@ To allow your local environment to access external MCP tools on GitLab Self-Mana
 1. In the top bar, select **Search or go to** and find your group.
 1. In the left sidebar, select **Settings** > **General**.
 1. Expand **GitLab Duo features**.
-1. Under **External MCP tools**, select the **Allow external MCP tools** checkbox.
+1. Under , turn the  toggle on.
 1. Select **Save changes**.
 
 ## Configure MCP servers

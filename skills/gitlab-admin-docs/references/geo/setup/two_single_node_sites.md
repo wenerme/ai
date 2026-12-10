@@ -529,6 +529,8 @@ You must manually replicate the secret file across all of your secondary sites, 
 
 ### Manually replicate the primary site SSH host keys
 
+### Linux package
+
 1. SSH into each node on your secondary site and sign in as root:
 
    ```shell
@@ -609,6 +611,69 @@ You must manually replicate the secret file across all of your secondary sites, 
 
 1. To verify SSH is still functional, from a new terminal, SSH into your GitLab secondary server.
    If you can't connect, make sure you have the correct permissions.
+
+### Docker
+
+In Docker installations, `sshd` reads the host keys from `/etc/gitlab`, the configuration volume.
+The `/etc/ssh/ssh_host_*` files in the container are links to those keys,
+and the container recreates the links each time it starts.
+To copy the host keys to `/etc/gitlab` on the secondary site:
+
+1. On the primary site's Docker host, export the host keys.
+   The archive contains private keys, so create it with permissions that only you can read:
+
+   ```shell
+   (umask 077; docker exec <primary_container_name> sh -c 'cd /etc/gitlab && tar -czf - ssh_host_*_key*' > ~/geo-host-key.tar.gz)
+   ```
+
+1. On the secondary site's Docker host, copy `geo-host-key.tar.gz` from the primary site's Docker host:
+
+   ```shell
+   scp -P <primary_docker_host_ssh_port> <user>@<primary_docker_host>:geo-host-key.tar.gz .
+   ```
+
+1. On the secondary site's Docker host, back up the existing host keys:
+
+   ```shell
+   docker exec <secondary_container_name> sh -c 'mkdir -p /etc/gitlab/ssh-host-keys-backup && cp -a /etc/gitlab/ssh_host_*_key* /etc/gitlab/ssh-host-keys-backup/'
+   ```
+
+1. Import the primary site's host keys, and set the file permissions:
+
+   ```shell
+   docker exec -i <secondary_container_name> tar -C /etc/gitlab -xzf - < geo-host-key.tar.gz
+   docker exec <secondary_container_name> sh -c 'chown root:root /etc/gitlab/ssh_host_*_key* && chmod 0600 /etc/gitlab/ssh_host_*_key'
+   ```
+
+1. To verify the key fingerprints match, run this command for both the primary
+   and secondary containers:
+
+   ```shell
+   docker exec <container_name> sh -c 'for file in /etc/gitlab/ssh_host_*_key; do ssh-keygen -lf $file; done'
+   ```
+
+   The output should be identical for both containers.
+
+1. Restart the secondary container:
+
+   ```shell
+   docker restart <secondary_container_name>
+   ```
+
+1. To verify the secondary site serves the primary site's host keys, run this command for both sites.
+   Use the SSH port that each container publishes, from a computer that can reach both sites:
+
+   ```shell
+   ssh-keyscan -p <ssh_port> <site_fqdn> | ssh-keygen -lf -
+   ```
+
+   The fingerprints should be identical for both sites.
+
+1. Delete `geo-host-key.tar.gz` from both Docker hosts:
+
+   ```shell
+   rm geo-host-key.tar.gz
+   ```
 
 ### Add the secondary site
 

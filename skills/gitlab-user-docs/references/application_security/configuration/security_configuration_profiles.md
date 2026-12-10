@@ -307,7 +307,7 @@ and run. You can also create a profile and configure it yourself.
 Prerequisites:
 
 - Meet the [prerequisites for the GitLab Duo Agent Platform](../../duo_agent_platform/_index.md#prerequisites).
-- Turn on **Allow foundational flows** and each flow you want to use
+- Turn on  and select each flow you want to use under
   [for the top-level group](../../duo_agent_platform/flows/foundational_flows/_index.md#turn-foundational-flows-on-or-off).
   You turn flows on once for the top-level group, not for each project.
 
@@ -354,7 +354,7 @@ apply the [Security Review profile](#security-review-profile).
 
 Prerequisites:
 
-- Turn on **Allow flow execution**, **Allow foundational flows**, and the **Business Logic Security Scan** flow
+- Turn on  and select the  flow under
   [for the top-level group](../../duo_agent_platform/flows/foundational_flows/_index.md#turn-foundational-flows-on-or-off).
 
 ### Security Review profile
@@ -390,10 +390,10 @@ Prerequisites:
 > The availability of this feature is controlled by feature flags. For more information, see the
 > history.
 
-The SkillGuard profile uses an AI agent to find security risks in the AI agent skill files in your
-repository, such as `SKILL.md`, `CLAUDE.md`, and `AGENTS.md`. It reports risks like prompt injection,
-credential exfiltration, and unsafe command execution. When you apply the profile to a project, the
-scan turns on for that project.
+The SkillGuard profile uses an AI agent to find security risks in the AI agent skill files
+(`SKILL.md`) in your repository.
+SkillGuard reports risks like prompt injection, credential exfiltration, and unsafe command execution.
+When you apply the profile to a project, the scan turns on for that project.
 
 The scan runs when a default branch pipeline succeeds.
 If the project has no CI/CD pipelines, no scans run.
@@ -403,7 +403,7 @@ alongside other scanners' findings.
 
 Prerequisites:
 
-- Turn on **Allow flow execution**, **Allow foundational flows**, and the **SkillGuard Security Scan** flow
+- Turn on  and select the  flow under
   [for the top-level group](../../duo_agent_platform/flows/foundational_flows/_index.md#turn-foundational-flows-on-or-off).
 - Turn on **Include recommended domains in the allowlist**
   [for the instance or top-level group](../../duo_agent_platform/environment_sandbox.md#configure-network-access-controls-for-your-instance-or-group).

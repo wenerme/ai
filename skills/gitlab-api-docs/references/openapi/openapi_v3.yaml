@@ -3197,7 +3197,7 @@ paths:
         schema:
           type: integer
         in: path
-      - name: sbom_scan_id
+      - name: sbom_digest
         required: true
         description: ID of the SBOM scan.
         schema:
@@ -3367,11 +3367,11 @@ paths:
         refused. Presented to the corresponding backend and verified against the instance
         JWKS. The response uses the RFC 8693 names. token and access_token have the
         same value, with access_token preferred where possible. For an audience bound
-        to a resource, such as gitlab-repositories, pass the resource and optionally
-        a scope. The token then stores the grant in authorization_details (RFC 9396).
-        The request is refused unless the caller and the credential allow every requested
-        action. A resource that is missing, not visible to the caller or of the wrong
-        type returns 400 with error set to invalid_target and an error_description
+        to a resource, such as gitlab-repositories or gitlab-gitregister, pass the
+        resource and optionally a scope. The token then stores the grant in authorization_details
+        (RFC 9396). The request is refused unless the caller and the credential allow
+        every requested action. A resource that is missing, not visible to the caller
+        or of the wrong type returns 400 with error set to invalid_target and an error_description
         (RFC 8693).
       tags:
       - Token exchange
@@ -7479,6 +7479,8 @@ paths:
         example:
         - feature
         - bug
+        style: form
+        explode: false
       - name: not[milestone_title]
         required: false
         description: Milestone title to filter by
@@ -13891,6 +13893,8 @@ paths:
         example:
         - bug
         - reproduced
+        style: form
+        explode: false
       - name: not[author_id]
         required: false
         description: Return epics not authored by the user with the given ID. Mutually
@@ -14139,6 +14143,8 @@ paths:
         example:
         - bug
         - reproduced
+        style: form
+        explode: false
       - name: not[author_id]
         required: false
         description: Return epics not authored by the user with the given ID. Mutually
@@ -14683,7 +14689,7 @@ paths:
           - type: string
         in: path
         example: 5
-      - name: issue_id
+      - name: epic_issue_id
         required: true
         description: ID of the issue.
         schema:
@@ -16678,8 +16684,9 @@ paths:
           description: Too many requests
       parameters:
       - name: entity_type
-        required: true
-        description: Return audit events for the specified entity type.
+        required: false
+        description: Return audit events for the specified entity type. Must be provided
+          when `entity_id` is provided.
         schema:
           type: string
           enum:
@@ -31349,70 +31356,70 @@ paths:
         description: Metadata key to match
         schema:
           type: string
-          nullable: true
+          minLength: 1
         in: query
       - name: user
         required: false
         description: Username of the user who scheduled the jobs.
         schema:
           type: string
-          nullable: true
+          minLength: 1
         in: query
       - name: user_id
         required: false
         description: Metadata key to match
         schema:
           type: string
-          nullable: true
+          minLength: 1
         in: query
       - name: gl_user_id
         required: false
         description: Metadata key to match
         schema:
           type: string
-          nullable: true
+          minLength: 1
         in: query
       - name: scoped_user
         required: false
         description: Metadata key to match
         schema:
           type: string
-          nullable: true
+          minLength: 1
         in: query
       - name: scoped_user_id
         required: false
         description: Metadata key to match
         schema:
           type: string
-          nullable: true
+          minLength: 1
         in: query
       - name: project
         required: false
         description: Full path of the project where the jobs were scheduled from.
         schema:
           type: string
-          nullable: true
+          minLength: 1
         in: query
       - name: root_namespace
         required: false
         description: Root namespace of the project.
         schema:
           type: string
-          nullable: true
+          minLength: 1
         in: query
       - name: gl_root_namespace_id
         required: false
         description: Metadata key to match
         schema:
           type: string
-          nullable: true
+          minLength: 1
         in: query
       - name: client_id
         required: false
         description: Metadata key to match
         schema:
           type: string
-          nullable: true
+          minLength: 1
         in: query
       - name: caller_id
         required: false
@@ -31420,35 +31427,35 @@ paths:
           `ProjectsController#create`, `/api/:version/projects/:id`, or `PostReceive`.
         schema:
           type: string
-          nullable: true
+          minLength: 1
         in: query
       - name: remote_ip
         required: false
         description: Metadata key to match
         schema:
           type: string
-          nullable: true
+          minLength: 1
         in: query
       - name: job_id
         required: false
         description: Metadata key to match
         schema:
           type: string
-          nullable: true
+          minLength: 1
         in: query
       - name: pipeline_id
         required: false
         description: Metadata key to match
         schema:
           type: string
-          nullable: true
+          minLength: 1
         in: query
       - name: related_class
         required: false
         description: Metadata key to match
         schema:
           type: string
-          nullable: true
+          minLength: 1
         in: query
       - name: feature_category
         required: false
@@ -31456,77 +31463,77 @@ paths:
           or `code_review`.
         schema:
           type: string
-          nullable: true
+          minLength: 1
         in: query
       - name: artifact_size
         required: false
         description: Metadata key to match
         schema:
           type: string
-          nullable: true
+          minLength: 1
         in: query
       - name: artifact_used_cdn
         required: false
         description: Metadata key to match
         schema:
           type: string
-          nullable: true
+          minLength: 1
         in: query
       - name: artifacts_dependencies_size
         required: false
         description: Metadata key to match
         schema:
           type: string
-          nullable: true
+          minLength: 1
         in: query
       - name: artifacts_dependencies_count
         required: false
         description: Metadata key to match
         schema:
           type: string
-          nullable: true
+          minLength: 1
         in: query
       - name: root_caller_id
         required: false
         description: Metadata key to match
         schema:
           type: string
-          nullable: true
+          minLength: 1
         in: query
       - name: merge_action_status
         required: false
         description: Metadata key to match
         schema:
           type: string
-          nullable: true
+          minLength: 1
         in: query
       - name: bulk_import_entity_id
         required: false
         description: Metadata key to match
         schema:
           type: string
-          nullable: true
+          minLength: 1
         in: query
       - name: sidekiq_destination_shard_redis
         required: false
         description: Metadata key to match
         schema:
           type: string
-          nullable: true
+          minLength: 1
         in: query
       - name: kubernetes_agent_id
         required: false
         description: Metadata key to match
         schema:
           type: string
-          nullable: true
+          minLength: 1
         in: query
       - name: mvcc_manifest
         required: false
         description: Metadata key to match
         schema:
           type: string
-          nullable: true
+          minLength: 1
         in: query
       - name: client_type
         required: false
@@ -31534,7 +31541,7 @@ paths:
           `browser`, `ide`, or `mobile`.
         schema:
           type: string
-          nullable: true
+          minLength: 1
         in: query
       - name: client_name
         required: false
@@ -31542,7 +31549,7 @@ paths:
           or `gitlab-mobile-ios`.
         schema:
           type: string
-          nullable: true
+          minLength: 1
         in: query
       - name: client_version
         required: false
@@ -31550,21 +31557,21 @@ paths:
           `6.21.0` or `1.2.0`.
         schema:
           type: string
-          nullable: true
+          minLength: 1
         in: query
       - name: subscription_plan
         required: false
         description: Subscription plan of the root namespace. GitLab.com only.
         schema:
           type: string
-          nullable: true
+          minLength: 1
         in: query
       - name: ai_resource
         required: false
         description: Metadata key to match
         schema:
           type: string
-          nullable: true
+          minLength: 1
         in: query
       - name: worker_class
         required: false
@@ -31572,7 +31579,7 @@ paths:
           or `MergeWorker`.
         schema:
           type: string
-          nullable: true
+          minLength: 1
         in: query
   "/api/v4/groups/{id}/wikis":
     get:
@@ -38025,6 +38032,8 @@ paths:
             type: string
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: not[author_username]
         required: false
         description: Exclude work items authored by these usernames.
@@ -38034,6 +38043,8 @@ paths:
             type: string
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: not[label_name]
         required: false
         description: Exclude work items with these labels.
@@ -38043,6 +38054,8 @@ paths:
             type: string
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: not[milestone_title]
         required: false
         description: Exclude work items with these milestones. Mutually exclusive
@@ -38080,6 +38093,8 @@ paths:
             type: integer
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: not[release_tag]
         required: false
         description: Exclude work items with these release tags.
@@ -38089,6 +38104,8 @@ paths:
             type: string
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: not[work_item_type_ids]
         required: false
         description: Exclude work items with these work item type IDs. Mutually exclusive
@@ -38099,6 +38116,8 @@ paths:
             type: integer
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: not[work_item_type_names]
         required: false
         description: Exclude work items of these type names (case-insensitive). Supports
@@ -38109,6 +38128,8 @@ paths:
             type: string
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: not[iteration_id]
         required: false
         description: Exclude work items in this iteration. Useful only in Premium
@@ -38143,6 +38164,8 @@ paths:
             - at_risk
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: not[weight]
         required: false
         description: Exclude work items with this weight. Useful only in Premium and
@@ -38167,6 +38190,8 @@ paths:
             type: string
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: or[author_usernames]
         required: false
         description: Filter work items authored by at least one of these usernames.
@@ -38176,6 +38201,8 @@ paths:
             type: string
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: or[label_names]
         required: false
         description: Filter work items with at least one of these labels.
@@ -38185,6 +38212,8 @@ paths:
             type: string
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: iteration_id
         required: false
         description: Filter by iteration ID. Useful only in Premium and Ultimate.
@@ -38221,19 +38250,15 @@ paths:
         description: 'Filter by health status. Values: none, any, on_track, needs_attention,
           or at_risk. Useful only in Ultimate.'
         schema:
-          type: array
-          items:
-            type: string
-            enum:
-            - none
-            - any
-            - on_track
-            - needs_attention
-            - at_risk
+          type: string
+          enum:
+          - none
+          - any
+          - on_track
+          - needs_attention
+          - at_risk
           nullable: true
         in: query
-        style: form
-        explode: false
       - name: weight
         required: false
         description: Filter by weight. Supports specific weight values, "none", and
@@ -38267,7 +38292,6 @@ paths:
           `custom_field[custom_field_name]` must be provided.
         schema:
           type: integer
-          nullable: true
         in: query
       - name: custom_field[custom_field_name]
         required: false
@@ -38275,7 +38299,7 @@ paths:
           `custom_field[custom_field_name]` must be provided.
         schema:
           type: string
-          nullable: true
+          minLength: 1
         in: query
       - name: custom_field[selected_option_ids]
         required: false
@@ -38287,6 +38311,8 @@ paths:
             type: integer
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: custom_field[selected_option_values]
         required: false
         description: Values of the selected options. Exactly one of `custom_field[selected_option_ids]`,
@@ -38297,6 +38323,8 @@ paths:
             type: string
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: status
         required: false
         description: Filter by work item status. Premium and Ultimate only. Ignored
@@ -39120,6 +39148,8 @@ paths:
             type: string
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: not[author_username]
         required: false
         description: Exclude work items authored by these usernames.
@@ -39129,6 +39159,8 @@ paths:
             type: string
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: not[label_name]
         required: false
         description: Exclude work items with these labels.
@@ -39138,6 +39170,8 @@ paths:
             type: string
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: not[milestone_title]
         required: false
         description: Exclude work items with these milestones. Mutually exclusive
@@ -39175,6 +39209,8 @@ paths:
             type: integer
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: not[release_tag]
         required: false
         description: Exclude work items with these release tags.
@@ -39184,6 +39220,8 @@ paths:
             type: string
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: not[work_item_type_ids]
         required: false
         description: Exclude work items with these work item type IDs. Mutually exclusive
@@ -39194,6 +39232,8 @@ paths:
             type: integer
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: not[work_item_type_names]
         required: false
         description: Exclude work items of these type names (case-insensitive). Supports
@@ -39204,6 +39244,8 @@ paths:
             type: string
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: not[iteration_id]
         required: false
         description: Exclude work items in this iteration. Useful only in Premium
@@ -39238,6 +39280,8 @@ paths:
             - at_risk
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: not[weight]
         required: false
         description: Exclude work items with this weight. Useful only in Premium and
@@ -39262,6 +39306,8 @@ paths:
             type: string
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: or[author_usernames]
         required: false
         description: Filter work items authored by at least one of these usernames.
@@ -39271,6 +39317,8 @@ paths:
             type: string
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: or[label_names]
         required: false
         description: Filter work items with at least one of these labels.
@@ -39280,6 +39328,8 @@ paths:
             type: string
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: iteration_id
         required: false
         description: Filter by iteration ID. Useful only in Premium and Ultimate.
@@ -39316,19 +39366,15 @@ paths:
         description: 'Filter by health status. Values: none, any, on_track, needs_attention,
           or at_risk. Useful only in Ultimate.'
         schema:
-          type: array
-          items:
-            type: string
-            enum:
-            - none
-            - any
-            - on_track
-            - needs_attention
-            - at_risk
+          type: string
+          enum:
+          - none
+          - any
+          - on_track
+          - needs_attention
+          - at_risk
           nullable: true
         in: query
-        style: form
-        explode: false
       - name: weight
         required: false
         description: Filter by weight. Supports specific weight values, "none", and
@@ -39362,7 +39408,6 @@ paths:
           `custom_field[custom_field_name]` must be provided.
         schema:
           type: integer
-          nullable: true
         in: query
       - name: custom_field[custom_field_name]
         required: false
@@ -39370,7 +39415,7 @@ paths:
           `custom_field[custom_field_name]` must be provided.
         schema:
           type: string
-          nullable: true
+          minLength: 1
         in: query
       - name: custom_field[selected_option_ids]
         required: false
@@ -39382,6 +39427,8 @@ paths:
             type: integer
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: custom_field[selected_option_values]
         required: false
         description: Values of the selected options. Exactly one of `custom_field[selected_option_ids]`,
@@ -39392,6 +39439,8 @@ paths:
             type: string
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: status
         required: false
         description: Filter by work item status. Premium and Ultimate only. Ignored
@@ -40190,6 +40239,8 @@ paths:
             type: string
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: not[author_username]
         required: false
         description: Exclude work items authored by these usernames.
@@ -40199,6 +40250,8 @@ paths:
             type: string
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: not[label_name]
         required: false
         description: Exclude work items with these labels.
@@ -40208,6 +40261,8 @@ paths:
             type: string
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: not[milestone_title]
         required: false
         description: Exclude work items with these milestones. Mutually exclusive
@@ -40245,6 +40300,8 @@ paths:
             type: integer
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: not[release_tag]
         required: false
         description: Exclude work items with these release tags.
@@ -40254,6 +40311,8 @@ paths:
             type: string
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: not[work_item_type_ids]
         required: false
         description: Exclude work items with these work item type IDs. Mutually exclusive
@@ -40264,6 +40323,8 @@ paths:
             type: integer
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: not[work_item_type_names]
         required: false
         description: Exclude work items of these type names (case-insensitive). Supports
@@ -40274,6 +40335,8 @@ paths:
             type: string
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: not[iteration_id]
         required: false
         description: Exclude work items in this iteration. Useful only in Premium
@@ -40308,6 +40371,8 @@ paths:
             - at_risk
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: not[weight]
         required: false
         description: Exclude work items with this weight. Useful only in Premium and
@@ -40332,6 +40397,8 @@ paths:
             type: string
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: or[author_usernames]
         required: false
         description: Filter work items authored by at least one of these usernames.
@@ -40341,6 +40408,8 @@ paths:
             type: string
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: or[label_names]
         required: false
         description: Filter work items with at least one of these labels.
@@ -40350,6 +40419,8 @@ paths:
             type: string
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: iteration_id
         required: false
         description: Filter by iteration ID. Useful only in Premium and Ultimate.
@@ -40386,19 +40457,15 @@ paths:
         description: 'Filter by health status. Values: none, any, on_track, needs_attention,
           or at_risk. Useful only in Ultimate.'
         schema:
-          type: array
-          items:
-            type: string
-            enum:
-            - none
-            - any
-            - on_track
-            - needs_attention
-            - at_risk
+          type: string
+          enum:
+          - none
+          - any
+          - on_track
+          - needs_attention
+          - at_risk
           nullable: true
         in: query
-        style: form
-        explode: false
       - name: weight
         required: false
         description: Filter by weight. Supports specific weight values, "none", and
@@ -40432,7 +40499,6 @@ paths:
           `custom_field[custom_field_name]` must be provided.
         schema:
           type: integer
-          nullable: true
         in: query
       - name: custom_field[custom_field_name]
         required: false
@@ -40440,7 +40506,7 @@ paths:
           `custom_field[custom_field_name]` must be provided.
         schema:
           type: string
-          nullable: true
+          minLength: 1
         in: query
       - name: custom_field[selected_option_ids]
         required: false
@@ -40452,6 +40518,8 @@ paths:
             type: integer
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: custom_field[selected_option_values]
         required: false
         description: Values of the selected options. Exactly one of `custom_field[selected_option_ids]`,
@@ -40462,6 +40530,8 @@ paths:
             type: string
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: status
         required: false
         description: Filter by work item status. Premium and Ultimate only. Ignored
@@ -46340,7 +46410,7 @@ paths:
         in: path
         example: 1
       requestBody:
-        required: false
+        required: true
         content:
           application/json:
             schema:
@@ -56372,6 +56442,12 @@ paths:
           type: string
           minLength: 1
         in: path
+      - name: Symbolchecksum
+        required: true
+        description: The SHA256 checksums of the symbol file
+        schema:
+          type: string
+        in: header
   "/api/v4/projects/{id}/packages/nuget/v2":
     get:
       operationId: getApiV4ProjectsIdPackagesNugetV2
@@ -57090,6 +57166,12 @@ paths:
           type: string
           minLength: 1
         in: path
+      - name: Symbolchecksum
+        required: true
+        description: The SHA256 checksums of the symbol file
+        schema:
+          type: string
+        in: header
   "/api/v4/groups/{id}/-/packages/nuget/v2":
     get:
       operationId: getApiV4GroupsIdDashPackagesNugetV2
@@ -59481,6 +59563,8 @@ paths:
             type: string
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: not[milestone]
         required: false
         description: "`<Negated>` Returns merge requests for a specific milestone.
@@ -60011,6 +60095,8 @@ paths:
             type: string
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: not[milestone]
         required: false
         description: "`<Negated>` Returns merge requests for a specific milestone.
@@ -60735,6 +60821,8 @@ paths:
             type: string
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: not[milestone]
         required: false
         description: "`<Negated>` Returns merge requests for a specific milestone.
@@ -64248,6 +64336,8 @@ paths:
             type: string
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: not[milestone]
         required: false
         description: Milestone title. Mutually exclusive with `not[milestone_id]`.
@@ -64277,6 +64367,8 @@ paths:
             type: integer
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: not[author_id]
         required: false
         description: Return issues not authored by the user with the given ID. Mutually
@@ -64704,6 +64796,8 @@ paths:
             type: string
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: not[milestone]
         required: false
         description: Milestone title. Mutually exclusive with `not[milestone_id]`.
@@ -64733,6 +64827,8 @@ paths:
             type: integer
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: not[author_id]
         required: false
         description: Return issues not authored by the user with the given ID. Mutually
@@ -65220,6 +65316,8 @@ paths:
             type: string
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: not[milestone]
         required: false
         description: Milestone title. Mutually exclusive with `not[milestone_id]`.
@@ -65249,6 +65347,8 @@ paths:
             type: integer
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: not[author_id]
         required: false
         description: Return issues not authored by the user with the given ID. Mutually
@@ -65609,6 +65709,8 @@ paths:
             type: string
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: not[milestone]
         required: false
         description: Milestone title. Mutually exclusive with `not[milestone_id]`.
@@ -65638,6 +65740,8 @@ paths:
             type: integer
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: not[author_id]
         required: false
         description: Return issues not authored by the user with the given ID. Mutually
@@ -66265,6 +66369,8 @@ paths:
             type: string
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: not[milestone]
         required: false
         description: Milestone title. Mutually exclusive with `not[milestone_id]`.
@@ -66294,6 +66400,8 @@ paths:
             type: integer
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: not[author_id]
         required: false
         description: Return issues not authored by the user with the given ID. Mutually
@@ -66687,6 +66795,8 @@ paths:
             type: string
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: not[milestone]
         required: false
         description: Milestone title. Mutually exclusive with `not[milestone_id]`.
@@ -66716,6 +66826,8 @@ paths:
             type: integer
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: not[author_id]
         required: false
         description: Return issues not authored by the user with the given ID. Mutually
@@ -80498,6 +80610,8 @@ paths:
             type: string
           nullable: true
         in: query
+        style: form
+        explode: false
       - name: not[milestone]
         required: false
         description: "`<Negated>` Returns merge requests for a specific milestone.
@@ -82362,7 +82476,7 @@ paths:
         in: path
         example: example_1.0.0~alpha2_amd64.deb
       requestBody:
-        required: true
+        required: false
         content:
           application/json:
             schema:
@@ -93399,6 +93513,20 @@ paths:
           - 30
           - 40
           - 50
+          nullable: true
+        in: query
+      - name: id_after
+        required: false
+        description: Return projects with IDs greater than the specified ID.
+        schema:
+          type: integer
+          nullable: true
+        in: query
+      - name: id_before
+        required: false
+        description: Return projects with IDs less than the specified ID.
+        schema:
+          type: integer
           nullable: true
         in: query
       - name: page
@@ -112102,6 +112230,10 @@ components:
           type: string
         members_delete_limit:
           type: string
+        project_value_stream_analytics_limit:
+          type: string
+        value_stream_stage_metrics_limit:
+          type: string
         milestone_destroy_limit:
           type: string
         raw_blob_request_limit:
@@ -127616,7 +127748,7 @@ components:
         content:
           type: string
           description: Question sent to Chat.
-          minLength: 1
+          nullable: true
           maxLength: 1000
         resource_type:
           type: string
@@ -127717,7 +127849,7 @@ components:
                 description: Content of the additional context. The value depends
                   on `category`.
                 minLength: 1
-                maxLength: 1000
+                maxLength: 600000
               metadata:
                 type: object
                 description: Metadata of the additional context. The value depends
@@ -127739,6 +127871,7 @@ components:
           - gitlab-artifact-registry
           - gitlab-autoflow
           - gitlab-repositories
+          - gitlab-gitregister
           description: Target service audience. Required unless a CI/CD ID token names
             it in its target_audience claim. When both are sent, they must match.
           nullable: true
@@ -127760,14 +127893,16 @@ components:
         resource:
           type: string
           description: Global ID of the resource the token grants access to, such
-            as gid://gitlab/Project/1. Required for gitlab-repositories, ignored for
-            other audiences.
+            as gid://gitlab/Project/1. For gitlab-gitregister, the full path of the
+            project, such as group/project, also works. Required for gitlab-repositories
+            and gitlab-gitregister, ignored for other audiences.
           nullable: true
           maxLength: 255
         scope:
           type: string
-          description: Space-separated actions to grant on the resource. For gitlab-repositories,
-            read, write, or both. Defaults to read. Ignored for other audiences.
+          description: Space-separated actions to grant on the resource. For gitlab-repositories
+            and gitlab-gitregister, read, write, or both. Defaults to read. Ignored
+            for other audiences.
           nullable: true
           maxLength: 255
     postApiV4CodeSuggestionsCompletionsRequest:
@@ -133543,10 +133678,11 @@ components:
                 - merge_request_rule
                 - project_rule
                 description: Type of the approval rule the user was suggested for.
+                  Must be provided when `suggestions[approval_rule_id]` has a certain
+                  value.
                 minLength: 1
             required:
             - user_id
-            - approval_rule_type
           nullable: true
       required:
       - suggestions
@@ -134095,6 +134231,10 @@ components:
         name:
           type: string
           description: Name of the registered model.
+          nullable: true
+        version:
+          type: string
+          description: Version of the model.
           nullable: true
         description:
           type: string
@@ -135192,7 +135332,8 @@ components:
           nullable: true
         akismet_api_key:
           type: string
-          description: API key for Akismet spam protection. Generate API key at http://www.akismet.com
+          description: API key for Akismet spam protection. Generate API key at http://www.akismet.com.
+            Must be provided when `akismet_enabled` has a certain value.
           nullable: true
         asset_proxy_enabled:
           type: boolean
@@ -135460,8 +135601,12 @@ components:
           nullable: true
         environment_delete_rows_limit_per_user:
           type: integer
-          description: Maximum number of deployment, job, and merge request link rows
-            each user can delete with environments every minute.
+          description: 'Maximum number of deployment, job, and merge request link
+            rows each user can delete with environments every minute. Default: `20000`.
+            Set to `0` to disable the rate limit. Behind a feature flag named `rate_limit_environment_delete_rows`,
+            disabled by default. While the flag is disabled, requests over the limit
+            are logged but not blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269154)
+            in GitLab 19.6.'
           nullable: true
         iframe_rendering_enabled:
           type: boolean
@@ -135472,12 +135617,14 @@ components:
           items:
             type: string
           description: IDs of embed providers users can embed content from. Enter
-            multiple entries separated by commas or on separate lines.
+            multiple entries separated by commas or on separate lines. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/200864)
+            in GitLab 18.7.
           nullable: true
         iframe_rendering_allowlist_raw:
           type: string
           description: Raw newline- or comma-separated list of IDs of embed providers
-            users can embed content from.
+            users can embed content from. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/200864)
+            in GitLab 18.7.
           nullable: true
         eks_integration_enabled:
           type: boolean
@@ -135485,15 +135632,18 @@ components:
           nullable: true
         eks_account_id:
           type: string
-          description: Amazon account ID for EKS integration.
+          description: Amazon account ID for EKS integration. Must be provided when
+            `eks_integration_enabled` has a certain value.
           nullable: true
         eks_access_key_id:
           type: string
-          description: Access key ID for the EKS integration IAM user.
+          description: Access key ID for the EKS integration IAM user. Must be provided
+            when `eks_integration_enabled` has a certain value.
           nullable: true
         eks_secret_access_key:
           type: string
-          description: Secret access key for the EKS integration IAM user.
+          description: Secret access key for the EKS integration IAM user. Must be
+            provided when `eks_integration_enabled` has a certain value.
           nullable: true
         email_author_in_body:
           type: boolean
@@ -135528,7 +135678,8 @@ components:
           nullable: true
         gitpod_url:
           type: string
-          description: Ona instance URL for the integration.
+          description: Ona instance URL for the integration. Must be provided when
+            `gitpod_enabled` has a certain value.
           nullable: true
         gitaly_timeout_default:
           type: integer
@@ -135557,8 +135708,12 @@ components:
           description: 'Maximum number of GraphQL requests per minute for each user,
             or for each IP address for unauthenticated requests, that resolve the
             `participants` and `subscribed` fields more than 20 times in total. Default:
-            `100`. Set to `0` to disable the rate limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271502)
-            in GitLab 19.7.'
+            `100`. Set to `0` to disable the rate limit. Behind a feature flag named
+            `graphql_participant_fields_rate_limit`, disabled by default. While the
+            flag is disabled, requests over the limit are logged but not blocked.
+            [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271502)
+            in GitLab 19.7. This parameter is in beta and might be changed or removed
+            without notice.'
           nullable: true
         gravatar_enabled:
           type: boolean
@@ -135676,8 +135831,9 @@ components:
           nullable: true
         max_import_record_size:
           type: integer
-          description: Maximum size in MiB of a single record in an import file. Set
-            to `0` for unlimited. Default is `50`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/631025)
+          description: Maximum size in MiB of a single record, such as a merge request
+            or issue, in files imported by file export, direct transfer, or offline
+            transfer. Set to `0` for unlimited. Default is `50`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/631025)
             in GitLab 19.7.
           nullable: true
         max_import_remote_file_size:
@@ -135702,7 +135858,10 @@ components:
         max_refs_per_push:
           type: integer
           description: Maximum number of refs (branches or tags) a single Git push
-            can update. Set to `0` for unlimited.
+            can create, update, or delete. Set to `0` for unlimited. Behind a feature
+            flag named `git_push_ref_limit_enforce`, disabled by default. While the
+            flag is disabled, pushes over the limit are logged but not rejected. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271573)
+            in GitLab 19.7.
           nullable: true
         max_terraform_state_size_bytes:
           type: integer
@@ -135721,7 +135880,10 @@ components:
           description: 'Maximum number of unauthenticated requests to fetch new and
             changed merge request comments. Requests are counted every minute for
             each IP address. Default: `60`. Set to `0` to disable the rate limit.
-            Introduced in GitLab 19.7.'
+            Behind a feature flag named `merge_request_notes_index_unauthenticated_rate_limit`,
+            disabled by default. While the flag is disabled, requests over the limit
+            are logged but not blocked. Introduced in GitLab 19.7. This parameter
+            is in beta and might be changed or removed without notice.'
           nullable: true
         merge_requests_create_limit:
           type: integer
@@ -135738,15 +135900,39 @@ components:
         merge_requests_rebase_limit:
           type: integer
           description: 'Maximum number of merge request rebases per minute for each
-            user. Default: `30`. Set to `0` to disable the rate limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267972)
-            in GitLab 19.6.'
+            user. Applies to the `PUT /projects/:id/merge_requests/:merge_request_iid/rebase`
+            endpoint, rebasing from the UI, and the `/rebase` quick action. Default:
+            `30`. Set to `0` to disable the rate limit. Behind a feature flag named
+            `merge_requests_rebase_rate_limit`, disabled by default. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267972)
+            in GitLab 19.6. This parameter is in beta and might be changed or removed
+            without notice.'
           nullable: true
         merge_requests_read_diffs_limit:
           type: integer
           description: 'Maximum number of merge request changes, diffs, raw diffs,
             and diff version API requests per minute for each user, or for each IP
-            address for unauthenticated requests. Default: `300`. Set to `0` to disable
-            the rate limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/270291)
+            address for unauthenticated requests. The endpoints share the limit. Default:
+            `300`. Set to `0` to disable the rate limit. Behind a feature flag named
+            `merge_requests_read_diffs_rate_limit_enforce`, disabled by default. While
+            the flag is disabled, requests over the limit are logged but not blocked.
+            [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/270291)
+            in GitLab 19.7. This parameter is in beta and might be changed or removed
+            without notice.'
+          nullable: true
+        project_value_stream_analytics_limit:
+          type: integer
+          description: 'Maximum number of project value stream analytics requests
+            per minute for each user and project, or for each IP address and project
+            for unauthenticated requests. Default: `0`, which disables the rate limit.
+            On GitLab.com, the limit is `60`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272568)
+            in GitLab 19.7.'
+          nullable: true
+        value_stream_stage_metrics_limit:
+          type: integer
+          description: 'Maximum number of value stream stage metrics loaded through
+            GraphQL per minute for each user, or for each IP address for unauthenticated
+            requests. Each stage counts once. Default: `0`, which disables the rate
+            limit. On GitLab.com, the limit is `150`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272568)
             in GitLab 19.7.'
           nullable: true
         metrics_method_call_threshold:
@@ -135763,25 +135949,33 @@ components:
         o11y_provisioner_api_key:
           type: string
           description: API key GitLab sends to the Observability provisioner. GitLab.com
-            only. Not returned in responses.
+            only. Not returned in responses. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/262322)
+            in GitLab 19.6.
           nullable: true
           maxLength: 510
         o11y_provisioner_url:
           type: string
           description: URL of the Observability provisioner API. GitLab.com only.
+            [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/262322)
+            in GitLab 19.6.
           nullable: true
           maxLength: 255
         pages_domain_create_limit:
           type: integer
           description: 'Maximum number of Pages custom domains each user can create
-            per day. Default: `50`. Set to `0` to disable the rate limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268633)
+            per day. Default: `50`. Set to `0` to disable the rate limit. Behind a
+            feature flag named `pages_domain_rate_limits`, disabled by default. While
+            the flag is disabled, requests over the limit are logged but not blocked.
+            [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268633)
             in GitLab 19.6.'
           nullable: true
         pages_domain_verify_limit:
           type: integer
           description: 'Maximum number of Pages custom domain verification requests
             per minute for each user. Default: `5`. Set to `0` to disable the rate
-            limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268633)
+            limit. Behind a feature flag named `pages_domain_rate_limits`, disabled
+            by default. While the flag is disabled, requests over the limit are logged
+            but not blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268633)
             in GitLab 19.6.'
           nullable: true
         participant_walk_seconds_limit:
@@ -135838,6 +136032,8 @@ components:
           type: boolean
           description: If `true`, requires an expiration date on group and project
             access tokens, and on personal access tokens not owned by service accounts.
+            [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/470192) in
+            GitLab 17.3.
           nullable: true
         kroki_enabled:
           type: boolean
@@ -135846,7 +136042,8 @@ components:
           nullable: true
         kroki_url:
           type: string
-          description: Kroki server URL.
+          description: Kroki server URL. Must be provided when `kroki_enabled` has
+            a certain value.
           nullable: true
         plantuml_enabled:
           type: boolean
@@ -135855,7 +136052,8 @@ components:
           nullable: true
         plantuml_url:
           type: string
-          description: The PlantUML server URL
+          description: The PlantUML server URL. Must be provided when `plantuml_enabled`
+            has a certain value.
           nullable: true
         diagramsnet_enabled:
           type: boolean
@@ -135864,7 +136062,8 @@ components:
           nullable: true
         diagramsnet_url:
           type: string
-          description: The Diagrams.net server URL
+          description: The Diagrams.net server URL. Must be provided when `diagramsnet_enabled`
+            has a certain value.
           nullable: true
         polling_interval_multiplier:
           type: number
@@ -135898,11 +136097,15 @@ components:
           nullable: true
         recaptcha_site_key:
           type: string
-          description: Site key for reCAPTCHA. Generate site key at http://www.google.com/recaptcha
+          description: Site key for reCAPTCHA. Generate site key at http://www.google.com/recaptcha.
+            Must be provided when `recaptcha_enabled` has a certain value, or when
+            `login_recaptcha_protection_enabled` has a certain value.
           nullable: true
         recaptcha_private_key:
           type: string
-          description: Private key for reCAPTCHA. Generate private key at http://www.google.com/recaptcha
+          description: Private key for reCAPTCHA. Generate private key at http://www.google.com/recaptcha.
+            Must be provided when `recaptcha_enabled` has a certain value, or when
+            `login_recaptcha_protection_enabled` has a certain value.
           nullable: true
         login_recaptcha_protection_enabled:
           type: boolean
@@ -135930,7 +136133,8 @@ components:
         two_factor_grace_period:
           type: integer
           description: Amount of time, in hours, that users can skip enforced two-factor
-            authentication setup.
+            authentication setup. Must be provided when `require_two_factor_authentication`
+            has a certain value.
           nullable: true
         restricted_visibility_levels:
           type: array
@@ -135959,7 +136163,8 @@ components:
           nullable: true
         shared_runners_text:
           type: string
-          description: 'Shared runners text '
+          description: Shared runners text. Must be provided when `shared_runners_enabled`
+            has a certain value.
           nullable: true
         valid_runner_registrars:
           type: array
@@ -135984,7 +136189,8 @@ components:
           nullable: true
         sourcegraph_url:
           type: string
-          description: Configured Sourcegraph instance URL.
+          description: Configured Sourcegraph instance URL. Must be provided when
+            `sourcegraph_enabled` has a certain value.
           nullable: true
         spam_check_endpoint_enabled:
           type: boolean
@@ -135994,6 +136200,7 @@ components:
           type: string
           description: URL of the external Spamcheck service endpoint. Valid URI schemes
             are `grpc` or `tls`. Specifying `tls` forces communication to be encrypted.
+            Must be provided when `spam_check_endpoint_enabled` has a certain value.
           nullable: true
         terminal_max_session_time:
           type: integer
@@ -136023,7 +136230,8 @@ components:
         mailgun_signing_key:
           type: string
           description: Mailgun HTTP webhook signing key for receiving events from
-            webhook.
+            webhook. Must be provided when `mailgun_events_enabled` has a certain
+            value.
           nullable: true
         snowplow_enabled:
           type: boolean
@@ -136031,7 +136239,8 @@ components:
           nullable: true
         snowplow_collector_hostname:
           type: string
-          description: The Snowplow collector hostname
+          description: The Snowplow collector hostname. Must be provided when `snowplow_enabled`
+            has a certain value.
           nullable: true
         snowplow_cookie_domain:
           type: string
@@ -136058,18 +136267,30 @@ components:
           nullable: true
         release_evidence_collections_limit_per_user:
           type: integer
-          description: Maximum number of release evidence collection requests a user
-            can make per minute. Set to `0` to disable the limit.
+          description: 'Maximum number of release evidence collection requests a user
+            can make per minute. Default: `10`. Set to `0` to disable the limit. Behind
+            a feature flag named `rate_limit_release_evidence_collections_per_user`,
+            disabled by default. While the flag is disabled, requests over the limit
+            are logged but not blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269672)
+            in GitLab 19.6.'
           nullable: true
         release_writes_limit_per_project:
           type: integer
-          description: Maximum number of release create and update requests per minute
-            for each project. Set to `0` to disable the limit.
+          description: 'Maximum number of release create and update requests per minute
+            for each project. Default: `300`. Set to `0` to disable the limit. Behind
+            a feature flag named `rate_limit_release_writes_per_project`, disabled
+            by default. While the flag is disabled, requests over the limit are logged
+            but not blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269134)
+            in GitLab 19.6.'
           nullable: true
         release_writes_limit_per_user:
           type: integer
-          description: Maximum number of release create and update requests a user
-            can make per minute. Set to `0` to disable the limit.
+          description: 'Maximum number of release create and update requests a user
+            can make per minute. Default: `600`. Set to `0` to disable the limit.
+            Behind a feature flag named `rate_limit_release_writes_per_user`, disabled
+            by default. While the flag is disabled, requests over the limit are logged
+            but not blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269134)
+            in GitLab 19.6.'
           nullable: true
         repository_read_request_limit:
           type: integer
@@ -136197,11 +136418,15 @@ components:
             type: string
           description: List of Jira domains that can install the GitLab for Jira Cloud
             app. Applies to the Connect app only. If empty, all domains are allowed.
+            [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/256324)
+            in GitLab 19.6.
           nullable: true
         jira_connect_domain_allowlist_raw:
           type: string
           description: Raw newline- or comma-separated list of Jira domains that can
             install the GitLab for Jira Cloud app. Applies to the Connect app only.
+            [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/256324)
+            in GitLab 19.6.
           nullable: true
         jira_forge_app_id:
           type: string
@@ -136223,7 +136448,10 @@ components:
           type: integer
           description: 'Maximum number of project export requests every 10 minutes
             for each top-level group or personal namespace, across all its projects.
-            Default: 0. Set to `0` for no limit.'
+            Default: 0. Set to `0` for no limit. Behind a feature flag named `project_export_by_root_namespace_rate_limit`,
+            disabled by default. While the flag is disabled, requests over the limit
+            are logged but not blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269619)
+            in GitLab 19.7.'
           nullable: true
         project_relations_export_limit:
           type: integer
@@ -136306,7 +136534,8 @@ components:
           type: integer
           description: Maximum number of simultaneous pull request import jobs for
             the GitHub, Bitbucket Cloud, and Bitbucket Server importers. Default is
-            `200`.
+            `200`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/251353)
+            in GitLab 19.4.
           nullable: true
         allow_runner_registration_token:
           type: boolean
@@ -136330,18 +136559,21 @@ components:
             that have not contacted GitLab for at least two hours, starting with the
             most stale. Applies only when the `log_runner_manager_cap` or `enforce_runner_manager_cap`
             feature flag is enabled. Default: `100000`. To disable the limit, set
-            to `0`.'
+            to `0`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267942)
+            in GitLab 19.6.'
           nullable: true
         ci_runner_manager_cap_deletions_per_run:
           type: integer
           description: 'Maximum number of runner managers deleted by each run of the
-            runner manager cap. Default: `1000`.'
+            runner manager cap. Default: `1000`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267942)
+            in GitLab 19.6.'
           nullable: true
         ci_runner_manager_cap_cleanup_backlog_limit:
           type: integer
           description: 'Number of deleted runner manager records still waiting for
             background cleanup, above which the runner manager cap stops deleting.
-            Default: `10000`.'
+            Default: `10000`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267942)
+            in GitLab 19.6.'
           nullable: true
         ci_runner_manager_creation_ceiling:
           type: integer
@@ -136349,13 +136581,15 @@ components:
             cannot create new runner managers. Existing runner managers continue to
             work. Applies only when the `log_runner_manager_cap` or `enforce_runner_manager_ceiling`
             feature flag is enabled. Default: `150000`. To disable the limit, set
-            to `0`.'
+            to `0`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268813)
+            in GitLab 19.6.'
           nullable: true
         ci_stale_runner_managers_cleanup_deletions_per_run:
           type: integer
           description: 'Maximum number of stale runner managers deleted by each run
             of the stale runner manager cleanup. Applies only when the `stale_runner_manager_cleanup_by_partition`
-            feature flag is enabled. Default: `500`.'
+            feature flag is enabled. Default: `500`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268830)
+            in GitLab 19.6.'
           nullable: true
         ci_stale_runner_managers_cleanup_backlog_limit:
           type: integer
@@ -136363,18 +136597,21 @@ components:
             background cleanup, above which the stale runner manager cleanup stops
             deleting. If higher than `ci_runner_manager_cap_cleanup_backlog_limit`,
             that value is used instead. Applies only when the `stale_runner_manager_cleanup_by_partition`
-            feature flag is enabled. Default: `5000`.'
+            feature flag is enabled. Default: `5000`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268830)
+            in GitLab 19.6.'
           nullable: true
         ci_lint_api_require_authentication:
           type: boolean
           description: If `true`, `GET /projects/:id/ci/lint` requires authentication,
-            including for public projects. Default is `false`.
+            including for public projects. Default is `false`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267969)
+            in GitLab 19.6.
           nullable: true
         release_evidence_max_size_bytes:
           type: integer
-          description: 'Maximum size of a release evidence, in bytes. Applies only
-            when the `release_evidence_size_limit` feature flag is enabled. Default:
-            `2097152` (2 MiB). To disable the limit, set to `0`.'
+          description: 'Maximum size of a release evidence, in bytes. Behind a feature
+            flag named `release_evidence_size_limit`, disabled by default. Default:
+            `2097152` (2 MiB). To disable the limit, set to `0`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269740)
+            in GitLab 19.6.'
           nullable: true
         ci_job_live_trace_enabled:
           type: boolean
@@ -136409,23 +136646,27 @@ components:
           nullable: true
         slack_app_id:
           type: string
-          description: Client ID of the GitLab for Slack app.
+          description: Client ID of the GitLab for Slack app. Must be provided when
+            `slack_app_enabled` has a certain value.
           nullable: true
         slack_app_secret:
           type: string
           description: Client secret of the GitLab for Slack app. Used for authenticating
-            OAuth requests from the app.
+            OAuth requests from the app. Must be provided when `slack_app_enabled`
+            has a certain value.
           nullable: true
         slack_app_signing_secret:
           type: string
           description: Signing secret of the GitLab for Slack app. Used for authenticating
-            API requests from the app.
+            API requests from the app. Must be provided when `slack_app_enabled` has
+            a certain value.
           nullable: true
         slack_app_verification_token:
           type: string
           description: Verification token of the GitLab for Slack app. This method
             of authentication is deprecated by Slack and used only for authenticating
-            slash commands from the app.
+            slash commands from the app. Must be provided when `slack_app_enabled`
+            has a certain value.
           nullable: true
         namespace_aggregation_schedule_lease_duration_in_seconds:
           type: integer
@@ -136464,22 +136705,36 @@ components:
           nullable: true
         runner_job_list_project_filtered_limit_per_user:
           type: integer
-          description: Maximum number of runner job list requests filtered to the
-            user's projects allowed per minute for a given user.
+          description: 'Maximum number of runner job list requests filtered to the
+            user''s projects allowed per minute for a given user. Default: `330`.
+            Behind a feature flag named `ci_rate_limit_rest_runner_job_list_project_filtered`,
+            disabled by default. While the flag is disabled, requests over the limit
+            are logged but not blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268997)
+            in GitLab 19.6.'
           nullable: true
         runner_manager_list_limit_per_user:
           type: integer
-          description: Maximum number of runner managers a user can list per minute.
+          description: 'Maximum number of runner managers a user can list per minute.
+            Default: `300000`. Behind a feature flag named `ci_rate_limit_rest_runner_manager_list`,
+            disabled by default. While the flag is disabled, requests over the limit
+            are logged but not blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269229)
+            in GitLab 19.6.'
           nullable: true
         pipeline_schedule_management_limit_per_user:
           type: integer
-          description: Maximum number of pipeline schedule changes (create, update,
-            delete, take ownership) allowed per minute for a given user.
+          description: 'Maximum number of pipeline schedule changes (create, update,
+            delete, take ownership) allowed per minute for a given user. Default:
+            `300`. Behind a feature flag named `rate_limit_pipeline_schedule_management`,
+            disabled by default. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267727)
+            in GitLab 19.6.'
           nullable: true
         pipeline_trigger_management_limit_per_user:
           type: integer
-          description: Maximum number of pipeline trigger token changes (create, update,
-            delete) allowed per minute for a given user.
+          description: 'Maximum number of pipeline trigger token changes (create,
+            update, delete) allowed per minute for a given user. Default: `300`. Behind
+            a feature flag named `rate_limit_pipeline_trigger_management`, disabled
+            by default. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268076)
+            in GitLab 19.6.'
           nullable: true
         job_retry_limit_per_user_project:
           type: integer
@@ -136957,8 +137212,12 @@ components:
           nullable: true
         feature_flag_user_list_write_bytes_limit_per_user:
           type: integer
-          description: Maximum number of bytes of feature flag user lists a user can
-            write per minute.
+          description: 'Maximum number of bytes of feature flag user lists a user
+            can write per minute. Default: `16777216`. Set to `0` to disable the rate
+            limit. Behind a feature flag named `rate_limit_feature_flag_user_list_write_bytes`,
+            disabled by default. While the flag is disabled, requests over the limit
+            are logged but not blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269126)
+            in GitLab 19.6.'
           nullable: true
         first_day_of_week:
           type: string
@@ -136969,7 +137228,9 @@ components:
         git_push_per_project_limit:
           type: integer
           description: 'Maximum number of Git pushes every minute to one project,
-            over HTTPS and SSH. Default: `600`. Set to `0` to disable the limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269867)
+            over HTTPS and SSH. Default: `600`. Set to `0` to disable the limit. Behind
+            a feature flag named `rate_limit_git_push_per_project`, disabled by default.
+            [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269867)
             in GitLab 19.6. This attribute is in beta and might be changed or removed
             without notice.'
           nullable: true
@@ -137002,7 +137263,8 @@ components:
           type: integer
           description: 'Maximum number of Git operations one user or deploy key can
             perform every minute across all repositories. Default: `6000`. Set to
-            `0` to disable the limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267274)
+            `0` to disable the limit. Behind a feature flag named `rate_limit_gitlab_shell_operation_per_actor`,
+            disabled by default. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267274)
             in GitLab 19.6. This attribute is in beta and might be changed or removed
             without notice.'
           nullable: true
@@ -137497,7 +137759,8 @@ components:
           type: string
           description: IANA timezone identifier (for example, `America/Chicago`) applied
             to all Sidekiq cron jobs. When blank, no override is applied and cron
-            jobs use the Rails application timezone.
+            jobs use the Rails application timezone. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/244922)
+            in GitLab 19.2.
           nullable: true
         sign_in_restrictions:
           type: string
@@ -138003,7 +138266,8 @@ components:
         elasticsearch_aws_region:
           type: string
           description: AWS region where the Elasticsearch domain is configured. Premium
-            and Ultimate only.
+            and Ultimate only. Must be provided when `elasticsearch_aws` has a certain
+            value.
           nullable: true
         elasticsearch_aws_secret_access_key:
           type: string
@@ -138033,7 +138297,8 @@ components:
           description: URL to use for connecting to Elasticsearch. Use a comma-separated
             list or an array to support clustering (for example, `http://localhost:9200,
             http://localhost:9201` or `["http://localhost:9200", "http://localhost:9201"]`).
-            Premium and Ultimate only.
+            Premium and Ultimate only. Must be provided when `elasticsearch_indexing`
+            has a certain value.
           nullable: true
         elasticsearch_username:
           type: string
@@ -138183,30 +138448,47 @@ components:
         dast_configuration_show_limit:
           type: integer
           description: 'Maximum number of DAST configuration page views per minute
-            for each user. Default: `0`, which disables the rate limit.'
+            for each user. Default: `0`, which disables the rate limit. GitLab.com
+            uses `10`. Ultimate only. Behind a feature flag named `dast_configuration_rate_limit`,
+            disabled by default. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272432)
+            in GitLab 19.7.'
           nullable: true
         scanned_resources_artifacts_count_limit:
           type: integer
           description: 'Maximum number of DAST and API fuzzing artifacts parsed for
-            the scanned resources CSV and GraphQL fields of a pipeline. Default: `0`,
-            which disables the limit.'
+            the scanned resources CSV and the `scannedResources` and `scannedResourcesCount`
+            GraphQL fields of a pipeline. Default: `0`, which disables the limit.
+            GitLab.com uses `100`. Ultimate only. Behind feature flags named `scanned_resources_csv_limits`
+            for the CSV and `scanned_resources_graphql_limits` for the GraphQL fields,
+            both disabled by default. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272432)
+            in GitLab 19.7.'
           nullable: true
         scanned_resources_artifacts_size_limit_megabytes:
           type: integer
           description: 'Maximum total size, in megabytes, of DAST and API fuzzing
-            artifacts parsed for the scanned resources CSV and GraphQL fields of a
-            pipeline. Default: `0`, which disables the limit.'
+            artifacts parsed for the scanned resources CSV and the `scannedResources`
+            and `scannedResourcesCount` GraphQL fields of a pipeline. Default: `0`,
+            which disables the limit. GitLab.com uses `20`. Ultimate only. Behind
+            feature flags named `scanned_resources_csv_limits` for the CSV and `scanned_resources_graphql_limits`
+            for the GraphQL fields, both disabled by default. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272432)
+            in GitLab 19.7.'
           nullable: true
         scanned_resources_csv_download_limit:
           type: integer
           description: 'Maximum number of scanned resources CSV downloads per minute
-            for each user. Default: `0`, which disables the rate limit.'
+            for each user. Default: `0`, which disables the rate limit. GitLab.com
+            uses `5`. Ultimate only. Behind a feature flag named `scanned_resources_csv_limits`,
+            disabled by default. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272432)
+            in GitLab 19.7.'
           nullable: true
         scanned_resources_pipelines_query_limit:
           type: integer
           description: 'Maximum number of pipelines per minute for each user whose
             `scannedResources` or `scannedResourcesCount` GraphQL fields are requested.
-            Default: `0`, which disables the rate limit.'
+            Default: `0`, which disables the rate limit. GitLab.com uses `60`. Ultimate
+            only. Behind a feature flag named `scanned_resources_graphql_limits`,
+            disabled by default. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272432)
+            in GitLab 19.7.'
           nullable: true
         vulnerability_bulk_dismiss_per_minute_limit:
           type: integer
@@ -138224,19 +138506,29 @@ components:
           description: 'Maximum number of issue analytics chart requests a user can
             make every minute in a group or project. For unauthenticated requests,
             the limit applies to each IP address. Default: `60`. Set to `0` to disable
-            the rate limit.'
+            the rate limit. Premium and Ultimate only. Behind a feature flag named
+            `issues_analytics_rate_limit_enforce`, disabled by default. While the
+            flag is disabled, requests over the limit are logged but not blocked.
+            [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269532)
+            in GitLab 19.7.'
           nullable: true
         preview_billable_user_change_limit:
           type: integer
           description: 'Maximum number of `gitlabSubscriptionsPreviewBillableUserChange`
             GraphQL requests per minute per user. Default: `0`, which disables the
-            rate limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271586)
+            rate limit. Behind a feature flag named `preview_billable_user_change_rate_limit`,
+            disabled by default. While the flag is disabled, requests over the limit
+            are logged but not blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271586)
             in GitLab 19.7.'
           nullable: true
         merge_train_removal_limit_per_user:
           type: integer
           description: 'Maximum number of merge requests a user can remove from merge
-            trains per minute. Default: `30`. Set to `0` to disable the rate limit.'
+            trains per minute. Default: `30`. Set to `0` to disable the rate limit.
+            Premium and Ultimate only. Behind a feature flag named `rate_limit_merge_train_removal`,
+            disabled by default. While the flag is disabled, requests over the limit
+            are logged but not blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271196)
+            in GitLab 19.7.'
           nullable: true
         vulnerability_severity_override_per_minute_limit:
           type: integer
@@ -138274,86 +138566,138 @@ components:
           type: integer
           description: 'Maximum number of `subscriptionUsage` and `trialUsage` GraphQL
             requests per minute per user. Default: `300`. Set to `0` to disable the
-            rate limit.'
+            rate limit. GitLab.com only. Behind a feature flag named `enforce_subscription_usage_rate_limits`,
+            disabled by default. While the flag is disabled, requests over the limit
+            are not rejected. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268308)
+            in GitLab 19.6.'
           nullable: true
         subscription_usage_per_hour_limit:
           type: integer
           description: 'Maximum number of `subscriptionUsage` and `trialUsage` GraphQL
             requests per hour per user. Default: `10000`. Set to `0` to disable the
-            rate limit.'
+            rate limit. GitLab.com only. Behind a feature flag named `enforce_subscription_usage_rate_limits`,
+            disabled by default. While the flag is disabled, requests over the limit
+            are not rejected. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268308)
+            in GitLab 19.6.'
           nullable: true
         subscription_usage_per_day_limit:
           type: integer
           description: 'Maximum number of `subscriptionUsage` and `trialUsage` GraphQL
             requests per day per user. Default: `40000`. Set to `0` to disable the
-            rate limit.'
+            rate limit. GitLab.com only. Behind a feature flag named `enforce_subscription_usage_rate_limits`,
+            disabled by default. While the flag is disabled, requests over the limit
+            are not rejected. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268308)
+            in GitLab 19.6.'
           nullable: true
         budget_cap_update_per_minute_limit:
           type: integer
           description: 'Maximum number of `upsertUserBudgetCapOverrides` and `upsertFlatUserCap`
             GraphQL mutation calls per minute per user. Default: `150`. Set to `0`
-            to disable the rate limit.'
+            to disable the rate limit. GitLab.com only. Behind a feature flag named
+            `enforce_budget_cap_rate_limits`, disabled by default. While the flag
+            is disabled, requests over the limit are not rejected. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268308)
+            in GitLab 19.6.'
           nullable: true
         budget_cap_update_per_hour_limit:
           type: integer
           description: 'Maximum number of `upsertUserBudgetCapOverrides` and `upsertFlatUserCap`
             GraphQL mutation calls per hour per user. Default: `1000`. Set to `0`
-            to disable the rate limit.'
+            to disable the rate limit. GitLab.com only. Behind a feature flag named
+            `enforce_budget_cap_rate_limits`, disabled by default. While the flag
+            is disabled, requests over the limit are not rejected. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268308)
+            in GitLab 19.6.'
           nullable: true
         budget_cap_update_per_day_limit:
           type: integer
           description: 'Maximum number of `upsertUserBudgetCapOverrides` and `upsertFlatUserCap`
             GraphQL mutation calls per day per user. Default: `20000`. Set to `0`
-            to disable the rate limit.'
+            to disable the rate limit. GitLab.com only. Behind a feature flag named
+            `enforce_budget_cap_rate_limits`, disabled by default. While the flag
+            is disabled, requests over the limit are not rejected. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268308)
+            in GitLab 19.6.'
           nullable: true
         subscriptions_payment_form_per_hour_limit:
           type: integer
           description: 'Maximum number of payment form requests per hour per authenticated
             user, or per IP address during identity verification. Default: `35`. Set
-            to `0` to disable the rate limit.'
+            to `0` to disable the rate limit. GitLab.com only. Behind a feature flag
+            named `enforce_subscriptions_payment_form_rate_limits`, disabled by default.
+            While the flag is disabled, requests over the limit are logged but not
+            blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269651)
+            in GitLab 19.7.'
           nullable: true
         subscriptions_validate_payment_method_per_hour_limit:
           type: integer
           description: 'Maximum number of payment method validation requests per hour
             per authenticated user, or per IP address during identity verification.
-            Default: `10`. Set to `0` to disable the rate limit.'
+            Default: `10`. Set to `0` to disable the rate limit. GitLab.com only.
+            Behind a feature flag named `enforce_subscriptions_payment_form_rate_limits`,
+            disabled by default. While the flag is disabled, requests over the limit
+            are not rejected. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269651)
+            in GitLab 19.7.'
           nullable: true
         credits_usage_per_minute_limit:
           type: integer
           description: 'Maximum number of `creditsUsage` GraphQL requests per minute
-            per user. Default: `60`. Set to `0` to disable the rate limit.'
+            per user. Default: `60`. Set to `0` to disable the rate limit. GitLab.com
+            only. Behind a feature flag named `enforce_credits_usage_rate_limits`,
+            disabled by default. While the flag is disabled, requests over the limit
+            are not rejected. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268363)
+            in GitLab 19.6.'
           nullable: true
         credits_usage_per_hour_limit:
           type: integer
           description: 'Maximum number of `creditsUsage` GraphQL requests per hour
-            per user. Default: `300`. Set to `0` to disable the rate limit.'
+            per user. Default: `300`. Set to `0` to disable the rate limit. GitLab.com
+            only. Behind a feature flag named `enforce_credits_usage_rate_limits`,
+            disabled by default. While the flag is disabled, requests over the limit
+            are not rejected. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268363)
+            in GitLab 19.6.'
           nullable: true
         credits_usage_per_day_limit:
           type: integer
           description: 'Maximum number of `creditsUsage` GraphQL requests per day
-            per user. Default: `3000`. Set to `0` to disable the rate limit.'
+            per user. Default: `3000`. Set to `0` to disable the rate limit. GitLab.com
+            only. Behind a feature flag named `enforce_credits_usage_rate_limits`,
+            disabled by default. While the flag is disabled, requests over the limit
+            are not rejected. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268363)
+            in GitLab 19.6.'
           nullable: true
         ci_minutes_usage_projects_per_minute_limit:
           type: integer
           description: 'Maximum number of `ciMinutesUsage` GraphQL requests that select
             `projects`, per minute per user. Default: `60`. Set to `0` to disable
-            the rate limit.'
+            the rate limit. GitLab.com only. Behind a feature flag named `enforce_ci_minutes_usage_rate_limits`,
+            disabled by default. While the flag is disabled, requests over the limit
+            are not rejected. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269636)
+            in GitLab 19.7.'
           nullable: true
         ci_minutes_usage_projects_per_hour_limit:
           type: integer
           description: 'Maximum number of `ciMinutesUsage` GraphQL requests that select
             `projects`, per hour per user. Default: `600`. Set to `0` to disable the
-            rate limit.'
+            rate limit. GitLab.com only. Behind a feature flag named `enforce_ci_minutes_usage_rate_limits`,
+            disabled by default. While the flag is disabled, requests over the limit
+            are not rejected. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269636)
+            in GitLab 19.7.'
           nullable: true
         trial_create_limit:
           type: integer
           description: 'Maximum number of trial creation requests per hour per user.
-            Default: `10`. Set to `0` to disable the rate limit.'
+            Default: `10`. Set to `0` to disable the rate limit. GitLab.com only.
+            Behind a feature flag named `enforce_trial_create_rate_limit`, disabled
+            by default. While the flag is disabled, requests over the limit are logged
+            but not blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271030)
+            in GitLab 19.7.'
           nullable: true
         hand_raise_lead_create_limit:
           type: integer
           description: 'Maximum number of hand-raise lead requests per hour per user.
-            Default: `10`. Set to `0` to disable the rate limit.'
+            Default: `10`. Set to `0` to disable the rate limit. GitLab.com only.
+            Behind a feature flag named `enforce_hand_raise_lead_rate_limit`, disabled
+            by default. While the flag is disabled, requests over the limit are logged
+            but not blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271030)
+            in GitLab 19.7.'
           nullable: true
         user_add_on_assignment_bulk_create_limit:
           type: integer
@@ -138365,24 +138709,37 @@ components:
           type: integer
           description: 'Maximum number of requests that calculate billable users per
             minute per user per top-level group. Default: `500`. Set to `0` to disable
-            the rate limit.'
+            the rate limit. Behind a feature flag named `enforce_billed_users_scan_rate_limits`,
+            disabled by default. While the flag is disabled, requests over the limit
+            are logged but not blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271937)
+            in GitLab 19.7.'
           nullable: true
         billed_users_scan_per_hour_limit:
           type: integer
           description: 'Maximum number of requests that calculate billable users per
             hour per user per top-level group. Default: `2500`. Set to `0` to disable
-            the rate limit.'
+            the rate limit. Behind a feature flag named `enforce_billed_users_scan_rate_limits`,
+            disabled by default. While the flag is disabled, requests over the limit
+            are logged but not blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271937)
+            in GitLab 19.7.'
           nullable: true
         billed_users_scan_per_day_limit:
           type: integer
           description: 'Maximum number of requests that calculate billable users per
             day per user per top-level group. Default: `20000`. Set to `0` to disable
-            the rate limit.'
+            the rate limit. Behind a feature flag named `enforce_billed_users_scan_rate_limits`,
+            disabled by default. While the flag is disabled, requests over the limit
+            are logged but not blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271937)
+            in GitLab 19.7.'
           nullable: true
         seat_usage_export_limit:
           type: integer
           description: 'Maximum number of seat usage CSV exports per hour per user
-            per top-level group. Default: `10`. Set to `0` to disable the rate limit.'
+            per top-level group. Default: `10`. Set to `0` to disable the rate limit.
+            Behind a feature flag named `enforce_billed_users_scan_rate_limits`, disabled
+            by default. While the flag is disabled, requests over the limit are logged
+            but not blocked. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271937)
+            in GitLab 19.7.'
           nullable: true
         third_party_agents_direct_access_limit:
           type: integer
@@ -138471,6 +138828,8 @@ components:
         receptive_cluster_agents_enabled:
           type: boolean
           description: If `true`, enables receptive mode for GitLab agents for Kubernetes.
+            [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/463427) in
+            GitLab 17.4.
           nullable: true
         auto_duo_code_review_enabled:
           type: boolean
@@ -138484,16 +138843,21 @@ components:
           nullable: true
         duo_code_review_level_allowed:
           type: boolean
-          description: If `true`, allows Standard reviews by GitLab Duo Code Review
-            Flow. Beta.
+          description: 'If `true`, allows Standard reviews by GitLab Duo Code Review
+            Flow. Default: `true`. Beta. [Introduced](https://gitlab.com/groups/gitlab-org/-/work_items/23598)
+            in GitLab 19.6 as `duo_code_review_depth_allowed` and renamed in GitLab
+            19.7.'
           nullable: true
         duo_code_review_default_level:
           type: string
           enum:
           - lite
           - standard
-          description: Default review level for GitLab Duo Code Review Flow. One of
-            `lite` or `standard`. Beta.
+          description: 'Default review level for GitLab Duo Code Review Flow. One
+            of `lite` or `standard`. Default: `lite`. If `duo_code_review_level_allowed`
+            is `false`, `standard` is saved as `lite`. Beta. [Introduced](https://gitlab.com/groups/gitlab-org/-/work_items/23598)
+            in GitLab 19.6 as `duo_code_review_default_depth`, with values `standard`
+            and `deep`. Renamed in GitLab 19.7.'
           nullable: true
         security_scan_stale_after_days:
           type: integer
@@ -138544,11 +138908,13 @@ components:
         duo_remote_flows_enabled:
           type: boolean
           description: If `true`, enables GitLab Duo remote flows for the instance.
+            Defaults to `true`. GitLab Self-Managed, Premium and Ultimate only.
           nullable: true
         lock_duo_remote_flows_enabled:
           type: boolean
           description: If `true`, enforces the GitLab Duo remote flows enabled setting
-            for all subgroups.
+            for all groups and projects. Default is `false`. GitLab Self-Managed,
+            Premium and Ultimate only.
           nullable: true
         duo_scheduled_automations_enabled:
           type: boolean
@@ -138567,15 +138933,17 @@ components:
         duo_code_suggestions_enabled:
           type: boolean
           description: If `true`, allows GitLab Duo Code Suggestions for the instance.
-            Defaults to `true`. GitLab Self-Managed, Premium and Ultimate only.
+            Defaults to `true`. GitLab Self-Managed, Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/638481)
+            in GitLab 19.7.
           nullable: true
         lock_duo_code_suggestions_enabled:
           type: boolean
           description: If `true`, enforces the Code Suggestions enabled setting for
-            all groups. Always `true` when `duo_code_suggestions_enabled` is `false`.
-            Becomes `false` when `duo_code_suggestions_enabled` changes to `true`,
-            unless the same request sets this attribute. GitLab Self-Managed, Premium
-            and Ultimate only.
+            all groups. Default is `false`. Always `true` when `duo_code_suggestions_enabled`
+            is `false`. Becomes `false` when `duo_code_suggestions_enabled` changes
+            to `true`, unless the same request sets this attribute. GitLab Self-Managed,
+            Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/638481)
+            in GitLab 19.7.
           nullable: true
         ai_governance_enabled:
           type: boolean
@@ -142003,7 +142371,7 @@ components:
                 name:
                   type: string
                   description: Name of the emoji.
-                  minLength: 1
+                  nullable: true
               required:
               - action
               - name
@@ -142383,7 +142751,7 @@ components:
                 name:
                   type: string
                   description: Name of the emoji.
-                  minLength: 1
+                  nullable: true
               required:
               - action
               - name
@@ -142763,7 +143131,7 @@ components:
                 name:
                   type: string
                   description: Name of the emoji.
-                  minLength: 1
+                  nullable: true
               required:
               - action
               - name
@@ -143754,14 +144122,14 @@ components:
           minLength: 1
         group_id:
           type: integer
-          description: ID of the group to create the runner in. Required if `runner_type`
-            is `group_type`.
+          description: ID of the group to create the runner in, for a `group_type`
+            runner. Must be provided when `runner_type` has a certain value.
           example: 1
           nullable: true
         project_id:
           type: integer
-          description: ID of the project to create the runner in. Required if `runner_type`
-            is `project_type`.
+          description: ID of the project to create the runner in, for a `project_type`
+            runner. Must be provided when `runner_type` has a certain value.
           example: 1
           nullable: true
         description:
@@ -143824,8 +144192,6 @@ components:
           nullable: true
       required:
       - runner_type
-      - group_id
-      - project_id
     postApiV4UsageDataIncrementCounterRequest:
       type: object
       properties:
@@ -144434,10 +144800,10 @@ components:
         file_name:
           type: string
           description: The name of a snippet file. Deprecated. Use `files` instead.
+            Must be provided when `content` is provided.
           nullable: true
       required:
       - title
-      - file_name
     putApiV4SnippetsIdRequest:
       type: object
       properties:
@@ -144495,7 +144861,7 @@ components:
               content:
                 type: string
                 description: Content of the snippet file.
-                minLength: 1
+                nullable: true
               file_path:
                 type: string
                 description: Path of the snippet file.
@@ -144710,6 +145076,14 @@ components:
     postApiV4ProjectsIdRepositoryChangelogRequest:
       type: object
       properties:
+        version:
+          type: string
+          description: 'Version to generate the changelog for. Must follow [semantic
+            versioning](https://semver.org/) format. Can include or omit the `v` prefix:
+            `1.0.0` and `v1.0.0` give the same result.'
+          example: 1.0.0
+          pattern: "(?:(?:(0|[1-9]\\d*))\\.(?:(0|[1-9]\\d*))\\.(?:(0|[1-9]\\d*)))(?:(?:-((?:\\d*[a-zA-Z\\-][0-9a-zA-Z\\-]*|[1-9]\\d*|0)(?:\\.(?:\\d*[a-zA-Z\\-][0-9a-zA-Z\\-]*|[1-9]\\d*|0))*))?(?:\\+([0-9a-zA-Z\\-]+(?:\\.[0-9a-zA-Z\\-]+)*))?)"
+          minLength: 1
         from:
           type: string
           description: First commit in the range of commits, as a SHA, to use for
@@ -144774,6 +145148,8 @@ components:
             value of the `version` parameter.
           example: Initial commit
           nullable: true
+      required:
+      - version
     postApiV4ProjectsIdRemoteMirrorsRequest:
       type: object
       properties:
@@ -145072,6 +145448,11 @@ components:
           description: Name of the package
           example: my.pypi.package
           nullable: true
+        version:
+          type: string
+          description: Version of the package
+          example: 1.3.7
+          nullable: true
         requires_python:
           type: string
           description: PyPI version required for the package
@@ -145122,6 +145503,7 @@ components:
       required:
       - content
       - name
+      - version
     postApiV4ProjectsIdProtectedTagsRequest:
       type: object
       properties:
@@ -147521,11 +147903,11 @@ components:
         file_name:
           type: string
           description: The name of a snippet file. Deprecated. Use `files` instead.
+            Must be provided when `content` is provided.
           nullable: true
       required:
       - title
       - visibility
-      - file_name
     putApiV4ProjectsIdSnippetsSnippetIdRequest:
       type: object
       properties:
@@ -147583,7 +147965,7 @@ components:
               content:
                 type: string
                 description: Content of the snippet file.
-                minLength: 1
+                nullable: true
               file_path:
                 type: string
                 description: Path of the snippet file.
@@ -150207,6 +150589,12 @@ components:
           example: grep.be
           pattern: "(?:^(?:[0-9A-Za-z\\u017F\\u212A][\\x2D.0-9A-Za-z\\u017F\\u212A]*)$)"
           nullable: true
+        version:
+          type: string
+          description: Version of the Debian distribution.
+          example: '12'
+          pattern: "(?:^(?:(?:([0-9]{1,9}):)?([0-9][+.0-9A-Za-z~\\u017F\\u212A]*)(-[+.0-9A-Za-z~\\u017F\\u212A]+){0,14}(?<!-))$)"
+          nullable: true
         description:
           type: string
           description: Description of the Debian distribution.
@@ -150252,6 +150640,12 @@ components:
           description: Label of the Debian distribution.
           example: grep.be
           pattern: "(?:^(?:[0-9A-Za-z\\u017F\\u212A][\\x2D.0-9A-Za-z\\u017F\\u212A]*)$)"
+          nullable: true
+        version:
+          type: string
+          description: Version of the Debian distribution.
+          example: '12'
+          pattern: "(?:^(?:(?:([0-9]{1,9}):)?([0-9][+.0-9A-Za-z~\\u017F\\u212A]*)(-[+.0-9A-Za-z~\\u017F\\u212A]+){0,14}(?<!-))$)"
           nullable: true
         description:
           type: string
@@ -160498,6 +160892,12 @@ components:
           example: grep.be
           pattern: "(?:^(?:[0-9A-Za-z\\u017F\\u212A][\\x2D.0-9A-Za-z\\u017F\\u212A]*)$)"
           nullable: true
+        version:
+          type: string
+          description: Version of the Debian distribution.
+          example: '12'
+          pattern: "(?:^(?:(?:([0-9]{1,9}):)?([0-9][+.0-9A-Za-z~\\u017F\\u212A]*)(-[+.0-9A-Za-z~\\u017F\\u212A]+){0,14}(?<!-))$)"
+          nullable: true
         description:
           type: string
           description: Description of the Debian distribution.
@@ -160543,6 +160943,12 @@ components:
           description: Label of the Debian distribution.
           example: grep.be
           pattern: "(?:^(?:[0-9A-Za-z\\u017F\\u212A][\\x2D.0-9A-Za-z\\u017F\\u212A]*)$)"
+          nullable: true
+        version:
+          type: string
+          description: Version of the Debian distribution.
+          example: '12'
+          pattern: "(?:^(?:(?:([0-9]{1,9}):)?([0-9][+.0-9A-Za-z~\\u017F\\u212A]*)(-[+.0-9A-Za-z~\\u017F\\u212A]+){0,14}(?<!-))$)"
           nullable: true
         description:
           type: string
@@ -161791,6 +162197,11 @@ components:
           description: If `true`, the feature flag is active.
           nullable: true
           default: true
+        version:
+          type: string
+          description: The version of the feature flag. Must be `new_version_flag`.
+            Omit to create a Legacy feature flag.
+          nullable: true
         strategies:
           type: array
           description: Array of feature flag [strategies](https://docs.gitlab.com/operations/feature_flags/#feature-flag-strategies).
@@ -162545,12 +162956,12 @@ components:
           nullable: true
         component:
           type: string
-          description: The Debian Component
+          description: The Debian Component. Must be provided when `distribution`
+            is provided.
           pattern: "^(?:[0-9A-Za-z\\u017F\\u212A][\\x2D.0-9A-Za-z\\u017F\\u212A]*)$"
           nullable: true
       required:
       - file
-      - component
     putApiV4ProjectsIdPackagesDebianFileNameAuthorizeRequest:
       type: object
       properties:
@@ -162561,11 +162972,10 @@ components:
           nullable: true
         component:
           type: string
-          description: The Debian Component
+          description: The Debian Component. Must be provided when `distribution`
+            is provided.
           pattern: "^(?:[0-9A-Za-z\\u017F\\u212A][\\x2D.0-9A-Za-z\\u017F\\u212A]*)$"
           nullable: true
-      required:
-      - component
     ? putApiV4ProjectsIdPackagesConanV2ConansPackageNamePackageVersionPackageUsernamePackageChannelRevisionsRecipeRevisionFilesFileNameRequest
     : type: object
       properties:
@@ -162824,8 +163234,8 @@ components:
           nullable: true
         line:
           type: integer
-          description: Line number where the comment should be placed. Required if
-            `path` is provided.
+          description: Line number where the comment should be placed. Must be provided
+            when `path` is provided.
           example: 11
           nullable: true
         line_type:
@@ -162833,13 +163243,11 @@ components:
           enum:
           - new
           - old
-          description: Line type.
+          description: Line type. Must be provided when `path` is provided.
           minLength: 1
           default: new
       required:
       - note
-      - line
-      - line_type
     postApiV4ProjectsIdRepositoryCommitsShaCherryPickRequest:
       type: object
       properties:
@@ -163206,10 +163614,10 @@ components:
                   nullable: true
                 - type: boolean
                   nullable: true
-                description: Value of the input.
+                description: Value of the input. Must be provided when `inputs[destroy]`
+                  is left out or has a certain value.
             required:
             - name
-            - value
           nullable: true
     postApiV4ProjectsIdPipelineSchedulesPipelineScheduleIdVariablesRequest:
       type: object
@@ -165091,11 +165499,17 @@ components:
     postApiV4ProjectsIdCatalogPublishRequest:
       type: object
       properties:
+        version:
+          type: string
+          description: The version of the catalog resource / tag of the release to
+            publish
+          nullable: true
         metadata:
           type: object
           description: Metadata for the release.
           nullable: true
       required:
+      - version
       - metadata
     postApiV4BulkImportsRequest:
       type: object

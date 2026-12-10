@@ -48,7 +48,7 @@ The paths in this table are relative to the base URL:
 | Update tracks | `PUT /apps/{appId}/sessions/{sessionId}/tracks/update` |
 | Submit a renegotiation answer | `PUT /apps/{appId}/sessions/{sessionId}/renegotiate` |
 | Close tracks | `PUT /apps/{appId}/sessions/{sessionId}/tracks/close` |
-| Read session information | `GET /apps/{appId}/sessions/{sessionId}` |
+| Inspect a connected session’s resources | `GET /apps/{appId}/sessions/{sessionId}` |
 
 Refer to [sessions and tracks](https://developers.cloudflare.com/realtime/sfu/concepts/sessions-tracks/) for publication and identifier ownership.
 
@@ -58,27 +58,29 @@ The optional `correlationId` query parameter on `sessions/new` is a diagnostic l
 
 ### Inspect a session
 
-Call `GET /apps/{appId}/sessions/{sessionId}` to inspect the session's media tracks and DataChannels. The response identifies media by `mid` and channels by their allocated `id`. For a remote resource, `sessionId` identifies its publisher:
+While your endpoint is connected to the SFU, use `GET /apps/{appId}/sessions/{sessionId}` to inspect its current tracks and DataChannels. After the PeerConnection closes, [discard the session ID](https://developers.cloudflare.com/realtime/sfu/concepts/sessions-tracks/#resource-lifetime). There is no final session snapshot to poll for.
+
+The response identifies media by `mid` and channels by their allocated `id`. A remote resource’s `sessionId` identifies its publisher.
 
 ```json
 {
-  "tracks": [
-    {
-      "location": "local",
-      "mid": "0",
-      "trackName": "camera",
-      "status": "inactive"
-    }
-  ],
-  "dataChannels": [
-    {
-      "location": "remote",
-      "sessionId": "<PUBLISHER_SESSION_ID>",
-      "dataChannelName": "controls",
-      "id": 2,
-      "status": "active"
-    }
-  ]
+	"tracks": [
+		{
+			"location": "local",
+			"mid": "0",
+			"trackName": "camera",
+			"status": "inactive"
+		}
+	],
+	"dataChannels": [
+		{
+			"location": "remote",
+			"sessionId": "<PUBLISHER_SESSION_ID>",
+			"dataChannelName": "controls",
+			"id": 2,
+			"status": "active"
+		}
+	]
 }
 ```
 
@@ -90,7 +92,7 @@ Interpret the resource's `status` as follows:
 | `inactive` | Closed or unavailable. | No longer connecting or open. |
 | `initializing` | Not applicable. | Still connecting. |
 
-A media track marked `active` does not prove that packets are arriving or playing. Use [endpoint statistics](https://developers.cloudflare.com/realtime/sfu/observability/#inspect-browser-media-statistics) to check delivery. Forced closure can leave a track listed as `inactive`.
+A media track marked `active` does not prove that packets are arriving or playing. Use [endpoint statistics](https://developers.cloudflare.com/realtime/sfu/observability/#inspect-browser-media-statistics) to check delivery. A track can remain listed as `inactive` while the session is connected.
 
 The response contains resource state, not SDP or request history. Pending requests can still change it, even when the resource lists are empty. Follow [retry and reconnect guidance](https://developers.cloudflare.com/realtime/sfu/concepts/negotiation/#retry-and-reconnect) before resuming mutations.
 
@@ -147,5 +149,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/realtime/sfu/api/#page","headline":"Connection API","description":"Use the Realtime SFU HTTPS API from your backend to manage sessions, tracks, DataChannels, and WebSocket media adapters.","url":"https://developers.cloudflare.com/realtime/sfu/api/","inLanguage":"en","image":"https://developers.cloudflare.com/realtime/sfu/api/og.png?v=e297f2705ac92808","dateModified":"2026-09-22","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/realtime/sfu/api/#page","headline":"Connection API","description":"Use the Realtime SFU HTTPS API from your backend to manage sessions, tracks, DataChannels, and WebSocket media adapters.","url":"https://developers.cloudflare.com/realtime/sfu/api/","inLanguage":"en","image":"https://developers.cloudflare.com/realtime/sfu/api/og.png?v=e297f2705ac92808","dateModified":"2026-12-09","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

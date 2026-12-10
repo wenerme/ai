@@ -411,6 +411,16 @@ To automate the AWS VPC endpoint setup, you can use the
 [`terraform-inbound-privatelink`](https://gitlab.com/gitlab-com/gl-infra/gitlab-dedicated/customer-tools/terraform-inbound-privatelink)
 Terraform module. The module also outputs the Route 53 records required when you switch DNS.
 
+##### Server Name Indication requirement
+
+Connections to your GitLab Dedicated instance require Server Name Indication (SNI).
+If you use load balancers or proxies so that all internal users can reach the inbound
+PrivateLink VPC endpoint service, configure them to send the public hostname of your instance,
+such as your instance domain or custom domain, as SNI, not an internal alias.
+A proxy that decrypts and re-encrypts TLS must set SNI on its own connection to the endpoint service.
+This requirement also applies to the KAS, registry, and GitLab Pages hostnames.
+For more information, see [Server Name Indication](https://en.wikipedia.org/wiki/Server_Name_Indication).
+
 #### Configure DNS for KAS and registry
 
 Create additional DNS configuration in your VPC to access KAS (GitLab agent for

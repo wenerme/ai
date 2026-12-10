@@ -253,7 +253,7 @@ cf d1 query <database-id> [options]
   D1 database identifier (UUID).
 - `--params` `string` The params field
 - `--sql` `string` Your SQL query. Supports multiple statements, joined by semicolons, which will be executed as a batch.
-- `--batch` `string` The batch field. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"sql": string, "params"?: \[string]}]. ? marks optional keys.
+- `--batch` `string` The batch field. Provide as a JSON array of objects. Shape: \[{"sql": string, "params"?: \[string]}]. ? marks optional keys.
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -272,7 +272,7 @@ cf d1 raw <database-id> [options]
   D1 database identifier (UUID).
 - `--params` `string` The params field
 - `--sql` `string` Your SQL query. Supports multiple statements, joined by semicolons, which will be executed as a batch.
-- `--batch` `string` The batch field. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"sql": string, "params"?: \[string]}]. ? marks optional keys.
+- `--batch` `string` The batch field. Provide as a JSON array of objects. Shape: \[{"sql": string, "params"?: \[string]}]. ? marks optional keys.
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing

@@ -180,8 +180,8 @@ cf workers-for-platforms dispatch-namespaces scripts secrets bulk-edit [options]
 - `--secrets` `string` Map of secret names to secret values:
   - Set to a secret object to create or update.
   - Set to `null` to delete.
-  - Omit to leave unchanged. Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": ({...} | null)}.
-- `--version-tags` `string` Optional version tags to apply to the new script version. Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": unknown}.
+  - Omit to leave unchanged. Provide as a JSON object. Shape: {"\<key>": ({...} | null)}.
+- `--version-tags` `string` Optional version tags to apply to the new script version. Provide as a JSON object. Shape: {"\<key>": unknown}.
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -274,10 +274,10 @@ cf workers-for-platforms dispatch-namespaces scripts secrets update <script-name
 - `--type` `"secret_text" | "secret_key"` required
 
   The kind of resource that the binding provides.
-- `--algorithm` `string` Algorithm-specific key parameters. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#algorithm). Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": unknown}.
+- `--algorithm` `string` Algorithm-specific key parameters. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#algorithm). Provide as a JSON object. Shape: {"\<key>": unknown}.
 - `--format` `"raw" | "pkcs8" | "spki" | "jwk"` Data format of the key. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#format).
 - `--key-base64` `string` Base64-encoded key data. Required if `format` is "raw", "pkcs8", or "spki".
-- `--key-jwk` `string` Key data in [JSON Web Key](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#json_web_key) format. Required if `format` is "jwk". Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": unknown}.
+- `--key-jwk` `string` Key data in [JSON Web Key](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#json_web_key) format. Required if `format` is "jwk". Provide as a JSON object. Shape: {"\<key>": unknown}.
 - `--usages` `string` Allowed operations with the key. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#keyUsages).
 - `--dry-run` `boolean` default: false
 

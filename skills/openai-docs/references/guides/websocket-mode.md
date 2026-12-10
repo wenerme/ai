@@ -16,8 +16,8 @@ Because the connection stays open and each turn sends only incremental input, We
 
 Install the WebSocket dependencies with `pip install "openai[realtime]>=3.8.0"` for Python, `npm install openai@^7.10.0 ws` for JavaScript, or `gem install openai async-websocket` for Ruby.
 
-For Go, run `go get github.com/openai/openai-go/v3@v3.105.0`.
-For Java, add the Maven dependency `com.openai:openai-java:4.105.0` for these examples.
+For Go, run `go get github.com/openai/openai-go/v3@v3.111.0`.
+For Java, add the Maven dependency `com.openai:openai-java:4.119.0` for these examples.
 These Go and Java SDK versions provide native Responses WebSocket support.
 
 In WebSocket mode, start each turn by sending a `response.create` event from the client. The payload mirrors the normal [Responses create body](https://developers.openai.com/api/reference/resources/responses/methods/create), except that transport-specific fields like `stream` and `background` are not used.
@@ -628,6 +628,8 @@ If a `previous_response_id` is not in the in-memory cache, behavior depends on w
 
 If a same-lane continuation returns a `4xx` or `5xx`, the service evicts the referenced `previous_response_id` from the connection-local cache. A cross-lane fork that returns an error preserves the shared parent so the source lane can continue.
 
+The default [`image.context_compression`](https://developers.openai.com/api/docs/guides/prompt-caching#switching-between-websocket-and-http-with-tool-images) setting (`auto`) can resolve differently over WebSocket and HTTP. If you replay the same tool images over HTTP for a custom summary, this can reduce prompt cache reuse. Check `response.image.context_compression` in the `response.completed` event. If present, pass that value (`enabled` or `disabled`) on the HTTP request when using the same model. The prompt cache is separate from the connection-local cache of response IDs.
+
 ## Compaction and creating new responses
 
 If you are using compaction, there are two different continuation patterns:
@@ -639,6 +641,8 @@ When you enable server-side compaction (`context_management` with `compact_thres
 ### Standalone `/responses/compact`
 
 The standalone [`/responses/compact` endpoint](https://developers.openai.com/api/reference/resources/responses/methods/compact) returns a new compacted input window, not a response ID. After compaction, create a new response on your WebSocket connection using the compacted window as `input` (plus the next user/tool items).
+
+If the window contains tool images, check [`image.context_compression`](https://developers.openai.com/api/docs/guides/prompt-caching#switching-between-websocket-and-http-with-tool-images) on the WebSocket response. If it reports `enabled` or `disabled`, pass that value on the HTTP compact request when using the same model. This helps the compact request reuse the cached prefix of the original history. The compacted window can change the prefix for later requests.
 
 Start a new chain by omitting `previous_response_id` or setting it to `null`. Pass the compacted output as-is; do not prune the returned window.
 

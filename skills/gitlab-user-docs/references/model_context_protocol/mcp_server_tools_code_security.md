@@ -118,6 +118,7 @@ Examples:
 ## `attach_scan_profile`
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/240685) in GitLab 19.2.
+- `attach_security_scan_profile` [is also accepted as an alias](https://gitlab.com/gitlab-org/gitlab/-/work_items/644746) in GitLab 19.7.
 
 Attaches the given security scan profile to the specified projects, or to all projects under the specified groups.
 

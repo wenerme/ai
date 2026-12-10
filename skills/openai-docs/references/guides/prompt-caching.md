@@ -52,11 +52,24 @@ Changing a request does not necessarily discard an existing cache entry. What ma
 | [`text.format`](https://developers.openai.com/api/reference/resources/responses/methods/create#%28resource%29%20responses%20%3E%20%28method%29%20create%20%3E%20%28params%29%200.non_streaming%20%3E%20%28param%29%20text%20%3E%20%28schema%29) ([Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs))      | On supported GPT-6 and later models, [append a format update](https://developers.openai.com/api/docs/guides/structured-outputs?api-mode=responses#change-the-response-format-mid-conversation) to keep the original schema in the prefix. |
 | [`reasoning.effort`](https://developers.openai.com/api/reference/resources/responses/methods/create#%28resource%29%20responses%20%3E%20%28method%29%20create%20%3E%20%28params%29%200.non_streaming%20%3E%20%28param%29%20reasoning%20%3E%20%28schema%29)                                                        | Can change model-side reasoning instructions. On supported models, use a [configuration update](#change-reasoning-effort-without-rewriting-the-prefix) to change effort while preserving the earlier prefix. |
 | [`text.verbosity`](https://developers.openai.com/api/reference/resources/responses/methods/create#%28resource%29%20responses%20%3E%20%28method%29%20create%20%3E%20%28params%29%200.non_streaming%20%3E%20%28param%29%20text%20%3E%20%28schema%29)                                                               | Can change instructions about response detail.                                                                                                                                                               |
+| [`image.context_compression`](#switching-between-websocket-and-http-with-tool-images)                                                                                                                                                                                               | With `auto`, WebSocket and HTTP can use different settings for the same tool images. To improve cache reuse, pass the same explicit value on both requests.                                                  |
 | [`context_management`](https://developers.openai.com/api/reference/resources/responses/methods/create#%28resource%29%20responses%20%3E%20%28method%29%20create%20%3E%20%28params%29%200.non_streaming%20%3E%20%28param%29%20context_management%20%3E%20%28schema%29) ([Compaction](https://developers.openai.com/api/docs/guides/compaction)) | Replaces earlier conversation content with a compacted context that can prevent reuse from the first changed token onward.                                                                                   |
 
 
 
 
+
+<a id="tool-image-cache"></a>
+
+### Switching between WebSocket and HTTP with tool images
+
+Suppose a tool returns two screenshots over WebSocket. You send the same history over HTTP to summarize it. With the default `image.context_compression` setting (`auto`), the API chooses whether to enable image compression based on the model, transport, and input. If WebSocket and HTTP use different settings, less of the replayed history may match the cached prefix.
+
+For a new conversation, you can set `image.context_compression` explicitly from the start. To improve prompt cache reuse when replaying history with the same model, follow these steps.
+
+1. Check `image.context_compression` on the earlier response. If present, it reports the effective setting (`enabled` or `disabled`).
+2. Pass the reported value on each [WebSocket create](https://developers.openai.com/api/docs/guides/websocket-mode), HTTP create, or [standalone compaction](https://developers.openai.com/api/docs/guides/compaction#standalone-compact-endpoint) request. For example, if the response reports `enabled`, set `"image": {"context_compression": "enabled"}`. If it reports `disabled`, use `"disabled"` instead. Models that don't support image compression reject `enabled`.
+3. Keep the original images in the history you replay. To check how many tokens the API reused, read `usage.input_tokens_details.cached_tokens` on the new response. For cache writes, check `usage.input_tokens_details.cache_write_tokens` when available. Matching the setting doesn't guarantee a cache hit.
 
 ## How caching works
 

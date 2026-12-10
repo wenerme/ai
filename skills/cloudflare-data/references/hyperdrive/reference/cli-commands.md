@@ -145,6 +145,25 @@ cf hyperdrive list [options]
 
   Validate and show what would happen without executing
 
+## `hyperdrive mtls bind`
+
+Enables or disables an uploaded mTLS client or CA certificate for use by Hyperdrive. Enabling a certificate starts deploying it to the Cloudflare network so Hyperdrive configurations can reference it. A certificate cannot be disabled while a Hyperdrive configuration still references it; remove it from those configurations first. Requires Account SSL and Certificates Read in addition to Hyperdrive Write.
+
+```sh
+cf hyperdrive mtls bind [options]
+```
+
+- `--enabled` `boolean` required
+
+  Set to true to enable the certificate for Hyperdrive, or false to disable it.
+- `--mtls-certificate-id` `string` required
+
+  Specifies the ID of the uploaded mTLS client or CA certificate.
+- `--dry-run` `boolean` default: false
+
+  Validate and show what would happen without executing
+- `--body` `string` Raw JSON request body (bypasses individual flags)
+
 ## `hyperdrive replace`
 
 Replaces and returns the specified Hyperdrive configuration. The request must include the name and complete origin connection details. Omitted caching settings are reset to their defaults, while omitted mTLS settings and origin connection limits are preserved. The integration association is set only during creation and cannot be changed; omit the integration field even when replacing an integration-backed configuration. Use the update operation to modify only selected fields.

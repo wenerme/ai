@@ -881,7 +881,10 @@ To configure default tool approval settings:
 
 1. In the top bar, select **Search or go to** and find your group.
 1. Select **Settings** > **GitLab Duo**.
-1. From the **Tool approval for session** dropdown list, select your preferred option.
+1. Select .
+1. Under , from the  dropdown list, select your
+   preferred option.
+1. Select .
 
 ### GitLab Self-Managed
 
@@ -919,8 +922,10 @@ To configure tool approval settings:
 
 1. In the top bar, select **Search or go to** and find your group or project.
 1. Select **Settings** > **GitLab Duo**.
-1. For groups, from the **Tool approval for session** dropdown list, select your preferred option.
+1. For groups, select , then under , from the
+    dropdown list, select your preferred option.
 1. For projects, select or clear the **Allow tool approval for session** checkbox.
+1. Select .
 
 ### Approve tools in your local environment
 

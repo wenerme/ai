@@ -121,6 +121,8 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
@@ -809,6 +811,16 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
                       maxLength: 4096, pattern: ^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$
 
           - `is_error: optional boolean`
+
+          - `status: optional "running" or "completed" or "failed"`
+
+            The state of the tool call after this result. `running` keeps the call open, so that later `user` messages can send more results for it. `running` works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the `wait_20261101` tool. `completed` and `failed` end the call, and `failed` means the same as `is_error: true`. `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise.
+
+            - `"running"`
+
+            - `"completed"`
+
+            - `"failed"`
 
           - `toolset_name: optional string or null`
 
@@ -3409,6 +3421,39 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
                           The tool's description as the MCP server lists it.
 
+                    - `BetaWaitTool20261101 object`
+
+                      The tool that the model calls when it has nothing to do until a running
+                      tool call has a result.
+
+                      Declare it from the first request of a conversation, so that `tools` does not
+                      change midway. A request must declare it once `messages` holds a `tool_result`
+                      whose `status` is `running`, or a later result for the same call.
+
+                      The API does not wait. After a `wait` call, send your next request when a
+                      result is ready, or when any `timeout_seconds` in the `wait` call's input or
+                      your `max_wait_seconds` has passed. In that request, answer the `wait` call
+                      with a `tool_result` of its own, and send each ready result as a `tool_result`
+                      with the `tool_use_id` of the call that it belongs to.
+
+                      - `type: "wait_20261101"`
+
+                      - `name: "wait"`
+
+                        Name of the tool.
+
+                        This is how the tool will be called by the model and in `tool_use` blocks.
+
+                      - `cache_control: optional BetaCacheControlEphemeral or null`
+
+                        Create a cache control breakpoint at this content block.
+
+                      - `max_wait_seconds: optional number`
+
+                        The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+                        minimum: 1, maximum: 86400
+
               - `cache_control: optional BetaCacheControlEphemeral or null`
 
                 Create a cache control breakpoint at this content block.
@@ -4348,6 +4393,21 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
     Allows configuring enabled status and defer_loading for all tools
     from an MCP server, with optional per-tool overrides.
+
+  - `BetaWaitTool20261101 object`
+
+    The tool that the model calls when it has nothing to do until a running
+    tool call has a result.
+
+    Declare it from the first request of a conversation, so that `tools` does not
+    change midway. A request must declare it once `messages` holds a `tool_result`
+    whose `status` is `running`, or a later result for the same call.
+
+    The API does not wait. After a `wait` call, send your next request when a
+    result is ready, or when any `timeout_seconds` in the `wait` call's input or
+    your `max_wait_seconds` has passed. In that request, answer the `wait` call
+    with a `tool_result` of its own, and send each ready result as a `tool_result`
+    with the `tool_use_id` of the call that it belongs to.
 
 - `output_format: optional BetaJSONOutputFormat or null`
 
@@ -7343,6 +7403,39 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
                       The tool's description as the MCP server lists it.
 
+                - `BetaWaitTool20261101 object`
+
+                  The tool that the model calls when it has nothing to do until a running
+                  tool call has a result.
+
+                  Declare it from the first request of a conversation, so that `tools` does not
+                  change midway. A request must declare it once `messages` holds a `tool_result`
+                  whose `status` is `running`, or a later result for the same call.
+
+                  The API does not wait. After a `wait` call, send your next request when a
+                  result is ready, or when any `timeout_seconds` in the `wait` call's input or
+                  your `max_wait_seconds` has passed. In that request, answer the `wait` call
+                  with a `tool_result` of its own, and send each ready result as a `tool_result`
+                  with the `tool_use_id` of the call that it belongs to.
+
+                  - `type: "wait_20261101"`
+
+                  - `name: "wait"`
+
+                    Name of the tool.
+
+                    This is how the tool will be called by the model and in `tool_use` blocks.
+
+                  - `cache_control: optional BetaCacheControlEphemeral or null`
+
+                    Create a cache control breakpoint at this content block.
+
+                  - `max_wait_seconds: optional number`
+
+                    The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+                    minimum: 1, maximum: 86400
+
         - `BetaResponseToolRemovalBlock object`
 
           An entry of a `compaction` block's `tool_changes`: a tool of the
@@ -7416,7 +7509,7 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
           default: refusal
 
-        - `category: "cyber" or "bio" or "frontier_llm" or 2 more or null`
+        - `category: "cyber" or "bio" or "frontier_llm" or 3 more or null`
 
           The policy category that triggered the `from` model's refusal at this hop. `null` when the refusal doesn't map to a named category. Same vocabulary as `stop_details.category`.
 
@@ -7439,6 +7532,10 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
           - `"general_harms"`
 
             The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+          - `"cryptanalysis"`
+
+            The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
     - `BetaMCPToolListingBlock object`
 
@@ -7623,7 +7720,7 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
       default: refusal
 
-    - `category: "cyber" or "bio" or "frontier_llm" or 2 more or null`
+    - `category: "cyber" or "bio" or "frontier_llm" or 3 more or null`
 
       The policy category that triggered the refusal.
 
@@ -7648,6 +7745,10 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
       - `"general_harms"`
 
         The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+      - `"cryptanalysis"`
+
+        The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
     - `explanation: string or null`
 
@@ -8829,6 +8930,59 @@ curl https://api.anthropic.com/v1/messages \
 }
 ```
 
+### Example (Amazon Bedrock)
+
+```bash
+curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages \
+    -H 'Content-Type: application/json' \
+    -H 'anthropic-version: 2026-10-21' \
+    --aws-sigv4 "aws:amz:$AWS_REGION:bedrock-mantle" \
+    --user "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" \
+    -H "x-amz-security-token: $AWS_SESSION_TOKEN" \
+    --max-time 600 \
+    -d '{
+          "max_tokens": 1024,
+          "messages": [
+            {
+              "content": "Hello, world",
+              "role": "user"
+            }
+          ],
+          "model": "anthropic.claude-opus-5-5",
+          "stream": false,
+          "system": [
+            {
+              "text": "Today'\''s date is 2024-06-01.",
+              "type": "text"
+            }
+          ],
+          "thinking": {
+            "type": "adaptive"
+          },
+          "tools": [
+            {
+              "input_schema": {
+                "type": "object",
+                "properties": {
+                  "location": {
+                    "description": "The city and state, e.g. San Francisco, CA",
+                    "type": "string"
+                  },
+                  "unit": {
+                    "description": "Unit for the output - one of (celsius, fahrenheit)",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "location"
+                ]
+              },
+              "name": "name"
+            }
+          ]
+        }'
+```
+
 ## Count tokens in a Message
 
 **POST** `/v1/messages/count_tokens`
@@ -8944,6 +9098,8 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
   - `"analytics-usage-cost-2026-08-24"`
 
   - `"experimental-claude-tag-2026-10-21"`
+
+  - `"admin-ip-allowlist-2026-10-22"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
@@ -9621,6 +9777,16 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
                       maxLength: 4096, pattern: ^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$
 
           - `is_error: optional boolean`
+
+          - `status: optional "running" or "completed" or "failed"`
+
+            The state of the tool call after this result. `running` keeps the call open, so that later `user` messages can send more results for it. `running` works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the `wait_20261101` tool. `completed` and `failed` end the call, and `failed` means the same as `is_error: true`. `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise.
+
+            - `"running"`
+
+            - `"completed"`
+
+            - `"failed"`
 
           - `toolset_name: optional string or null`
 
@@ -12221,6 +12387,39 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
                           The tool's description as the MCP server lists it.
 
+                    - `BetaWaitTool20261101 object`
+
+                      The tool that the model calls when it has nothing to do until a running
+                      tool call has a result.
+
+                      Declare it from the first request of a conversation, so that `tools` does not
+                      change midway. A request must declare it once `messages` holds a `tool_result`
+                      whose `status` is `running`, or a later result for the same call.
+
+                      The API does not wait. After a `wait` call, send your next request when a
+                      result is ready, or when any `timeout_seconds` in the `wait` call's input or
+                      your `max_wait_seconds` has passed. In that request, answer the `wait` call
+                      with a `tool_result` of its own, and send each ready result as a `tool_result`
+                      with the `tool_use_id` of the call that it belongs to.
+
+                      - `type: "wait_20261101"`
+
+                      - `name: "wait"`
+
+                        Name of the tool.
+
+                        This is how the tool will be called by the model and in `tool_use` blocks.
+
+                      - `cache_control: optional BetaCacheControlEphemeral or null`
+
+                        Create a cache control breakpoint at this content block.
+
+                      - `max_wait_seconds: optional number`
+
+                        The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+                        minimum: 1, maximum: 86400
+
               - `cache_control: optional BetaCacheControlEphemeral or null`
 
                 Create a cache control breakpoint at this content block.
@@ -12791,7 +12990,7 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
     - `type: "none"`
 
-- `tools: optional array of BetaTool or BetaToolBash20241022 or BetaToolBash20250124 or 25 more`
+- `tools: optional array of BetaTool or BetaToolBash20241022 or BetaToolBash20250124 or 26 more`
 
   Definitions of tools that the model may use.
 
@@ -12939,6 +13138,21 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
     Allows configuring enabled status and defer_loading for all tools
     from an MCP server, with optional per-tool overrides.
+
+  - `BetaWaitTool20261101 object`
+
+    The tool that the model calls when it has nothing to do until a running
+    tool call has a result.
+
+    Declare it from the first request of a conversation, so that `tools` does not
+    change midway. A request must declare it once `messages` holds a `tool_result`
+    whose `status` is `running`, or a later result for the same call.
+
+    The API does not wait. After a `wait` call, send your next request when a
+    result is ready, or when any `timeout_seconds` in the `wait` call's input or
+    your `max_wait_seconds` has passed. In that request, answer the `wait` call
+    with a `tool_result` of its own, and send each ready result as a `tool_result`
+    with the `tool_use_id` of the call that it belongs to.
 
 - `output_format: optional BetaJSONOutputFormat or null`
 
@@ -13105,6 +13319,56 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
   },
   "input_tokens": 2095
 }
+```
+
+### Example (Amazon Bedrock)
+
+```bash
+curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_tokens \
+    -H 'Content-Type: application/json' \
+    -H 'anthropic-version: 2026-10-21' \
+    --aws-sigv4 "aws:amz:$AWS_REGION:bedrock-mantle" \
+    --user "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" \
+    -H "x-amz-security-token: $AWS_SESSION_TOKEN" \
+    -d '{
+          "messages": [
+            {
+              "content": "Hello, world",
+              "role": "user"
+            }
+          ],
+          "model": "anthropic.claude-opus-5-5",
+          "system": [
+            {
+              "text": "Today'\''s date is 2024-06-01.",
+              "type": "text"
+            }
+          ],
+          "thinking": {
+            "type": "adaptive"
+          },
+          "tools": [
+            {
+              "input_schema": {
+                "type": "object",
+                "properties": {
+                  "location": {
+                    "description": "The city and state, e.g. San Francisco, CA",
+                    "type": "string"
+                  },
+                  "unit": {
+                    "description": "Unit for the output - one of (celsius, fahrenheit)",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "location"
+                ]
+              },
+              "name": "name"
+            }
+          ]
+        }'
 ```
 
 ## Domain types
@@ -14196,6 +14460,16 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
                     maxLength: 4096, pattern: ^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$
 
         - `is_error: optional boolean`
+
+        - `status: optional "running" or "completed" or "failed"`
+
+          The state of the tool call after this result. `running` keeps the call open, so that later `user` messages can send more results for it. `running` works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the `wait_20261101` tool. `completed` and `failed` end the call, and `failed` means the same as `is_error: true`. `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise.
+
+          - `"running"`
+
+          - `"completed"`
+
+          - `"failed"`
 
         - `toolset_name: optional string or null`
 
@@ -16795,6 +17069,39 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
                       - `description: optional string or null`
 
                         The tool's description as the MCP server lists it.
+
+                  - `BetaWaitTool20261101 object`
+
+                    The tool that the model calls when it has nothing to do until a running
+                    tool call has a result.
+
+                    Declare it from the first request of a conversation, so that `tools` does not
+                    change midway. A request must declare it once `messages` holds a `tool_result`
+                    whose `status` is `running`, or a later result for the same call.
+
+                    The API does not wait. After a `wait` call, send your next request when a
+                    result is ready, or when any `timeout_seconds` in the `wait` call's input or
+                    your `max_wait_seconds` has passed. In that request, answer the `wait` call
+                    with a `tool_result` of its own, and send each ready result as a `tool_result`
+                    with the `tool_use_id` of the call that it belongs to.
+
+                    - `type: "wait_20261101"`
+
+                    - `name: "wait"`
+
+                      Name of the tool.
+
+                      This is how the tool will be called by the model and in `tool_use` blocks.
+
+                    - `cache_control: optional BetaCacheControlEphemeral or null`
+
+                      Create a cache control breakpoint at this content block.
+
+                    - `max_wait_seconds: optional number`
+
+                      The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+                      minimum: 1, maximum: 86400
 
             - `cache_control: optional BetaCacheControlEphemeral or null`
 
@@ -26371,6 +26678,39 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
 
                   The tool's description as the MCP server lists it.
 
+            - `BetaWaitTool20261101 object`
+
+              The tool that the model calls when it has nothing to do until a running
+              tool call has a result.
+
+              Declare it from the first request of a conversation, so that `tools` does not
+              change midway. A request must declare it once `messages` holds a `tool_result`
+              whose `status` is `running`, or a later result for the same call.
+
+              The API does not wait. After a `wait` call, send your next request when a
+              result is ready, or when any `timeout_seconds` in the `wait` call's input or
+              your `max_wait_seconds` has passed. In that request, answer the `wait` call
+              with a `tool_result` of its own, and send each ready result as a `tool_result`
+              with the `tool_use_id` of the call that it belongs to.
+
+              - `type: "wait_20261101"`
+
+              - `name: "wait"`
+
+                Name of the tool.
+
+                This is how the tool will be called by the model and in `tool_use` blocks.
+
+              - `cache_control: optional BetaCacheControlEphemeral or null`
+
+                Create a cache control breakpoint at this content block.
+
+              - `max_wait_seconds: optional number`
+
+                The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+                minimum: 1, maximum: 86400
+
     - `BetaResponseToolRemovalBlock object`
 
       An entry of a `compaction` block's `tool_changes`: a tool of the
@@ -28508,6 +28848,39 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
                 - `description: optional string or null`
 
                   The tool's description as the MCP server lists it.
+
+            - `BetaWaitTool20261101 object`
+
+              The tool that the model calls when it has nothing to do until a running
+              tool call has a result.
+
+              Declare it from the first request of a conversation, so that `tools` does not
+              change midway. A request must declare it once `messages` holds a `tool_result`
+              whose `status` is `running`, or a later result for the same call.
+
+              The API does not wait. After a `wait` call, send your next request when a
+              result is ready, or when any `timeout_seconds` in the `wait` call's input or
+              your `max_wait_seconds` has passed. In that request, answer the `wait` call
+              with a `tool_result` of its own, and send each ready result as a `tool_result`
+              with the `tool_use_id` of the call that it belongs to.
+
+              - `type: "wait_20261101"`
+
+              - `name: "wait"`
+
+                Name of the tool.
+
+                This is how the tool will be called by the model and in `tool_use` blocks.
+
+              - `cache_control: optional BetaCacheControlEphemeral or null`
+
+                Create a cache control breakpoint at this content block.
+
+              - `max_wait_seconds: optional number`
+
+                The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+                minimum: 1, maximum: 86400
 
       - `cache_control: optional BetaCacheControlEphemeral or null`
 
@@ -34151,6 +34524,39 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
 
                     The tool's description as the MCP server lists it.
 
+              - `BetaWaitTool20261101 object`
+
+                The tool that the model calls when it has nothing to do until a running
+                tool call has a result.
+
+                Declare it from the first request of a conversation, so that `tools` does not
+                change midway. A request must declare it once `messages` holds a `tool_result`
+                whose `status` is `running`, or a later result for the same call.
+
+                The API does not wait. After a `wait` call, send your next request when a
+                result is ready, or when any `timeout_seconds` in the `wait` call's input or
+                your `max_wait_seconds` has passed. In that request, answer the `wait` call
+                with a `tool_result` of its own, and send each ready result as a `tool_result`
+                with the `tool_use_id` of the call that it belongs to.
+
+                - `type: "wait_20261101"`
+
+                - `name: "wait"`
+
+                  Name of the tool.
+
+                  This is how the tool will be called by the model and in `tool_use` blocks.
+
+                - `cache_control: optional BetaCacheControlEphemeral or null`
+
+                  Create a cache control breakpoint at this content block.
+
+                - `max_wait_seconds: optional number`
+
+                  The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+                  minimum: 1, maximum: 86400
+
       - `BetaResponseToolRemovalBlock object`
 
         An entry of a `compaction` block's `tool_changes`: a tool of the
@@ -34224,7 +34630,7 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
 
         default: refusal
 
-      - `category: "cyber" or "bio" or "frontier_llm" or 2 more or null`
+      - `category: "cyber" or "bio" or "frontier_llm" or 3 more or null`
 
         The policy category that triggered the `from` model's refusal at this hop. `null` when the refusal doesn't map to a named category. Same vocabulary as `stop_details.category`.
 
@@ -34247,6 +34653,10 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
         - `"general_harms"`
 
           The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+        - `"cryptanalysis"`
+
+          The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
   - `BetaMCPToolListingBlock object`
 
@@ -34826,6 +35236,16 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
                 maxLength: 4096, pattern: ^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$
 
     - `is_error: optional boolean`
+
+    - `status: optional "running" or "completed" or "failed"`
+
+      The state of the tool call after this result. `running` keeps the call open, so that later `user` messages can send more results for it. `running` works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the `wait_20261101` tool. `completed` and `failed` end the call, and `failed` means the same as `is_error: true`. `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise.
+
+      - `"running"`
+
+      - `"completed"`
+
+      - `"failed"`
 
     - `toolset_name: optional string or null`
 
@@ -37426,6 +37846,39 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
 
                     The tool's description as the MCP server lists it.
 
+              - `BetaWaitTool20261101 object`
+
+                The tool that the model calls when it has nothing to do until a running
+                tool call has a result.
+
+                Declare it from the first request of a conversation, so that `tools` does not
+                change midway. A request must declare it once `messages` holds a `tool_result`
+                whose `status` is `running`, or a later result for the same call.
+
+                The API does not wait. After a `wait` call, send your next request when a
+                result is ready, or when any `timeout_seconds` in the `wait` call's input or
+                your `max_wait_seconds` has passed. In that request, answer the `wait` call
+                with a `tool_result` of its own, and send each ready result as a `tool_result`
+                with the `tool_use_id` of the call that it belongs to.
+
+                - `type: "wait_20261101"`
+
+                - `name: "wait"`
+
+                  Name of the tool.
+
+                  This is how the tool will be called by the model and in `tool_use` blocks.
+
+                - `cache_control: optional BetaCacheControlEphemeral or null`
+
+                  Create a cache control breakpoint at this content block.
+
+                - `max_wait_seconds: optional number`
+
+                  The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+                  minimum: 1, maximum: 86400
+
         - `cache_control: optional BetaCacheControlEphemeral or null`
 
           Create a cache control breakpoint at this content block.
@@ -38460,7 +38913,7 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
 
       default: refusal
 
-    - `category: "cyber" or "bio" or "frontier_llm" or 2 more or null`
+    - `category: "cyber" or "bio" or "frontier_llm" or 3 more or null`
 
       The policy category that triggered the `from` model's refusal at this hop. `null` when the refusal doesn't map to a named category. Same vocabulary as `stop_details.category`.
 
@@ -38483,6 +38936,10 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
       - `"general_harms"`
 
         The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+      - `"cryptanalysis"`
+
+        The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
 ### Beta Fallback Block Param
 
@@ -39343,7 +39800,7 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
 
     default: refusal
 
-  - `category: "cyber" or "bio" or "frontier_llm" or 2 more or null`
+  - `category: "cyber" or "bio" or "frontier_llm" or 3 more or null`
 
     The policy category that triggered the `from` model's refusal at this hop. `null` when the refusal doesn't map to a named category. Same vocabulary as `stop_details.category`.
 
@@ -39366,6 +39823,10 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
     - `"general_harms"`
 
       The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+    - `"cryptanalysis"`
+
+      The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
 ### Beta Fallbacks Param
 
@@ -43781,6 +44242,39 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
 
                       The tool's description as the MCP server lists it.
 
+                - `BetaWaitTool20261101 object`
+
+                  The tool that the model calls when it has nothing to do until a running
+                  tool call has a result.
+
+                  Declare it from the first request of a conversation, so that `tools` does not
+                  change midway. A request must declare it once `messages` holds a `tool_result`
+                  whose `status` is `running`, or a later result for the same call.
+
+                  The API does not wait. After a `wait` call, send your next request when a
+                  result is ready, or when any `timeout_seconds` in the `wait` call's input or
+                  your `max_wait_seconds` has passed. In that request, answer the `wait` call
+                  with a `tool_result` of its own, and send each ready result as a `tool_result`
+                  with the `tool_use_id` of the call that it belongs to.
+
+                  - `type: "wait_20261101"`
+
+                  - `name: "wait"`
+
+                    Name of the tool.
+
+                    This is how the tool will be called by the model and in `tool_use` blocks.
+
+                  - `cache_control: optional BetaCacheControlEphemeral or null`
+
+                    Create a cache control breakpoint at this content block.
+
+                  - `max_wait_seconds: optional number`
+
+                    The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+                    minimum: 1, maximum: 86400
+
         - `BetaResponseToolRemovalBlock object`
 
           An entry of a `compaction` block's `tool_changes`: a tool of the
@@ -43854,7 +44348,7 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
 
           default: refusal
 
-        - `category: "cyber" or "bio" or "frontier_llm" or 2 more or null`
+        - `category: "cyber" or "bio" or "frontier_llm" or 3 more or null`
 
           The policy category that triggered the `from` model's refusal at this hop. `null` when the refusal doesn't map to a named category. Same vocabulary as `stop_details.category`.
 
@@ -43877,6 +44371,10 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
           - `"general_harms"`
 
             The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+          - `"cryptanalysis"`
+
+            The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
     - `BetaMCPToolListingBlock object`
 
@@ -44061,7 +44559,7 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
 
       default: refusal
 
-    - `category: "cyber" or "bio" or "frontier_llm" or 2 more or null`
+    - `category: "cyber" or "bio" or "frontier_llm" or 3 more or null`
 
       The policy category that triggered the refusal.
 
@@ -44086,6 +44584,10 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
       - `"general_harms"`
 
         The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+      - `"cryptanalysis"`
+
+        The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
     - `explanation: string or null`
 
@@ -45212,6 +45714,16 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
                   maxLength: 4096, pattern: ^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$
 
       - `is_error: optional boolean`
+
+      - `status: optional "running" or "completed" or "failed"`
+
+        The state of the tool call after this result. `running` keeps the call open, so that later `user` messages can send more results for it. `running` works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the `wait_20261101` tool. `completed` and `failed` end the call, and `failed` means the same as `is_error: true`. `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise.
+
+        - `"running"`
+
+        - `"completed"`
+
+        - `"failed"`
 
       - `toolset_name: optional string or null`
 
@@ -47812,6 +48324,39 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
 
                       The tool's description as the MCP server lists it.
 
+                - `BetaWaitTool20261101 object`
+
+                  The tool that the model calls when it has nothing to do until a running
+                  tool call has a result.
+
+                  Declare it from the first request of a conversation, so that `tools` does not
+                  change midway. A request must declare it once `messages` holds a `tool_result`
+                  whose `status` is `running`, or a later result for the same call.
+
+                  The API does not wait. After a `wait` call, send your next request when a
+                  result is ready, or when any `timeout_seconds` in the `wait` call's input or
+                  your `max_wait_seconds` has passed. In that request, answer the `wait` call
+                  with a `tool_result` of its own, and send each ready result as a `tool_result`
+                  with the `tool_use_id` of the call that it belongs to.
+
+                  - `type: "wait_20261101"`
+
+                  - `name: "wait"`
+
+                    Name of the tool.
+
+                    This is how the tool will be called by the model and in `tool_use` blocks.
+
+                  - `cache_control: optional BetaCacheControlEphemeral or null`
+
+                    Create a cache control breakpoint at this content block.
+
+                  - `max_wait_seconds: optional number`
+
+                    The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+                    minimum: 1, maximum: 86400
+
           - `cache_control: optional BetaCacheControlEphemeral or null`
 
             Create a cache control breakpoint at this content block.
@@ -49062,6 +49607,16 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
                       maxLength: 4096, pattern: ^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$
 
           - `is_error: optional boolean`
+
+          - `status: optional "running" or "completed" or "failed"`
+
+            The state of the tool call after this result. `running` keeps the call open, so that later `user` messages can send more results for it. `running` works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the `wait_20261101` tool. `completed` and `failed` end the call, and `failed` means the same as `is_error: true`. `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise.
+
+            - `"running"`
+
+            - `"completed"`
+
+            - `"failed"`
 
           - `toolset_name: optional string or null`
 
@@ -51661,6 +52216,39 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
                         - `description: optional string or null`
 
                           The tool's description as the MCP server lists it.
+
+                    - `BetaWaitTool20261101 object`
+
+                      The tool that the model calls when it has nothing to do until a running
+                      tool call has a result.
+
+                      Declare it from the first request of a conversation, so that `tools` does not
+                      change midway. A request must declare it once `messages` holds a `tool_result`
+                      whose `status` is `running`, or a later result for the same call.
+
+                      The API does not wait. After a `wait` call, send your next request when a
+                      result is ready, or when any `timeout_seconds` in the `wait` call's input or
+                      your `max_wait_seconds` has passed. In that request, answer the `wait` call
+                      with a `tool_result` of its own, and send each ready result as a `tool_result`
+                      with the `tool_use_id` of the call that it belongs to.
+
+                      - `type: "wait_20261101"`
+
+                      - `name: "wait"`
+
+                        Name of the tool.
+
+                        This is how the tool will be called by the model and in `tool_use` blocks.
+
+                      - `cache_control: optional BetaCacheControlEphemeral or null`
+
+                        Create a cache control breakpoint at this content block.
+
+                      - `max_wait_seconds: optional number`
+
+                        The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+                        minimum: 1, maximum: 86400
 
               - `cache_control: optional BetaCacheControlEphemeral or null`
 
@@ -55295,6 +55883,39 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
 
                       The tool's description as the MCP server lists it.
 
+                - `BetaWaitTool20261101 object`
+
+                  The tool that the model calls when it has nothing to do until a running
+                  tool call has a result.
+
+                  Declare it from the first request of a conversation, so that `tools` does not
+                  change midway. A request must declare it once `messages` holds a `tool_result`
+                  whose `status` is `running`, or a later result for the same call.
+
+                  The API does not wait. After a `wait` call, send your next request when a
+                  result is ready, or when any `timeout_seconds` in the `wait` call's input or
+                  your `max_wait_seconds` has passed. In that request, answer the `wait` call
+                  with a `tool_result` of its own, and send each ready result as a `tool_result`
+                  with the `tool_use_id` of the call that it belongs to.
+
+                  - `type: "wait_20261101"`
+
+                  - `name: "wait"`
+
+                    Name of the tool.
+
+                    This is how the tool will be called by the model and in `tool_use` blocks.
+
+                  - `cache_control: optional BetaCacheControlEphemeral or null`
+
+                    Create a cache control breakpoint at this content block.
+
+                  - `max_wait_seconds: optional number`
+
+                    The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+                    minimum: 1, maximum: 86400
+
         - `BetaResponseToolRemovalBlock object`
 
           An entry of a `compaction` block's `tool_changes`: a tool of the
@@ -55368,7 +55989,7 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
 
           default: refusal
 
-        - `category: "cyber" or "bio" or "frontier_llm" or 2 more or null`
+        - `category: "cyber" or "bio" or "frontier_llm" or 3 more or null`
 
           The policy category that triggered the `from` model's refusal at this hop. `null` when the refusal doesn't map to a named category. Same vocabulary as `stop_details.category`.
 
@@ -55391,6 +56012,10 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
           - `"general_harms"`
 
             The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+          - `"cryptanalysis"`
+
+            The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
     - `BetaMCPToolListingBlock object`
 
@@ -55533,7 +56158,7 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
 
         default: refusal
 
-      - `category: "cyber" or "bio" or "frontier_llm" or 2 more or null`
+      - `category: "cyber" or "bio" or "frontier_llm" or 3 more or null`
 
         The policy category that triggered the refusal.
 
@@ -55558,6 +56183,10 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
         - `"general_harms"`
 
           The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+        - `"cryptanalysis"`
+
+          The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
       - `explanation: string or null`
 
@@ -59149,6 +59778,39 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
 
                         The tool's description as the MCP server lists it.
 
+                  - `BetaWaitTool20261101 object`
+
+                    The tool that the model calls when it has nothing to do until a running
+                    tool call has a result.
+
+                    Declare it from the first request of a conversation, so that `tools` does not
+                    change midway. A request must declare it once `messages` holds a `tool_result`
+                    whose `status` is `running`, or a later result for the same call.
+
+                    The API does not wait. After a `wait` call, send your next request when a
+                    result is ready, or when any `timeout_seconds` in the `wait` call's input or
+                    your `max_wait_seconds` has passed. In that request, answer the `wait` call
+                    with a `tool_result` of its own, and send each ready result as a `tool_result`
+                    with the `tool_use_id` of the call that it belongs to.
+
+                    - `type: "wait_20261101"`
+
+                    - `name: "wait"`
+
+                      Name of the tool.
+
+                      This is how the tool will be called by the model and in `tool_use` blocks.
+
+                    - `cache_control: optional BetaCacheControlEphemeral or null`
+
+                      Create a cache control breakpoint at this content block.
+
+                    - `max_wait_seconds: optional number`
+
+                      The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+                      minimum: 1, maximum: 86400
+
           - `BetaResponseToolRemovalBlock object`
 
             An entry of a `compaction` block's `tool_changes`: a tool of the
@@ -59222,7 +59884,7 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
 
             default: refusal
 
-          - `category: "cyber" or "bio" or "frontier_llm" or 2 more or null`
+          - `category: "cyber" or "bio" or "frontier_llm" or 3 more or null`
 
             The policy category that triggered the `from` model's refusal at this hop. `null` when the refusal doesn't map to a named category. Same vocabulary as `stop_details.category`.
 
@@ -59245,6 +59907,10 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
             - `"general_harms"`
 
               The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+            - `"cryptanalysis"`
+
+              The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
       - `BetaMCPToolListingBlock object`
 
@@ -59429,7 +60095,7 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
 
         default: refusal
 
-      - `category: "cyber" or "bio" or "frontier_llm" or 2 more or null`
+      - `category: "cyber" or "bio" or "frontier_llm" or 3 more or null`
 
         The policy category that triggered the refusal.
 
@@ -59454,6 +60120,10 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
         - `"general_harms"`
 
           The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+        - `"cryptanalysis"`
+
+          The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
       - `explanation: string or null`
 
@@ -63023,6 +63693,39 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
 
                           The tool's description as the MCP server lists it.
 
+                    - `BetaWaitTool20261101 object`
+
+                      The tool that the model calls when it has nothing to do until a running
+                      tool call has a result.
+
+                      Declare it from the first request of a conversation, so that `tools` does not
+                      change midway. A request must declare it once `messages` holds a `tool_result`
+                      whose `status` is `running`, or a later result for the same call.
+
+                      The API does not wait. After a `wait` call, send your next request when a
+                      result is ready, or when any `timeout_seconds` in the `wait` call's input or
+                      your `max_wait_seconds` has passed. In that request, answer the `wait` call
+                      with a `tool_result` of its own, and send each ready result as a `tool_result`
+                      with the `tool_use_id` of the call that it belongs to.
+
+                      - `type: "wait_20261101"`
+
+                      - `name: "wait"`
+
+                        Name of the tool.
+
+                        This is how the tool will be called by the model and in `tool_use` blocks.
+
+                      - `cache_control: optional BetaCacheControlEphemeral or null`
+
+                        Create a cache control breakpoint at this content block.
+
+                      - `max_wait_seconds: optional number`
+
+                        The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+                        minimum: 1, maximum: 86400
+
             - `BetaResponseToolRemovalBlock object`
 
               An entry of a `compaction` block's `tool_changes`: a tool of the
@@ -63096,7 +63799,7 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
 
               default: refusal
 
-            - `category: "cyber" or "bio" or "frontier_llm" or 2 more or null`
+            - `category: "cyber" or "bio" or "frontier_llm" or 3 more or null`
 
               The policy category that triggered the `from` model's refusal at this hop. `null` when the refusal doesn't map to a named category. Same vocabulary as `stop_details.category`.
 
@@ -63119,6 +63822,10 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
               - `"general_harms"`
 
                 The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+              - `"cryptanalysis"`
+
+                The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
         - `BetaMCPToolListingBlock object`
 
@@ -63303,7 +64010,7 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
 
           default: refusal
 
-        - `category: "cyber" or "bio" or "frontier_llm" or 2 more or null`
+        - `category: "cyber" or "bio" or "frontier_llm" or 3 more or null`
 
           The policy category that triggered the refusal.
 
@@ -63328,6 +64035,10 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
           - `"general_harms"`
 
             The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+          - `"cryptanalysis"`
+
+            The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
         - `explanation: string or null`
 
@@ -64216,7 +64927,7 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
 
     default: refusal
 
-  - `category: "cyber" or "bio" or "frontier_llm" or 2 more or null`
+  - `category: "cyber" or "bio" or "frontier_llm" or 3 more or null`
 
     The policy category that triggered the refusal.
 
@@ -64241,6 +64952,10 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
     - `"general_harms"`
 
       The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+    - `"cryptanalysis"`
+
+      The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
   - `explanation: string or null`
 
@@ -66834,6 +67549,39 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
 
               The tool's description as the MCP server lists it.
 
+        - `BetaWaitTool20261101 object`
+
+          The tool that the model calls when it has nothing to do until a running
+          tool call has a result.
+
+          Declare it from the first request of a conversation, so that `tools` does not
+          change midway. A request must declare it once `messages` holds a `tool_result`
+          whose `status` is `running`, or a later result for the same call.
+
+          The API does not wait. After a `wait` call, send your next request when a
+          result is ready, or when any `timeout_seconds` in the `wait` call's input or
+          your `max_wait_seconds` has passed. In that request, answer the `wait` call
+          with a `tool_result` of its own, and send each ready result as a `tool_result`
+          with the `tool_use_id` of the call that it belongs to.
+
+          - `type: "wait_20261101"`
+
+          - `name: "wait"`
+
+            Name of the tool.
+
+            This is how the tool will be called by the model and in `tool_use` blocks.
+
+          - `cache_control: optional BetaCacheControlEphemeral or null`
+
+            Create a cache control breakpoint at this content block.
+
+          - `max_wait_seconds: optional number`
+
+            The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+            minimum: 1, maximum: 86400
+
   - `cache_control: optional BetaCacheControlEphemeral or null`
 
     Create a cache control breakpoint at this content block.
@@ -69043,6 +69791,39 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
 
               The tool's description as the MCP server lists it.
 
+        - `BetaWaitTool20261101 object`
+
+          The tool that the model calls when it has nothing to do until a running
+          tool call has a result.
+
+          Declare it from the first request of a conversation, so that `tools` does not
+          change midway. A request must declare it once `messages` holds a `tool_result`
+          whose `status` is `running`, or a later result for the same call.
+
+          The API does not wait. After a `wait` call, send your next request when a
+          result is ready, or when any `timeout_seconds` in the `wait` call's input or
+          your `max_wait_seconds` has passed. In that request, answer the `wait` call
+          with a `tool_result` of its own, and send each ready result as a `tool_result`
+          with the `tool_use_id` of the call that it belongs to.
+
+          - `type: "wait_20261101"`
+
+          - `name: "wait"`
+
+            Name of the tool.
+
+            This is how the tool will be called by the model and in `tool_use` blocks.
+
+          - `cache_control: optional BetaCacheControlEphemeral or null`
+
+            Create a cache control breakpoint at this content block.
+
+          - `max_wait_seconds: optional number`
+
+            The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+            minimum: 1, maximum: 86400
+
 ### Beta Response Tool Change MCP Tool Reference
 
 - `BetaResponseToolChangeMCPToolReference object`
@@ -69159,7 +69940,7 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
 
 ### Beta Response Tool Union
 
-- `BetaResponseToolUnion = BetaResponseTool or BetaToolBash20241022 or BetaToolBash20250124 or 25 more`
+- `BetaResponseToolUnion = BetaResponseTool or BetaToolBash20241022 or BetaToolBash20250124 or 26 more`
 
   - `BetaResponseTool object`
 
@@ -71170,6 +71951,39 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
       - `description: optional string or null`
 
         The tool's description as the MCP server lists it.
+
+  - `BetaWaitTool20261101 object`
+
+    The tool that the model calls when it has nothing to do until a running
+    tool call has a result.
+
+    Declare it from the first request of a conversation, so that `tools` does not
+    change midway. A request must declare it once `messages` holds a `tool_result`
+    whose `status` is `running`, or a later result for the same call.
+
+    The API does not wait. After a `wait` call, send your next request when a
+    result is ready, or when any `timeout_seconds` in the `wait` call's input or
+    your `max_wait_seconds` has passed. In that request, answer the `wait` call
+    with a `tool_result` of its own, and send each ready result as a `tool_result`
+    with the `tool_use_id` of the call that it belongs to.
+
+    - `type: "wait_20261101"`
+
+    - `name: "wait"`
+
+      Name of the tool.
+
+      This is how the tool will be called by the model and in `tool_use` blocks.
+
+    - `cache_control: optional BetaCacheControlEphemeral or null`
+
+      Create a cache control breakpoint at this content block.
+
+    - `max_wait_seconds: optional number`
+
+      The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+      minimum: 1, maximum: 86400
 
 ### Beta Search Result Block Param
 
@@ -73842,6 +74656,39 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
                   - `description: optional string or null`
 
                     The tool's description as the MCP server lists it.
+
+              - `BetaWaitTool20261101 object`
+
+                The tool that the model calls when it has nothing to do until a running
+                tool call has a result.
+
+                Declare it from the first request of a conversation, so that `tools` does not
+                change midway. A request must declare it once `messages` holds a `tool_result`
+                whose `status` is `running`, or a later result for the same call.
+
+                The API does not wait. After a `wait` call, send your next request when a
+                result is ready, or when any `timeout_seconds` in the `wait` call's input or
+                your `max_wait_seconds` has passed. In that request, answer the `wait` call
+                with a `tool_result` of its own, and send each ready result as a `tool_result`
+                with the `tool_use_id` of the call that it belongs to.
+
+                - `type: "wait_20261101"`
+
+                - `name: "wait"`
+
+                  Name of the tool.
+
+                  This is how the tool will be called by the model and in `tool_use` blocks.
+
+                - `cache_control: optional BetaCacheControlEphemeral or null`
+
+                  Create a cache control breakpoint at this content block.
+
+                - `max_wait_seconds: optional number`
+
+                  The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+                  minimum: 1, maximum: 86400
 
         - `cache_control: optional BetaCacheControlEphemeral or null`
 
@@ -77369,6 +78216,39 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
 
           The tool's description as the MCP server lists it.
 
+    - `BetaWaitTool20261101 object`
+
+      The tool that the model calls when it has nothing to do until a running
+      tool call has a result.
+
+      Declare it from the first request of a conversation, so that `tools` does not
+      change midway. A request must declare it once `messages` holds a `tool_result`
+      whose `status` is `running`, or a later result for the same call.
+
+      The API does not wait. After a `wait` call, send your next request when a
+      result is ready, or when any `timeout_seconds` in the `wait` call's input or
+      your `max_wait_seconds` has passed. In that request, answer the `wait` call
+      with a `tool_result` of its own, and send each ready result as a `tool_result`
+      with the `tool_use_id` of the call that it belongs to.
+
+      - `type: "wait_20261101"`
+
+      - `name: "wait"`
+
+        Name of the tool.
+
+        This is how the tool will be called by the model and in `tool_use` blocks.
+
+      - `cache_control: optional BetaCacheControlEphemeral or null`
+
+        Create a cache control breakpoint at this content block.
+
+      - `max_wait_seconds: optional number`
+
+        The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+        minimum: 1, maximum: 86400
+
 ### Beta Tool Change Tool Definition Param
 
 - `BetaToolChangeToolDefinitionParam object`
@@ -79393,6 +80273,39 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
 
           The tool's description as the MCP server lists it.
 
+    - `BetaWaitTool20261101 object`
+
+      The tool that the model calls when it has nothing to do until a running
+      tool call has a result.
+
+      Declare it from the first request of a conversation, so that `tools` does not
+      change midway. A request must declare it once `messages` holds a `tool_result`
+      whose `status` is `running`, or a later result for the same call.
+
+      The API does not wait. After a `wait` call, send your next request when a
+      result is ready, or when any `timeout_seconds` in the `wait` call's input or
+      your `max_wait_seconds` has passed. In that request, answer the `wait` call
+      with a `tool_result` of its own, and send each ready result as a `tool_result`
+      with the `tool_use_id` of the call that it belongs to.
+
+      - `type: "wait_20261101"`
+
+      - `name: "wait"`
+
+        Name of the tool.
+
+        This is how the tool will be called by the model and in `tool_use` blocks.
+
+      - `cache_control: optional BetaCacheControlEphemeral or null`
+
+        Create a cache control breakpoint at this content block.
+
+      - `max_wait_seconds: optional number`
+
+        The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+        minimum: 1, maximum: 86400
+
 ### Beta Tool Change Tool Reference
 
 - `BetaToolChangeToolReference object`
@@ -80253,6 +81166,16 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
 
   - `is_error: optional boolean`
 
+  - `status: optional "running" or "completed" or "failed"`
+
+    The state of the tool call after this result. `running` keeps the call open, so that later `user` messages can send more results for it. `running` works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the `wait_20261101` tool. `completed` and `failed` end the call, and `failed` means the same as `is_error: true`. `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise.
+
+    - `"running"`
+
+    - `"completed"`
+
+    - `"failed"`
+
   - `toolset_name: optional string or null`
 
     For a toolset member tool_result, the toolset family of the paired tool_use.
@@ -80793,7 +81716,7 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
 
 ### Beta Tool Union
 
-- `BetaToolUnion = BetaTool or BetaToolBash20241022 or BetaToolBash20250124 or 25 more`
+- `BetaToolUnion = BetaTool or BetaToolBash20241022 or BetaToolBash20250124 or 26 more`
 
   - `BetaTool object`
 
@@ -82806,6 +83729,39 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
       - `description: optional string or null`
 
         The tool's description as the MCP server lists it.
+
+  - `BetaWaitTool20261101 object`
+
+    The tool that the model calls when it has nothing to do until a running
+    tool call has a result.
+
+    Declare it from the first request of a conversation, so that `tools` does not
+    change midway. A request must declare it once `messages` holds a `tool_result`
+    whose `status` is `running`, or a later result for the same call.
+
+    The API does not wait. After a `wait` call, send your next request when a
+    result is ready, or when any `timeout_seconds` in the `wait` call's input or
+    your `max_wait_seconds` has passed. In that request, answer the `wait` call
+    with a `tool_result` of its own, and send each ready result as a `tool_result`
+    with the `tool_use_id` of the call that it belongs to.
+
+    - `type: "wait_20261101"`
+
+    - `name: "wait"`
+
+      Name of the tool.
+
+      This is how the tool will be called by the model and in `tool_use` blocks.
+
+    - `cache_control: optional BetaCacheControlEphemeral or null`
+
+      Create a cache control breakpoint at this content block.
+
+    - `max_wait_seconds: optional number`
+
+      The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+      minimum: 1, maximum: 86400
 
 ### Beta Tool Use Block
 
@@ -85664,6 +86620,16 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
 
         - `is_error: optional boolean`
 
+        - `status: optional "running" or "completed" or "failed"`
+
+          The state of the tool call after this result. `running` keeps the call open, so that later `user` messages can send more results for it. `running` works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the `wait_20261101` tool. `completed` and `failed` end the call, and `failed` means the same as `is_error: true`. `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise.
+
+          - `"running"`
+
+          - `"completed"`
+
+          - `"failed"`
+
         - `toolset_name: optional string or null`
 
           For a toolset member tool_result, the toolset family of the paired tool_use.
@@ -88263,6 +89229,39 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
 
                         The tool's description as the MCP server lists it.
 
+                  - `BetaWaitTool20261101 object`
+
+                    The tool that the model calls when it has nothing to do until a running
+                    tool call has a result.
+
+                    Declare it from the first request of a conversation, so that `tools` does not
+                    change midway. A request must declare it once `messages` holds a `tool_result`
+                    whose `status` is `running`, or a later result for the same call.
+
+                    The API does not wait. After a `wait` call, send your next request when a
+                    result is ready, or when any `timeout_seconds` in the `wait` call's input or
+                    your `max_wait_seconds` has passed. In that request, answer the `wait` call
+                    with a `tool_result` of its own, and send each ready result as a `tool_result`
+                    with the `tool_use_id` of the call that it belongs to.
+
+                    - `type: "wait_20261101"`
+
+                    - `name: "wait"`
+
+                      Name of the tool.
+
+                      This is how the tool will be called by the model and in `tool_use` blocks.
+
+                    - `cache_control: optional BetaCacheControlEphemeral or null`
+
+                      Create a cache control breakpoint at this content block.
+
+                    - `max_wait_seconds: optional number`
+
+                      The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+                      minimum: 1, maximum: 86400
+
             - `cache_control: optional BetaCacheControlEphemeral or null`
 
               Create a cache control breakpoint at this content block.
@@ -88396,6 +89395,58 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
           The response block's `trigger`, echoed verbatim. Accepted and ignored by the server; any object or `null` is allowed.
 
   - `role: "user"`
+
+### Beta Wait Tool 20261101
+
+- `BetaWaitTool20261101 object`
+
+  The tool that the model calls when it has nothing to do until a running
+  tool call has a result.
+
+  Declare it from the first request of a conversation, so that `tools` does not
+  change midway. A request must declare it once `messages` holds a `tool_result`
+  whose `status` is `running`, or a later result for the same call.
+
+  The API does not wait. After a `wait` call, send your next request when a
+  result is ready, or when any `timeout_seconds` in the `wait` call's input or
+  your `max_wait_seconds` has passed. In that request, answer the `wait` call
+  with a `tool_result` of its own, and send each ready result as a `tool_result`
+  with the `tool_use_id` of the call that it belongs to.
+
+  - `type: "wait_20261101"`
+
+  - `name: "wait"`
+
+    Name of the tool.
+
+    This is how the tool will be called by the model and in `tool_use` blocks.
+
+  - `cache_control: optional BetaCacheControlEphemeral or null`
+
+    Create a cache control breakpoint at this content block.
+
+    - `type: "ephemeral"`
+
+    - `ttl: optional "5m" or "1h"`
+
+      The time-to-live for the cache control breakpoint.
+
+      This may be one the following values:
+
+      - `5m`: 5 minutes
+      - `1h`: 1 hour
+
+      Defaults to `5m`. See [prompt caching pricing](https://platform.claude.com/docs/en/build-with-claude/prompt-caching?sdk_languages=http) for details.
+
+      - `"5m"`
+
+      - `"1h"`
+
+  - `max_wait_seconds: optional number`
+
+    The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+    minimum: 1, maximum: 86400
 
 ### Beta Web Fetch Block
 
@@ -90833,6 +91884,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
@@ -91541,6 +92594,16 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
                           maxLength: 4096, pattern: ^[^\x00-\x1f\x7f-\x9f\u2028\u2029]*$
 
               - `is_error: optional boolean`
+
+              - `status: optional "running" or "completed" or "failed"`
+
+                The state of the tool call after this result. `running` keeps the call open, so that later `user` messages can send more results for it. `running` works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the `wait_20261101` tool. `completed` and `failed` end the call, and `failed` means the same as `is_error: true`. `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise.
+
+                - `"running"`
+
+                - `"completed"`
+
+                - `"failed"`
 
               - `toolset_name: optional string or null`
 
@@ -94141,6 +95204,39 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
                               The tool's description as the MCP server lists it.
 
+                        - `BetaWaitTool20261101 object`
+
+                          The tool that the model calls when it has nothing to do until a running
+                          tool call has a result.
+
+                          Declare it from the first request of a conversation, so that `tools` does not
+                          change midway. A request must declare it once `messages` holds a `tool_result`
+                          whose `status` is `running`, or a later result for the same call.
+
+                          The API does not wait. After a `wait` call, send your next request when a
+                          result is ready, or when any `timeout_seconds` in the `wait` call's input or
+                          your `max_wait_seconds` has passed. In that request, answer the `wait` call
+                          with a `tool_result` of its own, and send each ready result as a `tool_result`
+                          with the `tool_use_id` of the call that it belongs to.
+
+                          - `type: "wait_20261101"`
+
+                          - `name: "wait"`
+
+                            Name of the tool.
+
+                            This is how the tool will be called by the model and in `tool_use` blocks.
+
+                          - `cache_control: optional BetaCacheControlEphemeral or null`
+
+                            Create a cache control breakpoint at this content block.
+
+                          - `max_wait_seconds: optional number`
+
+                            The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+                            minimum: 1, maximum: 86400
+
                   - `cache_control: optional BetaCacheControlEphemeral or null`
 
                     Create a cache control breakpoint at this content block.
@@ -95081,6 +96177,21 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
         Allows configuring enabled status and defer_loading for all tools
         from an MCP server, with optional per-tool overrides.
 
+      - `BetaWaitTool20261101 object`
+
+        The tool that the model calls when it has nothing to do until a running
+        tool call has a result.
+
+        Declare it from the first request of a conversation, so that `tools` does not
+        change midway. A request must declare it once `messages` holds a `tool_result`
+        whose `status` is `running`, or a later result for the same call.
+
+        The API does not wait. After a `wait` call, send your next request when a
+        result is ready, or when any `timeout_seconds` in the `wait` call's input or
+        your `max_wait_seconds` has passed. In that request, answer the `wait` call
+        with a `tool_result` of its own, and send each ready result as a `tool_result`
+        with the `tool_use_id` of the call that it belongs to.
+
     - `output_format: optional BetaJSONOutputFormat or null`
 
       **Deprecated**: Use `output_config.format` instead. This parameter will be removed in a future release.
@@ -95395,6 +96506,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
   - `"analytics-usage-cost-2026-08-24"`
 
   - `"experimental-claude-tag-2026-10-21"`
+
+  - `"admin-ip-allowlist-2026-10-22"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
@@ -95740,6 +96853,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
   - `"analytics-usage-cost-2026-08-24"`
 
   - `"experimental-claude-tag-2026-10-21"`
+
+  - `"admin-ip-allowlist-2026-10-22"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
@@ -96095,6 +97210,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
@@ -96431,6 +97548,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
@@ -96658,6 +97777,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
   - `"analytics-usage-cost-2026-08-24"`
 
   - `"experimental-claude-tag-2026-10-21"`
+
+  - `"admin-ip-allowlist-2026-10-22"`
 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
@@ -99727,6 +100848,39 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
                             The tool's description as the MCP server lists it.
 
+                      - `BetaWaitTool20261101 object`
+
+                        The tool that the model calls when it has nothing to do until a running
+                        tool call has a result.
+
+                        Declare it from the first request of a conversation, so that `tools` does not
+                        change midway. A request must declare it once `messages` holds a `tool_result`
+                        whose `status` is `running`, or a later result for the same call.
+
+                        The API does not wait. After a `wait` call, send your next request when a
+                        result is ready, or when any `timeout_seconds` in the `wait` call's input or
+                        your `max_wait_seconds` has passed. In that request, answer the `wait` call
+                        with a `tool_result` of its own, and send each ready result as a `tool_result`
+                        with the `tool_use_id` of the call that it belongs to.
+
+                        - `type: "wait_20261101"`
+
+                        - `name: "wait"`
+
+                          Name of the tool.
+
+                          This is how the tool will be called by the model and in `tool_use` blocks.
+
+                        - `cache_control: optional BetaCacheControlEphemeral or null`
+
+                          Create a cache control breakpoint at this content block.
+
+                        - `max_wait_seconds: optional number`
+
+                          The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+                          minimum: 1, maximum: 86400
+
               - `BetaResponseToolRemovalBlock object`
 
                 An entry of a `compaction` block's `tool_changes`: a tool of the
@@ -99800,7 +100954,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
                 default: refusal
 
-              - `category: "cyber" or "bio" or "frontier_llm" or 2 more or null`
+              - `category: "cyber" or "bio" or "frontier_llm" or 3 more or null`
 
                 The policy category that triggered the `from` model's refusal at this hop. `null` when the refusal doesn't map to a named category. Same vocabulary as `stop_details.category`.
 
@@ -99823,6 +100977,10 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
                 - `"general_harms"`
 
                   The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+                - `"cryptanalysis"`
+
+                  The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
           - `BetaMCPToolListingBlock object`
 
@@ -100007,7 +101165,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
             default: refusal
 
-          - `category: "cyber" or "bio" or "frontier_llm" or 2 more or null`
+          - `category: "cyber" or "bio" or "frontier_llm" or 3 more or null`
 
             The policy category that triggered the refusal.
 
@@ -100032,6 +101190,10 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
             - `"general_harms"`
 
               The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+            - `"cryptanalysis"`
+
+              The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
           - `explanation: string or null`
 

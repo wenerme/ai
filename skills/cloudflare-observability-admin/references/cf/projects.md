@@ -208,16 +208,18 @@ Defines the default export of <code>cloudflare.config.ts</code>. Pass a configur
 <dl>
 
 <dt><code>accountId?: string</code></dt>
-<dd>This is the ID of the account associated with your zone. It can also be specified through the <code>CLOUDFLARE_ACCOUNT_ID</code> environment variable.</dd>
+<dd>The ID of the Cloudflare account to use. The <code>CLOUDFLARE_ACCOUNT_ID</code> environment variable takes precedence, but a deploy fails if they differ.</dd>
 
 <dt><code>complianceRegion?: "public" | "fedramp-high"</code></dt>
-<dd>The compliance boundary in which commands should operate. When omitted, this can be supplied through <code>CLOUDFLARE_COMPLIANCE_REGION</code>.</dd>
+<dd>The compliance region to use for API requests. The <code>CLOUDFLARE_COMPLIANCE_REGION</code> environment variable takes precedence.</dd>
 
 <dt><code>worker?: ConfigInput&lt;WorkerConfig&gt;</code></dt>
-<dd>The Worker defined by this configuration.</dd>
+<dd>The project's Worker.</dd>
 
 <dt><code>containers?: ConfigInput&lt;ContainerConfig&gt;[]</code></dt>
-<dd>Container applications defined by this configuration.</dd></dl></details>
+<dd>The project's <a href="https://developers.cloudflare.com/containers/">Container</a> applications. Link each one to a Durable Object with the <code>container</code> option of <code>exports.durableObject()</code>.</dd>
+
+</dl></details>
 
 
 
@@ -225,7 +227,7 @@ Defines the default export of <code>cloudflare.config.ts</code>. Pass a configur
 
 <code>mode: string | undefined</code>
 
-The mode the config is being evaluated in. Set via the <code>--mode</code> CLI flag. In Vite the mode defaults to <code>development</code> in <code>vite dev</code> and <code>production</code> in <code>vite build</code> (<a href="https://vite.dev/guide/env-and-mode.html#modes">more info</a>). In Wrangler the mode defaults to <code>undefined</code>.
+The <a href="https://developers.cloudflare.com/cf/projects/cloudflare-config/#select-a-mode">mode</a> that the config is evaluated in, such as <code>"staging"</code>, set with the <code>--mode</code> flag. Without the flag, Vite defaults to <code>"development"</code> when developing and <code>"production"</code> when building, the Vitest integration defaults to <code>"test"</code>, and other tools leave it <code>undefined</code>.
 
 </details>
 
@@ -243,7 +245,7 @@ return {
 
 <code>worker?: ConfigInput&lt;WorkerConfig&gt;</code>
 
-The Worker defined by this configuration.
+The project's Worker.
 
 </details>
 
@@ -257,7 +259,7 @@ The Worker defined by this configuration.
 
 <code>name: string</code>
 
-The name of your Worker.
+The name of the Worker.
 
 </details>
 
@@ -271,7 +273,7 @@ The name of your Worker.
 
 <code>entrypoint?: string | WorkerModule</code>
 
-The entrypoint module that will be executed. May be either a path string (e.g. <code>"./src/index.ts"</code>) or a module namespace imported with the <code>cf-worker</code> import attribute.
+The Worker's entrypoint module. Import it with the <code>cf-worker</code> import attribute so that types are inferred from it, or set its path. Omit it for a Worker that only serves static assets.
 
 </details>
 
@@ -285,7 +287,7 @@ The entrypoint module that will be executed. May be either a path string (e.g. <
 
 <code>compatibilityDate: string</code>
 
-A date in the form yyyy-mm-dd, which will be used to determine which version of the Workers runtime is used. More details at <a href="https://developers.cloudflare.com/workers/configuration/compatibility-dates">https://developers.cloudflare.com/workers/configuration/compatibility-dates</a>
+The <a href="https://developers.cloudflare.com/workers/configuration/compatibility-dates/">compatibility date</a> in <code>yyyy-mm-dd</code> format. The Worker gets the runtime behavior changes made up to this date.
 
 </details>
 
@@ -299,7 +301,7 @@ A date in the form yyyy-mm-dd, which will be used to determine which version of 
 
 <code>env?: Record&lt;string, Binding | false | null | undefined&gt;</code>
 
-Bindings exposed on the Worker's <code>env</code> object. Construct entries with <code>bindings.kv(...)</code>, <code>bindings.r2(...)</code>, etc. Entries set to <code>false</code>, <code>null</code>, or <code>undefined</code> are omitted, which allows bindings to be included conditionally.
+Bindings on the Worker's <code>env</code> object, keyed by name. Create entries with the <code>bindings</code> methods, such as <code>bindings.kv()</code>. Entries set to <code>false</code>, <code>null</code>, or <code>undefined</code> are omitted, so bindings can be included conditionally. Refer to <a href="https://developers.cloudflare.com/cf/projects/cloudflare-config/#declare-bindings">Declare bindings</a>.
 
 </details>
 
@@ -313,7 +315,7 @@ Bindings exposed on the Worker's <code>env</code> object. Construct entries with
 
 <code>text&lt;T extends string&gt;(value: T): TextBinding&lt;T&gt;;</code>
 
-Inline string value made available to the Worker on <code>env</code> under the binding name. For reference, see <a href="https://developers.cloudflare.com/workers/wrangler/configuration/#environment-variables">https://developers.cloudflare.com/workers/wrangler/configuration/#environment-variables</a>
+A text <a href="https://developers.cloudflare.com/workers/configuration/environment-variables/">environment variable</a>.
 
 </details>
 

@@ -568,7 +568,10 @@ The page also has the [collation health check](#collation-health-check), the
 [planner statistics check](#planner-statistics-check), the
 [pending migrations check](#pending-migrations-check), and the loose foreign keys backlog check.
 The loose foreign keys backlog check finds a backlog of loose foreign key cleanup, which can break
-migrations that expect the cleanup to be complete. To run the collation health check or the loose
+migrations that expect the cleanup to be complete. The check warns when the record that cleanup
+processes next for a table is more than a day old. The check does not read the age of records that
+cleanup rescheduled, which the  column counts, so a
+rescheduled record can be older than the age shown. To run the collation health check or the loose
 foreign keys backlog check, select the run button for the check. Selecting the run button schedules
 a background job that reports information from the check to the page.
 

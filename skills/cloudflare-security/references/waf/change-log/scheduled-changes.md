@@ -19,15 +19,8 @@ image: https://developers.cloudflare.com/waf/change-log/scheduled-changes/og.png
 
 [Subscribe to RSS](https://developers.cloudflare.com/changelog/rss/waf.xml)
 
-## 2026-12-01
 
-
-**WAF Release - Scheduled changes for 2026-12-08**
-
-| Announcement Date | Release Date | Release Behavior | Legacy Rule ID | Rule ID | Description | Comments |
-| --- | --- | --- | --- | --- | --- | --- |
-| 2026-12-01 | 2026-12-08 | Log | N/A | ...c85ea8a1 | Microsoft ASP.NET - Deserialization - CVE: [CVE-2026-131914 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-131914) | This is a new detection. |
-| 2026-12-01 | 2026-12-08 | Log | N/A | ...6f1885f2 | Atlassian - Arbitrary File Access - CVE: [CVE-2026-21589 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-21589) - Beta | This rule will be merged into the original rule "Atlassian - Arbitrary File Access - CVE: [CVE-2026-21589 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-21589)" (ID: ...e919cd31). |
+There are no scheduled entries at this time.
 
 For other WAF updates, refer to the [changelog](https://developers.cloudflare.com/waf/change-log/changelog/).
 

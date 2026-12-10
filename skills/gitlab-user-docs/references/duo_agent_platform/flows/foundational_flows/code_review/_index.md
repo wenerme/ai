@@ -45,7 +45,7 @@ This flow:
 ## Prerequisites
 
 - Meet the [prerequisites for the GitLab Duo Agent Platform](../../../_index.md#prerequisites).
-- Turn on **Allow foundational flows** and **Code Review** [for the top-level group](../_index.md#turn-foundational-flows-on-or-off).
+- Turn on  and select  under  [for the top-level group](../_index.md#turn-foundational-flows-on-or-off).
 - Have the Developer, Maintainer, or Owner role for the project.
 - If you belong to multiple GitLab Duo namespaces, [set a default GitLab Duo namespace](../../../../profile/preferences.md#set-a-default-gitlab-duo-namespace).
 - [Configure your own runners](../../execution/_index.md#configure-runners-to-execute-flows) with the `gitlab--duo` tag and

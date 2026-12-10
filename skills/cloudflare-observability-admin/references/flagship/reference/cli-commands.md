@@ -80,7 +80,7 @@ export default defineConfig({
 worker: {
 	name: "my-worker",
 	// Set this to today's date
-	compatibilityDate: "2026-12-08",
+	compatibilityDate: "2026-12-09",
 	entrypoint,
 	env: {
 		FLAGS: bindings.flagship(),
@@ -1346,14 +1346,14 @@ cf flagship apps flags create <app-id> [options]
 - `--key` `string` required
 
   Unique identifier for the flag within an app. Used in all evaluation and SDK calls.
-- `--metadata` `string` Key-value metadata associated with the flag. `null` or an empty object clears existing metadata; omission semantics depend on the endpoint (PUT clears it, PATCH preserves it). Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": (boolean | string | number)}.
+- `--metadata` `string` Key-value metadata associated with the flag. `null` or an empty object clears existing metadata; omission semantics depend on the endpoint (PUT clears it, PATCH preserves it). Provide as a JSON object. Shape: {"\<key>": (boolean | string | number)}.
 - `--rules` `string` required
 
-  Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"conditions": \[{...}], "priority": number, "serve\_variation": string, "rollout"?: {...}}]. ? marks optional keys.
+  Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. Provide as a JSON array of objects. Shape: \[{"conditions": \[{...}], "priority": number, "serve\_variation": string, "rollout"?: {...}}]. ? marks optional keys.
 - `--type` `"boolean" | "string" | "number" | "json"` Deprecated compatibility field. Omit it; the API ignores this value and infers the type from the flag's variations.
 - `--variations` `string` required
 
-  Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB. Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": (string | number | boolean | ...more)}.
+  Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB. Provide as a JSON object. Shape: {"\<key>": (string | number | boolean | ...more)}.
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -1391,7 +1391,7 @@ cf flagship apps flags evaluate <app-id> [options]
 - `<APP-ID>` `string` required
 
   Flagship app ID returned when the app was created.
-- `--context` `string` Evaluation attributes keyed by name. Values may be any JSON value; the context supports up to 100 entries, nesting depth of 10, 10,000 values, and 32 KB. Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": (string | number | boolean | ...more)}.
+- `--context` `string` Evaluation attributes keyed by name. Values may be any JSON value; the context supports up to 100 entries, nesting depth of 10, 10,000 values, and 32 KB. Provide as a JSON object. Shape: {"\<key>": (string | number | boolean | ...more)}.
 - `--flag-key` `string` required
 
   Key of the flag to evaluate within the app.
@@ -1452,7 +1452,7 @@ cf flagship apps flags patch <flag-key> [options]
 - `--default-variation` `string` Variation the API serves when the flag is off, or when it's on but no rule matches the context. Must be a key in `variations`.
 - `--description` `string` Optional operator-facing description. It does not affect flag evaluation.
 - `--enabled` `boolean` When false, the flag bypasses all rules and always serves `default_variation`.
-- `--metadata` `string` Key-value metadata associated with the flag. `null` or an empty object clears existing metadata; omission semantics depend on the endpoint (PUT clears it, PATCH preserves it). Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": (boolean | string | number)}.
+- `--metadata` `string` Key-value metadata associated with the flag. `null` or an empty object clears existing metadata; omission semantics depend on the endpoint (PUT clears it, PATCH preserves it). Provide as a JSON object. Shape: {"\<key>": (boolean | string | number)}.
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -1482,14 +1482,14 @@ cf flagship apps flags update <flag-key> [options]
 - `--key` `string` required
 
   Unique identifier for the flag within an app. Used in all evaluation and SDK calls.
-- `--metadata` `string` Key-value metadata associated with the flag. `null` or an empty object clears existing metadata; omission semantics depend on the endpoint (PUT clears it, PATCH preserves it). Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": (boolean | string | number)}.
+- `--metadata` `string` Key-value metadata associated with the flag. `null` or an empty object clears existing metadata; omission semantics depend on the endpoint (PUT clears it, PATCH preserves it). Provide as a JSON object. Shape: {"\<key>": (boolean | string | number)}.
 - `--rules` `string` required
 
-  Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"conditions": \[{...}], "priority": number, "serve\_variation": string, "rollout"?: {...}}]. ? marks optional keys.
+  Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`. Provide as a JSON array of objects. Shape: \[{"conditions": \[{...}], "priority": number, "serve\_variation": string, "rollout"?: {...}}]. ? marks optional keys.
 - `--type` `"boolean" | "string" | "number" | "json"` Deprecated compatibility field. Omit it; the API ignores this value and infers the type from the flag's variations.
 - `--variations` `string` required
 
-  Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB. Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": (string | number | boolean | ...more)}.
+  Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB. Provide as a JSON object. Shape: {"\<key>": (string | number | boolean | ...more)}.
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing

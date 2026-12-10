@@ -75,7 +75,7 @@ Prerequisites:
 - The Owner role for the top-level group, and the Maintainer or Owner role for the
   project.
 - The [prerequisites for the GitLab Duo Agent Platform](../../../duo_agent_platform/_index.md#prerequisites).
-- **Allow flow execution**, **Allow foundational flows**, and **Recommend Reviewers** on
+-  turned on and  selected under
   [for the top-level group](../../../duo_agent_platform/flows/foundational_flows/_index.md#turn-foundational-flows-on-or-off).
 
 For a click-through demo, see [Recommend Reviewers Flow](https://click-through-demo-generator-v-2-d63870.gitlab.io/demos/recommended-reviewer-flow/).

@@ -48,7 +48,7 @@ You can enable payload logging for any Allow or Block HTTP policy that uses the 
 3. In the policy builder, scroll down to **Configure policy settings** and turn on **Log the payload of matched rules**.
 4. Select **Save**.
 
-The Gateway rule create help in `cf` v1.0.0-rc.7 exposes `--rule-settings-payload-log-enabled` for DLP payload logging. The DLP Profile traffic expression and end-to-end policy behavior have not been live-tested; use the dashboard workflow unless you have verified the expression and rule behavior in a safe test environment.
+The Gateway rule create help in `cf` exposes `--rule-settings-payload-log-enabled` for DLP payload logging. The DLP Profile traffic expression and end-to-end policy behavior have not been live-tested; use the dashboard workflow unless you have verified the expression and rule behavior in a safe test environment.
 
 Data Loss Prevention will now store a portion of the payload for HTTP requests that match this policy.
 
@@ -104,7 +104,7 @@ You can enable AI prompt content logging for any Allow or Block HTTP policy that
 3. In the policy builder, scroll down to **Configure policy settings** and turn on **Capture generative AI prompt content in logs**.
 4. Select **Save**.
 
-The Gateway rule create help in `cf` v1.0.0-rc.7 does not show a dedicated option for AI prompt content capture. Use the dashboard workflow; do not treat the payload-logging option as an equivalent.
+The Gateway rule create help in `cf` does not show a dedicated option for AI prompt content capture. Use the dashboard workflow; do not treat the payload-logging option as an equivalent.
 
 Data Loss Prevention will now store the user prompt and AI model response for requests that match this policy.
 
@@ -144,7 +144,7 @@ To set up the DLP Forensic Copy Logpush job:
 8. Select a storage destination. Gateway will list any configured Logpush jobs or integrations that can receive HTTP requests.
 9. Select **Save policy**.
 
-The Gateway rule create help in `cf` v1.0.0-rc.7 exposes `--rule-settings-forensic-copy-enabled` for sending copies to storage. The Logpush destination and end-to-end delivery workflow have not been live-tested, so use the dashboard instructions for setup.
+The Gateway rule create help in `cf` exposes `--rule-settings-forensic-copy-enabled` for sending copies to storage. The Logpush destination and end-to-end delivery workflow have not been live-tested, so use the dashboard instructions for setup.
 
 DLP will now send a copy of HTTP requests that match this policy to your Logpush destination.
 
@@ -159,5 +159,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-policies/logging-options/#page","headline":"Logging options","description":"Logging options in Cloudflare One.","url":"https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-policies/logging-options/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-policies/logging-options/og.png?v=46baf0506105b9b7","dateModified":"2026-12-04","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Logging"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-policies/logging-options/#page","headline":"Logging options","description":"Logging options in Cloudflare One.","url":"https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-policies/logging-options/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/data-loss-prevention/dlp-policies/logging-options/og.png?v=46baf0506105b9b7","dateModified":"2026-12-09","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Logging"]}
 ```

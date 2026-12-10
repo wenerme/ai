@@ -114,7 +114,7 @@ cf zero-trust casb integrations create [options]
 - `--auth-method` `string` Authentication method slug (uses default if omitted).
 - `--credentials` `string` required
 
-  Credentials for the integration. Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": unknown}.
+  Credentials for the integration. Provide as a JSON object. Shape: {"\<key>": unknown}.
 - `--dlp-profiles` `string` List of DLP profile IDs to associate.
 - `--name` `string` required
 
@@ -226,7 +226,7 @@ cf zero-trust casb integrations update <id> [options]
   Integration ID.
 - `--integration-config-gitlab-group-ids` `string` Selected top-level GitLab group IDs as string-encoded positive integers.
 - `--integration-config-gitlab-project-ids` `string` Selected GitLab project IDs as string-encoded positive integers.
-- `--credentials` `string` Partial credential fields to merge with existing. Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": unknown}.
+- `--credentials` `string` Partial credential fields to merge with existing. Provide as a JSON object. Shape: {"\<key>": unknown}.
 - `--dlp-profiles` `string` List of DLP profile IDs to associate with the integration.
 - `--name` `string` Name of the integration.
 - `--permissions` `string` List of permission scopes granted to the integration.
@@ -253,7 +253,7 @@ cf zero-trust casb findings export [options]
 - `--integration-id` `string` Filter by multiple integration IDs.
 - `--max-affliction-date` `string` Filter to view findings that occurred on or before the affliction date. Can be a date-time in ISO 8601 format or an epoch timestamp.
 - `--min-affliction-date` `string` Filter to view findings that occurred on or after the affliction date. Can be a date-time in ISO 8601 format or an epoch timestamp.
-- `--orders` `string` Which fields to use when ordering the findings. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"direction": "asc" | "desc", "name": "instance\_count" | "finding.name" | "integration.name" | ...more}].
+- `--orders` `string` Which fields to use when ordering the findings. Provide as a JSON array of objects. Shape: \[{"direction": "asc" | "desc", "name": "instance\_count" | "finding.name" | "integration.name" | ...more}].
 - `--product` `"SaaS" | "Cloud"` Filter by finding's category product.
 - `--search` `string` A search term.
 - `--severities` `string` Filter by severity levels.
@@ -327,7 +327,7 @@ cf zero-trust casb findings instances export <finding-namespace-id> [options]
 - `--archived` `boolean` Filter for archived status.
 - `--max-affliction-date` `string` Filter to view findings that occurred on or before the affliction date. Can be a date-time in ISO 8601 format or an epoch timestamp.
 - `--min-affliction-date` `string` Filter to view findings that occurred on or after the affliction date. Can be a date-time in ISO 8601 format or an epoch timestamp.
-- `--orders` `string` Ordering specifications for the export. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"direction": "asc" | "desc", "name": "asset.name" | "affliction\_date"}].
+- `--orders` `string` Ordering specifications for the export. Provide as a JSON array of objects. Shape: \[{"direction": "asc" | "desc", "name": "asset.name" | "affliction\_date"}].
 - `--search` `string` A search term.
 - `--dry-run` `boolean` default: false
 
@@ -491,11 +491,11 @@ cf zero-trust casb content export [options]
 - `--dlp-profile-id` `string` Filter by DLP profile IDs.
 - `--dlp-profile-information` `string` required
 
-  DLP profile metadata for the export. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"entries": \[{...}], "id": string, "name": string}].
+  DLP profile metadata for the export. Provide as a JSON array of objects. Shape: \[{"entries": \[{...}], "id": string, "name": string}].
 - `--integration-id` `string` Filter by integration IDs.
 - `--max-affliction-date` `string` Filter to view content flagged on or before this date.
 - `--min-affliction-date` `string` Filter to view content flagged on or after this date.
-- `--orders` `string` Ordering specifications for the export. Provide as a JSON array of objects or @path/to/file.json. Shape: \[({"direction": "asc" | "desc", "name": string} & {"name": "asset\_name" | "dlp\_profile\_count" | "integration\_name" | ...more})].
+- `--orders` `string` Ordering specifications for the export. Provide as a JSON array of objects. Shape: \[({"direction": "asc" | "desc", "name": string} & {"name": "asset\_name" | "dlp\_profile\_count" | "integration\_name" | ...more})].
 - `--search` `string` Search term to filter content.
 - `--vendors` `string` Filter by vendor types.
 - `--dry-run` `boolean` default: false
@@ -742,8 +742,8 @@ Creates a new policy configuration that defines automated actions to be executed
 cf zero-trust casb policies create [options]
 ```
 
-- `--actions-remediation-types` `string` Remediation actions to execute (at most one). Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"remediation\_type\_id": string}].
-- `--actions-webhook-configs` `string` Webhook actions to execute. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"webhook\_config\_id": string}].
+- `--actions-remediation-types` `string` Remediation actions to execute (at most one). Provide as a JSON array of objects. Shape: \[{"remediation\_type\_id": string}].
+- `--actions-webhook-configs` `string` Webhook actions to execute. Provide as a JSON array of objects. Shape: \[{"webhook\_config\_id": string}].
 - `--applies-to-all-integrations` `boolean` required
 
   When true, the policy applies to all integrations for the account. When false, integration\_ids must be provided.
@@ -820,8 +820,8 @@ cf zero-trust casb policies update <policy-id> [options]
 - `<POLICY-ID>` `string` required
 
   Policy configuration ID
-- `--actions-remediation-types` `string` Remediation actions to execute (at most one). Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"remediation\_type\_id": string}].
-- `--actions-webhook-configs` `string` Webhook actions to execute. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"webhook\_config\_id": string}].
+- `--actions-remediation-types` `string` Remediation actions to execute (at most one). Provide as a JSON array of objects. Shape: \[{"remediation\_type\_id": string}].
+- `--actions-webhook-configs` `string` Webhook actions to execute. Provide as a JSON array of objects. Shape: \[{"webhook\_config\_id": string}].
 - `--applies-to-all-integrations` `boolean` required
 
   When true, the policy applies to all integrations for the account. When false, integration\_ids must be provided.
@@ -856,7 +856,7 @@ cf zero-trust casb webhooks create [options]
 - `--destination-url` `string` required
 
   Target URL for the webhook configuration. Where resulting data will be sent.
-- `--headers` `string` List of custom headers to include in webhook requests. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"key": string, "value"?: (string | null)}]. ? marks optional keys.
+- `--headers` `string` List of custom headers to include in webhook requests. Provide as a JSON array of objects. Shape: \[{"key": string, "value"?: (string | null)}]. ? marks optional keys.
 - `--label` `string` required
 
   Account-specified display label for the webhook configuration.
@@ -901,7 +901,7 @@ cf zero-trust casb webhooks evaluate [options]
 - `--destination-url` `string` required
 
   Target URL to send the test webhook event to.
-- `--headers` `string` List of custom headers to include in the test webhook request. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"key": string, "value"?: (string | null)}]. ? marks optional keys.
+- `--headers` `string` List of custom headers to include in the test webhook request. Provide as a JSON array of objects. Shape: \[{"key": string, "value"?: (string | null)}]. ? marks optional keys.
 - `--signing-secret` `string` Secret key used for HMAC signing when authentication\_type is "HMAC-Signing".
 - `--dry-run` `boolean` default: false
 
@@ -986,7 +986,7 @@ cf zero-trust casb webhooks update <webhook-id> [options]
 - `--destination-url` `string` required
 
   Target URL for the webhook configuration. Where resulting data will be sent.
-- `--headers` `string` List of custom headers to include in webhook requests. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"key": string, "value"?: (string | null)}]. ? marks optional keys.
+- `--headers` `string` List of custom headers to include in webhook requests. Provide as a JSON array of objects. Shape: \[{"key": string, "value"?: (string | null)}]. ? marks optional keys.
 - `--label` `string` required
 
   Account-specified display label for the webhook configuration.
@@ -1033,7 +1033,7 @@ cf zero-trust casb remediations jobs export [options]
 - `--integration-id` `string` Filter by multiple integration IDs.
 - `--max-updated-at` `string` Filter to view remediation jobs updated on or before this datetime. Can be a date-time in ISO 8601 format or an epoch timestamp.
 - `--min-updated-at` `string` Filter to view remediation jobs updated on or after this datetime. Can be a date-time in ISO 8601 format or an epoch timestamp.
-- `--orders` `string` Ordering specifications for the export. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"direction": "asc" | "desc", "name": "asset\_name" | "finding\_type\_name" | "integration\_name" | ...more}].
+- `--orders` `string` Ordering specifications for the export. Provide as a JSON array of objects. Shape: \[{"direction": "asc" | "desc", "name": "asset\_name" | "finding\_type\_name" | "integration\_name" | ...more}].
 - `--search` `string` A search term.
 - `--status` `string` Filter by remediation job status.
 - `--dry-run` `boolean` default: false

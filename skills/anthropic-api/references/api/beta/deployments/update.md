@@ -121,6 +121,8 @@ Update Deployment
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
@@ -204,6 +206,22 @@ Update Deployment
       The specific `agent` version to use. Omit to use the latest version. Must be at least 1 if specified.
 
       format: int32
+
+- `async_tools: optional BetaManagedAgentsSessionAsyncToolsParams`
+
+  Whether the agent in future sessions can keep working and respond to messages while its tool calls run. With `enabled`, the request gets a 400 if a model that the agent can use does not support async tools. Omit to preserve; cannot be null. Applies from the next run.
+
+  - `BetaManagedAgentsSessionAsyncToolsEnabledParams object`
+
+    The agent can keep working while its tool calls run.
+
+    - `type: "enabled"`
+
+  - `BetaManagedAgentsSessionAsyncToolsDisabledParams object`
+
+    The agent waits for the results of its tool calls before resuming work.
+
+    - `type: "disabled"`
 
 - `budget: optional BetaManagedAgentsBudgetLimit or null`
 
@@ -614,6 +632,22 @@ Update Deployment
     Time the deployment was archived. Null if not archived.
 
     format: date-time
+
+  - `async_tools: BetaManagedAgentsSessionAsyncTools`
+
+    Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment.
+
+    - `BetaManagedAgentsSessionAsyncToolsEnabled object`
+
+      The agent can keep working while its tool calls run.
+
+      - `type: "enabled"`
+
+    - `BetaManagedAgentsSessionAsyncToolsDisabled object`
+
+      The agent waits for the results of its tool calls before resuming work.
+
+      - `type: "disabled"`
 
   - `created_at: string`
 
@@ -1135,6 +1169,9 @@ curl https://api.anthropic.com/v1/deployments/$DEPLOYMENT_ID \
     "version": 1
   },
   "archived_at": null,
+  "async_tools": {
+    "type": "disabled"
+  },
   "created_at": "2026-03-15T10:00:00Z",
   "description": "Compiles yesterday's orders into a report every weekday morning.",
   "environment_id": "env_011CZkZ9X2dpNyB7HsEFoRfW",

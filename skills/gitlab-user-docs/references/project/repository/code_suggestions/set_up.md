@@ -6,7 +6,8 @@ GitLab Duo Code Suggestions is available for use through an editor extension in 
 
 ## Prerequisites
 
-- GitLab Duo Core [turned on](../../../gitlab_duo/turn_on_off.md#turn-gitlab-duo-core-on-or-off).
+- GitLab Duo Core [turned on](../../../gitlab_duo/turn_on_off.md#turn-gitlab-duo-core-on-or-off) for the instance,
+  or  turned on for the top-level group.
 - Code Suggestions [turned on](../../../gitlab_duo/turn_on_off.md#turn-code-suggestions-on-or-off) for the group or instance.
 - A [supported language and IDE](supported_extensions.md).
 - A [default GitLab Duo namespace](../../../profile/preferences.md#namespace-resolution-in-your-local-environment)

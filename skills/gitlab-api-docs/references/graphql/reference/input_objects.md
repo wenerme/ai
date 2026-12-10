@@ -2007,6 +2007,14 @@ Date relative to today, in the instance time zone.
 | `linkType` | [`MergeRequestWorkItemLinkType`](enums.md#mergerequestworkitemlinktype) | Type of link. Defaults to `RELATED`. |
 | `mergeRequestIds` | [`[MergeRequestID!]!`](scalars.md#mergerequestid) | Global IDs of the merge requests to link. Maximum number of IDs you can provide: 100. |
 
+## `WorkItemWidgetEscalationStatusInput`
+
+### `WorkItemWidgetEscalationStatusInput` arguments {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `escalationStatus` | [`IssueEscalationStatus!`](enums.md#issueescalationstatus) | Escalation status of the work item. |
+
 ## `WorkItemWidgetHealthStatusInput`
 
 ### `WorkItemWidgetHealthStatusInput` arguments {.no_toc}

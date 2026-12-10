@@ -10,10 +10,12 @@ A specific step in a work item's workflow ('In progress', 'Done', 'Won't do') th
 - Status for epics [introduced](https://gitlab.com/groups/gitlab-org/-/work_items/17709) in GitLab 19.5 [with a feature flag](../../administration/feature_flags/_index.md) named `work_item_status_for_epics`. Disabled by default.
 - Status for tickets [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/580398) in GitLab 19.6 [with a feature flag](../../administration/feature_flags/_index.md) named
   `work_item_ticket_migration`. Enabled by default.
+- Status for tickets [generally available](https://gitlab.com/groups/gitlab-org/-/work_items/10772) in GitLab 19.7.
+  Feature flag `work_item_ticket_migration` removed.
 - Status for epics [enabled on GitLab.com, GitLab Self-Managed, and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/work_items/632788) in GitLab 19.7.
 
 > [!flag]
-> The availability of status for epics and tickets is controlled by a feature flag.
+> The availability of status for epics is controlled by a feature flag.
 > For more information, see the history.
 
 Work item status represents a specific step in a work item's workflow, such as **In progress**, **Done**, or **Won't do**.

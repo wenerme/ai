@@ -38,7 +38,8 @@ Use GitLab Duo Code Suggestions to write code more efficiently by using generati
 
 ## Prerequisites
 
-- [GitLab Duo Core is on](../../../gitlab_duo/turn_on_off.md#turn-gitlab-duo-core-on-or-off).
+- [GitLab Duo Core is on](../../../gitlab_duo/turn_on_off.md#turn-gitlab-duo-core-on-or-off) for the instance,
+  or  is on for the top-level group.
 - [Code Suggestions is set up](set_up.md) in your IDE.
 - You have a [default GitLab Duo namespace](../../../profile/preferences.md#namespace-resolution-in-your-local-environment)
   set, or have a project open that has GitLab Duo access.
