@@ -9,6 +9,8 @@
 You can use secrets stored in [AWS Secrets Manager](https://aws.amazon.com/secrets-manager/)
 in your GitLab CI/CD pipelines.
 
+Values retrieved with [`secrets:`](../yaml/_index.md#secrets) are [masked in job logs](_index.md#masking-in-job-logs).
+
 Prerequisites:
 
 - Have access to AWS Secrets Manager in your AWS account.
@@ -132,6 +134,10 @@ api-deployment:
     - echo "Using full secret..."
     - curl --header "Authorization: Bearer $(cat $FULL_SECRET | jq --raw-output '.api_key')" https://api.example.com/status
 ```
+
+In this example, only the full `FULL_SECRET` document is masked in the job log.
+The `api_key` value that `jq` extracts from it is not masked.
+To mask a single key, retrieve it with `#` or `field:`, like `API_KEY`.
 
 ## Secret versioning
 

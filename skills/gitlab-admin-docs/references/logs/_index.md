@@ -209,8 +209,8 @@ seconds:
 - `queue_duration_s`: Total time the request was queued inside GitLab Workhorse
 - `view_duration_s`: Total time inside the Rails views
 - `db_duration_s`: Total time to retrieve data from PostgreSQL
-- `db_write_bytes`: Approximate bytes sent to PostgreSQL in write statements
-- `db_<database>_write_bytes`: Approximate bytes sent to a database, such as `main` or `ci`, in write statements
+- `db_write_payload_bytes`: Approximate size of the write statements sent to PostgreSQL
+- `db_<database>_write_payload_bytes`: Approximate size of the write statements sent to a database, such as `main` or `ci`
 - `cpu_s`: Total time spent on CPU
 - `gitaly_duration_s`: Total time by Gitaly calls
 - `gitaly_calls`: Total number of calls made to Gitaly
@@ -229,16 +229,27 @@ seconds:
 - `pid`: The worker's Linux process ID (changes when workers restart)
 - `worker_id`: The worker's logical ID (does not change when workers restart)
 
-[In GitLab 19.6 and later](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269663),
-the `db_write_bytes` fields add up the size of the SQL text and the bind values of every statement
-that is not a plain `SELECT`, such as `INSERT`, `UPDATE`, `DELETE`, and `SELECT ... FOR UPDATE`.
-They show how much data a request or a Sidekiq job sent to PostgreSQL, not how much PostgreSQL
-wrote to disk: an `UPDATE` that changes many rows can be a short statement.
-A request or job that ran no such statements has no `db_write_bytes` fields.
+[In GitLab 19.7 and later](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269663),
+the `db_write_payload_bytes` and `db_<database>_write_payload_bytes` fields show approximately
+how much data a request or a Sidekiq job sent to PostgreSQL in write statements.
+A write statement is any statement that is not a plain `SELECT`, such as `INSERT`, `UPDATE`,
+`DELETE`, and `SELECT ... FOR UPDATE`.
+
+To calculate these fields, GitLab measures each write statement as follows:
+
+- The size of the SQL text and the bind values counts.
+- The comment that GitLab adds to each query does not count.
+- A binary value that is written into the SQL text, instead of sent as a bind value,
+  counts at about twice its raw size.
+
+These fields do not measure write load.
+For example, an `UPDATE` that changes many rows can be a short statement.
+
+A request or job that ran no write statements has none of these fields.
 
 > [!flag]
-> The availability of the `db_write_bytes` fields is controlled by the `log_db_write_bytes`
-> feature flag. This flag is disabled by default.
+> The availability of the `db_write_payload_bytes` and `db_<database>_write_payload_bytes` fields
+> is controlled by the `log_db_write_bytes` feature flag. This flag is disabled by default.
 
 User clone and fetch activity using HTTP transport appears in the log as `action: git_upload_pack`.
 

@@ -72,7 +72,7 @@ The local simulator is available through `cf dev`, `wrangler dev`, the Cloudflar
    		name: "artifacts-worker",
    		entrypoint,
    		// Set this to today's date
-   		compatibilityDate: "2026-12-09",
+   		compatibilityDate: "2026-12-10",
    		env: {
    			ARTIFACTS: bindings.artifacts({ namespace: "default" }),
    		},
@@ -88,7 +88,7 @@ The local simulator is available through `cf dev`, `wrangler dev`, the Cloudflar
      "name": "artifacts-worker",
      "main": "src/index.ts",
      // Set this to today's date
-     "compatibility_date": "2026-12-09",
+     "compatibility_date": "2026-12-10",
      "artifacts": [
        {
          "binding": "ARTIFACTS",
@@ -102,7 +102,7 @@ The local simulator is available through `cf dev`, `wrangler dev`, the Cloudflar
    name = "artifacts-worker"
    main = "src/index.ts"
    # Set this to today's date
-   compatibility_date = "2026-12-09"
+   compatibility_date = "2026-12-10"
 
    [[artifacts]]
    binding = "ARTIFACTS"
@@ -150,15 +150,15 @@ The dev server prints each namespace's Git remote prefix at startup. The port is
 Local namespaces publish [Artifacts events](https://developers.cloudflare.com/artifacts/guides/event-subscriptions/) as you work, so you can build and test event-driven Workflows before you deploy. For example:
 
 - Set up a repo when it is created, imported, or forked
+- Run a build, test, or review Workflow when code is pushed, cloned, or fetched
 - Clean up related data when a repo is deleted
 - Audit when repo tokens are created or revoked
 
 Locally, Artifacts publishes these events:
 
 - **Repo lifecycle** — `cf.artifacts.repo.created`, `cf.artifacts.repo.imported`, `cf.artifacts.repo.forked`, and `cf.artifacts.repo.deleted`.
+- **Git operations** — `cf.artifacts.repo.pushed`, `cf.artifacts.repo.cloned`, and `cf.artifacts.repo.fetched`.
 - **Repo tokens** — `cf.artifacts.repo.token.created` and `cf.artifacts.repo.token.revoked`. Creating, importing, or forking a repo also publishes `cf.artifacts.repo.token.created` for the repo's initial token.
-
-Push, clone, and fetch events are not published locally yet. A Workflow that [builds and deploys on push](https://developers.cloudflare.com/artifacts/guides/build-and-deploy-on-push/) does not start in local development.
 
 Cloudflare Vite plugin 1.x does not start Workflows from local events yet.
 
@@ -201,7 +201,7 @@ export default defineConfig({
   	name: "artifacts-worker",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-09",
+  	compatibilityDate: "2026-12-10",
   	env: {
   		ARTIFACTS: bindings.artifacts({ namespace: "default" }),
   	},
@@ -227,7 +227,7 @@ Wrangler
 	"name": "artifacts-worker",
 	"main": "src/index.ts",
 	// Set this to today's date
-	"compatibility_date": "2026-12-09",
+	"compatibility_date": "2026-12-10",
 	"artifacts": [{ "binding": "ARTIFACTS", "namespace": "default" }],
 	"workflows": [
 		{
@@ -252,7 +252,7 @@ Wrangler
 name = "artifacts-worker"
 main = "src/index.ts"
 # Set this to today's date
-compatibility_date = "2026-12-09"
+compatibility_date = "2026-12-10"
 
 [[artifacts]]
 binding = "ARTIFACTS"
@@ -352,5 +352,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/artifacts/guides/local-development/#page","headline":"Local development","description":"Use the local Artifacts binding with Cloudflare CLI (cf), Wrangler, Vite, or Workers Vitest without accessing your deployed repositories.","url":"https://developers.cloudflare.com/artifacts/guides/local-development/","inLanguage":"en","image":"https://developers.cloudflare.com/artifacts/guides/local-development/og.png?v=2387a9a4a53aca77","dateModified":"2026-12-09","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/artifacts/guides/local-development/#page","headline":"Local development","description":"Use the local Artifacts binding with Cloudflare CLI (cf), Wrangler, Vite, or Workers Vitest without accessing your deployed repositories.","url":"https://developers.cloudflare.com/artifacts/guides/local-development/","inLanguage":"en","image":"https://developers.cloudflare.com/artifacts/guides/local-development/og.png?v=2387a9a4a53aca77","dateModified":"2026-12-10","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

@@ -102,7 +102,7 @@ keywords: Ultralytics, YOLO, Comet, callbacks, logging, machine learning, monito
 
 <hr>
 
-## ::: ultralytics.utils.callbacks.comet.on_pretrain_routine_start
+## ::: ultralytics.utils.callbacks.comet.on_pretrain_routine_end
 
 <hr>
 

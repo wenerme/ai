@@ -38,6 +38,7 @@ See [Creating Go Actions](https://blog.gitea.com/creating-go-actions/).
 - Arrays of labels: `runs-on: [linux, self-hosted]`
 - String expressions: `runs-on: ${{ github.event_name == 'push' && 'ubuntu-latest' || 'self-hosted' }}`
 - Arrays containing expressions: `runs-on: [linux, "${{ github.event_name == 'push' && 'ubuntu-latest' || 'self-hosted' }}"]`
+- [Runner groups](runner-groups.md), alone or with labels: `runs-on: {group: gpu, labels: linux}`
 
 ## Missing features
 

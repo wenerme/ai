@@ -69,6 +69,34 @@ The tab displays a list of agent sessions. Each row shows:
 - The agent that ran the session.
 - The user who triggered the session.
 - The project the session ran in.
+- The GitLab Credits the session used, in the  column.
+
+### Session usage
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/270269) in GitLab 19.7 [with a feature flag](../../administration/feature_flags/_index.md) named `ai_governance_session_usage`. Disabled by default.
+
+> [!flag]
+> The availability of this feature is controlled by a feature flag.
+> For more information, see the history.
+
+The  column and the session details panel show how many
+[GitLab Credits](../../subscriptions/gitlab_credits.md) a session used.
+Use the credit values to see which agent sessions cost the most.
+
+Usage shows only for GitLab Duo Agent Platform sessions.
+Sessions without reported usage show a dash instead.
+To see why, hover over or focus the dash.
+The most common reasons are:
+
+- The agent doesn't use GitLab Credits, such as Claude Code or Cursor connected with the GitLab CLI.
+- The session ran an external agent through the GitLab Duo Agent Platform.
+  GitLab bills these sessions to the user and does not record their credits per session.
+- Billing hasn't reported the session yet.
+  Usage updates about every six hours.
+- The session used promotional or beta credits, which aren't billed per session.
+
+On GitLab Self-Managed and GitLab Dedicated, usage requires
+[ClickHouse for analytics](../../integration/clickhouse.md#enable-clickhouse-for-analytics).
 
 ## Filter sessions
 

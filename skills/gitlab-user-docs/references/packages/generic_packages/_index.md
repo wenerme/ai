@@ -492,27 +492,27 @@ To verify checksums, you can either:
 
 ### Get checksums from response headers
 
+- `X-Checksum-SHA256` header in redirect responses [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279663) in GitLab 19.7.
+
 When you download files, you can get the SHA256 checksum in the `X-Checksum-SHA256` response header.
 
-Prerequisites:
+When object storage direct download is enabled, GitLab redirects the download to the object storage provider.
+The `X-Checksum-SHA256` header is in the redirect response from GitLab, and not in the response from the object storage provider.
+The following example follows the redirect and writes the headers of both responses to `headers.txt`.
 
-To get checksums in response headers, you must either:
-
-- Disable object storage so files are stored locally.
-- Enable object storage, but disable direct download (files are served through GitLab Workhorse).
-  When object storage direct download is enabled, files are redirected to the object storage provider,
-  and custom headers like `X-Checksum-SHA256` cannot be included in the redirect response.
+The example uses HTTP Basic authentication, because curl sends `--user` credentials only to the original host.
+A custom header such as `PRIVATE-TOKEN` is also sent to the object storage provider when curl follows the redirect.
 
 ```shell
 # Download a file and get the checksum from the response header
-curl --header "PRIVATE-TOKEN: <access_token>" \
+curl --user "<username>:<access_token>" \
      --location \
      --output file.txt \
      --dump-header headers.txt \
      --url "https://gitlab.example.com/api/v4/projects/1/packages/generic/my_package/0.0.1/file.txt"
 
 # Extract the checksum from the response header
-CHECKSUM=$(grep "X-Checksum-SHA256:" headers.txt | cut -d' ' -f2 | tr -d '\r')
+CHECKSUM=$(grep -i "X-Checksum-SHA256:" headers.txt | cut -d' ' -f2 | tr -d '\r')
 echo "Expected checksum: $CHECKSUM"
 
 # Verify the downloaded file
@@ -544,29 +544,20 @@ curl --header "PRIVATE-TOKEN: <access_token>" \
 
 You can integrate checksum verification into your CI/CD pipelines.
 
-Prerequisites:
-
-To verify checksums in CI/CD pipelines, you must either:
-
-- Disable object storage so files are stored locally.
-- Enable object storage, but disable direct download (files are served through GitLab Workhorse).
-  When object storage direct download is enabled, files are redirected to the object storage provider,
-  and custom headers like `X-Checksum-SHA256` cannot be included in the redirect response.
-
 ```yaml
 verify_download:
   stage: test
   script:
     - |
       # Download file and get checksum from header
-      curl --header "JOB-TOKEN: ${CI_JOB_TOKEN}" \
+      curl --user "gitlab-ci-token:${CI_JOB_TOKEN}" \
            --location \
            --output file.txt \
            --dump-header headers.txt \
            "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/my_package/${CI_COMMIT_TAG}/file.txt"
 
       # Extract checksum from response header
-      EXPECTED_CHECKSUM=$(grep "X-Checksum-SHA256:" headers.txt | cut -d' ' -f2 | tr -d '\r')
+      EXPECTED_CHECKSUM=$(grep -i "X-Checksum-SHA256:" headers.txt | cut -d' ' -f2 | tr -d '\r')
 
       # Calculate actual checksum
       ACTUAL_CHECKSUM=$(sha256sum file.txt | cut -d' ' -f1)

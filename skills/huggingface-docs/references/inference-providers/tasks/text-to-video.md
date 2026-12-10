@@ -2,6 +2,9 @@
 
 ## Text to Video
 
+> [!TIP]
+> Looking for a walkthrough with SDK examples and parameter guidance? See the [Text to Video guide](../guides/text-to-video).
+
 Generate a video based on a given text prompt.
 
 > [!TIP]

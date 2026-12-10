@@ -221,6 +221,33 @@ To promote the secondary site:
 
    If successful, the secondary site is now promoted to the primary site.
 
+1. On the promoted site, remove the tracking database configuration:
+
+   1. In `/etc/gitlab/gitlab.rb`, comment out or remove `roles(['geo_secondary_role'])`
+      and any `geo_secondary[]` settings.
+   1. Reconfigure GitLab:
+
+      ```shell
+      sudo gitlab-ctl reconfigure
+      ```
+
+   1. If the reconfigure output says that PostgreSQL has settings that require a restart,
+      restart PostgreSQL:
+
+      ```shell
+      sudo gitlab-ctl restart postgresql
+      ```
+
+   1. Check the Geo configuration:
+
+      ```shell
+      sudo gitlab-rake gitlab:geo:check
+      ```
+
+      The output should include `GitLab Geo tracking database is not configured after promotion ... yes`.
+
+   For more information, see [removing the former secondary's tracking database](../_index.md#step-3-removing-the-former-secondarys-tracking-database).
+
 ### Next steps
 
 To regain geographic redundancy as quickly as possible, you should

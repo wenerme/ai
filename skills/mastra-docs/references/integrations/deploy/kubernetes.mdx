@@ -220,31 +220,32 @@ Register the durable agent with the `Mastra` instance above. Its run state now l
     :::
   </StepItem>
 
-  <StepItem>
-    Verify the pods are running:
+> **warning**: Set up [authentication](/docs/auth/overview) before exposing your endpoints publicly.
 
-    ```bash
-    kubectl get pods -l app=mastra
-    ```
+## Verify the deployment
 
-    Forward the service in one terminal. This command stays in the foreground:
+Check that the pods are running:
 
-    ```bash
-    kubectl port-forward service/mastra 8080:80
-    ```
+```bash
+kubectl get pods -l app=mastra
+```
 
-    In a second terminal, call the API:
+Every pod shows `Running` with `1/1` containers ready.
 
-    ```bash
-    curl http://localhost:8080/api/agents
-    ```
+Forward the service in one terminal. This command stays in the foreground:
 
-    A JSON list of your agents means the deployment is serving.
+```bash
+kubectl port-forward service/mastra 8080:80
+```
 
-    :::warning
-    Set up [authentication](/docs/auth/overview) before exposing your endpoints publicly.
-    :::
-  </StepItem>
+In a second terminal, call the health check and the agents endpoint:
+
+```bash
+curl http://localhost:8080/health
+curl http://localhost:8080/api/agents
+```
+
+The health check returns `{"success":true}`. The agents endpoint returns a JSON object keyed by agent ID with one entry for each registered agent, which means the deployment is serving. If you configured authentication, add your credentials to the second request.
 
 ## Streaming and reconnection
 

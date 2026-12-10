@@ -33,6 +33,13 @@ the branch the merge request merged into. For example, when a merge request
 merges into the [default branch](../repository/branches/default.md), and then
 triggers a deployment to the staging environment.
 
+The widget shows the first pipeline that runs on the target branch for the merged commit.
+Later pipelines for the same commit, such as pipelines that you run manually or with the API,
+do not replace this pipeline.
+The widget does not show scheduled pipelines.
+If no pipeline runs when the merge request merges, the widget shows the first pipeline
+that runs later for the merged commit.
+
 GitLab shows ongoing deployments, and the state (deploying or deployed)
 for environments. If it's the first deployment of the branch, the link
 returns a `404` error until done. During the deployment, GitLab disables the

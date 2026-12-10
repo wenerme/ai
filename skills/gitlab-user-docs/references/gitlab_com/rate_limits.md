@@ -15,7 +15,7 @@ of the instance controls. If you do not use GitLab.com, see
 ## Rate limits by plan
 
 > [!note]
-> The Free limits and the limit for unauthenticated traffic are in effect.
+> The Free limits and the limits for unauthenticated traffic are in effect.
 > [Current rate limits](#current-rate-limits) also apply.
 > The Premium and Ultimate limits and the limits for a top-level group are not in effect.
 > Before a limit is enforced, GitLab runs scheduled brownout windows when the new limit
@@ -82,6 +82,13 @@ These requests stay subject to the [current limits](#current-rate-limits). The G
 app also has its own limit for an IP address of 1,000 requests each hour and 100 requests each
 minute.
 
+Unauthenticated GraphQL requests (`/api/graphql`) have a separate limit of 240 requests each hour
+from an IP address, and do not count against the limit of 60.
+Each page you view while signed out can send several GraphQL requests, so the GraphQL limit is
+higher.
+When you exceed this limit, the `429` response has the header
+`RateLimit-Name: unauthenticated_graphql_traffic_per_ip`.
+
 ### Sustained limits
 
 | Rate limit                                 | Free            | Premium          | Ultimate         |
@@ -89,6 +96,7 @@ minute.
 | Authenticated traffic for a user           | 5,000 each hour | 15,000 each hour | 25,000 each hour |
 | Traffic for a top-level group              | 5,000 each hour | Not yet confirmed | Not yet confirmed |
 | Unauthenticated traffic from an IP address | 60 each hour    | 60 each hour     | 60 each hour     |
+| Unauthenticated GraphQL traffic from an IP address | 240 each hour | 240 each hour | 240 each hour |
 
 ### Burst limits
 
@@ -141,8 +149,6 @@ If you reach a limit regularly, you have several options, from least to most com
    gives you your plan's full limits.
 1. Upgrade your plan. Premium and Ultimate carry higher limits.
 
-Advanced Capacity will provide the option to raise the limits for a top-level group.
-
 ### Advanced Capacity
 
 - Tier: Premium, Ultimate
@@ -173,8 +179,8 @@ For more information, see [GitLab pricing](https://about.gitlab.com/pricing/).
 
 ## Current rate limits
 
-These limits are in effect on GitLab.com today, and they continue to apply after
-[rate limits by plan](#rate-limits-by-plan) are introduced.
+These limits are in effect on GitLab.com, and they apply in addition to
+[rate limits by plan](#rate-limits-by-plan).
 
 GitLab checks your plan's limits first, then the limits in this table. Whichever limit is lower
 applies. A limit in this table can be lower than your plan's limit, so you might reach it first.

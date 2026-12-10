@@ -304,6 +304,7 @@ The `reason` label of `gitlab_ci_pipeline_failure_reasons` records the failure r
 | `filtered_by_no_pipeline`       | The commit was pushed with the `ci.no_pipeline` option, so the pipeline did not run. This value is expected behavior. |
 | `gitaly_unavailable`            | Gitaly was temporarily unavailable when the pipeline was created. |
 | `seed_timeout`                  | Pipeline creation timed out while evaluating rules. Introduced in GitLab 19.6. |
+| `job_candidates_limit_exceeded` | The configuration defined more jobs than the job candidates limit. Introduced in GitLab 19.7. |
 
 The `filtered_by_rules`, `filtered_by_workflow_rules`, `filtered_by_no_pipeline`, and
 `gitaly_unavailable` reasons are counted by the metric, but GitLab does not persist a failed pipeline
@@ -744,11 +745,15 @@ configuration option in `gitlab.yml`. These metrics are served from the
 | `geo_lfs_objects_verification_total`                     | Gauge     | 14.6  | `url`                                                                                     | Number of LFS objects to attempt to verify on secondary |
 | `geo_lfs_objects_verified`                               | Gauge     | 14.6  | `url`                                                                                     | Number of LFS objects successfully verified on secondary |
 | `geo_lfs_objects`                                        | Gauge     | 10.2  | `url`                                                                                     | Number of LFS objects on primary |
+| `geo_logical_replication_relations_not_ready`            | Gauge     | 19.7  | `url`                                                                                     | Number of subscribed tables on secondary not yet synchronized |
 | `geo_logical_replication_slots`                          | Gauge     | 19.6  | `url`                                                                                     | Number of logical replication slots on primary |
 | `geo_logical_replication_slots_inactive`                 | Gauge     | 19.6  | `url`                                                                                     | Number of inactive logical replication slots on primary, excluding initial-copy table sync slots |
 | `geo_logical_replication_slots_lost`                     | Gauge     | 19.6  | `url`                                                                                     | Number of invalidated (lost) logical replication slots on primary |
 | `geo_logical_replication_slots_max_retained_wal_bytes`   | Gauge     | 19.6  | `url`                                                                                     | Maximum number of bytes of WAL retained by a logical replication slot on primary |
 | `geo_logical_replication_slots_unreserved`               | Gauge     | 19.6  | `url`                                                                                     | Number of logical replication slots on primary past `max_slot_wal_keep_size`, invalidated at the next checkpoint unless they catch up |
+| `geo_logical_replication_subscription_errors`            | Gauge     | 19.7  | `url`                                                                                     | Cumulative apply and sync errors of logical replication subscriptions on secondary |
+| `geo_logical_replication_subscriptions`                  | Gauge     | 19.7  | `url`                                                                                     | Number of logical replication subscriptions on secondary |
+| `geo_logical_replication_subscriptions_down`             | Gauge     | 19.7  | `url`                                                                                     | Number of logical replication subscriptions on secondary that are missing on the main database, disabled, have no apply worker, or are not receiving data |
 | `geo_merge_request_diffs_checksum_failed`                | Gauge     | 13.4  | `url`                                                                                     | Number of merge request diffs failed to calculate the checksum on primary |
 | `geo_merge_request_diffs_checksum_total`                 | Gauge     | 13.12 | `url`                                                                                     | Number of merge request diffs to checksum on primary |
 | `geo_merge_request_diffs_checksummed`                    | Gauge     | 13.4  | `url`                                                                                     | Number of merge request diffs that successfully calculated the checksum on primary |

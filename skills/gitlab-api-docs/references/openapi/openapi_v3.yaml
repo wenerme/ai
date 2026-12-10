@@ -112200,6 +112200,10 @@ components:
           type: string
         discussions_resolve_limit:
           type: string
+        merge_request_branches_autocomplete_request_limit:
+          type: string
+        merge_request_branches_autocomplete_unauthenticated_request_limit:
+          type: string
         merge_request_closes_issues_request_limit:
           type: string
         merge_request_diff_download_request_limit:
@@ -112513,6 +112517,8 @@ components:
         ci_max_includes:
           type: string
         ci_max_caches_per_job:
+          type: string
+        ci_max_job_candidates_per_pipeline:
           type: string
         ci_max_runner_managers_per_runner:
           type: string
@@ -135868,6 +135874,18 @@ components:
           description: Maximum size of the Terraform state file in bytes. Set to `0`
             for unlimited size.
           nullable: true
+        merge_request_branches_autocomplete_request_limit:
+          type: integer
+          description: 'Maximum number of merge request source and target branch autocomplete
+            requests per minute for each user. Default: `300`. Set to `0` to disable
+            the rate limit. Introduced in GitLab 19.7.'
+          nullable: true
+        merge_request_branches_autocomplete_unauthenticated_request_limit:
+          type: integer
+          description: 'Maximum number of unauthenticated merge request source and
+            target branch autocomplete requests per minute for each IP address. Default:
+            `10`. Set to `0` to disable the rate limit. Introduced in GitLab 19.7.'
+          nullable: true
         merge_request_closes_issues_request_limit:
           type: integer
           description: 'Maximum number of requests per minute to list the issues a
@@ -136551,6 +136569,13 @@ components:
           type: integer
           description: Maximum number of caches that can be defined in a single CI/CD
             job.
+          nullable: true
+        ci_max_job_candidates_per_pipeline:
+          type: integer
+          description: 'Maximum number of jobs that a pipeline configuration can define,
+            including jobs that `rules` exclude. Pipelines over the limit fail only
+            when the `ci_pipeline_job_candidates_limit` feature flag is enabled. Must
+            be between `0` and `10000`. Default: `0`, which disables the limit.'
           nullable: true
         ci_max_runner_managers_per_runner:
           type: integer
@@ -161223,6 +161248,25 @@ components:
               description: Object that contains information on replication and verification
                 status metrics for GitLab resources on Geo nodes.
               properties:
+                logical_replication_subscriptions_count:
+                  type: integer
+                  description: Number of logical replication subscriptions on the
+                    secondary site.
+                  nullable: true
+                logical_replication_subscriptions_down_count:
+                  type: integer
+                  description: Number of logical replication subscriptions that are
+                    missing, disabled, without an apply worker, or not receiving.
+                  nullable: true
+                logical_replication_subscription_errors_count:
+                  type: integer
+                  description: Cumulative number of apply and sync errors of logical
+                    replication subscriptions.
+                  nullable: true
+                logical_replication_relations_not_ready_count:
+                  type: integer
+                  description: Number of subscribed tables not yet synchronized.
+                  nullable: true
                 projects_count:
                   type: integer
                   description: Number of projects.

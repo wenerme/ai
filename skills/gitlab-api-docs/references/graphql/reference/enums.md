@@ -3471,7 +3471,7 @@ Verdict a policy evaluation produced.
 
 ## `GovernPolicyImpactUnavailableReason`
 
-Reason the impact of a policy cannot be analyzed before it is saved.
+Reason the impact of a saved policy cannot be analyzed.
 
 | Value | Description |
 | ----- | ----------- |
@@ -3481,7 +3481,7 @@ Reason the impact of a policy cannot be analyzed before it is saved.
 | `REGO_SCOPE` | Scope is written in Rego. |
 | `SECURITY_ATTRIBUTE_SCOPE` | Scope uses security attributes. |
 | `UNSUPPORTED_RULE_TYPE` | Rules are not setting validation rules. Other rule kinds need the policy engine. |
-| `VIOLATION_DETAILS_UNAVAILABLE` | Policy engine could not derive violation details for the rules. |
+| `VIOLATION_DETAILS_UNAVAILABLE` | Policy was saved without violation details for its rules. |
 
 ## `GovernSettingPreviewState`
 

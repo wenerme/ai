@@ -3,10 +3,10 @@
 Configure and administer GitLab Pages, including storage, size limits, and logging.
 
 - Tier: Free, Premium, Ultimate
-- Offering: GitLab Self-Managed
+- Offering: GitLab Self-Managed, GitLab Dedicated
 
 [GitLab Pages](../../user/project/pages/_index.md) provides static site hosting for GitLab projects and groups.
-Server administrators must configure Pages before users can access this feature.
+On GitLab Self-Managed, server administrators must configure Pages before users can access this feature.
 As an administrator, you can use GitLab Pages to:
 
 - Host static websites securely with [custom domains](#configure-custom-domains) and SSL/TLS certificates.
@@ -16,13 +16,20 @@ As an administrator, you can use GitLab Pages to:
 - Support IPv4 and IPv6 addresses for all Pages sites.
 
 The GitLab Pages daemon runs as a separate process and can be configured either on the same server
-as GitLab or on its own dedicated infrastructure.
+as GitLab or on a separate server.
+
+On GitLab Dedicated, Pages is turned on by default, and sites use the default Pages URL.
+As an administrator, you can configure [access control](#access-control) and
+[limits](#configurable-limits) for Pages sites.
 
 > [!note]
-> This guide is for Linux package installations. For self-compiled installations, see
+> The GitLab Self-Managed sections of this guide are for Linux package installations.
+> For self-compiled installations, see
 > [GitLab Pages administration for self-compiled installations](source.md).
 
 ## GitLab Pages daemon
+
+- Offering: GitLab Self-Managed
 
 GitLab Pages uses the [GitLab Pages daemon](https://gitlab.com/gitlab-org/gitlab-pages), a basic HTTP server
 written in Go that can listen on an external IP address and provide support for
@@ -49,6 +56,8 @@ The following sections assume the first option. If you are not supporting custom
 IP is not needed.
 
 ## Prerequisites
+
+- Offering: GitLab Self-Managed
 
 This section describes the prerequisites for configuring GitLab Pages.
 
@@ -92,6 +101,8 @@ request that `example.io` is added to the Public Suffix List. GitLab.com
 added `gitlab.io` [in 2016](https://gitlab.com/gitlab-com/gl-infra/reliability/-/issues/230).
 
 ## Configure wildcard domains
+
+- Offering: GitLab Self-Managed
 
 Each site gets its own subdomain (for example, `<namespace>.example.io/<project_slug>`).
 This subdomain requires a wildcard DNS record (`*.example.io`) and is the recommended setup for most instances.
@@ -214,6 +225,8 @@ To configure wildcard domains with a TLS-terminating load balancer:
 The resulting URL scheme is `https://<namespace>.example.io/<project_slug>`.
 
 ## Configure single-domain sites
+
+- Offering: GitLab Self-Managed
 
 All sites share one domain, with the namespace and project slug as path segments
 (for example, `example.io/<namespace>/<project_slug>`).
@@ -342,6 +355,8 @@ The resulting URL scheme is `https://example.io/<namespace>/<project_slug>`.
 > are accessible only as single-domain sites.
 
 ## Configure custom domains
+
+- Offering: GitLab Self-Managed
 
 By default, GitLab Pages sites are served on a subdomain of the Pages root domain, for example, `namespace.example.io/project`.
 To configure a custom domain for a Pages site, add a `CNAME` DNS record that points your own domain (for example, `example-custom-site-here.com`) to GitLab Pages.
@@ -486,6 +501,8 @@ To turn it on:
 
 ## Global settings
 
+- Offering: GitLab Self-Managed
+
 The following table explains all configuration settings known to Pages in a Linux package installation.
 These options can be adjusted in `/etc/gitlab/gitlab.rb`,
 and take effect after you [reconfigure GitLab](../restart_gitlab.md#reconfigure-a-linux-package-installation).
@@ -597,7 +614,10 @@ Each request to view a resource in a private site is authenticated by Pages usin
 each request it receives, Pages makes a request to the GitLab API to check that the user is
 authorized to read that site.
 
-Pages access control is turned off by default. To turn it on:
+On GitLab Dedicated, access control is turned on by default, and users can configure it in their [projects' settings](../../user/project/pages/pages_access_control.md).
+
+On GitLab Self-Managed, Pages access control is turned off by default.
+To turn it on:
 
 1. In `/etc/gitlab/gitlab.rb`, add:
 
@@ -613,6 +633,8 @@ Pages access control is turned off by default. To turn it on:
 > nodes.
 
 ### Using Pages with reduced authentication scope
+
+- Offering: GitLab Self-Managed
 
 You can configure the scope the Pages daemon uses to authenticate. By default, it uses the `api`
 scope.
@@ -694,6 +716,8 @@ This setting only affects new Pages sites.
 Existing sites maintain their current unique domain configuration.
 
 ## Networking and certificates
+
+- Offering: GitLab Self-Managed
 
 Configure how the GitLab Pages daemon handles network connections, certificates, and security
 headers.
@@ -819,9 +843,6 @@ redirect rules. You can also set when parallel deployments expire by default.
 
 ### Set global maximum size of each GitLab Pages site
 
-- Tier: Free, Premium, Ultimate
-- Offering: GitLab Self-Managed
-
 Prerequisites:
 
 - You must have administrator access to the instance.
@@ -837,7 +858,6 @@ To set the global maximum pages size for a project:
 ### Set maximum size of each GitLab Pages site in a group
 
 - Tier: Premium, Ultimate
-- Offering: GitLab Self-Managed
 
 Prerequisites:
 
@@ -854,7 +874,6 @@ To set the maximum size of each GitLab Pages site in a group, overriding the inh
 ### Set maximum size of GitLab Pages site in a project
 
 - Tier: Premium, Ultimate
-- Offering: GitLab Self-Managed
 
 Prerequisites:
 
@@ -868,6 +887,8 @@ To set the maximum size of a GitLab Pages site in a project, overriding the inhe
 1. Select .
 
 ### Set maximum number of GitLab Pages custom domains for a project
+
+- Offering: GitLab Self-Managed
 
 Prerequisites:
 
@@ -883,6 +904,8 @@ To set the maximum number of GitLab Pages custom domains for a project:
 
 ### Set maximum number of files per GitLab Pages website
 
+- Offering: GitLab Self-Managed
+
 The total number of file entries (including directories and symlinks) is limited to `200,000`
 for each GitLab Pages website.
 
@@ -893,6 +916,8 @@ For more information, see
 [GitLab application limits](../instance_limits.md#number-of-files-per-gitlab-pages-website).
 
 ### Pages project redirect limits
+
+- Offering: GitLab Self-Managed
 
 GitLab Pages has default limits for the
 [`_redirects` file](../../user/project/pages/redirects.md) to minimize performance impact.
@@ -924,6 +949,8 @@ To configure the default duration after
 1. Select .
 
 ## Storage
+
+- Offering: GitLab Self-Managed
 
 Configure where GitLab Pages stores deployed sites, and how the Pages daemon caches content it
 serves from ZIP archives.
@@ -1082,6 +1109,8 @@ separate backup to configure.
 
 ## Logging and environment
 
+- Offering: GitLab Self-Managed
+
 Pass environment variables to the GitLab Pages daemon, and configure the details it adds to logs.
 
 ### Use environment variables
@@ -1131,6 +1160,8 @@ To turn on the propagation of the correlation ID:
 1. Save the file and [reconfigure GitLab](../restart_gitlab.md#reconfigure-a-linux-package-installation) for the changes to take effect.
 
 ## Running GitLab Pages on a separate server
+
+- Offering: GitLab Self-Managed
 
 You can run the GitLab Pages daemon on a separate server to decrease the load on
 your main application server.
@@ -1247,6 +1278,8 @@ balancer. To set up GitLab Pages on multiple servers, repeat the previous proced
 server.
 
 ## Domain source configuration
+
+- Offering: GitLab Self-Managed
 
 When the GitLab Pages daemon serves a request, it first identifies which project should serve the
 requested URL and how its content is stored.

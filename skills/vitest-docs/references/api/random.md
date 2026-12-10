@@ -360,7 +360,7 @@ interface RandomManyOptions<T> {
 }
 ```
 
-Returns an array of random length with the results of `fn`, which gets the index of the item. The label names the array in the output of [shrinking](/guide/seeded-tests#shrink-a-failure):
+Returns an array of random length with the results of `fn`, which gets the index of the item. The label names the array in the output of [shrinking](/guide/seeded-tests#shrink-a-failure) and in [`examples`](/api/test#examples):
 
 ```ts [src/queue.test.ts]
 import { expect, test } from 'vitest'
@@ -409,6 +409,8 @@ const users = random.many(
 
 `many` stops when `fn` returned more than 3 duplicates and more than 2 for each item of the array. It then returns the array, or throws an error if the array has fewer than `min` items.
 
+In a test with [`examples`](/api/test#examples), `many` returns the value of the example with its label.
+
 ## span
 
 ```ts
@@ -431,6 +433,10 @@ function createUser(random: RandomSource) {
 Without the span, shrinking can remove only the name and keep the age. Then the number for the age picks the name, and the next users get other values.
 
 You need a span only for a value that several calls make. A single call, for example `random.int()`, is already one part.
+
+The label also names the value in the output of shrinking and in [`examples`](/api/test#examples). In a test with examples, `span` returns the value of the example with its label and does not call `fn`.
+
+> **warning**: The labels of `span`, `many` and `fork` cannot start with `$`, because `$label` is the key of a label that runs more than once in an example. These methods throw a `TypeError` for such a label.
 
 A span can contain spans with the same label. Then shrinking can also replace a part with a part of the same label inside it, for example a node of a tree with one of its child nodes:
 
@@ -455,7 +461,7 @@ If a test fails for a deep tree, shrinking can replace the root with the child n
 The output of shrinking shows the value that `fn` returned, not the calls inside it. A long value shows only its first properties:
 
 ```
-     Values  random.span('user') → { name: 'Carol', age: 51 }
+     Values  user → { name: 'Carol', age: 51 }
 ```
 
 > **warning**: `fn` must not be async. During an `await`, other code can read numbers from the same source, and these numbers would become a part of the span. `span` throws a `TypeError` if `fn` returns a promise.

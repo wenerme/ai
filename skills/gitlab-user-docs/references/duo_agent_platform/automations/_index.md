@@ -389,19 +389,10 @@ time to reduce load.
 
 - Email when your group or instance runs out of GitLab Credits [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/641250) in GitLab 19.7.
 - Email for each failed run [removed](https://gitlab.com/gitlab-org/gitlab/-/work_items/639832) in GitLab 19.7. GitLab sends an email only when it deactivates the schedule.
+- Deactivation after three consecutive skipped runs [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/640772) in GitLab 19.7.
 
 A run fails if, for example, the service account is missing from the project, is inactive,
 has the Owner role, or has a role that GitLab cannot lower to match the flow.
-
-After three consecutive failures, GitLab deactivates the schedule and turns off the automation.
-A successful run resets the count.
-
-When GitLab deactivates the schedule, it emails users with the Owner or Maintainer role for the project.
-If the project has no users with these roles, GitLab emails users with the Owner or Maintainer role for the group.
-GitLab does not send an email for the earlier failed runs.
-
-To check the status of the last run, view the schedule in  > .
-For earlier runs, see [investigate scheduled run outcomes](#investigate-scheduled-run-outcomes).
 
 GitLab skips a scheduled run, and does not count a failure, when:
 
@@ -412,15 +403,28 @@ GitLab skips a scheduled run, and does not count a failure, when:
 - The group or instance has no GitLab Credits left.
 - The project is archived or scheduled for deletion.
 
+Skipped runs count toward deactivation, except when the automation is turned off.
+
+After three consecutive failures, or three consecutive skipped runs, GitLab deactivates the schedule
+and turns off the automation.
+A successful run resets both counts.
+
+When GitLab deactivates the schedule, it emails users with the Owner or Maintainer role for the project.
+If the project has no users with these roles, GitLab emails users with the Owner or Maintainer role for the group.
+GitLab does not send an email for each failed or skipped run, and does not send one if
+email notifications are turned off for the project.
+For skipped runs, the email names the reason for the last skipped run.
+
+To check the status of the last run, view the schedule in  > .
+For earlier runs, see [investigate scheduled run outcomes](#investigate-scheduled-run-outcomes).
+
 When your group or instance has no GitLab Credits left, GitLab skips scheduled runs and emails
 users with the Owner or Maintainer role for the project. Each user gets one email each time
 this happens, instead of one for each skipped run. The email names one of the affected projects.
-Scheduled runs start again when credits are available.
+If credits are available again before GitLab deactivates the schedule, scheduled runs start again.
 
-When GitLab deactivates the schedule, it also turns off the automation.
-To resume the schedule, fix the cause that the deactivation email describes, then
-turn the automation back on.
-When the schedule resumes, the failure count resets.
+To resume a deactivated schedule, fix the cause that the deactivation email describes, then turn the automation back on.
+When the schedule resumes, the failure and skip counts reset.
 
 ### Turn scheduled automations on or off
 
@@ -430,6 +434,8 @@ Runs that are in progress continue.
 You cannot add a schedule to an automation while scheduled automations are turned off.
 When you turn scheduled automations back on, schedules resume at their next scheduled time.
 GitLab does not start skipped runs later.
+If GitLab deactivated a schedule after three skipped runs while scheduled automations were
+turned off, turn its automation back on to resume the schedule.
 
 When scheduled automations are turned off for a group or the instance, subgroups and projects cannot turn them on.
 
@@ -765,6 +771,7 @@ The line includes these fields:
 | `gl_project_id`, `gl_root_namespace_id` | The project and its top-level group. |
 | `duo_workflow_id` | The session the run created. Set on a failed run too, when the run created a session and then failed to start it. Not set when the run ended before it created a session. |
 | `consecutive_failure_count`, `deactivated` | On a failure, the new count and whether it crossed the threshold. |
+| `consecutive_skip_count`, `deactivated` | On a skip that counts toward deactivation, the new count and whether it crossed the threshold. |
 
 Runs that GitLab skips, which do not count as failures, use these reasons:
 
@@ -780,6 +787,10 @@ Runs that GitLab skips, which do not count as failures, use these reasons:
 | `next_run_in_future` | The run was queued before it was due. |
 | `usage_quota_exceeded` | The namespace has no GitLab Credits left. |
 | `flow_disabled_by_feature_flag`, `non_human_trigger_not_permitted` | The flow refused the run. |
+
+Skips with the reasons `beta_features_unavailable`, `flow_execution_disabled`, `project_archived`,
+`project_pending_deletion`, `scheduled_automations_disabled`, and `usage_quota_exceeded` count
+toward the three consecutive skipped runs that deactivate a schedule.
 
 A failed run counts toward the three consecutive failures that deactivate a schedule.
 GitLab assigns these reasons:

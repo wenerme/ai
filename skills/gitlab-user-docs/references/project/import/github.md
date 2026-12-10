@@ -352,6 +352,8 @@ The following items of a project are imported:
 - Pull request merged by information
 - Pull request reviews
 - Pull request review comments
+- Pull request review dismissals, with the user who dismissed the review and their reason
+  (imported with issue and pull request events)
 - Pull request review replies to discussions
 - Pull request review suggestions
 - Pull requests

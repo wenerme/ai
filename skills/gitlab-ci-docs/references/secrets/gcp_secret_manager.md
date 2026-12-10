@@ -8,6 +8,8 @@ Learn how to use GCP Secret Manager secrets in GitLab CI/CD pipelines
 You can use secrets stored in the [Google Cloud (GCP) Secret Manager](https://cloud.google.com/security/products/secret-manager)
 in your GitLab CI/CD pipelines.
 
+Values retrieved with `secrets:` are [masked in job logs](_index.md#masking-in-job-logs).
+
 The flow for using GitLab with GCP Secret Manager is:
 
 1. GitLab issues an ID token to the CI/CD job.
