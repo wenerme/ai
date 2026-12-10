@@ -147,7 +147,10 @@ Email fields and label fields are not filterable.
 To filter Slack, Mattermost, or GitLab for Slack app notifications by label,
 use `labels_to_be_notified` instead.
 
-Allowed operators: `eq`, `ne`, `gt`, `lt`, `contains`, `not_contains`, `in`, `not_in`. Use `in` and `not_in` with an array value.
+Allowed operators: `eq`, `ne`, `gt`, `lt`, `contains`, `not_contains`, `in`, `not_in`.
+Use `in` and `not_in` with an array of strings, numbers, or booleans.
+Use `eq`, `ne`, `contains`, and `not_contains` with a single string, number, or boolean.
+Use `gt` and `lt` with a number or a decimal string.
 
 ### Examples
 

@@ -155,7 +155,7 @@ cf zero-trust access applications policy-tests users list [options]
 
   The UUID of the policy test.
 - `--page` `number` Page number of results.
-- `--per-page` `number` Per page
+- `--per-page` `number` Number of results per page.
 - `--status` `"success" | "fail" | "error"` Filter users by their policy evaluation status.
 - `--dry-run` `boolean` default: false
 
@@ -302,7 +302,7 @@ Creates a new Access reusable policy.
 cf zero-trust access policies create [options]
 ```
 
-- `--approval-groups` `string` Administrators who can approve a temporary authentication request. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"approvals\_needed": number, "email\_addresses"?: \[string], "email\_list\_uuid"?: string}]. ? marks optional keys.
+- `--approval-groups` `string` Administrators who can approve a temporary authentication request. Provide as a JSON array of objects. Shape: \[{"approvals\_needed": number, "email\_addresses"?: \[string], "email\_list\_uuid"?: string}]. ? marks optional keys.
 - `--approval-required` `boolean` Requires the user to request access from an administrator at the start of each session.
 - `--connection-rules-rdp-allowed-clipboard-local-to-remote-formats` `string` Clipboard formats allowed when copying from local machine to remote RDP session.
 - `--connection-rules-rdp-allowed-clipboard-remote-to-local-formats` `string` Clipboard formats allowed when copying from remote RDP session to local machine.
@@ -316,15 +316,15 @@ cf zero-trust access policies create [options]
 - `--decision` `"allow" | "deny" | "non_identity" | "bypass"` required
 
   The action Access will take if a user matches this policy. Infrastructure application policies can only use the Allow action.
-- `--exclude` `string` Rules evaluated with a NOT logical operator. To match the policy, a user cannot meet any of the Exclude rules. Provide as a JSON array of objects or @path/to/file.json. Shape: \[({"group": {...}} | {"any\_valid\_service\_token": {...}} | {"auth\_context": {...}} | ...more)].
+- `--exclude` `string` Rules evaluated with a NOT logical operator. To match the policy, a user cannot meet any of the Exclude rules. Provide as a JSON array of objects. Shape: \[({"group": {...}} | {"any\_valid\_service\_token": {...}} | {"auth\_context": {...}} | ...more)].
 - `--include` `string` required
 
-  Rules evaluated with an OR logical operator. A user needs to meet only one of the Include rules. Provide as a JSON array of objects or @path/to/file.json. Shape: \[({"group": {...}} | {"any\_valid\_service\_token": {...}} | {"auth\_context": {...}} | ...more)].
+  Rules evaluated with an OR logical operator. A user needs to meet only one of the Include rules. Provide as a JSON array of objects. Shape: \[({"group": {...}} | {"any\_valid\_service\_token": {...}} | {"auth\_context": {...}} | ...more)].
 - `--name` `string` required
 
   The name of the Access policy.
 - `--policy-resolution-account-id` `string` The account ID used to resolve policy resources and identity for cross-account WARP authentication. The account must be trusted by the account that owns this policy.
-- `--require` `string` Rules evaluated with an AND logical operator. To match the policy, a user must meet all of the Require rules. Provide as a JSON array of objects or @path/to/file.json. Shape: \[({"group": {...}} | {"any\_valid\_service\_token": {...}} | {"auth\_context": {...}} | ...more)].
+- `--require` `string` Rules evaluated with an AND logical operator. To match the policy, a user must meet all of the Require rules. Provide as a JSON array of objects. Shape: \[({"group": {...}} | {"any\_valid\_service\_token": {...}} | {"auth\_context": {...}} | ...more)].
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -388,7 +388,7 @@ cf zero-trust access policies update <policy-id> [options]
 - `<POLICY-ID>` `string` required
 
   The UUID of the policy
-- `--approval-groups` `string` Administrators who can approve a temporary authentication request. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"approvals\_needed": number, "email\_addresses"?: \[string], "email\_list\_uuid"?: string}]. ? marks optional keys.
+- `--approval-groups` `string` Administrators who can approve a temporary authentication request. Provide as a JSON array of objects. Shape: \[{"approvals\_needed": number, "email\_addresses"?: \[string], "email\_list\_uuid"?: string}]. ? marks optional keys.
 - `--approval-required` `boolean` Requires the user to request access from an administrator at the start of each session.
 - `--connection-rules-rdp-allowed-clipboard-local-to-remote-formats` `string` Clipboard formats allowed when copying from local machine to remote RDP session.
 - `--connection-rules-rdp-allowed-clipboard-remote-to-local-formats` `string` Clipboard formats allowed when copying from remote RDP session to local machine.
@@ -402,15 +402,15 @@ cf zero-trust access policies update <policy-id> [options]
 - `--decision` `"allow" | "deny" | "non_identity" | "bypass"` required
 
   The action Access will take if a user matches this policy. Infrastructure application policies can only use the Allow action.
-- `--exclude` `string` Rules evaluated with a NOT logical operator. To match the policy, a user cannot meet any of the Exclude rules. Provide as a JSON array of objects or @path/to/file.json. Shape: \[({"group": {...}} | {"any\_valid\_service\_token": {...}} | {"auth\_context": {...}} | ...more)].
+- `--exclude` `string` Rules evaluated with a NOT logical operator. To match the policy, a user cannot meet any of the Exclude rules. Provide as a JSON array of objects. Shape: \[({"group": {...}} | {"any\_valid\_service\_token": {...}} | {"auth\_context": {...}} | ...more)].
 - `--include` `string` required
 
-  Rules evaluated with an OR logical operator. A user needs to meet only one of the Include rules. Provide as a JSON array of objects or @path/to/file.json. Shape: \[({"group": {...}} | {"any\_valid\_service\_token": {...}} | {"auth\_context": {...}} | ...more)].
+  Rules evaluated with an OR logical operator. A user needs to meet only one of the Include rules. Provide as a JSON array of objects. Shape: \[({"group": {...}} | {"any\_valid\_service\_token": {...}} | {"auth\_context": {...}} | ...more)].
 - `--name` `string` required
 
   The name of the Access policy.
 - `--policy-resolution-account-id` `string` The account ID used to resolve policy resources and identity for cross-account WARP authentication. The account must be trusted by the account that owns this policy.
-- `--require` `string` Rules evaluated with an AND logical operator. To match the policy, a user must meet all of the Require rules. Provide as a JSON array of objects or @path/to/file.json. Shape: \[({"group": {...}} | {"any\_valid\_service\_token": {...}} | {"auth\_context": {...}} | ...more)].
+- `--require` `string` Rules evaluated with an AND logical operator. To match the policy, a user must meet all of the Require rules. Provide as a JSON array of objects. Shape: \[({"group": {...}} | {"any\_valid\_service\_token": {...}} | {"auth\_context": {...}} | ...more)].
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -428,15 +428,15 @@ Creates a new Access group.
 cf zero-trust access rule-groups create [options]
 ```
 
-- `--exclude` `string` Rules evaluated with a NOT logical operator. To match a policy, a user cannot meet any of the Exclude rules. Provide as a JSON array of objects or @path/to/file.json. Shape: \[({"group": {...}} | {"any\_valid\_service\_token": {...}} | {"auth\_context": {...}} | ...more)].
+- `--exclude` `string` Rules evaluated with a NOT logical operator. To match a policy, a user cannot meet any of the Exclude rules. Provide as a JSON array of objects. Shape: \[({"group": {...}} | {"any\_valid\_service\_token": {...}} | {"auth\_context": {...}} | ...more)].
 - `--include` `string` required
 
-  Rules evaluated with an OR logical operator. A user needs to meet only one of the Include rules. Provide as a JSON array of objects or @path/to/file.json. Shape: \[({"group": {...}} | {"any\_valid\_service\_token": {...}} | {"auth\_context": {...}} | ...more)].
+  Rules evaluated with an OR logical operator. A user needs to meet only one of the Include rules. Provide as a JSON array of objects. Shape: \[({"group": {...}} | {"any\_valid\_service\_token": {...}} | {"auth\_context": {...}} | ...more)].
 - `--is-default` `boolean` Whether this is the default group
 - `--name` `string` required
 
   The name of the Access group.
-- `--require` `string` Rules evaluated with an AND logical operator. To match a policy, a user must meet all of the Require rules. Provide as a JSON array of objects or @path/to/file.json. Shape: \[({"group": {...}} | {"any\_valid\_service\_token": {...}} | {"auth\_context": {...}} | ...more)].
+- `--require` `string` Rules evaluated with an AND logical operator. To match a policy, a user must meet all of the Require rules. Provide as a JSON array of objects. Shape: \[({"group": {...}} | {"any\_valid\_service\_token": {...}} | {"auth\_context": {...}} | ...more)].
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -502,15 +502,15 @@ cf zero-trust access rule-groups update <group-id> [options]
 - `<GROUP-ID>` `string` required
 
   UUID.
-- `--exclude` `string` Rules evaluated with a NOT logical operator. To match a policy, a user cannot meet any of the Exclude rules. Provide as a JSON array of objects or @path/to/file.json. Shape: \[({"group": {...}} | {"any\_valid\_service\_token": {...}} | {"auth\_context": {...}} | ...more)].
+- `--exclude` `string` Rules evaluated with a NOT logical operator. To match a policy, a user cannot meet any of the Exclude rules. Provide as a JSON array of objects. Shape: \[({"group": {...}} | {"any\_valid\_service\_token": {...}} | {"auth\_context": {...}} | ...more)].
 - `--include` `string` required
 
-  Rules evaluated with an OR logical operator. A user needs to meet only one of the Include rules. Provide as a JSON array of objects or @path/to/file.json. Shape: \[({"group": {...}} | {"any\_valid\_service\_token": {...}} | {"auth\_context": {...}} | ...more)].
+  Rules evaluated with an OR logical operator. A user needs to meet only one of the Include rules. Provide as a JSON array of objects. Shape: \[({"group": {...}} | {"any\_valid\_service\_token": {...}} | {"auth\_context": {...}} | ...more)].
 - `--is-default` `boolean` Whether this is the default group
 - `--name` `string` required
 
   The name of the Access group.
-- `--require` `string` Rules evaluated with an AND logical operator. To match a policy, a user must meet all of the Require rules. Provide as a JSON array of objects or @path/to/file.json. Shape: \[({"group": {...}} | {"any\_valid\_service\_token": {...}} | {"auth\_context": {...}} | ...more)].
+- `--require` `string` Rules evaluated with an AND logical operator. To match a policy, a user must meet all of the Require rules. Provide as a JSON array of objects. Shape: \[({"group": {...}} | {"any\_valid\_service\_token": {...}} | {"auth\_context": {...}} | ...more)].
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -539,7 +539,7 @@ cf zero-trust access service-tokens create [options]
 
   The name of the service token.
 - `--previous-client-secret-expires-at` `string` The expiration of the previous `client_secret`. This can be modified at any point after a rotation. For example, you may extend it further into the future if you need more time to update services with the new secret; or move it into the past to immediately invalidate the previous token in case of compromise. Rotating a service token that was reported as leaked discards the previous secret entirely, so no grace period can be set.
-- `--tags` `string` Tags associated with the service token, as key-value pairs. On update, replaces all existing tags. Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": string}.
+- `--tags` `string` Tags associated with the service token, as key-value pairs. On update, replaces all existing tags. Provide as a JSON object. Shape: {"\<key>": string}.
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -642,7 +642,7 @@ cf zero-trust access service-tokens update <service-token-id> [options]
 - `--enabled` `boolean` Whether the service token is enabled. A disabled service token cannot be used to authenticate; both its current and previous `client_secret` stop being accepted, but the token itself is preserved and can be re-enabled. A service token reported as leaked is disabled automatically and cannot be re-enabled until its secret is rotated; attempting to do so returns a 409. Defaults to enabled when omitted on create.
 - `--name` `string` The name of the service token.
 - `--previous-client-secret-expires-at` `string` The expiration of the previous `client_secret`. This can be modified at any point after a rotation. For example, you may extend it further into the future if you need more time to update services with the new secret; or move it into the past to immediately invalidate the previous token in case of compromise. Rotating a service token that was reported as leaked discards the previous secret entirely, so no grace period can be set.
-- `--tags` `string` Tags associated with the service token, as key-value pairs. On update, replaces all existing tags. Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": string}.
+- `--tags` `string` Tags associated with the service token, as key-value pairs. On update, replaces all existing tags. Provide as a JSON object. Shape: {"\<key>": string}.
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -955,7 +955,7 @@ cf zero-trust access mtls-certificates settings update [options]
 
 - `--settings` `string` required
 
-  The settings field. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"china\_network": boolean, "client\_certificate\_forwarding": boolean, "hostname": string}].
+  The settings field. Provide as a JSON array of objects. Shape: \[{"china\_network": boolean, "client\_certificate\_forwarding": boolean, "hostname": string}].
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -1024,7 +1024,7 @@ cf zero-trust access targets bulk-replace-tags [options]
 
 - `--items` `string` required
 
-  The items field. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"tags": {...}, "target\_id": string}].
+  The items field. Provide as a JSON array of objects. Shape: \[{"tags": {...}, "target\_id": string}].
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -1045,7 +1045,7 @@ cf zero-trust access targets create [options]
 - `--ip-ipv4-virtual-network-id` `string` (optional) Private virtual network identifier for the target. If omitted, the default virtual network ID will be used.
 - `--ip-ipv6-ip-addr` `string` IP address of the target
 - `--ip-ipv6-virtual-network-id` `string` (optional) Private virtual network identifier for the target. If omitted, the default virtual network ID will be used.
-- `--tags` `string` Optional tags to associate with the target. Keys and values are user-defined strings. Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": string}.
+- `--tags` `string` Optional tags to associate with the target. Keys and values are user-defined strings. Provide as a JSON object. Shape: {"\<key>": string}.
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -1135,7 +1135,7 @@ cf zero-trust access targets update <target-id> [options]
 - `--ip-ipv4-virtual-network-id` `string` (optional) Private virtual network identifier for the target. If omitted, the default virtual network ID will be used.
 - `--ip-ipv6-ip-addr` `string` IP address of the target
 - `--ip-ipv6-virtual-network-id` `string` (optional) Private virtual network identifier for the target. If omitted, the default virtual network ID will be used.
-- `--tags` `string` Optional tags to associate with the target. Keys and values are user-defined strings. Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": string}.
+- `--tags` `string` Optional tags to associate with the target. Keys and values are user-defined strings. Provide as a JSON object. Shape: {"\<key>": string}.
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -1504,7 +1504,7 @@ cf zero-trust access user-populations users create <user-population-id> [options
   UUID.
 - `--active` `boolean` The active field
 - `--display-name` `string` The displayName field
-- `--emails` `string` The emails field. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"primary"?: boolean, "type"?: string, "value"?: string}]. ? marks optional keys.
+- `--emails` `string` The emails field. Provide as a JSON array of objects. Shape: \[{"primary"?: boolean, "type"?: string, "value"?: string}]. ? marks optional keys.
 - `--external-id` `string` The externalId field
 - `--meta-created` `string` The meta.created field
 - `--meta-last-modified` `string` The meta.lastModified field
@@ -1602,7 +1602,7 @@ cf zero-trust access user-populations users replace <user-id> [options]
   UUID.
 - `--active` `boolean` The active field
 - `--display-name` `string` The displayName field
-- `--emails` `string` The emails field. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"primary"?: boolean, "type"?: string, "value"?: string}]. ? marks optional keys.
+- `--emails` `string` The emails field. Provide as a JSON array of objects. Shape: \[{"primary"?: boolean, "type"?: string, "value"?: string}]. ? marks optional keys.
 - `--external-id` `string` The externalId field
 - `--meta-created` `string` The meta.created field
 - `--meta-last-modified` `string` The meta.lastModified field
@@ -1639,7 +1639,7 @@ cf zero-trust access user-populations users update <user-id> [options]
   UUID.
 - `--operations` `string` required
 
-  The Operations field. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"op": "add" | "remove" | "replace", "path"?: string, "value"?: (string | number | boolean | ...more)}]. ? marks optional keys.
+  The Operations field. Provide as a JSON array of objects. Shape: \[{"op": "add" | "remove" | "replace", "path"?: string, "value"?: (string | number | boolean | ...more)}]. ? marks optional keys.
 - `--schemas` `string` The schemas field
 - `--dry-run` `boolean` default: false
 

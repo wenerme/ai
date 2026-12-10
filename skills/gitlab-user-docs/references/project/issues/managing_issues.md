@@ -670,6 +670,8 @@ To filter the list of issues:
      GitLab shows issues where either `Sidney`, `Zhang`, or both of them are assignees.
 1. Enter the text to filter the attribute by.
    You can filter some attributes by **None** or **Any**.
+   The  and  dropdown lists show only active users.
+   To filter by a blocked or deactivated user, type their username without the `@`.
 1. Repeat this process to filter by multiple attributes. Multiple attributes are joined by a logical
    `AND`.
 1. Press <kbd>Enter</kbd> or select the search icon ().

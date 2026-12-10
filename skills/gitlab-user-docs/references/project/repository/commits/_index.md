@@ -84,6 +84,7 @@ To filter commits by date:
 1. Enter a date.
 
 To view commits for a specific date range, use both filters together.
+The range includes both dates you enter.
 
 ### Filter by author
 

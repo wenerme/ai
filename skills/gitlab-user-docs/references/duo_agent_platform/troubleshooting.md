@@ -32,12 +32,12 @@ you might get the error: `Error in creating workload: Insufficient permissions t
 
 To fix this issue:
 
-1. Go to the top-level group.
-1. Select **Settings** > **General**.
-1. Expand **GitLab Duo features**.
-1. Under **Flow execution**, identify the foundational flows you want to turn on.
-1. Disable the flows in the top-level group and save the configuration.
-1. Enable the same flows in the top-level group and save the configuration.
+1. Go to the GitLab Duo settings of the top-level group:
+   - On GitLab.com, select  > , then select .
+   - On GitLab Self-Managed, select  >  and expand .
+1. Under , in the  list, clear the checkbox for each flow
+   you want to turn on, and select .
+1. Select the same checkboxes again, and select .
 1. Wait a few minutes for the setting to propagate across projects in the group.
 
 ## Error: `Your request was valid but Workflow failed to complete it`

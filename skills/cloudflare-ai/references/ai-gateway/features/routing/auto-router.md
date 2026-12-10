@@ -144,6 +144,8 @@ The `cf-aig-routing-reason` header has one of these values:
 | `cost_optimal_within_pool` | Auto Router selected the model with the best balance of expected quality and cost. |
 | `forced_by_candidate_pool` | Only one model was eligible, so no selection was needed. |
 | `pinned_by_turn` | Auto Router reused the model selected earlier in the turn. |
+| `replaced_by_successor` | Auto Router routed the request to a newer successor of a retired model in the pool. |
+| `unranked_pool` | Auto Router could not rank any model in the pool, so AI Gateway tried models in pool order. |
 | `fallback_candidate_unavailable` | The selected model could not serve the request, so AI Gateway used another eligible model. |
 | `fallback_key_not_in_candidates` | The routing decision was not valid, so AI Gateway selected a model without it. |
 | `fallback_router_error` | The router was unavailable, so AI Gateway selected a model without it. |
@@ -160,13 +162,13 @@ Auto Router selects from the following models:
 
 | Model | Provider |
 | --- | --- |
-| `@cf/deepseek-ai/deepseek-v4-flash-0731` | `workers-ai` |
 | `anthropic/claude-haiku-5.5` | `anthropic` |
 | `anthropic/claude-opus-5.5` | `anthropic` |
 | `anthropic/claude-sonnet-5.5` | `anthropic` |
-| `moonshotai/kimi-k3` | `workers-ai` |
+| `deepseek-ai/deepseek-v4.1-flash-1017` | `workers-ai` |
+| `google/gemini-4-neon` | `google-vertex-ai`, `google-ai-studio` |
 | `openai/gpt-6-luna` | `openai` |
-| `openai/gpt-6.1-sol` | `openai` |
+| `openai/gpt-6.2-sol` | `openai` |
 | `xai/grok-4.7` | `xai` |
 
 ### Choose your own models
@@ -188,37 +190,32 @@ To limit the models that <code>cloudflare/auto</code> selects from for a single 
 | <code>cf-aig-allowed-models</code> | A comma-separated list of models that Auto Router can select from. Supports the <code>*</code> wildcard, for example <code>anthropic/*</code>. |
 | <code>cf-aig-allowed-providers</code> | A comma-separated list of providers that Auto Router can select from, for example <code>openai,anthropic</code>. |
 
-<code>cf-aig-allowed-models</code> replaces the <a href="#default-models">default models</a> with the models you provide. Entries can match a default model or one of the additional models below. The <code>*</code> wildcard does not match <code>/</code>, so use <code>anthropic/*</code> instead of <code>*</code>. If an entry matches no model, AI Gateway returns a <code>400</code> error. If you send both headers, a model must match both.
+<code>cf-aig-allowed-models</code> replaces the <a href="#default-models">default models</a> with the models you provide. Entries can match any model in the supported models table in this section. The <code>*</code> wildcard does not match <code>/</code>, so use <code>anthropic/*</code> instead of <code>*</code>. If no entry matches a supported model, AI Gateway returns a <code>400</code> error. If you send both headers, a model must match both.
 
-Auto Router only selects these additional models when they match one of the headers. The Provider column uses the values that <code>cf-aig-allowed-providers</code> accepts.
+Older models remain accepted in <code>cf-aig-allowed-models</code> for compatibility. In multi-model pools, AI Gateway may route a retired model to a newer successor (<code>replaced_by_successor</code>), even if you did not list it. AI Gateway bills these requests at the serving model's rate and still enforces <code>cf-aig-allowed-providers</code>, IAM policies, and spend limits. If Auto Router cannot rank any model in a pool, AI Gateway tries them in order (<code>unranked_pool</code>).
+
+Auto Router ranks and selects from the following models when they match <code>cf-aig-allowed-models</code> (including the <a href="#default-models">default models</a>). The Provider column uses the values that <code>cf-aig-allowed-providers</code> accepts.
 
 | Model | Provider |
 | --- | --- |
-| <code>@cf/deepseek-ai/deepseek-v4-pro-0813</code> | <code>workers-ai</code> |
-| <code>@cf/google/gemma-4-26b-a4b-it</code> | <code>workers-ai</code> |
-| <code>@cf/moonshotai/kimi-k2.7-code</code> | <code>workers-ai</code> |
-| <code>@cf/openai/gpt-oss-20b</code> | <code>workers-ai</code> |
-| <code>@cf/qwen/qwen3.8-27b</code> | <code>workers-ai</code> |
-| <code>@cf/zai-org/glm-5.2</code> | <code>workers-ai</code> |
-| <code>alibaba/qwen3.8-max</code> | <code>alibaba</code> |
-| <code>anthropic/claude-fable-5</code> | <code>anthropic</code> |
 | <code>anthropic/claude-fable-5.1</code> | <code>anthropic</code> |
-| <code>anthropic/claude-opus-4.8</code> | <code>anthropic</code> |
-| <code>anthropic/claude-opus-5</code> | <code>anthropic</code> |
-| <code>anthropic/claude-sonnet-4.6</code> | <code>anthropic</code> |
-| <code>anthropic/claude-sonnet-5</code> | <code>anthropic</code> |
-| <code>fireworks/glm-5.3</code> | <code>fireworks</code> |
-| <code>fireworks/glm-5.3-flash</code> | <code>fireworks</code> |
-| <code>google/gemini-3.8-flash</code> | <code>google-vertex-ai</code> |
-| <code>minimax/m3</code> | <code>minimax</code> |
-| <code>openai/gpt-5.5</code> | <code>openai</code> |
-| <code>openai/gpt-5.6-luna</code> | <code>openai</code> |
-| <code>openai/gpt-5.6-sol</code> | <code>openai</code> |
-| <code>openai/gpt-5.6-terra</code> | <code>openai</code> |
+| <code>anthropic/claude-fable-5.2</code> | <code>anthropic</code> |
+| <code>anthropic/claude-haiku-5.5</code> | <code>anthropic</code> |
+| <code>anthropic/claude-opus-5.5</code> | <code>anthropic</code> |
+| <code>anthropic/claude-sonnet-5.5</code> | <code>anthropic</code> |
+| <code>deepseek-ai/deepseek-v4.1-flash-1017</code> | <code>workers-ai</code> |
+| <code>google/gemini-3.8-flash</code> | <code>google-vertex-ai</code>, <code>google-ai-studio</code> |
+| <code>google/gemini-4-argon</code> | <code>google-vertex-ai</code>, <code>google-ai-studio</code> |
+| <code>google/gemini-4-carbon</code> | <code>google-vertex-ai</code>, <code>google-ai-studio</code> |
+| <code>google/gemini-4-hydrogen</code> | <code>google-vertex-ai</code>, <code>google-ai-studio</code> |
+| <code>google/gemini-4-neon</code> | <code>google-vertex-ai</code>, <code>google-ai-studio</code> |
 | <code>openai/gpt-6-astra</code> | <code>openai</code> |
-| <code>openai/gpt-6-sol</code> | <code>openai</code> |
-| <code>xai/grok-4.5</code> | <code>xai</code> |
-| <code>xai/grok-4.6</code> | <code>xai</code> |
+| <code>openai/gpt-6-luna</code> | <code>openai</code> |
+| <code>openai/gpt-6.1-sol</code> | <code>openai</code> |
+| <code>openai/gpt-6.1-terra</code> | <code>openai</code> |
+| <code>openai/gpt-6.2-astra</code> | <code>openai</code> |
+| <code>openai/gpt-6.2-sol</code> | <code>openai</code> |
+| <code>xai/grok-4.7</code> | <code>xai</code> |
 
 </details>
 
@@ -293,5 +290,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ai-gateway/features/routing/auto-router/#page","headline":"Auto Router","description":"Automatically select a model for each request that balances response quality and cost.","url":"https://developers.cloudflare.com/ai-gateway/features/routing/auto-router/","inLanguage":"en","image":"https://developers.cloudflare.com/ai-gateway/features/routing/auto-router/og.png?v=2485574d63144221","dateModified":"2026-12-03","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ai-gateway/features/routing/auto-router/#page","headline":"Auto Router","description":"Automatically select a model for each request that balances response quality and cost.","url":"https://developers.cloudflare.com/ai-gateway/features/routing/auto-router/","inLanguage":"en","image":"https://developers.cloudflare.com/ai-gateway/features/routing/auto-router/og.png?v=2485574d63144221","dateModified":"2026-12-09","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

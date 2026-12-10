@@ -146,24 +146,31 @@ Example:
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/246413) in GitLab 19.3.
 - `group_id` parameter and group scope [added](https://gitlab.com/gitlab-org/gitlab/-/work_items/606934) in GitLab 19.4.
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/639870) to return reviewers, labels, draft status, and timestamps, and to accept `reviewer_wildcard_id`, in GitLab 19.7.
+- [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/621659) to allow omitting `url`, `project_id`, and `group_id` when `scope` is set, in GitLab 19.7.
 
-Lists or searches merge requests in a GitLab project or group, returning compact merge request metadata,
-including reviewers, labels, draft status, and creation and update timestamps.
-Group scope always includes merge requests from every project in the group and its subgroups, but excludes
-merge requests from archived projects.
-A group result also includes the owning project path of each merge request, for use with `get_merge_request`.
+Lists or searches merge requests in a GitLab project, in a GitLab group, or across all projects for the
+authenticated user, returning compact merge request metadata, including reviewers, labels, draft status,
+and creation and update timestamps.
+Group scope includes merge requests from every project in the group and its subgroups.
+Both group scope and scope-only queries exclude merge requests from archived projects and include the
+owning project path of each merge request, for use with `get_merge_request`.
+
+> [!note]
+> Scope-only queries (when `scope` is set without `url`, `project_id`, or `group_id`) are not checked against
+> [agent tool governance rules](../ai-governance/tool-governance.md#always-deny-enforcement),
+> because they do not name a project or group. Your permissions still apply.
 
 | Parameter           | Type    | Required | Description |
 |---------------------|---------|----------|-------------|
-| `url`               | string  | No       | GitLab URL of the project or group. Provide exactly one of `url`, `project_id`, or `group_id`. |
-| `project_id`        | string  | No       | ID or full path of the project. Provide exactly one of `url`, `project_id`, or `group_id`. |
-| `group_id`          | string  | No       | ID or full path of the group. Provide exactly one of `url`, `project_id`, or `group_id`. |
+| `url`               | string  | No       | GitLab URL of the project or group. Provide one of `url`, `project_id`, or `group_id`, or omit all three and set `scope`. |
+| `project_id`        | string  | No       | ID or full path of the project. Provide one of `url`, `project_id`, or `group_id`, or omit all three and set `scope`. |
+| `group_id`          | string  | No       | ID or full path of the group. Provide one of `url`, `project_id`, or `group_id`, or omit all three and set `scope`. |
 | `author_username`   | string  | No       | Filter by the username of the merge request author. |
 | `assignee_username` | string  | No       | Filter by the username of an assignee. |
 | `reviewer_username` | string  | No       | Filter by the username of a reviewer. |
 | `reviewer_wildcard_id` | string | No      | Filter by reviewer presence: `NONE` returns merge requests with no reviewer; `ANY` returns merge requests with at least one reviewer. Cannot be combined with `reviewer_username` or `scope: review_requested`. |
 | `state`             | string  | No       | Filter by state. One of `opened`, `closed`, `merged`, `locked`, or `all`. Omit to include any state. |
-| `scope`             | string  | No       | Filter relative to the authenticated user. One of `created_by_me`, `assigned_to_me`, or `review_requested`. An explicit username wins for that field. |
+| `scope`             | string  | No       | Filter relative to the authenticated user. One of `created_by_me`, `assigned_to_me`, or `review_requested`. Omit `url`, `project_id`, and `group_id` with `scope` to list your merge requests across all projects. In that case, you cannot also set the filter for the scope's own role: `author_username` for `created_by_me`, `assignee_username` for `assigned_to_me`, or `reviewer_username` for `review_requested`. With a parent, an explicit username wins for that field. |
 | `milestone`         | string  | No       | Filter by the title of the milestone. |
 | `labels`            | string  | No       | Comma-separated list of label names. Only merge requests with all of these labels are returned. |
 | `search`            | string  | No       | Search query matched against merge request title and description. |
@@ -175,9 +182,13 @@ To retrieve a single merge request in full detail, use `get_merge_request`. To g
 or `include: ["notes"]`. To get patch text, also set `detail` to `full_patch`. For full-text search
 across resource types, use `search`.
 
-Example:
+Examples:
 
 > List my open merge requests in `gitlab-org/gitlab`
+
+```plaintext
+List the open merge requests waiting for my review.
+```
 
 ## `get_merge_request_commits`
 

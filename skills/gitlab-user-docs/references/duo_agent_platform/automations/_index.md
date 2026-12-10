@@ -446,7 +446,8 @@ To turn scheduled automations on or off for a top-level group:
 1. In the top bar, select **Search or go to** and find your top-level group.
 1. In the left sidebar, select **Settings** > **GitLab Duo**.
 1. Select **Change configuration**.
-1. Under **Flow execution**, select or clear the **Allow scheduled automations** checkbox.
+1. Under , turn the  toggle on or off.
+   If the  toggle is off, you cannot change this setting.
 1. Select **Save changes**.
 
 The setting applies to the subgroups and projects of the group.
@@ -481,7 +482,8 @@ To turn scheduled automations on or off for a group:
 1. In the top bar, select **Search or go to** and find your group.
 1. In the left sidebar, select **Settings** > **General**.
 1. Expand **GitLab Duo features**.
-1. Under **Flow execution**, select or clear the **Allow scheduled automations** checkbox.
+1. Under , turn the  toggle on or off.
+   If the  toggle is off, you cannot change this setting.
 1. Select **Save changes**.
 
 The setting applies to the subgroups and projects of the group.

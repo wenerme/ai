@@ -317,9 +317,9 @@ To turn on SkillGuard for a group:
 1. Return to the dashboard.
    If the card still shows , select
     again.
-1. In the GitLab Duo settings, turn on ,
-   , and the
-    flow.
+1. In the GitLab Duo settings, turn on  and select the
+    flow under
+   .
    For more information, see [turn foundational flows on or off](../duo_agent_platform/flows/foundational_flows/_index.md#turn-foundational-flows-on-or-off).
 
 The card shows  until SkillGuard scans a project.

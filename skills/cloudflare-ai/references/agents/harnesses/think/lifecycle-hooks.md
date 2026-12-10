@@ -105,7 +105,7 @@ All fields are optional. Return only what you want to change.
 | `model` | `LanguageModel` | Override the model for this turn |
 | `system` | `string` | Override the system prompt |
 | `messages` | `ModelMessage[]` | Override the assembled messages |
-| `tools` | `ToolSet` | Extra tools to merge (additive) |
+| `tools` | `ToolSet` | Extra tools to merge (additive). Not advised. Refer to [Per-turn tool overrides](https://developers.cloudflare.com/agents/harnesses/think/tools/#per-turn-tool-overrides) |
 | `activeTools` | `string[]` | Limit which tools the model can call |
 | `toolChoice` | `ToolChoice` | Force a specific tool call |
 | `maxSteps` | `number` | Override `maxSteps` for this turn |
@@ -115,6 +115,12 @@ All fields are optional. Return only what you want to change.
 | `providerOptions` | `Record<string, unknown>` | Provider-specific options |
 | `experimental_telemetry` | `object` | AI SDK telemetry settings for this turn |
 | `experimental_transform` | `StreamTextTransform \| StreamTextTransform[]` | AI SDK stream transform(s) for this turn — inspect or rewrite stream parts (for example, emit `source` parts derived from tool results). Applied in order. |
+
+Tools returned in `tools` reach the model in `@cloudflare/think` 0.25.1 and later (Agents SDK v0.35.1). In `@cloudflare/think` 0.25.0, they are listed in the system prompt but not offered to the model. For more information, refer to [Per-turn tool overrides](https://developers.cloudflare.com/agents/harnesses/think/tools/#per-turn-tool-overrides).
+
+Not advised
+
+Returning `tools` from `beforeTurn` is supported for backward compatibility. Keep the model's tools the same on every turn instead. Providers cache a prompt by its prefix, and the tool definitions are part of that prefix. When the tool list changes between turns, the next request misses the cache ([Anthropic ↗︎](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#what-invalidates-the-cache), [OpenAI ↗︎](https://developers.openai.com/api/docs/guides/prompt-caching)). To reach tools that change, give the model one fixed tool-search tool and have `beforeTurn` supply the catalog it searches, or let the model call the tools from code with [`exec` on a codemode backend](https://developers.cloudflare.com/agents/harnesses/think/tools/#call-the-agents-tools-from-code).
 
 ### Examples
 
@@ -413,5 +419,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/harnesses/think/lifecycle-hooks/#page","headline":"Lifecycle hooks","description":"Hooks at each stage of a Think chat turn — beforeTurn, beforeStep, beforeToolCall, afterToolCall, onStepEnd, onChunk, onChatResponse, and onChatError.","url":"https://developers.cloudflare.com/agents/harnesses/think/lifecycle-hooks/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/harnesses/think/lifecycle-hooks/og.png?v=851af5168e3aa9ab","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/harnesses/think/lifecycle-hooks/#page","headline":"Lifecycle hooks","description":"Hooks at each stage of a Think chat turn — beforeTurn, beforeStep, beforeToolCall, afterToolCall, onStepEnd, onChunk, onChatResponse, and onChatError.","url":"https://developers.cloudflare.com/agents/harnesses/think/lifecycle-hooks/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/harnesses/think/lifecycle-hooks/og.png?v=851af5168e3aa9ab","dateModified":"2026-12-09","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

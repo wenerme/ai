@@ -1226,6 +1226,16 @@ Reason GitLab credits are unavailable. Returns "usage_billing_forbidden" when us
 | ---- | ---- | ----------- |
 | `namespaceId` | [`NamespaceID`](scalars.md#namespaceid) | Global ID of the namespace to check credits for. |
 
+## `gitlabIntelligenceConfig`
+
+- Status: Experiment
+
+- Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.
+
+Configuration of the GitLab Intelligence app. Returns null without a current user, or when the `explore_gitlab_intelligence` feature flag is disabled for them.
+
+**Returns:** [`GitlabIntelligenceConfig`](objects.md#gitlabintelligenceconfig)
+
 ## `gitpodEnabled`
 
 Whether Ona is enabled in application settings.

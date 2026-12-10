@@ -37,7 +37,7 @@ Clairic is a System One-style model that can extract, compute, estimate, and for
 | Terms and License | [link](#terms) |
 | Vision | Yes |
 | Zero data retention | Yes |
-| Unit Pricing | $0.10 per M input tokens |
+| Unit Pricing | $0.24 per M input tokens |
 
 How media inputs are billed
 
@@ -54,7 +54,7 @@ Clairic tokenizes images as follows:
 2. **Count patches**: Each 32x32-pixel block is one token: `tokens = (width / 32) x (height / 32)`.
 3. **Add markers**: Clairic adds two tokens to mark where the image starts and ends.
 
-Each request accepts up to four images (4 MiB each, 8 MiB combined).
+Each request accepts up to 32 images and PDF pages combined (4 MiB per image or PDF, 16 MiB request body).
 
 Media tokens count toward the context window of the model on every pass, together with the fields. If giving each `text` field its own pass would exceed the context window, Clairic combines fields into fewer passes. If the request still does not fit, it fails. Otherwise, Clairic truncates the text `state` to fit the remaining space.
 
@@ -199,11 +199,11 @@ state
 
 ▶images\[]
 
-`array`maxItems: 4Optional embedded PNG, JPEG or WebP images placed before the state (max 4; 4 MiB each, 8 MiB total decoded across images and documents; request body max 16 MiB). Remote URLs are not accepted.
+`array`maxItems: 32Optional embedded PNG, JPEG or WebP images placed before the state (max 32 images and PDF pages combined; 4 MiB each; request body max 16 MiB). Remote URLs are not accepted.
 
 ▶documents\[]
 
-`array`maxItems: 4Optional embedded PDFs (4 MiB each). Rendered pages plus images must total at most 4. Encrypted PDFs are rejected.
+`array`maxItems: 32Optional embedded PDFs (max 32; 4 MiB each). Rendered pages plus images must total at most 32. Encrypted PDFs are rejected.
 
 reference\_date
 

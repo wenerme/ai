@@ -392,6 +392,9 @@ This limit:
   does not trigger a ban.
 - Does not apply to JWT requests authenticated by `gitlab-ci-token`.
 
+For an IPv6 client, the ban applies to its whole `/64` network.
+A ban blocks every address in the network, including clients with valid credentials.
+
 No response headers are provided.
 
 Git requests over HTTPS always send an unauthenticated request first, which for private

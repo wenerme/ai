@@ -428,10 +428,16 @@ For members with `Minimal Access` in the selected group, their `Max Role` and `S
 
 ## Turn on restricted access
 
+- Tier: Premium, Ultimate
+- Offering: GitLab.com
+
 Prerequisites:
 
 - You must have the Owner role for the group.
-- The group or one of its subgroups or projects must not be shared externally.
+- The top-level group, its subgroups, and its projects must not be shared with any group outside the top-level group hierarchy.
+  You can share with groups in the same hierarchy.
+  While a share with a group outside the hierarchy exists, you can't select .
+  Remove these shares first.
 
 To turn on restricted access:
 

@@ -40,12 +40,11 @@ To scan the whole repository or track findings as vulnerabilities, see
 To use Security Review Flow:
 
 - Have the Developer, Maintainer, or Owner role for the project.
-- [Turn on](../duo_agent_platform/flows/foundational_flows/_index.md#turn-foundational-flows-on-or-off) Foundational flows
-  and **Security Review** for the top-level group.
+- Turn on  and select  under  [for the top-level group](../duo_agent_platform/flows/foundational_flows/_index.md#turn-foundational-flows-on-or-off).
 - [Turn on GitLab Duo](../gitlab_duo/turn_on_off.md) for the group or instance.
 - If you do not have GitLab Duo Pro or Enterprise,
   [turn on GitLab Duo Core](../gitlab_duo/turn_on_off.md#turn-gitlab-duo-core-on-or-off)
-  for the top-level group or instance.
+  for the instance, or turn on  for the top-level group.
 - For GitLab Self-Managed, [configure GitLab Duo](../../administration/gitlab_duo/configure/_index.md)
   for the instance.
 - In GitLab 18.8 and later, [turn on Agent Platform](../duo_agent_platform/turn_on_off.md#turn-gitlab-duo-agent-platform-on-or-off)
@@ -250,8 +249,8 @@ Confirm the status of the Security Review flow.
 Confirm you meet all [prerequisites](#prerequisites), then check that the flow was correctly assigned.
 
 - Verify that you mentioned the **Duo Security Review** account (its username begins with `@duo-security-review-`).
-- Verify [**Allow foundational flows**](../duo_agent_platform/flows/foundational_flows/_index.md#turn-foundational-flows-on-or-off)
-  and [**Code Review**](../duo_agent_platform/flows/foundational_flows/code_review/_index.md) settings are turned on for the top-level group.
+- Verify [](../duo_agent_platform/flows/foundational_flows/_index.md#turn-foundational-flows-on-or-off)
+  and  are turned on for the top-level group.
 - For GitLab Self-Managed, verify your instance is
   [configured for GitLab Duo](../../administration/gitlab_duo/configure/_index.md).
 

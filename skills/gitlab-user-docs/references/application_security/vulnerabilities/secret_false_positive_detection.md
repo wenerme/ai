@@ -102,7 +102,9 @@ To allow false positive detection for all projects in a group:
 
 1. In the top bar, select **Search or go to** and find your group.
 1. Select **Settings** > **GitLab Duo**.
-1. Under **Allow foundational flows**, select the **Secret Detection False Positive Detection** checkbox.
+1. Select .
+1. Under , in the  list, select the
+    checkbox.
 1. Select **Save changes**.
 
 #### Turn on for a project

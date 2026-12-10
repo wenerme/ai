@@ -69,6 +69,11 @@ The GitLab MCP server does not accept the following tokens, even if their scope 
 If you use one of these tokens, the GitLab MCP server returns `403 Forbidden` with the `insufficient_scope` error.
 Support for these authentication methods is proposed in [issue 586184](https://gitlab.com/gitlab-org/gitlab/-/work_items/586184).
 
+The GitLab MCP server does not validate the `Origin` header.
+The MCP specification requires this check to prevent DNS rebinding attacks,
+which let a website reach a local MCP server that does not require authentication.
+The GitLab MCP server requires an access token on every request, so these attacks do not apply.
+
 ## Connect a client to the GitLab MCP server
 
 The GitLab MCP server supports two transport types:
@@ -945,6 +950,8 @@ Each limit is one allowance for each user across all projects and groups.
 For example, calls to `list_vulnerabilities` for two different projects count toward the same limit.
 Calls to `save_vulnerability` through its aliases, such as `dismiss_vulnerability`, count toward
 the limit for `save_vulnerability`.
+Calls to `attach_scan_profile` through its alias, `attach_security_scan_profile`, count toward
+the limit for `attach_scan_profile`.
 
 These limits apply in addition to the MCP server limits, and you cannot configure them.
 When you exceed a limit, the tool returns a `rate_limited` tool result, not an HTTP `429` response.

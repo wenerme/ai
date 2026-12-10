@@ -5,7 +5,7 @@ description: "Browse Alibaba (China) model IDs, capabilities, context windows, a
 
 # [Alibaba (China) logo]Alibaba (China)
 
-Access 71 Alibaba (China) models through Mastra's model router. Authentication is handled automatically using the `DASHSCOPE_API_KEY` environment variable.
+Access 72 Alibaba (China) models through Mastra's model router. Authentication is handled automatically using the `DASHSCOPE_API_KEY` environment variable.
 
 Learn more in the [Alibaba (China) documentation](https://www.alibabacloud.com/help/en/model-studio/models).
 
@@ -134,6 +134,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 131072,
     "inputCost": 2.395461,
     "outputCost": 8.384113
+  },
+  {
+    "model": "alibaba-cn/glm-5.4",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 131072,
+    "inputCost": 1.19672,
+    "outputCost": 4.188521
   },
   {
     "model": "alibaba-cn/kimi-k2.6",

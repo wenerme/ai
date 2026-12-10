@@ -124,6 +124,13 @@ Each run creates a [session](../../sessions/_index.md) and uses a
 
 ## Turn foundational flows on or off
 
+- For top-level groups, the  checkbox [removed](https://gitlab.com/groups/gitlab-org/-/work_items/23651) in GitLab 19.6 [with a feature flag](../../../../administration/feature_flags/_index.md) named `duo_group_agent_readiness_settings`. Disabled by default. Turning on an individual flow turns on foundational flows instead.
+  - [Enabled on GitLab.com, GitLab Self-Managed, and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/work_items/630145) in GitLab 19.7.
+
+> [!flag]
+> The change to foundational flow settings for top-level groups is controlled by a feature flag.
+> For more information, see the history.
+
 You can turn foundational flows on or off:
 
 - On GitLab.com: For top-level groups and projects.
@@ -159,8 +166,12 @@ Prerequisites:
 1. In the top bar, select **Search or go to** and find your top-level group.
 1. Select **Settings** > **GitLab Duo**.
 1. Select **Change configuration**.
-1. Under **Flow execution**, select the **Allow flow execution** and **Allow foundational flows** checkboxes.
-1. Select the checkbox for each foundational flow you want to turn on.
+1. Under , turn the  toggle on.
+1. Under , select the checkbox for each foundational flow you want to turn on,
+   or select .
+
+   Flows that GitLab releases after you save these settings are not turned on automatically.
+   These flows have a  badge until you next save.
 1. Select **Save changes**.
 
 When you turn off foundational flows for a top-level group, users with that group as
@@ -176,7 +187,7 @@ Prerequisites:
 1. In the top bar, select **Search or go to** and find your project.
 1. In the left sidebar, select **Settings > General**.
 1. Expand **GitLab Duo**.
-1. Turn on the **GitLab Duo**, **Allow flow execution**, and **Allow foundational flows** toggles.
+1. Turn on the , , and  toggles.
 1. Select **Save changes**.
 
 ### On GitLab Self-Managed
@@ -214,8 +225,14 @@ Prerequisites:
 1. In the top bar, select **Search or go to** and find your group.
 1. In the left sidebar, select **Settings** > **General**.
 1. Expand **GitLab Duo features**.
-1. Under **Flow execution**, select the **Allow flow execution** and **Allow foundational flows** checkboxes.
-1. For top-level groups only, select the checkbox for each foundational flow you want to turn on.
+1. Under , turn the  toggle on.
+1. Under :
+   - For a top-level group, select the checkbox for each foundational flow you want to turn on,
+     or select .
+     Flows that GitLab releases after you save these settings are not turned on automatically.
+     These flows have a  badge until you next save.
+   - For a subgroup, turn the  toggle on. The subgroup uses the flows
+     the top-level group selected.
 1. Select **Save changes**.
 
 When turned on for the group, foundational flows are available to all subgroups and projects.
@@ -230,7 +247,7 @@ Prerequisites:
 1. In the top bar, select **Search or go to** and find your project.
 1. In the left sidebar, select **Settings > General**.
 1. Expand **GitLab Duo**.
-1. Turn on the **GitLab Duo**, **Allow flow execution**, and **Allow foundational flows** toggles.
+1. Turn on the , , and  toggles.
 1. Select **Save changes**.
 
 ### Effects of turning off a foundational flow

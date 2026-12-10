@@ -37,7 +37,7 @@ A string needs no vendor package and no vendor key. A model object keeps the ven
 
 ## Install
 
-The provider needs `ai@^7` and `@ai-sdk/provider@^4`. Both are optional peer dependencies of `agents`:
+In Agents SDK v0.35.1 and later, the provider needs `ai@^7` and `@ai-sdk/provider@^4.0.22`. Agents SDK v0.35.0 accepts `@ai-sdk/provider@^4`. Both are optional peer dependencies of `agents`:
 
 npmyarnpnpmbun
 
@@ -606,7 +606,7 @@ For a model object, `CloudflareAIError` covers the gateway's own failures, such 
 
 ## Use other modalities
 
-Embeddings, images, speech, transcription, and reranking use Workers AI models from the same provider. Each method also has its `ProviderV4` name, such as `ai.embeddingModel()`:
+Embeddings, images, speech, transcription, reranking, and, from Agents SDK v0.35.1, decisions use Workers AI models from the same provider. Each method also has its `ProviderV4` name, such as `ai.embeddingModel()`:
 
 ```ts
 import {
@@ -652,6 +652,7 @@ Model-specific settings go under `providerOptions.cloudflare`:
 | Speech | `text`, `voice` (as `speaker`), `outputFormat` (as `encoding`) | None |
 | Transcription | `audio`, `mediaType` | `language`, `task`, `initialPrompt`, `prefix`, `vadFilter` |
 | Reranking | `query`, `documents`, `topN` (as `top_k`) | None |
+| Decision (v0.35.1 and later) | `state`, `questions` | None |
 
 An option a model does not take is listed in the result's `warnings` instead of being sent. For example, `flux-1-schnell` takes only a prompt and `steps`, Aura speech models take their language from the model id, such as `@cf/deepgram/aura-2-es`, and `@cf/deepgram/nova-3` takes `language` but not the Whisper-only transcription options. Image generation makes one image per request, so `generateImage` with a larger `n` sends parallel requests.
 
@@ -666,6 +667,44 @@ const { image } = await generateImage({
 ```
 
 These methods take Workers AI `@cf/` ids only, including in `fallback`. To route a vendor's own embedding, image, speech, or transcription model through AI Gateway, pass it to `ai.routed(model)`. It goes to the provider-native endpoint, like `ai(model)`. `ai.routed()` takes the gateway options, `headers`, `sessionAffinity`, and `vendorKey`.
+
+### Decide with Clef
+
+In Agents SDK v0.35.1 and later, `ai.decision(modelId, options?)` (alias `ai.decisionModel()`) answers typed questions about one shared state with Clef through `experimental_decide`. It is experimental and may change in a minor release.
+
+The known model ids (`CloudflareDecisionModelId`, exported from `agents/models/ai-sdk`) are [`@cf/cloudflare/clef`](https://developers.cloudflare.com/workers-ai/models/clef/) and [`@cf/cloudflare/clef-flash`](https://developers.cloudflare.com/workers-ai/models/clef-flash/). For background on how these models work, refer to [Decision models](https://developers.cloudflare.com/workers-ai/concepts/decision-models/).
+
+```ts
+import { experimental_decide as decide } from "ai";
+
+const { answers } = await decide({
+	model: ai.decision("@cf/cloudflare/clef"),
+	state: "Checkout has been failing for every customer for the last hour.",
+	questions: {
+		urgent: { type: "boolean", instructions: "Is this urgent?" },
+		team: {
+			type: "choice",
+			instructions: "Which team should handle it?",
+			criteria: { billing: "Payments", technical: "Outages and errors" },
+		},
+		severity: {
+			type: "score",
+			instructions: "How severe is the customer impact?",
+			criteria: ["None", "Minor", "Major", "Critical"],
+		},
+	},
+});
+
+answers.urgent.probability; // P(yes)
+```
+
+`ai.decision()` requires `ai@7.0.133` or later. `experimental_evaluate`, the older name, calls the same model and requires the same version.
+
+- **Question types.** Clef answers `boolean`, `choice`, and `score` questions. A `boolean` answer's `probability` is P(yes). Every question requires non-empty `instructions`, or `ai.decision()` throws a `TypeError` before any request.
+- **State.** Pass text, JSON, or a list of parts.
+- **Images in state.** The state can include up to four PNG, JPEG, or WebP images. From `ai@7.0.172`, an image given by URL is fetched only when you pass `experimental_download`. A part Clef cannot read throws before any request rather than being dropped: a non-image file, an unsupported image type such as GIF, more than four images, or a URL image that was not downloaded.
+- **Results.** Probabilities and scores in `answers` are rounded to four decimals. Each answer's `confidence` (and, for a score, its `legend`) is in `providerMetadata.cloudflare.answers`. `maxOutputTokens` and `reasoning` are not sent and come back in `warnings`.
+- **Options.** Gateway options and per-call `providerOptions` apply as for the other modalities. A `fallback` leg is a Workers AI id, for example `ai.decision("@cf/cloudflare/clef", { fallback: ["@cf/cloudflare/clef-flash"] })`.
 
 ## Use a provider registry
 
@@ -712,5 +751,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/models/ai-sdk/#page","headline":"AI SDK","description":"Use createAI from agents/models/ai-sdk to call Workers AI models, AI Gateway catalog models, dynamic routes, and vendor AI SDK models through the AI binding or an account id and API token.","url":"https://developers.cloudflare.com/agents/models/ai-sdk/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/models/ai-sdk/og.png?v=43ec00ce16b33b7e","dateModified":"2026-11-27","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["AI"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/models/ai-sdk/#page","headline":"AI SDK","description":"Use createAI from agents/models/ai-sdk to call Workers AI models, AI Gateway catalog models, dynamic routes, and vendor AI SDK models through the AI binding or an account id and API token.","url":"https://developers.cloudflare.com/agents/models/ai-sdk/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/models/ai-sdk/og.png?v=43ec00ce16b33b7e","dateModified":"2026-12-09","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["AI"]}
 ```

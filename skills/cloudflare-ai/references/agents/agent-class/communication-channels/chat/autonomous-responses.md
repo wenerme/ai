@@ -379,6 +379,8 @@ async addBackgroundContext(data: string) {
 }
 ```
 
+A message appended while a client tool call is waiting on its result moves the conversation on. When the result arrives it is stored, but the reply that asked for it is not continued: the model reads the result on the next turn, and the agent emits `chat:continuation:dropped` with the reason `moved_on`. Calling `waitUntilStable()` before `persistMessages()` waits for pending tool calls first.
+
 ## Reacting to responses you did not initiate
 
 `onChatResponse` fires after **every** completed turn — user-initiated messages, `saveMessages` calls, and auto-continuations. Use it when you need to observe or react to responses regardless of how they were triggered.
@@ -606,6 +608,12 @@ if (result.status === "aborted") {
 }
 ```
 
+When the signal aborts mid-stream, the inference loop's signal aborts (the same path a client's `CF_AGENT_CHAT_REQUEST_CANCEL` takes), partial chunks streamed before the abort are stored, `saveMessages` resolves with `{ status: "aborted", reason: "stopped" }`, and `onChatResponse` fires with `status: "aborted"`.
+
+A signal that is already aborted, or that aborts while the turn waits behind another turn, stops the turn before it starts. Nothing is stored, the model is not called, `saveMessages` resolves with `{ status: "aborted", reason: "stopped" }`, and `onChatResponse` does not fire, because there is no reply. A stop after the messages are stored and before the model is called leaves the messages in the transcript and also fires no `onChatResponse`. A stop after the reply finished changes nothing: the result is `completed`.
+
+If the chat is cleared before the turn finishes, `saveMessages` resolves with `{ status: "skipped" }`, whether the turn was waiting or already streaming.
+
 `continueLastTurn()` accepts the same `options.signal` argument. `AbortSignal` objects cannot cross Durable Object RPC boundaries, and the signal is in memory only. If the Durable Object hibernates mid-turn, durable recovery usually continues without the original signal. For pre-stream interruptions, recovery can retry the latest unanswered user message. An abort fired after restart has no effect on the recovered turn.
 
 Persist cancellation intent when cancellation must survive a restart. Read that state in `onChatRecovery()` and return `{ continue: false }` to prevent another model call.
@@ -617,6 +625,7 @@ Use `cancelFiber(fiberId)` when the durable unit was accepted with `startFiber()
 ## Important notes
 
 - **`saveMessages` is awaitable.** After it returns, the LLM has responded and the message is persisted. Use this when you control the trigger.
+- **Check `status`.** `saveMessages` resolves `skipped` when a clear reaches the turn or `onChatMessage` returns no response, and `aborted` with `reason: "stopped"` when the turn was stopped.
 - **Use the function form of `saveMessages`.** `saveMessages((messages) => [...messages, newMsg])` reads the latest persisted messages at execution time, avoiding stale baselines when multiple calls queue up.
 - **`persistMessages` does not trigger a response.** Use it to inject context or system messages silently.
 - **`onChatResponse` is for reacting to turns you did not initiate.** Use it for user-initiated messages, auto-continuations, or any turn where you did not call `saveMessages` yourself.
@@ -653,5 +662,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/agent-class/communication-channels/chat/autonomous-responses/#page","headline":"Autonomous responses","description":"Send server-initiated messages and trigger LLM responses from Cloudflare Agents without user action.","url":"https://developers.cloudflare.com/agents/agent-class/communication-channels/chat/autonomous-responses/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/agent-class/communication-channels/chat/autonomous-responses/og.png?v=18349dcac05967bf","dateModified":"2026-11-27","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agents/agent-class/communication-channels/chat/autonomous-responses/#page","headline":"Autonomous responses","description":"Send server-initiated messages and trigger LLM responses from Cloudflare Agents without user action.","url":"https://developers.cloudflare.com/agents/agent-class/communication-channels/chat/autonomous-responses/","inLanguage":"en","image":"https://developers.cloudflare.com/agents/agent-class/communication-channels/chat/autonomous-responses/og.png?v=18349dcac05967bf","dateModified":"2026-12-09","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

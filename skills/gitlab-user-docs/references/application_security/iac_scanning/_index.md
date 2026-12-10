@@ -126,6 +126,11 @@ For more details, see [Pipeline security report](../detect/security_scanning_res
 > Findings are generated on feature branches. When they are merged into the default branch, they
 > become vulnerabilities. This distinction is important when evaluating your security posture.
 
+GitLab tracks IaC scanning findings by file path and line number.
+When a finding moves to a different line, GitLab reports a new finding and no longer detects
+the original, so a dismissal does not carry over.
+For more information, see [advanced vulnerability tracking](../sast/_index.md#advanced-vulnerability-tracking).
+
 Additional ways to see IaC scanning results:
 
 - [Merge request reports](../../project/merge_requests/reports.md): Shows newly introduced or resolved findings.

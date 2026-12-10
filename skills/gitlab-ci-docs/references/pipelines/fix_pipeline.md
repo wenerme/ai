@@ -51,7 +51,7 @@ a GitLab Duo Chat feature to troubleshoot single-job failures.
 ## Prerequisites
 
 - Meet the [prerequisites for the GitLab Duo Agent Platform](../../user/duo_agent_platform/_index.md#prerequisites).
-- Turn on  and  [for the top-level group](../../user/duo_agent_platform/flows/foundational_flows/_index.md#turn-foundational-flows-on-or-off).
+- Turn on  and select  under  [for the top-level group](../../user/duo_agent_platform/flows/foundational_flows/_index.md#turn-foundational-flows-on-or-off).
 - Have the Developer, Maintainer, or Owner role for the project.
 - Have an existing failed pipeline.
 - [Configure push rules to allow a service account](../../user/duo_agent_platform/troubleshooting.md#configure-push-rules-to-allow-a-service-account).
@@ -229,9 +229,10 @@ A setting turned on at one level does not guarantee it is on at every level belo
 To resolve this issue, recheck each requirement:
 
 - [GitLab Duo](../../user/duo_agent_platform/turn_on_off.md#turn-gitlab-duo-on-or-off) or
-  [GitLab Duo Core](../../user/duo_agent_platform/turn_on_off.md#turn-gitlab-duo-core-on-or-off) is turned on.
+  [GitLab Duo Core](../../user/duo_agent_platform/turn_on_off.md#turn-gitlab-duo-core-on-or-off) is turned on
+  for the instance, or  is turned on for the top-level group.
 - The [Agent Platform is turned on](../../user/duo_agent_platform/turn_on_off.md#turn-gitlab-duo-agent-platform-on-or-off).
--  and  are turned on for the top-level group
+-  and the  flow are turned on for the top-level group
   and, on GitLab Self-Managed, the instance.
 
 ## Give feedback

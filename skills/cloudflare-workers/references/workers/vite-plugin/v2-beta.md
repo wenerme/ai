@@ -4,9 +4,9 @@ agent:
   endpoint: "https://developers.cloudflare.com/.well-known/search?q={query}"
   method: "GET"
   documentation: "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"
-description: Compare Vite plugin v2 beta with v1 and review the changes required to migrate an existing Cloudflare Workers project.
-title: v2 beta
-image: https://developers.cloudflare.com/workers/vite-plugin/v2-beta/og.png?v=094767455c418935
+description: Compare Vite plugin v2 with v1 and review the changes required to migrate an existing Cloudflare Workers project.
+title: Migrate from v1 to v2
+image: https://developers.cloudflare.com/workers/vite-plugin/v2-beta/og.png?v=3496b2fd0ba494f6
 ---
 
 [Skip to content](#main-content)
@@ -15,34 +15,26 @@ image: https://developers.cloudflare.com/workers/vite-plugin/v2-beta/og.png?v=09
 > Fetch the complete documentation index at: https://developers.cloudflare.com/workers/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-# v2 beta
-
-Vite plugin v2 is in beta
-
-v2 may change before general availability. The other Vite plugin pages describe v1, the current stable version.
+# Migrate from v1 to v2
 
 Vite plugin v2 uses [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/) for configuration and integrates with the [cf CLI](https://developers.cloudflare.com/cf/) for deployment.
 
-See [Deploy your first Worker](https://developers.cloudflare.com/cf/get-started/first-worker/) to quickly scaffold a new project using the beta.
+To scaffold a new project, refer to [Deploy your first Worker](https://developers.cloudflare.com/cf/get-started/first-worker/).
 
-Alternatively, to try the beta in an existing project, install the Vite plugin and `cf` as development dependencies.
+For an existing project, install the Vite plugin and `cf` as development dependencies.
 
-npmyarnpnpmbun
-
-```
-npm i -D @cloudflare/vite-plugin@beta cf
-```
+npmyarnpnpm
 
 ```
-yarn add -D @cloudflare/vite-plugin@beta cf
+npm i -D @cloudflare/vite-plugin@2 cf
 ```
 
 ```
-pnpm add -D @cloudflare/vite-plugin@beta cf
+yarn add -D @cloudflare/vite-plugin@2 cf
 ```
 
 ```
-bun add -d @cloudflare/vite-plugin@beta cf
+pnpm add -D @cloudflare/vite-plugin@2 cf
 ```
 
 For an existing Worker with a separate frontend directory, refer to [Add a Vite frontend to an existing Worker](https://developers.cloudflare.com/workers/vite-plugin/existing-worker/).
@@ -51,7 +43,7 @@ For an existing Worker with a separate frontend directory, refer to [Add a Vite 
 
 The following table summarizes the main differences:
 
-|  | v1 | v2 beta |
+|  | v1 | v2 |
 | --- | --- | --- |
 | Worker configuration | Loads `wrangler.jsonc`, `wrangler.json`, or `wrangler.toml` | Loads `cloudflare.config.ts` |
 | Deployment | Deploys with `wrangler deploy` | Deploys with `cf deploy` |
@@ -124,5 +116,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/vite-plugin/v2-beta/#page","headline":"v2 beta","description":"Compare Vite plugin v2 beta with v1 and review the changes required to migrate an existing Cloudflare Workers project.","url":"https://developers.cloudflare.com/workers/vite-plugin/v2-beta/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/vite-plugin/v2-beta/og.png?v=094767455c418935","dateModified":"2026-11-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/vite-plugin/v2-beta/#page","headline":"Migrate from v1 to v2","description":"Compare Vite plugin v2 with v1 and review the changes required to migrate an existing Cloudflare Workers project.","url":"https://developers.cloudflare.com/workers/vite-plugin/v2-beta/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/vite-plugin/v2-beta/og.png?v=3496b2fd0ba494f6","dateModified":"2026-12-09","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

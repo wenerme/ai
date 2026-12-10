@@ -416,8 +416,8 @@ Prerequisites:
 1. In the top bar, select **Search or go to** and find your group.
 1. In the left sidebar, select **Settings** > **GitLab Duo**.
 1. Select **Change configuration**.
-1. Under **Custom and external agents and flows**, select or clear the
-   **Allow custom agents** checkbox.
+1. Under , turn the  toggle on or off.
+   If the  toggle is off, you cannot change this setting.
 1. Select **Save changes**.
 
 This setting cascades to all subgroups in the group.

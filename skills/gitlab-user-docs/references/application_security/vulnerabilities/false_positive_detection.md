@@ -35,7 +35,7 @@ across multiple projects and groups at once, use the
 ## Prerequisites
 
 - Meet the [prerequisites for the GitLab Duo Agent Platform](../../duo_agent_platform/_index.md#prerequisites).
-- Turn on **Allow foundational flows** and **SAST False Positive Detection** [for the top-level group](../../duo_agent_platform/flows/foundational_flows/_index.md#turn-foundational-flows-on-or-off).
+- Turn on  and select  under  [for the top-level group](../../duo_agent_platform/flows/foundational_flows/_index.md#turn-foundational-flows-on-or-off).
 - [Configure push rules to allow a service account](../../duo_agent_platform/troubleshooting.md#configure-push-rules-to-allow-a-service-account).
 - Set [a default GitLab Duo namespace](../../profile/preferences.md#set-a-default-gitlab-duo-namespace) in your user preferences.
 - [Configure your own runners](../../duo_agent_platform/flows/execution/_index.md#configure-runners-to-execute-flows) or turn on [GitLab hosted runners](../../../ci/runners/hosted_runners/_index.md) for your project.
@@ -48,7 +48,9 @@ To allow false positive detection for all projects in a group:
 
 1. In the left sidebar, select **Search or go to** and find your group.
 1. Select **Settings** > **GitLab Duo**.
-1. Under **Allow foundational flows**, select the **SAST False Positive Detection** checkbox.
+1. Select .
+1. Under , in the  list, select the
+    checkbox.
 1. Select **Save changes**.
 
 ## Turn on for a project

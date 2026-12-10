@@ -1038,6 +1038,7 @@ Enum for types of analyzers.
 | ----- | ----------- |
 | `FAILED` | Last analyzer execution failed. |
 | `NOT_CONFIGURED` | Analyzer is not configured. |
+| `NOT_RUN` | Analyzer was scheduled to run, but the run was refused. |
 | `STALE` | Analyzer is configured, but has not run in any recent pipelines. |
 | `SUCCESS` | Last analyzer execution finished successfully. |
 
@@ -2951,6 +2952,7 @@ Where a Duo Workflow session was initiated from.
 
 | Value | Description |
 | ----- | ----------- |
+| `CI_VARIABLES_MIGRATION` | Session initiated from migrating CI/CD variables to GitLab Secrets Manager. |
 | `CONVERT_PLATFORM_CI_PIPELINE` | Session initiated from converting a CI pipeline to GitLab CI. |
 | `DUO_CLI_ACP` | Session initiated from GitLab Duo CLI over ACP. |
 | `DUO_CLI_INTERACTIVE` | Session initiated from GitLab Duo CLI in interactive mode. |
@@ -6394,6 +6396,7 @@ Name of the feature that the callout is for.
 | `CI_MINUTES_LIMIT_ALERT_WARNING_STAGE` | Callout feature name for ci_minutes_limit_alert_warning_stage. |
 | `CLUSTER_SECURITY_WARNING` | Callout feature name for cluster_security_warning. |
 | `DUO_AMAZON_Q_ALERT` | Callout feature name for duo_amazon_q_alert. |
+| `DUO_CODE_REVIEW_STANDARD_PROMO` | Callout feature name for duo_code_review_standard_promo. |
 | `DUO_PANEL_AUTO_EXPANDED` | Callout feature name for duo_panel_auto_expanded. |
 | `DUO_PANEL_EMPTY_STATE_AUTO_EXPANDED` | Callout feature name for duo_panel_empty_state_auto_expanded. |
 | `EMAIL_OTP_ENROLLMENT_CALLOUT` | Callout feature name for email_otp_enrollment_callout. |

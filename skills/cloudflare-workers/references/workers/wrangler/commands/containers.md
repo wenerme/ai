@@ -31,19 +31,28 @@ Create a Containers application. Use `scheduling_policy: "default"` for a schedu
 cf containers applications create [options]
 ```
 
-- `--configuration-authorized-keys` `string` The configuration.authorized\_keys field. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"public\_key": string, "name"?: string}]. ? marks optional keys.
+- `--configuration-authorized-keys` `string` The configuration.authorized\_keys field. Provide as a JSON array of objects. Shape: \[{"public\_key": string, "name"?: string}]. ? marks optional keys.
 - `--configuration-command` `string` The command that runs when the container starts, passed to the entrypoint. You can override this at run-time. If you override only the command, it gets passed to the default entrypoint specified in the image.
 - `--configuration-entrypoint` `string` The entry point for the container, specifying the executable to run when the container starts. You can override this at run-time. If you do, the default command from the image is ignored. Specify both entrypoint and command at run-time to completely replace the image defaults.
-- `--configuration-environment-variables` `string` Container environment variables. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"name": string, "value": string}].
-- `--configuration-image` `string` Image url.
-- `--configuration-instance-type` `"lite" | "basic" | "standard-1" | "standard-2" | "standard-3" | "standard-4"` The instance type configures vCPU, memory, and disk.
+- `--configuration-environment-variables` `string` Variant descriptions:
+  - Container environment variables.
+  - Container environment variables. Start options override matching application variable names. Provide as a JSON array of objects. Shape: \[{"name": string, "value": string}].
+- `--configuration-image` `string` Variant descriptions:
+  - Image url.
+  - Default image for a container started without an explicit image or guest snapshot.
+- `--configuration-instance-type` `"lite" | "basic" | "standard-1" | "standard-2" | "standard-3" | "standard-4"` Variant descriptions:
+  - `lite`, `basic`, `standard-1`, `standard-2`, `standard-3`, `standard-4`: The instance type configures vCPU, memory, and disk.
   - "lite": 1/16 vCPU, 256 MiB memory, 2 GB disk
   - "basic": 1/4 vCPU, 1 GiB memory, 4 GB disk
   - "standard-1": 1/2 vCPU, 4 GiB memory, 8 GB disk
   - "standard-2": 1 vCPU, 6 GiB memory, 12 GB disk
   - "standard-3": 2 vCPU, 8 GiB memory, 16 GB disk
   - "standard-4": 4 vCPU, 12 GiB memory, 20 GB disk
+  - `lite`, `basic`, `standard-1`, `standard-2`, `standard-3`, `standard-4`: Default resource allocation for a container started without an explicit instance.
 - `--configuration-observability-logs-enabled` `boolean` The configuration.observability.logs.enabled field
+- `--configuration-disk-size-mb` `number` The configuration.disk.size\_mb field
+- `--configuration-memory-mib` `number` Default memory allocation, in MiB. Cannot be combined with instance\_type.
+- `--configuration-vcpu` `number` Default vCPU allocation. Cannot be combined with instance\_type.
 - `--configuration-wrangler-ssh-enabled` `boolean` The configuration.wrangler\_ssh.enabled field
 - `--configuration-wrangler-ssh-port` `number` The configuration.wrangler\_ssh.port field
 - `--constraints-jurisdiction` `string` Restricts placement to datacenters in the selected jurisdiction. Choose "eu", "fedramp", or "us". When combined with regions, EU supports EEUR and WEUR while FedRAMP and US support ENAM and WNAM.
@@ -97,7 +106,7 @@ cf containers applications edit <application-id> [options]
 - `<APPLICATION-ID>` `string` required
 
   An Application ID represents an identifier of an application.
-- `--configuration-authorized-keys` `string` The configuration.authorized\_keys field. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"public\_key": string, "name"?: string}]. ? marks optional keys.
+- `--configuration-authorized-keys` `string` The configuration.authorized\_keys field. Provide as a JSON array of objects. Shape: \[{"public\_key": string, "name"?: string}]. ? marks optional keys.
 - `--configuration-wrangler-ssh-enabled` `boolean` The configuration.wrangler\_ssh.enabled field
 - `--configuration-wrangler-ssh-port` `number` The configuration.wrangler\_ssh.port field
 - `--constraints-jurisdiction` `string` Restricts placement to datacenters in the selected jurisdiction. Choose "eu", "fedramp", or "us". When combined with regions, EU supports EEUR and WEUR while FedRAMP and US support ENAM and WNAM.
@@ -199,16 +208,16 @@ cf containers applications rollouts create <application-id> [options]
   - "full\_manual": Requires manually progressing each step in the rollout using the UpdateRollout's action parameter.
 - `--percentage` `number` Initial target version percentage (0-100). Version sync actively replaces instances to match. Required when strategy is "new\_instances" and kind is "full\_manual". When strategy is "new\_instances" and kind is "full\_auto", omitted percentage starts at 10% or the smallest percentage that targets at least one instance. Unused for "rolling".
 - `--step-percentage` `number` Percentage of rollout to increase in each step when "steps" is absent. Applicable values: 5, 10, 20, 25, 50, 100. These create rollouts with 20, 10, 5, 4, 2, 1 steps respectively. Only valid for "rolling" strategy.
-- `--steps` `string` Steps defining the rollout process, used when "step\_percentage" is absent. Specify only one of "step\_percentage" or "steps" when creating a rollout. "steps" allow granular control over each step. Only valid for "rolling" strategy. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"description": string, "step\_size": {...}}].
+- `--steps` `string` Steps defining the rollout process, used when "step\_percentage" is absent. Specify only one of "step\_percentage" or "steps" when creating a rollout. "steps" allow granular control over each step. Only valid for "rolling" strategy. Provide as a JSON array of objects. Shape: \[{"description": string, "step\_size": {...}}].
 - `--strategy` `"rolling" | "new_instances"` required
 
   Strategy used for the rollout.
   - "rolling": Step-based rollout with health gates. Actively replaces instances to reach each step's target percentage.
   - "new\_instances": Percentage control over version distribution. Version sync actively replaces instances to match the configured percentage. The "full\_auto" kind advances through fixed percentage targets after target-version health is observed.
-- `--target-configuration-authorized-keys` `string` The target\_configuration.authorized\_keys field. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"public\_key": string, "name"?: string}]. ? marks optional keys.
+- `--target-configuration-authorized-keys` `string` The target\_configuration.authorized\_keys field. Provide as a JSON array of objects. Shape: \[{"public\_key": string, "name"?: string}]. ? marks optional keys.
 - `--target-configuration-command` `string` The command that runs when the container starts, passed to the entrypoint. You can override this at run-time. If you override only the command, it gets passed to the default entrypoint specified in the image.
 - `--target-configuration-entrypoint` `string` The entry point for the container, specifying the executable to run when the container starts. You can override this at run-time. If you do, the default command from the image is ignored. Specify both entrypoint and command at run-time to completely replace the image defaults.
-- `--target-configuration-environment-variables` `string` Container environment variables. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"name": string, "value": string}].
+- `--target-configuration-environment-variables` `string` Container environment variables. Provide as a JSON array of objects. Shape: \[{"name": string, "value": string}].
 - `--target-configuration-image` `string` Image url.
 - `--target-configuration-instance-type` `"lite" | "basic" | "standard-1" | "standard-2" | "standard-3" | "standard-4"` default: lite
 
@@ -227,7 +236,7 @@ cf containers applications rollouts create <application-id> [options]
 
 ## `containers applications versions list`
 
-Returns all versions for a scheduler-backed application with `scheduling_policy: "default"`. Versions and rollouts do not apply to applications with `scheduling_policy: "durable_object"`.
+Returns configuration history for applications with `scheduling_policy: "default"` and for Durable Object applications with versioning enabled.
 
 ```sh
 cf containers applications versions list [options]
@@ -398,6 +407,57 @@ Get the list of configured registries in the account.
 cf containers registries list
 ```
 
+- `--dry-run` `boolean` default: false
+
+  Validate and show what would happen without executing
+
+## `containers snapshots delete`
+
+Deletes a snapshot and its data from the managed registry it was saved in. Some snapshots can't be deleted while other snapshots are built on them, and no snapshot can be deleted while a container lazy loads it. A large snapshot may take longer than one request to delete. The request then answers 202 and the deletion continues on its own; repeating the request reports its progress and can speed it up. A 404 after a 202 means the deletion finished.
+
+```sh
+cf containers snapshots delete <snapshot-id> [options]
+```
+
+- `<SNAPSHOT-ID>` `string` required
+
+  The ID of a snapshot.
+- `--jurisdiction` `"eu" | "fedramp" | "us"` The jurisdiction of the managed registry that holds the snapshot. Without it, the snapshot is deleted from the default managed registry.
+- `--dry-run` `boolean` default: false
+
+  Validate and show what would happen without executing
+- `--force` `boolean` default: false
+
+  Skip confirmation (useful in scripts and CI)
+
+## `containers snapshots get`
+
+Returns a snapshot from the managed registry it was saved in.
+
+```sh
+cf containers snapshots get <snapshot-id> [options]
+```
+
+- `<SNAPSHOT-ID>` `string` required
+
+  The ID of a snapshot.
+- `--jurisdiction` `"eu" | "fedramp" | "us"` The jurisdiction of the managed registry that holds the snapshot. Without it, the default managed registry is read.
+- `--dry-run` `boolean` default: false
+
+  Validate and show what would happen without executing
+
+## `containers snapshots list`
+
+Lists the account's snapshots in a managed registry, by application and newest first within each. A new snapshot can take up to a minute to appear, and a deleted one to disappear.
+
+```sh
+cf containers snapshots list [options]
+```
+
+- `--application-id` `string` Only list the snapshots of this application.
+- `--per-page` `number` Maximum number of snapshots to return. Defaults to 100.
+- `--page-token` `string` Opaque token from a previous response to retrieve the next page.
+- `--jurisdiction` `"eu" | "fedramp" | "us"` The jurisdiction of the managed registry to list. Without it, the default managed registry is listed.
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing

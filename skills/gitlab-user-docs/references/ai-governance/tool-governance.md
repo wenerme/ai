@@ -188,9 +188,6 @@ example, setting a mode for `create_merge_request` also applies to the MCP
 server tool `save_merge_request`. Set the mode on the GitLab Duo Agent Platform
 tool. You don't need to find and set the MCP server tool separately.
 
-Some tools don't share a mode. For example, the mode for `attach_security_scan_profile`
-does not apply to the MCP server tool `attach_scan_profile`, so set a mode on each tool.
-
 If you don't set a mode, behavior is unchanged. Read-only MCP tools remain
 pre-approved. Write and delete MCP tools still prompt for approval.
 
@@ -308,7 +305,7 @@ With GitLab Duo CLI 9.33.0 and later:
   tool governance for local access is not turned on for your group.
 - Tools set to **Always Allow** run without an approval prompt.
 - The tools are available even when the
-  [**Allow external MCP tools**](../gitlab_duo/model_context_protocol/mcp_clients.md#allow-external-mcp-tools)
+  [](../gitlab_duo/model_context_protocol/mcp_clients.md#allow-external-mcp-tools)
   setting is turned off.
 
 Earlier versions of the GitLab Duo CLI treat these tools like any other external MCP tool.

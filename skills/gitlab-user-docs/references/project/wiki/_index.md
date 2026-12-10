@@ -245,6 +245,7 @@ When you preview a page and scroll, a sticky bar at the top of the page keeps
  and other actions accessible.
 
 Unsaved changes to a wiki page are preserved in local browser storage to prevent accidental data loss.
+If you try to leave the editor with unsaved changes, you must confirm that you want to leave.
 
 ### Create a table of contents
 

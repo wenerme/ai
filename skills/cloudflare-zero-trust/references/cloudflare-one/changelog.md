@@ -19,6 +19,36 @@ image: https://developers.cloudflare.com/cloudflare-one/changelog/og.png?v=dd431
 
 [Subscribe to RSS](https://developers.cloudflare.com/changelog/rss/cloudflare-one.xml)
 
+## 2026-12-09
+
+[Access](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/) [Cloudflare One](https://developers.cloudflare.com/cloudflare-one/)
+
+
+**Make paths public without a standalone Access Bypass app**
+
+You can make a health check or webhook endpoint public without creating a second Access application. Add a public path override to a hostname on your existing self-hosted application. For example, make `app.example.com/health` public while keeping the rest of the application protected.
+
+Matching requests skip Access authentication and policy checks, even if a catch-all Access application would otherwise match. Use an exact pattern such as `/health` for a single path or `/assets/*` for paths under `/assets/`. An exact pattern does not include a trailing slash or any subpaths.
+
+To get started, edit a self-hosted application and go to **Destinations** > **Manage public paths**.
+
+![Manage public paths dialog with /health and /assets/\* listed for app.example.com](https://developers.cloudflare.com/cdn-cgi/image/onerror=redirect,width=600,height=388,format=webp/_astro/public-path-overrides.Bo9i-B2V.png)
+
+For setup and verification steps, refer to [Make specific paths public](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/self-hosted-public-app/#make-specific-paths-public).
+
+## 2026-12-09
+
+[Gateway](https://developers.cloudflare.com/cloudflare-one/traffic-controls/) [Cloudflare One](https://developers.cloudflare.com/cloudflare-one/)
+
+
+**Reuse Gateway policy conditions with traffic profiles**
+
+Cloudflare Gateway now supports **traffic profiles**, named groups of selector conditions that you can reuse across policies. For example, define your office IP ranges or a set of device posture checks once, then reference that profile wherever those conditions apply. Update the profile to update every referencing policy.
+
+Each profile contains conditions from one section: traffic, identity, or device posture. The profile editor shows compatible policy types and the policies using the profile. You can also detach a profile from an individual policy to keep its current conditions and edit them independently.
+
+To get started, go to **Traffic controls** > **Traffic profiles** in Cloudflare One, or refer to [Traffic profiles](https://developers.cloudflare.com/cloudflare-one/traffic-controls/traffic-profiles/).
+
 ## 2026-12-08
 
 [Gateway](https://developers.cloudflare.com/cloudflare-one/traffic-controls/) [Cloudflare One](https://developers.cloudflare.com/cloudflare-one/)

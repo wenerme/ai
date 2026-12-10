@@ -5,7 +5,7 @@ description: "Browse Fireworks AI model IDs, capabilities, context windows, and 
 
 # [Fireworks AI logo]Fireworks AI
 
-Access 44 Fireworks AI models through Mastra's model router. Authentication is handled automatically using the `FIREWORKS_API_KEY` environment variable.
+Access 45 Fireworks AI models through Mastra's model router. Authentication is handled automatically using the `FIREWORKS_API_KEY` environment variable.
 
 Learn more in the [Fireworks AI documentation](https://fireworks.ai/docs/).
 
@@ -374,6 +374,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 262144,
     "inputCost": 0.7,
     "outputCost": 2.2
+  },
+  {
+    "model": "fireworks-ai/accounts/fireworks/routers/glm-5p3-flex-spot",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048573,
+    "maxOutput": 262144,
+    "inputCost": 0.35,
+    "outputCost": 1.1
   },
   {
     "model": "fireworks-ai/accounts/fireworks/routers/glm-5p3-spot",

@@ -666,10 +666,10 @@
   "openai-docs/guides/compaction.md": {
     "url": "https://developers.openai.com/api/docs/guides/compaction.md",
     "skill": "openai-docs",
-    "etag": "W/\"bcef41ca22abafd3b51a012bed17da3a\"",
-    "lastModified": "Sat, 21 Nov 2026 05:20:12 GMT",
-    "size": 39851,
-    "updatedAt": "2026-11-21T06:56:39.299Z"
+    "etag": "W/\"27d9868c77c3cbdd326d0e581f076300\"",
+    "lastModified": "Thu, 10 Dec 2026 00:50:42 GMT",
+    "size": 40378,
+    "updatedAt": "2026-12-10T00:55:12.131Z"
   },
   "openai-docs/guides/completions.md": {
     "url": "https://developers.openai.com/api/docs/guides/completions.md",
@@ -938,10 +938,10 @@
   "openai-docs/guides/ip-addresses.md": {
     "url": "https://developers.openai.com/api/docs/guides/ip-addresses.md",
     "skill": "openai-docs",
-    "etag": "W/\"6cbd0e27f53cc07f226200617c71bf8d\"",
-    "lastModified": "Mon, 02 Nov 2026 05:08:42 GMT",
-    "size": 1846,
-    "updatedAt": "2026-11-02T05:47:31.705Z"
+    "etag": "W/\"8eb8dd3fa443f6565a2de8666190123c\"",
+    "lastModified": "Thu, 10 Dec 2026 00:37:08 GMT",
+    "size": 1848,
+    "updatedAt": "2026-12-10T00:55:20.216Z"
   },
   "openai-docs/guides/ip-allowlist.md": {
     "url": "https://developers.openai.com/api/docs/guides/ip-allowlist.md",
@@ -1138,10 +1138,10 @@
   "openai-docs/guides/prompt-caching.md": {
     "url": "https://developers.openai.com/api/docs/guides/prompt-caching.md",
     "skill": "openai-docs",
-    "etag": "W/\"a460d56e84550c6620e02e346c626cf2\"",
-    "lastModified": "Tue, 01 Dec 2026 15:08:45 GMT",
-    "size": 59118,
-    "updatedAt": "2026-12-01T15:47:34.649Z"
+    "etag": "W/\"e495c5fbb32b6b39a396ff02a691d631\"",
+    "lastModified": "Thu, 10 Dec 2026 00:30:17 GMT",
+    "size": 61156,
+    "updatedAt": "2026-12-10T00:55:26.118Z"
   },
   "openai-docs/guides/prompt-caching/diagnostics.md": {
     "url": "https://developers.openai.com/api/docs/guides/prompt-caching/diagnostics.md",
@@ -1738,10 +1738,10 @@
   "openai-docs/guides/websocket-mode.md": {
     "url": "https://developers.openai.com/api/docs/guides/websocket-mode.md",
     "skill": "openai-docs",
-    "etag": "W/\"53af8a199fe87c85b8f14f8b30a14f9c\"",
-    "lastModified": "Wed, 25 Nov 2026 08:15:10 GMT",
-    "size": 51535,
-    "updatedAt": "2026-11-25T08:15:10.234Z"
+    "etag": "W/\"f902692f8db666e4ddc03f3efae2e0e1\"",
+    "lastModified": "Thu, 10 Dec 2026 00:55:44 GMT",
+    "size": 52589,
+    "updatedAt": "2026-12-10T00:55:44.144Z"
   },
   "openai-docs/guides/workload-identity-federation.md": {
     "url": "https://developers.openai.com/api/docs/guides/workload-identity-federation.md",

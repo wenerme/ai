@@ -36,7 +36,7 @@ Get a user's [risk score](https://developers.cloudflare.com/cloudflare-one/team-
 
 ### `zero-trust risk-scoring get`
 
-Gets the risk level, the last reset time, and the risk events of one user. The server reads risk events from at most 180 days before the current time, and after the last reset of the user. Returns 404 when the request reaches a server outside of the configured region of the account.
+Gets the highest recorded risk level after the user's last reset, the reset time, and the user's event history. History can include events before the reset, up to 180 days ago. Returns 404 when the request reaches a server outside of the configured region of the account.
 
 ```sh
 cf zero-trust risk-scoring get <user-id> [options]
@@ -79,7 +79,7 @@ List the users with a risk score, with their highest risk level and number of ri
 
 ### `zero-trust risk-scoring summary get`
 
-Gets the users in an account that have risk events, with the highest risk level, the event count, and the time of the last event for each user. The server reads risk events from at most 180 days before the current time, and after the last reset of each user. Returns 404 when the request reaches a server outside of the configured region of the account.
+Gets the users in an account that have risk events, with the highest recorded risk level, the event count, and the time of the last event for each user. The server reads risk events from at most 180 days before the current time, and after the last reset of each user. Returns 404 when the request reaches a server outside of the configured region of the account.
 
 ```sh
 cf zero-trust risk-scoring summary get [options]
@@ -210,7 +210,7 @@ cf zero-trust risk-scoring behaviours update [options]
 
 - `--behaviors` `string` required
 
-  Settings for each behavior to update, keyed by behavior ID. Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": {...}}.
+  Settings for each behavior to update, keyed by behavior ID. Provide as a JSON object. Shape: {"\<key>": {...}}.
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing

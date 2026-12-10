@@ -48,7 +48,7 @@ cf zero-trust cws workloads create [options]
 - `--name` `string` required
 
   Human-readable handle; unique per account.
-- `--tags` `string` Tags to attach. Keys are limited to 256 UTF-8 bytes and values to 1024 UTF-8 bytes. Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": string}.
+- `--tags` `string` Tags to attach. Keys are limited to 256 UTF-8 bytes and values to 1024 UTF-8 bytes. Provide as a JSON object. Shape: {"\<key>": string}.
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -123,7 +123,7 @@ cf zero-trust cws workloads update <workload-id> [options]
 - `--name` `string` required
 
   Human-readable handle; unique per account.
-- `--tags` `string` Replacement tag set. Omit or use {} to clear. Keys are limited to 256 UTF-8 bytes and values to 1024 UTF-8 bytes. Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": string}.
+- `--tags` `string` Replacement tag set. Omit or use {} to clear. Keys are limited to 256 UTF-8 bytes and values to 1024 UTF-8 bytes. Provide as a JSON object. Shape: {"\<key>": string}.
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -154,7 +154,7 @@ cf zero-trust cws policies create [options]
 - `--rego-source` `string` required
 
   Inline Rego source with a package beginning with "policy." Maximum 16384 UTF-8 bytes.
-- `--tags` `string` Tags to attach. Keys are limited to 256 UTF-8 bytes and values to 1024 UTF-8 bytes. Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": string}.
+- `--tags` `string` Tags to attach. Keys are limited to 256 UTF-8 bytes and values to 1024 UTF-8 bytes. Provide as a JSON object. Shape: {"\<key>": string}.
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -236,7 +236,7 @@ cf zero-trust cws policies update <policy-id> [options]
 - `--rego-source` `string` required
 
   Inline Rego source with a package beginning with "policy." Maximum 16384 UTF-8 bytes.
-- `--tags` `string` Replacement tag set. Omit or use {} to clear. Keys are limited to 256 UTF-8 bytes and values to 1024 UTF-8 bytes. Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": string}.
+- `--tags` `string` Replacement tag set. Omit or use {} to clear. Keys are limited to 256 UTF-8 bytes and values to 1024 UTF-8 bytes. Provide as a JSON object. Shape: {"\<key>": string}.
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -262,8 +262,8 @@ cf zero-trust cws policy-sets create [options]
   Name of the policy set
 - `--policies` `string` required
 
-  Policies to include with per-membership enforcement mode. Provide as a JSON array of objects, null, or @path/to/file.json. Shape: \[{"policy\_id": string, "enforce"?: boolean}]. ? marks optional keys.
-- `--tags` `string` Tags to attach. Keys are limited to 256 UTF-8 bytes and values to 1024 UTF-8 bytes. Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": string}.
+  Policies to include with per-membership enforcement mode. Provide as a JSON array of objects or null. Shape: \[{"policy\_id": string, "enforce"?: boolean}]. ? marks optional keys.
+- `--tags` `string` Tags to attach. Keys are limited to 256 UTF-8 bytes and values to 1024 UTF-8 bytes. Provide as a JSON object. Shape: {"\<key>": string}.
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -339,8 +339,8 @@ cf zero-trust cws policy-sets update <policy-set-id> [options]
   Name of the policy set
 - `--policies` `string` required
 
-  Replacement set of policies with per-membership enforcement mode. Provide as a JSON array of objects, null, or @path/to/file.json. Shape: \[{"policy\_id": string, "enforce"?: boolean}]. ? marks optional keys.
-- `--tags` `string` Replacement tag set. Omit or use {} to clear. Keys are limited to 256 UTF-8 bytes and values to 1024 UTF-8 bytes. Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": string}.
+  Replacement set of policies with per-membership enforcement mode. Provide as a JSON array of objects or null. Shape: \[{"policy\_id": string, "enforce"?: boolean}]. ? marks optional keys.
+- `--tags` `string` Replacement tag set. Omit or use {} to clear. Keys are limited to 256 UTF-8 bytes and values to 1024 UTF-8 bytes. Provide as a JSON object. Shape: {"\<key>": string}.
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -378,7 +378,7 @@ cf zero-trust cws deployments create [options]
 - `--rego-raise-error` `boolean` default: true
 
   Whether OPA builtin failures are raised as runtime evaluation errors. Omit to use the default true value.
-- `--tags` `string` Tags to attach. Keys are limited to 256 UTF-8 bytes and values to 1024 UTF-8 bytes. Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": string}.
+- `--tags` `string` Tags to attach. Keys are limited to 256 UTF-8 bytes and values to 1024 UTF-8 bytes. Provide as a JSON object. Shape: {"\<key>": string}.
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -461,7 +461,7 @@ cf zero-trust cws deployments update <deployment-id> [options]
 
   Replacement set of policy set IDs
 - `--rego-raise-error` `boolean` Whether OPA builtin failures are raised as runtime evaluation errors. Omit to reset to true.
-- `--tags` `string` Replacement tag set. Omit or use {} to clear. Keys are limited to 256 UTF-8 bytes and values to 1024 UTF-8 bytes. Provide as a JSON object or @path/to/file.json. Shape: {"\<key>": string}.
+- `--tags` `string` Replacement tag set. Omit or use {} to clear. Keys are limited to 256 UTF-8 bytes and values to 1024 UTF-8 bytes. Provide as a JSON object. Shape: {"\<key>": string}.
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -484,7 +484,7 @@ cf zero-trust cws domain-acls create [options]
   Default action when no entry matches
 - `--entries` `string` required
 
-  Domain entries for this ACL. Each domain must appear at most once. Provide as a JSON array of objects, null, or @path/to/file.json. Shape: \[{"action": "ALLOW" | "BLOCK", "domain": string}].
+  Domain entries for this ACL. Each domain must appear at most once. Provide as a JSON array of objects or null. Shape: \[{"action": "ALLOW" | "BLOCK", "domain": string}].
 - `--name` `string` required
 
   Name of the domain ACL
@@ -560,7 +560,7 @@ cf zero-trust cws domain-acls update <domain-acl-id> [options]
   Default action when no entry matches
 - `--entries` `string` required
 
-  Replacement set of domain entries. Each domain must appear at most once. Provide as a JSON array of objects, null, or @path/to/file.json. Shape: \[{"action": "ALLOW" | "BLOCK", "domain": string}].
+  Replacement set of domain entries. Each domain must appear at most once. Provide as a JSON array of objects or null. Shape: \[{"action": "ALLOW" | "BLOCK", "domain": string}].
 - `--name` `string` required
 
   Name of the domain ACL
@@ -998,13 +998,13 @@ cf zero-trust cws tenant-structures nodes bulk-apply [options]
   ID of the parent tenant structure
 - `--creates` `string` required
 
-  Nodes to create; parents may be created elsewhere in this request. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"native\_id": string, "node\_kind": string, "name"?: string, "parent"?: string}]. ? marks optional keys.
+  Nodes to create; parents may be created elsewhere in this request. Provide as a JSON array of objects. Shape: \[{"native\_id": string, "node\_kind": string, "name"?: string, "parent"?: string}]. ? marks optional keys.
 - `--deletes` `string` required
 
-  Nodes to delete; every descendant that will not be reparented must also be deleted. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"id": string}].
+  Nodes to delete; every descendant that will not be reparented must also be deleted. Provide as a JSON array of objects. Shape: \[{"id": string}].
 - `--updates` `string` required
 
-  Nodes whose mutable fields should be fully replaced. Provide as a JSON array of objects or @path/to/file.json. Shape: \[{"id": string, "name"?: string, "parent"?: string}]. ? marks optional keys.
+  Nodes whose mutable fields should be fully replaced. Provide as a JSON array of objects. Shape: \[{"id": string, "name"?: string, "parent"?: string}]. ? marks optional keys.
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing

@@ -11,11 +11,9 @@ Create and use custom fields for work items to track specific information unique
 - Custom fields for tickets [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/580397) in GitLab 19.5 [with a feature flag](../../administration/feature_flags/_index.md) named
   `work_item_ticket_migration`. Disabled by default.
 - Custom fields for tickets [enabled on GitLab.com, GitLab Self-Managed, and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/work_items/630485) in GitLab 19.6.
+- Custom fields for tickets [generally available](https://gitlab.com/groups/gitlab-org/-/work_items/10772) in GitLab 19.7.
+  Feature flag `work_item_ticket_migration` removed.
 - Date field type [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/510518) in GitLab 19.7.
-
-> [!flag]
-> The availability of custom fields for tickets is controlled by a feature flag.
-> For more information, see the history.
 
 Custom fields add specialized information to work items, such as issues and epics, that match your specific planning needs.
 Configure custom fields for a group to track data points like business value, risk assessment, priority ranking, or team attributes.

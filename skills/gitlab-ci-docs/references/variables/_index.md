@@ -439,10 +439,7 @@ job:
 
 - **Expand variable** option [disabled](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/209144) by default in GitLab 18.6.
 - Expanded variable size limit [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/265796) in GitLab 19.6 [with a feature flag](../../administration/feature_flags/_index.md) named `ci_variable_expansion_size_limit`. Enabled by default.
-
-> [!flag]
-> The availability of this feature is controlled by a feature flag.
-> For more information, see the history.
+- Expanded variable size limit [generally available](https://gitlab.com/gitlab-org/gitlab/-/work_items/637322) in GitLab 19.7. Feature flag `ci_variable_expansion_size_limit` removed.
 
 You can set a variable to treat values with the `$` character as a reference to another variable.
 When the pipeline runs, the reference expands to use the value of the referenced variable.

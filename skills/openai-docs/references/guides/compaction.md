@@ -731,6 +731,14 @@ You send a full context window (messages, tools, and other items), and the
 endpoint returns a new compacted context window you can pass to your next
 `/responses` call.
 
+If the window contains tool images, the default
+[`image.context_compression`](https://developers.openai.com/api/docs/guides/prompt-caching#switching-between-websocket-and-http-with-tool-images)
+setting (`auto`) can resolve differently over WebSocket and HTTP. If the earlier
+response reports `enabled` or `disabled`, pass that value on the compact request
+when using the same model. This helps the compact request reuse the cached
+prefix of the original history. The compacted window can change the prefix for
+later requests.
+
 The returned compacted window includes an encrypted compaction item that carries
 forward key prior state and reasoning using fewer tokens. It is opaque and not
 intended to be human-interpretable.
