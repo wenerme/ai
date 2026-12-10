@@ -201,14 +201,24 @@ Note the following when promoting a secondary:
 1. If successful, the secondary site is now promoted to the primary site.
 
 When you run `gitlab-ctl geo promote`, a [`gitlab-cluster.json`](#the-gitlab-clusterjson-file)
-file is created on the node. The file overrides Geo role settings in `gitlab.rb`
-when you reconfigure.
+file is created on the node.
+The file overrides Geo settings in `gitlab.rb` when you reconfigure.
+Depending on your GitLab version and configuration, the tracking database configuration
+can remain after promotion.
+To remove the tracking database configuration, complete the next step.
 
 ### Step 3. Removing the former secondary's tracking database
 
-If you have any `geo_secondary[]` configuration options enabled in your `/etc/gitlab/gitlab.rb`
-file, comment them out or remove them, and then [reconfigure GitLab](../../restart_gitlab.md#reconfigure-a-linux-package-installation)
+In your `/etc/gitlab/gitlab.rb` file, comment out or remove `geo_secondary_role` from `roles`,
+and any `geo_secondary[]` configuration options.
+Then [reconfigure GitLab](../../restart_gitlab.md#reconfigure-a-linux-package-installation)
 for the changes to take effect.
+
+If the reconfigure output says that PostgreSQL has settings that require a restart, restart PostgreSQL:
+
+```shell
+sudo gitlab-ctl restart postgresql
+```
 
 At this point, your promoted site is the new primary GitLab site. Optionally, if you wish to set up Geo again as a new secondary site, you can [bring the old site back as a secondary](bring_primary_back.md#configure-the-former-primary-site-to-be-a-secondary-site).
 

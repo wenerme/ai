@@ -238,13 +238,14 @@ Input type for filtering projects by analyzer type and status.
 
 ## `ArtifactRegistryDebianSettingsInput`
 
-Writable signing key of a Debian Artifact Registry repository.
+Writable signing keys of a Debian Artifact Registry repository.
 
 ### `ArtifactRegistryDebianSettingsInput` arguments {.no_toc}
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| `signingKeyId` | [`ID`](scalars.md#id) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.ID of the signing key that signs the repository, in Artifact Registry. Not a GitLab global ID. Omit `debianSettings` to select the namespace default key. |
+| `secondarySigningKeyId` | [`ID`](scalars.md#id) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.ID of the second key that signs the repository during a key rotation, in Artifact Registry. Not a GitLab global ID. Rejected on a create. On an update, null clears it. |
+| `signingKeyId` | [`ID`](scalars.md#id) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.ID of the signing key that signs the repository, in Artifact Registry. Not a GitLab global ID. Omit `debianSettings` on a create to select the namespace default key. |
 
 ## `ArtifactRegistryRemoteCredentialsInput`
 

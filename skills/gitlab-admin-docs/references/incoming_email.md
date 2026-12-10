@@ -441,7 +441,7 @@ incoming_email:
     # The IDLE command timeout.
     idle_timeout: 60
 
-    # If you are using Microsoft Graph instead of IMAP, set this to falseto retain
+    # If you are using Microsoft Graph instead of IMAP, set this to false to retain
     # messages in the inbox because deleted messages are auto-expunged after some time.
     delete_after_delivery: true
 
@@ -668,11 +668,11 @@ incoming_email:
     # address and not replaced by another value.
     # For example: emailaddress+%{key}@office365.example.com.
     # The placeholder must appear in the "user" part of the address (before the `@`).
-    address: "incoming+%{key}@office365.example.comm"
+    address: "incoming+%{key}@office365.example.com"
 
     # Email account username
     # Typically this is the userPrincipalName (UPN)
-    user: "incoming@office365.example.comm"
+    user: "incoming@office365.example.com"
     # Email account password
     password: "[REDACTED]"
 
@@ -727,13 +727,13 @@ incoming_email:
     # The email address including the %{key} placeholder that will be replaced to reference the
     # item being replied to. This %{key} should be included in its entirety within the email
     # address and not replaced by another value.
-    # For example: emailaddress+%{key}@office365.example.com.
+    # For example: emailaddress-%{key}@office365.example.com.
     # The placeholder must appear in the "user" part of the address (before the `@`).
     address: "incoming-%{key}@office365.example.com"
 
     # Email account username
     # Typically this is the userPrincipalName (UPN)
-    user: "incoming@ad-domain.example.com"
+    user: "incoming@office365.example.com"
     # Email account password
     password: "[REDACTED]"
 

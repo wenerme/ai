@@ -1705,7 +1705,7 @@ Artifact Central name for `artifactRegistryRepositoryCreate`, added ahead of the
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| `debianSettings` | [`ArtifactRegistryDebianSettingsInput`](input_objects.md#artifactregistrydebiansettingsinput) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Signing key of a hosted Debian repository. Cannot be combined with `settings` or `rpmSettings`. Not available if the `artifact_registry_go_debian_rpm` feature flag is disabled. |
+| `debianSettings` | [`ArtifactRegistryDebianSettingsInput`](input_objects.md#artifactregistrydebiansettingsinput) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Signing keys of a hosted Debian repository. Cannot be combined with another settings argument. Not available if the `artifact_registry_go_debian_rpm` feature flag is disabled. |
 | `description` | [`String`](scalars.md#string) | Human-readable description of the repository. |
 | `format` | [`ArtifactRegistryRepositoryFormat!`](enums.md#artifactregistryrepositoryformat) | Package format the repository holds. Cannot be changed after creation. |
 | `kind` | [`ArtifactRegistryRepositoryKind`](enums.md#artifactregistryrepositorykind) | How the repository sources its artifacts. Defaults to hosted in Artifact Registry. |
@@ -1781,7 +1781,7 @@ Artifact Central name for `artifactRegistryRepositoryTestConnection`, added ahea
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.3.
 
-Updates a repository in Artifact Registry. Artifact Registry writes the metadata fields and the settings in one transaction, so a failed update applies none of the changes. Does not update the repository if the `artifact_registry_ui` feature flag is disabled, or if `rpmSettings` is supplied and the `artifact_registry_go_debian_rpm` feature flag is disabled.
+Updates a repository in Artifact Registry. Artifact Registry writes the metadata fields and the settings in one transaction, so a failed update applies none of the changes. Does not update the repository if the `artifact_registry_ui` feature flag is disabled, or if `rpmSettings` or `debianSettings` is supplied and the `artifact_registry_go_debian_rpm` feature flag is disabled or the repository has another format.
 
 Artifact Central name for `artifactRegistryRepositoryUpdate`, added ahead of the rename so both names work during the switch.
 
@@ -1791,6 +1791,7 @@ Artifact Central name for `artifactRegistryRepositoryUpdate`, added ahead of the
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
+| `debianSettings` | [`ArtifactRegistryDebianSettingsInput`](input_objects.md#artifactregistrydebiansettingsinput) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Signing keys of a hosted Debian repository. Cannot be combined with another settings argument. Not available if the `artifact_registry_go_debian_rpm` feature flag is disabled. |
 | `description` | [`String`](scalars.md#string) | Human-readable description of the repository. |
 | `name` | [`String!`](scalars.md#string) | Name of the repository to update, unique within the organization. Cannot be changed. |
 | `rpmSettings` | [`ArtifactRegistryRpmSettingsInput`](input_objects.md#artifactregistryrpmsettingsinput) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Signing keys of an RPM repository. Cannot be combined with another settings argument. Not available if the `artifact_registry_go_debian_rpm` feature flag is disabled. |
@@ -1993,7 +1994,7 @@ Artifact Central name for `artifactRegistryVersionDelete`, added ahead of the re
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.
 
-Deletes up to 1000 versions of one package in an Artifact Registry repository, each with its files. On a hosted repository, the delete is permanent. On a remote repository, it evicts cached versions. A virtual repository holds no versions, so the mutation returns not found in `errors`. The batch runs in the background, so the mutation reports acceptance rather than completion, and a version can still be listed until the batch reaches it. Re-read the version list to see the result. On a hosted npm repository, deleting a version also removes its dist-tags, and deleting a package's last version removes the package. Does not delete versions if the `artifact_registry_ui` feature flag is disabled, or on a Go, RPM, or Debian repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
+Deletes up to 1000 versions of one package in an Artifact Registry repository, each with its files. On a hosted repository, the delete is permanent. On a remote repository, it evicts cached versions. A Maven or npm batch applies before the mutation returns. A Go batch runs in the background, so re-read the version list. A virtual repository holds no versions, and Artifact Registry does not bulk delete RPM or Debian versions, so both return not found in `errors`. On a hosted npm repository, deleting a version also removes its dist-tags, and deleting a package's last version removes the package. Does not delete versions if the `artifact_registry_ui` feature flag is disabled, or on a Go, RPM, or Debian repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
 
 Artifact Central name for `artifactRegistryVersionsBulkDelete`, added ahead of the rename so both names work during the switch.
 
@@ -2274,7 +2275,7 @@ Creates a repository in Artifact Registry. Does not create the repository if the
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| `debianSettings` | [`ArtifactRegistryDebianSettingsInput`](input_objects.md#artifactregistrydebiansettingsinput) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Signing key of a hosted Debian repository. Cannot be combined with `settings` or `rpmSettings`. Not available if the `artifact_registry_go_debian_rpm` feature flag is disabled. |
+| `debianSettings` | [`ArtifactRegistryDebianSettingsInput`](input_objects.md#artifactregistrydebiansettingsinput) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Signing keys of a hosted Debian repository. Cannot be combined with another settings argument. Not available if the `artifact_registry_go_debian_rpm` feature flag is disabled. |
 | `description` | [`String`](scalars.md#string) | Human-readable description of the repository. |
 | `format` | [`ArtifactRegistryRepositoryFormat!`](enums.md#artifactregistryrepositoryformat) | Package format the repository holds. Cannot be changed after creation. |
 | `kind` | [`ArtifactRegistryRepositoryKind`](enums.md#artifactregistryrepositorykind) | How the repository sources its artifacts. Defaults to hosted in Artifact Registry. |
@@ -2346,7 +2347,7 @@ Tests the upstream connection of a remote repository in Artifact Registry. Does 
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.3.
 
-Updates a repository in Artifact Registry. Artifact Registry writes the metadata fields and the settings in one transaction, so a failed update applies none of the changes. Does not update the repository if the `artifact_registry_ui` feature flag is disabled, or if `rpmSettings` is supplied and the `artifact_registry_go_debian_rpm` feature flag is disabled.
+Updates a repository in Artifact Registry. Artifact Registry writes the metadata fields and the settings in one transaction, so a failed update applies none of the changes. Does not update the repository if the `artifact_registry_ui` feature flag is disabled, or if `rpmSettings` or `debianSettings` is supplied and the `artifact_registry_go_debian_rpm` feature flag is disabled or the repository has another format.
 
 **Input type:** `ArtifactRegistryRepositoryUpdateInput`
 
@@ -2354,6 +2355,7 @@ Updates a repository in Artifact Registry. Artifact Registry writes the metadata
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
+| `debianSettings` | [`ArtifactRegistryDebianSettingsInput`](input_objects.md#artifactregistrydebiansettingsinput) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Signing keys of a hosted Debian repository. Cannot be combined with another settings argument. Not available if the `artifact_registry_go_debian_rpm` feature flag is disabled. |
 | `description` | [`String`](scalars.md#string) | Human-readable description of the repository. |
 | `name` | [`String!`](scalars.md#string) | Name of the repository to update, unique within the organization. Cannot be changed. |
 | `rpmSettings` | [`ArtifactRegistryRpmSettingsInput`](input_objects.md#artifactregistryrpmsettingsinput) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Signing keys of an RPM repository. Cannot be combined with another settings argument. Not available if the `artifact_registry_go_debian_rpm` feature flag is disabled. |
@@ -2629,7 +2631,7 @@ Deletes one version of a package in an Artifact Registry repository. Permanently
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.
 
-Deletes up to 1000 versions of one package in an Artifact Registry repository, each with its files. On a hosted repository, the delete is permanent. On a remote repository, it evicts cached versions. A virtual repository holds no versions, so the mutation returns not found in `errors`. The batch runs in the background, so the mutation reports acceptance rather than completion, and a version can still be listed until the batch reaches it. Re-read the version list to see the result. On a hosted npm repository, deleting a version also removes its dist-tags, and deleting a package's last version removes the package. Does not delete versions if the `artifact_registry_ui` feature flag is disabled, or on a Go, RPM, or Debian repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
+Deletes up to 1000 versions of one package in an Artifact Registry repository, each with its files. On a hosted repository, the delete is permanent. On a remote repository, it evicts cached versions. A Maven or npm batch applies before the mutation returns. A Go batch runs in the background, so re-read the version list. A virtual repository holds no versions, and Artifact Registry does not bulk delete RPM or Debian versions, so both return not found in `errors`. On a hosted npm repository, deleting a version also removes its dist-tags, and deleting a package's last version removes the package. Does not delete versions if the `artifact_registry_ui` feature flag is disabled, or on a Go, RPM, or Debian repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
 
 **Input type:** `ArtifactRegistryVersionsBulkDeleteInput`
 

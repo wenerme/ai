@@ -171,6 +171,8 @@ For example, you can ask GitLab Duo to do the following:
 - Search for existing issues or merge requests.
 - Summarize a discussion thread.
 - Answer questions about your projects.
+- Search the web for public information, such as release notes or security advisories.
+  For more information, see [search the web](#search-the-web).
 
 Each interaction runs a GitLab Duo Agent session and consumes GitLab Credits.
 All sessions from a Slack workspace run in one top-level group,
@@ -377,6 +379,27 @@ Direct messages require the `assistant:write`, `im:history`, and
 `mpim:history` [permissions](#gitlab-for-slack-app-permissions). If the GitLab for Slack app
 was installed before these permissions were added, you must
 [reinstall the app](#reinstall-the-gitlab-for-slack-app) before GitLab Duo responds in these places.
+
+### Search the web
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/644256) in GitLab 19.7 [with a feature flag](../../../administration/feature_flags/_index.md) named `slack_duo_web_search`. Disabled by default.
+
+> [!flag]
+> The availability of this feature is controlled by a feature flag.
+> For more information, see the history.
+
+GitLab Duo searches the web only when web search is allowed for the
+[GitLab Duo group of the workspace](#choose-where-gitlab-duo-runs) or for the instance.
+For more information, see [allow web search for a group](../../gitlab_duo_chat/agentic_chat.md#allow-web-search-for-a-group)
+and [allow web search for an instance](../../gitlab_duo_chat/agentic_chat.md#allow-web-search-for-an-instance).
+
+> [!warning]
+> GitLab Duo sends search queries to a third-party search service.
+> A query might include content from the Slack conversation.
+> Do not mention GitLab Duo in conversations with sensitive information when web search is allowed.
+>
+> Web search might not respect your data residency choices.
+> For more information, see [search services](../../gitlab_duo_chat/agentic_chat.md#search-services).
 
 ### GitLab for Slack app permissions
 

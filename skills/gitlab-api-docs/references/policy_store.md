@@ -27,6 +27,8 @@ REST API to manage security policies stored in the policy store for organization
   - Rego validation [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/618556) in GitLab 19.5.
   - Rule validation against the trigger's context [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/634898) in GitLab 19.7.
   - Policies on the `ai_agent.before_tool_call` trigger [changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/643207) in GitLab 19.7 to require [a feature flag](../administration/feature_flags/_index.md) named `ai_agent_tool_call_policies`. Disabled by default.
+  - Support for `calendar` and `environment` rules [removed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277763) in GitLab 19.7.
+  - Update endpoints [changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277763) to reject an empty `rules` array in GitLab 19.7.
 - Group endpoints [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/254842) in GitLab 19.5.
 - AI tool call policy snapshot endpoint [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/634678) in GitLab 19.7 [with a feature flag](../administration/feature_flags/_index.md) named `ai_tool_call_policy_snapshot`. Disabled by default.
 
@@ -232,7 +234,7 @@ Each entry has the following attributes:
 
 | Attribute | Type           | Required | Description |
 | --------- | -------------- | -------- | ----------- |
-| `type`    | string         | Yes      | For a rule, one of the IDs returned by [List all rule kinds](#list-all-rule-kinds). For an action, one of the IDs returned by [List all actions](#list-all-actions). |
+| `type`    | string         | Yes      | For a rule, one of `custom`, `setting_validation`, or `ai_tool_call_control`. The `calendar` and `environment` kinds returned by [List all rule kinds](#list-all-rule-kinds) are not accepted. To update a policy that already has one of these rules, omit `rules` from the request. For an action, one of the IDs returned by [List all actions](#list-all-actions). |
 | `value`   | string or hash | No       | What the entry acts on. A `custom` rule takes Rego source as a string. Every other rule takes a hash, as does every action. For the `ai_tool_call_control` hash, see [AI tool call control rules](#ai-tool-call-control-rules). A `setting_validation` rule reports no violation on a project whose evaluation context does not carry the named setting. |
 
 Each array accepts at most 5 entries, and each entry must serialize to at most 4096 bytes.
@@ -287,7 +289,7 @@ The `ai_agent.before_tool_call` trigger accepts only `custom` and `ai_tool_call_
 because the other rule types read context that a tool call does not carry.
 Any other rule type, on create or on an update that changes the rules or moves the policy
 onto this trigger, returns `400 Bad Request`, for example
-`rule type environment cannot be used with trigger_type ai_agent.before_tool_call`.
+`rule type setting_validation cannot be used with trigger_type ai_agent.before_tool_call`.
 
 A policy on the `ai_agent.before_tool_call` trigger requires the `ai_agent_tool_call_policies`
 feature flag.
@@ -671,7 +673,7 @@ Supported attributes:
 | `mode`            | string  | No       | One of `audit`, `warn`, or `enforce`. |
 | `name`            | string  | No       | Name of the policy. Maximum 255 characters. Must be unique in the organization. |
 | `policy_scope`    | object  | No       | Structured scope of the policy, which GitLab compiles into `scope_rego`. For its attributes, see [Policy scope attributes](#policy-scope-attributes). Cannot be combined with a non-empty `scope_rego`. Rejected when it compiles to more than 4096 characters of Rego. |
-| `rules`           | array   | No       | Rules of the policy. For the entry attributes, see [Rule and action attributes](#rule-and-action-attributes). Replaces the stored rules, up to 5 entries. Each entry must serialize to at most 4096 bytes. Rejected when the entries compile to a Rego module larger than 65536 bytes. That module is returned as `policy_rego`. |
+| `rules`           | array   | No       | Rules of the policy. For the entry attributes, see [Rule and action attributes](#rule-and-action-attributes). Replaces the stored rules, with at least one entry and up to 5. Each entry must serialize to at most 4096 bytes. Rejected when the entries compile to a Rego module larger than 65536 bytes. That module is returned as `policy_rego`. |
 | `scope_rego`      | string  | No       | Scope of the policy, written directly as a Rego program. GitLab stores it as you wrote it. Maximum 4096 characters. Send an empty value to retire an authored program and recompile from `policy_scope`. A value that does not parse as Rego returns `400 Bad Request`. |
 | `trigger_type`    | string  | No       | Trigger the policy responds to. One of the IDs returned by [List all triggers](#list-all-triggers). For a policy that belongs to a group, must be `project.before_settings_update`, `project.after_create`, `project.after_transfer`, or `ai_agent.before_tool_call`, because only these triggers carry the group hierarchy. |
 
@@ -996,7 +998,7 @@ Supported attributes:
 | `mode`            | string            | No       | One of `audit`, `warn`, or `enforce`. |
 | `name`            | string            | No       | Name of the policy. Maximum 255 characters. Must be unique in the organization. |
 | `policy_scope`    | object            | No       | Structured scope of the policy, which GitLab compiles into `scope_rego`. For its attributes, see [Policy scope attributes](#policy-scope-attributes). Cannot be combined with a non-empty `scope_rego`. Rejected when it compiles to more than 4096 characters of Rego. |
-| `rules`           | array             | No       | Rules of the policy. For the entry attributes, see [Rule and action attributes](#rule-and-action-attributes). Replaces the stored rules, up to 5 entries. Each entry must serialize to at most 4096 bytes. Rejected when the entries compile to a Rego module larger than 65536 bytes. That module is returned as `policy_rego`. |
+| `rules`           | array             | No       | Rules of the policy. For the entry attributes, see [Rule and action attributes](#rule-and-action-attributes). Replaces the stored rules, with at least one entry and up to 5. Each entry must serialize to at most 4096 bytes. Rejected when the entries compile to a Rego module larger than 65536 bytes. That module is returned as `policy_rego`. |
 | `scope_rego`      | string            | No       | Scope of the policy, written directly as a Rego program. GitLab stores it as you wrote it. Maximum 4096 characters. Send an empty value to retire an authored program and recompile from `policy_scope`. A value that does not parse as Rego returns `400 Bad Request`. |
 | `trigger_type`    | string            | No       | Trigger the policy responds to. One of the IDs returned by [List all triggers](#list-all-triggers). Must be `project.before_settings_update`, `project.after_create`, `project.after_transfer`, or `ai_agent.before_tool_call`, because only these triggers carry the group hierarchy. |
 

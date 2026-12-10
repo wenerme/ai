@@ -8,6 +8,8 @@ Learn how to use Azure Key Vault secrets in GitLab CI/CD pipelines
 You can use secrets stored in the [Azure Key Vault](https://azure.microsoft.com/en-us/products/key-vault/)
 in your GitLab CI/CD pipelines.
 
+Values retrieved with `secrets:` are [masked in job logs](_index.md#masking-in-job-logs).
+
 Prerequisites:
 
 - Have a [Key Vault](https://learn.microsoft.com/en-us/azure/key-vault/general/quick-create-portal) on Azure.

@@ -16,7 +16,8 @@ You can turn GitLab Duo on or off:
 
 - On GitLab.com: For top-level groups, other groups or subgroups, and projects.
 - On GitLab Self-Managed: For instances, groups or subgroups, and projects.
-- On GitLab Dedicated: Administrators can also lock specific subgroups to **Always off**
+- On GitLab Self-Managed and GitLab Dedicated: Administrators can also
+  lock specific subgroups to **Always off**
   so that users with the Owner role cannot enable GitLab Duo in those subgroups.
 
 ## Lock GitLab Duo on
@@ -69,12 +70,13 @@ Users with the Owner role for a group, subgroup, or project cannot turn GitLab D
 
 ## Lock GitLab Duo off for selected subgroups
 
-- Tier: Ultimate
-- Offering: GitLab Dedicated, GitLab Dedicated for Government
+- Tier: Premium, Ultimate
+- Offering: GitLab Self-Managed, GitLab Dedicated, GitLab Dedicated for Government
 
-- [Introduced](https://gitlab.com/groups/gitlab-org/-/work_items/22389) in GitLab 19.2.
+- [Introduced](https://gitlab.com/groups/gitlab-org/-/work_items/22389) in GitLab 19.2 [with a flag](../../administration/feature_flags/_index.md) named `admin_duo_availability_namespace_overrides`. Enabled by default.
+- [Generally available](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/246193) in GitLab 19.3. Feature flag `admin_duo_availability_namespace_overrides` removed.
 
-As a GitLab Dedicated administrator, you can lock specific subgroups to
+As an administrator, you can lock specific subgroups to
 **Always off** for GitLab Duo and GitLab Duo Agent Platform.
 Users with the Owner role in those subgroups cannot enable GitLab Duo,
 while other subgroups remain under owner control.
@@ -96,7 +98,10 @@ When you lock a subgroup:
 
 Prerequisites:
 
-- Administrator access on a GitLab Dedicated instance.
+- Administrator access.
+- An instance with one of the following:
+  - An active GitLab Duo Pro, Enterprise, or GitLab Duo Agent Platform Self-Hosted add-on with a paid license.
+  - Active GitLab Credits.
 
 To lock GitLab Duo off for a subgroup:
 
@@ -110,7 +115,10 @@ To lock GitLab Duo off for a subgroup:
 
 Prerequisites:
 
-- Administrator access on a GitLab Dedicated instance.
+- Administrator access.
+- An instance with one of the following:
+  - An active GitLab Duo Pro, Enterprise, or GitLab Duo Agent Platform Self-Hosted add-on with a paid license.
+  - Active GitLab Credits.
 
 To clear the admin lock for a subgroup:
 

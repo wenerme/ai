@@ -99,14 +99,18 @@ profile:
   per project at a time. GitLab does not create new merge requests until existing ones are
   merged or closed.
 
-After each pipeline, GitLab checks dependency scan results against these values. For each
-eligible vulnerability:
+After each default branch pipeline, GitLab checks dependency scan results against these values.
+For each eligible vulnerability:
 
 1. GitLab determines the nearest non-breaking upgrade path.
 1. A service account opens a merge request that updates the relevant manifest file.
 1. GitLab does not assign a reviewer. To have the Code Owners of the updated files
    requested as reviewers, turn on [automatic reviewer assignment](../../project/merge_requests/reviews/automatic_reviewer_assignment.md).
 1. The merge request goes through your project's standard approval workflow.
+
+Each auto-remediation merge request targets the default branch.
+A merge request pipeline on a feature branch does not start auto-remediation.
+GitLab does not commit a fix to a merge request that a person opened.
 
 During beta, GitLab processes three vulnerabilities at a time, starting
 with the highest severity finding.

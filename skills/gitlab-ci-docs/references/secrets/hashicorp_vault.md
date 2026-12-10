@@ -8,6 +8,8 @@ Learn to use HashiCorp Vault secrets in GitLab CI/CD, including authentication, 
 You can use HashiCorp Vault secrets in GitLab CI/CD. Use [ID tokens](id_token_authentication.md)
 to [authenticate with HashiCorp Vault](https://developer.hashicorp.com/vault/docs/auth/jwt#jwt-authentication).
 
+Values retrieved with `secrets:` are [masked in job logs](_index.md#masking-in-job-logs).
+
 You must configure your Vault server before you can use Vault secrets in a CI/CD job.
 The [Authenticating and reading secrets with HashiCorp Vault](hashicorp_vault_tutorial.md)
 tutorial has more details about configuring Vault and authenticating with ID tokens.
@@ -80,7 +82,7 @@ these rules to fit your specific use case. In this example, authentication is al
 only for jobs running for protected tags with names matching the pattern used for
 production releases:
 
-```json
+```shell
 $ vault write auth/jwt/role/myproject-production - <<EOF
 {
   "role_type": "jwt",

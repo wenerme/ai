@@ -20,7 +20,7 @@ can find relevant code snippets in your repository.
 ## Prerequisites
 
 - Access to the [GitLab AI Gateway](gitlab_duo/gateway.md) or [GitLab Duo Self-Hosted](gitlab_duo_self_hosted/_index.md).
-- Beta and experimental features turned on [for the instance](../user/duo_agent_platform/turn_on_off.md#on-gitlab-self-managed-2).
+- Beta and experimental features turned on [for the instance](../user/duo_agent_platform/turn_on_off.md#turn-on-beta-and-experimental-features).
 - [A vector store configured](#vector-storage):
   - Elasticsearch 8.0 and later.
   - OpenSearch 2.0 and later.

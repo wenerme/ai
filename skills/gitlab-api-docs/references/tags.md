@@ -191,7 +191,7 @@ The limit is shared between this endpoint, the GraphQL `tagCreate` mutation, tag
 the UI, and the [`/tag` quick action](../user/project/quick_actions.md#tag). The limit applies
 to the project, not to you. You can receive
 [`429 Too Many Requests`](rest/troubleshooting.md#status-codes) after other users of the project
-reach the limit.```
+reach the limit.
 
 ```plaintext
 POST /projects/:id/repository/tags

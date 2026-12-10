@@ -36,9 +36,9 @@ at both the group and project level.
 
 - Meet the [prerequisites for the GitLab Duo Agent Platform](../../duo_agent_platform/_index.md#prerequisites).
 - On GitLab.com, be a member of a top-level group that has
-  [turned on GitLab Duo experiment and beta features](../turn_on_off.md#on-gitlabcom-2).
+  [turned on GitLab Duo experiment and beta features](../turn_on_off.md#turn-on-beta-and-experimental-features).
 - On GitLab Self-Managed, your instance has
-  [GitLab Duo experiment and beta features turned on](../turn_on_off.md#on-gitlab-self-managed-2).
+  [GitLab Duo experiment and beta features turned on](../turn_on_off.md#turn-on-beta-and-experimental-features).
 - On GitLab Self-Managed, an administrator has enabled the `mcp_client`
   [feature flag](../../../administration/feature_flags/_index.md).
 - The MCP server must be a:

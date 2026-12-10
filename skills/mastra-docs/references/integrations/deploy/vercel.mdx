@@ -54,19 +54,20 @@ export const mastra = new Mastra({
     Once you're ready, select **Deploy** and wait for the first deployment to complete.
   </StepItem>
 
-  <StepItem>
-    Verify your deployment at `https://<your-project>.vercel.app/api/agents`, which should return a JSON list of your agents.
+> **warning**: Set up [authentication](/docs/auth/overview) before exposing your endpoints publicly.
 
-    Since the Mastra server prefixes every endpoint with `/api`, you have to add it to your URLs when making requests.
-  </StepItem>
+## Verify the deployment
 
-  <StepItem>
-    You can now call your Mastra endpoints over HTTP.
+Call the health check and the agents endpoint of your deployment:
 
-    :::warning
-    Set up [authentication](/docs/auth/overview) before exposing your endpoints publicly.
-    :::
-  </StepItem>
+```bash
+curl https://<your-project>.vercel.app/health
+curl https://<your-project>.vercel.app/api/agents
+```
+
+The health check returns `{"success":true}`. The agents endpoint returns a JSON object keyed by agent ID with one entry for each agent registered on your `Mastra` instance. If you configured authentication, add your credentials to the second request, for example an `Authorization: Bearer <token>` header.
+
+The Mastra server prefixes every API endpoint with `/api`, so add it to your URLs when making requests.
 
 ## Studio
 

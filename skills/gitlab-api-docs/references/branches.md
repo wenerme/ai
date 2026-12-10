@@ -32,6 +32,7 @@ Supported attributes:
 | `page_token` | string | No | Token for the next page of results, from the `Link` header of the previous response. Do not create or edit this token. Used for keyset pagination. |
 | `regex`   | string            | No       | Return list of branches with names matching a [re2](https://github.com/google/re2/wiki/Syntax) regular expression. Cannot be used together with `search`. |
 | `search`  | string            | No       | Return list of branches containing the search string. You can use `^term` to find branches that begin with `term`, and `term$` to find branches that end with `term`. |
+| `sort`    | string            | No       | Return list of branches sorted by `name_asc`, `updated_asc`, or `updated_desc`. Default is `name_asc`. |
 
 If successful, returns [`200 OK`](rest/troubleshooting.md#status-codes) and the following
 response attributes:

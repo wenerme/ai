@@ -2,6 +2,9 @@
 
 ## Text to Image
 
+> [!TIP]
+> Looking for a walkthrough with SDK examples and parameter guidance? See the [Text to Image guide](../guides/text-to-image).
+
 Generate an image based on a given text prompt.
 
 > [!TIP]

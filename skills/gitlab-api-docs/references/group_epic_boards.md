@@ -39,8 +39,6 @@ Example response:
       "name": "Documentcloud",
       "web_url": "http://example.com/groups/documentcloud"
     },
-    "hide_backlog_list": false,
-    "hide_closed_list": false,
     "labels": [
       {
         "id": 1,

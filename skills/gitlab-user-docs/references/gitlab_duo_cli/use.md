@@ -237,7 +237,7 @@ Your options are:
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/618088) in GitLab 19.5 with a [feature flag](../../administration/feature_flags/_index.md) named `duo_auto_mode`. Enabled by default.
   - Introduced in [GitLab Duo CLI](https://gitlab.com/gitlab-org/editor-extensions/gitlab-lsp/-/releases/v9.22.0) 9.22.0.
-- **Auto mode** setting [changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/639780) to **On by default** in GitLab 19.7, except for existing GitLab Dedicated instances.
+- **Auto mode** setting [changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/639780) to **On by default** in GitLab 19.7, except for GitLab Dedicated instances.
 
 > [!flag]
 > The availability of this feature is controlled by a feature flag.
@@ -274,7 +274,8 @@ For more information, see
 
 #### Turn auto mode on or off
 
-The  setting is  for the instance.
+The  setting is  for GitLab.com and GitLab Self-Managed instances,
+and  for GitLab Dedicated instances.
 Groups inherit the setting from the instance, and subgroups and projects inherit the setting from their parent group.
 To stop users from using auto mode, turn it off for your instance, group, or project.
 
@@ -283,7 +284,7 @@ When you upgrade to GitLab 19.7 or later:
 - If the instance setting was , it changes to .
   Groups and projects that inherited the old default change to on.
 - If the instance setting was , it does not change.
-- On an existing GitLab Dedicated instance, the instance setting does not change.
+- On GitLab Dedicated, the upgrade does not change the instance setting, and new instances start as .
 - Groups and projects that were turned on, or set to , keep their setting.
 - A subgroup or project that was turned off while its parent group was on keeps its setting.
 - A group set to  with nothing above it turned on changes to inherit the instance setting.

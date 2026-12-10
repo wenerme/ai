@@ -368,6 +368,26 @@ For example, remove jobs that `rules` always exclude, or use fewer
 On GitLab Self-Managed, administrators can change the timeout with the
 `GITLAB_CI_PIPELINE_SEED_TIMEOUT_SECONDS` [environment variable](../administration/environment_variables.md).
 
+### Error: `The number of jobs defined in the configuration exceeds the limit`
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273615) in GitLab 19.7 [with a feature flag](../administration/feature_flags/_index.md) named `ci_pipeline_job_candidates_limit`. Disabled by default.
+
+> [!flag]
+> The availability of this limit is controlled by a feature flag.
+> For more information, see the history.
+
+An instance administrator can define a [maximum number of jobs](../administration/cicd/limits.md#maximum-number-of-jobs-defined-in-a-pipeline-configuration)
+per pipeline, including jobs that `rules` exclude from the pipeline. On GitLab.com, the limit is 3000 jobs.
+On GitLab Self-Managed and GitLab Dedicated, the limit is disabled by default.
+If the configuration defines more jobs than the limit, the pipeline fails with this error.
+
+To resolve this error, reduce the number of jobs defined in the configuration:
+
+- Remove jobs that `rules` always exclude.
+- Move jobs that run only in some pipelines to a separate file, and include the file
+  with [`include:rules`](yaml/includes.md#use-rules-with-include).
+- Split the configuration with [parent-child pipelines](pipelines/downstream_pipelines.md#parent-child-pipelines).
+
 ### Error: `Identity verification is required in order to run CI jobs`
 
 - Tier: Free
