@@ -5,7 +5,7 @@
 Run a ChatKit server to authenticate users, store conversations, and connect the ChatKit UI to the agent that handles each message.
 
 If your ChatKit app used an Agent Builder workflow, [migrate the
-  workflow](https://developers.openai.com/api/docs/guides/agent-builder/migrate-from-agent-builder) before
+  workflow](https://developers.openai.com/api/docs/guides/agent-builder/migrate-from-agent-builder.md) before
   connecting your frontend to the new server.
 
 ## Run ChatKit on your own infrastructure

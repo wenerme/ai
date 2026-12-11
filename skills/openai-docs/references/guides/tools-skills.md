@@ -8,7 +8,7 @@ The upload, attachment, and versioning instructions below describe Responses API
 
 The Responses API supports Skills in two form factors: local execution and
   hosted, container-based execution. To run code on your own machine, use the
-  local execution mode of the [shell tool](https://developers.openai.com/api/docs/guides/tools-shell).
+  local execution mode of the [shell tool](https://developers.openai.com/api/docs/guides/tools-shell.md).
 
 ## What's a skill
 
@@ -269,7 +269,7 @@ Skills also work with local shell mode, but local shell and hosted shell do not 
 - Hosted shell supports uploaded `skill_reference` attachments, including curated skills and explicit versions.
 - Local shell does not support `skill_reference` attachments. Instead, provide skill files from local file paths in the runtime you control.
 
-Use the [Shell guide](https://developers.openai.com/api/docs/guides/tools-shell) for local shell execution details.
+Use the [Shell guide](https://developers.openai.com/api/docs/guides/tools-shell.md) for local shell execution details.
 
 The TypeScript example requires Node.js 22.6 or later and a running Docker daemon. Save the
 [Docker adapter](https://developers.openai.com/api/docs/samples/local-skill-sandbox.mjs) as `support/local-skill-sandbox.mjs` and
@@ -562,7 +562,7 @@ run_local_skill("ruby-skill-#{SecureRandom.hex(8)}")
 
 ## Agents API
 
-To use skills in the [Agents API](https://developers.openai.com/api/docs/guides/agents-api/overview), put the skill directories in the sandbox and register their parent directories in `environment.capability_directories` when creating the session. These are called **capability directories**. The harness uses them to discover skills; this setup doesn't use the hosted shell's `skill_reference` attachment format.
+To use skills in the [Agents API](https://developers.openai.com/api/docs/guides/agents-api/overview.md), put the skill directories in the sandbox and register their parent directories in `environment.capability_directories` when creating the session. These are called **capability directories**. The harness uses them to discover skills; this setup doesn't use the hosted shell's `skill_reference` attachment format.
 
 For example, place a contract-review skill and a pull-request-review skill in the sandbox:
 
@@ -604,7 +604,7 @@ Capability directories have these requirements:
 
 Once the sandbox becomes available, the harness searches these directories for `SKILL.md` files and adds each discovered skill's name and description to context. The model can select relevant skills and read their full instructions and supporting files.
 
-See [Agent configuration](https://developers.openai.com/api/docs/guides/agents-api/configuration) for session setup and [Connect a sandbox](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted) for the execution environment. Review the skills and their supporting files before making them available to the agent, and follow the [sandbox security guidance](https://developers.openai.com/api/docs/guides/agents-api/environments/security).
+See [Agent configuration](https://developers.openai.com/api/docs/guides/agents-api/configuration.md) for session setup and [Connect a sandbox](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted.md) for the execution environment. Review the skills and their supporting files before making them available to the agent, and follow the [sandbox security guidance](https://developers.openai.com/api/docs/guides/agents-api/environments/security.md).
 
 ## Skills in the user prompt
 
@@ -712,7 +712,7 @@ curl -L 'https://api.openai.com/v1/containers' \
 
 It's important to inspect any Skill used with the Responses API. Skills introduce security risks such as prompt injection-driven data exfiltration.
 
-For Skills used in conjunction with network access, carefully review the [Risks and safety section for networking](https://developers.openai.com/api/docs/guides/tools-shell#risks-and-safety).
+For Skills used in conjunction with network access, carefully review the [Risks and safety section for networking](https://developers.openai.com/api/docs/guides/tools-shell.md#risks-and-safety).
 
 #### Treat Skills as privileged code and instructions
 
@@ -739,4 +739,4 @@ For workflows that can perform write or high-impact actions, require explicit ap
 
 #### Validate data residency and retention requirements
 
-The Responses API supports Skills in two form factors: local execution and hosted container-based execution. Hosted skills follow the same container lifecycle as hosted shell: mounted skills and container files remain available while the container is active and are discarded when the container expires or is deleted. If you want execution to stay entirely on infrastructure you manage, use local shell mode. For Agents API sandboxes, see [Sandbox lifecycle](https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle). Read more about our [data controls](https://developers.openai.com/api/docs/guides/your-data).
+The Responses API supports Skills in two form factors: local execution and hosted container-based execution. Hosted skills follow the same container lifecycle as hosted shell: mounted skills and container files remain available while the container is active and are discarded when the container expires or is deleted. If you want execution to stay entirely on infrastructure you manage, use local shell mode. For Agents API sandboxes, see [Sandbox lifecycle](https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle.md). Read more about our [data controls](https://developers.openai.com/api/docs/guides/your-data.md).

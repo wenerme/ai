@@ -9,7 +9,7 @@ Eligible ChatGPT Pro and Business subscriptions can claim free API credits as pa
 - **Use them before your billing cycle ends:** Unused credits expire at the end of the billing cycle and don't roll over.
 - **No API payment method required:** You can use the API with active free credits.
 
-The benefit is subject to [API terms](https://openai.com/policies/service-credit-terms/) and [policies](https://openai.com/policies/usage-policies/) including [API rate limits](https://developers.openai.com/api/docs/guides/rate-limits). Check the limits for your organization and models in [organization limits](https://platform.openai.com/settings/organization/limits).
+The benefit is subject to [API terms](https://openai.com/policies/service-credit-terms/) and [policies](https://openai.com/policies/usage-policies/) including [API rate limits](https://developers.openai.com/api/docs/guides/rate-limits.md). Check the limits for your organization and models in [organization limits](https://platform.openai.com/settings/organization/limits).
 
 ## Credit amounts
 
@@ -68,7 +68,7 @@ If you’re new to the API, you will be able to link your subscription to your P
 
 After claiming, open [API Platform billing settings](https://platform.openai.com/settings/organization/billing/overview) to see your credits. Now, you're ready to start building with the API!
 
-- Follow the [**API quickstart**](https://developers.openai.com/api/docs/quickstart) to make your first request.
+- Follow the [**API quickstart**](https://developers.openai.com/api/docs/quickstart.md) to make your first request.
 - Build an agent with the [Agents API](https://platform.openai.com/agents).
 - Start building and testing prompts in the [Responses](https://platform.openai.com/chat/), [Decisions](https://platform.openai.com/decisions), and [Audio](https://platform.openai.com/audio/live) playgrounds.
 - Track usage in the [**Usage dashboard**](https://platform.openai.com/usage).
@@ -78,12 +78,12 @@ After claiming, open [API Platform billing settings](https://platform.openai.com
 
 These benefits cover paid API Platform usage billed to the linked organization, including:
 
-- **[Responses API](https://developers.openai.com/api/docs/guides/text)** for text, code, and image understanding.
-- **[Agents API](https://developers.openai.com/api/docs/guides/agents-api/overview)** for running agents, including OpenAI-hosted sandbox charges.
-- **[Decisions API](https://developers.openai.com/api/docs/guides/decisions)** for structured decisions.
-- **[GPT-Live](https://developers.openai.com/api/docs/guides/live)** and the **[Realtime API](https://developers.openai.com/api/docs/guides/realtime)** for real-time voice interactions.
-- **[Images API](https://developers.openai.com/api/docs/guides/image-generation)** for image generation and editing.
-- **[Built-in tools](https://developers.openai.com/api/docs/guides/tools)** and their associated usage and storage charges, such as web search, file search, and Code Interpreter.
+- **[Responses API](https://developers.openai.com/api/docs/guides/text.md)** for text, code, and image understanding.
+- **[Agents API](https://developers.openai.com/api/docs/guides/agents-api/overview.md)** for running agents, including OpenAI-hosted sandbox charges.
+- **[Decisions API](https://developers.openai.com/api/docs/guides/decisions.md)** for structured decisions.
+- **[GPT-Live](https://developers.openai.com/api/docs/guides/live.md)** and the **[Realtime API](https://developers.openai.com/api/docs/guides/realtime.md)** for real-time voice interactions.
+- **[Images API](https://developers.openai.com/api/docs/guides/image-generation.md)** for image generation and editing.
+- **[Built-in tools](https://developers.openai.com/api/docs/guides/tools.md)** and their associated usage and storage charges, such as web search, file search, and Code Interpreter.
 - Other APIs are available through [API Platform](https://platform.openai.com).
 
 Codex usage through API keys is not supported by this benefit. These API

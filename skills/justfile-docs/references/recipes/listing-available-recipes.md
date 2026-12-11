@@ -68,9 +68,8 @@ set default-list := true
 The setting is per-module, so invoking a module path with `default-list`
 enabled lists that module's recipes.
 
-You can also default to listing recipes this behavior by settting the
-environment variable `JUST_DEFAULT_LIST=true` or passing
-`--default-list`<sup>1.52.0</sup>.
+You can also default to listing recipes by setting the environment variable
+`JUST_DEFAULT_LIST=true` or passing `--default-list`<sup>1.52.0</sup>.
 
 The heading text can be customized with `--list-heading`:
 

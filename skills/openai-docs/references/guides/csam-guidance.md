@@ -61,7 +61,7 @@ hearing from your users about their experiences.
 - **Track uploads and users through safety identifiers.** In your product or service,
   associate every upload with a user. Sending
   [safety identifiers with supported OpenAI
-  requests](https://developers.openai.com/api/docs/guides/safety-best-practices#implement-safety-identifiers)
+  requests](https://developers.openai.com/api/docs/guides/safety-best-practices.md#implement-safety-identifiers)
   can help OpenAI monitor and detect abuse. This can help OpenAI provide your team with more
   actionable feedback if OpenAI detects policy violations in your
   product or service. Safety identifiers can also help your team respond to abuse
@@ -119,7 +119,7 @@ Use accessible CSAM detection tools:
       requires minimal technical expertise to integrate.
 - **Novel CSAM detection classifiers.** These tools can detect unknown or unseen
   CSAM.
-  - The [OpenAI CSAM Image Classifier](https://developers.openai.com/api/docs/guides/csam-classifier) helps approved organizations review images
+  - The [OpenAI CSAM Image Classifier](https://developers.openai.com/api/docs/guides/csam-classifier.md) helps approved organizations review images
     for potential child sexual abuse material (CSAM), including AI-generated
     material. Access is available at no cost and requires approval. To request
     access, submit the and complete the Persona verification flow. Access also requires completing
@@ -166,7 +166,7 @@ Local laws and reporting obligations may vary by jurisdiction.
   - The [standard moderation model](https://developers.openai.com/api/docs/models/omni-moderation-latest) detects
     potentially harmful content in text and images. Its `sexual/minors` category
     covers text only. For image-based CSAM detection, see [Detect](#detect).
-    Use [moderation results](https://developers.openai.com/api/docs/guides/moderation) to:
+    Use [moderation results](https://developers.openai.com/api/docs/guides/moderation.md) to:
     - Block or filter content.
     - Send content for human review.
     - Intervene on an account.

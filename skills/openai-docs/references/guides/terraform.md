@@ -82,10 +82,10 @@ Confirm the apply when prompted. Terraform creates the project and prints its ID
 
 | Guide                                                                         | Use it to                                                                |
 | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| [Projects and access](https://developers.openai.com/api/docs/guides/terraform/projects-and-access)         | Create projects and configure role-based and group-based access.         |
-| [Service accounts](https://developers.openai.com/api/docs/guides/terraform/service-accounts)               | Create service accounts for workload identity or API-key authentication. |
-| [Rate limits and spend](https://developers.openai.com/api/docs/guides/terraform/rate-limits-and-spend)     | Reconcile existing rate limits and configure spend alerts.               |
-| [Model, tool, and data controls](https://developers.openai.com/api/docs/guides/terraform/project-controls) | Configure model access, hosted tools, and data retention.                |
-| [Import and reconciliation](https://developers.openai.com/api/docs/guides/terraform/import-and-reconcile)  | Adopt existing resources and detect drift.                               |
+| [Projects and access](https://developers.openai.com/api/docs/guides/terraform/projects-and-access.md)         | Create projects and configure role-based and group-based access.         |
+| [Service accounts](https://developers.openai.com/api/docs/guides/terraform/service-accounts.md)               | Create service accounts for workload identity or API-key authentication. |
+| [Rate limits and spend](https://developers.openai.com/api/docs/guides/terraform/rate-limits-and-spend.md)     | Reconcile existing rate limits and configure spend alerts.               |
+| [Model, tool, and data controls](https://developers.openai.com/api/docs/guides/terraform/project-controls.md) | Configure model access, hosted tools, and data retention.                |
+| [Import and reconciliation](https://developers.openai.com/api/docs/guides/terraform/import-and-reconcile.md)  | Adopt existing resources and detect drift.                               |
 
 For individual arguments and import formats, use the [provider resource and data source reference](https://registry.terraform.io/providers/openai/openai/latest/docs).

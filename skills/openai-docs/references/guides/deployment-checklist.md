@@ -11,8 +11,8 @@ time and tokens repeating work. If it cannot recover that work, answer quality m
 Before deployment, run a multi-turn task. Log each response’s
 [`input_transformations`](https://developers.openai.com/api/reference/resources/responses/methods/create#%28resource%29%20responses%20%3E%20%28model%29%20response%20%3E%20%28schema%29%20%3E%20%28property%29%20input_transformations)
 when the field is nonempty. If you see `prefix_mismatch`,
-[find and fix the edit](https://developers.openai.com/api/docs/guides/keep-prefix-unchanged#how-to-update-integrations-to-avoid-prefix-changes).
-In production, [track how often this happens](https://developers.openai.com/api/docs/guides/keep-prefix-unchanged#auditing-your-integration-for-prefix-changes)
+[find and fix the edit](https://developers.openai.com/api/docs/guides/keep-prefix-unchanged.md#how-to-update-integrations-to-avoid-prefix-changes).
+In production, [track how often this happens](https://developers.openai.com/api/docs/guides/keep-prefix-unchanged.md#auditing-your-integration-for-prefix-changes)
 by measuring the percentage of GPT-6.2 responses with at least one `prefix_mismatch`.
 
 | Contents                                                                                                | Expected impact                     |
@@ -42,7 +42,7 @@ by measuring the percentage of GPT-6.2 responses with at least one `prefix_misma
 ## Use the Responses API
 
 **Always start** with the
-[Responses API](https://developers.openai.com/api/docs/guides/migrate-to-responses). It is OpenAI's flagship
+[Responses API](https://developers.openai.com/api/docs/guides/migrate-to-responses.md). It is OpenAI's flagship
 API and the best place to access the newest model behavior, built-in tools,
 stateful workflows, and agent features.
 
@@ -53,7 +53,7 @@ Evaluate [`gpt-6.2-astra`](https://developers.openai.com/api/docs/models/gpt-6.2
 use [`gpt-6.1-terra`](https://developers.openai.com/api/docs/models/gpt-6.1-terra) for visual tasks such as interpreting charts and screenshots,
 and use [`gpt-6-luna`](https://developers.openai.com/api/docs/models/gpt-6-luna) for small, repeatable tasks. Choose the model that performs well on representative
 tasks rather than routing every request to the most capable model. See
-[model selection](https://developers.openai.com/api/docs/guides/model-selection) for more workload guidance.
+[model selection](https://developers.openai.com/api/docs/guides/model-selection.md) for more workload guidance.
 
 When migrating to GPT-6, preserve your current model's workload role and
 effective reasoning effort where supported. Use the Responses API for reasoning
@@ -63,9 +63,9 @@ tool calling. GPT-6 Luna supports function calling in Chat Completions only with
 When reasoning effort is not `none`, remove `temperature`, `top_p`, and
 `top_logprobs`; also remove `logprobs` from Chat Completions requests and
 `message.output_text.logprobs` from the Responses `include` array. Check
-[data residency eligibility](https://developers.openai.com/api/docs/guides/data-residency#which-models-and-features-are-eligible-for-data-residency)
+[data residency eligibility](https://developers.openai.com/api/docs/guides/data-residency.md#which-models-and-features-are-eligible-for-data-residency)
 before selecting a model or processing tier. See the
-[model migration guidance](https://developers.openai.com/api/docs/guides/latest-model#migration-quickstart)
+[model migration guidance](https://developers.openai.com/api/docs/guides/latest-model.md#migration-quickstart)
 for other compatibility checks. Run representative evals before changing prompts or adding new
 capabilities. Compare task success, latency, input, output, reasoning, and
 cache-write tokens, and cost per successful task.
@@ -91,7 +91,7 @@ your current effective effort and test changes against your quality, latency,
 and cost targets.
 
 For the hardest quality-first workloads, also compare
-[`reasoning.mode: "pro"`](https://developers.openai.com/api/docs/guides/reasoning#reasoning-mode) with
+[`reasoning.mode: "pro"`](https://developers.openai.com/api/docs/guides/reasoning.md#reasoning-mode) with
 standard mode at the same effort. Reasoning mode and effort are independent.
 Pro mode can improve reliability by applying more model work before returning a
 single final answer, but it increases latency and token usage.
@@ -237,7 +237,7 @@ puts(response.output_text)
 ## Change reasoning effort mid-conversation
 
 For GPT-6 models in standard, single-agent mode, add a
-[`configuration_update`](https://developers.openai.com/api/docs/guides/reasoning#change-reasoning-mid-conversation)
+[`configuration_update`](https://developers.openai.com/api/docs/guides/reasoning.md#change-reasoning-mid-conversation)
 input item before the next user message to change effort between responses.
 Leave the request-level `reasoning.effort` unchanged so the original prompt
 prefix remains eligible for caching. The update applies to the next response
@@ -262,7 +262,7 @@ Prefer `text.verbosity` to control the default level of detail, then use the
 prompt to specify required content, structure, and length.
 
 Prompts also affect quality, token usage, cost, and latency. Review the
-[latest-model prompting best practices](https://developers.openai.com/api/docs/guides/latest-model#prompting-best-practices)
+[latest-model prompting best practices](https://developers.openai.com/api/docs/guides/latest-model.md#prompting-best-practices)
 alongside your verbosity setting, including its testing and verification
 guidance for coding agents.
 
@@ -432,7 +432,7 @@ the agent more likely to continue until it reaches the final answer.
 ## Use `tool_search`
 
 Instead of loading the full tool catalog into every request, use
-[tool search](https://developers.openai.com/api/docs/guides/tools-tool-search): add
+[tool search](https://developers.openai.com/api/docs/guides/tools-tool-search.md): add
 `{"type": "tool_search"}` and mark expensive tool definitions with
 `defer_loading: true`. The model can then load the subset it needs at runtime.
 At request start, the model only sees the search tool name and description. If
@@ -769,7 +769,7 @@ puts(response.output)
 
 ## Use Programmatic Tool Calling
 
-[Programmatic Tool Calling](https://developers.openai.com/api/docs/guides/tools-programmatic-tool-calling)
+[Programmatic Tool Calling](https://developers.openai.com/api/docs/guides/tools-programmatic-tool-calling.md)
 lets supported models write JavaScript that calls eligible tools and reduces
 their intermediate results inside a hosted runtime. Use it for bounded stages where
 code can filter, join, rank, remove duplicates, combine, or check large tool
@@ -795,7 +795,7 @@ using direct tool calls.
 
 ## Use Multi-agent for parallel work
 
-[Multi-agent](https://developers.openai.com/api/docs/guides/responses-multi-agent) lets supported models,
+[Multi-agent](https://developers.openai.com/api/docs/guides/responses-multi-agent.md) lets supported models,
 including GPT-6 models, delegate independent workstreams to subagents and
 synthesize their results. Use it when you can split research, analysis, or implementation
 into concrete, bounded tasks that use separate context and run in parallel.
@@ -825,12 +825,12 @@ let the model handle independent work. Your application still executes and
 tracks the call, then returns the result in a later Responses request with the
 original `call_id`. Async execution does not apply to built-in tools or
 programmatic tool calls. In Multi-agent mode, do not combine async tools with
-parallel tool calls. See [async tool calling](https://developers.openai.com/api/docs/guides/async-tool-calling)
+parallel tool calls. See [async tool calling](https://developers.openai.com/api/docs/guides/async-tool-calling.md)
 for the full flow.
 
 ## Leverage built-in tools
 
-[Built-in tools](https://developers.openai.com/api/docs/guides/tools) are native capabilities of the API.
+[Built-in tools](https://developers.openai.com/api/docs/guides/tools.md) are native capabilities of the API.
 Instead of building every tool yourself, you can give the model access to tools
 that already work inside the Responses API. The model can then decide when to
 use them.
@@ -859,7 +859,7 @@ failures than with new tools.
 
 ## Leverage compaction
 
-[Compaction](https://developers.openai.com/api/docs/guides/compaction) is a context engineering tool: it
+[Compaction](https://developers.openai.com/api/docs/guides/compaction.md) is a context engineering tool: it
 decides what information the model carries forward across many turns. In
 long-running agents, the problem is not just, "Will I hit the context limit?" It
 is that old messages, tool logs, retries, and stale details crowd out the state
@@ -1102,7 +1102,7 @@ puts(response.output_text)
 
 ## Optimize prompt caching
 
-[Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching) automatically reduces latency
+[Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching.md) automatically reduces latency
 and cost when requests reuse the same long prefix. Put stable instructions in
 the first `developer` message in `input`. Place shared examples and reference
 material before user-specific content. Keep tool definitions and ordering stable,
@@ -1118,7 +1118,7 @@ to use automatic prompt caching only.
 
 When migrating from GPT-5.5 or earlier, replace `prompt_cache_retention` with
 `prompt_cache_options.ttl: "30m"`. See the [prompt caching model
-differences](https://developers.openai.com/api/docs/guides/prompt-caching#summary-of-model-differences)
+differences](https://developers.openai.com/api/docs/guides/prompt-caching.md#summary-of-model-differences)
 before changing cache settings.
 
 On GPT-5.6 models and later model families, cache writes cost 1.25× the
@@ -1129,7 +1129,7 @@ breakpoint placement.
 Use a stable `prompt_cache_key` for requests that share a reusable prefix to
 help route related requests to the same cache and optimize cache hit rates on
 models before GPT-5.6. For busy groups, follow the [guidance for distributing
-traffic across more keys](https://developers.openai.com/api/docs/guides/prompt-caching#prompt-cache-keys).
+traffic across more keys](https://developers.openai.com/api/docs/guides/prompt-caching.md#prompt-cache-keys).
 
 On GPT-5.6 and later, `prompt_cache_key` is optional: you can achieve optimal
 cache hit rates without it. You can use it to maintain separate cache accounting
@@ -1137,7 +1137,7 @@ for customers, users, or workspaces. This can make cached token usage and billin
 easier to explain for each group. Assign a distinct key to each customer and
 keep it stable across that customer's related requests. Separate keys also help
 prevent cache-hit probing across customers. See [Separate cache accounting with
-keys](https://developers.openai.com/api/docs/guides/prompt-caching#separate-prompts-with-cache-keys).
+keys](https://developers.openai.com/api/docs/guides/prompt-caching.md#separate-prompts-with-cache-keys).
 
 Maintain separate cache accounting for a customer
 
@@ -1321,17 +1321,17 @@ puts(response.output_text)
 ## Use `reasoning.encrypted_content`
 
 Supported models, including GPT-6 models, can [preserve reasoning across
-calls](https://developers.openai.com/api/docs/guides/reasoning#preserve-reasoning-across-calls). Use
+calls](https://developers.openai.com/api/docs/guides/reasoning.md#preserve-reasoning-across-calls). Use
 `reasoning.context: "all_turns"` when the task's goals, assumptions, and
 priorities remain stable. Use `current_turn` when earlier reasoning is no longer
 relevant and might anchor the model to an outdated approach. If you omit
 `reasoning.context` or set it to `auto`, inspect the response's
 `reasoning.context` field to confirm the effective mode.
 
-[Persisted reasoning](https://developers.openai.com/api/docs/guides/reasoning#keeping-reasoning-items-in-context)
+[Persisted reasoning](https://developers.openai.com/api/docs/guides/reasoning.md#keeping-reasoning-items-in-context)
 works only when earlier reasoning items are available. Use `previous_response_id`
 for stored responses. If your [Zero Data Retention
-(ZDR)](https://developers.openai.com/api/docs/guides/your-data#zero-data-retention) requirements do not allow
+(ZDR)](https://developers.openai.com/api/docs/guides/your-data.md#zero-data-retention) requirements do not allow
 storing response data, encrypted reasoning content enables a stateless
 handoff.
 
@@ -1619,10 +1619,10 @@ puts(second.output_text)
 
 Image `detail` defaults to `auto`, and its sizing behavior depends on the model.
 Large images can use more input tokens and add latency. Check the [sizing table
-for listed models](https://developers.openai.com/api/docs/guides/images-vision#model-sizing-behavior), and
+for listed models](https://developers.openai.com/api/docs/guides/images-vision.md#model-sizing-behavior), and
 measure image token use and limits with your selected model before deployment.
 
-Choose [`detail`](https://developers.openai.com/api/docs/guides/images-vision#choose-an-image-detail-level)
+Choose [`detail`](https://developers.openai.com/api/docs/guides/images-vision.md#choose-an-image-detail-level)
 for the task. Resize the image, use `low` when fine visual detail is not
 important, or use `high` for standard high-fidelity image understanding. Use
 `original` where supported for large, dense, coordinate-sensitive, OCR,
@@ -1633,7 +1633,7 @@ Measure worst-case image tokens and latency before deployment.
 
 If your application serves individual end users, send a stable,
 privacy-preserving
-[`safety_identifier`](https://developers.openai.com/api/docs/guides/safety-best-practices#implement-safety-identifiers)
+[`safety_identifier`](https://developers.openai.com/api/docs/guides/safety-best-practices.md#implement-safety-identifiers)
 with each request. It helps OpenAI detect misuse and gives your team a stable way
 to trace policy violations. It also reduces the chance that one user's misuse
 disrupts access for your broader organization.
@@ -1644,7 +1644,7 @@ information. For logged-out experiences, use a stable session ID.
 ## Handle misalignment monitoring
 
 For agent workflows with models covered by [misalignment
-monitoring](https://developers.openai.com/api/docs/guides/safety-checks/misalignment-monitoring), plan for
+monitoring](https://developers.openai.com/api/docs/guides/safety-checks/misalignment-monitoring.md), plan for
 blocked requests. If a request
 returns `403` with `misalignment_policy_violation`, stop dispatching actions for
 that conversation and do not automatically retry the blocked workflow. Handle
@@ -1662,12 +1662,12 @@ Check the HTTP status and `error.code` before choosing a recovery action. A
 follow `Retry-After` when present, then retry. If the header is missing, increase
 retry delays exponentially with jitter and bound your retries. Billing, spend, and
 quota errors require action before retrying; do not treat every `429` as a
-temporary rate limit. See [rate limits](https://developers.openai.com/api/docs/guides/rate-limits#handle-rapid-traffic-increases-and-model-overload)
-and [error codes](https://developers.openai.com/api/docs/guides/error-codes).
+temporary rate limit. See [rate limits](https://developers.openai.com/api/docs/guides/rate-limits.md#handle-rapid-traffic-increases-and-model-overload)
+and [error codes](https://developers.openai.com/api/docs/guides/error-codes.md).
 
 ## Use `background=True`
 
-Use [`background=True`](https://developers.openai.com/api/docs/guides/background) for requests that may take
+Use [`background=True`](https://developers.openai.com/api/docs/guides/background.md) for requests that may take
 a long time. Instead of keeping the client connection open, the API starts a job
 and returns an ID. Your app can poll that job until it finishes, fails, or is
 canceled. Use it for large analyses, long tool runs, or work that needs status
@@ -1874,7 +1874,7 @@ the status; the result will appear here when it's ready."
 
 ## Use WebSocket mode
 
-[WebSocket mode](https://developers.openai.com/api/docs/guides/websocket-mode) is built for long-running,
+[WebSocket mode](https://developers.openai.com/api/docs/guides/websocket-mode.md) is built for long-running,
 tool-call-heavy workflows where you keep a persistent connection open and
 continue by sending only new input items plus `previous_response_id`. For
 workflows with 20 or more tool calls, we have seen up to roughly 40% faster
@@ -1906,8 +1906,8 @@ The Python sample uses `pip install "openai[realtime]>=3.8.0"`.
 The TypeScript sample uses `npm install openai@^7.10.0 ws`.
 The Ruby sample uses `gem install openai async-websocket`.
 
-For Go, run `go get github.com/openai/openai-go/v3@v3.109.0`.
-For Java, add the Maven dependency `com.openai:openai-java:4.105.0`.
+For Go, run `go get github.com/openai/openai-go/v3@v3.111.0`.
+For Java, add the Maven dependency `com.openai:openai-java:4.119.0`.
 These Go and Java SDK versions provide native Responses WebSocket support.
 
 Start a Responses API WebSocket session
@@ -2227,7 +2227,7 @@ connection to the Responses API. Send `response.steer` with the active response
 ID in `previous_response_id` and the new user input. Keep reading events for
 the continuation; `response.steer.accepted` means the update is queued.
 Steering does not change output already sent to your application or undo tools
-that have started. See [mid-turn steering](https://developers.openai.com/api/docs/guides/steering) for the
+that have started. See [mid-turn steering](https://developers.openai.com/api/docs/guides/steering.md) for the
 event flow and tool-result handling.
 
 ## Final takeaway

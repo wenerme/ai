@@ -2,7 +2,7 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-Set `access_programs.cyber` in a Responses API request to select [Daybreak Blue or Daybreak Red](https://help.openai.com/en/articles/20001258-trusted-access-for-cyber). Other [API cybersecurity safeguards](https://developers.openai.com/api/docs/guides/safety-checks/cybersecurity) still apply.
+Set `access_programs.cyber` in a Responses API request to select [Daybreak Blue or Daybreak Red](https://help.openai.com/en/articles/20001258-trusted-access-for-cyber). Other [API cybersecurity safeguards](https://developers.openai.com/api/docs/guides/safety-checks/cybersecurity.md) still apply.
 
 If OpenAI approved you for Daybreak Blue as an individual, [sign in to
   Codex](https://developers.openai.com/codex/auth#sign-in-with-chatgpt) with your approved ChatGPT account.
@@ -11,7 +11,7 @@ If OpenAI approved you for Daybreak Blue as an individual, [sign in to
 
 For API access, OpenAI must approve your API organization for Daybreak. Ask an organization owner to [enable the approved access level](https://help.openai.com/en/articles/20001531-openai-daybreak-set-up-access-for-your-team#set-up-api-project-access) in a named (non-default) project. Use an API key from that project.
 
-You can also [use Daybreak in the Agents API](https://developers.openai.com/api/docs/guides/agents-api/configuration#use-daybreak-in-a-session). Set `access_programs.cyber` when you create or update a session, not on individual messages. The request and response examples below use the Responses API.
+You can also [use Daybreak in the Agents API](https://developers.openai.com/api/docs/guides/agents-api/configuration.md#use-daybreak-in-a-session). Set `access_programs.cyber` when you create or update a session, not on individual messages. The request and response examples below use the Responses API.
 
 All Daybreak Red organizations must [require SSO](https://help.openai.com/en/articles/9534785-single-sign-on-sso-setup-for-openai-products) for the API organization that holds Cyber access and enforce MFA through your identity provider. If you use a separate Cyber organization, verify its domain and test SSO there.
 
@@ -44,7 +44,7 @@ For reduced refusals, your organization needs the approval listed for the model,
 For `gpt-6.2-astra` and `gpt-6.2-sol`, enable Daybreak Red on your project and send `daybreak_blue`. Sending `daybreak_red` with either model returns `invalid_access_program`.
 
 Requests to `gpt-5.5-cyber-preview` will fail after [the model retires on
-  February 1, 2027](https://developers.openai.com/api/docs/deprecations#2026-11-05-gpt-55-cyber). Before
+  February 1, 2027](https://developers.openai.com/api/docs/deprecations.md#2026-11-05-gpt-55-cyber). Before
   then, migrate to `gpt-5.6-cyber` or, with separate model approval, [GPT-6
   Cyber](#set-up-gpt-6-cyber). Confirm your project has access to the
   replacement before switching.
@@ -103,9 +103,9 @@ Confirm with your account team that your organization has Daybreak Red access an
 
 **Project access.** Ask an organization owner to [enable Daybreak Red](https://help.openai.com/en/articles/20001531-openai-daybreak-set-up-access-for-your-team) for the project that will send requests. With project-level controls, use a non-default project and a key from that project.
 
-**IP allowlisting.** To use GPT-6 Cyber through the API, [configure an IP allowlist](https://developers.openai.com/api/docs/guides/ip-allowlist) for the public IPs your application sends requests from. If you have received approval to embed the model in a product, end users without direct model access don’t need to allowlist their own IPs.
+**IP allowlisting.** To use GPT-6 Cyber through the API, [configure an IP allowlist](https://developers.openai.com/api/docs/guides/ip-allowlist.md) for the public IPs your application sends requests from. If you have received approval to embed the model in a product, end users without direct model access don’t need to allowlist their own IPs.
 
-**Zero Data Retention.** If the project uses ZDR, [configure Private Safety Processing](https://developers.openai.com/api/docs/guides/private-safety-processing) (PSP). Check that storage shows “Validated” and that the project’s retention policy is “Zero Data Retention with Private Safety Processing.” PSP applies to all API traffic in that project.
+**Zero Data Retention.** If the project uses ZDR, [configure Private Safety Processing](https://developers.openai.com/api/docs/guides/private-safety-processing.md) (PSP). Check that storage shows “Validated” and that the project’s retention policy is “Zero Data Retention with Private Safety Processing.” PSP applies to all API traffic in that project.
 
 ### Send a GPT-6 Cyber request
 
@@ -123,7 +123,7 @@ curl https://api.openai.com/v1/responses \
   }'
 ```
 
-If the request fails, check the project associated with the key, the active allowlist, and the project’s retention policy. See [Daybreak API errors](https://developers.openai.com/api/docs/guides/daybreak#handle-errors).
+If the request fails, check the project associated with the key, the active allowlist, and the project’s retention policy. See [Daybreak API errors](https://developers.openai.com/api/docs/guides/daybreak.md#handle-errors).
 
 ## Handle errors
 

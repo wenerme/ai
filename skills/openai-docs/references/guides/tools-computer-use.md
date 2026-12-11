@@ -775,11 +775,11 @@ Choose a path based on what the model needs to see and who runs the environment:
 
 | Task | Start here |
 | --- | --- |
-| Use screenshots and mouse or keyboard actions in your browser or desktop | Use [`ComputerToolset`](https://developers.openai.com/api/docs/guides/tools-computer-use?sdk-task=computer#run-your-first-task) with the Responses computer tool. |
-| Read page text or use controls and tabs in your browser | Use [`BrowserToolset`](https://developers.openai.com/api/docs/guides/tools-computer-use?sdk-task=browser#run-your-first-task). Your driver exposes selected operations as function tools. |
-| Run a browser hosted by OpenAI | Follow the separate [Agents API computer use guide](https://developers.openai.com/api/docs/guides/agents-api/tools/computer-use). |
+| Use screenshots and mouse or keyboard actions in your browser or desktop | Use [`ComputerToolset`](https://developers.openai.com/api/docs/guides/tools-computer-use.md?sdk-task=computer#run-your-first-task) with the Responses computer tool. |
+| Read page text or use controls and tabs in your browser | Use [`BrowserToolset`](https://developers.openai.com/api/docs/guides/tools-computer-use.md?sdk-task=browser#run-your-first-task). Your driver exposes selected operations as function tools. |
+| Run a browser hosted by OpenAI | Follow the separate [Agents API computer use guide](https://developers.openai.com/api/docs/guides/agents-api/tools/computer-use.md). |
 
-For public information that needs no interaction, use [web search](https://developers.openai.com/api/docs/guides/tools-web-search).
+For public information that needs no interaction, use [web search](https://developers.openai.com/api/docs/guides/tools-web-search.md).
 
 ## Use the SDK
 
@@ -800,7 +800,7 @@ Set a session timeout and close or release the session even if the run fails. Ch
 
 ### Run your first task
 
-Use Python 3.11 or later, or Node.js 22.6 or later. [Create and export an API key](https://developers.openai.com/api/docs/quickstart#create-and-export-an-api-key). Both examples use a temporary local browser and make Responses API calls, which may incur charges.
+Use Python 3.11 or later, or Node.js 22.6 or later. [Create and export an API key](https://developers.openai.com/api/docs/quickstart.md#create-and-export-an-api-key). Both examples use a temporary local browser and make Responses API calls, which may incur charges.
 
 Install the packages and Chromium in a new folder:
 
@@ -1238,19 +1238,19 @@ Run `.venv/bin/python badge.py` or `node --experimental-strip-types badge.mts`. 
 
 
 
-If the API rejects the tool or Chromium cannot start, [troubleshoot the run](https://developers.openai.com/api/docs/guides/tools-computer-use-sdk-drivers#troubleshoot-a-run). If clicks miss, [check the screenshot and coordinates](https://developers.openai.com/api/docs/guides/tools-computer-use-sdk-drivers#fix-missed-clicks).
+If the API rejects the tool or Chromium cannot start, [troubleshoot the run](https://developers.openai.com/api/docs/guides/tools-computer-use-sdk-drivers.md#troubleshoot-a-run). If clicks miss, [check the screenshot and coordinates](https://developers.openai.com/api/docs/guides/tools-computer-use-sdk-drivers.md#fix-missed-clicks).
 
 ### Check model access, cost, and data
 
 - **Model:** For browser function tools, check that the model supports Responses and function calling. If your driver returns images, check image input too. For screenshot-based computer actions, check the model's **Tools** section for computer use. See the [models catalog](https://developers.openai.com/api/docs/models) and check your project's access.
-- **Cost:** Each Responses request can incur charges for input and output tokens. Screenshots count as image input. Check [API pricing](https://developers.openai.com/api/docs/pricing#built-in-tools), [estimate image input cost](https://developers.openai.com/api/docs/guides/image-cost-calculator), or [inspect request usage](https://developers.openai.com/api/docs/guides/tools-computer-use-sdk-drivers#inspect-usage-and-timing). A hosted environment may charge separately.
-- **Data:** The SDK sends returned page text or screenshots to OpenAI. The examples set `store` to `false`, but that does not remove every form of data retention. Review [data controls](https://developers.openai.com/api/docs/guides/your-data#storage-requirements-and-retention-controls-per-endpoint) and [image-input exceptions](https://developers.openai.com/api/docs/guides/your-data#image-and-file-inputs). Your environment provider has its own data policy.
+- **Cost:** Each Responses request can incur charges for input and output tokens. Screenshots count as image input. Check [API pricing](https://developers.openai.com/api/docs/pricing.md#built-in-tools), [estimate image input cost](https://developers.openai.com/api/docs/guides/image-cost-calculator.md), or [inspect request usage](https://developers.openai.com/api/docs/guides/tools-computer-use-sdk-drivers.md#inspect-usage-and-timing). A hosted environment may charge separately.
+- **Data:** The SDK sends returned page text or screenshots to OpenAI. The examples set `store` to `false`, but that does not remove every form of data retention. Review [data controls](https://developers.openai.com/api/docs/guides/your-data.md#storage-requirements-and-retention-controls-per-endpoint) and [image-input exceptions](https://developers.openai.com/api/docs/guides/your-data.md#image-and-file-inputs). Your environment provider has its own data policy.
 
 ### See and approve changes
 
 Next, try the booking demo in [Python](https://github.com/openai/openai-python/blob/v3.31.0/examples/browser-use-demo/README.md) or [Node](https://github.com/openai/openai-node/blob/v7.33.0/examples/browser-use-demo/README.md). It fills a fictional reservation, asks for approval before submission, and checks the saved fields and confirmation. You can watch the browser, take control, return control, or stop. Both versions include a local rehearsal with a real browser and no API call.
 
-To watch SDK actions on a desktop, try the [visual desktop demo](https://developers.openai.com/api/docs/guides/tools-computer-use-integration#watch-and-control-a-local-desktop).
+To watch SDK actions on a desktop, try the [visual desktop demo](https://developers.openai.com/api/docs/guides/tools-computer-use-integration.md#watch-and-control-a-local-desktop).
 
 <a id="add-a-desktop"></a>
 
@@ -1258,11 +1258,11 @@ To watch SDK actions on a desktop, try the [visual desktop demo](https://develop
 
 Replace the sample page with an environment your application controls. For a browser driver, expose only the operations the task needs with `members`. For a computer driver, implement the required methods and reject unsupported actions. Keep the session open until the run ends, then close resources your application created.
 
-Page content can influence the model. Use a fresh browser profile or isolated desktop. Limit network access, and keep credentials out of page text and screenshots. Ask for approval before making changes, and check the saved result before reporting success. See the [driver reference](https://developers.openai.com/api/docs/guides/tools-computer-use-sdk-drivers) for method contracts, approval, URL policy, and recovery.
+Page content can influence the model. Use a fresh browser profile or isolated desktop. Limit network access, and keep credentials out of page text and screenshots. Ask for approval before making changes, and check the saved result before reporting success. See the [driver reference](https://developers.openai.com/api/docs/guides/tools-computer-use-sdk-drivers.md) for method contracts, approval, URL policy, and recovery.
 
 ### Switch to Decisions for bounded choices
 
-Use Responses when the model must choose actions and generate their arguments. Use Decisions only when your application already knows every allowed action and its complete arguments. For example, an app might offer `route_billing`, `route_technical`, and `review`. Decisions selects an option; your application still approves and performs it, then checks the result. Discard choices when the page changes. See the [Decisions guide](https://developers.openai.com/api/docs/guides/decisions).
+Use Responses when the model must choose actions and generate their arguments. Use Decisions only when your application already knows every allowed action and its complete arguments. For example, an app might offer `route_billing`, `route_technical`, and `review`. Decisions selects an option; your application still approves and performs it, then checks the result. Discard choices when the page changes. See the [Decisions guide](https://developers.openai.com/api/docs/guides/decisions.md).
 
 To try it in the booking demo, use a key with Decisions access, set `OPENAI_DECISIONS_MODEL`, and restart the server. Start a new run and select **Decisions**.
 
@@ -1281,7 +1281,7 @@ For [GPT-6 Astra](https://developers.openai.com/api/docs/models/gpt-6-astra), we
 <a id="use-your-own-ui-tools"></a>
 <a id="use-an-existing-tool-interface"></a>
 
-If you already expose UI operations through [function calling](https://developers.openai.com/api/docs/guides/function-calling) or [remote MCP tools](https://developers.openai.com/api/docs/guides/tools-connectors-mcp), you can keep that interface. See [Use your own UI tools](https://developers.openai.com/api/docs/guides/tools-computer-use-integration#use-your-own-ui-tools) for the differences in how those integrations execute tools and return results.
+If you already expose UI operations through [function calling](https://developers.openai.com/api/docs/guides/function-calling.md) or [remote MCP tools](https://developers.openai.com/api/docs/guides/tools-connectors-mcp.md), you can keep that interface. See [Use your own UI tools](https://developers.openai.com/api/docs/guides/tools-computer-use-integration.md#use-your-own-ui-tools) for the differences in how those integrations execute tools and return results.
 
 <a id="expose-a-code-execution-tool"></a>
 <a id="option-3-use-a-code-execution-harness"></a>
@@ -1644,13 +1644,13 @@ func runComputerUse(ctx context.Context, client openai.Client, endpoint, prompt 
 
 <a id="connect-to-your-execution-service"></a>
 
-For a complete client adapter and the expected text and image output shape, see [Connect to your execution service](https://developers.openai.com/api/docs/guides/tools-computer-use-integration#connect-to-your-execution-service). The service interface in those examples belongs to your application; it is not an OpenAI-hosted endpoint.
+For a complete client adapter and the expected text and image output shape, see [Connect to your execution service](https://developers.openai.com/api/docs/guides/tools-computer-use-integration.md#connect-to-your-execution-service). The service interface in those examples belongs to your application; it is not an OpenAI-hosted endpoint.
 
 #### Preserve state and return observations
 
 Keep the browser or desktop session alive between calls. A persistent Python or JavaScript namespace can also preserve variables. Describe the available objects and helpers in the tool definition so the model knows what it can use.
 
-Give the model a current screenshot when the UI state is unknown. After a short group of actions, return another screenshot so it can check the result. Keep images in memory and use `detail: "original"` to preserve resolution. If you downscale a screenshot, map the model's coordinates back to the environment's coordinate space before executing actions. See [Screenshot capture and resolution](https://developers.openai.com/api/docs/guides/tools-computer-use-integration#capture-screenshots).
+Give the model a current screenshot when the UI state is unknown. After a short group of actions, return another screenshot so it can check the result. Keep images in memory and use `detail: "original"` to preserve resolution. If you downscale a screenshot, map the model's coordinates back to the environment's coordinate space before executing actions. See [Screenshot capture and resolution](https://developers.openai.com/api/docs/guides/tools-computer-use-integration.md#capture-screenshots).
 
 The API conversation and the execution environment have separate state. Preserve tool calls and their outputs in the conversation, and keep the corresponding environment available in your application. Continuing a response does not restore a browser session, login state, or runtime variables.
 
@@ -1669,7 +1669,7 @@ The API exchange has three steps: send a task, execute the returned actions, and
 <a id="1-prepare-your-browser-or-desktop"></a>
 <a id="create-a-docker-image"></a>
 
-For environment setup and action handlers, use the [integration recipes](https://developers.openai.com/api/docs/guides/tools-computer-use-integration#prepare-an-environment).
+For environment setup and action handlers, use the [integration recipes](https://developers.openai.com/api/docs/guides/tools-computer-use-integration.md#prepare-an-environment).
 
 <a id="1-send-the-first-request"></a>
 <a id="2-send-the-task"></a>
@@ -1804,7 +1804,7 @@ The first call may contain only a `screenshot` action. In that case, capture the
 <a id="supported-actions"></a>
 <a id="implement-action-handlers"></a>
 
-Use the [action-handler examples](https://developers.openai.com/api/docs/guides/tools-computer-use-integration#implement-action-handlers) for key mappings, drag paths, and modifier keys.
+Use the [action-handler examples](https://developers.openai.com/api/docs/guides/tools-computer-use-integration.md#implement-action-handlers) for key mappings, drag paths, and modifier keys.
 
 <a id="4-capture-and-return-the-updated-screenshot"></a>
 <a id="4-return-the-updated-screen"></a>
@@ -1978,7 +1978,7 @@ The same [screenshot and state guidance](#preserve-state-and-return-observations
 
 Continue until the model stops returning `computer_call` items. Inspect the remaining output for an answer, a request for help, or another tool call, and verify the result in the application. For this example, the Filters panel should be open and the search field should contain `penguin`.
 
-See [Repeat the computer-use loop](https://developers.openai.com/api/docs/guides/tools-computer-use-integration#repeat-the-computer-use-loop) for the loop skeleton, including its required action and screenshot helpers.
+See [Repeat the computer-use loop](https://developers.openai.com/api/docs/guides/tools-computer-use-integration.md#repeat-the-computer-use-loop) for the loop skeleton, including its required action and screenshot helpers.
 
 <a id="handle-user-confirmation-and-consent"></a>
 <a id="keep-a-human-in-the-loop"></a>
@@ -2006,13 +2006,13 @@ Computer use can affect real accounts and data. Apply these controls in your app
 <a id="require-explicit-consent-before-transmitting-sensitive-data"></a>
 <a id="stop-and-escalate-when-the-model-sees-prompt-injection-or-suspicious-instructions"></a>
 
-See the [confirmation and consent guidance](https://developers.openai.com/api/docs/guides/tools-computer-use-integration#handle-user-confirmation-and-consent) for specific approval requirements, human handoff, and prompt examples.
+See the [confirmation and consent guidance](https://developers.openai.com/api/docs/guides/tools-computer-use-integration.md#handle-user-confirmation-and-consent) for specific approval requirements, human handoff, and prompt examples.
 
 <a id="migration-from-computer-use-preview"></a>
 <a id="explore-more-examples"></a>
 
 ## Next steps
 
-- Use the [integration recipes](https://developers.openai.com/api/docs/guides/tools-computer-use-integration) for environment setup, action handlers, screenshot capture, and execution-service adapters.
-- Follow [Migration from computer-use-preview](https://developers.openai.com/api/docs/guides/tools-computer-use-integration#migration-from-computer-use-preview) when updating an older integration.
+- Use the [integration recipes](https://developers.openai.com/api/docs/guides/tools-computer-use-integration.md) for environment setup, action handlers, screenshot capture, and execution-service adapters.
+- Follow [Migration from computer-use-preview](https://developers.openai.com/api/docs/guides/tools-computer-use-integration.md#migration-from-computer-use-preview) when updating an older integration.
 - Explore the [CUA sample app](https://github.com/openai/openai-cua-sample-app) for complete browser and desktop workflows.

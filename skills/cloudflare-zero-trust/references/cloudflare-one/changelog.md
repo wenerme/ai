@@ -19,6 +19,34 @@ image: https://developers.cloudflare.com/cloudflare-one/changelog/og.png?v=dd431
 
 [Subscribe to RSS](https://developers.cloudflare.com/changelog/rss/cloudflare-one.xml)
 
+## 2026-12-10
+
+[Cloud Workload Security](https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/)
+
+
+**CWS proxy 0.3.0**
+
+Version 0.3.0 of the [Cloud Workload Security (CWS) proxy](https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/) adds support for AWS Signature Version 4A (SigV4A) credentials and makes it easier to verify proxy readiness and diagnose policy decisions.
+
+#### Upgrade notes
+
+- **AWS policy fields:** In Rego policies, `input.application.aws.service` has been deprecated and replaced with `input.application.service`.
+- **Request log format:** Request logs now include policy-set and workload tags. Policy tags changed from an array of strings to a key/value object. Update any log parsers that expect an array.
+
+#### Improvements
+
+- Added support for reading AWS SigV4A credentials and populating AWS policy context.
+- The proxy sets `Forwarded` and `X-Forwarded-For` on inspected requests using the client address it observes.
+- Inspected requests include `X-CWS-Source` and `X-CWS-Proxy-Version`. Control-plane API calls include `cws-proxy/<version>` in the `User-Agent` header.
+- Added `proxy_ready` when the proxy starts serving and `remote_config_poll_completed` after successful configuration polls.
+
+#### Fixes and dependency updates
+
+- Fixed the reported proxy build version.
+- Updated the Transport Layer Security (TLS) dependency to Oxy Boring 5.6.
+
+For header behavior and log fields, refer to [Forwarded request headers](https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/platform/#forwarded-request-headers) and [Read proxy logs](https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/troubleshooting/#read-proxy-logs).
+
 ## 2026-12-09
 
 [Access](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/) [Cloudflare One](https://developers.cloudflare.com/cloudflare-one/)

@@ -4,7 +4,7 @@
 
 The OpenAI API provides a consistent interface to state-of-the-art AI [models](https://developers.openai.com/api/docs/models) for text generation, natural language processing, computer vision, and more. Get started by creating an API Key and running your first API call. Discover how to generate text, analyze images, build agents, and more.
 
-To explore commands in your terminal, [install the OpenAI CLI](https://developers.openai.com/api/docs/libraries/openai-cli#installation).
+To explore commands in your terminal, [install the OpenAI CLI](https://developers.openai.com/api/docs/libraries/openai-cli.md#installation).
 
 ## Create and export an API key
 
@@ -189,13 +189,13 @@ Add the OpenAI Java SDK to your project's `pom.xml`.
 <dependency>
   <groupId>com.openai</groupId>
   <artifactId>openai-java</artifactId>
-  <version>5.0.0</version>
+  <version>5.0.1</version>
 </dependency>
 ```
 
 
 
-If you're upgrading from v4, see [Migrate to OpenAI SDK v5 for Java](https://developers.openai.com/api/docs/guides/java-sdk-migration).
+If you're upgrading from v4, see [Migrate to OpenAI SDK v5 for Java](https://developers.openai.com/api/docs/guides/java-sdk-migration.md).
 
 An API request to the [Responses API](https://developers.openai.com/api/reference/resources/responses) looks like this:
 
@@ -290,7 +290,7 @@ Ruby
 
     
 
-The official [OpenAI SDK for Ruby](https://github.com/openai/openai-ruby) requires Ruby 3.3.0 or later. If you use an earlier version of the gem, read the [Ruby SDK 1.0 migration guide](https://developers.openai.com/api/docs/guides/ruby-sdk-migration). To get started, add the gem to your application:
+The official [OpenAI SDK for Ruby](https://github.com/openai/openai-ruby) requires Ruby 3.3.0 or later. If you use an earlier version of the gem, read the [Ruby SDK 1.0 migration guide](https://developers.openai.com/api/docs/guides/ruby-sdk-migration.md). To get started, add the gem to your application:
 
 Install the OpenAI SDK with Bundler
 
@@ -332,7 +332,7 @@ Start building with the Responses API.
 
 
 
-[Text generation and prompting](https://developers.openai.com/api/docs/guides/text)
+[Text generation and prompting](https://developers.openai.com/api/docs/guides/text.md)
 
 Learn more about prompting, message roles, and building conversational apps.
 
@@ -355,7 +355,7 @@ Congrats on running a free test API request! Start building real applications wi
 Build & test conversational prompts and embed them in your app.
 
 
-[Build agents](https://developers.openai.com/api/docs/guides/agents)
+[Build agents](https://developers.openai.com/api/docs/guides/agents.md)
 
 Use the Agents SDK to build, run, and observe agent workflows.
 
@@ -1071,13 +1071,13 @@ curl "https://api.openai.com/v1/responses" \
 
 
 
-[Image inputs guide](https://developers.openai.com/api/docs/guides/images-vision)
+[Image inputs guide](https://developers.openai.com/api/docs/guides/images-vision.md)
 
 Learn to use image inputs to the model and extract meaning from images.
 
 
 
-[File inputs guide](https://developers.openai.com/api/docs/guides/file-inputs)
+[File inputs guide](https://developers.openai.com/api/docs/guides/file-inputs.md)
 
 Learn to use file inputs to the model and extract meaning from documents.
 
@@ -1085,7 +1085,7 @@ Learn to use file inputs to the model and extract meaning from documents.
 
 ## Extend the model with tools
 
-Give the model access to external data and functions by attaching [tools](https://developers.openai.com/api/docs/guides/tools). Use built-in tools like web search or file search, or define your own for calling APIs, running code, or integrating with third-party systems.
+Give the model access to external data and functions by attaching [tools](https://developers.openai.com/api/docs/guides/tools.md). Use built-in tools like web search or file search, or define your own for calling APIs, running code, or integrating with third-party systems.
 
 
 
@@ -1970,13 +1970,13 @@ puts(response.output_text)
 
 
 
-[Use built-in tools](https://developers.openai.com/api/docs/guides/tools)
+[Use built-in tools](https://developers.openai.com/api/docs/guides/tools.md)
 
 Learn about powerful built-in tools like web search and file search.
 
 
 
-[Function calling guide](https://developers.openai.com/api/docs/guides/function-calling)
+[Function calling guide](https://developers.openai.com/api/docs/guides/function-calling.md)
 
 Learn to enable the model to call your own custom code.
 
@@ -1984,7 +1984,7 @@ Learn to enable the model to call your own custom code.
 
 ## Stream responses and build real-time apps
 
-Use server‑sent [streaming events](https://developers.openai.com/api/docs/guides/streaming-responses) to show results as they’re generated, or use the [Realtime API](https://developers.openai.com/api/docs/guides/realtime) for interactive voice apps and apps with text, audio, and image inputs.
+Use server‑sent [streaming events](https://developers.openai.com/api/docs/guides/streaming-responses.md) to show results as they’re generated, or use the [Realtime API](https://developers.openai.com/api/docs/guides/realtime.md) for interactive voice apps and apps with text, audio, and image inputs.
 
 Stream server-sent events from the API
 
@@ -2114,13 +2114,13 @@ end
 ```
 
 
-[Use streaming events](https://developers.openai.com/api/docs/guides/streaming-responses)
+[Use streaming events](https://developers.openai.com/api/docs/guides/streaming-responses.md)
 
 Use server-sent events to stream model responses to users fast.
 
 
 
-[Get started with the Realtime API](https://developers.openai.com/api/docs/guides/realtime)
+[Get started with the Realtime API](https://developers.openai.com/api/docs/guides/realtime.md)
 
 Use WebRTC or WebSockets for super fast speech-to-speech AI apps.
 
@@ -2128,7 +2128,7 @@ Use WebRTC or WebSockets for super fast speech-to-speech AI apps.
 
 ## Build agents
 
-Use the OpenAI platform to build [agents](https://developers.openai.com/api/docs/guides/agents) capable of taking action, like [controlling computers](https://developers.openai.com/api/docs/guides/tools-computer-use), on behalf of your users. Use the [Agents SDK](https://developers.openai.com/api/docs/guides/agents) to create orchestration logic on your server.
+Use the OpenAI platform to build [agents](https://developers.openai.com/api/docs/guides/agents.md) capable of taking action, like [controlling computers](https://developers.openai.com/api/docs/guides/tools-computer-use.md), on behalf of your users. Use the [Agents SDK](https://developers.openai.com/api/docs/guides/agents.md) to create orchestration logic on your server.
 
 Build a language triage agent
 
@@ -2187,6 +2187,6 @@ if __name__ == "__main__":
 ```
 
 
-[Build agents that can take action](https://developers.openai.com/api/docs/guides/agents)
+[Build agents that can take action](https://developers.openai.com/api/docs/guides/agents.md)
 
 Learn how to use the OpenAI platform to build powerful, capable AI agents.

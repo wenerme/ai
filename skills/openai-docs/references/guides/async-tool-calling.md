@@ -6,12 +6,12 @@ Async tool calling lets the model continue working after it calls a tool, withou
 
 ## How async tools work
 
-A normal [function call](https://developers.openai.com/api/docs/guides/function-calling) pauses the model's turn to wait for a tool response. Set `async: true` on a function or custom tool definition to let the model continue working after issuing that call, before your application returns the output.
+A normal [function call](https://developers.openai.com/api/docs/guides/function-calling.md) pauses the model's turn to wait for a tool response. Set `async: true` on a function or custom tool definition to let the model continue working after issuing that call, before your application returns the output.
 
 Your application still executes the tool. Async tools don't move execution to
   OpenAI or manage your background jobs.
 
-This differs from [Background mode](https://developers.openai.com/api/docs/guides/background), which runs response generation asynchronously. Async tool calling lets the model continue working while your application runs a tool.
+This differs from [Background mode](https://developers.openai.com/api/docs/guides/background.md), which runs response generation asynchronously. Async tool calling lets the model continue working while your application runs a tool.
 
 When a job finishes, include its output in a later Responses request. Use the original API `call_id` to match the result to its call:
 
@@ -484,7 +484,7 @@ puts(response.output_text)
 
 The response can contain both the async call and an answer. If other conversation turns happen before the job finishes, update `latest_response_id` to continue from the latest response while keeping the original tool `call_id`.
 
-For earlier dispatch with [streaming](https://developers.openai.com/api/docs/guides/streaming-responses), start the job when its complete call item arrives while you continue consuming the response.
+For earlier dispatch with [streaming](https://developers.openai.com/api/docs/guides/streaming-responses.md), start the job when its complete call item arrives while you continue consuming the response.
 
 ## Add a wait tool
 
@@ -665,6 +665,6 @@ Async execution doesn't keep a response open until the user replies. Instruct th
 
 Async tool calling is supported by GPT-6 Astra and later models.
 
-Async execution applies to function and custom tools that your application runs. It doesn't apply to hosted built-in tools. Use direct tool calls; don't configure async tools for [programmatic tool calling](https://developers.openai.com/api/docs/guides/tools-programmatic-tool-calling).
+Async execution applies to function and custom tools that your application runs. It doesn't apply to hosted built-in tools. Use direct tool calls; don't configure async tools for [programmatic tool calling](https://developers.openai.com/api/docs/guides/tools-programmatic-tool-calling.md).
 
-In [Multi-agent mode](https://developers.openai.com/api/docs/guides/responses-multi-agent), don't combine async tools with parallel tool calls.
+In [Multi-agent mode](https://developers.openai.com/api/docs/guides/responses-multi-agent.md), don't combine async tools with parallel tool calls.

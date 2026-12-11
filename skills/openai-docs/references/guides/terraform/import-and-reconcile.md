@@ -94,7 +94,7 @@ The provider can import an existing project service account by ID, but it
   doesn't currently provide a service-account data source. Keep the project and
   service-account IDs in your approved inventory when you need to adopt an
   existing service account. See [Service
-  accounts](https://developers.openai.com/api/docs/guides/terraform/service-accounts) for the API-key
+  accounts](https://developers.openai.com/api/docs/guides/terraform/service-accounts.md) for the API-key
   bootstrap and import sequence.
 
 ## Detect and reconcile drift

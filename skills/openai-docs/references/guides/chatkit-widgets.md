@@ -43,7 +43,7 @@ Looking for a full server example? See the [ChatKit Python SDK
   docs](https://openai.github.io/chatkit-python-sdk/guides/widget-actions) for
   an end-to-end walkthrough.
 
-Learn more in the [actions docs](https://developers.openai.com/api/docs/guides/chatkit-actions).
+Learn more in the [actions docs](https://developers.openai.com/api/docs/guides/chatkit-actions.md).
 
 ## Reference
 

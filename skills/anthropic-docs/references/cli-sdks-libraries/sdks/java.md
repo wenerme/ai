@@ -7,7 +7,7 @@ description: Install and configure the Anthropic Java SDK with builder patterns 
 The Anthropic Java SDK provides convenient access to the Claude API from applications written in Java. It uses the builder pattern for creating requests and supports both synchronous and asynchronous operations.
 
 <Info>
-  For API feature documentation with code examples, see the [API reference](https://platform.claude.com/docs/en/api/overview). This page covers Java-specific SDK features and configuration.
+  For API feature documentation with code examples, see the [API overview](https://platform.claude.com/docs/en/api/overview). This page covers Java-specific SDK features and configuration.
 </Info>
 
 ## Installation
@@ -15,7 +15,7 @@ The Anthropic Java SDK provides convenient access to the Claude API from applica
 <Tabs>
   <Tab title="Gradle">
     ```kotlin
-    implementation("com.anthropic:anthropic-java:3.15.0")
+    implementation("com.anthropic:anthropic-java:3.21.0")
     ```
   </Tab>
 
@@ -24,7 +24,7 @@ The Anthropic Java SDK provides convenient access to the Claude API from applica
     <dependency>
         <groupId>com.anthropic</groupId>
         <artifactId>anthropic-java</artifactId>
-        <version>3.15.0</version>
+        <version>3.21.0</version>
     </dependency>
     ```
   </Tab>
@@ -37,8 +37,8 @@ Cloud platform integrations and the client-side MCP helpers ship as separate add
 <Tabs>
   <Tab title="Gradle">
     ```kotlin
-    implementation("com.anthropic:anthropic-java:3.15.0")
-    implementation("com.anthropic:anthropic-java-mcp:3.15.0")
+    implementation("com.anthropic:anthropic-java:3.21.0")
+    implementation("com.anthropic:anthropic-java-mcp:3.21.0")
     ```
   </Tab>
 
@@ -47,12 +47,12 @@ Cloud platform integrations and the client-side MCP helpers ship as separate add
     <dependency>
         <groupId>com.anthropic</groupId>
         <artifactId>anthropic-java</artifactId>
-        <version>3.15.0</version>
+        <version>3.21.0</version>
     </dependency>
     <dependency>
         <groupId>com.anthropic</groupId>
         <artifactId>anthropic-java-mcp</artifactId>
-        <version>3.15.0</version>
+        <version>3.21.0</version>
     </dependency>
     ```
   </Tab>
@@ -206,6 +206,35 @@ CompletableFuture<Message> message = client.messages().create(params);
 ```
 
 The asynchronous client supports the same options as the synchronous one, except most methods return `CompletableFuture`s.
+
+On Java 9 or later, canceling a call’s future also aborts its HTTP request and stops any retries.
+
+### Choose where async callbacks run
+
+Each client has a completion executor, which starts async requests and processes their responses. When a call completes, that executor also runs the callbacks that you chained onto its future with methods such as `thenApply`. A callback that you add after the future has completed runs on the thread that adds it. Methods with an `Async` suffix, such as `thenApplyAsync`, don’t use the completion executor. Handlers for [async streams](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/java#asynchronous-streaming) run on the `streamHandlerExecutor` instead.
+
+By default, the completion executor has up to 64 threads. When all 64 are busy, for example with callbacks that block, work runs on the thread that submits it. That can block the thread that made the call or one of the HTTP client’s threads.
+
+If your callbacks block, for example to query a database, pass your own executor with the `completionExecutor` method, available in the [latest version of the Java SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/java#installation):
+
+```java
+import com.anthropic.client.AnthropicClientAsync;
+import com.anthropic.client.okhttp.AnthropicOkHttpClientAsync;
+import java.util.concurrent.Executors;
+
+AnthropicClientAsync client = AnthropicOkHttpClientAsync.builder()
+    .fromEnv()
+    .completionExecutor(Executors.newVirtualThreadPerTaskExecutor())
+    .build();
+```
+
+Virtual threads require Java 21 or later. On earlier versions, use `Executors.newCachedThreadPool()`.
+
+Don’t pass the same bounded executor to `completionExecutor` and `streamHandlerExecutor`. Each async stream holds a `streamHandlerExecutor` thread until it ends, so a few streams could take every thread and delay all other async calls.
+
+If your executor is an `ExecutorService`, closing the client shuts it down. Don’t share that executor with other clients or with the rest of your application.
+
+Wait for async calls to finish before you close the client. Otherwise, a call can fail with `RejectedExecutionException`.
 
 ## Streaming
 
@@ -643,25 +672,7 @@ AnthropicClient client = AnthropicOkHttpClient.builder()
 
 ## Timeouts
 
-Requests time out after 10 minutes by default.
-
-However, for methods that accept `maxTokens`, if you specify a large `maxTokens` value and are streaming, then the default timeout will be calculated dynamically using this formula:
-
-```java
-Duration.ofSeconds(
-    Math.min(
-        60 * 60, // 1 hour max
-        Math.max(
-            10 * 60, // 10 minute minimum
-            60 * 60 * maxTokens / 128_000
-        )
-    )
-)
-```
-
-This results in a timeout of up to 60 minutes, scaled by the `maxTokens` parameter, unless overridden.
-
-For non-streaming requests, the dynamic timeout scales from a 30-second minimum up to a 10-minute maximum based on `maxTokens`.
+Non-streaming requests time out after 10 minutes by default.
 
 To set a custom timeout per-request:
 
@@ -686,6 +697,8 @@ AnthropicClient client = AnthropicOkHttpClient.builder()
     .timeout(Duration.ofSeconds(30))
     .build();
 ```
+
+A stream that has started fails after 5 minutes with no data. To change that limit, pass `Timeout.builder().read(Duration.ofMinutes(15)).build()` as the `timeout` of the streaming request (`Duration.ZERO` means no limit). A `timeout` for the whole request, such as `Duration.ofSeconds(30)`, also ends any stream that runs longer than that.
 
 ## Long requests
 
@@ -1288,6 +1301,6 @@ Every request to the Claude API uses an API version. With this SDK, your request
 
 * [GitHub repository](https://github.com/anthropics/anthropic-sdk-java)
 * [Javadocs](https://javadoc.io/doc/com.anthropic/anthropic-java)
-* [API reference](https://platform.claude.com/docs/en/api/overview)
-* [Streaming Messages](https://platform.claude.com/docs/en/build-with-claude/streaming)
+* [API overview](https://platform.claude.com/docs/en/api/overview)
+* [Streaming messages](https://platform.claude.com/docs/en/build-with-claude/streaming)
 * [Tool use with Claude](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)

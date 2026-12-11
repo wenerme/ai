@@ -4,7 +4,7 @@
 
 Fast mode delivers up to 2.5× faster speeds and more consistent latency with pay-as-you-go pricing. Use it for user-facing applications with regular traffic where latency matters.
 
-For faster speeds with GPT-6.2 Astra, GPT-6.2 Sol, GPT-6 Astra, or GPT-6.1 Sol, see [Ultrafast mode](https://developers.openai.com/api/docs/guides/ultrafast-mode).
+For faster speeds with GPT-6.2 Astra, GPT-6.2 Sol, GPT-6 Astra, or GPT-6.1 Sol, see [Ultrafast mode](https://developers.openai.com/api/docs/guides/ultrafast-mode.md).
 
 Priority processing was renamed Fast mode on July 30, 2026. We also increased
   the speed at which Fast mode operates for `gpt-5.6-sol` to make it up to 2.5×
@@ -153,7 +153,7 @@ To avoid triggering the ramp rate limit:
 
 ## Usage considerations
 
-- Fast mode charges a per-token premium over Standard processing. See the [pricing page](https://developers.openai.com/api/docs/pricing?latest-pricing=fast) for details and supported models.
+- Fast mode charges a per-token premium over Standard processing. See the [pricing page](https://developers.openai.com/api/docs/pricing.md?latest-pricing=fast) for details and supported models.
 - Cached input discounts still apply to Fast mode requests.
 - Fast mode supports multimodal requests, including image inputs.
 - To view Fast mode requests in the usage dashboard, select the option to group by service tier. For GPT-5.6 and earlier models, these requests appear as `priority` even when you specify `fast`.
@@ -175,7 +175,7 @@ Scale Tier and Fast mode are separate. Fast mode requests have separate billing 
 
 Fast mode charges a per-token premium compared with Standard processing. All processing modes count toward your annual Enterprise spend commitment, and eligible cached input tokens receive the same discounts available for Standard processing.
 
-For GPT-5.6 Sol, Fast mode costs twice the corresponding Standard rate. Short-context requests cost $10 per million uncached input tokens and $60 per million output tokens. Long-context requests cost $20 per million uncached input tokens and $90 per million output tokens. See [pricing details](https://developers.openai.com/api/docs/pricing?latest-pricing=fast).
+For GPT-5.6 Sol, Fast mode costs twice the corresponding Standard rate. Short-context requests cost $10 per million uncached input tokens and $60 per million output tokens. Long-context requests cost $20 per million uncached input tokens and $90 per million output tokens. See [pricing details](https://developers.openai.com/api/docs/pricing.md?latest-pricing=fast).
 
 To review usage, open the usage dashboard, select Responses or Chat Completions, and group by service tier. To review costs, group by line item.
 
@@ -193,4 +193,4 @@ Fast mode for GPT-6 Astra does not include a latency SLA. For GPT-5.6 and earlie
 
 ### Is Fast mode compatible with data residency, Zero Data Retention, and a BAA?
 
-Fast mode is compatible with data residency, Zero Data Retention, and a Business Associate Agreement (BAA), subject to model-specific availability. GPT-6.2 Astra and GPT-6.2 Sol support US and EU data residency with Fast mode. Fast mode supports EU data residency for GPT-6.1 Sol, GPT-6.1 Terra, and GPT-6 Luna. Fast mode is not available with EU data residency for GPT-6 Astra or GPT-6 Sol. Existing endpoint, tool, eligibility, and contractual requirements still apply. See the [Data residency guide](https://developers.openai.com/api/docs/guides/data-residency#which-models-and-features-are-eligible-for-data-residency) for details.
+Fast mode is compatible with data residency, Zero Data Retention, and a Business Associate Agreement (BAA), subject to model-specific availability. GPT-6.2 Astra and GPT-6.2 Sol support US and EU data residency with Fast mode. Fast mode supports EU data residency for GPT-6.1 Sol, GPT-6.1 Terra, and GPT-6 Luna. Fast mode is not available with EU data residency for GPT-6 Astra or GPT-6 Sol. Existing endpoint, tool, eligibility, and contractual requirements still apply. See the [Data residency guide](https://developers.openai.com/api/docs/guides/data-residency.md#which-models-and-features-are-eligible-for-data-residency) for details.

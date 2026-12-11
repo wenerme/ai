@@ -6,7 +6,7 @@ A **session** keeps your agent's conversation and work together. A session can c
 
 The [tracing dashboard](https://platform.openai.com/logs?api=agents) shows what your agent did, including each step's recorded inputs, outputs, duration, and status.
 
-For session status, live events, saved output, and usage through the API, start with [Observability](https://developers.openai.com/api/docs/guides/agents-api/observability).
+For session status, live events, saved output, and usage through the API, start with [Observability](https://developers.openai.com/api/docs/guides/agents-api/observability.md).
 
 Tracing is enabled by default for new sessions. You can inspect traces in the dashboard or export them through the API.
 
@@ -86,7 +86,7 @@ Usage can arrive after the turn ends. A blank value or `null` means the count is
 
 Traces are built after a turn ends. The agent's answer can appear before its trace or token usage is ready.
 
-[Live session events](https://developers.openai.com/api/docs/guides/agents-api/sessions/events) show progress while the agent is still working.
+[Live session events](https://developers.openai.com/api/docs/guides/agents-api/sessions/events.md) show progress while the agent is still working.
 
 ## Export session traces
 
@@ -118,7 +118,7 @@ Exports include only traces available when you make each request. For a historic
 
 ### Export traces for an agent
 
-To export traces across an agent's sessions, first [list sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage#find-sessions) with the `agent_id` filter. Replace `agent_123` with your agent's ID:
+To export traces across an agent's sessions, first [list sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage.md#find-sessions) with the `agent_id` filter. Replace `agent_123` with your agent's ID:
 
 Find sessions for an agent
 

@@ -11,7 +11,7 @@ An agent session can outlive its environment. Your application manages the compu
 
 ## Start an environment
 
-Your application can start compute after creating a session. Use your [provider's SDK or API](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted#sandbox-providers), then [connect the executor](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted) with the session's environment ID and an environment key.
+Your application can start compute after creating a session. Use your [provider's SDK or API](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted.md#sandbox-providers), then [connect the executor](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted.md) with the session's environment ID and an environment key.
 
 See the [application-managed sandbox examples](https://github.com/openai/openai-cookbook/tree/main/examples/agents_api/sandboxes) in the OpenAI Cookbook.
 
@@ -59,7 +59,7 @@ See the [webhook-managed sandbox examples](https://github.com/openai/openai-cook
 
 
 
-Follow [webhook setup](https://developers.openai.com/api/docs/guides/agents-api/sessions/webhooks#set-up-a-webhook) to register your handler for `agent.session.action_required` and `agent.session.failed`. Keep its signing secret and session-read credential separate from the executor's [environment key](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted#authentication). If multiple provider handlers share a project, route events to the handler that owns the session.
+Follow [webhook setup](https://developers.openai.com/api/docs/guides/agents-api/sessions/webhooks.md#set-up-a-webhook) to register your handler for `agent.session.action_required` and `agent.session.failed`. Keep its signing secret and session-read credential separate from the executor's [environment key](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted.md#authentication). If multiple provider handlers share a project, route events to the handler that owns the session.
 
 
 
@@ -74,7 +74,7 @@ The session stream reports the same request as `agent.session.requires_action`. 
 
 
 
-After deploying the handler, [create a self-hosted session](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted#create-a-session) and [send input](https://developers.openai.com/api/docs/guides/agents-api/sessions#send-input). Match the working directory and any agent filter configured in your handler. The original submission continues if the executor connects before the deadline.
+After deploying the handler, [create a self-hosted session](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted.md#create-a-session) and [send input](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#send-input). Match the working directory and any agent filter configured in your handler. The original submission continues if the executor connects before the deadline.
 
 
 
@@ -106,4 +106,4 @@ Reusing the environment ID does not restore files in replacement compute. Use pr
 
 Stop accepting new input. Coordinate cleanup with any startup work already in progress to avoid leaving compute running.
 
-[Delete the session](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage#delete-a-session) and stop provider compute separately. Deleting a session neither stops its environment nor emits a deletion webhook.
+[Delete the session](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage.md#delete-a-session) and stop provider compute separately. Deleting a session neither stops its environment nor emits a deletion webhook.

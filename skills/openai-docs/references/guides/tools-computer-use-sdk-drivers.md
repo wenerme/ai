@@ -6,7 +6,7 @@ A driver translates allowed tool calls into actions in a browser or desktop you 
 
 ## Configure common controls
 
-Start with the [browser example](https://developers.openai.com/api/docs/guides/tools-computer-use?sdk-task=browser#run-your-first-task) in Python or Node. It shows a complete driver, a confirmation policy, and a bounded Responses run. Keep the session open until the run ends. Python also provides synchronous `BrowserToolset` and `ResponsesToolRunner` classes for synchronous drivers.
+Start with the [browser example](https://developers.openai.com/api/docs/guides/tools-computer-use.md?sdk-task=browser#run-your-first-task) in Python or Node. It shows a complete driver, a confirmation policy, and a bounded Responses run. Keep the session open until the run ends. Python also provides synchronous `BrowserToolset` and `ResponsesToolRunner` classes for synchronous drivers.
 
 | Goal                            | Where to set it                                                                                                                                  | What to expect                                                                                                                                                                 |
 | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -27,7 +27,7 @@ A selected browser method that changes state or reads diagnostics requires `conf
 
 To ask before reading a private page, list the read members in `confirmReads` (Node) or `confirm_reads` (Python). The same `confirm` callback runs before any driver state or content read. Its context has `phase: "before_read"` and `state: null` in Node or `None` in Python. Handle that case without reading page metadata. A refusal returns no page content or state. Existing reads keep their current behavior when this option is absent; mandatory action approvals still apply.
 
-For computer calls, acknowledge all pending safety checks before the helper executes any actions. Node's `approveSafetyChecks` and Python's `approve_safety_checks` must return exactly true. A missing or declined callback stops the run. Optional `beforeAction` or `before_action` checks each action immediately before execution, including the final screenshot. If supplied, it must also approve explicitly. A model choice or completion message cannot grant approval. See [Computer use safety guidance](https://developers.openai.com/api/docs/guides/tools-computer-use#run-safely).
+For computer calls, acknowledge all pending safety checks before the helper executes any actions. Node's `approveSafetyChecks` and Python's `approve_safety_checks` must return exactly true. A missing or declined callback stops the run. Optional `beforeAction` or `before_action` checks each action immediately before execution, including the final screenshot. If supplied, it must also approve explicitly. A model choice or completion message cannot grant approval. See [Computer use safety guidance](https://developers.openai.com/api/docs/guides/tools-computer-use.md#run-safely).
 
 Node passes `{ signal }` as the final argument to both computer approval callbacks. Python supplies the optional `cancelled` keyword when the callback accepts it. Existing callbacks with fewer arguments remain supported. Use this context to close a pending approval prompt when the run stops. The helper waits for the callback to settle before releasing the session.
 
@@ -37,7 +37,7 @@ Computer approval covers the action's fixed arguments. It does not freeze the sc
 
 Enable `navigate` or `new_tab` only when the task needs them. Supply both `confirm` and `urlPolicy` in Node, or `confirm` and `url_policy` in Python. The URL callback receives `(context, url)`, with an optional execution context in Node or `cancelled` keyword in Python. It must return exactly true for the SDK to continue to `confirm`. A new blank tab with a null URL still requires confirmation but has no URL to check.
 
-Parse the requested URL. Compare its protocol, hostname, and port with the destinations your task permits. Do not rely on a string prefix: `https://example.com.evil.test` must not count as `https://example.com`. A browser driver without navigation needs no URL callback. The [browser example](https://developers.openai.com/api/docs/guides/tools-computer-use?sdk-task=browser#run-your-first-task) leaves these methods disabled.
+Parse the requested URL. Compare its protocol, hostname, and port with the destinations your task permits. Do not rely on a string prefix: `https://example.com.evil.test` must not count as `https://example.com`. A browser driver without navigation needs no URL callback. The [browser example](https://developers.openai.com/api/docs/guides/tools-computer-use.md?sdk-task=browser#run-your-first-task) leaves these methods disabled.
 
 Enforce a network policy in the browser or environment as well. The callback checks a requested navigation, but it cannot restrict redirects, popups, page scripts, or embedded resources. Keep one isolated session between requests and close resources your application created. Leave borrowed resources with their owner.
 
@@ -230,17 +230,17 @@ In Node, use `ComputerCallInput` for calls you pass to `ComputerToolset.execute(
 
 `screenshot()` returns a `computer_screenshot` with an `image_url` (including a data URL) or `file_id`. Computer helpers require at least one image source and accept both source fields. The helper does not read local files. Actions run once, in order, and the helper captures the final screenshot after them. It does not retry driver actions.
 
-For a computer-only Responses loop, use `ComputerToolset.run` or Python's `AsyncComputerToolset.run`. Use a model available to your project that supports the [computer tool](https://developers.openai.com/api/docs/guides/tools-computer-use). For mixed runs, pass the computer helper as the Responses runner's `computer` option. Node takes computer callbacks in its run option `computerOptions`; Python takes `approve_safety_checks` and `before_action` directly as run keyword arguments. The browser example controls a browser only. It does not implement or verify a native desktop.
+For a computer-only Responses loop, use `ComputerToolset.run` or Python's `AsyncComputerToolset.run`. Use a model available to your project that supports the [computer tool](https://developers.openai.com/api/docs/guides/tools-computer-use.md). For mixed runs, pass the computer helper as the Responses runner's `computer` option. Node takes computer callbacks in its run option `computerOptions`; Python takes `approve_safety_checks` and `before_action` directly as run keyword arguments. The browser example controls a browser only. It does not implement or verify a native desktop.
 
 The computer helper and `ResponsesToolRunner` both accept Responses `context_management` compaction. They check the required item fields and replay the encrypted content unchanged. For `ResponsesToolRunner`, choose this native option or the local `contextBudget` or `context_budget` option; do not combine them.
 
 ### Run a screenshot-based task
 
-[Run your first task](https://developers.openai.com/api/docs/guides/tools-computer-use#run-your-first-task) includes a complete Python or Node example. It uses the Responses computer tool to reveal pickup details in a local browser.
+[Run your first task](https://developers.openai.com/api/docs/guides/tools-computer-use.md#run-your-first-task) includes a complete Python or Node example. It uses the Responses computer tool to reveal pickup details in a local browser.
 
 #### Use an isolated desktop
 
-To control an operating-system desktop, see the full desktop example in [Python](https://github.com/openai/openai-python/blob/v3.31.0/examples/computer-desktop/README.md) or [Node](https://github.com/openai/openai-node/blob/v7.33.0/examples/computer-desktop/README.md). Both use an isolated Linux guest. On Macs with Apple silicon, the Linux guest runs in a virtual machine; on x86-64 Linux, it runs in Docker. Each example includes a local exercise without an API key. Its live task checks both the browser record and the saved file. For your own environment, start with the [Docker recipe](https://developers.openai.com/api/docs/guides/tools-computer-use-integration#prepare-an-environment) and adapt the driver contract above.
+To control an operating-system desktop, see the full desktop example in [Python](https://github.com/openai/openai-python/blob/v3.31.0/examples/computer-desktop/README.md) or [Node](https://github.com/openai/openai-node/blob/v7.33.0/examples/computer-desktop/README.md). Both use an isolated Linux guest. On Macs with Apple silicon, the Linux guest runs in a virtual machine; on x86-64 Linux, it runs in Docker. Each example includes a local exercise without an API key. Its live task checks both the browser record and the saved file. For your own environment, start with the [Docker recipe](https://developers.openai.com/api/docs/guides/tools-computer-use-integration.md#prepare-an-environment) and adapt the driver contract above.
 
 ## Mix browser actions with other tools
 
@@ -282,7 +282,7 @@ Set `maxSteps` or `max_steps` to bound API requests. The default is 20. The fina
 
 Capture a fresh screenshot and check that it shows the intended window. Use the same coordinate space for the screenshot and the action. If you send an 800 × 600 screenshot from a 1600 × 1200 display, double both returned coordinates before clicking. If a computer driver sends a cropped screenshot, add the crop's offset after scaling. Browser driver pointer methods use CSS pixels in the full visible page area, even after zooming; do not confuse them with display pixels.
 
-Screenshot size affects input tokens and cost. See [capture screenshots](https://developers.openai.com/api/docs/guides/tools-computer-use-integration#capture-screenshots) for image sizing and model limits.
+Screenshot size affects input tokens and cost. See [capture screenshots](https://developers.openai.com/api/docs/guides/tools-computer-use-integration.md#capture-screenshots) for image sizing and model limits.
 
 ### Stream and resume
 
@@ -324,6 +324,6 @@ Supply `approveMcp` in Node or `approve_mcp` in Python when initial input or a s
 
 ## Check a custom driver locally
 
-Run the local exercise in the [booking demo](https://developers.openai.com/api/docs/guides/tools-computer-use#see-and-approve-changes) or [isolated desktop example](#use-an-isolated-desktop) before adapting it. Add checks for your driver's actual page state, input effects, and cleanup. SDK validation does not prove that the environment performed an action correctly.
+Run the local exercise in the [booking demo](https://developers.openai.com/api/docs/guides/tools-computer-use.md#see-and-approve-changes) or [isolated desktop example](#use-an-isolated-desktop) before adapting it. Add checks for your driver's actual page state, input effects, and cleanup. SDK validation does not prove that the environment performed an action correctly.
 
-See [Run your first task](https://developers.openai.com/api/docs/guides/tools-computer-use#run-your-first-task) for a working SDK workflow and [integration recipes](https://developers.openai.com/api/docs/guides/tools-computer-use-integration) for environment setup. After any change, verify the saved form, file, or other application record before reporting success.
+See [Run your first task](https://developers.openai.com/api/docs/guides/tools-computer-use.md#run-your-first-task) for a working SDK workflow and [integration recipes](https://developers.openai.com/api/docs/guides/tools-computer-use-integration.md) for environment setup. After any change, verify the saved form, file, or other application record before reporting success.

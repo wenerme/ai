@@ -112,6 +112,93 @@ your rate limits will automatically update.
 
 Specified rate limits are not guaranteed and actual capacity may vary.
 
+### Gemini Transcribe 1 rate limits  {% id="gemini-transcribe-1" %}
+
+The following standard interactive rate limits apply to
+[`gemini-transcribe-1`](/docs/models/gemini-transcribe-1) on the
+[Interactions API](/docs/transcribe) and
+[`generateContent`](/docs/transcribe?generate-content=true) API:
+
+{% table %}
+  * Usage tier
+  * Requests per minute (RPM)
+  * Tokens per minute (TPM)
+  * Requests per day (RPD)
+
+  ---
+
+  * Free
+  * 30
+  * 100,000
+  * 300
+
+  ---
+
+  * Tier 1
+  * 150
+  * 1,000,000
+  * 1,500
+
+  ---
+
+  * Tier 2
+  * 1,000
+  * 2,000,000
+  * Unlimited
+
+  ---
+
+  * Tier 3
+  * 4,000
+  * 5,000,000
+  * Unlimited
+{% /table %}
+
+Gemini Transcribe 1 doesn't support the [Batch API](/docs/batch-api),
+[Flex inference](/docs/flex-inference), or
+[Priority inference](/docs/priority-inference).
+
+### Gemini Transcribe Live 1 rate limits  {% id="gemini-transcribe-live-1" %}
+
+The following standard interactive rate limits apply to
+[`gemini-transcribe-live-1`](/docs/models/gemini-transcribe-live-1) on the
+[Gemini Live API](/docs/live-api/live-transcribe):
+
+{% table %}
+  * Usage tier
+  * Requests per minute (RPM)
+  * Tokens per minute (TPM)
+  * Requests per day (RPD)
+
+  ---
+
+  * Free
+  * Not set
+  * 50,000
+  * Not set
+
+  ---
+
+  * Tier 1
+  * Not set
+  * 200,000
+  * Not set
+
+  ---
+
+  * Tier 2
+  * Not set
+  * 1,000,000
+  * Not set
+
+  ---
+
+  * Tier 3
+  * Not set
+  * 2,000,000
+  * Not set
+{% /table %}
+
 ### Gemini Nano Banana 3 rate limits  {% id="gemini-nano-banana-3" %}
 
 The following standard interactive rate limits apply to

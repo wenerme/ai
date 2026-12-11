@@ -10,7 +10,7 @@
 
 Data residency is a project configuration option that lets you choose the location of infrastructure OpenAI uses to provide services.
 
-Eligible organizations can [enable data residency](#how-to-use-data-residency) when creating a project in the API Platform. Data residency endpoints are charged a [10% uplift](https://developers.openai.com/api/docs/pricing) for models released on or after March 5, 2026, that are eligible for data residency.
+Eligible organizations can [enable data residency](#how-to-use-data-residency) when creating a project in the API Platform. Data residency endpoints are charged a [10% uplift](https://developers.openai.com/api/docs/pricing.md) for models released on or after March 5, 2026, that are eligible for data residency.
 
 [**Contact sales**](https://openai.com/contact-sales/) **to discuss your data residency needs and become eligible.**
 
@@ -266,9 +266,9 @@ Use **Support by region** to compare regional capabilities and expand the servic
 
 In Australia, India, and Japan, `gpt-6-luna` supports regional processing. These regions support Standard pay-as-you-go only. Use a project in the selected region. The Responses and Chat Completions APIs support text and image inputs and text output. Hosted tools are unavailable for regional processing in these three regions.
 
-GPT-6.2 Astra and GPT-6.2 Sol support US and EU data residency with Standard, Fast, and Batch processing. Both models support [Ultrafast](https://developers.openai.com/api/docs/guides/ultrafast-mode) with US data residency only.
+GPT-6.2 Astra and GPT-6.2 Sol support US and EU data residency with Standard, Fast, and Batch processing. Both models support [Ultrafast](https://developers.openai.com/api/docs/guides/ultrafast-mode.md) with US data residency only.
 
-Fast mode supports EU data residency for GPT-6.1 Sol, GPT-6.1 Terra, and GPT-6 Luna. Fast mode is not available with EU data residency for GPT-6 Astra or GPT-6 Sol. GPT-6.1 Sol, GPT-6.1 Terra, GPT-6 Sol, and GPT-6 Luna support EU data residency with Standard, Flex, and Batch processing. [Ultrafast mode](https://developers.openai.com/api/docs/guides/ultrafast-mode) for GPT-6.1 Sol supports US and EU data residency and global processing. GPT-6 Astra Ultrafast supports US data residency and global processing only.
+Fast mode supports EU data residency for GPT-6.1 Sol, GPT-6.1 Terra, and GPT-6 Luna. Fast mode is not available with EU data residency for GPT-6 Astra or GPT-6 Sol. GPT-6.1 Sol, GPT-6.1 Terra, GPT-6 Sol, and GPT-6 Luna support EU data residency with Standard, Flex, and Batch processing. [Ultrafast mode](https://developers.openai.com/api/docs/guides/ultrafast-mode.md) for GPT-6.1 Sol supports US and EU data residency and global processing. GPT-6 Astra Ultrafast supports US data residency and global processing only.
 
 ### Support by region
 
@@ -337,7 +337,7 @@ The complete, unfiltered regional support table follows. A service listed for a 
 
 The Decisions API is available in all supported API regions. Regional processing is supported in the United States and Europe (EEA + Switzerland). Availability in a region does not imply that inference is performed in that region.
 
-- [Extended prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching#prompt-cache-retention) in regions that do not support Regional processing may require that OpenAI process and temporarily store Customer Content outside of the Region to deliver the services.
+- [Extended prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching.md#prompt-cache-retention) in regions that do not support Regional processing may require that OpenAI process and temporarily store Customer Content outside of the Region to deliver the services.
 
 <span
   id="v1chatcompletions-1"
@@ -348,7 +348,7 @@ The Decisions API is available in all supported API regions. Regional processing
 ### /v1/chat/completions
 
 - Cannot set store=true in non-US regions.
-- [Extended prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching#prompt-cache-retention) in regions that do not support Regional processing may require that OpenAI process and temporarily store Customer Content outside of the Region to deliver the services.
+- [Extended prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching.md#prompt-cache-retention) in regions that do not support Regional processing may require that OpenAI process and temporarily store Customer Content outside of the Region to deliver the services.
 
 <span
   id="v1responses-1"
@@ -358,7 +358,7 @@ The Decisions API is available in all supported API regions. Regional processing
 
 ### /v1/responses
 
-- [Extended prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching#prompt-cache-retention) in regions that do not support Regional processing may require that OpenAI process and temporarily store Customer Content outside of the Region to deliver the services.
+- [Extended prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching.md#prompt-cache-retention) in regions that do not support Regional processing may require that OpenAI process and temporarily store Customer Content outside of the Region to deliver the services.
 
 ### /v1/live/sessions
 

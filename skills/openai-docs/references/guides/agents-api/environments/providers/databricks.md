@@ -9,7 +9,7 @@ Databricks Sandbox is in beta. Check that your workspace is in a [supported regi
 ## Before you begin
 
 - Authenticate a Databricks profile for your workspace. Use its name in place of `my-workspace` below.
-- Set `OPENAI_API_KEY` to your application key and `OPENAI_EXECUTOR_API_KEY` to a separate [environment key](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted#authentication) from the same organization, project, and user or service account. Only the environment key enters the sandbox as `CODEX_API_KEY`.
+- Set `OPENAI_API_KEY` to your application key and `OPENAI_EXECUTOR_API_KEY` to a separate [environment key](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted.md#authentication) from the same organization, project, and user or service account. Only the environment key enters the sandbox as `CODEX_API_KEY`.
 - If your OpenAI organization enforces an IP allowlist, keep it up to date as sandbox outbound IPs change. For workspaces in the serverless compute firewall preview, follow the [Databricks guidance for regional IP ranges](https://docs.databricks.com/aws/en/resources/ip-domain-region#outbound-ips-for-serverless-compute-firewall-preview).
 
 ## Run the example

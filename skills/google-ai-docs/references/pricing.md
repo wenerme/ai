@@ -866,6 +866,122 @@ startup, instant voice replication, and over 2,000 preset voices.
 consumption, calculated at a rate of 25 tokens per second of audio, equating to
 an effective price of approximately $0.0368 per minute.
 
+## Gemini Transcribe 1  {% id="gemini-transcribe-1" %}
+
+{% two-column-layout %}
+  {% left-column class="center-vertically" %}
+  *[`gemini-transcribe-1`](/docs/models/gemini-transcribe-1)*
+
+  {% /left-column %}
+
+  {% right-column class="center-vertically right-align" %}
+  {% button href="https://aistudio.google.com/prompts/new_chat?model=gemini-transcribe-1" variant="ais" %}
+  Try it in Google AI Studio
+
+  {% /button %}
+
+  {% /right-column %}
+
+{% /two-column-layout %}
+
+{% hr /%}
+
+Speech-to-text model for pre-recorded audio up to 8 hours with word-level
+timestamps, 8-speaker diarization, 1,000-term custom vocabulary, and Smart
+transcription across up to 93 languages.
+
+{% tabs %}
+  {% tab title="Standard" %}
+  {% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per 1M tokens in USD
+
+  ---
+
+  * Input price
+  * Free of charge
+  * $1.25 or $0.0019/min{% sup %}*{% /sup %} (audio)
+
+  ---
+
+  * Output price
+  * Free of charge
+  * $7.50 or $0.0013/min{% sup %}*{% /sup %} (text)
+
+  ---
+
+  * Used to improve our products
+  * [Yes](/docs/terms)
+  * [No](/docs/terms)
+  {% /table %}
+
+  {% /tab %}
+
+{% /tabs %}
+
+{% sup %}*{% /sup %} Estimated pricing is based on 25 audio tokens per second
+for input and 175 text tokens per minute for output, for an effective blended
+rate of approximately $0.0032 per min ($0.19 per hour) for Gemini Transcribe 1.
+
+## Gemini Transcribe Live 1  {% id="gemini-transcribe-live-1" %}
+
+{% two-column-layout %}
+  {% left-column class="center-vertically" %}
+  *[`gemini-transcribe-live-1`](/docs/models/gemini-transcribe-live-1)*
+
+  {% /left-column %}
+
+  {% right-column class="center-vertically right-align" %}
+  {% button href="https://aistudio.google.com/live?model=gemini-transcribe-live-1" variant="ais" %}
+  Try it in Google AI Studio
+
+  {% /button %}
+
+  {% /right-column %}
+
+{% /two-column-layout %}
+
+{% hr /%}
+
+Low-latency streaming speech-to-text model on the Live API supporting 8 kHz and
+16 kHz PCM audio, 1,000-term custom vocabulary, and Smart transcription across
+88 languages.
+
+{% tabs %}
+  {% tab title="Standard" %}
+  {% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per 1M tokens in USD
+
+  ---
+
+  * Input price
+  * Free of charge
+  * $2.50 or $0.0038/min{% sup %}*{% /sup %} (audio)
+
+  ---
+
+  * Output price
+  * Free of charge
+  * $15.00 or $0.0026/min{% sup %}*{% /sup %} (text)
+
+  ---
+
+  * Used to improve our products
+  * [Yes](/docs/terms)
+  * [No](/docs/terms)
+  {% /table %}
+
+  {% /tab %}
+
+{% /tabs %}
+
+{% sup %}*{% /sup %} Estimated pricing is based on 25 audio tokens per second
+for input and 175 text tokens per minute for output, for an effective blended
+rate of approximately $0.0064 per min ($0.38 per hour) for Gemini Transcribe Live 1.
+
 ## Gemini 4 Argon  {% id="gemini-4-argon" %}
 
 *[`gemini-4-argon`](/docs/models/gemini-4-argon)*
@@ -1570,69 +1686,6 @@ query performed.
 
 {% sup %}**{% /sup %} Can be tested in Google AI Studio.
 
-## Gemini 3.5 Transcribe Live  {% id="gemini-3.5-transcribe-live" %}
-
-{% two-column-layout %}
-  {% left-column %}
-  *[`gemini-3.5-transcribe-live`](/docs/models/gemini-3.5-transcribe)*
-
-  {% /left-column %}
-
-  {% right-column class="center-vertically right-align" %}
-  {% button href="https://aistudio.google.com?model=gemini-3.5-transcribe-live" variant="ais" %}
-  Try it in Google AI Studio
-
-  {% /button %}
-
-  {% /right-column %}
-
-{% /two-column-layout %}
-
-{% hr /%}
-
-Our low-latency, real-time speech-to-text model for bidirectional streaming
-audio transcription over WebSockets.
-
-{% tabs %}
-  {% tab title="Standard" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
-
-  ---
-
-  * Input price
-  * Free of charge
-  * $3.50 or $0.005/min{% sup %}*{% /sup %} (audio)
-
-  ---
-
-  * Output price (including thinking tokens)
-  * Free of charge
-  * $21.00 or $0.004/min{% sup %}*{% /sup %} (text)
-
-  ---
-
-  * Grounding with Google Search
-  * Not Supported
-  * 
-
-  ---
-
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
-
-  {% /tab %}
-
-{% /tabs %}
-
-{% sup %}*{% /sup %} Estimated pricing is based on 25 audio tokens per second
-for input and 175 text tokens per minute for output, for an effective blended
-rate of ~$0.009 per min for Live Transcribe.
-
 ## Gemini 3.5 Transcribe  {% id="gemini-3.5-transcribe" %}
 
 {% two-column-layout %}
@@ -1653,8 +1706,8 @@ rate of ~$0.009 per min for Live Transcribe.
 
 {% hr /%}
 
-Our speech-to-text model with automatic language detection, speaker diarization,
-word-level timestamps, and custom vocabulary biasing.
+Previous-generation speech-to-text model. We recommend upgrading to
+[Gemini Transcribe 1](/docs/pricing#gemini-transcribe-1).
 
 {% tabs %}
   {% tab title="Standard" %}
@@ -1695,6 +1748,69 @@ word-level timestamps, and custom vocabulary biasing.
 {% sup %}*{% /sup %} Estimated pricing is based on 25 audio tokens per second
 for input and 175 text tokens per minute for output, for an effective blended
 rate of ~$0.005 per min for Transcribe.
+
+## Gemini 3.5 Transcribe Live  {% id="gemini-3.5-transcribe-live" %}
+
+{% two-column-layout %}
+  {% left-column %}
+  *[`gemini-3.5-transcribe-live`](/docs/models/gemini-3.5-transcribe)*
+
+  {% /left-column %}
+
+  {% right-column class="center-vertically right-align" %}
+  {% button href="https://aistudio.google.com?model=gemini-3.5-transcribe-live" variant="ais" %}
+  Try it in Google AI Studio
+
+  {% /button %}
+
+  {% /right-column %}
+
+{% /two-column-layout %}
+
+{% hr /%}
+
+Previous-generation streaming speech-to-text model. We recommend upgrading to
+[Gemini Transcribe Live 1](/docs/pricing#gemini-transcribe-live-1).
+
+{% tabs %}
+  {% tab title="Standard" %}
+  {% table %}
+  * Feature
+  * Free Tier
+  * Paid Tier, per 1M tokens in USD
+
+  ---
+
+  * Input price
+  * Free of charge
+  * $3.50 or $0.005/min{% sup %}*{% /sup %} (audio)
+
+  ---
+
+  * Output price (including thinking tokens)
+  * Free of charge
+  * $21.00 or $0.004/min{% sup %}*{% /sup %} (text)
+
+  ---
+
+  * Grounding with Google Search
+  * Not Supported
+  * 
+
+  ---
+
+  * Used to improve our products
+  * [Yes](/docs/terms)
+  * [No](/docs/terms)
+  {% /table %}
+
+  {% /tab %}
+
+{% /tabs %}
+
+{% sup %}*{% /sup %} Estimated pricing is based on 25 audio tokens per second
+for input and 175 text tokens per minute for output, for an effective blended
+rate of ~$0.009 per min for Live Transcribe.
 
 ## Gemini 3.5 Flash-Lite  {% id="gemini-3.5-flash-lite" %}
 
@@ -2072,68 +2188,6 @@ pricing ($12.00 per 1M tokens), this equates to an effective price of
 approximately $0.07 per second (~$0.70 for a 10s clip, ~$1.04 for a 15s clip;
 $0.023/s for 360p at 1,931 tokens/s; $0.104/s for 1080p with upsampling at 8,688
 tokens/s; and $0.209/s for 4K with upsampling at 17,376 tokens/s).
-
-## Gemini Omni 1.1 Flash  {% id="gemini-omni-1.1-flash" %}
-
-{% two-column-layout %}
-  {% left-column class="center-vertically" %}
-  *[`gemini-omni-1.1-flash`](/docs/models/gemini-omni-flash#gemini-omni-1.1-flash)*
-
-  {% /left-column %}
-
-  {% right-column class="center-vertically right-align" %}
-  {% button href="https://aistudio.google.com/prompts/new_chat?model=gemini-omni-1.2-flash" variant="ais" %}
-  Try it in Google AI Studio
-
-  {% /button %}
-
-  {% /right-column %}
-
-{% /two-column-layout %}
-
-{% hr /%}
-
-Previous generation video generation and editing model.
-
-Effective December 3, 2026, all API requests to `gemini-omni-1.1-flash`
-automatically route to
-[`gemini-omni-1.2-flash`](/docs/models/gemini-omni-flash#gemini-omni-1.2-flash)
-and are billed at `gemini-omni-1.2-flash` rates.
-
-{% tabs %}
-  {% tab title="Standard" %}
-  {% table %}
-  * Feature
-  * Free Tier
-  * Paid Tier, per 1M tokens in USD
-
-  ---
-
-  * Input price
-  * Not available
-  * $1.50 (text / image / video)
-
-  ---
-
-  * Output price (including thinking tokens)
-  * Not available
-  * $9.00 (text)    
-  $17.50 (video){% sup %}*{% /sup %}
-
-  ---
-
-  * Used to improve our products
-  * [Yes](/docs/terms)
-  * [No](/docs/terms)
-  {% /table %}
-
-  {% /tab %}
-
-{% /tabs %}
-
-{% sup %}*{% /sup %} Billing is based on total output token consumption,
-calculated at a rate of 5,792 tokens per second of 720p video. Under Standard
-pricing, this equates to an effective price of approximately $0.10 per second.
 
 ## Gemini 3.8 Live, Gemini 3.8 Live Extended Thinking, and Gemini 3.1 Flash Live Preview  {% id="gemini-3.8-live" %}
 

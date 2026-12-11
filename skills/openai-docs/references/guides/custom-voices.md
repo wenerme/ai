@@ -4,10 +4,10 @@
 
 Custom voices enable you to create a voice for your agent or application. Choose how to create the voice:
 
-- **From a description:** Use prompt-to-voice to generate a voice for [GPT-Live](https://developers.openai.com/api/docs/guides/live). Describe the vocal qualities you want in a text prompt.
-- **From a recording:** Provide a consent recording and a short reference sample. These voices can be used with GPT-Live, the [Text to Speech API](https://developers.openai.com/api/reference/resources/audio/subresources/speech/methods/create), the [Realtime API](https://developers.openai.com/api/reference/resources/realtime), or the [Chat Completions API with audio output](https://developers.openai.com/api/docs/guides/audio-chat-completions).
+- **From a description:** Use prompt-to-voice to generate a voice for [GPT-Live](https://developers.openai.com/api/docs/guides/live.md). Describe the vocal qualities you want in a text prompt.
+- **From a recording:** Provide a consent recording and a short reference sample. These voices can be used with GPT-Live, the [Text to Speech API](https://developers.openai.com/api/reference/resources/audio/subresources/speech/methods/create), the [Realtime API](https://developers.openai.com/api/reference/resources/realtime), or the [Chat Completions API with audio output](https://developers.openai.com/api/docs/guides/audio-chat-completions.md).
 
-To choose an existing GPT-Live voice, see [Voice options](https://developers.openai.com/api/docs/guides/live-conversations#voice-options).
+To choose an existing GPT-Live voice, see [Voice options](https://developers.openai.com/api/docs/guides/live-conversations.md#voice-options).
 
 ## Create a voice from a description
 
@@ -106,7 +106,7 @@ A bright, clear adult voice with a slightly higher pitch and a lightly textured 
 Use a lively, conversational delivery at a brisk but easy-to-follow pace.
 ```
 
-Keep conversation rules, such as answer length, interruptions, and when to delegate, in your [GPT-Live session instructions](https://developers.openai.com/api/docs/guides/live-prompting).
+Keep conversation rules, such as answer length, interruptions, and when to delegate, in your [GPT-Live session instructions](https://developers.openai.com/api/docs/guides/live-prompting.md).
 
 ### Listen to the voice in GPT-Live
 
@@ -124,9 +124,9 @@ Replace `voice_123` with the ID returned by your creation request:
 }
 ```
 
-For [WebRTC](https://developers.openai.com/api/docs/guides/voice-webrtc?api=live), include this configuration in the JSON `session` field alongside `transport`. For [WebSockets](https://developers.openai.com/api/docs/guides/voice-websockets?api=live), include it in the first `session.start` event. Follow the connection guide to send audio and hear the voice. Choose the voice at startup; start a new session to try a different voice.
+For [WebRTC](https://developers.openai.com/api/docs/guides/voice-webrtc.md?api=live), include this configuration in the JSON `session` field alongside `transport`. For [WebSockets](https://developers.openai.com/api/docs/guides/voice-websockets.md?api=live), include it in the first `session.start` event. Follow the connection guide to send audio and hear the voice. Choose the voice at startup; start a new session to try a different voice.
 
-Voice creation through `/v1/audio/voices`, including creation from recordings, isn't compatible with Zero Data Retention. GPT-Live speech generations are eligible for Zero Data Retention when it's enabled for your organization or project. Stored session recordings, recording downloads, and session forking aren't available with Zero Data Retention. See the [data controls](https://developers.openai.com/api/docs/guides/data-residency#v1livesessions) for session storage and retention requirements.
+Voice creation through `/v1/audio/voices`, including creation from recordings, isn't compatible with Zero Data Retention. GPT-Live speech generations are eligible for Zero Data Retention when it's enabled for your organization or project. Stored session recordings, recording downloads, and session forking aren't available with Zero Data Retention. See the [data controls](https://developers.openai.com/api/docs/guides/data-residency.md#v1livesessions) for session storage and retention requirements.
 
 ### Refine and reuse
 
@@ -241,11 +241,11 @@ If successful, the created voice will be listed under the [Audio tab](https://pl
 
 ## Using a voice from a recording during speech generation
 
-Use `gpt-realtime-2.1-mini` with the [Realtime API](https://developers.openai.com/api/docs/guides/realtime) to generate speech in your custom voice. Set `session.audio.output.voice` to an object containing the voice ID before the session's first audio response.
+Use `gpt-realtime-2.1-mini` with the [Realtime API](https://developers.openai.com/api/docs/guides/realtime.md) to generate speech in your custom voice. Set `session.audio.output.voice` to an object containing the voice ID before the session's first audio response.
 
 **Configure the Realtime session**
 
-Use the following request body when [creating a Realtime client secret](https://developers.openai.com/api/reference/resources/realtime/subresources/client_secrets/methods/create), then follow the [WebRTC connection guide](https://developers.openai.com/api/docs/guides/voice-webrtc?api=realtime) to connect with that secret. Replace `voice_123abc` with the ID returned by your voice creation request:
+Use the following request body when [creating a Realtime client secret](https://developers.openai.com/api/reference/resources/realtime/subresources/client_secrets/methods/create), then follow the [WebRTC connection guide](https://developers.openai.com/api/docs/guides/voice-webrtc.md?api=realtime) to connect with that secret. Replace `voice_123abc` with the ID returned by your voice creation request:
 
 ```typescript
 const sessionConfig = JSON.stringify({
@@ -331,7 +331,7 @@ puts(session_config)
 ```
 
 
-For text-to-speech generation, [add a user message containing the text](https://developers.openai.com/api/docs/guides/realtime-conversations#text-inputs-and-outputs), then send `response.create` with `output_modalities` set to `["audio"]`. The session instructions ask the model to read the supplied text aloud. Receive the generated audio through the WebRTC audio track, as described in [Handling audio with WebRTC](https://developers.openai.com/api/docs/guides/realtime-conversations#handling-audio-with-webrtc).
+For text-to-speech generation, [add a user message containing the text](https://developers.openai.com/api/docs/guides/realtime-conversations.md#text-inputs-and-outputs), then send `response.create` with `output_modalities` set to `["audio"]`. The session instructions ask the model to read the supplied text aloud. Receive the generated audio through the WebRTC audio track, as described in [Handling audio with WebRTC](https://developers.openai.com/api/docs/guides/realtime-conversations.md#handling-audio-with-webrtc).
 
 
 
@@ -385,12 +385,12 @@ Include the following configuration in the initial session:
 }
 ```
 
-For [WebRTC](https://developers.openai.com/api/docs/guides/voice-webrtc?api=live), have your application server
+For [WebRTC](https://developers.openai.com/api/docs/guides/voice-webrtc.md?api=live), have your application server
 place this configuration in the JSON `session` field alongside `transport`.
 Authenticate requests to your server with application credentials, and keep the
 OpenAI API key on the server.
 
-For [WebSockets](https://developers.openai.com/api/docs/guides/voice-websockets?api=live), put the configuration
+For [WebSockets](https://developers.openai.com/api/docs/guides/voice-websockets.md?api=live), put the configuration
 in the first `session.start` event. Follow the connection guide for streaming
 audio and closing the session.
 
@@ -401,5 +401,5 @@ audio and closing the session.
 - Malformed audio, a mismatched speaker, or a non-project-scoped key is rejected.
 
 Confirm your project's permissions, recording minimums, and upload limits
-before creating a voice. See [GPT-Live getting started](https://developers.openai.com/api/docs/guides/live)
+before creating a voice. See [GPT-Live getting started](https://developers.openai.com/api/docs/guides/live.md)
 for session setup requirements.

@@ -4,7 +4,7 @@
 
 Misalignment monitoring checks whether an agent is properly interpreting the user's instructions in consequential contexts, such as transferring sensitive data, accessing sensitive data, or making destructive changes. It reviews model reasoning and actions asynchronously and can stop a conversation when it identifies a potential issue.
 
-A flag indicates that the agent's actions need review. It does not establish that the user violated a policy or that the agent acted contrary to instructions. Monitoring can miss issues or flag legitimate activity, so continue to use [application safeguards](https://developers.openai.com/api/docs/guides/safety-best-practices), including human approval for consequential actions.
+A flag indicates that the agent's actions need review. It does not establish that the user violated a policy or that the agent acted contrary to instructions. Monitoring can miss issues or flag legitimate activity, so continue to use [application safeguards](https://developers.openai.com/api/docs/guides/safety-best-practices.md), including human approval for consequential actions.
 
 For more context, see the [misalignment monitoring overview in the Help Center](https://help.openai.com/articles/20001509).
 
@@ -18,7 +18,7 @@ For models covered by this system, monitoring and automatic stopping depend on t
 | Responses API requests using none of those mechanisms                              | Monitored. Configured webhooks can receive alerts, but the system does not automatically stop the conversation. |
 | Chat Completions API requests                                                      | Not covered by this monitoring system. Other safety checks still apply.                                         |
 
-See [preserving reasoning across calls](https://developers.openai.com/api/docs/guides/reasoning#preserve-reasoning-across-calls), [WebSocket mode](https://developers.openai.com/api/docs/guides/websocket-mode), and [compaction](https://developers.openai.com/api/docs/guides/conversation-state#compaction) for conversation context guidance. Configuring an alert webhook does not enable automatic stopping.
+See [preserving reasoning across calls](https://developers.openai.com/api/docs/guides/reasoning.md#preserve-reasoning-across-calls), [WebSocket mode](https://developers.openai.com/api/docs/guides/websocket-mode.md), and [compaction](https://developers.openai.com/api/docs/guides/conversation-state.md#compaction) for conversation context guidance. Configuring an alert webhook does not enable automatic stopping.
 
 ## Handle a stopped request
 
@@ -38,7 +38,7 @@ Because monitoring is asynchronous, an action may already have completed before 
 
 Subscribe to `safety.alert.created` to route monitoring alerts for an API project to a system your team operates. Receiving alerts does not replace handling errors on API requests.
 
-Follow [Creating webhook endpoints](https://developers.openai.com/api/docs/guides/webhooks#creating-webhook-endpoints) for each project whose alerts you want to receive. Use the Webhooks guide for [signature verification](https://developers.openai.com/api/docs/guides/webhooks#verifying-webhook-signatures), [acknowledgments, retries, and duplicate deliveries](https://developers.openai.com/api/docs/guides/webhooks#handling-webhook-requests-on-a-server).
+Follow [Creating webhook endpoints](https://developers.openai.com/api/docs/guides/webhooks.md#creating-webhook-endpoints) for each project whose alerts you want to receive. Use the Webhooks guide for [signature verification](https://developers.openai.com/api/docs/guides/webhooks.md#verifying-webhook-signatures), [acknowledgments, retries, and duplicate deliveries](https://developers.openai.com/api/docs/guides/webhooks.md#handling-webhook-requests-on-a-server).
 
 The webhook contains an alert ID, rather than the alert details:
 
@@ -63,7 +63,7 @@ curl "https://api.openai.com/v1/safety/alerts/alert_0123456789abcdef0123456789ab
 
 Retrieve a project safety alert
 
-```javascript
+```typescript
 // Replace the illustrative IDs and URLs below with your own resource values.
 import OpenAI from "openai";
 
@@ -131,6 +131,6 @@ puts(alert.request_paused)
 
 Use the returned `request_id` and `response_id` to find the affected work in your application records. Treat the alert category as a concern to investigate. When `request_paused` is `true`, registering a safety block succeeded; this does not confirm that execution stopped or that earlier actions were reversed. Check your application's task state and tool records.
 
-The alert's `reason` can be `null`, including for Zero Data Retention (ZDR) requests. A non-null `reason` is a category description, not a transcript or full investigation report. Keep the records you need under your organization's data policies. See [Your data](https://developers.openai.com/api/docs/guides/your-data) for API data controls.
+The alert's `reason` can be `null`, including for Zero Data Retention (ZDR) requests. A non-null `reason` is a category description, not a transcript or full investigation report. Keep the records you need under your organization's data policies. See [Your data](https://developers.openai.com/api/docs/guides/your-data.md) for API data controls.
 
 If retrieval returns `404` with code `safety_alert_not_found`, check the alert ID and project credentials. Missing, inaccessible, or incomplete records can return this error. Alert delivery and retrieval do not provide a complete audit history.

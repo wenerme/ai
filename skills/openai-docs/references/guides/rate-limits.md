@@ -22,18 +22,18 @@ Please work through this document in its entirety to better understand how
 
 Rate limits use metrics such as **RPM** (requests per minute), **RPD** (requests per day), **TPM** (tokens per minute), **TPD** (tokens per day), **IPM** (images per minute), and audio minutes per minute for some streaming audio models. Rate limits can be hit across any of the options depending on what occurs first. For example, you might send 20 requests with only 100 tokens to the ChatCompletions endpoint and that would fill your limit (if your RPM was 20), even if you didn't send 150k tokens (if your TPM limit was 150k) within those 20 requests.
 
-The **Batch/Background Rate Limit** caps the total input tokens queued for a model. It applies to [Batch API](https://developers.openai.com/api/docs/guides/batch) jobs and [Background mode](https://developers.openai.com/api/docs/guides/background) requests with `2h` or `8h` completion windows. The API counts input tokens at submission. Once a batch job completes, its tokens no longer count toward the limit. Background requests with the default `soonest` window use the regular request and token limits.
+The **Batch/Background Rate Limit** caps the total input tokens queued for a model. It applies to [Batch API](https://developers.openai.com/api/docs/guides/batch.md) jobs and [Background mode](https://developers.openai.com/api/docs/guides/background.md) requests with `2h` or `8h` completion windows. The API counts input tokens at submission. Once a batch job completes, its tokens no longer count toward the limit. Background requests with the default `soonest` window use the regular request and token limits.
 
 Other important things worth noting:
 
-- Rate limits are defined at the [organization level](https://developers.openai.com/api/docs/guides/production-best-practices) and at the project level, not user level.
+- Rate limits are defined at the [organization level](https://developers.openai.com/api/docs/guides/production-best-practices.md) and at the project level, not user level.
 - Rate limits vary by the [model](https://developers.openai.com/api/docs/models) being used.
 - For long context models like GPT-5.5, there is a separate rate limit for long context requests. You can view these rate limits in [developer console](https://platform.openai.com/settings/organization/limits).
-- OpenAI sets an approved monthly usage limit for each organization. This is separate from the [spend limits](https://developers.openai.com/api/docs/guides/spend-limits) that you can configure for an organization or project.
+- OpenAI sets an approved monthly usage limit for each organization. This is separate from the [spend limits](https://developers.openai.com/api/docs/guides/spend-limits.md) that you can configure for an organization or project.
 - Some model families have shared rate limits. Any models listed under a "shared limit" in your [organizations limit page](https://platform.openai.com/settings/organization/limits) share a rate limit between them. For example, if the listed shared TPM is 3.5M, all calls to any model in the given "shared limit" list will count towards that 3.5M.
 - Vector store ingestion is also rate limited per vector store ID. `/vector_stores/{vector_store_id}/files` and `/vector_stores/{vector_store_id}/file_batches` share a limit of 300 requests per minute for each vector store. For larger ingests, prefer `/vector_stores/{vector_store_id}/file_batches`.
 
-To receive notifications about sustained utilization near a request or token limit, configure an [approaching rate limit alert](https://developers.openai.com/api/docs/guides/health-alerts#approaching-rate-limit). These alerts monitor the enforced quota, including usage shared by multiple models.
+To receive notifications about sustained utilization near a request or token limit, configure an [approaching rate limit alert](https://developers.openai.com/api/docs/guides/health-alerts.md#approaching-rate-limit). These alerts monitor the enforced quota, including usage shared by multiple models.
 
 ## Usage tiers
 
@@ -45,7 +45,7 @@ Usage tiers describe rate limits. A model's rate-limit entry does not confirm
 
 | Tier   | Qualification                                                         | Usage limits     |
 | ------ | --------------------------------------------------------------------- | ---------------- |
-| Free   | User must be in an [allowed geography](https://developers.openai.com/api/docs/supported-countries) | $100 / month     |
+| Free   | User must be in an [allowed geography](https://developers.openai.com/api/docs/supported-countries.md) | $100 / month     |
 | Build  | $5 in total credit purchases                                          | $500 / month     |
 | Launch | $100 in total credit purchases                                        | $5,000 / month   |
 | Grow   | $500 in total credit purchases                                        | $200,000 / month |
@@ -54,7 +54,7 @@ Usage tiers describe rate limits. A model's rate-limit entry does not confirm
 
 To view the limits for each model at your usage tier, go to [Settings > Organization > Limits](https://platform.openai.com/settings/organization/limits) and review **Rate limits**. To upgrade your usage tier, select **Upgrade tier** in the **Usage Tiers** section.
 
-These Standard rate limits differ from [Ultrafast rate limits](https://developers.openai.com/api/docs/guides/ultrafast-mode#availability).
+These Standard rate limits differ from [Ultrafast rate limits](https://developers.openai.com/api/docs/guides/ultrafast-mode.md#availability).
 
 <table className="[&_th]:border-b [&_th]:border-[var(--tw-prose-th-borders)] [&_th]:py-3 [&_th]:pl-0 [&_th]:pr-4 [&_th]:text-left [&_td]:border-b [&_td]:border-[var(--tw-prose-td-borders)] [&_td]:py-2 [&_td]:pl-0 [&_td]:pr-4 [&_td]:text-left [&_td]:align-top">
   <thead>
@@ -104,12 +104,12 @@ These Standard rate limits differ from [Ultrafast rate limits](https://developer
 
 ### Spend limits
 
-Consider setting [**spend limits**](https://developers.openai.com/api/docs/guides/spend-limits) for your organization or projects to control monthly API spend. These controls are separate from the monthly usage limits above.
+Consider setting [**spend limits**](https://developers.openai.com/api/docs/guides/spend-limits.md) for your organization or projects to control monthly API spend. These controls are separate from the monthly usage limits above.
 
 | Control                                                                          | What happens at the configured amount       | Use it when you want to                       |
 | -------------------------------------------------------------------------------- | ------------------------------------------- | --------------------------------------------- |
-| [Spend alert](https://developers.openai.com/api/docs/guides/spend-limits#spend-alerts)                        | Sends a notification; API traffic continues | Track spend without interrupting traffic      |
-| [Hard spend limit](https://developers.openai.com/api/docs/guides/spend-limits#understand-hard-limit-behavior) | Affected API requests return a `429` error  | Enforce a monthly organization or project cap |
+| [Spend alert](https://developers.openai.com/api/docs/guides/spend-limits.md#spend-alerts)                        | Sends a notification; API traffic continues | Track spend without interrupting traffic      |
+| [Hard spend limit](https://developers.openai.com/api/docs/guides/spend-limits.md#understand-hard-limit-behavior) | Affected API requests return a `429` error  | Enforce a monthly organization or project cap |
 
 ### Rate limits in headers
 
@@ -168,7 +168,7 @@ A `slow_down` error can occur even when your traffic is within its requests-per-
 
 As a rule of thumb, once your traffic reaches 1 million input tokens per minute (TPM), increase it by no more than 50% every 15 minutes. The exact point at which the ramp-rate limit applies can vary by model and traffic conditions.
 
-Enterprise customers whose pay-as-you-go traffic routinely hits ramp-rate limits can consider [Scale Tier](https://openai.com/api-scale-tier/) for more predictable capacity on eligible models. For GPT-5.6 and later models, see [Reserved Tier](https://developers.openai.com/api/docs/guides/reserved-tier). Capacity tiers don't change how you should handle a `slow_down` response: follow `Retry-After` when it's present, reduce traffic, and ramp gradually.
+Enterprise customers whose pay-as-you-go traffic routinely hits ramp-rate limits can consider [Scale Tier](https://openai.com/api-scale-tier/) for more predictable capacity on eligible models. For GPT-5.6 and later models, see [Reserved Tier](https://developers.openai.com/api/docs/guides/reserved-tier.md). Capacity tiers don't change how you should handle a `slow_down` response: follow `Retry-After` when it's present, reduce traffic, and ramp gradually.
 
 #### Update existing error handlers
 
@@ -193,7 +193,7 @@ To protect against automated and high-volume misuse, set a usage limit for indiv
 
 When a request exceeds a temporary rate limit, the API returns a `429` error. The response can include a `Retry-After` header that tells you how many seconds to wait before trying again. Treat this value as a minimum: wait at least that long and add a small random delay so multiple clients don't retry at the same time.
 
-Each [official OpenAI SDK](https://developers.openai.com/api/docs/libraries#install-an-official-sdk) automatically retries eligible `429` and `503` responses, subject to its retry settings. Handling of `Retry-After`, especially long delays, varies by SDK version and configuration. Check the retry behavior of your installed version rather than assuming every server delay is supported.
+Each [official OpenAI SDK](https://developers.openai.com/api/docs/libraries.md#install-an-official-sdk) automatically retries eligible `429` and `503` responses, subject to its retry settings. Handling of `Retry-After`, especially long delays, varies by SDK version and configuration. Check the retry behavior of your installed version rather than assuming every server delay is supported.
 
 If a valid server delay exceeds the supported or configured maximum retry delay, stop retrying and defer the request rather than retrying sooner. An SDK can return the original HTTP error when it declines a delay above its limit. Continue to handle cancellation and timeout errors separately: a canceled request or expired deadline can stop retries without returning that HTTP error. A timeout for each attempt isn't necessarily a deadline for the entire operation.
 
@@ -1192,10 +1192,10 @@ Your rate limit is calculated as the maximum of `max_tokens` and the estimated n
 
 #### Batching requests
 
-If your use case does not require immediate responses, you can use the [Batch API](https://developers.openai.com/api/docs/guides/batch) to submit and execute large collections of requests without impacting your synchronous request rate limits.
+If your use case does not require immediate responses, you can use the [Batch API](https://developers.openai.com/api/docs/guides/batch.md) to submit and execute large collections of requests without impacting your synchronous request rate limits.
 
 For use cases that _do_ requires synchronous responses, the OpenAI API has separate limits for **requests per minute** and **tokens per minute**.
 
 If you're hitting the limit on requests per minute but have available capacity on tokens per minute, you can increase your throughput by batching multiple tasks into each request. This will allow you to process more tokens per minute, especially with our smaller models.
 
-Sending in a batch of prompts works exactly the same as a normal API call, except you pass in a list of strings to the prompt parameter instead of a single string. [Learn more in the Batch API guide](https://developers.openai.com/api/docs/guides/batch).
+Sending in a batch of prompts works exactly the same as a normal API call, except you pass in a list of strings to the prompt parameter instead of a single string. [Learn more in the Batch API guide](https://developers.openai.com/api/docs/guides/batch.md).

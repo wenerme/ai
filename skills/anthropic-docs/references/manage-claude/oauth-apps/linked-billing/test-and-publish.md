@@ -57,7 +57,7 @@ Until your app is live, its **Who can link** setting reads **Test users only**, 
 
 ### Add test users
 
-Testing uses real money: Anthropic charges each test user’s organization for the requests that you bill to it, as for any customer. A test user [links an organization](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer) where they have the Admin or Billing role. That organization can’t be the one that owns the app. To test the app yourself, add your own address and link a second Claude organization of yours.
+Testing uses real money: Anthropic charges each test user’s organization for the requests that you bill to it, as for any customer. A test user [links an organization](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer) where they have the Admin or Billing role. Until the app is live, that can be the organization that owns the app. To test the app yourself, see [what a test customer needs](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer#before-you-begin).
 
 1. Open the app from the [OAuth apps](https://platform.claude.com/customers/oauth-apps) page in the Console.
 2. On the **Settings** tab, find the **Test users** list under **Who can link**.
@@ -68,6 +68,8 @@ The list has these rules:
 
 * It holds up to 10 people.
 * An address must match the account’s address exactly, but letter case doesn’t matter. `name+test@example.com` is a different address from `name@example.com`.
+
+If Anthropic has [limited your organization to billing customers](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing#limited-to-billing-customers), a link to the organization that owns the app works only in the **Testing** status. After you publish the app, requests billed through that link get [`linked_billing_required`](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/errors#linked-billing-required).
 
 ### Remove a test user
 

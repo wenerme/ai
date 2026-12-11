@@ -5,7 +5,7 @@ description: "Browse NanoGPT model IDs, capabilities, context windows, and prici
 
 # [NanoGPT logo]NanoGPT
 
-Access 624 NanoGPT models through Mastra's model router. Authentication is handled automatically using the `NANO_GPT_API_KEY` environment variable.
+Access 632 NanoGPT models through Mastra's model router. Authentication is handled automatically using the `NANO_GPT_API_KEY` environment variable.
 
 Learn more in the [NanoGPT documentation](https://docs.nano-gpt.com).
 
@@ -206,6 +206,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 943718,
     "inputCost": 0.168,
     "outputCost": 0.588
+  },
+  {
+    "model": "nano-gpt/alibaba/qwen-audio-3.1-understanding",
+    "imageInput": false,
+    "audioInput": true,
+    "videoInput": false,
+    "toolUsage": false,
+    "reasoning": false,
+    "contextWindow": 64000,
+    "maxOutput": 64000,
+    "inputCost": 0.9,
+    "outputCost": 0.41
   },
   {
     "model": "nano-gpt/alibaba/qwen-flash",
@@ -880,6 +892,18 @@ for await (const chunk of stream.textStream) {
     "outputCost": 10
   },
   {
+    "model": "nano-gpt/coralbricks/deepseek-v4.1-flash-abliterated",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 1048576,
+    "inputCost": 0.29,
+    "outputCost": 0.99
+  },
+  {
     "model": "nano-gpt/creekside/qwen4-35b-a3b-uncensored",
     "imageInput": false,
     "audioInput": false,
@@ -890,6 +914,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 65536,
     "inputCost": 0.099,
     "outputCost": 0.594
+  },
+  {
+    "model": "nano-gpt/dealignai/qwen4-35b-a3b-abliterated",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 262144,
+    "maxOutput": 128000,
+    "inputCost": 0.05,
+    "outputCost": 0.16
   },
   {
     "model": "nano-gpt/deepseek-ai/DeepSeek-R1-0528",
@@ -2328,8 +2364,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 262144,
     "maxOutput": 131072,
-    "inputCost": 0.0765,
-    "outputCost": 0.2295
+    "inputCost": 0.07,
+    "outputCost": 0.24
   },
   {
     "model": "nano-gpt/google/gemma-4-31b-it",
@@ -2836,6 +2872,18 @@ for await (const chunk of stream.textStream) {
     "outputCost": 0.99
   },
   {
+    "model": "nano-gpt/lyber/ergo-abliterated",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 131072,
+    "inputCost": 1.1,
+    "outputCost": 3.33
+  },
+  {
     "model": "nano-gpt/lyber/kimi-k3.1-pro-abliterated",
     "imageInput": false,
     "audioInput": false,
@@ -2908,13 +2956,13 @@ for await (const chunk of stream.textStream) {
     "outputCost": 0.5
   },
   {
-    "model": "nano-gpt/meituan/longcat-2.5-preview",
-    "imageInput": true,
+    "model": "nano-gpt/meituan/longcat-2.5",
+    "imageInput": false,
     "audioInput": false,
     "videoInput": false,
-    "toolUsage": true,
+    "toolUsage": false,
     "reasoning": true,
-    "contextWindow": 1000000,
+    "contextWindow": 1048576,
     "maxOutput": 131072,
     "inputCost": 0.7875,
     "outputCost": 3.0975
@@ -3612,8 +3660,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 256000,
     "maxOutput": 65536,
-    "inputCost": 0.5,
-    "outputCost": 2.6
+    "inputCost": 0.662,
+    "outputCost": 2.786
   },
   {
     "model": "nano-gpt/moonshotai/kimi-k2.6:thinking",
@@ -3624,8 +3672,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 256000,
     "maxOutput": 65536,
-    "inputCost": 0.5,
-    "outputCost": 2.6
+    "inputCost": 0.662,
+    "outputCost": 2.786
   },
   {
     "model": "nano-gpt/moonshotai/kimi-k2.7-code",
@@ -3782,6 +3830,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 262144,
     "inputCost": 0.15,
     "outputCost": 0.5
+  },
+  {
+    "model": "nano-gpt/nodecode/cyber-v1",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 131072,
+    "inputCost": 0.33,
+    "outputCost": 1.32
   },
   {
     "model": "nano-gpt/nothingiisreal/L3.1-70B-Celeste-V0.1-BF16",
@@ -4476,8 +4536,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 128000,
     "maxOutput": 16384,
-    "inputCost": 0.03,
-    "outputCost": 0.17
+    "inputCost": 0.04,
+    "outputCost": 0.2
   },
   {
     "model": "nano-gpt/openai/gpt-oss-20b",
@@ -5164,6 +5224,18 @@ for await (const chunk of stream.textStream) {
     "outputCost": 1.9
   },
   {
+    "model": "nano-gpt/qwen/qwen3-vl-8b-instruct",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": false,
+    "contextWindow": 32768,
+    "maxOutput": 8192,
+    "inputCost": 0.25,
+    "outputCost": 0.75
+  },
+  {
     "model": "nano-gpt/qwen/qwen3.5-122b-a10b",
     "imageInput": false,
     "audioInput": false,
@@ -5197,7 +5269,7 @@ for await (const chunk of stream.textStream) {
     "contextWindow": 260096,
     "maxOutput": 65536,
     "inputCost": 0.18,
-    "outputCost": 1.725
+    "outputCost": 1.5
   },
   {
     "model": "nano-gpt/qwen/qwen3.5-27b:thinking",
@@ -5209,7 +5281,7 @@ for await (const chunk of stream.textStream) {
     "contextWindow": 260096,
     "maxOutput": 65536,
     "inputCost": 0.18,
-    "outputCost": 1.725
+    "outputCost": 1.5
   },
   {
     "model": "nano-gpt/qwen/qwen3.5-35b-a3b",
@@ -5906,6 +5978,30 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 65536,
     "inputCost": 0.105,
     "outputCost": 0.21
+  },
+  {
+    "model": "nano-gpt/relace/relace-apply-3",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": false,
+    "reasoning": false,
+    "contextWindow": 256000,
+    "maxOutput": 128000,
+    "inputCost": 0.85,
+    "outputCost": 1.25
+  },
+  {
+    "model": "nano-gpt/relace/relace-search",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": false,
+    "contextWindow": 256000,
+    "maxOutput": 128000,
+    "inputCost": 1,
+    "outputCost": 3
   },
   {
     "model": "nano-gpt/ricursiveai/ripple-65b-preview",

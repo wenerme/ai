@@ -13,7 +13,7 @@ Choose the credential type based on where the request runs:
 
 For example, a sandbox can use a vault secret to call the GitHub REST API. Follow [Use vault secrets for API requests from a sandbox](#use-vault-secrets-for-api-requests-from-a-sandbox).
 
-Retrieving a vault or credential does not return its secret values. For other MCP connections, see [MCP authentication options](https://developers.openai.com/api/docs/guides/agents-api/tools/mcp#add-authentication).
+Retrieving a vault or credential does not return its secret values. For other MCP connections, see [MCP authentication options](https://developers.openai.com/api/docs/guides/agents-api/tools/mcp.md#add-authentication).
 
 ## Permissions
 
@@ -362,7 +362,7 @@ The Agents API selects a credential that matches the server URL. If several atta
 
 Use an `environment_variable` credential to supply a secret for API requests from an OpenAI-hosted sandbox. The sandbox receives a placeholder in the named environment variable. The real secret stays outside the sandbox.
 
-This workflow requires an `openai_hosted` environment. It does not supply credentials to self-hosted environments or application-run [function tools](https://developers.openai.com/api/docs/guides/agents-api/tools/functions).
+This workflow requires an `openai_hosted` environment. It does not supply credentials to self-hosted environments or application-run [function tools](https://developers.openai.com/api/docs/guides/agents-api/tools/functions.md).
 
 ### Store the API token
 
@@ -383,7 +383,7 @@ Use exact host names in `allowed_hosts`, without a scheme, path, port, or wildca
 
 ### Attach the vault to a hosted session
 
-Include the following fields alongside `agent` when [creating a session](https://developers.openai.com/api/docs/guides/agents-api/sessions#create-a-session). Replace `vault_123` with the vault ID returned by the API:
+Include the following fields alongside `agent` when [creating a session](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#create-a-session). Replace `vault_123` with the vault ID returned by the API:
 
 ```json
 {
@@ -406,7 +406,7 @@ Each attached environment credential must have a unique `secret_name`. Do not al
 
 ### Call the API from the sandbox
 
-[Send the agent a message](https://developers.openai.com/api/docs/guides/agents-api/sessions#send-input) asking it to run this command in the sandbox:
+[Send the agent a message](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#send-input) asking it to run this command in the sandbox:
 
 ```bash
 curl https://api.github.com/user \
@@ -415,7 +415,7 @@ curl https://api.github.com/user \
 
 The command reads the placeholder from `GITHUB_TOKEN`. The proxy replaces it with the real token before sending the request to `api.github.com`. A successful request returns the authenticated GitHub user's account details as JSON. Printing the variable inside the sandbox shows the placeholder, not the token.
 
-Pass the placeholder unchanged in the HTTPS request header. It cannot supply the real secret for local computation, such as signing a request. For those tasks, keep the credential in your application and expose the operation through a [function tool](https://developers.openai.com/api/docs/guides/agents-api/tools/functions).
+Pass the placeholder unchanged in the HTTPS request header. It cannot supply the real secret for local computation, such as signing a request. For those tasks, keep the credential in your application and expose the operation through a [function tool](https://developers.openai.com/api/docs/guides/agents-api/tools/functions.md).
 
 
 
@@ -733,4 +733,4 @@ To change `secret_name` or `networking`, create a new credential.
 
 [Delete a credential](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/vaults/subresources/credentials/methods/delete) when you no longer need it. [Delete a vault](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/vaults/methods/delete) to remove the vault and all its credentials.
 
-Deleting stored credentials does not revoke the original tokens with their providers or stop a running session. Your application handles provider-side revocation and [session cancellation](https://developers.openai.com/api/docs/guides/agents-api/sessions#cancel-an-active-turn).
+Deleting stored credentials does not revoke the original tokens with their providers or stop a running session. Your application handles provider-side revocation and [session cancellation](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#cancel-an-active-turn).

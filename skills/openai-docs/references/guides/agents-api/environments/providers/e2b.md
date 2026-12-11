@@ -2,22 +2,22 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-See the [application-managed](https://github.com/openai/openai-cookbook/tree/main/examples/agents_api/sandboxes/application_managed/e2b) and [webhook-managed](https://github.com/openai/openai-cookbook/tree/main/examples/agents_api/sandboxes/webhook_managed/e2b) examples in the OpenAI Cookbook.
+See the [application-managed](https://github.com/openai/openai-cookbook/tree/main/examples/agents_api/sandboxes/e2b/application_managed) and [webhook-managed](https://github.com/openai/openai-cookbook/tree/main/examples/agents_api/sandboxes/e2b/webhook_managed) examples in the OpenAI Cookbook.
 
 Choose a provisioning mode:
 
 - **[Application-managed](#application-managed):** Your application creates and connects the E2B sandbox directly.
 - **[Webhook-managed](#webhook-managed):** Deploy a handler that starts or reconnects sandboxes from OpenAI webhooks.
 
-See [Sandbox lifecycle](https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle) to compare the two modes.
+See [Sandbox lifecycle](https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle.md) to compare the two modes.
 
 ## Before you begin
 
-Set `E2B_API_KEY` and use `OPENAI_API_KEY` for application requests. Set `OPENAI_EXECUTOR_API_KEY` to an [environment key](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted#authentication), and pass only that key into the sandbox as `CODEX_API_KEY`.
+Set `E2B_API_KEY` and use `OPENAI_API_KEY` for application requests. Set `OPENAI_EXECUTOR_API_KEY` to an [environment key](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted.md#authentication), and pass only that key into the sandbox as `CODEX_API_KEY`.
 
 ## Webhook-managed
 
-Implement a controller that verifies OpenAI webhooks and provisions a separate E2B worker for each session. Follow [Deploy and connect a handler](https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle#deploy-and-connect-a-handler) for credentials, endpoint registration, and signature verification.
+Implement a controller that verifies OpenAI webhooks and provisions a separate E2B worker for each session. Follow [Deploy and connect a handler](https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle.md#deploy-and-connect-a-handler) for credentials, endpoint registration, and signature verification.
 
 Persist the session-to-sandbox mapping. On a connection request, resume a paused worker or replace a deleted one. Pausing preserves its files; replacement does not. Set running timeouts for the controller and workers, and remove the OpenAI webhook when you stop using the controller.
 
@@ -25,11 +25,11 @@ Persist the session-to-sandbox mapping. On a connection request, resume a paused
 
 Use the E2B SDK or API from your application to manage the sandbox:
 
-1. [Create a self-hosted session](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted#create-or-reuse-a-session) and save its environment ID.
+1. [Create a self-hosted session](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted.md#create-or-reuse-a-session) and save its environment ID.
 2. Create an isolated E2B sandbox with the session's working directory and install the Codex CLI inside it.
-3. [Start the executor](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted#start-the-executor) in the sandbox using the environment ID and environment key.
-4. Use [Run and continue sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions) to send input and check the turn's outcome.
-5. [Delete the session](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage#delete-a-session) and stop the E2B sandbox when finished.
+3. [Start the executor](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted.md#start-the-executor) in the sandbox using the environment ID and environment key.
+4. Use [Run and continue sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions.md) to send input and check the turn's outcome.
+5. [Delete the session](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage.md#delete-a-session) and stop the E2B sandbox when finished.
 
 Configure the sandbox lifetime separately from the timeout for the executor command. A command with no timeout does not keep an expired sandbox running.
 

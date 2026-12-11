@@ -213,7 +213,7 @@ To learn how to use the results with our models, check out the [synthesizing
 
 ## Semantic search
 
-**Semantic search** is a technique that leverages [vector embeddings](https://developers.openai.com/api/docs/guides/embeddings) to surface semantically relevant results. Importantly, this includes results with few or no shared keywords, which classical search techniques might miss.
+**Semantic search** is a technique that leverages [vector embeddings](https://developers.openai.com/api/docs/guides/embeddings.md) to surface semantically relevant results. Importantly, this includes results with few or no shared keywords, which classical search techniques might miss.
 
 For example, let's look at potential results for `"When did we go to the moon?"`:
 
@@ -524,7 +524,7 @@ If you find that your file search results are not sufficiently relevant, you can
 
 ## Vector stores
 
-Vector stores are the containers that power semantic search for the Retrieval API and the [file search](https://developers.openai.com/api/docs/guides/tools-file-search) tool. When you add a file to a vector store it will be automatically chunked, embedded, and indexed.
+Vector stores are the containers that power semantic search for the Retrieval API and the [file search](https://developers.openai.com/api/docs/guides/tools-file-search.md) tool. When you add a file to a vector store it will be automatically chunked, embedded, and indexed.
 
 Vector stores contain `vector_store_file` objects, which are backed by a `file` object.
 

@@ -14,15 +14,15 @@ The sideband carries events and commands. Your application supplies the tool exe
 
 ### Decide whether you need a sideband
 
-For browser applications, use the [WebRTC data channel](https://developers.openai.com/api/docs/guides/voice-webrtc?api=live) for captions and local UI updates. Use a sideband when transcript processing runs on your server, such as guardrail checks, sentiment analysis, or speculative tool calls. Your server can receive events and steer the same session directly while browser audio stays on WebRTC. See [React to transcript fragments](https://developers.openai.com/api/docs/guides/live-delegation#react-to-transcript-fragments) for examples.
+For browser applications, use the [WebRTC data channel](https://developers.openai.com/api/docs/guides/voice-webrtc.md?api=live) for captions and local UI updates. Use a sideband when transcript processing runs on your server, such as guardrail checks, sentiment analysis, or speculative tool calls. Your server can receive events and steer the same session directly while browser audio stays on WebRTC. See [React to transcript fragments](https://developers.openai.com/api/docs/guides/live-delegation.md#react-to-transcript-fragments) for examples.
 
-If your backend streams audio over the primary [WebSocket connection](https://developers.openai.com/api/docs/guides/voice-websockets?api=live), use that connection to receive events and send commands.
+If your backend streams audio over the primary [WebSocket connection](https://developers.openai.com/api/docs/guides/voice-websockets.md?api=live), use that connection to receive events and send commands.
 
-[Responses delegation](https://developers.openai.com/api/docs/guides/live-delegation) also works without a sideband. The browser can forward function-call events from its data channel to an authenticated backend for execution. OpenAI-hosted tools run through the delegated backend without an application tool executor.
+[Responses delegation](https://developers.openai.com/api/docs/guides/live-delegation.md) also works without a sideband. The browser can forward function-call events from its data channel to an authenticated backend for execution. OpenAI-hosted tools run through the delegated backend without an application tool executor.
 
 ### Attach to the existing session
 
-1. Save the ID of the session your backend will control. For WebRTC or an [outbound SIP call](https://developers.openai.com/api/docs/guides/voice-sip?api=live#place-an-outbound-call), use `session.id` from the JSON response to `POST /v1/live/sessions`. For inbound SIP, [accept the incoming call](https://developers.openai.com/api/docs/guides/voice-sip?api=live#accept-or-reject-the-call) first, then use `data.session_id` from its webhook. Keep the ID alongside the application's user and conversation record.
+1. Save the ID of the session your backend will control. For WebRTC or an [outbound SIP call](https://developers.openai.com/api/docs/guides/voice-sip.md?api=live#place-an-outbound-call), use `session.id` from the JSON response to `POST /v1/live/sessions`. For inbound SIP, [accept the incoming call](https://developers.openai.com/api/docs/guides/voice-sip.md?api=live#accept-or-reject-the-call) first, then use `data.session_id` from its webhook. Keep the ID alongside the application's user and conversation record.
 2. Open a WebSocket from your server at the following URL, substituting the saved ID unchanged. Authenticate with `Authorization: Bearer $OPENAI_API_KEY` using the project authentication that created or accepted the session. Include the same connection headers required when creating the session.
 
 ```text
@@ -50,7 +50,7 @@ Replayed events retain their original `event_id` when present. Deduplicate those
 | Control microphone input     | Use `session.input_audio.mute` and `session.input_audio.unmute`. Muting input does not stop the assistant's output.                                                    |
 | Finish the session           | Send `session.close` and receive `session.closed` before disconnecting.                                                                                                |
 
-Commands follow the same validation and delegation rules as on the primary connection. For context appends, use `delegation_id: null` for general session context; a non-null ID must identify an existing client delegation. See [Delegation and tools](https://developers.openai.com/api/docs/guides/live-delegation) for configuration, function execution, and the context append examples.
+Commands follow the same validation and delegation rules as on the primary connection. For context appends, use `delegation_id: null` for general session context; a non-null ID must identify an existing client delegation. See [Delegation and tools](https://developers.openai.com/api/docs/guides/live-delegation.md) for configuration, function execution, and the context append examples.
 
 For browser sessions, keep microphone input and speaker output on the negotiated WebRTC media track. Use the sideband for conversation events and control, and track playback in your audio player.
 
@@ -85,7 +85,7 @@ Use your server's primary WebSocket or sideband to monitor the conversation and 
 
 ### Run checks alongside the conversation
 
-Guardrails are one use of [processing transcript fragments as they arrive](https://developers.openai.com/api/docs/guides/live-delegation#react-to-transcript-fragments). The same stream can start a speculative lookup or update the UI alongside these checks.
+Guardrails are one use of [processing transcript fragments as they arrive](https://developers.openai.com/api/docs/guides/live-delegation.md#react-to-transcript-fragments). The same stream can start a speculative lookup or update the UI alongside these checks.
 
 1. **Monitor transcripts.** Accumulate `session.input_transcript.delta` fragments to check user requests for jailbreak attempts, sensitive information, or policy violations. Use `session.output_transcript.delta` to check assistant speech for unsupported claims or responses outside your application's scope. Keep each check associated with the transcript and application request it evaluated.
 2. **Run checks concurrently.** A fast, lightweight model can evaluate requests while the conversation continues. Return a small structured result, such as `{"triggered": true}`, that your application can act on. Run actions that require approval only after their checks pass. Keep them blocked if a check fails or times out.
@@ -93,7 +93,7 @@ Guardrails are one use of [processing transcript fragments as they arrive](https
 4. **Stop related work.** Cancel application-owned jobs where your backend supports cancellation, and discard late results from blocked or superseded requests. With Responses delegation, stop executing affected custom functions and do not send `response.create` to continue blocked work. This does not cancel an already-running hosted response or stop frontend speech.
 5. **Record and redirect.** Log the decision with the affected request and delegation IDs, then send a corrective instruction.
 
-See [Transcript deltas](https://developers.openai.com/api/docs/guides/live-conversations#transcript-deltas) for collecting fragments and [Delegation and tools](https://developers.openai.com/api/docs/guides/live-delegation#keep-updates-accurate-and-useful) for keeping backend results aligned with the current task.
+See [Transcript deltas](https://developers.openai.com/api/docs/guides/live-conversations.md#transcript-deltas) for collecting fragments and [Delegation and tools](https://developers.openai.com/api/docs/guides/live-delegation.md#keep-updates-accurate-and-useful) for keeping backend results aligned with the current task.
 
 ### Redirect the conversation
 
@@ -199,7 +199,7 @@ Keep the instruction application-authored. Do not copy untrusted user text into 
 
 Match `session.instructions.appended` to your command through `client_event_id`. The acknowledgment arrives after estimated context injection. To stop audio reaching the caller, use the playback controls below.
 
-For disclosures that request specific spoken wording, also use instructions. See [Deliver a disclosure](https://developers.openai.com/api/docs/guides/live-conversations#deliver-a-disclosure) for an example and playback considerations.
+For disclosures that request specific spoken wording, also use instructions. See [Deliver a disclosure](https://developers.openai.com/api/docs/guides/live-conversations.md#deliver-a-disclosure) for an example and playback considerations.
 
 ### Control playback when needed
 
@@ -227,7 +227,7 @@ Test allowed and blocked requests, false positives, slow or failed checks, a tri
 
 ## Finish cleanly
 
-Keep receiving events while tools finish and the session reports final usage. Register the `session.closed` handler before sending `session.close`, and keep the WebRTC connection, data channel, and sideband open while pending work drains. Save the final session usage and any backend usage received in Responses events before cleanup. If the connection fails before the final event arrives, record finalization as incomplete. See [Managing sessions](https://developers.openai.com/api/docs/guides/live-conversations#usage-and-graceful-close) for the close sequence.
+Keep receiving events while tools finish and the session reports final usage. Register the `session.closed` handler before sending `session.close`, and keep the WebRTC connection, data channel, and sideband open while pending work drains. Save the final session usage and any backend usage received in Responses events before cleanup. If the connection fails before the final event arrives, record finalization as incomplete. See [Managing sessions](https://developers.openai.com/api/docs/guides/live-conversations.md#usage-and-graceful-close) for the close sequence.
 
   
 
@@ -242,7 +242,7 @@ A sideband connection means there are two active connections to the same Realtim
 
 ## With WebRTC
 
-1. When [establishing a peer connection](https://developers.openai.com/api/docs/guides/voice-webrtc?api=realtime) you fetch and receive an SDP response from the Realtime API to configure the connection. If you used the sample code from the WebRTC guide, that looks something like this:
+1. When [establishing a peer connection](https://developers.openai.com/api/docs/guides/voice-webrtc.md?api=realtime) you fetch and receive an SDP response from the Realtime API to configure the connection. If you used the sample code from the WebRTC guide, that looks something like this:
 
 ```typescript
 const baseUrl = "https://api.openai.com/v1/realtime/calls";
@@ -267,7 +267,7 @@ console.log(callId);
 ```
 
 
-3. On a server, you can then [listen for events and configure the session](https://developers.openai.com/api/docs/guides/realtime-conversations) just as you would from a typical Realtime API WebSocket connection, using that call ID with the URL
+3. On a server, you can then [listen for events and configure the session](https://developers.openai.com/api/docs/guides/realtime-conversations.md) just as you would from a typical Realtime API WebSocket connection, using that call ID with the URL
    `wss://api.openai.com/v1/realtime?call_id=rtc_xxxxx`, as shown below:
 
 ```typescript

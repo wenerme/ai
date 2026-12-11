@@ -10,7 +10,7 @@ Files live in the agent's environment. An artifact is a published copy of a file
 | --------------- | ------------------------------------------------------------------------------------------------------------------------- |
 | `self_hosted`   | Use your provider's file API or mounted filesystem.                                                                       |
 | `openai_hosted` | Use the session Artifacts API for files under `/workspace/outputs`.                                                       |
-| `none`          | No environment filesystem. Read output from [session items](https://developers.openai.com/api/docs/guides/agents-api/sessions#retrieve-session-items). |
+| `none`          | No environment filesystem. Read output from [session items](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#retrieve-session-items). |
 
 ## Upload files
 
@@ -23,7 +23,7 @@ To add files after the environment connects, use the [environment Files API](htt
 ### Resolve upload errors
 
 File checks during session creation or file attachment can return HTTP 429 with
-`files_api_rate_limit_exceeded`. See [Files API rate limits](https://developers.openai.com/api/docs/guides/agents-api/errors#files-api-rate-limits)
+`files_api_rate_limit_exceeded`. See [Files API rate limits](https://developers.openai.com/api/docs/guides/agents-api/errors.md#files-api-rate-limits)
 for the response and recovery steps.
 
 For HTTP 400, use `error.param` and `error.message` to identify the input to correct.
@@ -55,7 +55,7 @@ already exist, or have an overlong path component return HTTP 400.
 
 Unexpected errors while installing a file return HTTP 500.
 Before retrying, check whether the destination was created, then follow the
-[retry guidance](https://developers.openai.com/api/docs/guides/agents-api/errors#retry-transient-failures).
+[retry guidance](https://developers.openai.com/api/docs/guides/agents-api/errors.md#retry-transient-failures).
 
 ## Retrieve your files
 
@@ -66,7 +66,7 @@ Before retrying, check whether the destination was created, then follow the
 
 Ask the agent to write its output to a known path. After the turn completes, retrieve the file through your provider or infrastructure. Save it in your application's storage before the environment expires or you delete it.
 
-Files from self-hosted environments are not published through the Artifacts API, including files under `/workspace/outputs`. See [Sandbox providers](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted#sandbox-providers) for provider-specific file access.
+Files from self-hosted environments are not published through the Artifacts API, including files under `/workspace/outputs`. See [Sandbox providers](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted.md#sandbox-providers) for provider-specific file access.
 
 
 

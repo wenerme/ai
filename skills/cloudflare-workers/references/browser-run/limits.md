@@ -87,13 +87,13 @@ If you recently upgraded to the [Workers Paid plan](https://developers.cloudflar
 
 ### Why is my browser usage higher than expected?
 
-If you are hitting the daily limit or seeing higher usage than expected, the most common cause is browser sessions that are not being closed properly. When a browser session is not explicitly closed with `browser.close()`, it remains open and continues to consume browser time until it times out (60 seconds by default, or up to 20 minutes if you use the `keep_alive` option).
+If you hit the daily limit, run out of concurrent browser slots, or see higher usage than expected, check for sessions that stay open after your code finishes. Open sessions use browser time and count toward your concurrent browser limit, even after you disconnect.
 
-To minimize usage:
+Choose the session cleanup approach that matches your workflow:
 
-- Always call `browser.close()` when you are finished with a browser session.
-- Wrap your browser code in a `try/finally` block to ensure `browser.close()` is called even if an error occurs.
-- Use [`puppeteer.history()`](https://developers.cloudflare.com/browser-run/puppeteer/#list-recent-sessions) or [`playwright.history()`](https://developers.cloudflare.com/browser-run/playwright/#list-recent-sessions) to review recent sessions and identify any that closed due to `BrowserIdle` instead of `NormalClosure`. Sessions that close due to idle timeout indicate the browser was not closed explicitly.
+- **One-off sessions:** If you used `launch()`, call `browser.close()` in a `finally` block to end the session even if your code throws. To end a session by ID, call the Browser Run binding's [`closeSession(sessionId)`](https://developers.cloudflare.com/browser-run/reference/browser-binding-api/).
+- **Reused sessions:** Call `browser.disconnect()` in Puppeteer or `browser.close()` on a browser you obtained with Playwright's `connect()`. Both close only your client connection and [leave the session open for reuse](https://developers.cloudflare.com/browser-run/features/reuse-sessions/#disconnect-or-close-a-session).
+- **Check for idle closures:** Use [`puppeteer.history()`](https://developers.cloudflare.com/browser-run/puppeteer/#list-recent-sessions) or [`playwright.history()`](https://developers.cloudflare.com/browser-run/playwright/#list-recent-sessions) to find sessions with the `BrowserIdle` close reason. These sessions reached their inactivity timeout.
 
 You can monitor your usage and view session close reasons in the Cloudflare dashboard on the **Browser Run** page:
 
@@ -105,7 +105,11 @@ Refer to [Browser close reasons](https://developers.cloudflare.com/browser-run/r
 
 ### Error: `429 Too many requests`
 
-When you make too many requests in a short period of time, Browser Run responds with HTTP status code `429 Too many requests` and a `Retry-After` response header. Quick Actions REST endpoints return error code `2001` in the JSON body:
+Browser Run returns HTTP status `429` when you exceed a limit. If an HTTP response includes `Retry-After`, wait for that interval before retrying.
+
+For Browser Sessions, check the error message from `launch()` and call [`puppeteer.limits()`](https://developers.cloudflare.com/browser-run/puppeteer/#active-limits) or [`playwright.limits()`](https://developers.cloudflare.com/browser-run/playwright/#active-limits) to see whether you can acquire a new browser. The SDK error does not expose response headers. If you reach the concurrent browser limit, wait for an open session to end before launching again. If you reach the acquisition rate limit, wait until you can acquire another browser. If you reach the daily browser time limit, wait until the next UTC day.
+
+For Quick Actions, rate-limited REST endpoints return error code `2001` in the JSON body:
 
 ```json
 {
@@ -116,52 +120,27 @@ When you make too many requests in a short period of time, Browser Run responds 
 
 You can view your account's rate limits in the [Workers Free](#workers-free) and [Workers Paid](#workers-paid) sections.
 
-The following example handles rate limiting by reading the `Retry-After` header and retrying after that delay:
+The following Quick Actions example retries once if the response includes a `Retry-After` delay in seconds:
 
 ```js
-const response = await fetch(
-	"https://api.cloudflare.com/client/v4/accounts/<accountId>/browser-run/content",
-	{
-		method: "POST",
-		headers: {
-			"Content-Type": "application/json",
-			Authorization: "Bearer <your-token>",
-		},
-		body: JSON.stringify({ url: "https://example.com" }),
+const endpoint =
+	"https://api.cloudflare.com/client/v4/accounts/<accountId>/browser-run/content";
+const options = {
+	method: "POST",
+	headers: {
+		"Content-Type": "application/json",
+		Authorization: "Bearer <your-token>",
 	},
-);
+	body: JSON.stringify({ url: "https://example.com" }),
+};
+let response = await fetch(endpoint, options);
 
 if (response.status === 429) {
-	const retryAfter = Number(response.headers.get("Retry-After") ?? "1");
-	console.log(`Rate limited (code 2001). Waiting ${retryAfter} seconds...`);
-	await new Promise((resolve) => setTimeout(resolve, retryAfter * 1000));
-
-	// Retry the request
-	const retryResponse = await fetch(/* same request as above */);
-}
-```
-
-```js
-import puppeteer from "@cloudflare/puppeteer";
-
-try {
-	const browser = await puppeteer.launch(env.MYBROWSER);
-
-	const page = await browser.newPage();
-	await page.goto("https://example.com");
-	const content = await page.content();
-
-	await browser.close();
-} catch (error) {
-	if (error.status === 429) {
-		const retryAfter = error.headers.get("Retry-After");
-		console.log(
-			`Browser instance limit reached. Waiting ${retryAfter} seconds...`,
-		);
-		await new Promise((resolve) => setTimeout(resolve, retryAfter * 1000));
-
-		// Retry launching browser
-		const browser = await puppeteer.launch(env.MYBROWSER);
+	const retryAfter = response.headers.get("Retry-After");
+	if (retryAfter !== null && /^\d+$/.test(retryAfter)) {
+		const delayMs = Number(retryAfter) * 1000;
+		await new Promise((resolve) => setTimeout(resolve, delayMs));
+		response = await fetch(endpoint, options);
 	}
 }
 ```
@@ -178,8 +157,8 @@ If you recently upgraded but still encounter the 10-minute per day limit, redepl
 
 ## Footnotes
 
-1. Browsers close upon task completion or sixty seconds of inactivity (if you do not [extend your browser timeout](#can-i-increase-the-browser-timeout)). Therefore, in practice, many workflows do not require a high number of concurrent browsers. [↩](#user-content-fnref-1) [↩<sup>2</sup>](#user-content-fnref-1-2)
-2. By default, a browser will time out after 60 seconds of inactivity. You can extend this to up to 20 minutes using the [`keep_alive` option](https://developers.cloudflare.com/browser-run/puppeteer/#keep-alive). Call `browser.close()` to release the browser instance immediately. [↩](#user-content-fnref-2) [↩<sup>2</sup>](#user-content-fnref-2-2)
+1. A browser session uses a concurrent slot until Browser Run records that the session has ended. [↩](#user-content-fnref-1) [↩<sup>2</sup>](#user-content-fnref-1-2)
+2. By default, a browser times out after 60 seconds of inactivity. You can extend this to up to 20 minutes using the [`keep_alive` option](https://developers.cloudflare.com/browser-run/puppeteer/#keep-alive). [↩](#user-content-fnref-2) [↩<sup>2</sup>](#user-content-fnref-2-2)
 3. If you exceed the per-second rate limit, you will receive a `429` response. Refer to [troubleshooting the `429 Too many requests` error](#error-429-too-many-requests). [↩](#user-content-fnref-3) [↩<sup>2</sup>](#user-content-fnref-3-2)
 
 Was this helpful?
@@ -191,5 +170,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/browser-run/limits/#page","headline":"Limits","description":"Learn about the limits associated with Browser Run.","url":"https://developers.cloudflare.com/browser-run/limits/","inLanguage":"en","image":"https://developers.cloudflare.com/browser-run/limits/og.png?v=44b84e37b667d122","dateModified":"2026-11-28","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/browser-run/limits/#page","headline":"Limits","description":"Learn about the limits associated with Browser Run.","url":"https://developers.cloudflare.com/browser-run/limits/","inLanguage":"en","image":"https://developers.cloudflare.com/browser-run/limits/og.png?v=44b84e37b667d122","dateModified":"2026-12-10","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

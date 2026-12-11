@@ -8,7 +8,7 @@ While GPT Actions should be significantly less work for an API developer to set 
 
 ## Getting started
 
-If you’ve never built an action before, start by reading the [getting started guide](https://developers.openai.com/api/docs/actions/getting-started) first to understand better how actions work.
+If you’ve never built an action before, start by reading the [getting started guide](https://developers.openai.com/api/docs/actions/getting-started.md) first to understand better how actions work.
 
 Generally, this guide is meant for people with familiarity and comfort with calling API calls. For debugging help, try to explain your issues to ChatGPT - and include screenshots.
 

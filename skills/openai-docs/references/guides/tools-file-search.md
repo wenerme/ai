@@ -7,7 +7,7 @@ It enables models to retrieve information in a knowledge base of previously uplo
 By creating vector stores and uploading files to them, you can augment the models' inherent knowledge by giving them access to these knowledge bases or `vector_stores`.
 
 To learn more about how vector stores and semantic search work, refer to our
-  [retrieval guide](https://developers.openai.com/api/docs/guides/retrieval).
+  [retrieval guide](https://developers.openai.com/api/docs/guides/retrieval.md).
 
 This is a hosted tool managed by OpenAI, meaning you don't have to implement code on your end to handle its execution.
 When the model decides to use it, it will automatically call the tool, retrieve information from your files, and return an output.
@@ -21,9 +21,11 @@ Prior to using file search with the Responses API, you need to have set up a kno
 ### Create a vector store and upload a file
 
 
-Follow these steps to create a vector store and upload a file to it. You can use [this example file](https://cdn.openai.com/API/docs/deep_research_blog.pdf) or upload your own.
+Follow these steps to create a vector store and upload a file to it. You can use [this example file](https://cdn.openai.com/API/docs/deep_research_blog.pdf) or upload your own [supported file](#supported-files).
 
 #### Upload the file to the File API
+
+Choose a file no larger than 512 MB. When you attach it to a vector store, OpenAI counts its tokens against the [limit of 5,000,000 tokens per file](https://developers.openai.com/api/docs/guides/retrieval.md#limits).
 
 Upload a file
 
@@ -314,7 +316,7 @@ puts(file.id)
 
 #### Check status
 
-Run this code until the file is ready to be used (i.e., when the status is `completed`).
+Check that the file appears in the vector store with status `completed` before you search it. If the status is `failed` or `cancelled`, stop polling.
 
 Check status
 
@@ -579,7 +581,7 @@ File search response
 
 ### Limiting the number of results
 
-Using the file search tool with the Responses API, you can customize the number of results you want to retrieve from the vector stores. This can help reduce both token usage and latency, but may come at the cost of reduced answer quality.
+Set `max_num_results` to an integer from 1 to 50 to cap the number of results file search returns. A lower limit can reduce token usage and latency, but it can also exclude relevant results.
 
 Limit the number of results
 
@@ -850,10 +852,10 @@ puts(response)
 
 ### Metadata filtering
 
-You can filter the search results based on the metadata of the files. For more details, refer to our [retrieval guide](https://developers.openai.com/api/docs/guides/retrieval), which covers:
+You can filter the search results based on the metadata of the files. For more details, refer to our [retrieval guide](https://developers.openai.com/api/docs/guides/retrieval.md), which covers:
 
-- How to [set attributes on vector store files](https://developers.openai.com/api/docs/guides/retrieval#attributes)
-- How to [define filters](https://developers.openai.com/api/docs/guides/retrieval#attribute-filtering)
+- How to [set attributes on vector store files](https://developers.openai.com/api/docs/guides/retrieval.md#attributes)
+- How to [define filters](https://developers.openai.com/api/docs/guides/retrieval.md#attribute-filtering)
 
 Metadata filtering
 
@@ -1094,9 +1096,9 @@ _For `text/` MIME types, the encoding must be one of `utf-8`, `utf-16`, or `asci
 
 </td>
 <td style={{"maxWidth": "150px"}}>
-[Pricing](https://developers.openai.com/api/docs/pricing#built-in-tools) 
+[Pricing](https://developers.openai.com/api/docs/pricing.md#built-in-tools) 
 
-[ZDR and data residency](https://developers.openai.com/api/docs/guides/your-data)
+[ZDR and data residency](https://developers.openai.com/api/docs/guides/your-data.md)
 </td>
 </tr>
 

@@ -6,7 +6,7 @@
 
 
 
-  - **[Create images](https://developers.openai.com/api/docs/guides/image-generation)**: Use GPT Image models to generate or edit images.
+  - **[Create images](https://developers.openai.com/api/docs/guides/image-generation.md)**: Use GPT Image models to generate or edit images.
 - **[Process image inputs](#analyze-images)**: Use our models' vision capabilities to analyze images.
 
 
@@ -223,7 +223,7 @@ YAML
 
 
 You can learn more about image generation in our [Image
-  generation](https://developers.openai.com/api/docs/guides/image-generation) guide.
+  generation](https://developers.openai.com/api/docs/guides/image-generation.md) guide.
 
 ### Using world knowledge for image generation
 
@@ -1015,7 +1015,7 @@ Use the following guidance to choose a detail level:
 | `original`   | Large, dense, spatially sensitive, or computer-use images, when supported by the model.                                     |
 | `auto`       | Use the model's default sizing behavior, shown in the model sizing table.                                                   |
 
-For tasks that require fine visual detail or precise coordinates, such as optical character recognition (OCR), small-object detection, or computer use, use `"detail": "original"` when supported. Original detail can still resize images to meet the model's pixel-dimension limit or resizing patch budget, but not to meet the separate 30,000-patch rejection limit. For coordinate-sensitive tasks, resize images to fit those limits before sending them and map returned coordinates back to the original image. See the [Computer use guide](https://developers.openai.com/api/docs/guides/tools-computer-use) for coordinate handling.
+For tasks that require fine visual detail or precise coordinates, such as optical character recognition (OCR), small-object detection, or computer use, use `"detail": "original"` when supported. Original detail can still resize images to meet the model's pixel-dimension limit or resizing patch budget, but not to meet the separate 30,000-patch rejection limit. For coordinate-sensitive tasks, resize images to fit those limits before sending them and map returned coordinates back to the original image. See the [Computer use guide](https://developers.openai.com/api/docs/guides/tools-computer-use.md) for coordinate handling.
 
 ### Model sizing behavior
 
@@ -1130,13 +1130,13 @@ The following table summarizes sizing behavior for general-purpose vision models
 
 ## Calculating costs
 
-Vision models convert image inputs into billable input tokens. The [image input cost calculator](https://developers.openai.com/api/docs/guides/image-cost-calculator) and patch/tile rules in this section cover vision-model inputs, not GPT Image generation or editing. See [GPT Image model inputs](#gpt-image-model-inputs) for that separate pricing.
+Vision models convert image inputs into billable input tokens. The [image input cost calculator](https://developers.openai.com/api/docs/guides/image-cost-calculator.md) and patch/tile rules in this section cover vision-model inputs, not GPT Image generation or editing. See [GPT Image model inputs](#gpt-image-model-inputs) for that separate pricing.
 
-Image tokens also count toward your [tokens per minute (TPM) limits](https://developers.openai.com/api/docs/guides/rate-limits). The calculator estimates one image at standard input rates; it does not include the rest of your prompt or model output.
+Image tokens also count toward your [tokens per minute (TPM) limits](https://developers.openai.com/api/docs/guides/rate-limits.md). The calculator estimates one image at standard input rates; it does not include the rest of your prompt or model output.
 
 ### Image input cost calculator
 
-Use the [image input cost calculator](https://developers.openai.com/api/docs/guides/image-cost-calculator) to estimate input tokens and cost for one image by model, image size, and detail level.
+Use the [image input cost calculator](https://developers.openai.com/api/docs/guides/image-cost-calculator.md) to estimate input tokens and cost for one image by model, image size, and detail level.
 
 ### Patch-based image tokenization
 
@@ -1187,7 +1187,7 @@ D. Multiply the patch count by the model's multiplier and round up to get the bi
 
 _For `gpt-4.1-mini`, this applies to the 2025-04-14 snapshot._
 
-\* Deprecated and scheduled for shutdown. See the [deprecation schedule](https://developers.openai.com/api/docs/deprecations) for dates and replacements. These models aren't included in the calculator or the model sizing table above.
+\* Deprecated and scheduled for shutdown. See the [deprecation schedule](https://developers.openai.com/api/docs/deprecations.md) for dates and replacements. These models aren't included in the calculator or the model sizing table above.
 
 **Image token calculation examples for `gpt-6-astra` with `detail: high`**
 
@@ -1213,7 +1213,7 @@ The models in this table use a base token count plus tokens for image tiles:
 | `gpt-4o-mini`              | 2833        | 5667        |
 | `o1`\*, `o1-pro`\*, `o3`\* | 75          | 150         |
 
-\* Deprecated and scheduled for shutdown. See the [deprecation schedule](https://developers.openai.com/api/docs/deprecations) for dates and replacements. These models aren't included in the calculator or the model sizing table above.
+\* Deprecated and scheduled for shutdown. See the [deprecation schedule](https://developers.openai.com/api/docs/deprecations.md) for dates and replacements. These models aren't included in the calculator or the model sizing table above.
 
 With `"detail": "low"`, an image costs only the model's base tokens, regardless of dimensions. With `"detail": "high"` or `"detail": "auto"`:
 
@@ -1224,11 +1224,11 @@ With `"detail": "low"`, an image costs only the model's base tokens, regardless 
 
 ### GPT Image model inputs
 
-GPT Image models use separate image-token pricing for generation and editing. The vision calculator does not estimate their input or output costs. For current rates, see [image generation pricing](https://developers.openai.com/api/docs/pricing#image-generation); for generation and editing workflows, see the [Image generation guide](https://developers.openai.com/api/docs/guides/image-generation).
+GPT Image models use separate image-token pricing for generation and editing. The vision calculator does not estimate their input or output costs. For current rates, see [image generation pricing](https://developers.openai.com/api/docs/pricing.md#image-generation); for generation and editing workflows, see the [Image generation guide](https://developers.openai.com/api/docs/guides/image-generation.md).
 
 #### GPT Image 1
 
-`gpt-image-1` was shut down on October 23, 2026. The following input-token rules are retained for historical cost comparisons. See the [deprecation notice](https://developers.openai.com/api/docs/deprecations#2026-04-22-legacy-gpt-model-snapshots) for replacement models.
+`gpt-image-1` was shut down on October 23, 2026. The following input-token rules are retained for historical cost comparisons. See the [deprecation notice](https://developers.openai.com/api/docs/deprecations.md#2026-04-22-legacy-gpt-model-snapshots) for replacement models.
 
 For legacy requests, use tile-based image sizing, but scale the shortest side down to 512px instead of 768px. Token use depends on the image dimensions and the `input_fidelity` parameter in the [Images API](https://developers.openai.com/api/reference/resources/images/methods/edit).
 

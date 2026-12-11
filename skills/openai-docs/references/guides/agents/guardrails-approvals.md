@@ -271,16 +271,16 @@ Once the control boundaries are clear, continue with the guide that covers the r
 
 
 
-  [Running agents](https://developers.openai.com/api/docs/guides/agents/running-agents)
+  [Running agents](https://developers.openai.com/api/docs/guides/agents/running-agents.md)
 
 See how interruptions and resumptions fit into the runtime loop.
 
 
-  [Results and state](https://developers.openai.com/api/docs/guides/agents/results)
+  [Results and state](https://developers.openai.com/api/docs/guides/agents/results.md)
 
 Learn which result surfaces paused runs return to your application.
 
 
-  [Using tools](https://developers.openai.com/api/docs/guides/tools#usage-in-the-agents-sdk)
+  [Using tools](https://developers.openai.com/api/docs/guides/tools.md#usage-in-the-agents-sdk)
 
 Decide which tool surfaces need validation or approval before side effects happen.

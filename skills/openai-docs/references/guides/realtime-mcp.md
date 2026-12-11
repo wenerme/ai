@@ -2,7 +2,7 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-You can attach tools to a Realtime session so the model can look up data, take actions, or call services during a live conversation. Tool configuration uses the same event surface whether your client is using a [WebRTC data channel](https://developers.openai.com/api/docs/guides/voice-webrtc?api=realtime) or a [WebSocket](https://developers.openai.com/api/docs/guides/voice-websockets?api=realtime).
+You can attach tools to a Realtime session so the model can look up data, take actions, or call services during a live conversation. Tool configuration uses the same event surface whether your client is using a [WebRTC data channel](https://developers.openai.com/api/docs/guides/voice-webrtc.md?api=realtime) or a [WebSocket](https://developers.openai.com/api/docs/guides/voice-websockets.md?api=realtime).
 
 Use function tools when your application should execute the tool and return the result. Use MCP tools when the Realtime API should connect to a remote tool server for you.
 
@@ -374,7 +374,7 @@ connection.response.create(output_modalities: [:text], tool_choice: :none)
 ```
 
 
-For a full event-by-event walkthrough of function calling, see [Managing conversations](https://developers.openai.com/api/docs/guides/realtime-conversations#function-calling).
+For a full event-by-event walkthrough of function calling, see [Managing conversations](https://developers.openai.com/api/docs/guides/realtime-conversations.md#function-calling).
 
 ## Configure an MCP tool
 
@@ -543,7 +543,7 @@ connection.session.update(
 `connector_id` is deprecated for models released after September 1,
   2026. Use `server_url` to connect to a remote MCP server, or 
   `tunnel_id` to connect to a local MCP server through 
-  [Secure MCP Tunnel](https://developers.openai.com/api/docs/guides/secure-mcp-tunnels). Existing
+  [Secure MCP Tunnel](https://developers.openai.com/api/docs/guides/secure-mcp-tunnels.md). Existing
   models retain connector support. The example below uses
   `gpt-realtime-1.5`, which predates the cutoff.
 

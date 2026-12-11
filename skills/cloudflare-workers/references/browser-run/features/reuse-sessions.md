@@ -118,7 +118,7 @@ export default defineConfig({
   	name: "browser-worker",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-08",
+  	compatibilityDate: "2026-12-11",
   	compatibilityFlags: ["nodejs_compat"],
   	env: {
   		MYBROWSER: bindings.browser(),
@@ -136,7 +136,7 @@ Wrangler
 	"main": "src/index.ts",
 	"upload_source_maps": true,
 	// Set this to today's date
-	"compatibility_date": "2026-12-08",
+	"compatibility_date": "2026-12-11",
 	"compatibility_flags": ["nodejs_compat"],
 	"browser": {
 		"binding": "MYBROWSER",
@@ -150,7 +150,7 @@ name = "browser-worker"
 main = "src/index.ts"
 upload_source_maps = true
 # Set this to today's date
-compatibility_date = "2026-12-08"
+compatibility_date = "2026-12-11"
 compatibility_flags = [ "nodejs_compat" ]
 
 [browser]
@@ -206,25 +206,27 @@ export default {
 			launched = true;
 		}
 
-		const sessionId = browser.sessionId();
-		const context = await browser.createBrowserContext();
-
 		try {
-			const page = await context.newPage();
-			const response = await page.goto(reqUrl);
-			const html = await response.text();
+			const sessionId = browser.sessionId();
+			const context = await browser.createBrowserContext();
+			try {
+				const page = await context.newPage();
+				const response = await page.goto(reqUrl);
+				const html = await response.text();
 
-			return new Response(
-				`${launched ? "Launched" : "Connected to"} ${sessionId} \n-----\n` +
-					html,
-				{
-					headers: {
-						"content-type": "text/plain",
+				return new Response(
+					`${launched ? "Launched" : "Connected to"} ${sessionId} \n-----\n` +
+						html,
+					{
+						headers: {
+							"content-type": "text/plain",
+						},
 					},
-				},
-			);
+				);
+			} finally {
+				await context.close();
+			}
 		} finally {
-			await context.close();
 			await browser.disconnect();
 		}
 	},
@@ -304,25 +306,27 @@ export default {
 			launched = true;
 		}
 
-		const sessionId = browser.sessionId();
-		const context = await browser.createBrowserContext();
-
 		try {
-			const page = await context.newPage();
-			const response = await page.goto(reqUrl);
-			const html = await response!.text();
+			const sessionId = browser.sessionId();
+			const context = await browser.createBrowserContext();
+			try {
+				const page = await context.newPage();
+				const response = await page.goto(reqUrl);
+				const html = await response!.text();
 
-			return new Response(
-				`${launched ? "Launched" : "Connected to"} ${sessionId} \n-----\n` +
-					html,
-				{
-					headers: {
-						"content-type": "text/plain",
+				return new Response(
+					`${launched ? "Launched" : "Connected to"} ${sessionId} \n-----\n` +
+						html,
+					{
+						headers: {
+							"content-type": "text/plain",
+						},
 					},
-				},
-			);
+				);
+			} finally {
+				await context.close();
+			}
 		} finally {
-			await context.close();
 			await browser.disconnect();
 		}
 	},
@@ -355,7 +359,7 @@ export default {
 };
 ```
 
-Do not call `browser.close()` when other clients share the session. This method terminates the browser and disconnects every client. Browser contexts isolate request state, but they do not coordinate browser-wide operations.
+Do not call `browser.close()` when other clients share the session. This method terminates the browser and disconnects every client. Browser contexts isolate request state, but they do not coordinate browser-wide operations. Refer to [Disconnect or close a session](#disconnect-or-close-a-session) for the differences between `disconnect()` and `close()`.
 
 Besides `puppeteer.sessions()`, Puppeteer provides other [session management methods](https://developers.cloudflare.com/browser-run/puppeteer/#session-management).
 
@@ -419,6 +423,80 @@ Then open:
 https://<YOUR_WORKER>.<YOUR_SUBDOMAIN>.workers.dev/?url=https://example.com
 ```
 
+## Disconnect or close a session
+
+When reusing sessions in `@cloudflare/puppeteer`, call `await browser.disconnect()` in a `finally` block to release your client's WebSocket without ending the shared session.
+
+The following table compares `browser.disconnect()` and `browser.close()` in Puppeteer:
+
+| Method | Client CDP WebSocket | Remote browser session | When to use |
+| --- | --- | --- | --- |
+| `await browser.disconnect()` | Closes only your client's connection | Stays open for reuse | You or another client still need the session. |
+| `await browser.close()` | Disconnects all clients when the browser closes | Ends the session | No client needs the session anymore. |
+
+A session still counts toward your [concurrent browser limit](https://developers.cloudflare.com/browser-run/limits/) and browser time until Browser Run records that it has ended. If no one closes the session, the browser can stay open until the `keep_alive` inactivity timeout expires.
+
+Playwright behavior
+
+In `@cloudflare/playwright`, `await browser.close()` disconnects only your client if you used `connect()`. If you used `launch()`, it ends the session. To explicitly end a session by ID, use the Browser Run binding's [`closeSession(sessionId)`](https://developers.cloudflare.com/browser-run/reference/browser-binding-api/). For an example, refer to [Playwright session reuse](https://developers.cloudflare.com/browser-run/playwright/#session-reuse).
+
+## Troubleshooting `connect()` failures
+
+### Puppeteer and Playwright bindings
+
+When Browser Run rejects the WebSocket upgrade, `puppeteer.connect()` and `playwright.connect()` report the HTTP status and response text in the error message. The error does not expose separate `status` or `headers` properties. Log the session ID and the message:
+
+```js
+import puppeteer from "@cloudflare/puppeteer";
+
+async function connectWithDiagnostics(binding, sessionId) {
+	try {
+		return await puppeteer.connect(binding, sessionId);
+	} catch (error) {
+		console.error("Failed to connect to browser session", {
+			sessionId,
+			message: error instanceof Error ? error.message : String(error),
+		});
+		throw error;
+	}
+}
+```
+
+```ts
+import puppeteer, { type BrowserWorker } from "@cloudflare/puppeteer";
+
+async function connectWithDiagnostics(
+	binding: BrowserWorker,
+	sessionId: string,
+) {
+	try {
+		return await puppeteer.connect(binding, sessionId);
+	} catch (error) {
+		console.error("Failed to connect to browser session", {
+			sessionId,
+			message: error instanceof Error ? error.message : String(error),
+		});
+		throw error;
+	}
+}
+```
+
+### Direct CDP WebSocket connections
+
+If your WebSocket client exposes the failed upgrade response, log the session ID, HTTP status, and `cf-ray` and `Retry-After` headers when present. For example, the Node.js `ws` library exposes the response through its [`unexpected-response` event ↗︎](https://github.com/websockets/ws/blob/master/doc/ws.md#event-unexpected-response). The `cf-ray` value helps Cloudflare Support trace the request.
+
+| HTTP status | What it means | What to do |
+| --- | --- | --- |
+| `401` or `403` | Authentication or authorization failed. | Before retrying, check your bearer token, the account ID in the URL, and the token's `Browser Rendering - Edit` permission for that account. |
+| `404` | No matching session exists in the account. | Check the session ID and account ID, then look up your active sessions. |
+| `410` | The session cannot accept a connection. | Try a different active session. |
+| `429` | The service limited the request rate. | Wait for `Retry-After` if present. Otherwise, retry the same session with bounded exponential backoff. |
+| `5xx` | A server error prevented the connection. | Retry the same session with bounded exponential backoff. |
+
+Connecting to an existing session does not acquire a browser. Launch a new browser only if you have no suitable active session. Check the [acquisition limits](https://developers.cloudflare.com/browser-run/limits/#error-429-too-many-requests) before launching.
+
+To inspect why a session closed before you could reconnect, call [`puppeteer.history()`](https://developers.cloudflare.com/browser-run/puppeteer/#list-recent-sessions) or review [Browser close reasons](https://developers.cloudflare.com/browser-run/reference/browser-close-reasons/).
+
 Was this helpful?
 
 YesNo
@@ -428,5 +506,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/browser-run/features/reuse-sessions/#page","headline":"Reuse sessions","description":"Improve Browser Run performance by reconnecting to existing browser sessions instead of launching new instances.","url":"https://developers.cloudflare.com/browser-run/features/reuse-sessions/","inLanguage":"en","image":"https://developers.cloudflare.com/browser-run/features/reuse-sessions/og.png?v=bfde937836ca8543","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/browser-run/features/reuse-sessions/#page","headline":"Reuse sessions","description":"Improve Browser Run performance by reconnecting to existing browser sessions instead of launching new instances.","url":"https://developers.cloudflare.com/browser-run/features/reuse-sessions/","inLanguage":"en","image":"https://developers.cloudflare.com/browser-run/features/reuse-sessions/og.png?v=bfde937836ca8543","dateModified":"2026-12-10","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

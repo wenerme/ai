@@ -4,9 +4,9 @@
 
 This guide follows Oracle's beta Python example and uses **application-managed provisioning**: your application creates and deletes both the Agents API session and the OCI sandbox.
 
-See the [application-managed example](https://github.com/openai/openai-cookbook/tree/main/examples/agents_api/sandboxes/application_managed/oci) in the OpenAI Cookbook.
+See the [application-managed example](https://github.com/openai/openai-cookbook/tree/main/examples/agents_api/sandboxes/oci/application_managed) in the OpenAI Cookbook.
 
-See [Sandbox lifecycle](https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle) for the provisioning modes and connection behavior.
+See [Sandbox lifecycle](https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle.md) for the provisioning modes and connection behavior.
 
 OCI GenAI Sandboxes are in beta. Contact your Oracle account manager to
   request access for your account.
@@ -22,7 +22,7 @@ allow group <group-name> to manage generative-ai-project in compartment <compart
 
 Use a sandbox runtime with Node.js and `npm`. Oracle's example requests `python-3.11` by default; choose a compatible custom runtime if it doesn't include `npm`.
 
-If your project restricts outbound traffic, allow HTTPS to `registry.npmjs.org` to install Codex, HTTPS to `api.openai.com`, and secure WebSocket connections to `codex-cloud-environments.chatgpt.com`. See [executor network access](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted#network-access).
+If your project restricts outbound traffic, allow HTTPS to `registry.npmjs.org` to install Codex, HTTPS to `api.openai.com`, and secure WebSocket connections to `codex-cloud-environments.chatgpt.com`. See [executor network access](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted.md#network-access).
 
 ## 1. Install the OCI CLI and beta SDK
 
@@ -58,7 +58,7 @@ export OPENAI_API_KEY="..."
 export OPENAI_EXECUTOR_API_KEY="..."
 ```
 
-Use `OPENAI_API_KEY` for application requests. Set `OPENAI_EXECUTOR_API_KEY` to an [environment key](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted#authentication), and pass only that key into the sandbox as `CODEX_API_KEY`.
+Use `OPENAI_API_KEY` for application requests. Set `OPENAI_EXECUTOR_API_KEY` to an [environment key](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted.md#authentication), and pass only that key into the sandbox as `CODEX_API_KEY`.
 
 Oracle's example reads the `Sandbox` profile and uses `us-chicago-1`. To override its defaults:
 
@@ -80,14 +80,14 @@ When configuring your own application, use the profile's security token and priv
 
 ## 3. Run an application-managed session
 
-Use the [self-hosted connection guide](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted) for the Agents API requests and executor startup command. Follow the same flow as Oracle's example:
+Use the [self-hosted connection guide](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted.md) for the Agents API requests and executor startup command. Follow the same flow as Oracle's example:
 
 1. Create a self-hosted Agents API session with `/workspace` as its working directory. Save the session ID and environment ID.
 2. Create an OCI GenAI Sandbox and wait for it to reach `RUNNING`.
 3. Install Codex and write `/workspace/brief.txt` into the sandbox.
 4. Start `codex exec-server` using the session's environment ID and the environment key.
 5. Open the session event stream, then send input asking the agent to turn `brief.txt` into a migration plan. Wait for completion and read the generated `/workspace/plan.md`.
-6. Stop and delete the OCI sandbox, then [delete the Agents API session](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage#delete-a-session). Attempt both cleanup operations even if one fails.
+6. Stop and delete the OCI sandbox, then [delete the Agents API session](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage.md#delete-a-session). Attempt both cleanup operations even if one fails.
 
 Keep both resources alive for follow-up turns and retrieve files before deleting the sandbox. Use the beta SDK version specified by Oracle; preview releases may rename sandbox APIs.
 

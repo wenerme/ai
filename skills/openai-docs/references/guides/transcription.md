@@ -17,7 +17,7 @@ Transcription converts speech into text. Choose a workflow based on whether your
   <tbody>
     <tr>
       <td>
-        [File transcription](https://developers.openai.com/api/docs/guides/speech-to-text)
+        [File transcription](https://developers.openai.com/api/docs/guides/speech-to-text.md)
       </td>
       <td>
         You have a completed recording or a bounded audio request. Upload the
@@ -30,7 +30,7 @@ Transcription converts speech into text. Choose a workflow based on whether your
     </tr>
     <tr>
       <td>
-        [Realtime transcription](https://developers.openai.com/api/docs/guides/realtime-transcription)
+        [Realtime transcription](https://developers.openai.com/api/docs/guides/realtime-transcription.md)
       </td>
       <td>
         You have a microphone, call, or other live audio stream and need text as
@@ -51,8 +51,8 @@ Start with the recommended model for your workflow:
 
 | If you need                                 | Use                                                                                                                  |
 | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| Detected input languages                    | `gpt-transcribe` with [file transcription](https://developers.openai.com/api/docs/guides/speech-to-text).                                         |
-| Committed-turn transcription over WebSocket | `gpt-transcribe` with [realtime transcription](https://developers.openai.com/api/docs/guides/realtime-transcription#transcribe-a-committed-turn). |
+| Detected input languages                    | `gpt-transcribe` with [file transcription](https://developers.openai.com/api/docs/guides/speech-to-text.md).                                         |
+| Committed-turn transcription over WebSocket | `gpt-transcribe` with [realtime transcription](https://developers.openai.com/api/docs/guides/realtime-transcription.md#transcribe-a-committed-turn). |
 
 Existing integrations can also use [`gpt-realtime-whisper`](https://developers.openai.com/api/docs/models/gpt-realtime-whisper) where supported. It isn't the recommended starting model for a new transcription integration.
 
@@ -61,7 +61,7 @@ Existing integrations can also use [`gpt-realtime-whisper`](https://developers.o
 `whisper-1`, `gpt-4o-transcribe`, `gpt-4o-mini-transcribe`,
   `gpt-4o-transcribe-diarize`, and `/v1/audio/translations` are deprecated and
   will shut down on **February 26, 2027**. See the [deprecation
-  notice](https://developers.openai.com/api/docs/deprecations#2026-08-26-transcription-models). For new
+  notice](https://developers.openai.com/api/docs/deprecations.md#2026-08-26-transcription-models). For new
   integrations, use the recommended file or realtime transcription workflow
   above.
 
@@ -69,13 +69,13 @@ Existing integrations can use the workflows in these specialized examples until 
 
 | If you need                                       | Use                                                                                                         |
 | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| Speaker-labeled transcripts                       | `gpt-4o-transcribe-diarize` with [file transcription](https://developers.openai.com/api/docs/guides/speech-to-text#speaker-diarization). |
-| Word timestamps or `srt` and `vtt` subtitles      | `whisper-1` with [file transcription](https://developers.openai.com/api/docs/guides/speech-to-text#timestamps).                          |
-| Translation of a completed recording into English | `whisper-1` with the [audio translations endpoint](https://developers.openai.com/api/docs/guides/speech-to-text#translations).           |
+| Speaker-labeled transcripts                       | `gpt-4o-transcribe-diarize` with [file transcription](https://developers.openai.com/api/docs/guides/speech-to-text.md#speaker-diarization). |
+| Word timestamps or `srt` and `vtt` subtitles      | `whisper-1` with [file transcription](https://developers.openai.com/api/docs/guides/speech-to-text.md#timestamps).                          |
+| Translation of a completed recording into English | `whisper-1` with the [audio translations endpoint](https://developers.openai.com/api/docs/guides/speech-to-text.md#translations).           |
 
-For translation, migrate to [Realtime translation](https://developers.openai.com/api/docs/guides/realtime-translation). It uses a translation session and a different endpoint instead of the file-upload workflow used by `/v1/audio/translations`.
+For translation, migrate to [Realtime translation](https://developers.openai.com/api/docs/guides/realtime-translation.md). It uses a translation session and a different endpoint instead of the file-upload workflow used by `/v1/audio/translations`.
 
-See [transcription pricing](https://developers.openai.com/api/docs/pricing#transcription-and-speech) and test the recommended path with representative audio before moving production traffic.
+See [transcription pricing](https://developers.openai.com/api/docs/pricing.md#transcription-and-speech) and test the recommended path with representative audio before moving production traffic.
 
 ## Improve transcription quality
 
@@ -104,5 +104,5 @@ Track errors that matter to the application instead of relying only on word erro
 
 ## Next steps
 
-- [File transcription](https://developers.openai.com/api/docs/guides/speech-to-text).
-- [Realtime transcription](https://developers.openai.com/api/docs/guides/realtime-transcription).
+- [File transcription](https://developers.openai.com/api/docs/guides/speech-to-text.md).
+- [Realtime transcription](https://developers.openai.com/api/docs/guides/realtime-transcription.md).

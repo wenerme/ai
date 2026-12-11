@@ -12,7 +12,7 @@ After the workflow shape is clear, the next questions are which external surface
 | Connect local or private MCP servers from your runtime    | SDK-managed MCP servers over stdio or streamable HTTP | Your runtime owns the connection, approvals, and network boundaries |
 | Debug prompts, tools, handoffs, or approvals              | Built-in tracing                                      | Traces show the end-to-end record before you formalize evals        |
 
-Tool capability semantics still live in [Using tools](https://developers.openai.com/api/docs/guides/tools). This page focuses on the SDK-specific MCP wiring and observability loop.
+Tool capability semantics still live in [Using tools](https://developers.openai.com/api/docs/guides/tools.md). This page focuses on the SDK-specific MCP wiring and observability loop.
 
 ## MCP
 
@@ -20,7 +20,7 @@ Use hosted MCP tools when the remote server should run through the model surface
 
 Attach a hosted MCP server
 
-```javascript
+```typescript
 import { Agent, hostedMcpTool } from "@openai/agents";
 
 const agent = new Agent({
@@ -59,7 +59,7 @@ Use local transports when your application should connect to the MCP server dire
 
 Connect a local MCP server
 
-```javascript
+```typescript
 import { Agent, MCPServerStdio, run } from "@openai/agents";
 
 const server = new MCPServerStdio({
@@ -122,7 +122,7 @@ The practical split is:
 - Use **hosted MCP** for public remote servers that fit the platform trust model.
 - Use **local or private MCP** when your runtime should own connectivity, filtering, or approvals.
 
-For the platform-wide concept, trust model, and product support story, keep [MCP servers](https://developers.openai.com/api/docs/guides/tools-connectors-mcp) as the canonical reference.
+For the platform-wide concept, trust model, and product support story, keep [MCP servers](https://developers.openai.com/api/docs/guides/tools-connectors-mcp.md) as the canonical reference.
 
 ## Tracing
 
@@ -140,7 +140,7 @@ If you need less tracing, use the SDK-level or per-run tracing controls rather t
 
 Wrap multiple runs in one trace
 
-```javascript
+```typescript
 import { Agent, run, withTrace } from "@openai/agents";
 
 const agent = new Agent({
@@ -186,7 +186,7 @@ if __name__ == "__main__":
 Use traces for two jobs:
 
 - Debug one workflow run and understand what happened.
-- Feed higher-signal examples into [agent workflow evaluation](https://developers.openai.com/api/docs/guides/agent-evals) once you are ready to score behavior systematically.
+- Feed higher-signal examples into [agent workflow evaluation](https://developers.openai.com/api/docs/guides/agent-evals.md) once you are ready to score behavior systematically.
 
 ## Next steps
 
@@ -194,16 +194,16 @@ Once the external surfaces are wired in, continue with the guide that covers cap
 
 
 
-  [Using tools](https://developers.openai.com/api/docs/guides/tools#usage-in-the-agents-sdk)
+  [Using tools](https://developers.openai.com/api/docs/guides/tools.md#usage-in-the-agents-sdk)
 
 See how hosted tools, function tools, and agents-as-tools fit beside MCP.
 
 
-  [Guardrails and human review](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals)
+  [Guardrails and human review](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals.md)
 
 Add approval or validation boundaries around sensitive capabilities.
 
 
-  [Agent workflow evaluation](https://developers.openai.com/api/docs/guides/agent-evals)
+  [Agent workflow evaluation](https://developers.openai.com/api/docs/guides/agent-evals.md)
 
 Move from one-off traces into repeatable grading once behavior stabilizes.

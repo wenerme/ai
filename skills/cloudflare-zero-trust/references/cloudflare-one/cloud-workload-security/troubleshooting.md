@@ -61,7 +61,7 @@ If the operating system cannot execute the command, check that the package is co
 
 ### Verify the fix
 
-Start the proxy with `cws-proxy --config config.yaml`. Wait for `remote_config_loaded` and `action_mapper_loaded`, then retry your client request. If configuration loading fails, follow [Proxy cannot load the deployment](https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/troubleshooting/#proxy-cannot-load-the-deployment).
+Start the proxy with `cws-proxy --config config.yaml`. Wait for `proxy_ready`, then retry your client request. On versions earlier than 0.3.0, check for `remote_config_loaded` and `action_mapper_loaded` instead. If configuration loading fails, follow [Proxy cannot load the deployment](https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/troubleshooting/#proxy-cannot-load-the-deployment).
 
 ## Proxy cannot load the deployment
 
@@ -256,7 +256,7 @@ You save a policy, policy set, or deployment change, but subsequent requests beh
 
 Confirm that the running proxy uses the account and deployment you edited. Allow the interval configured in `cws.api_poll_interval_secs` before testing again. Its minimum is `30` seconds.
 
-Look for `polling_remote_config` and any fetch or prepare failure. `remote_config_updated` is not emitted for every applied policy change. Verify changes through subsequent request decisions and evaluated policies.
+Starting in `cws-proxy` 0.3.0, look for `remote_config_poll_completed`. A status of `updated` means the proxy applied the configuration it fetched. A status of `not_modified` means the proxy already has the current configuration. Check for fetch or prepare failures and verify changes through subsequent request decisions and evaluated policies.
 
 #### Refresh fails and the proxy retains its previous configuration
 
@@ -342,18 +342,22 @@ The configuration in Get started uses JSON logging at `INFO`. Read records from 
 
 If you run the systemd service from the `cws-proxy` package, version 0.2.0 or later, read records from `/var/log/cws-proxy/cws-proxy.log`. Refer to [Package service logs](https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/configuration/#package-service-logs).
 
-For evaluated HTTP requests, inspect these events and fields:
+To check proxy status or investigate a request, inspect these events and fields:
 
 | Event or field | What it tells you |
 | --- | --- |
 | `remote_config_loaded` | Deployment configuration loaded at startup. |
 | `action_mapper_loaded` | Application data loaded at startup. |
+| `proxy_ready` | The proxy is listening and ready to serve requests (0.3.0 or later). |
+| `remote_config_poll_completed` | The configuration poll succeeded (0.3.0 or later). The `status` field is `updated` or `not_modified`. |
 | `request.outcome` | CWS allowed or denied the evaluated request. An allowed decision does not guarantee provider success. |
 | `request.outcome_reason` | Reason for a denied request, when present. |
 | `request.policy_sets` | JSON-encoded audit of matching policy sets and evaluated policies, including `enforce` and each policy's decision. |
 | `request.evaluation_result` | Evaluation result, when available. Use the per-policy audit to understand which policy controlled the outcome. |
 | `response` | Response record containing `status` and, for a provider response, `upstream_status`. |
 | `request.context` | Redacted policy input for diagnosis. It can be truncated and is not a complete copy of policy input. |
+
+Starting in `cws-proxy` 0.3.0, `request.policy_sets` includes configured tags for matching policy sets and workloads. The `tags` field on each evaluated policy is a key/value object instead of an array of strings. Update any log parser that expects an array at `request.policy_sets[].policies[].tags`.
 
 JSON-encoded log values can be truncated. A truncated audit is not a complete policy list. CONNECT denials and failures before policy evaluation can have their own events. The absence of a normal request record does not, by itself, prove that the client bypassed the proxy.
 
@@ -400,5 +404,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/troubleshooting/#page","headline":"Troubleshooting","description":"Diagnose Cloud Workload Security proxy startup, client connections, configuration refresh, and unexpected policy decisions.","url":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/troubleshooting/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/troubleshooting/og.png?v=c6fad8bb279af90e","dateModified":"2026-12-03","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/troubleshooting/#page","headline":"Troubleshooting","description":"Diagnose Cloud Workload Security proxy startup, client connections, configuration refresh, and unexpected policy decisions.","url":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/troubleshooting/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/troubleshooting/og.png?v=c6fad8bb279af90e","dateModified":"2026-12-11","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

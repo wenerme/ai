@@ -26,7 +26,7 @@ An agent that answers questions or uses tools to access external services may no
 
 Your application sends input to a session. The harness calls the model, uses the configured tools, and returns results. OpenAI maintains the session for later work.
 
-The harness can call remote MCP tools directly. For [function tools](https://developers.openai.com/api/docs/guides/agents-api/tools/functions), your code receives each call, runs the function, and returns its result.
+The harness can call remote MCP tools directly. For [function tools](https://developers.openai.com/api/docs/guides/agents-api/tools/functions.md), your code receives each call, runs the function, and returns its result.
 
 Without an environment, the built-in Bash and apply-patch tools, workspace files, and executor MCPs are unavailable.
 
@@ -70,7 +70,7 @@ You configure the packages, files, and network access the agent needs. The harne
 
 The dashed arrow applies only when you manage the environment yourself, as described below.
 
-See [OpenAI-hosted environments](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted) for configuration options.
+See [OpenAI-hosted environments](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted.md) for configuration options.
 
 ## Connect your own environment
 
@@ -97,7 +97,7 @@ You own provisioning, reconnection, shutdown, and any files you need to preserve
 
 Before stopping compute, coordinate incoming work and confirm that no execution is pending.
 
-See [Connect a sandbox](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted) and [Sandbox lifecycle](https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle) for setup and shutdown requirements.
+See [Connect a sandbox](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted.md) and [Sandbox lifecycle](https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle.md) for setup and shutdown requirements.
 
 ## Receive progress and results
 
@@ -108,4 +108,4 @@ With any environment choice, you can use either or both of these:
 
 Function tools need a handler that receives calls and returns results. If that handler is unavailable, the agent can remain waiting for a result. Failures in your event or lifecycle handlers can also interrupt progress updates or environment management.
 
-See [Session events](https://developers.openai.com/api/docs/guides/agents-api/sessions) and [Webhooks](https://developers.openai.com/api/docs/guides/agents-api/sessions/webhooks) for integration details.
+See [Session events](https://developers.openai.com/api/docs/guides/agents-api/sessions.md) and [Webhooks](https://developers.openai.com/api/docs/guides/agents-api/sessions/webhooks.md) for integration details.

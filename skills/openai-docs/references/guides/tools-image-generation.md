@@ -7,10 +7,10 @@ The image generation tool generates images from a text prompt and optional input
 Set the `image_generation` tool's `model` to `gpt-image-2.5-sunburst` for precise editing, or `gpt-image-2.5-flare` for fast, high-quality image generation. Use a supported mainline model in the top-level Responses `model` field.
 
 `gpt-image-1` was shut down on October 23, 2026. See the [deprecation
-  notice](https://developers.openai.com/api/docs/deprecations#2026-04-22-legacy-gpt-model-snapshots) for migration details.
+  notice](https://developers.openai.com/api/docs/deprecations.md#2026-04-22-legacy-gpt-model-snapshots) for migration details.
 
 To learn more about image generation, refer to our dedicated [image generation
-guide](https://developers.openai.com/api/docs/guides/image-generation?api=responses).
+guide](https://developers.openai.com/api/docs/guides/image-generation.md?api=responses).
 
 ## Usage
 
@@ -21,7 +21,7 @@ The `image_generation_call` tool call result will include a base64-encoded image
 If your application serves individual end users, include a stable,
 privacy-preserving `safety_identifier` on each top-level Responses request,
 including later edits. It is a request parameter, not an `image_generation`
-tool option. See [image safety identifiers](https://developers.openai.com/api/docs/guides/image-generation#safety-identifiers)
+tool option. See [image safety identifiers](https://developers.openai.com/api/docs/guides/image-generation.md#safety-identifiers)
 for guidance on both image APIs.
 
 Generate an image
@@ -197,7 +197,7 @@ File.binwrite("otter.png", Base64.strict_decode64(encoded_image))
 ```
 
 
-You can [provide input images](https://developers.openai.com/api/docs/guides/image-generation?image-generation-model=gpt-image#edit-images) using file IDs or base64 data.
+You can [provide input images](https://developers.openai.com/api/docs/guides/image-generation.md?image-generation-model=gpt-image#edit-images) using file IDs or base64 data.
 
 To force the image generation tool call, you can set the parameter `tool_choice` to `{"type": "image_generation"}`.
 
@@ -216,9 +216,9 @@ You can configure the following output options as parameters for the [image gene
 
 For `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, `quality` also accepts `xhigh` and `max`. These values are not supported by earlier GPT Image models. The default quality remains `auto`.
 
-`gpt-image-2` supports flexible `size` values that meet its [resolution constraints](https://developers.openai.com/api/docs/guides/image-generation#earlier-gpt-image-models). Transparent backgrounds are available in preview; set `background: "transparent"` to request one. Use `png` (the default) or `webp`; `jpeg` isn't supported with transparent backgrounds.
+`gpt-image-2` supports flexible `size` values that meet its [resolution constraints](https://developers.openai.com/api/docs/guides/image-generation.md#earlier-gpt-image-models). Transparent backgrounds are available in preview; set `background: "transparent"` to request one. Use `png` (the default) or `webp`; `jpeg` isn't supported with transparent backgrounds.
 
-For more details on available options, refer to the [image generation guide](https://developers.openai.com/api/docs/guides/image-generation#customize-image-output).
+For more details on available options, refer to the [image generation guide](https://developers.openai.com/api/docs/guides/image-generation.md#customize-image-output).
 
 When using the Responses API image generation tool, supported GPT Image models can choose whether to generate a new image or edit one already in the conversation. The optional `action` parameter controls this behavior: keep `action` set to `auto` so the model chooses whether to generate or edit, or set it to `generate` or `edit` to force that behavior. If not specified, the default is `auto`.
 
@@ -1185,4 +1185,4 @@ The following non-deprecated models have documented support for the image genera
 - [`gpt-6.2-astra`](https://developers.openai.com/api/docs/models/gpt-6.2-astra)
 - [`gpt-6.2-sol`](https://developers.openai.com/api/docs/models/gpt-6.2-sol)
 
-For model availability and shutdown dates, see [Deprecations](https://developers.openai.com/api/docs/deprecations).
+For model availability and shutdown dates, see [Deprecations](https://developers.openai.com/api/docs/deprecations.md).

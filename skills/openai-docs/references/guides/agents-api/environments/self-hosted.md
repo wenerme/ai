@@ -2,14 +2,14 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-Connect your own environment when you want more control over the agent's environment or want to use compute you trust. The environment can be a laptop, a container, or a remote sandbox. To have OpenAI provision the environment, use an [OpenAI-hosted sandbox](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted).
+Connect your own environment when you want more control over the agent's environment or want to use compute you trust. The environment can be a laptop, a container, or a remote sandbox. To have OpenAI provision the environment, use an [OpenAI-hosted sandbox](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted.md).
 
 
 
 
 ## How the connection works
 
-OpenAI runs the [agent harness](https://developers.openai.com/api/docs/guides/agents-api/architecture#the-pieces). You run `codex exec-server`, the executor, inside your environment. It runs shell commands, reads and writes files, and uses local MCP servers at the harness's request.
+OpenAI runs the [agent harness](https://developers.openai.com/api/docs/guides/agents-api/architecture.md#the-pieces). You run `codex exec-server`, the executor, inside your environment. It runs shell commands, reads and writes files, and uses local MCP servers at the harness's request.
 
 The executor registers with the API using an environment ID and a restricted API key. It then connects over WebSocket to receive commands and return results. All connections are outbound. The executor reconnects if the connection drops.
 
@@ -35,7 +35,7 @@ The executor registers with the API using an environment ID and a restricted API
 
 Prepare the files and dependencies your agent needs. Isolate environments by user or workload. Agents that share an environment can access the same files, credentials, and other resources.
 
-To enable automatic review with `review: "auto_review"`, run the standard executor in a container that supports sandboxing and permits Codex to create a sandbox. Automatic review applies a permission profile with a workspace-write baseline and restricted network access. Check the [automatic review prerequisites](https://developers.openai.com/api/docs/guides/agents-api/sessions/approvals#prepare-the-execution-environment) before enabling it.
+To enable automatic review with `review: "auto_review"`, run the standard executor in a container that supports sandboxing and permits Codex to create a sandbox. Automatic review applies a permission profile with a workspace-write baseline and restricted network access. Check the [automatic review prerequisites](https://developers.openai.com/api/docs/guides/agents-api/sessions/approvals.md#prepare-the-execution-environment) before enabling it.
 
 Create the working directory and install the Codex CLI inside the environment. This example uses `/workspace`:
 
@@ -180,16 +180,16 @@ puts result
 ```
 
 
-Store `session.id` with your application's conversation state. Pass `session.environment.id` and `session.environment.remote_url` to the executor. Use the remote URL unchanged, including when reconnecting. See [Configuring Agents](https://developers.openai.com/api/docs/guides/agents-api/configuration#reuse-an-agent-across-sessions) to use a stored agent.
+Store `session.id` with your application's conversation state. Pass `session.environment.id` and `session.environment.remote_url` to the executor. Use the remote URL unchanged, including when reconnecting. See [Configuring Agents](https://developers.openai.com/api/docs/guides/agents-api/configuration.md#reuse-an-agent-across-sessions) to use a stored agent.
 
 
 
 
-You can reuse your environment image, `workspace_directory`, and `capability_directories` across sessions. Each session has its own environment ID and needs its own executor. API [environment templates](https://developers.openai.com/api/docs/guides/agents-api/tools/plugins#reuse-a-hosted-plugin-setup) apply only to OpenAI-hosted environments.
+You can reuse your environment image, `workspace_directory`, and `capability_directories` across sessions. Each session has its own environment ID and needs its own executor. API [environment templates](https://developers.openai.com/api/docs/guides/agents-api/tools/plugins.md#reuse-a-hosted-plugin-setup) apply only to OpenAI-hosted environments.
 
 ## Start the executor
 
-Open the [session event stream](https://developers.openai.com/api/docs/guides/agents-api/sessions/events#consume-a-stream) from your application to receive connection events. Then run this command inside the environment with the environment key configured as `CODEX_API_KEY` above. Replace the placeholders with the environment values returned by the API:
+Open the [session event stream](https://developers.openai.com/api/docs/guides/agents-api/sessions/events.md#consume-a-stream) from your application to receive connection events. Then run this command inside the environment with the environment key configured as `CODEX_API_KEY` above. Replace the placeholders with the environment values returned by the API:
 
 ```bash
 codex exec-server \
@@ -204,7 +204,7 @@ Leave the executor running while the agent works.
 
 ## Send work and monitor the connection
 
-[Send input](https://developers.openai.com/api/docs/guides/agents-api/sessions#send-input) from your application while the event stream stays open. The agent needs both a connected environment and user input to start work.
+[Send input](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#send-input) from your application while the event stream stays open. The agent needs both a connected environment and user input to start work.
 
 The stream reports these connection states:
 
@@ -212,24 +212,24 @@ The stream reports these connection states:
 - `agent.session.environment.connected`: The environment is ready.
 - `agent.session.environment.failed`: The connection failed. Check the environment error and executor logs.
 
-Continue following the stream for the turn's outcome and output. See [Environment lifecycle](https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle) to manage startup, reconnection, and shutdown from your application or through webhooks.
+Continue following the stream for the turn's outcome and output. See [Environment lifecycle](https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle.md) to manage startup, reconnection, and shutdown from your application or through webhooks.
 
 ## Sandbox providers
 
-Choose a sandbox provider to run code and work with files. See [Sandbox lifecycle](https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle) to compare application-managed and webhook-managed provisioning.
+Choose a sandbox provider to run code and work with files. See [Sandbox lifecycle](https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle.md) to compare application-managed and webhook-managed provisioning.
 
 | Provider                          | Guide                                                                                 |
 | --------------------------------- | ------------------------------------------------------------------------------------- |
-| AWS Lambda MicroVMs               | [AWS setup](https://developers.openai.com/api/docs/guides/agents-api/environments/providers/aws)                   |
-| Blaxel                            | [Blaxel setup](https://developers.openai.com/api/docs/guides/agents-api/environments/providers/blaxel)             |
-| Cloudflare                        | [Cloudflare setup](https://developers.openai.com/api/docs/guides/agents-api/environments/providers/cloudflare)     |
-| Databricks Sandbox                | [Databricks setup](https://developers.openai.com/api/docs/guides/agents-api/environments/providers/databricks)     |
-| Daytona                           | [Daytona setup](https://developers.openai.com/api/docs/guides/agents-api/environments/providers/daytona)           |
-| DigitalOcean                      | [DigitalOcean setup](https://developers.openai.com/api/docs/guides/agents-api/environments/providers/digitalocean) |
-| E2B                               | [E2B setup](https://developers.openai.com/api/docs/guides/agents-api/environments/providers/e2b)                   |
-| Modal                             | [Modal setup](https://developers.openai.com/api/docs/guides/agents-api/environments/providers/modal)               |
-| Oracle Cloud Infrastructure (OCI) | [OCI setup](https://developers.openai.com/api/docs/guides/agents-api/environments/providers/oci)                   |
+| AWS Lambda MicroVMs               | [AWS setup](https://developers.openai.com/api/docs/guides/agents-api/environments/providers/aws.md)                   |
+| Blaxel                            | [Blaxel setup](https://developers.openai.com/api/docs/guides/agents-api/environments/providers/blaxel.md)             |
+| Cloudflare                        | [Cloudflare setup](https://developers.openai.com/api/docs/guides/agents-api/environments/providers/cloudflare.md)     |
+| Databricks Sandbox                | [Databricks setup](https://developers.openai.com/api/docs/guides/agents-api/environments/providers/databricks.md)     |
+| Daytona                           | [Daytona setup](https://developers.openai.com/api/docs/guides/agents-api/environments/providers/daytona.md)           |
+| DigitalOcean                      | [DigitalOcean setup](https://developers.openai.com/api/docs/guides/agents-api/environments/providers/digitalocean.md) |
+| E2B                               | [E2B setup](https://developers.openai.com/api/docs/guides/agents-api/environments/providers/e2b.md)                   |
+| Modal                             | [Modal setup](https://developers.openai.com/api/docs/guides/agents-api/environments/providers/modal.md)               |
+| Oracle Cloud Infrastructure (OCI) | [OCI setup](https://developers.openai.com/api/docs/guides/agents-api/environments/providers/oci.md)                   |
 | Render                            | [Render setup](https://render.com/docs/sandboxes-openai-agents-api)                   |
-| Vercel                            | [Vercel setup](https://developers.openai.com/api/docs/guides/agents-api/environments/providers/vercel)             |
+| Vercel                            | [Vercel setup](https://developers.openai.com/api/docs/guides/agents-api/environments/providers/vercel.md)             |
 
-For webhook-managed provisioning, implement a handler using [Sandbox lifecycle](https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle#start-compute-from-webhooks) and your provider's SDK or API. Keep provisioning ownership and cleanup policies explicit.
+For webhook-managed provisioning, implement a handler using [Sandbox lifecycle](https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle.md#start-compute-from-webhooks) and your provider's SDK or API. Keep provisioning ownership and cleanup policies explicit.

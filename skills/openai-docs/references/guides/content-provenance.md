@@ -204,7 +204,7 @@ If a request fails, check the HTTP status and `error.code` when available. A
 malformed, unsupported, or blocked file returns `400`; an organization without
 access receives `404`; and requests over the rate limit return `429`. Retry only
 transient failures, such as rate limits or server errors. For general guidance,
-see [API error codes](https://developers.openai.com/api/docs/guides/error-codes).
+see [API error codes](https://developers.openai.com/api/docs/guides/error-codes.md).
 
 ## Understand verification results
 
@@ -299,7 +299,7 @@ boundary. Send one file per request.
 ## Rate limits and Zero Data Retention (ZDR)
 
 The public Content Provenance API is eligible for
-[Zero Data Retention (ZDR)](https://developers.openai.com/api/docs/guides/your-data#zero-data-retention)
+[Zero Data Retention (ZDR)](https://developers.openai.com/api/docs/guides/your-data.md#zero-data-retention)
 when you verify images or audio at default rate limits.
 
 Strict rate limits help protect the API against misuse. Organizations can
@@ -310,7 +310,7 @@ Access with higher rate limits is ineligible for ZDR.
 
 If the API returns `429 rate_limit_exceeded`, reduce your request rate and
 honor the `Retry-After` header when present. See
-[rate limits](https://developers.openai.com/api/docs/guides/rate-limits) for general retry guidance.
+[rate limits](https://developers.openai.com/api/docs/guides/rate-limits.md) for general retry guidance.
 
 ## Use verification results responsibly
 
@@ -335,4 +335,4 @@ Using the Content Provenance API is subject to the
 [OpenAI Services Agreement](https://openai.com/policies/services-agreement/).
 
 For information about platform-wide monitoring and retention settings, see
-[data controls](https://developers.openai.com/api/docs/guides/your-data).
+[data controls](https://developers.openai.com/api/docs/guides/your-data.md).

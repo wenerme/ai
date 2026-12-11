@@ -8,7 +8,7 @@ In this tutorial, you'll build an automated meeting minutes generator. The appli
 
 This tutorial assumes familiarity with one of the supported languages and an [OpenAI API key](https://platform.openai.com/settings/organization/api-keys). You can use the short smoke-test audio file or your own recording of up to 25 MB.
 
-Install the [OpenAI SDK](https://developers.openai.com/api/docs/libraries) and a DOCX library for your language:
+Install the [OpenAI SDK](https://developers.openai.com/api/docs/libraries.md) and a DOCX library for your language:
 
 - JavaScript: [`docx`](https://docx.js.org/)
 - Python: [`python-docx`](https://python-docx.readthedocs.io/en/latest/)
@@ -208,7 +208,7 @@ The helper accepts a local audio path, opens the file with the language's standa
 
 ## Summarizing and analyzing the transcript with a GPT model
 
-Pass the transcript to a GPT model through the [Chat Completions API](https://developers.openai.com/api/reference/resources/chat). This tutorial demonstrates the still-supported Chat Completions path for existing integrations. For new projects, use the [Responses API](https://developers.openai.com/api/docs/guides/migrate-to-responses) and start with [`gpt-6.2-astra`](https://developers.openai.com/api/docs/models/gpt-6.2-astra). The snippets below use a tested model to generate a summary, extract key points and action items, and analyze sentiment.
+Pass the transcript to a GPT model through the [Chat Completions API](https://developers.openai.com/api/reference/resources/chat). This tutorial demonstrates the still-supported Chat Completions path for existing integrations. For new projects, use the [Responses API](https://developers.openai.com/api/docs/guides/migrate-to-responses.md) and start with [`gpt-6.2-astra`](https://developers.openai.com/api/docs/models/gpt-6.2-astra). The snippets below use a tested model to generate a summary, extract key points and action items, and analyze sentiment.
 
 This tutorial uses a separate model call for each task. You can combine the instructions into one request to reduce calls, but separate prompts make each result easier to tune.
 
@@ -382,7 +382,7 @@ Here is how each of these functions works:
 
 ### Summary extraction
 
-The summary helper asks the model for one concise paragraph that preserves important decisions and context while omitting tangents. The system message controls this behavior. For more ways to shape the result, see the [prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering).
+The summary helper asks the model for one concise paragraph that preserves important decisions and context while omitting tangents. The system message controls this behavior. For more ways to shape the result, see the [prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering.md).
 
 ```typescript
 async function extractAbstractSummary(transcription: string) {
@@ -488,7 +488,7 @@ end
 
 ### Action item extraction
 
-The action-items helper identifies tasks and follow-ups, including owners and deadlines when the transcript provides them. To create and assign tasks in another system, connect this step to [function calling](https://developers.openai.com/api/docs/guides/function-calling).
+The action-items helper identifies tasks and follow-ups, including owners and deadlines when the transcript provides them. To create and assign tasks in another system, connect this step to [function calling](https://developers.openai.com/api/docs/guides/function-calling.md).
 
 ```typescript
 async function extractActionItems(transcription: string) {
@@ -811,4 +811,4 @@ save_as_docx(minutes, "meeting_minutes.docx")
 
 This code resolves `meeting.wav` from the process working directory, generates and prints the meeting minutes, and saves them as `meeting_minutes.docx`.
 
-Now that you have a basic meeting minutes workflow, tune the prompts with [prompt engineering](https://developers.openai.com/api/docs/guides/prompt-engineering) or build an end-to-end system with [function calling](https://developers.openai.com/api/docs/guides/function-calling).
+Now that you have a basic meeting minutes workflow, tune the prompts with [prompt engineering](https://developers.openai.com/api/docs/guides/prompt-engineering.md) or build an end-to-end system with [function calling](https://developers.openai.com/api/docs/guides/function-calling.md).

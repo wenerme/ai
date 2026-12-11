@@ -9,7 +9,7 @@ Events report what happens as an agent works. Items are the saved messages and t
 
 
 
-Your application sends input events to submit messages, cancel turns, or return tool results. The agent sends events that report output and changes to the session. See [Run and continue sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions) for sending input.
+Your application sends input events to submit messages, cancel turns, or return tool results. The agent sends events that report output and changes to the session. See [Run and continue sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions.md) for sending input.
 
 
 
@@ -476,7 +476,7 @@ Use the event's `type` to decide what your application should do:
 
 - **Display text:** Append `agent.session.turn.output_text.delta` to the relevant content part. When `agent.session.turn.output_text.done` arrives, replace that part with its complete text. Deltas may be absent.
 - **Track work:** Session, turn, and item events report progress. Check for `agent.session.turn.completed`, `agent.session.turn.failed`, or `agent.session.turn.cancelled` to determine the turn's outcome.
-- **Provide required input:** On `agent.session.requires_action`, retrieve the session and inspect `required_actions`. Your code may need to return a function result, connect an environment, or handle [browser origin access or sign-in](https://developers.openai.com/api/docs/guides/agents-api/tools/computer-use#handle-origin-access).
+- **Provide required input:** On `agent.session.requires_action`, retrieve the session and inspect `required_actions`. Your code may need to return a function result, connect an environment, or handle [browser origin access or sign-in](https://developers.openai.com/api/docs/guides/agents-api/tools/computer-use.md#handle-origin-access).
 
 An idle session or a closed stream alone does not establish success. A completed turn also does not guarantee that every tool succeeded. Inspect the agent's output.
 
@@ -502,9 +502,9 @@ Use `item_id`, `output_index`, and `content_index` to connect text updates to th
 }
 ```
 
-Each event has its own `event_id`. The shared `item_id` identifies the saved item, which includes the message's content, status, and phase. See [Retrieve saved work](https://developers.openai.com/api/docs/guides/agents-api/sessions#retrieve-session-items).
+Each event has its own `event_id`. The shared `item_id` identifies the saved item, which includes the message's content, status, and phase. See [Retrieve saved work](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#retrieve-session-items).
 
-See the [streaming events reference](https://developers.openai.com/api/reference/resources/beta/subresources/agents/streaming-events) for all event types and fields. These stream events are distinct from [webhooks](https://developers.openai.com/api/docs/guides/agents-api/sessions/webhooks). For subagent activity and command attribution, see [Observe delegation](https://developers.openai.com/api/docs/guides/agents-api/multi-agent#observe-delegation).
+See the [streaming events reference](https://developers.openai.com/api/reference/resources/beta/subresources/agents/streaming-events) for all event types and fields. These stream events are distinct from [webhooks](https://developers.openai.com/api/docs/guides/agents-api/sessions/webhooks.md). For subagent activity and command attribution, see [Observe delegation](https://developers.openai.com/api/docs/guides/agents-api/multi-agent.md#observe-delegation).
 
 ## Fetch items and turns
 
@@ -529,7 +529,7 @@ Recover missed output from saved items. To restore your application's view:
 When you reconnect to a failed session, the stream reports the saved failure and closes.
 If the retrieved session has `status: "failed"` or you receive `agent.session.failed`,
 stop reconnecting and follow the
-[session recovery guidance](https://developers.openai.com/api/docs/guides/agents-api/errors#session-and-environment-errors).
+[session recovery guidance](https://developers.openai.com/api/docs/guides/agents-api/errors.md#session-and-environment-errors).
 
 Restore pending input forms from the retrieved session's `required_actions`.
 Historical items don't indicate which requests still need a response. For

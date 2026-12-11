@@ -2,15 +2,15 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-Use these recipes to connect the [computer use tool](https://developers.openai.com/api/docs/guides/tools-computer-use) to a browser or desktop you manage. They cover environment setup, action handling, screenshots, and user consent.
+Use these recipes to connect the [computer use tool](https://developers.openai.com/api/docs/guides/tools-computer-use.md) to a browser or desktop you manage. They cover environment setup, action handling, screenshots, and user consent.
 
-For a first hands-on exercise, [try the booking demo](https://developers.openai.com/api/docs/guides/tools-computer-use#see-and-approve-changes) in Python or Node. Select the local rehearsal to fill a fictional reservation, approve submission, and check the saved result in a real local browser. Rehearsal uses scripted choices and needs no API key. It tests the sample's own driver. To adapt it, follow [Check a custom driver locally](https://developers.openai.com/api/docs/guides/tools-computer-use-sdk-drivers#check-a-custom-driver-locally) and add checks for your environment.
+For a first hands-on exercise, [try the booking demo](https://developers.openai.com/api/docs/guides/tools-computer-use.md#see-and-approve-changes) in Python or Node. Select the local rehearsal to fill a fictional reservation, approve submission, and check the saved result in a real local browser. Rehearsal uses scripted choices and needs no API key. It tests the sample's own driver. To adapt it, follow [Check a custom driver locally](https://developers.openai.com/api/docs/guides/tools-computer-use-sdk-drivers.md#check-a-custom-driver-locally) and add checks for your environment.
 
-If you use the SDK helpers, the [driver reference](https://developers.openai.com/api/docs/guides/tools-computer-use-sdk-drivers) covers driver methods, approvals, session cleanup, and failure handling. The direct API recipes below show how to manage the action loop yourself.
+If you use the SDK helpers, the [driver reference](https://developers.openai.com/api/docs/guides/tools-computer-use-sdk-drivers.md) covers driver methods, approvals, session cleanup, and failure handling. The direct API recipes below show how to manage the action loop yourself.
 
 ## Choose a hosted environment
 
-See [hosted environment options](https://developers.openai.com/api/docs/guides/tools-computer-use#connect-a-hosted-environment) for partner guides.
+See [hosted environment options](https://developers.openai.com/api/docs/guides/tools-computer-use.md#connect-a-hosted-environment) for partner guides.
 
 ## Watch and control a local desktop
 
@@ -377,7 +377,7 @@ The SDK selects the editor's text, types a fictional note, saves it, and capture
 
 
 
-Set `OPENAI_API_KEY` on the host using the [API key setup instructions](https://developers.openai.com/api/docs/quickstart#create-and-export-an-api-key). Use a project with access to the [computer tool](https://developers.openai.com/api/docs/guides/tools-computer-use). Clear the editor and save the empty file before testing the live path. The sample refuses to run if the note is already saved, so a previous run cannot pass the check for it.
+Set `OPENAI_API_KEY` on the host using the [API key setup instructions](https://developers.openai.com/api/docs/quickstart.md#create-and-export-an-api-key). Use a project with access to the [computer tool](https://developers.openai.com/api/docs/guides/tools-computer-use.md). Clear the editor and save the empty file before testing the live path. The sample refuses to run if the note is already saved, so a previous run cannot pass the check for it.
 
 ```bash
 .venv/bin/python dispatch.py --live
@@ -694,7 +694,7 @@ end
 
 
 
-This recipe uses a container you manage and translates returned actions into operating system input events. It is separate from the [isolated desktop example](https://developers.openai.com/api/docs/guides/tools-computer-use-sdk-drivers#use-an-isolated-desktop).
+This recipe uses a container you manage and translates returned actions into operating system input events. It is separate from the [isolated desktop example](https://developers.openai.com/api/docs/guides/tools-computer-use-sdk-drivers.md#use-an-isolated-desktop).
 
 #### Create a Docker image
 
@@ -755,7 +755,7 @@ docker exec cua-image xdotool search --sync --onlyvisible --class xfce4-panel
 docker exec cua-image import -window root png:- > desktop.png
 ```
 
-The second command waits until the desktop panel appears. Open `desktop.png` to view the desktop. Run the screenshot command again after actions to view the latest screen. If the display is still starting, wait a moment and repeat the commands. For a complete Python or Node task, use the [isolated desktop example](https://developers.openai.com/api/docs/guides/tools-computer-use-sdk-drivers#use-an-isolated-desktop).
+The second command waits until the desktop panel appears. Open `desktop.png` to view the desktop. Run the screenshot command again after actions to view the latest screen. If the display is still starting, wait a moment and repeat the commands. For a complete Python or Node task, use the [isolated desktop example](https://developers.openai.com/api/docs/guides/tools-computer-use-sdk-drivers.md#use-an-isolated-desktop).
 
 The container can use its own loopback interface but cannot reach external sites, other containers, or the host network. Do not mount your personal files, credentials, or the Docker socket. For internet tasks, use a VM or an environment with egress rules that allow only the sites required by the task.
 
@@ -5392,7 +5392,7 @@ end
 
 
 
-For Computer use, prefer `detail: "original"` on screenshot inputs to preserve resolution and improve click accuracy. Large screenshots can use more input tokens, and `original` can still resize images that exceed the model's dimension limits. For patch-based image inputs, the API rejects screenshots that still exceed the [30,000-patch limit](https://developers.openai.com/api/docs/guides/images-vision#image-input-requirements) after resizing. It does not resize them to fit that limit. If `detail: "original"` uses too many tokens or exceeds the limit, scale down the image before sending it to the API, and make sure you remap model-generated coordinates from the scaled image's coordinate space to the original image's coordinate space. Avoid using `high` or `low` image detail for computer use tasks. When scaling down, we observe strong performance with 1440 × 900 and 1600 × 900 desktop resolutions. See the [Images and Vision guide](https://developers.openai.com/api/docs/guides/images-vision#model-sizing-behavior) for the limits that apply to each model.
+For Computer use, prefer `detail: "original"` on screenshot inputs to preserve resolution and improve click accuracy. Large screenshots can use more input tokens, and `original` can still resize images that exceed the model's dimension limits. For patch-based image inputs, the API rejects screenshots that still exceed the [30,000-patch limit](https://developers.openai.com/api/docs/guides/images-vision.md#image-input-requirements) after resizing. It does not resize them to fit that limit. If `detail: "original"` uses too many tokens or exceeds the limit, scale down the image before sending it to the API, and make sure you remap model-generated coordinates from the scaled image's coordinate space to the original image's coordinate space. Avoid using `high` or `low` image detail for computer use tasks. When scaling down, we observe strong performance with 1440 × 900 and 1600 × 900 desktop resolutions. See the [Images and Vision guide](https://developers.openai.com/api/docs/guides/images-vision.md#model-sizing-behavior) for the limits that apply to each model.
 
 <a id="option-2-use-a-custom-tool-or-harness"></a>
 
@@ -5400,7 +5400,7 @@ For Computer use, prefer `detail: "original"` on screenshot inputs to preserve r
 
 If you already expose browser or desktop operations through tools, you can keep that interface. The model does not need the built-in `computer` tool to call a function that operates a browser or a desktop.
 
-With [function calling](https://developers.openai.com/api/docs/guides/function-calling), you define each tool's name, description, and arguments. Your application receives a `function_call`, executes the operation, and returns a `function_call_output` with the matching `call_id`. Tool outputs can include text and images, so a function can return page information, a screenshot, or both. With [remote MCP tools](https://developers.openai.com/api/docs/guides/tools-connectors-mcp), the Responses API calls the remote server and incorporates its output as an `mcp_call`. Your application handles `mcp_approval_request` items when approval is required; it does not return `function_call_output` items for that integration.
+With [function calling](https://developers.openai.com/api/docs/guides/function-calling.md), you define each tool's name, description, and arguments. Your application receives a `function_call`, executes the operation, and returns a `function_call_output` with the matching `call_id`. Tool outputs can include text and images, so a function can return page information, a screenshot, or both. With [remote MCP tools](https://developers.openai.com/api/docs/guides/tools-connectors-mcp.md), the Responses API calls the remote server and incorporates its output as an `mcp_call`. Your application handles `mcp_approval_request` items when approval is required; it does not return `function_call_output` items for that integration.
 
 For example, a browser tool might select an element using a locator rather than screen coordinates. Another tool might read visible page text or return a screenshot. Describe what each tool can observe and change so the model can choose the appropriate operation.
 
@@ -5430,7 +5430,7 @@ Provide only the capabilities the task requires:
 
 #### Connect to your execution service
 
-The [code-execution examples](https://developers.openai.com/api/docs/guides/tools-computer-use#connect-your-own-runtime) separate the Responses API loop from your runtime. The sample app provides a complete implementation. If you are building your own service, the adapter here uses this application-defined contract:
+The [code-execution examples](https://developers.openai.com/api/docs/guides/tools-computer-use.md#connect-your-own-runtime) separate the Responses API loop from your runtime. The sample app provides a complete implementation. If you are building your own service, the adapter here uses this application-defined contract:
 
 | Requirement | Your service provides                                                                                      |
 | ----------- | ---------------------------------------------------------------------------------------------------------- |
@@ -5472,7 +5472,7 @@ For Java, add these dependencies to your Maven `pom.xml`:
 </dependencies>
 ```
 
-The Java adapter is a standalone execution-service example with partial workflow coverage. The linked [computer use guide](https://developers.openai.com/api/docs/guides/tools-computer-use#connect-your-own-runtime) doesn't provide a complete Java API loop.
+The Java adapter is a standalone execution-service example with partial workflow coverage. The linked [computer use guide](https://developers.openai.com/api/docs/guides/tools-computer-use.md#connect-your-own-runtime) doesn't provide a complete Java API loop.
 
 Connect the API client to your execution service
 
@@ -5791,7 +5791,7 @@ end
 ```
 
 
-Complete [API loop examples](https://developers.openai.com/api/docs/guides/tools-computer-use#connect-your-own-runtime) are available for this execution-service contract. The loop preserves the runtime session and uses `previous_response_id` to continue the model conversation. It stops after 20 responses if the task has not finished.
+Complete [API loop examples](https://developers.openai.com/api/docs/guides/tools-computer-use.md#connect-your-own-runtime) are available for this execution-service contract. The loop preserves the runtime session and uses `previous_response_id` to continue the model conversation. It stops after 20 responses if the task has not finished.
 
 
 
@@ -6102,4 +6102,4 @@ puts(response.output)
 
 
 
-Keep the preview path only to maintain older integrations. For a new integration, follow the [computer use guide](https://developers.openai.com/api/docs/guides/tools-computer-use). Your application still supplies the environment and executes the actions.
+Keep the preview path only to maintain older integrations. For a new integration, follow the [computer use guide](https://developers.openai.com/api/docs/guides/tools-computer-use.md). Your application still supplies the environment and executes the actions.

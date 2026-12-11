@@ -23,6 +23,7 @@ Use policies to:
 
 - Give a team or an email domain a shared monthly budget.
 - Cap spend for each individual user.
+- Send email or webhook alerts as spend approaches or reaches a cap.
 - Block an identity provider (IdP) group from using expensive models.
 - Allow only specific models for a group.
 
@@ -178,7 +179,7 @@ If a block policy references an identity field that is missing from the request,
 2. Select your gateway.
 3. Go to **Policies** and select **Add policy**.
 4. Under **Who and what does this policy target?**, select who the policy applies to in **Who**, and the models or providers it covers in **Resources**.
-5. Under **What should happen?**, select an action. For **Allow until capped**, enter an **Amount (USD)** and select a **Time window**.
+5. Under **What should happen?**, select an action. For **Allow until capped**, enter an **Amount (USD)**, select a **Time window**, and optionally add [spend alert thresholds](#set-up-spend-alerts).
 6. (Optional) Under **Under what conditions?**, select **Add condition** to add a condition, or write an expression in **Raw CEL**.
 7. Review the summary in **Preview**, then select **Stage policy**.
 8. Select **Publish changes** to apply your staged changes.
@@ -192,6 +193,22 @@ To change a policy, select the edit icon next to it, then select **Stage changes
 The following example blocks users in the `contractors` IdP group from all Claude Opus models:
 
 ![Create a policy form that blocks the anthropic/claude-opus-\* models when the user groups contain contractors](https://developers.cloudflare.com/cdn-cgi/image/onerror=redirect,width=1792,height=1544,format=webp/_astro/policies-block-policy.WkLTT-De.png)
+
+## Set up spend alerts
+
+Set alert thresholds to track spend as it approaches or reaches a policy's cap. For example, add thresholds at 50% and 80% of a $100 daily cap.
+
+1. In your gateway's **Policies** tab, [create or edit a policy](#create-a-policy). Choose **Allow until capped** and select an hourly, daily, weekly, or monthly time window.
+2. In **Alert at (% of limit)**, enter a whole number from 1 to 100 and press **Enter**. You can add up to five distinct thresholds.
+3. Select **Stage policy** or **Stage changes**, then select **Publish changes**.
+4. In the same gateway, go to **Settings**. Under **Limits** > **Policy alert notifications**, select **Add notification**.
+5. Enter a notification name. Add email addresses or select a [configured webhook](https://developers.cloudflare.com/notifications/get-started/configure-webhooks/), then select **Create**.
+
+The notification covers all policies with alert thresholds on that gateway. To verify delivery, open the notification, select **Test**, and then select **Send test**.
+
+AI Gateway checks recorded spend when a matching request arrives. After spend crosses a threshold, a later matching request must see the updated spend to trigger the alert. If recorded spend jumps from 40% to 85% between checks, AI Gateway sends the 80% alert and skips the 50% alert.
+
+AI Gateway sends each alert at most once per threshold, policy, [budget bucket](#how-policies-are-evaluated), and time window. When policies share a budget bucket and time window, the policy with the highest cap determines which alerts apply.
 
 ## Test policies
 
@@ -327,6 +344,15 @@ The following action objects are supported:
 
 // Spend cap
 { "type": "limit", "amount": 1000, "period": "monthly", "technique": "named-interval" }
+
+// Spend cap with alert thresholds
+{
+	"type": "limit",
+	"amount": 1000,
+	"period": "monthly",
+	"technique": "named-interval",
+	"alerts": [{ "percentage": 50 }, { "percentage": 80 }]
+}
 ```
 
 For a spend cap:
@@ -334,6 +360,7 @@ For a spend cap:
 - `amount` is in US dollars and must be greater than zero.
 - `period` is `hourly`, `daily`, `weekly`, or `monthly`. Refer to [Action](#action) for when each period resets.
 - Set `technique` to `named-interval`.
+- `alerts` (optional) is an array of up to five threshold objects, each with a unique whole-number `percentage` from `1` to `100`. Only supported when `technique` is `named-interval`. Refer to [Set up spend alerts](#set-up-spend-alerts).
 
 ### List policies
 
@@ -627,7 +654,7 @@ This policy blocks interns from every model except those listed. Interns still n
 
 ## Migrate from spend limits
 
-Policies replace the spend limits configured in **Settings** > **Spend limits**. Both features are enforced while both are configured, so a request must pass your spend limit rules and your policies.
+Policies replace the spend limits configured in **Settings** > **Limits** > **Spend**. Both features are enforced while both are configured, so a request must pass your spend limit rules and your policies.
 
 The following table maps spend limit rules to policies:
 
@@ -645,7 +672,7 @@ To migrate:
 1. Add a policy that covers all traffic you want to allow, such as a spend cap or **Allow without a cap** for **Everyone** on **All models and providers**. After you add the first policy, AI Gateway blocks any request that does not match a policy.
 2. Recreate each spend limit rule as its policy equivalent from the mapping table.
 3. Use [Test policies](#test-policies) to check that the policies allow and block the requests you expect.
-4. Delete your spend limit rules in **Settings** > **Spend limits**.
+4. Delete your spend limit rules in **Settings** > **Limits** > **Spend**.
 
 Policies differ from spend limits in the following ways:
 
@@ -672,5 +699,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ai-gateway/features/policies/#page","headline":"Policies","description":"Use identity-based policies to control which users can call which models and providers on your AI Gateway, and how much each user or team can spend.","url":"https://developers.cloudflare.com/ai-gateway/features/policies/","inLanguage":"en","image":"https://developers.cloudflare.com/ai-gateway/features/policies/og.png?v=c6cc278193ab8b2a","dateModified":"2026-12-07","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ai-gateway/features/policies/#page","headline":"Policies","description":"Use identity-based policies to control which users can call which models and providers on your AI Gateway, and how much each user or team can spend.","url":"https://developers.cloudflare.com/ai-gateway/features/policies/","inLanguage":"en","image":"https://developers.cloudflare.com/ai-gateway/features/policies/og.png?v=c6cc278193ab8b2a","dateModified":"2026-12-10","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

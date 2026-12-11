@@ -28,7 +28,7 @@ Zero Data Retention with Private Safety Processing (ZDR with PSP) enables offlin
 
 ## Models that require PSP
 
-If your project uses [Zero Data Retention](https://developers.openai.com/api/docs/guides/your-data#zero-data-retention) or [Modified Abuse Monitoring](https://developers.openai.com/api/docs/guides/your-data#modified-abuse-monitoring), [set up PSP](#set-up-and-verify-customer-storage) before using the models below. Projects with standard data retention don’t need to enable PSP.
+If your project uses [Zero Data Retention](https://developers.openai.com/api/docs/guides/your-data.md#zero-data-retention) or [Modified Abuse Monitoring](https://developers.openai.com/api/docs/guides/your-data.md#modified-abuse-monitoring), [set up PSP](#set-up-and-verify-customer-storage) before using the models below. Projects with standard data retention don’t need to enable PSP.
 
 | Model | Model ID |
 | --- | --- |
@@ -123,9 +123,9 @@ We recommend enabling EKM for this additional control. The KMS that holds your E
 
 PSP decryption lets you decrypt customer content in PSP records stored in your connected cloud storage using an asymmetric key that you control. OpenAI uses the public key, while the private key stays in your cloud key-management service. This is separate from EKM and doesn't grant OpenAI personnel access to your content.
 
-See [Set up asymmetric keys](https://developers.openai.com/api/docs/guides/asymmetric-keys) for AWS KMS, Azure Key Vault, Google Cloud KMS, and OCI Vault setup and key registration. Confirm PSP decryption availability and activation with your OpenAI contact. Registering a key doesn't enable PSP or configure storage, and only records written with PSP decryption enabled for your key can be decrypted with that key. Existing records aren't converted.
+See [Set up asymmetric keys](https://developers.openai.com/api/docs/guides/asymmetric-keys.md) for AWS KMS, Azure Key Vault, Google Cloud KMS, and OCI Vault setup and key registration. Confirm PSP decryption availability and activation with your OpenAI contact. Registering a key doesn't enable PSP or configure storage, and only records written with PSP decryption enabled for your key can be decrypted with that key. Existing records aren't converted.
 
-For the decryption steps, record format, and key derivation, see [Decrypt PSP records](https://developers.openai.com/api/docs/guides/psp-decryption).
+For the decryption steps, record format, and key derivation, see [Decrypt PSP records](https://developers.openai.com/api/docs/guides/psp-decryption.md).
 
 
 
@@ -137,7 +137,7 @@ For the decryption steps, record format, and key derivation, see [Decrypt PSP re
 
 
 
-Use an [organization Admin API key](https://developers.openai.com/api/docs/guides/admin-apis) with project read/write access. Load it securely as `OPENAI_ADMIN_KEY`; project inference keys won't work. The examples use `curl` and a Bash-compatible shell.
+Use an [organization Admin API key](https://developers.openai.com/api/docs/guides/admin-apis.md) with project read/write access. Load it securely as `OPENAI_ADMIN_KEY`; project inference keys won't work. The examples use `curl` and a Bash-compatible shell.
 
 Set your organization ID, project ID, and the `extkey` ID returned when you registered the key:
 
@@ -228,7 +228,7 @@ ZDR with PSP is enabled per project. Once enabled, the PSP policy applies to all
 
 ### Before you start
 
-- Organizations already approved for Zero Data Retention can set up ZDR with PSP directly in the API console. If your organization isn't approved for ZDR, see the [eligibility and approval requirements](https://developers.openai.com/api/docs/guides/your-data#data-retention-controls-for-abuse-monitoring).
+- Organizations already approved for Zero Data Retention can set up ZDR with PSP directly in the API console. If your organization isn't approved for ZDR, see the [eligibility and approval requirements](https://developers.openai.com/api/docs/guides/your-data.md#data-retention-controls-for-abuse-monitoring).
 - You can choose any supported storage region that meets your project's data residency requirements. You need permission to create storage and delegate access in your cloud account.
 - Have an organization administrator register and validate storage in the API console. For the Management API, use an OpenAI organization Admin API key. Project administrators can view guidance and status; a project inference key won't work for the Management API calls.
 
@@ -1454,11 +1454,11 @@ Customers using ZDR with PSP are required to:
     {" - Full architecture, security controls, and scope."}
   </li>
   <li>
-    [{"API data controls"}](https://developers.openai.com/api/docs/guides/your-data)
+    [{"API data controls"}](https://developers.openai.com/api/docs/guides/your-data.md)
     {" - ZDR eligibility, endpoint-specific retention, and exceptions."}
   </li>
   <li>
-    [{"Data residency"}](https://developers.openai.com/api/docs/guides/data-residency)
+    [{"Data residency"}](https://developers.openai.com/api/docs/guides/data-residency.md)
     {" - Supported regions and processing boundaries."}
   </li>
 </ul>

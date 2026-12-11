@@ -11,9 +11,9 @@
 
 {% /callout %}
 
-The Live API is a stateful API
-that uses [WebSockets](https://en.wikipedia.org/wiki/WebSocket).
-In this section, you'll find additional details regarding the WebSockets API.
+The Live API is a stateful API that uses
+[WebSockets](https://en.wikipedia.org/wiki/WebSocket). In this section,
+you'll find additional details regarding the WebSockets API.
 
 ## Methods  {% id="methods" %}
 
@@ -144,7 +144,7 @@ Configures automatic detection of activity.
 
   **prefixPaddingMs**: `integer`
 
-  Optional. The required duration of detected speech before start-of-speech is committed. The lower this value, the more sensitive the start-of-speech detection is and shorter speech can be recognized. However, this also increases the probability of false positives.
+  Optional. The duration of audio in milliseconds to include before speech is detected. This look-back ensures the model captures the full onset of speech, including the first syllable, which may start before voice activity detection triggers. A smaller value may cause the beginning of words to be clipped.
 
   {% hr /%}
 
@@ -862,7 +862,12 @@ of the result.
 
 ### TranslationConfig  {% id="TranslationConfig" %}
 
-Config for translation features.
+Config for real-time speech-to-speech translation.
+
+Supported only by the Live API (`BidiGenerateContent` /
+`BidiGenerateContentConstrained` over WebSockets) with Live Translate models
+such as `gemini-4-live-translate`. Not supported by unary `generateContent`,
+`streamGenerateContent`, or the Batch API.
 
 **Properties:**
 
@@ -927,13 +932,39 @@ Voice activity detected in audio stream.
 
 Ephemeral authentication tokens can be obtained by calling
 `AuthTokenService.CreateToken` and then used with
-`GenerativeService.BidiGenerateContentConstrained`, either by passing the token
-in an `access_token` query parameter, or in an HTTP `Authorization` header with
-"`Token `" prefixed to it.
+`GenerativeService.BidiGenerateContentConstrained`, either by passing the
+token in an `access_token` query parameter, or in an HTTP `Authorization`
+header with "`Token `" prefixed to it.
 
 See [Creating an ephemeral auth token](/api-reference/generate-content/create-token)
 for the request, and [`AuthToken`](/api-reference/generate-content#Resource:AuthToken)
 for the token's fields.
+
+## WebSocket close codes and inactivity timeout  {% id="websocket-close-codes" %}
+
+The Live API maps backend HTTP/gRPC statuses to standard RFC 6455 WebSocket
+close codes.
+
+| Close Code | Name | Mapped HTTP / gRPC Statuses | Common Causes |
+| :--- | :--- | :--- | :--- |
+| `1000` | Normal Closure | `200 OK`, `499 CANCELLED` | Normal client close (`session.close()`, `websocket.close(1000)`) or clean server finish. |
+| `1006` | Abnormal Closure | Transport disconnect (no close frame) | Network interruption, proxy timeout, or abrupt TCP close without a close handshake. |
+| `1007` | Invalid Frame Payload Data | `400 INVALID_ARGUMENT`, `400 FAILED_PRECONDITION` | Malformed JSON, unsupported setup parameter, invalid BCP-47 language code, unsupported voice ID, or text input on an audio-only model such as `gemini-4-live-translate`. |
+| `1008` | Policy Violation | `401`, `403`, `404`, `409 ABORTED`, `409 ALREADY_EXISTS`, `412 Precondition Failed`, `501` | **120-second client inactivity timeout** (`"Session closed due to client inactivity."`, `409 ABORTED`, no [`GoAway`](/api-reference/live#GoAway)), unheeded `GoAway` past drain deadline on models such as `gemini-4-live-translate` and `gemini-3.1-flash-live-preview` (`409 ABORTED`), invalid/expired credentials, unsupported model/region, or duplicate session on the same resumption handle (`409 ALREADY_EXISTS`). |
+| `1011` | Internal Error | `429 RESOURCE_EXHAUSTED`, `500 INTERNAL`, `503 UNAVAILABLE`, `504 DEADLINE_EXCEEDED` | Session exceeded maximum duration or unheeded `GoAway` past drain deadline on models such as `gemini-4-live` (`504 DEADLINE_EXCEEDED`), rate/quota limit exceeded, or transient server error. |
+
+{% callout type="note" %}
+  **120-second client inactivity timeout:** If no post-setup client messages
+  (or active model turn output after client input) occur for 120 seconds, the
+  server closes the WebSocket with code `1008` (`409 ABORTED`) and **no**
+  `GoAway` message. Protocol-level WebSocket Ping/Pong frames do not reset
+  this timer. Close idle sessions cleanly during pauses and reconnect on
+  demand. For session lifetime limits (including `gemini-4-live-translate`'s
+  60-minute continuous session limit), see
+  [Session management](/docs/live-api/session-management) and
+  [API errors](/docs/api-errors?generate-content=true).
+
+{% /callout %}
 
 ## More information on common types  {% id="more-info" %}
 

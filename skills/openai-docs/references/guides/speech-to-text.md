@@ -9,15 +9,15 @@ Start with [`gpt-transcribe`](https://developers.openai.com/api/docs/models/gpt-
 `whisper-1`, `gpt-4o-transcribe`, `gpt-4o-mini-transcribe`,
   `gpt-4o-transcribe-diarize`, and `/v1/audio/translations` are deprecated and
   will shut down on **February 26, 2027**. See the [deprecation
-  notice](https://developers.openai.com/api/docs/deprecations#2026-08-26-transcription-models) and [choose a
-  current transcription workflow](https://developers.openai.com/api/docs/guides/transcription). The
+  notice](https://developers.openai.com/api/docs/deprecations.md#2026-08-26-transcription-models) and [choose a
+  current transcription workflow](https://developers.openai.com/api/docs/guides/transcription.md). The
   specialized examples below document compatibility for existing integrations
   until shutdown.
 
 Files can be up to 25 MB. Supported input formats include `flac`, `mp3`, `mp4`, `mpeg`, `mpga`, `m4a`, `ogg`, `wav`, and `webm`.
 
 For audio that is still arriving from a microphone, call, or media stream, use
-  [Realtime transcription](https://developers.openai.com/api/docs/guides/realtime-transcription).
+  [Realtime transcription](https://developers.openai.com/api/docs/guides/realtime-transcription.md).
 
 ## Quickstart
 
@@ -558,7 +558,7 @@ Speaker labeling is available through `/v1/audio/transcriptions`. It isn't
 
 The deprecated `/v1/audio/translations` endpoint uses `whisper-1` to translate a completed audio recording into English. It remains available until February 26, 2027. Unlike transcription, which preserves the recording's original language, this endpoint returns English text only.
 
-Migrate to [Realtime translation](https://developers.openai.com/api/docs/guides/realtime-translation) with `gpt-realtime-translate` at `/v1/realtime/translations`. This requires a translation session, streamed audio input, and translation events. Changing only the model ID in a `/v1/audio/translations` request doesn't migrate it.
+Migrate to [Realtime translation](https://developers.openai.com/api/docs/guides/realtime-translation.md) with `gpt-realtime-translate` at `/v1/realtime/translations`. This requires a translation session, streamed audio input, and translation events. Changing only the model ID in a `/v1/audio/translations` request doesn't migrate it.
 
 ## Supported languages
 
@@ -1237,7 +1237,7 @@ Existing `gpt-4o-transcribe`, `gpt-4o-mini-transcribe`, and
 
 ### Streaming the transcription of an ongoing audio recording
 
-For live audio from a microphone, call, or media stream, use the [Realtime transcription](https://developers.openai.com/api/docs/guides/realtime-transcription) guide instead of the file-oriented streaming path above. It covers the current transcription-session flow and the recommended realtime path with [`gpt-live-transcribe`](https://developers.openai.com/api/docs/models/gpt-live-transcribe).
+For live audio from a microphone, call, or media stream, use the [Realtime transcription](https://developers.openai.com/api/docs/guides/realtime-transcription.md) guide instead of the file-oriented streaming path above. It covers the current transcription-session flow and the recommended realtime path with [`gpt-live-transcribe`](https://developers.openai.com/api/docs/models/gpt-live-transcribe).
 
 ## Improving reliability
 

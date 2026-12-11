@@ -60,7 +60,7 @@ For example, the OpenAI documentation MCP allows anonymous access:
 
 An executor MCP connects from the session's environment. Use it for servers on a private network or software installed in that environment.
 
-Set the session's `environment.type` to `self_hosted` or `openai_hosted`. For a self-hosted environment, [connect the executor](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted) before the agent uses its tools.
+Set the session's `environment.type` to `self_hosted` or `openai_hosted`. For a self-hosted environment, [connect the executor](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted.md) before the agent uses its tools.
 
 ### Connect over HTTP
 
@@ -462,7 +462,7 @@ For OpenAI-hosted stdio MCPs, omit the network policy or set it to `enabled`. Th
 For a server that allows anonymous access, omit authentication fields and `vault_ids`. Otherwise, choose the credential source for your connection:
 
 - **HTTP credentials for one session:** Set `transport.authorization` or `transport.headers` when creating the session. The Agents API encrypts these values and omits them from the returned session resource.
-- **Reusable HTTP credentials:** Store MCP credentials in a [vault](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults) and attach it through `vault_ids`. Vault-backed MCP authentication applies only to connections from OpenAI. Credentials match the server URL; use `credential_id` to select one when several match.
+- **Reusable HTTP credentials:** Store MCP credentials in a [vault](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults.md) and attach it through `vault_ids`. Vault-backed MCP authentication applies only to connections from OpenAI. Credentials match the server URL; use `credential_id` to select one when several match.
 - **Stdio credentials:** Supply values in the environment and list their names in `transport.env_vars`. These values can be read by code running in the environment. Self-hosted sessions do not accept inline values in `transport.env`.
 
 For example, an HTTP transport can include a bearer token and another header:
@@ -478,7 +478,7 @@ For example, an HTTP transport can include a bearer token and another header:
 
 Use one source for `Authorization`: inline configuration or a matching vault credential. Other headers can accompany vault authentication. Environment-origin HTTP does not use vault credentials; use inline authentication or a trusted proxy.
 
-Keep secrets out of reusable agent definitions, plugin archives, and logs. To keep credentials inaccessible to agent-generated code, use a [trusted proxy or server](https://developers.openai.com/api/docs/guides/agents-api/environments/security#broker-third-party-access) that supplies them outside the environment.
+Keep secrets out of reusable agent definitions, plugin archives, and logs. To keep credentials inaccessible to agent-generated code, use a [trusted proxy or server](https://developers.openai.com/api/docs/guides/agents-api/environments/security.md#broker-third-party-access) that supplies them outside the environment.
 
 
 
@@ -508,5 +508,5 @@ If a required server cannot initialize, inspect the error in `agent.session.turn
 
 ## Related guides
 
-- [Plugins](https://developers.openai.com/api/docs/guides/agents-api/tools/plugins) package MCP configuration and skills for reuse across sessions.
-- [Tool search](https://developers.openai.com/api/docs/guides/tools-tool-search#agents-api) explains automatic MCP tool discovery on supported models and providers.
+- [Plugins](https://developers.openai.com/api/docs/guides/agents-api/tools/plugins.md) package MCP configuration and skills for reuse across sessions.
+- [Tool search](https://developers.openai.com/api/docs/guides/tools-tool-search.md#agents-api) explains automatic MCP tool discovery on supported models and providers.

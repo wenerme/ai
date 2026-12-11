@@ -3,7 +3,7 @@
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
 The `/v1/prompts` endpoint and reusable prompt objects [shut
-  down](https://developers.openai.com/api/docs/deprecations#2026-06-03-reusable-prompts) on November 30,
+  down](https://developers.openai.com/api/docs/deprecations.md#2026-06-03-reusable-prompts) on November 30,
   2026.
 
 To migrate away from **Prompts** in the OpenAI API platform, move the prompt content out of the managed `prompt` object and into your application code. This gives you more control over review, testing, deployment, and versioning.

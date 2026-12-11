@@ -4,13 +4,13 @@
 
 Use realtime transcription when your application needs text from a microphone, call, or other live audio stream without a spoken assistant response. The recommended model returns transcript deltas as speech arrives and a final transcript when your application commits each audio turn.
 
-Start with [`gpt-live-transcribe`](https://developers.openai.com/api/docs/models/gpt-live-transcribe). Use [file transcription](https://developers.openai.com/api/docs/guides/speech-to-text) if your audio is already recorded, or see the [Transcription overview](https://developers.openai.com/api/docs/guides/transcription) to compare the workflows.
+Start with [`gpt-live-transcribe`](https://developers.openai.com/api/docs/models/gpt-live-transcribe). Use [file transcription](https://developers.openai.com/api/docs/guides/speech-to-text.md) if your audio is already recorded, or see the [Transcription overview](https://developers.openai.com/api/docs/guides/transcription.md) to compare the workflows.
 
 ## Create a transcription session
 
-For server-side WebSocket transcription with a standard API key, connect to `wss://api.openai.com/v1/realtime?intent=transcription`. Use the authentication header shown in the [WebSocket guide](https://developers.openai.com/api/docs/guides/voice-websockets?api=realtime), but omit `model` from the URL. That guide's model-based URL creates a conversation session and doesn't accept the transcription update below.
+For server-side WebSocket transcription with a standard API key, connect to `wss://api.openai.com/v1/realtime?intent=transcription`. Use the authentication header shown in the [WebSocket guide](https://developers.openai.com/api/docs/guides/voice-websockets.md?api=realtime), but omit `model` from the URL. That guide's model-based URL creates a conversation session and doesn't accept the transcription update below.
 
-After the connection opens, send `session.update` with `type: "transcription"` and select `gpt-live-transcribe` in the session configuration. For browser audio, see [WebRTC](https://developers.openai.com/api/docs/guides/voice-webrtc?api=realtime).
+After the connection opens, send `session.update` with `type: "transcription"` and select `gpt-live-transcribe` in the session configuration. For browser audio, see [WebRTC](https://developers.openai.com/api/docs/guides/voice-webrtc.md?api=realtime).
 
 ```json
 {
@@ -307,7 +307,7 @@ puts(JSON.generate(session))
 ```
 
 
-Set the `Cache-Control: no-store` header on the response. Send the JSON only to the authenticated user. Remove any code that prints or logs the secret. In the browser, use `value` from the JSON response as the bearer token when [connecting over WebRTC](https://developers.openai.com/api/docs/guides/voice-webrtc?api=realtime).
+Set the `Cache-Control: no-store` header on the response. Send the JSON only to the authenticated user. Remove any code that prints or logs the secret. In the browser, use `value` from the JSON response as the bearer token when [connecting over WebRTC](https://developers.openai.com/api/docs/guides/voice-webrtc.md?api=realtime).
 
 
 
@@ -1708,7 +1708,7 @@ Don't choose a setting from synthetic audio alone. Test with representative micr
 
 ## Handle confidence, timestamps, and speaker labels
 
-`gpt-live-transcribe` doesn't return word-level timestamps, speaker labels, or transcription confidence scores. If your application requires timestamps or speaker labels, use a compatible [file transcription](https://developers.openai.com/api/docs/guides/speech-to-text) model or add an application-level fallback.
+`gpt-live-transcribe` doesn't return word-level timestamps, speaker labels, or transcription confidence scores. If your application requires timestamps or speaker labels, use a compatible [file transcription](https://developers.openai.com/api/docs/guides/speech-to-text.md) model or add an application-level fallback.
 
 ## Production checklist
 
@@ -1723,24 +1723,24 @@ Don't choose a setting from synthetic audio alone. Test with representative micr
 
 ## Related guides
 
-[Realtime and audio overview](https://developers.openai.com/api/docs/guides/realtime)
+[Realtime and audio overview](https://developers.openai.com/api/docs/guides/realtime.md)
 
 Compare voice-agent, translation, and transcription sessions.
 
 
 
-[Realtime translation](https://developers.openai.com/api/docs/guides/realtime-translation)
+[Realtime translation](https://developers.openai.com/api/docs/guides/realtime-translation.md)
 
 Translate live speech with a dedicated translation session.
 
 
 
-[WebSocket connection](https://developers.openai.com/api/docs/guides/voice-websockets?api=realtime)
+[WebSocket connection](https://developers.openai.com/api/docs/guides/voice-websockets.md?api=realtime)
 
 Stream raw audio through a server-side media pipeline.
 
 
 
-[Voice activity detection](https://developers.openai.com/api/docs/guides/realtime-vad)
+[Voice activity detection](https://developers.openai.com/api/docs/guides/realtime-vad.md)
 
 Configure turn detection for live audio streams.

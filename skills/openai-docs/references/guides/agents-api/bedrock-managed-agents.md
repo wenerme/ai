@@ -3,10 +3,10 @@
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
 For Responses and other OpenAI platform APIs, see [OpenAI on Amazon
-  Bedrock](https://developers.openai.com/api/docs/guides/amazon-bedrock).
+  Bedrock](https://developers.openai.com/api/docs/guides/amazon-bedrock.md).
 
 Amazon Bedrock Managed Agents, powered by OpenAI, adapts the
-[Agents API](https://developers.openai.com/api/docs/guides/agents-api/overview) for AWS. It runs the OpenAI
+[Agents API](https://developers.openai.com/api/docs/guides/agents-api/overview.md) for AWS. It runs the OpenAI
 agent harness and model inference in Amazon Bedrock. The harness coordinates the
 agent's work; Amazon Bedrock AgentCore Runtime or self-hosted compute runs its
 commands and tools.
@@ -40,4 +40,4 @@ supported Regions, permissions, service limits, and pricing. Check its
 data-handling guidance for session state, execution files, logs, and model inference.
 
 For applications using the OpenAI service, follow the
-[Agents API quickstart](https://developers.openai.com/api/docs/guides/agents-api/quickstart).
+[Agents API quickstart](https://developers.openai.com/api/docs/guides/agents-api/quickstart.md).

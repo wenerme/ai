@@ -5,7 +5,7 @@ description: "Browse OrcaRouter model IDs, capabilities, context windows, and pr
 
 # [OrcaRouter logo]OrcaRouter
 
-Access 139 OrcaRouter models through Mastra's model router. Authentication is handled automatically using the `ORCAROUTER_API_KEY` environment variable.
+Access 140 OrcaRouter models through Mastra's model router. Authentication is handled automatically using the `ORCAROUTER_API_KEY` environment variable.
 
 Learn more in the [OrcaRouter documentation](https://docs.orcarouter.ai).
 
@@ -494,6 +494,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 65536,
     "inputCost": 4,
     "outputCost": 20
+  },
+  {
+    "model": "orcarouter/google/gemini-4-hydrogen",
+    "imageInput": true,
+    "audioInput": true,
+    "videoInput": true,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 65536,
+    "inputCost": 1.5,
+    "outputCost": 7.5
   },
   {
     "model": "orcarouter/google/gemini-flash-latest",

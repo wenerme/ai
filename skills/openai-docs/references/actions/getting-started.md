@@ -294,6 +294,6 @@ _Challenge:_ The Custom GPT is giving an authentication error
 
 _Challenge:_ The Custom GPT cannot handle more difficult / ambiguous questions
 
-- _Solution:_ Try to prompt engineer your instructions in the Custom GPT. See examples in our [prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering)
+- _Solution:_ Try to prompt engineer your instructions in the Custom GPT. See examples in our [prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering.md)
 
 This concludes the guide to building a Custom GPT. Good luck building and leveraging the [OpenAI developer forum](https://community.openai.com/) if you have additional questions.

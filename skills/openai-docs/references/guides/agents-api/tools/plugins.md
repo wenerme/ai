@@ -160,7 +160,7 @@ puts result.id
 ```
 
 
-[Connect the executor](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted) before the agent uses the plugin. Allow the environment to reach `https://developers.openai.com/mcp`.
+[Connect the executor](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted.md) before the agent uses the plugin. Allow the environment to reach `https://developers.openai.com/mcp`.
 
 For multiple plugins, list each root. A parent directory can discover nested skills, but does not load every child plugin's MCP configuration.
 
@@ -546,7 +546,7 @@ The example needs no authentication. For other plugin MCP servers:
 - **HTTP:** `bearer_token_env_var` reads an environment variable and sends its value as a bearer token. Other `http_headers` values are literal; `env_http_headers` is not supported.
 - **Stdio:** `env_vars` lists environment variables to pass to the server process. Install the executable and its dependencies in the environment. A relative `cwd` resolves from the plugin root.
 
-Keep secrets out of plugin files and archives. Plugin MCP connections run from the session's environment. See [MCP authentication](https://developers.openai.com/api/docs/guides/agents-api/tools/mcp#add-authentication) for credential boundaries.
+Keep secrets out of plugin files and archives. Plugin MCP connections run from the session's environment. See [MCP authentication](https://developers.openai.com/api/docs/guides/agents-api/tools/mcp.md#add-authentication) for credential boundaries.
 
 For hosted stdio MCPs, omit the network policy or set it to `enabled`. The `disabled` and `restricted` network policies are not supported for these connections.
 
@@ -556,6 +556,6 @@ Send a normal session message that asks for the skill:
 
 > Use docs-search to explain how to stream Responses API output. Include links to the documentation.
 
-Check that the turn completed and that its [saved items](https://developers.openai.com/api/docs/guides/agents-api/sessions/events#fetch-items-and-turns) include a successful call to `openai_docs`. The answer should follow the skill's instructions and cite the documentation. For a skill-only plugin, check its output against the instructions; an MCP call is not required.
+Check that the turn completed and that its [saved items](https://developers.openai.com/api/docs/guides/agents-api/sessions/events.md#fetch-items-and-turns) include a successful call to `openai_docs`. The answer should follow the skill's instructions and cite the documentation. For a skill-only plugin, check its output against the instructions; an MCP call is not required.
 
-Create a new session after changing plugin files or a template. Existing sessions do not reload the tools. For connection errors, see [MCP troubleshooting](https://developers.openai.com/api/docs/guides/agents-api/tools/mcp#troubleshoot-connections). [Delete test sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage) and stop self-hosted compute when finished.
+Create a new session after changing plugin files or a template. Existing sessions do not reload the tools. For connection errors, see [MCP troubleshooting](https://developers.openai.com/api/docs/guides/agents-api/tools/mcp.md#troubleshoot-connections). [Delete test sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage.md) and stop self-hosted compute when finished.

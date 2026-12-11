@@ -201,5 +201,5 @@ The historical GPT-5 gallery shows applications generated from a single prompt. 
 ## Next steps
 
 - Visit the [ChatGPT docs](https://developers.openai.com/codex) to learn what you can do with Codex, set up Codex in whichever interface you choose, or find more details.
-- Read [Model guidance](https://developers.openai.com/api/docs/guides/latest-model) for model selection, features, migration guidance, and prompting patterns that work well on coding and agentic tasks.
+- Read [Model guidance](https://developers.openai.com/api/docs/guides/latest-model.md) for model selection, features, migration guidance, and prompting patterns that work well on coding and agentic tasks.
 - Compare [`gpt-6.2-astra`](https://developers.openai.com/api/docs/models/gpt-6.2-astra) and [`gpt-6.1-sol`](https://developers.openai.com/api/docs/models/gpt-6.1-sol) on the model pages.

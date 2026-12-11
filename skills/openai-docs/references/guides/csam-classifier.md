@@ -223,15 +223,15 @@ Read the classification result at `results[0]`. Start with `flagged`, then check
 | `likely-csam`        | Signal for potential CSAM.              |
 | `likely-csam/gen-ai` | Signal for potential AI-generated CSAM. |
 
-A category flag doesn't establish that an image is CSAM, and the classifier doesn't automatically report content to authorities. Follow your organization's review, escalation, and reporting processes. See the [CSAM guidance](https://developers.openai.com/api/docs/guides/csam-guidance) for recommendations on handling flagged content.
+A category flag doesn't establish that an image is CSAM, and the classifier doesn't automatically report content to authorities. Follow your organization's review, escalation, and reporting processes. See the [CSAM guidance](https://developers.openai.com/api/docs/guides/csam-guidance.md) for recommendations on handling flagged content.
 
 ## Troubleshoot a request
 
 If a request fails, check that you selected `omni-moderation-csam-latest`, used an API key for an approved organization, and sent one image within the size limit.
 
-The classifier doesn't support [inline moderation](https://developers.openai.com/api/docs/guides/moderation#moderate-generated-content) or the [Batch API](https://developers.openai.com/api/docs/guides/batch).
+The classifier doesn't support [inline moderation](https://developers.openai.com/api/docs/guides/moderation.md#moderate-generated-content) or the [Batch API](https://developers.openai.com/api/docs/guides/batch.md).
 
-For rate-limit errors, consult your organization's limits and the [rate-limit guidance](https://developers.openai.com/api/docs/guides/rate-limits).
+For rate-limit errors, consult your organization's limits and the [rate-limit guidance](https://developers.openai.com/api/docs/guides/rate-limits.md).
 
 ## Access
 

@@ -2,12 +2,12 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-Vision fine-tuning uses image inputs for [supervised fine-tuning](https://developers.openai.com/api/docs/guides/supervised-fine-tuning) to improve the model's understanding of image inputs. This guide will take you through this subset of SFT, and outline some of the important considerations for fine-tuning with image inputs.
+Vision fine-tuning uses image inputs for [supervised fine-tuning](https://developers.openai.com/api/docs/guides/supervised-fine-tuning.md) to improve the model's understanding of image inputs. This guide will take you through this subset of SFT, and outline some of the important considerations for fine-tuning with image inputs.
 
 Eligible existing customers can train on `gpt-4o-2024-08-06` until [December
-  15, 2026](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
+  15, 2026](https://developers.openai.com/api/docs/deprecations.md#update-to-openais-self-serve-fine-tuning).
   The base model and its fine-tuned versions shut down on [January 14,
-  2027](https://developers.openai.com/api/docs/deprecations#2026-10-14-gpt-4-series-model-deprecations).
+  2027](https://developers.openai.com/api/docs/deprecations.md#2026-10-14-gpt-4-series-model-deprecations).
 
 
 
@@ -37,7 +37,7 @@ Provide image inputs for supervised fine-tuning to improve the model's understan
 
 ## Data format
 
-Just as you can [send one or many image inputs and create model responses based on them](https://developers.openai.com/api/docs/guides/images-vision), you can include those same message types within your JSONL training data files. Images can be provided either as HTTP URLs or data URLs containing Base64-encoded images.
+Just as you can [send one or many image inputs and create model responses based on them](https://developers.openai.com/api/docs/guides/images-vision.md), you can include those same message types within your JSONL training data files. Images can be provided either as HTTP URLs or data URLs containing Base64-encoded images.
 
 Here's an example of an image message on a line of your JSONL file. Below, the JSON object is expanded for readability, but typically this JSON would appear on a single line in your data file:
 
@@ -72,7 +72,7 @@ Here's an example of an image message on a line of your JSONL file. Below, the J
 ```
 
 
-Uploading training data for vision fine-tuning follows the [same process described here](https://developers.openai.com/api/docs/guides/supervised-fine-tuning).
+Uploading training data for vision fine-tuning follows the [same process described here](https://developers.openai.com/api/docs/guides/supervised-fine-tuning.md).
 
 ## Image data requirements
 
@@ -116,7 +116,7 @@ Your images can get skipped during training for the following reasons:
 
 #### Reducing training cost
 
-If you set the `detail` parameter for an image to `low`, the image is resized to 512 by 512 pixels and is only represented by 85 tokens regardless of its size. This will reduce the cost of training. [See here for more information.](https://developers.openai.com/api/docs/guides/images-vision#low-or-high-fidelity-image-understanding)
+If you set the `detail` parameter for an image to `low`, the image is resized to 512 by 512 pixels and is only represented by 85 tokens regardless of its size. This will reduce the cost of training. [See here for more information.](https://developers.openai.com/api/docs/guides/images-vision.md#low-or-high-fidelity-image-understanding)
 
 ```json
 {
@@ -131,7 +131,7 @@ If you set the `detail` parameter for an image to `low`, the image is resized to
 
 #### Control image quality
 
-To control the fidelity of image understanding, set the `detail` parameter of `image_url` to `low`, `high`, or `auto` for each image. This will also affect the number of tokens per image that the model sees during training time, and will affect the cost of training. [See here for more information](https://developers.openai.com/api/docs/guides/images-vision#low-or-high-fidelity-image-understanding).
+To control the fidelity of image understanding, set the `detail` parameter of `image_url` to `low`, `high`, or `auto` for each image. This will also affect the number of tokens per image that the model sees during training time, and will affect the cost of training. [See here for more information](https://developers.openai.com/api/docs/guides/images-vision.md#low-or-high-fidelity-image-understanding).
 
 ## Safety checks
 
@@ -183,6 +183,6 @@ While these evaluations cover a broad range of safety categories, conduct your o
 
 ## Next steps
 
-[Supervised fine-tuning](https://developers.openai.com/api/docs/guides/supervised-fine-tuning)
+[Supervised fine-tuning](https://developers.openai.com/api/docs/guides/supervised-fine-tuning.md)
 
 Fine-tune a model by providing correct outputs for sample inputs.

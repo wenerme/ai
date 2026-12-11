@@ -14,7 +14,7 @@ Create an [application API key](https://platform.openai.com/api-keys) in your Op
 export OPENAI_API_KEY="your-api-key"
 ```
 
-Keep this key outside the agent's sandbox. See [OpenAI-hosted sandboxes](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted#configure-the-sandbox) for sandbox configuration and limits.
+Keep this key outside the agent's sandbox. See [OpenAI-hosted sandboxes](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted.md#configure-the-sandbox) for sandbox configuration and limits.
 
 Requests require the `OpenAI-Beta: agents=v1` header. The OpenAI SDKs add it
   automatically; include it explicitly when using cURL.
@@ -198,7 +198,7 @@ Add the OpenAI SDK to your Maven project's `pom.xml`:
 <dependency>
   <groupId>com.openai</groupId>
   <artifactId>openai-java</artifactId>
-  <version>5.0.0</version>
+  <version>5.0.1</version>
 </dependency>
 ```
 
@@ -323,7 +323,19 @@ Use cURL from your terminal; no SDK installation is needed:
 Create and run tree.py
 
 ```bash
-curl --no-buffer --fail-with-body https://api.openai.com/v1/agents/sessions \\\n  -H "OpenAI-Beta: agents=v1" \\\n  -H "Authorization: Bearer $OPENAI_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d \'{\n    "agent": {\n      "model": "gpt-6-astra",\n      "instructions": "Write clean code, run it, and report the actual output."\n    },\n    "environment": { "type": "openai_hosted" },\n    "input": "Create tree.py, a Python script that prints a readable tree of the files in the current directory. Run it and show me the output.",\n    "stream": true\n  }\'
+curl --no-buffer --fail-with-body https://api.openai.com/v1/agents/sessions \
+  -H "OpenAI-Beta: agents=v1" \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "agent": {
+      "model": "gpt-6-astra",
+      "instructions": "Write clean code, run it, and report the actual output."
+    },
+    "environment": { "type": "openai_hosted" },
+    "input": "Create tree.py, a Python script that prints a readable tree of the files in the current directory. Run it and show me the output.",
+    "stream": true
+  }'
 ```
 
 
@@ -333,24 +345,24 @@ curl --no-buffer --fail-with-body https://api.openai.com/v1/agents/sessions \\\n
 **Don't need a sandbox?** Set `environment.type` to `none` for agents that
   answer questions or call external tools without running commands or working
   with local files. [Learn
-  more](https://developers.openai.com/api/docs/guides/agents-api/architecture#start-without-an-environment).
+  more](https://developers.openai.com/api/docs/guides/agents-api/architecture.md#start-without-an-environment).
 
 ## 2. Follow progress
 
 The terminal shows streamed events. The SDK examples print JSON; cURL shows the raw event stream. On a successful run, the agent creates `tree.py`, executes it, and reports a directory tree containing that file. Other files and output depend on the sandbox.
 
-Look for `agent.session.turn.completed`, then check the agent's reported execution result. A completed turn does not guarantee every tool succeeded. Events ending in `turn.failed`, `turn.cancelled`, or `session.failed` indicate failure or cancellation; `agent.session.idle` alone does not mean success. If the stream disconnects early, [retrieve the session and its saved items](https://developers.openai.com/api/docs/guides/agents-api/sessions#how-to-recover-a-disconnected-stream) before retrying.
+Look for `agent.session.turn.completed`, then check the agent's reported execution result. A completed turn does not guarantee every tool succeeded. Events ending in `turn.failed`, `turn.cancelled`, or `session.failed` indicate failure or cancellation; `agent.session.idle` alone does not mean success. If the stream disconnects early, [retrieve the session and its saved items](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#how-to-recover-a-disconnected-stream) before retrying.
 
 ## 3. Continue the session
 
-Save the `session_id` from the events. Use it to [send a follow-up](https://developers.openai.com/api/docs/guides/agents-api/sessions#send-input) such as “Add a maximum-depth option to `tree.py`, run it, and show me the output.” Open the event stream before sending follow-up input so you don't miss early events.
+Save the `session_id` from the events. Use it to [send a follow-up](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#send-input) such as “Add a maximum-depth option to `tree.py`, run it, and show me the output.” Open the event stream before sending follow-up input so you don't miss early events.
 
 
 
 
 ## 4. Clean up
 
-Keep the session for more tasks, or delete it when you're done. [Save any files you need](https://developers.openai.com/api/docs/guides/agents-api/environments/files) first.
+Keep the session for more tasks, or delete it when you're done. [Save any files you need](https://developers.openai.com/api/docs/guides/agents-api/environments/files.md) first.
 
 Replace the illustrative `sess_123` value in the example with the session ID you saved.
 
@@ -493,15 +505,17 @@ cURL
     Delete the session
 
 ```bash
-curl -X DELETE "https://api.openai.com/v1/agents/sessions/sess_123" \\\n  -H "OpenAI-Beta: agents=v1" \\\n  -H "Authorization: Bearer $OPENAI_API_KEY"
+curl -X DELETE "https://api.openai.com/v1/agents/sessions/sess_123" \
+  -H "OpenAI-Beta: agents=v1" \
+  -H "Authorization: Bearer $OPENAI_API_KEY"
 ```
 
 
 
 ## Next steps
 
-- [Explore example applications](https://developers.openai.com/api/docs/guides/agents-api/overview#try-an-example).
-- [Configure an OpenAI-hosted sandbox](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted): add packages and input files, control network access, and download artifacts.
-- [Compare release notes with subagents](https://developers.openai.com/api/docs/guides/agents-api/multi-agent#example-compare-release-notes).
-- [Work with files and artifacts](https://developers.openai.com/api/docs/guides/agents-api/environments/files).
-- [Choose an environment](https://developers.openai.com/api/docs/guides/agents-api/configuration#environment-settings), or [connect your own sandbox](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted).
+- [Explore example applications](https://developers.openai.com/api/docs/guides/agents-api/overview.md#try-an-example).
+- [Configure an OpenAI-hosted sandbox](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted.md): add packages and input files, control network access, and download artifacts.
+- [Compare release notes with subagents](https://developers.openai.com/api/docs/guides/agents-api/multi-agent.md#example-compare-release-notes).
+- [Work with files and artifacts](https://developers.openai.com/api/docs/guides/agents-api/environments/files.md).
+- [Choose an environment](https://developers.openai.com/api/docs/guides/agents-api/configuration.md#environment-settings), or [connect your own sandbox](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted.md).

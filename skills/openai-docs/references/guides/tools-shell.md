@@ -9,7 +9,7 @@ The shell tool lets models run commands through either:
 - Hosted shell containers managed by OpenAI.
 - [A local shell runtime](#local-shell-mode) that you host and execute yourself.
 
-Shell is available through the [Responses API](https://developers.openai.com/api/docs/guides/migrate-to-responses). It's not available via the Chat Completions API.
+Shell is available through the [Responses API](https://developers.openai.com/api/docs/guides/migrate-to-responses.md). It's not available via the Chat Completions API.
 
 Running arbitrary shell commands can be dangerous. Always sandbox execution,
   allow or block specific commands where possible, and log tool activity for
@@ -451,7 +451,7 @@ puts(response.output_text)
 
 Skills are reusable, versioned bundles that you can mount in hosted shell environments. This defines the available skills, and at shell execution time the model decides whether to invoke them.
 
-Use the [Skills guide](https://developers.openai.com/api/docs/guides/tools-skills) for upload and versioning details.
+Use the [Skills guide](https://developers.openai.com/api/docs/guides/tools-skills.md) for upload and versioning details.
 
 Create a container with attached skills
 
@@ -808,7 +808,7 @@ When multiple controls are present:
 
 Hosted containers used by Hosted Shell and Code Interpreter may write temporary application state to the container filesystem (backed by ephemeral block storage) while the container is active. Container data is deleted when the container expires or is explicitly deleted.
 
-For more details on data controls, see [ZDR and data residency](https://developers.openai.com/api/docs/guides/your-data).
+For more details on data controls, see [ZDR and data residency](https://developers.openai.com/api/docs/guides/your-data.md).
 
 ### Download artifacts
 
@@ -2347,11 +2347,11 @@ Example shell_call_output payload
 ```
 
 
-If a command fails or times out, return its outcome so the model can decide whether to retry. See the [legacy tool shutdown notice](https://developers.openai.com/api/docs/deprecations#2025-11-17-codex-mini-latest-model-snapshot).
+If a command fails or times out, return its outcome so the model can decide whether to retry. See the [legacy tool shutdown notice](https://developers.openai.com/api/docs/deprecations.md#2025-11-17-codex-mini-latest-model-snapshot).
 
 ## Use local shell with Agents SDK
 
-If you are using the [Agents SDK](https://developers.openai.com/api/docs/guides/tools#usage-in-the-agents-sdk), you can pass your own shell executor implementation to the shell tool helper.
+If you are using the [Agents SDK](https://developers.openai.com/api/docs/guides/tools.md#usage-in-the-agents-sdk), you can pass your own shell executor implementation to the shell tool helper.
 
 Use local shell with Agents SDK
 
@@ -2502,4 +2502,4 @@ Review the shell tool command and execution output, which are provided in the Re
 
 #### Validate data residency and retention requirements
 
-[OpenAI data controls](https://developers.openai.com/api/docs/guides/your-data) apply within OpenAI boundaries. However, data transmitted to third-party services over network connections is subject to their data retention policies. Ensure external endpoints meet your residency, retention, and compliance requirements.
+[OpenAI data controls](https://developers.openai.com/api/docs/guides/your-data.md) apply within OpenAI boundaries. However, data transmitted to third-party services over network connections is subject to their data retention policies. Ensure external endpoints meet your residency, retention, and compliance requirements.

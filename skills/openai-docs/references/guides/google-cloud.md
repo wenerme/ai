@@ -2,7 +2,7 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-Access to OpenAI models through Google Cloud is currently in **private preview**. To use them in your project, [request access](https://openai.com/form/openai-on-google-cloud/).
+Use [this form](https://openai.com/form/openai-on-google-cloud/) to request access to OpenAI models through Google Cloud.
 
 OpenAI models are available on the Gemini platform through Google Cloud, with usage billed to your Google Cloud account. The models run within Google Cloud’s security perimeter, and your organization manages access through Google Cloud IAM.
 
@@ -46,7 +46,7 @@ export GOOGLE_CLOUD_ACCESS_TOKEN="$(gcloud auth application-default print-access
 
 When the access token expires, run this command again to get a new one using your saved sign-in.
 
-Send the request with cURL or the [OpenAI SDK](https://developers.openai.com/api/docs/libraries#install-an-official-sdk), replacing `your-project-id` with your project ID.
+Send the request with cURL or the [OpenAI SDK](https://developers.openai.com/api/docs/libraries.md#install-an-official-sdk), replacing `your-project-id` with your project ID.
 
 Responses API request on Google Cloud
 

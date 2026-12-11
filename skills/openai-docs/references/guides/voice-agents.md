@@ -27,7 +27,7 @@ You can keep your existing text workflow, including its business logic and tools
 
 In both modes, your application controls permissions and business records. Keep speaking behavior in the live model's prompt and business rules in the backend prompt.
 
-Start with [Getting started with GPT-Live](https://developers.openai.com/api/docs/guides/live). See [Delegation and tools](https://developers.openai.com/api/docs/guides/live-delegation) for backend setup and [Prompting voice models](https://developers.openai.com/api/docs/guides/live-prompting) for speaking behavior.
+Start with [Getting started with GPT-Live](https://developers.openai.com/api/docs/guides/live.md). See [Delegation and tools](https://developers.openai.com/api/docs/guides/live-delegation.md) for backend setup and [Prompting voice models](https://developers.openai.com/api/docs/guides/live-prompting.md) for speaking behavior.
 
 
 
@@ -35,7 +35,7 @@ Start with [Getting started with GPT-Live](https://developers.openai.com/api/doc
 
 ## Build a speech-to-speech voice agent
 
-For the Realtime API, a `RealtimeAgent` and `RealtimeSession` provide a browser-first starting point. The session handles audio turns, tools, interruptions, and handoffs. The complete starter now lives in [Realtime API getting started](https://developers.openai.com/api/docs/guides/realtime#build-a-speech-to-speech-voice-agent).
+For the Realtime API, a `RealtimeAgent` and `RealtimeSession` provide a browser-first starting point. The session handles audio turns, tools, interruptions, and handoffs. The complete starter now lives in [Realtime API getting started](https://developers.openai.com/api/docs/guides/realtime.md#build-a-speech-to-speech-voice-agent).
 
 ## Build a chained voice workflow
 
@@ -133,40 +133,40 @@ from the answer the caller needs.
 
 Change one factor at a time and repeat the same scenarios. Check whether faster
 responses also affect task success, tool correctness, or interruptions. See
-[Reduce backend latency](https://developers.openai.com/api/docs/guides/live-delegation#reduce-backend-latency).
+[Reduce backend latency](https://developers.openai.com/api/docs/guides/live-delegation.md#reduce-backend-latency).
 
 ## Voice agents still use the same core agent building blocks
 
 The voice surface changes the transport and audio loop, but the core workflow decisions are the same:
 
-- Use [Using tools](https://developers.openai.com/api/docs/guides/tools#usage-in-the-agents-sdk) when the voice agent needs external capabilities.
-- Use [Running agents](https://developers.openai.com/api/docs/guides/agents/running-agents) when spoken workflows need streaming, continuation, or durable state.
-- Use [Orchestration and handoffs](https://developers.openai.com/api/docs/guides/agents/orchestration) when spoken workflows branch across specialists.
-- Use [Guardrails and human review](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals) when spoken workflows need safety checks or approvals.
-- Use [Integrations and observability](https://developers.openai.com/api/docs/guides/agents/integrations-observability) when you need MCP-backed capabilities or want to inspect how the voice workflow behaved.
+- Use [Using tools](https://developers.openai.com/api/docs/guides/tools.md#usage-in-the-agents-sdk) when the voice agent needs external capabilities.
+- Use [Running agents](https://developers.openai.com/api/docs/guides/agents/running-agents.md) when spoken workflows need streaming, continuation, or durable state.
+- Use [Orchestration and handoffs](https://developers.openai.com/api/docs/guides/agents/orchestration.md) when spoken workflows branch across specialists.
+- Use [Guardrails and human review](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals.md) when spoken workflows need safety checks or approvals.
+- Use [Integrations and observability](https://developers.openai.com/api/docs/guides/agents/integrations-observability.md) when you need MCP-backed capabilities or want to inspect how the voice workflow behaved.
 
 The practical rule is: choose the audio architecture first, then design the rest of the agent workflow the same way you would for text.
 
 ## Next steps
 
-[Audio and voice overview](https://developers.openai.com/api/docs/guides/audio)
+[Audio and voice overview](https://developers.openai.com/api/docs/guides/audio.md)
 
 Choose the right realtime or audio guide for your use case.
 
 
 
-[Managing conversations](https://developers.openai.com/api/docs/guides/realtime-conversations)
+[Managing conversations](https://developers.openai.com/api/docs/guides/realtime-conversations.md)
 
 Work with the Realtime session lifecycle and event model.
 
 
 
-[WebRTC connection](https://developers.openai.com/api/docs/guides/voice-webrtc)
+[WebRTC connection](https://developers.openai.com/api/docs/guides/voice-webrtc.md)
 
 Connect browser and mobile audio directly to a Realtime session.
 
 
 
-[Realtime prompting guide](https://developers.openai.com/api/docs/guides/voice-prompting)
+[Realtime prompting guide](https://developers.openai.com/api/docs/guides/voice-prompting.md)
 
 Tune reasoning, preambles, tools, entity capture, and voice behavior.

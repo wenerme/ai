@@ -146,7 +146,7 @@ if __name__ == "__main__":
 ```
 
 
-Use the shared [Using tools](https://developers.openai.com/api/docs/guides/tools#usage-in-the-agents-sdk) guide when you need hosted tools, tool search, or agents-as-tools.
+Use the shared [Using tools](https://developers.openai.com/api/docs/guides/tools.md#usage-in-the-agents-sdk) guide when you need hosted tools, tool search, or agents-as-tools.
 
 ## Add specialist agents
 
@@ -230,21 +230,21 @@ Once the first run works, continue with the guide that matches the next capabili
 
 
 
-  [Agent definitions](https://developers.openai.com/api/docs/guides/agents/define-agents)
+  [Agent definitions](https://developers.openai.com/api/docs/guides/agents/define-agents.md)
 
 Shape one specialist cleanly before you scale the workflow.
 
 
-  [Using tools](https://developers.openai.com/api/docs/guides/tools#usage-in-the-agents-sdk)
+  [Using tools](https://developers.openai.com/api/docs/guides/tools.md#usage-in-the-agents-sdk)
 
 Add hosted tools, function tools, and agents-as-tools.
 
 
-  [Running agents](https://developers.openai.com/api/docs/guides/agents/running-agents)
+  [Running agents](https://developers.openai.com/api/docs/guides/agents/running-agents.md)
 
 Learn the agent loop, streaming, and continuation strategies.
 
 
-  [Orchestration and handoffs](https://developers.openai.com/api/docs/guides/agents/orchestration)
+  [Orchestration and handoffs](https://developers.openai.com/api/docs/guides/agents/orchestration.md)
 
 Decide when specialists should take over the conversation.

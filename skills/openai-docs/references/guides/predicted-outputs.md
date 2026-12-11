@@ -691,7 +691,7 @@ When using Predicted Outputs, you should consider the following factors and limi
   - `logprobs`: not supported
   - `presence_penalty`: values greater than 0 are not supported
   - `frequency_penalty`: values greater than 0 are not supported
-  - `audio`: Predicted Outputs are not compatible with [audio inputs and outputs](https://developers.openai.com/api/docs/guides/audio)
+  - `audio`: Predicted Outputs are not compatible with [audio inputs and outputs](https://developers.openai.com/api/docs/guides/audio.md)
   - `modalities`: Only `text` modalities are supported
   - `max_completion_tokens`: not supported
   - `tools`: Function calling is not currently supported with Predicted Outputs

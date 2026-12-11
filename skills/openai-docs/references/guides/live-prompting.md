@@ -10,11 +10,11 @@ Describe the conversational behavior you want, and let GPT-Live choose the wordi
 
 Your application checks permissions and required confirmations before executing an action.
 
-To adapt an existing Realtime prompt, follow [Split conversation and backend instructions](https://developers.openai.com/api/docs/guides/live-migration?migration-path=realtime#split-conversation-and-backend-instructions).
+To adapt an existing Realtime prompt, follow [Split conversation and backend instructions](https://developers.openai.com/api/docs/guides/live-migration.md?migration-path=realtime#split-conversation-and-backend-instructions).
 
 ## Recommended prompt structure
 
-Start with the template below for `gpt-live-1.1`. Describe handoffs in plain language. See [session configuration](https://developers.openai.com/api/docs/guides/live-conversations#configuration-fields) for field limits.
+Start with the template below for `gpt-live-1.1`. Describe handoffs in plain language. See [session configuration](https://developers.openai.com/api/docs/guides/live-conversations.md#configuration-fields) for field limits.
 
 Keep the template’s `Backchannel policy`, `Interruption policy`, and `Delegation policy` headings, and customize the text beneath them. Backchannels are brief listening sounds, such as “mm-hmm,” that the assistant can make while the caller continues speaking.
 
@@ -47,7 +47,7 @@ Delegate to the backend before giving an answer that depends on backend work.
 Do not guess the result while waiting.
 ```
 
-List the capabilities your backend supports. GPT-Live uses this list to decide which requests to hand off. Configure the backend’s actual tools in [Delegation and tools](https://developers.openai.com/api/docs/guides/live-delegation).
+List the capabilities your backend supports. GPT-Live uses this list to decide which requests to hand off. Configure the backend’s actual tools in [Delegation and tools](https://developers.openai.com/api/docs/guides/live-delegation.md).
 
 ## Delegation
 
@@ -79,21 +79,21 @@ A spoken promise such as “I’m checking that” does not confirm that backend
 
 Put the full task procedure in the backend instructions and define tools in the backend’s tool configuration. Have GPT-Live wait for the backend’s result before stating a price, confirming a booking, or reporting that an action is complete.
 
-You can prompt GPT-Live to acknowledge a request while delegated work runs. As background work progresses, use [`session.commentary.append`](https://developers.openai.com/api/docs/guides/live-delegation#keep-updates-accurate-and-useful) to provide updates you want GPT-Live to say aloud.
+You can prompt GPT-Live to acknowledge a request while delegated work runs. As background work progresses, use [`session.commentary.append`](https://developers.openai.com/api/docs/guides/live-delegation.md#keep-updates-accurate-and-useful) to provide updates you want GPT-Live to say aloud.
 
-For backend prompts, conversation context, tool results, typed input, and API examples, read [Delegation and tools](https://developers.openai.com/api/docs/guides/live-delegation). For the architecture overview, read [Getting started with GPT-Live](https://developers.openai.com/api/docs/guides/live).
+For backend prompts, conversation context, tool results, typed input, and API examples, read [Delegation and tools](https://developers.openai.com/api/docs/guides/live-delegation.md). For the architecture overview, read [Getting started with GPT-Live](https://developers.openai.com/api/docs/guides/live.md).
 
 ## Context and exact wording
 
 Use `session.thinking.append` to give GPT-Live silent context. Keep the content concise and write it in natural language. Send only the facts the model needs for the conversation. Large context updates can increase hallucinations, so summarize structured data such as JSON or Markdown tables before sending it.
 
-For a greeting or legal disclosure that the model should read verbatim, send `session.instructions.append` with the instruction `Read the following exactly, without an introduction or explanation: <say>[text to read]</say>`. Use `session.commentary.append` for updates the model can paraphrase. Check the spoken output, and use [application-controlled playback](https://developers.openai.com/api/docs/guides/voice-server-controls?api=live#control-playback-when-needed) when exact wording or verified delivery is required. See [Deliver a disclosure](https://developers.openai.com/api/docs/guides/live-conversations#deliver-a-disclosure) for the event format.
+For a greeting or legal disclosure that the model should read verbatim, send `session.instructions.append` with the instruction `Read the following exactly, without an introduction or explanation: <say>[text to read]</say>`. Use `session.commentary.append` for updates the model can paraphrase. Check the spoken output, and use [application-controlled playback](https://developers.openai.com/api/docs/guides/voice-server-controls.md?api=live#control-playback-when-needed) when exact wording or verified delivery is required. See [Deliver a disclosure](https://developers.openai.com/api/docs/guides/live-conversations.md#deliver-a-disclosure) for the event format.
 
 ## Personality
 
 GPT-Live is steerable but requires thoughtful prompting. Choose or create a voice, then use system instructions to shape its personality and behavior:
 
-1. **Choose the voice itself.** Use a built-in voice, a [custom voice created from a recording](https://developers.openai.com/api/docs/guides/custom-voices#create-a-voice-from-a-recording), or use [prompt-to-voice](https://developers.openai.com/api/docs/guides/custom-voices#create-a-voice-from-a-description) to design a voice from a description.
+1. **Choose the voice itself.** Use a built-in voice, a [custom voice created from a recording](https://developers.openai.com/api/docs/guides/custom-voices.md#create-a-voice-from-a-recording), or use [prompt-to-voice](https://developers.openai.com/api/docs/guides/custom-voices.md#create-a-voice-from-a-description) to design a voice from a description.
 2. **Shape its personality and behavior.** Describe its character, patience, and response to interruptions. You can also guide delivery, such as a whisper or an animated explanation.
 
 **Describe sound and behavior separately.** For a tutor, specify both the vocal qualities and how it should teach: for example, give one hint, then give the learner time to think.
@@ -216,7 +216,7 @@ about whether the answer is correct.
 
 ### Accents
 
-Start with a voice whose [regional influence](https://developers.openai.com/api/docs/guides/live-conversations#voice-options) fits your use case. For accents not covered by standard voices, you can also prompt for an accent in the personality prompt or try a [custom voice](https://developers.openai.com/api/docs/guides/custom-voices#use-a-voice-from-a-recording-with-gpt-live) created from a speaker with that accent.
+Start with a voice whose [regional influence](https://developers.openai.com/api/docs/guides/live-conversations.md#voice-options) fits your use case. For accents not covered by standard voices, you can also prompt for an accent in the personality prompt or try a [custom voice](https://developers.openai.com/api/docs/guides/custom-voices.md#use-a-voice-from-a-recording-with-gpt-live) created from a speaker with that accent.
 
 
 
@@ -464,7 +464,7 @@ You may want the model to wait on user input before continuing. You can prompt t
 
 Decide how conversational the assistant should be while work happens. A coding assistant may wait quietly during lookup while a chatty collaborator can give a brief introduction and useful progress updates.
 
-See [Delegation and tools](https://developers.openai.com/api/docs/guides/live-delegation) and [Suppress automatic acknowledgments while tools run](https://developers.openai.com/api/docs/guides/live-delegation#suppress-automatic-acknowledgments-while-tools-run) for implementation. Enforce required silence with [application-controlled playback](https://developers.openai.com/api/docs/guides/voice-server-controls?api=live#control-playback-when-needed).
+See [Delegation and tools](https://developers.openai.com/api/docs/guides/live-delegation.md) and [Suppress automatic acknowledgments while tools run](https://developers.openai.com/api/docs/guides/live-delegation.md#suppress-automatic-acknowledgments-while-tools-run) for implementation. Enforce required silence with [application-controlled playback](https://developers.openai.com/api/docs/guides/voice-server-controls.md?api=live#control-playback-when-needed).
 
 
 
@@ -584,7 +584,7 @@ If a name is unclear, ask how to pronounce or spell it.
 Say the user's name Rosalia as "roh-sah-LEE-ah", IPA /rosaˈli.a/ (Spanish).
 ```
 
-To open the conversation in a chosen language, include greeting instructions in a `developer` message in `session.input` when creating the session. Specify the language, greeting, and an instruction to speak first and then listen. Use the language configured by your application until the caller chooses another. See [Greet the caller](https://developers.openai.com/api/docs/guides/live-conversations#greet-before-the-caller-speaks) for the startup sequence, and [Context and exact wording](#context-and-exact-wording) for verbatim greetings.
+To open the conversation in a chosen language, include greeting instructions in a `developer` message in `session.input` when creating the session. Specify the language, greeting, and an instruction to speak first and then listen. Use the language configured by your application until the caller chooses another. See [Greet the caller](https://developers.openai.com/api/docs/guides/live-conversations.md#greet-before-the-caller-speaks) for the startup sequence, and [Context and exact wording](#context-and-exact-wording) for verbatim greetings.
 
 ### Translation
 

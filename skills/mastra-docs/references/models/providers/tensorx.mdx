@@ -5,7 +5,7 @@ description: "Browse TensorX model IDs, capabilities, context windows, and prici
 
 # [TensorX logo]TensorX
 
-Access 25 TensorX models through Mastra's model router. Authentication is handled automatically using the `TENSORX_API_KEY` environment variable.
+Access 26 TensorX models through Mastra's model router. Authentication is handled automatically using the `TENSORX_API_KEY` environment variable.
 
 Learn more in the [TensorX documentation](https://docs.tensorx.ai/).
 
@@ -146,6 +146,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 64000,
     "inputCost": 0.2,
     "outputCost": 0.5
+  },
+  {
+    "model": "tensorx/qwen/qwen4-35b-a3b",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": true,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 64000,
+    "inputCost": 0.06,
+    "outputCost": 0.36
   },
   {
     "model": "tensorx/z-ai/glm-5.2",

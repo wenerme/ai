@@ -1002,61 +1002,61 @@ puts(response.output_text)
 
 Here's an overview of the tools available in the OpenAI platform—select one of them for further guidance on usage.
 
-[Function calling](https://developers.openai.com/api/docs/guides/function-calling)
+[Function calling](https://developers.openai.com/api/docs/guides/function-calling.md)
 
 Call custom code to give the model access to additional data and capabilities.
 
 
 
-[Web search](https://developers.openai.com/api/docs/guides/tools-web-search)
+[Web search](https://developers.openai.com/api/docs/guides/tools-web-search.md)
 
 Include data from the Internet in model response generation.
 
 
 
-[Remote MCP servers](https://developers.openai.com/api/docs/guides/tools-connectors-mcp)
+[Remote MCP servers](https://developers.openai.com/api/docs/guides/tools-connectors-mcp.md)
 
 Give the model access to new capabilities via Model Context Protocol (MCP) servers.
 
 
 
-[Skills](https://developers.openai.com/api/docs/guides/tools-skills)
+[Skills](https://developers.openai.com/api/docs/guides/tools-skills.md)
 
 Upload and reuse versioned skill bundles in hosted shell environments.
 
 
 
-[Shell](https://developers.openai.com/api/docs/guides/tools-shell)
+[Shell](https://developers.openai.com/api/docs/guides/tools-shell.md)
 
 Run shell commands in hosted containers or in your own local runtime.
 
 
 
-[Computer use](https://developers.openai.com/api/docs/guides/tools-computer-use)
+[Computer use](https://developers.openai.com/api/docs/guides/tools-computer-use.md)
 
 Create agentic workflows that enable a model to control a computer interface.
 
 
 
-[Image generation](https://developers.openai.com/api/docs/guides/tools-image-generation)
+[Image generation](https://developers.openai.com/api/docs/guides/tools-image-generation.md)
 
 Generate or edit images using GPT Image.
 
 
 
-[File search](https://developers.openai.com/api/docs/guides/tools-file-search)
+[File search](https://developers.openai.com/api/docs/guides/tools-file-search.md)
 
 Search the contents of uploaded files for context when generating a response.
 
 
 
-[Tool search](https://developers.openai.com/api/docs/guides/tools-tool-search)
+[Tool search](https://developers.openai.com/api/docs/guides/tools-tool-search.md)
 
 Dynamically load relevant tools into the model’s context to optimize token usage.
 
 
 
-[Programmatic Tool Calling](https://developers.openai.com/api/docs/guides/tools-programmatic-tool-calling)
+[Programmatic Tool Calling](https://developers.openai.com/api/docs/guides/tools-programmatic-tool-calling.md)
 
 Let models compose and run JavaScript that orchestrates tool calls.
 
@@ -1066,17 +1066,17 @@ Let models compose and run JavaScript that orchestrates tool calls.
 
 When making a request to generate a [model response](https://developers.openai.com/api/reference/resources/responses/methods/create), you usually enable tool access by specifying configurations in the `tools` parameter. Each tool has its own unique configuration requirements—see the [Available tools](#available-tools) section for detailed instructions.
 
-Based on the provided [prompt](https://developers.openai.com/api/docs/guides/text), the model automatically decides whether to use a configured tool. For instance, if your prompt requests information beyond the model's training cutoff date and web search is enabled, the model will typically invoke the web search tool to retrieve relevant, up-to-date information.
+Based on the provided [prompt](https://developers.openai.com/api/docs/guides/text.md), the model automatically decides whether to use a configured tool. For instance, if your prompt requests information beyond the model's training cutoff date and web search is enabled, the model will typically invoke the web search tool to retrieve relevant, up-to-date information.
 
-Some advanced workflows can also load more tool definitions during the interaction. For example, [tool search](https://developers.openai.com/api/docs/guides/tools-tool-search) can defer function definitions until the model decides they're needed.
+Some advanced workflows can also load more tool definitions during the interaction. For example, [tool search](https://developers.openai.com/api/docs/guides/tools-tool-search.md) can defer function definitions until the model decides they're needed.
 
 You can explicitly control or guide this behavior by setting the `tool_choice` parameter [in the API request](https://developers.openai.com/api/reference/resources/responses/methods/create).
 
 ## Agents API
 
-The [Agents API](https://developers.openai.com/api/docs/guides/agents-api/overview) runs the agent loop for you. Configure tools in `agent.tools`, handle function calls in your application, and connect a sandbox when the tools need an execution environment.
+The [Agents API](https://developers.openai.com/api/docs/guides/agents-api/overview.md) runs the agent loop for you. Configure tools in `agent.tools`, handle function calls in your application, and connect a sandbox when the tools need an execution environment.
 
-See [Functions](https://developers.openai.com/api/docs/guides/agents-api/tools/functions) to call application code, [MCP connections](https://developers.openai.com/api/docs/guides/agents-api/tools/mcp) to connect tool servers, and [sandbox configuration](https://developers.openai.com/api/docs/guides/agents-api/configuration#environment-settings) for tools that need an execution environment. [Programmatic Tool Calling](https://developers.openai.com/api/docs/guides/tools-programmatic-tool-calling#agents-api) is enabled by default. [Skills](https://developers.openai.com/api/docs/guides/tools-skills#agents-api) are discovered through the sandbox's capability directories.
+See [Functions](https://developers.openai.com/api/docs/guides/agents-api/tools/functions.md) to call application code, [MCP connections](https://developers.openai.com/api/docs/guides/agents-api/tools/mcp.md) to connect tool servers, and [sandbox configuration](https://developers.openai.com/api/docs/guides/agents-api/configuration.md#environment-settings) for tools that need an execution environment. [Programmatic Tool Calling](https://developers.openai.com/api/docs/guides/tools-programmatic-tool-calling.md#agents-api) is enabled by default. [Skills](https://developers.openai.com/api/docs/guides/tools-skills.md#agents-api) are discovered through the sandbox's capability directories.
 
 ## Usage in the Agents SDK
 
@@ -1154,4 +1154,4 @@ main_agent = Agent(
 ```
 
 
-Use [Agent definitions](https://developers.openai.com/api/docs/guides/agents/define-agents) when you are shaping a single specialist, [Orchestration and handoffs](https://developers.openai.com/api/docs/guides/agents/orchestration) when tools affect ownership, [Guardrails and human review](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals) when tools affect approvals, and [Integrations and observability](https://developers.openai.com/api/docs/guides/agents/integrations-observability#mcp) when the capability comes from MCP.
+Use [Agent definitions](https://developers.openai.com/api/docs/guides/agents/define-agents.md) when you are shaping a single specialist, [Orchestration and handoffs](https://developers.openai.com/api/docs/guides/agents/orchestration.md) when tools affect ownership, [Guardrails and human review](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals.md) when tools affect approvals, and [Integrations and observability](https://developers.openai.com/api/docs/guides/agents/integrations-observability.md#mcp) when the capability comes from MCP.

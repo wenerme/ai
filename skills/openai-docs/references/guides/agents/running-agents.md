@@ -31,7 +31,7 @@ In most applications, pick one strategy per conversation. Mixing local replay wi
 
 Persist multi-turn state with sessions
 
-```javascript
+```typescript
 import { Agent, MemorySession, run } from "@openai/agents";
 
 const agent = new Agent({
@@ -88,7 +88,7 @@ Sessions are the best default when you want durable memory, resumable approval f
 
 Continue with server-managed state
 
-```javascript
+```typescript
 import { Agent, run } from "@openai/agents";
 import OpenAI from "openai";
 
@@ -150,7 +150,7 @@ Streaming uses the same agent loop and the same state strategies. The only diffe
 
 Stream a run as text arrives
 
-```javascript
+```typescript
 import { Agent, run } from "@openai/agents";
 
 const agent = new Agent({
@@ -229,16 +229,16 @@ Once the runtime loop is clear, move to the guide that matches the next workflow
 
 
 
-  [Results and state](https://developers.openai.com/api/docs/guides/agents/results)
+  [Results and state](https://developers.openai.com/api/docs/guides/agents/results.md)
 
 Learn which result surfaces your application should carry into the next turn.
 
 
-  [Orchestration and handoffs](https://developers.openai.com/api/docs/guides/agents/orchestration)
+  [Orchestration and handoffs](https://developers.openai.com/api/docs/guides/agents/orchestration.md)
 
 Decide how multiple specialists behave inside the same runtime loop.
 
 
-  [Guardrails and human review](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals)
+  [Guardrails and human review](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals.md)
 
 Add validation and approval pauses without breaking turn continuity.

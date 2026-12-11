@@ -5,9 +5,9 @@
 Graders measure your model's performance against reference answers. Use the [fine-tuning graders API](https://developers.openai.com/api/reference/resources/fine_tuning/subresources/alpha/subresources/graders) to test graders for supported fine-tuning workflows.
 
 Graders for hosted Evals shut down on November 30, 2026. For application
-  evaluations, [use Promptfoo](https://developers.openai.com/api/docs/guides/promptfoo-codex). For
+  evaluations, [use Promptfoo](https://developers.openai.com/api/docs/guides/promptfoo-codex.md). For
   fine-tuning graders, see the [fine-tuning
-  timeline](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
+  timeline](https://developers.openai.com/api/docs/deprecations.md#update-to-openais-self-serve-fine-tuning).
 
 ## Overview
 

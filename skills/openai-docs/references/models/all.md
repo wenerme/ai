@@ -122,12 +122,12 @@ Includes models that have already shut down.
 - [GPT-5.4 nano](/api/docs/models/gpt-5.4-nano.md): Deprecated. Our cheapest GPT-5.4-class model for simple high-volume tasks
 - [GPT-5.3-Codex](/api/docs/models/gpt-5.3-codex.md): Deprecated. The most capable agentic coding model to date.
 - [GPT-5.1](/api/docs/models/gpt-5.1.md): Deprecated. The best model for coding and agentic tasks with configurable reasoning effort
-- [GPT-5](/api/docs/models/gpt-5.md): Deprecated. Previous intelligent reasoning model for coding and agentic tasks with configurable reasoning effort
-- [GPT-5 mini](/api/docs/models/gpt-5-mini.md): Deprecated. Strong intelligence for cost sensitive, low latency, high volume workloads
-- [GPT-5 nano](/api/docs/models/gpt-5-nano.md): Deprecated. Fastest, most cost-efficient version of GPT-5
-- [GPT-5 pro](/api/docs/models/gpt-5-pro.md): Deprecated. Version of GPT-5 that produces smarter and more precise responses
-- [o3-pro](/api/docs/models/o3-pro.md): Deprecated. Version of o3 with more compute for better responses
-- [o3](/api/docs/models/o3.md): Deprecated. Reasoning model for complex tasks, succeeded by GPT-5
+- [GPT-5](/api/docs/models/gpt-5.md): Shut down. Previous intelligent reasoning model for coding and agentic tasks with configurable reasoning effort
+- [GPT-5 mini](/api/docs/models/gpt-5-mini.md): Shut down. Strong intelligence for cost sensitive, low latency, high volume workloads
+- [GPT-5 nano](/api/docs/models/gpt-5-nano.md): Shut down. Fastest, most cost-efficient version of GPT-5
+- [GPT-5 pro](/api/docs/models/gpt-5-pro.md): Shut down. Version of GPT-5 that produces smarter and more precise responses
+- [o3-pro](/api/docs/models/o3-pro.md): Shut down. Version of o3 with more compute for better responses
+- [o3](/api/docs/models/o3.md): Shut down. Reasoning model for complex tasks, succeeded by GPT-5
 - [GPT-4.1](/api/docs/models/gpt-4.1.md): Deprecated. Smartest non-reasoning model
 - [GPT-4.1 mini](/api/docs/models/gpt-4.1-mini.md): Deprecated. Smaller, faster version of GPT-4.1
 - [GPT-4o mini](/api/docs/models/gpt-4o-mini.md): Deprecated. Fast, affordable small model for focused tasks

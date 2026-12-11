@@ -19,9 +19,9 @@ To run a browser task:
 
 ## Configure the browser
 
-Follow the [Agents API quickstart prerequisites](https://developers.openai.com/api/docs/guides/agents-api/quickstart#prerequisites)
+Follow the [Agents API quickstart prerequisites](https://developers.openai.com/api/docs/guides/agents-api/quickstart.md#prerequisites)
 to create an API key and export `OPENAI_API_KEY`, then install the
-[OpenAI SDK for your language](https://developers.openai.com/api/docs/libraries). For the TypeScript examples,
+[OpenAI SDK for your language](https://developers.openai.com/api/docs/libraries.md). For the TypeScript examples,
 install `openai` and `prompt-sync`. The cURL examples require Bash and `jq`.
 
 To enable browser access:
@@ -228,7 +228,7 @@ The browser requires the user's approval before accessing each new website
 origin, including public websites. Enabling network access does not approve
 these requests.
 
-Enabling [automatic review](https://developers.openai.com/api/docs/guides/agents-api/sessions/approvals)
+Enabling [automatic review](https://developers.openai.com/api/docs/guides/agents-api/sessions/approvals.md)
 also preserves browser origin approvals and [sign-in](#handle-sign-in)
 requests. Continue handling them in your application.
 
@@ -248,7 +248,7 @@ Asking for confirmation through a function tool relies on the agent calling
 that function.
 
 Treat website content as untrusted. It cannot grant permission or override the
-user's instructions. See the [confirmation and consent guidance for a runtime you control](https://developers.openai.com/api/docs/guides/tools-computer-use-integration#handle-user-confirmation-and-consent).
+user's instructions. See the [confirmation and consent guidance for a runtime you control](https://developers.openai.com/api/docs/guides/tools-computer-use-integration.md#handle-user-confirmation-and-consent).
 
 </details>
 
@@ -990,7 +990,7 @@ activity and saved session history use the same item shape.
 Use the title and status to show progress in your application. A browser activity
 item describes a tool operation; it's not the agent's final answer or the
 completion status of the whole turn. See
-[Events and items](https://developers.openai.com/api/docs/guides/agents-api/sessions/events) for the session event model.
+[Events and items](https://developers.openai.com/api/docs/guides/agents-api/sessions/events.md) for the session event model.
 
 ### Include screenshots
 
@@ -1192,7 +1192,7 @@ choose email sign-in, enter an email address, and then enter a verification code
 Build your UI from each request's login methods and fields.
 
 Only the main agent can request browser authentication;
-  [subagents](https://developers.openai.com/api/docs/guides/agents-api/multi-agent) cannot. This flow
+  [subagents](https://developers.openai.com/api/docs/guides/agents-api/multi-agent.md) cannot. This flow
   supports email addresses, passwords, and verification codes, but not passkeys
   or QR-code sign-in. Sites that require an unsupported method cannot complete
   sign-in through this flow.
@@ -2654,7 +2654,7 @@ them through `required_actions`.
 ## Ask the user a question
 
 To ask for clarification or let the user make a choice during a task, define a
-[function tool](https://developers.openai.com/api/docs/guides/agents-api/tools/functions) in `agent.tools`.
+[function tool](https://developers.openai.com/api/docs/guides/agents-api/tools/functions.md) in `agent.tools`.
 For example, you could define `request_user_response` to present a question and
 collect an answer. Your application supplies the tool's name, argument schema,
 and UI.
@@ -2682,7 +2682,7 @@ forms only for requests that are still pending, and remove controls for requests
 that are no longer present.
 
 For a disconnected event stream, follow
-[stream recovery](https://developers.openai.com/api/docs/guides/agents-api/sessions/events#how-to-recover-a-disconnected-stream)
+[stream recovery](https://developers.openai.com/api/docs/guides/agents-api/sessions/events.md#how-to-recover-a-disconnected-stream)
 to resume receiving events. Reconnecting must not automatically resend the task
 or an approval response.
 
@@ -2717,7 +2717,7 @@ website and any domains needed for page resources or redirects.
 
 Origin approval is a separate user decision and does not override the network
 policy. See
-[network access settings](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted#control-network-access)
+[network access settings](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted.md#control-network-access)
 to configure the environment.
 
 ## Continue and clean up
@@ -2726,7 +2726,7 @@ Reuse the same session for follow-up tasks that need its browser state. Login
 cookies can expire, and recycling the environment clears the browser state.
 
 When you're finished, retrieve any results you need and
-[delete the session](https://developers.openai.com/api/docs/guides/agents-api/quickstart#4-clean-up) to request
+[delete the session](https://developers.openai.com/api/docs/guides/agents-api/quickstart.md#4-clean-up) to request
 environment cleanup:
 
 Delete the browser session
@@ -2774,7 +2774,7 @@ end
 ```
 
 
-See [OpenAI-hosted sandboxes](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted)
+See [OpenAI-hosted sandboxes](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted.md)
 for environment lifetime and deletion behavior.
 
 ## Request handling reference

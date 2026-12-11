@@ -12,13 +12,13 @@ See the [application-managed](https://github.com/openai/openai-cookbook/tree/mai
 2. OpenAI sends session webhooks to a Worker in your Cloudflare account.
 3. The Worker starts or reconnects a session-specific Container running `codex exec-server`. The executor connects outbound to OpenAI so the agent can run commands and work with files.
 
-Your application uses the Agents API; the reference Worker manages sandbox provisioning. See [Sandbox lifecycle](https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle) for connection and recovery behavior.
+Your application uses the Agents API; the reference Worker manages sandbox provisioning. See [Sandbox lifecycle](https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle.md) for connection and recovery behavior.
 
 ## Before you begin
 
-You need a Cloudflare account with Containers access. Use `OPENAI_API_KEY` for application requests. Set `OPENAI_EXECUTOR_API_KEY` to an [environment key](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted#authentication), and pass only that key into the Container as `CODEX_API_KEY`.
+You need a Cloudflare account with Containers access. Use `OPENAI_API_KEY` for application requests. Set `OPENAI_EXECUTOR_API_KEY` to an [environment key](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted.md#authentication), and pass only that key into the Container as `CODEX_API_KEY`.
 
-[Create an agent](https://developers.openai.com/api/docs/guides/agents-api/configuration#reuse-an-agent-across-sessions) and save its ID as `OPENAI_AGENT_ID`. Use the same agent ID in your application and the reference Worker.
+[Create an agent](https://developers.openai.com/api/docs/guides/agents-api/configuration.md#reuse-an-agent-across-sessions) and save its ID as `OPENAI_AGENT_ID`. Use the same agent ID in your application and the reference Worker.
 
 ## Deploy the reference Worker
 
@@ -49,7 +49,7 @@ Save the deployed Worker URL as `WORKER_URL`.
 
 ### Register the webhook
 
-Follow [webhook setup](https://developers.openai.com/api/docs/guides/agents-api/sessions/webhooks#set-up-a-webhook) to register `$WORKER_URL/webhook` in your OpenAI project. Enable the events listed by Cloudflare's reference integration:
+Follow [webhook setup](https://developers.openai.com/api/docs/guides/agents-api/sessions/webhooks.md#set-up-a-webhook) to register `$WORKER_URL/webhook` in your OpenAI project. Enable the events listed by Cloudflare's reference integration:
 
 - `agent.session.created`
 - `agent.session.action_required`
@@ -162,11 +162,11 @@ curl --fail-with-body "$WORKER_URL/health"
 
 The response should contain both `"configured": true` and `"webhook_configured": true`.
 
-An `environment_connection` required action is the signal to reconnect an offline executor. An idle event alone isn't a safe shutdown signal; see [lifecycle behavior](https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle#lifecycle-behavior).
+An `environment_connection` required action is the signal to reconnect an offline executor. An idle event alone isn't a safe shutdown signal; see [lifecycle behavior](https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle.md#lifecycle-behavior).
 
 ## Run a session
 
-Follow the [session steps](https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle#run-a-session) with your application's `OPENAI_API_KEY` and the same `OPENAI_AGENT_ID` configured in the Worker. Create a self-hosted session and ask the agent to write and read `/workspace/hello.txt`.
+Follow the [session steps](https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle.md#run-a-session) with your application's `OPENAI_API_KEY` and the same `OPENAI_AGENT_ID` configured in the Worker. Create a self-hosted session and ask the agent to write and read `/workspace/hello.txt`.
 
 The Worker receives the session webhooks and connects the sandbox executor. Your application streams the agent's output through the Agents API.
 
@@ -314,11 +314,11 @@ curl --fail-with-body \
 ```
 
 
-[Delete the Agents API session](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage#delete-a-session) separately. Session deletion does not emit a webhook, so perform both operations for immediate cleanup. Retrieve files you need before releasing the Container.
+[Delete the Agents API session](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage.md#delete-a-session) separately. Session deletion does not emit a webhook, so perform both operations for immediate cleanup. Retrieve files you need before releasing the Container.
 
 ## Advanced: Application-managed provisioning
 
-For direct control of sandbox provisioning, use the Cloudflare Sandbox SDK with the [application-managed lifecycle](https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle#manage-sandboxes-from-your-application) and [executor connection instructions](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted). Use one provisioning controller per session.
+For direct control of sandbox provisioning, use the Cloudflare Sandbox SDK with the [application-managed lifecycle](https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle.md#manage-sandboxes-from-your-application) and [executor connection instructions](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted.md). Use one provisioning controller per session.
 
 ## References
 

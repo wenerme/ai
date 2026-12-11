@@ -2,22 +2,22 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-See the [application-managed](https://github.com/openai/openai-cookbook/tree/main/examples/agents_api/sandboxes/application_managed/daytona) and [webhook-managed](https://github.com/openai/openai-cookbook/tree/main/examples/agents_api/sandboxes/webhook_managed/daytona) examples in the OpenAI Cookbook.
+See the [application-managed](https://github.com/openai/openai-cookbook/tree/main/examples/agents_api/sandboxes/daytona/application_managed) and [webhook-managed](https://github.com/openai/openai-cookbook/tree/main/examples/agents_api/sandboxes/daytona/webhook_managed) examples in the OpenAI Cookbook.
 
-See [Self-hosted sandboxes](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted) for executor setup and connection requirements.
+See [Self-hosted sandboxes](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted.md) for executor setup and connection requirements.
 
 Choose a provisioning mode:
 
 - **[Application-managed](#application-managed):** Follow this guide to start and stop sandboxes from your application.
 - **[Webhook-managed](#webhook-managed):** Deploy a handler that starts or reconnects sandboxes from OpenAI webhooks.
 
-See [Sandbox lifecycle](https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle) to compare the two modes.
+See [Sandbox lifecycle](https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle.md) to compare the two modes.
 
 ## Webhook-managed
 
-Use a controller to verify OpenAI webhook deliveries and queue provisioning work. Keep that controller separate from the worker sandbox that runs each session's executor. Follow [Deploy and connect a handler](https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle#deploy-and-connect-a-handler) to register the endpoint and signing secret.
+Use a controller to verify OpenAI webhook deliveries and queue provisioning work. Keep that controller separate from the worker sandbox that runs each session's executor. Follow [Deploy and connect a handler](https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle.md#deploy-and-connect-a-handler) to register the endpoint and signing secret.
 
-Handle `environment_connection` requests by starting or reconnecting the worker, and release it when the session fails. Configure worker and controller timeouts explicitly. Stopping compute on idle requires a policy that coordinates with incoming work; see [Lifecycle behavior](https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle#lifecycle-behavior).
+Handle `environment_connection` requests by starting or reconnecting the worker, and release it when the session fails. Configure worker and controller timeouts explicitly. Stopping compute on idle requires a policy that coordinates with incoming work; see [Lifecycle behavior](https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle.md#lifecycle-behavior).
 
 ## Application-managed
 
@@ -25,11 +25,11 @@ Handle `environment_connection` requests by starting or reconnecting the worker,
 
 You need an OpenAI project API key, a Daytona API key, and the Codex CLI package.
 
-Set `DAYTONA_API_KEY` and use `OPENAI_API_KEY` for application requests. Set `OPENAI_EXECUTOR_API_KEY` to an [environment key](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted#authentication), and pass only that key into the sandbox as `CODEX_API_KEY`.
+Set `DAYTONA_API_KEY` and use `OPENAI_API_KEY` for application requests. Set `OPENAI_EXECUTOR_API_KEY` to an [environment key](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted.md#authentication), and pass only that key into the sandbox as `CODEX_API_KEY`.
 
 ### 1. Set up the Daytona environment
 
-Create a [self-hosted session](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted#create-or-reuse-a-session) and save its environment ID. Use the Daytona SDK or API to create an isolated sandbox with the configured working directory. Install the Codex CLI in the sandbox, then [start its executor](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted#start-the-executor) with that environment ID and the environment key.
+Create a [self-hosted session](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted.md#create-or-reuse-a-session) and save its environment ID. Use the Daytona SDK or API to create an isolated sandbox with the configured working directory. Install the Codex CLI in the sandbox, then [start its executor](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted.md#start-the-executor) with that environment ID and the environment key.
 
 The executor's connection to OpenAI is outbound and long-lived, and Daytona's inactivity tracking does not observe it. Set `auto_stop_interval=0` so the Sandbox is not stopped while the agent is working, and configure a lifetime limit so interrupted runs do not leave compute running indefinitely.
 
@@ -37,7 +37,7 @@ For regular use, put Codex and `ripgrep` in a Daytona snapshot so the Sandbox ca
 
 ### 2. Run the session
 
-Use the HTTP examples in [Run and continue sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions) to send input and stream the result after the Daytona executor connects. When finished, [delete the session](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage#delete-a-session) and stop the provider sandbox separately.
+Use the HTTP examples in [Run and continue sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions.md) to send input and stream the result after the Daytona executor connects. When finished, [delete the session](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage.md#delete-a-session) and stop the provider sandbox separately.
 
 Start the Sandbox before submitting input. The turn waits for the environment to connect, and the session reports the connection through `agent.session.environment.connected` on the event stream.
 

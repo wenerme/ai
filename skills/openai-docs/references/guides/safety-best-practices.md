@@ -2,15 +2,17 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-For safeguards applied by OpenAI, see [Safety classifiers](https://developers.openai.com/api/docs/guides/safety-checks), [cybersecurity checks](https://developers.openai.com/api/docs/guides/safety-checks/cybersecurity), and [misalignment monitoring](https://developers.openai.com/api/docs/guides/safety-checks/misalignment-monitoring). If your application serves minors, also follow the [Under-18 guidance](https://developers.openai.com/api/docs/guides/safety-checks/under-18-api-guidance).
+For safeguards applied by OpenAI, see [Safety classifiers](https://developers.openai.com/api/docs/guides/safety-checks.md), [cybersecurity checks](https://developers.openai.com/api/docs/guides/safety-checks/cybersecurity.md), and [misalignment monitoring](https://developers.openai.com/api/docs/guides/safety-checks/misalignment-monitoring.md). If your application serves minors, also follow the [Under-18 guidance](https://developers.openai.com/api/docs/guides/safety-checks/under-18-api-guidance.md).
+
+**[Start the Security and Guardrails training](https://developers.openai.com/api/training/security-and-guardrails)** to practice checking messages, enforcing your app’s rules, and limiting tool access.
 
 ### Use our free Moderation API
 
-OpenAI's [Moderation API](https://developers.openai.com/api/docs/guides/moderation) is free-to-use and can help reduce the frequency of unsafe content in your completions. Alternatively, you may wish to develop your own content filtration system tailored to your use case.
+OpenAI's [Moderation API](https://developers.openai.com/api/docs/guides/moderation.md) is free-to-use and can help reduce the frequency of unsafe content in your completions. Alternatively, you may wish to develop your own content filtration system tailored to your use case.
 
 If your application generates text with the Responses API or Chat Completions,
 you can also [request moderation scores in the generation
-request](https://developers.openai.com/api/docs/guides/moderation#moderate-generated-content).
+request](https://developers.openai.com/api/docs/guides/moderation.md#moderate-generated-content).
 
 ### Adversarial testing
 
@@ -59,7 +61,7 @@ misuse and give your team specific feedback about policy violations.
 If OpenAI flags a request, the identifier helps your team trace it to the user
 who sent it. Without an identifier, OpenAI may not be able to limit enforcement
 to that user. Repeated policy violations can lead to
-[restrictions on model access](https://developers.openai.com/api/docs/guides/safety-checks#potential-consequences)
+[restrictions on model access](https://developers.openai.com/api/docs/guides/safety-checks.md#potential-consequences)
 for your entire organization.
 
 Use a unique string for each user. Hash the username or email address to avoid
@@ -227,4 +229,4 @@ keys and revoke any compromised keys.
 
 OpenAI has worked with child safety experts, including NCMEC and Thorn, to offer
 developers practical guidance for protecting children. [Read the CSAM
-guidance](https://developers.openai.com/api/docs/guides/csam-guidance).
+guidance](https://developers.openai.com/api/docs/guides/csam-guidance.md).

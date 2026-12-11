@@ -15,7 +15,7 @@ The [appendix](#appendix-format-and-decryption-reference) shows the record bundl
 
 ## Before you start
 
-- Enable PSP decryption, connect storage, and select a recovery key. See [PSP decryption](https://developers.openai.com/api/docs/guides/private-safety-processing#psp-decryption) and [Set up asymmetric keys](https://developers.openai.com/api/docs/guides/asymmetric-keys).
+- Enable PSP decryption, connect storage, and select a recovery key. See [PSP decryption](https://developers.openai.com/api/docs/guides/private-safety-processing.md#psp-decryption) and [Set up asymmetric keys](https://developers.openai.com/api/docs/guides/asymmetric-keys.md).
 - Give your application permission to read the stored object and decrypt using the original RSA-3072 recovery key for the record.
 - Keep the original registration, public key, and exact cloud key/version while records depend on them.
 
@@ -34,7 +34,7 @@ Parse the resulting JSON bundle containing `protected_record` and `customer_acce
 
 ### 2. Select the original key
 
-Use `customer_access.customer_key_id` to find the original cloud key and version in your saved registration metadata. You can also retrieve the registration through the Admin API with `GET /v1/organization/external_keys/{customer_key_id}` using an organization Admin API key. See [Retrieve the key registration](https://developers.openai.com/api/docs/guides/asymmetric-keys#2-revalidate-the-key-optional).
+Use `customer_access.customer_key_id` to find the original cloud key and version in your saved registration metadata. You can also retrieve the registration through the Admin API with `GET /v1/organization/external_keys/{customer_key_id}` using an organization Admin API key. See [Retrieve the key registration](https://developers.openai.com/api/docs/guides/asymmetric-keys.md#2-revalidate-the-key-optional).
 
 Check the public-key fingerprint and use the exact cloud key/version. Keep the private key in your cloud key-management service. Never share it with OpenAI.
 
@@ -76,8 +76,8 @@ A successful operation returns authenticated UTF-8 content. Request records cont
 
 ## Related guides
 
-- [Set up asymmetric keys](https://developers.openai.com/api/docs/guides/asymmetric-keys)
-- [ZDR with Private Safety Processing](https://developers.openai.com/api/docs/guides/private-safety-processing)
+- [Set up asymmetric keys](https://developers.openai.com/api/docs/guides/asymmetric-keys.md)
+- [ZDR with Private Safety Processing](https://developers.openai.com/api/docs/guides/private-safety-processing.md)
 
 ## Appendix: Format and decryption reference
 

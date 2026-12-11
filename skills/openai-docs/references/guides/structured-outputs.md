@@ -296,7 +296,7 @@ text.format
 
 Structured Outputs is available in two forms in the OpenAI API:
 
-1. When using [function calling](https://developers.openai.com/api/docs/guides/function-calling)
+1. When using [function calling](https://developers.openai.com/api/docs/guides/function-calling.md)
 2. When using a `json_schema` response format
 
 Function calling is useful when you are building an application that bridges the models and functionality of your application.
@@ -324,7 +324,7 @@ In practice:
   The remainder of this guide will focus on non-function calling use cases in
     the Responses API. To learn more about how to use Structured Outputs with
     function calling, check out the 
-    [Function Calling](https://developers.openai.com/api/docs/guides/function-calling#strict-mode) 
+    [Function Calling](https://developers.openai.com/api/docs/guides/function-calling.md#strict-mode) 
     guide.
 
 
@@ -2055,9 +2055,9 @@ text.format
 
 
 
-First you must design the JSON Schema that the model should be constrained to follow. See the [examples](https://developers.openai.com/api/docs/guides/structured-outputs#examples) at the top of this guide for reference.
+First you must design the JSON Schema that the model should be constrained to follow. See the [examples](https://developers.openai.com/api/docs/guides/structured-outputs.md#examples) at the top of this guide for reference.
 
-While Structured Outputs supports much of JSON Schema, some features are unavailable either for performance or technical reasons. See [here](https://developers.openai.com/api/docs/guides/structured-outputs#supported-schemas) for more details.
+While Structured Outputs supports much of JSON Schema, some features are unavailable either for performance or technical reasons. See [here](https://developers.openai.com/api/docs/guides/structured-outputs.md#supported-schemas) for more details.
 
 #### Tips for your JSON Schema
 
@@ -2930,7 +2930,7 @@ Change the response format mid-conversation
 
 
 
-To switch to a new schema between responses, append a `configuration_update` item to `input` before the next user message. Keep the original top-level `text.format` on each request so the earlier prompt prefix stays eligible for [prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching).
+To switch to a new schema between responses, append a `configuration_update` item to `input` before the next user message. Keep the original top-level `text.format` on each request so the earlier prompt prefix stays eligible for [prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching.md).
 
 Response format updates are available on supported GPT-6 and later models in
   standard, single-agent mode.
@@ -3216,7 +3216,7 @@ The expected answer is `{"total_crates":43}`. The response object's `text.format
 
 Each format update replaces the whole format. It stays in effect across turns, including when you update only `reasoning.effort`. To switch back to plain text, append `{"type":"configuration_update","text":{"format":{"type":"text"}}}`. Updates accept `json_schema` and `text` only.
 
-If you replay history manually, keep each update in its original position. After explicit compaction, restate each setting you changed. See [configuration update compatibility](https://developers.openai.com/api/docs/guides/reasoning?api-mode=responses#change-reasoning-mid-conversation).
+If you replay history manually, keep each update in its original position. After explicit compaction, restate each setting you changed. See [configuration update compatibility](https://developers.openai.com/api/docs/guides/reasoning.md?api-mode=responses#change-reasoning-mid-conversation).
 
 
 
@@ -3641,7 +3641,7 @@ You could include language in your prompt to specify that you want to return emp
 
 #### Handling mistakes
 
-Structured Outputs can still contain mistakes. If you see mistakes, try adjusting your instructions, providing examples in the system instructions, or splitting tasks into simpler subtasks. Refer to the [prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering) for more guidance on how to tweak your inputs.
+Structured Outputs can still contain mistakes. If you see mistakes, try adjusting your instructions, providing examples in the system instructions, or splitting tasks into simpler subtasks. Refer to the [prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering.md) for more guidance on how to tweak your inputs.
 
 #### Avoid JSON schema divergence
 
@@ -4474,7 +4474,7 @@ Structured Outputs only supports generating specified keys / values, so we requi
 
 Structured Outputs emits keys in the order they appear in the schema the model receives.
 
-In the [Agents API](https://developers.openai.com/api/docs/guides/agents-api/configuration#set-instructions-and-output), that order can differ from the order in your request. Read fields by name.
+In the [Agents API](https://developers.openai.com/api/docs/guides/agents-api/configuration.md#set-instructions-and-output), that order can differ from the order in your request. Read fields by name.
 
 #### Some type-specific keywords are not yet supported
 

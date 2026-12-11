@@ -56,7 +56,7 @@ To achieve this, you should always start with a simple prompt and an expected ou
 
 #### Optimization
 
-To optimize your prompts, I’ll mostly lean on strategies from the [Prompt Engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering) in the OpenAI API documentation. Each strategy helps you tune Context, the LLM, or both:
+To optimize your prompts, I’ll mostly lean on strategies from the [Prompt Engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering.md) in the OpenAI API documentation. Each strategy helps you tune Context, the LLM, or both:
 
 | Strategy                                  | Context optimization | LLM optimization |
 | ----------------------------------------- | :------------------: | :--------------: |
@@ -215,7 +215,7 @@ Many customers use a process known as **prompt baking**, where you extensively
 
 ![Fine-tuning process diagram](https://cdn.openai.com/API/docs/images/diagram-optimizing-accuracy-06.png)
 
-Once you have this clean set, you can train a fine-tuned model by performing a **training** run - depending on the platform or framework you’re using for training you may have hyperparameters you can tune here, similar to any other machine learning model. We always recommend maintaining a hold-out set to use for **evaluation** following training to detect overfitting. For tips on how to construct a good training set you can check out the [guidance](https://developers.openai.com/api/docs/guides/model-optimization#analyzing-your-fine-tuned-model) in our Fine-tuning documentation. Once training is completed, the new, fine-tuned model is available for inference.
+Once you have this clean set, you can train a fine-tuned model by performing a **training** run - depending on the platform or framework you’re using for training you may have hyperparameters you can tune here, similar to any other machine learning model. We always recommend maintaining a hold-out set to use for **evaluation** following training to detect overfitting. For tips on how to construct a good training set you can check out the [guidance](https://developers.openai.com/api/docs/guides/model-optimization.md#analyzing-your-fine-tuned-model) in our Fine-tuning documentation. Once training is completed, the new, fine-tuned model is available for inference.
 
 For optimizing fine-tuning we’ll focus on best practices we observe with OpenAI’s model customization offerings, but these principles should hold true with other providers and OSS offerings. The key practices to observe here are:
 

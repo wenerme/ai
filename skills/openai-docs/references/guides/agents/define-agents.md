@@ -12,13 +12,13 @@ Use agent configuration for decisions that are intrinsic to that specialist:
 | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
 | `name`                                                                                                            | Human-readable identity in traces and tool/handoff surfaces | This page                                                                                |
 | `instructions`                                                                                                    | The job, constraints, and style for that agent              | This page                                                                                |
-| `model` and model settings                                                                                        | Choosing the model and tuning behavior                      | [Models and providers](https://developers.openai.com/api/docs/guides/agents/models)                                   |
-| `tools`                                                                                                           | Capabilities the agent can call directly                    | [Using tools](https://developers.openai.com/api/docs/guides/tools#usage-in-the-agents-sdk)                            |
-| `handoffDescription` in TypeScript or `handoff_description` in Python | Hinting when another agent should delegate here             | [Orchestration and handoffs](https://developers.openai.com/api/docs/guides/agents/orchestration)                      |
-| `handoffs`                                                                                                        | Delegating to another agent                                 | [Orchestration and handoffs](https://developers.openai.com/api/docs/guides/agents/orchestration)                      |
+| `model` and model settings                                                                                        | Choosing the model and tuning behavior                      | [Models and providers](https://developers.openai.com/api/docs/guides/agents/models.md)                                   |
+| `tools`                                                                                                           | Capabilities the agent can call directly                    | [Using tools](https://developers.openai.com/api/docs/guides/tools.md#usage-in-the-agents-sdk)                            |
+| `handoffDescription` in TypeScript or `handoff_description` in Python | Hinting when another agent should delegate here             | [Orchestration and handoffs](https://developers.openai.com/api/docs/guides/agents/orchestration.md)                      |
+| `handoffs`                                                                                                        | Delegating to another agent                                 | [Orchestration and handoffs](https://developers.openai.com/api/docs/guides/agents/orchestration.md)                      |
 | `outputType` in TypeScript or `output_type` in Python                 | Returning structured output instead of plain text           | This page                                                                                |
-| Guardrails and approvals                                                                                          | Validation, blocking, and review flows                      | [Guardrails and human review](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals)              |
-| MCP servers and hosted MCP tools                                                                                  | Attaching MCP-backed capabilities                           | [Integrations and observability](https://developers.openai.com/api/docs/guides/agents/integrations-observability#mcp) |
+| Guardrails and approvals                                                                                          | Validation, blocking, and review flows                      | [Guardrails and human review](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals.md)              |
+| MCP servers and hosted MCP tools                                                                                  | Attaching MCP-backed capabilities                           | [Integrations and observability](https://developers.openai.com/api/docs/guides/agents/integrations-observability.md#mcp) |
 
 ## Start with one focused agent
 
@@ -226,21 +226,21 @@ Once one specialist is defined cleanly, move to the guide that matches the next 
 
 
 
-  [Models and providers](https://developers.openai.com/api/docs/guides/agents/models)
+  [Models and providers](https://developers.openai.com/api/docs/guides/agents/models.md)
 
 Choose models, defaults, and transport strategy for this agent.
 
 
-  [Using tools](https://developers.openai.com/api/docs/guides/tools#usage-in-the-agents-sdk)
+  [Using tools](https://developers.openai.com/api/docs/guides/tools.md#usage-in-the-agents-sdk)
 
 Add capabilities the agent can call directly.
 
 
-  [Orchestration and handoffs](https://developers.openai.com/api/docs/guides/agents/orchestration)
+  [Orchestration and handoffs](https://developers.openai.com/api/docs/guides/agents/orchestration.md)
 
 Choose how specialists collaborate once one agent is no longer enough.
 
 
-  [Running agents](https://developers.openai.com/api/docs/guides/agents/running-agents)
+  [Running agents](https://developers.openai.com/api/docs/guides/agents/running-agents.md)
 
 Understand the runtime loop, state, and streaming behavior.

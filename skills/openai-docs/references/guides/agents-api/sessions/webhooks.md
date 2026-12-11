@@ -2,7 +2,7 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-Use webhooks to respond to session state changes without keeping an event stream open. A webhook handler can [start or reconnect sandbox compute](https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle#set-up-webhook-managed-sandboxes), update your application, or trigger a workflow.
+Use webhooks to respond to session state changes without keeping an event stream open. A webhook handler can [start or reconnect sandbox compute](https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle.md#set-up-webhook-managed-sandboxes), update your application, or trigger a workflow.
 
 ## Supported events
 
@@ -33,12 +33,12 @@ environment IDs, or computer-use approval details; the webhook omits them.
 For computer use, the nested `request.type` identifies browser origin access or
 authentication. Show the current request to the user, then
 return their response through the session events endpoint. See
-[Computer use](https://developers.openai.com/api/docs/guides/agents-api/tools/computer-use#handle-origin-access)
+[Computer use](https://developers.openai.com/api/docs/guides/agents-api/tools/computer-use.md#handle-origin-access)
 for the request and response shapes.
 
 ## Set up a webhook
 
-Follow the shared [webhook setup guide](https://developers.openai.com/api/docs/guides/webhooks#creating-webhook-endpoints) to create an endpoint and select Agents API events. Store the endpoint's signing secret for [signature verification](https://developers.openai.com/api/docs/guides/webhooks#verifying-webhook-signatures).
+Follow the shared [webhook setup guide](https://developers.openai.com/api/docs/guides/webhooks.md#creating-webhook-endpoints) to create an endpoint and select Agents API events. Store the endpoint's signing secret for [signature verification](https://developers.openai.com/api/docs/guides/webhooks.md#verifying-webhook-signatures).
 
 ## Receive events
 
@@ -64,7 +64,7 @@ OpenAI sends a signed HTTP POST request whenever a subscribed event occurs:
 
 
 
-Retrieve the session's current state before provisioning a sandbox. See [Sandbox lifecycle](https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle#handle-lifecycle-webhooks).
+Retrieve the session's current state before provisioning a sandbox. See [Sandbox lifecycle](https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle.md#handle-lifecycle-webhooks).
 
 ### Start the executor
 
@@ -77,17 +77,17 @@ codex exec-server \
   --environment-id "$ENVIRONMENT_ID"
 ```
 
-Use an [environment key](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted#authentication) as `CODEX_API_KEY`. Keep your application API key outside the environment.
+Use an [environment key](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted.md#authentication) as `CODEX_API_KEY`. Keep your application API key outside the environment.
 
 ## Verify and process events
 
 Set `OPENAI_API_KEY` and `OPENAI_WEBHOOK_SECRET`. For Python, install `fastapi`, `uvicorn`, and `openai`. For JavaScript, install `express` and `openai`.
 
-The handlers verify signatures and listen on port 8000. Set `PORT` to change the port. In production, [queue slower work](https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle#handle-lifecycle-webhooks).
+The handlers verify signatures and listen on port 8000. Set `PORT` to change the port. In production, [queue slower work](https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle.md#handle-lifecycle-webhooks).
 
 Webhook handler
 
-```javascript
+```typescript
 import express from "express";
 import OpenAI from "openai";
 
