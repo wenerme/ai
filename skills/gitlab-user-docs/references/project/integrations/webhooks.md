@@ -442,7 +442,7 @@ To view the request history for a webhook:
 
 The  section displays the requests that GitLab recorded for a webhook in the last two days.
 If you [turned off delivery logs](#turn-delivery-logs-on-or-off-for-a-webhook) for the webhook,
-the section does not show the deliveries that GitLab does not record.
+the section does not show successful deliveries, failed deliveries, or both, depending on the settings.
 The table includes:
 
 - HTTP status code:
@@ -483,21 +483,28 @@ You can also resend the request programmatically through the project webhooks AP
 ### Turn delivery logs on or off for a webhook
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/643569) in GitLab 19.7.
+- Delivery logging settings for integration webhooks [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/644954) in GitLab 19.7.
 
 Choose which deliveries of a webhook GitLab records in .
 Turning off delivery logs reduces the load on GitLab.
 The webhook still sends requests, but you cannot view or resend a delivery that GitLab does not record.
-GitLab always records test deliveries.
+GitLab always records test deliveries of project and group webhooks.
+Test deliveries of an integration follow its delivery logging settings.
+
+If you clear  for a project or group webhook, failed deliveries
+still count toward [auto-disabling the webhook](#auto-disabled-webhooks), but they do not appear in .
 
 By default:
 
-- A webhook that you create in the UI or with the API records only failed deliveries.
+- A webhook that you create in the UI or with the API, and the webhook of a new integration,
+  record only failed deliveries.
 - A webhook that you created before GitLab 19.7 records all deliveries until you change the settings.
 
 Prerequisites:
 
 - For project webhooks, you must have the Maintainer or Owner role for the project.
 - For group webhooks, you must have the Owner role for the group.
+- For integration webhooks, you must have the Maintainer or Owner role for the project.
 
 To turn delivery logs on or off for a webhook:
 
@@ -508,6 +515,21 @@ To turn delivery logs on or off for a webhook:
    -
    -
 1. Select .
+
+To turn delivery logs on or off for an integration that sends webhooks
+(Buildkite, Datadog, Drone CI, Jenkins, Packagist, or Squash TM):
+
+1. In the top bar, select  and find your project.
+1. In the left sidebar, select  > .
+1. Select the integration.
+1. Under , select or clear the checkboxes.
+1. Select .
+
+The delivery logging settings of an integration apply only to your project.
+An integration that uses default settings from a group or instance does not inherit them,
+and changes to the default settings do not change them.
+If you transfer the project, GitLab creates the integrations that use default settings again,
+with the default delivery logging settings.
 
 ### Test a webhook
 

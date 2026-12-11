@@ -1147,7 +1147,7 @@ Under the hood, strict mode works by leveraging our [structured outputs](https:/
 1. `additionalProperties` must be set to `false` for each object in the `parameters`.
 1. All fields in `properties` must be marked as `required`.
 
-You can denote optional fields by adding `null` as a `type` option (see example below).
+To represent an optional value, keep the field in `required` and include `"null"` in its `type` array. If the field uses `enum`, include `null` in the enum as well.
 
 If you send `strict: true` and your schema does not meet the requirements above,
 the request will be rejected with details about the missing constraints. If
@@ -1183,8 +1183,8 @@ Strict mode enabled
             "units": {
                 //highlight-start
                 "type": ["string", "null"],
+                "enum": ["celsius", "fahrenheit", null],
                 //highlight-end
-                "enum": ["celsius", "fahrenheit"],
                 "description": "Units the temperature will be returned in."
             }
         },

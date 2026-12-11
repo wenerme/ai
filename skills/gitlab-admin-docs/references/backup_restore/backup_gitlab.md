@@ -1252,7 +1252,7 @@ or they cause a GitLab outage.
 When the GitLab backup or restore task is used with PgBouncer, the
 following error message is shown:
 
-```ruby
+```plaintext
 ActiveRecord::StatementInvalid: PG::UndefinedTable
 ```
 

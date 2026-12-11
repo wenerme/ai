@@ -22,7 +22,7 @@ repository consistency checks, some disabled checks, and how to configure consis
 To check a project's repository using GitLab UI:
 
 1. In the upper-right corner, select **Admin**.
-1. In the left sidebar, select **Overview** > **Projects**.
+1. In the left sidebar, select **Instance overview** > **Projects**.
 1. Select the project to check.
 1. In the **Repository check** section, select **Trigger repository check**.
 

@@ -58,6 +58,7 @@ Example response:
     "state": "scheduled",
     "source_storage_name": "default",
     "destination_storage_name": "storage2",
+    "error_message": null,
     "snippet": {
       "id": 65,
       "title": "Test Snippet",
@@ -110,6 +111,7 @@ Example response:
     "state": "scheduled",
     "source_storage_name": "default",
     "destination_storage_name": "storage2",
+    "error_message": null,
     "snippet": {
       "id": 65,
       "title": "Test Snippet",
@@ -158,6 +160,7 @@ Example response:
   "state": "scheduled",
   "source_storage_name": "default",
   "destination_storage_name": "storage2",
+  "error_message": null,
   "snippet": {
     "id": 65,
     "title": "Test Snippet",
@@ -206,6 +209,7 @@ Example response:
   "state": "scheduled",
   "source_storage_name": "default",
   "destination_storage_name": "storage2",
+  "error_message": null,
   "snippet": {
     "id": 65,
     "title": "Test Snippet",
@@ -256,6 +260,7 @@ Example response:
   "state": "scheduled",
   "source_storage_name": "default",
   "destination_storage_name": "storage2",
+  "error_message": null,
   "snippet": {
     "id": 65,
     "title": "Test Snippet",

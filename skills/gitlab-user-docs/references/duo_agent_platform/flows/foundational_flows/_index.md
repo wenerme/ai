@@ -167,8 +167,8 @@ Prerequisites:
 1. Select **Settings** > **GitLab Duo**.
 1. Select **Change configuration**.
 1. Under , turn the  toggle on.
-1. Under , select the checkbox for each foundational flow you want to turn on,
-   or select .
+1. Under , select or clear the checkbox for each foundational flow.
+   To select or clear all flows, use the  checkbox.
 
    Flows that GitLab releases after you save these settings are not turned on automatically.
    These flows have a  badge until you next save.
@@ -227,12 +227,13 @@ Prerequisites:
 1. Expand **GitLab Duo features**.
 1. Under , turn the  toggle on.
 1. Under :
-   - For a top-level group, select the checkbox for each foundational flow you want to turn on,
-     or select .
+   - For a top-level group, select or clear the checkbox for each foundational flow.
+     To select or clear all flows, use the  checkbox.
      Flows that GitLab releases after you save these settings are not turned on automatically.
      These flows have a  badge until you next save.
-   - For a subgroup, turn the  toggle on. The subgroup uses the flows
-     the top-level group selected.
+   - For a subgroup, turn on the  toggle to use the flows
+     turned on for the top-level group.
+     You cannot change which flows a subgroup uses.
 1. Select **Save changes**.
 
 When turned on for the group, foundational flows are available to all subgroups and projects.

@@ -189,6 +189,7 @@ Example:
 - `labels`, `add_labels`, `remove_labels`, `milestone_id`, and `milestone` parameters [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/622711) in GitLab 19.4.
 - `description_edits` parameter [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/635910) in GitLab 19.6.
 - `clear_milestone` parameter [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/636109) in GitLab 19.7.
+- `clear_weight` [changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279211) to return an error when used with `weight` in GitLab 19.7.
 
 Creates or updates a GitLab work item, such as an issue, task, or epic. Omit `work_item_iid`
 to create a new work item. Provide `work_item_iid` or a work item URL to update an existing
@@ -224,7 +225,7 @@ one. Send only the fields you intend to set, and omit the rest. The tool names
 | `todo_id`          | string            | No       | Update only. Global ID or numeric ID of the to-do. Omit to update all to-dos on the work item. |
 | `health_status`    | string            | No       | Health status. One of `onTrack`, `needsAttention`, or `atRisk`. Ultimate only. |
 | `weight`           | integer           | No       | Weight of the work item. Must be 0 or greater. Premium and Ultimate only. |
-| `clear_weight`     | boolean           | No       | Update only. Removes the weight. Takes precedence over `weight`. Premium and Ultimate only. |
+| `clear_weight`     | boolean           | No       | Update only. Removes the weight. Cannot be used with `weight`. Premium and Ultimate only. |
 | `status_id`        | string            | No       | Global ID of the status to set. Premium and Ultimate only. |
 | `is_fixed`         | boolean           | No       | Whether start and due dates are fixed. When `false`, dates roll up from child items and `start_date` and `due_date` are ignored. Premium and Ultimate only. |
 | `agent_plan`       | string            | No       | Markdown content of the agent plan. Premium and Ultimate only. Requires the `workplan` feature flag. |

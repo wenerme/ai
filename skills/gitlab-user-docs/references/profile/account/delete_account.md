@@ -62,7 +62,7 @@ Prerequisites:
 To delete a user:
 
 1. In the upper-right corner, select **Admin**.
-1. In the left sidebar, select **Overview** > **Users**.
+1. In the left sidebar, select **Instance overview** > **Users**.
 1. Select a user.
 1. Under the **Account** tab, select:
    - **Delete user** to delete only the user but maintain their [associated records](#associated-records). You can't use this option if

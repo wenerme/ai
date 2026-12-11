@@ -1146,12 +1146,13 @@ The following example uses AWS S3 to enable object storage for all supported ser
      aws_secret_access_key = "<AWS_SECRET_ACCESS_KEY>"
    ```
 
-   If you're using [AWS IAM profiles](#use-amazon-instance-profiles), omit
-   the AWS access key and secret access key/value pairs. For example:
+   If you're using [Amazon instance profiles](#use-amazon-instance-profiles), omit the
+   `[object_storage.s3]` section. Workhorse then uses the AWS default credential
+   chain, which includes the instance profile. For example:
 
-   ```yaml
-   [object_storage.s3]
-     use_iam_profile = true
+   ```toml
+   [object_storage]
+     provider = "AWS"
    ```
 
 1. Save the file and restart GitLab:
@@ -1326,6 +1327,7 @@ There can be a large performance hit to the GitLab server if `proxy_download` is
 #### Allow client override for proxy download
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/624081) in GitLab 19.4.
+- Support for Git LFS [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276657) in GitLab 19.7.
 
 By default, all downloads use the transfer mode set by `proxy_download`, and API clients cannot override it.
 To let API clients choose a different transfer mode on supported endpoints, set `allowed_download_modes` to a list
@@ -1337,16 +1339,31 @@ object_store:
   allowed_download_modes: [proxy, direct]
 ```
 
-When `direct` is in `allowed_download_modes`, clients can pass `download_mode=direct` as a query parameter on
-supported endpoints to receive an HTTP 302 redirect to object storage instead of having the request proxied
-through GitLab. If the endpoint does not support direct downloads, or the client does not send the parameter,
-GitLab uses the mode set by `proxy_download`.
+When `allowed_download_modes` includes a mode, clients can request that mode with the `download_mode`
+query parameter:
+
+- `download_mode=direct`: Download directly from object storage instead of proxying the request
+  through GitLab. Requires `direct` in `allowed_download_modes`.
+- `download_mode=proxy`: Proxy the download through GitLab when `proxy_download` is `false`.
+  Requires `proxy` in `allowed_download_modes`.
+
+The `download_mode` parameter is supported on these endpoints:
+
+- Job artifacts
+- Generic packages
+- Package files
+- Git LFS
+
+GitLab uses the mode set by `proxy_download` when:
+
+- The client does not send the `download_mode` parameter.
+- The endpoint does not support the requested mode.
 
 `allowed_download_modes` must be an array containing only `proxy`, `direct`, or both. GitLab fails to start if
 this value is a plain string (for example `allowed_download_modes: proxy` instead of `allowed_download_modes: [proxy]`)
 or contains any other value.
 
-When `proxy_download` to `false`, GitLab returns an
+When `proxy_download` is `false`, GitLab returns an
 [HTTP 302 redirect with a pre-signed, time-limited object storage URL](https://gitlab.com/gitlab-org/gitlab/-/issues/32117#note_218532298).
 This can result in some of the following problems:
 

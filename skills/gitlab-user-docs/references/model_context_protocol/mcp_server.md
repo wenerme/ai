@@ -286,8 +286,8 @@ to send a custom HTTP header.
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/639265) in GitLab 19.7.
 
-When [Always Deny enforcement](../ai-governance/tool-governance.md#always-deny-enforcement) is on,
-the tool list leaves out denied tools and annotates tools set to **Always Ask**.
+When [Deny enforcement](../ai-governance/tool-governance.md#deny-enforcement) is on,
+the tool list leaves out denied tools and annotates tools set to .
 By default, the list uses the rules of your default GitLab Duo namespace.
 
 To use the rules of the group or project you work in, set the optional `X-Gitlab-Namespace-Id`

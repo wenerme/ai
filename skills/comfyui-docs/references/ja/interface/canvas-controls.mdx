@@ -1,7 +1,7 @@
 ---
 title: "キャンバス操作：ミニマップ、ズーム、フォーカスモード、スナップ"
 description: "ComfyUI のキャンバス操作と View メニュー：ミニマップ、ズーム、フィット、フォーカスモード、リンク表示、ノードを吸着させるスマートガイド、選択範囲の整列。"
-translationSourceHash: 0b66e326
+translationSourceHash: 696fe526
 translationFrom: interface/canvas-controls.mdx
 translationBlockHashes:
   "_intro": 97804d0a
@@ -10,7 +10,7 @@ translationBlockHashes:
   "Focus Mode": 397a3840
   "Minimap options": 2065d79a
   "Smart guides": 36d18883
-  "Arranging a selection": e727fa82
+  "Arranging a selection": 5010090e
   "Links and canvas globals": 6279f180
   "Related pages": 61c7e2ce
 ---
@@ -82,6 +82,8 @@ ComfyUI フロントエンド 1.61.9 以降が必要です。ノードやグル�
 - 均等配置のあとは、その方向に 3 行または 3 列以上あるときに各間隔へハンドルが付きます。1 つドラッグするとすべての間隔がまとめて変わり、方向キーでも調整できます（1 回で 1、`Shift` を押すと 10）。
 
   [キャンバス上で 4 つのノートを選択し、上に選択ツールボックスと整列ポップオーバーが開いているところ。]
+
+複数ノードの選択を囲む破線ボックスでは、角または辺のどこかをドラッグすると、選択したノードをまとめてサイズ変更できます。向かい合うノード同士の間隔はそのまま残り、ドラッグしていない側は動きません。1 回のドラッグは 1 回の元に戻すになり、固定されたノードやロックされたキャンバスはドラッグをキャンセルします。
 
 グループは四隅すべてでサイズ変更できます。角をドラッグすると、その角の 2 辺だけが動きます。整列の操作はどれも 1 回の元に戻すで取り消せます。
 

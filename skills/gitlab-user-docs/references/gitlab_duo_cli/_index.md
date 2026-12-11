@@ -2,7 +2,7 @@
 
 Command-line interface tool that brings the GitLab Duo Agent Platform to your terminal.
 
-- Tier: Premium, Ultimate
+- Tier: [Free](../../subscriptions/gitlab_credits.md#for-the-free-tier), Premium, Ultimate
 - Offering: GitLab.com, GitLab Self-Managed, GitLab Dedicated
 
 ### Model information
@@ -119,5 +119,6 @@ For information on contributing to the GitLab Duo CLI, see the
 
 - [GitLab Duo CLI complete reference](https://gitlab.com/gitlab-org/editor-extensions/gitlab-lsp/-/blob/main/packages/cli/app/docs/cli-reference.md)
 - [Security considerations for editor extensions](../../editor_extensions/security_considerations.md)
+- [Local sandbox](../../editor_extensions/local_sandbox.md)
 - [GitLab CLI](https://docs.gitlab.com/cli/)
 - [Customize GitLab Duo Agent Platform](../duo_agent_platform/customize/_index.md)

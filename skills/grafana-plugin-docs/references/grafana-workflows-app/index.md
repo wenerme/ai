@@ -13,7 +13,7 @@ Automate incident response and operational tasks with event-driven workflows in 
 
 > Note
 >
-> Grafana Workflows is currently in [private preview](https://grafana.com/docs/release-life-cycle/). Grafana Labs offers support on a best-effort basis, and breaking changes might occur prior to the feature being made generally available.
+> Grafana Workflows is currently in [private preview](https://grafana.com/docs/release-life-cycle/). Grafana Labs offers limited support, and breaking changes might occur prior to the feature being made generally available.
 
 ## Overview
 

@@ -73,14 +73,15 @@ Features available on the Free tier require the purchase of [GitLab Credits](../
 | [Custom flows](flows/custom.md)  Combine multiple agents to solve your business problems. | Yes | Yes | Yes |
 | [Interactions in merge requests](../project/merge_requests/duo_in_merge_requests.md#interact-with-gitlab-duo)  Ask questions and discuss feedback in merge request comment threads. | Yes | Yes | Yes |
 | [Workspace subagents](customize/workspace_subagents.md)  Define specialized subagents in your repository for the Developer Flow to delegate tasks to. | Yes | Yes | Yes |
+| [Permissions Assistant](../../auth/tokens/permissions_assistant.md)  Select the right permissions when creating a fine-grained personal access token. | Yes | Yes | Yes |
 | [Resolve merge conflicts](../project/merge_requests/conflicts.md#resolve-conflicts-with-gitlab-duo)  Autonomously analyze merge conflicts, edit conflicting files, and push a resolution commit. | No | Yes | Yes |
 | [Recommend Reviewers Flow](../project/merge_requests/reviews/automatic_reviewer_assignment.md#recommend-reviewers-flow)  Recommend the reviewers best suited to review a merge request. | No | Yes | Yes |
 | [Flow Creator Agent](agents/foundational_agents/flow_creator.md)  Create custom flows for the AI Catalog. | No | Yes  | Yes |
 | [Resolve review discussions](../project/merge_requests/duo_in_merge_requests.md#resolve-a-discussion-with-gitlab-duo)  Autonomously analyze a review discussion, push the requested changes, and resolve the thread. | No | Yes | Yes |
+| [GitLab for Slack app](../project/integrations/gitlab_slack_application.md#gitlab-duo)  Interact with GitLab Duo from Slack. | No | Yes | Yes |
 | [SAST False Positive Detection Flow](../application_security/vulnerabilities/false_positive_detection.md)  Automatically identify and filter out false positives in SAST security scans. | No | No  | Yes |
 | [SAST Vulnerability Resolution Flow](../application_security/vulnerabilities/agentic_vulnerability_resolution.md)  Automatically generate fixes and remediation steps for SAST vulnerabilities. | No | No  | Yes |
 | [Secret False Positive Detection Flow](../application_security/vulnerabilities/secret_false_positive_detection.md)  Automatically identify and filter false positives in secret detection findings. | No | No  | Yes |
-| [Permissions Assistant](../../auth/tokens/permissions_assistant.md)  Select the right permissions when creating a fine-grained personal access token. | No | No  | Yes |
 | [Security Analyst Agent](../application_security/security_analyst_agent.md)  Automate repetitive security tasks: Triage issues, analyze vulnerabilities, and generate fixes. | No | No  | Yes |
 | [MCP server](../model_context_protocol/mcp_server.md)  Securely connect AI tools and applications to your GitLab instance. | Yes | Yes | Yes |
 
@@ -92,7 +93,6 @@ These features are either beta or experimental and consume GitLab Credits.
 
 | Feature | Free | Premium | Ultimate |
 |---------|---|---|---|
-| [GitLab for Slack app](../project/integrations/gitlab_slack_application.md#gitlab-duo)  Interact with GitLab Duo from Slack. | No | Yes | Yes |
 | [Security Review Flow](../application_security/security_review.md)  Detects business logic vulnerabilities in merge requests. | No | No | Yes |
 | [Standard reviews by Code Review Flow](flows/foundational_flows/code_review/_index.md#review-level)  Thorough, variable-priced reviews for complex changes. | Yes | Yes | Yes |
 
@@ -115,5 +115,5 @@ but you require credits in your monthly commitment pool to access them.
 | [CI Expert Agent](../../topics/build_your_application/ci_expert_agent.md)  Create, debug, and optimize GitLab CI/CD pipelines. | Yes | Yes | Yes |
 | [External MCP servers](../gitlab_duo/model_context_protocol/ai_catalog_mcp_servers.md)  Connect custom agents to external data sources and third-party services using MCP servers. | No | Yes | Yes |
 | [Generate Workplan Flow](../work_items/workplan.md)  Draft a workplan for a work item and add it to the Implementation widget. | No | Yes | Yes |
-| [Agentic Breaking Change Resolution Flow](flows/foundational_flows/agentic-breaking-change-resolution.md)  Analyze pipeline failures on dependency bump merge requests and create code fixes to resolve breaking changes introduced by the dependency update. | No | No | Yes |
+| [Agentic Breaking Change Resolution Flow](../application_security/dependency_scanning/agentic-breaking-change-resolution.md)  Analyze pipeline failures on dependency bump merge requests and create code fixes to resolve breaking changes introduced by the dependency update. | No | No | Yes |
 | [Support Assistant](agents/foundational_agents/support_assistant.md)  Diagnose and resolve GitLab product problems. | No | Yes | Yes |

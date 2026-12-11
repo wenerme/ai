@@ -105,7 +105,8 @@ list of security implications when accessing GitLab from a disallowed IP address
 - IP restrictions always apply to Git operations through SSH on GitLab.com and GitLab Dedicated.
   GitLab Self-Managed instances should use `gitlab-sshd` with
   [PROXY protocol](../../administration/operations/gitlab_sshd.md#proxy-protocol-support) enabled.
-- IP restrictions apply to Git clone operations performed by CI/CD jobs, except on GitLab.com hosted runners.
+- IP restrictions apply to Git clone operations performed by CI/CD jobs, except on GitLab.com hosted runners
+  on Linux and Windows.
   Git LFS object downloads and container registry requests are always subject to IP restrictions,
   including on GitLab.com hosted runners.
 - IP restrictions do not apply to runner registration. If a runner outside the allowed ranges
@@ -123,10 +124,22 @@ The hosted runner infrastructure is included in the GitLab.com
 [globally-allowed IP address ranges](../../administration/settings/visibility_and_access_controls.md#configure-globally-allowed-ip-address-ranges),
 so hosted runners can run jobs for projects in your group without being added to your group's allowlist.
 
+[Hosted runners on macOS](../../ci/runners/hosted_runners/macos.md) are an exception.
+They run on AWS in the `us-east-1` region, outside the globally-allowed IP address ranges,
+so group IP address restrictions apply to them.
+In a group with IP address restrictions, a hosted runner on macOS picks up the job,
+but the job fails at the Git clone with
+`remote: Insufficient permissions to pull from the repository of project #<id>.`
+GitLab does not provide static IP addresses for hosted runners on macOS.
+Instead, use a group or project runner on macOS with a fixed IP address,
+and add that address to your group's allowlist.
+Support for group IP address restrictions is proposed as a prerequisite for general availability.
+For more information, see [issue 525874](https://gitlab.com/gitlab-org/gitlab/-/work_items/525874).
+
 > [!note]
 > Git LFS object downloads and container registry requests are exceptions.
-> When group IP address restrictions are enabled, a job on a hosted runner can clone the repository,
-> but these operations fail:
+> When group IP address restrictions are enabled, a job on a hosted runner on Linux or Windows
+> can clone the repository, but these operations fail:
 >
 > - Git LFS object downloads.
 >   The fix is proposed in [issue 634546](https://gitlab.com/gitlab-org/gitlab/-/issues/634546).

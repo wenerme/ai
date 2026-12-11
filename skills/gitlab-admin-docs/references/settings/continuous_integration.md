@@ -326,7 +326,7 @@ By default, GitLab forwards package requests to their respective public registri
 To turn off package forwarding:
 
 1. In the upper-right corner, select **Admin**.
-1. In the left sidebar, select **Overview** > **Groups** and find your group.
+1. In the left sidebar, select **Instance overview** > **Groups** and find your group.
 1. Select **Settings** > **CI/CD**.
 1. Expand **Package registry**.
 1. Clear either of the following checkboxes:
@@ -396,7 +396,7 @@ Prerequisites:
 To restrict runner registration for a specific group:
 
 1. In the upper-right corner, select **Admin**.
-1. In the left sidebar, select **Overview** > **Groups** and find your group.
+1. In the left sidebar, select **Instance overview** > **Groups** and find your group.
 1. Select **Edit**.
 1. Under **Runner Registration**, clear the **New group runners can be registered** checkbox.
 1. Select **Save changes**.

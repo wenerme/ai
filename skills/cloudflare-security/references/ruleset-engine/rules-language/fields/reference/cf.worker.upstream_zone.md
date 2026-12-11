@@ -19,6 +19,8 @@ Identifies whether a request comes from a worker or not.
 
 When a request comes from a worker, this field will hold the name of the zone for that worker. Otherwise, `cf.worker.upstream_zone` is empty.
 
+For subrequests from a Worker on another zone to a [regional hostname](https://developers.cloudflare.com/data-localization/regional-services/regional-hostnames/), this field is empty. For how to match these subrequests, refer to [Block Worker subrequests from other zones](https://developers.cloudflare.com/waf/custom-rules/use-cases/block-worker-subrequests/#regional-hostnames).
+
 Categories:
 - Request
 

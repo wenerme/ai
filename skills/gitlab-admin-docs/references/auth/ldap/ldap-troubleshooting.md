@@ -177,7 +177,7 @@ Prerequisites:
 - Administrator access.
 
 1. In the upper-right corner, select **Admin**.
-1. In the left sidebar, select **Overview** > **Users**.
+1. In the left sidebar, select **Instance overview** > **Users**.
 1. Select the name of the affected user.
 1. In the upper-right corner, select **Edit**.
 1. Change the user's access level from `Regular` to `Administrator` (or vice versa).
@@ -414,7 +414,7 @@ things to debug the situation.
 - Check that the user has an LDAP identity:
   1. Sign in to GitLab as an administrator user.
   1. In the upper-right corner, select **Admin**.
-  1. In the left sidebar, select **Overview** > **Users**.
+  1. In the left sidebar, select **Instance overview** > **Users**.
   1. Search for the user.
   1. Open the user by selecting their name. Do not select **Edit**.
   1. Select the **Identities** tab. There should be an LDAP identity with

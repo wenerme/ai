@@ -34,9 +34,8 @@ You're then redirected to Slack for the next steps.
 
   1. Select the Slack workspace to create the app in, then select **Next**.
   1. Slack displays a summary of the app for review. To view the complete manifest, select **Edit Configurations**. To go back to the review summary, select **Next**.
-  1. Select **Create**.
-  1. Select **Got it** to close the dialog.
-  1. Select **Install to Workspace**.
+  1. Select **Create and Install**.
+  1. On the permissions page, select **Allow**.
 
 ## Configure the settings
 
@@ -56,6 +55,17 @@ After you've [created a GitLab for Slack app](#create-a-gitlab-for-slack-app), y
 
 - [Generally available](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/175803) in GitLab 17.8. Feature flag `gitlab_for_slack_app_instance_and_group_level` removed.
 
+How you install the app depends on how many Slack workspaces you use:
+
+- With one Slack workspace, install the app for the instance.
+- With multiple Slack workspaces, [enable support for multiple workspaces](#enable-support-for-multiple-workspaces),
+  and have Owners of top-level groups
+  [install the app on their groups](../../user/project/integrations/gitlab_slack_application.md#install-the-gitlab-for-slack-app) instead,
+  one group for each workspace.
+
+If you install the app for the instance, you choose where GitLab Duo runs for that Slack workspace.
+Group Owners can still install the app on their groups, but only you can choose the GitLab Duo group.
+
 Prerequisites:
 
 - You must have the [appropriate permissions to add apps to your Slack workspace](https://slack.com/help/articles/202035138-Add-apps-to-your-Slack-workspace).
@@ -68,6 +78,10 @@ To install the GitLab for Slack app from the instance settings:
 1. Select **GitLab for Slack app**.
 1. Select **Install GitLab for Slack app**.
 1. On the Slack confirmation page, select **Allow**.
+
+To use GitLab Duo in Slack, you must then
+[choose the GitLab Duo group of the Slack workspace](../../user/project/integrations/gitlab_slack_application.md#choose-the-gitlab-duo-group-of-the-instance-workspace).
+If the workspace does not have a GitLab Duo group yet, GitLab Duo is off for the workspace until you choose one.
 
 ### Test your configuration
 
@@ -104,6 +118,16 @@ To update your copy of the GitLab for Slack app:
   1. Paste the contents into the JSON viewer to replace any existing contents.
   1. Select **Save Changes**.
 
+To let GitLab Duo read other conversations in public Slack channels, after you update your copy of the app:
+
+1. In the upper-right corner, select **Admin**.
+1. In the left sidebar, select **Settings** > **General**.
+1. Expand **GitLab for Slack app**.
+1. Select **Save changes**.
+
+Saving the settings also configures the Slack Model Context Protocol (MCP) server, which GitLab Duo uses to read public channels.
+This step is required whether you install the app for the instance or Owners install it on their groups.
+
 ## Connectivity requirements
 
 To turn on the GitLab for Slack app functionality, your network must allow inbound and outbound connections between GitLab and Slack.
@@ -113,7 +137,7 @@ To turn on the GitLab for Slack app functionality, your network must allow inbou
 
 ## Enable support for multiple workspaces
 
-By default, you can [install the GitLab for Slack app](../../user/project/integrations/gitlab_slack_application.md#install-the-gitlab-for-slack-app) in only one Slack workspace.
+By default, you can install the GitLab for Slack app in only one Slack workspace.
 An administrator selects this workspace when they [create a GitLab for Slack app](#create-a-gitlab-for-slack-app).
 
 To turn on support for multiple Slack workspaces, you must configure the GitLab for Slack app

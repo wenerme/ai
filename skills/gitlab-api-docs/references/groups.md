@@ -13,6 +13,7 @@ Endpoint responses might vary based on the [permissions](../user/permissions.md)
 
 - `require_two_factor_authentication_from_ancestor` response attribute [introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/352728) in GitLab 19.6.
 - `duo_remote_flows_enabled` and `lock_duo_remote_flows_enabled` response attributes [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269538) in GitLab 19.6.
+- `marked_for_deletion` response attribute [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277193) in GitLab 19.7.
 
 Retrieve details of a group. This endpoint can be accessed without authentication
 if the group is publicly accessible. If the requesting user is an administrator,
@@ -216,11 +217,19 @@ Example response:
   "lock_math_rendering_limits_enabled": false,
   "require_sha_for_merge": false,
   "lock_require_sha_for_merge": false,
-  "require_two_factor_authentication_from_ancestor": false
+  "require_two_factor_authentication_from_ancestor": false,
+  "marked_for_deletion_on": null,
+  "marked_for_deletion": false
 }
 ```
 
 The `prevent_sharing_groups_outside_hierarchy` attribute is present only on top-level groups.
+
+The `marked_for_deletion` attribute is `true` when the group or one of its ancestors is
+scheduled for deletion, or when the group is being deleted. The `marked_for_deletion_on`
+attribute is the date when the group itself was marked for deletion, and is `null` when only
+an ancestor is scheduled. A group whose ancestor is scheduled for deletion is deleted with
+that ancestor.
 
 The `require_two_factor_authentication` attribute is the group's own setting.
 The `require_two_factor_authentication_from_ancestor` attribute is `true` when an ancestor group
@@ -232,7 +241,6 @@ Users of [GitLab Premium or Ultimate](https://about.gitlab.com/pricing/) also se
 
 - `shared_runners_minutes_limit`
 - `extra_shared_runners_minutes_limit`
-- `marked_for_deletion_on`
 - `membership_lock`
 - `wiki_access_level`
 - `duo_features_enabled`
@@ -253,7 +261,6 @@ Additional response attributes:
   "description": "Aliquid qui quis dignissimos distinctio ut commodi voluptas est.",
   "shared_runners_minutes_limit": 133,
   "extra_shared_runners_minutes_limit": 133,
-  "marked_for_deletion_on": "2020-04-03",
   "membership_lock": false,
   "wiki_access_level": "disabled",
   "duo_features_enabled": true,
@@ -305,7 +312,7 @@ when GitLab Duo Agent Platform is available for the group. The object contains t
 | `duo_workflow_file_attachments_enabled` | boolean | When `true`, file attachments are allowed in GitLab Duo Chat for this group. Returned only for top-level groups on GitLab.com. |
 | `duo_workflow_mcp_enabled` | boolean | When `true`, MCP support for GitLab Duo Agent Platform is enabled. Premium and Ultimate. Also available on the Free tier on GitLab.com with GitLab Credits. |
 | `external_agent_audit_event_content_enabled` | boolean | When `true`, AI audit events from external agent sessions that `glab` uploads keep content such as prompts and tool arguments. When `false`, they keep metadata only. Returned for top-level groups only, and applies to all their subgroups and projects. |
-| `foundational_agents_default_enabled` | boolean | When `true`, new foundational agents are enabled by default for this group. Premium and Ultimate. Also available on the Free tier on GitLab.com with GitLab Credits. |
+| `foundational_agents_default_enabled` | boolean | When `false`, all [foundational agents](../user/duo_agent_platform/agents/foundational_agents/_index.md#turn-foundational-agents-on-or-off) are turned off for this top-level group. When `true`, each agent can be turned on or off individually. GitLab.com only. Not used for subgroups or on GitLab Self-Managed and GitLab Dedicated. Premium and Ultimate. Also available on the Free tier on GitLab.com with GitLab Credits. |
 | `include_recommended_allowed` | boolean | When `true`, recommended domains are included in the network access allowlist for GitLab Duo Agent Platform. |
 | `minimum_access_level_enable_on_projects` | string | The minimum access level required to enable GitLab Duo Agent Platform on projects. One of `developer`, `maintainer`, or `owner`. Returned when the `dap_group_customizable_permissions` feature flag is enabled. |
 | `minimum_access_level_execute` | string | The minimum access level required for users to interact with GitLab Duo Agent Platform features. One of `guest`, `planner`, `reporter`, `developer`, `maintainer`, or `owner`. Returned when the `dap_group_customizable_permissions` feature flag is enabled. |
@@ -373,7 +380,7 @@ Parameters:
 | `min_access_level`       | integer           | no       | Limit to groups where current user has at least the specified access level. Possible values: `10` (Guest), `15` (Planner), `20` (Reporter), `25` (Security Manager), `30` (Developer), `40` (Maintainer), or `50` (Owner). |
 | `top_level_only`         | boolean           | no       | Limit to top-level groups, excluding all subgroups. |
 | `repository_storage`     | string            | no       | Filter by repository storage used by the group (administrators only). Premium and Ultimate only. |
-| `marked_for_deletion_on` | date              | no       | Filter by date when group was marked for deletion. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/429315) in GitLab 17.1. Premium and Ultimate only. |
+| `marked_for_deletion_on` | date              | no       | Filter by date when group was marked for deletion. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/429315) in GitLab 17.1. |
 | `active`                 | boolean           | no       | Limit by groups that are not archived and not marked for deletion. |
 | `archived`               | boolean           | no       | Limit by groups that are archived. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/519587) in GitLab 18.2. |
 
@@ -1475,6 +1482,11 @@ DELETE /groups/:id
 
 If successful, returns a [`202 Accepted`](rest/troubleshooting.md#status-codes) status code.
 
+If an ancestor of the group is already scheduled for deletion, a request without `permanently_remove`
+returns `202 Accepted` and does not schedule the group. The group is deleted with that ancestor.
+To check this state, [retrieve the group](#retrieve-a-group) and read its
+`marked_for_deletion` attribute.
+
 Example request:
 
 ```shell
@@ -2085,6 +2097,8 @@ The `shared_runners_setting` attribute determines whether instance runners are e
 - `web_search_enabled` [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/253643) in GitLab 19.4.
 - `require_sandbox` [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/262117) in GitLab 19.6.
 - `duo_workflow_file_attachments_enabled` [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268538) in GitLab 19.6.
+- `foundational_agents_default_enabled` [changed](https://gitlab.com/groups/gitlab-org/-/work_items/23651) to turn all foundational agents on or off for top-level groups in GitLab 19.6 [with a feature flag](../administration/feature_flags/_index.md) named `duo_group_agent_readiness_settings`. Disabled by default.
+  - [Enabled on GitLab.com](https://gitlab.com/gitlab-org/gitlab/-/work_items/630145) in GitLab 19.7.
 - `external_agent_audit_event_content_enabled` [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/270245) in GitLab 19.7.
 - `auto_model_routing_enabled` [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272874) in GitLab 19.7.
 
@@ -2102,7 +2116,7 @@ All attributes are optional.
 | `duo_workflow_file_attachments_enabled` | boolean | When `true`, allows file attachments in GitLab Duo Chat for this group. Can only be set on top-level groups. GitLab.com only. Ignored on GitLab Self-Managed and GitLab Dedicated. |
 | `duo_workflow_mcp_enabled` | boolean | When `true`, enables MCP support for GitLab Duo Agent Platform. Available on Premium and Ultimate. Also available on the Free tier on GitLab.com with GitLab Credits. |
 | `external_agent_audit_event_content_enabled` | boolean | When `false`, AI audit events from external agent sessions that `glab` uploads keep metadata only, without prompts, tool arguments, or other content. Defaults to `true`. Can only be set on top-level groups. |
-| `foundational_agents_default_enabled` | boolean | When `true`, new foundational agents are enabled by default for this group. Available on Premium and Ultimate. Also available on the Free tier on GitLab.com with GitLab Credits. |
+| `foundational_agents_default_enabled` | boolean | When `false`, turns off all [foundational agents](../user/duo_agent_platform/agents/foundational_agents/_index.md#turn-foundational-agents-on-or-off) for this top-level group. When `true`, each agent can be turned on or off individually. GitLab.com only. Not used for subgroups or on GitLab Self-Managed and GitLab Dedicated. Available on Premium and Ultimate. Also available on the Free tier on GitLab.com with GitLab Credits. |
 | `include_recommended_allowed` | boolean | When `true`, includes recommended domains in the network access allowlist for GitLab Duo Agent Platform. |
 | `minimum_access_level_enable_on_projects` | integer | The minimum access level required to enable GitLab Duo Agent Platform on projects. Valid values: `30` (Developer), `40` (Maintainer), `50` (Owner). Available when the `dap_group_customizable_permissions` feature flag is enabled. |
 | `minimum_access_level_execute` | integer | The minimum access level required for users to use GitLab Duo Agent Platform features. Valid values: `10` (Guest), `15` (Planner), `20` (Reporter), `30` (Developer), `40` (Maintainer), `50` (Owner). Available when the `dap_group_customizable_permissions` feature flag is enabled. |

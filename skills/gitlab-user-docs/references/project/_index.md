@@ -30,6 +30,9 @@ To create a blank project:
       source code for secrets and credentials to prevent unauthorized access.
 1. Select **Create project**.
 
+To get the URL to clone the project, on the project's overview page,
+in the upper-right corner, select .
+
 ## Create a project from a built-in template
 
 Built-in templates populate a new project with files to help you get started.
@@ -161,6 +164,7 @@ encourage agencies to move away from SHA-1 earlier, if possible.
 ## Related topics
 
 - [Create a project with `git push`](../../topics/git/project.md)
+- [Clone a Git repository](../../topics/git/clone.md)
 - [Reserved project and group names](../reserved_names.md)
 - [Rules for project and group names](../reserved_names.md#rules-for-usernames-project-and-group-names-and-slugs)
 - [Manage projects](working_with_projects.md)

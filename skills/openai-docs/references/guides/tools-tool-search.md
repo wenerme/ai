@@ -865,7 +865,13 @@ Make namespace descriptions clear and descriptive of the use case, because the m
 
 ### Understand what gets loaded
 
-`tool_search_output.tools` contains the list of tools that were dynamically loaded by the model. The model will be able to call any of these tools in future turns, so in client mode you do not need to load the same tool again across turns. Tools that were not listed as part of this array will not be available to the model. If you want to disable a loaded tool, you can remove it from the `tool_search_output` item where you define the loaded tool set, but note that changing the loaded tool set will break the model's cache from that point forward.
+`tool_search_output.tools` lists the tools a search loaded. The model can call them on later turns, so in client mode you don't need to load them again.
+
+For deferred MCP tools, keeping [`mcp_list_tools`](https://developers.openai.com/api/docs/guides/tools-connectors-mcp.md#step-1-listing-available-tools) lets the API reuse the server's tool list. That list alone doesn't tell the model which tools the search loaded.
+
+When you [manage conversation state manually](https://developers.openai.com/api/docs/guides/conversation-state.md#manually-manage-conversation-state) with the Responses API, keep your existing input history. Append every item from the response's `output` array in order, including `tool_search_call` and `tool_search_output` for hosted searches. Then add the input for the next turn.
+
+To disable a tool you loaded in client mode, remove it from the `tool_search_output` item you supplied. Changing the list invalidates the model's cache from that point on.
 
 ### Advanced injection patterns
 

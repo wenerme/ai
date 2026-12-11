@@ -165,6 +165,9 @@ To change the lifecycle for a work item type:
 1. Optional. To choose a different replacement status, select it from the dropdown list.
 1. Select .
 
+Existing work items of that type show their replacement status.
+The change does not add system notes to work items, and does not trigger webhooks or audit events.
+
 ## Custom statuses
 
 Custom statuses are statuses that you define for a top-level group.

@@ -89,7 +89,7 @@ Testing SRT sandbox capabilities...
 The following error might occur during runtime, which may indicate that dependencies for SRT are
 not available:
 
-```shell
+```plaintext
 Warning: SRT found but can't create sandbox (insufficient privileges), running command directly without sandbox
 ```
 
@@ -109,7 +109,7 @@ To resolve this:
 
 1. If the following error displays, you must install additional dependencies to your custom image:
 
-   ```shell
+   ```plaintext
    Error: Sandbox dependencies are not available on this system. Required: ripgrep (rg), bubblewrap (bwrap), and socat.
    ```
 

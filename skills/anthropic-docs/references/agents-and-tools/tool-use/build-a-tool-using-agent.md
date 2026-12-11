@@ -609,6 +609,8 @@ The request sends a `tools` array alongside the user message. When Claude determ
 
   // Ring 1: Single tool, single turn.
 
+  require 'vendor/autoload.php';
+
   use Anthropic\Client;
   use Anthropic\Messages\ToolChoiceAuto;
 
@@ -1392,6 +1394,8 @@ The other change is conversation history. Instead of rebuilding the `messages` a
   <?php
 
   // Ring 2: The agentic loop.
+
+  require 'vendor/autoload.php';
 
   use Anthropic\Client;
   use Anthropic\Messages\ToolChoiceAuto;
@@ -2198,6 +2202,8 @@ When Claude has multiple independent tool calls to make, it might return several
   <?php
 
   // Ring 3: Multiple tools, parallel calls.
+
+  require 'vendor/autoload.php';
 
   use Anthropic\Client;
 
@@ -3073,6 +3079,8 @@ Tools fail. A calendar API might reject an event with too many attendees, or a d
 
   // Ring 4: Error handling.
 
+  require 'vendor/autoload.php';
+
   use Anthropic\Client;
 
   $client = new Client();
@@ -3778,6 +3786,8 @@ The SDK provides a helper that turns an ordinary function into a runnable tool a
   <?php
 
   // Ring 5: The tool runner SDK abstraction.
+
+  require 'vendor/autoload.php';
 
   use Anthropic\Client;
   use Anthropic\Lib\Tools\BetaRunnableTool;

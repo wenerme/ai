@@ -147,11 +147,30 @@ In pipelines that use [FIPS-enabled images](_index.md#fips-enabled-images), the
 `gitlab-advanced-sast-ext` job still runs, and fails because it cannot pull a FIPS-enabled image.
 To use SAST in a FIPS-compliant manner, [turn off the analysis](#turn-off-analysis).
 
+## Offline environment
+
+To run analysis of these languages in an offline environment, mirror the
+`gitlab-advanced-sast-ext` analyzer image into your local registry before you run the scan.
+The `gitlab-advanced-sast` image does not include this analyzer.
+You must mirror this image separately.
+
+To mirror the `gitlab-advanced-sast-ext` image, use the
+[`Secure-Binaries.gitlab-ci.yml` template](https://gitlab.com/gitlab-org/gitlab/-/blob/master/lib/gitlab/ci/templates/Security/Secure-Binaries.gitlab-ci.yml).
+This template includes a `gitlab-advanced-sast-ext` job that pulls the
+`gitlab-advanced-sast-ext` image and pushes it to your registry.
+
+Then set `SECURE_ANALYZERS_PREFIX` to your local registry, as described in
+[running SAST in an offline environment](_index.md#running-sast-in-an-offline-environment).
+The analyzer does not require network access during the scan.
+[Incremental scanning](#incremental-scanning) uses the runner cache and works offline.
+
+For more information about setting up an offline environment,
+see [offline environments](../offline_deployments/_index.md).
+
 ## Known issues
 
 During the beta, analysis of these languages has the following known issues:
 
-- [Offline environments](../offline_deployments/_index.md) are not supported.
 - Findings are not fully deduplicated against findings from the Semgrep-based SAST analyzer. In
   Kotlin, Scala, and Swift files, some vulnerabilities might be reported twice.
 - [Custom rulesets](customize_rulesets.md) are not supported.

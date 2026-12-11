@@ -236,22 +236,22 @@ Input type for filtering projects by analyzer type and status.
 | `analyzerType` | [`AnalyzerTypeEnum!`](enums.md#analyzertypeenum) | Type of analyzer to filter by. |
 | `status` | [`AnalyzerStatusEnum!`](enums.md#analyzerstatusenum) | Status of the analyzer to filter by. |
 
-## `ArtifactRegistryDebianSettingsInput`
+## `ArtifactCentralDebianSettingsInput`
 
 Writable signing keys of a Debian Artifact Registry repository.
 
-### `ArtifactRegistryDebianSettingsInput` arguments {.no_toc}
+### `ArtifactCentralDebianSettingsInput` arguments {.no_toc}
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `secondarySigningKeyId` | [`ID`](scalars.md#id) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.ID of the second key that signs the repository during a key rotation, in Artifact Registry. Not a GitLab global ID. Rejected on a create. On an update, null clears it. |
 | `signingKeyId` | [`ID`](scalars.md#id) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.ID of the signing key that signs the repository, in Artifact Registry. Not a GitLab global ID. Omit `debianSettings` on a create to select the namespace default key. |
 
-## `ArtifactRegistryRemoteCredentialsInput`
+## `ArtifactCentralRemoteCredentialsInput`
 
-Upstream credentials for a remote Artifact Registry repository. Write-only: no field returns them.
+Upstream credentials for a remote Artifact Central repository. Write-only: no field returns them.
 
-### `ArtifactRegistryRemoteCredentialsInput` arguments {.no_toc}
+### `ArtifactCentralRemoteCredentialsInput` arguments {.no_toc}
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
@@ -259,48 +259,48 @@ Upstream credentials for a remote Artifact Registry repository. Write-only: no f
 | `password` | [`String`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Password for the upstream. Maven and the container formats only; pair it with a username. |
 | `username` | [`String`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Username for the upstream. Maven and the container formats only; pair it with a password. |
 
-## `ArtifactRegistryRemoteSettingsInput`
+## `ArtifactCentralRemoteSettingsInput`
 
-Writable upstream configuration of a remote Artifact Registry repository.
+Writable upstream configuration of a remote Artifact Central repository.
 
-### `ArtifactRegistryRemoteSettingsInput` arguments {.no_toc}
+### `ArtifactCentralRemoteSettingsInput` arguments {.no_toc}
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `cacheValidityHours` | [`Int`](scalars.md#int) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Revalidation window for cached artifacts, in hours. Between 0 and 32767, where 0 means cached artifacts never revalidate. |
-| `credentials` | [`ArtifactRegistryRemoteCredentialsInput`](#artifactregistryremotecredentialsinput) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Upstream credentials. Omit to leave the stored ones unchanged, supply an object to replace them, or, on an update, supply null to clear them. |
+| `credentials` | [`ArtifactCentralRemoteCredentialsInput`](#artifactcentralremotecredentialsinput) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Upstream credentials. Omit to leave the stored ones unchanged, supply an object to replace them, or, on an update, supply null to clear them. |
 | `metadataCacheValidityHours` | [`Int`](scalars.md#int) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Revalidation window for cached metadata, in hours. Between 1 and 32767, so metadata always revalidates on a schedule. Maven and npm only; other formats reject it. |
 | `snapshotMetadataAlwaysRevalidate` | [`Boolean`](scalars.md#boolean) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Whether snapshot metadata revalidates on every read instead of on the metadata window. Maven only; other formats reject it. |
 | `url` | [`String`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Base URL of the upstream registry, at most 1024 characters. Changing it resets the health fields, evicts the cached artifacts, and clears the stored credentials unless the same request supplies new ones. |
 
-## `ArtifactRegistryRoleAssignmentInput`
+## `ArtifactCentralRoleAssignmentInput`
 
-Single Artifact Registry role assignment.
+Single Artifact Central role assignment.
 
-### `ArtifactRegistryRoleAssignmentInput` arguments {.no_toc}
+### `ArtifactCentralRoleAssignmentInput` arguments {.no_toc}
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `assigneeId` | [`UserID!`](scalars.md#userid) | Global ID of the user to grant the role to. |
-| `resourceId` | [`String!`](scalars.md#string) | UUID of the Artifact Registry resource (repository or namespace) the role applies to. |
-| `role` | [`ArtifactRegistryRole!`](enums.md#artifactregistryrole) | Artifact Registry role to grant. |
+| `resourceId` | [`String!`](scalars.md#string) | UUID of the Artifact Central resource (repository or namespace) the role applies to. |
+| `role` | [`ArtifactCentralRole!`](enums.md#artifactcentralrole) | Artifact Central role to grant. |
 
-## `ArtifactRegistryRoleRevocationInput`
+## `ArtifactCentralRoleRevocationInput`
 
-Single Artifact Registry role revocation. Names no role: a user holds one role per resource, and revoking removes it.
+Single Artifact Central role revocation. Names no role: a user holds one role per resource, and revoking removes it.
 
-### `ArtifactRegistryRoleRevocationInput` arguments {.no_toc}
+### `ArtifactCentralRoleRevocationInput` arguments {.no_toc}
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `assigneeId` | [`UserID!`](scalars.md#userid) | Global ID of the user to revoke the role from. |
-| `resourceId` | [`String!`](scalars.md#string) | UUID of the Artifact Registry resource (repository or namespace) the role is assigned on. |
+| `resourceId` | [`String!`](scalars.md#string) | UUID of the Artifact Central resource (repository or namespace) the role is assigned on. |
 
-## `ArtifactRegistryRpmSettingsInput`
+## `ArtifactCentralRpmSettingsInput`
 
 Writable signing keys of an RPM Artifact Registry repository.
 
-### `ArtifactRegistryRpmSettingsInput` arguments {.no_toc}
+### `ArtifactCentralRpmSettingsInput` arguments {.no_toc}
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |

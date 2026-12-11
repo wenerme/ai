@@ -20,7 +20,7 @@ Streams live events for an agent session. See [session events](/api/docs/guides/
 
 ### Returns
 
-- `AgentSessionEvent = AgentSessionErrorEvent or AgentSessionEnvironmentReadyEvent or AgentSessionEnvironmentSuspendedEvent or 31 more`
+- `AgentSessionEvent = AgentSessionErrorEvent or AgentSessionEnvironmentReadyEvent or AgentSessionEnvironmentSuspendedEvent or 32 more`
 
   An event emitted by a Managed Agents session.
 
@@ -1459,6 +1459,22 @@ Streams live events for an agent session. See [session events](/api/docs/guides/
           - `"daybreak_blue"`
 
           - `"daybreak_red"`
+
+      - `expires_after: optional object { anchor, minutes }  or null`
+
+        Inactivity timeout, or null if the session does not expire.
+
+        - `anchor: "last_active_at" (default: "last_active_at")`
+
+          Session timestamp from which to measure inactivity.
+
+          - `"last_active_at"`
+
+        - `minutes: integer`
+
+          Minutes of inactivity before the session expires.
+
+          `format: int64`, `minimum: 1`, `maximum: 43200`
 
       - `prompt_cache_options: optional object { ttl }  or null`
 
@@ -2975,6 +2991,32 @@ Streams live events for an agent session. See [session events](/api/docs/guides/
       The type of the object. Always `agent.session.turn.item.added`.
 
       - `"agent.session.turn.item.added"`
+
+    - `obfuscation: optional string`
+
+      Random alphanumeric padding. Present when stream obfuscation is enabled.
+
+      `minLength: 0`
+
+  - `AgentSessionExpired object { event_id, session, type, obfuscation }`
+
+    Emitted before the stream closes when the session expires.
+
+    - `event_id: string`
+
+      The unique ID of the event.
+
+      `minLength: 0`
+
+    - `session: AgentSession`
+
+      The final session snapshot.
+
+    - `type: "agent.session.expired" (default: "agent.session.expired")`
+
+      The type of the object. Always `agent.session.expired`.
+
+      - `"agent.session.expired"`
 
     - `obfuscation: optional string`
 

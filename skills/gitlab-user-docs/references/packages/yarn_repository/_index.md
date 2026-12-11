@@ -389,7 +389,7 @@ When using Yarn Classic with the GitLab package registry, you might receive
 a `401 Unauthorized` error even though your authentication token is valid.
 The error message might look like:
 
-```shell
+```plaintext
 error Couldn't find package "@scope/my-package" on the "npm" registry.
 ```
 

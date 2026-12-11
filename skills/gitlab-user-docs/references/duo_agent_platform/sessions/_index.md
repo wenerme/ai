@@ -55,6 +55,31 @@ To view sessions you've triggered:
 The session list in the right sidebar has two tabs: **Needs a decision** and **All**.
 **Needs a decision** shows sessions that wait for you to approve or respond to an agent action.
 **All** shows every session you've triggered.
+Interactive GitLab Duo CLI sessions and sessions from your IDE appear only on **All**.
+
+## View linked items for a session
+
+- [Introduced](https://gitlab.com/groups/gitlab-org/-/work_items/22662) in GitLab 19.4.
+- Links for items that GitLab Duo CLI and IDE sessions create [introduced](https://gitlab.com/gitlab-org/editor-extensions/gitlab-lsp/-/releases/v10.5.0)
+  in GitLab Language Server 10.5.0 and GitLab Duo CLI 10.5.0, during the GitLab 19.7 release.
+
+The details of a session list the items linked to it, in the
+ section:
+
+- : What started the session. For example, an issue, merge request,
+  comment, pipeline, schedule, or another session.
+- : The issues, merge requests, and comments that the session created.
+
+Sessions that run in GitLab Duo CLI or your IDE have no source.
+They link the issues, merge requests, and comments that GitLab Duo creates with its API tools
+or with `glab` 1.102.0 or later.
+The session doesn't link items that a script creates by calling `glab`.
+
+The  list on a merge request or work item doesn't include
+the GitLab Duo CLI or IDE sessions that created the item.
+
+To view the linked items of a GitLab Duo CLI session in the terminal,
+use the [`/linked-items` slash command](../../gitlab_duo_cli/use.md#slash-commands).
 
 ## GitLab Duo Agentic Chat sessions
 

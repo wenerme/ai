@@ -103,6 +103,7 @@ On GitLab Self-Managed and GitLab Dedicated, usage requires
 -  filter [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/261757) in GitLab 19.6 [with a feature flag](../../administration/feature_flags/_index.md) named `ai_governance_audit_events_filters`. Disabled by default.
 -  filter [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/263159) in GitLab 19.7 [with a feature flag](../../administration/feature_flags/_index.md) named `ai_governance_audit_events_filters`. Disabled by default.
 -  and  filters [enabled on GitLab.com, GitLab Self-Managed, and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/work_items/644848) in GitLab 19.7.
+-  filter and session details row [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277685) in GitLab 19.7.
 
 > [!flag]
 > The availability of the Agent and Tool filters is controlled by a feature flag.
@@ -118,6 +119,9 @@ You can filter the session list to narrow results:
 - : Filter by  or
    agents.
 - : Filter by flow type, or exclude a specific flow type.
+- : Filter by the event that started the session,
+  such as a mention or an assignment, or exclude one.
+  Select  for sessions with no recorded trigger event.
 - : Filter by connected agent, such as Claude, Cursor, or Codex.
 - : Filter to sessions that called a tool.
   On GitLab Self-Managed and GitLab Dedicated, requires
@@ -128,7 +132,8 @@ You can filter the session list to narrow results:
 To inspect the events within a session:
 
 1. Select a session row to open the session details panel.
-   The panel shows session metadata and a chronological list of audit events.
+   The panel shows session metadata, including the trigger event that started the session,
+   and a chronological list of audit events.
 1. Select an individual event to view its full details, including entity
    and target information.
 
@@ -244,7 +249,7 @@ Prerequisites:
 - [AI Governance](externally-connected-agents.md#turn-on-ai-governance) must be turned on for the group,
   project, or namespace that [receives the events](#which-group-receives-the-events).
   It is off by default, and GitLab records nothing without it, including calls that
-  [Always Deny](tool-governance.md#always-deny-enforcement) blocks.
+  a [Deny](tool-governance.md#deny-enforcement) rule blocks.
   On GitLab.com, a personal namespace has no group on which to turn AI Governance on,
   so GitLab records nothing for the calls that a personal namespace receives.
 - For events to appear in the  tab,
@@ -257,7 +262,7 @@ Prerequisites:
 |-------|---------------|
 | `ai_agent_session_started` | A client makes its first call in a new session. |
 | `ai_tool_invoked` | A client calls a tool, including calls that fail or that a tool governance rule blocks. |
-| `ai_tool_execution_failed` | A tool call fails, including calls that [Always Deny](tool-governance.md#always-deny-enforcement) blocks. A failed call records this event and `ai_tool_invoked`. |
+| `ai_tool_execution_failed` | A tool call fails, including calls that a [Deny](tool-governance.md#deny-enforcement) rule blocks. A failed call records this event and `ai_tool_invoked`. |
 | `ai_agent_session_ended` | A session closes. |
 
 ### How calls are grouped into sessions

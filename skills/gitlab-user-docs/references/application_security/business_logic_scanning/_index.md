@@ -12,6 +12,7 @@ Business logic scanning uses an AI agent, the Business Logic Security Analyzer (
 - [Available on GitLab Self-Managed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269040) in GitLab 19.6.
 - [Enabled on GitLab.com and GitLab Self-Managed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/270207) in GitLab 19.6. Feature flags `bl_security_analyzer` and `agentic_analyzer_security_ingestion` enabled by default.
 - Claude Fable 5.2 [added](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/merge_requests/8189) as a supported model on December 1, 2026.
+- Scan effort tiers [changed](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/merge_requests/8602) on December 8, 2026. The previous `low` and `standard` file group limits now apply to `standard` and `high`, and no tier reviews 400 file groups.
 
 > [!flag]
 > The availability of this feature is controlled by a feature flag.
@@ -227,7 +228,7 @@ the `*` environment scope.
 
 | CI/CD variable    | Description |
 |-------------------|-------------|
-| `BL_SCAN_EFFORT`  | The scan's effort tier: `low`, `standard`, or `high`. When unset, blank, or any other value, the tier is `low`. A higher tier scans more deeply and uses more GitLab Duo Agent Platform usage. The tier sets how many [file groups](#known-issues) the scan reviews: 62 for `low`, 150 for `standard`, and 400 for `high`. |
+| `BL_SCAN_EFFORT`  | The scan's effort tier: `low`, `standard`, or `high`. When unset, blank, or any other value, the tier is `low`. A higher tier scans more deeply and uses more credits. The tier sets how many [file groups](#known-issues) the scan reviews: 24 for `low`, 62 for `standard`, and 150 for `high`. The sibling comparison pass compares each request handler's authorization check with the checks in related handlers. It runs only at `standard` and `high`, where it reviews the same number of file groups as the main scan. At `low`, `scan.messages` in the `gl-sast-report.json` job artifact includes `The sibling comparison pass does not run at this scan effort level`. |
 | `BL_TARGET_FILES` | A newline- or comma-separated list of file paths to scan. Applies to scans on any branch other than the default branch, and replaces the files the merge request changes. Ignored on the default branch, so scans of the default branch check the whole repository. |
 
 The scan reads these variables from the project's CI/CD settings when it starts. Variables set in
@@ -262,13 +263,14 @@ Business logic scanning has the following known issues:
 
   A comment on the merge request says when an automatic scan runs on the whole repository, at
   most once a day for each merge request. The scan is billed at the whole-repository rate.
-- A scan reviews up to a fixed number of file groups, set by `BL_SCAN_EFFORT`: 62 for `low`
-  (the default), 150 for `standard`, and 400 for `high`. A file group is up to eight related files
+- A scan reviews up to a fixed number of file groups, set by `BL_SCAN_EFFORT`: 24 for `low`
+  (the default), 62 for `standard`, and 150 for `high`. A file group is up to eight related files
   that the scan reviews together, such as a request handler and the files near it. Each entry point
   also gets its own group, so a repository with many entry points reaches the limit sooner.
   When a scan reaches the limit, the `gl-sast-report.json` job artifact includes the message
-  `The scan limit was reached` in `scan.messages`. To review more, set a higher
-  [`BL_SCAN_EFFORT`](#configure-a-scan).
+  `The scan limit was reached` in `scan.messages`.
+  Scans at `low` reach the limit more often than scans at other tiers.
+  To review more, set a higher [`BL_SCAN_EFFORT`](#configure-a-scan).
   A scan that reaches this limit still counts as a full scan. Vulnerabilities in code that the
   scan skipped can be marked as no longer detected, and reappear in a later scan.
 - Automatic scans run only for the users described in

@@ -68,7 +68,7 @@ artifact_download:
 ## Download job artifacts by reference name
 
 - `search_recent_successful_pipelines` attribute [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/515864) in GitLab 18.7 [with a feature flag](../administration/feature_flags/_index.md) named `ci_search_recent_successful_pipelines`. Disabled by default.
-- Feature flag `ci_search_recent_successful_pipelines` removed in GitLab 18.10
+- `search_recent_successful_pipelines` attribute [generally available](https://gitlab.com/gitlab-org/gitlab/-/work_items/582269) in GitLab 18.10. Feature flag `ci_search_recent_successful_pipelines` removed.
 
 Download a job's artifacts archive from the latest successful pipeline using a reference name.
 When `search_recent_successful_pipelines=true`, the search includes up to 100 recent successful pipelines for the specified reference.
@@ -100,7 +100,7 @@ Supported attributes:
 | ----------- | ----------------- | -------- | ----------- |
 | `id`        | integer or string | Yes      | ID or [URL-encoded path of the project](rest/_index.md#namespaced-paths). |
 | `job`       | string            | Yes      | The name of the job. |
-| `ref_name`  | string            | Yes      | Branch or tag name in repository. HEAD or SHA references are not supported. For merge request pipelines, use `refs/merge-requests/:iid/head` instead of the branch name. |
+| `ref_name`  | string            | Yes      | Branch or tag name in repository. HEAD or SHA references are not supported. For merge request pipelines, use `refs/merge-requests/:iid/head` instead of the branch name, or `refs/merge-requests/:iid/merge` for merged results pipelines. |
 | `job_token` | string            | No       | CI/CD job token for multi-project pipelines. Premium and Ultimate only. |
 | `search_recent_successful_pipelines` | boolean | No | Search across recent successful pipelines instead of just the latest one. Defaults to `false`. |
 
@@ -265,7 +265,7 @@ list_artifacts:
 ## Download a single artifact file by reference name
 
 - `search_recent_successful_pipelines` attribute [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/515864) in GitLab 18.9 [with a feature flag](../administration/feature_flags/_index.md) named `ci_search_recent_successful_pipelines`. Disabled by default.
-- Feature flag `ci_search_recent_successful_pipelines` removed in GitLab 18.10
+- `search_recent_successful_pipelines` attribute [generally available](https://gitlab.com/gitlab-org/gitlab/-/work_items/582269) in GitLab 18.10. Feature flag `ci_search_recent_successful_pipelines` removed.
 
 Download a single file from a job's artifacts in the latest successful pipeline
 using the reference name. The file is extracted from the archive and streamed to the client with the `plain/text` content type.
@@ -284,7 +284,6 @@ Prerequisites:
 - If the pipeline includes manual jobs, they must either:
   - Complete successfully.
   - Have `allow_failure: true` set.
-- To search across recent successful pipelines, the `ci_search_recent_successful_pipelines` feature flag must be enabled for the project.
 
 If you use cURL to download artifacts from GitLab.com, use the `--location` parameter
 as the request might redirect through a CDN.
@@ -300,7 +299,7 @@ Supported attributes:
 | `artifact_path` | string            | Yes      | Path to a file inside the artifacts archive. |
 | `id`            | integer or string | Yes      | ID or [URL-encoded path of the project](rest/_index.md#namespaced-paths). |
 | `job`           | string            | Yes      | The name of the job. |
-| `ref_name`      | string            | Yes      | Branch or tag name in repository. `HEAD` or `SHA` references are not supported. For merge request pipelines, use `refs/merge-requests/:iid/head` instead of the branch name. |
+| `ref_name`      | string            | Yes      | Branch or tag name in repository. `HEAD` or `SHA` references are not supported. For merge request pipelines, use `refs/merge-requests/:iid/head` instead of the branch name, or `refs/merge-requests/:iid/merge` for merged results pipelines. |
 | `job_token`     | string            | No       | CI/CD job token for multi-project pipelines. Premium and Ultimate only. |
 | `search_recent_successful_pipelines` | boolean | No | Search across recent successful pipelines instead of just the latest one. Defaults to `false`. |
 
@@ -459,6 +458,39 @@ curl --request DELETE \
 
 ## Troubleshooting
 
+### Job artifacts return a `404 Not Found` error
+
+You might get a `404 Not Found` error when you download job artifacts by reference name.
+
+This issue occurs when GitLab cannot find the job, artifacts archive, or file you requested.
+Common causes include:
+
+- You use a branch name as the `ref_name` for a merge request pipeline.
+  For more information, see [using branch names with merge request pipelines](#using-branch-names-with-merge-request-pipelines).
+- The reference has no successful pipeline.
+  GitLab checks only pipelines with a `success` status.
+  A manual job with `allow_failure: false` keeps the pipeline from reaching `success` until the job runs successfully.
+- The latest successful pipeline for the reference does not include the job or its artifacts.
+  GitLab does not check older pipelines unless you set `search_recent_successful_pipelines` to `true`.
+- The job name does not match, or the job did not upload an artifacts archive.
+  For example, the job does not define `artifacts:paths`, or no files matched the paths.
+  For more information, see [error message `No files to upload`](../ci/jobs/job_artifacts_troubleshooting.md#error-message-no-files-to-upload).
+- The artifacts [expired](../ci/yaml/_index.md#artifactsexpire_in) or were deleted.
+- You do not have access to the project.
+  For private projects, GitLab returns a `404` error instead of a `403` error.
+- You download a single file and the `artifact_path` does not exist in the artifacts archive.
+
+To resolve this issue:
+
+1. Confirm that you have access to the project.
+1. Confirm that the latest successful pipeline for the reference includes the job.
+   If only an older pipeline includes it, set `search_recent_successful_pipelines` to `true`
+   to search up to 100 recent successful pipelines.
+1. Check that the job name matches the job name shown in the pipeline, including any suffix
+   that [`parallel`](../ci/yaml/_index.md#parallel) adds, and that the job uploaded an artifacts archive.
+1. Check that the artifacts have not expired or been deleted.
+1. If you download a single file, check that the `artifact_path` exists in the artifacts archive.
+
 ### Using branch names with merge request pipelines
 
 You might get a `404 Not Found` error when trying to download job artifacts using a branch name as the `ref_name`.
@@ -471,6 +503,8 @@ as the `ref_name` instead of the branch name, where `:iid` is the merge request 
 In merge request pipelines the ID is available from the variable
 `$CI_MERGE_REQUEST_IID` and the full `ref_name` from the variable
 `$CI_MERGE_REQUEST_REF_PATH`.
+For [merged results pipelines](../ci/pipelines/merged_results_pipelines.md), use `refs/merge-requests/:iid/merge` instead.
+In these pipelines, `$CI_MERGE_REQUEST_REF_PATH` still contains the `head` ref.
 
 For example, for merge request `!123`:
 

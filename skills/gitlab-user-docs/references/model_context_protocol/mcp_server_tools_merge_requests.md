@@ -157,7 +157,7 @@ owning project path of each merge request, for use with `get_merge_request`.
 
 > [!note]
 > Scope-only queries (when `scope` is set without `url`, `project_id`, or `group_id`) are not checked against
-> [agent tool governance rules](../ai-governance/tool-governance.md#always-deny-enforcement),
+> [agent tool governance rules](../ai-governance/tool-governance.md#deny-enforcement),
 > because they do not name a project or group. Your permissions still apply.
 
 | Parameter           | Type    | Required | Description |

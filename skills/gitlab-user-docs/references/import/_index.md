@@ -73,6 +73,33 @@ To view project import history:
 When importing a project that contains LFS objects, if the project has an [`.lfsconfig`](https://github.com/git-lfs/git-lfs/blob/main/docs/man/git-lfs-config.adoc)
 file with a URL host (`lfs.url`) different from the repository URL host, LFS files are not downloaded.
 
+## Test a migration
+
+Test a migration in paths you don't plan to use for the final migration.
+
+First, test in a separate top-level group to find problems with the migration.
+The final migration doesn't reuse the placeholder users or accepted reassignments of this group.
+On GitLab.com, a new top-level group is on the Free tier, so it has a lower
+[placeholder user limit](mapping/post_migration_mapping.md#placeholder-user-limits)
+and, if private, a [five-user limit](../free_user_limit.md).
+
+To test with the subscription and settings of the destination top-level group,
+use a test subgroup in that group.
+When testing is finished and
+[placeholder user reassignment is complete](mapping/reassignment.md#completing-the-reassignment),
+you can [transfer](../group/manage.md#transfer-a-group) the migrated groups to their final paths.
+
+These effects remain after a test:
+
+- In projects imported to the paths of deleted, renamed, or moved projects, CI/CD jobs cannot get
+  [ID tokens with the default `sub` claim](../../ci/secrets/id_token_authentication.md#error-id-token-issuance-is-disabled).
+  This restriction applies to later test runs and to re-imports after the final migration.
+- GitLab creates [placeholder users](mapping/post_migration_mapping.md#creating-placeholder-users)
+  for each top-level group.
+  A later migration from the same source to that top-level group reuses them,
+  including accepted reassignments.
+  You can remove placeholder users only by deleting their top-level group.
+
 ## Related topics
 
 - [Moving repositories managed by GitLab](../../administration/operations/moving_repositories.md).

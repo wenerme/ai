@@ -5,7 +5,7 @@ description: "Browse LLM Gateway model IDs, capabilities, context windows, and p
 
 # [LLM Gateway logo]LLM Gateway
 
-Access 518 LLM Gateway models through Mastra's model router. Authentication is handled automatically using the `LLMGATEWAY_API_KEY` environment variable.
+Access 521 LLM Gateway models through Mastra's model router. Authentication is handled automatically using the `LLMGATEWAY_API_KEY` environment variable.
 
 Learn more in the [LLM Gateway documentation](https://llmgateway.io/docs).
 
@@ -950,6 +950,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 1048576,
     "inputCost": 3,
     "outputCost": 15
+  },
+  {
+    "model": "llmgateway-providers/aws-bedrock/mistral-large-2512",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": false,
+    "contextWindow": 262144,
+    "maxOutput": 32768,
+    "inputCost": 0.5,
+    "outputCost": 1.5
   },
   {
     "model": "llmgateway-providers/aws-bedrock/pixtral-large-2502",
@@ -2788,6 +2800,18 @@ for await (const chunk of stream.textStream) {
     "outputCost": 0.2619
   },
   {
+    "model": "llmgateway-providers/flexai/ergo-1.0",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 131072,
+    "inputCost": 0.8245,
+    "outputCost": 2.5705
+  },
+  {
     "model": "llmgateway-providers/flexai/gemma-4-26b-a4b-it",
     "imageInput": true,
     "audioInput": false,
@@ -2858,6 +2882,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 1048576,
     "inputCost": 0.13095,
     "outputCost": 0.5238
+  },
+  {
+    "model": "llmgateway-providers/flexai/qwen3.5-9b",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": true,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 262144,
+    "maxOutput": 32768,
+    "inputCost": 0.097,
+    "outputCost": 0.1455
   },
   {
     "model": "llmgateway-providers/flexai/qwen4-35b-a3b",

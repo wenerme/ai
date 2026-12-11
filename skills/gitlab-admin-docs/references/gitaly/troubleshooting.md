@@ -18,7 +18,7 @@ When using standalone Gitaly servers, you must make sure they are the same versi
 as GitLab to ensure full compatibility:
 
 1. In the upper-right corner, select **Admin**.
-1. In the left sidebar, select **Overview** > **Gitaly servers**.
+1. In the left sidebar, select **Instance overview** > **Gitaly servers**.
 1. Confirm all Gitaly servers indicate that they are up to date.
 
 ## Find storage resource details

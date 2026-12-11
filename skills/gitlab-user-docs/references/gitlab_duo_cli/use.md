@@ -2,7 +2,7 @@
 
 Use the GitLab Duo CLI in interactive and headless modes.
 
-- Tier: Premium, Ultimate
+- Tier: [Free](../../subscriptions/gitlab_credits.md#for-the-free-tier), Premium, Ultimate
 - Offering: GitLab.com, GitLab Self-Managed, GitLab Dedicated
 
 You can use the GitLab Duo CLI in two modes:
@@ -158,6 +158,7 @@ The GitLab Duo CLI displays the current mode under the `>` prompt. To switch bet
 - `/export` slash command [introduced](https://gitlab.com/gitlab-org/editor-extensions/gitlab-lsp/-/releases/v9.11.0) in GitLab Duo CLI 9.11.0, during the GitLab 19.4 release.
 - `/review` slash command [introduced](https://gitlab.com/gitlab-org/editor-extensions/gitlab-lsp/-/releases/v9.14.0) in GitLab Duo CLI 9.14.0, during the GitLab 19.4 release.
 - `/whatsnew` slash command [introduced](https://gitlab.com/gitlab-org/editor-extensions/gitlab-lsp/-/releases/v9.20.0) in GitLab Duo CLI 9.20.0, during the GitLab 19.4 release.
+- `/linked-items` slash command [introduced](https://gitlab.com/gitlab-org/editor-extensions/gitlab-lsp/-/releases/v10.6.0) in GitLab Duo CLI 10.6.0, during the GitLab 19.7 release.
 
 In interactive mode, use slash commands to configure the GitLab Duo CLI and perform
 actions. Enter a slash command at the prompt and press <kbd>Enter</kbd>.
@@ -174,6 +175,7 @@ The following slash commands are available:
 | `/feedback` | Submit a bug report or feature request.              |
 | `/goal`     | Start a session that works toward a goal. Requires GitLab 19.3 or later. |
 | `/help`     | Display available shortcuts, modes, and slash commands. |
+| `/linked-items` | Show the issues, merge requests, and comments linked to the current session. Requires GitLab 19.2 or later. Merge requests and comments require GitLab 19.3 or later. |
 | `/mcp`      | View configured MCP servers and their status.        |
 | `/model`    | Switch the AI model for the current session.         |
 | `/new`      | Start a new chat session.                            |
@@ -717,6 +719,12 @@ To browse and switch to a session:
 1. Select a session and press <kbd>Enter</kbd>.
 
 To switch to a session in headless mode, use the `--existing-session-id` option.
+
+## Sandbox
+
+You can run agent actions and local MCP servers in a process sandbox.
+For the steps to turn on the sandbox, prerequisites, default rules, and rule customization,
+see [local sandbox](../../editor_extensions/local_sandbox.md).
 
 ## Model Context Protocol (MCP) connections
 

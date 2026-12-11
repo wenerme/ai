@@ -1,0 +1,65 @@
+---
+title: "Chroma1-HD y Chroma1 Radiance en ComfyUI: texto a imagen abierto basado en FLUX"
+description: "Ejecuta las plantillas de texto a imagen Chroma1-HD y Chroma1 Radiance en ComfyUI: qué es cada modelo, qué archivos necesita y dónde colocarlos."
+translationSourceHash: d821fa9b
+translationFrom: tutorials/image/chroma/chroma1.mdx
+translationBlockHashes:
+  "_intro": 1fafe69b
+  "Chroma1-HD text to image {#image_chroma_text_to_image}": ee217e1b
+  "Chroma1 Radiance text to image {#image_chroma1_radiance_text_to_image}": 12e01f2d
+  "Model downloads": 8fad736b
+---
+
+Chroma1 es una familia de modelos de texto a imagen de pesos abiertos publicada bajo la licencia Apache 2.0. Ambos modelos se basan en la arquitectura FLUX.1 y comparten un mismo codificador de texto T5-XXL, así que descargas el codificador una sola vez y lo reutilizas en ambas plantillas.
+
+## Texto a imagen con Chroma1-HD {#image_chroma_text_to_image}
+
+Chroma1-HD es un modelo de 8.9B parámetros basado en FLUX.1-schnell, publicado como checkpoint base para finetuning en lugar de un estilo terminado.
+
+[Vista previa del flujo de trabajo de texto a imagen con Chroma1-HD]
+
+  
+    Abrir en Comfy Cloud
+  
+  
+    Descarga el JSON o busca &quot;Chroma: Text to Image&quot; en la biblioteca de plantillas
+  
+
+Escribe un prompt y ejecútalo. La plantilla genera a 1024x1024 y acepta un prompt negativo, que puedes editar sin tocar el resto del gráfico.
+
+## Chroma1 Radiance texto a imagen {#image_chroma1_radiance_text_to_image}
+
+Chroma1 Radiance genera en el espacio de píxeles en lugar de en latent comprimidos, así que decodifica sin un archivo VAE. Es experimental: el checkpoint publicado todavía se está entrenando, así que espera artefactos de detalle que las versiones posteriores deberían eliminar.
+
+[Vista previa del flujo de trabajo de texto a imagen de Chroma1 Radiance]
+
+  
+    Abrir en Comfy Cloud
+  
+  
+    Descargar JSON o buscar &quot;Chroma1 Radiance Text to Image&quot; en la Biblioteca de plantillas
+  
+
+El flujo de trabajo es un único subgrafo. Ábrelo para acceder al prompt, al tamaño de salida y al número de pasos del scheduler.
+
+## Descargas de modelos
+
+**Chroma1-HD**
+
+  
+    Colócalo en <code>ComfyUI/models/diffusion_models/</code>
+  
+  
+    Colócalo en <code>ComfyUI/models/vae/</code>
+  
+
+**Chroma1 Radiance**
+
+  
+    Colócalo en <code>ComfyUI/models/diffusion_models/</code>
+  
+
+**Codificador de texto para ambas plantillas**
+
+  
+    Colócalo en <code>ComfyUI/models/text_encoders/</code>

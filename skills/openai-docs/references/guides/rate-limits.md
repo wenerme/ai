@@ -148,6 +148,9 @@ Model access and rate limits are separate. Meeting a usage-tier threshold doesn'
 
 1. **Check the model ID and endpoint.** Use the exact ID from the [model documentation](https://developers.openai.com/api/docs/models), confirm that it supports your endpoint, and check for retirement or availability notices.
 2. **Compare the organization, project, and credentials.** Select the intended organization and project in Playground. Call [List models](https://developers.openai.com/api/reference/resources/models/methods/list) with the same API key and any `OpenAI-Organization` and `OpenAI-Project` headers used by the failed request. A model visible in your dashboard session may still be unavailable to a different API key.
+
+   If `GET /v1/models` returns `403` because `api.model.read` is missing, you may still have access to the model. For a user-owned project key, [check the permissions](https://developers.openai.com/api/docs/guides/rbac.md#how-user-access-is-evaluated) on the key and your project roles. The key and at least one role must grant `api.model.read` to list models. If you can't list models, continue to step 3.
+
 3. **Review project restrictions and model requirements.** Ask someone who can manage the project to check its model permissions and data-retention settings. Follow any model-specific access requirements and review any rollout notices in the model documentation. A missing model alone does not identify the cause.
 4. **Refresh and check again.** After changing access settings, refresh the model list or Playground. If the model is still unavailable, contact support with the model ID, organization and project IDs, request time, error message, and the `x-request-id` response header, if available. Don't share your API key.
 

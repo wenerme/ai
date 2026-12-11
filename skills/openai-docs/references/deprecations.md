@@ -6,11 +6,13 @@
 
 As we launch safer and more capable models, we regularly retire older models. Software relying on OpenAI models may need occasional updates to keep working. Impacted customers will always be notified by email and in our documentation.
 
-Each model has one of three lifecycle states.
+These lifecycle states describe a model's availability through the OpenAI API. A retirement notice that covers only ChatGPT or Codex doesn't set an API shutdown date.
 
 - **Active.** You can use the model through the API. OpenAI hasn't announced its retirement.
 - **Deprecated.** OpenAI has announced the model's retirement. You can still use it until its shutdown date.
 - **Shutdown.** The model no longer accepts requests through the standard API.
+
+In [Upcoming deprecations](#upcoming-deprecations), look for your model ID in the **Affected model** column. For a fine-tuned model, use its base model ID. If you find a match, check the **Shutdown date** in that row.
 
 For deprecation notice periods and help migrating to a replacement model, see the [deprecation policy](#model-deprecation-notice-periods) and [migration guidance](#migration-guidance) below.
 

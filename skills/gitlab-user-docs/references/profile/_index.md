@@ -473,12 +473,17 @@ On GitLab Self-Managed and GitLab Dedicated, you might be prompted to sign in ag
 session expires. For more information, see
 [session duration](../../administration/settings/account_and_limit_settings.md#session-duration).
 
-### Stay signed in indefinitely
+### Stay signed in with Remember me
 
-To remain signed in indefinitely, select the **Remember me** checkbox on the GitLab sign-in page.
+To stay signed in on a browser, select the **Remember me** checkbox on the GitLab sign-in page.
 
-You remain signed in because, although the server sets a session time of one week, your browser stores a secure token
-that enables automatic reauthentication.
+When your session ends, GitLab signs you in again automatically if you return within two weeks
+of your last sign-in.
+Each automatic sign-in starts a new two-week period.
+While your session is active, the period does not restart.
+
+The **Remember me** checkbox is not available when sessions
+[expire from the creation date](../../administration/settings/account_and_limit_settings.md#set-sessions-to-expire-from-creation-date).
 
 GitLab administrators can [turn off the **Remember me** setting](../../administration/settings/account_and_limit_settings.md#session-duration) for environments
 that require sessions to expire periodically for security or compliance purposes.

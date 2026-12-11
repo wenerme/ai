@@ -1227,7 +1227,7 @@ Plan.default.actual_limits
 
 Sample output:
 
-```ruby
+```plaintext
 id: 1,
 plan_id: 1,
 ci_pipeline_size: 0,

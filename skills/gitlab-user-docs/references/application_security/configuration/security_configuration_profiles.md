@@ -240,7 +240,7 @@ triage, and remediation with minimal configuration.
 | [Dependency scanning auto-remediation](#dependency-scanning-auto-remediation-profile) | Opens merge requests that upgrade vulnerable dependencies. | [CLI](#apply-profiles-with-the-gitlab-cli), [API](#apply-profiles-with-the-graphql-api) |
 | [Automated triage and remediation](#automated-triage-and-remediation-profile) | Turns on GitLab Duo triage flows and dependency scanning auto-remediation. | [UI](#apply-profiles-in-the-ui), [wizard](#apply-an-automated-triage-and-remediation-profile-with-the-triage-and-remediation-wizard), [CLI](#apply-profiles-with-the-gitlab-cli), [API](#apply-profiles-with-the-graphql-api) |
 | [Business logic](#business-logic-profile) | Uses an AI agent to find business logic vulnerabilities. | [UI](#apply-profiles-in-the-ui), [CLI](#apply-profiles-with-the-gitlab-cli), [API](#apply-profiles-with-the-graphql-api) |
-| [Security Review](#security-review-profile) | Posts review threads on merge requests instead of running the business logic scan. | [API](#apply-profiles-with-the-graphql-api) |
+| [Security Review](#security-review-profile) | Posts review threads on merge requests instead of running the business logic scan. | [UI](#apply-profiles-in-the-ui), [API](#apply-profiles-with-the-graphql-api) |
 | [SkillGuard](#skillguard-profile) | Uses an AI agent to find security risks in AI agent skill files. | [UI](#apply-profiles-in-the-ui), [API](#apply-profiles-with-the-graphql-api) |
 
 ### Secret detection profile
@@ -364,7 +364,7 @@ Prerequisites:
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/602320) as a [beta](../../../policy/development_stages_support.md#beta) in GitLab 19.6.
 
 The Security Review profile is a business logic profile that
-[runs Security Review Flow automatically](../security_review.md#run-reviews-automatically)
+[runs Security Review Flow automatically](../security_review.md#review-merge-requests-automatically)
 instead of the business logic scan, so findings are posted only as review threads on the merge request.
 They are not added to the [vulnerability report](../vulnerability_report/_index.md)
 or the merge request security widget.

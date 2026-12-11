@@ -234,7 +234,7 @@ Next you will run the tests to identify the issues in the application.
 
 Run the tests you created in the previous section to identify issues in the application:
 
-```python
+```shell
 pytest -v tests/test_shop.py
 ```
 
@@ -933,13 +933,13 @@ everything works correctly:
 
 1. Run the tests again to make sure all tests pass:
 
-   ```python
+   ```shell
    pytest -v tests/test_shop.py
    ```
 
 1. Start the Flask application:
 
-   ```python
+   ```shell
    flask run
    ```
 

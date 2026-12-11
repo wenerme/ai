@@ -34,6 +34,27 @@ To access a project wiki:
 If  >  is not listed in the left sidebar of your project, a project administrator
 has [disabled it](#enable-or-disable-a-project-wiki).
 
+## View all wiki pages
+
+- Page details in the list of all pages [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276911) in GitLab 19.7 [with a feature flag](../../../administration/feature_flags/_index.md) named `wiki_vue_pages`. Disabled by default.
+- [Enabled on GitLab.com](https://gitlab.com/gitlab-org/gitlab/-/work_items/644097) in GitLab 19.7.
+
+> [!flag]
+> The availability of page details in the list is controlled by a feature flag.
+> For more information, see the history.
+
+View all pages in a wiki to see the pages as a tree, with pages nested under their folders.
+For each page, the list shows the user who last edited the page and the time of the last update.
+If the page has comments, the list also shows the number of comments.
+
+To view all pages in a wiki:
+
+1. In the top bar, select  and find your project or group.
+1. In the left sidebar, select  > .
+1. In the wiki sidebar, select .
+
+To reverse the order, select  ().
+
 ## Configure a default branch for your wiki
 
 Your wiki repository inherits the [default branch name](../repository/branches/default.md)
@@ -452,14 +473,21 @@ Notifications follow your project notification settings. They are delivered thro
 
 ## View history of a wiki page
 
+- History as a list in a panel next to the page [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278599) in GitLab 19.7 [with a feature flag](../../../administration/feature_flags/_index.md) named `wiki_vue_pages`. Disabled by default.
+- [Enabled on GitLab.com](https://gitlab.com/gitlab-org/gitlab/-/work_items/644097) in GitLab 19.7.
+
+> [!flag]
+> The availability of the history panel and the history list is controlled by a feature flag.
+> For more information, see the history.
+
 The changes of a wiki page over time are recorded in the wiki's Git repository.
-The history page shows:
+The history shows:
 
 - The revision of the page.
 - The page author.
 - The commit message.
 - The last update.
-- Previous revisions, by selecting a revision number in the  column.
+- Previous revisions, by selecting the commit message of a version.
 
 To view the changes for a wiki page:
 
@@ -467,6 +495,9 @@ To view the changes for a wiki page:
 1. In the left sidebar, select  > .
 1. Go to the page you want to view history for.
 1. Select  (), then .
+
+The history opens in a panel next to the page.
+To open the full history page, in the panel, select  ().
 
 ### History of moved or renamed pages
 
@@ -497,7 +528,7 @@ You can see the changes made in a version of a wiki page, similar to versioned d
 1. In the left sidebar, select  > .
 1. Go to the wiki page you're interested in.
 1. Select  (), then  to see all page versions.
-1. Select the commit message in the  column for the version you're interested in.
+1. Next to the version you're interested in, select  ().
 
 If a version includes a move or rename, the diff shows the change from the previous path
 to the new path.
@@ -536,6 +567,7 @@ You can also [restore wiki page templates](#restore-a-page-template-to-a-previou
 - Floating sidebar toggle [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/221019) in GitLab 18.9 with a flag named `wiki_floating_sidebar_toggle`. Disabled by default.
 - Floating sidebar toggle [generally available](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/227437) in GitLab 18.11. Feature flag `wiki_floating_sidebar_toggle` removed.
 - Sort direction toggle in the sidebar [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276934) in GitLab 19.7.
+- Folders in the sidebar collapsed by default [changed](https://gitlab.com/gitlab-org/gitlab/-/issues/409915) in GitLab 19.7.
 
 Wiki pages display a sidebar that contains a list of pages in the wiki,
 displayed as a nested tree, with sibling pages listed in alphabetical order.
@@ -543,6 +575,12 @@ To reverse the order, at the top of the sidebar, select
  ().
 GitLab saves this choice in your browser.
 If the wiki has a custom sidebar, the button appears only when the list of pages is shown.
+
+Folders in the sidebar are collapsed by default, except the page you are viewing
+and the folders that contain it.
+The sidebar scrolls to show that page in the middle of the list.
+GitLab saves in your browser which folders you expand or collapse.
+When you search, the sidebar expands every folder that contains a matching page.
 
 You can find a page by its title in the wiki using the search box in
 the sidebar. You can toggle the sidebar open or closed using

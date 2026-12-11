@@ -2,7 +2,7 @@
 
 Change GitLab Duo CLI settings in the settings panel or the settings file, and enforce settings with a managed settings file.
 
-- Tier: Premium, Ultimate
+- Tier: [Free](../../subscriptions/gitlab_credits.md#for-the-free-tier), Premium, Ultimate
 - Offering: GitLab.com, GitLab Self-Managed, GitLab Dedicated
 
 You can change how the GitLab Duo CLI behaves in the following ways:

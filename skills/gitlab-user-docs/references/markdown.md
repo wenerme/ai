@@ -908,6 +908,65 @@ When rendered, the example looks similar to:
 > | Item1 | This text is on one line |
 > | Item2 | This item has:- Multiple items- That we want listed separately |
 
+### Grid tables
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279401) in GitLab 19.7.
+
+Use a grid table when a table needs cells that span rows or columns, or cells that contain
+block content like lists, code blocks, or more than one paragraph.
+Grid tables use the [Pandoc grid table syntax](https://pandoc.org/MANUAL.html#extension-grid_tables).
+
+When creating grid tables:
+
+- Draw the borders of each row with `+` at the corners and `-` between them.
+- Separate cells in a row with `|`.
+- Keep every border and separator at the same column on each line.
+  Otherwise, the table renders as plain text.
+- To make the first row a header, use `=` instead of `-` in the border below it.
+- To make the last row a footer, use `=` instead of `-` in the border above it and in the
+  bottom border.
+- To make a cell span columns, leave out the `|` between the cells it covers.
+- To make a cell span rows, leave out the `-` between the rows it covers.
+- To align a column, add colons to the border below the header, or to the top border
+  if the table has no header.
+  Use the same positions as in the second line of a [Markdown table](#alignment).
+- Each column renders as wide as it is in the source, measured in characters.
+  Text that doesn't fit in a column wraps onto more lines.
+
+For example:
+
+```markdown
++------------------+------------------+------------------+
+| Task             | Owner            | Status           |
++:=================+:================:+=================:+
+| - [x] Backend    | Sidney Jones     | Spans two rows   |
+| - [ ] Frontend   |                  |                  |
++------------------+------------------+                  |
+| Documentation, which has two        |                  |
+| paragraphs.                         |                  |
+|                                     |                  |
+| This cell also spans two columns.   |                  |
++==================+==================+==================+
+| Total            | 2 owners         | In progress      |
++==================+==================+==================+
+```
+
+In this example:
+
+- The columns are left, center, and right aligned.
+- The first cell contains a task list.
+- The cell in the last column spans the two body rows.
+- The cell in the second body row spans the first two columns and contains two paragraphs.
+- The last row is a footer.
+
+The [rich text editor](rich_text_editor.md) rewrites grid tables when you save a description
+or comment, even if you didn't change the table:
+
+- Tables with cells that span rows or columns, or cells with block content, become HTML tables.
+- Other tables become Markdown tables if they have a header row, and HTML tables otherwise.
+
+Column widths aren't kept, and the footer row becomes a regular row.
+
 ### Task lists in tables
 
 - Native Markdown syntax for task items in table cells [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/219037) in GitLab 18.9.
@@ -928,7 +987,7 @@ When rendered, the example looks similar to:
 [Rendered task list in a Markdown table.]
 
 To add multiple task items in a single cell, or task items with additional text,
-use an HTML table with Markdown in the cells:
+use a [grid table](#grid-tables), or an HTML table with Markdown in the cells:
 
 ```html
 <table>

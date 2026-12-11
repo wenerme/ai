@@ -3,10 +3,12 @@
 View work items as a board grouped by status, and move them between columns.
 
 - Tier: Premium, Ultimate
-- Offering: GitLab.com, GitLab Self-Managed
+- Offering: GitLab.com, GitLab Self-Managed, GitLab Dedicated
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/236546) in GitLab 19.1 [with a feature flag](../../administration/feature_flags/_index.md) named `planning_view_boards`. Disabled by default.
 - [Added](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/258454) a feature flag named `planning_view_boards_group` in GitLab 19.5 to enable the board view for a top-level group. Disabled by default.
+- [Enabled on GitLab.com](https://gitlab.com/gitlab-org/gitlab/-/work_items/601128) in GitLab 19.6.
+- [Enabled on GitLab Self-Managed and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279907) in GitLab 19.7.
 
 > [!flag]
 > The availability of this feature is controlled by feature flags.

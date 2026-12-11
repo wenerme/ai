@@ -72,6 +72,26 @@ with a failed pipeline:
 The flow runs in the background. When complete, it commits any generated fixes to the MR branch
 and re-runs the pipeline.
 
+## Known issues
+
+### Flow reports success when a push rule rejects its changes
+
+When a project has [push rules](../../project/repository/push_rules.md) for commit author emails,
+branch names, or commit messages, a push rule can reject the flow's push. The flow still reports
+that it finished, but it does not commit any fixes to the merge request.
+
+To prevent this rejection:
+
+- In , allow the email address of the flow's
+  service account, as described in the push rule prerequisite.
+- In , allow branches that start with `dependency-management/`.
+
+No workaround exists for commit message rules.
+A commit message rule rejects the flow's push if the flow's commit message does not follow the rule.
+
+GitLab team members can view more information in this confidential issue:
+`https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/work_items/2891`
+
 ## Provide feedback
 
 Share your feedback in the [feedback issue](https://gitlab.com/gitlab-org/gitlab/-/work_items/605189).

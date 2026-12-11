@@ -1151,7 +1151,7 @@ The kind of an approval rule.
 | `REGULAR` | A `regular` approval rule. |
 | `REPORT_APPROVER` | A `report_approver` approval rule. |
 
-## `ArtifactRegistryDebianSigningKeyAlgorithm`
+## `ArtifactCentralDebianSigningKeyAlgorithm`
 
 Algorithm of an Artifact Registry Debian signing key.
 
@@ -1160,28 +1160,28 @@ Algorithm of an Artifact Registry Debian signing key.
 | `RSA3072` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.RSA with a 3072-bit key. |
 | `RSA4096` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.RSA with a 4096-bit key. |
 
-## `ArtifactRegistryHealthStatus`
+## `ArtifactCentralHealthStatus`
 
-Stored health verdict for a remote Artifact Registry repository upstream.
+Stored health verdict for a remote Artifact Central repository upstream.
 
 | Value | Description |
 | ----- | ----------- |
 | `HEALTHY` | Most recent probe reached the upstream. |
-| `UNHEALTHY` | Consecutive probe failures reached the threshold Artifact Registry sets. |
-| `UNKNOWN` | No health probe has recorded a result yet, or Artifact Registry reported a status this schema does not recognize. |
+| `UNHEALTHY` | Consecutive probe failures reached the threshold Artifact Central sets. |
+| `UNKNOWN` | No health probe has recorded a result yet, or Artifact Central reported a status this schema does not recognize. |
 
-## `ArtifactRegistryManifestSort`
+## `ArtifactCentralManifestSort`
 
-Values for sorting Artifact Registry container manifests.
+Values for sorting Artifact Central container manifests.
 
 | Value | Description |
 | ----- | ----------- |
 | `CREATED_AT_ASC` | Publication date by ascending order. |
 | `CREATED_AT_DESC` | Publication date by descending order. |
 
-## `ArtifactRegistryRepositoryFormat`
+## `ArtifactCentralRepositoryFormat`
 
-Package format an Artifact Registry repository holds.
+Package format an Artifact Central repository holds.
 
 | Value | Description |
 | ----- | ----------- |
@@ -1193,9 +1193,9 @@ Package format an Artifact Registry repository holds.
 | `OCI` | OCI artifacts. |
 | `RPM` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.RPM packages. Requires the `artifact_registry_go_debian_rpm` feature flag to create a repository, test an upstream connection, remove an upstream association, read its packages and versions, or delete its artifacts and versions. |
 
-## `ArtifactRegistryRepositoryKind`
+## `ArtifactCentralRepositoryKind`
 
-How an Artifact Registry repository sources its artifacts.
+How an Artifact Central repository sources its artifacts.
 
 | Value | Description |
 | ----- | ----------- |
@@ -1203,9 +1203,9 @@ How an Artifact Registry repository sources its artifacts.
 | `REMOTE` | Proxies and caches an upstream registry. |
 | `VIRTUAL` | Serves other repositories through a single endpoint. |
 
-## `ArtifactRegistryRepositorySort`
+## `ArtifactCentralRepositorySort`
 
-Values for sorting Artifact Registry repositories.
+Values for sorting Artifact Central repositories.
 
 | Value | Description |
 | ----- | ----------- |
@@ -1218,19 +1218,19 @@ Values for sorting Artifact Registry repositories.
 | `SIZE_BYTES_ASC` | Size in bytes by ascending order. |
 | `SIZE_BYTES_DESC` | Size in bytes by descending order. |
 
-## `ArtifactRegistryRepositoryVisibility`
+## `ArtifactCentralRepositoryVisibility`
 
-Who can read an Artifact Registry repository.
+Who can read an Artifact Central repository.
 
 | Value | Description |
 | ----- | ----------- |
 | `INTERNAL` | Readable by any authenticated user. |
-| `PRIVATE` | Readable only by users holding an Artifact Registry role. |
+| `PRIVATE` | Readable only by users holding an Artifact Central role. |
 | `PUBLIC` | Readable by anyone. |
 
-## `ArtifactRegistryRole`
+## `ArtifactCentralRole`
 
-Artifact Registry role that can be assigned to a user.
+Artifact Central role that can be assigned to a user.
 
 | Value | Description |
 | ----- | ----------- |
@@ -1239,7 +1239,7 @@ Artifact Registry role that can be assigned to a user.
 | `ARTIFACT_MANAGER` | Manage artifacts and repository configuration. |
 | `ARTIFACT_VIEWER` | Consume artifacts and browse the registry. |
 
-## `ArtifactRegistryRpmSigningKeyAlgorithm`
+## `ArtifactCentralRpmSigningKeyAlgorithm`
 
 Algorithm of an Artifact Registry RPM signing key.
 
@@ -1248,9 +1248,9 @@ Algorithm of an Artifact Registry RPM signing key.
 | `RSA3072` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.RSA with a 3072-bit key. |
 | `RSA4096` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.RSA with a 4096-bit key. |
 
-## `ArtifactRegistryTrialNotEligibleReason`
+## `ArtifactCentralTrialNotEligibleReason`
 
-Reason an organization cannot start an Artifact Registry trial.
+Reason an organization cannot start an Artifact Central trial.
 
 | Value | Description |
 | ----- | ----------- |
@@ -1258,9 +1258,9 @@ Reason an organization cannot start an Artifact Registry trial.
 | `NOT_OFFERED` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.CustomersDot does not offer a trial, for example because the subscription already used one. |
 | `NO_TOP_LEVEL_GROUP` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Organization has no top-level group to bill the trial to. |
 
-## `ArtifactRegistryTrialState`
+## `ArtifactCentralTrialState`
 
-State of the Artifact Registry trial of an organization.
+State of the Artifact Central trial of an organization.
 
 | Value | Description |
 | ----- | ----------- |
@@ -1269,18 +1269,18 @@ State of the Artifact Registry trial of an organization.
 | `ENDED` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Trial expired or used all its credits. |
 | `NOT_ELIGIBLE` | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Organization cannot start a trial. |
 
-## `ArtifactRegistryUpstreamRepositoryKind`
+## `ArtifactCentralUpstreamRepositoryKind`
 
-How an upstream of a virtual Artifact Registry repository sources its artifacts. An upstream is never virtual.
+How an upstream of a virtual Artifact Central repository sources its artifacts. An upstream is never virtual.
 
 | Value | Description |
 | ----- | ----------- |
 | `HOSTED` | Stores artifacts published to GitLab. |
 | `REMOTE` | Proxies and caches an upstream registry. |
 
-## `ArtifactRegistryVersionSort`
+## `ArtifactCentralVersionSort`
 
-Values for sorting Artifact Registry package versions.
+Values for sorting Artifact Central package versions.
 
 | Value | Description |
 | ----- | ----------- |
@@ -2108,6 +2108,7 @@ Reason a migration of CI/CD variables to secrets did not start.
 | ----- | ----------- |
 | `ACCESS_LOST` | User cannot manage CI/CD variables or create secrets. |
 | `ENTITLEMENT_BLOCKED` | GitLab Secrets Manager subscription does not allow creating secrets. |
+| `INVALID_ITEMS` | Item to retry is gone, or its secret did not fail. |
 | `INVALID_SECRET_NAMES` | Secret name is not valid, is given twice, or is already the name of a secret. |
 | `INVALID_VARIABLES` | Selected variable is gone, changed, selected twice, or can no longer be migrated with the chosen branch. |
 | `PROJECT_INACTIVE` | Project is archived or pending deletion. |
@@ -3482,6 +3483,16 @@ Reason the impact of a saved policy cannot be analyzed.
 | `SECURITY_ATTRIBUTE_SCOPE` | Scope uses security attributes. |
 | `UNSUPPORTED_RULE_TYPE` | Rules are not setting validation rules. Other rule kinds need the policy engine. |
 | `VIOLATION_DETAILS_UNAVAILABLE` | Policy was saved without violation details for its rules. |
+
+## `GovernPolicyLifecycleStateFilter`
+
+Lifecycle states to list Policy Store policies by.
+
+| Value | Description |
+| ----- | ----------- |
+| `ACTIVE` | Only `active` policies. |
+| `ALL` | Policies in every lifecycle state. |
+| `DISABLED` | Only `disabled` policies. |
 
 ## `GovernSettingPreviewState`
 
@@ -6458,6 +6469,7 @@ Name of the feature that the callout is for.
 | `VIRTUAL_REGISTRY_PERMISSION_CHANGE_ALERT` | Callout feature name for virtual_registry_permission_change_alert. |
 | `VULNERABILITY_ARCHIVAL` | Callout feature name for vulnerability_archival. |
 | `VULNERABILITY_REPORT_LIMITED_EXPERIENCE` | Callout feature name for vulnerability_report_limited_experience. |
+| `WEB_HOOK_DELIVERY_LOGGING_CALLOUT` | Callout feature name for web_hook_delivery_logging_callout. |
 | `WEB_IDE_ALERT_DISMISSED` | Callout feature name for web_ide_alert_dismissed. |
 | `WEB_IDE_CI_ENVIRONMENTS_GUIDANCE` | Callout feature name for web_ide_ci_environments_guidance. |
 | `WORK_ITEM_BOARD_VIEW_POPOVER` | Callout feature name for work_item_board_view_popover. |

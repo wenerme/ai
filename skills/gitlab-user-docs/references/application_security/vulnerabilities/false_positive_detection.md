@@ -46,9 +46,12 @@ across multiple projects and groups at once, use the
 You can allow all projects in a group to use the foundational flow. Individual projects must still enable the feature in their project settings.
 To allow false positive detection for all projects in a group:
 
-1. In the left sidebar, select **Search or go to** and find your group.
-1. Select **Settings** > **GitLab Duo**.
-1. Select .
+1. In the top bar, select  and find your top-level group.
+1. Go to the group's GitLab Duo settings:
+   - On GitLab.com, select  > ,
+     then select .
+   - On GitLab Self-Managed and GitLab Dedicated, select  > ,
+     then expand .
 1. Under , in the  list, select the
     checkbox.
 1. Select **Save changes**.

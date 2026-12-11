@@ -19,13 +19,13 @@ For more information, see [issue 438452](https://gitlab.com/gitlab-org/gitlab/-/
 To configure the integration in Google Chat:
 
 1. Go to the space where you want to receive notifications from GitLab.
-1. In the upper left, next to the space name, select the down arrow () > **Apps & integrations**.
-1. In the **Webhooks** section, select **Add webhooks**.
-1. On the **Incoming webhooks** dialog:
-   - In **Name**, enter a name for your webhook (for example, `GitLab integration`).
-   - Optional. In **Avatar URL**, enter an avatar for your bot.
-1. Select **Save**.
-1. Next to the webhook URL, select the vertical ellipsis () > **Copy link**.
+1. In the upper left, next to the space name, select the down arrow () > .
+1. In the  section, select .
+1. On the  dialog:
+   - In , enter a name for your webhook (for example, `GitLab integration`).
+   - Optional. In , enter an avatar for your bot.
+1. Select .
+1. Next to the webhook URL, select the vertical ellipsis () > .
 
 For more information about webhooks, see the
 [Google Chat documentation](https://developers.google.com/workspace/chat/quickstart/webhooks).
@@ -34,19 +34,19 @@ For more information about webhooks, see the
 
 To configure the integration in GitLab:
 
-1. In the top bar, select **Search or go to** and find your project.
-1. In the left sidebar, select **Settings** > **Integrations**.
+1. In the top bar, select  and find your project.
+1. In the left sidebar, select  > .
 1. Select **Google Chat**.
-1. Under **Enable integration**, select the **Active** checkbox.
+1. Under , select the  checkbox.
 1. In **Webhook**, [paste the URL you copied from Google Chat](#in-google-chat).
-1. In the **Trigger** section, select the checkbox for each GitLab event
+1. In the  section, select the checkbox for each GitLab event
    you want to receive notifications for in your Google Chat space.
-1. Optional. In the **Notification settings** section:
+1. Optional. In the  section:
    - Select the **Notify only broken pipelines** checkbox
      to receive notifications for failed pipelines only.
    - Select the **Notify only when pipeline status changes** checkbox
      to receive notifications only when the pipeline status for the ref changes.
-   - From the **Branches for which notifications are to be sent** dropdown list,
+   - From the  dropdown list,
      select the branches you want to receive notifications for.
-1. Optional. Select **Test settings**.
-1. Select **Save changes**.
+1. Optional. Select .
+1. Select .

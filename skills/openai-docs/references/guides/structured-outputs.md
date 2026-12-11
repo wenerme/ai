@@ -1980,7 +1980,9 @@ puts(response.output_text)
 ```
 
 ```bash
-curl https://api.openai.com/v1/responses \
+set -euo pipefail
+
+curl --fail-with-body --silent --show-error https://api.openai.com/v1/responses \
   -H "Authorization: Bearer $OPENAI_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -2010,7 +2012,7 @@ curl https://api.openai.com/v1/responses \
             "category": {
               "type": ["string", "null"],
               "description": "Type of violation, if the content is violating guidelines. Null otherwise.",
-              "enum": ["violence", "sexual", "self_harm"]
+              "enum": ["violence", "sexual", "self_harm", null]
             },
             "explanation_if_violating": {
               "type": ["string", "null"],
@@ -2023,7 +2025,8 @@ curl https://api.openai.com/v1/responses \
         "strict": true
       }
     }
-  }'
+  }' |
+  jq -er '[.output[]? | select(.type == "message") | .content[]? | select(.type == "output_text") | .text] | join("")'
 ```
 
 
@@ -4011,8 +4014,14 @@ Structured Outputs supports these JSON Schema types and keywords.
 
 Use these keywords to constrain the values of a property.
 
+Fine-tuned models don't support the string constraints in this section. They
+  also have [restrictions on number, object, and array
+  properties](#some-type-specific-keywords-are-not-yet-supported).
+
 **Supported `string` properties:**
 
+- `minLength` sets the minimum number of characters in the string.
+- `maxLength` sets the maximum number of characters in the string.
 - `pattern` specifies a regular expression that the string must match.
 - `format` accepts the following string formats.
   - `date-time`
@@ -4099,7 +4108,7 @@ Number Restrictions
             "unit": {
                 "type": ["string", "null"],
                 "description": "The unit to return the temperature in",
-                "enum": ["F", "C"]
+                "enum": ["F", "C", null]
             },
             "value": {
                 "type": "number",
@@ -4119,9 +4128,6 @@ Number Restrictions
 ```
 
 
-
-Note these constraints are [not yet supported for fine-tuned
-  models](#some-type-specific-keywords-are-not-yet-supported).
 
 #### Root objects must not be `anyOf` and must be an object
 
@@ -4390,7 +4396,7 @@ To use Structured Outputs, all fields or function parameters must be specified a
 ```
 
 
-Although all fields must be required (and the model will return a value for each parameter), it is possible to emulate an optional parameter by using a union type with `null`.
+To represent an optional value, keep the key in `required` and allow `null` as a value. In this example, `unit` can be `"F"`, `"C"`, or `null`. Include `"null"` in the `type` array and `null` in the `enum` array.
 
 ```json
 {
@@ -4407,9 +4413,9 @@ Although all fields must be required (and the model will return a value for each
             "unit": {
                 // highlight-start
                 "type": ["string", "null"],
+                "enum": ["F", "C", null],
                 // highlight-end
-                "description": "The unit to return the temperature in",
-                "enum": ["F", "C"]
+                "description": "The unit to return the temperature in"
             }
         },
         "additionalProperties": false,
@@ -4420,6 +4426,8 @@ Although all fields must be required (and the model will return a value for each
 }
 ```
 
+
+On its own, `"type": ["string", "null"]` also allows an empty string (`""`). Tell the model when to return `null`, such as when the input omits a phone number. On models that support `pattern`, use `anyOf` to allow either `null` or a string that contains at least one non-whitespace character (`"pattern": "\\S"`).
 
 #### Objects have limitations on nesting depth and size
 
