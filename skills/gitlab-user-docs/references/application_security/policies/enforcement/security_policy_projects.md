@@ -221,7 +221,7 @@ Prerequisites:
 To adjust the limit for a top-level group:
 
 1. In the upper-right corner, select **Admin**.
-1. In the left sidebar, select **Overview** > **Groups**.
+1. In the left sidebar, select **Instance overview** > **Groups**.
 1. In the row of the top-level group you want to modify, select **Edit**.
 1. For each type of policy you want to change, set a new value for **Maximum number of {policy type} allowed per security policy configuration**.
 1. Select **Save changes**.

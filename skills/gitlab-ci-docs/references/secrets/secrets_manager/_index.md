@@ -452,7 +452,7 @@ To restore access for the top-level group, start a free trial or
 [enable GitLab Secrets Manager with GitLab Credits](#enable-with-gitlab-credits).
 The subscription must have GitLab Credits available through a monthly commitment
 or on-demand billing. If the subscription has lapsed, renew it. For more
-information, see [GitLab Secrets Manager usage and billing](secrets_manager_billing.md).
+information, see [GitLab Secrets Manager credit usage](credit_usage.md).
 
 #### GitLab Self-Managed
 

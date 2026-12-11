@@ -142,6 +142,7 @@ You can generate a workplan with GitLab Duo or write one manually.
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/248543) in GitLab 19.3 [with a feature flag](../../administration/feature_flags/_index.md) named `duo_workplan_async_flow`. Disabled by default.
 - Generating a workplan in GitLab Duo Chat [removed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/260695) in GitLab 19.6. Feature flag `duo_workplan_async_flow` removed.
+- Running the flow without a CI/CD pipeline [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267832) in GitLab 19.6 [with a feature flag](../../administration/feature_flags/_index.md) named `workplan_on_workhorse`. Disabled by default.
 - Session icon in the Implementation widget [added](https://gitlab.com/gitlab-org/gitlab/-/work_items/631233) in GitLab 19.7.
 
 GitLab Duo generates the workplan with the  flow, which runs in the background.
@@ -381,6 +382,19 @@ If the comment holds only the quick action, GitLab does not post the comment.
 A new comment that holds only the quick action has no thread, so the decision shows without a link.
 
 The quick action does not resolve the thread. To resolve the thread, select .
+
+### Record a decision from a thread
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/634656) in GitLab 19.7 [with a feature flag](../../administration/feature_flags/_index.md) named `decision_log`. Disabled by default.
+
+To record a decision that a thread settled:
+
+1. On the work item, below the thread, next to , select the dropdown list ().
+1. Select .
+1. Complete the fields. The  field links to the thread.
+1. Select .
+
+GitLab creates the decision and resolves the thread.
 
 ## Implement a workplan with GitLab Duo
 

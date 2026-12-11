@@ -16,6 +16,7 @@ Most of this middleware leverages external libraries.
 - [SSOJet Auth](https://github.com/ssojet/ssojet-hono)
 - [Stytch Auth](https://github.com/honojs/middleware/tree/main/packages/stytch-auth)
 - [Shopify Auth](https://github.com/besart-k/hono-shopify-auth)
+- [Workload Authorization Grant (WAG)](https://github.com/agentregistrar/hono-wag)
 
 ### Validators
 
@@ -67,6 +68,7 @@ Most of this middleware leverages external libraries.
 - [mcp-use (MCP Server)](https://github.com/mcp-use/mcp-use)
 - [hono-mcp-bridge (Expose routes as MCP tools)](https://github.com/serikshaikamalov/hono-mcp-bridge)
 - [chanx-js (Typed WebSockets with AsyncAPI docs)](https://js.chanx.dev/server/integrations/hono)
+- [InertiaJS](https://github.com/dogbyte-labs/hono-inertiajs)
 
 ### Transpiler
 

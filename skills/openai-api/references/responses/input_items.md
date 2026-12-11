@@ -857,7 +857,7 @@ Returns a list of input items for a given response.
 
         The identifier of the actor that created the item.
 
-    - `WebSearchCall object { id, status, type, action }`
+    - `WebSearchCall object { id, status, type, 2 more }`
 
       The results of a web search tool call. See the
       [web search guide](/api/docs/guides/tools-web-search) for more information.
@@ -960,6 +960,74 @@ Returns a list of input items for a given response.
             The URL of the page searched for the pattern, when available.
 
             `format: uri`
+
+      - `results: optional array of TextResult { type, snippet, title, url }  or ImageResult { caption, image_url, source_website_url, 6 more }  or null`
+
+        - `TextResult object { type, snippet, title, url }`
+
+          - `type: "text_result" (default: "text_result")`
+
+            - `"text_result"`
+
+          - `snippet: optional string`
+
+            The snippet of the webpage result.
+
+          - `title: optional string`
+
+            The title of the webpage result.
+
+          - `url: optional string`
+
+            The URL of the webpage result.
+
+            `format: uri`
+
+        - `ImageResult object { caption, image_url, source_website_url, 6 more }`
+
+          - `caption: string or null`
+
+            An optional caption describing the image result.
+
+          - `image_url: string`
+
+            The canonical image URL for the result.
+
+            `format: uri`
+
+          - `source_website_url: string`
+
+            The source website that published the image.
+
+            `format: uri`
+
+          - `thumbnail_url: string or null`
+
+            An optional thumbnail URL for the image result.
+
+            `format: uri`
+
+          - `type: "image_result" (default: "image_result")`
+
+            The result type. Always `image_result`.
+
+            - `"image_result"`
+
+          - `image_height: optional integer`
+
+            Indexed original image height in pixels, when available. May differ from the current asset.
+
+          - `image_width: optional integer`
+
+            Indexed original image width in pixels, when available. May differ from the current asset.
+
+          - `thumbnail_height: optional integer`
+
+            Indexed thumbnail height in pixels, when available. May differ from the current asset.
+
+          - `thumbnail_width: optional integer`
+
+            Indexed thumbnail width in pixels, when available. May differ from the current asset.
 
     - `FunctionCall object { id, arguments, call_id, 7 more }`
 
@@ -1405,7 +1473,7 @@ Returns a list of input items for a given response.
 
             - `"computer_use_preview"`
 
-        - `WebSearch object { type, external_web_access, filters, 2 more }`
+        - `WebSearch object { type, external_web_access, filters, 4 more }`
 
           Search the Internet for sources related to the prompt. Learn more about the
           [web search tool](/api/docs/guides/tools-web-search).
@@ -1432,6 +1500,30 @@ Returns a list of input items for a given response.
               Subdomains of the provided domains are allowed as well.
 
               Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+          - `image_settings: optional object { caption, max_results }`
+
+            Image settings applied to web search.
+
+            - `caption: optional boolean or null`
+
+              Whether to include captions for image results.
+
+            - `max_results: optional integer or null`
+
+              The maximum number of image results to return.
+
+              `minimum: 1`
+
+          - `search_content_types: optional array of "text" or "image"`
+
+            The content types to include in web search results.
+
+            `minItems: 1`
+
+            - `"text"`
+
+            - `"image"`
 
           - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -2372,6 +2464,8 @@ Returns a list of input items for a given response.
 
           - `search_content_types: optional array of "text" or "image"`
 
+            Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
+
             - `"text"`
 
             - `"image"`
@@ -2616,7 +2710,7 @@ Returns a list of input items for a given response.
 
             - `"computer_use_preview"`
 
-        - `WebSearch object { type, external_web_access, filters, 2 more }`
+        - `WebSearch object { type, external_web_access, filters, 4 more }`
 
           Search the Internet for sources related to the prompt. Learn more about the
           [web search tool](/api/docs/guides/tools-web-search).
@@ -2643,6 +2737,30 @@ Returns a list of input items for a given response.
               Subdomains of the provided domains are allowed as well.
 
               Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+          - `image_settings: optional object { caption, max_results }`
+
+            Image settings applied to web search.
+
+            - `caption: optional boolean or null`
+
+              Whether to include captions for image results.
+
+            - `max_results: optional integer or null`
+
+              The maximum number of image results to return.
+
+              `minimum: 1`
+
+          - `search_content_types: optional array of "text" or "image"`
+
+            The content types to include in web search results.
+
+            `minItems: 1`
+
+            - `"text"`
+
+            - `"image"`
 
           - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -3380,6 +3498,8 @@ Returns a list of input items for a given response.
             - `"web_search_preview_2025_03_11"`
 
           - `search_content_types: optional array of "text" or "image"`
+
+            Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
 
             - `"text"`
 
@@ -5428,7 +5548,7 @@ curl https://api.openai.com/v1/responses/resp_abc123/input_items \
 
         The identifier of the actor that created the item.
 
-    - `WebSearchCall object { id, status, type, action }`
+    - `WebSearchCall object { id, status, type, 2 more }`
 
       The results of a web search tool call. See the
       [web search guide](/api/docs/guides/tools-web-search) for more information.
@@ -5531,6 +5651,74 @@ curl https://api.openai.com/v1/responses/resp_abc123/input_items \
             The URL of the page searched for the pattern, when available.
 
             `format: uri`
+
+      - `results: optional array of TextResult { type, snippet, title, url }  or ImageResult { caption, image_url, source_website_url, 6 more }  or null`
+
+        - `TextResult object { type, snippet, title, url }`
+
+          - `type: "text_result" (default: "text_result")`
+
+            - `"text_result"`
+
+          - `snippet: optional string`
+
+            The snippet of the webpage result.
+
+          - `title: optional string`
+
+            The title of the webpage result.
+
+          - `url: optional string`
+
+            The URL of the webpage result.
+
+            `format: uri`
+
+        - `ImageResult object { caption, image_url, source_website_url, 6 more }`
+
+          - `caption: string or null`
+
+            An optional caption describing the image result.
+
+          - `image_url: string`
+
+            The canonical image URL for the result.
+
+            `format: uri`
+
+          - `source_website_url: string`
+
+            The source website that published the image.
+
+            `format: uri`
+
+          - `thumbnail_url: string or null`
+
+            An optional thumbnail URL for the image result.
+
+            `format: uri`
+
+          - `type: "image_result" (default: "image_result")`
+
+            The result type. Always `image_result`.
+
+            - `"image_result"`
+
+          - `image_height: optional integer`
+
+            Indexed original image height in pixels, when available. May differ from the current asset.
+
+          - `image_width: optional integer`
+
+            Indexed original image width in pixels, when available. May differ from the current asset.
+
+          - `thumbnail_height: optional integer`
+
+            Indexed thumbnail height in pixels, when available. May differ from the current asset.
+
+          - `thumbnail_width: optional integer`
+
+            Indexed thumbnail width in pixels, when available. May differ from the current asset.
 
     - `FunctionCall object { id, arguments, call_id, 7 more }`
 
@@ -5976,7 +6164,7 @@ curl https://api.openai.com/v1/responses/resp_abc123/input_items \
 
             - `"computer_use_preview"`
 
-        - `WebSearch object { type, external_web_access, filters, 2 more }`
+        - `WebSearch object { type, external_web_access, filters, 4 more }`
 
           Search the Internet for sources related to the prompt. Learn more about the
           [web search tool](/api/docs/guides/tools-web-search).
@@ -6003,6 +6191,30 @@ curl https://api.openai.com/v1/responses/resp_abc123/input_items \
               Subdomains of the provided domains are allowed as well.
 
               Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+          - `image_settings: optional object { caption, max_results }`
+
+            Image settings applied to web search.
+
+            - `caption: optional boolean or null`
+
+              Whether to include captions for image results.
+
+            - `max_results: optional integer or null`
+
+              The maximum number of image results to return.
+
+              `minimum: 1`
+
+          - `search_content_types: optional array of "text" or "image"`
+
+            The content types to include in web search results.
+
+            `minItems: 1`
+
+            - `"text"`
+
+            - `"image"`
 
           - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -6943,6 +7155,8 @@ curl https://api.openai.com/v1/responses/resp_abc123/input_items \
 
           - `search_content_types: optional array of "text" or "image"`
 
+            Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
+
             - `"text"`
 
             - `"image"`
@@ -7187,7 +7401,7 @@ curl https://api.openai.com/v1/responses/resp_abc123/input_items \
 
             - `"computer_use_preview"`
 
-        - `WebSearch object { type, external_web_access, filters, 2 more }`
+        - `WebSearch object { type, external_web_access, filters, 4 more }`
 
           Search the Internet for sources related to the prompt. Learn more about the
           [web search tool](/api/docs/guides/tools-web-search).
@@ -7214,6 +7428,30 @@ curl https://api.openai.com/v1/responses/resp_abc123/input_items \
               Subdomains of the provided domains are allowed as well.
 
               Example: `["pubmed.ncbi.nlm.nih.gov"]`
+
+          - `image_settings: optional object { caption, max_results }`
+
+            Image settings applied to web search.
+
+            - `caption: optional boolean or null`
+
+              Whether to include captions for image results.
+
+            - `max_results: optional integer or null`
+
+              The maximum number of image results to return.
+
+              `minimum: 1`
+
+          - `search_content_types: optional array of "text" or "image"`
+
+            The content types to include in web search results.
+
+            `minItems: 1`
+
+            - `"text"`
+
+            - `"image"`
 
           - `search_context_size: optional "low" or "medium" or "high" (default: "medium")`
 
@@ -7951,6 +8189,8 @@ curl https://api.openai.com/v1/responses/resp_abc123/input_items \
             - `"web_search_preview_2025_03_11"`
 
           - `search_content_types: optional array of "text" or "image"`
+
+            Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
 
             - `"text"`
 

@@ -376,6 +376,10 @@ curl "https://api.openai.com/v1/responses" \
 
 If your research also uses private records, [run public web search and private MCP lookups in separate requests](https://developers.openai.com/api/docs/guides/tools-connectors-mcp.md#prompt-injection).
 
+To limit tool calls in one response, set `max_tool_calls` alongside `tools` at the top level of your [Responses API request](https://developers.openai.com/api/reference/resources/responses/methods/create). All built-in tools share the limit. For example, with `"max_tool_calls": 4`, one call to file search leaves at most three calls to web search.
+
+If a task spans multiple responses, track the remaining calls in your application. To estimate [web search costs](https://developers.openai.com/api/docs/pricing.md#built-in-tools), account for both tool calls and token usage.
+
 `return_token_budget` controls how much web search result content the tool can return during a Responses API search run with GPT-5+ reasoning models. Keep the default for most requests. Set it to `unlimited` only for high-effort research or evaluation runs that need to inspect many pages and might otherwise stop at the standard returned-token cap.
 
 Use `unlimited` selectively because it can increase latency and cost. For long-running multi-search tasks, use background mode (`background: true`) so the request can keep running asynchronously and you can retrieve the final response later.

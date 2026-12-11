@@ -16,16 +16,16 @@ You can use [Redmine](https://www.redmine.org/) as an
 [external issue tracker](../../../integration/external-issue-tracker.md).
 To turn on the Redmine integration in a project:
 
-1. In the top bar, select **Search or go to** and find your project.
-1. In the left sidebar, select **Settings** > **Integrations**.
+1. In the top bar, select  and find your project.
+1. In the left sidebar, select  > .
 1. Select **Redmine**.
-1. Under **Enable integration**, select the **Active** checkbox.
+1. Under , select the  checkbox.
 1. Fill in the required fields:
 
-   - **Project URL**: The URL to the Redmine project to link to this GitLab project.
-   - **Issue URL**: The URL to the Redmine project issue to link to this GitLab project.
+   - : The URL to the Redmine project to link to this GitLab project.
+   - : The URL to the Redmine project issue to link to this GitLab project.
      The URL must contain `:id`. GitLab replaces this ID with the issue number.
-   - **New issue URL**: The URL to use to create a new issue in the Redmine project linked to
+   - : The URL to use to create a new issue in the Redmine project linked to
      this GitLab project.
 
 
@@ -34,8 +34,8 @@ To turn on the Redmine integration in a project:
      > This URL is not used and removal is planned in a future release.
      > For more information, see [issue 327503](https://gitlab.com/gitlab-org/gitlab/-/issues/327503).
 
-1. Optional. Select **Test settings**.
-1. Select **Save changes**.
+1. Optional. Select .
+1. Select .
 
 After you configure and turn on Redmine, a link appears on the GitLab project pages.
 The link directs you to your Redmine project.
@@ -55,7 +55,7 @@ You can reference your Redmine issues using:
   - `<PROJECT>` starts with a capital letter, followed by capital letters, numbers, or underscores.
   - `<ID>` is a number.
 
-In links, the `<PROJECT>` part is ignored, and they always point to the address specified in **Issue URL**.
+In links, the `<PROJECT>` part is ignored, and they always point to the address specified in .
 
 Use the longer format (`<PROJECT>-<ID>`) if you have both internal and external issue
 trackers turned on. If you use the shorter format and an issue with the same ID exists in the

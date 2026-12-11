@@ -698,6 +698,7 @@ response attributes:
 | `collapsed`    | boolean | File diffs are excluded but can be fetched on request. |
 | `deleted_file` | boolean | File has been removed. |
 | `diff`         | string  | Diff representation of the changes made to the file. |
+| `generated_file` | boolean | Always `null`. This endpoint does not check whether files are [marked as generated](../user/project/merge_requests/changes.md#collapse-generated-files). |
 | `new_file`     | boolean | File has been added. |
 | `new_path`     | string  | New path of the file. |
 | `old_path`     | string  | Old path of the file. |
@@ -724,7 +725,8 @@ Example response:
     "b_mode": "100644",
     "new_file": false,
     "renamed_file": false,
-    "deleted_file": false
+    "deleted_file": false,
+    "generated_file": null
   }
 ]
 ```

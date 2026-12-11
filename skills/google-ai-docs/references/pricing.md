@@ -85,6 +85,11 @@ and pay-as-you-go pricing for your production-ready applications. To compare rea
 
 {% /card-grid %}
 
+{% callout type="warning" %}
+  Starting January 12, 2027, cache writes on all Gemini 4 models cost 1.25x your service tier's base input rate. In exchange, prompt caching becomes more predictable with a default minimum 5-minute TTL for the 95% read discount (0.05x). You can opt out of cache writes ahead of time. See [Upcoming Gemini 4 caching and pricing changes](/docs/caching#gemini-4-caching-pricing-changes).
+
+{% /callout %}
+
 ## Gemini 4 Carbon  {% id="gemini-4-carbon" %}
 
 {% two-column-layout %}

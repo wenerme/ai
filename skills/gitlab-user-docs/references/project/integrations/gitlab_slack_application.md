@@ -143,7 +143,6 @@ Alternatively, you can [configure the integration](https://about.gitlab.com/solu
 
 - Tier: Premium, Ultimate
 - Offering: GitLab.com, GitLab Self-Managed, GitLab Dedicated
-- Status: Limited availability
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/590434) in GitLab 19.1 [with a feature flag](../../../administration/feature_flags/_index.md) named `slack_duo_agent`. Disabled by default. This feature is an [experiment](../../../policy/development_stages_support.md).
 - [Enabled on GitLab.com, GitLab Self-Managed, and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/254087) in GitLab 19.4.
@@ -152,8 +151,8 @@ Alternatively, you can [configure the integration](https://about.gitlab.com/solu
 - Feature flag `slack_duo_agent_app` [removed](https://gitlab.com/gitlab-org/gitlab/-/work_items/632074) in GitLab 19.7.
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/638482) from experiment to limited availability on GitLab.com in GitLab 19.6.
   On GitLab Self-Managed and GitLab Dedicated, this feature is still an experiment.
-- [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/638482) to no longer require beta and experimental
-  features on GitLab Self-Managed and GitLab Dedicated in GitLab 19.7.
+- [Generally available](https://gitlab.com/gitlab-org/gitlab/-/work_items/638482) in GitLab 19.7.
+  On GitLab Self-Managed and GitLab Dedicated, experiment and beta features are no longer required.
 
 > [!note]
 > If you use multiple Slack installations without Slack Enterprise Grid, Slack rate limits GitLab Duo to 15 conversation objects in each minute.
@@ -235,7 +234,7 @@ only an administrator can
 - [Enabled on GitLab Self-Managed and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/work_items/638482) in GitLab 19.7.
 
 > [!flag]
-> On GitLab Self-Managed, the availability of this feature is controlled by feature flags.
+> The availability of this feature is controlled by feature flags.
 > For more information, see the history.
 
 Each Slack workspace has one GitLab Duo group: the top-level group where its GitLab Duo sessions run.
@@ -279,6 +278,8 @@ GitLab Duo turns off for the Slack workspace when the GitLab Duo group:
 - Is transferred and is no longer a top-level group.
 - No longer has an installation of the GitLab for Slack app for the workspace, in the group or
   in any of its subgroups or projects.
+  On GitLab Self-Managed and GitLab Dedicated, if an administrator installed the app for the instance,
+  the group the administrator chose does not need an installation of its own.
 
 The GitLab for Slack app settings of subgroups and projects show where GitLab Duo runs for their
 Slack workspace, and who can change it.
@@ -310,7 +311,7 @@ To turn GitLab Duo off, select **Turn off GitLab Duo**, then select **Turn off G
 ### Use GitLab Duo in Slack
 
 - Access to other conversations in public channels [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/627432) in GitLab 19.6 [with a feature flag](../../../administration/feature_flags/_index.md) named `slack_duo_mcp_server`. Disabled by default.
-- Access to other conversations in public channels [enabled on GitLab.com](https://gitlab.com/gitlab-org/gitlab/-/work_items/638482) in GitLab 19.7.
+- Access to other conversations in public channels [enabled on GitLab.com, GitLab Self-Managed, and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/work_items/638482) in GitLab 19.7.
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/641673) in GitLab 19.7 [with a feature flag](../../../administration/feature_flags/_index.md) named `duo_interactive_flow_authorization` to require at least the Guest role, instead of the Developer role. Disabled by default.
 
 > [!flag]
@@ -356,8 +357,8 @@ When you connect your GitLab account:
 - GitLab Duo acts on your behalf, using only your own GitLab and Slack permissions.
 - GitLab does not share your data with other users in the channel.
 
-If an error occurs, GitLab Duo reacts to your message with a locked padlock emoji and sends you a message with details about the issue.
-This message is visible only to you.
+If an error occurs, GitLab Duo reacts to your message with a locked padlock (🔒) or cross mark (❌) emoji and tells you about the issue.
+If GitLab Duo had not started working on your request yet, the message is visible only to you.
 
 To leave feedback on this feature's performance, use the thumbs up or thumbs down on any response.
 
@@ -380,9 +381,13 @@ Direct messages require the `assistant:write`, `im:history`, and
 was installed before these permissions were added, you must
 [reinstall the app](#reinstall-the-gitlab-for-slack-app) before GitLab Duo responds in these places.
 
+On GitLab Self-Managed and GitLab Dedicated, direct messages and access to other conversations
+also require an administrator to
+[update the GitLab for Slack app](../../../administration/settings/slack_app.md#update-the-gitlab-for-slack-app).
+
 ### Search the web
 
-- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/644256) in GitLab 19.7 [with a feature flag](../../../administration/feature_flags/_index.md) named `slack_duo_web_search`. Disabled by default.
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/644256) in GitLab 19.7 [with a feature flag](../../../administration/feature_flags/_index.md) named `slack_duo_web_search`. Enabled by default.
 
 > [!flag]
 > The availability of this feature is controlled by a feature flag.
@@ -413,12 +418,11 @@ GitLab Duo requires the following additional GitLab for Slack app permissions:
 | `groups:history`    | Reads conversation history in private channels to provide thread and channel context to the agent. |
 | `im:history`        | Reads conversation history in direct messages with the agent. |
 | `mpim:history`      | Reads conversation history in group direct messages that include the agent. |
-| `reactions:write`   | Adds emoji reactions to messages to indicate agent lifecycle status. |
+| `reactions:write`   | Adds emoji reactions to messages when GitLab Duo cannot run a request. |
 
 New installations receive the permissions that are available for your GitLab instance automatically.
 On GitLab Self-Managed and GitLab Dedicated, an administrator must first
-[update the GitLab for Slack app](../../../administration/settings/slack_app.md#update-the-gitlab-for-slack-app)
-from the latest manifest file.
+update the GitLab for Slack app from the latest manifest file.
 Existing installations receive new permissions only after you
 [reinstall the GitLab for Slack app](#reinstall-the-gitlab-for-slack-app).
 

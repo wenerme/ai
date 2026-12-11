@@ -34,12 +34,12 @@ In Asana, create a personal access token.
 
 Complete these steps in GitLab:
 
-1. In the top bar, select **Search or go to** and find your project.
-1. In the left sidebar, select **Settings** > **Integrations**.
+1. In the top bar, select  and find your project.
+1. In the left sidebar, select  > .
 1. Select **Asana**.
-1. Under **Enable integration**, select the **Active** checkbox.
+1. Under , select the  checkbox.
 1. Paste the token you generated in Asana.
-1. Optional. To restrict this setting to specific branches, list them in the **Restrict to branch**
+1. Optional. To restrict this setting to specific branches, list them in the
    field, separated with commas.
-1. Optional. Select **Test settings**.
-1. Select **Save changes**.
+1. Optional. Select .
+1. Select .

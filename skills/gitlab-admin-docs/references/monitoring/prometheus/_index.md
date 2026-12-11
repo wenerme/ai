@@ -139,9 +139,6 @@ package:
    consul['configuration'] = {
       retry_join: %w(10.0.0.1 10.0.0.2 10.0.0.3), # The addresses can be IPs or FQDNs
    }
-
-   # Nginx - For Grafana access
-   nginx['enable'] = true
    ```
 
 1. Run `sudo gitlab-ctl reconfigure` to compile the configuration.

@@ -1,0 +1,65 @@
+---
+title: "Chroma1-HD und Chroma1 Radiance in ComfyUI: offenes Text zu Bild auf FLUX-Basis"
+description: "Die Vorlagen Chroma1-HD und Chroma1 Radiance in ComfyUI nutzen: Modelle, benötigte Dateien und Speicherort."
+translationSourceHash: d821fa9b
+translationFrom: tutorials/image/chroma/chroma1.mdx
+translationBlockHashes:
+  "_intro": 1fafe69b
+  "Chroma1-HD text to image {#image_chroma_text_to_image}": ee217e1b
+  "Chroma1 Radiance text to image {#image_chroma1_radiance_text_to_image}": 12e01f2d
+  "Model downloads": 8fad736b
+---
+
+Chroma1 ist eine Open-Weight-Familie für Text zu Bild, veröffentlicht unter Apache 2.0. Beide Modelle basieren auf der FLUX.1-Architektur und nutzen einen gemeinsamen T5-XXL-Textencoder. Sie laden den Encoder daher nur einmal herunter und verwenden ihn für beide Vorlagen erneut.
+
+## Chroma1-HD Text zu Bild {#image_chroma_text_to_image}
+
+Chroma1-HD ist ein Modell mit 8.9B Parametern auf Basis von FLUX.1-schnell, das als Basis-Checkpoint für Finetuning veröffentlicht wurde und nicht als fertig ausgearbeiteter Stil.
+
+[Vorschau des Chroma1-HD-Workflows für Text zu Bild]
+
+  
+    In Comfy Cloud öffnen
+  
+  
+    JSON herunterladen oder in der Vorlagenbibliothek nach &quot;Chroma: Text to Image&quot; suchen
+  
+
+Geben Sie einen Prompt ein und führen Sie ihn aus. Die Vorlage generiert mit 1024x1024 und akzeptiert einen negativen Prompt, den Sie bearbeiten können, ohne den Rest des Node-Graphen anzufassen.
+
+## Chroma1 Radiance Text zu Bild {#image_chroma1_radiance_text_to_image}
+
+Chroma1 Radiance generiert im Pixelraum statt in komprimierten Latents und dekodiert daher ohne VAE-Datei. Das Modell ist experimentell: Der veröffentlichte Checkpoint wird noch trainiert, daher ist mit Detailartefakten zu rechnen, die spätere Releases entfernen sollten.
+
+[Vorschau des Chroma1 Radiance Text-zu-Bild-Workflows]
+
+  
+    In Comfy Cloud öffnen
+  
+  
+    JSON herunterladen oder in der Vorlagenbibliothek nach „Chroma1 Radiance Text to Image“ suchen
+  
+
+Der Workflow ist ein einzelner Subgraph. Öffnen Sie ihn, um auf den Prompt, die Ausgabegröße und die Anzahl der Scheduler-Schritte zuzugreifen.
+
+## Modelle herunterladen
+
+**Chroma1-HD**
+
+  
+    Ablegen unter <code>ComfyUI/models/diffusion_models/</code>
+  
+  
+    Ablegen unter <code>ComfyUI/models/vae/</code>
+  
+
+**Chroma1 Radiance**
+
+  
+    Ablegen unter <code>ComfyUI/models/diffusion_models/</code>
+  
+
+**Textencoder für beide Vorlagen**
+
+  
+    Ablegen unter <code>ComfyUI/models/text_encoders/</code>

@@ -105,6 +105,7 @@ For Code Review Flow, different models are available for each [review level](flo
 - Claude Sonnet 5 and Claude Sonnet 5.5 [added](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/merge_requests/8227) as supported models for Security Review Flow on November 24, 2026.
 - GPT-5 Mini [deprecated](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/merge_requests/5888) as a supported model for GitLab Duo Agentic Chat and all other agents on June 16, 2026 and [removed](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/merge_requests/8542) on December 2, 2026.
 - Amazon Ergo 1.0 [added](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/merge_requests/8619) as a supported model for GitLab Duo Agentic Chat and all other agents on December 7, 2026.
+- Gemini 4 Neon [added](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/merge_requests/8686) as a supported model for Business Logic Security Scan on December 10, 2026.
 
 This table lists the models you can select for Agentic Chat and other features in the Agent Platform.
 For Code Review Flow, see the previous table.
@@ -135,7 +136,7 @@ For Code Review Flow, see the previous table.
 | Gemini 4 Argon              | Yes             | No           | No                   | No               | No                 | Yes      |
 | Gemini 4 Carbon             | Yes             | No           | No                   | No               | No                 | Yes      |
 | Gemini 4 Hydrogen           | Yes             | No           | No                   | No               | No                 | Yes      |
-| Gemini 4 Neon               | Yes             | No           | No                   | No               | No                 | Yes      |
+| Gemini 4 Neon               | Yes             | No           | Yes                  | No               | No                 | Yes      |
 | GLM 5.3                     | Yes             | No           | No                   | No               | No                 | Yes      |
 | GPT-5                       | Yes             | No           | No                   | No               | No                 | Yes      |
 | GPT-5.1                     | Yes             | No           | No                   | No               | No                 | Yes      |
@@ -166,6 +167,88 @@ For Code Review Flow, see the previous table.
     To request access, contact your GitLab account team.
     To set up the scan, see
     [business logic scanning](../application_security/business_logic_scanning/_index.md).
+
+## Auto model routing for GitLab Duo Developer
+
+- Offering: GitLab.com, GitLab Self-Managed
+- Status: Experiment
+
+- [Introduced](https://gitlab.com/groups/gitlab-org/-/work_items/24613) as an [experiment](../../policy/development_stages_support.md#experiment) in GitLab 19.7 [with a feature flag](../../administration/feature_flags/_index.md) named `duo_developer_model_routing`. Disabled by default.
+
+> [!flag]
+> The availability of this feature is controlled by a feature flag.
+> For more information, see the history.
+
+With auto model routing, GitLab selects a model for each GitLab Duo Developer session
+based on the complexity of the task.
+Less complex tasks can run on smaller models, and more complex tasks can run on more capable models.
+GitLab evaluates new models and updates the routing pool over time.
+
+### Turn auto model routing on or off
+
+Auto model routing turns on automatically when you
+[turn on experiment and beta features](turn_on_off.md#turn-on-beta-and-experimental-features)
+and no setting for auto model routing is selected.
+Otherwise, GitLab keeps the current setting for auto model routing.
+
+### On GitLab.com
+
+Prerequisites:
+
+- The Owner role for the top-level group.
+- [Experiment and beta features](turn_on_off.md#turn-on-beta-and-experimental-features) turned on.
+
+To turn auto model routing on or off for a top-level group:
+
+1. In the top bar, select  and find your top-level group.
+1. In the left sidebar, select  > .
+1. Select .
+1. Under , select or clear the
+    checkbox.
+1. Select .
+
+### On GitLab Self-Managed
+
+Prerequisites:
+
+- Administrator access.
+- [Experiment and beta features](turn_on_off.md#turn-on-beta-and-experimental-features) turned on.
+
+To turn auto model routing on or off for an instance:
+
+1. In the upper-right corner, select .
+1. In the left sidebar, select .
+1. Select .
+1. Under , select or clear the
+    checkbox.
+1. Select .
+
+When auto model routing is turned on,  replaces
+the GitLab default model for GitLab Duo Developer.
+If you select a specific model, GitLab uses only that model and does not route.
+To use auto model routing again, select .
+
+### Used models
+
+When auto model routing is turned on, GitLab Duo Developer routes each session to one of the following models:
+
+| Model             | Hosting provider                 | Available on trials |
+|-------------------|----------------------------------|---------------------|
+| Claude Haiku 5.5  | Gemini Enterprise Agent Platform | Yes         |
+| Claude Opus 5.5   | Anthropic                        | No          |
+| Claude Sonnet 5.5 | Gemini Enterprise Agent Platform | Yes         |
+| Gemini 4 Neon     | Gemini Enterprise Agent Platform | No          |
+| Kimi K3.1 Pro     | Fireworks AI                     | Yes         |
+
+[Restricting GitLab Duo Agentic Chat to specific models](../../administration/gitlab_duo/model_selection.md#select-a-model-for-agentic-chat)
+does not prevent auto model routing from using other models.
+
+Each request is billed at the [credit multiplier](../../subscriptions/gitlab_credits.md#credit-multipliers)
+of the model that handles it, so the cost of a session depends on which model is selected automatically.
+During a [GitLab Duo Agent Platform trial](../../subscriptions/free_trials.md#gitlab-duo-agent-platform-trials),
+auto model routing uses only the models available on trials.
+To use the full routing pool, upgrade to a paid subscription or
+[buy GitLab Credits](../../subscriptions/gitlab_credits.md#buy-gitlab-credits).
 
 ## Select a model for a feature
 

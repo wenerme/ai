@@ -101,7 +101,7 @@ The automation now appears under .
 | Assign          | When the service account user is assigned to an issue or merge request.               | None | GitLab [18.5](https://gitlab.com/gitlab-org/gitlab/-/issues/567787) |
 | Assign reviewer | When the service account user is assigned as a reviewer to a merge request.           | None | GitLab [18.5](https://gitlab.com/gitlab-org/gitlab/-/issues/567787) |
 | Pipeline events | When a pipeline changes state.                                                        | From the **Run when** dropdown list, select one or more of the following:- **Running**- **Passed**- **Failed**- **Canceled** | GitLab [18.9](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/212797) as an [experiment](../../../policy/development_stages_support.md#experiment). [Generally available](https://gitlab.com/gitlab-org/gitlab/-/work_items/587272) in GitLab 19.1. |
-| Merge request   | When a selected merge request action occurs.                                          | From the **Run when** dropdown list, select one of the following:- **Approved**: When a merge request has all required approvals. Introduced in GitLab 19.1.- **Created**: When someone creates a merge request, draft or ready, and GitLab generates its diff. GitLab syncs code owner approval rules against that diff before the flow runs, unless the merge request joins a merge train or GitLab cannot reload the diff. Introduced in GitLab [19.4](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/242698).- **Marked ready**: When a draft merge request is marked as ready for review. Introduced in GitLab [19.0](https://gitlab.com/gitlab-org/gitlab/-/work_items/592454).- **Merge conflict**: When a merge request can no longer be merged due to a code conflict. Introduced in GitLab [19.1](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/234044).- **Merged**: When a merge request merges. The flow runs only when a [Developer Flow](../../project/merge_requests/developer.md) session created the merge request or ran on it. An automation that runs the Developer Flow does not start a session on this action. For the user that the flow acts for, see [actions that don't initiate an automation](#actions-that-dont-initiate-an-automation). Introduced in GitLab [19.6](https://gitlab.com/gitlab-org/gitlab/-/work_items/608484). | GitLab [19.1](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/237081) |
+| Merge request   | When a selected merge request action occurs.                                          | From the **Run when** dropdown list, select one of the following:- **Approved**: When a merge request has all required approvals. Introduced in GitLab 19.1.- **Created**: When someone creates a merge request, draft or ready, and GitLab generates its diff. GitLab syncs code owner approval rules against that diff before the flow runs, unless the merge request joins a merge train or GitLab cannot reload the diff. Introduced in GitLab [19.4](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/242698).- **Marked ready**: When a draft merge request is marked as ready for review. Introduced in GitLab [19.0](https://gitlab.com/gitlab-org/gitlab/-/work_items/592454).- **Merge conflict**: When a merge request can no longer be merged due to a code conflict. Introduced in GitLab [19.1](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/234044).- **Merged**: When a merge request merges, including when GitLab detects the merge from a push to the target branch. An automation that runs the [Developer Flow](../../project/merge_requests/developer.md) runs only when a Developer Flow session created the merge request or ran on it. GitLab starts a new session that reviews those sessions. The new session does not reopen or continue the earlier sessions. For the user that the flow acts for, see [actions that don't initiate an automation](#actions-that-dont-initiate-an-automation). Introduced in GitLab [19.6](https://gitlab.com/gitlab-org/gitlab/-/work_items/608484). Support for this action with the Developer Flow is controlled by a [feature flag](../../../administration/feature_flags/_index.md) named `merge_request_merged_memory_distillation`. Disabled by default. Developer Flow session requirement removed for other flows in GitLab [19.7](https://gitlab.com/gitlab-org/gitlab/-/issues/641900). | GitLab [19.1](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/237081) |
 | Work item       | When a selected work item action occurs.                                              | From the **Run when** dropdown list, select one of the following:- **Created**: When a work item is created. Introduced in GitLab 19.1.- **Status changed**: When a work item's status changes. When **Status changed** is the only selected action, you can select one or more statuses to run the flow only when the work item changes to one of them. Introduced in GitLab [19.2](https://gitlab.com/gitlab-org/gitlab/-/work_items/599983). Status selection introduced in GitLab [19.5](https://gitlab.com/gitlab-org/gitlab/-/work_items/607577).For both actions, from the **Type** dropdown list, you can select work item types to run the flow only for those types. When you select types, the **Status** dropdown list shows only the statuses of those types. If the selected types do not use a selected status, the list shows that status in a separate group, so that you can clear it. When you select no type, the same applies to a status that no type uses. Type selection introduced in GitLab [19.6](https://gitlab.com/gitlab-org/gitlab/-/work_items/633870). | GitLab [19.1](https://gitlab.com/gitlab-org/gitlab/-/work_items/599985) |
 
 #### Work item type IDs
@@ -164,6 +164,63 @@ Foundational flows can start in the following ways:
 For details about how to start each flow, see the individual
 [foundational flow documentation](../flows/foundational_flows/_index.md).
 
+### Flows that start other flows
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/258724) in GitLab 19.5 [with a flag](../../../administration/feature_flags/_index.md) named `ai_flow_trigger_chaining`. Disabled by default.
+- [Enabled on GitLab.com](https://gitlab.com/gitlab-org/gitlab/-/work_items/639871) in GitLab 19.6.
+
+> [!flag]
+> The availability of this feature is controlled by a feature flag.
+> For more information, see the history.
+
+A flow session can start an automation for another flow.
+The session that starts the automation is the parent, and the new session is the child.
+A child session can start automations too, and together the sessions form a chain.
+
+A flow session starts an automation when it:
+
+- Mentions the service account of the automation in a comment.
+- Assigns the service account to an issue or merge request, or as a reviewer of a merge request.
+- Causes a  or  event that the automation runs on.
+  For example, the session changes the status of a work item.
+
+A flow session does not start an automation when it:
+
+- Mentions the service account of its own flow.
+- Creates a pipeline, for example by pushing a commit.
+
+A flow session can also start a child session without an automation.
+For example, the session assigns `@GitLabDuo` as a reviewer of a merge request,
+and Code Review Flow runs as a child session.
+A child session that starts this way is part of the chain and counts toward the chain limits.
+
+#### Child session identity
+
+Each session in a chain acts for the human user who starts the first session of the chain.
+A child session uses the composite identity of that user and the service account of its
+automation, so it can do only what both can do.
+
+GitLab starts a child session only when:
+
+- A human user, not a scheduled automation, starts the first session of the chain.
+- The user who starts the first session can still run flows in the project.
+
+#### Chain limits
+
+To make sure every chain ends, GitLab limits the size of each chain:
+
+| Sessions                                          | Limit |
+|---------------------------------------------------|-------|
+| In a sequence, from the first session to the last | 10    |
+| Started by the same parent session                | 5     |
+| In one chain, not counting the first session      | 30    |
+
+Sessions count toward the limits in any status, including failed and stopped sessions.
+When you restart a child session, the new session stays in the chain and counts as another child session.
+
+GitLab does not start a session that would exceed a limit.
+For more information, see [a flow started by another flow does not start](#a-flow-started-by-another-flow-does-not-start).
+
 ### Change the work item when the session finishes
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/633112) in GitLab 19.6 [with flags](../../../administration/feature_flags/_index.md) named `dap_software_factory` and `ai_flow_trigger_chaining`. Disabled by default.
@@ -218,8 +275,8 @@ GitLab applies the settings only when all of these conditions are true:
 - The session has the `finished` status.
   A stopped session, a failed session, or a session that waits for input changes nothing.
 - The automation is turned on.
-- A work item event started the session.
-- A human user started this session, or the first session of its [chain](#chain-automations),
+- A work item event starts the session.
+- A human user starts this session, or the first session of its [chain](#flows-that-start-other-flows),
   in one of these ways:
   - With a **Mention**, **Assign**, or **Work item** event.
   - In a session with a GitLab Duo agent, such as a GitLab Duo Agentic Chat session.
@@ -239,8 +296,8 @@ GitLab does not set a status that the work item type does not have.
 GitLab writes the changes as the composite identity of the session.
 For this reason, GitLab treats the status change as an event that a flow caused.
 The status change can start another automation that runs on the new status.
-The finished session becomes the parent of the next session, inside the chain depth and
-breadth limits.
+The finished session becomes the parent of the next session, inside the
+[chain limits](#chain-limits).
 
 > [!warning]
 > Do not configure automations whose statuses form a cycle. For example, automation A runs on status X
@@ -270,23 +327,32 @@ human action between the stages.
 
 ### Actions that don't initiate an automation
 
-All event types require a human user to perform the triggering action.
-A non-human user such as a bot user, service account user, or another flow, cannot activate an automation.
+Outside a chain, every event type requires a human user to perform the triggering action.
+For example, a bot user or a service account user cannot activate an automation.
+A flow can activate an automation only as part of a chain.
+For more information, see [flows that start other flows](#flows-that-start-other-flows).
 
-This restriction applies to all [event types](#event-types).
-For example, a flow cannot trigger another flow by mentioning the service account in a comment.
-The status change from the settings of an automation is an exception.
-For more information, see [chain automations](#chain-automations).
-
-The **Merged** action of the **Merge request** event type is also an exception.
-The automation checks the author of the merge request, not the user who merges.
+The  action of the  event type is an exception
+for an automation that runs the [Developer Flow](../../project/merge_requests/developer.md).
+That automation checks the author of the merge request, not the user who merges.
 For a merge request that a flow creates, the author is the human user of the
 [composite identity](../composite_identity.md).
 For example:
 
 - When a bot user or a service account user merges a merge request that a human user authored, the automation runs.
-- When a flow merges the merge request, the automation does not run, even when a human user authored it.
-- When a non-human user authored the merge request, the automation does not run.
+- When a flow merges the merge request, the automation runs only as part of a chain.
+- When a non-human user is the merge request author, the automation does not run, unless a flow merges it as part of a chain.
+
+For other flows, the **Merged** action checks the user who merges, like the other actions.
+When GitLab detects a merge from a push to the target branch, the user who pushed is the user who merges.
+
+The **Merged** action cannot detect when a flow sets a merge request to [auto-merge](../../project/merge_requests/auto_merge.md).
+When the merge request merges later, the automation treats it as a merge by a human user.
+This behavior applies to all flows, including the Developer Flow.
+
+For flows other than the Developer Flow, a **Merge request** condition without an action does not start the
+automation on the **Merged** action. Only the API can create a condition without an action.
+Select **Merged** to start the automation on a merge.
 
 An automation with the **Work item** event type and the **Created** action also does not run when:
 
@@ -651,16 +717,27 @@ You can also delete a custom flow's automation on its configuration page, under 
 
 ## GitLab Credits consumption for triggered flows
 
+- Billing for , , and  events [changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271061) from the namespace to the user in GitLab 19.7.
+
 A flow started by an automation runs as a service account.
-The flow's usage is billed to the namespace, not to the user who performed the triggering action.
+The flow's usage is billed to a user or to the namespace, depending on the automation:
+
+- For an event-based automation with a , , or  event,
+  usage is billed to the user who mentioned or assigned the service account.
+- For an event-based automation with any other event, usage is billed to the namespace.
+  For Recommend Reviewers Flow, usage is billed to the merge request author
+  when the author creates the merge request or marks it ready.
+- For a scheduled automation, usage is billed to the namespace.
 
 For example, an automation runs a flow when a merge request receives all required approvals,
 and the merge request requires three approvals. When the third approver approves the merge request,
 the automation runs the flow as the configured service account, and the usage is billed
 to the namespace rather than to the third approver.
 
-This billing applies to every event type, including a pipeline state change,
-a work item status change, a mention, or a schedule.
+When a flow session starts another session, GitLab bills the new session in the same way
+as the first session of the chain.
+For example, when a user mentions the service account of a flow and the session starts
+other flows, every session in the chain is billed to that user.
 
 For more information, see [billing subjects for credit usage](../../../subscriptions/gitlab_credits.md#billing-subjects-for-credit-usage).
 
@@ -717,6 +794,48 @@ Event types cannot combine autonomous event types (scheduled) with other event t
 An automation with a schedule cannot have event conditions, and you cannot save the automation until
 you remove one of them.
 To resolve this error, remove the event and create a separate automation for it.
+
+### A flow started by another flow does not start
+
+When a flow session starts an automation of another flow, GitLab might not start the child session.
+In most cases, the triggered flow posts a progress note on the issue or merge request, and the note shows this error:
+
+```plaintext
+Could not start processing due to this error: <message>
+```
+
+The `<message>` explains the cause:
+
+| Message                                                                 | Cause |
+|-------------------------------------------------------------------------|-------|
+| `workflow chain is too deep`                                            | The chain already has 10 sessions in a sequence. |
+| `workflow started too many workflows`                                   | The parent session already has five child sessions. |
+| `workflow chain started too many workflows`                             | The chain already has 30 child sessions. |
+| `workflow chain was not started by a human user`                        | The first session of the chain comes from a scheduled automation, or a session earlier in the chain no longer exists. |
+| `user who started the workflow chain is not permitted to trigger flows` | The user who starts the first session can no longer run flows in the project. |
+
+Some flows report the failure in a different way:
+
+- When a flow session mentions the service account of a foundational flow, the triggered flow replies
+  with a general error that does not name the cause.
+  For example, the Developer Flow replies `Something went wrong. Please try again.`
+- When a flow session assigns `@GitLabDuo` as a reviewer, GitLab Duo posts this comment
+  on the merge request:
+
+  ```plaintext
+  Code Review Flow was not started because the flow that requested this review is not allowed to start it. To get a review, request it yourself.
+  ```
+
+- When the triggered flow does not post progress notes, nothing on the issue or merge request shows the failure.
+
+GitLab does not save a child session that does not start,
+so the automation does not list a run for it.
+On GitLab Self-Managed, an administrator can find the message in
+[`ai_catalog.log`](../../../administration/logs/_index.md#ai_cataloglog).
+
+To resolve this issue, have a human user start the flow, for example by mentioning the
+service account in a comment.
+If the user who starts the chain can no longer run flows, ask another user to start the chain.
 
 ### Warning: `Flow enabled without an automation`
 

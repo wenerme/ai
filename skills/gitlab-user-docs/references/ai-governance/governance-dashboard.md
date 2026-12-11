@@ -30,6 +30,7 @@ Monitor AI agent sessions, audit logs, and developer exposure across your organi
 - Side panels for card items:
   - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269500) in GitLab 19.6 [with a feature flag](../../administration/feature_flags/_index.md) named `ai_governance_dashboard_side_panels`. Disabled by default.
   - [Enabled on GitLab.com, GitLab Self-Managed, and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/work_items/643580) in GitLab 19.7.
+- Feature flag `ai_governance_sessions_api` [removed](https://gitlab.com/gitlab-org/gitlab/-/work_items/630933) in GitLab 19.7.
 
 > [!flag]
 > The availability of some tiles and cards on this page is controlled by feature flags.
@@ -129,7 +130,7 @@ Below the summary tiles, the dashboard groups its cards into sections, one for e
 - :
   [](#agents-by-type),
   [](#most-active-projects), and
-  [](#agent-sessions-to-review).
+  [](#agent-sessions-with-violations).
 - :
   [](#most-active-users).
 - :
@@ -173,7 +174,7 @@ projects have the highest volume of AI agent activity.
 
 Select a project to see its sessions in a side panel.
 
-### Agent sessions to review
+### Agent sessions with violations
 
 The  card lists the five latest agent sessions
 in the selected date range. It follows the  control.

@@ -26,6 +26,20 @@ such as fixing bugs, writing code, or resolving vulnerabilities.
 
 Triggers and starts a new flow.
 
+By default, a flow started through the API can use all agent privileges, including write access
+to Git and the GitLab API. Privileges in `pre_approved_agent_privileges` run without approval.
+
+The request authenticates with an access token, such as a personal access token.
+The flow acts as a service account on behalf of the token's user, with a
+composite identity.
+Anyone who has the token can start flows on behalf of that user.
+To limit exposure:
+
+- Limit `agent_privileges` in the request.
+  For more information, see [List all agent privileges](#list-all-agent-privileges).
+- Set the shortest token expiration that works.
+- Store the token securely.
+
 Prerequisites:
 
 - If the `enforce_composite_identity_for_api_started_workflows` feature flag is enabled and `start_workflow` is `true`,
@@ -284,6 +298,9 @@ The following rules apply to flow variables:
 - A flow can have at most 20 variables in a project.
 - Values are masked in the job log by default.
   A masked value must have at least eight characters and no spaces.
+- Adding, changing, or deleting a variable records an audit event.
+  Audit events require GitLab Premium or Ultimate.
+  The audit event never includes the value.
 - Variables apply to one flow in one project.
   Other flows, and the same flow enabled in another project, do not receive them.
 - You cannot set variables on a flow enabled for a top-level group.

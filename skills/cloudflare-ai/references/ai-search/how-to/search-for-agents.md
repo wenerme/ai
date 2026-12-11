@@ -38,9 +38,218 @@ Your domain must be [onboarded to your Cloudflare account](https://developers.cl
 3. Review the [default settings](#default-settings) and pricing notice, then confirm.
 4. Wait for AI Search to crawl and index your content before running a search.
 
-Search for Agents creates an instance named `search-for-agents-<ZONE_ID>` in the `default` namespace. The instance uses `https://<YOUR_DOMAIN>` as its website data source. It uses the **Discover** parse type to find pages through sitemaps and links, without requiring a sitemap. For crawl behavior and controls, refer to [Discover](https://developers.cloudflare.com/ai-search/configuration/data-source/website/parse-types/#discover).
+The dashboard creates an instance named `search-for-agents-<ZONE_ID>` in the `default` namespace. The instance uses `https://<YOUR_DOMAIN>` as its website data source. It uses the **Discover** parse type to find pages through sitemaps and links, without requiring a sitemap. For crawl behavior and controls, refer to [Discover](https://developers.cloudflare.com/ai-search/configuration/data-source/website/parse-types/#discover).
 
 You can open the instance from your domain's **Overview** page or from **AI Search** in your account.
+
+## Turn on Search for Agents with the API
+
+You can also turn on Search for Agents with the Cloudflare API. This takes two steps: turn on the `search_for_agents` zone setting, then link an AI Search instance to the hostname you want to serve. The zone setting turns the endpoint on for your zone. The link tells Cloudflare which instance answers `/.well-known/search` on that hostname.
+
+Before you start, make sure that:
+
+- Your domain is [onboarded to your Cloudflare account](https://developers.cloudflare.com/fundamentals/manage-domains/add-site/). The zone must be in the same account as the instance.
+- You have an API token with the **AI Search Write** and **Zone Settings Write** permissions.
+
+### 1. Turn on the zone setting
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zone Settings Write</code>
+
+</details>
+
+*Edit zone settingbash*
+
+```bash
+curl "https://api.cloudflare.com/client/v4/zones/$ZONE_ID/settings/search_for_agents" \
+	--request PATCH \
+	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+	--json '{
+		"value": "on"
+	}'
+```
+
+Send a `GET` request to the same URL to check the current value (`on` or `off`).
+
+### 2. Link an instance
+
+Set the `search_for_agents` field when you create or update an instance. In the request bodies in this step, replace the example zone ID `023e105f4ecef8ad9ca31a8372d0c353`, including in the instance name, with your zone ID. To create an instance with the same configuration the dashboard uses:
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>AI Search Write</code>
+
+</details>
+
+*Create an AI Search instance.bash*
+
+```bash
+curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/ai-search/namespaces/default/instances" \
+	--request POST \
+	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+	--json '{
+		"id": "search-for-agents-023e105f4ecef8ad9ca31a8372d0c353",
+		"type": "web-crawler",
+		"source": "https://example.com",
+		"source_params": {
+				"web_crawler": {
+						"parse_type": "discover"
+				}
+		},
+		"sync_interval": 86400,
+		"search_for_agents": {
+				"zone_id": "023e105f4ecef8ad9ca31a8372d0c353",
+				"zone_name": "example.com",
+				"hostname": "example.com"
+		}
+	}'
+```
+
+Any instance type works, including an upload-only instance. To link an existing instance instead, use an update request.
+
+Caution
+
+When the zone setting is on, linking an instance makes all of its indexed content searchable through `/.well-known/search`. Only link an instance whose indexed content you intend to make publicly searchable.
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>AI Search Write</code>
+
+</details>
+
+*Update an AI Search instance.bash*
+
+```bash
+curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/ai-search/namespaces/default/instances/$INSTANCE_NAME" \
+	--request PUT \
+	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+	--json '{
+		"search_for_agents": {
+				"zone_id": "023e105f4ecef8ad9ca31a8372d0c353",
+				"zone_name": "example.com",
+				"hostname": "example.com"
+		}
+	}'
+```
+
+| Field | Description |
+| --- | --- |
+| `zone_id` | The 32-character zone ID shown on your zone's **Overview** page. |
+| `zone_name` | The zone's domain, such as `example.com`. |
+| `hostname` | The hostname to serve. Must be `zone_name` or a subdomain of it, such as `docs.example.com`. Use a lowercase hostname without a scheme, port, path, or trailing dot. |
+
+Responses for create, update, get, and list include a `search_for_agents` field. It is `null` when the instance is not linked.
+
+The endpoint answers once the instance has indexed content. Until then, it returns `503` with a `Retry-After` header.
+
+### Keep, change, or remove the link
+
+When you update an instance:
+
+- Omit `search_for_agents` to keep the existing link.
+- Send the same value again to make no change.
+- Send a different value to link the instance to a new hostname.
+- Send `null` to remove the link.
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>AI Search Write</code>
+
+</details>
+
+*Update an AI Search instance.bash*
+
+```bash
+curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/ai-search/namespaces/default/instances/$INSTANCE_NAME" \
+	--request PUT \
+	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+	--json '{
+		"search_for_agents": null
+	}'
+```
+
+Sending `null` removes the link for one hostname. After you remove the link, the instance keeps working as a standard AI Search instance.
+
+To turn off the endpoint for the whole zone, send `PATCH` with `{"value": "off"}` to the zone setting URL from [step 1](#1-turn-on-the-zone-setting). You do not need to remove the link first.
+
+### Find the instance linked to a hostname
+
+Filter the instance list by hostname. The match is exact and case-insensitive. The lookup only searches one namespace, so replace `default` with the namespace you want to search.
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>AI Search Metadata Read</code>
+- <code>AI Search Write</code>
+- <code>AI Search Read</code>
+
+</details>
+
+*List AI Search instances.bash*
+
+```bash
+curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/ai-search/namespaces/default/instances?hostname=example.com" \
+	--request GET \
+	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
+```
+
+### Namespaces
+
+Search for Agents works with instances in any namespace. A hostname can be linked in only one namespace per account.
+
+### Errors
+
+| Status | Code | Cause | What to do |
+| --- | --- | --- | --- |
+| `400` | `7001` | Invalid `search_for_agents` value, for example `hostname must be a canonical DNS hostname`. | Fix the value and retry. |
+| `409` | `7106` | `search_for_agents_hostname_used_by_another_namespace`: the hostname is linked to an instance in another namespace. | Remove the link from the other instance first. |
+| `409` | `7124` | The hostname is still held by an instance that is being deleted. | Retry later. |
+| `409` | `7131` | `search_for_agents_hostname_claim_conflict`: another request is claiming the hostname at the same time. | Retry the request. |
+| `409` | `7133` | `instance_metadata_modified_concurrently_please_retry` | Retry after the `Retry-After` header. |
+| `409` | `7110` | `search_for_agents_metadata_requires_separate_public_endpoint_update` | Send `search_for_agents` changes separately from custom domain changes or public endpoint changes that restrict access. |
+| `400` | `7134` | `search_for_agents_requires_separate_status_or_tokenizer_update` | Do not combine `search_for_agents` changes with `paused` or a tokenizer change that resets the keyword index. |
+
+For the full request and response schemas, refer to the API reference for [creating](https://developers.cloudflare.com/api/resources/ai_search/subresources/namespaces/subresources/instances/methods/create/) and [updating](https://developers.cloudflare.com/api/resources/ai_search/subresources/namespaces/subresources/instances/methods/update/) an instance.
 
 ## Default settings
 
@@ -166,5 +375,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ai-search/how-to/search-for-agents/#page","headline":"Search for Agents","description":"Make your website searchable by AI agents with automatic indexing, a discoverable search endpoint, and configurable AI Search defaults.","url":"https://developers.cloudflare.com/ai-search/how-to/search-for-agents/","inLanguage":"en","image":"https://developers.cloudflare.com/ai-search/how-to/search-for-agents/og.png?v=7ff626ce2435c656","dateModified":"2026-11-25","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ai-search/how-to/search-for-agents/#page","headline":"Search for Agents","description":"Make your website searchable by AI agents with automatic indexing, a discoverable search endpoint, and configurable AI Search defaults.","url":"https://developers.cloudflare.com/ai-search/how-to/search-for-agents/","inLanguage":"en","image":"https://developers.cloudflare.com/ai-search/how-to/search-for-agents/og.png?v=7ff626ce2435c656","dateModified":"2026-12-11","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

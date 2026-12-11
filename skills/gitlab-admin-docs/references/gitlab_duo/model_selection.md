@@ -66,6 +66,9 @@ To select a model for a feature:
 If your GitLab instance has both GitLab-managed and self-hosted models,
 the **Managed by** column shows the model each feature uses.
 
+For more information about automatic model selection for GitLab Duo Developer,
+see [auto model routing](../../user/duo_agent_platform/model_selection.md#auto-model-routing-for-gitlab-duo-developer).
+
 Semantic code search uses an embedding model that you configure separately.
 To select an embedding model, see [configure an embedding model](../semantic_code_search.md#configure-an-embedding-model).
 

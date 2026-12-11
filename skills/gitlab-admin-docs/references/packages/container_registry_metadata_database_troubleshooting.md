@@ -130,7 +130,7 @@ You must truncate the table manually on your PostgreSQL instance:
 
 If you try to [import existing registry metadata](container_registry_metadata_database.md#enable-the-database-for-existing-registries) and encounter the following error:
 
-```shell
+```plaintext
 |  [0s] step two: import tags failed to import metadata: importing all repositories: 1 error occurred:
     * could not restore lockfiles: database-in-use lockfile exists
 ```

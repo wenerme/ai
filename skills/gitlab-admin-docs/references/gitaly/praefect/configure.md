@@ -1731,45 +1731,19 @@ For more information, see [Mixed Configuration](../configure_gitaly.md#mixed-con
 
 ### Grafana
 
-Grafana is included with GitLab, and can be used to monitor your Praefect
-cluster. See [Grafana Dashboard Service](../../monitoring/performance/grafana_configuration.md)
-for detailed documentation.
+You can monitor your Gitaly Cluster (Praefect) with Grafana.
 
-To get started quickly:
+Prerequisites:
 
-1. SSH into the GitLab node (or whichever node has Grafana enabled) and login as root:
+- A Grafana instance that you manage.
 
-   ```shell
-   sudo -i
-   ```
+To view Praefect metrics in Grafana:
 
-1. Enable the Grafana login form by editing `/etc/gitlab/gitlab.rb`.
-
-   ```ruby
-   grafana['disable_login_form'] = false
-   ```
-
-1. Save the changes to `/etc/gitlab/gitlab.rb` and
-   [reconfigure GitLab](../../restart_gitlab.md#reconfigure-a-linux-package-installation):
-
-   ```shell
-   gitlab-ctl reconfigure
-   ```
-
-1. Set the Grafana administrator password. This command prompts you to enter a new
-   password:
-
-   ```shell
-   gitlab-ctl set-grafana-password
-   ```
-
-1. In your web browser, open `/-/grafana` (such as
-   `https://gitlab.example.com/-/grafana`) on your GitLab server.
-
-   Login using the password you set, and the username `admin`.
-
-1. Go to **Explore** and query `gitlab_build_info` to verify that you are
+1. [Configure Prometheus as a Grafana data source](../../monitoring/prometheus/_index.md#prometheus-as-a-grafana-data-source).
+1. In Grafana, go to  and query `gitlab_build_info` to verify that you are
    getting metrics from all your machines.
+
+For more information, see [Grafana configuration](../../monitoring/performance/grafana_configuration.md).
 
 Congratulations! You've configured an observable fault-tolerant Praefect
 cluster.

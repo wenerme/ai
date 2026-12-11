@@ -137,8 +137,7 @@ The **Members** tab shows:
 
 - Members who were directly added to the project.
 - Inherited members of the group [namespace](../../namespace/_index.md) that the project was added to.
-
-The members of the invited group are not displayed on the **Members** tab unless the `webui_members_inherited_users` feature flag is enabled.
+- Members of the invited group.
 
 #### Examples
 

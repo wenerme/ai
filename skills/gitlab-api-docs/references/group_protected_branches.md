@@ -166,6 +166,7 @@ Example response:
 
 - `member_role_id` parameter [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/241819) in GitLab 19.2 [with a feature flag](../administration/feature_flags/_index.md) named `custom_roles_for_protected_branches`. Disabled by default.
 - [Generally available](https://gitlab.com/gitlab-org/gitlab/-/work_items/594891) in GitLab 19.4. Feature flag `custom_roles_for_protected_branches` removed.
+- Support for instance-wide custom roles on GitLab Self-Managed and GitLab Dedicated [added](https://gitlab.com/gitlab-org/gitlab/-/work_items/636515) in GitLab 19.7.
 
 Protects a single repository branch using a wildcard protected branch.
 
@@ -301,7 +302,9 @@ Example response:
 - Tier: Ultimate
 
 Use `member_role_id` to allow a [custom role](../user/custom_roles/_index.md) to merge to a group protected branch.
-The custom role must belong to the same top-level group as the protected branch.
+On GitLab.com, the custom role must belong to the same top-level group as the protected branch.
+On GitLab Self-Managed and GitLab Dedicated, the custom role must be an instance-wide custom role
+or belong to the same top-level group.
 
 ```shell
 curl --request POST \
@@ -386,6 +389,7 @@ Example response:
 
 - `member_role_id` parameter [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/241819) in GitLab 19.2 [with a feature flag](../administration/feature_flags/_index.md) named `custom_roles_for_protected_branches`. Disabled by default.
 - [Generally available](https://gitlab.com/gitlab-org/gitlab/-/work_items/594891) in GitLab 19.5. Feature flag `custom_roles_for_protected_branches` removed.
+- Support for instance-wide custom roles on GitLab Self-Managed and GitLab Dedicated [added](https://gitlab.com/gitlab-org/gitlab/-/work_items/636515) in GitLab 19.7.
 
 Updates a protected branch.
 
@@ -414,7 +418,10 @@ Elements in the `allowed_to_push`, `allowed_to_merge`, and `allowed_to_unprotect
 `{access_level: integer}` or, on GitLab Ultimate, `{member_role_id: integer}` to allow a
 [custom role](../user/custom_roles/_index.md).
 Each access level must be a valid value from the [valid access levels](#valid-access-levels).
-The custom role referenced by `member_role_id` must belong to the same top-level group as the protected branch.
+On GitLab.com, the custom role referenced by `member_role_id` must belong to the same top-level group
+as the protected branch.
+On GitLab Self-Managed and GitLab Dedicated, the custom role must be an instance-wide custom role
+or belong to the same top-level group.
 
 - To update access levels, you must also pass the `id` of the `access_level` in the respective hash.
 - To delete access levels, you must pass `_destroy` set to `true`. See the following examples.

@@ -93,7 +93,11 @@ To disable NFS server delegation, do the following:
    sysctl -w fs.leases-enable=0
    ```
 
-1. Restart the NFS server process. For example, on CentOS run `service nfs restart`.
+1. Restart the NFS server:
+
+   ```shell
+   sudo systemctl restart nfs-server
+   ```
 
 > [!note]
 > The kernel bug may be fixed in

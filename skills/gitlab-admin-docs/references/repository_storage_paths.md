@@ -64,7 +64,7 @@ Administrators can look up a project's hashed path from its name or ID using:
 To look up a project's hash path in the **Admin** area:
 
 1. In the upper-right corner, select **Admin**.
-1. In the left sidebar, select **Overview** > **Projects** and select the project.
+1. In the left sidebar, select **Instance overview** > **Projects** and select the project.
 1. Locate the **Relative path** field. The value is similar to:
 
    ```plaintext

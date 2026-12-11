@@ -14,14 +14,14 @@
   "google-ai-api/caching.md": {
     "url": "https://ai.google.dev/api/caching",
     "skill": "google-ai-api",
-    "size": 69375,
-    "updatedAt": "2026-12-07T23:55:04.873Z"
+    "size": 71333,
+    "updatedAt": "2026-12-11T14:55:34.523Z"
   },
   "google-ai-api/embeddings.md": {
     "url": "https://ai.google.dev/api/embeddings",
     "skill": "google-ai-api",
-    "size": 36835,
-    "updatedAt": "2026-12-07T23:55:05.563Z"
+    "size": 37814,
+    "updatedAt": "2026-12-11T14:55:35.184Z"
   },
   "google-ai-api/files.md": {
     "url": "https://ai.google.dev/api/files",
@@ -134,8 +134,8 @@
   "google-ai-docs/caching.md": {
     "url": "https://ai.google.dev/gemini-api/docs/caching",
     "skill": "google-ai-docs",
-    "size": 46157,
-    "updatedAt": "2026-12-07T23:55:18.100Z"
+    "size": 50433,
+    "updatedAt": "2026-12-11T14:55:49.431Z"
   },
   "google-ai-docs/long-context.md": {
     "url": "https://ai.google.dev/gemini-api/docs/long-context",
@@ -158,8 +158,8 @@
   "google-ai-docs/pricing.md": {
     "url": "https://ai.google.dev/gemini-api/docs/pricing",
     "skill": "google-ai-docs",
-    "size": 116439,
-    "updatedAt": "2026-12-11T03:26:54.466Z"
+    "size": 116870,
+    "updatedAt": "2026-12-11T14:55:53.360Z"
   },
   "google-ai-docs/rate-limits.md": {
     "url": "https://ai.google.dev/gemini-api/docs/rate-limits",

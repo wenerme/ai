@@ -79,10 +79,7 @@ Example response:
 
 ## Event filters
 
-- [Introduced](https://gitlab.com/groups/gitlab-org/-/epics/5238) in GitLab 19.7 [with a feature flag](../administration/feature_flags/_index.md) named `finer_filters_for_integrations`. Disabled by default.
-
-> [!flag]
-> The availability of this feature is controlled by a feature flag. For more information, see the history.
+- [Introduced](https://gitlab.com/groups/gitlab-org/-/epics/5238) in GitLab 19.7.
 
 Use the optional `filter` parameter on `PUT /projects/:id/integrations/:slug` to narrow which events
 trigger a notification.
@@ -103,7 +100,8 @@ The `eq`, `ne`, `in`, and `not_in` operators compare values without type coercio
 For these operators, a value must have the same type as the payload field.
 Use an integer for `user.id`, for example `42` rather than `"42"`.
 
-Send the request body as JSON with `Content-Type: application/json`. When the feature flag is enabled, `GET /projects/:id/integrations/:slug` also returns the stored `filter`.
+Send the request body as JSON with `Content-Type: application/json`.
+`GET /projects/:id/integrations/:slug` also returns the stored `filter`.
 
 ```json
 {

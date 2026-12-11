@@ -73,3 +73,10 @@ This setup is for when you have installed the
 to use the bundled Redis, so you can use the package with only the Redis service enabled.
 
 For more information, see [Standalone Redis using the Linux package](standalone.md).
+
+## Authenticate to Redis with a rotating token
+
+If you have a Linux package or Helm chart installation, you can authenticate to a managed
+Redis service with a short-lived, rotating token instead of a static password.
+
+For more information, see [Authenticate to Redis with a rotating token](credentials-provider.md).

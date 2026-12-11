@@ -610,6 +610,7 @@ Availability:
 - Incident
 - Issue
 - Task
+- Ticket
 - Objective
 - Key Result
 

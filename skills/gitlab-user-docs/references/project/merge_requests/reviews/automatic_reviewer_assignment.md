@@ -57,6 +57,7 @@ GitLab skips auto-assignment when:
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/257235) in GitLab 19.5 to recommend reviewers in the merge request sidebar instead of assigning them.
 - Requesting recommendations for existing merge requests [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/260988) in GitLab 19.5.
 - [Generally available](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/261192) in GitLab 19.5.
+- [Changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271061) in GitLab 19.7 to bill the user instead of the namespace when the author creates a merge request or marks it ready, or when a user selects  or .
 
 The Recommend Reviewers Flow recommends the reviewers best suited to review your merge
 request.
@@ -88,10 +89,17 @@ merge requests created as drafts and merge requests created in a ready state. Fo
 request, the flow recommends reviewers when the merge request is created, not when it is marked
 as ready.
 
+Usage is billed to the merge request author when the author creates the merge request or marks it ready.
+If someone else marks it ready, usage is billed to the namespace.
+If you select  or , usage is billed to you.
+For more information, see [billing subjects for credit usage](../../../../subscriptions/gitlab_credits.md#billing-subjects-for-credit-usage).
+
 This automation appears on the **AI** > **Automations** page of the project, where you can turn it off.
 
-To run the flow when a draft merge request is marked as ready instead, turn off this automation,
-then create an automation:
+#### Run the flow when a merge request is marked ready
+
+To run the flow when a draft merge request is marked as ready instead of when it's created,
+turn off the default automation, then create an automation:
 
 1. In the top bar, select **Search or go to** and find your project.
 1. In the left sidebar, select **AI** > **Automations**.

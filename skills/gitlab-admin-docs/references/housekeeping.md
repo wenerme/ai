@@ -185,8 +185,8 @@ The following snippet enables daily background repository maintenance starting a
 ```toml
 [daily_maintenance]
 start_hour = 23
-start_minute = 00
-duration = 1h
+start_minute = 0
+duration = '1h'
 storages = ["default"]
 ```
 

@@ -368,7 +368,6 @@ The ActionCable connection or channel class is used as the `controller`.
   "gitaly_duration_s":0.16,
   "redis_calls":115,
   "redis_duration_s":0.13,
-  "correlation_id":"O1SdybnnIq7",
   "cpu_s":17.50,
   "db_duration_s":0.08,
   "view_duration_s":2.39,
@@ -1025,6 +1024,7 @@ If you search for the `correlation_id` of a blocked request, you find a `Rate_Li
 ### `rate_limit_block_summary` messages
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268019) in GitLab 19.6 [with a feature flag](../feature_flags/_index.md) named `rate_limiter_endpoint_block_summary`. Disabled by default.
+- [Enabled on GitLab.com](https://gitlab.com/gitlab-org/gitlab/-/work_items/638075) in GitLab 19.6.
 - `feature_category` field [added](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/270781) in GitLab 19.7.
 
 > [!flag]

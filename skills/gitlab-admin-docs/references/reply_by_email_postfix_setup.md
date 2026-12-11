@@ -137,7 +137,7 @@ Courier, which we install later to add IMAP authentication, requires mailboxes t
 1. Restart Postfix:
 
    ```shell
-   sudo /etc/init.d/postfix restart
+   sudo systemctl restart postfix
    ```
 
 1. Test the new setup:
@@ -196,7 +196,7 @@ Courier, which we install later to add IMAP authentication, requires mailboxes t
 1. The `courier-authdaemon` isn't started after installation. Without it, IMAP authentication fails:
 
    ```shell
-   sudo service courier-authdaemon start
+   sudo systemctl start courier-authdaemon
    ```
 
    You can also configure `courier-authdaemon` to start on boot:
@@ -236,7 +236,7 @@ Courier, which we install later to add IMAP authentication, requires mailboxes t
 1. Restart Postfix:
 
    ```shell
-   sudo service postfix restart
+   sudo systemctl restart postfix
    ```
 
 ## Test the final setup

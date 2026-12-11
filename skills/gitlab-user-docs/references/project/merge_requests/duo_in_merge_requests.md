@@ -118,6 +118,7 @@ Prerequisites:
 1. Under , in the  list, clear the  checkbox
    and then select it again.
 1. In the confirmation dialog, select **Enable Code Review Flow**.
+1. Select .
 
 ### GitLab Self-Managed and GitLab Dedicated
 

@@ -468,10 +468,7 @@ To select a model:
 
 ### Select an effort level
 
-- Offering: GitLab.com, GitLab Self-Managed
-- Status: Experiment
-
-- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/634592) as an [experiment](../../policy/development_stages_support.md#experiment) in GitLab 19.7 [with a flag](../../administration/feature_flags/_index.md) named `duo_chat_effort_selection`. Disabled by default.
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/634592) in GitLab 19.7 [with a feature flag](../../administration/feature_flags/_index.md) named `duo_chat_effort_selection`. Enabled by default.
 
 > [!flag]
 > The availability of this feature is controlled by a feature flag.
@@ -642,13 +639,14 @@ GitLab Duo sidebar.
 - Group setting to allow web search [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/253643) in GitLab 19.4.
 - Audit event for web searches [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/604065) in GitLab 19.5.
 - Instance setting to allow web search on GitLab Self-Managed and GitLab Dedicated [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/637200) in GitLab 19.6. The group setting applies only on GitLab.com.
-- [Enabled on GitLab.com, GitLab Self-Managed, and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/work_items/587158) in GitLab 19.6.
+- [Enabled on GitLab Self-Managed and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271323) in GitLab 19.6.
 - Web search toggle shown when web search is not allowed [introduced](https://gitlab.com/groups/gitlab-org/-/work_items/20480) in GitLab 19.7 with a [flag](../../administration/feature_flags/_index.md) named `dap_web_search_unavailable_hint`. Disabled by default.
 - Web search [turned on by default](https://gitlab.com/gitlab-org/gitlab/-/work_items/641684) in new conversations in GitLab 19.7.
 - Setting to block domains [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/604066) in GitLab 19.7.
+- [Generally available](https://gitlab.com/gitlab-org/gitlab/-/work_items/587158) in GitLab 19.7. Feature flag `dap_web_search` removed.
 
 > [!flag]
-> The availability of this feature is controlled by a feature flag.
+> The availability of the web search toggle shown when web search is not allowed is controlled by a feature flag.
 > For more information, see the history.
 
 Use web search to ask Chat questions that need current information. Chat finds the answer
@@ -675,6 +673,9 @@ Chat can make more than one model call to answer a message,
 so the total for one message can be higher than five.
 
 To stop web search from reaching specific domains, [block domains for web search](#block-domains-for-web-search).
+
+When web search is allowed for a group or instance, [GitLab Duo in Slack](../project/integrations/gitlab_slack_application.md#search-the-web)
+can also search the web. GitLab Duo in Slack has no web search toggle for each conversation.
 
 ### Allow web search for a group
 
@@ -894,9 +895,11 @@ Prerequisites:
 
 To configure default tool approval settings:
 
-1. In the upper-right corner, select **Admin**.
-1. Select **GitLab Duo**.
-1. From the **Tool approval for session** dropdown list, select your preferred option.
+1. In the upper-right corner, select .
+1. In the left sidebar, select .
+1. Select .
+1. From the  dropdown list, select your preferred option.
+1. Select .
 
 ### GitLab Dedicated
 
@@ -906,13 +909,16 @@ Prerequisites:
 
 To configure default tool approval settings:
 
-1. In the upper-right corner, select **Admin**.
-1. Select **GitLab Duo**.
-1. From the **Tool approval for session** dropdown list, select your preferred option.
+1. In the upper-right corner, select .
+1. In the left sidebar, select .
+1. Select .
+1. From the  dropdown list, select your preferred option.
+1. Select .
 
 #### Manage group or project settings
 
 Configure tool approval settings for a specific group or project.
+For a top-level group on GitLab.com, configure the default settings instead.
 
 Prerequisites:
 
@@ -920,11 +926,20 @@ Prerequisites:
 
 To configure tool approval settings:
 
-1. In the top bar, select **Search or go to** and find your group or project.
-1. Select **Settings** > **GitLab Duo**.
-1. For groups, select , then under , from the
-    dropdown list, select your preferred option.
-1. For projects, select or clear the **Allow tool approval for session** checkbox.
+### For a group
+
+1. In the top bar, select  and find your group.
+1. In the left sidebar, select  > .
+1. Expand .
+1. From the  dropdown list, select your preferred option.
+1. Select .
+
+### For a project
+
+1. In the top bar, select  and find your project.
+1. In the left sidebar, select  > .
+1. Expand .
+1. Turn the  toggle on or off.
 1. Select .
 
 ### Approve tools in your local environment

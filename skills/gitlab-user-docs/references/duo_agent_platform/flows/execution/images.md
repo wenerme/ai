@@ -247,7 +247,7 @@ To make the account non-external:
    Set the container registry visibility to **Everyone With Access**. If you select **Only Project Members**, the pull fails. For more information, see
    [Configure project features and permissions](../../../project/settings/_index.md#configure-project-features-and-permissions).
 1. In the upper-right corner, select **Admin**.
-1. In the left sidebar, select **Overview** > **Users**.
+1. In the left sidebar, select **Instance overview** > **Users**.
 1. Find the service account GitLab created for flows, then select **Edit**.
 1. In the **Access** section, clear the **External** checkbox.
 1. Select **Save changes**.

@@ -182,7 +182,7 @@ Placeholder users are created on the destination instance while a group or proje
 To filter for placeholder users created during imports for an entire instance:
 
 1. In the upper-right corner, select **Admin**.
-1. In the left sidebar, select **Overview** > **Users**.
+1. In the left sidebar, select **Instance overview** > **Users**.
 1. In the search box, filter users by **type**.
 
 ### Creating placeholder users
@@ -198,7 +198,7 @@ Placeholder users are created per import source and per top-level group:
 > Placeholder users are associated only with the top-level group.
 > When you delete a subgroup or project, their placeholder users
 > no longer reference any contributions in the top-level group.
-> For testing, you should use a designated top-level group.
+> For testing, see [test a migration](../_index.md#test-a-migration).
 > Deleting placeholder users is proposed in [issue 519391](https://gitlab.com/gitlab-org/gitlab/-/issues/519391)
 > and [issue 537340](https://gitlab.com/gitlab-org/gitlab/-/issues/537340).
 

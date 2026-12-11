@@ -2,7 +2,7 @@
 
 Options, commands, and environment variables for the GitLab Duo CLI.
 
-- Tier: Premium, Ultimate
+- Tier: [Free](../../subscriptions/gitlab_credits.md#for-the-free-tier), Premium, Ultimate
 - Offering: GitLab.com, GitLab Self-Managed, GitLab Dedicated
 
 Use these options, commands, and environment variables when you start or run the GitLab Duo CLI.
@@ -19,6 +19,10 @@ The GitLab Duo CLI supports these options:
   `duo run --help`.
 - `-v`, `--version`: Display version information.
 - `--model <model>`: Select the AI model to use for the session.
+- `--sandbox <value>`: Turn the [local sandbox](../../editor_extensions/local_sandbox.md) on or off. Set to `true` to run
+  agent actions and local MCP servers in the sandbox.
+- `--sandbox-config <path>`: Use a different sandbox configuration file
+  from the default location. Requires `--sandbox true` or `DUO_SANDBOX_ENABLED=true`.
 - `--startup-cards [value]`: Show the [welcome and onboarding cards](use.md#startup-cards) when a
   session starts.
 
@@ -49,6 +53,9 @@ For a complete list of commands, see the GitLab Duo CLI complete reference.
 
 You can configure the GitLab Duo CLI using environment variables:
 
+- `DUO_SANDBOX_CONFIG`: Path to a sandbox configuration file.
+  Requires `DUO_SANDBOX_ENABLED=true` or `--sandbox true`.
+- `DUO_SANDBOX_ENABLED`: Set to `true` to turn on the local sandbox.
 - `DUO_WORKFLOW_GIT_HTTP_PASSWORD`: Git HTTP authentication password.
 - `DUO_WORKFLOW_GIT_HTTP_USER`: Git HTTP authentication username.
 - `GITLAB_BASE_URL` or `GITLAB_URL`: GitLab instance URL.

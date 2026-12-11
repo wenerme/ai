@@ -3,7 +3,7 @@
 Create and use saved views to filter and organize your list of work items.
 
 - Tier: Free, Premium, Ultimate
-- Offering: GitLab.com, GitLab Self-Managed
+- Offering: GitLab.com, GitLab Self-Managed, GitLab Dedicated
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/479571) in GitLab 18.9.
 - Role prerequisites [applied](https://gitlab.com/gitlab-org/gitlab/-/work_items/591460) to saved view creators in GitLab 19.6.
@@ -133,7 +133,7 @@ To delete a saved view:
 ## Change the view mode
 
 - Tier: Premium, Ultimate
-- Offering: GitLab.com, GitLab Self-Managed
+- Offering: GitLab.com, GitLab Self-Managed, GitLab Dedicated
 
 > [!flag]
 > The availability of this feature is controlled by feature flags.

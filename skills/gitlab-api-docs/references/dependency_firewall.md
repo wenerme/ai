@@ -189,7 +189,7 @@ This endpoint can also return the following status codes:
 | `403` | None | The authenticated user does not have at least the Reporter role for the project, or the request used a CI/CD job token for any project other than the one its job runs in. |
 | `404` | None | The project does not exist, the authenticated user has no access to it, or the `dependency_firewall_access` feature flag is disabled. |
 | `422` | `dependency_firewall_not_enforced` | The Dependency Firewall is not enabled for the project. |
-| `429` | None | The rate limit for this endpoint was exceeded. The limit is scoped to the combination of project and user. |
+| `429` | None | The rate limit for this endpoint was exceeded. Each pipeline has a limit of 5,000 evaluations each minute. Requests without a CI/CD job token are limited for each user in the project. The `RateLimit-Name` response header names the limit, and the `Retry-After` header gives the seconds to wait. |
 | `503` | `dependency_firewall_evaluation_failed` | A package metadata lookup did not complete. Block the fetch. |
 
 Example request:

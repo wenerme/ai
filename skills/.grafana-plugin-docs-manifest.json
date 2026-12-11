@@ -2476,8 +2476,8 @@
   },
   "grafana-workflows-app/index.md": {
     "url": "https://grafana.com/docs/plugins/grafana-workflows-app.md",
-    "size": 2296,
-    "updatedAt": "2026-10-28T00:54:32.364Z"
+    "size": 2281,
+    "updatedAt": "2026-12-11T14:58:16.585Z"
   },
   "grafana-x-ray-datasource/alerting.md": {
     "url": "https://grafana.com/docs/plugins/grafana-x-ray-datasource/latest/alerting.md",

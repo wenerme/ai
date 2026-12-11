@@ -1136,6 +1136,22 @@ Lists managed agent sessions using ID-based pagination and the requested sort or
 
       - `"daybreak_red"`
 
+  - `expires_after: optional object { anchor, minutes }  or null`
+
+    Inactivity timeout, or null if the session does not expire.
+
+    - `anchor: "last_active_at" (default: "last_active_at")`
+
+      Session timestamp from which to measure inactivity.
+
+      - `"last_active_at"`
+
+    - `minutes: integer`
+
+      Minutes of inactivity before the session expires.
+
+      `format: int64`, `minimum: 1`, `maximum: 43200`
+
   - `prompt_cache_options: optional object { ttl }  or null`
 
     Default prompt cache lifetime for turns in this session, when configured.
@@ -1275,6 +1291,10 @@ curl https://api.openai.com/v1/agents/sessions \
       ],
       "access_programs": {
         "cyber": "standard"
+      },
+      "expires_after": {
+        "anchor": "last_active_at",
+        "minutes": 1
       },
       "prompt_cache_options": {
         "ttl": "30m"

@@ -8,8 +8,13 @@
 
 AI workflows often send the same tool schemas, instructions, documents, or history on every request. Implicit context caching reuses matching prompt prefixes with no setup calls or storage fees. Cached input tokens cost 95% less on Gemini 4 models and up to 90% less on Gemini 3 and 2.5 models.
 
+{% callout type="warning" %}
+  Starting January 12, 2027, cache writes on all Gemini 4 models cost 1.25x your service tier's base input rate. In exchange, prompt caching becomes more predictable with a default minimum 5-minute TTL for the 95% read discount (0.05x). You can opt out of cache writes ahead of time. See [Upcoming Gemini 4 caching and pricing changes](/docs/caching#gemini-4-caching-pricing-changes).
+
+{% /callout %}
+
 {% callout type="note" %}
-  The Interactions API and all Gemini 4 models support implicit caching only. To create explicit caches on Gemini 3 or Gemini 2.5 models, use the [GenerateContent API](/docs/caching?generate-content=true#explicit-caching).
+  All Gemini 4 models support implicit caching only. For explicit caching on older models, see [Explicit caching](/docs/caching?generate-content=true#explicit-caching).
 
 {% /callout %}
 
@@ -140,7 +145,7 @@ To confirm that implicit caching is active and discounting your input tokens, ch
 
 ## Implicit caching  {% id="implicit-caching" %}
 
-Implicit caching is enabled by default on all Gemini 2.5 and newer models. When a request matches a cached prefix above the model's token floor, the API bills those tokens at the cached input rate. You pay no storage fees and no cache-write surcharges.
+Implicit caching is enabled by default on all Gemini 2.5 and newer models. When a request matches a cached prefix above the model's token floor, the API bills those tokens at the cached input rate. You pay no storage fees. Cache writes have no surcharge today. Starting January 12, 2027, cache writes on all Gemini 4 models cost 1.25x your service tier's base input rate (see [Upcoming Gemini 4 caching and pricing changes](/docs/caching#gemini-4-caching-pricing-changes)).
 
 | Model | Minimum input tokens | Cache discount | Storage fee |
 | :--- | :--- | :--- | :--- |
@@ -166,6 +171,92 @@ Durable cache data uses Google default encryption, remains isolated to your proj
   On the Interactions API, setting `store=False` opts out of server-side conversation storage while still using implicit caching, including durable storage on Gemini 4 models.
 
 {% /callout %}
+
+## Upcoming Gemini 4 caching and pricing changes  {% id="gemini-4-caching-pricing-changes" %}
+
+Starting January 12, 2027, prompt caching behavior and pricing will update for all Gemini 4 models on the Gemini API.
+
+### What changes on January 12, 2027  {% id="caching-changes-jan-2027" %}
+
+* More predictable cache discounts: Once context is written to the cache, it stays eligible for the 95% read discount for a default minimum window (TTL) of 5 minutes. This improves cache-hit predictability for workloads that repeat prefixes, such as agent loops.
+* Paid cache writes: Tokens written to the cache are billed at 1.25x your service tier's base input rate. You can turn off cache writes on any request.
+
+### What stays the same  {% id="caching-unchanged-jan-2027" %}
+
+* Automatic caching: Caching stays enabled by default. Without any request changes, eligible context is written to the cache with a 5-minute TTL at the 1.25x write rate.
+* Cache read pricing: Cached reads remain at a 95% discount (0.05x of your service tier's base input rate).
+* Gemini 3 and earlier models: Caching behavior and pricing do not change for Gemini 3 or earlier models.
+* Batch API: Batch jobs are not part of this change and continue to use free implicit caching with no cache-write charges for now. Batch API support for the updated caching model will follow in a future update.
+
+### Billing impact by workload  {% id="caching-billing-impact" %}
+
+* Workloads that reuse prefixes across turns, such as chats, coding assistants, and agent loops, continue to get the 95% discount on cached reads as the cache lifetime refreshes.
+* Single-turn or unique-prompt workloads that rarely repeat context will pay 1.25x on cacheable input tokens starting January 12, 2027, unless you turn off cache writes.
+
+### Opt out of cache writes  {% id="opt-out-cache-writes" %}
+
+For workloads that do not benefit from caching, disable new cache writes on a request to pay your service tier's base input rate (1.0x) instead of 1.25x. Opting out disables new cache writes for that turn while still allowing cached-read lookups for prefixes already in the cache.
+
+You can add `cache_control` to your requests ahead of time. It takes effect when paid cache writes begin on January 12, 2027.
+
+On the Interactions API, `cache_control` is input-only and is not stored or inherited across `previous_interaction_id` turns. Pass it on every turn where you want to disable cache writes.
+
+{% tabs %}
+  {% tab label="Python" %}
+  ```python
+  from google import genai
+  
+  client = genai.Client()
+  
+  # Disable new cache writes for this turn.
+  interaction = client.interactions.create(
+      model="gemini-4-neon",
+      input="Summarize this unique document: ...",
+      cache_control={"mode": "off"},
+  )
+  
+  print(interaction.output_text)
+  ```
+
+  {% /tab %}
+
+  {% tab label="JavaScript" %}
+  ```javascript
+  import { GoogleGenAI } from "@google/genai";
+  
+  const ai = new GoogleGenAI({});
+  
+  async function main() {
+    // Disable new cache writes for this turn.
+    const interaction = await ai.interactions.create({
+      model: "gemini-4-neon",
+      input: "Summarize this unique document: ...",
+      cache_control: { mode: "off" },
+    });
+  
+    console.log(interaction.output_text);
+  }
+  
+  await main();
+  ```
+
+  {% /tab %}
+
+  {% tab label="REST" %}
+  ```bash
+  curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+    -H "x-goog-api-key: $GEMINI_API_KEY" \
+    -H "Content-Type: application/json" \
+    -d '{
+      "model": "gemini-4-neon",
+      "input": "Summarize this unique document: ...",
+      "cache_control": { "mode": "off" }
+    }'
+  ```
+
+  {% /tab %}
+
+{% /tabs %}
 
 ## Prompt-prefix engineering for Gemini 4  {% id="prompt-prefix-engineering" %}
 

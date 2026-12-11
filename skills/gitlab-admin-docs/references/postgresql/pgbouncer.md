@@ -159,7 +159,7 @@ sudo gitlab-ctl pgb-console
 
 To get some basic information about the instance:
 
-```shell
+```plaintext
 pgbouncer=# show databases; show clients; show servers;
         name         |   host    | port |      database       | force_user | pool_size | reserve_pool | pool_mode | max_connections | current_connections
 ---------------------+-----------+------+---------------------+------------+-----------+--------------+-----------+-----------------+---------------------

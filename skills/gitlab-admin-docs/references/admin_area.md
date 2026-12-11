@@ -30,7 +30,7 @@ If the GitLab instance uses Admin Mode, you must
 To administer all projects in the GitLab instance:
 
 1. In the upper-right corner, select **Admin**.
-1. In the left sidebar, select **Overview** > **Projects**. The page shows each project's:
+1. In the left sidebar, select **Instance overview** > **Projects**. The page shows each project's:
 
    - Name
    - Description
@@ -71,7 +71,7 @@ To administer all projects in the GitLab instance:
 To edit a project's name or description from the **Admin** area's Projects page:
 
 1. In the upper-right corner, select **Admin**.
-1. In the left sidebar, select **Overview** > **Projects**.
+1. In the left sidebar, select **Instance overview** > **Projects**.
 1. Find the project you want to edit and select **Actions** () > **Edit**.
 1. Edit the **Project name** or **Project description**.
 1. Select **Save Changes**.
@@ -81,7 +81,7 @@ To edit a project's name or description from the **Admin** area's Projects page:
 To delete a project:
 
 1. In the upper-right corner, select **Admin**.
-1. In the left sidebar, select **Overview** > **Projects**.
+1. In the left sidebar, select **Instance overview** > **Projects**.
 1. Find the project you want to delete and select **Actions** () > **Delete**.
 1. On the confirmation dialog, select **Yes, delete project**.
 
@@ -101,7 +101,7 @@ The **Admin** area's Users page shows this information for each user:
 To administer all users from the **Admin** area's Users page:
 
 1. In the upper-right corner, select **Admin**.
-1. In the left sidebar, select **Overview** > **Users**.
+1. In the left sidebar, select **Instance overview** > **Users**.
 1. Optional. To change the sort order, which defaults to user name:
 
    1. Select the sort dropdown list.
@@ -124,7 +124,7 @@ To edit a user, find the user's row and select **Edit**.
 To delete the user, or delete the user and their contributions, from the **Admin** area's Users page:
 
 1. In the upper-right corner, select **Admin**.
-1. In the left sidebar, select **Overview** > **Users**.
+1. In the left sidebar, select **Instance overview** > **Users**.
 1. Find the user you want to delete. In the row, select **User administration**
    (), then select the desired option.
 
@@ -137,7 +137,7 @@ To impersonate a user:
 
 - Through the UI:
   1. In the upper-right corner, select **Admin**.
-  1. In the left sidebar, select **Overview** > **Users**.
+  1. In the left sidebar, select **Instance overview** > **Users**.
   1. From the list of users, select a user.
   1. In the upper right, select **Impersonate**.
   1. To stop impersonating, in the upper-right corner, select **Stop impersonating** ().
@@ -158,7 +158,7 @@ SCIM-related issues and confirm the identities being used for an account.
 To do this:
 
 1. In the upper-right corner, select **Admin**.
-1. In the left sidebar, select **Overview** > **Users**.
+1. In the left sidebar, select **Instance overview** > **Users**.
 1. From the list of users, select a user.
 1. Select **Identities**.
 
@@ -182,7 +182,7 @@ in groups and projects. It includes this data, and is limited to the first 100,0
 To export user permissions for all active users in your GitLab instance:
 
 1. In the upper-right corner, select **Admin**.
-1. In the left sidebar, select **Overview** > **Users**.
+1. In the left sidebar, select **Instance overview** > **Users**.
 1. In the upper right, select **Export permissions as CSV** ().
 
 ### Users statistics
@@ -201,7 +201,7 @@ GitLab billing is based on the number of [billable users](../subscriptions/manag
 To add email addresses to user accounts manually:
 
 1. In the upper-right corner, select **Admin**.
-1. In the left sidebar, select **Overview** > **Users**.
+1. In the left sidebar, select **Instance overview** > **Users**.
 1. Locate the user and select them.
 1. Select **Edit**.
 1. In **Email**, enter the new email address. This adds the new email address to the
@@ -220,7 +220,7 @@ create subgroups and collaborate in existing organizational structures.
 To prevent a user from creating top-level groups:
 
 1. In the upper-right corner, select **Admin**.
-1. In the left sidebar, select **Overview** > **Users**.
+1. In the left sidebar, select **Instance overview** > **Users**.
 1. Locate the user and select them.
 1. Select **Edit**.
 1. Clear the **Can create top-level group** checkbox.
@@ -242,7 +242,7 @@ After you turn off this setting:
 To administer all groups in the GitLab instance:
 
 1. In the upper-right corner, select **Admin**.
-1. In the left sidebar, select **Overview** > **Groups**. The page shows each group's:
+1. In the left sidebar, select **Instance overview** > **Groups**. The page shows each group's:
 
    - Name
    - Description
@@ -275,7 +275,7 @@ To administer all groups in the GitLab instance:
 To edit a group's name or description from the **Admin** area's Groups page:
 
 1. In the upper-right corner, select **Admin**.
-1. In the left sidebar, select **Overview** > **Groups**.
+1. In the left sidebar, select **Instance overview** > **Groups**.
 1. Find the group you want to edit and select **Actions** () > **Edit**.
 1. Edit the **Group name** or **Group description**.
 1. Select **Save Changes**.
@@ -285,7 +285,7 @@ To edit a group's name or description from the **Admin** area's Groups page:
 To delete a group:
 
 1. In the upper-right corner, select **Admin**.
-1. In the left sidebar, select **Overview** > **Groups**.
+1. In the left sidebar, select **Instance overview** > **Groups**.
 1. Find the group you want to delete and select **Actions** () > **Delete**.
 1. On the confirmation dialog, select **Confirm**.
 
@@ -300,14 +300,14 @@ Categorize and find similar projects with [topics](../user/project/project_topic
 To view all topics in the GitLab instance:
 
 1. In the upper-right corner, select **Admin**.
-1. In the left sidebar, select **Overview** > **Topics**.
+1. In the left sidebar, select **Instance overview** > **Topics**.
 
 For each topic, the page displays its name and the number of projects labeled with the topic.
 
 ### Search for topics
 
 1. In the upper-right corner, select **Admin**.
-1. In the left sidebar, select **Overview** > **Topics**.
+1. In the left sidebar, select **Instance overview** > **Topics**.
 1. In the search box, enter your search criteria.
    The topic search is case-insensitive and applies partial matching.
 
@@ -316,7 +316,7 @@ For each topic, the page displays its name and the number of projects labeled wi
 To create a topic:
 
 1. In the upper-right corner, select **Admin**.
-1. In the left sidebar, select **Overview** > **Topics**.
+1. In the left sidebar, select **Instance overview** > **Topics**.
 1. Select **New topic**.
 1. Enter the **Topic slug (name)** and **Topic title**.
 1. Optional. Enter a **Description** and add a **Topic avatar**.
@@ -334,7 +334,7 @@ You can edit a topic's name, title, description, and avatar at any time.
 To edit a topic:
 
 1. In the upper-right corner, select **Admin**.
-1. In the left sidebar, select **Overview** > **Topics**.
+1. In the left sidebar, select **Instance overview** > **Topics**.
 1. Select **Edit** in that topic's row.
 1. Edit the topic slug (name), title, description, or avatar.
 1. Select **Save changes**.
@@ -345,7 +345,7 @@ If you no longer need a topic, you can permanently remove it.
 To remove a topic:
 
 1. In the upper-right corner, select **Admin**.
-1. In the left sidebar, select **Overview** > **Topics**.
+1. In the left sidebar, select **Instance overview** > **Topics**.
 1. To remove a topic, select **Remove** in that topic's row.
 
 ### Merge topics
@@ -357,7 +357,7 @@ After a merged topic is deleted, you cannot restore it.
 To merge topics:
 
 1. In the upper-right corner, select **Admin**.
-1. In the left sidebar, select **Overview** > **Topics**.
+1. In the left sidebar, select **Instance overview** > **Topics**.
 1. Select **Merge topics**.
 1. From the **Source topic** dropdown list, select the topic you want to merge and remove.
 1. From the **Target topic** dropdown list, select the topic you want to merge the source topic into.
@@ -371,7 +371,7 @@ page. For more details, see [Gitaly](gitaly/_index.md).
 To access the **Gitaly servers** page:
 
 1. In the upper-right corner, select **Admin**.
-1. In the left sidebar, select **Overview** > **Gitaly servers**.
+1. In the left sidebar, select **Instance overview** > **Gitaly servers**.
 
 The page includes this information about each Gitaly server:
 
@@ -404,7 +404,7 @@ they were last updated. Each project shows:
 To administer all organizations in the GitLab instance from this page:
 
 1. In the upper-right corner, select **Admin**.
-1. In the left sidebar, select **Overview** > **Organizations**.
+1. In the left sidebar, select **Instance overview** > **Organizations**.
 
 ## CI/CD section
 

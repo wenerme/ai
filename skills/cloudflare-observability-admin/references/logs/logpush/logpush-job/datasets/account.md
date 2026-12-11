@@ -50,6 +50,7 @@ image: https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/accou
 - [WebSocket Analytics](https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/account/websocket_analytics/)
 - [Workers Trace Events](https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/account/workers_trace_events/)
 - [Zero Trust Network Session Logs](https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/account/zero_trust_network_sessions/)
+- [Zero Trust Risk Events](https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/account/zero_trust_risk_events/)
 
 Was this helpful?
 

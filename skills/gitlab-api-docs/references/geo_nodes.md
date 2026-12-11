@@ -46,7 +46,6 @@ curl --request POST \
 | `selective_sync_shards`     | array   | no       | The repository storage for the projects synced if `selective_sync_type` == `shards`. |
 | `selective_sync_namespace_ids` | array | no      | The IDs of groups that should be synced, if `selective_sync_type` == `namespaces`. |
 | `minimum_reverification_interval` | integer | no | The interval (in days) in which the repository verification is valid. Once expired, it is reverified. This has no effect when set on a secondary node. |
-| `blob_download_timeout`           | integer | no       | The timeout (in seconds) for blob replication. Defaults to 28800. Maximum is 86400. |
 
 Example response:
 
@@ -217,7 +216,6 @@ PUT /geo_nodes/:id
 | `selective_sync_shards`     | array   | no      | The repository storage for the projects synced if `selective_sync_type` == `shards`. |
 | `selective_sync_namespace_ids` | array | no      | The IDs of groups that should be synced, if `selective_sync_type` == `namespaces`. |
 | `minimum_reverification_interval` | integer | no      | The interval (in days) in which the repository verification is valid. Once expired, it is reverified. This has no effect when set on a secondary node. |
-| `blob_download_timeout`           | integer | no      | The timeout (in seconds) for blob replication. Defaults to 28800. Maximum is 86400. |
 
 Example response:
 

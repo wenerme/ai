@@ -5563,7 +5563,7 @@ curl "https://api.openai.com/v1/agents/$AGENT_ID" \
 
 ### Agent Session
 
-- `AgentSession object { id, agent, created_at, 13 more }`
+- `AgentSession object { id, agent, created_at, 14 more }`
 
   A Managed Agents session.
 
@@ -6654,6 +6654,22 @@ curl "https://api.openai.com/v1/agents/$AGENT_ID" \
       - `"daybreak_blue"`
 
       - `"daybreak_red"`
+
+  - `expires_after: optional object { anchor, minutes }  or null`
+
+    Inactivity timeout, or null if the session does not expire.
+
+    - `anchor: "last_active_at" (default: "last_active_at")`
+
+      Session timestamp from which to measure inactivity.
+
+      - `"last_active_at"`
+
+    - `minutes: integer`
+
+      Minutes of inactivity before the session expires.
+
+      `format: int64`, `minimum: 1`, `maximum: 43200`
 
   - `prompt_cache_options: optional object { ttl }  or null`
 
@@ -7853,6 +7869,22 @@ curl "https://api.openai.com/v1/agents/$AGENT_ID" \
 
         - `"daybreak_red"`
 
+    - `expires_after: optional object { anchor, minutes }  or null`
+
+      Inactivity timeout, or null if the session does not expire.
+
+      - `anchor: "last_active_at" (default: "last_active_at")`
+
+        Session timestamp from which to measure inactivity.
+
+        - `"last_active_at"`
+
+      - `minutes: integer`
+
+        Minutes of inactivity before the session expires.
+
+        `format: int64`, `minimum: 1`, `maximum: 43200`
+
     - `prompt_cache_options: optional object { ttl }  or null`
 
       Default prompt cache lifetime for turns in this session, when configured.
@@ -8987,6 +9019,22 @@ curl "https://api.openai.com/v1/agents/$AGENT_ID" \
 
         - `"daybreak_red"`
 
+    - `expires_after: optional object { anchor, minutes }  or null`
+
+      Inactivity timeout, or null if the session does not expire.
+
+      - `anchor: "last_active_at" (default: "last_active_at")`
+
+        Session timestamp from which to measure inactivity.
+
+        - `"last_active_at"`
+
+      - `minutes: integer`
+
+        Minutes of inactivity before the session expires.
+
+        `format: int64`, `minimum: 1`, `maximum: 43200`
+
     - `prompt_cache_options: optional object { ttl }  or null`
 
       Default prompt cache lifetime for turns in this session, when configured.
@@ -9961,7 +10009,7 @@ curl "https://api.openai.com/v1/agents/$AGENT_ID" \
 
 ### Agent Session Event
 
-- `AgentSessionEvent = AgentSessionErrorEvent or AgentSessionEnvironmentReadyEvent or AgentSessionEnvironmentSuspendedEvent or 31 more`
+- `AgentSessionEvent = AgentSessionErrorEvent or AgentSessionEnvironmentReadyEvent or AgentSessionEnvironmentSuspendedEvent or 32 more`
 
   An event emitted by a Managed Agents session.
 
@@ -11400,6 +11448,22 @@ curl "https://api.openai.com/v1/agents/$AGENT_ID" \
           - `"daybreak_blue"`
 
           - `"daybreak_red"`
+
+      - `expires_after: optional object { anchor, minutes }  or null`
+
+        Inactivity timeout, or null if the session does not expire.
+
+        - `anchor: "last_active_at" (default: "last_active_at")`
+
+          Session timestamp from which to measure inactivity.
+
+          - `"last_active_at"`
+
+        - `minutes: integer`
+
+          Minutes of inactivity before the session expires.
+
+          `format: int64`, `minimum: 1`, `maximum: 43200`
 
       - `prompt_cache_options: optional object { ttl }  or null`
 
@@ -12916,6 +12980,32 @@ curl "https://api.openai.com/v1/agents/$AGENT_ID" \
       The type of the object. Always `agent.session.turn.item.added`.
 
       - `"agent.session.turn.item.added"`
+
+    - `obfuscation: optional string`
+
+      Random alphanumeric padding. Present when stream obfuscation is enabled.
+
+      `minLength: 0`
+
+  - `AgentSessionExpired object { event_id, session, type, obfuscation }`
+
+    Emitted before the stream closes when the session expires.
+
+    - `event_id: string`
+
+      The unique ID of the event.
+
+      `minLength: 0`
+
+    - `session: AgentSession`
+
+      The final session snapshot.
+
+    - `type: "agent.session.expired" (default: "agent.session.expired")`
+
+      The type of the object. Always `agent.session.expired`.
+
+      - `"agent.session.expired"`
 
     - `obfuscation: optional string`
 
@@ -15225,6 +15315,22 @@ curl "https://api.openai.com/v1/agents/$AGENT_ID" \
 
         - `"daybreak_red"`
 
+    - `expires_after: optional object { anchor, minutes }  or null`
+
+      Inactivity timeout, or null if the session does not expire.
+
+      - `anchor: "last_active_at" (default: "last_active_at")`
+
+        Session timestamp from which to measure inactivity.
+
+        - `"last_active_at"`
+
+      - `minutes: integer`
+
+        Minutes of inactivity before the session expires.
+
+        `format: int64`, `minimum: 1`, `maximum: 43200`
+
     - `prompt_cache_options: optional object { ttl }  or null`
 
       Default prompt cache lifetime for turns in this session, when configured.
@@ -16359,6 +16465,22 @@ curl "https://api.openai.com/v1/agents/$AGENT_ID" \
 
         - `"daybreak_red"`
 
+    - `expires_after: optional object { anchor, minutes }  or null`
+
+      Inactivity timeout, or null if the session does not expire.
+
+      - `anchor: "last_active_at" (default: "last_active_at")`
+
+        Session timestamp from which to measure inactivity.
+
+        - `"last_active_at"`
+
+      - `minutes: integer`
+
+        Minutes of inactivity before the session expires.
+
+        `format: int64`, `minimum: 1`, `maximum: 43200`
+
     - `prompt_cache_options: optional object { ttl }  or null`
 
       Default prompt cache lifetime for turns in this session, when configured.
@@ -17492,6 +17614,22 @@ curl "https://api.openai.com/v1/agents/$AGENT_ID" \
         - `"daybreak_blue"`
 
         - `"daybreak_red"`
+
+    - `expires_after: optional object { anchor, minutes }  or null`
+
+      Inactivity timeout, or null if the session does not expire.
+
+      - `anchor: "last_active_at" (default: "last_active_at")`
+
+        Session timestamp from which to measure inactivity.
+
+        - `"last_active_at"`
+
+      - `minutes: integer`
+
+        Minutes of inactivity before the session expires.
+
+        `format: int64`, `minimum: 1`, `maximum: 43200`
 
     - `prompt_cache_options: optional object { ttl }  or null`
 
@@ -20150,6 +20288,22 @@ curl "https://api.openai.com/v1/agents/$AGENT_ID" \
         - `"daybreak_blue"`
 
         - `"daybreak_red"`
+
+    - `expires_after: optional object { anchor, minutes }  or null`
+
+      Inactivity timeout, or null if the session does not expire.
+
+      - `anchor: "last_active_at" (default: "last_active_at")`
+
+        Session timestamp from which to measure inactivity.
+
+        - `"last_active_at"`
+
+      - `minutes: integer`
+
+        Minutes of inactivity before the session expires.
+
+        `format: int64`, `minimum: 1`, `maximum: 43200`
 
     - `prompt_cache_options: optional object { ttl }  or null`
 
@@ -52787,6 +52941,22 @@ List sessions enrolled in a history store.
 
       - `"daybreak_red"`
 
+  - `expires_after: optional object { anchor, minutes }  or null`
+
+    Inactivity timeout, or null if the session does not expire.
+
+    - `anchor: "last_active_at" (default: "last_active_at")`
+
+      Session timestamp from which to measure inactivity.
+
+      - `"last_active_at"`
+
+    - `minutes: integer`
+
+      Minutes of inactivity before the session expires.
+
+      `format: int64`, `minimum: 1`, `maximum: 43200`
+
   - `prompt_cache_options: optional object { ttl }  or null`
 
     Default prompt cache lifetime for turns in this session, when configured.
@@ -52918,6 +53088,10 @@ curl https://api.openai.com/v1/agents/history_stores/$STORE_ID/sessions \
       ],
       "access_programs": {
         "cyber": "standard"
+      },
+      "expires_after": {
+        "anchor": "last_active_at",
+        "minutes": 1
       },
       "prompt_cache_options": {
         "ttl": "30m"
@@ -54457,6 +54631,22 @@ Content type: `application/json`
 
   `minLength: 0`, `maxLength: 64`
 
+- `expires_after: optional object { anchor, minutes }  or null`
+
+  Inactivity timeout. Send null to disable expiration. If session expiration is unavailable, omit this field. Even null is rejected.
+
+  - `anchor: "last_active_at" (default: "last_active_at")`
+
+    Session timestamp from which to measure inactivity.
+
+    - `"last_active_at"`
+
+  - `minutes: integer`
+
+    Minutes of inactivity before the session expires.
+
+    `format: int64`, `minimum: 1`, `maximum: 43200`
+
 - `input: optional string or array of SessionMessageParamUser { content, role, type }  or SessionMessageParamDeveloper { content, role, type }  or SessionMessageParamAssistant { content, role, phase, type }  or 2 more or null`
 
   Initial input to submit when the session is created. A string is shorthand for a single user message. Required when `environment.type` is `none`, or when `stream` is `true` for an environment that is not `self_hosted`; optional for self-hosted and non-streaming execution environments.
@@ -54721,7 +54911,7 @@ Content type: `application/json`
 
 ### Returns
 
-- `AgentSession object { id, agent, created_at, 13 more }`
+- `AgentSession object { id, agent, created_at, 14 more }`
 
   A Managed Agents session.
 
@@ -55813,6 +56003,22 @@ Content type: `application/json`
 
       - `"daybreak_red"`
 
+  - `expires_after: optional object { anchor, minutes }  or null`
+
+    Inactivity timeout, or null if the session does not expire.
+
+    - `anchor: "last_active_at" (default: "last_active_at")`
+
+      Session timestamp from which to measure inactivity.
+
+      - `"last_active_at"`
+
+    - `minutes: integer`
+
+      Minutes of inactivity before the session expires.
+
+      `format: int64`, `minimum: 1`, `maximum: 43200`
+
   - `prompt_cache_options: optional object { ttl }  or null`
 
     Default prompt cache lifetime for turns in this session, when configured.
@@ -55934,6 +56140,10 @@ curl https://api.openai.com/v1/agents/sessions \
   ],
   "access_programs": {
     "cyber": "standard"
+  },
+  "expires_after": {
+    "anchor": "last_active_at",
+    "minutes": 1
   },
   "prompt_cache_options": {
     "ttl": "30m"
@@ -57135,6 +57345,22 @@ Lists managed agent sessions using ID-based pagination and the requested sort or
 
       - `"daybreak_red"`
 
+  - `expires_after: optional object { anchor, minutes }  or null`
+
+    Inactivity timeout, or null if the session does not expire.
+
+    - `anchor: "last_active_at" (default: "last_active_at")`
+
+      Session timestamp from which to measure inactivity.
+
+      - `"last_active_at"`
+
+    - `minutes: integer`
+
+      Minutes of inactivity before the session expires.
+
+      `format: int64`, `minimum: 1`, `maximum: 43200`
+
   - `prompt_cache_options: optional object { ttl }  or null`
 
     Default prompt cache lifetime for turns in this session, when configured.
@@ -57275,6 +57501,10 @@ curl https://api.openai.com/v1/agents/sessions \
       "access_programs": {
         "cyber": "standard"
       },
+      "expires_after": {
+        "anchor": "last_active_at",
+        "minutes": 1
+      },
       "prompt_cache_options": {
         "ttl": "30m"
       },
@@ -57304,7 +57534,7 @@ Retrieves the current state of a managed agent session. See [managing sessions](
 
 ### Returns
 
-- `AgentSession object { id, agent, created_at, 13 more }`
+- `AgentSession object { id, agent, created_at, 14 more }`
 
   A Managed Agents session.
 
@@ -58396,6 +58626,22 @@ Retrieves the current state of a managed agent session. See [managing sessions](
 
       - `"daybreak_red"`
 
+  - `expires_after: optional object { anchor, minutes }  or null`
+
+    Inactivity timeout, or null if the session does not expire.
+
+    - `anchor: "last_active_at" (default: "last_active_at")`
+
+      Session timestamp from which to measure inactivity.
+
+      - `"last_active_at"`
+
+    - `minutes: integer`
+
+      Minutes of inactivity before the session expires.
+
+      `format: int64`, `minimum: 1`, `maximum: 43200`
+
   - `prompt_cache_options: optional object { ttl }  or null`
 
     Default prompt cache lifetime for turns in this session, when configured.
@@ -58511,6 +58757,10 @@ curl https://api.openai.com/v1/agents/sessions/$SESSION_ID \
   ],
   "access_programs": {
     "cyber": "standard"
+  },
+  "expires_after": {
+    "anchor": "last_active_at",
+    "minutes": 1
   },
   "prompt_cache_options": {
     "ttl": "30m"
@@ -58923,6 +59173,22 @@ Content type: `application/json`
 
         `minLength: 0`, `maxLength: 1048576`
 
+- `expires_after: optional object { anchor, minutes }  or null`
+
+  Inactivity timeout. Send null to disable expiration. If session expiration is unavailable, omit this field. Even null is rejected.
+
+  - `anchor: "last_active_at" (default: "last_active_at")`
+
+    Session timestamp from which to measure inactivity.
+
+    - `"last_active_at"`
+
+  - `minutes: integer`
+
+    Minutes of inactivity before the session expires.
+
+    `format: int64`, `minimum: 1`, `maximum: 43200`
+
 - `metadata: optional map[string] or null`
 
   Replaces all metadata. Omit to leave unchanged, or pass null or {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters.
@@ -58969,7 +59235,7 @@ Content type: `application/json`
 
 ### Returns
 
-- `AgentSession object { id, agent, created_at, 13 more }`
+- `AgentSession object { id, agent, created_at, 14 more }`
 
   A Managed Agents session.
 
@@ -60061,6 +60327,22 @@ Content type: `application/json`
 
       - `"daybreak_red"`
 
+  - `expires_after: optional object { anchor, minutes }  or null`
+
+    Inactivity timeout, or null if the session does not expire.
+
+    - `anchor: "last_active_at" (default: "last_active_at")`
+
+      Session timestamp from which to measure inactivity.
+
+      - `"last_active_at"`
+
+    - `minutes: integer`
+
+      Minutes of inactivity before the session expires.
+
+      `format: int64`, `minimum: 1`, `maximum: 43200`
+
   - `prompt_cache_options: optional object { ttl }  or null`
 
     Default prompt cache lifetime for turns in this session, when configured.
@@ -60177,6 +60459,10 @@ curl https://api.openai.com/v1/agents/sessions/$SESSION_ID \
   ],
   "access_programs": {
     "cyber": "standard"
+  },
+  "expires_after": {
+    "anchor": "last_active_at",
+    "minutes": 1
   },
   "prompt_cache_options": {
     "ttl": "30m"
@@ -60937,7 +61223,7 @@ Streams live events for an agent session. See [session events](/api/docs/guides/
 
 ### Returns
 
-- `AgentSessionEvent = AgentSessionErrorEvent or AgentSessionEnvironmentReadyEvent or AgentSessionEnvironmentSuspendedEvent or 31 more`
+- `AgentSessionEvent = AgentSessionErrorEvent or AgentSessionEnvironmentReadyEvent or AgentSessionEnvironmentSuspendedEvent or 32 more`
 
   An event emitted by a Managed Agents session.
 
@@ -62376,6 +62662,22 @@ Streams live events for an agent session. See [session events](/api/docs/guides/
           - `"daybreak_blue"`
 
           - `"daybreak_red"`
+
+      - `expires_after: optional object { anchor, minutes }  or null`
+
+        Inactivity timeout, or null if the session does not expire.
+
+        - `anchor: "last_active_at" (default: "last_active_at")`
+
+          Session timestamp from which to measure inactivity.
+
+          - `"last_active_at"`
+
+        - `minutes: integer`
+
+          Minutes of inactivity before the session expires.
+
+          `format: int64`, `minimum: 1`, `maximum: 43200`
 
       - `prompt_cache_options: optional object { ttl }  or null`
 
@@ -63892,6 +64194,32 @@ Streams live events for an agent session. See [session events](/api/docs/guides/
       The type of the object. Always `agent.session.turn.item.added`.
 
       - `"agent.session.turn.item.added"`
+
+    - `obfuscation: optional string`
+
+      Random alphanumeric padding. Present when stream obfuscation is enabled.
+
+      `minLength: 0`
+
+  - `AgentSessionExpired object { event_id, session, type, obfuscation }`
+
+    Emitted before the stream closes when the session expires.
+
+    - `event_id: string`
+
+      The unique ID of the event.
+
+      `minLength: 0`
+
+    - `session: AgentSession`
+
+      The final session snapshot.
+
+    - `type: "agent.session.expired" (default: "agent.session.expired")`
+
+      The type of the object. Always `agent.session.expired`.
+
+      - `"agent.session.expired"`
 
     - `obfuscation: optional string`
 

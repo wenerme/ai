@@ -48,7 +48,10 @@ To view the security dashboard for a project, a group, or an organization, you m
 - Organization security dashboard [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/245508) in GitLab 19.3 [with a feature flag](../../../administration/feature_flags/_index.md) named `organization_security_dashboard`. Disabled by default.
 - Organization security dashboard [enabled by default](https://gitlab.com/gitlab-org/gitlab/-/work_items/605923) in GitLab 19.6.
 
-The security dashboard shows filterable charts and panels built with data from vulnerabilities detected in the default branch. Charts and panels include only open (needs triage or confirmed status) vulnerabilities and exclude those that are no longer detected.
+The security dashboard shows filterable charts and panels built with data from vulnerabilities detected in the default branch.
+Most charts and panels include only open (needs triage or confirmed status) vulnerabilities and exclude those that are no longer detected.
+The [MTTR over time](#mttr-over-time), [Resolution breakdown](#resolution-breakdown), and
+[SAST triage and remediation funnel](#sast-triage-and-remediation-funnel) charts include vulnerabilities that are no longer open.
 
 You can view a security dashboard for a project, a group, or an organization. Each dashboard provides a unique viewpoint into your security posture.
 
@@ -61,6 +64,7 @@ All three dashboards include:
   - [Vulnerabilities by age](#vulnerabilities-by-age)
   - [Top 10 CWEs](#top-10-cwes)
   - [MTTR over time](#mttr-over-time)
+  - [Resolution breakdown](#resolution-breakdown)
 - [Filter the entire dashboard](#filter-the-entire-dashboard)
 
 The [SAST triage and remediation funnel](#sast-triage-and-remediation-funnel) chart and the [Export as PDF](#export-as-pdf) option are available only on project and group dashboards.
@@ -85,9 +89,14 @@ The project security dashboard shows vulnerabilities detected in the project's d
 - The [**Vulnerabilities by age**](#vulnerabilities-by-age) chart, which groups open vulnerabilities by age buckets.
 - The [**Top 10 CWEs**](#top-10-cwes) chart, which shows the 10 most common CWEs.
 - The [**MTTR over time**](#mttr-over-time) chart, which shows the weekly mean time to remediation.
+- The [](#resolution-breakdown) chart, which shows resolved vulnerabilities by source.
 - The [**SAST triage and remediation funnel**](#sast-triage-and-remediation-funnel) chart, which shows how critical and high SAST vulnerabilities progress from detection to fix, including the stages handled by GitLab Duo.
 
-Open vulnerabilities are those with Needs triage or Confirmed status. Closed vulnerabilities with Dismissed or Resolved status are not included in these charts.
+Open vulnerabilities are those with Needs triage or Confirmed status.
+These charts show only open vulnerabilities, except for the following:
+
+- MTTR over time and Resolution breakdown, which show only resolved vulnerabilities and exclude dismissed ones.
+- SAST triage and remediation funnel, which counts SAST vulnerabilities detected in the time period, whatever their status.
 
 [Project security dashboard]
 
@@ -103,6 +112,7 @@ supplies the following:
 - The [**Vulnerabilities by age**](#vulnerabilities-by-age) chart, which groups open vulnerabilities by age buckets.
 - The [**Top 10 CWEs**](#top-10-cwes) chart, which shows the 10 most common CWEs.
 - The [**MTTR over time**](#mttr-over-time) chart, which shows the weekly mean time to remediation.
+- The [](#resolution-breakdown) chart, which shows resolved vulnerabilities by source.
 - The [**SAST triage and remediation funnel**](#sast-triage-and-remediation-funnel) chart, which shows how critical and high SAST vulnerabilities progress from detection to fix, including the stages handled by GitLab Duo.
 
 ### Organization security dashboard
@@ -123,6 +133,7 @@ branches of all projects in the organization. The dashboard includes:
 - [Vulnerabilities by age](#vulnerabilities-by-age): A chart that groups open vulnerabilities by age.
 - [Top 10 CWEs](#top-10-cwes): A chart that shows the 10 most common CWEs.
 - [MTTR over time](#mttr-over-time): A chart that shows the weekly mean time to remediation.
+- [Resolution breakdown](#resolution-breakdown): A chart that shows resolved vulnerabilities by source.
 
 > [!note]
 > The [SAST triage and remediation funnel](#sast-triage-and-remediation-funnel) chart and the
@@ -270,6 +281,36 @@ To view details:
    - **Report type**: One line for each report type, like SAST, DAST, dependency scanning, and others.
 
 [MTTR over time chart with a weekly MTTR line and a bar for the number of remediated vulnerabilities]
+
+#### Resolution breakdown
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268526) in GitLab 19.6 [with a feature flag](../../../administration/feature_flags/_index.md) named `security_dashboard_resolved_by_source_chart`. Disabled by default.
+- [Enabled on GitLab.com, GitLab Self-Managed, and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278558) in GitLab 19.7.
+
+> [!flag]
+> The availability of this feature is controlled by a feature flag. For more information, see the history.
+
+The  chart is available on project, group, and organization dashboards.
+It shows how many vulnerabilities were resolved over a 30, 60, or 90-day period, grouped by source.
+The default range is 30 days.
+
+[Resolution breakdown chart showing the proportions of vulnerabilities resolved by AI and non-AI sources.]
+
+A vulnerability is resolved when its status is set to  or it is no longer detected.
+The chart excludes dismissed vulnerabilities.
+
+The sources are:
+
+- : A merged GitLab Duo Agent Platform merge request, such as one from
+  [Agentic SAST Vulnerability Resolution](../vulnerabilities/agentic_vulnerability_resolution.md),
+  is linked to the vulnerability.
+- : No merged GitLab Duo Agent Platform merge request is linked
+  to the vulnerability. Manual fixes, automatic dependency updates, and policy-driven resolutions are in this group.
+
+> [!note]
+> On GitLab Self-Managed and GitLab Dedicated, chart data might be unavailable after you upgrade to GitLab 19.7.
+> Until the `BackfillMergeRequestStatusesInVulnerabilities` [advanced search migration](../../../integration/advanced_search/elasticsearch.md#advanced-search-migrations) finishes,
+> the chart displays the message:
 
 #### SAST triage and remediation funnel
 

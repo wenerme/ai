@@ -37,7 +37,7 @@ To fix this issue:
    - On GitLab Self-Managed, select  >  and expand .
 1. Under , in the  list, clear the checkbox for each flow
    you want to turn on, and select .
-1. Select the same checkboxes again, and select .
+1. Go back to the GitLab Duo settings, select the same checkboxes, and select .
 1. Wait a few minutes for the setting to propagate across projects in the group.
 
 ## Error: `Your request was valid but Workflow failed to complete it`
@@ -94,7 +94,7 @@ To configure push rules for a project:
 
 1. Find the email address associated with the service account:
    1. In the upper-right corner, select **Admin**.
-   1. Select **Overview** > **Users** and search for the account associated with the flow.
+   1. In the left sidebar, select **Instance overview** > **Users** and search for the account associated with the flow.
       The account follows the pattern `duo-[flow-name]-[top-level-group-name]`.
    1. Locate the service account user and copy the email address.
 

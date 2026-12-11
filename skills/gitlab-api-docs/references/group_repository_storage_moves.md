@@ -67,6 +67,7 @@ Example response:
     "state": "scheduled",
     "source_storage_name": "default",
     "destination_storage_name": "storage2",
+    "error_message": null,
     "group": {
       "id": 283,
       "web_url": "https://gitlab.example.com/groups/testgroup",
@@ -111,6 +112,7 @@ Example response:
     "state": "scheduled",
     "source_storage_name": "default",
     "destination_storage_name": "storage2",
+    "error_message": null,
     "group": {
       "id": 283,
       "web_url": "https://gitlab.example.com/groups/testgroup",
@@ -151,6 +153,7 @@ Example response:
   "state": "scheduled",
   "source_storage_name": "default",
   "destination_storage_name": "storage2",
+  "error_message": null,
   "group": {
     "id": 283,
     "web_url": "https://gitlab.example.com/groups/testgroup",
@@ -191,6 +194,7 @@ Example response:
   "state": "scheduled",
   "source_storage_name": "default",
   "destination_storage_name": "storage2",
+  "error_message": null,
   "group": {
     "id": 283,
     "web_url": "https://gitlab.example.com/groups/testgroup",
@@ -236,6 +240,7 @@ Example response:
   "state": "scheduled",
   "source_storage_name": "default",
   "destination_storage_name": "storage2",
+  "error_message": null,
   "group": {
     "id": 283,
     "web_url": "https://gitlab.example.com/groups/testgroup",

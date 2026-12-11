@@ -494,6 +494,42 @@ To resolve this issue:
 
 For more information, see [configure Azure OpenAI](supported_llm_serving_platforms.md#configure-azure-openai).
 
+## Model rejects the `reasoning_content` property
+
+A reasoning model served through an OpenAI-compatible API might fail
+after the first tool call of a flow or agent.
+For example, Groq might return an error similar to the following:
+
+```plaintext
+BadRequestError: 'messages.1' : for 'role:assistant' the following must be satisfied[('messages.1' : property 'reasoning_content' is unsupported)]
+```
+
+The AI Gateway sends the reasoning from earlier responses
+back to the model in the `reasoning_content` property.
+Some APIs do not accept this property.
+For a model served through Groq, the `groq/` prefix stops the AI Gateway from sending the property.
+
+Prerequisites:
+
+- Administrator access.
+- GitLab 19.6 or later, with the [matching AI Gateway image](../../install/install_ai_gateway.md#upgrade-the-ai-gateway-docker-image).
+  Earlier versions send the property for every prefix.
+
+To resolve this issue for a model served through Groq:
+
+1. In the upper-right corner, select .
+1. In the left sidebar, select .
+1. Select  or
+   .
+1. Select the  tab.
+1. Next to the model, select the vertical ellipsis (),
+   then .
+1. For , replace the
+   `custom_openai/`, `openai/`, or `openai_like/` prefix with `groq/`.
+   For example, change `custom_openai/<model name>` to `groq/<model name>`.
+   Keep the same .
+1. Select .
+
 ## Feature not accessible or feature button not visible
 
 If a feature is not working or a feature button (for example, **`/troubleshoot`**) is not visible:

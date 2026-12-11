@@ -421,6 +421,7 @@ response attributes:
 | `diffs[].collapsed`      | boolean      | If `true`, file diffs are excluded but can be fetched on request. |
 | `diffs[].deleted_file`   | boolean      | If `true`, file has been removed. |
 | `diffs[].diff`           | string       | Diff content showing changes made to the file. |
+| `diffs[].generated_file` | boolean      | Always `null`. This endpoint does not check whether files are [marked as generated](../user/project/merge_requests/changes.md#collapse-generated-files). |
 | `diffs[].new_file`       | boolean      | If `true`, file has been added. |
 | `diffs[].new_path`       | string       | New path of the file. |
 | `diffs[].old_path`       | string       | Old path of the file. |
@@ -466,7 +467,8 @@ Example response:
     "too_large": false,
     "new_file": false,
     "renamed_file": false,
-    "deleted_file": false
+    "deleted_file": false,
+    "generated_file": null
   }],
   "compare_timeout": false,
   "compare_same_ref": false,
@@ -836,7 +838,7 @@ Supported attributes:
 | `date`            | datetime | No       | Date and time of the release. Uses ISO 8601 format. Example: `2016-03-11T03:45:40Z`. Defaults to the current time. |
 | `from`            | string   | No       | Start of the range of commits (as a SHA) to use for generating the changelog. This commit itself isn't included in the list. |
 | `to`              | string   | No       | End of the range of commits (as a SHA) to use for the changelog. This commit is included in the list. Defaults to the HEAD of the default project branch. |
-| `trailer`         | string   | No       | Git trailer to use for including commits. Defaults to `Changelog`. |
+| `trailer`         | string   | No       | Git trailer to use for including commits. Defaults to `Changelog`. Case-sensitive: `Example` does not match `example` or `eXaMpLE`. Maximum 255 characters. Limit [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272986) in GitLab 19.7. |
 {.sortable}
 
 If successful, returns [`200 OK`](rest/troubleshooting.md#status-codes) and the following
@@ -921,7 +923,7 @@ Changelogs support the following attributes:
 | `from`[^unspecified-automatically-finds]    | string   | No       | SHA of the commit that marks the beginning of the range of commits to include in the changelog. This commit isn't included in the changelog. |
 | `message`              | string   | No       | Commit message to use when committing the changes. Defaults to `Add changelog for version X`, where `X` is the value of the `version` argument. |
 | `to`                   | string   | No       | SHA of the commit that marks the end of the range of commits to include in the changelog. This commit is included in the changelog. Defaults to the branch specified in the `branch` attribute. Limited to 15000 commits. |
-| `trailer`              | string   | No       | Git trailer to use for including commits. Defaults to `Changelog`. Case-sensitive: `Example` does not match `example` or `eXaMpLE`. |
+| `trailer`              | string   | No       | Git trailer to use for including commits. Defaults to `Changelog`. Case-sensitive: `Example` does not match `example` or `eXaMpLE`. Maximum 255 characters. Limit [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272986) in GitLab 19.7. |
 {.sortable}
 
 [^version-attribute-include]: The `version` attribute can include or omit the `v` prefix. Both `1.0.0` and `v1.0.0` produce identical results.

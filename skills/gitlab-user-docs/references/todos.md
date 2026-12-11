@@ -139,10 +139,11 @@ Hi, please message @frank :incoming_envelope:
 
 ### Create a to-do item for a comment
 
-- Offering: GitLab.com, GitLab Self-Managed
 - Status: Beta
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/251726) as a [beta](../policy/development_stages_support.md#beta) in GitLab 19.6 [with a feature flag](../administration/feature_flags/_index.md) named `todo_for_comment`. Disabled by default.
+- [Enabled on GitLab.com](https://gitlab.com/gitlab-org/gitlab/-/work_items/639189) in GitLab 19.7.
+- [Enabled on GitLab Self-Managed and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278320) in GitLab 19.7.
 
 > [!flag]
 > The availability of this feature is controlled by a feature flag.

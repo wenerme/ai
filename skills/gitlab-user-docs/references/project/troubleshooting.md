@@ -88,6 +88,26 @@ before you retry the transfer:
 Project.find_by_full_path('<group>/<project_name>').project_namespace.cancel_transfer!
 ```
 
+## Project stays scheduled for deletion after you restore it
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/644854) in GitLab 19.7 [with a feature flag](../../administration/feature_flags/_index.md) named `namespace_state_propagation_outbox`. Disabled by default.
+
+> [!flag]
+> This issue occurs only when a feature flag is enabled.
+> For more information, see the history.
+
+After you restore a project, it might stay scheduled for deletion.
+The project has no **Restore** option, and you can't delete or archive it.
+
+This issue occurs when someone restores the parent group at the same time as the project.
+
+The workaround is to schedule the parent group for deletion, then restore it:
+
+1. [Schedule the parent group for deletion](../group/_index.md#schedule-a-group-for-deletion).
+1. [Restore the parent group](../group/_index.md#restore-a-group).
+
+Restoring the group also restores the project.
+
 ## Delete a project using console
 
 If a project cannot be deleted, you can attempt to delete it through [Rails console](../../administration/operations/rails_console.md#starting-a-rails-console-session).

@@ -24,7 +24,7 @@ You can send email notifications once every 10 minutes.
 To send an email:
 
 1. In the upper-right corner, select **Admin**.
-1. In the left sidebar, select **Overview** > **Users**.
+1. In the left sidebar, select **Instance overview** > **Users**.
 1. In the upper-right corner, next to the **New user** button, select **Send email to users** ().
 1. Complete the fields. The email body supports only plain text and does not support HTML, Markdown, or other rich text formats.
 1. From the **Select group or project** dropdown list, select the recipient.

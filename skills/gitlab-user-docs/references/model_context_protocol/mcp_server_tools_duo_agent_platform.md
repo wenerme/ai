@@ -74,7 +74,7 @@ When `include_triggers` is `true`, disabled entries are kept, because a disabled
 run when its triggers fire. Each entry then also includes:
 
 - `enabled`: whether the entry is enabled in the project.
-- `triggers`: the [triggers](../duo_agent_platform/triggers/_index.md) that start the entry, each with:
+- `triggers`: the [triggers](../duo_agent_platform/automations/_index.md) that start the entry, each with:
   - `id`: numeric ID of the trigger.
   - `description`: description of the trigger.
   - `event_types`: the events that start the trigger, such as `mention`, `assign`, or `scheduled`.

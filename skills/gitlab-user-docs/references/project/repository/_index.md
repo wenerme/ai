@@ -99,7 +99,8 @@ To view all repository files and folders at a specific Git revision, such as a c
 branch name, or tag:
 
 1. In the top bar, select **Search or go to** and find your project.
-1. At the top, select to open the **Select Git revision** dropdown list.
+1. To open the  dropdown list, above the file list,
+   select the branch or tag name (for example, `main`).
 1. Select or search for a Git revision.
 
 You can also view and browse files at a specific Git revision from the [commits](commits/_index.md) page.

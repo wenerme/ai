@@ -37,7 +37,7 @@ You can edit a specific user, and change the maximum number of projects this use
 can create in their personal namespace:
 
 1. In the upper-right corner, select **Admin**.
-1. In the left sidebar, select **Overview** > **Users**.
+1. In the left sidebar, select **Instance overview** > **Users**.
 1. From the list of users, select a user.
 1. Select **Edit**.
 1. Increase or decrease the **Projects limit** value.
@@ -166,7 +166,9 @@ You can change how long users can remain signed in without activity.
    > [!note]
    > For GitLab Dedicated, submit a [support ticket](https://support.gitlab.com/hc/en-us/requests/new?ticket_form_id=4414917877650) to request a restart of your instance.
 
-If the [**Remember me** option](#configure-the-remember-me-option) is enabled, users' sessions can remain active for an indefinite period of time.
+If the [**Remember me** option](#configure-the-remember-me-option) is enabled, users can select the **Remember me** checkbox on sign-in.
+When their session ends, GitLab signs them in again on that browser if they return
+within two weeks of their last sign-in.
 
 For details, see [cookies used for sign-in](../../user/profile/_index.md#cookies-used-for-sign-in).
 
@@ -210,9 +212,15 @@ setting.
 
 ### Configure the Remember me option
 
-Users can select the **Remember me** checkbox on sign-in. Their session remains active for an indefinite
-period of time when accessed from that specific browser. Turn off this setting to expire sessions for
-security or compliance purposes. Turning off this setting ensures users' sessions expire after the
+Users can select the **Remember me** checkbox on sign-in.
+When their session ends, GitLab signs them in again on that browser if they return
+within two weeks of their last sign-in.
+Each automatic sign-in starts a new two-week period.
+While a session is active, the period does not restart.
+The **Remember me** checkbox on the sign-in page is not available when sessions
+[expire from the creation date](#set-sessions-to-expire-from-creation-date).
+Turn off the **Remember me** setting to expire sessions for security or compliance purposes.
+Turning off this setting ensures users' sessions expire after the
 number of minutes of inactivity set when you [customize your session duration](#customize-the-default-session-duration).
 
 1. In the upper-right corner, select **Admin**.

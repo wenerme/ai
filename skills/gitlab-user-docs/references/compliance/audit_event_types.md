@@ -784,6 +784,14 @@ Audit event types belong to the following product categories.
 | [`ci_runner_tags_updated`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267234) | The tags of an instance, group, or project runner are updated | Yes | GitLab [19.6](https://gitlab.com/gitlab-org/gitlab/-/issues/637852) | Instance, Group, Project |
 | [`project_runner_cache_cleared`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/254891) | A user clears the runner cache of a project | Yes | GitLab [19.5](https://gitlab.com/gitlab-org/gitlab/-/work_items/221634) | Project |
 
+### Runner execution
+
+| Type name | Event triggered when | Saved to database | Introduced in | Scope |
+|:----------|:---------------------|:------------------|:--------------|:------|
+| [`ai_catalog_item_consumer_variable_created`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278671) | A variable is added to an AI Catalog flow enabled in a project. | Yes | GitLab [19.7](https://gitlab.com/gitlab-org/gitlab/-/work_items/602887) | Project |
+| [`ai_catalog_item_consumer_variable_deleted`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278671) | A variable is deleted from an AI Catalog flow enabled in a project. | Yes | GitLab [19.7](https://gitlab.com/gitlab-org/gitlab/-/work_items/602887) | Project |
+| [`ai_catalog_item_consumer_variable_updated`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278671) | A variable of an AI Catalog flow enabled in a project is changed. | Yes | GitLab [19.7](https://gitlab.com/gitlab-org/gitlab/-/work_items/602887) | Project |
+
 ### Seat cost management
 
 | Type name | Event triggered when | Saved to database | Introduced in | Scope |

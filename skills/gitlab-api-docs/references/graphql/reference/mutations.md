@@ -580,6 +580,7 @@ Rate limited to 30 requests per minute per user.
 | ---- | ---- | ----------- |
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
 | `itemConsumer` | [`AiCatalogItemConsumer`](objects.md#aicatalogitemconsumer) | Item consumer that was updated. |
+| `warnings` | [`[String!]!`](scalars.md#string) | Non-fatal problems encountered while updating the item consumer. The item consumer was still updated. |
 
 ## `aiCatalogItemReport`
 
@@ -1473,9 +1474,7 @@ Replaces the Compliance Access Key of the Anthropic Compliance integration of a 
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.
 
-Activates an Artifact Registry for an organization by claiming a slug. Does not activate Artifact Registry if the `artifact_registry_ui` feature flag is disabled.
-
-Artifact Central name for `artifactRegistryActivate`, added ahead of the rename so both names work during the switch.
+Activates Artifact Central for an organization by claiming a slug. Does not activate Artifact Central if the `artifact_registry_ui` feature flag is disabled.
 
 **Input type:** `ArtifactCentralActivateInput`
 
@@ -1483,14 +1482,14 @@ Artifact Central name for `artifactRegistryActivate`, added ahead of the rename 
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| `slug` | [`String!`](scalars.md#string) | Slug to claim, Artifact Registry's immutable identifier for the namespace. |
+| `slug` | [`String!`](scalars.md#string) | Slug to claim, Artifact Central's immutable identifier for the namespace. |
 
 ### `artifactCentralActivate` fields {.no_toc}
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
-| `registry` | [`ArtifactRegistry`](objects.md#artifactregistry) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.The organization's registry: the one just provisioned, or the existing one when the organization is already activated. Null on every other refusal. |
+| `registry` | [`ArtifactCentral`](objects.md#artifactcentral) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.The organization's registry: the one just provisioned, or the existing one when the organization is already activated. Null on every other refusal. |
 
 ## `artifactCentralArtifactDelete`
 
@@ -1498,9 +1497,7 @@ Artifact Central name for `artifactRegistryActivate`, added ahead of the rename 
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.
 
-Deletes one artifact of an Artifact Registry repository. Permanently deletes a published artifact on a hosted repository and evicts a cached artifact on a remote repository, following the kind of the repository addressed. On a hosted repository, the delete cannot be undone. Artifact Registry accepts the request rather than completing it, so the mutation reports acceptance rather than completion. Re-read the artifact list to see the result. Does not delete the artifact if the `artifact_registry_ui` feature flag is disabled, or on a Go, RPM, or Debian repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
-
-Artifact Central name for `artifactRegistryArtifactDelete`, added ahead of the rename so both names work during the switch.
+Deletes one artifact of an Artifact Central repository. Permanently deletes a published artifact on a hosted repository and evicts a cached artifact on a remote repository, following the kind of the repository addressed. On a hosted repository, the delete cannot be undone. Artifact Central accepts the request rather than completing it, so the mutation reports acceptance rather than completion. Re-read the artifact list to see the result. Does not delete the artifact if the `artifact_registry_ui` feature flag is disabled, or on a Go, RPM, or Debian repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
 
 **Input type:** `ArtifactCentralArtifactDeleteInput`
 
@@ -1508,7 +1505,7 @@ Artifact Central name for `artifactRegistryArtifactDelete`, added ahead of the r
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| `id` | [`ID!`](scalars.md#id) | ID of the artifact in Artifact Registry, as returned by the `id` field on a package or image. Not a GitLab global ID. |
+| `id` | [`ID!`](scalars.md#id) | ID of the artifact in Artifact Central, as returned by the `id` field on a package or image. Not a GitLab global ID. |
 | `name` | [`String!`](scalars.md#string) | Name of the repository holding the artifact, unique within the organization. |
 
 ### `artifactCentralArtifactDelete` fields {.no_toc}
@@ -1516,7 +1513,7 @@ Artifact Central name for `artifactRegistryArtifactDelete`, added ahead of the r
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
-| `repository` | [`ArtifactRegistryRepository`](objects.md#artifactregistryrepository) | Repository holding the deleted artifact. Counters were read before the deletion applied, so they can lag its result. Null when the deletion was not applied. |
+| `repository` | [`ArtifactCentralRepository`](objects.md#artifactcentralrepository) | Repository holding the deleted artifact. Counters were read before the deletion applied, so they can lag its result. Null when the deletion was not applied. |
 
 ## `artifactCentralContainerTagDelete`
 
@@ -1524,9 +1521,7 @@ Artifact Central name for `artifactRegistryArtifactDelete`, added ahead of the r
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.
 
-Deletes a container tag, identified by its name. Applies only to container repositories in Docker or OCI format. This mutation never reads the repository kind. Artifact Registry decides the outcome from its own records. On a hosted repository, deletion permanently removes the tag and cannot be undone. On a remote repository, it evicts the cached tag reference. On a virtual repository, the request is passed through for Artifact Registry to decide. Deleting a tag never removes the manifest it pointed at. Artifact Registry accepts the request rather than completing it, so this mutation reports acceptance, not completion. Does not delete the tag if the `artifact_registry_ui` feature flag is disabled.
-
-Artifact Central name for `artifactRegistryContainerTagDelete`, added ahead of the rename so both names work during the switch.
+Deletes a container tag, identified by its name. Applies only to container repositories in Docker or OCI format. This mutation never reads the repository kind. Artifact Central decides the outcome from its own records. On a hosted repository, deletion permanently removes the tag and cannot be undone. On a remote repository, it evicts the cached tag reference. On a virtual repository, the request is passed through for Artifact Central to decide. Deleting a tag never removes the manifest it pointed at. Artifact Central accepts the request rather than completing it, so this mutation reports acceptance, not completion. Does not delete the tag if the `artifact_registry_ui` feature flag is disabled.
 
 **Input type:** `ArtifactCentralContainerTagDeleteInput`
 
@@ -1534,7 +1529,7 @@ Artifact Central name for `artifactRegistryContainerTagDelete`, added ahead of t
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| `imageId` | [`ID!`](scalars.md#id) | ID of the image holding the tag in Artifact Registry, as returned by the `id` field on an image. Not a GitLab global ID. |
+| `imageId` | [`ID!`](scalars.md#id) | ID of the image holding the tag in Artifact Central, as returned by the `id` field on an image. Not a GitLab global ID. |
 | `name` | [`String!`](scalars.md#string) | Name of the repository holding the tag, unique within the organization. |
 | `tagName` | [`String!`](scalars.md#string) | Name of the tag to delete. Limited to 1024 characters. |
 
@@ -1543,7 +1538,77 @@ Artifact Central name for `artifactRegistryContainerTagDelete`, added ahead of t
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
-| `repository` | [`ArtifactRegistryRepository`](objects.md#artifactregistryrepository) | Repository holding the deleted tag. A tag delete moves no repository counter. Null when the deletion was not accepted. |
+| `repository` | [`ArtifactCentralRepository`](objects.md#artifactcentralrepository) | Repository holding the deleted tag. A tag delete moves no repository counter. Null when the deletion was not accepted. |
+
+## `artifactCentralDebianSigningKeyCreate`
+
+- Status: Experiment
+
+- Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.
+
+Generates a Debian signing key in the Artifact Registry namespace of the organization. The first key of the namespace becomes its default. Returns a top-level error with `retry_after` in its extensions when Artifact Registry is busy generating other keys. A namespace lookup that fails because Artifact Registry is unavailable returns the same error without `retry_after`. Not available if the `artifact_registry_ui` or `artifact_registry_go_debian_rpm` feature flag is disabled.
+
+**Input type:** `ArtifactCentralDebianSigningKeyCreateInput`
+
+### `artifactCentralDebianSigningKeyCreate` arguments {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `algorithm` | [`ArtifactCentralDebianSigningKeyAlgorithm`](enums.md#artifactcentraldebiansigningkeyalgorithm) | Algorithm of the key. Defaults to `RSA3072` in Artifact Registry. |
+| `name` | [`String!`](scalars.md#string) | Name of the key, 1 to 64 characters from `a-z`, `0-9`, `-` and `_`, unique among the Debian keys of the namespace. Cannot be changed after creation. |
+
+### `artifactCentralDebianSigningKeyCreate` fields {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
+| `signingKey` | [`ArtifactCentralDebianSigningKey`](objects.md#artifactcentraldebiansigningkey) | Signing key created. Null when the creation was not applied. |
+
+## `artifactCentralDebianSigningKeyDelete`
+
+- Status: Experiment
+
+- Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.
+
+Permanently deletes a Debian signing key of the Artifact Registry namespace of the organization. Refused while a repository selects the key, including a deleted repository not yet purged, and while the key is the default and other keys exist. Deleting an already-absent key still succeeds, with `deleted` false. Not available if the `artifact_registry_ui` or `artifact_registry_go_debian_rpm` feature flag is disabled.
+
+**Input type:** `ArtifactCentralDebianSigningKeyDeleteInput`
+
+### `artifactCentralDebianSigningKeyDelete` arguments {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `id` | [`ID!`](scalars.md#id) | ID of the signing key in Artifact Registry. Not a GitLab global ID. |
+
+### `artifactCentralDebianSigningKeyDelete` fields {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `deleted` | [`Boolean`](scalars.md#boolean) | Whether Artifact Registry deleted a key. Only meaningful when `errors` is empty. False when Artifact Registry answered not found: the key was already absent, or Artifact Registry did not resolve the namespace or the caller cannot read it. False does not mean the key is gone. |
+| `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
+
+## `artifactCentralDebianSigningKeySetDefault`
+
+- Status: Experiment
+
+- Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.
+
+Makes a Debian signing key the default of the Artifact Registry namespace of the organization. The previous default stops being the default. Repositories keep the keys they selected. Not available if the `artifact_registry_ui` or `artifact_registry_go_debian_rpm` feature flag is disabled.
+
+**Input type:** `ArtifactCentralDebianSigningKeySetDefaultInput`
+
+### `artifactCentralDebianSigningKeySetDefault` arguments {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `id` | [`ID!`](scalars.md#id) | ID of the signing key in Artifact Registry. Not a GitLab global ID. |
+
+### `artifactCentralDebianSigningKeySetDefault` fields {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
+| `signingKey` | [`ArtifactCentralDebianSigningKey`](objects.md#artifactcentraldebiansigningkey) | Signing key, now the default. Null when the change was not applied. |
 
 ## `artifactCentralDisable`
 
@@ -1551,9 +1616,7 @@ Artifact Central name for `artifactRegistryContainerTagDelete`, added ahead of t
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.
 
-Disables Artifact Registry for the organization resolved from the request context (the X-GitLab-Organization-ID header, or the user default organization). Does not disable Artifact Registry if the `artifact_registry_ui` feature flag is disabled.
-
-Artifact Central name for `artifactRegistryDisable`, added ahead of the rename so both names work during the switch.
+Disables Artifact Central for the organization resolved from the request context (the X-GitLab-Organization-ID header, or the user default organization). Does not disable Artifact Central if the `artifact_registry_ui` feature flag is disabled.
 
 **Input type:** `ArtifactCentralDisableInput`
 
@@ -1562,7 +1625,7 @@ Artifact Central name for `artifactRegistryDisable`, added ahead of the rename s
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
-| `registry` | [`ArtifactRegistry`](objects.md#artifactregistry) | Registry after the transition. Null when the transition was rejected, for example an unknown namespace. |
+| `registry` | [`ArtifactCentral`](objects.md#artifactcentral) | Registry after the transition. Null when the transition was rejected, for example an unknown namespace. |
 
 ## `artifactCentralEnable`
 
@@ -1570,9 +1633,7 @@ Artifact Central name for `artifactRegistryDisable`, added ahead of the rename s
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.
 
-Enables Artifact Registry for the organization resolved from the request context (the X-GitLab-Organization-ID header, or the user default organization). Does not enable Artifact Registry if the `artifact_registry_ui` feature flag is disabled.
-
-Artifact Central name for `artifactRegistryEnable`, added ahead of the rename so both names work during the switch.
+Enables Artifact Central for the organization resolved from the request context (the X-GitLab-Organization-ID header, or the user default organization). Does not enable Artifact Central if the `artifact_registry_ui` feature flag is disabled.
 
 **Input type:** `ArtifactCentralEnableInput`
 
@@ -1581,7 +1642,7 @@ Artifact Central name for `artifactRegistryEnable`, added ahead of the rename so
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
-| `registry` | [`ArtifactRegistry`](objects.md#artifactregistry) | Registry after the transition. Null when the transition was rejected, for example an unknown namespace. |
+| `registry` | [`ArtifactCentral`](objects.md#artifactcentral) | Registry after the transition. Null when the transition was rejected, for example an unknown namespace. |
 
 ## `artifactCentralManifestDelete`
 
@@ -1589,9 +1650,7 @@ Artifact Central name for `artifactRegistryEnable`, added ahead of the rename so
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.
 
-Deletes a manifest, identified by its digest. Applies only to Docker or OCI container repositories, whose kind this mutation never reads. Artifact Registry decides the outcome from its records, permanently removing the manifest on a hosted repository, evicting the cached copy on a remote one, or passing the request through on a virtual one. On a hosted repository, the delete cannot be undone. Deleting a manifest removes tags pointing at it and index entries where it is the parent, though a manifest it indexed survives untagged. Artifact Registry accepts rather than completes the request, so this reports acceptance. Re-read the image's manifests afterward for the result. Does not delete the manifest if the `artifact_registry_ui` feature flag is disabled.
-
-Artifact Central name for `artifactRegistryManifestDelete`, added ahead of the rename so both names work during the switch.
+Deletes a manifest, identified by its digest. Applies only to Docker or OCI container repositories, whose kind this mutation never reads. Artifact Central decides the outcome from its records, permanently removing the manifest on a hosted repository, evicting the cached copy on a remote one, or passing the request through on a virtual one. On a hosted repository, the delete cannot be undone. Deleting a manifest removes tags pointing at it and index entries where it is the parent, though a manifest it indexed survives untagged. Artifact Central accepts rather than completes the request, so this reports acceptance. Re-read the image's manifests afterward for the result. Does not delete the manifest if the `artifact_registry_ui` feature flag is disabled.
 
 **Input type:** `ArtifactCentralManifestDeleteInput`
 
@@ -1600,7 +1659,7 @@ Artifact Central name for `artifactRegistryManifestDelete`, added ahead of the r
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `digest` | [`String!`](scalars.md#string) | Content-addressable digest of the manifest, as returned by the `digest` field on a manifest. Limited to 512 characters. Deletion is refused if another manifest indexes this one as a child, and the error lists at most 10 blocking digests plus the total count. |
-| `imageId` | [`ID!`](scalars.md#id) | ID of the image holding the manifest in Artifact Registry, as returned by the `id` field on an image. Not a GitLab global ID. |
+| `imageId` | [`ID!`](scalars.md#id) | ID of the image holding the manifest in Artifact Central, as returned by the `id` field on an image. Not a GitLab global ID. |
 | `name` | [`String!`](scalars.md#string) | Name of the repository holding the manifest, unique within the organization. |
 
 ### `artifactCentralManifestDelete` fields {.no_toc}
@@ -1608,7 +1667,7 @@ Artifact Central name for `artifactRegistryManifestDelete`, added ahead of the r
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
-| `repository` | [`ArtifactRegistryRepository`](objects.md#artifactregistryrepository) | Repository holding the deleted manifest. Counters were read before the deletion applied, so they can lag its result. Null when the deletion was not accepted. |
+| `repository` | [`ArtifactCentralRepository`](objects.md#artifactcentralrepository) | Repository holding the deleted manifest. Counters were read before the deletion applied, so they can lag its result. Null when the deletion was not accepted. |
 
 ## `artifactCentralManifestsBulkDelete`
 
@@ -1616,9 +1675,7 @@ Artifact Central name for `artifactRegistryManifestDelete`, added ahead of the r
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.
 
-Deletes up to 1000 manifests of one image, by digest. Applies to Docker and OCI repositories only. On a hosted repository, the delete is permanent and cannot be undone. On a remote repository, it evicts cached copies. A virtual repository holds no manifests, so the mutation returns not found in `errors`. Deleting a manifest removes its tags. Artifact Registry applies the batch in the background, so the mutation reports acceptance, not completion, and a manifest can still be listed until the batch reaches it. Only the named manifests are deleted: deleting an index leaves the manifests it indexes. A manifest that an index outside the batch references is skipped and not reported. Does not delete manifests if the `artifact_registry_ui` feature flag is disabled.
-
-Artifact Central name for `artifactRegistryManifestsBulkDelete`, added ahead of the rename so both names work during the switch.
+Deletes up to 1000 manifests of one image, by digest. Applies to Docker and OCI repositories only. On a hosted repository, the delete is permanent and cannot be undone. On a remote repository, it evicts cached copies. A virtual repository holds no manifests, so the mutation returns not found in `errors`. Deleting a manifest removes its tags. The batch applies before the mutation returns. Only the named manifests are deleted: deleting an index leaves the manifests it indexes. A manifest that an index outside the batch references is skipped and not reported. Does not delete manifests if the `artifact_registry_ui` feature flag is disabled.
 
 **Input type:** `ArtifactCentralManifestsBulkDeleteInput`
 
@@ -1627,7 +1684,7 @@ Artifact Central name for `artifactRegistryManifestsBulkDelete`, added ahead of 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `ids` | [`[String!]!`](scalars.md#string) | Content-addressable digests of the manifests to delete, as returned by the `digest` field on a manifest: `sha256:` followed by 64 lowercase hexadecimal characters. Takes 1 to 1000 entries, and a repeated digest counts toward the limit. A digest that names no manifest is ignored. Pass the list as a variable: the query text is limited to 10,000 characters. |
-| `imageId` | [`ID!`](scalars.md#id) | ID of the image holding the manifests in Artifact Registry, as returned by the `id` field on an image. Not a GitLab global ID. |
+| `imageId` | [`ID!`](scalars.md#id) | ID of the image holding the manifests in Artifact Central, as returned by the `id` field on an image. Not a GitLab global ID. |
 | `name` | [`String!`](scalars.md#string) | Name of the repository holding the image, unique within the organization. |
 
 ### `artifactCentralManifestsBulkDelete` fields {.no_toc}
@@ -1636,7 +1693,7 @@ Artifact Central name for `artifactRegistryManifestsBulkDelete`, added ahead of 
 | ---- | ---- | ----------- |
 | `deletedCount` | [`Int`](scalars.md#int) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Number of distinct manifests the batch deleted, as Artifact Registry reports it. Null when the batch was refused or not accepted, or Artifact Registry returns no count. |
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
-| `repository` | [`ArtifactRegistryRepository`](objects.md#artifactregistryrepository) | Repository holding the deleted manifests. Counters were read before the deletion applied, so they can lag its result. Null when the batch was refused or not accepted. |
+| `repository` | [`ArtifactCentralRepository`](objects.md#artifactcentralrepository) | Repository holding the deleted manifests. Counters were read before the deletion applied, so they can lag its result. Null when the batch was refused or not accepted. |
 
 ## `artifactCentralNpmDistTagDelete`
 
@@ -1644,9 +1701,7 @@ Artifact Central name for `artifactRegistryManifestsBulkDelete`, added ahead of 
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.
 
-Permanently deletes one dist-tag of an npm package in an Artifact Registry repository, addressed by its Artifact Registry ID. Applies to npm repositories only. A non-npm repository is refused before any request reaches Artifact Registry, and the refusal appears in the payload errors. A remote repository is refused the same way, because Artifact Registry holds the dist-tags of a remote repository as a rewritten document rather than as individually addressable rows, so there is no dist-tag row to delete. Removes the dist-tag alone, never the version it named. The delete cannot be undone. The mutation reports acceptance rather than completion. Does not delete the dist-tag if the `artifact_registry_ui` feature flag is disabled.
-
-Artifact Central name for `artifactRegistryNpmDistTagDelete`, added ahead of the rename so both names work during the switch.
+Permanently deletes one dist-tag of an npm package in an Artifact Central repository, addressed by its Artifact Central ID. Applies to npm repositories only. A non-npm repository is refused before any request reaches Artifact Central, and the refusal appears in the payload errors. A remote repository is refused the same way, because Artifact Central holds the dist-tags of a remote repository as a rewritten document rather than as individually addressable rows, so there is no dist-tag row to delete. Removes the dist-tag alone, never the version it named. The delete cannot be undone. The mutation reports acceptance rather than completion. Does not delete the dist-tag if the `artifact_registry_ui` feature flag is disabled.
 
 **Input type:** `ArtifactCentralNpmDistTagDeleteInput`
 
@@ -1654,7 +1709,7 @@ Artifact Central name for `artifactRegistryNpmDistTagDelete`, added ahead of the
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| `id` | [`ID!`](scalars.md#id) | ID of the dist-tag in Artifact Registry. Not a GitLab global ID. |
+| `id` | [`ID!`](scalars.md#id) | ID of the dist-tag in Artifact Central. Not a GitLab global ID. |
 | `name` | [`String!`](scalars.md#string) | Name of the repository holding the dist-tag, unique within the organization. |
 
 ### `artifactCentralNpmDistTagDelete` fields {.no_toc}
@@ -1662,7 +1717,7 @@ Artifact Central name for `artifactRegistryNpmDistTagDelete`, added ahead of the
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
-| `repository` | [`ArtifactRegistryRepository`](objects.md#artifactregistryrepository) | Repository holding the deleted dist-tag. A dist-tag delete moves no repository counter. Null when the deletion was not accepted. |
+| `repository` | [`ArtifactCentralRepository`](objects.md#artifactcentralrepository) | Repository holding the deleted dist-tag. A dist-tag delete moves no repository counter. Null when the deletion was not accepted. |
 
 ## `artifactCentralRepositoryArtifactsDelete`
 
@@ -1670,9 +1725,7 @@ Artifact Central name for `artifactRegistryNpmDistTagDelete`, added ahead of the
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.
 
-Deletes every artifact of an Artifact Registry repository. Permanently deletes published artifacts on a hosted repository and evicts cached artifacts on a remote repository, following the kind of the repository addressed. On a hosted repository, the delete cannot be undone. Artifact Registry accepts the request rather than completing it, so the mutation reports acceptance rather than completion. Re-read the artifact list to see the result. Does not delete the artifacts if the `artifact_registry_ui` feature flag is disabled, or on a Go, RPM, or Debian repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
-
-Artifact Central name for `artifactRegistryRepositoryArtifactsDelete`, added ahead of the rename so both names work during the switch.
+Deletes every artifact of an Artifact Central repository. Permanently deletes published artifacts on a hosted repository and evicts cached artifacts on a remote repository, following the kind of the repository addressed. On a hosted repository, the delete cannot be undone. Artifact Central accepts the request rather than completing it, so the mutation reports acceptance rather than completion. Re-read the artifact list to see the result. Does not delete the artifacts if the `artifact_registry_ui` feature flag is disabled, or on a Go, RPM, or Debian repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
 
 **Input type:** `ArtifactCentralRepositoryArtifactsDeleteInput`
 
@@ -1687,7 +1740,7 @@ Artifact Central name for `artifactRegistryRepositoryArtifactsDelete`, added ahe
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
-| `repository` | [`ArtifactRegistryRepository`](objects.md#artifactregistryrepository) | Repository the deletion targeted. Counters were read before the deletion applied, so they can lag its result. Null when the deletion was not applied. |
+| `repository` | [`ArtifactCentralRepository`](objects.md#artifactcentralrepository) | Repository the deletion targeted. Counters were read before the deletion applied, so they can lag its result. Null when the deletion was not applied. |
 
 ## `artifactCentralRepositoryCreate`
 
@@ -1695,9 +1748,7 @@ Artifact Central name for `artifactRegistryRepositoryArtifactsDelete`, added ahe
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.3.
 
-Creates a repository in Artifact Registry. Does not create the repository if the `artifact_registry_ui` feature flag is disabled, or for a Go, RPM, or Debian repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
-
-Artifact Central name for `artifactRegistryRepositoryCreate`, added ahead of the rename so both names work during the switch.
+Creates a repository in Artifact Central. Does not create the repository if the `artifact_registry_ui` feature flag is disabled, or for a Go, RPM, or Debian repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
 
 **Input type:** `ArtifactCentralRepositoryCreateInput`
 
@@ -1705,23 +1756,23 @@ Artifact Central name for `artifactRegistryRepositoryCreate`, added ahead of the
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| `debianSettings` | [`ArtifactRegistryDebianSettingsInput`](input_objects.md#artifactregistrydebiansettingsinput) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Signing keys of a hosted Debian repository. Cannot be combined with another settings argument. Not available if the `artifact_registry_go_debian_rpm` feature flag is disabled. |
+| `debianSettings` | [`ArtifactCentralDebianSettingsInput`](input_objects.md#artifactcentraldebiansettingsinput) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Signing keys of a hosted Debian repository. Cannot be combined with another settings argument. Not available if the `artifact_registry_go_debian_rpm` feature flag is disabled. |
 | `description` | [`String`](scalars.md#string) | Human-readable description of the repository. |
-| `format` | [`ArtifactRegistryRepositoryFormat!`](enums.md#artifactregistryrepositoryformat) | Package format the repository holds. Cannot be changed after creation. |
-| `kind` | [`ArtifactRegistryRepositoryKind`](enums.md#artifactregistryrepositorykind) | How the repository sources its artifacts. Defaults to hosted in Artifact Registry. |
+| `format` | [`ArtifactCentralRepositoryFormat!`](enums.md#artifactcentralrepositoryformat) | Package format the repository holds. Cannot be changed after creation. |
+| `kind` | [`ArtifactCentralRepositoryKind`](enums.md#artifactcentralrepositorykind) | How the repository sources its artifacts. Defaults to hosted in Artifact Central. |
 | `name` | [`String!`](scalars.md#string) | Name of the repository, unique within the organization. |
-| `rpmSettings` | [`ArtifactRegistryRpmSettingsInput`](input_objects.md#artifactregistryrpmsettingsinput) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Signing keys of an RPM repository. Cannot be combined with another settings argument. Not available if the `artifact_registry_go_debian_rpm` feature flag is disabled. |
-| `settings` | [`ArtifactRegistryRemoteSettingsInput`](input_objects.md#artifactregistryremotesettingsinput) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Upstream configuration. Required on a remote repository create, rejected on any other kind. |
-| `upstreamRepositoryIds` | [`[ID!]`](scalars.md#id) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.5.Upstream repositories of a virtual repository, as Artifact Registry repository IDs in resolution order. On update, replaces the whole upstream list, and an empty list removes every upstream. Rejected on any other kind. Maximum is 1000 IDs per request. Artifact Registry sets a lower limit on how many upstreams a repository can have. |
-| `visibility` | [`ArtifactRegistryRepositoryVisibility`](enums.md#artifactregistryrepositoryvisibility) | Who can read the repository. |
+| `rpmSettings` | [`ArtifactCentralRpmSettingsInput`](input_objects.md#artifactcentralrpmsettingsinput) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Signing keys of an RPM repository. Cannot be combined with another settings argument. Not available if the `artifact_registry_go_debian_rpm` feature flag is disabled. |
+| `settings` | [`ArtifactCentralRemoteSettingsInput`](input_objects.md#artifactcentralremotesettingsinput) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Upstream configuration. Required on a remote repository create, rejected on any other kind. |
+| `upstreamRepositoryIds` | [`[ID!]`](scalars.md#id) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.5.Upstream repositories of a virtual repository, as Artifact Central repository IDs in resolution order. On update, replaces the whole upstream list, and an empty list removes every upstream. Rejected on any other kind. Maximum is 1000 IDs per request. Artifact Central sets a lower limit on how many upstreams a repository can have. |
+| `visibility` | [`ArtifactCentralRepositoryVisibility`](enums.md#artifactcentralrepositoryvisibility) | Who can read the repository. |
 
 ### `artifactCentralRepositoryCreate` fields {.no_toc}
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
-| `refusedUpstreamRepositoryId` | [`ID`](scalars.md#id) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.5.Artifact Registry ID of the first upstream list entry that Artifact Registry refused. Null unless an entry was refused. |
-| `repository` | [`ArtifactRegistryRepository`](objects.md#artifactregistryrepository) | Repository created. Null when the creation was not applied. |
+| `refusedUpstreamRepositoryId` | [`ID`](scalars.md#id) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.5.Artifact Central ID of the first upstream list entry that Artifact Central refused. Null unless an entry was refused. |
+| `repository` | [`ArtifactCentralRepository`](objects.md#artifactcentralrepository) | Repository created. Null when the creation was not applied. |
 
 ## `artifactCentralRepositoryDelete`
 
@@ -1729,9 +1780,7 @@ Artifact Central name for `artifactRegistryRepositoryCreate`, added ahead of the
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.3.
 
-Permanently deletes a repository in Artifact Registry and every artifact it holds. The delete cannot be undone. Deleting an already-absent repository still succeeds. Does not delete the repository if the `artifact_registry_ui` feature flag is disabled.
-
-Artifact Central name for `artifactRegistryRepositoryDelete`, added ahead of the rename so both names work during the switch.
+Permanently deletes a repository in Artifact Central and every artifact it holds. The delete cannot be undone. Deleting an already-absent repository still succeeds. Does not delete the repository if the `artifact_registry_ui` feature flag is disabled.
 
 **Input type:** `ArtifactCentralRepositoryDeleteInput`
 
@@ -1753,9 +1802,7 @@ Artifact Central name for `artifactRegistryRepositoryDelete`, added ahead of the
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.
 
-Tests the upstream connection of a remote repository in Artifact Registry. Does not test the connection if the `artifact_registry_ui` feature flag is disabled.
-
-Artifact Central name for `artifactRegistryRepositoryTestConnection`, added ahead of the rename so both names work during the switch.
+Tests the upstream connection of a remote repository in Artifact Central. Does not test the connection if the `artifact_registry_ui` feature flag is disabled.
 
 **Input type:** `ArtifactCentralRepositoryTestConnectionInput`
 
@@ -1772,7 +1819,7 @@ Artifact Central name for `artifactRegistryRepositoryTestConnection`, added ahea
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
 | `httpStatus` | [`Int`](scalars.md#int) | Status the upstream answered the probe with. Null when the probe failed in transport and no response arrived, and when no probe ran. |
 | `lastHealthCheckedAt` | [`Time`](scalars.md#time) | Timestamp of the most recent health probe of the upstream, as it reads after this probe. Null when no verdict is recorded, including when this probe's own write did not land. |
-| `lastHealthStatus` | [`ArtifactRegistryHealthStatus`](enums.md#artifactregistryhealthstatus) | Stored health verdict as it reads after the probe. Can differ from `passed`, because Artifact Registry moves it to `UNHEALTHY` only once consecutive failures reach its threshold. `UNKNOWN` when no verdict is recorded, including when this probe's own write did not land, and for a status this schema does not recognize. Null when no probe ran. |
+| `lastHealthStatus` | [`ArtifactCentralHealthStatus`](enums.md#artifactcentralhealthstatus) | Stored health verdict as it reads after the probe. Can differ from `passed`, because Artifact Central moves it to `UNHEALTHY` only once consecutive failures reach its threshold. `UNKNOWN` when no verdict is recorded, including when this probe's own write did not land, and for a status this schema does not recognize. Null when no probe ran. |
 | `passed` | [`Boolean`](scalars.md#boolean) | Indicates the upstream answered the probe with a status below 500. Reports reachability rather than credential validity, so an upstream 401 or 404 passes. Null when no probe ran. |
 
 ## `artifactCentralRepositoryUpdate`
@@ -1781,9 +1828,7 @@ Artifact Central name for `artifactRegistryRepositoryTestConnection`, added ahea
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.3.
 
-Updates a repository in Artifact Registry. Artifact Registry writes the metadata fields and the settings in one transaction, so a failed update applies none of the changes. Does not update the repository if the `artifact_registry_ui` feature flag is disabled, or if `rpmSettings` or `debianSettings` is supplied and the `artifact_registry_go_debian_rpm` feature flag is disabled or the repository has another format.
-
-Artifact Central name for `artifactRegistryRepositoryUpdate`, added ahead of the rename so both names work during the switch.
+Updates a repository in Artifact Central. Artifact Central writes the metadata fields and the settings in one transaction, so a failed update applies none of the changes. Does not update the repository if the `artifact_registry_ui` feature flag is disabled, or if `rpmSettings` or `debianSettings` is supplied and the `artifact_registry_go_debian_rpm` feature flag is disabled or the repository has another format.
 
 **Input type:** `ArtifactCentralRepositoryUpdateInput`
 
@@ -1791,21 +1836,21 @@ Artifact Central name for `artifactRegistryRepositoryUpdate`, added ahead of the
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| `debianSettings` | [`ArtifactRegistryDebianSettingsInput`](input_objects.md#artifactregistrydebiansettingsinput) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Signing keys of a hosted Debian repository. Cannot be combined with another settings argument. Not available if the `artifact_registry_go_debian_rpm` feature flag is disabled. |
+| `debianSettings` | [`ArtifactCentralDebianSettingsInput`](input_objects.md#artifactcentraldebiansettingsinput) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Signing keys of a hosted Debian repository. Cannot be combined with another settings argument. Not available if the `artifact_registry_go_debian_rpm` feature flag is disabled. |
 | `description` | [`String`](scalars.md#string) | Human-readable description of the repository. |
 | `name` | [`String!`](scalars.md#string) | Name of the repository to update, unique within the organization. Cannot be changed. |
-| `rpmSettings` | [`ArtifactRegistryRpmSettingsInput`](input_objects.md#artifactregistryrpmsettingsinput) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Signing keys of an RPM repository. Cannot be combined with another settings argument. Not available if the `artifact_registry_go_debian_rpm` feature flag is disabled. |
-| `settings` | [`ArtifactRegistryRemoteSettingsInput`](input_objects.md#artifactregistryremotesettingsinput) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Upstream configuration. Required on a remote repository create, rejected on any other kind. |
-| `upstreamRepositoryIds` | [`[ID!]`](scalars.md#id) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.5.Upstream repositories of a virtual repository, as Artifact Registry repository IDs in resolution order. On update, replaces the whole upstream list, and an empty list removes every upstream. Rejected on any other kind. Maximum is 1000 IDs per request. Artifact Registry sets a lower limit on how many upstreams a repository can have. |
-| `visibility` | [`ArtifactRegistryRepositoryVisibility`](enums.md#artifactregistryrepositoryvisibility) | Who can read the repository. |
+| `rpmSettings` | [`ArtifactCentralRpmSettingsInput`](input_objects.md#artifactcentralrpmsettingsinput) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Signing keys of an RPM repository. Cannot be combined with another settings argument. Not available if the `artifact_registry_go_debian_rpm` feature flag is disabled. |
+| `settings` | [`ArtifactCentralRemoteSettingsInput`](input_objects.md#artifactcentralremotesettingsinput) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Upstream configuration. Required on a remote repository create, rejected on any other kind. |
+| `upstreamRepositoryIds` | [`[ID!]`](scalars.md#id) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.5.Upstream repositories of a virtual repository, as Artifact Central repository IDs in resolution order. On update, replaces the whole upstream list, and an empty list removes every upstream. Rejected on any other kind. Maximum is 1000 IDs per request. Artifact Central sets a lower limit on how many upstreams a repository can have. |
+| `visibility` | [`ArtifactCentralRepositoryVisibility`](enums.md#artifactcentralrepositoryvisibility) | Who can read the repository. |
 
 ### `artifactCentralRepositoryUpdate` fields {.no_toc}
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
-| `refusedUpstreamRepositoryId` | [`ID`](scalars.md#id) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.5.Artifact Registry ID of the first upstream list entry that Artifact Registry refused. Null unless an entry was refused. |
-| `repository` | [`ArtifactRegistryRepository`](objects.md#artifactregistryrepository) | Repository updated. Null when the update was not applied. |
+| `refusedUpstreamRepositoryId` | [`ID`](scalars.md#id) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.5.Artifact Central ID of the first upstream list entry that Artifact Central refused. Null unless an entry was refused. |
+| `repository` | [`ArtifactCentralRepository`](objects.md#artifactcentralrepository) | Repository updated. Null when the update was not applied. |
 
 ## `artifactCentralRoleBulkGrant`
 
@@ -1813,9 +1858,7 @@ Artifact Central name for `artifactRegistryRepositoryUpdate`, added ahead of the
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.2.
 
-Grants Artifact Registry roles to users on resources in a single all-or-nothing operation. Replaces any role a user already holds on that resource.
-
-Artifact Central name for `artifactRegistryRoleBulkGrant`, added ahead of the rename so both names work during the switch.
+Grants Artifact Central roles to users on resources in a single all-or-nothing operation. Replaces any role a user already holds on that resource.
 
 **Input type:** `ArtifactCentralRoleBulkGrantInput`
 
@@ -1823,7 +1866,7 @@ Artifact Central name for `artifactRegistryRoleBulkGrant`, added ahead of the re
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| `assignments` | [`[ArtifactRegistryRoleAssignmentInput!]!`](input_objects.md#artifactregistryroleassignmentinput) | Role assignments to grant. All succeed or none are written. A maximum of 1000 assignments is allowed per request. |
+| `assignments` | [`[ArtifactCentralRoleAssignmentInput!]!`](input_objects.md#artifactcentralroleassignmentinput) | Role assignments to grant. All succeed or none are written. A maximum of 1000 assignments is allowed per request. |
 
 ### `artifactCentralRoleBulkGrant` fields {.no_toc}
 
@@ -1838,9 +1881,7 @@ Artifact Central name for `artifactRegistryRoleBulkGrant`, added ahead of the re
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.
 
-Revokes Artifact Registry roles from users on resources in a single all-or-nothing operation. Users can revoke their own role.
-
-Artifact Central name for `artifactRegistryRoleBulkRevoke`, added ahead of the rename so both names work during the switch.
+Revokes Artifact Central roles from users on resources in a single all-or-nothing operation. Users can revoke their own role.
 
 **Input type:** `ArtifactCentralRoleBulkRevokeInput`
 
@@ -1848,7 +1889,7 @@ Artifact Central name for `artifactRegistryRoleBulkRevoke`, added ahead of the r
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| `revocations` | [`[ArtifactRegistryRoleRevocationInput!]!`](input_objects.md#artifactregistryrolerevocationinput) | Role revocations to apply. All succeed or none are applied. A maximum of 1000 revocations is allowed per request. |
+| `revocations` | [`[ArtifactCentralRoleRevocationInput!]!`](input_objects.md#artifactcentralrolerevocationinput) | Role revocations to apply. All succeed or none are applied. A maximum of 1000 revocations is allowed per request. |
 
 ### `artifactCentralRoleBulkRevoke` fields {.no_toc}
 
@@ -1863,9 +1904,7 @@ Artifact Central name for `artifactRegistryRoleBulkRevoke`, added ahead of the r
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.2.
 
-Grants an Artifact Registry role to a user on a resource. Replaces any role the user already holds on that resource.
-
-Artifact Central name for `artifactRegistryRoleGrant`, added ahead of the rename so both names work during the switch.
+Grants an Artifact Central role to a user on a resource. Replaces any role the user already holds on that resource.
 
 **Input type:** `ArtifactCentralRoleGrantInput`
 
@@ -1874,8 +1913,8 @@ Artifact Central name for `artifactRegistryRoleGrant`, added ahead of the rename
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `assigneeId` | [`UserID!`](scalars.md#userid) | Global ID of the user to grant the role to. |
-| `resourceId` | [`String!`](scalars.md#string) | UUID of the Artifact Registry resource (repository or namespace) the role applies to. |
-| `role` | [`ArtifactRegistryRole!`](enums.md#artifactregistryrole) | Artifact Registry role to grant. |
+| `resourceId` | [`String!`](scalars.md#string) | UUID of the Artifact Central resource (repository or namespace) the role applies to. |
+| `role` | [`ArtifactCentralRole!`](enums.md#artifactcentralrole) | Artifact Central role to grant. |
 
 ### `artifactCentralRoleGrant` fields {.no_toc}
 
@@ -1889,9 +1928,7 @@ Artifact Central name for `artifactRegistryRoleGrant`, added ahead of the rename
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.
 
-Revokes a user's Artifact Registry role on a resource. Names no role: a user holds one role per resource, and revoking removes it. Users can revoke their own role.
-
-Artifact Central name for `artifactRegistryRoleRevoke`, added ahead of the rename so both names work during the switch.
+Revokes a user's Artifact Central role on a resource. Names no role: a user holds one role per resource, and revoking removes it. Users can revoke their own role.
 
 **Input type:** `ArtifactCentralRoleRevokeInput`
 
@@ -1900,7 +1937,7 @@ Artifact Central name for `artifactRegistryRoleRevoke`, added ahead of the renam
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `assigneeId` | [`UserID!`](scalars.md#userid) | Global ID of the user to revoke the role from. |
-| `resourceId` | [`String!`](scalars.md#string) | UUID of the Artifact Registry resource (repository or namespace) the role is assigned on. |
+| `resourceId` | [`String!`](scalars.md#string) | UUID of the Artifact Central resource (repository or namespace) the role is assigned on. |
 
 ### `artifactCentralRoleRevoke` fields {.no_toc}
 
@@ -1908,15 +1945,100 @@ Artifact Central name for `artifactRegistryRoleRevoke`, added ahead of the renam
 | ---- | ---- | ----------- |
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
 
+## `artifactCentralRpmSigningKeyCreate`
+
+- Status: Experiment
+
+- Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.
+
+Generates an RPM signing key in the Artifact Registry namespace of the organization. The first key of the namespace becomes its default. Returns a top-level error with `retry_after` in its extensions when Artifact Registry is busy generating other keys. A namespace lookup that fails because Artifact Registry is unavailable returns the same error without `retry_after`. Not available if the `artifact_registry_ui` or `artifact_registry_go_debian_rpm` feature flag is disabled.
+
+**Input type:** `ArtifactCentralRpmSigningKeyCreateInput`
+
+### `artifactCentralRpmSigningKeyCreate` arguments {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `algorithm` | [`ArtifactCentralRpmSigningKeyAlgorithm`](enums.md#artifactcentralrpmsigningkeyalgorithm) | Algorithm of the key. Defaults to `RSA3072` in Artifact Registry. |
+| `name` | [`String!`](scalars.md#string) | Name of the key, 1 to 64 characters from `a-z`, `0-9`, `-` and `_`, unique among the RPM keys of the namespace. Cannot be changed after creation. |
+
+### `artifactCentralRpmSigningKeyCreate` fields {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
+| `signingKey` | [`ArtifactCentralRpmSigningKey`](objects.md#artifactcentralrpmsigningkey) | Signing key created. Null when the creation was not applied. |
+
+## `artifactCentralRpmSigningKeyDelete`
+
+- Status: Experiment
+
+- Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.
+
+Permanently deletes an RPM signing key of the Artifact Registry namespace of the organization. Refused while a repository selects the key, including a deleted repository not yet purged, and while the key is the default and other keys exist. Deleting an already-absent key still succeeds, with `deleted` false. Not available if the `artifact_registry_ui` or `artifact_registry_go_debian_rpm` feature flag is disabled.
+
+**Input type:** `ArtifactCentralRpmSigningKeyDeleteInput`
+
+### `artifactCentralRpmSigningKeyDelete` arguments {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `id` | [`ID!`](scalars.md#id) | ID of the signing key in Artifact Registry. Not a GitLab global ID. |
+
+### `artifactCentralRpmSigningKeyDelete` fields {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `deleted` | [`Boolean`](scalars.md#boolean) | Whether Artifact Registry deleted a key. Only meaningful when `errors` is empty. False when Artifact Registry answered not found: the key was already absent, or Artifact Registry did not resolve the namespace or the caller cannot read it. False does not mean the key is gone. |
+| `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
+
+## `artifactCentralRpmSigningKeySetDefault`
+
+- Status: Experiment
+
+- Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.
+
+Makes an RPM signing key the default of the Artifact Registry namespace of the organization. The previous default stops being the default. Repositories keep the keys they selected. Not available if the `artifact_registry_ui` or `artifact_registry_go_debian_rpm` feature flag is disabled.
+
+**Input type:** `ArtifactCentralRpmSigningKeySetDefaultInput`
+
+### `artifactCentralRpmSigningKeySetDefault` arguments {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `id` | [`ID!`](scalars.md#id) | ID of the signing key in Artifact Registry. Not a GitLab global ID. |
+
+### `artifactCentralRpmSigningKeySetDefault` fields {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
+| `signingKey` | [`ArtifactCentralRpmSigningKey`](objects.md#artifactcentralrpmsigningkey) | Signing key, now the default. Null when the change was not applied. |
+
+## `artifactCentralStartTrial`
+
+- Status: Experiment
+
+- Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.
+
+Starts the Artifact Central trial of the current organization. Requires an organization owner. On GitLab Self-Managed and GitLab Dedicated, starts the trial of the whole instance and requires an administrator. The organization must have exactly one top-level group. Returns a resource-not-available error if the `artifact_registry_ui` or `artifact_registry_trial` feature flag is disabled.
+
+**Input type:** `ArtifactCentralStartTrialInput`
+
+### `artifactCentralStartTrial` fields {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
+| `trial` | [`ArtifactCentralTrial`](objects.md#artifactcentraltrial) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Trial after it started. Null when the trial did not start, or when it started but CustomersDot does not report it yet. Read `organization.artifactCentralTrial` again in that case. |
+
 ## `artifactCentralUpstreamRepositoryDissociate`
 
 - Status: Experiment
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.5.
 
-Removes an upstream repository association from a virtual repository in Artifact Registry. The upstream repository and its artifacts remain unchanged, and Artifact Registry compacts the remaining upstream positions. Succeeds even when the association is already gone, or the repository is missing, inaccessible, not virtual, or not of the given format. Does not remove the association if the `artifact_registry_ui` feature flag is disabled, or for a Go, RPM, or Debian repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
-
-Artifact Central name for `artifactRegistryUpstreamRepositoryDissociate`, added ahead of the rename so both names work during the switch.
+Removes an upstream repository association from a virtual repository in Artifact Central. The upstream repository and its artifacts remain unchanged, and Artifact Central compacts the remaining upstream positions. Succeeds even when the association is already gone, or the repository is missing, inaccessible, not virtual, or not of the given format. Does not remove the association if the `artifact_registry_ui` feature flag is disabled, or for a Go, RPM, or Debian repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
 
 **Input type:** `ArtifactCentralUpstreamRepositoryDissociateInput`
 
@@ -1925,7 +2047,7 @@ Artifact Central name for `artifactRegistryUpstreamRepositoryDissociate`, added 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `associationId` | [`ID!`](scalars.md#id) | ID of the upstream repository association to remove, as returned by the `id` field on an upstream repository association. Not a GitLab global ID. |
-| `format` | [`ArtifactRegistryRepositoryFormat!`](enums.md#artifactregistryrepositoryformat) | Package format of the virtual repository. |
+| `format` | [`ArtifactCentralRepositoryFormat!`](enums.md#artifactcentralrepositoryformat) | Package format of the virtual repository. |
 | `name` | [`String!`](scalars.md#string) | Name of the virtual repository holding the upstream repository, unique within the organization. |
 
 ### `artifactCentralUpstreamRepositoryDissociate` fields {.no_toc}
@@ -1940,9 +2062,7 @@ Artifact Central name for `artifactRegistryUpstreamRepositoryDissociate`, added 
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.
 
-Tests a supplied upstream connection for the remote repository create form in Artifact Registry, before any repository exists to hold it. Does not test the connection if the `artifact_registry_ui` feature flag is disabled, or for a Go, RPM, or Debian upstream if the `artifact_registry_go_debian_rpm` feature flag is disabled.
-
-Artifact Central name for `artifactRegistryUpstreamTestConnection`, added ahead of the rename so both names work during the switch.
+Tests a supplied upstream connection for the remote repository create form in Artifact Central, before any repository exists to hold it. Does not test the connection if the `artifact_registry_ui` feature flag is disabled, or for a Go, RPM, or Debian upstream if the `artifact_registry_go_debian_rpm` feature flag is disabled.
 
 **Input type:** `ArtifactCentralUpstreamTestConnectionInput`
 
@@ -1950,8 +2070,8 @@ Artifact Central name for `artifactRegistryUpstreamTestConnection`, added ahead 
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| `credentials` | [`ArtifactRegistryRemoteCredentialsInput`](input_objects.md#artifactregistryremotecredentialsinput) | Upstream credentials to probe with. Omit or pass null to probe unauthenticated. Accepted for every format, but ignored when probing a container upstream (docker or oci), whose probe is always unauthenticated. |
-| `format` | [`ArtifactRegistryRepositoryFormat!`](enums.md#artifactregistryrepositoryformat) | Package format of the upstream to probe. Decides the credential shape and the probe auth. |
+| `credentials` | [`ArtifactCentralRemoteCredentialsInput`](input_objects.md#artifactcentralremotecredentialsinput) | Upstream credentials to probe with. Omit or pass null to probe unauthenticated. Accepted for every format, but ignored when probing a container upstream (docker or oci), whose probe is always unauthenticated. |
+| `format` | [`ArtifactCentralRepositoryFormat!`](enums.md#artifactcentralrepositoryformat) | Package format of the upstream to probe. Decides the credential shape and the probe auth. |
 | `url` | [`String!`](scalars.md#string) | Base URL of the upstream to probe. |
 
 ### `artifactCentralUpstreamTestConnection` fields {.no_toc}
@@ -1968,9 +2088,7 @@ Artifact Central name for `artifactRegistryUpstreamTestConnection`, added ahead 
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.
 
-Deletes one version of a package in an Artifact Registry repository. Permanently deletes a published version on a hosted repository and evicts a cached version on a remote repository, following the kind of the repository addressed. On a hosted repository, the delete cannot be undone. Artifact Registry accepts the request rather than completing it, so the mutation reports acceptance rather than completion. Re-read the version list to see the result. Does not delete the version if the `artifact_registry_ui` feature flag is disabled, or on a Go, RPM, or Debian repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
-
-Artifact Central name for `artifactRegistryVersionDelete`, added ahead of the rename so both names work during the switch.
+Deletes one version of a package in an Artifact Central repository. Permanently deletes a published version on a hosted repository and evicts a cached version on a remote repository, following the kind of the repository addressed. On a hosted repository, the delete cannot be undone. Artifact Central accepts the request rather than completing it, so the mutation reports acceptance rather than completion. Re-read the version list to see the result. Does not delete the version if the `artifact_registry_ui` feature flag is disabled, or on a Go, RPM, or Debian repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
 
 **Input type:** `ArtifactCentralVersionDeleteInput`
 
@@ -1978,7 +2096,7 @@ Artifact Central name for `artifactRegistryVersionDelete`, added ahead of the re
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| `id` | [`ID!`](scalars.md#id) | ID of the version in Artifact Registry, as returned by the `id` field on a version. Not a GitLab global ID. |
+| `id` | [`ID!`](scalars.md#id) | ID of the version in Artifact Central, as returned by the `id` field on a version. Not a GitLab global ID. |
 | `name` | [`String!`](scalars.md#string) | Name of the repository holding the version, unique within the organization. |
 
 ### `artifactCentralVersionDelete` fields {.no_toc}
@@ -1986,7 +2104,7 @@ Artifact Central name for `artifactRegistryVersionDelete`, added ahead of the re
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
-| `repository` | [`ArtifactRegistryRepository`](objects.md#artifactregistryrepository) | Repository holding the deleted version. Counters were read before the deletion applied, so they can lag its result. Null when the deletion was not applied. |
+| `repository` | [`ArtifactCentralRepository`](objects.md#artifactcentralrepository) | Repository holding the deleted version. Counters were read before the deletion applied, so they can lag its result. Null when the deletion was not applied. |
 
 ## `artifactCentralVersionsBulkDelete`
 
@@ -1994,9 +2112,7 @@ Artifact Central name for `artifactRegistryVersionDelete`, added ahead of the re
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.
 
-Deletes up to 1000 versions of one package in an Artifact Registry repository, each with its files. On a hosted repository, the delete is permanent. On a remote repository, it evicts cached versions. A Maven or npm batch applies before the mutation returns. A Go batch runs in the background, so re-read the version list. A virtual repository holds no versions, and Artifact Registry does not bulk delete RPM or Debian versions, so both return not found in `errors`. On a hosted npm repository, deleting a version also removes its dist-tags, and deleting a package's last version removes the package. Does not delete versions if the `artifact_registry_ui` feature flag is disabled, or on a Go, RPM, or Debian repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
-
-Artifact Central name for `artifactRegistryVersionsBulkDelete`, added ahead of the rename so both names work during the switch.
+Deletes up to 1000 versions of one package in an Artifact Central repository, each with its files. On a hosted repository, the delete is permanent. On a remote repository, it evicts cached versions. A Maven or npm batch applies before the mutation returns. A Go batch runs in the background, so re-read the version list. A virtual repository holds no versions, and Artifact Registry does not bulk delete RPM or Debian versions, so both return not found in `errors`. On a hosted npm repository, deleting a version also removes its dist-tags, and deleting a package's last version removes the package. Does not delete versions if the `artifact_registry_ui` feature flag is disabled, or on a Go, RPM, or Debian repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
 
 **Input type:** `ArtifactCentralVersionsBulkDeleteInput`
 
@@ -2004,9 +2120,9 @@ Artifact Central name for `artifactRegistryVersionsBulkDelete`, added ahead of t
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| `ids` | [`[ID!]!`](scalars.md#id) | IDs of the versions to delete in Artifact Registry, as returned by the `id` field on a version. Not GitLab global IDs. Takes 1 to 1000 entries, and a repeated ID counts toward the limit. IDs that name no version of the package are ignored. Pass the list as a variable: the query text is limited to 10,000 characters. |
+| `ids` | [`[ID!]!`](scalars.md#id) | IDs of the versions to delete in Artifact Central, as returned by the `id` field on a version. Not GitLab global IDs. Takes 1 to 1000 entries, and a repeated ID counts toward the limit. IDs that name no version of the package are ignored. Pass the list as a variable: the query text is limited to 10,000 characters. |
 | `name` | [`String!`](scalars.md#string) | Name of the repository holding the package, unique within the organization. |
-| `packageId` | [`ID!`](scalars.md#id) | ID of the package holding the versions in Artifact Registry, as returned by the `id` field on a package. Not a GitLab global ID. |
+| `packageId` | [`ID!`](scalars.md#id) | ID of the package holding the versions in Artifact Central, as returned by the `id` field on a package. Not a GitLab global ID. |
 
 ### `artifactCentralVersionsBulkDelete` fields {.no_toc}
 
@@ -2014,7 +2130,7 @@ Artifact Central name for `artifactRegistryVersionsBulkDelete`, added ahead of t
 | ---- | ---- | ----------- |
 | `deletedCount` | [`Int`](scalars.md#int) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Number of distinct versions the batch deleted, as Artifact Registry reports it. Null when the batch was refused or not accepted, or Artifact Registry returns no count. |
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
-| `repository` | [`ArtifactRegistryRepository`](objects.md#artifactregistryrepository) | Repository holding the deleted versions. Counters were read before the deletion applied, so they can lag its result. Null when the batch was refused or not accepted. |
+| `repository` | [`ArtifactCentralRepository`](objects.md#artifactcentralrepository) | Repository holding the deleted versions. Counters were read before the deletion applied, so they can lag its result. Null when the batch was refused or not accepted. |
 
 ## `artifactDestroy`
 
@@ -2039,7 +2155,9 @@ Artifact Central name for `artifactRegistryVersionsBulkDelete`, added ahead of t
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.
 
-Activates an Artifact Registry for an organization by claiming a slug. Does not activate Artifact Registry if the `artifact_registry_ui` feature flag is disabled.
+Activates Artifact Central for an organization by claiming a slug. Does not activate Artifact Central if the `artifact_registry_ui` feature flag is disabled.
+
+Alias of `artifactCentralActivate` kept for one milestone during the Artifact Central rename. Will be removed in 19.8.
 
 **Input type:** `ArtifactRegistryActivateInput`
 
@@ -2047,14 +2165,14 @@ Activates an Artifact Registry for an organization by claiming a slug. Does not 
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| `slug` | [`String!`](scalars.md#string) | Slug to claim, Artifact Registry's immutable identifier for the namespace. |
+| `slug` | [`String!`](scalars.md#string) | Slug to claim, Artifact Central's immutable identifier for the namespace. |
 
 ### `artifactRegistryActivate` fields {.no_toc}
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
-| `registry` | [`ArtifactRegistry`](objects.md#artifactregistry) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.The organization's registry: the one just provisioned, or the existing one when the organization is already activated. Null on every other refusal. |
+| `registry` | [`ArtifactCentral`](objects.md#artifactcentral) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.The organization's registry: the one just provisioned, or the existing one when the organization is already activated. Null on every other refusal. |
 
 ## `artifactRegistryArtifactDelete`
 
@@ -2062,7 +2180,9 @@ Activates an Artifact Registry for an organization by claiming a slug. Does not 
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.
 
-Deletes one artifact of an Artifact Registry repository. Permanently deletes a published artifact on a hosted repository and evicts a cached artifact on a remote repository, following the kind of the repository addressed. On a hosted repository, the delete cannot be undone. Artifact Registry accepts the request rather than completing it, so the mutation reports acceptance rather than completion. Re-read the artifact list to see the result. Does not delete the artifact if the `artifact_registry_ui` feature flag is disabled, or on a Go, RPM, or Debian repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
+Deletes one artifact of an Artifact Central repository. Permanently deletes a published artifact on a hosted repository and evicts a cached artifact on a remote repository, following the kind of the repository addressed. On a hosted repository, the delete cannot be undone. Artifact Central accepts the request rather than completing it, so the mutation reports acceptance rather than completion. Re-read the artifact list to see the result. Does not delete the artifact if the `artifact_registry_ui` feature flag is disabled, or on a Go, RPM, or Debian repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
+
+Alias of `artifactCentralArtifactDelete` kept for one milestone during the Artifact Central rename. Will be removed in 19.8.
 
 **Input type:** `ArtifactRegistryArtifactDeleteInput`
 
@@ -2070,7 +2190,7 @@ Deletes one artifact of an Artifact Registry repository. Permanently deletes a p
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| `id` | [`ID!`](scalars.md#id) | ID of the artifact in Artifact Registry, as returned by the `id` field on a package or image. Not a GitLab global ID. |
+| `id` | [`ID!`](scalars.md#id) | ID of the artifact in Artifact Central, as returned by the `id` field on a package or image. Not a GitLab global ID. |
 | `name` | [`String!`](scalars.md#string) | Name of the repository holding the artifact, unique within the organization. |
 
 ### `artifactRegistryArtifactDelete` fields {.no_toc}
@@ -2078,7 +2198,7 @@ Deletes one artifact of an Artifact Registry repository. Permanently deletes a p
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
-| `repository` | [`ArtifactRegistryRepository`](objects.md#artifactregistryrepository) | Repository holding the deleted artifact. Counters were read before the deletion applied, so they can lag its result. Null when the deletion was not applied. |
+| `repository` | [`ArtifactCentralRepository`](objects.md#artifactcentralrepository) | Repository holding the deleted artifact. Counters were read before the deletion applied, so they can lag its result. Null when the deletion was not applied. |
 
 ## `artifactRegistryContainerTagDelete`
 
@@ -2086,7 +2206,9 @@ Deletes one artifact of an Artifact Registry repository. Permanently deletes a p
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.
 
-Deletes a container tag, identified by its name. Applies only to container repositories in Docker or OCI format. This mutation never reads the repository kind. Artifact Registry decides the outcome from its own records. On a hosted repository, deletion permanently removes the tag and cannot be undone. On a remote repository, it evicts the cached tag reference. On a virtual repository, the request is passed through for Artifact Registry to decide. Deleting a tag never removes the manifest it pointed at. Artifact Registry accepts the request rather than completing it, so this mutation reports acceptance, not completion. Does not delete the tag if the `artifact_registry_ui` feature flag is disabled.
+Deletes a container tag, identified by its name. Applies only to container repositories in Docker or OCI format. This mutation never reads the repository kind. Artifact Central decides the outcome from its own records. On a hosted repository, deletion permanently removes the tag and cannot be undone. On a remote repository, it evicts the cached tag reference. On a virtual repository, the request is passed through for Artifact Central to decide. Deleting a tag never removes the manifest it pointed at. Artifact Central accepts the request rather than completing it, so this mutation reports acceptance, not completion. Does not delete the tag if the `artifact_registry_ui` feature flag is disabled.
+
+Alias of `artifactCentralContainerTagDelete` kept for one milestone during the Artifact Central rename. Will be removed in 19.8.
 
 **Input type:** `ArtifactRegistryContainerTagDeleteInput`
 
@@ -2094,7 +2216,7 @@ Deletes a container tag, identified by its name. Applies only to container repos
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| `imageId` | [`ID!`](scalars.md#id) | ID of the image holding the tag in Artifact Registry, as returned by the `id` field on an image. Not a GitLab global ID. |
+| `imageId` | [`ID!`](scalars.md#id) | ID of the image holding the tag in Artifact Central, as returned by the `id` field on an image. Not a GitLab global ID. |
 | `name` | [`String!`](scalars.md#string) | Name of the repository holding the tag, unique within the organization. |
 | `tagName` | [`String!`](scalars.md#string) | Name of the tag to delete. Limited to 1024 characters. |
 
@@ -2103,7 +2225,7 @@ Deletes a container tag, identified by its name. Applies only to container repos
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
-| `repository` | [`ArtifactRegistryRepository`](objects.md#artifactregistryrepository) | Repository holding the deleted tag. A tag delete moves no repository counter. Null when the deletion was not accepted. |
+| `repository` | [`ArtifactCentralRepository`](objects.md#artifactcentralrepository) | Repository holding the deleted tag. A tag delete moves no repository counter. Null when the deletion was not accepted. |
 
 ## `artifactRegistryDebianSigningKeyCreate`
 
@@ -2113,13 +2235,15 @@ Deletes a container tag, identified by its name. Applies only to container repos
 
 Generates a Debian signing key in the Artifact Registry namespace of the organization. The first key of the namespace becomes its default. Returns a top-level error with `retry_after` in its extensions when Artifact Registry is busy generating other keys. A namespace lookup that fails because Artifact Registry is unavailable returns the same error without `retry_after`. Not available if the `artifact_registry_ui` or `artifact_registry_go_debian_rpm` feature flag is disabled.
 
+Alias of `artifactCentralDebianSigningKeyCreate` kept for one milestone during the Artifact Central rename. Will be removed in 19.8.
+
 **Input type:** `ArtifactRegistryDebianSigningKeyCreateInput`
 
 ### `artifactRegistryDebianSigningKeyCreate` arguments {.no_toc}
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| `algorithm` | [`ArtifactRegistryDebianSigningKeyAlgorithm`](enums.md#artifactregistrydebiansigningkeyalgorithm) | Algorithm of the key. Defaults to `RSA3072` in Artifact Registry. |
+| `algorithm` | [`ArtifactCentralDebianSigningKeyAlgorithm`](enums.md#artifactcentraldebiansigningkeyalgorithm) | Algorithm of the key. Defaults to `RSA3072` in Artifact Registry. |
 | `name` | [`String!`](scalars.md#string) | Name of the key, 1 to 64 characters from `a-z`, `0-9`, `-` and `_`, unique among the Debian keys of the namespace. Cannot be changed after creation. |
 
 ### `artifactRegistryDebianSigningKeyCreate` fields {.no_toc}
@@ -2127,7 +2251,7 @@ Generates a Debian signing key in the Artifact Registry namespace of the organiz
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
-| `signingKey` | [`ArtifactRegistryDebianSigningKey`](objects.md#artifactregistrydebiansigningkey) | Signing key created. Null when the creation was not applied. |
+| `signingKey` | [`ArtifactCentralDebianSigningKey`](objects.md#artifactcentraldebiansigningkey) | Signing key created. Null when the creation was not applied. |
 
 ## `artifactRegistryDisable`
 
@@ -2135,7 +2259,9 @@ Generates a Debian signing key in the Artifact Registry namespace of the organiz
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.
 
-Disables Artifact Registry for the organization resolved from the request context (the X-GitLab-Organization-ID header, or the user default organization). Does not disable Artifact Registry if the `artifact_registry_ui` feature flag is disabled.
+Disables Artifact Central for the organization resolved from the request context (the X-GitLab-Organization-ID header, or the user default organization). Does not disable Artifact Central if the `artifact_registry_ui` feature flag is disabled.
+
+Alias of `artifactCentralDisable` kept for one milestone during the Artifact Central rename. Will be removed in 19.8.
 
 **Input type:** `ArtifactRegistryDisableInput`
 
@@ -2144,7 +2270,7 @@ Disables Artifact Registry for the organization resolved from the request contex
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
-| `registry` | [`ArtifactRegistry`](objects.md#artifactregistry) | Registry after the transition. Null when the transition was rejected, for example an unknown namespace. |
+| `registry` | [`ArtifactCentral`](objects.md#artifactcentral) | Registry after the transition. Null when the transition was rejected, for example an unknown namespace. |
 
 ## `artifactRegistryEnable`
 
@@ -2152,7 +2278,9 @@ Disables Artifact Registry for the organization resolved from the request contex
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.
 
-Enables Artifact Registry for the organization resolved from the request context (the X-GitLab-Organization-ID header, or the user default organization). Does not enable Artifact Registry if the `artifact_registry_ui` feature flag is disabled.
+Enables Artifact Central for the organization resolved from the request context (the X-GitLab-Organization-ID header, or the user default organization). Does not enable Artifact Central if the `artifact_registry_ui` feature flag is disabled.
+
+Alias of `artifactCentralEnable` kept for one milestone during the Artifact Central rename. Will be removed in 19.8.
 
 **Input type:** `ArtifactRegistryEnableInput`
 
@@ -2161,7 +2289,7 @@ Enables Artifact Registry for the organization resolved from the request context
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
-| `registry` | [`ArtifactRegistry`](objects.md#artifactregistry) | Registry after the transition. Null when the transition was rejected, for example an unknown namespace. |
+| `registry` | [`ArtifactCentral`](objects.md#artifactcentral) | Registry after the transition. Null when the transition was rejected, for example an unknown namespace. |
 
 ## `artifactRegistryManifestDelete`
 
@@ -2169,7 +2297,9 @@ Enables Artifact Registry for the organization resolved from the request context
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.
 
-Deletes a manifest, identified by its digest. Applies only to Docker or OCI container repositories, whose kind this mutation never reads. Artifact Registry decides the outcome from its records, permanently removing the manifest on a hosted repository, evicting the cached copy on a remote one, or passing the request through on a virtual one. On a hosted repository, the delete cannot be undone. Deleting a manifest removes tags pointing at it and index entries where it is the parent, though a manifest it indexed survives untagged. Artifact Registry accepts rather than completes the request, so this reports acceptance. Re-read the image's manifests afterward for the result. Does not delete the manifest if the `artifact_registry_ui` feature flag is disabled.
+Deletes a manifest, identified by its digest. Applies only to Docker or OCI container repositories, whose kind this mutation never reads. Artifact Central decides the outcome from its records, permanently removing the manifest on a hosted repository, evicting the cached copy on a remote one, or passing the request through on a virtual one. On a hosted repository, the delete cannot be undone. Deleting a manifest removes tags pointing at it and index entries where it is the parent, though a manifest it indexed survives untagged. Artifact Central accepts rather than completes the request, so this reports acceptance. Re-read the image's manifests afterward for the result. Does not delete the manifest if the `artifact_registry_ui` feature flag is disabled.
+
+Alias of `artifactCentralManifestDelete` kept for one milestone during the Artifact Central rename. Will be removed in 19.8.
 
 **Input type:** `ArtifactRegistryManifestDeleteInput`
 
@@ -2178,7 +2308,7 @@ Deletes a manifest, identified by its digest. Applies only to Docker or OCI cont
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `digest` | [`String!`](scalars.md#string) | Content-addressable digest of the manifest, as returned by the `digest` field on a manifest. Limited to 512 characters. Deletion is refused if another manifest indexes this one as a child, and the error lists at most 10 blocking digests plus the total count. |
-| `imageId` | [`ID!`](scalars.md#id) | ID of the image holding the manifest in Artifact Registry, as returned by the `id` field on an image. Not a GitLab global ID. |
+| `imageId` | [`ID!`](scalars.md#id) | ID of the image holding the manifest in Artifact Central, as returned by the `id` field on an image. Not a GitLab global ID. |
 | `name` | [`String!`](scalars.md#string) | Name of the repository holding the manifest, unique within the organization. |
 
 ### `artifactRegistryManifestDelete` fields {.no_toc}
@@ -2186,7 +2316,7 @@ Deletes a manifest, identified by its digest. Applies only to Docker or OCI cont
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
-| `repository` | [`ArtifactRegistryRepository`](objects.md#artifactregistryrepository) | Repository holding the deleted manifest. Counters were read before the deletion applied, so they can lag its result. Null when the deletion was not accepted. |
+| `repository` | [`ArtifactCentralRepository`](objects.md#artifactcentralrepository) | Repository holding the deleted manifest. Counters were read before the deletion applied, so they can lag its result. Null when the deletion was not accepted. |
 
 ## `artifactRegistryManifestsBulkDelete`
 
@@ -2194,7 +2324,9 @@ Deletes a manifest, identified by its digest. Applies only to Docker or OCI cont
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.
 
-Deletes up to 1000 manifests of one image, by digest. Applies to Docker and OCI repositories only. On a hosted repository, the delete is permanent and cannot be undone. On a remote repository, it evicts cached copies. A virtual repository holds no manifests, so the mutation returns not found in `errors`. Deleting a manifest removes its tags. Artifact Registry applies the batch in the background, so the mutation reports acceptance, not completion, and a manifest can still be listed until the batch reaches it. Only the named manifests are deleted: deleting an index leaves the manifests it indexes. A manifest that an index outside the batch references is skipped and not reported. Does not delete manifests if the `artifact_registry_ui` feature flag is disabled.
+Deletes up to 1000 manifests of one image, by digest. Applies to Docker and OCI repositories only. On a hosted repository, the delete is permanent and cannot be undone. On a remote repository, it evicts cached copies. A virtual repository holds no manifests, so the mutation returns not found in `errors`. Deleting a manifest removes its tags. The batch applies before the mutation returns. Only the named manifests are deleted: deleting an index leaves the manifests it indexes. A manifest that an index outside the batch references is skipped and not reported. Does not delete manifests if the `artifact_registry_ui` feature flag is disabled.
+
+Alias of `artifactCentralManifestsBulkDelete` kept for one milestone during the Artifact Central rename. Will be removed in 19.8.
 
 **Input type:** `ArtifactRegistryManifestsBulkDeleteInput`
 
@@ -2203,7 +2335,7 @@ Deletes up to 1000 manifests of one image, by digest. Applies to Docker and OCI 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `ids` | [`[String!]!`](scalars.md#string) | Content-addressable digests of the manifests to delete, as returned by the `digest` field on a manifest: `sha256:` followed by 64 lowercase hexadecimal characters. Takes 1 to 1000 entries, and a repeated digest counts toward the limit. A digest that names no manifest is ignored. Pass the list as a variable: the query text is limited to 10,000 characters. |
-| `imageId` | [`ID!`](scalars.md#id) | ID of the image holding the manifests in Artifact Registry, as returned by the `id` field on an image. Not a GitLab global ID. |
+| `imageId` | [`ID!`](scalars.md#id) | ID of the image holding the manifests in Artifact Central, as returned by the `id` field on an image. Not a GitLab global ID. |
 | `name` | [`String!`](scalars.md#string) | Name of the repository holding the image, unique within the organization. |
 
 ### `artifactRegistryManifestsBulkDelete` fields {.no_toc}
@@ -2212,7 +2344,7 @@ Deletes up to 1000 manifests of one image, by digest. Applies to Docker and OCI 
 | ---- | ---- | ----------- |
 | `deletedCount` | [`Int`](scalars.md#int) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Number of distinct manifests the batch deleted, as Artifact Registry reports it. Null when the batch was refused or not accepted, or Artifact Registry returns no count. |
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
-| `repository` | [`ArtifactRegistryRepository`](objects.md#artifactregistryrepository) | Repository holding the deleted manifests. Counters were read before the deletion applied, so they can lag its result. Null when the batch was refused or not accepted. |
+| `repository` | [`ArtifactCentralRepository`](objects.md#artifactcentralrepository) | Repository holding the deleted manifests. Counters were read before the deletion applied, so they can lag its result. Null when the batch was refused or not accepted. |
 
 ## `artifactRegistryNpmDistTagDelete`
 
@@ -2220,7 +2352,9 @@ Deletes up to 1000 manifests of one image, by digest. Applies to Docker and OCI 
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.
 
-Permanently deletes one dist-tag of an npm package in an Artifact Registry repository, addressed by its Artifact Registry ID. Applies to npm repositories only. A non-npm repository is refused before any request reaches Artifact Registry, and the refusal appears in the payload errors. A remote repository is refused the same way, because Artifact Registry holds the dist-tags of a remote repository as a rewritten document rather than as individually addressable rows, so there is no dist-tag row to delete. Removes the dist-tag alone, never the version it named. The delete cannot be undone. The mutation reports acceptance rather than completion. Does not delete the dist-tag if the `artifact_registry_ui` feature flag is disabled.
+Permanently deletes one dist-tag of an npm package in an Artifact Central repository, addressed by its Artifact Central ID. Applies to npm repositories only. A non-npm repository is refused before any request reaches Artifact Central, and the refusal appears in the payload errors. A remote repository is refused the same way, because Artifact Central holds the dist-tags of a remote repository as a rewritten document rather than as individually addressable rows, so there is no dist-tag row to delete. Removes the dist-tag alone, never the version it named. The delete cannot be undone. The mutation reports acceptance rather than completion. Does not delete the dist-tag if the `artifact_registry_ui` feature flag is disabled.
+
+Alias of `artifactCentralNpmDistTagDelete` kept for one milestone during the Artifact Central rename. Will be removed in 19.8.
 
 **Input type:** `ArtifactRegistryNpmDistTagDeleteInput`
 
@@ -2228,7 +2362,7 @@ Permanently deletes one dist-tag of an npm package in an Artifact Registry repos
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| `id` | [`ID!`](scalars.md#id) | ID of the dist-tag in Artifact Registry. Not a GitLab global ID. |
+| `id` | [`ID!`](scalars.md#id) | ID of the dist-tag in Artifact Central. Not a GitLab global ID. |
 | `name` | [`String!`](scalars.md#string) | Name of the repository holding the dist-tag, unique within the organization. |
 
 ### `artifactRegistryNpmDistTagDelete` fields {.no_toc}
@@ -2236,7 +2370,7 @@ Permanently deletes one dist-tag of an npm package in an Artifact Registry repos
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
-| `repository` | [`ArtifactRegistryRepository`](objects.md#artifactregistryrepository) | Repository holding the deleted dist-tag. A dist-tag delete moves no repository counter. Null when the deletion was not accepted. |
+| `repository` | [`ArtifactCentralRepository`](objects.md#artifactcentralrepository) | Repository holding the deleted dist-tag. A dist-tag delete moves no repository counter. Null when the deletion was not accepted. |
 
 ## `artifactRegistryRepositoryArtifactsDelete`
 
@@ -2244,7 +2378,9 @@ Permanently deletes one dist-tag of an npm package in an Artifact Registry repos
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.
 
-Deletes every artifact of an Artifact Registry repository. Permanently deletes published artifacts on a hosted repository and evicts cached artifacts on a remote repository, following the kind of the repository addressed. On a hosted repository, the delete cannot be undone. Artifact Registry accepts the request rather than completing it, so the mutation reports acceptance rather than completion. Re-read the artifact list to see the result. Does not delete the artifacts if the `artifact_registry_ui` feature flag is disabled, or on a Go, RPM, or Debian repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
+Deletes every artifact of an Artifact Central repository. Permanently deletes published artifacts on a hosted repository and evicts cached artifacts on a remote repository, following the kind of the repository addressed. On a hosted repository, the delete cannot be undone. Artifact Central accepts the request rather than completing it, so the mutation reports acceptance rather than completion. Re-read the artifact list to see the result. Does not delete the artifacts if the `artifact_registry_ui` feature flag is disabled, or on a Go, RPM, or Debian repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
+
+Alias of `artifactCentralRepositoryArtifactsDelete` kept for one milestone during the Artifact Central rename. Will be removed in 19.8.
 
 **Input type:** `ArtifactRegistryRepositoryArtifactsDeleteInput`
 
@@ -2259,7 +2395,7 @@ Deletes every artifact of an Artifact Registry repository. Permanently deletes p
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
-| `repository` | [`ArtifactRegistryRepository`](objects.md#artifactregistryrepository) | Repository the deletion targeted. Counters were read before the deletion applied, so they can lag its result. Null when the deletion was not applied. |
+| `repository` | [`ArtifactCentralRepository`](objects.md#artifactcentralrepository) | Repository the deletion targeted. Counters were read before the deletion applied, so they can lag its result. Null when the deletion was not applied. |
 
 ## `artifactRegistryRepositoryCreate`
 
@@ -2267,7 +2403,9 @@ Deletes every artifact of an Artifact Registry repository. Permanently deletes p
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.3.
 
-Creates a repository in Artifact Registry. Does not create the repository if the `artifact_registry_ui` feature flag is disabled, or for a Go, RPM, or Debian repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
+Creates a repository in Artifact Central. Does not create the repository if the `artifact_registry_ui` feature flag is disabled, or for a Go, RPM, or Debian repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
+
+Alias of `artifactCentralRepositoryCreate` kept for one milestone during the Artifact Central rename. Will be removed in 19.8.
 
 **Input type:** `ArtifactRegistryRepositoryCreateInput`
 
@@ -2275,23 +2413,23 @@ Creates a repository in Artifact Registry. Does not create the repository if the
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| `debianSettings` | [`ArtifactRegistryDebianSettingsInput`](input_objects.md#artifactregistrydebiansettingsinput) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Signing keys of a hosted Debian repository. Cannot be combined with another settings argument. Not available if the `artifact_registry_go_debian_rpm` feature flag is disabled. |
+| `debianSettings` | [`ArtifactCentralDebianSettingsInput`](input_objects.md#artifactcentraldebiansettingsinput) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Signing keys of a hosted Debian repository. Cannot be combined with another settings argument. Not available if the `artifact_registry_go_debian_rpm` feature flag is disabled. |
 | `description` | [`String`](scalars.md#string) | Human-readable description of the repository. |
-| `format` | [`ArtifactRegistryRepositoryFormat!`](enums.md#artifactregistryrepositoryformat) | Package format the repository holds. Cannot be changed after creation. |
-| `kind` | [`ArtifactRegistryRepositoryKind`](enums.md#artifactregistryrepositorykind) | How the repository sources its artifacts. Defaults to hosted in Artifact Registry. |
+| `format` | [`ArtifactCentralRepositoryFormat!`](enums.md#artifactcentralrepositoryformat) | Package format the repository holds. Cannot be changed after creation. |
+| `kind` | [`ArtifactCentralRepositoryKind`](enums.md#artifactcentralrepositorykind) | How the repository sources its artifacts. Defaults to hosted in Artifact Central. |
 | `name` | [`String!`](scalars.md#string) | Name of the repository, unique within the organization. |
-| `rpmSettings` | [`ArtifactRegistryRpmSettingsInput`](input_objects.md#artifactregistryrpmsettingsinput) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Signing keys of an RPM repository. Cannot be combined with another settings argument. Not available if the `artifact_registry_go_debian_rpm` feature flag is disabled. |
-| `settings` | [`ArtifactRegistryRemoteSettingsInput`](input_objects.md#artifactregistryremotesettingsinput) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Upstream configuration. Required on a remote repository create, rejected on any other kind. |
-| `upstreamRepositoryIds` | [`[ID!]`](scalars.md#id) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.5.Upstream repositories of a virtual repository, as Artifact Registry repository IDs in resolution order. On update, replaces the whole upstream list, and an empty list removes every upstream. Rejected on any other kind. Maximum is 1000 IDs per request. Artifact Registry sets a lower limit on how many upstreams a repository can have. |
-| `visibility` | [`ArtifactRegistryRepositoryVisibility`](enums.md#artifactregistryrepositoryvisibility) | Who can read the repository. |
+| `rpmSettings` | [`ArtifactCentralRpmSettingsInput`](input_objects.md#artifactcentralrpmsettingsinput) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Signing keys of an RPM repository. Cannot be combined with another settings argument. Not available if the `artifact_registry_go_debian_rpm` feature flag is disabled. |
+| `settings` | [`ArtifactCentralRemoteSettingsInput`](input_objects.md#artifactcentralremotesettingsinput) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Upstream configuration. Required on a remote repository create, rejected on any other kind. |
+| `upstreamRepositoryIds` | [`[ID!]`](scalars.md#id) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.5.Upstream repositories of a virtual repository, as Artifact Central repository IDs in resolution order. On update, replaces the whole upstream list, and an empty list removes every upstream. Rejected on any other kind. Maximum is 1000 IDs per request. Artifact Central sets a lower limit on how many upstreams a repository can have. |
+| `visibility` | [`ArtifactCentralRepositoryVisibility`](enums.md#artifactcentralrepositoryvisibility) | Who can read the repository. |
 
 ### `artifactRegistryRepositoryCreate` fields {.no_toc}
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
-| `refusedUpstreamRepositoryId` | [`ID`](scalars.md#id) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.5.Artifact Registry ID of the first upstream list entry that Artifact Registry refused. Null unless an entry was refused. |
-| `repository` | [`ArtifactRegistryRepository`](objects.md#artifactregistryrepository) | Repository created. Null when the creation was not applied. |
+| `refusedUpstreamRepositoryId` | [`ID`](scalars.md#id) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.5.Artifact Central ID of the first upstream list entry that Artifact Central refused. Null unless an entry was refused. |
+| `repository` | [`ArtifactCentralRepository`](objects.md#artifactcentralrepository) | Repository created. Null when the creation was not applied. |
 
 ## `artifactRegistryRepositoryDelete`
 
@@ -2299,7 +2437,9 @@ Creates a repository in Artifact Registry. Does not create the repository if the
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.3.
 
-Permanently deletes a repository in Artifact Registry and every artifact it holds. The delete cannot be undone. Deleting an already-absent repository still succeeds. Does not delete the repository if the `artifact_registry_ui` feature flag is disabled.
+Permanently deletes a repository in Artifact Central and every artifact it holds. The delete cannot be undone. Deleting an already-absent repository still succeeds. Does not delete the repository if the `artifact_registry_ui` feature flag is disabled.
+
+Alias of `artifactCentralRepositoryDelete` kept for one milestone during the Artifact Central rename. Will be removed in 19.8.
 
 **Input type:** `ArtifactRegistryRepositoryDeleteInput`
 
@@ -2321,7 +2461,9 @@ Permanently deletes a repository in Artifact Registry and every artifact it hold
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.
 
-Tests the upstream connection of a remote repository in Artifact Registry. Does not test the connection if the `artifact_registry_ui` feature flag is disabled.
+Tests the upstream connection of a remote repository in Artifact Central. Does not test the connection if the `artifact_registry_ui` feature flag is disabled.
+
+Alias of `artifactCentralRepositoryTestConnection` kept for one milestone during the Artifact Central rename. Will be removed in 19.8.
 
 **Input type:** `ArtifactRegistryRepositoryTestConnectionInput`
 
@@ -2338,7 +2480,7 @@ Tests the upstream connection of a remote repository in Artifact Registry. Does 
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
 | `httpStatus` | [`Int`](scalars.md#int) | Status the upstream answered the probe with. Null when the probe failed in transport and no response arrived, and when no probe ran. |
 | `lastHealthCheckedAt` | [`Time`](scalars.md#time) | Timestamp of the most recent health probe of the upstream, as it reads after this probe. Null when no verdict is recorded, including when this probe's own write did not land. |
-| `lastHealthStatus` | [`ArtifactRegistryHealthStatus`](enums.md#artifactregistryhealthstatus) | Stored health verdict as it reads after the probe. Can differ from `passed`, because Artifact Registry moves it to `UNHEALTHY` only once consecutive failures reach its threshold. `UNKNOWN` when no verdict is recorded, including when this probe's own write did not land, and for a status this schema does not recognize. Null when no probe ran. |
+| `lastHealthStatus` | [`ArtifactCentralHealthStatus`](enums.md#artifactcentralhealthstatus) | Stored health verdict as it reads after the probe. Can differ from `passed`, because Artifact Central moves it to `UNHEALTHY` only once consecutive failures reach its threshold. `UNKNOWN` when no verdict is recorded, including when this probe's own write did not land, and for a status this schema does not recognize. Null when no probe ran. |
 | `passed` | [`Boolean`](scalars.md#boolean) | Indicates the upstream answered the probe with a status below 500. Reports reachability rather than credential validity, so an upstream 401 or 404 passes. Null when no probe ran. |
 
 ## `artifactRegistryRepositoryUpdate`
@@ -2347,7 +2489,9 @@ Tests the upstream connection of a remote repository in Artifact Registry. Does 
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.3.
 
-Updates a repository in Artifact Registry. Artifact Registry writes the metadata fields and the settings in one transaction, so a failed update applies none of the changes. Does not update the repository if the `artifact_registry_ui` feature flag is disabled, or if `rpmSettings` or `debianSettings` is supplied and the `artifact_registry_go_debian_rpm` feature flag is disabled or the repository has another format.
+Updates a repository in Artifact Central. Artifact Central writes the metadata fields and the settings in one transaction, so a failed update applies none of the changes. Does not update the repository if the `artifact_registry_ui` feature flag is disabled, or if `rpmSettings` or `debianSettings` is supplied and the `artifact_registry_go_debian_rpm` feature flag is disabled or the repository has another format.
+
+Alias of `artifactCentralRepositoryUpdate` kept for one milestone during the Artifact Central rename. Will be removed in 19.8.
 
 **Input type:** `ArtifactRegistryRepositoryUpdateInput`
 
@@ -2355,21 +2499,21 @@ Updates a repository in Artifact Registry. Artifact Registry writes the metadata
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| `debianSettings` | [`ArtifactRegistryDebianSettingsInput`](input_objects.md#artifactregistrydebiansettingsinput) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Signing keys of a hosted Debian repository. Cannot be combined with another settings argument. Not available if the `artifact_registry_go_debian_rpm` feature flag is disabled. |
+| `debianSettings` | [`ArtifactCentralDebianSettingsInput`](input_objects.md#artifactcentraldebiansettingsinput) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Signing keys of a hosted Debian repository. Cannot be combined with another settings argument. Not available if the `artifact_registry_go_debian_rpm` feature flag is disabled. |
 | `description` | [`String`](scalars.md#string) | Human-readable description of the repository. |
 | `name` | [`String!`](scalars.md#string) | Name of the repository to update, unique within the organization. Cannot be changed. |
-| `rpmSettings` | [`ArtifactRegistryRpmSettingsInput`](input_objects.md#artifactregistryrpmsettingsinput) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Signing keys of an RPM repository. Cannot be combined with another settings argument. Not available if the `artifact_registry_go_debian_rpm` feature flag is disabled. |
-| `settings` | [`ArtifactRegistryRemoteSettingsInput`](input_objects.md#artifactregistryremotesettingsinput) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Upstream configuration. Required on a remote repository create, rejected on any other kind. |
-| `upstreamRepositoryIds` | [`[ID!]`](scalars.md#id) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.5.Upstream repositories of a virtual repository, as Artifact Registry repository IDs in resolution order. On update, replaces the whole upstream list, and an empty list removes every upstream. Rejected on any other kind. Maximum is 1000 IDs per request. Artifact Registry sets a lower limit on how many upstreams a repository can have. |
-| `visibility` | [`ArtifactRegistryRepositoryVisibility`](enums.md#artifactregistryrepositoryvisibility) | Who can read the repository. |
+| `rpmSettings` | [`ArtifactCentralRpmSettingsInput`](input_objects.md#artifactcentralrpmsettingsinput) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Signing keys of an RPM repository. Cannot be combined with another settings argument. Not available if the `artifact_registry_go_debian_rpm` feature flag is disabled. |
+| `settings` | [`ArtifactCentralRemoteSettingsInput`](input_objects.md#artifactcentralremotesettingsinput) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Upstream configuration. Required on a remote repository create, rejected on any other kind. |
+| `upstreamRepositoryIds` | [`[ID!]`](scalars.md#id) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.5.Upstream repositories of a virtual repository, as Artifact Central repository IDs in resolution order. On update, replaces the whole upstream list, and an empty list removes every upstream. Rejected on any other kind. Maximum is 1000 IDs per request. Artifact Central sets a lower limit on how many upstreams a repository can have. |
+| `visibility` | [`ArtifactCentralRepositoryVisibility`](enums.md#artifactcentralrepositoryvisibility) | Who can read the repository. |
 
 ### `artifactRegistryRepositoryUpdate` fields {.no_toc}
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
-| `refusedUpstreamRepositoryId` | [`ID`](scalars.md#id) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.5.Artifact Registry ID of the first upstream list entry that Artifact Registry refused. Null unless an entry was refused. |
-| `repository` | [`ArtifactRegistryRepository`](objects.md#artifactregistryrepository) | Repository updated. Null when the update was not applied. |
+| `refusedUpstreamRepositoryId` | [`ID`](scalars.md#id) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.5.Artifact Central ID of the first upstream list entry that Artifact Central refused. Null unless an entry was refused. |
+| `repository` | [`ArtifactCentralRepository`](objects.md#artifactcentralrepository) | Repository updated. Null when the update was not applied. |
 
 ## `artifactRegistryRoleBulkGrant`
 
@@ -2377,7 +2521,9 @@ Updates a repository in Artifact Registry. Artifact Registry writes the metadata
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.2.
 
-Grants Artifact Registry roles to users on resources in a single all-or-nothing operation. Replaces any role a user already holds on that resource.
+Grants Artifact Central roles to users on resources in a single all-or-nothing operation. Replaces any role a user already holds on that resource.
+
+Alias of `artifactCentralRoleBulkGrant` kept for one milestone during the Artifact Central rename. Will be removed in 19.8.
 
 **Input type:** `ArtifactRegistryRoleBulkGrantInput`
 
@@ -2385,7 +2531,7 @@ Grants Artifact Registry roles to users on resources in a single all-or-nothing 
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| `assignments` | [`[ArtifactRegistryRoleAssignmentInput!]!`](input_objects.md#artifactregistryroleassignmentinput) | Role assignments to grant. All succeed or none are written. A maximum of 1000 assignments is allowed per request. |
+| `assignments` | [`[ArtifactCentralRoleAssignmentInput!]!`](input_objects.md#artifactcentralroleassignmentinput) | Role assignments to grant. All succeed or none are written. A maximum of 1000 assignments is allowed per request. |
 
 ### `artifactRegistryRoleBulkGrant` fields {.no_toc}
 
@@ -2400,7 +2546,9 @@ Grants Artifact Registry roles to users on resources in a single all-or-nothing 
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.
 
-Revokes Artifact Registry roles from users on resources in a single all-or-nothing operation. Users can revoke their own role.
+Revokes Artifact Central roles from users on resources in a single all-or-nothing operation. Users can revoke their own role.
+
+Alias of `artifactCentralRoleBulkRevoke` kept for one milestone during the Artifact Central rename. Will be removed in 19.8.
 
 **Input type:** `ArtifactRegistryRoleBulkRevokeInput`
 
@@ -2408,7 +2556,7 @@ Revokes Artifact Registry roles from users on resources in a single all-or-nothi
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| `revocations` | [`[ArtifactRegistryRoleRevocationInput!]!`](input_objects.md#artifactregistryrolerevocationinput) | Role revocations to apply. All succeed or none are applied. A maximum of 1000 revocations is allowed per request. |
+| `revocations` | [`[ArtifactCentralRoleRevocationInput!]!`](input_objects.md#artifactcentralrolerevocationinput) | Role revocations to apply. All succeed or none are applied. A maximum of 1000 revocations is allowed per request. |
 
 ### `artifactRegistryRoleBulkRevoke` fields {.no_toc}
 
@@ -2423,7 +2571,9 @@ Revokes Artifact Registry roles from users on resources in a single all-or-nothi
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.2.
 
-Grants an Artifact Registry role to a user on a resource. Replaces any role the user already holds on that resource.
+Grants an Artifact Central role to a user on a resource. Replaces any role the user already holds on that resource.
+
+Alias of `artifactCentralRoleGrant` kept for one milestone during the Artifact Central rename. Will be removed in 19.8.
 
 **Input type:** `ArtifactRegistryRoleGrantInput`
 
@@ -2432,8 +2582,8 @@ Grants an Artifact Registry role to a user on a resource. Replaces any role the 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `assigneeId` | [`UserID!`](scalars.md#userid) | Global ID of the user to grant the role to. |
-| `resourceId` | [`String!`](scalars.md#string) | UUID of the Artifact Registry resource (repository or namespace) the role applies to. |
-| `role` | [`ArtifactRegistryRole!`](enums.md#artifactregistryrole) | Artifact Registry role to grant. |
+| `resourceId` | [`String!`](scalars.md#string) | UUID of the Artifact Central resource (repository or namespace) the role applies to. |
+| `role` | [`ArtifactCentralRole!`](enums.md#artifactcentralrole) | Artifact Central role to grant. |
 
 ### `artifactRegistryRoleGrant` fields {.no_toc}
 
@@ -2447,7 +2597,9 @@ Grants an Artifact Registry role to a user on a resource. Replaces any role the 
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.
 
-Revokes a user's Artifact Registry role on a resource. Names no role: a user holds one role per resource, and revoking removes it. Users can revoke their own role.
+Revokes a user's Artifact Central role on a resource. Names no role: a user holds one role per resource, and revoking removes it. Users can revoke their own role.
+
+Alias of `artifactCentralRoleRevoke` kept for one milestone during the Artifact Central rename. Will be removed in 19.8.
 
 **Input type:** `ArtifactRegistryRoleRevokeInput`
 
@@ -2456,7 +2608,7 @@ Revokes a user's Artifact Registry role on a resource. Names no role: a user hol
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `assigneeId` | [`UserID!`](scalars.md#userid) | Global ID of the user to revoke the role from. |
-| `resourceId` | [`String!`](scalars.md#string) | UUID of the Artifact Registry resource (repository or namespace) the role is assigned on. |
+| `resourceId` | [`String!`](scalars.md#string) | UUID of the Artifact Central resource (repository or namespace) the role is assigned on. |
 
 ### `artifactRegistryRoleRevoke` fields {.no_toc}
 
@@ -2472,13 +2624,15 @@ Revokes a user's Artifact Registry role on a resource. Names no role: a user hol
 
 Generates an RPM signing key in the Artifact Registry namespace of the organization. The first key of the namespace becomes its default. Returns a top-level error with `retry_after` in its extensions when Artifact Registry is busy generating other keys. A namespace lookup that fails because Artifact Registry is unavailable returns the same error without `retry_after`. Not available if the `artifact_registry_ui` or `artifact_registry_go_debian_rpm` feature flag is disabled.
 
+Alias of `artifactCentralRpmSigningKeyCreate` kept for one milestone during the Artifact Central rename. Will be removed in 19.8.
+
 **Input type:** `ArtifactRegistryRpmSigningKeyCreateInput`
 
 ### `artifactRegistryRpmSigningKeyCreate` arguments {.no_toc}
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| `algorithm` | [`ArtifactRegistryRpmSigningKeyAlgorithm`](enums.md#artifactregistryrpmsigningkeyalgorithm) | Algorithm of the key. Defaults to `RSA3072` in Artifact Registry. |
+| `algorithm` | [`ArtifactCentralRpmSigningKeyAlgorithm`](enums.md#artifactcentralrpmsigningkeyalgorithm) | Algorithm of the key. Defaults to `RSA3072` in Artifact Registry. |
 | `name` | [`String!`](scalars.md#string) | Name of the key, 1 to 64 characters from `a-z`, `0-9`, `-` and `_`, unique among the RPM keys of the namespace. Cannot be changed after creation. |
 
 ### `artifactRegistryRpmSigningKeyCreate` fields {.no_toc}
@@ -2486,7 +2640,7 @@ Generates an RPM signing key in the Artifact Registry namespace of the organizat
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
-| `signingKey` | [`ArtifactRegistryRpmSigningKey`](objects.md#artifactregistryrpmsigningkey) | Signing key created. Null when the creation was not applied. |
+| `signingKey` | [`ArtifactCentralRpmSigningKey`](objects.md#artifactcentralrpmsigningkey) | Signing key created. Null when the creation was not applied. |
 
 ## `artifactRegistryRpmSigningKeyDelete`
 
@@ -2495,6 +2649,8 @@ Generates an RPM signing key in the Artifact Registry namespace of the organizat
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.
 
 Permanently deletes an RPM signing key of the Artifact Registry namespace of the organization. Refused while a repository selects the key, including a deleted repository not yet purged, and while the key is the default and other keys exist. Deleting an already-absent key still succeeds, with `deleted` false. Not available if the `artifact_registry_ui` or `artifact_registry_go_debian_rpm` feature flag is disabled.
+
+Alias of `artifactCentralRpmSigningKeyDelete` kept for one milestone during the Artifact Central rename. Will be removed in 19.8.
 
 **Input type:** `ArtifactRegistryRpmSigningKeyDeleteInput`
 
@@ -2519,6 +2675,8 @@ Permanently deletes an RPM signing key of the Artifact Registry namespace of the
 
 Makes an RPM signing key the default of the Artifact Registry namespace of the organization. The previous default stops being the default. Repositories keep the keys they selected. Not available if the `artifact_registry_ui` or `artifact_registry_go_debian_rpm` feature flag is disabled.
 
+Alias of `artifactCentralRpmSigningKeySetDefault` kept for one milestone during the Artifact Central rename. Will be removed in 19.8.
+
 **Input type:** `ArtifactRegistryRpmSigningKeySetDefaultInput`
 
 ### `artifactRegistryRpmSigningKeySetDefault` arguments {.no_toc}
@@ -2532,7 +2690,7 @@ Makes an RPM signing key the default of the Artifact Registry namespace of the o
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
-| `signingKey` | [`ArtifactRegistryRpmSigningKey`](objects.md#artifactregistryrpmsigningkey) | Signing key, now the default. Null when the change was not applied. |
+| `signingKey` | [`ArtifactCentralRpmSigningKey`](objects.md#artifactcentralrpmsigningkey) | Signing key, now the default. Null when the change was not applied. |
 
 ## `artifactRegistryStartTrial`
 
@@ -2540,7 +2698,9 @@ Makes an RPM signing key the default of the Artifact Registry namespace of the o
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.
 
-Starts the Artifact Registry trial of the current organization. Requires an organization owner. On GitLab Self-Managed and GitLab Dedicated, starts the trial of the whole instance and requires an administrator. The organization must have exactly one top-level group. Returns a resource-not-available error if the `artifact_registry_ui` or `artifact_registry_trial` feature flag is disabled.
+Starts the Artifact Central trial of the current organization. Requires an organization owner. On GitLab Self-Managed and GitLab Dedicated, starts the trial of the whole instance and requires an administrator. The organization must have exactly one top-level group. Returns a resource-not-available error if the `artifact_registry_ui` or `artifact_registry_trial` feature flag is disabled.
+
+Alias of `artifactCentralStartTrial` kept for one milestone during the Artifact Central rename. Will be removed in 19.8.
 
 **Input type:** `ArtifactRegistryStartTrialInput`
 
@@ -2549,7 +2709,7 @@ Starts the Artifact Registry trial of the current organization. Requires an orga
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
-| `trial` | [`ArtifactRegistryTrial`](objects.md#artifactregistrytrial) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Trial after it started. Null when the trial did not start, or when it started but CustomersDot does not report it yet. Read `organization.artifactRegistryTrial` again in that case. |
+| `trial` | [`ArtifactCentralTrial`](objects.md#artifactcentraltrial) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Trial after it started. Null when the trial did not start, or when it started but CustomersDot does not report it yet. Read `organization.artifactCentralTrial` again in that case. |
 
 ## `artifactRegistryUpstreamRepositoryDissociate`
 
@@ -2557,7 +2717,9 @@ Starts the Artifact Registry trial of the current organization. Requires an orga
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.5.
 
-Removes an upstream repository association from a virtual repository in Artifact Registry. The upstream repository and its artifacts remain unchanged, and Artifact Registry compacts the remaining upstream positions. Succeeds even when the association is already gone, or the repository is missing, inaccessible, not virtual, or not of the given format. Does not remove the association if the `artifact_registry_ui` feature flag is disabled, or for a Go, RPM, or Debian repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
+Removes an upstream repository association from a virtual repository in Artifact Central. The upstream repository and its artifacts remain unchanged, and Artifact Central compacts the remaining upstream positions. Succeeds even when the association is already gone, or the repository is missing, inaccessible, not virtual, or not of the given format. Does not remove the association if the `artifact_registry_ui` feature flag is disabled, or for a Go, RPM, or Debian repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
+
+Alias of `artifactCentralUpstreamRepositoryDissociate` kept for one milestone during the Artifact Central rename. Will be removed in 19.8.
 
 **Input type:** `ArtifactRegistryUpstreamRepositoryDissociateInput`
 
@@ -2566,7 +2728,7 @@ Removes an upstream repository association from a virtual repository in Artifact
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `associationId` | [`ID!`](scalars.md#id) | ID of the upstream repository association to remove, as returned by the `id` field on an upstream repository association. Not a GitLab global ID. |
-| `format` | [`ArtifactRegistryRepositoryFormat!`](enums.md#artifactregistryrepositoryformat) | Package format of the virtual repository. |
+| `format` | [`ArtifactCentralRepositoryFormat!`](enums.md#artifactcentralrepositoryformat) | Package format of the virtual repository. |
 | `name` | [`String!`](scalars.md#string) | Name of the virtual repository holding the upstream repository, unique within the organization. |
 
 ### `artifactRegistryUpstreamRepositoryDissociate` fields {.no_toc}
@@ -2581,7 +2743,9 @@ Removes an upstream repository association from a virtual repository in Artifact
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.
 
-Tests a supplied upstream connection for the remote repository create form in Artifact Registry, before any repository exists to hold it. Does not test the connection if the `artifact_registry_ui` feature flag is disabled, or for a Go, RPM, or Debian upstream if the `artifact_registry_go_debian_rpm` feature flag is disabled.
+Tests a supplied upstream connection for the remote repository create form in Artifact Central, before any repository exists to hold it. Does not test the connection if the `artifact_registry_ui` feature flag is disabled, or for a Go, RPM, or Debian upstream if the `artifact_registry_go_debian_rpm` feature flag is disabled.
+
+Alias of `artifactCentralUpstreamTestConnection` kept for one milestone during the Artifact Central rename. Will be removed in 19.8.
 
 **Input type:** `ArtifactRegistryUpstreamTestConnectionInput`
 
@@ -2589,8 +2753,8 @@ Tests a supplied upstream connection for the remote repository create form in Ar
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| `credentials` | [`ArtifactRegistryRemoteCredentialsInput`](input_objects.md#artifactregistryremotecredentialsinput) | Upstream credentials to probe with. Omit or pass null to probe unauthenticated. Accepted for every format, but ignored when probing a container upstream (docker or oci), whose probe is always unauthenticated. |
-| `format` | [`ArtifactRegistryRepositoryFormat!`](enums.md#artifactregistryrepositoryformat) | Package format of the upstream to probe. Decides the credential shape and the probe auth. |
+| `credentials` | [`ArtifactCentralRemoteCredentialsInput`](input_objects.md#artifactcentralremotecredentialsinput) | Upstream credentials to probe with. Omit or pass null to probe unauthenticated. Accepted for every format, but ignored when probing a container upstream (docker or oci), whose probe is always unauthenticated. |
+| `format` | [`ArtifactCentralRepositoryFormat!`](enums.md#artifactcentralrepositoryformat) | Package format of the upstream to probe. Decides the credential shape and the probe auth. |
 | `url` | [`String!`](scalars.md#string) | Base URL of the upstream to probe. |
 
 ### `artifactRegistryUpstreamTestConnection` fields {.no_toc}
@@ -2607,7 +2771,9 @@ Tests a supplied upstream connection for the remote repository create form in Ar
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.
 
-Deletes one version of a package in an Artifact Registry repository. Permanently deletes a published version on a hosted repository and evicts a cached version on a remote repository, following the kind of the repository addressed. On a hosted repository, the delete cannot be undone. Artifact Registry accepts the request rather than completing it, so the mutation reports acceptance rather than completion. Re-read the version list to see the result. Does not delete the version if the `artifact_registry_ui` feature flag is disabled, or on a Go, RPM, or Debian repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
+Deletes one version of a package in an Artifact Central repository. Permanently deletes a published version on a hosted repository and evicts a cached version on a remote repository, following the kind of the repository addressed. On a hosted repository, the delete cannot be undone. Artifact Central accepts the request rather than completing it, so the mutation reports acceptance rather than completion. Re-read the version list to see the result. Does not delete the version if the `artifact_registry_ui` feature flag is disabled, or on a Go, RPM, or Debian repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
+
+Alias of `artifactCentralVersionDelete` kept for one milestone during the Artifact Central rename. Will be removed in 19.8.
 
 **Input type:** `ArtifactRegistryVersionDeleteInput`
 
@@ -2615,7 +2781,7 @@ Deletes one version of a package in an Artifact Registry repository. Permanently
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| `id` | [`ID!`](scalars.md#id) | ID of the version in Artifact Registry, as returned by the `id` field on a version. Not a GitLab global ID. |
+| `id` | [`ID!`](scalars.md#id) | ID of the version in Artifact Central, as returned by the `id` field on a version. Not a GitLab global ID. |
 | `name` | [`String!`](scalars.md#string) | Name of the repository holding the version, unique within the organization. |
 
 ### `artifactRegistryVersionDelete` fields {.no_toc}
@@ -2623,7 +2789,7 @@ Deletes one version of a package in an Artifact Registry repository. Permanently
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
-| `repository` | [`ArtifactRegistryRepository`](objects.md#artifactregistryrepository) | Repository holding the deleted version. Counters were read before the deletion applied, so they can lag its result. Null when the deletion was not applied. |
+| `repository` | [`ArtifactCentralRepository`](objects.md#artifactcentralrepository) | Repository holding the deleted version. Counters were read before the deletion applied, so they can lag its result. Null when the deletion was not applied. |
 
 ## `artifactRegistryVersionsBulkDelete`
 
@@ -2631,7 +2797,9 @@ Deletes one version of a package in an Artifact Registry repository. Permanently
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.
 
-Deletes up to 1000 versions of one package in an Artifact Registry repository, each with its files. On a hosted repository, the delete is permanent. On a remote repository, it evicts cached versions. A Maven or npm batch applies before the mutation returns. A Go batch runs in the background, so re-read the version list. A virtual repository holds no versions, and Artifact Registry does not bulk delete RPM or Debian versions, so both return not found in `errors`. On a hosted npm repository, deleting a version also removes its dist-tags, and deleting a package's last version removes the package. Does not delete versions if the `artifact_registry_ui` feature flag is disabled, or on a Go, RPM, or Debian repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
+Deletes up to 1000 versions of one package in an Artifact Central repository, each with its files. On a hosted repository, the delete is permanent. On a remote repository, it evicts cached versions. A Maven or npm batch applies before the mutation returns. A Go batch runs in the background, so re-read the version list. A virtual repository holds no versions, and Artifact Registry does not bulk delete RPM or Debian versions, so both return not found in `errors`. On a hosted npm repository, deleting a version also removes its dist-tags, and deleting a package's last version removes the package. Does not delete versions if the `artifact_registry_ui` feature flag is disabled, or on a Go, RPM, or Debian repository if the `artifact_registry_go_debian_rpm` feature flag is disabled.
+
+Alias of `artifactCentralVersionsBulkDelete` kept for one milestone during the Artifact Central rename. Will be removed in 19.8.
 
 **Input type:** `ArtifactRegistryVersionsBulkDeleteInput`
 
@@ -2639,9 +2807,9 @@ Deletes up to 1000 versions of one package in an Artifact Registry repository, e
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| `ids` | [`[ID!]!`](scalars.md#id) | IDs of the versions to delete in Artifact Registry, as returned by the `id` field on a version. Not GitLab global IDs. Takes 1 to 1000 entries, and a repeated ID counts toward the limit. IDs that name no version of the package are ignored. Pass the list as a variable: the query text is limited to 10,000 characters. |
+| `ids` | [`[ID!]!`](scalars.md#id) | IDs of the versions to delete in Artifact Central, as returned by the `id` field on a version. Not GitLab global IDs. Takes 1 to 1000 entries, and a repeated ID counts toward the limit. IDs that name no version of the package are ignored. Pass the list as a variable: the query text is limited to 10,000 characters. |
 | `name` | [`String!`](scalars.md#string) | Name of the repository holding the package, unique within the organization. |
-| `packageId` | [`ID!`](scalars.md#id) | ID of the package holding the versions in Artifact Registry, as returned by the `id` field on a package. Not a GitLab global ID. |
+| `packageId` | [`ID!`](scalars.md#id) | ID of the package holding the versions in Artifact Central, as returned by the `id` field on a package. Not a GitLab global ID. |
 
 ### `artifactRegistryVersionsBulkDelete` fields {.no_toc}
 
@@ -2649,7 +2817,7 @@ Deletes up to 1000 versions of one package in an Artifact Registry repository, e
 | ---- | ---- | ----------- |
 | `deletedCount` | [`Int`](scalars.md#int) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Number of distinct versions the batch deleted, as Artifact Registry reports it. Null when the batch was refused or not accepted, or Artifact Registry returns no count. |
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
-| `repository` | [`ArtifactRegistryRepository`](objects.md#artifactregistryrepository) | Repository holding the deleted versions. Counters were read before the deletion applied, so they can lag its result. Null when the batch was refused or not accepted. |
+| `repository` | [`ArtifactCentralRepository`](objects.md#artifactcentralrepository) | Repository holding the deleted versions. Counters were read before the deletion applied, so they can lag its result. Null when the batch was refused or not accepted. |
 
 ## `ascpComponentCreate`
 
@@ -4487,6 +4655,31 @@ Should not be requested more than once per request.
 | `config` | [`CiConfigV2`](objects.md#ciconfigv2) | Linted CI config and metadata. |
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
 
+## `ciVariablesSecretsMigrationRetryDuoSession`
+
+- Status: Experiment
+
+- Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.
+
+Starts a GitLab Duo session of the current CI/CD variable migration again, for the same secrets. Use it when the session did not start or failed.
+
+**Input type:** `CiVariablesSecretsMigrationRetryDuoSessionInput`
+
+### `ciVariablesSecretsMigrationRetryDuoSession` arguments {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `projectPath` | [`ID!`](scalars.md#id) | Project of the migration. |
+| `sessionId` | [`String!`](scalars.md#string) | ID of the session to start again. |
+
+### `ciVariablesSecretsMigrationRetryDuoSession` fields {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `duoSession` | [`CiVariablesSecretsMigrationDuoSession`](objects.md#civariablessecretsmigrationduosession) | Session that started again. |
+| `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
+| `reason` | [`SecretsManagerWriteDenialReason`](enums.md#secretsmanagerwritedenialreason) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.2.Reason the write was denied due to entitlement; null when not denied for that reason. |
+
 ## `ciVariablesSecretsMigrationStart`
 
 - Status: Experiment
@@ -4499,12 +4692,40 @@ Starts copying CI/CD variables of a project to secrets in its secrets manager, i
 
 ### `ciVariablesSecretsMigrationStart` arguments {.no_toc}
 
-| Name | Type | Description |
-| ---- | ---- | ----------- |
-| `projectPath` | [`ID!`](scalars.md#id) | Project of the CI/CD variables. |
-| `variables` | [`[CiVariablesSecretsMigrationVariableInput!]!`](input_objects.md#civariablessecretsmigrationvariableinput) | CI/CD variables to migrate (maximum is 1000). |
+| Name | Type | Description | Default |
+| ---- | ---- | ----------- | ------- |
+| `projectPath` | [`ID!`](scalars.md#id) | Project of the CI/CD variables. |  |
+| `retryItemIds` | [`[SecretsManagementCiVariablesMigrationItemID!]`](scalars.md#secretsmanagementcivariablesmigrationitemid) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Failed items of the current migration to create again (maximum is 1000). Keeps the migration and its other items instead of replacing it. Use with an empty `variables`. | `[]` |
+| `variables` | [`[CiVariablesSecretsMigrationVariableInput!]!`](input_objects.md#civariablessecretsmigrationvariableinput) | CI/CD variables to migrate (maximum is 1000). |  |
 
 ### `ciVariablesSecretsMigrationStart` fields {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `errorReason` | [`CiVariablesSecretsMigrationStartErrorReason`](enums.md#civariablessecretsmigrationstarterrorreason) | Reason the migration did not start. Null when it started. A denial by the subscription sets `reason` instead. |
+| `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
+| `reason` | [`SecretsManagerWriteDenialReason`](enums.md#secretsmanagerwritedenialreason) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.2.Reason the write was denied due to entitlement; null when not denied for that reason. |
+| `run` | [`CiVariablesSecretsMigrationRun`](objects.md#civariablessecretsmigrationrun) | Migration that started. |
+
+## `ciVariablesSecretsMigrationStartWithDuo`
+
+- Status: Experiment
+
+- Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.
+
+Starts a migration like `ciVariablesSecretsMigrationStart`. Once it finishes, GitLab Duo opens a draft merge request that updates the jobs to use the secrets.
+
+**Input type:** `CiVariablesSecretsMigrationStartWithDuoInput`
+
+### `ciVariablesSecretsMigrationStartWithDuo` arguments {.no_toc}
+
+| Name | Type | Description | Default |
+| ---- | ---- | ----------- | ------- |
+| `projectPath` | [`ID!`](scalars.md#id) | Project of the CI/CD variables. |  |
+| `retryItemIds` | [`[SecretsManagementCiVariablesMigrationItemID!]`](scalars.md#secretsmanagementcivariablesmigrationitemid) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Failed items of the current migration to create again (maximum is 1000). Keeps the migration and its other items instead of replacing it. Use with an empty `variables`. | `[]` |
+| `variables` | [`[CiVariablesSecretsMigrationVariableInput!]!`](input_objects.md#civariablessecretsmigrationvariableinput) | CI/CD variables to migrate (maximum is 1000). |  |
+
+### `ciVariablesSecretsMigrationStartWithDuo` fields {.no_toc}
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
@@ -17052,7 +17273,7 @@ Updates a saved view.
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.
 
-Sends a work item to the Software Factory. Enables AI planning for the work item, then sets the triage status of `.gitlab-dap-factory.yml` on the default branch of the project. Once enabled, AI planning cannot be disabled. Available only when the `dap_software_factory` feature flag is enabled for the project or its top-level group.
+Sends a work item to the Software Factory. Enables AI planning for the work item, then sets the triage status. With the `ai_catalog_dap_factories` feature flag enabled, the status comes from the enabled Software Factory version of the project. Otherwise, or without an enabled version, it comes from `.gitlab-dap-factory.yml` on the default branch. Once enabled, AI planning cannot be disabled. Available only when the `dap_software_factory` feature flag is enabled for the project or its top-level group.
 
 **Input type:** `WorkItemSendToSoftwareFactoryInput`
 

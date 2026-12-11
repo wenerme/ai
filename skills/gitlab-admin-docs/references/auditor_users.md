@@ -38,7 +38,7 @@ Prerequisites:
 To create a new auditor user:
 
 1. In the upper-right corner, select **Admin**.
-1. In the left sidebar, select **Overview** > **Users**.
+1. In the left sidebar, select **Instance overview** > **Users**.
 1. Select **New user**.
 1. In the **Account** section, enter the required account information.
 1. For **User type**, select **Auditor**.

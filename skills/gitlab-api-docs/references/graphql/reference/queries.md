@@ -611,19 +611,17 @@ Instance level AI-related data. Admins only.
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.3.
 
-Direct Artifact Registry role assignments on the given resources. Returns only roles assigned on a resource itself, not members who inherit access from a membership on an ancestor namespace, so it is not a complete list of everyone who can access the resource.
+Direct Artifact Central role assignments on the given resources. Returns only roles assigned on a resource itself, not members who inherit access from a membership on an ancestor namespace, so it is not a complete list of everyone who can access the resource. This field is a [connection](objects.md#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`.
 
-Artifact Central name for `artifactRegistryRoleAssignments`, added ahead of the rename so both names work during the switch. This field is a [connection](objects.md#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`.
-
-**Returns:** [`ArtifactRegistryRoleAssignmentConnection`](objects.md#artifactregistryroleassignmentconnection)
+**Returns:** [`ArtifactCentralRoleAssignmentConnection`](objects.md#artifactcentralroleassignmentconnection)
 
 ### `artifactCentralRoleAssignments` arguments {.no_toc}
 
 | Name | Type | Description | Default |
 | ---- | ---- | ----------- | ------- |
-| `assigneeIds` | [`[UserID!]`](scalars.md#userid) | Global IDs of users to read direct role assignments on repositories for, at most 20. Cannot be combined with `resourceIds`. The organization owner and admins of the Artifact Registry namespace may use it. | `[]` |
-| `resourceIds` | [`[String!]`](scalars.md#string) | UUIDs of the Artifact Registry resources to read role assignments for. Empty reads the whole organization, which only the organization owner may do. | `[]` |
-| `roles` | [`[ArtifactRegistryRole!]`](enums.md#artifactregistryrole) | Only return assignments for these roles. | `[]` |
+| `assigneeIds` | [`[UserID!]`](scalars.md#userid) | Global IDs of users to read direct role assignments on repositories for, at most 20. Cannot be combined with `resourceIds`. The organization owner and admins of the Artifact Central namespace may use it. | `[]` |
+| `resourceIds` | [`[String!]`](scalars.md#string) | UUIDs of the Artifact Central resources to read role assignments for. Empty reads the whole organization, which only the organization owner may do. | `[]` |
+| `roles` | [`[ArtifactCentralRole!]`](enums.md#artifactcentralrole) | Only return assignments for these roles. | `[]` |
 
 ## `artifactRegistryRoleAssignments`
 
@@ -631,17 +629,17 @@ Artifact Central name for `artifactRegistryRoleAssignments`, added ahead of the 
 
 - Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.3.
 
-Direct Artifact Registry role assignments on the given resources. Returns only roles assigned on a resource itself, not members who inherit access from a membership on an ancestor namespace, so it is not a complete list of everyone who can access the resource. This field is a [connection](objects.md#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`.
+Alias of `artifactCentralRoleAssignments` kept for one milestone during the Artifact Central rename. Returns only roles assigned on a resource itself, not members who inherit access from a membership on an ancestor namespace. Will be removed in 19.8. This field is a [connection](objects.md#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`.
 
-**Returns:** [`ArtifactRegistryRoleAssignmentConnection`](objects.md#artifactregistryroleassignmentconnection)
+**Returns:** [`ArtifactCentralRoleAssignmentConnection`](objects.md#artifactcentralroleassignmentconnection)
 
 ### `artifactRegistryRoleAssignments` arguments {.no_toc}
 
 | Name | Type | Description | Default |
 | ---- | ---- | ----------- | ------- |
-| `assigneeIds` | [`[UserID!]`](scalars.md#userid) | Global IDs of users to read direct role assignments on repositories for, at most 20. Cannot be combined with `resourceIds`. The organization owner and admins of the Artifact Registry namespace may use it. | `[]` |
-| `resourceIds` | [`[String!]`](scalars.md#string) | UUIDs of the Artifact Registry resources to read role assignments for. Empty reads the whole organization, which only the organization owner may do. | `[]` |
-| `roles` | [`[ArtifactRegistryRole!]`](enums.md#artifactregistryrole) | Only return assignments for these roles. | `[]` |
+| `assigneeIds` | [`[UserID!]`](scalars.md#userid) | Global IDs of users to read direct role assignments on repositories for, at most 20. Cannot be combined with `resourceIds`. The organization owner and admins of the Artifact Central namespace may use it. | `[]` |
+| `resourceIds` | [`[String!]`](scalars.md#string) | UUIDs of the Artifact Central resources to read role assignments for. Empty reads the whole organization, which only the organization owner may do. | `[]` |
+| `roles` | [`[ArtifactCentralRole!]`](enums.md#artifactcentralrole) | Only return assignments for these roles. | `[]` |
 
 ## `auditEventDefinitions`
 
