@@ -2,13 +2,13 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-Once you have connected to the Realtime API through either [WebRTC](https://developers.openai.com/api/docs/guides/voice-webrtc?api=realtime) or [WebSocket](https://developers.openai.com/api/docs/guides/voice-websockets?api=realtime), you can call a Realtime model (such as [`gpt-realtime-2.1`](https://developers.openai.com/api/docs/models/gpt-realtime-2.1)) to have speech-to-speech conversations. Doing so will require you to **send client events** to initiate actions, and **listen for server events** to respond to actions taken by the Realtime API.
+Once you have connected to the Realtime API through either [WebRTC](https://developers.openai.com/api/docs/guides/voice-webrtc.md?api=realtime) or [WebSocket](https://developers.openai.com/api/docs/guides/voice-websockets.md?api=realtime), you can call a Realtime model (such as [`gpt-realtime-2.1`](https://developers.openai.com/api/docs/models/gpt-realtime-2.1)) to have speech-to-speech conversations. Doing so will require you to **send client events** to initiate actions, and **listen for server events** to respond to actions taken by the Realtime API.
 
 This guide will walk through the event flows required to use model capabilities like audio and text generation, image input, and function calling, and how to think about the state of a Realtime Session.
 
 If you do not need to have a conversation with the model, meaning you don't
   expect any response, you can use the Realtime API in [transcription
-  mode](https://developers.openai.com/api/docs/guides/realtime-transcription).
+  mode](https://developers.openai.com/api/docs/guides/realtime-transcription.md).
 
 ## Realtime speech-to-speech sessions
 
@@ -32,14 +32,14 @@ All these components together make up a Realtime Session. You will use client ev
 
 ## Session lifecycle events
 
-After initiating a session via either [WebRTC](https://developers.openai.com/api/docs/guides/voice-webrtc?api=realtime) or [WebSockets](https://developers.openai.com/api/docs/guides/voice-websockets?api=realtime), the server will send a [`session.created`](https://developers.openai.com/api/reference/resources/realtime) event indicating the session is ready. On the client, you can update the current session configuration with the [`session.update`](https://developers.openai.com/api/reference/resources/realtime) event. Most session properties can be updated at any time, except for the `voice` the model uses for audio output, after the model has responded with audio once during the session. The maximum duration of a Realtime session is **60 minutes**.
+After initiating a session via either [WebRTC](https://developers.openai.com/api/docs/guides/voice-webrtc.md?api=realtime) or [WebSockets](https://developers.openai.com/api/docs/guides/voice-websockets.md?api=realtime), the server will send a [`session.created`](https://developers.openai.com/api/reference/resources/realtime) event indicating the session is ready. On the client, you can update the current session configuration with the [`session.update`](https://developers.openai.com/api/reference/resources/realtime) event. Most session properties can be updated at any time, except for the `voice` the model uses for audio output, after the model has responded with audio once during the session. The maximum duration of a Realtime session is **60 minutes**.
 
-Send a `session.update` event with `session.type` set to `realtime` and the new instructions in `session.instructions`. You can send this event over your existing WebRTC data channel or WebSocket. For a running WebRTC call, the [server-side WebSocket example](https://developers.openai.com/api/docs/guides/voice-server-controls?api=realtime#with-webrtc) sends the update and waits for the matching response.
+Send a `session.update` event with `session.type` set to `realtime` and the new instructions in `session.instructions`. You can send this event over your existing WebRTC data channel or WebSocket. For a running WebRTC call, the [server-side WebSocket example](https://developers.openai.com/api/docs/guides/voice-server-controls.md?api=realtime#with-webrtc) sends the update and waits for the matching response.
 
 <details>
 <summary>Identify a saved prompt in an older session update</summary>
 
-These historical examples include `session.prompt`. Remove that field, substitute any variables in your application, and pass the resulting instructions and session settings directly. See [Migrate from prompt objects](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object).
+These historical examples include `session.prompt`. Remove that field, substitute any variables in your application, and pass the resulting instructions and session settings directly. See [Migrate from prompt objects](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object.md).
 
 Legacy session update with a saved prompt ID
 
@@ -276,7 +276,7 @@ When the session has been updated, the server will emit a [`session.updated`](ht
 
 To generate text with a Realtime model, you can add text inputs to the current conversation, ask the model to generate a response, and listen for server-sent events indicating the progress of the model's response. In order to generate text, the [session must be configured](https://developers.openai.com/api/reference/resources/realtime) with the `text` modality (this is true by default).
 
-Create a new text conversation item using the [`conversation.item.create`](https://developers.openai.com/api/reference/resources/realtime) client event. This is similar to sending a [user message (prompt) in Chat Completions](https://developers.openai.com/api/docs/guides/text) in the REST API.
+Create a new text conversation item using the [`conversation.item.create`](https://developers.openai.com/api/reference/resources/realtime) client event. This is similar to sending a [user message (prompt) in Chat Completions](https://developers.openai.com/api/docs/guides/text.md) in the REST API.
 
 Create a conversation item with user input
 
@@ -734,7 +734,7 @@ Realtime sessions can be configured to use one of several built‑in voices when
 
 If you are connecting to the Realtime API using WebRTC, the Realtime API is acting as a [peer connection](https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection) to your client. Audio output from the model is delivered to your client as a [remote media stream](https://developer.mozilla.org/en-US/docs/Web/API/MediaStream). Audio input to the model is collected using audio devices ([`getUserMedia`](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia)), and media streams are added as tracks to the peer connection.
 
-The example code from the [WebRTC connection guide](https://developers.openai.com/api/docs/guides/voice-webrtc?api=realtime) shows a basic example of configuring both local and remote audio using browser APIs:
+The example code from the [WebRTC connection guide](https://developers.openai.com/api/docs/guides/voice-webrtc.md?api=realtime) shows a basic example of configuring both local and remote audio using browser APIs:
 
 ```typescript
 // Create a peer connection
@@ -1543,7 +1543,7 @@ end
 
 By default, Realtime sessions have **voice activity detection (VAD)** enabled, which means the API will determine when the user has started or stopped speaking and respond automatically.
 
-Read more about how to configure VAD in our [voice activity detection](https://developers.openai.com/api/docs/guides/realtime-vad) guide.
+Read more about how to configure VAD in our [voice activity detection](https://developers.openai.com/api/docs/guides/realtime-vad.md) guide.
 
 ### Disable VAD
 

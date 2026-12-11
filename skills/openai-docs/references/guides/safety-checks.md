@@ -14,18 +14,18 @@ With the introduction of [GPT-5](https://developers.openai.com/api/docs/models/g
 
 If your org engages in suspicious activity that violates our safety policies, we may return an error, limit model access, or even block your account. The following safety measures help us identify where high-risk requests are coming from and block individual end users, rather than blocking your entire org.
 
-- [Implement safety identifiers](https://developers.openai.com/api/docs/guides/safety-best-practices#implement-safety-identifiers) for products where individual users interact with a model. Safety identifiers are recommended but not required.
+- [Implement safety identifiers](https://developers.openai.com/api/docs/guides/safety-best-practices.md#implement-safety-identifiers) for products where individual users interact with a model. Safety identifiers are recommended but not required.
 - If your use case depends on accessing a less restricted version of our services in order to engage in beneficial applications across the life sciences, read about our [special access program](https://help.openai.com/en/articles/11826767-life-science-research-special-access-program) to see if you meet criteria.
 
 ## Implementing safety identifiers for individual users
 
-To route warning and deactivation notices for a safety identifier to your investigation or support workflow, see [Safety enforcement notifications](https://developers.openai.com/api/docs/guides/safety-enforcement).
+To route warning and deactivation notices for a safety identifier to your investigation or support workflow, see [Safety enforcement notifications](https://developers.openai.com/api/docs/guides/safety-enforcement.md).
 
-The `safety_identifier` parameter is available in the [Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create), [Chat Completions API](https://developers.openai.com/api/reference/resources/chat), and [Images API](https://developers.openai.com/api/docs/guides/image-generation#safety-identifiers). The Realtime API supports the same concept through the `OpenAI-Safety-Identifier` header. To use safety identifiers, provide a stable ID for your end user on each request. Hash user email or internal user IDs to avoid passing any personal information.
+The `safety_identifier` parameter is available in the [Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create), [Chat Completions API](https://developers.openai.com/api/reference/resources/chat), and [Images API](https://developers.openai.com/api/docs/guides/image-generation.md#safety-identifiers). The Realtime API supports the same concept through the `OpenAI-Safety-Identifier` header. To use safety identifiers, provide a stable ID for your end user on each request. Hash user email or internal user IDs to avoid passing any personal information.
 
 Safety identifiers do not carry over between APIs or sessions. If your application already sends `safety_identifier` with Responses API requests, pass the same stable value separately in each Images API request and when you create or connect each Realtime session.
 
-For the Images API, include `safety_identifier` in each image generation or edit request. Keep the identifier to 128 characters or fewer. See [image safety identifiers](https://developers.openai.com/api/docs/guides/image-generation#safety-identifiers) for migration from the deprecated `user` parameter.
+For the Images API, include `safety_identifier` in each image generation or edit request. Keep the identifier to 128 characters or fewer. See [image safety identifiers](https://developers.openai.com/api/docs/guides/image-generation.md#safety-identifiers) for migration from the deprecated `user` parameter.
 
 
 
@@ -309,4 +309,4 @@ The specific enforcement criteria may change based on evolving real-world usage 
 
 ## Other types of safety checks
 
-For safeguards specific to tools and model customization, see [computer use confirmation and consent](https://developers.openai.com/api/docs/guides/tools-computer-use#handle-user-confirmation-and-consent) and [fine-tuning safety](https://developers.openai.com/api/docs/guides/supervised-fine-tuning#safety-checks). OpenAI also publishes results in the [model evaluations hub](https://openai.com/safety/evaluations-hub).
+For safeguards specific to tools and model customization, see [computer use confirmation and consent](https://developers.openai.com/api/docs/guides/tools-computer-use.md#handle-user-confirmation-and-consent) and [fine-tuning safety](https://developers.openai.com/api/docs/guides/supervised-fine-tuning.md#safety-checks). OpenAI also publishes results in the [model evaluations hub](https://openai.com/safety/evaluations-hub).

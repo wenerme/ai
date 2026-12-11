@@ -16,9 +16,9 @@ approval and provisioning; applying, verifying an identity, or receiving
 Daybreak Blue access doesn't grant specialist-model access.
 
 For approved API projects, use the most capable cyber model available to you. Alias resolution can change and depends on your approved access.
-See [Use Daybreak in the Responses API](https://developers.openai.com/api/docs/guides/daybreak) to choose a
+See [Use Daybreak in the Responses API](https://developers.openai.com/api/docs/guides/daybreak.md) to choose a
 model and `access_programs.cyber` value, understand defaults, and handle errors.
-In the Agents API, [select the program for the session](https://developers.openai.com/api/docs/guides/agents-api/configuration#use-daybreak-in-a-session).
+In the Agents API, [select the program for the session](https://developers.openai.com/api/docs/guides/agents-api/configuration.md#use-daybreak-in-a-session).
 Access and model behavior depend on the approved organization and project;
 the model ID alone doesn't grant access.
 
@@ -34,22 +34,22 @@ actions, review each proposed tool call against the approved scope before
 execution. Deny unauthorized actions, pause ambiguous or high-risk changes for
 human approval, enforce independent filesystem and network boundaries, keep
 audit logs, and fail closed when review is unavailable. See
-[Guardrails and human review](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals#review-cybersecurity-actions-before-execution).
+[Guardrails and human review](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals.md#review-cybersecurity-actions-before-execution).
 
 Application-level tool review and Codex product-side sandboxing are separate
 from the API cybersecurity safeguards described on this page.
 
-For GPT-6 Cyber, [configure your project and IP allowlist](https://developers.openai.com/api/docs/guides/daybreak#set-up-gpt-6-cyber) before sending requests.
+For GPT-6 Cyber, [configure your project and IP allowlist](https://developers.openai.com/api/docs/guides/daybreak.md#set-up-gpt-6-cyber) before sending requests.
 
 ## Safeguard actions for non-ZDR Organizations
 
 If our systems detect potentially suspicious cybersecurity activity within your traffic that exceeds defined thresholds, access to these models may be temporarily revoked. In this case, API requests will return an error with the error code `cyber_policy`.
 
-If your organization has not implemented a per-user [safety_identifier](https://developers.openai.com/api/docs/guides/safety-best-practices#implement-safety-identifiers), access may be temporarily revoked for the **entire organization**. If your organization provides a unique [safety_identifier](https://developers.openai.com/api/docs/guides/safety-best-practices#implement-safety-identifiers) per end user, access may be temporarily revoked for the **specific affected user** rather than the entire organization (after human review and warnings). Providing safety identifiers helps minimize disruption to other users on your platform.
+If your organization has not implemented a per-user [safety_identifier](https://developers.openai.com/api/docs/guides/safety-best-practices.md#implement-safety-identifiers), access may be temporarily revoked for the **entire organization**. If your organization provides a unique [safety_identifier](https://developers.openai.com/api/docs/guides/safety-best-practices.md#implement-safety-identifiers) per end user, access may be temporarily revoked for the **specific affected user** rather than the entire organization (after human review and warnings). Providing safety identifiers helps minimize disruption to other users on your platform.
 
 ## Safeguard actions for ZDR Organizations
 
-The process is largely similar for [non-Zero Data Retention (ZDR)](https://developers.openai.com/api/docs/guides/your-data/#data-retention-controls-for-abuse-monitoring) organizations as described above; however, for organizations using ZDR, request-level mitigations are additionally applied.
+The process is largely similar for [non-Zero Data Retention (ZDR)](https://developers.openai.com/api/docs/guides/your-data.md#data-retention-controls-for-abuse-monitoring) organizations as described above; however, for organizations using ZDR, request-level mitigations are additionally applied.
 
 If a request is classified as potentially suspicious you may receive an API error with the error code `cyber_policy`. For streaming requests, these errors may be returned in the midst of other streaming events.
 

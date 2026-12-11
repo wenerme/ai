@@ -5,7 +5,7 @@
 If you're not getting strong results with a fine-tuned model, consider the following iterations on your process.
 
 Eligible existing customers can create training jobs until [December 15,
-  2026](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning), unless
+  2026](https://developers.openai.com/api/docs/deprecations.md#update-to-openais-self-serve-fine-tuning), unless
   the base model shuts down earlier. Fine-tuned models remain available for
   inference until their base model shuts down.
 
@@ -194,9 +194,9 @@ Another option if you're not seeing strong fine-tuning results is to go back and
 
 ### Training vs. testing datasets
 
-After collecting your examples, split the dataset into training and test portions. The training set is for fine-tuning jobs, and the test set is for [evals](https://developers.openai.com/api/docs/guides/evaluation-best-practices).
+After collecting your examples, split the dataset into training and test portions. The training set is for fine-tuning jobs, and the test set is for [evals](https://developers.openai.com/api/docs/guides/evaluation-best-practices.md).
 
-When you submit a fine-tuning job with both training and test files, we'll provide statistics on both during the course of training. These statistics give you signal on how much the model's improving. Constructing a test set early on helps you [evaluate the model after training](https://developers.openai.com/api/docs/guides/evaluation-best-practices) by comparing with the test set benchmark.
+When you submit a fine-tuning job with both training and test files, we'll provide statistics on both during the course of training. These statistics give you signal on how much the model's improving. Constructing a test set early on helps you [evaluate the model after training](https://developers.openai.com/api/docs/guides/evaluation-best-practices.md) by comparing with the test set benchmark.
 
 ### Crafting prompts for training data
 
@@ -206,7 +206,7 @@ You may be tempted to shorten the instructions or prompts repeated in every exam
 
 ### Multi-turn chat in training data
 
-To train the model on [multi-turn conversations](https://developers.openai.com/api/docs/guides/conversation-state), include multiple `user` and `assistant` messages in the `messages` array for each line of your training data.
+To train the model on [multi-turn conversations](https://developers.openai.com/api/docs/guides/conversation-state.md), include multiple `user` and `assistant` messages in the `messages` array for each line of your training data.
 
 Use the optional `weight` key (value set to either 0 or 1) to disable fine-tuning on specific assistant messages. Here are some examples of controlling `weight` in a chat format:
 

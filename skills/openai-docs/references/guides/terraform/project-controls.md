@@ -12,7 +12,7 @@ After completing the main workflow, you will have a repeatable configuration tha
 
 ## Before you begin
 
-Complete the [Terraform provider setup](https://developers.openai.com/api/docs/guides/terraform) and export an Admin API key as `OPENAI_ADMIN_KEY`. You also need:
+Complete the [Terraform provider setup](https://developers.openai.com/api/docs/guides/terraform.md) and export an Admin API key as `OPENAI_ADMIN_KEY`. You also need:
 
 - The ID of an existing project.
 - The IDs of models available to your organization.
@@ -71,7 +71,7 @@ resource "openai_project_data_retention" "application" {
 
 The provider also accepts `none`, `zero_data_retention`, `modified_abuse_monitoring`, `enhanced_zero_data_retention`, and `enhanced_modified_abuse_monitoring`. The available modes and permitted transitions depend on your organization's configuration and the project's data-residency region.
 
-Review [Your data](https://developers.openai.com/api/docs/guides/your-data) and your organization's OpenAI agreement before selecting a project override.
+Review [Your data](https://developers.openai.com/api/docs/guides/your-data.md) and your organization's OpenAI agreement before selecting a project override.
 
 ### Manage the organization default
 

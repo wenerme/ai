@@ -17,15 +17,15 @@ If you don't have an export, use the workflow requirements and configuration you
 
 ## Start with an export or your workflow requirements
 
-If you saved the TypeScript or Python code from the Agent Builder **Code** dialog, run it with the Agents SDK or use it to describe the workflow to a workspace agent. If you're rebuilding from notes or tests, [map the original nodes to application behavior](https://developers.openai.com/api/docs/guides/node-reference#recreate-nodes-in-application-code). Record what each branch should do, including what happens when a tool fails or a user declines an action.
+If you saved the TypeScript or Python code from the Agent Builder **Code** dialog, run it with the Agents SDK or use it to describe the workflow to a workspace agent. If you're rebuilding from notes or tests, [map the original nodes to application behavior](https://developers.openai.com/api/docs/guides/node-reference.md#recreate-nodes-in-application-code). Record what each branch should do, including what happens when a tool fails or a user declines an action.
 
-If the workflow needs a long-running session with OpenAI managing the Codex harness, you can also [build it with the Agents API](https://developers.openai.com/api/docs/guides/agents-api/quickstart). Start a new implementation from those requirements. The exported code targets the Agents SDK.
+If the workflow needs a long-running session with OpenAI managing the Codex harness, you can also [build it with the Agents API](https://developers.openai.com/api/docs/guides/agents-api/quickstart.md). Start a new implementation from those requirements. The exported code targets the Agents SDK.
 
 ## Option 1: Continue with the Agents SDK
 
 Use this option to run the workflow in an application you build and deploy.
 
-Install the matching [Agents SDK](https://developers.openai.com/api/docs/guides/agents/quickstart) and copy the TypeScript or Python export into your application. If you're rebuilding the workflow, [define the agents and tools](https://developers.openai.com/api/docs/guides/agents/define-agents) and [recreate the orchestration](https://developers.openai.com/api/docs/guides/agents/orchestration) in code. Test the workflow with your application's configuration before deploying it.
+Install the matching [Agents SDK](https://developers.openai.com/api/docs/guides/agents/quickstart.md) and copy the TypeScript or Python export into your application. If you're rebuilding the workflow, [define the agents and tools](https://developers.openai.com/api/docs/guides/agents/define-agents.md) and [recreate the orchestration](https://developers.openai.com/api/docs/guides/agents/orchestration.md) in code. Test the workflow with your application's configuration before deploying it.
 
 
 
@@ -64,7 +64,7 @@ For a workspace agent, test it in ChatGPT before publishing it.
    behavior.
 1. Select **Create** only after you have validated the migrated agent.
 
-For an SDK or API implementation, run the same cases in your application. Verify which tools ran, what data they received, and whether a rejected action had any side effects. [Review the safeguards at each step](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals#protect-data-across-workflow-steps).
+For an SDK or API implementation, run the same cases in your application. Verify which tools ran, what data they received, and whether a rejected action had any side effects. [Review the safeguards at each step](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals.md#protect-data-across-workflow-steps).
 
 ## Limitations
 
@@ -77,8 +77,8 @@ For an SDK or API implementation, run the same cases in your application. Verify
 
 ## Related resources
 
-- [Guardrails and approvals](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals)
-- [Custom ChatKit integration](https://developers.openai.com/api/docs/guides/custom-chatkit)
-- [Compare agent runtimes](https://developers.openai.com/api/docs/guides/agents)
-- [Agents SDK quickstart](https://developers.openai.com/api/docs/guides/agents/quickstart)
+- [Guardrails and approvals](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals.md)
+- [Custom ChatKit integration](https://developers.openai.com/api/docs/guides/custom-chatkit.md)
+- [Compare agent runtimes](https://developers.openai.com/api/docs/guides/agents.md)
+- [Agents SDK quickstart](https://developers.openai.com/api/docs/guides/agents/quickstart.md)
 - [Build workspace agents in ChatGPT for repeatable work](https://developers.openai.com/cookbook/articles/chatgpt-agents-sales-meeting-prep)

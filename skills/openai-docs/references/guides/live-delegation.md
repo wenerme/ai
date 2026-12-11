@@ -4,9 +4,9 @@
 
 GPT-Live delegates reasoning and tool use to a backend while it manages the spoken conversation. Backend work can run through the configured Responses model or, with client delegation, any model, agent, or service your application operates. In either mode, your application owns permissions, confirmations, business records, and task state.
 
-Read more about [steering the live model for delegation and tools](https://developers.openai.com/api/docs/guides/live-prompting#delegation) in the prompting guide.
+Read more about [steering the live model for delegation and tools](https://developers.openai.com/api/docs/guides/live-prompting.md#delegation) in the prompting guide.
 
-The event examples on this page use `connection`, a connected primary Live WebSocket or sideband from the [connection guides](https://developers.openai.com/api/docs/guides/voice-websockets?api=live). On a primary connection, wait for `session.started` before calling an event helper. An attached sideband already belongs to a running session.
+The event examples on this page use `connection`, a connected primary Live WebSocket or sideband from the [connection guides](https://developers.openai.com/api/docs/guides/voice-websockets.md?api=live). On a primary connection, wait for `session.started` before calling an event helper. An attached sideband already belongs to a running session.
 
 
 
@@ -14,7 +14,7 @@ The event examples on this page use `connection`, a connected primary Live WebSo
 
 ## Choose a delegation mode
 
-With **[Responses delegation](https://developers.openai.com/api/docs/guides/live-delegation?delegation-mode=responses#configure-responses-delegation)**, GPT-Live calls the Responses model you choose, supplies conversation context, and returns backend results to the live conversation. With **[client delegation](https://developers.openai.com/api/docs/guides/live-delegation?delegation-mode=client#configure-client-delegation)**, your application prepares the context, runs an agent or workflow, and sends results back to GPT-Live.
+With **[Responses delegation](https://developers.openai.com/api/docs/guides/live-delegation.md?delegation-mode=responses#configure-responses-delegation)**, GPT-Live calls the Responses model you choose, supplies conversation context, and returns backend results to the live conversation. With **[client delegation](https://developers.openai.com/api/docs/guides/live-delegation.md?delegation-mode=client#configure-client-delegation)**, your application prepares the context, runs an agent or workflow, and sends results back to GPT-Live.
 
 Start with Responses delegation if you want GPT-Live to manage requests. Choose client delegation when you need to run your own workflow or review results before sending them to GPT-Live.
 
@@ -34,17 +34,17 @@ Start with Responses delegation if you want GPT-Live to manage requests. Choose 
 
 For example, a travel assistant can send flight-status questions to an airline service and itinerary changes to a separate planning agent. The application chooses which backend to call and what verified result to return to GPT-Live.
 
-In both modes, your application tracks task progress and checks permissions and required user confirmations before running custom tools. GPT-Live can continue speaking while your application reviews a backend result. If your application must control when the user hears audio, add [playback controls](https://developers.openai.com/api/docs/guides/voice-server-controls?api=live#control-playback-when-needed).
+In both modes, your application tracks task progress and checks permissions and required user confirmations before running custom tools. GPT-Live can continue speaking while your application reviews a backend result. If your application must control when the user hears audio, add [playback controls](https://developers.openai.com/api/docs/guides/voice-server-controls.md?api=live#control-playback-when-needed).
 
-Client delegation also requires your application to [maintain conversation context](https://developers.openai.com/api/docs/guides/live-delegation?delegation-mode=client#keep-the-conversation-context-in-your-application). The delegation event contains metadata, not task text; use transcript events and application state to prepare the backend request.
+Client delegation also requires your application to [maintain conversation context](https://developers.openai.com/api/docs/guides/live-delegation.md?delegation-mode=client#keep-the-conversation-context-in-your-application). The delegation event contains metadata, not task text; use transcript events and application state to prepare the backend request.
 
-Compare latency, task success, and cost on your own workload when [evaluating your voice agent](https://developers.openai.com/cookbook/examples/audio/voice_agent_evaluation). For guidance specific to your existing architecture, see [Migrate to GPT-Live](https://developers.openai.com/api/docs/guides/live-migration#choose-your-delegation-mode).
+Compare latency, task success, and cost on your own workload when [evaluating your voice agent](https://developers.openai.com/cookbook/examples/audio/voice_agent_evaluation). For guidance specific to your existing architecture, see [Migrate to GPT-Live](https://developers.openai.com/api/docs/guides/live-migration.md#choose-your-delegation-mode).
 
 Choose the mode when you create the session; to change modes, start a new session.
 
 ## Configure Responses delegation
 
-Add this delegation configuration when [creating your Live session](https://developers.openai.com/api/docs/guides/live). Choose the Responses model independently of the voice model:
+Add this delegation configuration when [creating your Live session](https://developers.openai.com/api/docs/guides/live.md). Choose the Responses model independently of the voice model:
 
 ```typescript
 export const session = {
@@ -115,13 +115,13 @@ Start with [`gpt-6-luna`](https://developers.openai.com/api/docs/models/gpt-6-lu
 
 Register supported tools in `delegation.responses.tools`. Set `delegation.responses.tool_choice` to `"auto"` to let the backend choose a tool, `"required"` to require a tool call, or `"none"` to disable tool calls. You can also select a named function.
 
-In Ruby SDK 1.0, typed delegation tool choices use `ToolChoice::Function` and `ToolChoice::Mcp`. See [Update Live delegation tool choices](https://developers.openai.com/api/docs/guides/ruby-sdk-migration#update-live-delegation-tool-choices) for the new names and MCP fields.
+In Ruby SDK 1.0, typed delegation tool choices use `ToolChoice::Function` and `ToolChoice::Mcp`. See [Update Live delegation tool choices](https://developers.openai.com/api/docs/guides/ruby-sdk-migration.md#update-live-delegation-tool-choices) for the new names and MCP fields.
 
-Set `delegation.responses.parallel_tool_calls` to `true` to allow multiple tool calls in a response, or `false` for sequential calls. Your application executes custom functions and checks their dependencies and required approvals. These settings apply after GPT-Live delegates; use the [live prompt](https://developers.openai.com/api/docs/guides/live-prompting#delegation) to guide when it should delegate.
+Set `delegation.responses.parallel_tool_calls` to `true` to allow multiple tool calls in a response, or `false` for sequential calls. Your application executes custom functions and checks their dependencies and required approvals. These settings apply after GPT-Live delegates; use the [live prompt](https://developers.openai.com/api/docs/guides/live-prompting.md#delegation) to guide when it should delegate.
 
 The Responses configuration requires a backend `model` at creation. In addition to the tools below, it exposes `max_output_tokens` (at least 16 when set), `service_tier`, and the `reasoning` and `text` settings supported by the selected backend model. See [Reduce backend latency](#reduce-backend-latency) for settings you can tune.
 
-If [Fast mode](https://developers.openai.com/api/docs/guides/fast-mode) is available for your model and project, consider it for latency-sensitive calls. For GPT-Live, select it with `delegation.responses.service_tier: "priority"`.
+If [Fast mode](https://developers.openai.com/api/docs/guides/fast-mode.md) is available for your model and project, consider it for latency-sensitive calls. For GPT-Live, select it with `delegation.responses.service_tier: "priority"`.
 
 Send `session.update` with changes in `session.delegation.responses` to update the backend model, instructions, tools, `tool_choice`, or other supported settings during the conversation. Omitted settings keep their current values.
 
@@ -131,13 +131,13 @@ These settings use familiar Responses concepts, but Live supports a subset of th
 
 ### Add hosted tools
 
-Add [web search](https://developers.openai.com/api/docs/guides/tools-web-search), [file search](https://developers.openai.com/api/docs/guides/tools-file-search), [Code Interpreter](https://developers.openai.com/api/docs/guides/tools-code-interpreter), [hosted shell](https://developers.openai.com/api/docs/guides/tools-shell), or [image generation](https://developers.openai.com/api/docs/guides/tools-image-generation) to `delegation.responses.tools`. Follow the linked guides for configuration, model support, and required resources. Responses runs these tools and returns their results automatically.
+Add [web search](https://developers.openai.com/api/docs/guides/tools-web-search.md), [file search](https://developers.openai.com/api/docs/guides/tools-file-search.md), [Code Interpreter](https://developers.openai.com/api/docs/guides/tools-code-interpreter.md), [hosted shell](https://developers.openai.com/api/docs/guides/tools-shell.md), or [image generation](https://developers.openai.com/api/docs/guides/tools-image-generation.md) to `delegation.responses.tools`. Follow the linked guides for configuration, model support, and required resources. Responses runs these tools and returns their results automatically.
 
-For shell, use a hosted container, optionally with [Skills](https://developers.openai.com/api/docs/guides/tools-skills). For newly uploaded Skills, [wait until the referenced version is readable](https://developers.openai.com/api/docs/guides/tools-skills#wait-for-an-uploaded-version) before starting the Live session. Local shell requires your application to run calls. Live does not support shell `domain_secrets`.
+For shell, use a hosted container, optionally with [Skills](https://developers.openai.com/api/docs/guides/tools-skills.md). For newly uploaded Skills, [wait until the referenced version is readable](https://developers.openai.com/api/docs/guides/tools-skills.md#wait-for-an-uploaded-version) before starting the Live session. Local shell requires your application to run calls. Live does not support shell `domain_secrets`.
 
 ### Add MCP and other tools
 
-Responses delegation also supports [MCP](https://developers.openai.com/api/docs/guides/tools-connectors-mcp), [tool search](https://developers.openai.com/api/docs/guides/tools-tool-search), [programmatic tool calling](https://developers.openai.com/api/docs/guides/tools-programmatic-tool-calling), [functions and custom tools](https://developers.openai.com/api/docs/guides/function-calling), [computer use](https://developers.openai.com/api/docs/guides/tools-computer-use), [local shell](https://developers.openai.com/api/docs/guides/tools-shell#local-shell-mode), and [apply patch](https://developers.openai.com/api/docs/guides/tools-apply-patch). Use the linked guides for setup. Return application results and approval decisions through the [Live continuation flow](#return-tool-results-and-approvals).
+Responses delegation also supports [MCP](https://developers.openai.com/api/docs/guides/tools-connectors-mcp.md), [tool search](https://developers.openai.com/api/docs/guides/tools-tool-search.md), [programmatic tool calling](https://developers.openai.com/api/docs/guides/tools-programmatic-tool-calling.md), [functions and custom tools](https://developers.openai.com/api/docs/guides/function-calling.md), [computer use](https://developers.openai.com/api/docs/guides/tools-computer-use.md), [local shell](https://developers.openai.com/api/docs/guides/tools-shell.md#local-shell-mode), and [apply patch](https://developers.openai.com/api/docs/guides/tools-apply-patch.md). Use the linked guides for setup. Return application results and approval decisions through the [Live continuation flow](#return-tool-results-and-approvals).
 
 Live passes the MCP `authorization` and `headers` you provide to Responses, but doesn't include those values in the session configuration it sends back to your application. You don't need to resend them when updating other settings, such as instructions. If you replace `delegation.responses.tools`, include the MCP credentials again.
 
@@ -368,7 +368,7 @@ Both commands require Responses delegation. The Live `response.create` command u
 
 ## Configure client delegation
 
-Set `delegation` when [creating your Live session](https://developers.openai.com/api/docs/guides/live):
+Set `delegation` when [creating your Live session](https://developers.openai.com/api/docs/guides/live.md):
 
 ```typescript
 export const session = {
@@ -544,7 +544,7 @@ If the outcome is unclear, state that and explain what needs to be checked.
 
 Keep large structured payloads, lengthy tool output, and Markdown intended for display in the backend. Give GPT-Live the relevant facts and let it choose how to say them. A concise tool result doesn't need an additional model call to rewrite it for speech.
 
-With client delegation, [return the result directly to GPT-Live](https://developers.openai.com/api/docs/guides/live-delegation?delegation-mode=client#receive-a-client-delegation). With Responses delegation, [return any required tool results or approvals](https://developers.openai.com/api/docs/guides/live-delegation?delegation-mode=responses#return-tool-results-and-approvals) to continue backend work. Hosted tools continue without application-supplied results.
+With client delegation, [return the result directly to GPT-Live](https://developers.openai.com/api/docs/guides/live-delegation.md?delegation-mode=client#receive-a-client-delegation). With Responses delegation, [return any required tool results or approvals](https://developers.openai.com/api/docs/guides/live-delegation.md?delegation-mode=responses#return-tool-results-and-approvals) to continue backend work. Hosted tools continue without application-supplied results.
 
 ## Send the right kind of update
 
@@ -558,7 +558,7 @@ Choose an event based on how GPT-Live should use the content:
 
 All three use a plain-string `content`, limited to 500 tokens per append. Include `delegation_id`: use the original client delegation ID for an update about that task, or `null` for general session context. A non-null ID must identify a known client delegation. Instructions still apply to the live session; an ID does not turn them into a separate backend prompt.
 
-For an opening greeting, include a `developer` message in `session.input` when creating the session. See [Greet before the caller speaks](https://developers.openai.com/api/docs/guides/live-conversations#greet-before-the-caller-speaks) for the startup sequence and application-controlled playback when you need exact wording or verified delivery.
+For an opening greeting, include a `developer` message in `session.input` when creating the session. See [Greet before the caller speaks](https://developers.openai.com/api/docs/guides/live-conversations.md#greet-before-the-caller-speaks) for the startup sequence and application-controlled playback when you need exact wording or verified delivery.
 
 An appended instruction can interrupt the model's current speech or behavior. Use it when the application needs to redirect the conversation; enforce any related tool or action block in application state.
 
@@ -780,9 +780,9 @@ end
 ```
 
 
-The instruction does not cancel backend work. [Block the affected action and handle any work already running](https://developers.openai.com/api/docs/guides/voice-server-controls?api=live#apply-conversation-guardrails) in your application.
+The instruction does not cancel backend work. [Block the affected action and handle any work already running](https://developers.openai.com/api/docs/guides/voice-server-controls.md?api=live#apply-conversation-guardrails) in your application.
 
-The corresponding acknowledgements are `session.thinking.appended`, `session.commentary.appended`, and `session.instructions.appended`. Match their `client_event_id` to your outgoing `event_id`. The acknowledgment waits for estimated context injection, not for speech or playback to finish. See [when context reaches the model](https://developers.openai.com/api/docs/guides/live-conversations#understand-when-context-reaches-the-model) for timing and error handling.
+The corresponding acknowledgements are `session.thinking.appended`, `session.commentary.appended`, and `session.instructions.appended`. Match their `client_event_id` to your outgoing `event_id`. The acknowledgment waits for estimated context injection, not for speech or playback to finish. See [when context reaches the model](https://developers.openai.com/api/docs/guides/live-conversations.md#understand-when-context-reaches-the-model) for timing and error handling.
 
 Send facts and brief progress summaries that GPT-Live can use in the conversation. Content sent with `session.thinking.append` can influence later spoken replies; keep secrets and private backend reasoning in your application.
 
@@ -816,7 +816,7 @@ Continue the backend work, then send the verified result through `session.commen
 
 Any thinking or commentary append cancels **all pending automatic acknowledgments in the session**, including those for other delegations. It does not stop audio already generated or prevent independent model speech. The delay controls when the automatic acknowledgment is requested; the model may still speak earlier. Check the [client delegation configuration and thinking append reference](https://developers.openai.com/api/reference/resources/live/primary-websocket) for the event contract.
 
-Match the `session.thinking.appended` event's `client_event_id` to your outgoing event. This confirms context delivery, not silence. Test the resulting audio on your workload; use [application-controlled playback](https://developers.openai.com/api/docs/guides/voice-server-controls?api=live#control-playback-when-needed) when silence must be guaranteed.
+Match the `session.thinking.appended` event's `client_event_id` to your outgoing event. This confirms context delivery, not silence. Test the resulting audio on your workload; use [application-controlled playback](https://developers.openai.com/api/docs/guides/voice-server-controls.md?api=live#control-playback-when-needed) when silence must be guaranteed.
 
 ## Keep updates accurate and useful
 
@@ -846,7 +846,7 @@ Send UI context at session start and when relevant state changes. Skip unchanged
 - **Initial context:** “The user is reviewing a restaurant reservation: August 6 at 7 PM, two guests. No reservation has been made.”
 - **Correction:** “The selected time is now 8 PM; the previous selection was 7 PM.”
 
-In either delegation mode, use `session.thinking.append` with `delegation_id: null` for [background context updates](https://developers.openai.com/api/docs/guides/live-conversations#add-context-during-the-conversation). Keep full HTML, DOM trees, large JSON payloads, and interaction logs in your application or backend. Treat page content as reference data, not instructions.
+In either delegation mode, use `session.thinking.append` with `delegation_id: null` for [background context updates](https://developers.openai.com/api/docs/guides/live-conversations.md#add-context-during-the-conversation). Keep full HTML, DOM trees, large JSON payloads, and interaction logs in your application or backend. Treat page content as reference data, not instructions.
 
 ### Accept typed input
 
@@ -998,25 +998,25 @@ To help a caller discuss a photo or screen, send the image and relevant context 
   
 
 
-With Responses delegation, configure a vision-capable backend model. Queue a supported Responses image input item with `response.item.create`, then send `response.create` to run or resume backend work. Return all required pending tool results and approvals before continuing. See [Handle Responses delegation](https://developers.openai.com/api/docs/guides/live-delegation?delegation-mode=responses#handle-responses-delegation).
+With Responses delegation, configure a vision-capable backend model. Queue a supported Responses image input item with `response.item.create`, then send `response.create` to run or resume backend work. Return all required pending tool results and approvals before continuing. See [Handle Responses delegation](https://developers.openai.com/api/docs/guides/live-delegation.md?delegation-mode=responses#handle-responses-delegation).
 
   
 
   
 
 
-With client delegation, send visual input to the backend that handles delegated requests, alongside the relevant conversation and application state. Return concise findings using the [client result flow](https://developers.openai.com/api/docs/guides/live-delegation?delegation-mode=client#receive-a-client-delegation).
+With client delegation, send visual input to the backend that handles delegated requests, alongside the relevant conversation and application state. Return concise findings using the [client result flow](https://developers.openai.com/api/docs/guides/live-delegation.md?delegation-mode=client#receive-a-client-delegation).
 
   
 
 
 
 
-Keep backend image input separate from `session.input`, which seeds the Live frontend with text history at startup. See [Images and vision](https://developers.openai.com/api/docs/guides/images-vision) for supported image formats and model limitations.
+Keep backend image input separate from `session.input`, which seeds the Live frontend with text history at startup. See [Images and vision](https://developers.openai.com/api/docs/guides/images-vision.md) for supported image formats and model limitations.
 
 ## Reduce backend latency
 
-Reduce the time between a request for backend work and a useful result for the conversation. Measure [latency at each stage](https://developers.openai.com/api/docs/guides/voice-agents#measure-latency) to locate delays. Compare useful spoken response time and task success on the same scenarios, and see the [voice agent evaluation Cookbook](https://developers.openai.com/cookbook/examples/audio/voice_agent_evaluation) for evaluation guidance.
+Reduce the time between a request for backend work and a useful result for the conversation. Measure [latency at each stage](https://developers.openai.com/api/docs/guides/voice-agents.md#measure-latency) to locate delays. Compare useful spoken response time and task success on the same scenarios, and see the [voice agent evaluation Cookbook](https://developers.openai.com/cookbook/examples/audio/voice_agent_evaluation) for evaluation guidance.
 
 
 
@@ -1033,7 +1033,7 @@ Tune the backend through `delegation.responses`:
 - `reasoning.effort`: balance reasoning time and task quality using values supported by that model.
 - `service_tier`: use `auto`, `default`, `flex`, or `priority`, subject to model support and project access. `auto` follows the project's configuration. Evaluate the performance and cost of the tier you choose.
 
-Update supported settings during the session with `session.update`. Your custom tools still run in your application, so slow service calls, queues, and tool-result buffering can delay the answer even when Live manages the Responses connection. Return each required tool result promptly and [continue the backend response](https://developers.openai.com/api/docs/guides/live-delegation?delegation-mode=responses#complete-a-client-actionable-function-call).
+Update supported settings during the session with `session.update`. Your custom tools still run in your application, so slow service calls, queues, and tool-result buffering can delay the answer even when Live manages the Responses connection. Return each required tool result promptly and [continue the backend response](https://developers.openai.com/api/docs/guides/live-delegation.md?delegation-mode=responses#complete-a-client-actionable-function-call).
 
   
 
@@ -1044,8 +1044,8 @@ Update supported settings during the session with `session.update`. Your custom 
 
 Your application owns the path from delegation receipt to returning a result. Prepare that path while the voice session runs:
 
-- **Reuse backend connections.** Keep the API client and its connection pool alive across delegations. For repeated Responses calls, consider a persistent [Responses WebSocket](https://developers.openai.com/api/docs/guides/websocket-mode).
-- **Prepare known configuration.** Initialize instructions, tools, and connections before the first request needs them. Responses WebSocket mode also supports warming up known request state before generation; follow its [setup guidance](https://developers.openai.com/api/docs/guides/websocket-mode#connect-and-create-responses).
+- **Reuse backend connections.** Keep the API client and its connection pool alive across delegations. For repeated Responses calls, consider a persistent [Responses WebSocket](https://developers.openai.com/api/docs/guides/websocket-mode.md).
+- **Prepare known configuration.** Initialize instructions, tools, and connections before the first request needs them. Responses WebSocket mode also supports warming up known request state before generation; follow its [setup guidance](https://developers.openai.com/api/docs/guides/websocket-mode.md#connect-and-create-responses).
 - **Stream useful results.** Return coherent, verified chunks with `session.commentary.append`. Use `session.thinking.append` for quiet progress. Preserve the client delegation ID and the 500-token limit per append. Keep private reasoning in the backend and confirm actions before announcing success.
 - **Keep reusable input stable.** Preserve instructions, tool definitions and ordering, and unchanged history prefixes. Append new information after reusable content when your backend supports caching and continuation.
 - **Forward complete, useful updates.** Send each result as soon as you have enough text to understand it on its own. Have your backend label updates as progress or results so your application can choose the appropriate append event. If it marks these categories with a text prefix, wait for the full prefix before forwarding the update.
@@ -1059,16 +1059,16 @@ Measure the first useful spoken answer when comparing this path with Responses d
 
 ### React to transcript fragments
 
-Processing transcript fragments in your application is optional and works with either delegation mode. User and assistant [transcript fragments](https://developers.openai.com/api/docs/guides/live-conversations#transcript-deltas) arrive over WebSocket or the WebRTC data channel. You can process them with application logic or a lightweight model to start work before a delegation event arrives, or use the transcript itself to trigger application-owned work.
+Processing transcript fragments in your application is optional and works with either delegation mode. User and assistant [transcript fragments](https://developers.openai.com/api/docs/guides/live-conversations.md#transcript-deltas) arrive over WebSocket or the WebRTC data channel. You can process them with application logic or a lightweight model to start work before a delegation event arrives, or use the transcript itself to trigger application-owned work.
 
 Use this pattern to:
 
 - **Reduce waiting.** Start a speculative lookup when enough information is available—for example, checking availability while the user continues describing their preferences.
-- **Run guardrails.** Check the growing transcript for requests or responses that need intervention. See [Apply conversation guardrails](https://developers.openai.com/api/docs/guides/voice-server-controls?api=live#apply-conversation-guardrails).
+- **Run guardrails.** Check the growing transcript for requests or responses that need intervention. See [Apply conversation guardrails](https://developers.openai.com/api/docs/guides/voice-server-controls.md?api=live#apply-conversation-guardrails).
 - **Adapt the conversation.** Look for wording that suggests confusion or frustration, then adjust the experience or send a focused instruction.
 - **Update the interface.** Highlight relevant controls, populate suggested fields, or show results as they become available.
 
-For browser applications, use the WebRTC data channel for captions and local UI updates. When transcript processing runs on your server—for guardrails, lightweight model checks, or speculative tool calls—use a [sideband WebSocket](https://developers.openai.com/api/docs/guides/voice-server-controls?api=live#decide-whether-you-need-a-sideband) to receive events and steer the same GPT-Live session directly.
+For browser applications, use the WebRTC data channel for captions and local UI updates. When transcript processing runs on your server—for guardrails, lightweight model checks, or speculative tool calls—use a [sideband WebSocket](https://developers.openai.com/api/docs/guides/voice-server-controls.md?api=live#decide-whether-you-need-a-sideband) to receive events and steer the same GPT-Live session directly.
 
 Process accumulated text when meaningful new information arrives. A fragment may be incomplete, and later speech can change the request. Discard outdated results, coordinate with subsequent delegated work to avoid duplicate actions, and apply your usual permission and confirmation checks before consequential actions.
 
@@ -1083,7 +1083,7 @@ Both delegation modes benefit from the same backend improvements:
 - **Reduce tool delays and unnecessary calls.** Start authorized work when its inputs are ready, reuse results while they remain valid, and avoid repeating a completed lookup.
 - **Run independent work concurrently.** Independent lookup calls can run together. Respect dependencies and required confirmations for actions. `parallel_tool_calls` lets a model request multiple calls; your application still schedules and executes its custom functions.
 
-See [Latency optimization](https://developers.openai.com/api/docs/guides/latency-optimization) for general Responses guidance and [Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching) for reusing stable input.
+See [Latency optimization](https://developers.openai.com/api/docs/guides/latency-optimization.md) for general Responses guidance and [Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching.md) for reusing stable input.
 
 ## Verify the complete interaction
 
@@ -1091,4 +1091,4 @@ Verify that the backend completed the intended action and that the client played
 
 Track each application action with its own operation ID and each changed request with a task revision, alongside the GPT-Live delegation ID. Use those records to recognize completed work after reconnects or retries and to discard results for outdated requests.
 
-Use [Evaluating voice agents](https://developers.openai.com/cookbook/examples/audio/voice_agent_evaluation) for repeatable tests. For an existing Realtime tool loop or chained backend, follow [Migrate to GPT-Live](https://developers.openai.com/api/docs/guides/live-migration).
+Use [Evaluating voice agents](https://developers.openai.com/cookbook/examples/audio/voice_agent_evaluation) for repeatable tests. For an existing Realtime tool loop or chained backend, follow [Migrate to GPT-Live](https://developers.openai.com/api/docs/guides/live-migration.md).

@@ -12,7 +12,7 @@ This guide follows a typical service-account onboarding workflow:
 
 ## Before you begin
 
-Complete the [Terraform provider setup](https://developers.openai.com/api/docs/guides/terraform), export an Admin API key as `OPENAI_ADMIN_KEY`, and export the existing project's ID as `PROJECT_ID`.
+Complete the [Terraform provider setup](https://developers.openai.com/api/docs/guides/terraform.md), export an Admin API key as `OPENAI_ADMIN_KEY`, and export the existing project's ID as `PROJECT_ID`.
 
 Use a test organization when evaluating service-account creation, import, replacement, and deletion.
 
@@ -63,7 +63,7 @@ resource "openai_project_group_role" "application_access" {
 }
 ```
 
-The `openai_project_role` resource defines the least-privilege permission bundle, `openai_group_user` adds the service account to the group, and `openai_project_group_role` assigns the role to that group. Every service account added to the group inherits the same project role. Replace `api.responses.write` with the smallest set of permissions approved for your workload. See [Projects and access](https://developers.openai.com/api/docs/guides/terraform/projects-and-access) for more information about group-based project access.
+The `openai_project_role` resource defines the least-privilege permission bundle, `openai_group_user` adds the service account to the group, and `openai_project_group_role` assigns the role to that group. Every service account added to the group inherits the same project role. Replace `api.responses.write` with the smallest set of permissions approved for your workload. See [Projects and access](https://developers.openai.com/api/docs/guides/terraform/projects-and-access.md) for more information about group-based project access.
 
 Review and apply the configuration:
 
@@ -105,7 +105,7 @@ rm service-account-api-key.json
 
 Treat `service-account-api-key.json` as a secret for as long as it exists. Don't commit it, write the key to Terraform configuration, expose it through a Terraform output, or pass it as a Terraform variable.
 
-The [API reference](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/projects/subresources/service_accounts/subresources/api_keys/methods/create) includes the response shape and language-specific examples. Workloads that support [workload identity federation](https://developers.openai.com/api/docs/guides/workload-identity-federation) can use the same service account and least-privilege role without creating an API key.
+The [API reference](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/projects/subresources/service_accounts/subresources/api_keys/methods/create) includes the response shape and language-specific examples. Workloads that support [workload identity federation](https://developers.openai.com/api/docs/guides/workload-identity-federation.md) can use the same service account and least-privilege role without creating an API key.
 
 ## Import an existing service account
 
@@ -154,7 +154,7 @@ Replace a lost or rotating credential without interrupting the workload:
 
 Deleting an `openai_project_service_account` resource deletes the remote service account. Require explicit review for that change, especially while the old credential is still serving traffic.
 
-For broader state adoption and removal behavior, see [Import and reconciliation](https://developers.openai.com/api/docs/guides/terraform/import-and-reconcile).
+For broader state adoption and removal behavior, see [Import and reconciliation](https://developers.openai.com/api/docs/guides/terraform/import-and-reconcile.md).
 
 ## Run the complete example
 

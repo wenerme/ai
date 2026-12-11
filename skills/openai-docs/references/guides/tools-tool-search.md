@@ -11,11 +11,11 @@ The following configuration and examples use the Responses API. For session-base
 To activate tool search in the Responses API, you must do two things:
 
 1. Add `tool_search` as a tool in your `tools` array.
-2. If you are using [functions](https://developers.openai.com/api/docs/guides/function-calling#defining-functions), mark the ones you want to defer with `defer_loading: true`. If you are using [MCP servers](https://developers.openai.com/api/docs/guides/tools-connectors-mcp), set `defer_loading: true` on the MCP server tool definition.
+2. If you are using [functions](https://developers.openai.com/api/docs/guides/function-calling.md#defining-functions), mark the ones you want to defer with `defer_loading: true`. If you are using [MCP servers](https://developers.openai.com/api/docs/guides/tools-connectors-mcp.md), set `defer_loading: true` on the MCP server tool definition.
 
 ### Use namespaces where possible
 
-You can use tool search with deferred [functions](https://developers.openai.com/api/docs/guides/function-calling#defining-functions), [namespaces](https://developers.openai.com/api/docs/guides/function-calling#defining-namespaces), or [MCP servers](https://developers.openai.com/api/docs/guides/tools-connectors-mcp), but we recommend using namespaces or MCP servers when possible. Our models have primarily been trained to search those surfaces, and token savings are usually more material there.
+You can use tool search with deferred [functions](https://developers.openai.com/api/docs/guides/function-calling.md#defining-functions), [namespaces](https://developers.openai.com/api/docs/guides/function-calling.md#defining-namespaces), or [MCP servers](https://developers.openai.com/api/docs/guides/tools-connectors-mcp.md), but we recommend using namespaces or MCP servers when possible. Our models have primarily been trained to search those surfaces, and token savings are usually more material there.
 
 For namespaces, `defer_loading` applies to the functions inside the namespace, not to the namespace object itself.
 
@@ -75,7 +75,7 @@ Start with hosted tool search if the candidate tools are already known when
 
 ## Hosted tool search
 
-Hosted tool search is the simplest path when you already know the full inventory of [functions](https://developers.openai.com/api/docs/guides/function-calling#defining-functions), [namespaces](https://developers.openai.com/api/docs/guides/function-calling#defining-namespaces), or [MCP servers](https://developers.openai.com/api/docs/guides/tools-connectors-mcp) you want the model to search. You declare them up front, add `{"type": "tool_search"}`, and let the API decide what to load.
+Hosted tool search is the simplest path when you already know the full inventory of [functions](https://developers.openai.com/api/docs/guides/function-calling.md#defining-functions), [namespaces](https://developers.openai.com/api/docs/guides/function-calling.md#defining-namespaces), or [MCP servers](https://developers.openai.com/api/docs/guides/tools-connectors-mcp.md) you want the model to search. You declare them up front, add `{"type": "tool_search"}`, and let the API decide what to load.
 
 Configure hosted tool search
 
@@ -908,9 +908,9 @@ Tools in an `additional_tools` item become available only after that item appear
 
 ## Agents API
 
-The [Agents API](https://developers.openai.com/api/docs/guides/agents-api/overview) loads function definitions eagerly by default. To defer selected functions, include `{ "type": "tool_search" }` in `agent.tools` and set `defer_loading: true` on each function you want the agent to discover on demand. Adding `tool_search` does not defer every function.
+The [Agents API](https://developers.openai.com/api/docs/guides/agents-api/overview.md) loads function definitions eagerly by default. To defer selected functions, include `{ "type": "tool_search" }` in `agent.tools` and set `defer_loading: true` on each function you want the agent to discover on demand. Adding `tool_search` does not defer every function.
 
-Your session request still supplies the full function definition, including its name, description, and argument schema. Tool search changes when that definition reaches the model. After discovery, your application handles the function call and returns its result as usual. See [Functions](https://developers.openai.com/api/docs/guides/agents-api/tools/functions) for result handling.
+Your session request still supplies the full function definition, including its name, description, and argument schema. Tool search changes when that definition reaches the model. After discovery, your application handles the function call and returns its result as usual. See [Functions](https://developers.openai.com/api/docs/guides/agents-api/tools/functions.md) for result handling.
 
 Set `OPENAI_API_KEY` before running this example:
 
@@ -1145,9 +1145,9 @@ Mixing eager and deferred functions in an Agents API session is supported but ge
 
 MCP tools use automatic discovery in the Agents API when the model and provider support tool search. The runtime defers MCP tools and adds tool search when searchable deferred tools are available. This applies to remote MCPs, executor MCPs, and MCP tools supplied by plugins.
 
-You do not need to add `{ "type": "tool_search" }` just for MCP tools or set a function-level `defer_loading` flag on an MCP server. Configure the server using [MCP connections](https://developers.openai.com/api/docs/guides/agents-api/tools/mcp). The Responses API configuration earlier in this guide does not apply to Agents API MCP servers.
+You do not need to add `{ "type": "tool_search" }` just for MCP tools or set a function-level `defer_loading` flag on an MCP server. Configure the server using [MCP connections](https://developers.openai.com/api/docs/guides/agents-api/tools/mcp.md). The Responses API configuration earlier in this guide does not apply to Agents API MCP servers.
 
 ## Related guides
 
-- Use [function calling](https://developers.openai.com/api/docs/guides/function-calling) to define callable functions and custom tools.
-- Use [Using tools](https://developers.openai.com/api/docs/guides/tools) for the broader tool landscape across Responses.
+- Use [function calling](https://developers.openai.com/api/docs/guides/function-calling.md) to define callable functions and custom tools.
+- Use [Using tools](https://developers.openai.com/api/docs/guides/tools.md) for the broader tool landscape across Responses.

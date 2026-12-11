@@ -13,7 +13,7 @@ You can enable memory and history by configuring one or both of the `memory` and
 
 Your application can [manage notes directly](#manage-memory-notes), [list sessions in a history store](#browse-session-history), and [inspect what each tool retrieved](#inspect-what-each-tool-retrieved).
 
-If you’re new to the OpenAI API, start with the [Agents API quickstart](https://developers.openai.com/api/docs/guides/agents-api/quickstart).
+If you’re new to the OpenAI API, start with the [Agents API quickstart](https://developers.openai.com/api/docs/guides/agents-api/quickstart.md).
 
 ## Quickstart
 
@@ -70,7 +70,7 @@ Pass the returned agent `id` as `agent_id` when you [create a session](https://d
 
 In addition to configuring memory and history stores when you create an agent, you can also override them when you create a new session.
 
-When you send [`POST /v1/agents/sessions`](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/sessions/methods/create), add the `history` tool to [`agent.tools`](https://developers.openai.com/api/docs/guides/agents-api/configuration#define-the-agents-behavior). Set its `store_id` to the history store ID you just saved. This session records the traveler’s booking code so the agent can look it up later.
+When you send [`POST /v1/agents/sessions`](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/sessions/methods/create), add the `history` tool to [`agent.tools`](https://developers.openai.com/api/docs/guides/agents-api/configuration.md#define-the-agents-behavior). Set its `store_id` to the history store ID you just saved. This session records the traveler’s booking code so the agent can look it up later.
 
 ```bash
 curl -sS --fail-with-body --no-buffer https://api.openai.com/v1/agents/sessions \
@@ -94,7 +94,7 @@ JSON
 ```
 
 
-Save `session.id` from the [`agent.session.created` event](https://developers.openai.com/api/docs/guides/agents-api/sessions/events#handle-updates) to identify this conversation in search results. Wait for `agent.session.turn.completed` before [searching for the booking code in another session](#inspect-what-each-tool-retrieved).
+Save `session.id` from the [`agent.session.created` event](https://developers.openai.com/api/docs/guides/agents-api/sessions/events.md#handle-updates) to identify this conversation in search results. Wait for `agent.session.turn.completed` before [searching for the booking code in another session](#inspect-what-each-tool-retrieved).
 
 ### Reuse memory with a new history store
 
@@ -137,9 +137,9 @@ When you receive `agent.session.created`, find the `history` entry in `session.a
 
 Memory tool responses can also include the deprecated alias `memory_store_id`. Use `store_id` in requests.
 
-If you [override a saved agent’s tools](https://developers.openai.com/api/docs/guides/agents-api/configuration#override-settings-for-one-session), include every tool you want to keep. Providing `agent.tools` replaces the saved list.
+If you [override a saved agent’s tools](https://developers.openai.com/api/docs/guides/agents-api/configuration.md#override-settings-for-one-session), include every tool you want to keep. Providing `agent.tools` replaces the saved list.
 
-These sessions [run without a sandbox](https://developers.openai.com/api/docs/guides/agents-api/architecture#start-without-an-environment) and disable [Programmatic Tool Calling](https://developers.openai.com/api/docs/guides/tools-programmatic-tool-calling#agents-api) so the agent calls the tools directly.
+These sessions [run without a sandbox](https://developers.openai.com/api/docs/guides/agents-api/architecture.md#start-without-an-environment) and disable [Programmatic Tool Calling](https://developers.openai.com/api/docs/guides/tools-programmatic-tool-calling.md#agents-api) so the agent calls the tools directly.
 
 ## Manage memory notes
 
@@ -267,7 +267,7 @@ The list returns full session objects. While `has_more` is `true`, pass `next` a
 
 ## Inspect what each tool retrieved
 
-A single [turn](https://developers.openai.com/api/docs/guides/agents-api/sessions#sessions-and-turns) can use both tools. This example uses an application-written note and a message from an earlier session. Set `memory_store_id` and `history_store_id` to the IDs of the stores that hold those inputs.
+A single [turn](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#sessions-and-turns) can use both tools. This example uses an application-written note and a message from an earlier session. Set `memory_store_id` and `history_store_id` to the IDs of the stores that hold those inputs.
 
 <details>
 <summary>Populate both stores with sample data</summary>
@@ -317,7 +317,7 @@ JSON
 ```
 
 
-Set `session_id` to the new session’s `id` from `agent.session.created`. After [the turn completes](https://developers.openai.com/api/docs/guides/agents-api/sessions#follow-progress-and-handle-outcomes), [list the session’s items](https://developers.openai.com/api/docs/guides/agents-api/sessions/events#fetch-items-and-turns).
+Set `session_id` to the new session’s `id` from `agent.session.created`. After [the turn completes](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#follow-progress-and-handle-outcomes), [list the session’s items](https://developers.openai.com/api/docs/guides/agents-api/sessions/events.md#fetch-items-and-turns).
 
 ```bash
 curl -sS --fail-with-body \
@@ -359,7 +359,7 @@ The `history.search` result includes a `hits` array of message snippets. Results
 
 ### Final response
 
-The agent used the note to choose between the options in `input` and quoted the code from the earlier message. The final [`agent.session.turn.output_text.done` event](https://developers.openai.com/api/docs/guides/agents-api/sessions/events#handle-updates) contained this text.
+The agent used the note to choose between the options in `input` and quoted the code from the earlier message. The final [`agent.session.turn.output_text.done` event](https://developers.openai.com/api/docs/guides/agents-api/sessions/events.md#handle-updates) contained this text.
 
 ```json snippet=output reason="Final output text event excerpt from the same turn"
 {
@@ -391,7 +391,7 @@ curl -sS --fail-with-body \
 
 ### Delete a history store
 
-To [delete a history store](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/history_stores/methods/delete), set `history_store_id` to the store’s ID. The original sessions remain available by session ID. To remove their saved work, [delete the sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage#delete-a-session).
+To [delete a history store](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/history_stores/methods/delete), set `history_store_id` to the store’s ID. The original sessions remain available by session ID. To remove their saved work, [delete the sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage.md#delete-a-session).
 
 ```bash
 curl -sS --fail-with-body -X DELETE \

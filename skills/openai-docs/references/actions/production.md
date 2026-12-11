@@ -18,13 +18,13 @@ All traffic to your action must use TLS 1.2 or later on port 443 with a valid pu
 
 ## IP egress ranges
 
-ChatGPT will call your action from one of the [published IP ranges](https://developers.openai.com/api/docs/guides/ip-addresses). You may wish to explicitly allowlist these IP addresses.
+ChatGPT will call your action from one of the [published IP ranges](https://developers.openai.com/api/docs/guides/ip-addresses.md). You may wish to explicitly allowlist these IP addresses.
 
 ## Multiple authentication schemas
 
 When defining an action, you can mix a single authentication type (OAuth or API key) along with endpoints that do not require authentication.
 
-You can learn more about action authentication on our [actions authentication page](https://developers.openai.com/api/docs/actions/authentication).
+You can learn more about action authentication on our [actions authentication page](https://developers.openai.com/api/docs/actions/authentication.md).
 
 ## Open API specification limits
 

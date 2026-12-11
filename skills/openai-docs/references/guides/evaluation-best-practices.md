@@ -4,11 +4,11 @@
 
 Generative AI is variable. Models sometimes produce different output from the same input, which makes traditional software testing methods insufficient for AI architectures. Evaluations (**evals**) are a way to test your AI system despite this variability.
 
-This guide explains how to design evaluations for AI applications. To run your first evaluation, [get started with Promptfoo](https://developers.openai.com/api/docs/guides/promptfoo-codex).
+This guide explains how to design evaluations for AI applications. To run your first evaluation, [get started with Promptfoo](https://developers.openai.com/api/docs/guides/promptfoo-codex.md).
 
 ## What are evals?
 
-Evals are structured tests for measuring a model's performance. They help ensure accuracy, performance, and reliability, despite the nondeterministic nature of AI systems. They're also one of the only ways to _improve_ performance of an LLM-based application (through [fine-tuning](https://developers.openai.com/api/docs/guides/model-optimization)).
+Evals are structured tests for measuring a model's performance. They help ensure accuracy, performance, and reliability, despite the nondeterministic nature of AI systems. They're also one of the only ways to _improve_ performance of an LLM-based application (through [fine-tuning](https://developers.openai.com/api/docs/guides/model-optimization.md)).
 
 ### Types of evals
 
@@ -478,6 +478,6 @@ When your evals reach a level of maturity that consistently measures performance
 
 For more inspiration, visit the [OpenAI Cookbook](https://developers.openai.com/cookbook), which contains example code and links to third-party resources, or learn more about our tools for evals:
 
-- [Get started with Promptfoo](https://developers.openai.com/api/docs/guides/promptfoo-codex)
+- [Get started with Promptfoo](https://developers.openai.com/api/docs/guides/promptfoo-codex.md)
 - [How to evaluate a summarization task](https://developers.openai.com/cookbook/examples/evaluation/how_to_eval_abstractive_summarization)
-- [Fine-tuning](https://developers.openai.com/api/docs/guides/model-optimization)
+- [Fine-tuning](https://developers.openai.com/api/docs/guides/model-optimization.md)

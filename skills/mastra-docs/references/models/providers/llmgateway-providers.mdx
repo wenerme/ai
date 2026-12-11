@@ -5,7 +5,7 @@ description: "Browse LLM Gateway model IDs, capabilities, context windows, and p
 
 # [LLM Gateway logo]LLM Gateway
 
-Access 517 LLM Gateway models through Mastra's model router. Authentication is handled automatically using the `LLMGATEWAY_API_KEY` environment variable.
+Access 518 LLM Gateway models through Mastra's model router. Authentication is handled automatically using the `LLMGATEWAY_API_KEY` environment variable.
 
 Learn more in the [LLM Gateway documentation](https://llmgateway.io/docs).
 
@@ -2116,6 +2116,30 @@ for await (const chunk of stream.textStream) {
     "outputCost": 0.3
   },
   {
+    "model": "llmgateway-providers/consensusprotocol/deepseek-v4.1-flash-1017",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": false,
+    "contextWindow": 1048576,
+    "maxOutput": 393216,
+    "inputCost": 0.1,
+    "outputCost": 0.3
+  },
+  {
+    "model": "llmgateway-providers/consensusprotocol/deepseek-v4.1-flash-latest",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": false,
+    "contextWindow": 1048576,
+    "maxOutput": 393216,
+    "inputCost": 0.1,
+    "outputCost": 0.3
+  },
+  {
     "model": "llmgateway-providers/consensusprotocol/deepseek-v4.1-flash-uncensored",
     "imageInput": true,
     "audioInput": false,
@@ -2150,18 +2174,6 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 943717,
     "inputCost": 0.08,
     "outputCost": 0.2
-  },
-  {
-    "model": "llmgateway-providers/consensusprotocol/glm-5.3-flash-cybersecurity",
-    "imageInput": false,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": false,
-    "contextWindow": 1048576,
-    "maxOutput": 1048576,
-    "inputCost": 0.1,
-    "outputCost": 0.3
   },
   {
     "model": "llmgateway-providers/consensusprotocol/gpt-oss-20b",

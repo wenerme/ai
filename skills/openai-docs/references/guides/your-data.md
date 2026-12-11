@@ -25,7 +25,7 @@ Get in touch with our [sales team](https://openai.com/contact-sales) to learn mo
 
 ### Modified Abuse Monitoring
 
-Modified Abuse Monitoring excludes customer content (other than image and file inputs in rare cases, as described [below](https://developers.openai.com/api/docs/guides/your-data#image-and-file-inputs)) from abuse monitoring logs across all API endpoints, while still allowing the customer to take advantage of the full capabilities of the OpenAI platform.
+Modified Abuse Monitoring excludes customer content (other than image and file inputs in rare cases, as described [below](https://developers.openai.com/api/docs/guides/your-data.md#image-and-file-inputs)) from abuse monitoring logs across all API endpoints, while still allowing the customer to take advantage of the full capabilities of the OpenAI platform.
 
 ### Zero Data Retention
 
@@ -39,9 +39,9 @@ Besides those specific behavior changes, the endpoints and capabilities listed a
 
 ### ZDR with Private Safety Processing
 
-[Zero Data Retention with Private Safety Processing](https://developers.openai.com/api/docs/guides/private-safety-processing) enables OpenAI to perform automated safety monitoring while preserving Zero Data Retention protections. Endpoint and feature limitations listed on this page still apply.
+[Zero Data Retention with Private Safety Processing](https://developers.openai.com/api/docs/guides/private-safety-processing.md) enables OpenAI to perform automated safety monitoring while preserving Zero Data Retention protections. Endpoint and feature limitations listed on this page still apply.
 
-Customers using ZDR with PSP must configure customer-controlled storage and meet additional technical and operational requirements described in the [ZDR with Private Safety Processing guide](https://developers.openai.com/api/docs/guides/private-safety-processing).
+Customers using ZDR with PSP must configure customer-controlled storage and meet additional technical and operational requirements described in the [ZDR with Private Safety Processing guide](https://developers.openai.com/api/docs/guides/private-safety-processing.md).
 
 <a id="eyes-off"></a>
 <a id="private-retention-with-private-safety-processing"></a>
@@ -100,24 +100,24 @@ The table below indicates when application state is stored for each endpoint. Ze
 
 #### `/v1/chat/completions`
 
-- OpenAI stores audio output as application state for up to 24 hours. You can reuse the audio ID in [multi-turn conversations](https://developers.openai.com/api/docs/guides/audio) for 1 hour after generation.
+- OpenAI stores audio output as application state for up to 24 hours. You can reuse the audio ID in [multi-turn conversations](https://developers.openai.com/api/docs/guides/audio.md) for 1 hour after generation.
 - When Zero Data Retention is enabled for an organization, the `store` parameter will always be treated as `false`, even if the request attempts to set the value to `true`.
 - See [image and file inputs](#image-and-file-inputs).
-- Prompt caching may store encrypted key/value tensors in GPU-local storage as application state. This data is stored on the local GPU machines and is not retained after the 24-hour expiration. For `gpt-5.5` and `gpt-5.5-pro`, setting `prompt_cache_retention` to `in_memory` returns an error. For GPT-5.6 models and later model families, `prompt_cache_options.ttl` controls the minimum cache lifetime, not this maximum application-state retention period. To learn more, see the [prompt caching guide](https://developers.openai.com/api/docs/guides/prompt-caching#prompt-cache-retention).
+- Prompt caching may store encrypted key/value tensors in GPU-local storage as application state. This data is stored on the local GPU machines and is not retained after the 24-hour expiration. For `gpt-5.5` and `gpt-5.5-pro`, setting `prompt_cache_retention` to `in_memory` returns an error. For GPT-5.6 models and later model families, `prompt_cache_options.ttl` controls the minimum cache lifetime, not this maximum application-state retention period. To learn more, see the [prompt caching guide](https://developers.openai.com/api/docs/guides/prompt-caching.md#prompt-cache-retention).
 
 #### `/v1/responses`
 
 - Except as noted below, the Responses API has a 30 day Application State retention period by default, or when the `store` parameter is set to `true`. In those cases, response data will be stored for at least 30 days.
 - When Zero Data Retention is enabled for an organization, the `store` parameter will always be treated as `false`, even if the request attempts to set the value to `true`.
 - Background mode with the default completion window stores response data to disk for roughly 10 minutes to run the request and make the response available for retrieval. For projects using [Modified Abuse Monitoring](#modified-abuse-monitoring), including enhanced Modified Abuse Monitoring, foreground requests follow standard retention when `store` is omitted or set to `true`. With the default completion window, background responses follow the standard retention period only if you explicitly set `store=true`. If you omit `store` or set it to `false`, the response is deleted after the temporary retention period.
-- Projects with [Zero Data Retention](#zero-data-retention) can use the `2h` and `8h` [background completion windows](https://developers.openai.com/api/docs/guides/background#use-discounted-completion-windows). The API treats `store` as `false` and temporarily stores application state to process the request and make the response available for retrieval.
-- Audio outputs application state is stored for 1 hour to enable [multi-turn conversations](https://developers.openai.com/api/docs/guides/audio).
+- Projects with [Zero Data Retention](#zero-data-retention) can use the `2h` and `8h` [background completion windows](https://developers.openai.com/api/docs/guides/background.md#use-discounted-completion-windows). The API treats `store` as `false` and temporarily stores application state to process the request and make the response available for retrieval.
+- Audio outputs application state is stored for 1 hour to enable [multi-turn conversations](https://developers.openai.com/api/docs/guides/audio.md).
 - See [image and file inputs](#image-and-file-inputs).
-- MCP servers (used with the [remote MCP server tool](https://developers.openai.com/api/docs/guides/tools-connectors-mcp)) are third-party services, and data sent to an MCP server is subject to their data retention policies.
-- Hosted containers used by [Hosted Shell](https://developers.openai.com/api/docs/guides/tools-shell#hosted-shell-quickstart) and [Code Interpreter](https://developers.openai.com/api/docs/guides/tools-code-interpreter) may write temporary application state to the container filesystem (backed by ephemeral block storage) while the container is active. Container data is deleted when the container expires or is explicitly deleted.
-- Prompt caching may store encrypted key/value tensors in GPU-local storage as application state. This data is stored on the local GPU machines and is not retained after the 24-hour expiration. For `gpt-5.5` and `gpt-5.5-pro`, setting `prompt_cache_retention` to `in_memory` returns an error. For GPT-5.6 models and later model families, `prompt_cache_options.ttl` controls the minimum cache lifetime, not this maximum application-state retention period. To learn more, see the [prompt caching guide](https://developers.openai.com/api/docs/guides/prompt-caching#prompt-cache-retention).
+- MCP servers (used with the [remote MCP server tool](https://developers.openai.com/api/docs/guides/tools-connectors-mcp.md)) are third-party services, and data sent to an MCP server is subject to their data retention policies.
+- Hosted containers used by [Hosted Shell](https://developers.openai.com/api/docs/guides/tools-shell.md#hosted-shell-quickstart) and [Code Interpreter](https://developers.openai.com/api/docs/guides/tools-code-interpreter.md) may write temporary application state to the container filesystem (backed by ephemeral block storage) while the container is active. Container data is deleted when the container expires or is explicitly deleted.
+- Prompt caching may store encrypted key/value tensors in GPU-local storage as application state. This data is stored on the local GPU machines and is not retained after the 24-hour expiration. For `gpt-5.5` and `gpt-5.5-pro`, setting `prompt_cache_retention` to `in_memory` returns an error. For GPT-5.6 models and later model families, `prompt_cache_options.ttl` controls the minimum cache lifetime, not this maximum application-state retention period. To learn more, see the [prompt caching guide](https://developers.openai.com/api/docs/guides/prompt-caching.md#prompt-cache-retention).
 - For server-side compaction, no data is retained when `store="false"`.
-- We support [Skills](https://developers.openai.com/api/docs/guides/tools-skills) in two form factors, both local execution and hosted container-based execution. Hosted skills follow the same container lifecycle as hosted shell: mounted skills and container files remain available while the container is active and are discarded when the container expires or is deleted.
+- We support [Skills](https://developers.openai.com/api/docs/guides/tools-skills.md) in two form factors, both local execution and hosted container-based execution. Hosted skills follow the same container lifecycle as hosted shell: mounted skills and container files remain available while the container is active and are discarded when the container expires or is deleted.
 - Data transmitted to third-party services over network connections is subject to their data retention policies.
 
 #### `/v1/decisions`
@@ -130,7 +130,7 @@ The Decisions API follows the same Private Retention with PSP policy as the Resp
 
 The following limitations apply:
 
-- Prompt caching may store encrypted key/value tensors in GPU-local storage as application state. This data is stored on the local GPU machines and is not retained after the 24-hour expiration. To learn more, see the [prompt caching guide](https://developers.openai.com/api/docs/guides/prompt-caching#prompt-cache-retention).
+- Prompt caching may store encrypted key/value tensors in GPU-local storage as application state. This data is stored on the local GPU machines and is not retained after the 24-hour expiration. To learn more, see the [prompt caching guide](https://developers.openai.com/api/docs/guides/prompt-caching.md#prompt-cache-retention).
 - See [image and file inputs](#image-and-file-inputs) for the CSAM retention exception for image inputs.
 
 The Decisions API is eligible for HIPAA use under an executed OpenAI Business Associate and Healthcare Addendum, subject to the applicable account configuration requirements.
@@ -150,7 +150,7 @@ The Decisions API is eligible for HIPAA use under an executed OpenAI Business As
 
 #### Historical Videos API retention
 
-Before the September 24, 2026 shutdown, the Videos API documentation specified 48 hours for downloading generated videos, followed by 30 days of retention for abuse monitoring. These periods describe the policy documented before shutdown; they do not promise download access after shutdown. See the [Videos API shutdown notice](https://developers.openai.com/api/docs/deprecations#2026-03-24-sora-2-video-generation-models-and-videos-api).
+Before the September 24, 2026 shutdown, the Videos API documentation specified 48 hours for downloading generated videos, followed by 30 days of retention for abuse monitoring. These periods describe the policy documented before shutdown; they do not promise download access after shutdown. See the [Videos API shutdown notice](https://developers.openai.com/api/docs/deprecations.md#2026-03-24-sora-2-video-generation-models-and-videos-api).
 
 #### Image and file inputs
 
@@ -234,7 +234,7 @@ Web Search with live internet access is not HIPAA eligible and is not covered by
 
 ## Data residency controls
 
-See the [Data residency guide](https://developers.openai.com/api/docs/guides/data-residency) for regional storage and processing options, eligibility, setup instructions, and supported models and endpoints.
+See the [Data residency guide](https://developers.openai.com/api/docs/guides/data-residency.md) for regional storage and processing options, eligibility, setup instructions, and supported models and endpoints.
 
 ## Enterprise Key Management (EKM)
 

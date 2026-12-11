@@ -4,13 +4,13 @@
 
 `gpt-3.5-turbo-instruct`, `babbage-002`, and `davinci-002` were shut down on
   [September 28,
-  2026](https://developers.openai.com/api/docs/deprecations#2025-09-26-legacy-gpt-model-snapshots).
+  2026](https://developers.openai.com/api/docs/deprecations.md#2025-09-26-legacy-gpt-model-snapshots).
   Fine-tuned versions of `babbage-002` and `davinci-002` were shut down on
   [October 23,
-  2026](https://developers.openai.com/api/docs/deprecations#2026-04-22-legacy-gpt-model-snapshots). The
+  2026](https://developers.openai.com/api/docs/deprecations.md#2026-04-22-legacy-gpt-model-snapshots). The
   examples below show the legacy `/v1/completions` request format for reference.
   To use current models, migrate your requests to the [Responses
-  API](https://developers.openai.com/api/docs/guides/migrate-to-responses) or Chat Completions.
+  API](https://developers.openai.com/api/docs/guides/migrate-to-responses.md) or Chat Completions.
 
 The completions API endpoint received its final update in July 2023 and has a different interface than the new Chat Completions endpoint. Instead of the input being a list of messages, the input is a freeform text string called a `prompt`.
 

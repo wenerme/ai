@@ -4,11 +4,11 @@
 
 The `tts-1`, `tts-1-hd`, and `gpt-4o-mini-tts` models are deprecated and will
   shut down on **January 6, 2027**. Migrate to `gpt-realtime-2.1-mini` using the
-  [Realtime API](https://developers.openai.com/api/docs/guides/realtime). This is a change of API workflow:
+  [Realtime API](https://developers.openai.com/api/docs/guides/realtime.md). This is a change of API workflow:
   `gpt-realtime-2.1-mini` isn't a supported model for `/v1/audio/speech`.
   Existing integrations can use the Speech API workflows shown below until
   shutdown. See the [deprecation
-  notice](https://developers.openai.com/api/docs/deprecations#2026-10-01-text-to-speech-models).
+  notice](https://developers.openai.com/api/docs/deprecations.md#2026-10-01-text-to-speech-models).
 
 The Audio API provides a [`speech`](https://developers.openai.com/api/reference/resources/audio/subresources/speech/methods/create) endpoint based on our [GPT-4o mini TTS (text-to-speech) model](https://developers.openai.com/api/docs/models/gpt-4o-mini-tts). It comes with 11 built-in voices and can be used to:
 
@@ -34,7 +34,7 @@ Here's an example request:
 
 Generate spoken audio from input text
 
-```javascript
+```typescript
 import fs from "fs";
 import path from "path";
 import OpenAI from "openai";
@@ -225,7 +225,7 @@ For best quality, we recommend using `marin` or `cedar`.
 
 Voice availability depends on the model. The `tts-1` and `tts-1-hd` models support a smaller set: `alloy`, `ash`, `coral`, `echo`, `fable`, `onyx`, `nova`, `sage`, and `shimmer`.
 
-If you're using the [Realtime API](https://developers.openai.com/api/docs/guides/realtime), note that the set of available voices is slightly different—see the [realtime conversations guide](https://developers.openai.com/api/docs/guides/realtime-conversations#voice-options) for current realtime voices.
+If you're using the [Realtime API](https://developers.openai.com/api/docs/guides/realtime.md), note that the set of available voices is slightly different—see the [realtime conversations guide](https://developers.openai.com/api/docs/guides/realtime-conversations.md#voice-options) for current realtime voices.
 
 ### Streaming realtime audio
 
@@ -233,7 +233,7 @@ The Speech API provides support for realtime audio streaming using [chunk transf
 
 Stream spoken audio from input text directly to your speakers
 
-```javascript
+```typescript
 import OpenAI from "openai";
 import { playAudio } from "openai/helpers/audio";
 
@@ -407,26 +407,26 @@ You can generate spoken audio in these languages by providing input text in the 
 ## Custom voices
 
 Create an approved custom voice from a speaker's consent recording and matching
-audio sample. See [Custom voices](https://developers.openai.com/api/docs/guides/custom-voices) for eligibility,
+audio sample. See [Custom voices](https://developers.openai.com/api/docs/guides/custom-voices.md) for eligibility,
 recording requirements, consent phrases, and API requests.
 
 #### Creating a voice
 
-Follow [Create a custom voice](https://developers.openai.com/api/docs/guides/custom-voices#creating-a-voice).
+Follow [Create a custom voice](https://developers.openai.com/api/docs/guides/custom-voices.md#creating-a-voice).
 
 #### Using a voice during speech generation
 
 Pass the created voice ID when generating speech. See the
-[speech generation examples](https://developers.openai.com/api/docs/guides/custom-voices#using-a-voice-during-speech-generation).
+[speech generation examples](https://developers.openai.com/api/docs/guides/custom-voices.md#using-a-voice-during-speech-generation).
 
 ## Related guides
 
-[Realtime and audio overview](https://developers.openai.com/api/docs/guides/realtime)
+[Realtime and audio overview](https://developers.openai.com/api/docs/guides/realtime.md)
 
 Choose the right path for voice agents, translation, transcription, and speech generation.
 
 
 
-[Audio and speech concepts](https://developers.openai.com/api/docs/guides/audio)
+[Audio and speech concepts](https://developers.openai.com/api/docs/guides/audio.md)
 
 Review audio modalities, speech tasks, streaming, and request-based APIs.

@@ -13,7 +13,7 @@ Connect incoming and outgoing phone calls to GPT-Live through a SIP trunk. Your 
 - [Handle an inbound call](#handle-an-inbound-call): receive an incoming-call webhook, then accept or reject the call.
 - [Place an outbound call](#place-an-outbound-call): create a session to dial a phone number through your provider. No incoming-call webhook or accept request is needed.
 
-Use a [sideband connection](https://developers.openai.com/api/docs/guides/voice-server-controls?api=live) when your backend needs to receive session events or send commands. It attaches to the existing conversation while SIP carries the audio. Assign one handler to each action so that duplicate webhook deliveries or events observed on multiple connections don't execute tools twice.
+Use a [sideband connection](https://developers.openai.com/api/docs/guides/voice-server-controls.md?api=live) when your backend needs to receive session events or send commands. It attaches to the existing conversation while SIP carries the audio. Assign one handler to each action so that duplicate webhook deliveries or events observed on multiple connections don't execute tools twice.
 
 ## Handle an inbound call
 
@@ -23,7 +23,7 @@ Route incoming phone calls from your SIP provider to your OpenAI project. Your b
 
 Use a SIP trunking provider, such as Twilio, to connect a phone number to GPT-Live. After purchasing a number from your provider:
 
-1. Open your project in [OpenAI settings](https://platform.openai.com/settings). Under **Webhooks**, create a [webhook endpoint](https://developers.openai.com/api/docs/guides/webhooks) subscribed to `live.transport.incoming`.
+1. Open your project in [OpenAI settings](https://platform.openai.com/settings). Under **Webhooks**, create a [webhook endpoint](https://developers.openai.com/api/docs/guides/webhooks.md) subscribed to `live.transport.incoming`.
 2. Find your project ID under **General**. It starts with `proj_`; use the same project that owns the webhook.
 3. Point your provider's SIP trunk at the global SIP URI, `sip:$PROJECT_ID@sip.api.openai.com;transport=tls`, or use one of these regional endpoints:
    - For European data residency, use `sip:$PROJECT_ID@sip-eu.api.openai.com;transport=tls`.
@@ -58,7 +58,7 @@ For example, the webhook body contains:
 }
 ```
 
-The `created_at` field is a Unix timestamp in seconds. Delivery headers include `webhook-id` for deduplication, `webhook-timestamp` for the delivery attempt, and `webhook-signature` for signature verification. See [webhook verification examples](https://developers.openai.com/api/docs/guides/webhooks#verifying-webhook-signatures) for server-side handlers.
+The `created_at` field is a Unix timestamp in seconds. Delivery headers include `webhook-id` for deduplication, `webhook-timestamp` for the delivery attempt, and `webhook-signature` for signature verification. See [webhook verification examples](https://developers.openai.com/api/docs/guides/webhooks.md#verifying-webhook-signatures) for server-side handlers.
 
 Existing integrations may still receive the deprecated `live.call.incoming` event, which has no `data.type`. During migration, handle both names and retain the old subscription until legacy deliveries and retries have drained. The same pending call can also emit a Realtime webhook; assign one handler to the accept/reject decision rather than accepting through both APIs.
 
@@ -78,7 +78,7 @@ Apply your application's authorization and routing rules. To [accept the call](h
 }
 ```
 
-Use `Authorization: Bearer $OPENAI_API_KEY` from your trusted backend for call-control requests. Choose the voice and delegation mode at acceptance. SIP negotiates the audio format, so omit `audio.format`. The example selects client delegation; your backend must handle delegated work. See [Delegation and tools](https://developers.openai.com/api/docs/guides/live-delegation) for client and Responses configurations.
+Use `Authorization: Bearer $OPENAI_API_KEY` from your trusted backend for call-control requests. Choose the voice and delegation mode at acceptance. SIP negotiates the audio format, so omit `audio.format`. The example selects client delegation; your backend must handle delegated work. See [Delegation and tools](https://developers.openai.com/api/docs/guides/live-delegation.md) for client and Responses configurations.
 
 A successful acceptance returns `200 OK` with an empty body after session initialization. Handle HTTP errors before treating the call as accepted.
 
@@ -86,7 +86,7 @@ To [reject the call](https://developers.openai.com/api/reference/resources/live/
 
 ### Attach your backend
 
-After acceptance, connect a [sideband WebSocket](https://developers.openai.com/api/docs/guides/voice-server-controls?api=live) at `wss://api.openai.com/v1/live/sessions/{session_id}/attach`. Use the accepted session ID and the same project authentication and connection headers. Do not send `session.start` again.
+After acceptance, connect a [sideband WebSocket](https://developers.openai.com/api/docs/guides/voice-server-controls.md?api=live) at `wss://api.openai.com/v1/live/sessions/{session_id}/attach`. Use the accepted session ID and the same project authentication and connection headers. Do not send `session.start` again.
 
 SIP carries the call audio. Use the sideband for transcripts, delegation, tools, commands, and reflected audio. Choose one owner for each side effect, even if multiple connections observe an event.
 
@@ -120,7 +120,7 @@ The provider endpoint must use `sips:` for TLS signaling. Don't include credenti
 
 Send `POST /v1/live/sessions` with your session configuration and `transport.type: "sip"`. Choose the voice and delegation mode when creating the session. Omit `audio.format` because SIP negotiates the audio format.
 
-This example uses `curl` and `jq`. Set `OPENAI_API_KEY`, `SIP_USERNAME`, and `SIP_PASSWORD` in your server environment, and replace the example provider endpoint and phone numbers with your own values. The example selects client delegation; your backend must handle [delegated work](https://developers.openai.com/api/docs/guides/live-delegation).
+This example uses `curl` and `jq`. Set `OPENAI_API_KEY`, `SIP_USERNAME`, and `SIP_PASSWORD` in your server environment, and replace the example provider endpoint and phone numbers with your own values. The example selects client delegation; your backend must handle [delegated work](https://developers.openai.com/api/docs/guides/live-delegation.md).
 
 ```bash
 jq -n \
@@ -165,7 +165,7 @@ This response doesn't mean the call has been answered. It contains no SDP or tru
 
 ### Monitor and end the call
 
-Attach your backend to `wss://api.openai.com/v1/live/sessions/{session_id}/attach` using your OpenAI API key. Don't send `session.start` again. The [sideband connection](https://developers.openai.com/api/docs/guides/voice-server-controls?api=live) carries conversation events, delegated work, and call progress while SIP carries the audio.
+Attach your backend to `wss://api.openai.com/v1/live/sessions/{session_id}/attach` using your OpenAI API key. Don't send `session.start` again. The [sideband connection](https://developers.openai.com/api/docs/guides/voice-server-controls.md?api=live) carries conversation events, delegated work, and call progress while SIP carries the audio.
 
 | Event                | Meaning                                                                                   |
 | -------------------- | ----------------------------------------------------------------------------------------- |
@@ -173,9 +173,9 @@ Attach your backend to `wss://api.openai.com/v1/live/sessions/{session_id}/attac
 | `transport.answered` | The call has been answered and media is established.                                      |
 | `transport.failed`   | Call setup failed after session initialization. Inspect `error.code` and `error.message`. |
 
-Each call-progress event includes `event_id` and `session_id`. Attach immediately after creation: the sideband first replays events from the preceding 3 seconds, then continues with new events, so a later attachment can miss earlier call progress. This replay window also applies to conversation events and reflected audio. Replayed call-progress events retain their original event IDs. Deduplicate them by `event_id`. See [Replay on attachment](https://developers.openai.com/api/docs/guides/voice-server-controls?api=live#replay-on-attachment) for details.
+Each call-progress event includes `event_id` and `session_id`. Attach immediately after creation: the sideband first replays events from the preceding 3 seconds, then continues with new events, so a later attachment can miss earlier call progress. This replay window also applies to conversation events and reflected audio. Replayed call-progress events retain their original event IDs. Deduplicate them by `event_id`. See [Replay on attachment](https://developers.openai.com/api/docs/guides/voice-server-controls.md?api=live#replay-on-attachment) for details.
 
-Once connected, use the [active call controls](#manage-an-active-call) to send keypad tones, transfer the call, or hang up. Keep the sideband open for `session.closed` and final usage as described in [Usage and graceful close](https://developers.openai.com/api/docs/guides/live-conversations#usage-and-graceful-close).
+Once connected, use the [active call controls](#manage-an-active-call) to send keypad tones, transfer the call, or hang up. Keep the sideband open for `session.closed` and final usage as described in [Usage and graceful close](https://developers.openai.com/api/docs/guides/live-conversations.md#usage-and-graceful-close).
 
 ### Handle limits and errors
 
@@ -203,7 +203,7 @@ To [transfer the call](https://developers.openai.com/api/reference/resources/liv
 
 The transfer target becomes the SIP `Refer-To` header and can be a telephone URI such as `tel:+14155550123` or a SIP URI such as `sip:agent@example.com`. Your provider handles the remaining transfer flow.
 
-Keep the sideband open until `session.closed` supplies final usage. See [Usage and graceful close](https://developers.openai.com/api/docs/guides/live-conversations#usage-and-graceful-close) for usage reporting and close reasons.
+Keep the sideband open until `session.closed` supplies final usage. See [Usage and graceful close](https://developers.openai.com/api/docs/guides/live-conversations.md#usage-and-graceful-close) for usage reporting and close reasons.
 
 ## SIP network requirements
 
@@ -219,12 +219,12 @@ GPT-Live SIP calls use separate network paths for signaling and media. Configure
 
 ## Next steps with GPT-Live
 
-- [Prompting guide](https://developers.openai.com/api/docs/guides/voice-prompting?api=live): write instructions for your voice agent.
-- [Webhooks and server-side controls](https://developers.openai.com/api/docs/guides/voice-server-controls?api=live): manage a session from your backend.
-- [Delegation and tools](https://developers.openai.com/api/docs/guides/live-delegation): connect speech to your reasoning and tool backend.
-- [Managing sessions](https://developers.openai.com/api/docs/guides/live-conversations): handle transcripts, session state, and close.
-- [Latency and cost](https://developers.openai.com/api/docs/guides/voice-latency-cost?api=live): understand latency and usage.
-- [GPT-Live partner integrations](https://developers.openai.com/api/docs/guides/live-partner-integrations): find provider-specific setup guides and examples.
+- [Prompting guide](https://developers.openai.com/api/docs/guides/voice-prompting.md?api=live): write instructions for your voice agent.
+- [Webhooks and server-side controls](https://developers.openai.com/api/docs/guides/voice-server-controls.md?api=live): manage a session from your backend.
+- [Delegation and tools](https://developers.openai.com/api/docs/guides/live-delegation.md): connect speech to your reasoning and tool backend.
+- [Managing sessions](https://developers.openai.com/api/docs/guides/live-conversations.md): handle transcripts, session state, and close.
+- [Latency and cost](https://developers.openai.com/api/docs/guides/voice-latency-cost.md?api=live): understand latency and usage.
+- [GPT-Live partner integrations](https://developers.openai.com/api/docs/guides/live-partner-integrations.md): find provider-specific setup guides and examples.
 
 
 
@@ -242,7 +242,7 @@ use a SIP trunking provider (for example, Twilio). This is a service that conver
 to IP traffic. After you purchase a phone number from your SIP trunking
 provider, follow the instructions below.
 
-Start by creating a [webhook](https://developers.openai.com/api/docs/guides/webhooks) for incoming calls, through your **platform.openai.com** [settings](https://platform.openai.com/settings) > Project > **Webhooks**.
+Start by creating a [webhook](https://developers.openai.com/api/docs/guides/webhooks.md) for incoming calls, through your **platform.openai.com** [settings](https://platform.openai.com/settings) > Project > **Webhooks**.
 Then, point your SIP trunk at the global OpenAI SIP URI, `sip:$PROJECT_ID@sip.api.openai.com;transport=tls`,
 using the project ID for which you configured the webhook. For regional routing, use one of these endpoints:
 
@@ -361,7 +361,7 @@ via the `accept` endpoint).
 The WebSocket behaves exactly like any other Realtime API connection. Send
 [`response.create`](https://developers.openai.com/api/reference/resources/realtime/client-events#response.create),
 and other client events to control the call, and listen for server events to
-track progress. See [Webhooks and server-side controls](https://developers.openai.com/api/docs/guides/voice-server-controls?api=realtime)
+track progress. See [Webhooks and server-side controls](https://developers.openai.com/api/docs/guides/voice-server-controls.md?api=realtime)
 for more information.
 
 ```typescript
@@ -1004,11 +1004,11 @@ sideband_workers.each(&:join)
 
 Now that you've connected over SIP, use the left navigation or click into these pages to start building your realtime application.
 
-- [Realtime prompting guide](https://developers.openai.com/api/docs/guides/voice-prompting)
-- [Managing conversations](https://developers.openai.com/api/docs/guides/realtime-conversations)
-- [Webhooks and server-side controls](https://developers.openai.com/api/docs/guides/voice-server-controls?api=realtime)
-- [Managing costs](https://developers.openai.com/api/docs/guides/voice-latency-cost?api=realtime)
-- [Realtime transcription](https://developers.openai.com/api/docs/guides/realtime-transcription)
+- [Realtime prompting guide](https://developers.openai.com/api/docs/guides/voice-prompting.md)
+- [Managing conversations](https://developers.openai.com/api/docs/guides/realtime-conversations.md)
+- [Webhooks and server-side controls](https://developers.openai.com/api/docs/guides/voice-server-controls.md?api=realtime)
+- [Managing costs](https://developers.openai.com/api/docs/guides/voice-latency-cost.md?api=realtime)
+- [Realtime transcription](https://developers.openai.com/api/docs/guides/realtime-transcription.md)
 
 ### Additional Resources
 

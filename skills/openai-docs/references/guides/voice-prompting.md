@@ -2,7 +2,7 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-Choose a Realtime model based on how much reasoning your voice agent needs and your latency budget. For GPT-Live, use [Prompting GPT-Live](https://developers.openai.com/api/docs/guides/live-prompting).
+Choose a Realtime model based on how much reasoning your voice agent needs and your latency budget. For GPT-Live, use [Prompting GPT-Live](https://developers.openai.com/api/docs/guides/live-prompting.md).
 
 Start with a short prompt that defines the agent's job, when to call tools,
   and when to ask for confirmation. Run evaluations and add instructions for the
@@ -123,7 +123,7 @@ Not every use case needs every section. Add the sections that are relevant for y
 
 In the personality and tone section of your prompt, describe how the assistant should sound. For example, ask for a steady pace and a narrow pitch range for a calm delivery.
 
-In the [Voice expression playground](https://developers.openai.com/api/docs/guides/voice-prompting#set-the-tone-of-the-voice), play the same line at two expression levels. Open **Code** to compare the instructions for each level.
+In the [Voice expression playground](https://developers.openai.com/api/docs/guides/voice-prompting.md#set-the-tone-of-the-voice), play the same line at two expression levels. Open **Code** to compare the instructions for each level.
 
 ## Set reasoning effort
 
@@ -2772,13 +2772,13 @@ The second example shows conversation responses from `gpt-realtime-1.5` using th
 
 For GPT-Live:
 
-- Review [delegation and tools](https://developers.openai.com/api/docs/guides/live-delegation) for the backend prompt and application-owned context.
-- Connect with [WebRTC](https://developers.openai.com/api/docs/guides/voice-webrtc?api=live) or [WebSockets](https://developers.openai.com/api/docs/guides/voice-websockets?api=live). See [Telephony and SIP](https://developers.openai.com/api/docs/guides/voice-sip?api=live) for phone integrations.
-- [Evaluate voice agents](https://developers.openai.com/api/docs/guides/voice-agents#evaluate-your-voice-agent) across conversation quality and verified task outcomes.
+- Review [delegation and tools](https://developers.openai.com/api/docs/guides/live-delegation.md) for the backend prompt and application-owned context.
+- Connect with [WebRTC](https://developers.openai.com/api/docs/guides/voice-webrtc.md?api=live) or [WebSockets](https://developers.openai.com/api/docs/guides/voice-websockets.md?api=live). See [Telephony and SIP](https://developers.openai.com/api/docs/guides/voice-sip.md?api=live) for phone integrations.
+- [Evaluate voice agents](https://developers.openai.com/api/docs/guides/voice-agents.md#evaluate-your-voice-agent) across conversation quality and verified task outcomes.
 
 For Realtime:
 
 - Review the earlier [Realtime prompting guide](https://developers.openai.com/cookbook/examples/realtime_prompting_guide) for more `gpt-realtime-1.5` examples.
 - Review the [Realtime eval guide](https://developers.openai.com/cookbook/examples/realtime_eval_guide) to test representative voice-agent behavior.
-- Connect with [WebRTC](https://developers.openai.com/api/docs/guides/voice-webrtc?api=realtime), [WebSockets](https://developers.openai.com/api/docs/guides/voice-websockets?api=realtime), or [SIP](https://developers.openai.com/api/docs/guides/voice-sip?api=realtime).
-- Learn the [Realtime conversation lifecycle](https://developers.openai.com/api/docs/guides/realtime-conversations) and review [Realtime costs](https://developers.openai.com/api/docs/guides/voice-latency-cost?api=realtime).
+- Connect with [WebRTC](https://developers.openai.com/api/docs/guides/voice-webrtc.md?api=realtime), [WebSockets](https://developers.openai.com/api/docs/guides/voice-websockets.md?api=realtime), or [SIP](https://developers.openai.com/api/docs/guides/voice-sip.md?api=realtime).
+- Learn the [Realtime conversation lifecycle](https://developers.openai.com/api/docs/guides/realtime-conversations.md) and review [Realtime costs](https://developers.openai.com/api/docs/guides/voice-latency-cost.md?api=realtime).

@@ -12,7 +12,7 @@ After completing the main workflow, you will have a repeatable configuration tha
 
 ## Before you begin
 
-Complete the [Terraform provider setup](https://developers.openai.com/api/docs/guides/terraform) and export an Admin API key as `OPENAI_ADMIN_KEY`. You also need:
+Complete the [Terraform provider setup](https://developers.openai.com/api/docs/guides/terraform.md) and export an Admin API key as `OPENAI_ADMIN_KEY`. You also need:
 
 - The ID of an existing project.
 - At least one email address that should receive spend alerts.

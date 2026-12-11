@@ -167,15 +167,15 @@ See the [Retrieve session reference](https://developers.openai.com/api/reference
 
 A session with status `requires_action` needs your application to act before work can continue. When you receive `agent.session.requires_action`, retrieve the session and inspect each entry in `required_actions`:
 
-- **`function_call`:** Run the function identified by `name` with its `arguments`. Return the result on the same session using the action's `turn_id` and `call_id`. See [Function tools](https://developers.openai.com/api/docs/guides/agents-api/tools/functions#return-the-result).
-- **`environment_connection`:** Connect the environment identified by `environment_id`. See [Connect an environment](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted).
+- **`function_call`:** Run the function identified by `name` with its `arguments`. Return the result on the same session using the action's `turn_id` and `call_id`. See [Function tools](https://developers.openai.com/api/docs/guides/agents-api/tools/functions.md#return-the-result).
+- **`environment_connection`:** Connect the environment identified by `environment_id`. See [Connect an environment](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted.md).
 
 The event tells your application when to check. The retrieved session tells it what to do. After a restart or stream disconnect, retrieve the session to find pending actions. After handling them, continue following events for the turn's outcome.
 
 
 
 
-For saved messages, tool calls, and turn outcomes, see [Fetch items and turns](https://developers.openai.com/api/docs/guides/agents-api/sessions/events#fetch-items-and-turns). To identify which agent ran a command, see [Observe delegation](https://developers.openai.com/api/docs/guides/agents-api/multi-agent#observe-delegation).
+For saved messages, tool calls, and turn outcomes, see [Fetch items and turns](https://developers.openai.com/api/docs/guides/agents-api/sessions/events.md#fetch-items-and-turns). To identify which agent ran a command, see [Observe delegation](https://developers.openai.com/api/docs/guides/agents-api/multi-agent.md#observe-delegation).
 
 ## Set a session budget
 
@@ -215,7 +215,7 @@ Send a `GET` request to `/v1/agents/sessions/{session_id}`. Replace `{session_id
 
 `limit` is the total session limit, or `null` if no limit is set. `consumed` is the best-effort recorded spend, rounded down to whole USD cents. It is `null` if no usable reading is available. If budget control is unavailable for the project, both values are `null`.
 
-A reading of `0` can include charges below one cent. Accounting can lag, so use [turn token counts](https://developers.openai.com/api/docs/guides/agents-api/observability#understand-token-usage) to compare small requests.
+A reading of `0` can include charges below one cent. Accounting can lag, so use [turn token counts](https://developers.openai.com/api/docs/guides/agents-api/observability.md#understand-token-usage) to compare small requests.
 
 This unlimited session has recorded $1.23.
 
@@ -256,7 +256,7 @@ Increase or remove the total limit to continue. Work stopped by the budget can r
 
 ## Delete a session
 
-Before you delete a session, save any outputs and [turn usage](https://developers.openai.com/api/docs/guides/agents-api/observability#save-usage-before-deleting-a-session) you need. After deletion, you can no longer retrieve the session or its turns through the API. Physical cleanup can continue in the background.
+Before you delete a session, save any outputs and [turn usage](https://developers.openai.com/api/docs/guides/agents-api/observability.md#save-usage-before-deleting-a-session) you need. After deletion, you can no longer retrieve the session or its turns through the API. Physical cleanup can continue in the background.
 
 Deletion can interrupt active work. If an active turn prevents deletion, cancel it or wait for it to finish, then retry.
 
@@ -356,4 +356,4 @@ curl -X DELETE \
 ```
 
 
-To stop current work and keep the conversation, [cancel the active turn](https://developers.openai.com/api/docs/guides/agents-api/sessions#cancel-an-active-turn). See the [Delete session reference](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/sessions/methods/delete) for the deletion response.
+To stop current work and keep the conversation, [cancel the active turn](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#cancel-an-active-turn). See the [Delete session reference](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/sessions/methods/delete) for the deletion response.

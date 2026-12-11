@@ -22,7 +22,7 @@ You can also attach an environment while setup is still running. The agent's acc
 
 Pre-warming a sandbox is free, including container usage before attachment. Unattached pre-warmed sandboxes expire after 5 minutes.
 
-After you attach a pre-warmed sandbox to a session, standard [container pricing](https://developers.openai.com/api/docs/pricing#container-usage-pricing) applies.
+After you attach a pre-warmed sandbox to a session, standard [container pricing](https://developers.openai.com/api/docs/pricing.md#container-usage-pricing) applies.
 
 ## Prepare a reporting workspace
 
@@ -171,7 +171,31 @@ puts environment_id
 ```
 
 ```bash
-curl https://api.openai.com/v1/agents/environments \\\n  -H "OpenAI-Beta: agents=v1" \\\n  -H "Authorization: Bearer $OPENAI_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d \'{\n    "environment": {\n      "type": "openai_hosted",\n      "packages": {\n        "python": ["pandas==2.2.3"]\n      },\n      "files": [\n        {\n          "type": "inline",\n          "path": "/workspace/amounts.csv",\n          "data": "YW1vdW50CjEwCjIwCjMwCg=="\n        }\n      ],\n      "setup_commands": [\n        {\n          "command": "python -c \\"import pandas; print(pandas.__version__)\\"",\n          "cwd": "/workspace"\n        }\n      ]\n    }\n  }\'
+curl https://api.openai.com/v1/agents/environments \
+  -H "OpenAI-Beta: agents=v1" \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "environment": {
+      "type": "openai_hosted",
+      "packages": {
+        "python": ["pandas==2.2.3"]
+      },
+      "files": [
+        {
+          "type": "inline",
+          "path": "/workspace/amounts.csv",
+          "data": "YW1vdW50CjEwCjIwCjMwCg=="
+        }
+      ],
+      "setup_commands": [
+        {
+          "command": "python -c \"import pandas; print(pandas.__version__)\"",
+          "cwd": "/workspace"
+        }
+      ]
+    }
+  }'
 ```
 
 
@@ -216,7 +240,10 @@ puts current.status
 ```
 
 ```bash
-curl \\\n  "https://api.openai.com/v1/agents/environments/$ENVIRONMENT_ID" \\\n  -H "OpenAI-Beta: agents=v1" \\\n  -H "Authorization: Bearer $OPENAI_API_KEY"
+curl \
+  "https://api.openai.com/v1/agents/environments/$ENVIRONMENT_ID" \
+  -H "OpenAI-Beta: agents=v1" \
+  -H "Authorization: Bearer $OPENAI_API_KEY"
 ```
 
 
@@ -229,7 +256,7 @@ To avoid polling, subscribe a project webhook endpoint to:
 - `agent.environment.ready`
 - `agent.environment.failed`
 
-If you attach the environment before setup finishes, follow the session's `agent.session.environment.ready` or `agent.session.environment.failed` events for setup status. Use the response stream from creating the session with `"stream": true`, or open `GET /v1/agents/sessions/{session_id}/events`. See [Session events](https://developers.openai.com/api/docs/guides/agents-api/sessions/events) for streaming details.
+If you attach the environment before setup finishes, follow the session's `agent.session.environment.ready` or `agent.session.environment.failed` events for setup status. Use the response stream from creating the session with `"stream": true`, or open `GET /v1/agents/sessions/{session_id}/events`. See [Session events](https://developers.openai.com/api/docs/guides/agents-api/sessions/events.md) for streaming details.
 
 ### 3. Attach the environment and run a task
 
@@ -325,7 +352,23 @@ end
 ```
 
 ```bash
-curl --no-buffer https://api.openai.com/v1/agents/sessions \\\n  -H "OpenAI-Beta: agents=v1" \\\n  -H "Authorization: Bearer $OPENAI_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  --data-binary @- <<EOF\n{\n  "agent": {\n    "model": "gpt-6-astra"\n  },\n  "environment": {\n    "type": "openai_hosted",\n    "environment_id": "$ENVIRONMENT_ID"\n  },\n  "input": "Use pandas to read /workspace/amounts.csv, calculate the sum of the amount column, and report the total.",\n  "stream": true\n}\nEOF
+curl --no-buffer https://api.openai.com/v1/agents/sessions \
+  -H "OpenAI-Beta: agents=v1" \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  --data-binary @- <<EOF
+{
+  "agent": {
+    "model": "gpt-6-astra"
+  },
+  "environment": {
+    "type": "openai_hosted",
+    "environment_id": "$ENVIRONMENT_ID"
+  },
+  "input": "Use pandas to read /workspace/amounts.csv, calculate the sum of the amount column, and report the total.",
+  "stream": true
+}
+EOF
 ```
 
 
@@ -417,7 +460,16 @@ puts environment.id
 ```
 
 ```bash
-curl https://api.openai.com/v1/agents/environments \\\n  -H "OpenAI-Beta: agents=v1" \\\n  -H "Authorization: Bearer $OPENAI_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d \'{\n  "environment": {\n    "type": "openai_hosted",\n    "environment_template_id": "envtmpl_REPLACE_WITH_TEMPLATE_ID"\n  }\n}\'
+curl https://api.openai.com/v1/agents/environments \
+  -H "OpenAI-Beta: agents=v1" \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "environment": {
+    "type": "openai_hosted",
+    "environment_template_id": "envtmpl_REPLACE_WITH_TEMPLATE_ID"
+  }
+}'
 ```
 
 
@@ -500,11 +552,22 @@ puts environment.id
 ```
 
 ```bash
-curl https://api.openai.com/v1/agents/environments \\\n  -H "OpenAI-Beta: agents=v1" \\\n  -H "Authorization: Bearer $OPENAI_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d \'{\n  "environment": {\n    "type": "openai_hosted",\n    "desktop": {\n      "enabled": true\n    }\n  }\n}\'
+curl https://api.openai.com/v1/agents/environments \
+  -H "OpenAI-Beta: agents=v1" \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "environment": {
+    "type": "openai_hosted",
+    "desktop": {
+      "enabled": true
+    }
+  }
+}'
 ```
 
 
-When creating a session, attach the saved environment ID and give the agent the `computer_use` tool. The session uses the environment's saved desktop configuration. See [Computer use](https://developers.openai.com/api/docs/guides/agents-api/tools/computer-use) for tool configuration and browser-origin approvals.
+When creating a session, attach the saved environment ID and give the agent the `computer_use` tool. The session uses the environment's saved desktop configuration. See [Computer use](https://developers.openai.com/api/docs/guides/agents-api/tools/computer-use.md) for tool configuration and browser-origin approvals.
 
 ## List your environments
 
@@ -559,7 +622,10 @@ environments = client.beta.agents.environments.list(
 ```
 
 ```bash
-curl \\\n  "https://api.openai.com/v1/agents/environments?limit=20&order=desc" \\\n  -H "OpenAI-Beta: agents=v1" \\\n  -H "Authorization: Bearer $OPENAI_API_KEY"
+curl \
+  "https://api.openai.com/v1/agents/environments?limit=20&order=desc" \
+  -H "OpenAI-Beta: agents=v1" \
+  -H "Authorization: Bearer $OPENAI_API_KEY"
 ```
 
 

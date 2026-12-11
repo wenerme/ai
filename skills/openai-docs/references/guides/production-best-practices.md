@@ -38,15 +38,15 @@ Owners:
 
 ### Managing billing limits
 
-Once you’ve entered your billing information, OpenAI sets an approved usage limit for your organization. Your quota limit will automatically increase as your usage on your platform increases and you move from one [usage tier](https://developers.openai.com/api/docs/guides/rate-limits#usage-tiers) to another. You can review your current usage limit in the [limits](https://platform.openai.com/settings/organization/limits) page in your account settings.
+Once you’ve entered your billing information, OpenAI sets an approved usage limit for your organization. Your quota limit will automatically increase as your usage on your platform increases and you move from one [usage tier](https://developers.openai.com/api/docs/guides/rate-limits.md#usage-tiers) to another. You can review your current usage limit in the [limits](https://platform.openai.com/settings/organization/limits) page in your account settings.
 
-Set spend alerts on the [limits](https://platform.openai.com/settings/organization/limits) page to send notifications when usage exceeds a certain dollar amount. To enforce a monthly cap, set a hard spend limit. Hard spend limits stop affected API traffic when tracked spend reaches the limit, so review the [spend limits guide](https://developers.openai.com/api/docs/guides/spend-limits) before enabling one in production.
+Set spend alerts on the [limits](https://platform.openai.com/settings/organization/limits) page to send notifications when usage exceeds a certain dollar amount. To enforce a monthly cap, set a hard spend limit. Hard spend limits stop affected API traffic when tracked spend reaches the limit, so review the [spend limits guide](https://developers.openai.com/api/docs/guides/spend-limits.md) before enabling one in production.
 
 ### API keys
 
 The OpenAI API uses API keys for authentication. Visit your [API keys](https://platform.openai.com/settings/organization/api-keys) page to retrieve the API key you'll use in your requests.
 
-Use a project service account for an application's identity instead of depending on an individual developer's key. See [API keys and service accounts](https://developers.openai.com/api/docs/guides/api-keys) for choosing credentials and automating project and key management.
+Use a project service account for an application's identity instead of depending on an individual developer's key. See [API keys and service accounts](https://developers.openai.com/api/docs/guides/api-keys.md) for choosing credentials and automating project and key management.
 
 This is a relatively straightforward way to control access, but you must be vigilant about securing these keys. Avoid exposing the API keys in your code or in public repositories; instead, store them in a secure location. You should expose your keys to your application using environment variables or secret management service, so that you don't need to hard-code them in your codebase. Read more in our [Best practices for API key safety](https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety).
 
@@ -91,20 +91,20 @@ Both the compressed and decompressed bodies must be at most 128 MiB. The decompr
 
 ### Compress WebSocket messages
 
-[Responses API WebSocket mode](https://developers.openai.com/api/docs/guides/websocket-mode) supports `permessage-deflate` on `wss://api.openai.com/v1/responses`. This WebSocket extension uses DEFLATE to reduce message size. Enable it in your WebSocket client's compression settings before connecting.
+[Responses API WebSocket mode](https://developers.openai.com/api/docs/guides/websocket-mode.md) supports `permessage-deflate` on `wss://api.openai.com/v1/responses`. This WebSocket extension uses DEFLATE to reduce message size. Enable it in your WebSocket client's compression settings before connecting.
 
 ### Managing rate limits
 
-When using our API, it's important to understand and plan for [rate limits](https://developers.openai.com/api/docs/guides/rate-limits).
+When using our API, it's important to understand and plan for [rate limits](https://developers.openai.com/api/docs/guides/rate-limits.md).
 
 ### Monitor API health
 
-Use [Health alerts](https://developers.openai.com/api/docs/guides/health-alerts) to monitor error rates, prompt cache hit rates, rate limit utilization, and service tier spillover. Configure email or webhook notifications for the team responsible for the affected traffic, and review default spend alerts and API key expiration reminders in Alerts settings.
+Use [Health alerts](https://developers.openai.com/api/docs/guides/health-alerts.md) to monitor error rates, prompt cache hit rates, rate limit utilization, and service tier spillover. Configure email or webhook notifications for the team responsible for the affected traffic, and review default spend alerts and API key expiration reminders in Alerts settings.
 
 ## Improving latencies
 
 Check out our most up-to-date guide on [latency
-  optimization](https://developers.openai.com/api/docs/guides/latency-optimization).
+  optimization](https://developers.openai.com/api/docs/guides/latency-optimization.md).
 
 Latency is the time it takes for a request to be processed and a response to be returned. In this section, we will discuss some factors that influence the latency of our text generation models and provide suggestions on how to reduce it.
 
@@ -148,7 +148,7 @@ Setting `stream: true` in a request makes the model start returning tokens as so
 
 #### Batching
 
-Depending on your use case, batching _may help_. If you are sending multiple requests to the same endpoint, you can [batch the prompts](https://developers.openai.com/api/docs/guides/rate-limits#batching-requests) to be sent in the same request. This will reduce the number of requests you need to make. The prompt parameter can hold up to 20 unique prompts. We advise you to test out this method and see if it helps. In some cases, you may end up increasing the number of generated tokens which will slow the response time.
+Depending on your use case, batching _may help_. If you are sending multiple requests to the same endpoint, you can [batch the prompts](https://developers.openai.com/api/docs/guides/rate-limits.md#batching-requests) to be sent in the same request. This will reduce the number of requests you need to make. The prompt parameter can hold up to 20 unique prompts. We advise you to test out this method and see if it helps. In some cases, you may end up increasing the number of generated tokens which will slow the response time.
 
 ## Managing costs
 
@@ -158,7 +158,7 @@ To monitor your costs, you can set a [notification threshold](https://platform.o
 
 One of the challenges of moving your prototype into production is budgeting for the costs associated with running your application. OpenAI offers a [pay-as-you-go pricing model](https://openai.com/api/pricing/), with prices per 1,000 tokens (roughly equal to 750 words). To estimate your costs, you will need to project the token utilization. Consider factors such as traffic levels, the frequency with which users will interact with your application, and the amount of data you will be processing.
 
-**One useful framework for thinking about reducing costs is to consider costs as a function of the number of tokens and the cost per token.** You can approach cost reduction in two ways using this framework. First, you could work to reduce the cost per token by switching to smaller models for some tasks in order to reduce costs. Alternatively, you could try to reduce the number of tokens required. You could do this in a few ways, such as by using shorter prompts, [fine-tuning](https://developers.openai.com/api/docs/guides/model-optimization) models, or caching common user queries so that they don't need to be processed repeatedly.
+**One useful framework for thinking about reducing costs is to consider costs as a function of the number of tokens and the cost per token.** You can approach cost reduction in two ways using this framework. First, you could work to reduce the cost per token by switching to smaller models for some tasks in order to reduce costs. Alternatively, you could try to reduce the number of tokens required. You could do this in a few ways, such as by using shorter prompts, [fine-tuning](https://developers.openai.com/api/docs/guides/model-optimization.md) models, or caching common user queries so that they don't need to be processed repeatedly.
 
 You can experiment with our interactive [tokenizer tool](https://platform.openai.com/tokenizer) to help you estimate costs. The API and playground also returns token counts as part of the response. Once you’ve got things working with our most capable model, you can see if the other models can produce the same results with lower latency and costs. Learn more in our [token usage help article](https://help.openai.com/en/articles/6614209-how-do-i-check-my-token-usage).
 
@@ -181,7 +181,7 @@ Some common areas you'll need to consider include data storage, data transmissio
 
 ### Safety best practices
 
-When creating your application with our API, consider our [safety best practices](https://developers.openai.com/api/docs/guides/safety-best-practices) to ensure your application is safe and successful. These recommendations highlight the importance of testing the product extensively, being proactive about addressing potential issues, and limiting opportunities for misuse.
+When creating your application with our API, consider our [safety best practices](https://developers.openai.com/api/docs/guides/safety-best-practices.md) to ensure your application is safe and successful. These recommendations highlight the importance of testing the product extensively, being proactive about addressing potential issues, and limiting opportunities for misuse.
 
 ## Business considerations
 

@@ -4,15 +4,15 @@
 
 **Function calling** (also known as **tool calling**) provides a powerful and flexible way for OpenAI models to interface with external systems and access data outside their training data. This guide shows how you can connect a model to data and actions provided by your application. We'll show how to use function tools (defined by a JSON schema) and custom tools which work with free form text inputs and outputs.
 
-For Agents API sessions, use [Functions](https://developers.openai.com/api/docs/guides/agents-api/tools/functions) to register functions and handle session action requests. The examples in this guide show the Responses API and Chat Completions integrations.
+For Agents API sessions, use [Functions](https://developers.openai.com/api/docs/guides/agents-api/tools/functions.md) to register functions and handle session action requests. The examples in this guide show the Responses API and Chat Completions integrations.
 
-If your application has many functions or large schemas, you can pair function calling with [tool search](https://developers.openai.com/api/docs/guides/tools-tool-search) to defer rarely used tools and load them only when the model needs them. Only `gpt-5.4` and later models support `tool_search`.
+If your application has many functions or large schemas, you can pair function calling with [tool search](https://developers.openai.com/api/docs/guides/tools-tool-search.md) to defer rarely used tools and load them only when the model needs them. Only `gpt-5.4` and later models support `tool_search`.
 
 GPT-6 Astra and [GPT-6.1
-  Sol](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6-astra#gpt-61-sol) require the
+  Sol](https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra.md#gpt-61-sol) require the
   Responses API for tool calling. The Chat Completions examples use GPT-5.6
   Terra with reasoning disabled. See the [migration
-  guide](https://developers.openai.com/api/docs/guides/migrate-to-responses) to update an existing
+  guide](https://developers.openai.com/api/docs/guides/migrate-to-responses.md) to update an existing
   integration.
 
 ## How it works
@@ -66,7 +66,7 @@ To complete our weather example:
 
 - The model has access to a `get_weather` **tool** that takes `location` as an argument.
 - In response to a prompt like "what's the weather in Paris?" the model returns a **tool call** that contains a `location` argument with a value of `Paris`
-- The **tool call output** might return a JSON object (for example, `{"temperature": "25", "unit": "C"}`, indicating a current temperature of 25 degrees), [Image contents](https://developers.openai.com/api/docs/guides/images-vision), or [File contents](https://developers.openai.com/api/docs/guides/file-inputs).
+- The **tool call output** might return a JSON object (for example, `{"temperature": "25", "unit": "C"}`, indicating a current temperature of 25 degrees), [Image contents](https://developers.openai.com/api/docs/guides/images-vision.md), or [File contents](https://developers.openai.com/api/docs/guides/file-inputs.md).
 
 We then send all of the tool definition, the original prompt, the model's tool call, and the tool call output back to the model to finally receive a text response like:
 
@@ -86,7 +86,7 @@ The weather in Paris today is 25C.
 
 - A function is a specific kind of tool, defined by a JSON schema. A function definition allows the model to pass data to your application, where your code can access data or take actions suggested by the model.
 - In addition to function tools, there are custom tools (described in this guide) that work with free text inputs and outputs.
-- The OpenAI platform also provides [built-in tools](https://developers.openai.com/api/docs/guides/tools). These tools enable the model to [search the web](https://developers.openai.com/api/docs/guides/tools-web-search), [run code](https://developers.openai.com/api/docs/guides/tools-code-interpreter), access the functionality of an [MCP server](https://developers.openai.com/api/docs/guides/tools-connectors-mcp), and more.
+- The OpenAI platform also provides [built-in tools](https://developers.openai.com/api/docs/guides/tools.md). These tools enable the model to [search the web](https://developers.openai.com/api/docs/guides/tools-web-search.md), [run code](https://developers.openai.com/api/docs/guides/tools-code-interpreter.md), access the functionality of an [MCP server](https://developers.openai.com/api/docs/guides/tools-connectors-mcp.md), and more.
 
 
 
@@ -104,7 +104,7 @@ Tool calling is a multi-step conversation between your application and a model v
 
 ![Function Calling Diagram Steps](https://cdn.openai.com/API/docs/images/function-calling-diagram-steps.png)
 
-With Responses, your application can continue this flow for as many tool calls as the task requires. If you want a framework that packages recurring orchestration around that loop, see [how the Responses API compares with the Agents SDK](https://developers.openai.com/api/docs/guides/agents#agents-sdk-vs-responses-api).
+With Responses, your application can continue this flow for as many tool calls as the task requires. If you want a framework that packages recurring orchestration around that loop, see [how the Responses API compares with the Agents SDK](https://developers.openai.com/api/docs/guides/agents.md#agents-sdk-vs-responses-api).
 
 ## Function tool example
 
@@ -508,11 +508,11 @@ Note that for reasoning models like GPT-5 or o4-mini, any reasoning items
   returned in model responses with tool calls must also be passed back with tool
   call outputs. For guidance on preserving the history that produced those
   items, see [Best practices for prefix
-  changes](https://developers.openai.com/api/docs/guides/keep-prefix-unchanged).
+  changes](https://developers.openai.com/api/docs/guides/keep-prefix-unchanged.md).
 
 ## Defining functions
 
-Functions are usually declared in the `tools` parameter of each API request. With [tool search](https://developers.openai.com/api/docs/guides/tools-tool-search), your application can also load deferred functions later in the interaction. Either way, each callable function uses the same schema shape. A function definition has the following properties:
+Functions are usually declared in the `tools` parameter of each API request. With [tool search](https://developers.openai.com/api/docs/guides/tools-tool-search.md), your application can also load deferred functions later in the interaction. Either way, each callable function uses the same schema shape. A function definition has the following properties:
 
 | Field         | Description                                                                     |
 | ------------- | ------------------------------------------------------------------------------- |
@@ -594,7 +594,7 @@ Use namespaces to group related tools by domain, such as `crm`, `billing`, or `s
 
 ## Tool search
 
-If you need to give the model access to a large ecosystem of tools, you can defer loading some or all of those tools with `tool_search`. The `tool_search` tool lets the model search for relevant tools, add them to the model context, and then use them. Only `gpt-5.4` and later models support it. Read the [tool search guide](https://developers.openai.com/api/docs/guides/tools-tool-search) to learn more.
+If you need to give the model access to a large ecosystem of tools, you can defer loading some or all of those tools with `tool_search`. The `tool_search` tool lets the model search for relevant tools, add them to the model context, and then use them. Only `gpt-5.4` and later models support it. Read the [tool search guide](https://developers.openai.com/api/docs/guides/tools-tool-search.md) to learn more.
 
 
 
@@ -603,7 +603,7 @@ If you need to give the model access to a large ecosystem of tools, you can defe
 1. **Write clear and detailed function names, parameter descriptions, and instructions.**
    - **Explicitly describe the purpose of the function and each parameter** (and its format), and what the output represents.
    - **Use the system prompt to describe when (and when not) to use each function.** Generally, tell the model _exactly_ what to do.
-   - **Include examples and edge cases**, especially to rectify any recurring failures. (**Note:** Adding examples may hurt performance for [reasoning models](https://developers.openai.com/api/docs/guides/reasoning).)
+   - **Include examples and edge cases**, especially to rectify any recurring failures. (**Note:** Adding examples may hurt performance for [reasoning models](https://developers.openai.com/api/docs/guides/reasoning.md).)
    - **For deferred tools, put detailed guidance in the function description and keep the namespace description concise.** The namespace helps the model choose what to load; the function description helps it use the loaded tool correctly.
 
 1. **Apply software engineering best practices.**
@@ -622,13 +622,13 @@ If you need to give the model access to a large ecosystem of tools, you can defe
 
 1. **Leverage OpenAI resources.**
    - **Generate and iterate on function schemas** in the [Playground](https://platform.openai.com/playground).
-   - **Consider [fine-tuning](https://developers.openai.com/api/docs/guides/model-optimization) to increase function calling accuracy** for large numbers of functions or difficult tasks. ([cookbook](https://developers.openai.com/cookbook/examples/fine_tuning_for_function_calling))
+   - **Consider [fine-tuning](https://developers.openai.com/api/docs/guides/model-optimization.md) to increase function calling accuracy** for large numbers of functions or difficult tasks. ([cookbook](https://developers.openai.com/cookbook/examples/fine_tuning_for_function_calling))
 
 ### Token Usage
 
-Under the hood, functions are injected into the system message in a syntax the model has been trained on. This means callable function definitions count against the model's context limit and are billed as input tokens. If you run into token limits, we suggest limiting the number of functions loaded up front, shortening descriptions where possible, or using [tool search](https://developers.openai.com/api/docs/guides/tools-tool-search) so deferred tools are loaded only when needed.
+Under the hood, functions are injected into the system message in a syntax the model has been trained on. This means callable function definitions count against the model's context limit and are billed as input tokens. If you run into token limits, we suggest limiting the number of functions loaded up front, shortening descriptions where possible, or using [tool search](https://developers.openai.com/api/docs/guides/tools-tool-search.md) so deferred tools are loaded only when needed.
 
-It is also possible to use [fine-tuning](https://developers.openai.com/api/docs/guides/supervised-fine-tuning#formatting-your-data) to reduce the number of tokens used if you have many functions defined in your tools specification.
+It is also possible to use [fine-tuning](https://developers.openai.com/api/docs/guides/supervised-fine-tuning.md#formatting-your-data) to reduce the number of tokens used if you have many functions defined in your tools specification.
 
 ## Handling function calls
 
@@ -667,7 +667,7 @@ Sample response with multiple function calls
 ```
 
 
-If you are using [tool search](https://developers.openai.com/api/docs/guides/tools-tool-search), you may also see `tool_search_call` and `tool_search_output` items before a `function_call`. Once the function is loaded, handle the function call in the same way shown here.
+If you are using [tool search](https://developers.openai.com/api/docs/guides/tools-tool-search.md), you may also see `tool_search_call` and `tool_search_output` items before a `function_call`. Once the function is loaded, handle the function call in the same way shown here.
 
 Execute function calls and append results
 
@@ -1108,7 +1108,7 @@ By default the model will determine when and how many tools to use. You can forc
 **When to use `allowed_tools`**
 
 You might want to configure an `allowed_tools` list in case you want to make only
-a subset of tools available across model requests, but not modify the list of tools you pass in, so you can maximize savings from [prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching).
+a subset of tools available across model requests, but not modify the list of tools you pass in, so you can maximize savings from [prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching.md).
 
 ```json
 "tool_choice": {
@@ -1129,7 +1129,7 @@ When you use tool search, `tool_choice` still applies to the tools that are curr
 ### Parallel function calling
 
 On supported models beginning with GPT-5, functions can be called in parallel
-  when [built-in tools](https://developers.openai.com/api/docs/guides/tools) are also available. Built-in
+  when [built-in tools](https://developers.openai.com/api/docs/guides/tools.md) are also available. Built-in
   tools cannot be included in a parallel function-call batch.
 
 The model may choose to call multiple functions in a single turn. You can prevent this by setting `parallel_tool_calls` to `false`, which ensures exactly zero or one tool is called.
@@ -1142,7 +1142,7 @@ The model may choose to call multiple functions in a single turn. You can preven
 
 Setting `strict` to `true` will ensure function calls reliably adhere to the function schema, instead of being best effort. We recommend always enabling strict mode.
 
-Under the hood, strict mode works by leveraging our [structured outputs](https://developers.openai.com/api/docs/guides/structured-outputs) feature and therefore introduces a couple requirements:
+Under the hood, strict mode works by leveraging our [structured outputs](https://developers.openai.com/api/docs/guides/structured-outputs.md) feature and therefore introduces a couple requirements:
 
 1. `additionalProperties` must be set to `false` for each object in the `parameters`.
 1. All fields in `properties` must be marked as `required`.
@@ -1239,12 +1239,12 @@ All schemas generated in the
 
 While we recommend you enable strict mode, it has a few limitations:
 
-1. Some features of JSON schema are not supported. (See [supported schemas](https://developers.openai.com/api/docs/guides/structured-outputs?context=with_parse#supported-schemas).)
+1. Some features of JSON schema are not supported. (See [supported schemas](https://developers.openai.com/api/docs/guides/structured-outputs.md?context=with_parse#supported-schemas).)
 
 Specifically for fine tuned models:
 
 1. Schemas undergo additional processing on the first request (and are then cached). If your schemas vary from request to request, this may result in higher latencies.
-2. Schemas are cached for performance, and are not eligible for [zero data retention](https://developers.openai.com/api/docs/guides/your-data#zero-data-retention).
+2. Schemas are cached for performance, and are not eligible for [zero data retention](https://developers.openai.com/api/docs/guides/your-data.md#zero-data-retention).
 
 ## Streaming
 

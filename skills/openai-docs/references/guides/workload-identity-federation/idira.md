@@ -4,7 +4,7 @@
 
 Use Idira Secure Workload Access (SWA) to call the OpenAI API without storing an OpenAI API key. SWA assigns your workload a SPIFFE ID and issues a JWT-SVID, a signed token that represents that identity. The OpenAI SDK exchanges the token for a short-lived OpenAI access token with the permissions of a mapped service account.
 
-This guide covers the OpenAI API setup. For Codex, use the token delivery steps here, then follow [Use workload identity with Codex](https://developers.openai.com/api/docs/guides/workload-identity-federation#use-workload-identity-with-codex).
+This guide covers the OpenAI API setup. For Codex, use the token delivery steps here, then follow [Use workload identity with Codex](https://developers.openai.com/api/docs/guides/workload-identity-federation.md#use-workload-identity-with-codex).
 
 ## Before you begin
 
@@ -433,7 +433,7 @@ For OpenAI API token exchange, issuer comparison ignores trailing slashes. For
   values must match exactly. Copy the issuer as issued to keep your
   configuration consistent.
 
-If OpenAI can't reach the discovery document or JWKS, follow the [shared provider configuration guidance](https://developers.openai.com/api/docs/guides/workload-identity-federation#configure-an-oidc-workload-identity-provider) for uploaded public JWKS. Update uploaded keys when SWA rotates its signing keys.
+If OpenAI can't reach the discovery document or JWKS, follow the [shared provider configuration guidance](https://developers.openai.com/api/docs/guides/workload-identity-federation.md#configure-an-oidc-workload-identity-provider) for uploaded public JWKS. Update uploaded keys when SWA rotates its signing keys.
 
 ### Map the SPIFFE ID to a service account
 
@@ -442,7 +442,7 @@ If OpenAI can't reach the discovery document or JWKS, follow the [shared provide
 3. Select the **Project** and **Service account** that the workload can use.
 4. Select the **Permissions** the workload needs, such as `api.model.request` for model requests. These permissions can narrow the service account's access; they cannot grant more access. Leaving permissions blank adds no WIF-specific restriction.
 
-Use a separate service account for each application and environment. Prefer an exact SPIFFE ID. Use a trailing wildcard only when every identity under that prefix should receive the same access. Avoid overlapping mappings. See [SPIFFE service account mappings](https://developers.openai.com/api/docs/guides/workload-identity-federation/spiffe#set-up-the-service-account-mapping) for details.
+Use a separate service account for each application and environment. Prefer an exact SPIFFE ID. Use a trailing wildcard only when every identity under that prefix should receive the same access. Avoid overlapping mappings. See [SPIFFE service account mappings](https://developers.openai.com/api/docs/guides/workload-identity-federation/spiffe.md#set-up-the-service-account-mapping) for details.
 
 ## Use the token in code
 
@@ -493,7 +493,7 @@ const client = new OpenAI({
 });
 
 const response = await client.responses.create({
-  model: "gpt-5.6-terra",
+  model: "gpt-6.1-terra",
   input: "Say hello from SPIFFE workload identity federation.",
 });
 
@@ -529,7 +529,7 @@ client = OpenAI(
 )
 
 response = client.responses.create(
-    model="gpt-5.6-terra",
+    model="gpt-6.1-terra",
     input="Say hello from SPIFFE workload identity federation.",
 )
 
@@ -673,7 +673,7 @@ public final class SpiffeWorkloadIdentityExample {
 
     ResponseCreateParams params =
         ResponseCreateParams.builder()
-            .model("gpt-5.6-terra")
+            .model("gpt-6.1-terra")
             .input("Say hello from SPIFFE workload identity federation.")
             .build();
 
@@ -731,7 +731,7 @@ workload_identity = OpenAI::Auth::WorkloadIdentity.new(
 client = OpenAI::Client.new(workload_identity: workload_identity)
 
 response = client.responses.create(
-  model: "gpt-5.6-terra",
+  model: "gpt-6.1-terra",
   input: "Say hello from SPIFFE workload identity federation."
 )
 

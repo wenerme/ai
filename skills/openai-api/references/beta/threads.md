@@ -2,16 +2,16 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-The Assistants API was officially sunset on August 26, 2026, and is no longer available. Use the [Responses API](https://developers.openai.com/api/docs/guides/migrate-to-responses) for new integrations.
+The Assistants API was officially sunset on August 26, 2026, and is no longer available. Use the [Responses API](https://developers.openai.com/api/docs/guides/migrate-to-responses.md) for new integrations.
 
 
 
 
 Thank you to everyone who used the Assistants API. We appreciate everything you built and the feedback you shared along the way.
 
-Use this guide to migrate your integration to the [Responses API](https://developers.openai.com/api/docs/guides/migrate-to-responses).
+Use this guide to migrate your integration to the [Responses API](https://developers.openai.com/api/docs/guides/migrate-to-responses.md).
 
-Responses are simpler—send input items and get output items back. With the Responses API, you also get better performance and new features like [web search](https://developers.openai.com/api/docs/guides/tools-web-search), [MCP](https://developers.openai.com/api/docs/guides/tools-connectors-mcp), and [computer use](https://developers.openai.com/api/docs/guides/tools-computer-use). This change also lets you manage conversations instead of passing back `previous_response_id`.
+Responses are simpler—send input items and get output items back. With the Responses API, you also get better performance and new features like [web search](https://developers.openai.com/api/docs/guides/tools-web-search.md), [MCP](https://developers.openai.com/api/docs/guides/tools-connectors-mcp.md), and [computer use](https://developers.openai.com/api/docs/guides/tools-computer-use.md). This change also lets you manage conversations instead of passing back `previous_response_id`.
 
 ### What's changed?
 
@@ -57,7 +57,7 @@ Responses are simpler—send input items and get output items back. With the Res
 
 ## Migrate Ruby applications
 
-The [Ruby SDK migration guide](https://developers.openai.com/api/docs/guides/ruby-sdk-migration) lists
+The [Ruby SDK migration guide](https://developers.openai.com/api/docs/guides/ruby-sdk-migration.md) lists
 the retired Assistants and Threads bindings. Keep your model choice,
 instructions, and tool definitions in your application. Pass them as
 `model:`, `instructions:`, and `tools:` when you call
@@ -117,7 +117,7 @@ Assistants bundled model choice, instructions, and tool definitions. Move that c
 
 1. Identify the model, instructions, tools, and output schema from your application's Assistant configuration.
 1. Pass the model as `model`, instructions as `instructions`, and tool definitions as `tools`. Use `text.format` for a structured output schema.
-1. Test the new configuration against representative inputs before rolling it out. If your integration already moved to saved prompt IDs, follow [Migrate from prompt objects](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object).
+1. Test the new configuration against representative inputs before rolling it out. If your integration already moved to saved prompt IDs, follow [Migrate from prompt objects](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object.md).
 
 ---
 

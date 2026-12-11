@@ -29,7 +29,7 @@ Start with the image you need, then describe the subject, composition, style, an
 
 GPT-Image-2.6 Flare is the smaller model for workflows where speed matters most. GPT-Image-2.6 Sunburst is the base model for workflows that need more detail or precise edits. Both support image generation, editing, and transparent backgrounds.
 
-For API setup and request examples, see the [image generation guide](https://developers.openai.com/api/docs/guides/image-generation).
+For API setup and request examples, see the [image generation guide](https://developers.openai.com/api/docs/guides/image-generation.md).
 
 ## Choose a model
 
@@ -181,7 +181,7 @@ For a smooth loop, give the subject a starting pose to return to and say whether
 
 
 
-Send the prompt to `POST /v1/images/generations` with `output_format="gif"`. This example uses `gpt-image-2.6-sunburst`, `size="512x512"`, `quality="high"`, and the default `high` complexity. With `frame_count=9` and `frame_duration_ms=200`, the loop lasts 1.8 seconds. See [GIF settings and limits](https://developers.openai.com/api/docs/guides/image-generation#generate-animated-gif-output).
+Send the prompt to `POST /v1/images/generations` with `output_format="gif"`. This example uses `gpt-image-2.6-sunburst`, `size="512x512"`, `quality="high"`, and the default `high` complexity. With `frame_count=9` and `frame_duration_ms=200`, the loop lasts 1.8 seconds. See [GIF settings and limits](https://developers.openai.com/api/docs/guides/image-generation.md#generate-animated-gif-output).
 
 ### Control style and lighting
 
@@ -553,7 +553,7 @@ Avoid clip art, stock photography, gradients, shadows, decorative elements, or a
 
 ## Edit images
 
-Use `client.images.edit` with the referenced input images. For local edits that require a mask, see [editing with a mask](https://developers.openai.com/api/docs/guides/image-generation#edit-an-image-using-a-mask).
+Use `client.images.edit` with the referenced input images. For local edits that require a mask, see [editing with a mask](https://developers.openai.com/api/docs/guides/image-generation.md#edit-an-image-using-a-mask).
 
 ### Guide an edit with markup
 
@@ -1336,7 +1336,7 @@ Set `OPENAI_API_KEY` and save the [product photograph](https://developers.openai
 
 
 
-Install the [OpenAI SDK](https://developers.openai.com/api/docs/libraries#install-an-official-sdk) with `pip install openai` and save the sample as `demo.py`. Run `python demo.py gpt-image-2.6-flare`, or pass `gpt-image-2.6-sunburst` instead.
+Install the [OpenAI SDK](https://developers.openai.com/api/docs/libraries.md#install-an-official-sdk) with `pip install openai` and save the sample as `demo.py`. Run `python demo.py gpt-image-2.6-flare`, or pass `gpt-image-2.6-sunburst` instead.
 
 
 
@@ -1344,7 +1344,7 @@ Install the [OpenAI SDK](https://developers.openai.com/api/docs/libraries#instal
 
 
 
-Install the [OpenAI SDK](https://developers.openai.com/api/docs/libraries#install-an-official-sdk) with `gem install openai` and save the sample as `demo.rb`. Run `ruby demo.rb gpt-image-2.6-flare`, or pass `gpt-image-2.6-sunburst` instead.
+Install the [OpenAI SDK](https://developers.openai.com/api/docs/libraries.md#install-an-official-sdk) with `gem install openai` and save the sample as `demo.rb`. Run `ruby demo.rb gpt-image-2.6-flare`, or pass `gpt-image-2.6-sunburst` instead.
 
 
 
@@ -1719,7 +1719,7 @@ Before you use an image, check it against your requirements.
 - Did the edit change only what you requested?
 - If you need transparency, does the decoded file contain transparent pixels?
 
-Compare quality, latency, and cost on representative inputs when changing prompts or models. See [image generation pricing](https://developers.openai.com/api/docs/pricing#image-generation) for current costs.
+Compare quality, latency, and cost on representative inputs when changing prompts or models. See [image generation pricing](https://developers.openai.com/api/docs/pricing.md#image-generation) for current costs.
 
 
     
@@ -1748,7 +1748,7 @@ Start with the image you need, then describe the subject, composition, style, an
 
 GPT-Image-2.5 includes two model choices. GPT-Image-2.5 Flare is the small model, optimized for speed, with image quality comparable to GPT-Image-2. GPT-Image-2.5 Sunburst is the base model, optimized for quality, with higher image quality than GPT-Image-2. Both models offer improvements in precise editing and subject preservation.
 
-For API setup and request examples, see the [image generation guide](https://developers.openai.com/api/docs/guides/image-generation).
+For API setup and request examples, see the [image generation guide](https://developers.openai.com/api/docs/guides/image-generation.md).
 
 ## Choose a model
 
@@ -2282,7 +2282,7 @@ Example outputs:
 
 ## Edit images
 
-Use `client.images.edit` with the referenced input images. For local edits that require a mask, see [editing with a mask](https://developers.openai.com/api/docs/guides/image-generation#edit-an-image-using-a-mask).
+Use `client.images.edit` with the referenced input images. For local edits that require a mask, see [editing with a mask](https://developers.openai.com/api/docs/guides/image-generation.md#edit-an-image-using-a-mask).
 
 ### Translate while preserving layout
 
@@ -3051,7 +3051,7 @@ The examples below generate four logo variations and extract a product onto a tr
 
 
 
-Install the [OpenAI SDK](https://developers.openai.com/api/docs/libraries#install-an-official-sdk) with `pip install openai` for Python.
+Install the [OpenAI SDK](https://developers.openai.com/api/docs/libraries.md#install-an-official-sdk) with `pip install openai` for Python.
 
 
 
@@ -3059,7 +3059,7 @@ Install the [OpenAI SDK](https://developers.openai.com/api/docs/libraries#instal
 
 
 
-Install the [OpenAI SDK](https://developers.openai.com/api/docs/libraries#install-an-official-sdk) with `gem install openai` for Ruby.
+Install the [OpenAI SDK](https://developers.openai.com/api/docs/libraries.md#install-an-official-sdk) with `gem install openai` for Ruby.
 
 
 
@@ -3388,7 +3388,7 @@ Check the output against the requirements before using it:
 - Did the edit change only what you requested?
 - If transparency is required, does the file contain an alpha channel rather than a painted background?
 
-Compare quality, latency, and cost on representative inputs when changing prompts or models. See [image generation pricing](https://developers.openai.com/api/docs/pricing#image-generation) for current costs.
+Compare quality, latency, and cost on representative inputs when changing prompts or models. See [image generation pricing](https://developers.openai.com/api/docs/pricing.md#image-generation) for current costs.
 
 
     
@@ -3412,17 +3412,17 @@ Compare quality, latency, and cost on representative inputs when changing prompt
 
 ## Overview
 
-GPT-Image-2 supports image generation and editing, including text rendering, reference-based edits, and flexible output sizes. Use this reference to maintain existing integrations. The [prompting guide](https://developers.openai.com/api/docs/guides/image-prompting?model=gpt-image-2.5) covers shared techniques for composition, text, reference images, and preserving details during edits. Its illustrated examples use GPT-Image-2.5 Flare and GPT-Image-2.5 Sunburst; outputs can differ across models. For migration, use the guide's [model selection](https://developers.openai.com/api/docs/guides/image-prompting?model=gpt-image-2.5#choose-a-model) and [evaluation workflow](https://developers.openai.com/api/docs/guides/image-prompting?model=gpt-image-2.5#migrate-an-existing-workflow).
+GPT-Image-2 supports image generation and editing, including text rendering, reference-based edits, and flexible output sizes. Use this reference to maintain existing integrations. The [prompting guide](https://developers.openai.com/api/docs/guides/image-prompting.md?model=gpt-image-2.5) covers shared techniques for composition, text, reference images, and preserving details during edits. Its illustrated examples use GPT-Image-2.5 Flare and GPT-Image-2.5 Sunburst; outputs can differ across models. For migration, use the guide's [model selection](https://developers.openai.com/api/docs/guides/image-prompting.md?model=gpt-image-2.5#choose-a-model) and [evaluation workflow](https://developers.openai.com/api/docs/guides/image-prompting.md?model=gpt-image-2.5#migrate-an-existing-workflow).
 
 ## Model parameters
 
-Use `client.images.generate` for generation and `client.images.edit` for edits. See the [image generation guide](https://developers.openai.com/api/docs/guides/image-generation) for API setup and request examples.
+Use `client.images.generate` for generation and `client.images.edit` for edits. See the [image generation guide](https://developers.openai.com/api/docs/guides/image-generation.md) for API setup and request examples.
 
 | Parameter            | GPT-Image-2                                                                                                          |
 | -------------------- | -------------------------------------------------------------------------------------------------------------------- |
 | `model`              | `gpt-image-2`                                                                                                        |
 | `quality`            | `low`, `medium`, `high`, or `auto`                                                                                   |
-| `size`               | `auto` or a supported resolution; see [size constraints](https://developers.openai.com/api/docs/guides/image-generation#size-and-quality-options) |
+| `size`               | `auto` or a supported resolution; see [size constraints](https://developers.openai.com/api/docs/guides/image-generation.md#size-and-quality-options) |
 | `input_fidelity`     | Omit it. Image inputs are always processed at high fidelity.                                                         |
 | `output_format`      | `png`, `jpeg`, or `webp`                                                                                             |
 | `background`         | For transparent output, explicitly set `transparent` and use PNG or WebP.                                            |
@@ -3457,14 +3457,14 @@ For the original prompts, inputs, and runnable workflows, see the pinned [GPT-Im
 **Retired model.** `gpt-image-1` was shut down on October 23, 2026. Use
   `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead. See the
   [deprecation
-  notice](https://developers.openai.com/api/docs/deprecations#2026-04-22-legacy-gpt-model-snapshots) for
+  notice](https://developers.openai.com/api/docs/deprecations.md#2026-04-22-legacy-gpt-model-snapshots) for
   migration details.
 
-GPT Image 1 supported image generation and editing with reference images and masks. Use this reference when migrating existing integrations. For shared techniques such as describing a scene, preserving details, and refining an edit, see the [prompting guide](https://developers.openai.com/api/docs/guides/image-prompting?model=gpt-image-2.5).
+GPT Image 1 supported image generation and editing with reference images and masks. Use this reference when migrating existing integrations. For shared techniques such as describing a scene, preserving details, and refining an edit, see the [prompting guide](https://developers.openai.com/api/docs/guides/image-prompting.md?model=gpt-image-2.5).
 
 ## Model parameters
 
-These settings describe legacy GPT Image 1 requests. See the [image generation guide](https://developers.openai.com/api/docs/guides/image-generation) for supported models, API setup, and current request examples.
+These settings describe legacy GPT Image 1 requests. See the [image generation guide](https://developers.openai.com/api/docs/guides/image-generation.md) for supported models, API setup, and current request examples.
 
 | Parameter            | GPT Image 1                                                                                                                                                                                                                              |
 | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

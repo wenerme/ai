@@ -100,7 +100,7 @@ may not have a default.
 The `[arg(multiple)]` attribute allows an option or flag to be passed more than
 once, assigning the list of passed values to the parameter. When combined with
 `flag` or `value=VALUE`, `"true"` or `VALUE`, respectively, are repeated for
-each occurance of the flag.
+each occurrence of the flag.
 
 The `[arg(min=MIN)]` and `[arg(max=MAX)]` attributes<sup>1.56.0</sup> can be
 used to limit the number of values an option or flag may receive.

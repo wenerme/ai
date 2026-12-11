@@ -23,7 +23,7 @@ is deprecated, removed, or not found. Choose an available model from the catalog
 
 Task TypesCapabilitiesProvidersAuthorsNewest first
 
-We found 327 modelsClear filters
+We found 330 modelsClear filters
 
 ## Compare models
 
@@ -36,6 +36,18 @@ Clear comparison
 No models found
 
 Try a different search term, or broaden your search by removing filters.
+
+[![Alibaba logo](https://examples.aig.cloudflare.com/provider-icons/alibaba/brand-51a7c683e16a7f0f.svg)![Alibaba logo](https://examples.aig.cloudflare.com/provider-icons/alibaba/brand-dark-394de5dee134b075.svg)<h3>happywan</h3>AlibabaText-to-Video Alibaba's HappyWan text-to-video model. Generates videos from text prompts of up to 25,000 characters, in an adaptive or a 21:9, 16:9, 9:16, 1:1, 4:3 or 3:4 aspect ratio, 480P, 720P or 1080P resolution, and 2 to 45 seconds of video.](https://developers.cloudflare.com/ai/models/alibaba/happywan/)
+
+- Third-party
+
+Compare
+
+[![Alibaba logo](https://examples.aig.cloudflare.com/provider-icons/alibaba/brand-51a7c683e16a7f0f.svg)![Alibaba logo](https://examples.aig.cloudflare.com/provider-icons/alibaba/brand-dark-394de5dee134b075.svg)<h3>happywan-prime</h3>AlibabaText-to-Video Alibaba's HappyWan Prime text-to-video model, the higher-quality tier of HappyWan. Generates videos from text prompts of up to 25,000 characters, in an adaptive or a 21:9, 16:9, 9:16, 1:1, 4:3 or 3:4 aspect ratio, 480P, 720P or 1080P resolution, and 2 to 45 seconds of video.](https://developers.cloudflare.com/ai/models/alibaba/happywan-prime/)
+
+- Third-party
+
+Compare
 
 [![Alibaba logo](https://examples.aig.cloudflare.com/provider-icons/alibaba/brand-51a7c683e16a7f0f.svg)![Alibaba logo](https://examples.aig.cloudflare.com/provider-icons/alibaba/brand-dark-394de5dee134b075.svg)<h3>hh1-i2v</h3>AlibabaImage-to-Video Alibaba's HappyHorse 1.0 image-to-video model. Animates a reference image with an optional text prompt. Supports 720P and 1080P output with durations from 3 to 15 seconds.](https://developers.cloudflare.com/ai/models/alibaba/hh1-i2v/)
 
@@ -285,6 +297,12 @@ Compare
 Compare
 
 [![Black Forest Labs logo](https://examples.aig.cloudflare.com/provider-icons/black-forest-labs/brand-cab96c2ab01e195d.svg)![Black Forest Labs logo](https://examples.aig.cloudflare.com/provider-icons/black-forest-labs/brand-dark-7edcf11d64fc5132.svg)<h3>flux-3-video</h3>Black Forest LabsText-to-Video FLUX 3 Video is Black Forest Labs' video generation model. It generates video from a text prompt (t2v), animates one or more reference images (i2v), or continues an existing clip (v2v), with synchronized audio, up to fhd resolution, and 5-20 second durations.](https://developers.cloudflare.com/ai/models/black-forest-labs/flux-3-video/)
+
+- Third-party
+
+Compare
+
+[![Black Forest Labs logo](https://examples.aig.cloudflare.com/provider-icons/black-forest-labs/brand-cab96c2ab01e195d.svg)![Black Forest Labs logo](https://examples.aig.cloudflare.com/provider-icons/black-forest-labs/brand-dark-7edcf11d64fc5132.svg)<h3>flux-3.1-image</h3>Black Forest LabsText-to-Image Generate and edit images with FLUX 3.1 Image. Choose fast or quality mode, work with up to 10 reference images, control layout with bounding boxes, and make local edits with painted masks.](https://developers.cloudflare.com/ai/models/black-forest-labs/flux-3.1-image/)
 
 - Third-party
 

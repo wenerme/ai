@@ -430,9 +430,9 @@ If a local image edit upload fails with an `UploadFile` type error, update the C
 
 These Speech API examples use the deprecated `gpt-4o-mini-tts` model, which
   will shut down on **January 6, 2027**. Migrate to `gpt-realtime-2.1-mini`
-  using the [Realtime API](https://developers.openai.com/api/docs/guides/realtime). Changing only the model
+  using the [Realtime API](https://developers.openai.com/api/docs/guides/realtime.md). Changing only the model
   ID in `openai audio:speech create` isn't supported. See the [deprecation
-  notice](https://developers.openai.com/api/docs/deprecations#2026-10-01-text-to-speech-models).
+  notice](https://developers.openai.com/api/docs/deprecations.md#2026-10-01-text-to-speech-models).
 
 Create an MP3 locally with the speech API:
 
@@ -492,13 +492,13 @@ Output:
 The OpenAI CLI can call the API from ordinary shell scripts.
 ```
 
-The example above uses the recommended [file transcription](https://developers.openai.com/api/docs/guides/speech-to-text) model. The following specialized examples remain available for existing integrations:
+The example above uses the recommended [file transcription](https://developers.openai.com/api/docs/guides/speech-to-text.md) model. The following specialized examples remain available for existing integrations:
 
 `whisper-1` and `gpt-4o-transcribe-diarize` are deprecated and will shut down
   on **February 26, 2027**. Changing to the recommended transcription model
   doesn't preserve every output format or metadata field. See the [deprecation
-  notice](https://developers.openai.com/api/docs/deprecations#2026-08-26-transcription-models) and
-  [transcription workflows](https://developers.openai.com/api/docs/guides/transcription).
+  notice](https://developers.openai.com/api/docs/deprecations.md#2026-08-26-transcription-models) and
+  [transcription workflows](https://developers.openai.com/api/docs/guides/transcription.md).
 
 | Need                        | Command shape                                                        |
 | --------------------------- | -------------------------------------------------------------------- |
@@ -618,4 +618,4 @@ Output:
 
 This writes the project response to `project.json`, parses its ID into the next command, writes the service-account response to `service-account.json`, and writes the returned credential to `.env` as `OPENAI_API_KEY=...`. Treat both JSON files as secrets, and add `project.json`, `service-account.json`, and `.env` to `.gitignore` before using this pattern in a repository.
 
-For the rest of the surface, see the [Admin APIs guide](https://developers.openai.com/api/docs/guides/admin-apis) and the current [Administration API reference](https://developers.openai.com/api/reference/administration/overview). Be careful about giving unvetted actors access to admin keys.
+For the rest of the surface, see the [Admin APIs guide](https://developers.openai.com/api/docs/guides/admin-apis.md) and the current [Administration API reference](https://developers.openai.com/api/reference/administration/overview). Be careful about giving unvetted actors access to admin keys.

@@ -9,14 +9,14 @@ Your handler can run in an application server, a worker, or an environment you c
 
 
 
-If you use [function calling in the Responses API](https://developers.openai.com/api/docs/guides/function-calling), you can reuse your function implementation with the session flow described here.
+If you use [function calling in the Responses API](https://developers.openai.com/api/docs/guides/function-calling.md), you can reuse your function implementation with the session flow described here.
 
 
 
 
 ## Define a function
 
-Add a function definition to `agent.tools` when you [configure the agent](https://developers.openai.com/api/docs/guides/agents-api/configuration). Give it a name, a description, and a JSON Schema for its arguments:
+Add a function definition to `agent.tools` when you [configure the agent](https://developers.openai.com/api/docs/guides/agents-api/configuration.md). Give it a name, a description, and a JSON Schema for its arguments:
 
 ```json
 {
@@ -41,7 +41,7 @@ When the agent needs a function result, the session emits `agent.session.require
 
 The Node SDK can handle calls for you. When you register `toolHandlers` on a creation or follow-up stream, the helper dispatches each matching `function_call` from `agent.session.turn.item.added` as you consume the stream. Let the helper submit those results. Running the same function again on `agent.session.requires_action` can duplicate side effects.
 
-For calls you handle manually, set an application deadline. A pending function action has no result deadline field. After a delay or disconnect, retrieve the session and check that the call is still pending before submitting a result. If you can't complete it, [return an error](#return-the-result) or [cancel the turn](https://developers.openai.com/api/docs/guides/agents-api/sessions#cancel-an-active-turn).
+For calls you handle manually, set an application deadline. A pending function action has no result deadline field. After a delay or disconnect, retrieve the session and check that the call is still pending before submitting a result. If you can't complete it, [return an error](#return-the-result) or [cancel the turn](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#cancel-an-active-turn).
 
 A function entry in `required_actions` looks like this:
 
@@ -184,7 +184,7 @@ client.beta.agents.sessions.events.create(session.id, events: [result])
 ```
 
 
-The harness continues the turn after it receives the required results. Follow [session events and items](https://developers.openai.com/api/docs/guides/agents-api/sessions/events) to check the turn's outcome and retrieve its output.
+The harness continues the turn after it receives the required results. Follow [session events and items](https://developers.openai.com/api/docs/guides/agents-api/sessions/events.md) to check the turn's outcome and retrieve its output.
 
 ### Result size
 
@@ -201,4 +201,4 @@ For functions with side effects, store results durably by session, turn, and cal
 
 ## Load functions on demand
 
-Functions load eagerly by default. To defer a function, set `defer_loading: true` on its definition and include `{ "type": "tool_search" }` in `agent.tools`. See [Tool search](https://developers.openai.com/api/docs/guides/tools-tool-search#agents-api) for a complete example.
+Functions load eagerly by default. To defer a function, set `defer_loading: true` on its definition and include `{ "type": "tool_search" }` in `agent.tools`. See [Tool search](https://developers.openai.com/api/docs/guides/tools-tool-search.md#agents-api) for a complete example.

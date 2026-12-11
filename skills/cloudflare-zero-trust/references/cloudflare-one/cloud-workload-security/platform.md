@@ -37,6 +37,12 @@ CWS classifies and evaluates API requests to these cloud providers. Use the appl
 
 Use **Visual Builder** to select available services and operations for each application. For filter examples, refer to [Configure policies](https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/guides/configure-policies/).
 
+### Amazon Web Services
+
+Starting in `cws-proxy` 0.3.0, the proxy can populate AWS policy input from credentials in requests signed with AWS Signature Version 4A (SigV4A).
+
+Before upgrading to 0.3.0, replace `input.application.aws.service` with `input.application.service` in your Rego policies.
+
 ### Google Cloud
 
 Google Cloud support requires `cws-proxy` 0.2.0 or later. To check the installed version, run `cws-proxy --version`. To upgrade, update the `cws-proxy` package with APT or DNF.
@@ -118,7 +124,7 @@ Run the proxy alongside jobs in a continuous integration and continuous delivery
 
 For this pattern, the runner needs:
 
-- A proxy process that is ready before jobs make cloud API requests. After starting the proxy, check the proxy logs for `remote_config_loaded` and `action_mapper_loaded` to confirm startup.
+- A proxy process that is ready before jobs make cloud API requests. Starting in `cws-proxy` 0.3.0, check the proxy logs for `proxy_ready`. On earlier versions, check for `remote_config_loaded` and `action_mapper_loaded`.
 - The API credential supplied through the CI secret store, and a certificate authority (CA) certificate and private key available to the proxy process.
 - Client tools configured to use the proxy endpoint and trust its CA certificate. Apply client proxy settings to the cloud-request steps, separately from the proxy process.
 
@@ -148,6 +154,19 @@ Clients on other hosts or in separate containers need a reachable proxy address.
 
 Domain ACLs control destination access separately from request policies. An allowed destination does not bypass policy checks.
 
+### Forwarded request headers
+
+Starting in `cws-proxy` 0.3.0, the proxy sets these headers when it forwards an inspected HTTP request:
+
+| Header | Value |
+| --- | --- |
+| `Forwarded` | The client address observed by the proxy, in standard `for=` syntax. |
+| `X-Forwarded-For` | The client address observed by the proxy. |
+| `X-CWS-Source` | `CWS-Proxy`. |
+| `X-CWS-Proxy-Version` | The running proxy version. |
+
+The proxy replaces any client-supplied values for these headers. If a load balancer or network address translation (NAT) changes the source address, the proxy reports the address it observes. To match on that address, use `http.request.remote_addr` in filters or `input.http.request.remote_addr` in Rego. Raw CONNECT tunnels pass traffic through without rewriting these headers.
+
 ## Configuration refresh
 
 The proxy refreshes its deployment configuration at the interval configured in `cws.api_poll_interval_secs`. The minimum interval is `30` seconds.
@@ -175,5 +194,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/platform/#page","headline":"Platform","description":"Review Cloud Workload Security Beta availability, supported cloud providers, resource limits, proxy deployment options, and traffic and certificate requirements.","url":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/platform/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/platform/og.png?v=d30c5ac81c9f6488","dateModified":"2026-12-03","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/platform/#page","headline":"Platform","description":"Review Cloud Workload Security Beta availability, supported cloud providers, resource limits, proxy deployment options, and traffic and certificate requirements.","url":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/platform/","inLanguage":"en","image":"https://developers.cloudflare.com/cloudflare-one/cloud-workload-security/platform/og.png?v=d30c5ac81c9f6488","dateModified":"2026-12-11","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

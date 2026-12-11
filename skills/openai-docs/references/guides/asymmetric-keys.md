@@ -8,12 +8,12 @@ Your private key stays in AWS KMS, Azure Key Vault, Google Cloud KMS, or Oracle 
 
 Registering a key doesn't configure product features or storage. This guide
   covers keys for [PSP
-  decryption](https://developers.openai.com/api/docs/guides/private-safety-processing#psp-decryption).
+  decryption](https://developers.openai.com/api/docs/guides/private-safety-processing.md#psp-decryption).
 
 ## Before you start
 
 - Have your organization ID. Use the same organization for cloud trust, registration, and API access.
-- Create an [organization Admin API key](https://developers.openai.com/api/docs/guides/admin-apis) with external-key read/write access. Load it securely as `OPENAI_ADMIN_KEY`; project inference keys won't work.
+- Create an [organization Admin API key](https://developers.openai.com/api/docs/guides/admin-apis.md) with external-key read/write access. Load it securely as `OPENAI_ADMIN_KEY`; project inference keys won't work.
 - Have permission to create an enabled RSA-3072 key and grant OpenAI the scoped public-key read access described in this guide.
 - Restrict private-key use to authorized users and retain old key versions while records depend on them.
 
@@ -453,7 +453,7 @@ Expected response (HTTP 200):
 
 Validate again after key, permission, or network changes. Allow IAM changes to propagate before retrying.
 
-To use your registered key for PSP decryption, [select it for a project](https://developers.openai.com/api/docs/guides/private-safety-processing#select-a-key-for-psp-decryption).
+To use your registered key for PSP decryption, [select it for a project](https://developers.openai.com/api/docs/guides/private-safety-processing.md#select-a-key-for-psp-decryption).
 
 ## List keys
 
@@ -474,13 +474,13 @@ While `has_more` is `true`, request the next page with `after` set to `last_id`.
 
 1. Create a replacement AWS key or Azure/GCP/OCI key version and grant read access.
 2. Register the replacement.
-3. [Select the new `extkey` ID on the project](https://developers.openai.com/api/docs/guides/private-safety-processing#select-a-key-for-psp-decryption) and verify the selection.
+3. [Select the new `extkey` ID on the project](https://developers.openai.com/api/docs/guides/private-safety-processing.md#select-a-key-for-psp-decryption) and verify the selection.
 
 Registrations are fixed snapshots; cloud rotation doesn't update them. Keep old private keys for records that depend on them. Changing the selection doesn't migrate existing records.
 
 ## Delete a key
 
-[Clear](https://developers.openai.com/api/docs/guides/private-safety-processing#clear-the-key-selection) or [replace](https://developers.openai.com/api/docs/guides/private-safety-processing#select-a-key-for-psp-decryption) the selection on every active project before deleting the registration:
+[Clear](https://developers.openai.com/api/docs/guides/private-safety-processing.md#clear-the-key-selection) or [replace](https://developers.openai.com/api/docs/guides/private-safety-processing.md#select-a-key-for-psp-decryption) the selection on every active project before deleting the registration:
 
 ```bash
 curl --fail-with-body -sS -X DELETE "$KEYS_URL/$KEY_ID" \
@@ -506,6 +506,6 @@ For support, share the error and `x-request-id`. Never share credentials.
 
 ## Related guides
 
-- [Decrypt PSP records](https://developers.openai.com/api/docs/guides/psp-decryption)
-- [ZDR with Private Safety Processing](https://developers.openai.com/api/docs/guides/private-safety-processing)
-- [Admin APIs](https://developers.openai.com/api/docs/guides/admin-apis)
+- [Decrypt PSP records](https://developers.openai.com/api/docs/guides/psp-decryption.md)
+- [ZDR with Private Safety Processing](https://developers.openai.com/api/docs/guides/private-safety-processing.md)
+- [Admin APIs](https://developers.openai.com/api/docs/guides/admin-apis.md)

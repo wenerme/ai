@@ -17,7 +17,7 @@ Handoffs are the clearest fit when a specialist should own the next response rat
 
 Delegate with handoffs
 
-```javascript
+```typescript
 import { Agent, handoff } from "@openai/agents";
 
 const billingAgent = new Agent({ name: "Billing agent" });
@@ -56,7 +56,7 @@ Use `agent.asTool()` in TypeScript or `agent.as_tool()` in Python when the main 
 
 Call a specialist as a tool
 
-```javascript
+```typescript
 import { Agent } from "@openai/agents";
 
 const summarizer = new Agent({
@@ -113,16 +113,16 @@ Once the ownership pattern is clear, continue with the guide that covers the adj
 
 
 
-  [Agent definitions](https://developers.openai.com/api/docs/guides/agents/define-agents)
+  [Agent definitions](https://developers.openai.com/api/docs/guides/agents/define-agents.md)
 
 Refine each specialist's instructions, tools, and output contract.
 
 
-  [Running agents](https://developers.openai.com/api/docs/guides/agents/running-agents)
+  [Running agents](https://developers.openai.com/api/docs/guides/agents/running-agents.md)
 
 Understand how handoffs and tools behave inside a run.
 
 
-  [Results and state](https://developers.openai.com/api/docs/guides/agents/results)
+  [Results and state](https://developers.openai.com/api/docs/guides/agents/results.md)
 
 See how `lastAgent` in TypeScript or `last_agent` in Python and resumable state affect the next turn.

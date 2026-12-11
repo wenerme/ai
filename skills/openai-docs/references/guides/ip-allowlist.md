@@ -8,13 +8,13 @@ Use an IP allowlist as another layer of protection for production workloads with
 
 IP allowlisting controls requests that your applications send to OpenAI. If
   you need to allow requests that OpenAI products send to services you control,
-  use the published [IP egress ranges](https://developers.openai.com/api/docs/guides/ip-addresses) instead.
+  use the published [IP egress ranges](https://developers.openai.com/api/docs/guides/ip-addresses.md) instead.
 
 ## Before you enable an allowlist
 
 Identify the public egress IP address or range for every workload that calls the API. Check the address after any network address translation (NAT), VPN, firewall, or proxy, because the API evaluates the source IP that reaches OpenAI.
 
-An allowlist can contain up to 50 individual IP addresses or CIDR ranges. The organization owner role includes the `Read` and `Write` permissions needed to manage IP allowlist settings. For more information about permissions, see [Manage permissions in the OpenAI platform](https://developers.openai.com/api/docs/guides/rbac).
+An allowlist can contain up to 50 individual IP addresses or CIDR ranges. The organization owner role includes the `Read` and `Write` permissions needed to manage IP allowlist settings. For more information about permissions, see [Manage permissions in the OpenAI platform](https://developers.openai.com/api/docs/guides/rbac.md).
 
 Start with one non-critical project before applying an allowlist to your entire organization. Keep a tested request path from an allowed IP available while you test the configuration.
 
@@ -55,4 +55,4 @@ If an expected request fails with `ip_not_authorized`:
 - Confirm that the active allowlist applies to the organization or project associated with the API key.
 - Wait up to 15 minutes after a configuration change, then test again.
 
-An IP allowlist does not replace secure API key storage, key rotation, or account security. If a request must originate from a private Azure network instead of a public IP, consider [Private Link](https://developers.openai.com/api/docs/guides/private-link); Private Link is not compatible with IP allowlist controls.
+An IP allowlist does not replace secure API key storage, key rotation, or account security. If a request must originate from a private Azure network instead of a public IP, consider [Private Link](https://developers.openai.com/api/docs/guides/private-link.md); Private Link is not compatible with IP allowlist controls.

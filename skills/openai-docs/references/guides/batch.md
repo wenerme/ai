@@ -6,7 +6,7 @@ Learn how to use OpenAI's Batch API to send asynchronous groups of requests with
 
 ## Overview
 
-While some uses of the OpenAI Platform require you to send synchronous requests, there are many cases where requests do not need an immediate response or [rate limits](https://developers.openai.com/api/docs/guides/rate-limits) prevent you from executing a large number of queries quickly. Batch processing jobs are often helpful in use cases like:
+While some uses of the OpenAI Platform require you to send synchronous requests, there are many cases where requests do not need an immediate response or [rate limits](https://developers.openai.com/api/docs/guides/rate-limits.md) prevent you from executing a large number of queries quickly. Batch processing jobs are often helpful in use cases like:
 
 1. Running evaluations
 2. Classifying large datasets
@@ -30,7 +30,7 @@ Batches start with a `.jsonl` file where each line contains the details of an in
 - `/v1/chat/completions` ([Chat Completions API](https://developers.openai.com/api/reference/resources/chat))
 - `/v1/embeddings` ([Embeddings API](https://developers.openai.com/api/reference/resources/embeddings))
 - `/v1/completions` ([Completions API](https://developers.openai.com/api/reference/resources/completions))
-- `/v1/moderations` ([Moderation guide](https://developers.openai.com/api/docs/guides/moderation))
+- `/v1/moderations` ([Moderation guide](https://developers.openai.com/api/docs/guides/moderation.md))
 - `/v1/images/generations` ([Images API](https://developers.openai.com/api/reference/resources/images))
 - `/v1/images/edits` ([Images API](https://developers.openai.com/api/reference/resources/images))
 
@@ -38,7 +38,7 @@ For a given input file, the parameters in each line's `body` field are the same 
 
 When targeting `/v1/moderations`, include an `input` field in every request body. Batch accepts plain-text inputs and content arrays with text or image inputs using `omni-moderation-latest`. The Batch worker rejects requests that set `stream=true`, matching the synchronous moderation endpoint.
 
-The Batch API doesn't support `omni-moderation-csam-latest`. Approved organizations can use the [CSAM classifier](https://developers.openai.com/api/docs/guides/csam-classifier) with a synchronous request.
+The Batch API doesn't support `omni-moderation-csam-latest`. Approved organizations can use the [CSAM classifier](https://developers.openai.com/api/docs/guides/csam-classifier.md) with a synchronous request.
 
 ```jsonl
 {"custom_id": "request-1", "method": "POST", "url": "/v1/responses", "body": {"model": "gpt-6-luna", "input": "Reply with the word blue.", "reasoning": {"effort": "none"}, "max_output_tokens": 64}}
@@ -60,7 +60,7 @@ Prefer referencing remote assets with `image_url` (instead of base64 blobs) to
 
 ### 2. Upload your batch input file
 
-Similar to our [Fine-tuning API](https://developers.openai.com/api/docs/guides/model-optimization), you must first upload your input file so that you can reference it correctly when kicking off batches. Upload your `.jsonl` file using the [Files API](https://developers.openai.com/api/reference/resources/files).
+Similar to our [Fine-tuning API](https://developers.openai.com/api/docs/guides/model-optimization.md), you must first upload your input file so that you can reference it correctly when kicking off batches. Upload your `.jsonl` file using the [Files API](https://developers.openai.com/api/reference/resources/files).
 
 Upload files for Batch API
 
@@ -680,16 +680,16 @@ openai batches list \
 
 ## Model availability
 
-Most models support the Batch API. Check the [model reference](https://developers.openai.com/api/docs/models) for your model. GPT-6.2 Astra and GPT-6.2 Sol support US and EU data residency with Batch processing. GPT-6 Sol and Luna support EU data residency with Standard, Flex, and Batch processing. See [data residency eligibility](https://developers.openai.com/api/docs/guides/data-residency#which-models-and-features-are-eligible-for-data-residency).
+Most models support the Batch API. Check the [model reference](https://developers.openai.com/api/docs/models) for your model. GPT-6.2 Astra and GPT-6.2 Sol support US and EU data residency with Batch processing. GPT-6 Sol and Luna support EU data residency with Standard, Flex, and Batch processing. See [data residency eligibility](https://developers.openai.com/api/docs/guides/data-residency.md#which-models-and-features-are-eligible-for-data-residency).
 
-GPT-Image-2.5 supports batch image generation and editing with `gpt-image-2.5-flare` and `gpt-image-2.5-sunburst`, including their `2026-09-08` snapshots. Use `/v1/images/generations` or `/v1/images/edits` and see [image generation pricing](https://developers.openai.com/api/docs/pricing?multimodal-image-pricing=batch#image-generation) for Batch rates.
+GPT-Image-2.5 supports batch image generation and editing with `gpt-image-2.5-flare` and `gpt-image-2.5-sunburst`, including their `2026-09-08` snapshots. Use `/v1/images/generations` or `/v1/images/edits` and see [image generation pricing](https://developers.openai.com/api/docs/pricing.md?multimodal-image-pricing=batch#image-generation) for Batch rates.
 
 ## Rate limits
 
 The Batch API has three types of limits:
 
 1. **Per-batch limits:** A single batch may include up to 50,000 requests, and a batch input file can be up to 200 MB in size. Note that `/v1/embeddings` batches are also restricted to a maximum of 50,000 embedding inputs across all requests in the batch.
-2. **Queued input tokens per model:** Batch API jobs share the [Batch/Background Rate Limit](https://developers.openai.com/api/docs/guides/rate-limits#how-do-these-rate-limits-work) with Background mode requests using `2h` or `8h` completion windows. The API counts input tokens at submission. You can find your limits in [Settings > Organization > Limits](https://platform.openai.com/settings/organization/limits).
+2. **Queued input tokens per model:** Batch API jobs share the [Batch/Background Rate Limit](https://developers.openai.com/api/docs/guides/rate-limits.md#how-do-these-rate-limits-work) with Background mode requests using `2h` or `8h` completion windows. The API counts input tokens at submission. You can find your limits in [Settings > Organization > Limits](https://platform.openai.com/settings/organization/limits).
 3. **Batch creation rate limit:** You can create up to 2,000 batches per hour. If you need to submit more requests, increase the number of requests per batch.
 
 The Batch API currently has no output-token limit. Batch API jobs don't count toward standard per-model request or token rate limits.

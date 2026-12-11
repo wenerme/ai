@@ -1,38 +1,6 @@
 ---
-title: '`glab artifact-registry`'
-stage: AI Clients
-group: Developer Clients
-info: To determine the technical writer assigned to the Stage/Group associated with this page, see <https://handbook.gitlab.com/handbook/marketing/product-and-technical-marketing/technical-writing/#assignments>
+redirect_to: 'https://docs.gitlab.com/cli/artifact-central/'
+remove_date: '2027-12-09'
 ---
 
-Authenticate with GitLab Artifact Registry. (EXPERIMENTAL)
-
-## Synopsis
-
-Exchange a GitLab credential for a short-lived Artifact Registry access
-token, either to check your access, to hand the token to a caller, or to
-configure a package manager to authenticate against the registry.
-
-This feature is an experiment and is not ready for production use.
-It might be unstable or removed at any time.
-For more information, see
-<https://docs.gitlab.com/policy/development_stages_support/>.
-
-## Aliases
-
-```plaintext
-ar
-```
-
-## Options inherited from parent commands
-
-```plaintext
-  -h, --help   Show help for this command.
-```
-
-## Subcommands
-
-- [`get-token`](get-token.md)
-- [`go-auth`](go-auth.md)
-- [`login`](login.md)
-- [`status`](status.md)
+This document was moved to [another location](https://docs.gitlab.com/cli/artifact-central/).

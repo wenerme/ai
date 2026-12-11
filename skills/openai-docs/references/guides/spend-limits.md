@@ -21,11 +21,11 @@ Spend alerts and hard spend limits have different effects:
 
 Spend alerts do not enforce a cap. They remain active when you add a hard spend limit, so you can use alerts for notification before a hard limit interrupts traffic.
 
-OpenAI also assigns your organization an approved monthly [usage limit based on its usage tier](https://developers.openai.com/api/docs/guides/rate-limits#usage-tiers). This OpenAI-approved usage limit is separate from the spend limits you configure.
+OpenAI also assigns your organization an approved monthly [usage limit based on its usage tier](https://developers.openai.com/api/docs/guides/rate-limits.md#usage-tiers). This OpenAI-approved usage limit is separate from the spend limits you configure.
 
 ## Configure a spend limit
 
-You need permission to manage the applicable organization or project settings. For details, see [API Platform permissions](https://developers.openai.com/api/docs/guides/rbac).
+You need permission to manage the applicable organization or project settings. For details, see [API Platform permissions](https://developers.openai.com/api/docs/guides/rbac.md).
 
 
 
@@ -101,4 +101,4 @@ If requests fail because of a billing-related limit or credit balance:
 2. For `organization_spend_limit_exceeded`, `project_spend_limit_exceeded`, or `api_key_spend_limit_exceeded`, compare [current usage](https://platform.openai.com/settings/organization/usage) with your spend limits. Raise or remove the reached limit if traffic should resume before the monthly reset.
 3. For `organization_usage_limit_exceeded`, request a higher [approved usage limit](https://platform.openai.com/settings/organization/limits).
 4. For `credit_balance_exhausted`, [add credits](https://platform.openai.com/settings/organization/billing).
-5. If the error reports a request or token rate limit, follow the [rate limit guide](https://developers.openai.com/api/docs/guides/rate-limits).
+5. If the error reports a request or token rate limit, follow the [rate limit guide](https://developers.openai.com/api/docs/guides/rate-limits.md).

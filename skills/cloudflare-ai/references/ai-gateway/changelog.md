@@ -19,6 +19,29 @@ image: https://developers.cloudflare.com/ai-gateway/changelog/og.png?v=9c3aed7c6
 
 [Subscribe to RSS](https://developers.cloudflare.com/changelog/rss/ai-gateway.xml)
 
+## 2026-12-10
+
+
+**Receive spend alerts for AI Gateway policies**
+
+You can now receive email or webhook alerts as spend approaches or reaches an AI Gateway [policy's](https://developers.cloudflare.com/ai-gateway/features/policies/) cap. For example, on a $100 daily cap, you can alert at 50% ($50) and 80% ($80).
+
+You can add up to five percentage thresholds (from 1% to 100%) to any **Allow until capped** policy in the dashboard or via the API:
+
+```json
+{
+	"type": "limit",
+	"amount": 100,
+	"period": "daily",
+	"technique": "named-interval",
+	"alerts": [{ "percentage": 50 }, { "percentage": 80 }]
+}
+```
+
+To configure where alerts are delivered, go to your gateway's **Settings** > **Limits** > **Policy alert notifications** and add an email or [webhook](https://developers.cloudflare.com/notifications/get-started/configure-webhooks/) notification.
+
+For setup steps and details about when alerts fire, refer to [Set up spend alerts](https://developers.cloudflare.com/ai-gateway/features/policies/#set-up-spend-alerts).
+
 ## 2026-12-04
 
 

@@ -2,7 +2,7 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-The **Generate** button in the [Playground](https://platform.openai.com/chat/edit) lets you generate prompts, [functions](https://developers.openai.com/api/docs/guides/function-calling), and [schemas](https://developers.openai.com/api/docs/guides/structured-outputs#supported-schemas) from just a description of your task. This guide will walk through exactly how it works.
+The **Generate** button in the [Playground](https://platform.openai.com/chat/edit) lets you generate prompts, [functions](https://developers.openai.com/api/docs/guides/function-calling.md), and [schemas](https://developers.openai.com/api/docs/guides/structured-outputs.md#supported-schemas) from just a description of your task. This guide will walk through exactly how it works.
 
 ## Overview
 
@@ -15,7 +15,7 @@ While we currently use meta prompts and schemas, we may integrate more advanced 
 
 ## Prompts
 
-A **meta-prompt** instructs the model to create a good prompt based on your task description or improve an existing one. The meta-prompts in the Playground draw from our [prompt engineering](https://developers.openai.com/api/docs/guides/prompt-engineering) best practices and real-world experience with users.
+A **meta-prompt** instructs the model to create a good prompt based on your task description or improve an existing one. The meta-prompts in the Playground draw from our [prompt engineering](https://developers.openai.com/api/docs/guides/prompt-engineering.md) best practices and real-world experience with users.
 
 We use specific meta-prompts for different output types, like audio, to ensure the generated prompts meet the expected format.
 
@@ -1808,19 +1808,19 @@ puts(generate_prompt(client, meta_prompt, "Make this voice assistant prompt warm
 
 ## Schemas
 
-[Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs) schemas and function schemas are themselves JSON objects, so we leverage Structured Outputs to generate them.
+[Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs.md) schemas and function schemas are themselves JSON objects, so we leverage Structured Outputs to generate them.
 This requires defining a schema for the desired output, which in this case is itself a schema. To do this, we use a self-describing schema – a **meta-schema**.
 
 Because the `parameters` field in a function schema is itself a schema, we use the same meta-schema to generate functions.
 
 ### Defining a constrained meta-schema
 
-[Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs) supports two modes: `strict=true` and `strict=false`. Both modes use the same model trained to follow the provided schema, but only "strict mode" guarantees perfect adherence through constrained sampling.
+[Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs.md) supports two modes: `strict=true` and `strict=false`. Both modes use the same model trained to follow the provided schema, but only "strict mode" guarantees perfect adherence through constrained sampling.
 
-Our goal is to generate schemas for strict mode using strict mode itself. However, the official meta-schemas provided by the [JSON Schema Specification](https://json-schema.org/specification#meta-schemas) rely on features [not currently supported](https://developers.openai.com/api/docs/guides/structured-outputs#some-type-specific-keywords-are-not-yet-supported) in strict mode. This poses challenges that affect both input and output schemas.
+Our goal is to generate schemas for strict mode using strict mode itself. However, the official meta-schemas provided by the [JSON Schema Specification](https://json-schema.org/specification#meta-schemas) rely on features [not currently supported](https://developers.openai.com/api/docs/guides/structured-outputs.md#some-type-specific-keywords-are-not-yet-supported) in strict mode. This poses challenges that affect both input and output schemas.
 
-1. **Input schema:** We can't use [unsupported features](https://developers.openai.com/api/docs/guides/structured-outputs#some-type-specific-keywords-are-not-yet-supported) in the input schema to describe the output schema.
-2. **Output schema:** The generated schema must not include [unsupported features](https://developers.openai.com/api/docs/guides/structured-outputs#some-type-specific-keywords-are-not-yet-supported).
+1. **Input schema:** We can't use [unsupported features](https://developers.openai.com/api/docs/guides/structured-outputs.md#some-type-specific-keywords-are-not-yet-supported) in the input schema to describe the output schema.
+2. **Output schema:** The generated schema must not include [unsupported features](https://developers.openai.com/api/docs/guides/structured-outputs.md#some-type-specific-keywords-are-not-yet-supported).
 
 Because we need to generate new keys in the output schema, the input meta-schema must use `additionalProperties`. This means we can't currently use strict mode to generate schemas. However, we still want the generated schema to conform to strict mode constraints.
 
@@ -1847,11 +1847,11 @@ After generating a schema, we perform the following steps:
 
 1. **Set `additionalProperties` to `false`** for all objects.
 1. **Mark all properties as required**.
-1. **For structured output schemas**, wrap them in [`json_schema`](https://developers.openai.com/api/docs/guides/structured-outputs?context=without_parse#how-to-use) object.
-1. **For functions**, wrap them in a [`function`](https://developers.openai.com/api/docs/guides/function-calling#defining-functions) object.
+1. **For structured output schemas**, wrap them in [`json_schema`](https://developers.openai.com/api/docs/guides/structured-outputs.md?context=without_parse#how-to-use) object.
+1. **For functions**, wrap them in a [`function`](https://developers.openai.com/api/docs/guides/function-calling.md#defining-functions) object.
 
 The Realtime API
-  [function](https://developers.openai.com/api/docs/guides/realtime-conversations#function-calling) object
+  [function](https://developers.openai.com/api/docs/guides/realtime-conversations.md#function-calling) object
   differs slightly from the Chat Completions API, but uses the same schema.
 
 ### Meta-schemas

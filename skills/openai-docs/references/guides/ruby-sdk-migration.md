@@ -10,7 +10,7 @@ Replace `client.beta.assistants` and `client.beta.threads` with Responses and Co
 
 Pass the model, instructions, and tools from your application to `client.responses.create`. Use `client.responses.stream` for streamed results. Return function results as `function_call_output` items with the original `call_id`.
 
-Follow the [Assistants migration guide](https://developers.openai.com/api/docs/assistants/migration) and the [Conversations examples](https://developers.openai.com/api/docs/guides/conversation-state#using-the-conversations-api).
+Follow the [Assistants migration guide](https://developers.openai.com/api/docs/assistants/migration.md) and the [Conversations examples](https://developers.openai.com/api/docs/guides/conversation-state.md#using-the-conversations-api).
 
 ## Remove Videos and Sora 2 calls
 
@@ -24,7 +24,7 @@ Compaction can return retained user, system, and developer input messages alongs
 
 When inspecting a message, check its class and role before accessing its content. Function calls in compacted output use `ResponseFunctionToolCallItem` in GA and `BetaResponseFunctionToolCallItem` in beta. Ordinary Responses output keeps its existing types.
 
-Pass `compacted.deep_to_h.fetch(:output)` as the next request's `input` to preserve the entire window. See [Compaction](https://developers.openai.com/api/docs/guides/compaction).
+Pass `compacted.deep_to_h.fetch(:output)` as the next request's `input` to preserve the entire window. See [Compaction](https://developers.openai.com/api/docs/guides/compaction.md).
 
 ## Update Live delegation tool choices
 
@@ -32,11 +32,11 @@ In `OpenAI::Live::ResponsesDelegationConfig::ToolChoice` and `OpenAI::Live::Resp
 
 Function choices require a string `name`. MCP choices require a string `server_label`. Omit `name` to leave it out, pass `nil` to send JSON null, or pass a string to select a tool. The same MCP fields apply to allowed-tools entries.
 
-See [Live Responses delegation](https://developers.openai.com/api/docs/guides/live-delegation#configure-responses-delegation).
+See [Live Responses delegation](https://developers.openai.com/api/docs/guides/live-delegation.md#configure-responses-delegation).
 
 ## Pass named graders as a hash
 
-Set `MultiGrader#graders` to a hash keyed by grader name. For example, pass `graders: {quality: grader}` and refer to `quality` in `calculate_output`. Read each returned grader by its key and use `MultiGrader::Grader` for the value type. See [Graders](https://developers.openai.com/api/docs/guides/graders).
+Set `MultiGrader#graders` to a hash keyed by grader name. For example, pass `graders: {quality: grader}` and refer to `quality` in `calculate_output`. Read each returned grader by its key and use `MultiGrader::Grader` for the value type. See [Graders](https://developers.openai.com/api/docs/guides/graders.md).
 
 ## Compare returned image sizes as strings
 

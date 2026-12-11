@@ -15,16 +15,16 @@ duration, while backend costs depend on the models and tools you use.
 
 ### Voice session costs
 
-GPT-Live voice sessions accrue charges per second at the [active and standby rates](https://developers.openai.com/api/docs/pricing#live-session-duration).
+GPT-Live voice sessions accrue charges per second at the [active and standby rates](https://developers.openai.com/api/docs/pricing.md#live-session-duration).
 
 Active time includes speech, silence before the idle timeout expires, and time
 spent waiting for backend work while inference is running. The standby rate
 applies while inference is paused in a WebRTC session configured for
-[standby](https://developers.openai.com/api/docs/guides/live-conversations#configure-standby). Muting microphone input
+[standby](https://developers.openai.com/api/docs/guides/live-conversations.md#configure-standby). Muting microphone input
 leaves the session active. When the conversation is finished, close the session
 and collect its final usage.
 
-See [API pricing](https://developers.openai.com/api/docs/pricing) for backend model and tool prices.
+See [API pricing](https://developers.openai.com/api/docs/pricing.md) for backend model and tool prices.
 
 ### WebRTC initialization charges
 
@@ -40,8 +40,8 @@ where supported, and any applicable image or tool charges. If your application
 calls other services, include their costs in your estimate too.
 
 You can optimize this work separately from the voice frontend. Use the general
-[cost optimization guide](https://developers.openai.com/api/docs/guides/cost-optimization) to reduce requests
-and token usage. Use [prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching) for eligible
+[cost optimization guide](https://developers.openai.com/api/docs/guides/cost-optimization.md) to reduce requests
+and token usage. Use [prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching.md) for eligible
 backend models by keeping reusable instructions, tool definitions, and other
 stable content at the beginning of the prompt.
 
@@ -72,23 +72,23 @@ repeat them or wait for another lookup.
 
 Keep this context current and focused on the task. Give the voice model the
 information it needs for the conversation; keep detailed records and workflows
-in the backend. See [session configuration](https://developers.openai.com/api/docs/guides/live-conversations#session-configuration)
-and [delegation and tools](https://developers.openai.com/api/docs/guides/live-delegation).
+in the backend. See [session configuration](https://developers.openai.com/api/docs/guides/live-conversations.md#session-configuration)
+and [delegation and tools](https://developers.openai.com/api/docs/guides/live-delegation.md).
 
 #### Reduce time spent waiting for tools
 
 Shorter waits can improve the user experience and reduce voice-session costs.
 For example, suppose your backend uses `gpt-5.6-luna` with
-[Fast mode](https://developers.openai.com/api/docs/guides/fast-mode) and runs independent tool calls in
+[Fast mode](https://developers.openai.com/api/docs/guides/fast-mode.md) and runs independent tool calls in
 parallel. If these optimizations help the user finish and close the voice
 session one minute sooner, you save one minute of voice charges. The total cost
 falls if the additional backend cost is less than that saving.
 
-You can also [start a speculative lookup from transcript fragments](https://developers.openai.com/api/docs/guides/live-delegation#react-to-transcript-fragments)
+You can also [start a speculative lookup from transcript fragments](https://developers.openai.com/api/docs/guides/live-delegation.md#react-to-transcript-fragments)
 before a delegation event arrives. Include unused speculative work in your
 backend cost measurements.
 
-See [Reduce backend latency](https://developers.openai.com/api/docs/guides/live-delegation#reduce-backend-latency)
+See [Reduce backend latency](https://developers.openai.com/api/docs/guides/live-delegation.md#reduce-backend-latency)
 for model, connection, streaming, and tool optimizations. Validate useful spoken
 response time and task success with [voice agent evaluations](https://developers.openai.com/cookbook/examples/audio/voice_agent_evaluation).
 
@@ -97,9 +97,9 @@ response time and task success with [voice agent evaluations](https://developers
 The voice frontend and your application-managed backend can run independently.
 With client delegation, your backend worker can keep running while the voice
 session is open or closed. Save the task state and conversation context before
-[closing the voice session](https://developers.openai.com/api/docs/guides/live-conversations#usage-and-graceful-close).
+[closing the voice session](https://developers.openai.com/api/docs/guides/live-conversations.md#usage-and-graceful-close).
 
-For WebRTC calls that should stay connected during quiet periods, use [standby](https://developers.openai.com/api/docs/guides/live-conversations#configure-standby). To disconnect during inactivity, follow [Close an idle session and start another](https://developers.openai.com/api/docs/guides/live-conversations#close-an-idle-session-and-start-another).
+For WebRTC calls that should stay connected during quiet periods, use [standby](https://developers.openai.com/api/docs/guides/live-conversations.md#configure-standby). To disconnect during inactivity, follow [Close an idle session and start another](https://developers.openai.com/api/docs/guides/live-conversations.md#close-an-idle-session-and-start-another).
 
 For an ambient agent, close the voice session while the backend handles a
 long-running task, such as coding in goal mode. Offer a button labeled
@@ -109,7 +109,7 @@ ready.
 
 Restore the conversation by starting a new session with saved context and the
 verified task result in `input`. For example, send this startup event over a
-[new WebSocket connection](https://developers.openai.com/api/docs/guides/voice-websockets?api=live):
+[new WebSocket connection](https://developers.openai.com/api/docs/guides/voice-websockets.md?api=live):
 
 ```json
 {
@@ -135,10 +135,10 @@ verified task result in `input`. For example, send this startup event over a
 ```
 
 Wait for `session.started` before streaming audio. See
-[seed a session with prior conversation](https://developers.openai.com/api/docs/guides/live-conversations#seed-a-session-with-prior-conversation)
+[seed a session with prior conversation](https://developers.openai.com/api/docs/guides/live-conversations.md#seed-a-session-with-prior-conversation)
 for the supported history format.
 
-If the earlier session was stored with `store: true`, you can also [fork that session](https://developers.openai.com/api/docs/guides/live-conversations#store-and-fork-a-session). Keep the verified backend task state in your application whichever approach you use.
+If the earlier session was stored with `store: true`, you can also [fork that session](https://developers.openai.com/api/docs/guides/live-conversations.md#store-and-fork-a-session). Keep the verified backend task state in your application whichever approach you use.
 
 Closing the session stops voice charges. Weigh the savings against reconnection costs and the interruption to the user’s conversation.
 
@@ -146,7 +146,7 @@ Closing the session stops voice charges. Weigh the savings against reconnection 
 
 Start with models that meet the task's accuracy and reliability requirements.
 Then compare total conversation cost, including voice duration, model usage,
-tool calls, and retries. The [model selection guide](https://developers.openai.com/api/docs/guides/model-selection)
+tool calls, and retries. The [model selection guide](https://developers.openai.com/api/docs/guides/model-selection.md)
 describes how to balance these tradeoffs.
 
 A larger backend model can cost less overall if it completes the task faster
@@ -173,7 +173,7 @@ reports cumulative voice usage in seconds:
 Each update replaces the previous usage total. Do not sum the snapshots.
 After sending `session.close`, keep receiving events until `session.closed` and
 record its final `usage.seconds` once. Follow the
-[graceful-close procedure](https://developers.openai.com/api/docs/guides/live-conversations#usage-and-graceful-close)
+[graceful-close procedure](https://developers.openai.com/api/docs/guides/live-conversations.md#usage-and-graceful-close)
 so your application can collect final usage before disconnecting.
 
 For Responses delegation, read the backend response's `usage` from nested
@@ -252,7 +252,7 @@ The tokens used for a Response can be read from the `response.done` event, which
 
 ## Input transcription costs
 
-If enabled, input transcription is billed separately by the Realtime API. Input transcription uses a different model and rate card from the speech-to-speech model. Use [`gpt-transcribe`](https://developers.openai.com/api/docs/models/gpt-transcribe) for [committed-turn transcription](https://developers.openai.com/api/docs/guides/realtime-transcription#transcribe-a-committed-turn), which begins after audio is written to the input audio buffer and the buffer is committed.
+If enabled, input transcription is billed separately by the Realtime API. Input transcription uses a different model and rate card from the speech-to-speech model. Use [`gpt-transcribe`](https://developers.openai.com/api/docs/models/gpt-transcribe) for [committed-turn transcription](https://developers.openai.com/api/docs/guides/realtime-transcription.md#transcribe-a-committed-turn), which begins after audio is written to the input audio buffer and the buffer is committed.
 
 Read input transcription usage from the `conversation.item.input_audio_transcription.completed` event. The usage fields depend on the transcription model: `gpt-transcribe` is billed by audio duration, while models billed by token usage return token counts. For example, duration usage has this shape:
 
@@ -269,7 +269,7 @@ Read input transcription usage from the `conversation.item.input_audio_transcrip
 
 ## Caching
 
-Realtime API supports [prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching), which is applied automatically and can dramatically reduce the costs of input tokens during multi-turn sessions. Caching applies when the input tokens of a Response match tokens from a previous Response, though this is best-effort and not guaranteed.
+Realtime API supports [prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching.md), which is applied automatically and can dramatically reduce the costs of input tokens during multi-turn sessions. Caching applies when the input tokens of a Response match tokens from a previous Response, though this is best-effort and not guaranteed.
 
 The best strategy for maximizing cache rate is keep a session’s history static. Removing or changing content in the conversation will “bust” the cache up to the point of the change — the input no longer matches as much as before. Note that instructions and tool definitions are at the beginning of a conversation, thus changing these mid-session will reduce the cache rate for subsequent turns.
 

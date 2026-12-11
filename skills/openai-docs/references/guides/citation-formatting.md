@@ -780,6 +780,6 @@ The Court held that the District Court lacked personal jurisdiction over the pet
 
 **Note:** OpenAI-hosted tools such as web search provide
   automatic inline citations. If you want to use hosted tools instead, see the 
-  [tools overview](https://developers.openai.com/api/docs/guides/tools), 
-  [web search guide](https://developers.openai.com/api/docs/guides/tools-web-search), and 
-  [file search guide](https://developers.openai.com/api/docs/guides/tools-file-search).
+  [tools overview](https://developers.openai.com/api/docs/guides/tools.md), 
+  [web search guide](https://developers.openai.com/api/docs/guides/tools-web-search.md), and 
+  [file search guide](https://developers.openai.com/api/docs/guides/tools-file-search.md).

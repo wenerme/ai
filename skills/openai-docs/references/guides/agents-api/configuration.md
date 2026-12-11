@@ -151,7 +151,7 @@ puts result
 ```
 
 
-See the [Agents API reference](https://developers.openai.com/api/reference/resources/beta/subresources/agents) for configuration fields and values. For setup, see [Functions](https://developers.openai.com/api/docs/guides/agents-api/tools/functions), [Computer use](https://developers.openai.com/api/docs/guides/agents-api/tools/computer-use), [MCP connections](https://developers.openai.com/api/docs/guides/agents-api/tools/mcp), or [Multi-agent delegation](https://developers.openai.com/api/docs/guides/agents-api/multi-agent).
+See the [Agents API reference](https://developers.openai.com/api/reference/resources/beta/subresources/agents) for configuration fields and values. For setup, see [Functions](https://developers.openai.com/api/docs/guides/agents-api/tools/functions.md), [Computer use](https://developers.openai.com/api/docs/guides/agents-api/tools/computer-use.md), [MCP connections](https://developers.openai.com/api/docs/guides/agents-api/tools/mcp.md), or [Multi-agent delegation](https://developers.openai.com/api/docs/guides/agents-api/multi-agent.md).
 
 ### Choose a model
 
@@ -167,9 +167,9 @@ Check the model picker when you [configure an agent in the dashboard](https://pl
 
 ### Set instructions and output
 
-The managed harness appends `agent.instructions` to its base instructions. Use this field for your task, voice, and constraints. The API doesn't expose a switch to remove the base instructions or a fixed token count for them. Inspect [recorded instructions](https://developers.openai.com/api/docs/guides/agents-api/tracing#agent) in a trace when available. To measure total input, including tools and conversation history, check [turn usage](https://developers.openai.com/api/docs/guides/agents-api/observability#understand-token-usage).
+The managed harness appends `agent.instructions` to its base instructions. Use this field for your task, voice, and constraints. The API doesn't expose a switch to remove the base instructions or a fixed token count for them. Inspect [recorded instructions](https://developers.openai.com/api/docs/guides/agents-api/tracing.md#agent) in a trace when available. To measure total input, including tools and conversation history, check [turn usage](https://developers.openai.com/api/docs/guides/agents-api/observability.md#understand-token-usage).
 
-For a JSON response that follows a schema, set `agent.text.format.type` to `json_schema` and put the JSON Schema directly in `agent.text.format.schema`. See [Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs) for schema design guidance.
+For a JSON response that follows a schema, set `agent.text.format.type` to `json_schema` and put the JSON Schema directly in `agent.text.format.schema`. See [Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs.md) for schema design guidance.
 
 Read fields by name. In the Agents API, keys can appear in alphabetical order even if you supplied the schema in a different order. If one step depends on another, ask for the first result in one turn and use it in a follow-up. For an ordered list of results, use an array.
 
@@ -177,7 +177,7 @@ Read fields by name. In the Agents API, keys can appear in alphabetical order ev
 
 Keep the combined size of your instructions and tool configuration below 4 MiB (4,194,304 bytes), leaving a little room for Agents API metadata. If session startup fails because this configuration is too large, create a new session with smaller instructions and tool configuration.
 
-Files uploaded to the environment follow separate [file limits](https://developers.openai.com/api/docs/guides/agents-api/environments/files#file-limits).
+Files uploaded to the environment follow separate [file limits](https://developers.openai.com/api/docs/guides/agents-api/environments/files.md#file-limits).
 
 ## Reuse an agent across sessions
 
@@ -306,7 +306,7 @@ puts result
 ```
 
 
-Each session has its own conversation and work. To share notes or conversation history across sessions, attach [memory and history stores](https://developers.openai.com/api/docs/guides/agents-api/sessions/memory-and-history). See the [Agents API reference](https://developers.openai.com/api/reference/resources/beta/subresources/agents) to list, retrieve, update, or delete saved agents. Credentials stay in [vaults](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults), separate from the saved configuration.
+Each session has its own conversation and work. To share notes or conversation history across sessions, attach [memory and history stores](https://developers.openai.com/api/docs/guides/agents-api/sessions/memory-and-history.md). See the [Agents API reference](https://developers.openai.com/api/reference/resources/beta/subresources/agents) to list, retrieve, update, or delete saved agents. Credentials stay in [vaults](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults.md), separate from the saved configuration.
 
 ## Update a saved agent
 
@@ -502,9 +502,9 @@ You cannot update `reasoning.summary`, `text`, `instructions`, or `multi_agent` 
 
 ## Use Daybreak in a session
 
-The Agents API supports Daybreak Blue and Daybreak Red. Your API organization needs [Daybreak approval](https://developers.openai.com/api/docs/guides/daybreak). Use an API key from a project in that organization with the required program enabled. The project must also have access to your [chosen model](https://developers.openai.com/api/docs/guides/daybreak#choose-the-model-and-access-program).
+The Agents API supports Daybreak Blue and Daybreak Red. Your API organization needs [Daybreak approval](https://developers.openai.com/api/docs/guides/daybreak.md). Use an API key from a project in that organization with the required program enabled. The project must also have access to your [chosen model](https://developers.openai.com/api/docs/guides/daybreak.md#choose-the-model-and-access-program).
 
-When you [create a session](https://developers.openai.com/api/docs/guides/agents-api/quickstart?lang=cURL), include the fields for your program in the request body.
+When you [create a session](https://developers.openai.com/api/docs/guides/agents-api/quickstart.md?lang=cURL), include the fields for your program in the request body.
 
 **Daybreak Blue**
 
@@ -528,9 +528,9 @@ When you [create a session](https://developers.openai.com/api/docs/guides/agents
 
 Set the session-level `review` field to `"auto_review"` to automatically review supported approval requests. Set it alongside `agent` or `agent_id`, rather than inside the agent configuration. If you omit `review` when creating a session, the value defaults to `"none"`.
 
-Automatic review also changes execution permissions. Check the [environment prerequisites](https://developers.openai.com/api/docs/guides/agents-api/sessions/approvals#prepare-the-execution-environment) before enabling it.
+Automatic review also changes execution permissions. Check the [environment prerequisites](https://developers.openai.com/api/docs/guides/agents-api/sessions/approvals.md#prepare-the-execution-environment) before enabling it.
 
-You can update `review` when the main task is idle and input submission has settled. Subsequent execution and recovery use the new setting. A request to change the mode before those conditions are met returns `409 Conflict` and applies no changes. Use a project with automatic review enabled and a session that supports it. See [Automatic review](https://developers.openai.com/api/docs/guides/agents-api/sessions/approvals) for configuration and approval handling.
+You can update `review` when the main task is idle and input submission has settled. Subsequent execution and recovery use the new setting. A request to change the mode before those conditions are met returns `409 Conflict` and applies no changes. Use a project with automatic review enabled and a session that supports it. See [Automatic review](https://developers.openai.com/api/docs/guides/agents-api/sessions/approvals.md) for configuration and approval handling.
 
 ## Environment settings
 
@@ -547,8 +547,8 @@ Set `environment` alongside `agent` when creating a session. It determines where
 
 
 
-Choose `none`, `openai_hosted`, or `self_hosted`. [Architecture](https://developers.openai.com/api/docs/guides/agents-api/architecture) explains when to use each option and who manages the environment.
+Choose `none`, `openai_hosted`, or `self_hosted`. [Architecture](https://developers.openai.com/api/docs/guides/agents-api/architecture.md) explains when to use each option and who manages the environment.
 
-For an OpenAI-hosted environment, [choose a container size](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted#choose-a-container-size) and configure the packages, initial files, and network access the task needs. You can reuse an environment template across sessions. For a self-hosted environment, prepare your compute and [connect an executor](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted).
+For an OpenAI-hosted environment, [choose a container size](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted.md#choose-a-container-size) and configure the packages, initial files, and network access the task needs. You can reuse an environment template across sessions. For a self-hosted environment, prepare your compute and [connect an executor](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted.md).
 
-See the [Create session reference](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/sessions/methods/create) for environment fields and [Plugins](https://developers.openai.com/api/docs/guides/agents-api/tools/plugins) for skills, plugins, and templates. See [Session artifacts](https://developers.openai.com/api/docs/guides/agents-api/environments/files) for files you want to keep after execution.
+See the [Create session reference](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/sessions/methods/create) for environment fields and [Plugins](https://developers.openai.com/api/docs/guides/agents-api/tools/plugins.md) for skills, plugins, and templates. See [Session artifacts](https://developers.openai.com/api/docs/guides/agents-api/environments/files.md) for files you want to keep after execution.

@@ -10,7 +10,7 @@ The [Responses API](https://developers.openai.com/api/reference/resources/respon
 
 The Responses API is a unified interface for building powerful, agent-like applications. It contains:
 
-- Built-in tools like [web search](https://developers.openai.com/api/docs/guides/tools-web-search), [file search](https://developers.openai.com/api/docs/guides/tools-file-search), [computer use](https://developers.openai.com/api/docs/guides/tools-computer-use), [code interpreter](https://developers.openai.com/api/docs/guides/tools-code-interpreter), and [remote MCPs](https://developers.openai.com/api/docs/guides/tools-connectors-mcp).
+- Built-in tools like [web search](https://developers.openai.com/api/docs/guides/tools-web-search.md), [file search](https://developers.openai.com/api/docs/guides/tools-file-search.md), [computer use](https://developers.openai.com/api/docs/guides/tools-computer-use.md), [code interpreter](https://developers.openai.com/api/docs/guides/tools-code-interpreter.md), and [remote MCPs](https://developers.openai.com/api/docs/guides/tools-connectors-mcp.md).
 - Seamless multi-turn interactions that allow you to pass previous responses for higher accuracy reasoning results.
 - Native multimodal support for text and images.
 
@@ -333,11 +333,11 @@ The objects you receive back from these APIs will differ slightly. In Chat Compl
 ### Additional differences
 
 - Responses are stored by default. Chat completions are stored by default for new accounts. To disable storage in either API, set `store: false`.
-- [Reasoning](https://developers.openai.com/api/docs/guides/reasoning) models have a richer experience in the Responses API with [improved tool usage](https://developers.openai.com/api/docs/guides/reasoning#keeping-reasoning-items-in-context). Starting with GPT-5.4, Chat Completions does not support tool calling with `reasoning_effort` values other than `none`.
-- Structured Outputs API shape is different. Instead of `response_format`, use `text.format` in Responses. Learn more in the [Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs) guide.
-- The function-calling API shape is different, both for the function config on the request, and function calls sent back in the response. See the full difference in the [function calling guide](https://developers.openai.com/api/docs/guides/function-calling).
+- [Reasoning](https://developers.openai.com/api/docs/guides/reasoning.md) models have a richer experience in the Responses API with [improved tool usage](https://developers.openai.com/api/docs/guides/reasoning.md#keeping-reasoning-items-in-context). Starting with GPT-5.4, Chat Completions does not support tool calling with `reasoning_effort` values other than `none`.
+- Structured Outputs API shape is different. Instead of `response_format`, use `text.format` in Responses. Learn more in the [Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs.md) guide.
+- The function-calling API shape is different, both for the function config on the request, and function calls sent back in the response. See the full difference in the [function calling guide](https://developers.openai.com/api/docs/guides/function-calling.md).
 - The Responses SDK has an `output_text` helper, which the Chat Completions SDK does not have.
-- In Chat Completions, conversation state must be managed manually. The Responses API supports the [Conversations API](https://developers.openai.com/api/docs/guides/conversation-state?api-mode=responses#using-the-conversations-api) for persistent conversations, or you can pass a `previous_response_id` to chain responses together.
+- In Chat Completions, conversation state must be managed manually. The Responses API supports the [Conversations API](https://developers.openai.com/api/docs/guides/conversation-state.md?api-mode=responses#using-the-conversations-api) for persistent conversations, or you can pass a `previous_response_id` to chain responses together.
 
 ## Migrating from Chat Completions
 
@@ -832,7 +832,7 @@ If you have multi-turn conversations in your application, update your context lo
 
 - Use `previous_response_id` when you want OpenAI to manage prior response context. Put standing rules in the first `developer` message in `input` on the initial request. Later responses in the chain inherit that message. Use top-level `instructions` for guidance that applies only to the current turn.
 - Pass prior `output` Items back into the next request when you need to manage or trim context yourself.
-- Use the [Conversations API](https://developers.openai.com/api/docs/guides/conversation-state?api-mode=responses#using-the-conversations-api) when you need a persistent conversation object.
+- Use the [Conversations API](https://developers.openai.com/api/docs/guides/conversation-state.md?api-mode=responses#using-the-conversations-api) when you need a persistent conversation object.
 
 
 
@@ -1334,7 +1334,7 @@ Even when using `previous_response_id`, all previous input tokens for responses 
 
 ### 4. Decide when to store state
 
-Responses are stored for at least 30 days by default, subject to the [data retention exceptions](https://developers.openai.com/api/docs/guides/your-data#v1responses). Chat Completions are stored by default for new accounts. To disable storage in either API, set `store: false`.
+Responses are stored for at least 30 days by default, subject to the [data retention exceptions](https://developers.openai.com/api/docs/guides/your-data.md#v1responses). Chat Completions are stored by default for new accounts. To disable storage in either API, set `store: false`.
 
 Some organizations, such as those with Zero Data Retention (ZDR) requirements, cannot use the Responses API in a stateful way due to compliance or data retention policies. To support these cases, OpenAI offers encrypted reasoning items, allowing you to keep your workflow stateless while still benefiting from reasoning items.
 
@@ -1409,7 +1409,7 @@ The Responses API function example on the right is functionally equivalent to th
 #### Follow function-calling best practices
 
 In Responses, tool calls and their outputs are two distinct types of Items that are correlated using a `call_id`. See
-the [function calling docs](https://developers.openai.com/api/docs/guides/function-calling#function-tool-example) for more detail on how function calling works in Responses.
+the [function calling docs](https://developers.openai.com/api/docs/guides/function-calling.md#function-tool-example) for more detail on how function calling works in Responses.
 
 ### 6. Update Structured Outputs definitions
 
@@ -1978,11 +1978,11 @@ For text streaming, listen for events such as:
 - `response.completed`
 - `error`
 
-Function-calling streams can also emit events such as `response.function_call_arguments.delta` and `response.function_call_arguments.done`. See the [streaming Responses guide](https://developers.openai.com/api/docs/guides/streaming-responses?api-mode=responses) and [Responses streaming events reference](https://developers.openai.com/api/reference/resources/responses).
+Function-calling streams can also emit events such as `response.function_call_arguments.delta` and `response.function_call_arguments.done`. See the [streaming Responses guide](https://developers.openai.com/api/docs/guides/streaming-responses.md?api-mode=responses) and [Responses streaming events reference](https://developers.openai.com/api/reference/resources/responses).
 
 ### 8. Upgrade to native tools
 
-If your application has use cases that would benefit from OpenAI's native [tools](https://developers.openai.com/api/docs/guides/tools), you can update your tool calls to use OpenAI's tools out of the box.
+If your application has use cases that would benefit from OpenAI's native [tools](https://developers.openai.com/api/docs/guides/tools.md), you can update your tool calls to use OpenAI's tools out of the box.
 
 
 
@@ -1991,7 +1991,7 @@ Chat Completions
     With Chat Completions, you cannot use OpenAI-hosted tools natively and have
     to write your own tool integration.
     This example uses GPT-5.6 Terra with reasoning disabled. GPT-6 Astra and
-    [GPT-6.1 Sol](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6-astra#gpt-61-sol)
+    [GPT-6.1 Sol](https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra.md#gpt-61-sol)
     require the Responses API for tool calling.
     Web search tool
 
@@ -2388,4 +2388,4 @@ We recommend migrating all flows to the Responses API over time to take advantag
 
 Based on developer feedback from the [Assistants API](https://developers.openai.com/api/reference/resources/beta/subresources/assistants) beta, we've incorporated key improvements into the Responses API to make it more flexible, faster, and easier to use. The Responses API represents the future direction for building agents on OpenAI.
 
-The Assistants API was officially sunset on August 26, 2026, and is no longer available. Follow the [migration guide](https://developers.openai.com/api/docs/assistants/migration) to update your integration to the Responses API.
+The Assistants API was officially sunset on August 26, 2026, and is no longer available. Follow the [migration guide](https://developers.openai.com/api/docs/assistants/migration.md) to update your integration to the Responses API.

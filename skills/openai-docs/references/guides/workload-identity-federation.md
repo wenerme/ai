@@ -29,7 +29,7 @@ guidance below, then follow the section for the product your workload uses.
 
 See the [Codex
 federation rule
-reference](https://developers.openai.com/api/docs/guides/workload-identity-federation/federation-rules) for
+reference](https://developers.openai.com/api/docs/guides/workload-identity-federation/federation-rules.md) for
 rule and lifecycle behavior.
 
 ## How it works
@@ -66,15 +66,15 @@ Choose the guide for the environment where your workload runs:
 
 
 
-  - **[X.509 certificates](https://developers.openai.com/api/docs/guides/workload-identity-federation/x509)**: Configure certificate-backed exchange for OpenAI API workloads.
-- **[Kubernetes](https://developers.openai.com/api/docs/guides/workload-identity-federation/kubernetes)**: Use projected service account tokens in self-managed clusters.
-- **[AWS](https://developers.openai.com/api/docs/guides/workload-identity-federation/aws)**: Use outbound identity federation or Amazon EKS projected tokens.
-- **[Microsoft Azure](https://developers.openai.com/api/docs/guides/workload-identity-federation/microsoft-azure)**: Use managed identity tokens or AKS projected service account tokens.
-- **[Google Cloud](https://developers.openai.com/api/docs/guides/workload-identity-federation/google-cloud)**: Use metadata server identity tokens or GKE projected service account tokens.
-- **[Oracle Cloud Infrastructure](https://developers.openai.com/api/docs/guides/workload-identity-federation/oracle-cloud)**: Use instance principal tokens from an Oracle identity domain.
-- **[GitHub Actions](https://developers.openai.com/api/docs/guides/workload-identity-federation/github-actions)**: Use OIDC tokens in continuous integration workflows.
-- **[SPIFFE](https://developers.openai.com/api/docs/guides/workload-identity-federation/spiffe)**: Use SPIFFE JWT-SVIDs issued by SPIRE or a compatible provider.
-- **[Idira](https://developers.openai.com/api/docs/guides/workload-identity-federation/idira)**: Use SPIFFE JWT-SVIDs issued by Idira Secure Workload Access.
+  - **[X.509 certificates](https://developers.openai.com/api/docs/guides/workload-identity-federation/x509.md)**: Configure certificate-backed exchange for OpenAI API workloads.
+- **[Kubernetes](https://developers.openai.com/api/docs/guides/workload-identity-federation/kubernetes.md)**: Use projected service account tokens in self-managed clusters.
+- **[AWS](https://developers.openai.com/api/docs/guides/workload-identity-federation/aws.md)**: Use outbound identity federation or Amazon EKS projected tokens.
+- **[Microsoft Azure](https://developers.openai.com/api/docs/guides/workload-identity-federation/microsoft-azure.md)**: Use managed identity tokens or AKS projected service account tokens.
+- **[Google Cloud](https://developers.openai.com/api/docs/guides/workload-identity-federation/google-cloud.md)**: Use metadata server identity tokens or GKE projected service account tokens.
+- **[Oracle Cloud Infrastructure](https://developers.openai.com/api/docs/guides/workload-identity-federation/oracle-cloud.md)**: Use instance principal tokens from an Oracle identity domain.
+- **[GitHub Actions](https://developers.openai.com/api/docs/guides/workload-identity-federation/github-actions.md)**: Use OIDC tokens in continuous integration workflows.
+- **[SPIFFE](https://developers.openai.com/api/docs/guides/workload-identity-federation/spiffe.md)**: Use SPIFFE JWT-SVIDs issued by SPIRE or a compatible provider.
+- **[Idira](https://developers.openai.com/api/docs/guides/workload-identity-federation/idira.md)**: Use SPIFFE JWT-SVIDs issued by Idira Secure Workload Access.
 
 
 
@@ -106,13 +106,13 @@ An X.509 provider derives workload identity attributes from a client certificate
 Before creating the provider, configure and activate the trusted certificate
 that anchors your client certificate in [Organization Settings > Security >
 Mutual TLS](https://platform.openai.com/settings/organization/security/mtls).
-The [Mutual TLS guide](https://developers.openai.com/api/docs/guides/mutual-tls) explains permissions,
+The [Mutual TLS guide](https://developers.openai.com/api/docs/guides/mutual-tls.md) explains permissions,
 certificate requirements, activation scope, mTLS hosts, certificate-chain
 behavior, CEL filters, and rotation.
 
 Next, create the X.509 provider, derive one non-empty `openai.subject` value, and map that identity to a project service account with only the permissions the workload needs. The workload presents its certificate to the X.509 token endpoint to obtain a short-lived bearer token, then sends the bearer token and an accepted client certificate to the API mTLS endpoint.
 
-Follow the [X.509 certificate setup guide](https://developers.openai.com/api/docs/guides/workload-identity-federation/x509) for the complete dashboard and request flow.
+Follow the [X.509 certificate setup guide](https://developers.openai.com/api/docs/guides/workload-identity-federation/x509.md) for the complete dashboard and request flow.
 
 ### Configure an OIDC Workload Identity Provider
 
@@ -381,7 +381,7 @@ Codex workload identity federation is in beta and must be enabled for your
   Support](https://help.openai.com/en/articles/6614161-how-can-i-contact-support).
 
 The [federation rule
-reference](https://developers.openai.com/api/docs/guides/workload-identity-federation/federation-rules)
+reference](https://developers.openai.com/api/docs/guides/workload-identity-federation/federation-rules.md)
 explains how one rule can accept more than one external subject while mapping to one
 ChatGPT principal.
 
@@ -428,7 +428,7 @@ then run `codex login status` again.
 
 ## Related docs
 
-- [Codex federation rule reference](https://developers.openai.com/api/docs/guides/workload-identity-federation/federation-rules)
+- [Codex federation rule reference](https://developers.openai.com/api/docs/guides/workload-identity-federation/federation-rules.md)
 - [Workload identity token exchange reference](https://developers.openai.com/api/reference/workload-identity-federation)
 - [Codex authentication](https://developers.openai.com/codex/auth)
 - [Codex environment variables](https://developers.openai.com/codex/config-file/environment-variables)

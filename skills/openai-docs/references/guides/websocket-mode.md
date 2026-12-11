@@ -197,7 +197,7 @@ Clients can optionally warm up request state by sending `response.create` with `
 
 ## Continue with incremental inputs
 
-To add user instructions while a response is still running, use [Mid-turn steering](https://developers.openai.com/api/docs/guides/steering). Steering preserves completed work and includes the new instructions in a continuation. Use the following `response.create` pattern for ordinary between-turn continuation and tool results.
+To add user instructions while a response is still running, use [Mid-turn steering](https://developers.openai.com/api/docs/guides/steering.md). Steering preserves completed work and includes the new instructions in a continuation. Use the following `response.create` pattern for ordinary between-turn continuation and tool results.
 
 To continue a run, send another `response.create` with:
 
@@ -628,7 +628,7 @@ If a `previous_response_id` is not in the in-memory cache, behavior depends on w
 
 If a same-lane continuation returns a `4xx` or `5xx`, the service evicts the referenced `previous_response_id` from the connection-local cache. A cross-lane fork that returns an error preserves the shared parent so the source lane can continue.
 
-The default [`image.context_compression`](https://developers.openai.com/api/docs/guides/prompt-caching#switching-between-websocket-and-http-with-tool-images) setting (`auto`) can resolve differently over WebSocket and HTTP. If you replay the same tool images over HTTP for a custom summary, this can reduce prompt cache reuse. Check `response.image.context_compression` in the `response.completed` event. If present, pass that value (`enabled` or `disabled`) on the HTTP request when using the same model. The prompt cache is separate from the connection-local cache of response IDs.
+The default [`image.context_compression`](https://developers.openai.com/api/docs/guides/prompt-caching.md#switching-between-websocket-and-http-with-tool-images) setting (`auto`) can resolve differently over WebSocket and HTTP. If you replay the same tool images over HTTP for a custom summary, this can reduce prompt cache reuse. Check `response.image.context_compression` in the `response.completed` event. If present, pass that value (`enabled` or `disabled`) on the HTTP request when using the same model. The prompt cache is separate from the connection-local cache of response IDs.
 
 ## Compaction and creating new responses
 
@@ -642,7 +642,7 @@ When you enable server-side compaction (`context_management` with `compact_thres
 
 The standalone [`/responses/compact` endpoint](https://developers.openai.com/api/reference/resources/responses/methods/compact) returns a new compacted input window, not a response ID. After compaction, create a new response on your WebSocket connection using the compacted window as `input` (plus the next user/tool items).
 
-If the window contains tool images, check [`image.context_compression`](https://developers.openai.com/api/docs/guides/prompt-caching#switching-between-websocket-and-http-with-tool-images) on the WebSocket response. If it reports `enabled` or `disabled`, pass that value on the HTTP compact request when using the same model. This helps the compact request reuse the cached prefix of the original history. The compacted window can change the prefix for later requests.
+If the window contains tool images, check [`image.context_compression`](https://developers.openai.com/api/docs/guides/prompt-caching.md#switching-between-websocket-and-http-with-tool-images) on the WebSocket response. If it reports `enabled` or `disabled`, pass that value on the HTTP compact request when using the same model. This helps the compact request reuse the cached prefix of the original history. The compacted window can change the prefix for later requests.
 
 Start a new chain by omitting `previous_response_id` or setting it to `null`. Pass the compacted output as-is; do not prune the returned window.
 
@@ -1495,7 +1495,7 @@ When the server can associate an error with a named lane, the error event includ
 
 ## Related guides
 
-- [Conversation state](https://developers.openai.com/api/docs/guides/conversation-state)
-- [Streaming API responses](https://developers.openai.com/api/docs/guides/streaming-responses)
+- [Conversation state](https://developers.openai.com/api/docs/guides/conversation-state.md)
+- [Streaming API responses](https://developers.openai.com/api/docs/guides/streaming-responses.md)
 - [Responses streaming events reference](https://developers.openai.com/api/reference/resources/responses)
 - [Responses WebSocket events reference](https://developers.openai.com/api/reference/resources/responses/websocket-events)

@@ -6,8 +6,8 @@ Model outputs can change when you update your prompt or switch model snapshots. 
 
 
 
-  - **[Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices)**: Systematically measure performance.
-- **[Prompt engineering](https://developers.openai.com/api/docs/guides/text?api-mode=responses#prompt-engineering)**: Give context, instructions, and goals.
+  - **[Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices.md)**: Systematically measure performance.
+- **[Prompt engineering](https://developers.openai.com/api/docs/guides/text.md?api-mode=responses#prompt-engineering)**: Give context, instructions, and goals.
 
 
 
@@ -19,9 +19,9 @@ Model outputs can change when you update your prompt or switch model snapshots. 
 
 ## Build evals
 
-[Build and run evals with Promptfoo](https://developers.openai.com/api/docs/guides/promptfoo-codex) to establish a baseline before changing your prompts. Use test inputs like those you expect in production, and define assertions for the outputs you want.
+[Build and run evals with Promptfoo](https://developers.openai.com/api/docs/guides/promptfoo-codex.md) to establish a baseline before changing your prompts. Use test inputs like those you expect in production, and define assertions for the outputs you want.
 
-[Learn about evals](https://developers.openai.com/api/docs/guides/evaluation-best-practices)
+[Learn about evals](https://developers.openai.com/api/docs/guides/evaluation-best-practices.md)
 
 Run tests on your model outputs to ensure you're getting the right results.
 
@@ -29,13 +29,13 @@ Run tests on your model outputs to ensure you're getting the right results.
 
 ## Write effective prompts
 
-With evals in place, you can effectively iterate on [prompts](https://developers.openai.com/api/docs/guides/text). The prompt engineering process may be all you need in order to get great results for your use case. Different models may require different prompting techniques, but there are several best practices you can apply across the board to get better results.
+With evals in place, you can effectively iterate on [prompts](https://developers.openai.com/api/docs/guides/text.md). The prompt engineering process may be all you need in order to get great results for your use case. Different models may require different prompting techniques, but there are several best practices you can apply across the board to get better results.
 
 - **Include relevant context** - in your instructions, include text or image content that the model will need to generate a response from outside its training data. This could include data from private databases or current, up-to-the-minute information.
-- **Provide clear instructions** - your prompt should contain clear goals about what kind of output you want. Start with [`gpt-6.2-astra`](https://developers.openai.com/api/docs/models/gpt-6.2-astra) for new work, and use [reasoning model guidance](https://developers.openai.com/api/docs/guides/reasoning) to tune outcome-level instructions, reasoning effort, and verbosity.
+- **Provide clear instructions** - your prompt should contain clear goals about what kind of output you want. Start with [`gpt-6.2-astra`](https://developers.openai.com/api/docs/models/gpt-6.2-astra) for new work, and use [reasoning model guidance](https://developers.openai.com/api/docs/guides/reasoning.md) to tune outcome-level instructions, reasoning effort, and verbosity.
 - **Provide example outputs** - give the model a few examples of correct output for a given prompt (a process called few-shot learning). The model can extrapolate from these examples how it should respond for other prompts.
 
-[Learn about prompt engineering](https://developers.openai.com/api/docs/guides/text)
+[Learn about prompt engineering](https://developers.openai.com/api/docs/guides/text.md)
 
 Learn the basics of writing good prompts for the model.
 
@@ -44,13 +44,13 @@ Learn the basics of writing good prompts for the model.
 ## Fine-tune a model
 
 [Eligible existing
-  customers](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning)
+  customers](https://developers.openai.com/api/docs/deprecations.md#update-to-openais-self-serve-fine-tuning)
   can create new training jobs until December 15, 2026, provided the base model
   is still available. Inference ends when the base model shuts down.
 
 OpenAI models are already pre-trained to perform across a broad range of subjects and tasks. Fine-tuning lets you take an OpenAI base model, provide the kinds of inputs and outputs you expect in your application, and get a model that excels in the tasks you'll use it for.
 
-Fine-tuning can be a time-consuming process, but it can also enable a model to consistently format responses in a certain way or handle novel inputs. You can use fine-tuning with [prompt engineering](https://developers.openai.com/api/docs/guides/text) to realize a few more benefits over prompting alone:
+Fine-tuning can be a time-consuming process, but it can also enable a model to consistently format responses in a certain way or handle novel inputs. You can use fine-tuning with [prompt engineering](https://developers.openai.com/api/docs/guides/text.md) to realize a few more benefits over prompting alone:
 
 - You can provide more example inputs and outputs than could fit within the context window of a single request, enabling the model handle a wider variety of prompts.
 - You can use shorter prompts with fewer examples and context data, which saves on token costs at scale and can be lower latency.
@@ -76,7 +76,7 @@ These methods remain available to eligible customers during the wind-down.
 
 <tr>
 <td>
-[Supervised fine-tuning (SFT)](https://developers.openai.com/api/docs/guides/supervised-fine-tuning)
+[Supervised fine-tuning (SFT)](https://developers.openai.com/api/docs/guides/supervised-fine-tuning.md)
 </td>
 <td>
 Provide examples of correct responses to prompts to guide the model's behavior.
@@ -98,7 +98,7 @@ Often uses human-generated "ground truth" responses to show the model how it sho
 </tr>
 
 <tr>
-  <td>[Vision fine-tuning](https://developers.openai.com/api/docs/guides/vision-fine-tuning)</td>
+  <td>[Vision fine-tuning](https://developers.openai.com/api/docs/guides/vision-fine-tuning.md)</td>
   <td>
     Provide image inputs for supervised fine-tuning to improve the model's
     understanding of image inputs.
@@ -137,7 +137,7 @@ In the OpenAI platform, you can create fine-tuned models either in the [dashboar
 1. Create a fine-tuning job using one of the methods above, depending on your goals—this begins the fine-tuning training process
 1. Evaluate the results
 
-See the [supervised fine-tuning](https://developers.openai.com/api/docs/guides/supervised-fine-tuning) and [vision fine-tuning](https://developers.openai.com/api/docs/guides/vision-fine-tuning) guides for eligible projects.
+See the [supervised fine-tuning](https://developers.openai.com/api/docs/guides/supervised-fine-tuning.md) and [vision fine-tuning](https://developers.openai.com/api/docs/guides/vision-fine-tuning.md) guides for eligible projects.
 
 ## Learn from experts
 

@@ -16,7 +16,7 @@ X.509 workload identity federation uses the same active mTLS trust anchors.
   The certificate exchange returns a short-lived bearer token, and later API
   calls still send that bearer token plus an accepted API mTLS certificate. See
   [Configure workload identity federation with X.509
-  certificates](https://developers.openai.com/api/docs/guides/workload-identity-federation/x509).
+  certificates](https://developers.openai.com/api/docs/guides/workload-identity-federation/x509.md).
 
 ## Before you configure mTLS
 
@@ -29,7 +29,7 @@ Any API organization can manage mTLS through normal role-based access control
 
 The organization owner role includes these permissions, but you can grant them
 through a custom role. For more information, see [Manage permissions in the
-OpenAI platform](https://developers.openai.com/api/docs/guides/rbac).
+OpenAI platform](https://developers.openai.com/api/docs/guides/rbac.md).
 
 Prepare:
 
@@ -235,7 +235,7 @@ it.
 - OpenAI does not fetch AIA intermediates and does not perform CRL or OCSP
   checks.
 - Private Link is not compatible with mTLS. See [Private
-  Link](https://developers.openai.com/api/docs/guides/private-link) when you need a private Azure network
+  Link](https://developers.openai.com/api/docs/guides/private-link.md) when you need a private Azure network
   path instead.
 - The supported API mTLS hosts are `mtls.api.openai.com`,
   `mtls-us.api.openai.com`, and `mtls-eu.api.openai.com`. Do not assume every
@@ -243,4 +243,4 @@ it.
 - X.509 workload identity federation does not return a refresh token and does
   not use DPoP, a `cnf` claim, or a certificate-bound bearer token. See
   [Configure workload identity federation with X.509
-  certificates](https://developers.openai.com/api/docs/guides/workload-identity-federation/x509).
+  certificates](https://developers.openai.com/api/docs/guides/workload-identity-federation/x509.md).

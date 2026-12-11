@@ -22,8 +22,8 @@ In the Responses API, `input_file` processing depends on the file type:
 
 Use these related tools when they better match your task:
 
-- Use [File Search](https://developers.openai.com/api/docs/guides/tools-file-search) for retrieval over large files instead of passing them directly as `input_file`.
-- Use [Hosted Shell](https://developers.openai.com/api/docs/guides/tools-shell#hosted-shell-quickstart) for spreadsheet-heavy tasks that need detailed analysis, such as aggregations, joins, charting, or custom calculations.
+- Use [File Search](https://developers.openai.com/api/docs/guides/tools-file-search.md) for retrieval over large files instead of passing them directly as `input_file`.
+- Use [Hosted Shell](https://developers.openai.com/api/docs/guides/tools-shell.md#hosted-shell-quickstart) for spreadsheet-heavy tasks that need detailed analysis, such as aggregations, joins, charting, or custom calculations.
 
 ## Non-PDF image and chart limitations
 
@@ -840,7 +840,7 @@ curl "https://api.openai.com/v1/responses" \
 
 Keep these constraints in mind when you use file inputs:
 
-- **Token usage:** PDF parsing includes both extracted text and page images in context, which can increase token usage. In the Responses API, set `detail` to `auto` (the default), `low`, or `high` to control the amount of visual detail for PDF page images. Before deploying at scale, review pricing and token implications. [More on pricing](https://developers.openai.com/api/docs/pricing).
+- **Token usage:** PDF parsing includes both extracted text and page images in context, which can increase token usage. In the Responses API, set `detail` to `auto` (the default), `low`, or `high` to control the amount of visual detail for PDF page images. Before deploying at scale, review pricing and token implications. [More on pricing](https://developers.openai.com/api/docs/pricing.md).
 - **File size limits:** A single request can include more than one file, but each file must be under 50 MB. The combined limit across all files in the request is 50 MB.
 - PDF parsing with text and page images requires a [model that accepts image inputs](https://developers.openai.com/api/docs/models).
 - **File upload purpose:** You can upload files with any supported [purpose](https://developers.openai.com/api/reference/resources/files/methods/create#files-create-purpose), but use `user_data` for files you plan to pass as model inputs.
@@ -885,7 +885,7 @@ Check out the API reference for more options.
 
 
 
-  [Use File Search for large corpora](https://developers.openai.com/api/docs/guides/tools-file-search)
+  [Use File Search for large corpora](https://developers.openai.com/api/docs/guides/tools-file-search.md)
 
 Use retrieval over chunked files when you need scalable search instead of sending whole files in a single context window.
 
@@ -895,6 +895,6 @@ Use retrieval over chunked files when you need scalable search instead of sendin
 
 
 
-  [Use Hosted Shell for deep spreadsheet analysis](https://developers.openai.com/api/docs/guides/tools-shell#hosted-shell-quickstart)
+  [Use Hosted Shell for deep spreadsheet analysis](https://developers.openai.com/api/docs/guides/tools-shell.md#hosted-shell-quickstart)
 
 Use Hosted Shell for advanced spreadsheet workflows such as joins, aggregations, and charting.

@@ -18,7 +18,7 @@
 
 Connect your Model Context Protocol (MCP) server to ChatGPT as a plugin. ChatGPT supports both read and write tools from your server.
 
-Only connect to MCP servers you trust. An untrusted server may access or steal information shared through app use, or trick ChatGPT into using tools in unintended ways, including changing or deleting data. Review [prompt injections and other risks](https://developers.openai.com/api/docs/mcp) before connecting a server.
+Only connect to MCP servers you trust. An untrusted server may access or steal information shared through app use, or trick ChatGPT into using tools in unintended ways, including changing or deleting data. Review [prompt injections and other risks](https://developers.openai.com/api/docs/mcp.md) before connecting a server.
 
 ## How to use
 
@@ -26,7 +26,7 @@ Only connect to MCP servers you trust. An untrusted server may access or steal i
 - **Add an MCP server as a plugin:**
   1. Go to [ChatGPT Plugins](https://chatgpt.com/plugins).
   2. Select the plus button, then **Add custom MCP server**.
-  3. Enter a name and, optionally, a description. Under **Connection**, enter your **Server URL**, or select **Tunnel** for a [Secure MCP Tunnel](https://developers.openai.com/api/docs/guides/secure-mcp-tunnels).
+  3. Enter a name and, optionally, a description. Under **Connection**, enter your **Server URL**, or select **Tunnel** for a [Secure MCP Tunnel](https://developers.openai.com/api/docs/guides/secure-mcp-tunnels.md).
   4. Configure authentication for your server.
   5. Review the risk warning and select **I understand and want to continue**.
   6. Select **Create as a plugin**.
@@ -45,7 +45,7 @@ Only connect to MCP servers you trust. An untrusted server may access or steal i
   - Specify input shape and sequencing: "First call `Repo.read_file` with `{ path: "…" }`. Then call `Repo.write_file` with the modified content. Do not call other tools."
   - If multiple apps overlap, state preferences up front (for example, "Use `CompanyDB` for authoritative data; use other sources only if `CompanyDB` returns no results").
   - Custom MCP servers do not require `search`/`fetch` tools. Any tools your app exposes (including write actions) are available, subject to confirmation settings.
-  - See more guidance in [Using tools](https://developers.openai.com/api/docs/guides/tools) and [Prompting](https://developers.openai.com/api/docs/guides/prompting).
+  - See more guidance in [Using tools](https://developers.openai.com/api/docs/guides/tools.md) and [Prompting](https://developers.openai.com/api/docs/guides/prompting.md).
   - Improve tool selection with better tool descriptions: In your MCP server, write action-oriented tool names and descriptions that include "Use this when…" guidance, note disallowed/edge cases, and add parameter descriptions (and enums) to help the model choose the right tool among similar ones and avoid built-in tools when inappropriate.
   - Add server instructions for cross-tool guidance: Use the MCP [`instructions` field](https://modelcontextprotocol.io/specification/2025-06-18/basic/lifecycle#initialization) for server-wide guidance such as required tool sequences, shared rate limits, or relationships between tools. Keep the first 512 characters self-contained.
 

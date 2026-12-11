@@ -3,8 +3,8 @@
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
 Voice activity detection (VAD) is a feature available in the Realtime API allowing to automatically detect when the user has started or stopped speaking.
-It is enabled by default in [speech-to-speech](https://developers.openai.com/api/docs/guides/realtime-conversations) Realtime sessions, but is optional and can be turned off.
-In [transcription](https://developers.openai.com/api/docs/guides/realtime-transcription) Realtime sessions, turn detection support depends on the transcription model. Models that support VAD default to `server_vad`, while `gpt-live-transcribe` and `gpt-realtime-whisper` require turn detection to be omitted or set to `null`. Send `input_audio_buffer.commit` to finish each audio turn with these models.
+It is enabled by default in [speech-to-speech](https://developers.openai.com/api/docs/guides/realtime-conversations.md) Realtime sessions, but is optional and can be turned off.
+In [transcription](https://developers.openai.com/api/docs/guides/realtime-transcription.md) Realtime sessions, turn detection support depends on the transcription model. Models that support VAD default to `server_vad`, while `gpt-live-transcribe` and `gpt-realtime-whisper` require turn detection to be omitted or set to `null`. Send `input_audio_buffer.commit` to finish each audio turn with these models.
 
 ## Overview
 

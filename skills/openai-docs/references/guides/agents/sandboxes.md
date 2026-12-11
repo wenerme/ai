@@ -13,7 +13,7 @@ inspect and change.
 
 Sandbox agents are available in the TypeScript and Python Agents SDKs.
 
-This guide covers sandboxes in the Agents SDK, where your application runs the harness. For an OpenAI-managed harness, use [Agents API: Connect a sandbox](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted).
+This guide covers sandboxes in the Agents SDK, where your application runs the harness. For an OpenAI-managed harness, use [Agents API: Connect a sandbox](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted.md).
 
 Use sandboxes when the agent needs to manipulate files, run commands, mount a
 data room, produce artifacts, expose a service, or continue stateful work
@@ -80,7 +80,7 @@ call the [Responses API](https://developers.openai.com/api/reference/responses/o
 basic Agents SDK runtime without a sandbox.
 
 If shell access is only one occasional tool, start with the hosted shell tool in
-[Using tools](https://developers.openai.com/api/docs/guides/tools#usage-in-the-agents-sdk). Use sandbox
+[Using tools](https://developers.openai.com/api/docs/guides/tools.md#usage-in-the-agents-sdk). Use sandbox
 agents when workspace isolation, sandbox provider choice, or resumable
 filesystem state is part of the product design.
 

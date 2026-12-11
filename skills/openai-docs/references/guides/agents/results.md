@@ -52,16 +52,16 @@ Once you know which result surfaces matter, continue with the guide that explain
 
 
 
-  [Running agents](https://developers.openai.com/api/docs/guides/agents/running-agents)
+  [Running agents](https://developers.openai.com/api/docs/guides/agents/running-agents.md)
 
 Connect result handling back to the runtime loop and continuation strategy.
 
 
-  [Guardrails and human review](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals)
+  [Guardrails and human review](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals.md)
 
 See how paused runs return interruptions and resumable state.
 
 
-  [Integrations and observability](https://developers.openai.com/api/docs/guides/agents/integrations-observability)
+  [Integrations and observability](https://developers.openai.com/api/docs/guides/agents/integrations-observability.md)
 
 Use traces when you need to inspect the richer workflow record.

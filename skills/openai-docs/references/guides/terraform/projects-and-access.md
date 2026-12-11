@@ -14,7 +14,7 @@ After completing the main workflow, you will have a repeatable configuration tha
 
 ## Before you begin
 
-Complete the [Terraform provider setup](https://developers.openai.com/api/docs/guides/terraform) and export an Admin API key as `OPENAI_ADMIN_KEY`. You also need the ID of an existing organization user and the permission identifiers approved for the application. Use a test organization when evaluating the workflow.
+Complete the [Terraform provider setup](https://developers.openai.com/api/docs/guides/terraform.md) and export an Admin API key as `OPENAI_ADMIN_KEY`. You also need the ID of an existing organization user and the permission identifiers approved for the application. Use a test organization when evaluating the workflow.
 
 Destroying an `openai_project` archives the project instead of permanently deleting it. You can't restore an archived project.
 
@@ -104,7 +104,7 @@ resource "openai_group_user" "application_developer" {
 }
 ```
 
-The `user_id` can identify an existing organization user or service account. To add a service account, use `openai_project_service_account.application.id` as the `user_id`. See [Service accounts](https://developers.openai.com/api/docs/guides/terraform/service-accounts) for group-based service-account access, authentication, and credential-lifecycle requirements.
+The `user_id` can identify an existing organization user or service account. To add a service account, use `openai_project_service_account.application.id` as the `user_id`. See [Service accounts](https://developers.openai.com/api/docs/guides/terraform/service-accounts.md) for group-based service-account access, authentication, and credential-lifecycle requirements.
 
 Use direct role assignments when group-based access isn't appropriate:
 
@@ -175,7 +175,7 @@ Terraform can remove only assignments recorded in its state. To remove an
   import-and-destroy workflow, remove the assignment through an approved
   dashboard or Administration API process.
 
-See [Import and reconciliation](https://developers.openai.com/api/docs/guides/terraform/import-and-reconcile) for import formats and a safe adoption sequence.
+See [Import and reconciliation](https://developers.openai.com/api/docs/guides/terraform/import-and-reconcile.md) for import formats and a safe adoption sequence.
 
 ## Run the complete example
 
@@ -272,4 +272,4 @@ terraform apply tfplan
 
 The first plan should contain five resources to add. After the apply, the user inherits the custom project role through the group, and `terraform output` prints the project, group, and project-role IDs. Run `terraform plan` again to confirm that the configuration produces no further changes.
 
-To add more human users, repeat the group membership pattern with a unique Terraform resource name for each user. To configure a nonhuman identity, see [Service accounts](https://developers.openai.com/api/docs/guides/terraform/service-accounts). Use [Model, tool, and data controls](https://developers.openai.com/api/docs/guides/terraform/project-controls) and [Rate limits and spend](https://developers.openai.com/api/docs/guides/terraform/rate-limits-and-spend) to add project guardrails.
+To add more human users, repeat the group membership pattern with a unique Terraform resource name for each user. To configure a nonhuman identity, see [Service accounts](https://developers.openai.com/api/docs/guides/terraform/service-accounts.md). Use [Model, tool, and data controls](https://developers.openai.com/api/docs/guides/terraform/project-controls.md) and [Rate limits and spend](https://developers.openai.com/api/docs/guides/terraform/rate-limits-and-spend.md) to add project guardrails.

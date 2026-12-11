@@ -1827,6 +1827,10 @@ the message turn.
 
   {% /details %}
 
+  **languageCode**: `string`
+
+  Optional. Represents the [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language code of the detected language for this audio segment (e.g. "en", "es"). Populated automatically in `VERBATIM` transcription mode.
+
   {% /details %}
 
   {% details %}
@@ -3154,7 +3158,7 @@ A request to create an ephemeral authentication token.
   {% summary %}
   **translationConfig**: `TranslationConfig`
 
-  Optional. Config for translation.
+  Optional. Config for real-time speech-to-speech translation. Supported only by the Live API (`BidiGenerateContent` / `BidiGenerateContentConstrained` over WebSockets) with Live Translate models such as `gemini-4-live-translate`. Not supported by unary `generateContent`, `streamGenerateContent`, or the Batch API.
 
   {% /summary %}
 
@@ -3262,7 +3266,7 @@ A request to create an ephemeral authentication token.
 
   **prefixPaddingMs**: `integer`
 
-  Optional. The required duration of detected speech before start-of-speech is committed. The lower this value, the more sensitive the start-of-speech detection is and shorter speech can be recognized. However, this also increases the probability of false positives.
+  Optional. The duration of audio in milliseconds to include before speech is detected. This look-back ensures the model captures the full onset of speech, including the first syllable, which may start before voice activity detection triggers. A smaller value may cause the beginning of words to be clipped.
 
   {% details %}
   {% summary %}

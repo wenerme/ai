@@ -9,7 +9,7 @@ size while preserving state needed for subsequent turns.
 
 Compaction helps you balance quality, cost, and latency as conversations grow.
 For guidance on preserving reasoning when changing conversation history, see
-[Keep the prefix unchanged](https://developers.openai.com/api/docs/guides/keep-prefix-unchanged).
+[Keep the prefix unchanged](https://developers.openai.com/api/docs/guides/keep-prefix-unchanged.md).
 
 ## Server-side compaction
 
@@ -49,7 +49,7 @@ necessary context to continue the conversation. If you use
 
 ### Developer-added tools
 
-A developer can [add tools mid-conversation](https://developers.openai.com/api/docs/guides/prompt-caching#manage-tools-with-append-only-updates)
+A developer can [add tools mid-conversation](https://developers.openai.com/api/docs/guides/prompt-caching.md#manage-tools-with-append-only-updates)
 with an `additional_tools` input item. Automatic compaction saves these
 declarations in order inside the encrypted `compaction` item. For example, if
 you added a function named `lookup_ticket`, the model can call it as soon as
@@ -732,7 +732,7 @@ endpoint returns a new compacted context window you can pass to your next
 `/responses` call.
 
 If the window contains tool images, the default
-[`image.context_compression`](https://developers.openai.com/api/docs/guides/prompt-caching#switching-between-websocket-and-http-with-tool-images)
+[`image.context_compression`](https://developers.openai.com/api/docs/guides/prompt-caching.md#switching-between-websocket-and-http-with-tool-images)
 setting (`auto`) can resolve differently over WebSocket and HTTP. If the earlier
 response reports `enabled` or `disabled`, pass that value on the compact request
 when using the same model. This helps the compact request reuse the cached
@@ -756,7 +756,7 @@ These unions include retained input messages, output items, and compaction
 records. Update typed collections to use the broader union. To preserve raw
 fields on unrecognized items, pass `compacted.deep_to_h.fetch(:output)` as
 `input` on the next request. See the [Ruby SDK migration
-guide](https://developers.openai.com/api/docs/guides/ruby-sdk-migration).
+guide](https://developers.openai.com/api/docs/guides/ruby-sdk-migration.md).
 
 ### User journey for standalone compaction
 

@@ -103,7 +103,11 @@ Try a different search term, or clear your filters.
 
 [**Cloudflare Network Firewall** Protect your enterprise network with advanced firewall-as-a-service protection](https://developers.cloudflare.com/cloudflare-network-firewall/)
 
+[**Cloudflare Oblivious HTTP Suite** Build privacy-preserving applications with Cloudflare OHTTP Relay or Cloudflare OHTTP Gateway](https://developers.cloudflare.com/ohttp/)
+
 [C**Cloudflare Observability** Find Cloudflare documentation for logs, traces, analytics, alerts, telemetry export, and dashboards](https://developers.cloudflare.com/observability/)
+
+[**Cloudflare OHTTP Gateway** Decrypt IP-blinded OHTTP requests to your Cloudflare zone](https://developers.cloudflare.com/ohttp-gateway/)
 
 [**Cloudflare OHTTP Relay** Implement the Oblivious HTTP IETF standard to improve client privacy](https://developers.cloudflare.com/ohttp-relay/)
 

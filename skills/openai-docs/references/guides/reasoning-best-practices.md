@@ -10,7 +10,7 @@ This guide covers:
 1. When to use our reasoning models
 1. How to prompt reasoning models effectively
 
-Read more about [reasoning models](https://developers.openai.com/api/docs/guides/reasoning) and how they work.
+Read more about [reasoning models](https://developers.openai.com/api/docs/guides/reasoning.md) and how they work.
 
 ## Reasoning models vs. GPT models
 
@@ -47,7 +47,7 @@ _Our GPT-4o and GPT-4o mini models triage order details with customer informatio
 
 Here are a few patterns of successful usage that we’ve observed from customers and internally at OpenAI. This isn't a comprehensive review of all possible use cases but, rather, some practical guidance for testing our o-series models.
 
-[Ready to use a reasoning model? Skip to the quickstart →](https://developers.openai.com/api/docs/guides/reasoning)
+[Ready to use a reasoning model? Skip to the quickstart →](https://developers.openai.com/api/docs/guides/reasoning.md)
 
 ### 1. Navigating ambiguous tasks
 
@@ -127,7 +127,7 @@ We’ve also seen reasoning models do well in benchmarking and evaluating other 
 
 ## How to prompt reasoning models effectively
 
-These models perform best with straightforward prompts. Some prompt engineering techniques, like instructing the model to "think step by step," may not enhance performance (and can sometimes hinder it). See best practices below, or [get started with prompt examples](https://developers.openai.com/api/docs/guides/reasoning#advice-on-prompting).
+These models perform best with straightforward prompts. Some prompt engineering techniques, like instructing the model to "think step by step," may not enhance performance (and can sometimes hinder it). See best practices below, or [get started with prompt examples](https://developers.openai.com/api/docs/guides/reasoning.md#advice-on-prompting).
 
 - **Developer messages are the new system messages**: Starting with `o1-2024-12-17`, reasoning models support developer messages rather than system messages, to align with the chain of command behavior described in the [model spec](https://cdn.openai.com/spec/model-spec-2024-05-08.html#follow-the-chain-of-command).
 - **Keep prompts simple and direct**: The models excel at understanding and responding to brief, clear instructions.
@@ -151,7 +151,7 @@ If you’re using the Chat Completions API, reasoning items are never included i
 For more inspiration, visit the [OpenAI Cookbook](https://developers.openai.com/cookbook), which contains example code and links to third-party resources, or learn more about our models and reasoning capabilities:
 
 - [Meet the models](https://developers.openai.com/api/docs/models)
-- [Reasoning guide](https://developers.openai.com/api/docs/guides/reasoning)
+- [Reasoning guide](https://developers.openai.com/api/docs/guides/reasoning.md)
 - [How to use reasoning for validation](https://developers.openai.com/cookbook/examples/o1/using_reasoning_for_data_validation)
 - [Video course: Reasoning with o1](https://www.deeplearning.ai/short-courses/reasoning-with-o1/)
 - [Papers on advanced prompting to improve reasoning](https://developers.openai.com/cookbook/articles/related_resources#papers-on-advanced-prompting-to-improve-reasoning)

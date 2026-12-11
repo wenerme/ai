@@ -191,7 +191,7 @@ curl --no-buffer --fail-with-body https://api.openai.com/v1/agents/sessions \
 ```
 
 
-With `environment.type: "none"`, include the initial `input` in the create request. Setting `stream: true` also streams the first turn. See [Session events and items](https://developers.openai.com/api/docs/guides/agents-api/sessions/events) for stream handling and recovery.
+With `environment.type: "none"`, include the initial `input` in the create request. Setting `stream: true` also streams the first turn. See [Session events and items](https://developers.openai.com/api/docs/guides/agents-api/sessions/events.md) for stream handling and recovery.
 
 ### Request a model for each subagent
 
@@ -209,7 +209,7 @@ To disable delegation, omit `multi_agent`, or set `enabled` to `false` and omit 
 
 ## Use an environment
 
-When agents need files or command execution, [add an environment](https://developers.openai.com/api/docs/guides/agents-api/architecture). The coordinator and subagents share its filesystem. Creating a subagent does not create another environment.
+When agents need files or command execution, [add an environment](https://developers.openai.com/api/docs/guides/agents-api/architecture.md). The coordinator and subagents share its filesystem. Creating a subagent does not create another environment.
 
 This example creates a session for work in your own environment:
 
@@ -332,15 +332,15 @@ curl https://api.openai.com/v1/agents/sessions \
 ```
 
 
-Store the returned session and environment IDs in your application. [Connect the environment](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted), then [send input](https://developers.openai.com/api/docs/guides/agents-api/sessions#send-input) to start work.
+Store the returned session and environment IDs in your application. [Connect the environment](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted.md), then [send input](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#send-input) to start work.
 
 ### Tools available to subagents
 
-Subagents inherit configured MCP tools, their credentials and allowed tools, and web search settings. They can also use the environment's files and command-line tools. Subagents do not support [function tools](https://developers.openai.com/api/docs/guides/agents-api/tools/functions).
+Subagents inherit configured MCP tools, their credentials and allowed tools, and web search settings. They can also use the environment's files and command-line tools. Subagents do not support [function tools](https://developers.openai.com/api/docs/guides/agents-api/tools/functions.md).
 
 ## Observe delegation
 
-The [session event stream](https://developers.openai.com/api/docs/guides/agents-api/sessions/events) reports subagent activity:
+The [session event stream](https://developers.openai.com/api/docs/guides/agents-api/sessions/events.md) reports subagent activity:
 
 - `agent.session.subagent.created` provides the new subagent's ID.
 - `agent.session.turn.item.added` and `agent.session.turn.item.done` report coordination actions. Their item types include `create_subagent_call`, `send_subagent_input_call`, `wait_for_subagents_call`, and `interrupt_subagent_call`.
@@ -355,7 +355,7 @@ Coordination items can omit message content. An `agent_message` item contains in
 
 
 
-Read the main agent's response for the combined result. Use [saved items and turns](https://developers.openai.com/api/docs/guides/agents-api/sessions/events#fetch-items-and-turns) to inspect prior work, including each subagent's history.
+Read the main agent's response for the combined result. Use [saved items and turns](https://developers.openai.com/api/docs/guides/agents-api/sessions/events.md#fetch-items-and-turns) to inspect prior work, including each subagent's history.
 
 ### Attribute commands
 

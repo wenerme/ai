@@ -10,7 +10,7 @@ The Alerts page also includes default alerts for spend and API key expiration. R
 
 Open [Alerts in your organization settings](https://platform.openai.com/settings/organization/alerts), or select a project and open its Alerts settings. Choose the organization or project that should own the rule before creating it.
 
-Viewing custom rules requires `organization.read` or `project.read` for the selected scope. Creating and editing them requires the corresponding `organization.write` or `project.write` permission. Following investigation links into Usage also requires access to usage data. See [Permissions](https://developers.openai.com/api/docs/guides/rbac) to configure access. Default spend and key expiration settings have their own permissions.
+Viewing custom rules requires `organization.read` or `project.read` for the selected scope. Creating and editing them requires the corresponding `organization.write` or `project.write` permission. Following investigation links into Usage also requires access to usage data. See [Permissions](https://developers.openai.com/api/docs/guides/rbac.md) to configure access. Default spend and key expiration settings have their own permissions.
 
 Your organization's [alert allowance](#availability-and-limits) determines how many custom rules you can create and whether you can use webhooks. Start with email if webhook delivery isn't available.
 
@@ -41,7 +41,7 @@ Organization-owner notifications are enabled, and project alerts also notify pro
 
 If you need a different monthly limit or another threshold, use the scope's Limits settings. Editing spend alerts requires permission to manage spend limits in that scope.
 
-A spend alert sends a notification. It doesn't stop API requests. See [Spend alerts](https://developers.openai.com/api/docs/guides/spend-limits#spend-alerts) and [Choose a spend control](https://developers.openai.com/api/docs/guides/spend-limits#choose-a-spend-control) for the distinction between notifications and hard spend limits. To automate spend thresholds, use the existing [Admin API](https://developers.openai.com/api/docs/guides/admin-apis#manage-spend-limit-alerts) or [Terraform](https://developers.openai.com/api/docs/guides/terraform/rate-limits-and-spend#configure-a-project-spend-alert) workflows.
+A spend alert sends a notification. It doesn't stop API requests. See [Spend alerts](https://developers.openai.com/api/docs/guides/spend-limits.md#spend-alerts) and [Choose a spend control](https://developers.openai.com/api/docs/guides/spend-limits.md#choose-a-spend-control) for the distinction between notifications and hard spend limits. To automate spend thresholds, use the existing [Admin API](https://developers.openai.com/api/docs/guides/admin-apis.md#manage-spend-limit-alerts) or [Terraform](https://developers.openai.com/api/docs/guides/terraform/rate-limits-and-spend.md#configure-a-project-spend-alert) workflows.
 
 ### API key expiration
 
@@ -54,7 +54,7 @@ Expiration reminders help you replace keys before their expiration dates. To con
 
 You need permission to update the organization or project to change these settings. Reminders only apply to keys with expiration dates.
 
-When a reminder arrives, create a replacement key, update the old key's consumers, verify that they use the replacement, and revoke the old key. See [API key expiration and rotation](https://developers.openai.com/api/docs/guides/production-best-practices#api-keys) and [API keys and service accounts](https://developers.openai.com/api/docs/guides/api-keys) for the full lifecycle.
+When a reminder arrives, create a replacement key, update the old key's consumers, verify that they use the replacement, and revoke the old key. See [API key expiration and rotation](https://developers.openai.com/api/docs/guides/production-best-practices.md#api-keys) and [API keys and service accounts](https://developers.openai.com/api/docs/guides/api-keys.md) for the full lifecycle.
 
 ## Create a custom alert
 
@@ -107,19 +107,19 @@ Choose the HTTP error codes to monitor. Each selected code is evaluated separate
 
 For example, among 1,000 matching requests, 60 HTTP 500 responses produce a 6% HTTP 500 rate. Another 40 HTTP 503 responses produce a separate 4% HTTP 503 rate. With a 5% threshold, the HTTP 500 group breaches the threshold and the HTTP 503 group doesn't.
 
-The selected rolling window must contain at least 100 matching requests. Use [Error codes](https://developers.openai.com/api/docs/guides/error-codes) and the affected requests to investigate the failure.
+The selected rolling window must contain at least 100 matching requests. Use [Error codes](https://developers.openai.com/api/docs/guides/error-codes.md) and the affected requests to investigate the failure.
 
 ### Prompt cache hit rate
 
 This metric measures the share of input tokens served from the cache. It isn't the percentage of requests with a cache hit. Larger prompts therefore contribute more to the rate than smaller prompts.
 
-The 15-minute window requires at least 100 matching requests and 1,000 input tokens with usable cache measurements. Review [Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching) for cache behavior, and use [Prompt cache diagnostics](https://developers.openai.com/api/docs/guides/prompt-caching/diagnostics) to investigate individual requests on supported models and APIs.
+The 15-minute window requires at least 100 matching requests and 1,000 input tokens with usable cache measurements. Review [Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching.md) for cache behavior, and use [Prompt cache diagnostics](https://developers.openai.com/api/docs/guides/prompt-caching/diagnostics.md) to investigate individual requests on supported models and APIs.
 
 ### Approaching rate limit
 
 Choose requests per minute (RPM) or tokens per minute (TPM), a utilization threshold, and the number of consecutive breaching minutes. For example, 90% TPM utilization for 10 consecutive minutes detects sustained pressure on a token limit.
 
-The measurement uses the peak utilization of the enforced bucket during each minute. A bucket can be shared by multiple models, so its utilization can include traffic from models other than the selected model. Select organization-level monitoring for an organization quota or project monitoring for project quotas. See [Rate limits](https://developers.openai.com/api/docs/guides/rate-limits) for shared limits and mitigation options.
+The measurement uses the peak utilization of the enforced bucket during each minute. A bucket can be shared by multiple models, so its utilization can include traffic from models other than the selected model. Select organization-level monitoring for an organization quota or project monitoring for project quotas. See [Rate limits](https://developers.openai.com/api/docs/guides/rate-limits.md) for shared limits and mitigation options.
 
 This alert uses observed rate limit data rather than a minimum request count. Missing observations break the consecutive-minute sequence. Approaching rate limit alerts are not supported for dedicated models.
 
@@ -147,7 +147,7 @@ Open the alert's history to review the affected traffic, measured value, thresho
 
 Match the project, model, service tier, status code, and time window when comparing an alert with Usage. A daily chart or a combined metric may not reflect the group and rolling window that triggered an alert.
 
-For prompt cache alerts, start with aggregate cache usage for the affected traffic. Then use [Prompt cache diagnostics](https://developers.openai.com/api/docs/guides/prompt-caching/diagnostics) to compare individual requests and [Fix a cache miss](https://developers.openai.com/api/docs/guides/prompt-caching/diagnostics#fix-a-cache-miss) to investigate prompt prefixes, traffic changes, and cache usage. Follow that guide's API and model requirements. An aggregate alert doesn't include the response IDs needed for a request comparison.
+For prompt cache alerts, start with aggregate cache usage for the affected traffic. Then use [Prompt cache diagnostics](https://developers.openai.com/api/docs/guides/prompt-caching/diagnostics.md) to compare individual requests and [Fix a cache miss](https://developers.openai.com/api/docs/guides/prompt-caching/diagnostics.md#fix-a-cache-miss) to investigate prompt prefixes, traffic changes, and cache usage. Follow that guide's API and model requirements. An aggregate alert doesn't include the response IDs needed for a request comparison.
 
 ## Manage custom rules
 
@@ -173,7 +173,7 @@ Build your workflow around the rule's returned ID and version:
 
 When listing rules, pass the returned `next` cursor as `page` to continue. A page can contain no rules and still have a continuation cursor. Continue until there is no next page.
 
-These operations manage custom health rules. Use the separate [spend alert APIs](https://developers.openai.com/api/docs/guides/admin-apis#manage-spend-limit-alerts) for spend thresholds, and configure [key expiration reminders](#api-key-expiration) in Alerts settings.
+These operations manage custom health rules. Use the separate [spend alert APIs](https://developers.openai.com/api/docs/guides/admin-apis.md#manage-spend-limit-alerts) for spend thresholds, and configure [key expiration reminders](#api-key-expiration) in Alerts settings.
 
 ## Receive webhook notifications
 
@@ -197,7 +197,7 @@ Webhook subscriptions apply to events in that scope. They don't create an exclus
 
 ### Verify and accept the webhook
 
-Follow the [Webhooks guide](https://developers.openai.com/api/docs/guides/webhooks#verifying-webhook-signatures) to verify the signature against the raw request body. Store the signing secret on your server. Persist the event before returning an HTTP 2xx response, then process it in a background worker. Use the `webhook-id` header to deduplicate retried deliveries. See [webhook delivery behavior](https://developers.openai.com/api/docs/guides/webhooks#handling-webhook-requests-on-a-server) for retries and response requirements.
+Follow the [Webhooks guide](https://developers.openai.com/api/docs/guides/webhooks.md#verifying-webhook-signatures) to verify the signature against the raw request body. Store the signing secret on your server. Persist the event before returning an HTTP 2xx response, then process it in a background worker. Use the `webhook-id` header to deduplicate retried deliveries. See [webhook delivery behavior](https://developers.openai.com/api/docs/guides/webhooks.md#handling-webhook-requests-on-a-server) for retries and response requirements.
 
 A triggered event has this structure:
 
@@ -219,7 +219,7 @@ Use `data.id` to [retrieve the notification](#retrieve-the-notification). The to
 
 ### Retrieve the notification
 
-Create an [organization Admin API key](https://developers.openai.com/api/docs/guides/admin-apis#use-an-admin-api-key-with-the-sdk) for the notification's organization. **Both organization-owned and project-owned notifications require an organization Admin API key.** An ordinary project API key or the webhook signing secret can't authorize this request. Keep the Admin API key and signing secret in separate server-side secret settings.
+Create an [organization Admin API key](https://developers.openai.com/api/docs/guides/admin-apis.md#use-an-admin-api-key-with-the-sdk) for the notification's organization. **Both organization-owned and project-owned notifications require an organization Admin API key.** An ordinary project API key or the webhook signing secret can't authorize this request. Keep the Admin API key and signing secret in separate server-side secret settings.
 
 Retrieve the notification identified by `data.id` using the path that matches the rule's ownership:
 

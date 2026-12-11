@@ -4,14 +4,14 @@
 
 An OpenAI-hosted sandbox gives your agent a Linux workspace with Python, Node.js,
 and command-line tools. OpenAI provisions and connects it; your application supplies
-the task and retrieves the results. Choose a [self-hosted sandbox](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted)
+the task and retrieves the results. Choose a [self-hosted sandbox](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted.md)
 when you need your own image, compute, or private network.
 
 For tasks that interact with websites through a browser, see
-[Computer use](https://developers.openai.com/api/docs/guides/agents-api/tools/computer-use).
+[Computer use](https://developers.openai.com/api/docs/guides/agents-api/tools/computer-use.md).
 
 To prepare the workspace before creating a session, see
-[Pre-warm sandboxes](https://developers.openai.com/api/docs/guides/agents-api/environments/prewarmed).
+[Pre-warm sandboxes](https://developers.openai.com/api/docs/guides/agents-api/environments/prewarmed.md).
 
 ## Configure the sandbox
 
@@ -28,7 +28,7 @@ template.
 Use these settings to make dependencies and inputs available in the sandbox:
 
 - `packages`: Install Python, system, or global `npm` packages with `python`, `system`, or `npm` lists. Pin versions when needed, such as `pandas==2.2.3`.
-- `files`: [Supply input files](https://developers.openai.com/api/docs/guides/agents-api/environments/files#upload-files) by Files API ID or inline base64 content.
+- `files`: [Supply input files](https://developers.openai.com/api/docs/guides/agents-api/environments/files.md#upload-files) by Files API ID or inline base64 content.
 
 ### Run setup commands
 
@@ -45,7 +45,7 @@ prevents the agent from starting.
 Use `env` to set string-valued environment variables. Agent-generated code can
 read these values.
 
-For secrets, use [vault credentials](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults#use-vault-secrets-for-api-requests-from-a-sandbox)
+For secrets, use [vault credentials](https://developers.openai.com/api/docs/guides/agents-api/tools/vaults.md#use-vault-secrets-for-api-requests-from-a-sandbox)
 to keep the real values outside the sandbox. Runtime-reserved names, including
 `PATH`, `CODEX_*`, and `OPENAI_API_KEY`, are rejected.
 
@@ -86,17 +86,17 @@ This setting applies only to OpenAI-hosted sandboxes.
 Restricted mode accepts 1–100 exact host names, such as `api.example.com`.
 Do not include wildcards, protocols, paths, or ports. Subdomains and redirect
 destinations need their own entries. Hosted stdio MCP servers currently require
-`enabled` access; see [stdio MCP requirements](https://developers.openai.com/api/docs/guides/agents-api/tools/mcp#start-a-server-over-stdio).
+`enabled` access; see [stdio MCP requirements](https://developers.openai.com/api/docs/guides/agents-api/tools/mcp.md#start-a-server-over-stdio).
 
 ### Add skills and plugins
 
 Use `skills`, `plugins`, and `capability_directories` to add
-[skills](https://developers.openai.com/api/docs/guides/tools-skills#agents-api) and
-[plugins](https://developers.openai.com/api/docs/guides/agents-api/tools/plugins).
+[skills](https://developers.openai.com/api/docs/guides/tools-skills.md#agents-api) and
+[plugins](https://developers.openai.com/api/docs/guides/agents-api/tools/plugins.md).
 
 ### Reuse configuration across sessions
 
-Set `environment_template_id` to [reuse saved configuration](https://developers.openai.com/api/docs/guides/agents-api/tools/plugins#reuse-a-hosted-plugin-setup).
+Set `environment_template_id` to [reuse saved configuration](https://developers.openai.com/api/docs/guides/agents-api/tools/plugins.md#reuse-a-hosted-plugin-setup).
 Omitted settings inherit the template. Network overrides cannot broaden its policy.
 Templates save configuration, not a running workspace.
 
@@ -120,7 +120,7 @@ sandbox exists. Files under `/workspace/outputs` are published as immutable
 artifacts when a turn completes; those copies remain downloadable after the
 sandbox expires.
 
-Use [Files and artifacts](https://developers.openai.com/api/docs/guides/agents-api/environments/files) for uploads,
+Use [Files and artifacts](https://developers.openai.com/api/docs/guides/agents-api/environments/files.md) for uploads,
 path rules, live file operations, downloads, and limits. Save outputs you need
 before deleting the session.
 
@@ -136,8 +136,8 @@ the number of attempts. Closing an event stream does not cancel the task.
 
 ## Pricing
 
-OpenAI-hosted sandboxes use standard [container rates](https://developers.openai.com/api/docs/pricing#built-in-tools).
-Model usage is billed separately at the selected model's [API rates](https://developers.openai.com/api/docs/pricing).
+OpenAI-hosted sandboxes use standard [container rates](https://developers.openai.com/api/docs/pricing.md#built-in-tools).
+Model usage is billed separately at the selected model's [API rates](https://developers.openai.com/api/docs/pricing.md).
 
 ## Example: Create a report
 
@@ -145,13 +145,13 @@ Give the agent a CSV containing `10`, `20`, and `30`. It runs Python to calculat
 the sum and writes `/workspace/outputs/summary.json`.
 
 Set `OPENAI_API_KEY` in your application terminal using the
-[quickstart prerequisites](https://developers.openai.com/api/docs/guides/agents-api/quickstart#prerequisites).
+[quickstart prerequisites](https://developers.openai.com/api/docs/guides/agents-api/quickstart.md#prerequisites).
 Keep this key outside the sandbox. Use a version of your
-[OpenAI SDK](https://developers.openai.com/api/docs/libraries) that includes the beta Agents API.
+[OpenAI SDK](https://developers.openai.com/api/docs/libraries.md) that includes the beta Agents API.
 
 Create summary.json
 
-```javascript
+```typescript
 import OpenAI from "openai";
 import { agentFileDestination } from "openai/helpers/beta/agents/filesystem";
 
@@ -351,22 +351,45 @@ end
 ```
 
 ```bash
-curl --no-buffer --fail-with-body https://api.openai.com/v1/agents/sessions \\\n  -H "OpenAI-Beta: agents=v1" \\\n  -H "Authorization: Bearer $OPENAI_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d \'{\n  "agent": {\n    "model": "gpt-6-astra"\n  },\n  "environment": {\n    "type": "openai_hosted",\n    "network": {\n      "access": "disabled"\n    },\n    "files": [\n      {\n        "type": "inline",\n        "path": "/workspace/amounts.csv",\n        "data": "YW1vdW50CjEwCjIwCjMwCg=="\n      }\n    ]\n  },\n  "input": "Use Python to sum the amount column in /workspace/amounts.csv. Write a JSON object with the total to /workspace/outputs/summary.json, then read it back to verify it.",\n  "stream": true\n}\'
+curl --no-buffer --fail-with-body https://api.openai.com/v1/agents/sessions \
+  -H "OpenAI-Beta: agents=v1" \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "agent": {
+    "model": "gpt-6-astra"
+  },
+  "environment": {
+    "type": "openai_hosted",
+    "network": {
+      "access": "disabled"
+    },
+    "files": [
+      {
+        "type": "inline",
+        "path": "/workspace/amounts.csv",
+        "data": "YW1vdW50CjEwCjIwCjMwCg=="
+      }
+    ]
+  },
+  "input": "Use Python to sum the amount column in /workspace/amounts.csv. Write a JSON object with the total to /workspace/outputs/summary.json, then read it back to verify it.",
+  "stream": true
+}'
 ```
 
 
 The base64 value in `files` contains the CSV input. The code prints session events.
 Save `session.id` from `agent.session.created`. After `agent.session.turn.completed`,
-[list the artifacts](https://developers.openai.com/api/docs/guides/agents-api/environments/files#list-artifacts), find `summary.json`,
-and [download it](https://developers.openai.com/api/docs/guides/agents-api/environments/files#download-an-artifact). Its contents should be:
+[list the artifacts](https://developers.openai.com/api/docs/guides/agents-api/environments/files.md#list-artifacts), find `summary.json`,
+and [download it](https://developers.openai.com/api/docs/guides/agents-api/environments/files.md#download-an-artifact). Its contents should be:
 
 ```json
 { "total": 60 }
 ```
 
 A completed turn does not guarantee every tool succeeded. If the task fails or the
-stream ends before completion, [inspect the saved session items](https://developers.openai.com/api/docs/guides/agents-api/sessions#retrieve-session-items).
-[Delete the session](https://developers.openai.com/api/docs/guides/agents-api/quickstart#4-clean-up) when you're done.
+stream ends before completion, [inspect the saved session items](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#retrieve-session-items).
+[Delete the session](https://developers.openai.com/api/docs/guides/agents-api/quickstart.md#4-clean-up) when you're done.
 
 ## Troubleshooting
 

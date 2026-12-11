@@ -15,7 +15,7 @@ The [Image API](https://developers.openai.com/api/reference/resources/images) pr
 
 ### Responses API
 
-The [Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create#responses-create-tools) allows you to generate images as part of conversations or multi-step flows. It supports image generation as a [built-in tool](https://developers.openai.com/api/docs/guides/tools?api-mode=responses), and accepts image inputs and outputs within context.
+The [Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create#responses-create-tools) allows you to generate images as part of conversations or multi-step flows. It supports image generation as a [built-in tool](https://developers.openai.com/api/docs/guides/tools.md?api-mode=responses), and accepts image inputs and outputs within context.
 
 Compared to the Image API, it adds:
 
@@ -42,7 +42,7 @@ To ensure these models are used responsibly, you may need to complete the [API
 
 ### GPT-Image-2.6
 
-GPT-Image-2.6 includes [Sunburst](https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst) for detailed visual work and [Flare](https://developers.openai.com/api/docs/models/gpt-image-2.6-flare) for fast iteration. Both models support complexity control, markup-guided edits, SVG output, and animated GIF output through the Image API. Explore [Sunburst examples and their generation settings](https://developers.openai.com/api/docs/guides/image-generation?gallery=open).
+GPT-Image-2.6 includes [Sunburst](https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst) for detailed visual work and [Flare](https://developers.openai.com/api/docs/models/gpt-image-2.6-flare) for fast iteration. Both models support complexity control, markup-guided edits, SVG output, and animated GIF output through the Image API. Explore [Sunburst examples and their generation settings](https://developers.openai.com/api/docs/guides/image-generation.md?gallery=open).
 
 #### Set image complexity
 
@@ -117,7 +117,7 @@ when available.
 
 ## Generate Images
 
-You can use the [image generation endpoint](https://developers.openai.com/api/reference/resources/images) to create images based on text prompts, or the [image generation tool](https://developers.openai.com/api/docs/guides/tools?api-mode=responses) in the Responses API to generate images as part of a conversation.
+You can use the [image generation endpoint](https://developers.openai.com/api/reference/resources/images) to create images based on text prompts, or the [image generation tool](https://developers.openai.com/api/docs/guides/tools.md?api-mode=responses) in the Responses API to generate images as part of a conversation.
 
 To learn more about customizing the output (size, quality, format, compression), refer to the [customize image output](#customize-image-output) section below.
 
@@ -458,7 +458,7 @@ File.binwrite("otter.png", Base64.strict_decode64(encoded_image))
 
 ### Multi-turn image generation
 
-With the Responses API, you can build multi-turn conversations involving image generation either by providing image generation calls outputs within context (you can also just use the image ID), or by using the [`previous_response_id` parameter](https://developers.openai.com/api/docs/guides/conversation-state?api-mode=responses#openai-apis-for-conversation-state).
+With the Responses API, you can build multi-turn conversations involving image generation either by providing image generation calls outputs within context (you can also just use the image ID), or by using the [`previous_response_id` parameter](https://developers.openai.com/api/docs/guides/conversation-state.md?api-mode=responses#openai-apis-for-conversation-state).
 This lets you iterate on images across multiple turns—refining prompts, applying new instructions, and evolving the visual output as the conversation progresses.
 
 With the Responses API image generation tool, supported tool models can choose whether to generate a new image or edit one already in the conversation. The optional `action` parameter controls this behavior: keep `action: "auto"` to let the model decide, set `action: "generate"` to always create a new image, or set `action: "edit"` to force editing when an image is in context.
@@ -3741,7 +3741,7 @@ For image generation using GPT Image models, you can control moderation strictne
 
 ### Handling blocked requests and other errors
 
-Handle image generation failures the same way you handle other API errors: check the HTTP status or SDK exception type, log the request ID, and refer to the [error codes guide](https://developers.openai.com/api/docs/guides/error-codes) for authentication, quota, rate-limit, and server failures. Retry transient rate-limit and server failures with backoff. Don't automatically retry quota errors or image generation user errors that require changing the request.
+Handle image generation failures the same way you handle other API errors: check the HTTP status or SDK exception type, log the request ID, and refer to the [error codes guide](https://developers.openai.com/api/docs/guides/error-codes.md) for authentication, quota, rate-limit, and server failures. Retry transient rate-limit and server failures with backoff. Don't automatically retry quota errors or image generation user errors that require changing the request.
 
 Some image generation failures are user-correctable and may return `error.type = "image_generation_user_error"`. Don't automatically retry these errors without modifying the prompt or input images. For programmatic handling, use `error.code` as the stable discriminator.
 
@@ -4084,7 +4084,7 @@ When using image generation in the Responses API, `gpt-5` and newer models shoul
 
 Image output costs $30 per million billable tokens. Use the [calculator](#calculating-costs) to estimate the output cost for one image.
 
-See [image generation pricing](https://developers.openai.com/api/docs/pricing#image-generation) for text and image rates per million tokens.
+See [image generation pricing](https://developers.openai.com/api/docs/pricing.md#image-generation) for text and image rates per million tokens.
 
 Markup-guided edits use the same token rates as other edits, with no extra fee. For SVG output, you pay the image model’s rate for the reference image and the authoring model’s rate for the tokens it uses to produce the SVG. The total depends on how many tokens each model uses.
 
@@ -4092,7 +4092,7 @@ Markup-guided edits use the same token rates as other edits, with no extra fee. 
 
 Responses API requests include the mainline model's token usage in addition to image generation costs.
 
-Both GPT-Image-2.5 models use the same token rates: $8 per million image input tokens, $2 per million cached image input tokens, $30 per million image output tokens, $5 per million text input tokens, and $1.25 per million cached text input tokens. See [pricing](https://developers.openai.com/api/docs/pricing#image-generation).
+Both GPT-Image-2.5 models use the same token rates: $8 per million image input tokens, $2 per million cached image input tokens, $30 per million image output tokens, $5 per million text input tokens, and $1.25 per million cached text input tokens. See [pricing](https://developers.openai.com/api/docs/pricing.md#image-generation).
 
 Use the response's `usage` to measure token consumption for your prompts, sizes, and quality settings. Equal token rates don't mean equal cost per image: token consumption can differ by model and quality setting. For older-model pricing examples, see [Earlier GPT Image models](#earlier-gpt-image-models).
 
@@ -4221,7 +4221,7 @@ The `input_fidelity` parameter controls how strongly a model preserves details f
 Because `gpt-image-2` always processes image inputs at high fidelity, image
   input tokens can be higher for edit requests that include reference images. To
   understand the cost implications, refer to the [vision
-  costs](https://developers.openai.com/api/docs/guides/images-vision?api-mode=responses#calculating-costs)
+  costs](https://developers.openai.com/api/docs/guides/images-vision.md?api-mode=responses#calculating-costs)
   section.
 
 </details>
@@ -4239,10 +4239,10 @@ GPT Image models prior to `gpt-image-2` have shut down. For historical compariso
 | Medium  | 1056 tokens        | 1584 tokens          | 1568 tokens           |
 | High    | 4160 tokens        | 6240 tokens          | 6208 tokens           |
 
-Note that you will also need to account for [input tokens](https://developers.openai.com/api/docs/guides/images-vision?api-mode=responses#calculating-costs): text tokens for the prompt and image tokens for the input images if editing images.
+Note that you will also need to account for [input tokens](https://developers.openai.com/api/docs/guides/images-vision.md?api-mode=responses#calculating-costs): text tokens for the prompt and image tokens for the input images if editing images.
 Because `gpt-image-2` always processes image inputs at high fidelity, edit requests that include reference images can use more input tokens.
 
-Refer to the [pricing page](https://developers.openai.com/api/docs/pricing#image-generation) for current
+Refer to the [pricing page](https://developers.openai.com/api/docs/pricing.md#image-generation) for current
 text and image token prices, and use the [Calculating costs](#calculating-costs)
 section to estimate image output costs.
 
@@ -4258,7 +4258,7 @@ The final cost is the sum of:
 costs with those of `gpt-image-1` at three shared sizes.
 
 `gpt-image-1` was shut down on October 23, 2026. Its prices below are retained
-for historical comparisons. See the [deprecation notice](https://developers.openai.com/api/docs/deprecations#2026-04-22-legacy-gpt-model-snapshots)
+for historical comparisons. See the [deprecation notice](https://developers.openai.com/api/docs/deprecations.md#2026-04-22-legacy-gpt-model-snapshots)
 for replacement models.
 
 A larger non-square resolution can sometimes produce fewer output tokens than

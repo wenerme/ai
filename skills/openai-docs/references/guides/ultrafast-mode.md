@@ -6,7 +6,7 @@ Ultrafast mode is the fastest service tier in the OpenAI API. It supports GPT-6.
 
 To use Ultrafast in ChatGPT Work or Codex, [choose a speed in the composer](https://learn.chatgpt.com/docs/agent-configuration/speed#choose-a-speed-in-the-composer).
 
-We strongly recommend [WebSockets](https://developers.openai.com/api/docs/guides/websocket-mode), especially for agentic applications that make many tool calls in quick succession. Without a persistent connection, network overhead can reduce the latency gains.
+We strongly recommend [WebSockets](https://developers.openai.com/api/docs/guides/websocket-mode.md), especially for agentic applications that make many tool calls in quick succession. Without a persistent connection, network overhead can reduce the latency gains.
 
 Ultrafast mode for GPT-6 Astra and GPT-6.1 Sol is available to all API users.
   Ultrafast has separate rate limits from Standard and Fast modes. Check your
@@ -17,7 +17,7 @@ Ultrafast mode for GPT-6 Astra and GPT-6.1 Sol is available to all API users.
 
 Set `model` to `gpt-6.2-astra`, `gpt-6.2-sol`, `gpt-6-astra`, or `gpt-6.1-sol`. Set `service_tier` to `ultrafast` in each `response.create` event.
 
-Install your language's SDK and WebSocket dependencies as described in [Connect and create responses](https://developers.openai.com/api/docs/guides/websocket-mode#connect-and-create-responses). Set `OPENAI_API_KEY` in your environment before running the example.
+Install your language's SDK and WebSocket dependencies as described in [Connect and create responses](https://developers.openai.com/api/docs/guides/websocket-mode.md#connect-and-create-responses). Set `OPENAI_API_KEY` in your environment before running the example.
 
 Use Ultrafast across turns on one WebSocket
 
@@ -262,7 +262,7 @@ end
 ```
 
 
-The examples send two requests over the same connection and print each response. The Go, Java, and Ruby examples wait for the complete response before printing it. The second request sends the new prompt and passes the first response's ID as `previous_response_id`. Reuse the connection for later turns and tool results. See [Continue with incremental inputs](https://developers.openai.com/api/docs/guides/websocket-mode#continue-with-incremental-inputs).
+The examples send two requests over the same connection and print each response. The Go, Java, and Ruby examples wait for the complete response before printing it. The second request sends the new prompt and passes the first response's ID as `previous_response_id`. Reuse the connection for later turns and tool results. See [Continue with incremental inputs](https://developers.openai.com/api/docs/guides/websocket-mode.md#continue-with-incremental-inputs).
 
 ## HTTP alternative
 
@@ -415,7 +415,7 @@ curl https://api.openai.com/v1/responses \
 ```
 
 
-This example waits for the complete response. To display output as it arrives, enable [streaming](https://developers.openai.com/api/docs/guides/streaming-responses?api-mode=responses).
+This example waits for the complete response. To display output as it arrives, enable [streaming](https://developers.openai.com/api/docs/guides/streaming-responses.md?api-mode=responses).
 
 ## Availability
 
@@ -437,8 +437,8 @@ GPT-6 Astra has the following default Ultrafast token rate limits:
 | Launch         | 1,000,000               |
 | Grow           | 5,000,000               |
 
-See the [Ultrafast pricing table](https://developers.openai.com/api/docs/pricing?latest-pricing=ultrafast) for input, cached input, cache write, and output prices.
+See the [Ultrafast pricing table](https://developers.openai.com/api/docs/pricing.md?latest-pricing=ultrafast) for input, cached input, cache write, and output prices.
 
-Ultrafast data residency for GPT-6.2 Astra and GPT-6.2 Sol is limited to the US. See the [Data residency guide](https://developers.openai.com/api/docs/guides/data-residency#which-models-and-features-are-eligible-for-data-residency) for other service tiers.
+Ultrafast data residency for GPT-6.2 Astra and GPT-6.2 Sol is limited to the US. See the [Data residency guide](https://developers.openai.com/api/docs/guides/data-residency.md#which-models-and-features-are-eligible-for-data-residency) for other service tiers.
 
 Ultrafast mode for GPT-6.1 Sol supports US and EU data residency and global processing. GPT-6 Astra Ultrafast supports US data residency and global processing only.

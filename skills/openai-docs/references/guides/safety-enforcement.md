@@ -25,7 +25,7 @@ The steps in this guide use a warning to illustrate the workflow. You can use th
 
 Each event contains a case ID. Use it with `GET /v1/safety/cases/{id}` to retrieve the safety identifier, notice type, case creation timestamp, and available policy reason.
 
-These organization-level notifications are separate from project-level [misalignment alerts](https://developers.openai.com/api/docs/guides/safety-checks/misalignment-monitoring#receive-project-safety-alerts). Retrieving a case does not change or reverse the enforcement.
+These organization-level notifications are separate from project-level [misalignment alerts](https://developers.openai.com/api/docs/guides/safety-checks/misalignment-monitoring.md#receive-project-safety-alerts). Retrieving a case does not change or reverse the enforcement.
 
 ## Integrate with your application
 
@@ -33,7 +33,7 @@ Start by configuring an organization-level webhook and a key for case lookups. T
 
 ### Configure your webhook and receive events
 
-Use a stable [safety identifier](https://developers.openai.com/api/docs/guides/safety-best-practices#implement-safety-identifiers) for each user, and keep your application's mapping from that identifier to the user. Avoid including personal information in the identifier.
+Use a stable [safety identifier](https://developers.openai.com/api/docs/guides/safety-best-practices.md#implement-safety-identifiers) for each user, and keep your application's mapping from that identifier to the user. Avoid including personal information in the identifier.
 
 Create an organization-level webhook endpoint in your [organization webhook settings](https://platform.openai.com/settings/organization/webhooks) and subscribe to `safety.warning_issued` and `safety.deactivation_issued`.
 
@@ -51,7 +51,7 @@ A warning notification has the following structure:
 }
 ```
 
-For general webhook best practices, see the [Webhooks guide](https://developers.openai.com/api/docs/guides/webhooks).
+For general webhook best practices, see the [Webhooks guide](https://developers.openai.com/api/docs/guides/webhooks.md).
 
 The event's `id` identifies the webhook event. Its `data.id` identifies the safety case to retrieve.
 

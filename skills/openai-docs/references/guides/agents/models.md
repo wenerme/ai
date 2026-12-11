@@ -74,7 +74,7 @@ if __name__ == "__main__":
 ```
 
 
-For most new SDK workflows, start with [`gpt-6.2-astra`](https://developers.openai.com/api/docs/models/gpt-6.2-astra) and move to a smaller variant only when latency or cost matters enough to justify it. Use the platform-wide [Model guidance](https://developers.openai.com/api/docs/guides/latest-model) page for current model-selection advice.
+For most new SDK workflows, start with [`gpt-6.2-astra`](https://developers.openai.com/api/docs/models/gpt-6.2-astra) and move to a smaller variant only when latency or cost matters enough to justify it. Use the platform-wide [Model guidance](https://developers.openai.com/api/docs/guides/latest-model.md) page for current model-selection advice.
 
 ## Choose the simplest default strategy
 
@@ -98,7 +98,7 @@ If your team cares about the exact default, don't rely on the SDK fallback. Set 
 Two distinctions matter:
 
 - The Responses WebSocket transport still uses the normal text-and-tools agent loop. It's separate from the voice session path.
-- Live audio sessions over WebRTC or WebSocket are for low-latency voice or image interactions. Use [Voice agents](https://developers.openai.com/api/docs/guides/voice-agents) and the [live audio API guide](https://developers.openai.com/api/docs/guides/realtime) for that path.
+- Live audio sessions over WebRTC or WebSocket are for low-latency voice or image interactions. Use [Voice agents](https://developers.openai.com/api/docs/guides/voice-agents.md) and the [live audio API guide](https://developers.openai.com/api/docs/guides/realtime.md) for that path.
 
 Exact provider configuration, provider lifecycle management, and transport helper APIs remain language-specific material. Keep those details in the SDK docs instead of duplicating them here.
 
@@ -117,11 +117,11 @@ Once the runtime contract is clear, continue with the guide that matches the res
 
 
 
-  [Agent definitions](https://developers.openai.com/api/docs/guides/agents/define-agents)
+  [Agent definitions](https://developers.openai.com/api/docs/guides/agents/define-agents.md)
 
 Keep model choices aligned with the responsibilities of each specialist.
 
 
-  [Running agents](https://developers.openai.com/api/docs/guides/agents/running-agents)
+  [Running agents](https://developers.openai.com/api/docs/guides/agents/running-agents.md)
 
 See how transport and model choices affect the runtime loop.

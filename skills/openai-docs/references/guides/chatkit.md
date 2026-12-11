@@ -6,20 +6,20 @@ ChatKit provides an embeddable chat UI for your agent. It supports file attachme
 
 ## Overview
 
-Run ChatKit on your own infrastructure with the [custom server integration](https://developers.openai.com/api/docs/guides/custom-chatkit). Use the ChatKit Python SDK to connect it to a server-side agent, including one built with the [Agents SDK](https://developers.openai.com/api/docs/guides/agents).
+Run ChatKit on your own infrastructure with the [custom server integration](https://developers.openai.com/api/docs/guides/custom-chatkit.md). Use the ChatKit Python SDK to connect it to a server-side agent, including one built with the [Agents SDK](https://developers.openai.com/api/docs/guides/agents.md).
 
 Agent Builder shut down on November 30, 2026. ChatKit remains available. If
   your ChatKit app uses an Agent Builder workflow ID, see [Migrate from Agent
-  Builder](https://developers.openai.com/api/docs/guides/agent-builder/migrate-from-agent-builder) and move
-  the app to a [custom server integration](https://developers.openai.com/api/docs/guides/custom-chatkit).
+  Builder](https://developers.openai.com/api/docs/guides/agent-builder/migrate-from-agent-builder.md) and move
+  the app to a [custom server integration](https://developers.openai.com/api/docs/guides/custom-chatkit.md).
 
 ## Get started with ChatKit
 
-- **[Custom server integration](https://developers.openai.com/api/docs/guides/custom-chatkit)**: Use any server and the ChatKit SDKs to build your own custom ChatKit user experience
+- **[Custom server integration](https://developers.openai.com/api/docs/guides/custom-chatkit.md)**: Use any server and the ChatKit SDKs to build your own custom ChatKit user experience
 
 ## Embed ChatKit in your frontend
 
-Use the [custom server integration](https://developers.openai.com/api/docs/guides/custom-chatkit) to connect the ChatKit UI to your backend. Authenticate each user on your server and restrict access to their threads and files.
+Use the [custom server integration](https://developers.openai.com/api/docs/guides/custom-chatkit.md) to connect the ChatKit UI to your backend. Authenticate each user on your server and restrict access to their threads and files.
 
 1. In your project directory, install the ChatKit React bindings:
 
@@ -49,7 +49,7 @@ To try a complete integration, follow the [customer support quickstart](https://
 
 ## Customize ChatKit
 
-See the [custom theming](https://developers.openai.com/api/docs/guides/chatkit-themes), [widgets](https://developers.openai.com/api/docs/guides/chatkit-widgets), and [actions](https://developers.openai.com/api/docs/guides/chatkit-actions) docs to learn more about how ChatKit works. Or explore the following resources to test your chat, iterate on prompts, and add widgets and tools.
+See the [custom theming](https://developers.openai.com/api/docs/guides/chatkit-themes.md), [widgets](https://developers.openai.com/api/docs/guides/chatkit-widgets.md), and [actions](https://developers.openai.com/api/docs/guides/chatkit-actions.md) docs to learn more about how ChatKit works. Or explore the following resources to test your chat, iterate on prompts, and add widgets and tools.
 
 ### Build your implementation
 
@@ -100,7 +100,7 @@ See working examples of ChatKit and get inspired.
 
 ## Next steps
 
-Use [workflow evaluations](https://developers.openai.com/api/docs/guides/agent-evals) to test your agent before deploying changes.
+Use [workflow evaluations](https://developers.openai.com/api/docs/guides/agent-evals.md) to test your agent before deploying changes.
 
 ## Migrate an existing hosted integration
 
@@ -109,7 +109,7 @@ If you previously used Agent Builder, look for a workflow ID in your server's se
 <details>
 <summary>Historical examples of an Agent Builder integration</summary>
 
-Use these examples only to locate the hosted session dependency in existing code. The Java example used the Maven dependency `com.openai:openai-java:4.105.0`. The Go example used the module installed with `go get github.com/openai/openai-go/v3@v3.106.0`.
+Use these examples only to locate the hosted session dependency in existing code. The Java example used the Maven dependency `com.openai:openai-java:4.119.0`. The Go example used the module installed with `go get github.com/openai/openai-go/v3@v3.111.0`.
 
 Legacy server request with an Agent Builder workflow ID
 

@@ -6,7 +6,7 @@ Use OpenAI moderation models to detect harmful content in text and images. You c
 
 The `omni-moderation-latest` model accepts text and image inputs. It doesn't classify audio. The moderation endpoint is free to use, and image files can be up to 20 MB.
 
-**Child safety:** Never submit known child sexual abuse material (CSAM). Do not send suspected CSAM to `omni-moderation-latest`. Approved organizations can use the [OpenAI CSAM Image Classifier](https://developers.openai.com/api/docs/guides/csam-classifier) to check images for potential CSAM. See our [CSAM guidance](https://developers.openai.com/api/docs/guides/csam-guidance) for prevention, detection, and reporting practices.
+**Child safety:** Never submit known child sexual abuse material (CSAM). Do not send suspected CSAM to `omni-moderation-latest`. Approved organizations can use the [OpenAI CSAM Image Classifier](https://developers.openai.com/api/docs/guides/csam-classifier.md) to check images for potential CSAM. See our [CSAM guidance](https://developers.openai.com/api/docs/guides/csam-guidance.md) for prevention, detection, and reporting practices.
 
 ## Choose a moderation workflow
 
@@ -17,13 +17,15 @@ The `omni-moderation-latest` model accepts text and image inputs. It doesn't cla
 | [Understand moderation results](#understand-moderation-results) | Your application needs to interpret flags, categories, scores, or applied input types.                       |
 | [Review supported categories](#review-supported-categories)     | Your application needs to know which harm categories apply to text, images, or both.                         |
 
+**[Try the moderation lesson](https://developers.openai.com/api/training/security-and-guardrails/1-model-protections--moderation)** in the Security and Guardrails training. Adjust the review threshold to see which messages your app would hold for review.
+
 ## Moderate generated content
 
 When your application needs generated text and moderation scores together, pass a top-level `moderation` object in the generation request. The API returns moderation scores for the model input and generated output without a separate moderation request.
 
 The model still generates normally. Review the moderation results before you show the output to a user or take downstream actions.
 
-The Responses and Chat Completions APIs don't support `omni-moderation-csam-latest` for inline moderation. See the [CSAM classifier guide](https://developers.openai.com/api/docs/guides/csam-classifier) for a standalone image request.
+The Responses and Chat Completions APIs don't support `omni-moderation-csam-latest` for inline moderation. See the [CSAM classifier guide](https://developers.openai.com/api/docs/guides/csam-classifier.md) for a standalone image request.
 
 
 
@@ -220,7 +222,7 @@ If you stream a generated response, moderation scores arrive after the full gene
 
 ## Classify standalone inputs
 
-Use the [moderation endpoint](https://developers.openai.com/api/reference/resources/moderations) to classify text or image inputs without generating a model response. The tabs below show how to use the [OpenAI libraries](https://developers.openai.com/api/docs/libraries) and the [`omni-moderation-latest` model](https://developers.openai.com/api/docs/models#moderation):
+Use the [moderation endpoint](https://developers.openai.com/api/reference/resources/moderations) to classify text or image inputs without generating a model response. The tabs below show how to use the [OpenAI libraries](https://developers.openai.com/api/docs/libraries.md) and the [`omni-moderation-latest` model](https://developers.openai.com/api/docs/models#moderation):
 
 
 

@@ -43,11 +43,11 @@ Both input and output tokens count toward these quantities. For example, if your
 
 To see how many tokens are used by an API call, check the `usage` field in the API response (for example, `response['usage']['total_tokens']`).
 
-Chat models use additional tokens for message formatting, so counting the text alone doesn't give the full input token count. For Responses API requests, use the [input token counting API](https://developers.openai.com/api/docs/guides/token-counting) to count tokens before creating a response.
+Chat models use additional tokens for message formatting, so counting the text alone doesn't give the full input token count. For Responses API requests, use the [input token counting API](https://developers.openai.com/api/docs/guides/token-counting.md) to count tokens before creating a response.
 
 
 
-The examples below use `gpt-3.5-turbo-0613`, which was [retired on September 13, 2024](https://developers.openai.com/api/docs/deprecations#2023-11-06-chat-model-updates).
+The examples below use `gpt-3.5-turbo-0613`, which was [retired on September 13, 2024](https://developers.openai.com/api/docs/deprecations.md#2023-11-06-chat-model-updates).
 
 This local counter applies only to text messages for that historical snapshot. Message formatting varies by model.
 

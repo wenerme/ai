@@ -1914,6 +1914,6 @@ There are {max_concurrent_subagents + 1} available concurrency slots, meaning th
 
 ## Related guides
 
-- [Function calling](https://developers.openai.com/api/docs/guides/function-calling)
-- [WebSocket mode](https://developers.openai.com/api/docs/guides/websocket-mode)
-- [Compaction](https://developers.openai.com/api/docs/guides/compaction)
+- [Function calling](https://developers.openai.com/api/docs/guides/function-calling.md)
+- [WebSocket mode](https://developers.openai.com/api/docs/guides/websocket-mode.md)
+- [Compaction](https://developers.openai.com/api/docs/guides/compaction.md)

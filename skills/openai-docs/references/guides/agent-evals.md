@@ -6,7 +6,7 @@ Use traces to diagnose failures in individual runs. Turn those failures into rep
 
 ## Inspect a trace
 
-Use [tracing with the Agents SDK](https://developers.openai.com/api/docs/guides/agents/integrations-observability#tracing) to record model calls, tool calls, guardrails, and handoffs. When a run fails, check where the behavior diverged from what you expected. For example, check whether the agent called the right tool, passed the right arguments, or requested approval before taking an action.
+Use [tracing with the Agents SDK](https://developers.openai.com/api/docs/guides/agents/integrations-observability.md#tracing) to record model calls, tool calls, guardrails, and handoffs. When a run fails, check where the behavior diverged from what you expected. For example, check whether the agent called the right tool, passed the right arguments, or requested approval before taking an action.
 
 ## Build a repeatable evaluation
 
@@ -14,4 +14,4 @@ Use [tracing with the Agents SDK](https://developers.openai.com/api/docs/guides/
 1. Define checks for the final response and for important intermediate actions, such as a tool call or handoff.
 1. Run the same cases before and after a change. Inspect the traces for regressions to identify which step needs attention.
 
-[Get started with Promptfoo](https://developers.openai.com/api/docs/guides/promptfoo-codex) to set up test cases and assertions. For more on designing evaluation criteria and test sets, see the [evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices).
+[Get started with Promptfoo](https://developers.openai.com/api/docs/guides/promptfoo-codex.md) to set up test cases and assertions. For more on designing evaluation criteria and test sets, see the [evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices.md).

@@ -22,7 +22,7 @@ Secure MCP Tunnel keeps the MCP server private while giving supported OpenAI pro
 - Your MCP server runs on a private network, on-premises, on a developer machine, or behind existing access controls.
 - You want ChatGPT, Codex, the Responses API, or another supported OpenAI surface to use that server without making the MCP server public.
 - Your network allows the host running `tunnel-client` to make outbound HTTPS requests to `api.openai.com:443` by default, or `mtls.api.openai.com:443` when control-plane mTLS is configured, and reach the private MCP server.
-- Start with the [MCP servers guide](https://developers.openai.com/api/docs/guides/tools-connectors-mcp) for general MCP concepts.
+- Start with the [MCP servers guide](https://developers.openai.com/api/docs/guides/tools-connectors-mcp.md) for general MCP concepts.
 
 ## How it works
 
@@ -57,12 +57,12 @@ You need:
 
 ## Permissions and access
 
-[Platform tunnel permissions](https://developers.openai.com/api/docs/guides/rbac) and ChatGPT custom MCP server access are separate:
+[Platform tunnel permissions](https://developers.openai.com/api/docs/guides/rbac.md) and ChatGPT custom MCP server access are separate:
 
 - Creating or editing a tunnel requires Tunnels **Read** + **Manage**.
 - Running `tunnel-client` or selecting the tunnel while creating an app requires Tunnels **Read** + **Use**.
 - Tunnel permissions apply to a Platform organization. A Platform organization owner or RBAC administrator grants the tunnel role.
-- Adding and using custom MCP servers in ChatGPT remains subject to workspace permissions and security restrictions. See [Add custom MCP server](https://developers.openai.com/api/docs/guides/custom-mcp-server).
+- Adding and using custom MCP servers in ChatGPT remains subject to workspace permissions and security restrictions. See [Add custom MCP server](https://developers.openai.com/api/docs/guides/custom-mcp-server.md).
 
 Ask the target ChatGPT workspace admin for permission to add and use custom MCP servers, and ask the target Platform organization owner/RBAC admin for tunnel permissions.
 
@@ -266,7 +266,7 @@ Use this when you need to reach a small set of private REST endpoints without ex
 ## Where to configure it
 
 - Manage OpenAI-hosted MCP tunnel endpoints in [Platform tunnel settings](https://platform.openai.com/settings/organization/tunnels).
-- Use a tunnel when [adding a custom MCP server](https://developers.openai.com/api/docs/guides/custom-mcp-server) at [ChatGPT Plugins](https://chatgpt.com/plugins).
+- Use a tunnel when [adding a custom MCP server](https://developers.openai.com/api/docs/guides/custom-mcp-server.md) at [ChatGPT Plugins](https://chatgpt.com/plugins).
 - For Codex or API flows, use the tunnel-backed MCP target exposed by the supported product surface.
 
 ## Next steps
@@ -278,7 +278,8 @@ Use this when you need to reach a small set of private REST endpoints without ex
 
 
   <figure>
-    [<img src="https://developers.openai.com/images/platform/guides/secure-mcp-tunnels/platform-tunnels-settings.png"
+    [<img
+        src="/images/platform/guides/secure-mcp-tunnels/platform-tunnels-settings.png"
         alt="Sanitized OpenAI Platform tunnel settings screenshot."
         loading="lazy"
         class="w-full rounded-md border border-gray-200 dark:border-gray-800"

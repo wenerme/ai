@@ -18,4 +18,4 @@ Use the guide for your existing voice framework or telephony provider. Each part
 
 Follow the partner guide for installation, credentials, and a package version that supports `gpt-live-1`. Check how it handles audio formats, interruptions, session events, backend delegation, and call termination. A Realtime integration is not automatically compatible with GPT-Live.
 
-For direct audio connections to GPT-Live, we recommend [WebRTC](https://developers.openai.com/api/docs/guides/voice-webrtc?api=live), including from a server. [WebSockets](https://developers.openai.com/api/docs/guides/voice-websockets?api=live) are also supported. For phone calls, read [Telephony and SIP](https://developers.openai.com/api/docs/guides/voice-sip?api=live).
+For direct audio connections to GPT-Live, we recommend [WebRTC](https://developers.openai.com/api/docs/guides/voice-webrtc.md?api=live), including from a server. [WebSockets](https://developers.openai.com/api/docs/guides/voice-websockets.md?api=live) are also supported. For phone calls, read [Telephony and SIP](https://developers.openai.com/api/docs/guides/voice-sip.md?api=live).

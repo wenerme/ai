@@ -4,7 +4,7 @@
 
 Admin APIs let you automate organization management workflows such as user invitations, audit log review, project administration, API key management, spend limits and alerts, data retention, and rate limit operations. Use them for back-office automation, security workflows, and operational tooling that should run outside the dashboard.
 
-For the distinction between an administrative credential, a user-owned project key, and a workload's service account, see [API keys and service accounts](https://developers.openai.com/api/docs/guides/api-keys).
+For the distinction between an administrative credential, a user-owned project key, and a workload's service account, see [API keys and service accounts](https://developers.openai.com/api/docs/guides/api-keys.md).
 
 For endpoint details, see the [Administration API reference](https://developers.openai.com/api/reference/administration/overview), including [Admin API keys](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys), [Invites](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/invites), [Users](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/users), [Projects](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/projects), [Spend limits](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/spend_limit), and [Audit logs](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/audit_logs).
 
@@ -76,7 +76,7 @@ openai = OpenAI::Client.new(
 
 ## Manage health alerts
 
-Use the [Health alerts guide](https://developers.openai.com/api/docs/guides/health-alerts#use-the-admin-api) to manage custom rules and retrieve details for the notifications identified by health alert webhooks. For endpoint details, see rule management for [organizations](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/health/subresources/alert_rules/methods/create) and [projects](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/projects/subresources/health/subresources/alert_rules/methods/create), and notification retrieval for [organizations](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/health/subresources/alerts/methods/retrieve) and [projects](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/projects/subresources/health/subresources/alerts/methods/retrieve). Organization-owned and project-owned health alert operations both require an organization Admin API key.
+Use the [Health alerts guide](https://developers.openai.com/api/docs/guides/health-alerts.md#use-the-admin-api) to manage custom rules and retrieve details for the notifications identified by health alert webhooks. For endpoint details, see rule management for [organizations](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/health/subresources/alert_rules/methods/create) and [projects](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/projects/subresources/health/subresources/alert_rules/methods/create), and notification retrieval for [organizations](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/health/subresources/alerts/methods/retrieve) and [projects](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/projects/subresources/health/subresources/alerts/methods/retrieve). Organization-owned and project-owned health alert operations both require an organization Admin API key.
 
 ## Restrict model access for projects
 
@@ -169,7 +169,7 @@ curl -X POST https://api.openai.com/v1/organization/spend_limit \
   }'
 ```
 
-When tracked spend reaches a hard limit, affected API requests return a `429` error. For details, see the [spend limits guide](https://developers.openai.com/api/docs/guides/spend-limits).
+When tracked spend reaches a hard limit, affected API requests return a `429` error. For details, see the [spend limits guide](https://developers.openai.com/api/docs/guides/spend-limits.md).
 
 ## Manage spend limit alerts
 

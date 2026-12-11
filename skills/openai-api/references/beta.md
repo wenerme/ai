@@ -54459,7 +54459,7 @@ Content type: `application/json`
 
   `minLength: 0`, `maxLength: 64`
 
-- `input: optional string or array of AgentSessionInputMessageParam or null`
+- `input: optional string or array of SessionMessageParamUser { content, role, type }  or SessionMessageParamDeveloper { content, role, type }  or SessionMessageParamAssistant { content, role, phase, type }  or 2 more or null`
 
   Initial input to submit when the session is created. A string is shorthand for a single user message. Required when `environment.type` is `none`, or when `stream` is `true` for an environment that is not `self_hosted`; optional for self-hosted and non-streaming execution environments.
 
@@ -54467,59 +54467,203 @@ Content type: `application/json`
 
     `minLength: 1`, `maxLength: 1048576`
 
-  - `array of AgentSessionInputMessageParam`
+  - `array of SessionMessageParamUser { content, role, type }  or SessionMessageParamDeveloper { content, role, type }  or SessionMessageParamAssistant { content, role, phase, type }  or 2 more`
 
     `minItems: 0`, `maxItems: 16384`
 
-    - `content: array of InputContentParam`
+    - `SessionMessageParamUser object { content, role, type }`
 
-      The content of the message.
+      A user message with text or structured content.
 
-      `minItems: 0`, `maxItems: 16384`
+      - `content: string or array of InputContentParam`
 
-      - `InputText object { text, type }`
+        The content of the message.
 
-        Text input to the model.
+        - `string`
 
-        - `text: string`
+          `minLength: 1`, `maxLength: 1048576`
 
-          The text sent to the model.
+        - `UserContentParts = array of InputContentParam`
 
-          `minLength: 0`, `maxLength: 1048576`
+          The content of the message.
 
-        - `type: "input_text" (default: "input_text")`
+          `minItems: 0`, `maxItems: 16384`
 
-          The type of the object. Always `input_text`.
+          - `InputText object { text, type }`
 
-          - `"input_text"`
+            Text input to the model.
 
-      - `InputImage object { image_url, type }`
+            - `text: string`
 
-        Image input to the model.
+              The text sent to the model.
 
-        - `image_url: string`
+              `minLength: 0`, `maxLength: 1048576`
 
-          The URL of the image sent to the model.
+            - `type: "input_text" (default: "input_text")`
 
-          `minLength: 0`, `maxLength: 1048576`
+              The type of the object. Always `input_text`.
 
-        - `type: "input_image" (default: "input_image")`
+              - `"input_text"`
 
-          The type of the object. Always `input_image`.
+          - `InputImage object { image_url, type }`
 
-          - `"input_image"`
+            Image input to the model.
 
-    - `role: "user" (default: "user")`
+            - `image_url: string`
 
-      The role of the message author. Always `user`.
+              The URL of the image sent to the model.
 
-      - `"user"`
+              `minLength: 0`, `maxLength: 1048576`
 
-    - `type: optional "message" (default: "message")`
+            - `type: "input_image" (default: "input_image")`
 
-      The type of the input item. Always `message`.
+              The type of the object. Always `input_image`.
 
-      - `"message"`
+              - `"input_image"`
+
+      - `role: "user" (default: "user")`
+
+        The type of the object. Always `user`.
+
+        - `"user"`
+
+      - `type: optional "message" (default: "message")`
+
+        The type of a message item.
+
+        - `"message"`
+
+    - `SessionMessageParamDeveloper object { content, role, type }`
+
+      - `content: string or array of object { text, type }`
+
+        - `string`
+
+          `minLength: 1`, `maxLength: 1048576`
+
+        - `InputTextParts = array of object { text, type }`
+
+          `minItems: 1`, `maxItems: 16384`
+
+          - `text: string`
+
+            `minLength: 1`, `maxLength: 1048576`
+
+          - `type: "input_text" (default: "input_text")`
+
+            The type of the object. Always `input_text`.
+
+            - `"input_text"`
+
+      - `role: "developer" (default: "developer")`
+
+        The type of the object. Always `developer`.
+
+        - `"developer"`
+
+      - `type: optional "message" (default: "message")`
+
+        The type of a message item.
+
+        - `"message"`
+
+    - `SessionMessageParamAssistant object { content, role, phase, type }`
+
+      - `content: string or array of object { text, type }  or array of object { text, type }`
+
+        - `string`
+
+          `minLength: 1`, `maxLength: 1048576`
+
+        - `InputTextParts = array of object { text, type }`
+
+          `minItems: 1`, `maxItems: 16384`
+
+          - `text: string`
+
+            `minLength: 1`, `maxLength: 1048576`
+
+          - `type: "input_text" (default: "input_text")`
+
+            The type of the object. Always `input_text`.
+
+            - `"input_text"`
+
+        - `OutputTextParts = array of object { text, type }`
+
+          `minItems: 1`, `maxItems: 16384`
+
+          - `text: string`
+
+            `minLength: 1`, `maxLength: 1048576`
+
+          - `type: "output_text" (default: "output_text")`
+
+            The type of the object. Always `output_text`.
+
+            - `"output_text"`
+
+      - `role: "assistant" (default: "assistant")`
+
+        The type of the object. Always `assistant`.
+
+        - `"assistant"`
+
+      - `phase: optional "commentary" or "final_answer" or null`
+
+        The phase of an assistant message.
+
+        - `"commentary"`
+
+          Commentary produced while the agent works.
+
+        - `"final_answer"`
+
+          The agent's final answer.
+
+      - `type: optional "message" (default: "message")`
+
+        The type of a message item.
+
+        - `"message"`
+
+    - `FunctionCall object { arguments, call_id, name, type }`
+
+      A historical call. If a result is supplied, it must follow the call and use its ID.
+
+      - `arguments: string`
+
+        `minLength: 0`, `maxLength: 1048576`
+
+      - `call_id: string`
+
+        `minLength: 1`, `maxLength: 1048576`
+
+      - `name: string`
+
+        `minLength: 1`, `maxLength: 1048576`
+
+      - `type: "function_call" (default: "function_call")`
+
+        The type of the object. Always `function_call`.
+
+        - `"function_call"`
+
+    - `FunctionCallOutput object { call_id, output, type }`
+
+      - `call_id: string`
+
+        `minLength: 1`, `maxLength: 1048576`
+
+      - `output: string`
+
+        `minLength: 0`, `maxLength: 1048576`
+
+      - `type: "function_call_output" (default: "function_call_output")`
+
+        The type of the object. Always `function_call_output`.
+
+        - `"function_call_output"`
 
 - `metadata: optional map[string] or null`
 

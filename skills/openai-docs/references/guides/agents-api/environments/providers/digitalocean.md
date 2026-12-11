@@ -2,13 +2,13 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-See the [application-managed](https://github.com/openai/openai-cookbook/tree/main/examples/agents_api/sandboxes/application_managed/digitalocean) and [webhook-managed](https://github.com/openai/openai-cookbook/tree/main/examples/agents_api/sandboxes/webhook_managed/digitalocean) examples in the OpenAI Cookbook.
+See the [application-managed](https://github.com/openai/openai-cookbook/tree/main/examples/agents_api/sandboxes/digitalocean/application_managed) and [webhook-managed](https://github.com/openai/openai-cookbook/tree/main/examples/agents_api/sandboxes/digitalocean/webhook_managed) examples in the OpenAI Cookbook.
 
 ## How it works
 
 DigitalOcean's Managed Agents Runtime Services (M.A.R.S.) starts a Firecracker microVM using the `codex-agentapi` image. The image includes Codex and starts the executor, which connects outbound to the Agents API.
 
-Choose **[webhook-managed](#webhook-managed)** provisioning to start or resume sandboxes from OpenAI events, or **[application-managed](#application-managed)** provisioning to control them from your application. For an interactive quickstart, use the optional [DigitalOcean CLI flow](#try-it-with-the-digitalocean-cli). See [Sandbox lifecycle](https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle) for connection and recovery behavior.
+Choose **[webhook-managed](#webhook-managed)** provisioning to start or resume sandboxes from OpenAI events, or **[application-managed](#application-managed)** provisioning to control them from your application. For an interactive quickstart, use the optional [DigitalOcean CLI flow](#try-it-with-the-digitalocean-cli). See [Sandbox lifecycle](https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle.md) for connection and recovery behavior.
 
 DigitalOcean Managed Agents is in public preview. See [DigitalOcean's documentation](https://docs.digitalocean.com/products/managed-agents/) for access and setup.
 
@@ -16,18 +16,18 @@ DigitalOcean Managed Agents is in public preview. See [DigitalOcean's documentat
 
 You need a sandbox-enabled DigitalOcean account with access to `codex-agentapi` and an OpenAI project with Agents API access.
 
-Use `OPENAI_API_KEY` for your application or CLI. Set `OPENAI_EXECUTOR_API_KEY` to an [environment key](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted#authentication). Pass only the environment key into the sandbox as `CODEX_API_KEY`.
+Use `OPENAI_API_KEY` for your application or CLI. Set `OPENAI_EXECUTOR_API_KEY` to an [environment key](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted.md#authentication). Pass only the environment key into the sandbox as `CODEX_API_KEY`.
 
-For webhook controllers or Python applications, set `DIGITALOCEAN_TOKEN` and install the [PyDo SDK](https://github.com/digitalocean/pydo/releases) version 0.41.0 or later with async support (`pydo[aio]`). Use the [OpenAI SDK](https://developers.openai.com/api/docs/libraries#install-an-official-sdk) for Agents API requests. CLI installation is needed only for the CLI flow.
+For webhook controllers or Python applications, set `DIGITALOCEAN_TOKEN` and install the [PyDo SDK](https://github.com/digitalocean/pydo/releases) version 0.41.0 or later with async support (`pydo[aio]`). Use the [OpenAI SDK](https://developers.openai.com/api/docs/libraries.md#install-an-official-sdk) for Agents API requests. CLI installation is needed only for the CLI flow.
 
 ## Webhook-managed
 
-1. [Create a stored agent](https://developers.openai.com/api/docs/guides/agents-api/configuration#reuse-an-agent-across-sessions) and save its ID as `OPENAI_AGENT_ID`. Deploy an HTTPS webhook controller in DigitalOcean App Platform with this ID, `OPENAI_API_KEY` for session reads, `DIGITALOCEAN_TOKEN`, and `OPENAI_EXECUTOR_API_KEY`.
-2. [Register its `/webhook` endpoint](https://developers.openai.com/api/docs/guides/agents-api/sessions/webhooks) with your OpenAI project. Enable `agent.session.action_required` and `agent.session.failed`, then store the signing secret as `OPENAI_WEBHOOK_SECRET` and redeploy the controller.
-3. Follow the [session steps](https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle#run-a-session) with the same `OPENAI_AGENT_ID` and `/workspace` as the working directory. Open the event stream and send input. When OpenAI requests an `environment_connection`, the controller verifies the signature, retrieves the current session, and checks its agent ID and required actions. It looks up `mars-{session_id}` in DigitalOcean and resumes a paused sandbox or creates one if none is active.
+1. [Create a stored agent](https://developers.openai.com/api/docs/guides/agents-api/configuration.md#reuse-an-agent-across-sessions) and save its ID as `OPENAI_AGENT_ID`. Deploy an HTTPS webhook controller in DigitalOcean App Platform with this ID, `OPENAI_API_KEY` for session reads, `DIGITALOCEAN_TOKEN`, and `OPENAI_EXECUTOR_API_KEY`.
+2. [Register its `/webhook` endpoint](https://developers.openai.com/api/docs/guides/agents-api/sessions/webhooks.md) with your OpenAI project. Enable `agent.session.action_required` and `agent.session.failed`, then store the signing secret as `OPENAI_WEBHOOK_SECRET` and redeploy the controller.
+3. Follow the [session steps](https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle.md#run-a-session) with the same `OPENAI_AGENT_ID` and `/workspace` as the working directory. Open the event stream and send input. When OpenAI requests an `environment_connection`, the controller verifies the signature, retrieves the current session, and checks its agent ID and required actions. It looks up `mars-{session_id}` in DigitalOcean and resumes a paused sandbox or creates one if none is active.
 4. On `agent.session.failed`, retrieve the session again and delete its sandbox only if the current session status is still `failed`.
 
-The image connects the executor to the session's environment. Your application sends input and streams results through the Agents API; the controller handles provisioning and reconnection. Serialize provisioning per session to handle duplicate and concurrent deliveries. See [webhook-managed lifecycle guidance](https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle#set-up-webhook-managed-sandboxes) for controller requirements.
+The image connects the executor to the session's environment. Your application sends input and streams results through the Agents API; the controller handles provisioning and reconnection. Serialize provisioning per session to handle duplicate and concurrent deliveries. See [webhook-managed lifecycle guidance](https://developers.openai.com/api/docs/guides/agents-api/environments/lifecycle.md#set-up-webhook-managed-sandboxes) for controller requirements.
 
 ## Try it with the DigitalOcean CLI
 
@@ -46,7 +46,7 @@ name: openai-codex-session
 agent: codex-agentapi
 config:
   agent:
-    model: gpt-5.6-sol
+    model: gpt-6.1-sol
     instructions: Work from the files in /workspace.
   environment:
     type: self_hosted
@@ -82,7 +82,7 @@ Use this path when your application owns session creation and sandbox provisioni
 
 Create a self-hosted session
 
-```javascript
+```typescript
 import OpenAI from "openai";
 const client = new OpenAI();
 
@@ -189,7 +189,7 @@ puts result
 ```
 
 
-Save `session.id` and the environment ID as described in [Connect a sandbox](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted#create-or-reuse-a-session). Save this sandbox-only manifest as `sandbox.yaml`; the agent configuration was already sent to OpenAI:
+Save `session.id` and the environment ID as described in [Connect a sandbox](https://developers.openai.com/api/docs/guides/agents-api/environments/self-hosted.md#create-or-reuse-a-session). Save this sandbox-only manifest as `sandbox.yaml`; the agent configuration was already sent to OpenAI:
 
 ```yaml
 agent: codex-agentapi
@@ -203,14 +203,14 @@ secrets:
 ```
 
 1. Create a `pydo.aio.Client` using `DIGITALOCEAN_TOKEN` and call `client.agents.create_session`. Set `params.openai_session_id` to the OpenAI session ID, `body.manifest` to the contents of `sandbox.yaml`, and `body.variables` to a mapping of `ENV_ID` and `OPENAI_EXECUTOR_API_KEY` to their values. Save the returned DigitalOcean `session_id`.
-2. [Open the event stream and send input](https://developers.openai.com/api/docs/guides/agents-api/sessions#send-input), asking the agent to write and read `/workspace/hello.txt`. Input waits for the executor to connect. Confirm the connection event and a completed turn, and inspect the agent's output for tool failures.
+2. [Open the event stream and send input](https://developers.openai.com/api/docs/guides/agents-api/sessions.md#send-input), asking the agent to write and read `/workspace/hello.txt`. Input waits for the executor to connect. Confirm the connection event and a completed turn, and inspect the agent's output for tool failures.
 3. Retrieve the file with `workspace_download`, using the relative path `hello.txt`. Keep both resources for follow-up turns, or [clean up](#cleanup).
 
 Use bounded setup and execution timeouts and handle connection failures in your application. Do not attach a provisioning webhook handler to sessions your application or CLI manages directly.
 
 ## Cleanup
 
-Save any files you need, then [delete the OpenAI session](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage#delete-a-session) and destroy the DigitalOcean sandbox. Session deletion does not emit a webhook, so perform both operations and report cleanup failures.
+Save any files you need, then [delete the OpenAI session](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage.md#delete-a-session) and destroy the DigitalOcean sandbox. Session deletion does not emit a webhook, so perform both operations and report cleanup failures.
 
 With PyDo, call `client.agents.destroy_session` with the DigitalOcean session ID. With the CLI, pass that ID or the sandbox's name:
 
