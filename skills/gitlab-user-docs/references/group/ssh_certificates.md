@@ -87,6 +87,8 @@ To add a CA certificate to a group:
    ssh-keygen -f CA
    ```
 
+   You can't use an `ssh-mldsa44-ed25519` key as a CA key.
+
 1. Add the public key to the top-level group using the [group SSH certificates API](../../api/group_ssh_certificates.md#add-a-group-ssh-certificate)
    to grant access to the projects of the group and its subgroups.
 
