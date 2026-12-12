@@ -23,7 +23,7 @@ is deprecated, removed, or not found. Choose an available model from the catalog
 
 Task TypesCapabilitiesProvidersAuthorsNewest first
 
-We found 330 modelsClear filters
+We found 333 modelsClear filters
 
 ## Compare models
 
@@ -269,6 +269,13 @@ Compare
 [![Black Forest Labs logo](https://examples.aig.cloudflare.com/provider-icons/black-forest-labs/brand-cab96c2ab01e195d.svg)![Black Forest Labs logo](https://examples.aig.cloudflare.com/provider-icons/black-forest-labs/brand-dark-7edcf11d64fc5132.svg)<h3>flux-1-kontext-pro</h3>Black Forest LabsText-to-Image FLUX.1 Kontext \[pro\] creates and edits images from text prompts with strong character and style consistency.](https://developers.cloudflare.com/ai/models/black-forest-labs/flux-1-kontext-pro/)
 
 - Third-party
+
+Compare
+
+[![Black Forest Labs logo](https://examples.aig.cloudflare.com/provider-icons/black-forest-labs/brand-cab96c2ab01e195d.svg)![Black Forest Labs logo](https://examples.aig.cloudflare.com/provider-icons/black-forest-labs/brand-dark-7edcf11d64fc5132.svg)<h3>flux-1.1-pro</h3>Black Forest LabsText-to-Image FLUX1.1 \[pro\] is Black Forest Labs' fast, reliable text-to-image model. It follows long, detailed prompts closely, renders legible text, and generates custom sizes up to 1440×1440.](https://developers.cloudflare.com/ai/models/black-forest-labs/flux-1.1-pro/)
+
+- Third-party
+- +1
 
 Compare
 
@@ -1198,6 +1205,12 @@ Compare
 
 Compare
 
+[![OpenAI logo](https://examples.aig.cloudflare.com/provider-icons/openai/brand-8ef1dd06b780b610.svg)![OpenAI logo](https://examples.aig.cloudflare.com/provider-icons/openai/brand-dark-1b7950b8f6113375.svg)<h3>gpt-6.3-astra</h3>OpenAIText Generation OpenAI's most capable model for the hardest projects, from start to finish. GPT-6.3 Astra supports advanced reasoning, coding, and agentic workflows.](https://developers.cloudflare.com/ai/models/openai/gpt-6.3-astra/)
+
+- Third-party
+
+Compare
+
 [![OpenAI logo](https://examples.aig.cloudflare.com/provider-icons/openai/brand-8ef1dd06b780b610.svg)![OpenAI logo](https://examples.aig.cloudflare.com/provider-icons/openai/brand-dark-1b7950b8f6113375.svg)<h3>gpt-image-1.5</h3>OpenAIText-to-Image OpenAI's image generation model that creates and edits images from text prompts, supporting multiple quality levels and output sizes.](https://developers.cloudflare.com/ai/models/openai/gpt-image-1.5/)
 
 - Third-party
@@ -1775,7 +1788,14 @@ Compare
 
 Compare
 
-[Pinned![Cloudflare logo](https://examples.aig.cloudflare.com/provider-icons/cloudflare/brand-e08dc59e82eb404b.svg)![Cloudflare logo](https://examples.aig.cloudflare.com/provider-icons/cloudflare/brand-dark-6a25d011c56bdd87.svg)<h3>clef</h3>CloudflareText Generation Clef is a 27B multimodal decision model that turns a state and a schema of typed questions into decisions. It reads the state as text, JSON, images, or video, and returns a probability for every allowed option of every question.](https://developers.cloudflare.com/ai/models/@cf/cloudflare/clef/)
+[![Cloudflare logo](https://examples.aig.cloudflare.com/provider-icons/cloudflare/brand-e08dc59e82eb404b.svg)![Cloudflare logo](https://examples.aig.cloudflare.com/provider-icons/cloudflare/brand-dark-6a25d011c56bdd87.svg)<h3>clef</h3>CloudflareText Generation Clef is a 27B multimodal decision model that turns a state and a schema of typed questions into decisions. It reads the state as text, JSON, images, or video, and returns a probability for every allowed option of every question.](https://developers.cloudflare.com/ai/models/@cf/cloudflare/clef/)
+
+- Cloudflare-hosted
+- +2
+
+Compare
+
+[Pinned![Cloudflare logo](https://examples.aig.cloudflare.com/provider-icons/cloudflare/brand-e08dc59e82eb404b.svg)![Cloudflare logo](https://examples.aig.cloudflare.com/provider-icons/cloudflare/brand-dark-6a25d011c56bdd87.svg)<h3>clef-2</h3>CloudflareText Generation Clef 2 is Cloudflare's most accurate multimodal decision model. It turns a state and a schema of typed questions into decisions. It reads the state as text, JSON, or up to 32 images, and returns a probability for every allowed option of every question.](https://developers.cloudflare.com/ai/models/@cf/cloudflare/clef-2/)
 
 - Cloudflare-hosted
 - +2

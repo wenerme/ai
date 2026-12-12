@@ -40,7 +40,7 @@ Use the RPC transport when your Worker or Durable Object makes many SDK operatio
 Cloudflare Workers have subrequest limits that apply when making requests to external services, including container API calls:
 
 - **Workers Free**: 50 subrequests per request
-- **Workers Paid**: 1,000 subrequests per request
+- **Workers Paid**: 10,000 subrequests per request by default, configurable up to 10 million
 
 With HTTP transport (default), each SDK operation (`exec()`, `readFile()`, `writeFile()`, etc.) consumes one subrequest. Applications that perform many sandbox operations in a single request can hit these limits.
 
@@ -108,7 +108,7 @@ export default defineConfig({
   	name: "my-sandbox-worker",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-08",
+  	compatibilityDate: "2026-12-11",
   	env: {
   		SANDBOX_TRANSPORT: bindings.text("rpc"),
   		Sandbox: bindings.durableObject({
@@ -135,7 +135,7 @@ Wrangler
 	"main": "src/index.ts",
 	"upload_source_maps": true,
 	// Set this to today's date
-	"compatibility_date": "2026-12-08",
+	"compatibility_date": "2026-12-11",
 	"vars": {
 		"SANDBOX_TRANSPORT": "rpc"
 	},
@@ -161,7 +161,7 @@ name = "my-sandbox-worker"
 main = "src/index.ts"
 upload_source_maps = true
 # Set this to today's date
-compatibility_date = "2026-12-08"
+compatibility_date = "2026-12-11"
 
 [vars]
 SANDBOX_TRANSPORT = "rpc"
@@ -244,7 +244,7 @@ export default defineConfig({
   	name: "my-sandbox-worker",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-08",
+  	compatibilityDate: "2026-12-11",
   	env: {
   		SANDBOX_TRANSPORT: bindings.text("rpc"),
   	},
@@ -312,7 +312,7 @@ export default defineConfig({
   	name: "my-sandbox-worker",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-08",
+  	compatibilityDate: "2026-12-11",
   	env: {
   		// Remove SANDBOX_TRANSPORT or set to "http"
   		SANDBOX_TRANSPORT: bindings.text("http"),
@@ -358,7 +358,7 @@ export default defineConfig({
   	name: "my-sandbox-worker",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-08",
+  	compatibilityDate: "2026-12-11",
   	env: {
   		SANDBOX_TRANSPORT: bindings.text("rpc"),
   	},
@@ -397,5 +397,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/sdk/configuration/transport/#page","headline":"Transport modes","description":"Configure how Sandbox SDK 0.x communicates between Durable Objects and containers.","url":"https://developers.cloudflare.com/sandbox/sdk/configuration/transport/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/sdk/configuration/transport/og.png?v=d3c6ce180412535d","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/sandbox/sdk/configuration/transport/#page","headline":"Transport modes","description":"Configure how Sandbox SDK 0.x communicates between Durable Objects and containers.","url":"https://developers.cloudflare.com/sandbox/sdk/configuration/transport/","inLanguage":"en","image":"https://developers.cloudflare.com/sandbox/sdk/configuration/transport/og.png?v=d3c6ce180412535d","dateModified":"2026-12-11","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

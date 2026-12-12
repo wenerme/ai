@@ -567,7 +567,7 @@ You can also [restore wiki page templates](#restore-a-page-template-to-a-previou
 - Floating sidebar toggle [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/221019) in GitLab 18.9 with a flag named `wiki_floating_sidebar_toggle`. Disabled by default.
 - Floating sidebar toggle [generally available](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/227437) in GitLab 18.11. Feature flag `wiki_floating_sidebar_toggle` removed.
 - Sort direction toggle in the sidebar [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276934) in GitLab 19.7.
-- Folders in the sidebar collapsed by default [changed](https://gitlab.com/gitlab-org/gitlab/-/issues/409915) in GitLab 19.7.
+- Sidebar folders [changed](https://gitlab.com/gitlab-org/gitlab/-/issues/409915) to collapsed by default in GitLab 19.7.
 
 Wiki pages display a sidebar that contains a list of pages in the wiki,
 displayed as a nested tree, with sibling pages listed in alphabetical order.
@@ -576,10 +576,11 @@ To reverse the order, at the top of the sidebar, select
 GitLab saves this choice in your browser.
 If the wiki has a custom sidebar, the button appears only when the list of pages is shown.
 
-Folders in the sidebar are collapsed by default, except the page you are viewing
-and the folders that contain it.
-The sidebar scrolls to show that page in the middle of the list.
+Folders in the sidebar are collapsed by default.
 GitLab saves in your browser which folders you expand or collapse.
+When you open a page, the sidebar expands the folders that contain it, even ones you collapsed.
+If the page has child pages, the sidebar shows them too.
+The sidebar then scrolls to the page.
 When you search, the sidebar expands every folder that contains a matching page.
 
 You can find a page by its title in the wiki using the search box in

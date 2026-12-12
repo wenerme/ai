@@ -168,6 +168,7 @@ The following metrics are available:
 | `gitlab_security_policies_sync_fanout_projects_total`                          | Counter   |  19.7 | `trigger`                                                               | Counts projects enqueued for a security policy sync. `trigger` is `policy_created`, `policy_updated`, `policy_resync`, `force_resync`, `configuration_assigned`, `protected_branch`, `default_branch`, `compliance_framework`, or `security_attribute` |
 | `gitlab_security_policies_sync_opened_merge_requests_duration_seconds`         | Histogram |  17.6 |                                                                         | The amount of time to sync opened merge requests after policy changes |
 | `gitlab_security_policies_update_configuration_duration_seconds`               | Histogram |  17.6 |                                                                         | The amount of time to schedule sync for a policy configuration change |
+| `gitlab_sign_in_page_provider_buttons_total`                                   | Counter   |  19.7 | `sign_in_page`, `provider`, `flow`                                      | Provider buttons shown on the sign-in pages. Only recorded when the `iam_federated_login` feature flag is enabled. `sign_in_page` is `sign_in` or `federated_sign_in`. `provider` is the canonical provider name. `flow` is `direct` or `federated` |
 | `gitlab_sli_aggregation_engine_query_apdex_success_total`                      | Counter   |  19.5 | `engine`, `query_type`, `feature_category`                              | Total number of analytics aggregation engine queries that met the latency target for their engine, 5 seconds by default. Divide by `gitlab_sli_aggregation_engine_query_apdex_total` to get a success ratio. Premium and Ultimate only. |
 | `gitlab_sli_aggregation_engine_query_apdex_total`                              | Counter   |  19.5 | `engine`, `query_type`, `feature_category`                              | Total number of analytics aggregation engine query Apdex measurements. Premium and Ultimate only. |
 | `gitlab_sli_aggregation_engine_query_error_total`                              | Counter   |  19.5 | `engine`, `query_type`, `feature_category`                              | Total number of analytics aggregation engine queries that failed. Premium and Ultimate only. |
@@ -1360,6 +1361,11 @@ The `partner` label can have the following values:
 ### Validity check outcome metric
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276544) in GitLab 19.7.
+- `api` trigger [added](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280347) in GitLab 19.7 [with a flag](../../feature_flags/_index.md) named `validity_checks_raw_token_api`. Disabled by default.
+
+> [!flag]
+> The availability of the `api` trigger is controlled by a feature flag.
+> For more information, see the history.
 
 `validity_check_outcomes_total` counts what validity checks concluded for secret detection findings,
 for both GitLab tokens and partner tokens.
@@ -1368,13 +1374,15 @@ for both GitLab tokens and partner tokens.
 |:-------------|:-------|
 | `token_type` | The detection rule ID, when GitLab has a verifier for it. Any other rule ID, including those from custom rulesets, is `other`. |
 | `verifier`   | `gitlab` for GitLab tokens checked in the database, `partner` for partner tokens checked with the vendor API, `none` when no verifier runs. |
-| `trigger`    | `pipeline` for checks after a pipeline, `manual` for a token status refresh. |
+| `trigger`    | `pipeline` for checks after a pipeline, `manual` for a token status refresh, `api` for the raw-token validity check endpoint. |
 | `outcome`    | `active`, `inactive`, or `unknown` for a verdict. `no_vendor_support` when no verifier exists for the token type. `not_checked_by_analyzer` when a verifier exists, but not for the analyzer that reported the finding. For partner checks only, `started` when a check starts and `abandoned` when it ends without a verdict. |
-| `reason`     | Why an `abandoned` check gave up: `rate_limited`, `invalid_config`, `finding_not_found`, or `error`. `none` for every other outcome. |
+| `reason`     | Why an `abandoned` check gave up: `rate_limited`, `invalid_config`, `finding_not_found`, or `error`. For `api`, the error that the endpoint returned: `rate_limited`, `partner_call_cap_reached`, `excluded_token_type`, or `verification_failed`. For every other outcome, `none`. |
 
 A pipeline counts each finding once, after all of its findings are processed. A token status
 refresh counts once, even when it updates several related findings. Each partner check counts as
 `started` once, and ends with one verdict or one `abandoned` outcome.
+GitLab counts each token once, when the raw-token endpoint responds.
+It does not count `started`.
 
 To show the change in the backlog of partner checks from pipelines over the last hour:
 

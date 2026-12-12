@@ -2,7 +2,7 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-Use `apply_patch` with the Responses API to propose file creations, updates, and deletions as structured diffs. Your application applies each operation and returns its result. The examples use `gpt-6.2-astra`.
+Use `apply_patch` with the Responses API to propose file creations, updates, and deletions as structured diffs. Your application applies each operation and returns its result. The examples use `gpt-6.3-astra`.
 
 ## When to use
 
@@ -72,7 +72,7 @@ ${Object.entries(files)
 Help me rename the fib() function to fibonacci().`;
 
 let response = await client.responses.create({
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: fileContext,
   tools: [{ type: "apply_patch" }],
 });
@@ -114,7 +114,7 @@ Help me rename the fib() function to fibonacci()
 """
 
 response = client.responses.create(
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     input=RESPONSE_INPUT,
     tools=[{"type": "apply_patch"}],
 )
@@ -129,7 +129,7 @@ patch_calls = [
 
 ```go
 response, err := client.Responses.New(ctx, responses.ResponseNewParams{
-	Model: "gpt-6.2-astra",
+	Model: "gpt-6.3-astra",
 	Input: responses.ResponseNewParamsInputUnion{OfString: openai.String(responseInput)},
 	Tools: []responses.ToolUnionParam{{OfApplyPatch: &responses.ApplyPatchToolParam{}}},
 })
@@ -168,7 +168,7 @@ String fileContext =
 
 ResponseCreateParams params =
     ResponseCreateParams.builder()
-        .model("gpt-6.2-astra")
+        .model("gpt-6.3-astra")
         .input(fileContext)
         .addTool(ApplyPatchTool.builder().build())
         .build();
@@ -207,7 +207,7 @@ print(fib(42))
 Rename fib() to fibonacci() in lib/fib.py and update run.py to use the new name.
 """;
 
-CreateResponseOptions options = new() { Model = "gpt-6.2-astra" };
+CreateResponseOptions options = new() { Model = "gpt-6.3-astra" };
 options.InputItems.Add(ResponseItem.CreateUserMessageItem(fileContext));
 options.Tools.Add(ResponseTool.CreateApplyPatchTool());
 ResponseResult response = await client.CreateResponseAsync(options);
@@ -240,7 +240,7 @@ files = {
 }
 context = files.map { |path, content| "===== #{path}\n#{content}" }.join
 response = client.responses.create(
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: "The user has the following files:\n<BEGIN_FILES>\n#{context}<END_FILES>\nHelp me rename fib() to fibonacci() in both existing files.",
   tools: [{ type: :apply_patch }]
 )
@@ -292,7 +292,7 @@ for (let turn = 0; patchCalls.length > 0; turn++) {
   });
 
   response = await client.responses.create({
-    model: "gpt-6.2-astra",
+    model: "gpt-6.3-astra",
     previous_response_id: response.id,
     input: results,
     tools: [{ type: "apply_patch" }],
@@ -332,7 +332,7 @@ for turn in range(9):
         )
 
     response = client.responses.create(
-        model="gpt-6.2-astra",
+        model="gpt-6.3-astra",
         previous_response_id=response.id,
         input=results,
         tools=[{"type": "apply_patch"}],
@@ -374,7 +374,7 @@ for turn := 0; ; turn++ {
 		results = append(results, result)
 	}
 	response, err = client.Responses.New(ctx, responses.ResponseNewParams{
-		Model:              "gpt-6.2-astra",
+		Model:              "gpt-6.3-astra",
 		PreviousResponseID: openai.String(response.ID),
 		Input:              responses.ResponseNewParamsInputUnion{OfInputItemList: results},
 		Tools:              []responses.ToolUnionParam{{OfApplyPatch: &responses.ApplyPatchToolParam{}}},
@@ -395,7 +395,7 @@ import java.util.List;
 
 ResponseCreateParams params =
     ResponseCreateParams.builder()
-        .model("gpt-6.2-astra")
+        .model("gpt-6.3-astra")
         .inputOfResponse(
             List.of(
                 ResponseInputItem.ofApplyPatchCallOutput(
@@ -447,7 +447,7 @@ static CreateResponseOptions CreateOwnedResultOptions(
 
     CreateResponseOptions options = new()
     {
-        Model = "gpt-6.2-astra",
+        Model = "gpt-6.3-astra",
         PreviousResponseId = result.PreviousResponseId,
     };
     options.Tools.Add(ResponseTool.CreateApplyPatchTool());
@@ -490,7 +490,7 @@ static async Task ReturnAppliedPatchAsync(
         }
         // A completed receipt authorizes only its original call. New calls need
         // separate application approval and execution; never invent success.
-        options = new() { Model = "gpt-6.2-astra", PreviousResponseId = response.Id };
+        options = new() { Model = "gpt-6.3-astra", PreviousResponseId = response.Id };
         options.Tools.Add(ResponseTool.CreateApplyPatchTool());
         foreach (ApplyPatchCallItem call in calls)
         {
@@ -549,7 +549,7 @@ internal sealed record AppliedPatchResult(
     }
   end
   response = client.responses.create(
-    model: "gpt-6.2-astra",
+    model: "gpt-6.3-astra",
     previous_response_id: response.id,
     input: results,
     tools: [{ type: :apply_patch }]
@@ -690,7 +690,7 @@ const editor = new WorkspaceEditor();
 
 const agent = new Agent({
   name: "Patch Assistant",
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   instructions:
     "Use apply_patch to edit files in the workspace. Supply paths relative to that workspace.",
   tools: [
@@ -755,7 +755,7 @@ editor = WorkspaceEditor()
 
 agent = Agent(
     name="Patch Assistant",
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     instructions="Use apply_patch to edit files in the workspace. Supply paths relative to that workspace.",
     tools=[
         ApplyPatchTool(
@@ -897,6 +897,7 @@ The model can then adjust future diffs (for example, by re-reading a file in you
 - [`gpt-6.1-terra`](https://developers.openai.com/api/docs/models/gpt-6.1-terra)
 - [`gpt-6.2-astra`](https://developers.openai.com/api/docs/models/gpt-6.2-astra)
 - [`gpt-6.2-sol`](https://developers.openai.com/api/docs/models/gpt-6.2-sol)
+- [`gpt-6.3-astra`](https://developers.openai.com/api/docs/models/gpt-6.3-astra)
   </td>
 </tr>
 

@@ -302,12 +302,17 @@ To have the batch size reduced, you must have a feature flag enabled. For more i
 You might get an error similar to the following when you import a project by using file exports, direct transfer, or offline transfer:
 
 ```plaintext
-JSON exceeds 50 MiB limit in merge_requests.ndjson
+JSON exceeds 50 MiB limit on line 2 in merge_requests.ndjson
 ```
 
 This error occurs when a single record in the export, such as a merge request or issue with a large
 description or diff, is larger than the limit that the import applies to each record. The error shows the
-current limit and the file that contains the record. The default limit is 50 MiB.
+current limit, the file that contains the record, and the line number of the record in that file.
+The default limit is 50 MiB.
+
+With direct transfer and offline transfer, GitLab skips the record and imports the rest of the file.
+GitLab lists the error with the other import failures.
+With file exports, the import fails.
 
 To resolve this error, either:
 

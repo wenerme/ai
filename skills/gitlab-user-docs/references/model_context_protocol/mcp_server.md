@@ -18,6 +18,7 @@ Connect AI tools to your GitLab instance with the GitLab MCP server.
 - `code_security` tools [listed only](https://gitlab.com/gitlab-org/gitlab/-/work_items/629267) when the licensed feature behind each tool is available for the user in GitLab 19.5.
 - `orbit` toolset [added](https://gitlab.com/gitlab-org/orbit/knowledge-graph/-/work_items/1294) in GitLab 19.6.
 - Server instructions for GitLab Duo flows [added](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267999) in GitLab 19.6.
+- `mcp` scope [restricted](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280435) to the GitLab MCP server in GitLab 19.7.
 
 > [!warning]
 > To provide feedback on this feature, leave a comment on [issue 630189](https://gitlab.com/gitlab-org/gitlab/-/issues/630189).
@@ -59,6 +60,25 @@ The GitLab MCP server accepts the following tokens:
   [pre-registered OAuth application](#reuse-a-single-oauth-application).
 - A [fine-grained personal access token](../../auth/tokens/fine_grained_access_tokens.md) with the
   [MCP tool resource and the Execute permission](../../auth/tokens/fine_grained_access_tokens_rest.md#mcp-tool).
+
+The Execute permission on the MCP tool resource only grants access to the MCP server.
+Each tool also checks the permission for each resource it reads or changes,
+the same permission that the matching REST or GraphQL API requires.
+For example, to create a merge request with `save_merge_request`, the token must also have the
+[Merge Request resource and the Create permission](../../auth/tokens/fine_grained_access_tokens_rest.md#merge-request).
+If a permission is missing, the tool usually fails with an `insufficient_granular_scope`
+or `Access denied` error.
+If only a read permission is missing, some tools complete the action but return `null` fields
+or a message that lists the missing permission.
+The GitLab MCP server does not check OAuth access tokens with the `mcp` scope
+against these additional per-action permissions.
+
+A token with only the `mcp` scope cannot call the REST API endpoints behind MCP tools directly.
+Use these endpoints through the GitLab MCP server at `/api/v4/mcp` instead.
+If you call one of these endpoints directly with a token that has only the `mcp` scope,
+GitLab returns `403 Forbidden` with the `insufficient_scope` error.
+The error description names the MCP tool to call instead.
+To call the REST API directly, use a token with another scope that the endpoint accepts, such as `api`.
 
 The GitLab MCP server does not accept the following tokens, even if their scope is set to `mcp` or `api`:
 
@@ -279,6 +299,30 @@ section on this page for its configuration format.
 Other clients, including Gemini Code Assist and Gemini CLI, GitHub Copilot in VS Code, and
 OpenAI Codex, use their own configuration formats. Check your client's documentation for how
 to send a custom HTTP header.
+
+#### Restrict to read-only tools
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278207) in GitLab 19.7.
+
+Set `X-Gitlab-Mcp-Server-Read-Only: true` (case-insensitive) to list and call only tools whose
+`readOnlyHint` annotation is `true` and whose `destructiveHint` annotation is not `true`.
+This also filters selected toolsets and individual tools.
+Calls to other tools return an invalid parameters error without executing the tool.
+
+The header accepts `true` or `false`, without regard to case or surrounding whitespace.
+Omit the header or set it to `false` to keep the default behavior.
+Other values, including an empty value, return HTTP `400` with JSON-RPC error code `-32602`
+for `tools/list` and `tools/call` requests.
+
+For a client configuration that accepts a `headers` object, add:
+
+```json
+{
+  "headers": {
+    "X-Gitlab-Mcp-Server-Read-Only": "true"
+  }
+}
+```
 
 ### Apply tool rules from a group or project
 
@@ -800,13 +844,121 @@ You can now start a new chat and ask a question depending on the [available tool
 > You're responsible for guarding against prompt injection when you use these tools.
 > Exercise extreme caution or use MCP tools only on GitLab objects you trust.
 
+## Set up the GitLab MCP server for your organization
+
+Instance administrators on GitLab Self-Managed and GitLab Dedicated, and users with the Owner role
+for a top-level group on GitLab.com, control whether MCP clients can connect,
+how clients register with OAuth, which users and tools are allowed, and how to monitor use.
+
+### Availability
+
+- Tool rules from a group or project require Premium or Ultimate.
+- The `code_security` tools require Ultimate.
+- The `duo_agent_platform` tools have additional requirements.
+  For more information, see [select tool groups](#select-tool-groups-toolsets).
+- Some capabilities depend on feature flags or are in beta:
+  - Hourly rate limits on GitLab.com and security tool limits are controlled by feature flags.
+  - Fine-grained permissions for OAuth applications are controlled by the `granular_oauth_tokens`
+    feature flag, which is disabled by default.
+    The feature is not ready for production use and is not available on GitLab Dedicated.
+  - Audit events for the GitLab MCP server are in beta and require Premium or Ultimate
+    with AI Governance turned on.
+
+### Turn MCP client access on or off
+
+Access to the MCP server is on by default.
+
+#### For an instance
+
+- Offering: GitLab Self-Managed, GitLab Dedicated
+
+An administrator can turn MCP client access on or off in the
+ settings.
+When you turn off this setting, the MCP API rejects all requests.
+For the steps, see
+[allow access to the MCP server](../../administration/settings/visibility_and_access_controls.md#allow-access-to-the-mcp-server).
+
+#### For a top-level group
+
+- Offering: GitLab.com
+
+A user with the Owner role for a top-level group can turn MCP client access on or off in the
+ settings.
+A user can connect to the GitLab MCP server if at least one top-level group they belong to
+has this setting turned on.
+GitLab caches the result of this check for up to one hour.
+When you change the setting, a background job refreshes the cache for members of the group,
+usually in a few minutes.
+A user who joins a group after a failed attempt might wait up to one hour to connect.
+For the steps, see
+[allow access to the MCP server](../group/access_and_permissions.md#allow-access-to-the-mcp-server).
+
+### Configure OAuth for MCP clients
+
+By default, MCP clients register themselves through OAuth dynamic client registration (DCR)
+with `POST /oauth/register`.
+GitLab limits registrations to 10 each hour for each IP address.
+
+To require pre-registered applications on GitLab Self-Managed and GitLab Dedicated,
+[turn off OAuth dynamic client registration](../../administration/settings/account_and_limit_settings.md#turn-off-oauth-dynamic-client-registration).
+When you turn off DCR, GitLab deletes dynamically registered OAuth applications
+and revokes their access tokens and grants.
+Before you turn off DCR, create an instance, group, or user OAuth application
+with the `mcp` scope and the  checkbox cleared.
+For the steps, see [reuse a single OAuth application](#reuse-a-single-oauth-application).
+
+To add the GitLab MCP server as a custom connector for your Claude organization, see
+[connect a Claude organization to the GitLab MCP server](#connect-a-claude-organization-to-the-gitlab-mcp-server).
+
+### Control what users and tools can do
+
+- [Authentication](#authentication): The GitLab MCP server accepts an OAuth token with the `mcp` scope
+  or a fine-grained personal access token.
+  It rejects legacy personal access tokens, project access tokens, and group access tokens.
+- [Fine-grained permissions for OAuth applications](../../integration/oauth_provider.md#fine-grained-permissions-for-oauth-applications):
+  Limit the permissions of tokens from an OAuth application.
+- [Tool groups](#select-tool-groups-toolsets): Limit the tool groups that the server returns.
+- [Tool rules](#apply-tool-rules-from-a-group-or-project):
+  Apply the rules of a group or project to the tool list.
+
+### Security considerations for administrators
+
+- Each request runs with the permissions of the user who owns the token.
+- With a shared OAuth application, GitLab does not verify which MCP client presents the `clientId`,
+  and GitLab does not enforce PKCE for applications created with the REST API.
+  For more information, see [security considerations](#security-considerations).
+- Tool output can contain untrusted content, which can include prompt injection.
+  Use tool rules to limit write tools.
+
+### Monitor usage
+
+- Rate limits: On GitLab.com, limits depend on the plan.
+  On GitLab Self-Managed and GitLab Dedicated, the instance limit is off by default.
+  For more information, see [rate limits](#rate-limits).
+- Logs: The [`mcp.log`](../../administration/logs/_index.md#mcplog) file records
+  `denial_reason` values `instance_setting_disabled` and `no_enabled_namespace`.
+  For related requests, see the [Workhorse logs](../../administration/logs/_index.md#workhorse-logs)
+  and the [`api_json.log`](../../administration/logs/_index.md#api_jsonlog) file.
+- Audit events: For more information, see
+  [audit events for the GitLab MCP server](../ai-governance/ai-audit-events.md#audit-events-for-the-gitlab-mcp-server).
+
+### Troubleshoot setup
+
+| Symptom | Cause | More information |
+|---------|-------|------------------|
+| `403 Forbidden` with `MCP server disabled for this instance` | An administrator turned off MCP client access for the instance. | [Error: `403 Forbidden`](mcp_server_troubleshooting.md#error-403-forbidden) |
+| `403 Forbidden` with `MCP server not enabled for any of your groups` | On GitLab.com, no top-level group has MCP client access turned on, or the cached result is out of date. | [Error: `MCP server not enabled for any of your groups`](../group/access_and_permissions.md#error-mcp-server-not-enabled-for-any-of-your-groups) |
+| `403 Forbidden` with `insufficient_scope` | The token type is not supported, or the token does not have the `mcp` scope. | [Authentication](#authentication) |
+| `429 Too Many Requests` | The client reached a rate limit. | [Error: `429 Too Many Requests`](mcp_server_troubleshooting.md#error-429-too-many-requests) |
+| Client registration fails | The client reached the DCR limit, or an administrator turned off DCR. | [Configure OAuth for MCP clients](#configure-oauth-for-mcp-clients) |
+
 ## Reuse a single OAuth application
 
 - OAuth application creation through the Admin UI [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/245979) in GitLab 19.3.
 - OAuth application creation through the group and user UI [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/247698) in GitLab 19.3.
 
 When an MCP client connects to the GitLab MCP server,
-it uses OAuth 2.0 Dynamic Client Registration (DCR)
+it uses DCR
 to create a new OAuth application on your GitLab instance.
 
 Whether you must reuse a single pre-registered OAuth application depends on the instance:

@@ -27,7 +27,7 @@ Check out the [unified AI model catalog](https://developers.cloudflare.com/ai/mo
 
 Task TypesCapabilitiesAuthorsNewest first
 
-We found 76 modelsClear filters
+We found 77 modelsClear filters
 
 ## Compare models
 
@@ -118,7 +118,14 @@ Compare
 
 Compare
 
-[Pinned![Cloudflare logo](https://examples.aig.cloudflare.com/provider-icons/cloudflare/brand-e08dc59e82eb404b.svg)![Cloudflare logo](https://examples.aig.cloudflare.com/provider-icons/cloudflare/brand-dark-6a25d011c56bdd87.svg)<h3>clef</h3>CloudflareText Generation Clef is a 27B multimodal decision model that turns a state and a schema of typed questions into decisions. It reads the state as text, JSON, images, or video, and returns a probability for every allowed option of every question.](https://developers.cloudflare.com/workers-ai/models/clef/)
+[![Cloudflare logo](https://examples.aig.cloudflare.com/provider-icons/cloudflare/brand-e08dc59e82eb404b.svg)![Cloudflare logo](https://examples.aig.cloudflare.com/provider-icons/cloudflare/brand-dark-6a25d011c56bdd87.svg)<h3>clef</h3>CloudflareText Generation Clef is a 27B multimodal decision model that turns a state and a schema of typed questions into decisions. It reads the state as text, JSON, images, or video, and returns a probability for every allowed option of every question.](https://developers.cloudflare.com/workers-ai/models/clef/)
+
+- Cloudflare-hosted
+- +2
+
+Compare
+
+[Pinned![Cloudflare logo](https://examples.aig.cloudflare.com/provider-icons/cloudflare/brand-e08dc59e82eb404b.svg)![Cloudflare logo](https://examples.aig.cloudflare.com/provider-icons/cloudflare/brand-dark-6a25d011c56bdd87.svg)<h3>clef-2</h3>CloudflareText Generation Clef 2 is Cloudflare's most accurate multimodal decision model. It turns a state and a schema of typed questions into decisions. It reads the state as text, JSON, or up to 32 images, and returns a probability for every allowed option of every question.](https://developers.cloudflare.com/workers-ai/models/clef-2/)
 
 - Cloudflare-hosted
 - +2

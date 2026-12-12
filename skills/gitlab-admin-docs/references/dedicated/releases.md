@@ -33,6 +33,11 @@ To check your GitLab version:
   or visit `https://your-instance-url/help` directly.
 - In Switchboard: See [tenant overview](tenant_overview.md).
 
+Your instance does not show version check upgrade notices, such as the
+ badge or the
+ dialog,
+because GitLab manages upgrades for your instance.
+
 ## Release rollout schedule
 
 ### GitLab Dedicated

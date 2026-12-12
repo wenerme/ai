@@ -41,9 +41,9 @@ Content type: `application/json`
 
       The unique ID of the conversation.
 
-- `input: optional string or array of EasyInputMessage or Message { content, role, status, type }  or ResponseOutputMessage or 28 more or null`
+- `input: optional string or array of EasyInputMessage or Message { content, role, status, type }  or ResponseOutputMessage or 32 more or null`
 
-  Text, image, or file inputs to the model, used to generate a response
+  The input items to count.
 
   - `string`
 
@@ -51,7 +51,7 @@ Content type: `application/json`
 
     `maxLength: 10485760`
 
-  - `array of EasyInputMessage or Message { content, role, status, type }  or ResponseOutputMessage or 28 more`
+  - `array of EasyInputMessage or Message { content, role, status, type }  or ResponseOutputMessage or 32 more`
 
     A list of one or many input items to the model, containing different content types.
 
@@ -67,7 +67,7 @@ Content type: `application/json`
 
       - `content: string or ResponseInputMessageContentList`
 
-        Text, image, or audio input to the model, used to generate a response.
+        Text, image, or file input to the model, used to generate a response.
         Can also contain previous assistant responses.
 
         - `TextInput = string`
@@ -2706,7 +2706,7 @@ Content type: `application/json`
 
         - `"developer"`
 
-      - `tools: array of Function { name, parameters, strict, 6 more }  or FileSearch { type, vector_store_ids, filters, 2 more }  or Computer { type }  or 12 more`
+      - `tools: array of ReplayTool`
 
         A list of additional tools made available at this item.
 
@@ -3730,9 +3730,9 @@ Content type: `application/json`
 
         The unique ID of the configuration update item.
 
-      - `reasoning: optional object { effort }`
+      - `reasoning: optional object { effort, experimental }`
 
-        Updates to reasoning configuration. Only effort is supported.
+        Update the reasoning settings.
 
         - `effort: optional ReasoningEffort or null (default: "medium")`
 
@@ -3752,6 +3752,18 @@ Content type: `application/json`
           - `"xhigh"`
 
           - `"max"`
+
+        - `experimental: optional object { persistent }`
+
+          - `persistent: optional object { deadline }`
+
+            To enable persistent reasoning, set `deadline` to `"24h"`, enable the `clock` tool, and omit `reasoning.effort` or set it to null. Tool results and mid-turn instructions keep the existing deadline. A new user turn after a final answer starts another 24 hours.
+
+            - `deadline: "24h"`
+
+              Allow up to 24 hours for the turn, including time spent waiting for tools. The `reasoning_deadline` item records the exact UTC cutoff.
+
+              - `"24h"`
 
       - `text: optional object { format }`
 
@@ -3872,6 +3884,68 @@ Content type: `application/json`
         - `"completed"`
 
         - `"incomplete"`
+
+    - `ReasoningDeadline object { id, deadline, reason, type }`
+
+      - `id: string`
+
+      - `deadline: string`
+
+        RFC 3339 timestamp in UTC.
+
+        `pattern: (Z|[+]00:00)$`
+
+      - `reason: "activated" or "turn_start" or "updated"`
+
+        - `"activated"`
+
+        - `"turn_start"`
+
+        - `"updated"`
+
+      - `type: "reasoning_deadline" (default: "reasoning_deadline")`
+
+        - `"reasoning_deadline"`
+
+    - `CurrentTimeReminder object { id, current_time, type }`
+
+      - `id: string`
+
+      - `current_time: string`
+
+        RFC 3339 timestamp in UTC.
+
+        `pattern: (Z|[+]00:00)$`
+
+      - `type: "current_time_reminder" (default: "current_time_reminder")`
+
+        - `"current_time_reminder"`
+
+    - `ClockCall object { id, call_id, type }`
+
+      - `id: string`
+
+      - `call_id: string`
+
+      - `type: "clock_call" (default: "clock_call")`
+
+        - `"clock_call"`
+
+    - `ClockCallOutput object { id, call_id, output, type }`
+
+      - `id: string`
+
+      - `call_id: string`
+
+      - `output: string`
+
+        RFC 3339 timestamp in UTC.
+
+        `pattern: (Z|[+]00:00)$`
+
+      - `type: "clock_call_output" (default: "clock_call_output")`
+
+        - `"clock_call_output"`
 
     - `Compaction object { encrypted_content, type, id }`
 
@@ -4925,6 +4999,20 @@ Content type: `application/json`
     [reasoning guide](/api/docs/guides/reasoning)
     for model-specific support.
 
+  - `experimental: optional object { persistent }`
+
+    Experimental reasoning capabilities.
+
+    - `persistent: optional object { deadline }`
+
+      To enable persistent reasoning, set `deadline` to `"24h"`, enable the `clock` tool, and omit `reasoning.effort` or set it to null. Tool results and mid-turn instructions keep the existing deadline. A new user turn after a final answer starts another 24 hours.
+
+      - `deadline: "24h"`
+
+        Allow up to 24 hours for the turn, including time spent waiting for tools. The `reasoning_deadline` item records the exact UTC cutoff.
+
+        - `"24h"`
+
   - `generate_summary: optional "auto" or "concise" or "detailed" or null`
 
     **Deprecated:** use `summary` instead.
@@ -5198,7 +5286,7 @@ Content type: `application/json`
 
       - `"shell"`
 
-- `tools: optional array of Function { name, parameters, strict, 6 more }  or FileSearch { type, vector_store_ids, filters, 2 more }  or Computer { type }  or 12 more or null`
+- `tools: optional array of ResponseContextTool or null`
 
   An array of tools the model may call while generating a response. You can specify which tool to use by setting the `tool_choice` parameter.
 
@@ -5666,6 +5754,14 @@ Content type: `application/json`
       - `"direct"`
 
       - `"programmatic"`
+
+  - `Clock object { type }`
+
+    - `type: "clock" (default: "clock")`
+
+      The tool type. Always `clock`.
+
+      - `"clock"`
 
   - `ProgrammaticToolCalling object { type }`
 
@@ -6223,7 +6319,7 @@ curl -X POST https://api.openai.com/v1/responses/input_tokens \
     -H "Content-Type: application/json" \
     -H "Authorization: Bearer $OPENAI_API_KEY" \
     -d '{
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6.3-astra",
       "input": "Tell me a joke."
     }'
 ```

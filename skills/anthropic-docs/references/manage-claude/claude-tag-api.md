@@ -377,6 +377,165 @@ Any member can invite Claude to a public channel. To keep Claude on only where y
 3. Send only the settings that differ, and send `null` for a setting your repository no longer declares.
 4. Ask an organization owner to turn on [read-only mode](https://platform.claude.com/docs/en/manage-claude/claude-tag-api#read-only-mode), so that nobody changes the same settings by hand.
 
+### Manage settings with Terraform
+
+The [Terraform provider](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform) keeps Claude Tag settings in configuration with the `anthropic_beta_claude_tag_*` [resources and data sources](https://platform.claude.com/docs/en/manage-claude/claude-tag-api#terraform-resources-and-data-sources). It calls the endpoints on this page and sends the beta header for you, so [Settings](https://platform.claude.com/docs/en/manage-claude/claude-tag-api#settings), [Rate limiting](https://platform.claude.com/docs/en/manage-claude/claude-tag-api#rate-limiting), and [Error responses](https://platform.claude.com/docs/en/manage-claude/claude-tag-api#error-responses) apply.
+
+Give the provider a key and your organization’s ID:
+
+* **Key:** Set `ANTHROPIC_API_KEY` to an Enterprise Admin API key with the `read:claude_tag` scope, plus `write:claude_tag` to apply changes (see [Scopes](https://platform.claude.com/docs/en/manage-claude/claude-tag-api#scopes)).
+* **Organization ID:** In the provider block, set `organization_id` to your Claude Enterprise organization’s ID. The provider stops if the key belongs to another organization (see [Organization pin](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform/behavior#organization-pin)). While that organization is active in claude.ai, the [Account settings](https://claude.ai/settings/account) page (**Settings** > **Account**) displays the ID as **Organization ID**.
+
+A Claude Console organization is a different organization, so a configuration that manages both needs a provider block for each (see [Multiple identities](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform/authentication#multiple-identities)).
+
+#### Manage a channel
+
+The channel resource sets a channel up or takes over a channel that is already set up. When it takes a channel over, the first apply clears stored settings that the block leaves out (see [What Terraform clears](https://platform.claude.com/docs/en/manage-claude/claude-tag-api#what-terraform-clears)). This example stores two settings on a channel:
+
+```hcl
+resource "anthropic_beta_claude_tag_slack_channel" "incidents" {
+  slack = {
+    workspace_id = "T01ABCD2EFG"
+    channel_id   = "C0123456789"
+  }
+
+  settings = {
+    enabled = true
+
+    instructions = <<-EOT
+      Answer in the thread of the alert or report you're asked about.
+      Lead with what's broken and who's affected, then the next step.
+    EOT
+  }
+}
+```
+
+A setting that is an object in an API request, such as `guest_policy`, takes a different form here. The resource’s page on the [Terraform Registry](https://registry.terraform.io/providers/anthropics/anthropic/latest/docs) shows that form.
+
+#### What Terraform clears
+
+`settings` is required. Terraform clears `enabled`, `instructions`, `model`, `environment_id`, or `guest_policy` when you leave it out of `settings`, so the channel or workspace inherits that setting (see [Stored and inherited values](https://platform.claude.com/docs/en/manage-claude/claude-tag-api#stored-and-inherited-values)). The API instead leaves such a setting unchanged (see [Changing settings](https://platform.claude.com/docs/en/manage-claude/claude-tag-api#changing-settings)). `settings = {}` clears all five.
+
+This rule has several effects:
+
+* **The first apply clears settings too.** When a resource takes over a channel or workspace, its first apply clears each of these five settings that `settings` leaves out. The plan warns of this but does not list the stored values.
+* **Leaving out `enabled` can turn Claude on or off.** Claude is on when no level sets `enabled`, so clearing a stored `false` can turn it on. To keep Claude off, set `enabled = false`. Clearing a stored `true` can turn Claude off where a broader level stores `false`.
+* **The next apply reverts changes made elsewhere.** It undoes a change that someone made to these settings in claude.ai or Slack. To stop most of these changes, ask an organization owner to turn on [read-only mode](https://platform.claude.com/docs/en/manage-claude/claude-tag-api#read-only-mode), which does not block the provider. To keep the changes to one setting instead, name it in `ignore_changes`, as in `lifecycle { ignore_changes = [settings.instructions] }`. `ignore_changes` has no effect on the first apply.
+
+<Warning>
+  A cleared value cannot be restored. To see the stored values before the first apply, [import the channel or workspace](https://platform.claude.com/docs/en/manage-claude/claude-tag-api#import-a-channel-or-workspace).
+</Warning>
+
+A channel’s `reply_mode`, which sets how Claude takes part in the channel, keeps its current value when `settings` leaves it out.
+
+If a channel or workspace stores a [restricted pool](https://platform.claude.com/docs/en/manage-claude/claude-tag-api#settings), set `environment_id` to that pool’s `ccpool_` ID. The API accepts an ID that is already stored, and refuses a request that changes or clears it. An apply that would do either fails, and none of that resource’s changes are stored. That includes the first apply and `settings = {}`. After an organization owner moves a channel or workspace onto such a pool, each apply fails until `environment_id` names that pool.
+
+#### Manage a workspace
+
+The workspace resource manages a Slack workspace. It is not `anthropic_workspace`, which manages a Claude Platform workspace. Only a set-up workspace has an ID, so the first apply always takes the workspace over. In `settings`, write each setting that you want to keep, or [import the workspace](https://platform.claude.com/docs/en/manage-claude/claude-tag-api#import-a-channel-or-workspace) first.
+
+The resource takes the workspace’s `slws_` ID. This example uses `find_one_by` on the data source to find that ID by Slack’s own ID. It turns Claude on in each channel of the workspace that stores no `enabled` of its own:
+
+```hcl
+data "anthropic_beta_claude_tag_slack_workspace" "main" {
+  find_one_by = {
+    slack_workspace_id = "T01ABCD2EFG"
+  }
+}
+
+resource "anthropic_beta_claude_tag_slack_workspace" "main" {
+  id = data.anthropic_beta_claude_tag_slack_workspace.main.id
+
+  settings = {
+    enabled = true
+  }
+}
+```
+
+Destroying an `anthropic_beta_claude_tag_slack_workspace` only stops managing the workspace, which keeps its settings. To clear them, apply `settings = {}` before you destroy the resource.
+
+#### Import a channel or workspace
+
+To manage a channel that is already set up and keep its stored settings, import it:
+
+1. In place of a resource block, add an `import` block with the channel’s `slch_` ID (see [Find a channel by its Slack IDs](https://platform.claude.com/docs/en/manage-claude/claude-tag-api#find-a-channel-by-its-slack-ids)):
+
+   ```hcl
+   import {
+     to = anthropic_beta_claude_tag_slack_channel.incidents
+     id = "slch_011CZkZmRt4vNq8sHbYw2KdX"
+   }
+   ```
+
+2. Run `terraform plan -generate-config-out=channel.tf`. Terraform writes a resource block with the stored settings to `channel.tf`.
+
+3. Review the generated block.
+
+4. Run `terraform apply` to import the channel. You can then delete the `import` block.
+
+Import a workspace the same way with its `slws_` ID (see [List workspaces](https://platform.claude.com/docs/en/manage-claude/claude-tag-api#list-workspaces)).
+
+#### Stop managing or remove a channel
+
+To stop managing a channel and keep everything that Claude Tag holds for it, replace the resource block with a `removed` block:
+
+```hcl
+removed {
+  from = anthropic_beta_claude_tag_slack_channel.incidents
+
+  lifecycle {
+    destroy = false
+  }
+}
+```
+
+Alternatively, run `terraform state rm` and then delete the resource block. Do the same for the channel’s `anthropic_beta_claude_tag_bundle_target` resources, because destroying one detaches its Bundle.
+
+Destroying the channel resource instead [removes the channel](https://platform.claude.com/docs/en/manage-claude/claude-tag-api#remove-a-channel) from Claude Tag, so the resource has deletion protection. Its `deletion_protection` argument defaults to `true`, including for a channel that you import. While the argument is `true` in state, the plan for each of these actions fails:
+
+* Running `terraform destroy`
+* Deleting the resource block
+* Changing `slack`, which replaces the resource
+
+Protection does not stop a `removed` block or `terraform state rm`. The provider reads `deletion_protection` from state, not from your configuration. As a result, one apply cannot both turn protection off and remove the channel. For what else protection covers, see [Deletion protection](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform/behavior#deletion-protection).
+
+The API usually refuses to remove a channel while Claude is on in it (see [Remove a channel](https://platform.claude.com/docs/en/manage-claude/claude-tag-api#remove-a-channel)). To see whether Claude is on, read `settings.enabled` from the channel’s data source with `include_inherited = true`.
+
+The API always refuses to remove a channel that holds configuration it does not manage, such as a restricted runner pool. The refusal is a `400` that has no `error_code`, and turning Claude off does not help. Stop managing such a channel instead, and ask an organization owner to remove it in claude.ai.
+
+A removal does not keep Claude out of the channel, because it also deletes the stored `enabled = false`. To keep Claude off, keep the resource and set `enabled = false`.
+
+<Warning>
+  With protection off, destroying the resource, deleting its block, or changing `slack` removes the channel, even a channel that your configuration took over. A removal deletes the channel’s sessions, its memory, and the rest of what [Remove a channel](https://platform.claude.com/docs/en/manage-claude/claude-tag-api#remove-a-channel) lists. It cannot be undone.
+</Warning>
+
+To remove a channel, follow these steps:
+
+1. Set `deletion_protection = false`. If Claude is on in the channel, also set `enabled = false` in `settings`.
+2. Run `terraform apply`.
+3. Delete the resource block, and run `terraform apply` again.
+
+To replace a channel, change `slack` in step 3 in place of deleting the block. That apply removes the old channel, and none of its sessions or memory moves to the new one. If the new channel is already set up, the apply takes it over. Afterward, set `deletion_protection = true` and the `enabled` value that the new channel needs, and run `terraform apply` a third time.
+
+#### Terraform resources and data sources
+
+The provider has three Claude Tag resources. For each one’s arguments and attributes, see its page on the [Terraform Registry](https://registry.terraform.io/providers/anthropics/anthropic/latest/docs).
+
+| Resource | Manages |
+| ----- | ----- |
+| `anthropic_beta_claude_tag_slack_channel` | A channel: setting it up, its settings, and removing it. |
+| `anthropic_beta_claude_tag_slack_workspace` | A workspace’s settings. |
+| `anthropic_beta_claude_tag_bundle_target` | A Bundle’s attachment to a channel or workspace. Destroying it detaches the Bundle. |
+
+The data sources come in pairs. One reads a single object, and the other reads a list. `find_one_by` on the channel data source finds a channel’s `slch_` ID by Slack’s IDs, as the workspace example does for a workspace. To read what applies in a channel or workspace, add `include_inherited = true` to its data source.
+
+| Data source | Reads |
+| ----- | ----- |
+| `anthropic_beta_claude_tag_slack_channel`, `anthropic_beta_claude_tag_slack_channels` | One channel, or a workspace’s set-up channels. |
+| `anthropic_beta_claude_tag_slack_workspace`, `anthropic_beta_claude_tag_slack_workspaces` | One workspace, or your set-up workspaces. |
+| `anthropic_beta_claude_tag_bundle`, `anthropic_beta_claude_tag_bundles` | One Bundle, or your organization’s Bundles. |
+| `anthropic_beta_claude_tag_bundle_target`, `anthropic_beta_claude_tag_bundle_targets` | One attachment, or the places a Bundle is attached. |
+
 ### Audit what applies everywhere
 
 1. [List your workspaces](https://platform.claude.com/docs/en/manage-claude/claude-tag-api#list-workspaces), then [list each workspace’s channels](https://platform.claude.com/docs/en/manage-claude/claude-tag-api#list-channels), both with `include_inherited=true` so that each item holds what applies in it. If your organization connected an Enterprise Grid, also list the channels stored under the Grid’s own Slack ID. See [Set-up channels and workspaces](https://platform.claude.com/docs/en/manage-claude/claude-tag-api#set-up-channels-and-workspaces).

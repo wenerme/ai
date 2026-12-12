@@ -66,7 +66,11 @@ If you’re new to the API, you will be able to link your subscription to your P
 
 
 
-After claiming, open [API Platform billing settings](https://platform.openai.com/settings/organization/billing/overview) to see your credits. Now, you're ready to start building with the API!
+In API Platform, select the organization you linked to ChatGPT. Open [**Billing → Credit grants**](https://platform.openai.com/settings/organization/billing/credit-grants) to check that you received the credits.
+
+If the grant is missing, contact Support. See [what to include in your support request](https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions).
+
+Once you see the grant, you can start building with the API.
 
 - Follow the [**API quickstart**](https://developers.openai.com/api/docs/quickstart.md) to make your first request.
 - Build an agent with the [Agents API](https://platform.openai.com/agents).

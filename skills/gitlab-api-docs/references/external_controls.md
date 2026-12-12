@@ -21,7 +21,7 @@ Prerequisites
 - Must use HMAC, Timestamp, and Nonce authentication for security.
 
 ```plaintext
-PATCH /api/v4/projects/:id/compliance_external_controls/:external_control_id/status
+PATCH /api/v4/projects/:id/compliance_external_controls/:control_id/status
 ```
 
 HTTP Headers:
@@ -47,7 +47,7 @@ Supported attributes:
 | Attribute                | Type    | Required | Description                                                                                       |
 | ------------------------ | ------- | -------- |---------------------------------------------------------------------------------------------------|
 | `id`                     | integer | yes      | ID of a project.                                                                                  |
-| `external_control_id`    | integer | yes      | ID of an external control.                                                                        |
+| `control_id`             | integer | yes      | ID of an external control.                                                                        |
 | `status`                 | string  | yes      | Set to `pass` to mark the control as passed, `fail` to mark it as failed, or `not_applicable` if the control does not apply. |
 
 Controls with the `not_applicable` status do not count as passed or failed.
@@ -69,7 +69,7 @@ curl --request PATCH \
   --header "X-Gitlab-Hmac-Sha256: <X-Gitlab-Hmac-Sha256>" \
   --header "Content-Type: application/json" \
   --data '{"status": "pass"}' \
-  --url "https://gitlab.example.com/api/v4/projects/<id>/compliance_external_controls/<external_control_id>/status"
+  --url "https://gitlab.example.com/api/v4/projects/<id>/compliance_external_controls/<control_id>/status"
 ```
 
 Example response:

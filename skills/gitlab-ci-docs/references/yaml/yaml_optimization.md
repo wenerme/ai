@@ -447,8 +447,18 @@ test-vars-2:
     - printenv
 ```
 
-You can use multiple `!reference` tags to build up an array with `rules`, `script`, or stages.
-For example:
+Some keywords that expect an array accept `!reference` tags as array items.
+These keywords include:
+
+- `rules` and `workflow:rules`
+- `script`, `before_script`, `after_script`, `hooks:pre_get_sources_script`, and `services:command`
+- `needs`
+- `cache`
+- `services`
+- `stages`
+
+With these keywords, you can combine one or more `!reference` tags with other array items
+to build up an array. For example:
 
 ```yaml
 .rules_prod:
@@ -466,7 +476,17 @@ deploy_job:
     - !reference [.rules_staging]
 ```
 
-With all other keywords, you get a [`config should be an array of` validation error](../debugging.md#config-should-be-an-array-of-hashes-error-message).
+With other keywords, like `tags`, `artifacts:paths`, or `inherit:variables`, using a
+`!reference` tag as an array item causes a
+[validation error](../debugging.md#config-should-be-an-array-of-hashes-error-message),
+for example `config should be an array of strings`.
+This happens even if the array contains only one `!reference` tag.
+With these keywords, you can:
+
+- Reuse the whole array by setting the keyword to the `!reference` tag directly.
+  For example, `tags: !reference [.base, tags]`.
+- Extend a shared list with additional items by using an
+  [array input](../inputs/_index.md#extend-an-array-input-with-additional-items) instead.
 
 ### Nest `!reference` tags in `script`, `before_script`, and `after_script`
 

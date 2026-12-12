@@ -259,7 +259,7 @@ If tool governance for local access is turned on for your top-level group, tools
  do not run, and tools set to
  still prompt for approval.
 For more information, see
-[auto mode in the GitLab Duo CLI](../ai-governance/tool-governance.md#auto-mode-in-the-gitlab-duo-cli).
+[auto mode and tool governance](../ai-governance/tool-governance.md#auto-mode).
 
 > [!warning]
 > GitLab Duo can make mistakes.

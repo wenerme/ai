@@ -1005,8 +1005,8 @@ synchronize into claude.ai, without connecting or storing it.
 To check a `.zip` of the marketplace directory instead, use Validate Plugin Marketplace Archive.
 
 The report says whether `marketplace.json` is well-formed, which plugins a
-synchronization would skip and why, and which plugins would synchronize only in
-part, with some files left out. A repository that is missing, private, or has no such branch or commit is reported, not refused: the response is a report with `valid: false`. Plugin sources outside the marketplace
+synchronization would skip and why, and which plugins have warnings. A repository that is missing, private, or has no such branch or commit is reported, not refused: the response is a report with `valid: false`.
+Plugin sources outside the marketplace
 are fetched anonymously from GitHub, so a private one is reported as not found or as
 needing a GitHub sign-in; a source on any other host is not fetched here, and the
 report notes that it will be checked when the marketplace actually synchronizes.
@@ -1233,7 +1233,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
   - `plugin_warnings: array of BetaPluginMarketplaceValidationPluginWarnings`
 
-    One entry per plugin that would synchronize with some of its contents left out, keyed by the plugin's name in marketplace.json.
+    One entry per plugin that has warnings, keyed by the plugin's name in marketplace.json.
 
     - `name: string`
 
@@ -1241,7 +1241,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     - `warnings: array of BetaPluginMarketplaceValidationPluginWarning`
 
-      The parts of the plugin a synchronization would leave out.
+      The plugin's warnings.
 
       - `error_code: string`
 
@@ -1249,7 +1249,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
       - `message: string`
 
-        What would be left out, and why.
+        What the warning is about, such as what would be left out and why.
 
   - `ref: string or null`
 
@@ -1329,8 +1329,8 @@ directory, would synchronize into claude.ai, without connecting or storing it.
 To check a public GitHub repository instead, use Validate Plugin Marketplace Repository.
 
 The report says whether `marketplace.json` is well-formed, which plugins a
-synchronization would skip and why, and which plugins would synchronize only in
-part, with some files left out. An archive that cannot be read as a marketplace is reported, not refused: the response is a report with `valid: false`. Plugin sources outside the marketplace
+synchronization would skip and why, and which plugins have warnings. An archive that cannot be read as a marketplace is reported, not refused: the response is a report with `valid: false`.
+Plugin sources outside the marketplace
 are fetched anonymously from GitHub, so a private one is reported as not found or as
 needing a GitHub sign-in; a source on any other host is not fetched here, and the
 report notes that it will be checked when the marketplace actually synchronizes.
@@ -1551,7 +1551,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
   - `plugin_warnings: array of BetaPluginMarketplaceValidationPluginWarnings`
 
-    One entry per plugin that would synchronize with some of its contents left out, keyed by the plugin's name in marketplace.json.
+    One entry per plugin that has warnings, keyed by the plugin's name in marketplace.json.
 
     - `name: string`
 
@@ -1559,7 +1559,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     - `warnings: array of BetaPluginMarketplaceValidationPluginWarning`
 
-      The parts of the plugin a synchronization would leave out.
+      The plugin's warnings.
 
       - `error_code: string`
 
@@ -1567,7 +1567,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
       - `message: string`
 
-        What would be left out, and why.
+        What the warning is about, such as what would be left out and why.
 
   - `ref: string or null`
 
@@ -1766,7 +1766,7 @@ curl https://api.anthropic.com/v1/organizations/plugin_marketplaces/validate_arc
 
   - `message: string`
 
-    What would be left out, and why.
+    What the warning is about, such as what would be left out and why.
 
 ### Beta Plugin Marketplace Validation Plugin Warnings
 
@@ -1778,7 +1778,7 @@ curl https://api.anthropic.com/v1/organizations/plugin_marketplaces/validate_arc
 
   - `warnings: array of BetaPluginMarketplaceValidationPluginWarning`
 
-    The parts of the plugin a synchronization would leave out.
+    The plugin's warnings.
 
     - `error_code: string`
 
@@ -1786,7 +1786,7 @@ curl https://api.anthropic.com/v1/organizations/plugin_marketplaces/validate_arc
 
     - `message: string`
 
-      What would be left out, and why.
+      What the warning is about, such as what would be left out and why.
 
 ### Beta Plugin Marketplace Validation Report
 
@@ -1831,7 +1831,7 @@ curl https://api.anthropic.com/v1/organizations/plugin_marketplaces/validate_arc
 
   - `plugin_warnings: array of BetaPluginMarketplaceValidationPluginWarnings`
 
-    One entry per plugin that would synchronize with some of its contents left out, keyed by the plugin's name in marketplace.json.
+    One entry per plugin that has warnings, keyed by the plugin's name in marketplace.json.
 
     - `name: string`
 
@@ -1839,7 +1839,7 @@ curl https://api.anthropic.com/v1/organizations/plugin_marketplaces/validate_arc
 
     - `warnings: array of BetaPluginMarketplaceValidationPluginWarning`
 
-      The parts of the plugin a synchronization would leave out.
+      The plugin's warnings.
 
       - `error_code: string`
 
@@ -1847,7 +1847,7 @@ curl https://api.anthropic.com/v1/organizations/plugin_marketplaces/validate_arc
 
       - `message: string`
 
-        What would be left out, and why.
+        What the warning is about, such as what would be left out and why.
 
   - `ref: string or null`
 

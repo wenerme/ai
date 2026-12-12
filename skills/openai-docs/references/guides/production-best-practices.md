@@ -127,8 +127,8 @@ Now that we have looked at the basics of latency, let’s take a look at various
 
 #### Model
 
-Our API offers different models with varying levels of complexity and generality. The most capable models, such as `gpt-6.2-astra`, can generate more complex and diverse completions, but they also take longer to process your query.
-Models such as `gpt-6.1-terra` and `gpt-6-luna` can generate faster and cheaper Responses, while `gpt-6.2-astra` is a stronger default when you want more headroom on complex tasks. You can choose the model that best suits your use case and the trade-off between speed, cost, and quality.
+Our API offers different models with varying levels of complexity and generality. The most capable models, such as `gpt-6.3-astra`, can generate more complex and diverse completions, but they also take longer to process your query.
+Models such as `gpt-6.1-terra` and `gpt-6-luna` can generate faster and cheaper Responses, while `gpt-6.3-astra` is a stronger default when you want more headroom on complex tasks. You can choose the model that best suits your use case and the trade-off between speed, cost, and quality.
 
 #### Number of completion tokens
 
@@ -156,7 +156,9 @@ To monitor your costs, you can set a [notification threshold](https://platform.o
 
 ### Text generation
 
-One of the challenges of moving your prototype into production is budgeting for the costs associated with running your application. OpenAI offers a [pay-as-you-go pricing model](https://openai.com/api/pricing/), with prices per 1,000 tokens (roughly equal to 750 words). To estimate your costs, you will need to project the token utilization. Consider factors such as traffic levels, the frequency with which users will interact with your application, and the amount of data you will be processing.
+API usage is billed separately from your [ChatGPT subscription](https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform). The [API pricing table](https://developers.openai.com/api/docs/pricing.md) lists text-token rates per 1 million tokens. Choose the rates for your model, processing mode, and context length. For each token category, multiply the token count by its rate and divide by 1,000,000. Add these costs and any applicable tool or storage charges.
+
+For example, at an input rate of $2 per million tokens, 1,000 uncached input tokens cost $0.002. Output token costs and other charges are additional. To estimate your costs, project your token usage. Consider factors such as traffic levels, the frequency with which users will interact with your application, and the amount of data you will be processing.
 
 **One useful framework for thinking about reducing costs is to consider costs as a function of the number of tokens and the cost per token.** You can approach cost reduction in two ways using this framework. First, you could work to reduce the cost per token by switching to smaller models for some tasks in order to reduce costs. Alternatively, you could try to reduce the number of tokens required. You could do this in a few ways, such as by using shorter prompts, [fine-tuning](https://developers.openai.com/api/docs/guides/model-optimization.md) models, or caching common user queries so that they don't need to be processed repeatedly.
 

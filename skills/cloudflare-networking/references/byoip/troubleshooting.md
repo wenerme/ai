@@ -37,6 +37,8 @@ Instead, you can use Address Maps to set a default SNI for IPs on your account o
 
 ## Self-serve onboarding API errors
 
+For errors when you add a prefix, refer to [Add Prefix errors](https://developers.cloudflare.com/byoip/troubleshooting/prefix-validation/#add-prefix-errors).
+
 When onboarding BYOIP prefixes via the API, you may encounter the following errors:
 
 | Error code | Meaning | Resolution |
@@ -47,7 +49,22 @@ When onboarding BYOIP prefixes via the API, you may encounter the following erro
 
 Note
 
-Self-serve BYOIP onboarding is not available for prefixes used with Cloudflare Magic Transit by default. If you are an existing Magic Transit customer and want to test self-serve BYOIP onboarding, contact your account team to confirm eligibility and enable the required account configuration.
+Magic Transit customers can use self-serve BYOIP onboarding, with Cloudflare's ASN or their own ASN. The self-serve flow is not turned on by default for Magic Transit accounts. Contact your account team to turn it on for your account.
+
+## Prefix delegations
+
+Use the following table to fix common problems when you create, use, or remove a [prefix delegation](https://developers.cloudflare.com/byoip/concepts/prefix-delegations/). Account A owns the prefix, and Account B receives the delegation:
+
+| Problem | Cause | Solution |
+| --- | --- | --- |
+| Account B is not in the **Edit IP Prefixes** list. | Your user is not a member of Account B. Account B can also be outside your first 50 accounts, sorted by name. | Use the [API](https://developers.cloudflare.com/byoip/delegate-a-prefix/#create-a-delegation) with the account ID of Account B. |
+| The **BYOIP addresses** tab shows an account ID instead of a name. | Account B is not in your first 50 accounts, sorted by name. | This is expected. Ask the owner of Account B to confirm the account ID. |
+| The API returns `cidr_not_within_prefix`. | The CIDR is not inside the prefix, or the prefix is not approved. | Use a CIDR inside the prefix. Make sure that the prefix is approved. |
+| The API returns `invalid_account_id`. | The account ID is not valid, or the account does not exist. | Copy the account ID again from the dashboard of Account B. |
+| The API returns `delegation_exists`. | A delegation for the same CIDR and account already exists. | List the delegations to confirm. No action is necessary. |
+| The removal returns `address_map_has_memberships`. | Account B has an address map that uses the delegated IP addresses and has zones or accounts attached. The removal would leave this address map with no IP addresses. | Refer to [If the removal fails](https://developers.cloudflare.com/byoip/delegate-a-prefix/#if-the-removal-fails). |
+| Account B gets `address_maps_not_enabled_on_account` when it saves an address map. | Address maps are not enabled on Account A. No other account with address maps delegated IP addresses to Account B. | Contact your account team to enable address maps on Account A. |
+| Account B cannot use the IP addresses with a service. | Account A did not bind the IP addresses to that service. | Ask Account A to update the [service binding](https://developers.cloudflare.com/byoip/service-bindings/). |
 
 Was this helpful?
 
@@ -58,5 +75,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/byoip/troubleshooting/#page","headline":"Troubleshooting","description":"Review common troubleshooting scenarios for BYOIP.","url":"https://developers.cloudflare.com/byoip/troubleshooting/","inLanguage":"en","image":"https://developers.cloudflare.com/byoip/troubleshooting/og.png?v=ca40803108f463c7","dateModified":"2026-11-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Debugging"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/byoip/troubleshooting/#page","headline":"Troubleshooting","description":"Review common troubleshooting scenarios for BYOIP.","url":"https://developers.cloudflare.com/byoip/troubleshooting/","inLanguage":"en","image":"https://developers.cloudflare.com/byoip/troubleshooting/og.png?v=ca40803108f463c7","dateModified":"2026-12-11","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Debugging"]}
 ```

@@ -225,7 +225,9 @@ sudo gitlab-psql -c "select name, setting,  short_desc, sourcefile, sourceline  
 To apply the pending configuration changes, restart the affected nodes:
 
 1. For replica nodes, run `sudo gitlab-ctl restart patroni`.
-1. For the leader node, consider performing a failover first or run `sudo gitlab-ctl reload patroni` to avoid downtime.
+1. For the leader node, consider performing a failover first to avoid downtime.
+   Alternatively, run `sudo gitlab-ctl patroni restart` to restart PostgreSQL without triggering a failover.
+   The leader is unavailable while PostgreSQL restarts.
 
 ## Error: requested start point is ahead of the Write Ahead Log (WAL) flush position
 

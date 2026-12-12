@@ -44,7 +44,9 @@ ant beta:sessions:events list --session-id session_01...
 
 ## Output formats
 
-`auto` pretty-prints JSON and is the default for commands that create or modify resources. List and retrieve commands default to the [interactive explorer](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/using#interactive-explorer) when writing to a terminal, and to pretty-printed JSON when piped. Override either default with `--format`:
+`auto` and `json` print indented JSON. `pretty` draws a box around the response for people to read, and its output isn’t JSON.
+
+Commands that create or modify resources default to `auto`. List and retrieve commands default to the [interactive explorer](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/using#interactive-explorer) when writing to a terminal, and to indented JSON when piped. Override either default with `--format`:
 
 ```bash
 ant models retrieve --model-id claude-opus-5-5 --format yaml
@@ -182,7 +184,12 @@ ant messages create \
   ]}'
 ```
 
-The CLI detects the file type and encodes binary files as base64 automatically. To force a specific encoding use `@file://` for plain text or `@data://` for base64. Escape a literal leading `@` with a backslash (`\@username`).
+The CLI detects the file type and encodes binary files as base64 automatically. To force a specific encoding, use `@file://` for plain text or `@data://` for base64.
+
+In a stdin document or a structured flag value, such as the value of `--message`, escape a leading `@` to send it as text. The escape depends on the quotes in the YAML or JSON itself, not on the shell’s quotes:
+
+* **YAML or JSON with double quotes:** `"\\@username"`
+* **YAML with single quotes or no quotes:** `\@username`
 
 ## Custom headers
 

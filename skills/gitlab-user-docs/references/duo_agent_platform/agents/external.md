@@ -439,6 +439,8 @@ To enable an external agent:
    To turn on a public agent for multiple projects, select the relevant projects.
    You can select up to 100 projects.
 
+1. Optional. In the  field, enter what the agent should do each time it runs.
+   For more information, see [add instructions](../automations/_index.md#add-instructions).
 1. Under **Conditions**, review the [events](../automations/_index.md#event-types) that trigger the external agent.
    By default, the agent runs on **Mention**, **Assign**, and **Assign reviewer**.
    - To add an event, select **Add condition** > **On an event**.

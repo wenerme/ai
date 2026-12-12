@@ -254,6 +254,28 @@ Watch for session status `budget_reached` or the `agent.session.budget_reached` 
 
 Increase or remove the total limit to continue. Work stopped by the budget can resume automatically. Follow session events before sending more input.
 
+## Limit session retention
+
+Use limited retention to control how long OpenAI keeps sensitive session data. For example, you can set a customer support session to expire automatically after 15 minutes of inactivity.
+
+The session records its last activity in `last_active_at`, a Unix timestamp in seconds. To calculate when an inactive session expires, use `last_active_at + expires_after.minutes * 60`.
+
+Each of these actions resets the timer.
+
+- You send a message or submit a tool result.
+- An agent or subagent starts, finishes, or fails a turn.
+- You update the session or add a file to its hosted environment.
+
+Set `expires_after` when you create or update a session. For a 15-minute timeout, send this request body to `POST /v1/agents/sessions/{session_id}`.
+
+```json snippet=reference reason="Session update request body with a 15-minute inactivity timeout"
+{
+  "expires_after": { "anchor": "last_active_at", "minutes": 15 }
+}
+```
+
+Set `minutes` to an integer from 1 to 43,200 (30 days). To remove the timeout, set `expires_after` to `null` in an update.
+
 ## Delete a session
 
 Before you delete a session, save any outputs and [turn usage](https://developers.openai.com/api/docs/guides/agents-api/observability.md#save-usage-before-deleting-a-session) you need. After deletion, you can no longer retrieve the session or its turns through the API. Physical cleanup can continue in the background.

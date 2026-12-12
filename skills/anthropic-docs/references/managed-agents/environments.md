@@ -718,6 +718,12 @@ The following settings, `GOPRIVATE` and `GONOSUMDB`, stop Go from verifying a mo
 
 If the version is already cached, only the checksum lookup fails. In that case, skip both steps and have the agent run `go env -w GONOSUMDB=go.example.com`. If you set both, list every `GOPRIVATE` host in `GONOSUMDB` too. Go modules in `packages` (csharp, go: `Packages`) install before the agent can set either one, so install modules from other hosts during the session.
 
+#### Claude API calls from a limited sandbox
+
+Code in a `limited` sandbox can call the Claude API if `allowed_hosts` (java, php: `allowedHosts`; csharp, go: `AllowedHosts`) lets it reach `api.anthropic.com`. The API rejects some of these calls, depending on what the call does and which organization owns its key. Before December 14, 2026, it rejects fewer of them. For the calls, their errors, and how to move them, see [Claude API restrictions in limited sandboxes](https://platform.claude.com/docs/en/managed-agents/limited-sandbox-api-calls).
+
+In any environment, do not give the agent an API key or access token for the Claude API, even in a vault. For the reasons, see the security guide’s [Keep credentials in vaults](https://platform.claude.com/docs/en/managed-agents/secure-deployment#keep-credentials-in-vaults) section.
+
 #### Risks of unrestricted networking
 
 With `unrestricted` networking, code in the sandbox can send requests to any host on the internet, except for hosts on a general safety blocklist. Before you choose this mode, consider what the agent can do with that access:

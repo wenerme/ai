@@ -286,6 +286,7 @@ The destination resumes receiving audit events immediately.
 - Status: Beta
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/591588) in GitLab 19.1 as a beta.
+- [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/644696) to require AI Governance in GitLab 19.7 [with a feature flag](../feature_flags/_index.md) named `ai_governance_session_gate`. Disabled by default.
 
 > [!warning]
 > Enabling AI audit event streaming may impact instance performance. Enable this
@@ -312,6 +313,10 @@ When AI audit event streaming:
   apply to AI audit events the same way they apply to other audit events.
 - Is turned off, GitLab does not send AI audit events to any external destination.
   Other audit event types continue to stream according to each destination's configuration.
+
+When the `ai_governance_session_gate` feature flag is enabled, GitLab streams AI audit events
+only from groups and projects with [AI Governance turned on](../../user/ai-governance/externally-connected-agents.md#turn-on-ai-governance).
+Events from external agents also require .
 
 ### Turn on AI audit event streaming
 

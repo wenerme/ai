@@ -171,16 +171,18 @@ Example:
 ## `list_project_members`
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/251379) in GitLab 19.4.
+- `access_levels` parameter [added](https://gitlab.com/gitlab-org/gitlab/-/work_items/621729) in GitLab 19.7.
 
 Lists the members of a GitLab project with their role and access level.
 
-| Parameter           | Type    | Required | Description |
-|---------------------|---------|----------|-------------|
-| `project_id`        | string  | Yes      | Full path or numeric ID of the project (for example, `gitlab-org/gitlab` or `278964`). |
-| `include_inherited` | boolean | No       | Also return members who inherit their role from a parent group or a subgroup of the project. Defaults to `false`. |
-| `query`             | string  | No       | Return only members whose name or username contains this text. |
-| `first`             | integer | No       | Number of members to return for forward pagination (default 20, maximum 100). |
-| `after`             | string  | No       | Cursor for forward pagination. |
+| Parameter           | Type             | Required | Description |
+|---------------------|------------------|----------|-------------|
+| `project_id`        | string           | Yes      | Full path or numeric ID of the project (for example, `gitlab-org/gitlab` or `278964`). |
+| `access_levels`     | array of strings | No       | Return only active members with one of these access levels: `guest`, `planner`, `reporter`, `security_manager`, `developer`, `maintainer`, or `owner`. Blocked users are not returned when you set this parameter. |
+| `include_inherited` | boolean          | No       | Also return members who inherit their role from a parent group or a subgroup of the project. Defaults to `false`. |
+| `query`             | string           | No       | Return only members whose name or username contains this text. |
+| `first`             | integer          | No       | Number of members to return for forward pagination (default 20, maximum 100). |
+| `after`             | string           | No       | Cursor for forward pagination. |
 
 For each member, the response returns the user ID, username, name, numeric `access_level`,
 the matching `access_level_name` (for example, `Maintainer`), and the membership `expires_at` date.

@@ -131,6 +131,23 @@ Set up cronjobs to perform Gitaly server-side backups:
    The value of `PREVIOUS_BACKUP` is not used by this command, but it is required by the command. There is an issue for removing this unnecessary requirement, see [issue 429141](https://gitlab.com/gitlab-org/gitlab/-/issues/429141).
 
 1. Check that the incremental backup succeeded, and added data to object storage.
+1. If the `crontab` command is not installed, install the cron package for your operating system
+   and start the cron service.
+   For example:
+
+   - Amazon Linux 2023:
+
+     ```shell
+     sudo dnf install cronie
+     sudo systemctl enable --now crond
+     ```
+
+   - Debian:
+
+     ```shell
+     sudo apt-get install cron
+     ```
+
 1. [Configure cron to make daily backups](backup_gitlab.md#configuring-cron-to-make-daily-backups). Edit the crontab for the `root` user:
 
    ```shell

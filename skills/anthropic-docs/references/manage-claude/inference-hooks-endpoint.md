@@ -534,6 +534,8 @@ The following samples are server implementations, so there is no shell tab: an A
           key = base64.b64decode(secret.removeprefix("whsec_"), validate=True)
       except ValueError:
           return False  # misconfigured secret: reject rather than crash
+      if not key:
+          return False  # empty key: anyone could forge a signature
 
       payload = f"{message_id}.{timestamp}.".encode() + body
       expected = b"v1," + base64.b64encode(
@@ -580,6 +582,10 @@ The following samples are server implementations, so there is no shell tab: an A
     }
 
     const key = Buffer.from(secret.replace(/^whsec_/, ""), "base64");
+    if (key.length === 0) {
+      return false; // empty key: anyone could forge a signature
+    }
+
     const payload = Buffer.concat([Buffer.from(`${messageId}.${timestamp}.`), body]);
     const expected = Buffer.from(
       "v1," + createHmac("sha256", key).update(payload).digest("base64")
@@ -641,6 +647,10 @@ The following samples are server implementations, so there is no shell tab: an A
           {
               return false; // misconfigured secret: reject rather than crash
           }
+          if (key.Length == 0)
+          {
+              return false; // empty key: anyone could forge a signature
+          }
 
           byte[] payload = [.. Encoding.UTF8.GetBytes($"{messageId}.{timestamp}."), .. body];
           var expected = Encoding.UTF8.GetBytes(
@@ -691,6 +701,9 @@ The following samples are server implementations, so there is no shell tab: an A
   	key, err := base64.StdEncoding.DecodeString(strings.TrimPrefix(secret, "whsec_"))
   	if err != nil {
   		return false
+  	}
+  	if len(key) == 0 {
+  		return false // empty key: anyone could forge a signature
   	}
 
   	mac := hmac.New(sha256.New, key)
@@ -810,6 +823,9 @@ The following samples are server implementations, so there is no shell tab: an A
       if ($key === false) {
           return false;
       }
+      if ($key === '') {
+          return false; // empty key: anyone could forge a signature
+      }
 
       $payload = "{$messageId}.{$timestamp}." . $body;
       $expected = 'v1,' . base64_encode(hash_hmac('sha256', $payload, $key, binary: true));
@@ -854,6 +870,7 @@ The following samples are server implementations, so there is no shell tab: an A
     rescue ArgumentError
       return false # misconfigured secret: reject rather than crash
     end
+    return false if key.empty? # empty key: anyone could forge a signature
 
     # Feed the body separately so its encoding never has to match the prefix's.
     hmac = OpenSSL::HMAC.new(key, "SHA256")

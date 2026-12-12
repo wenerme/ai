@@ -17,12 +17,14 @@ such as fixing bugs, writing code, or resolving vulnerabilities.
 - Endpoint [generally available](https://gitlab.com/gitlab-org/gitlab/-/work_items/607860) in GitLab 19.5.
 - `409 Conflict` for a SAST vulnerability resolution that is already in progress [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/274422) in GitLab 19.7 [with a feature flag](../administration/feature_flags/_index.md) named `prevent_duplicate_sast_vulnerability_resolutions`. Enabled by default.
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/603689) to return `403 Forbidden` when `start_workflow` is `true` and `workflow_definition` names neither a GitLab flow nor a foundational agent that can run in a CI job in GitLab 19.7.
+- `409 Conflict` for a SAST false positive detection that is already in progress [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276517) in GitLab 19.7 [with a feature flag](../administration/feature_flags/_index.md) named `sast_fp_detection_one_session_per_vulnerability`. Disabled by default.
 
 > [!flag]
 > The requirement for a composite identity service account is controlled by a feature flag.
 > The availability of the `callback_hook_id` and `client_reference` attributes is controlled by a
 > separate feature flag. The refusal of a SAST vulnerability resolution that is already in progress
-> is controlled by another feature flag. For more information, see the history.
+> is controlled by another feature flag. The refusal of a SAST false positive detection that is already
+> in progress is controlled by another feature flag. For more information, see the history.
 
 Triggers and starts a new flow.
 
@@ -166,6 +168,18 @@ When you can view the session or merge request, the `message` includes its URL:
 {
   "message": "A session that resolves this vulnerability is already running. Wait for it to finish before you start another resolution. Session: https://gitlab.example.com/my-group/my-project/-/automate/agent-sessions/42",
   "reason": "resolution_in_progress"
+}
+```
+
+If the `sast_fp_detection_one_session_per_vulnerability` feature flag is enabled, the flow detects
+SAST false positives (`sast_fp_detection/v1`), and a session of that flow is `created` or `running`
+for the vulnerability, GitLab returns [`409 Conflict`](rest/troubleshooting.md#status-codes) with a
+`reason` of `session_in_flight` and does not start the flow:
+
+```json
+{
+  "message": "A session of this flow is already running for this resource.",
+  "reason": "session_in_flight"
 }
 ```
 
@@ -368,7 +382,9 @@ Only project-level flows with a `failed` or `stopped` status can be restarted. R
 flow with any other status, or a group-level flow, returns `403 Forbidden`. Restarting the same flow again while a restart is still
 in progress returns `409 Conflict`. If the `prevent_duplicate_sast_vulnerability_resolutions` feature flag
 is enabled, restarting a SAST vulnerability resolution while another resolution of the vulnerability is
-in progress also returns `409 Conflict`, as described in [Trigger a flow](#trigger-a-flow).
+in progress also returns `409 Conflict`, as described in [Trigger a flow](#trigger-a-flow). If the
+`sast_fp_detection_one_session_per_vulnerability` feature flag is enabled, restarting a SAST false positive
+detection while another session of the flow is running for the vulnerability also returns `409 Conflict`.
 
 ```plaintext
 POST /ai/duo_workflows/workflows/:workflow_id/restart

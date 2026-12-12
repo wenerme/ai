@@ -5,7 +5,7 @@ description: "Browse Kenari model IDs, capabilities, context windows, and pricin
 
 # [Kenari logo]Kenari
 
-Access 79 Kenari models through Mastra's model router. Authentication is handled automatically using the `KENARI_API_KEY` environment variable.
+Access 77 Kenari models through Mastra's model router. Authentication is handled automatically using the `KENARI_API_KEY` environment variable.
 
 Learn more in the [Kenari documentation](https://kenari.id/docs).
 
@@ -496,18 +496,6 @@ for await (const chunk of stream.textStream) {
     "outputCost": 0.15
   },
   {
-    "model": "kenari/gpt-transcribe",
-    "imageInput": false,
-    "audioInput": true,
-    "videoInput": false,
-    "toolUsage": false,
-    "reasoning": false,
-    "contextWindow": null,
-    "maxOutput": null,
-    "inputCost": null,
-    "outputCost": null
-  },
-  {
     "model": "kenari/grok-4-5",
     "imageInput": true,
     "audioInput": false,
@@ -962,18 +950,6 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 256000,
     "inputCost": 0.2333,
     "outputCost": 1.33
-  },
-  {
-    "model": "kenari/whisper-1",
-    "imageInput": false,
-    "audioInput": true,
-    "videoInput": false,
-    "toolUsage": false,
-    "reasoning": false,
-    "contextWindow": null,
-    "maxOutput": null,
-    "inputCost": null,
-    "outputCost": null
   },
   {
     "model": "kenari/whisper-large-v3-turbo",

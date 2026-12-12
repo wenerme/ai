@@ -385,7 +385,7 @@ Each run of a Cowork scheduled task in the cloud takes place in a session that h
 
 `scheduled_task_id` (prefix `trig_`) is the ID of the task whose run started the session; the task might no longer exist. It is `null` when no task is recorded, even if a task started or ran in the session. A run that continues an existing session does not change the session’s `scheduled_task_id`. No session field carries the task’s name or schedule.
 
-`claude_project_id` is the ID of the [claude.ai project](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#retrieve-projects-and-attachments) the session belongs to (prefix `claude_proj_` or, in the new projects experience, `chan_`), or `null` when the session is not in a project.
+`claude_project_id` is the ID of the [claude.ai project](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#retrieve-projects-and-attachments) the session belongs to (prefix `claude_proj_` or, in the new projects experience, `chan_`), or `null` when the session is not in a project. It can also be `null` for a session that remains after its project in the new projects experience is deleted. See [Content the delete can leave](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#content-the-delete-can-leave).
 
 `status` is one of `pending`, `active`, `paused`, `archived`, or `failed`. A session is `pending` while it is being provisioned; a `pending` session has no transcript yet, and the messages endpoint returns 404 for it until provisioning completes. Sessions that have been deleted are never returned.
 
@@ -403,8 +403,9 @@ In the [new projects experience](https://platform.claude.com/docs/en/manage-clau
 
 The remote session list returns these sessions, but it can leave some out:
 
-* With or without a project filter, the list does not return a session that started before November 12, 2026.
+* With or without a project filter, the list can leave out sessions that started before November 13, 2026.
 * Without the filter, the list also leaves out sessions that started before the Compliance API covered these projects for your organization. Use the filter to list those.
+* Without the filter, the list also leaves out runs of the project’s Claude Code scheduled tasks that have a session of their own.
 
 To list only the sessions of specific projects, pass 1–10 `project_ids[]` values. The filter takes only the IDs of projects in the new projects experience (`is_coordinated` is `true`), which you can get from [List projects](https://platform.claude.com/docs/en/api/compliance/apps/projects/list). The request must cover exactly one organization: if your key can read several, pass the project’s `organization_uuid` as the only `organization_ids[]` value. You cannot combine the filter with `user_ids[]`. The filter accepts projects that together hold up to 5,000 sessions. A request that breaks one of these rules returns a 400. See [Invalid project filter](https://platform.claude.com/docs/en/manage-claude/compliance-errors#invalid-project-filter). The following request lists one project’s sessions.
 
@@ -441,7 +442,9 @@ curl --fail-with-body -sS -G \
 }
 ```
 
-The filter returns scheduled task runs that take place in the project conversation or a thread. It does not return runs that have a session of their own.
+The filter returns scheduled task runs that take place in the project conversation or a thread.
+
+The filter can also return runs of the project’s scheduled tasks that have their own session, if they started on or after November 24, 2026. It returns most sessions that moved into the project from a classic project too. These sessions keep their own `product_surface`, such as `cowork_remote`, or `null` for a run of a Claude Code scheduled task.
 
 Apart from threads on a user’s machine, the filter does not return sessions that one of the project’s sessions starts for a user. The project’s `chats_count` does not count them either.
 
@@ -566,6 +569,8 @@ Deleting a scheduled task also deletes the sessions that its runs started. See [
 
 When a user deletes a project in the [new projects experience](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#the-new-projects-experience), the sessions of its conversation and threads are deleted with it.
 
+Deleting such a project through the Compliance API also deletes its remote sessions. See [Delete a project or file in the new projects experience](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#delete-a-project-or-file-in-the-new-projects-experience).
+
 Claude Tag session transcripts also have no default retention period. They are deleted when [the channel is removed from Claude Tag](https://platform.claude.com/docs/en/manage-claude/claude-tag-api#remove-a-channel), when the channel is deleted in Slack, when the Slack workspace or Enterprise Grid is disconnected, and when the Slack app is uninstalled from a workspace. Removing the organization-wide installation from an Enterprise Grid does not delete them. Export any Claude Tag transcript you must keep before you remove a channel or disconnect a workspace.
 
 The remote session endpoints do not return a session after it is deleted, and its transcript is not recoverable through the Compliance API. To learn how session retention sits alongside Anthropic’s other retention arrangements, see [API and data retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention).
@@ -574,7 +579,7 @@ The remote session endpoints do not return a session after it is deleted, and it
 
 The remote session list returns cloud runs of Cowork scheduled tasks, including tasks that users create in the unified Claude experience. These limits apply:
 
-* **Claude Code tasks:** The list returns runs of [Claude Code cloud scheduled tasks](https://code.claude.com/docs/en/routines) only when they take place in the conversation or a thread of a project in the new projects experience. See [List a project’s sessions](https://platform.claude.com/docs/en/manage-claude/compliance-sessions#list-a-projects-sessions). A user creates a Claude Code cloud scheduled task, for example, by adding a repository, a GitHub event trigger, or an API trigger in the scheduled task form.
+* **Claude Code tasks:** The list does not return most runs of [Claude Code cloud scheduled tasks](https://code.claude.com/docs/en/routines). It can return a run that belongs to a project in the new projects experience. See [List a project’s sessions](https://platform.claude.com/docs/en/manage-claude/compliance-sessions#list-a-projects-sessions). A user creates a Claude Code cloud scheduled task, for example, by adding a repository, a GitHub event trigger, or an API trigger in the scheduled task form.
 * **Managing tasks:** No Compliance API endpoint lists, retrieves, or deletes scheduled tasks.
 * **Changes to tasks:** The [Activity Feed](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed) does not record when a user creates, edits, or deletes a task.
 * **Deleted tasks:** When a user deletes a task, the sessions that its runs started are deleted and cannot be recovered through the Compliance API. The Activity Feed does not record those deletions.

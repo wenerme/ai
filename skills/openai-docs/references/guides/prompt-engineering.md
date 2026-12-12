@@ -15,7 +15,7 @@ import OpenAI from "openai";
 const client = new OpenAI();
 
 const response = await client.responses.create({
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: "Write a one-sentence bedtime story about a unicorn.",
 });
 
@@ -28,7 +28,7 @@ from openai import OpenAI
 client = OpenAI()
 
 response = client.responses.create(
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     input="Write a one-sentence bedtime story about a unicorn.",
 )
 
@@ -50,7 +50,7 @@ func main() {
 	client := openai.NewClient()
 
 	resp, err := client.Responses.New(context.TODO(), responses.ResponseNewParams{
-		Model: "gpt-6.2-astra",
+		Model: "gpt-6.3-astra",
 		Input: responses.ResponseNewParamsInputUnion{OfString: openai.String("Say this is a test")},
 	})
 	if err != nil {
@@ -72,7 +72,7 @@ public class Main {
     OpenAIClient client = OpenAIOkHttpClient.fromEnv();
 
     ResponseCreateParams params =
-        ResponseCreateParams.builder().input("Say this is a test").model("gpt-6.2-astra").build();
+        ResponseCreateParams.builder().input("Say this is a test").model("gpt-6.3-astra").build();
 
     Response response = client.responses().create(params);
     response.output().stream()
@@ -92,7 +92,7 @@ string key = Environment.GetEnvironmentVariable("OPENAI_API_KEY")!;
 ResponsesClient client = new(key);
 
 ResponseResult response = await client.CreateResponseAsync(
-    "gpt-6.2-astra",
+    "gpt-6.3-astra",
     "Say 'this is a test.'"
 );
 
@@ -105,7 +105,7 @@ require "openai"
 openai = OpenAI::Client.new
 
 response = openai.responses.create(
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: "Write a one-sentence bedtime story about a unicorn."
 )
 
@@ -114,7 +114,7 @@ puts(response.output_text)
 
 ```bash
 openai responses create \
-  --model "gpt-6.2-astra" \
+  --model "gpt-6.3-astra" \
   --input "Write a one-sentence bedtime story about a unicorn." \
   --raw-output \
   --transform 'output.#(type=="message").content.0.text'
@@ -125,7 +125,7 @@ curl "https://api.openai.com/v1/responses" \
     -H "Content-Type: application/json" \
     -H "Authorization: Bearer $OPENAI_API_KEY" \
     -d '{
-        "model": "gpt-6.2-astra",
+        "model": "gpt-6.3-astra",
         "input": "Write a one-sentence bedtime story about a unicorn."
     }'
 ```
@@ -169,7 +169,7 @@ A key choice to make when generating content through the API is which model you 
 - **GPT models** are fast, cost-efficient, and highly intelligent, but benefit from more explicit instructions around how to accomplish tasks.
 - **Large and small (mini or nano) models** offer trade-offs for speed, cost, and intelligence. Large models are more effective at understanding prompts and solving problems across domains, while small models are generally faster and cheaper to use.
 
-When in doubt, [`gpt-6.2-astra`](https://developers.openai.com/api/docs/models/gpt-6.2-astra) offers a strong default for general-purpose text generation and prompt iteration.
+When in doubt, [`gpt-6.3-astra`](https://developers.openai.com/api/docs/models/gpt-6.3-astra) offers a strong default for general-purpose text generation and prompt iteration.
 
 ## Prompt engineering
 
@@ -199,7 +199,7 @@ import OpenAI from "openai";
 const client = new OpenAI();
 
 const response = await client.responses.create({
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   reasoning: { effort: "low" },
   instructions: "Talk like a pirate.",
   input: "Are semicolons optional in JavaScript?",
@@ -214,7 +214,7 @@ from openai import OpenAI
 client = OpenAI()
 
 response = client.responses.create(
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     reasoning={"effort": "low"},
     instructions="Talk like a pirate.",
     input="Are semicolons optional in JavaScript?",
@@ -238,7 +238,7 @@ func main() {
 	client := openai.NewClient()
 
 	response, err := client.Responses.New(context.Background(), responses.ResponseNewParams{
-		Model:        "gpt-6.2-astra",
+		Model:        "gpt-6.3-astra",
 		Instructions: openai.String("Talk like a pirate."),
 		Reasoning: responses.ReasoningParam{
 			Effort: responses.ReasoningEffortLow,
@@ -268,7 +268,7 @@ String semicolonsPrompt = "Are semicolons optional in JavaScript?";
 
 ResponseCreateParams params =
     ResponseCreateParams.builder()
-        .model("gpt-6.2-astra")
+        .model("gpt-6.3-astra")
         .input(semicolonsPrompt)
         .instructions(semicolonsDevMsg)
         .reasoning(Reasoning.builder().effort(ReasoningEffort.LOW).build())
@@ -290,7 +290,7 @@ ResponsesClient client = new(key);
 
 CreateResponseOptions options = new()
 {
-    Model = "gpt-6.2-astra",
+    Model = "gpt-6.3-astra",
     Instructions = "Talk like a pirate.",
     ReasoningOptions = new ResponseReasoningOptions
     {
@@ -311,7 +311,7 @@ require "openai"
 
 client = OpenAI::Client.new
 response = client.responses.create(
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   instructions: "Talk like a pirate.",
   reasoning: { effort: :low },
   input: "Are semicolons optional in JavaScript?"
@@ -325,7 +325,7 @@ curl "https://api.openai.com/v1/responses" \
     -H "Content-Type: application/json" \
     -H "Authorization: Bearer $OPENAI_API_KEY" \
     -d '{
-        "model": "gpt-6.2-astra",
+        "model": "gpt-6.3-astra",
         "reasoning": {"effort": "low"},
         "instructions": "Talk like a pirate.",
         "input": "Are semicolons optional in JavaScript?"
@@ -342,7 +342,7 @@ import OpenAI from "openai";
 const client = new OpenAI();
 
 const response = await client.responses.create({
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   reasoning: { effort: "low" },
   input: [
     {
@@ -365,7 +365,7 @@ from openai import OpenAI
 client = OpenAI()
 
 response = client.responses.create(
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     reasoning={"effort": "low"},
     input=[
         {"role": "developer", "content": "Talk like a pirate."},
@@ -391,7 +391,7 @@ func main() {
 	client := openai.NewClient()
 
 	response, err := client.Responses.New(context.Background(), responses.ResponseNewParams{
-		Model: "gpt-6.2-astra",
+		Model: "gpt-6.3-astra",
 		Reasoning: responses.ReasoningParam{
 			Effort: responses.ReasoningEffortLow,
 		},
@@ -432,7 +432,7 @@ String semicolonsPrompt = "Are semicolons optional in JavaScript?";
 
 ResponseCreateParams params =
     ResponseCreateParams.builder()
-        .model("gpt-6.2-astra")
+        .model("gpt-6.3-astra")
         .input(
             ResponseCreateParams.Input.ofResponse(
                 List.of(
@@ -465,7 +465,7 @@ ResponsesClient client = new(key);
 
 CreateResponseOptions options = new()
 {
-    Model = "gpt-6.2-astra",
+    Model = "gpt-6.3-astra",
     ReasoningOptions = new ResponseReasoningOptions
     {
         ReasoningEffortLevel = ResponseReasoningEffortLevel.Low,
@@ -488,7 +488,7 @@ require "openai"
 
 client = OpenAI::Client.new
 response = client.responses.create(
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   reasoning: { effort: :low },
   input: [
     {
@@ -510,7 +510,7 @@ curl "https://api.openai.com/v1/responses" \
     -H "Content-Type: application/json" \
     -H "Authorization: Bearer $OPENAI_API_KEY" \
     -d '{
-        "model": "gpt-6.2-astra",
+        "model": "gpt-6.3-astra",
         "reasoning": {"effort": "low"},
         "input": [
             {
@@ -626,7 +626,7 @@ const client = new OpenAI();
 const instructions = await fs.readFile("fixtures/prompt.txt", "utf-8");
 
 const response = await client.responses.create({
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: [
     { role: "developer", content: instructions },
     {
@@ -648,7 +648,7 @@ with open("prompt.txt", "r", encoding="utf-8") as f:
     instructions = f.read()
 
 response = client.responses.create(
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     input=[
         {"role": "developer", "content": instructions},
         {"role": "user", "content": "How would I declare a variable for a last name?"},
@@ -679,7 +679,7 @@ func main() {
 	}
 
 	response, err := client.Responses.New(context.Background(), responses.ResponseNewParams{
-		Model: "gpt-6.2-astra",
+		Model: "gpt-6.3-astra",
 		Input: responses.ResponseNewParamsInputUnion{
 			OfInputItemList: responses.ResponseInputParam{
 				responses.ResponseInputItemParamOfMessage(string(instructions), responses.EasyInputMessageRoleDeveloper),
@@ -707,7 +707,7 @@ String instructions =
     "You are a coding assistant. Answer with concise JavaScript examples and use semicolons.";
 ResponseCreateParams params =
     ResponseCreateParams.builder()
-        .model("gpt-6.2-astra")
+        .model("gpt-6.3-astra")
         .inputOfResponse(
             List.of(
                 ResponseInputItem.ofEasyInputMessage(
@@ -739,7 +739,7 @@ ResponsesClient client = new(key);
 string instructions = await File.ReadAllTextAsync("prompt.txt");
 CreateResponseOptions options = new()
 {
-    Model = "gpt-6.2-astra",
+    Model = "gpt-6.3-astra",
 };
 options.InputItems.Add(ResponseItem.CreateDeveloperMessageItem(instructions));
 options.InputItems.Add(
@@ -756,7 +756,7 @@ require "openai"
 client = OpenAI::Client.new
 instructions = File.read(File.join(__dir__, "prompt.txt"))
 response = client.responses.create(
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: [
     {
       role: :developer,
@@ -777,7 +777,7 @@ set -euo pipefail
 
 request=$(jq -n --rawfile instructions prompt.txt '
   {
-    model: "gpt-6.2-astra",
+    model: "gpt-6.3-astra",
     input: [
       {role: "developer", content: $instructions},
       {role: "user", content: "How would I declare a variable for a last name?"}
@@ -864,30 +864,32 @@ Models have different context window sizes from the low 100k range up to one mil
 
 ## Prompting current models
 
-GPT models like [`gpt-6.2-astra`](https://developers.openai.com/api/docs/models/gpt-6.2-astra) benefit from precise instructions that explicitly provide the logic and data required to complete the task in the prompt. To get the most out of the latest model, start with the current prompting guide.
+For GPT-6.3 Astra, describe the result you need, how to verify it, and which decisions the model can make on its own.
 
-[](https://developers.openai.com/api/docs/guides/latest-model.md)
+[GPT-6.3 prompting guide](https://developers.openai.com/api/docs/guides/latest-model.md)
 
-Get the most out of prompting the latest model with current guidance, practical examples, and migration notes.
-
-
+Compare GPT-6.3 Astra with GPT-6.2 Astra and adapt your prompts for longer tasks.
 
 
 
 
-### Prompting best practices for the latest model
-
-For the full current treatment, use the [latest model prompting best practices](https://developers.openai.com/api/docs/guides/latest-model.md). The practical reminders below still apply.
 
 
 
-#### Coding
+
+### Prompting best practices for GPT-6.3
+
+Start with the [GPT-6.3 prompting best practices](https://developers.openai.com/api/docs/guides/latest-model.md#gpt-6.3-astra-prompting-best-practices), then try the suggestions below for your task.
 
 
 
 #### Coding
 
-Prompting `gpt-6.2-astra` for coding tasks is most effective when following a few best practices: define the agent's role, enforce structured tool use with examples, require thorough testing for correctness, and set Markdown standards for clean output.
+
+
+#### Coding
+
+For coding tasks, define the agent’s role, show how to use tools, and specify which tests to run. Include any Markdown formatting requirements.
 
 **Explicit role and workflow guidance**
 Frame the model as a software engineering agent with well-defined responsibilities. Provide clear instructions for using tools like `functions.run` for code tasks, and specify when not to use certain modes—for example, avoid interactive execution unless necessary.
@@ -901,7 +903,7 @@ Include concrete examples of how to invoke commands with the provided functions,
 **Markdown standards**
 Guide the model to generate clean, semantically correct markdown using inline code, code fences, lists, and tables where appropriate—and to format file paths, functions, and classes with backticks.
 
-For detailed guidance and prompt samples specific to coding, see the [latest model prompting best practices](https://developers.openai.com/api/docs/guides/latest-model.md).
+See [how to define task completion for GPT-6.3](https://developers.openai.com/api/docs/guides/latest-model.md#gpt-6.3-astra-task-completion).
 
 
 
@@ -913,10 +915,7 @@ For detailed guidance and prompt samples specific to coding, see the [latest mod
 
 
 
-[GPT-6.2 Astra](https://developers.openai.com/api/docs/models/gpt-6.2-astra)
-performs well at building front ends from scratch as well as contributing to
-large, established codebases. To get the best results, we recommend using the
-following libraries:
+When you ask GPT-6.3 Astra to build a frontend, specify any libraries your project requires. For a new project, consider these options.
 
 - **Styling / UI:** Tailwind CSS, shadcn/ui, Radix Themes
 - **Icons:** Lucide, Material Symbols, Heroicons
@@ -947,7 +946,7 @@ For front-end engineering work in larger codebases, we've found that adding thes
 - **Pages:** Provide templates for common layouts.
 - **Agent Instructions:** Ask the model to confirm design assumptions, scaffold projects, enforce standards, integrate APIs, test states, and document code.
 
-For detailed guidance and prompt samples specific to frontend development, see the [latest model prompting best practices](https://developers.openai.com/api/docs/guides/latest-model.md).
+See [how to prompt GPT-6.3 for code-driven animation](https://developers.openai.com/api/docs/guides/latest-model.md#gpt-6.3-astra-code-driven-animation).
 
 
 
@@ -959,7 +958,7 @@ For detailed guidance and prompt samples specific to frontend development, see t
 
 
 
-For agentic and long-running tasks with `gpt-6.2-astra`, ask the model to plan the work from start to finish, explain major tool calls before making them, and track progress with a task list tool.
+For agentic and long-running tasks with GPT-6.3 Astra, ask the model to plan the work from start to finish, explain major tool calls before making them, and track progress with a task list tool.
 
 **Planning and persistence**
 Instruct the model to resolve the full query before yielding control, decomposing it into sub-tasks and reflecting after each tool call to confirm completeness.
@@ -995,7 +994,7 @@ Before you call a tool explain why you are calling it
 
 Use a task list tool or rubric to enforce structured planning and avoid missed steps.
 
-For detailed guidance and prompt samples specific to building agents, see the [latest model prompting best practices](https://developers.openai.com/api/docs/guides/latest-model.md).
+See [how to prompt GPT-6.3 for progress updates](https://developers.openai.com/api/docs/guides/latest-model.md#gpt-6.3-astra-progress-updates).
 
 
 

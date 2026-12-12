@@ -358,11 +358,14 @@ A record is one line in a newline-delimited JSON (NDJSON) file, such as a merge 
 with all of its notes and diffs.
 The default value is 50 MiB.
 
-If a record is larger than this limit, the import fails with the following error:
+If a record is larger than this limit, GitLab reports the following error:
 
 ```plaintext
-JSON exceeds 50 MiB limit in merge_requests.ndjson
+JSON exceeds 50 MiB limit on line 2 in merge_requests.ndjson
 ```
+
+With direct transfer and offline transfer, GitLab skips the record and imports the rest of the file.
+With file exports, the import fails.
 
 Each record is loaded into memory during import. Raising this limit increases the memory that Sidekiq uses for each
 import job. The limit also protects the instance from oversized records, so raise it only as much as you need.

@@ -114,9 +114,9 @@ Then, to use the Security Analyst Agent:
 ## Example prompts
 
 - Scan coverage:
-  - "Improve security scan coverage for the group (group path)."
-  - "How is the security scan coverage for (project path)?"
-  - "Enable SAST for the group (group path)."
+  - > Improve security scan coverage for the group `<group path>`.
+  - > How is the security scan coverage for `<project path>`?
+  - > Enable SAST for the group `<group path>`.
 - Vulnerability analysis:
   - > Show me all critical vulnerabilities in my project.
   - > List vulnerabilities with EPSS scores above 0.7 that are reachable.

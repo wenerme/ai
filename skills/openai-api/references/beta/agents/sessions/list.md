@@ -1136,7 +1136,7 @@ Lists managed agent sessions using ID-based pagination and the requested sort or
 
       - `"daybreak_red"`
 
-  - `expires_after: optional object { anchor, minutes }  or null`
+  - `expires_after: optional AgentSessionExpiration or null`
 
     Inactivity timeout, or null if the session does not expire.
 

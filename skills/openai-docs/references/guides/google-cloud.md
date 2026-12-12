@@ -8,16 +8,19 @@ OpenAI models are available on the Gemini platform through Google Cloud, with us
 
 This guide covers how to make a Responses API request through Google Cloud and how feature support differs from the first-party OpenAI API.
 
-The following models are available:
+Use the model ID for a model enabled in your Google Cloud project.
 
 | Model         | Model ID        |
 | ------------- | --------------- |
+| GPT-6.3 Astra | `gpt-6.3-astra` |
 | GPT-6.2 Astra | `gpt-6.2-astra` |
 | GPT-6.2 Sol   | `gpt-6.2-sol`   |
 | GPT-6 Luna    | `gpt-6-luna`    |
 | GPT-6.1 Sol   | `gpt-6.1-sol`   |
 | GPT-6.1 Terra | `gpt-6.1-terra` |
 | GPT-6 Astra   | `gpt-6-astra`   |
+
+On Google Cloud, GPT-6.3 Astra accepts text and image inputs only.
 
 ## Before you begin
 

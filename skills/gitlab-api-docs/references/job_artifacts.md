@@ -100,7 +100,7 @@ Supported attributes:
 | ----------- | ----------------- | -------- | ----------- |
 | `id`        | integer or string | Yes      | ID or [URL-encoded path of the project](rest/_index.md#namespaced-paths). |
 | `job`       | string            | Yes      | The name of the job. |
-| `ref_name`  | string            | Yes      | Branch or tag name in repository. HEAD or SHA references are not supported. For merge request pipelines, use `refs/merge-requests/:iid/head` instead of the branch name, or `refs/merge-requests/:iid/merge` for merged results pipelines. |
+| `ref_name`  | string            | Yes      | Branch or tag name in repository. HEAD or SHA references are not supported. For merge request pipelines, use `refs/merge-requests/:iid/head` instead of the branch name, `refs/merge-requests/:iid/merge` for merged results pipelines, or `refs/merge-requests/:iid/train` for merge train pipelines. |
 | `job_token` | string            | No       | CI/CD job token for multi-project pipelines. Premium and Ultimate only. |
 | `search_recent_successful_pipelines` | boolean | No | Search across recent successful pipelines instead of just the latest one. Defaults to `false`. |
 
@@ -299,7 +299,7 @@ Supported attributes:
 | `artifact_path` | string            | Yes      | Path to a file inside the artifacts archive. |
 | `id`            | integer or string | Yes      | ID or [URL-encoded path of the project](rest/_index.md#namespaced-paths). |
 | `job`           | string            | Yes      | The name of the job. |
-| `ref_name`      | string            | Yes      | Branch or tag name in repository. `HEAD` or `SHA` references are not supported. For merge request pipelines, use `refs/merge-requests/:iid/head` instead of the branch name, or `refs/merge-requests/:iid/merge` for merged results pipelines. |
+| `ref_name`      | string            | Yes      | Branch or tag name in repository. `HEAD` or `SHA` references are not supported. For merge request pipelines, use `refs/merge-requests/:iid/head` instead of the branch name, `refs/merge-requests/:iid/merge` for merged results pipelines, or `refs/merge-requests/:iid/train` for merge train pipelines. |
 | `job_token`     | string            | No       | CI/CD job token for multi-project pipelines. Premium and Ultimate only. |
 | `search_recent_successful_pipelines` | boolean | No | Search across recent successful pipelines instead of just the latest one. Defaults to `false`. |
 
@@ -458,7 +458,7 @@ curl --request DELETE \
 
 ## Troubleshooting
 
-### Job artifacts return a `404 Not Found` error
+### Error: `404 Not Found` when you download artifacts by reference
 
 You might get a `404 Not Found` error when you download job artifacts by reference name.
 
@@ -504,7 +504,8 @@ In merge request pipelines the ID is available from the variable
 `$CI_MERGE_REQUEST_IID` and the full `ref_name` from the variable
 `$CI_MERGE_REQUEST_REF_PATH`.
 For [merged results pipelines](../ci/pipelines/merged_results_pipelines.md), use `refs/merge-requests/:iid/merge` instead.
-In these pipelines, `$CI_MERGE_REQUEST_REF_PATH` still contains the `head` ref.
+For merge train pipelines, use `refs/merge-requests/:iid/train`.
+In both, `$CI_MERGE_REQUEST_REF_PATH` still contains the `head` ref.
 
 For example, for merge request `!123`:
 

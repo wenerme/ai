@@ -106,6 +106,7 @@ For Code Review Flow, different models are available for each [review level](flo
 - GPT-5 Mini [deprecated](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/merge_requests/5888) as a supported model for GitLab Duo Agentic Chat and all other agents on June 16, 2026 and [removed](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/merge_requests/8542) on December 2, 2026.
 - Amazon Ergo 1.0 [added](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/merge_requests/8619) as a supported model for GitLab Duo Agentic Chat and all other agents on December 7, 2026.
 - Gemini 4 Neon [added](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/merge_requests/8686) as a supported model for Business Logic Security Scan on December 10, 2026.
+- GPT-6.3 Astra [added](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/merge_requests/8778) as a supported model for GitLab Duo Agentic Chat and all other agents on December 11, 2026.
 
 This table lists the models you can select for Agentic Chat and other features in the Agent Platform.
 For Code Review Flow, see the previous table.
@@ -157,6 +158,7 @@ For Code Review Flow, see the previous table.
 | GPT-6.1 Terra[^model-subject-limited]  | Yes             | No           | No                   | No               | No                 | Yes      |
 | GPT-6.2 Astra[^model-subject-limited]  | Yes             | No           | No                   | No               | No                 | Yes      |
 | GPT-6.2 Sol[^model-subject-limited]    | Yes             | No           | No                   | No               | No                 | Yes      |
+| GPT-6.3 Astra[^model-subject-limited]  | Yes             | No           | No                   | No               | No                 | Yes      |
 | Kimi K3                     | Yes             | No           | No                   | No               | No                 | Yes      |
 | Kimi K3.1 Pro               | Yes             | No           | No                   | No               | No                 | Yes      |
 | MiniMax M3                  | Yes             | No           | No                   | No               | No                 | Yes      |

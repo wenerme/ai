@@ -71,11 +71,11 @@ For speech migrations, see the [Realtime API guide](https://developers.openai.co
 
 
 
-| Shutdown date    | Affected feature or endpoint                                                                     | Status                                                                     | Recommended replacement                                                                                                                                 | Notice date  |
-| ---------------- | ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
-| **Dec 15, 2026** | Self-serve fine-tuning API and dashboard                                                         | Restricted access | See the [fine-tuning timeline](#update-to-openais-self-serve-fine-tuning).                                                                              | May 7, 2026  |
-| **Jan 11, 2027** | GPT-5.2, GPT-5.4, and GPT-5.4 mini with EU data residency and `service_tier: fast` or `priority` | Deprecated               | The same models with EU data residency and Standard processing (`service_tier: default`), or the [GPT-6.2 model family](https://developers.openai.com/api/docs/guides/latest-model.md). | Nov 18, 2026 |
-| **Feb 26, 2027** | `/v1/audio/translations`                                                                         | Deprecated               | [`/v1/realtime/translations`](https://developers.openai.com/api/docs/guides/realtime-translation.md)                                                                                    | Aug 26, 2026 |
+| Shutdown date    | Affected feature or endpoint                                                                     | Status                                                                     | Recommended replacement                                                                                                                                                     | Notice date  |
+| ---------------- | ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
+| **Dec 15, 2026** | Self-serve fine-tuning API and dashboard                                                         | Restricted access | See the [fine-tuning timeline](#update-to-openais-self-serve-fine-tuning).                                                                                                  | May 7, 2026  |
+| **Jan 11, 2027** | GPT-5.2, GPT-5.4, and GPT-5.4 mini with EU data residency and `service_tier: fast` or `priority` | Deprecated               | The same models with EU data residency and Standard processing (`service_tier: default`), or the [GPT-6.2 model family](https://developers.openai.com/api/docs/guides/latest-model/gpt-6.2-astra.md). | Nov 18, 2026 |
+| **Feb 26, 2027** | `/v1/audio/translations`                                                                         | Deprecated               | [`/v1/realtime/translations`](https://developers.openai.com/api/docs/guides/realtime-translation.md)                                                                                                        | Aug 26, 2026 |
 
 
 
@@ -108,6 +108,13 @@ These notice periods give customers time to evaluate recommended replacement mod
 On **December 15, 2026**, OpenAI will stop accepting new self-serve fine-tuning jobs and remove the **Fine-tuning** tab from the Platform dashboard. This moves the cutoff for new jobs up from January 6, 2027.
 
 **Before December 15**, submit any new jobs and save any job details, training events, or checkpoint metrics you’ll need. After the shutdown, you won’t be able to check job status or history in the dashboard or through the API.
+
+Save the job and file IDs together so you know which files each job used or produced.
+
+1. [List your jobs](https://developers.openai.com/api/reference/resources/fine_tuning/subresources/jobs/methods/list). While `has_more` is `true`, pass the last job's `id` as `after` to get the next page. If you only need one job and know its ID, [retrieve that job](https://developers.openai.com/api/reference/resources/fine_tuning/subresources/jobs/methods/retrieve) instead.
+2. Save one record per job with `id`, `model` (the base model), `fine_tuned_model`, `training_file`, `validation_file`, and the full `result_files` array. The `fine_tuned_model` and `validation_file` fields can be `null`, and `result_files` can be empty.
+3. If you use checkpoint models, [list the job's checkpoints](https://developers.openai.com/api/reference/resources/fine_tuning/subresources/jobs/subresources/checkpoints/methods/list) and save each `fine_tuned_model_checkpoint` with the job's `id`. To get the next page, pass the last checkpoint's `id` as `after`.
+4. Use the training, validation, and result file IDs to [download any available files](https://developers.openai.com/api/reference/resources/files/methods/content) you need and are allowed to keep.
 
 The following endpoints under `/v1/fine_tuning` will shut down on December 15.
 

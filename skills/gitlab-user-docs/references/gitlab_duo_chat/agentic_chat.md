@@ -858,6 +858,48 @@ once for the entire session instead.
 
 Session approvals apply to Chat only, not to flows.
 
+### Auto mode in your IDE
+
+- Tier: Premium, Ultimate
+- Offering: GitLab.com, GitLab Self-Managed, GitLab Dedicated
+
+- [Introduced](https://gitlab.com/groups/gitlab-org/-/work_items/23687) in GitLab 19.7 with [feature flags](../../administration/feature_flags/_index.md) named `duo_auto_mode` and `duo_ide_default_flow`. `duo_auto_mode` is enabled by default. `duo_ide_default_flow` is disabled by default.
+
+> [!flag]
+> The availability of this feature is controlled by feature flags.
+> For more information, see the history.
+
+In GitLab for VS Code and the GitLab Duo plugin for JetBrains IDEs, GitLab Duo Developer
+sessions can run in auto mode. In auto mode, GitLab Duo can use tools without asking for approval.
+
+Auto mode in your IDE works the same way as
+[auto mode in the GitLab Duo CLI](../gitlab_duo_cli/use.md#auto-mode), and uses the same settings.
+If tool governance for local access is turned on for your top-level group, your
+[agent tool governance](../ai-governance/tool-governance.md#auto-mode) rules still apply.
+Otherwise, auto mode runs tools without approval.
+
+> [!warning]
+> GitLab Duo can make mistakes, and in auto mode it can run shell commands and change files
+> without asking first. Follow the precautions for auto mode in the GitLab Duo CLI.
+
+Prerequisites:
+
+- Auto mode [turned on](../gitlab_duo_cli/use.md#turn-auto-mode-on-or-off) for your project.
+
+To use auto mode:
+
+1. In a GitLab Duo Developer session, from the mode dropdown list,
+   select .
+1. Enter your prompt. Auto mode applies from that prompt onward.
+
+When the session is in  mode, you can also switch to auto mode
+when GitLab Duo asks you to approve a tool.
+Next to , open the dropdown list and select
+ to approve the tool and switch
+the session to auto mode.
+
+To stop using auto mode, select another mode from the mode dropdown list.
+
 ### Manage tool approvals
 
 Owners and administrators can control whether users can approve tools for a session. Settings cascade from instance to group to project.

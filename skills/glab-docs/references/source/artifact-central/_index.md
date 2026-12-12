@@ -5,13 +5,14 @@ group: Developer Clients
 info: To determine the technical writer assigned to the Stage/Group associated with this page, see <https://handbook.gitlab.com/handbook/marketing/product-and-technical-marketing/technical-writing/#assignments>
 ---
 
-Authenticate with GitLab Artifact Central. (EXPERIMENTAL)
+Authenticate with and publish to GitLab Artifact Central. (EXPERIMENTAL)
 
 ## Synopsis
 
 Exchange a GitLab credential for a short-lived Artifact Central access
 token, either to check your access, to hand the token to a caller, or to
 configure a package manager to authenticate against Artifact Central.
+Publish packages to Artifact Central.
 
 This command was previously named `glab artifact-registry`. The old
 name still works, but it is deprecated and prints a warning.
@@ -38,4 +39,5 @@ ac
 - [`get-token`](get-token.md)
 - [`go-auth`](go-auth.md)
 - [`login`](login.md)
+- [`publish`](publish.md)
 - [`status`](status.md)

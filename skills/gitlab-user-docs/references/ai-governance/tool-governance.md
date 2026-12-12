@@ -119,7 +119,7 @@ IDE, CLI and MCP covers:
 For these sessions:
 
 - GitLab tools in IDE and CLI sessions use the mode set for .
-  For more information, see [auto mode in the GitLab Duo CLI](#auto-mode-in-the-gitlab-duo-cli).
+  For more information, see [auto mode](#auto-mode).
 - GitLab MCP server tools use the mode set for .
   The server enforces .
   Whether  prompts you depends on the client.
@@ -190,7 +190,7 @@ For these conversations:
 
 ### Allow common write tools by default
 
-- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273263) in GitLab 19.7 [with a feature flag](../../administration/feature_flags/_index.md) named `duo_tool_governance_relaxed_defaults`. Disabled by default.
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273263) in GitLab 19.7 [with a feature flag](../../administration/feature_flags/_index.md) named `duo_tool_governance_relaxed_defaults`. Enabled by default.
 
 > [!flag]
 > The availability of this feature is controlled by a feature flag.
@@ -455,14 +455,15 @@ For a flow, the person is the one in the flow's composite identity.
 For example, when a scan starts vulnerability resolution, the rules of the group that pays for
 the vulnerability author's GitLab Duo usage also apply.
 
-## Auto mode in the GitLab Duo CLI
+## Auto mode
 
 > [!flag]
 > The availability of tool governance for local access is controlled by a feature flag.
 > For more information, see the history in [IDE, CLI and MCP](#ide-cli-and-mcp).
 
 If tool governance for local access is turned on for your top-level group, your rules still
-apply in [auto mode](../gitlab_duo_cli/use.md#auto-mode):
+apply in auto mode, in both the [GitLab Duo CLI](../gitlab_duo_cli/use.md#auto-mode)
+and [your IDE](../gitlab_duo_chat/agentic_chat.md#auto-mode-in-your-ide):
 
 - Tools set to  still prompt for approval.
 - Tools set to  do not run.

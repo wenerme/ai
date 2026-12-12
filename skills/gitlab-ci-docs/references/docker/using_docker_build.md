@@ -116,7 +116,7 @@ To mount the Docker socket with the Docker executor, add `"/var/run/docker.sock:
    ```toml
    [[runners]]
      url = "https://gitlab.com/"
-     token = RUNNER_TOKEN
+     token = "<runner_authentication_token>"
      executor = "docker"
      [runners.docker]
        tls_verify = false
@@ -283,7 +283,7 @@ To mount the Docker pipe with the Docker executor, add `"\\\\.\\pipe\\docker_eng
    ```toml
    [[runners]]
      url = "https://gitlab.com/"
-     token = RUNNER_TOKEN
+     token = "<runner_authentication_token>"
      executor = "docker-windows"
      [runners.docker]
        tls_verify = false

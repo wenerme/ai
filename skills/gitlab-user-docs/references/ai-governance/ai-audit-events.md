@@ -363,6 +363,9 @@ GitLab records these events when AI audit events are streamed or stored:
 - When [AI audit event streaming](../../administration/compliance/audit_event_streaming.md#ai-audit-event-streaming)
   is turned on, GitLab streams the events.
   Streaming does not depend on storage.
+  When the `ai_governance_session_gate` feature flag is enabled, streaming also requires
+  AI Governance and
+  turned on for the project.
 - When [AI audit event storage](#enable-ai-audit-event-storage) is turned on for the project,
   the events appear in the  tab.
   Without storage, streamed events don't appear there.

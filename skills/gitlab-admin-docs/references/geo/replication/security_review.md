@@ -202,7 +202,7 @@ from [owasp.org](https://owasp.org/).
 
 - Data is entered via the web application exposed by GitLab itself. Some data is
   also entered using system administration commands on the GitLab servers (for example
-  `gitlab-ctl set-primary-node`).
+  `gitlab-ctl set-geo-primary-node`).
 - Secondary sites also receive inputs via PostgreSQL streaming replication from the primary site.
 
 ### What data output paths does the application support?

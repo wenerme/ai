@@ -50,7 +50,7 @@ Once a service binding is created (or deleted), it will take **four to six hours
 
 Note
 
-This guide assumes that the prefix is tied to a single Cloudflare account that has both CDN and Spectrum properties. If you are using [prefix delegations](https://developers.cloudflare.com/byoip/concepts/prefix-delegations/), the service bindings must be [created](#2-create-service-bindings) on the parent account.
+This guide assumes that the prefix is tied to a single Cloudflare account that has both CDN and Spectrum properties. If you are using [prefix delegations](https://developers.cloudflare.com/byoip/concepts/prefix-delegations/), the account that owns the prefix must [create](#2-create-service-bindings) the service bindings.
 
 ---
 

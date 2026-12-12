@@ -44,7 +44,7 @@ curl https://api.openai.com/v1/responses \
 -H "Content-Type: application/json" \
 -H "Authorization: Bearer $OPENAI_API_KEY" \
 -d '{
-  "model": "gpt-6.2-astra",
+  "model": "gpt-6.3-astra",
   "input": "Write a very long novel about otters in space.",
   "background": true
 }'
@@ -55,7 +55,7 @@ import OpenAI from "openai";
 const client = new OpenAI();
 
 const resp = await client.responses.create({
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: "Write a very long novel about otters in space.",
   background: true,
 });
@@ -69,7 +69,7 @@ from openai import OpenAI
 client = OpenAI()
 
 resp = client.responses.create(
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     input="Write a very long novel about otters in space.",
     background=True,
 )
@@ -92,7 +92,7 @@ func main() {
 	client := openai.NewClient()
 
 	response, err := client.Responses.New(context.Background(), responses.ResponseNewParams{
-		Model:      "gpt-6.2-astra",
+		Model:      "gpt-6.3-astra",
 		Background: openai.Bool(true),
 		Input: responses.ResponseNewParamsInputUnion{
 			OfString: openai.String("Write a very long novel about otters in space."),
@@ -113,7 +113,7 @@ import com.openai.models.responses.ResponseCreateParams;
 
 ResponseCreateParams params =
     ResponseCreateParams.builder()
-        .model("gpt-6.2-astra")
+        .model("gpt-6.3-astra")
         .input("Write a detailed market analysis.")
         .background(true)
         .build();
@@ -131,7 +131,7 @@ ResponsesClient client = new(key);
 
 CreateResponseOptions options = new()
 {
-    Model = "gpt-6.2-astra",
+    Model = "gpt-6.3-astra",
     BackgroundModeEnabled = true,
 };
 options.InputItems.Add(
@@ -147,7 +147,7 @@ require "openai"
 
 client = OpenAI::Client.new
 response = client.responses.create(
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: "Write a detailed market analysis.",
   background: true
 )
@@ -191,8 +191,8 @@ Starting with GPT-6.2 Astra and Sol, new models launch without Flex processing
 (`service_tier: flex`). For long-running Responses API requests, use discounted
 completion windows with Standard processing on supported models.
 
-Discounted completion windows are in public beta on GPT-6.2 Astra, GPT-6.2
-  Sol, GPT-6.1 Terra, and GPT-6 Luna.
+Discounted completion windows are in public beta on GPT-6.3 Astra, GPT-6.2
+  Astra, GPT-6.2 Sol, GPT-6.1 Terra, and GPT-6 Luna.
 
 Requests with `2h` or `8h` completion windows share the
 [Batch/Background Rate Limit](https://developers.openai.com/api/docs/guides/rate-limits.md#how-do-these-rate-limits-work)
@@ -274,7 +274,7 @@ import OpenAI from "openai";
 const client = new OpenAI();
 
 let resp = await client.responses.create({
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: "Write a very long novel about otters in space.",
   background: true,
 });
@@ -295,7 +295,7 @@ from time import sleep
 client = OpenAI()
 
 resp = client.responses.create(
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     input="Write a very long novel about otters in space.",
     background=True,
 )
@@ -324,7 +324,7 @@ func main() {
 	client := openai.NewClient()
 
 	response, err := client.Responses.New(context.Background(), responses.ResponseNewParams{
-		Model:      "gpt-6.2-astra",
+		Model:      "gpt-6.3-astra",
 		Background: openai.Bool(true),
 		Input: responses.ResponseNewParamsInputUnion{
 			OfString: openai.String("Write a very long novel about otters in space."),
@@ -355,7 +355,7 @@ import com.openai.models.responses.ResponseStatus;
 
 ResponseCreateParams params =
     ResponseCreateParams.builder()
-        .model("gpt-6.2-astra")
+        .model("gpt-6.3-astra")
         .input("Write a very long novel about otters in space.")
         .background(true)
         .build();
@@ -384,7 +384,7 @@ ResponsesClient client = new(key);
 
 CreateResponseOptions options = new()
 {
-    Model = "gpt-6.2-astra",
+    Model = "gpt-6.3-astra",
     BackgroundModeEnabled = true,
 };
 options.InputItems.Add(
@@ -410,7 +410,7 @@ require "openai"
 
 client = OpenAI::Client.new
 response = client.responses.create(
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: "Write a very long novel about otters in space.",
   background: true
 )
@@ -540,7 +540,7 @@ curl https://api.openai.com/v1/responses \
 -H "Content-Type: application/json" \
 -H "Authorization: Bearer $OPENAI_API_KEY" \
 -d '{
-  "model": "gpt-6.2-astra",
+  "model": "gpt-6.3-astra",
   "input": "Write a very long novel about otters in space.",
   "background": true,
   "stream": true
@@ -557,7 +557,7 @@ import OpenAI from "openai";
 const client = new OpenAI();
 
 const stream = await client.responses.create({
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: "Write a very long novel about otters in space.",
   background: true,
   stream: true,
@@ -587,7 +587,7 @@ client = OpenAI()
 
 # Fire off an async response but also start streaming immediately
 stream = client.responses.create(
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     input="Write a very long novel about otters in space.",
     background=True,
     stream=True,
@@ -626,7 +626,7 @@ func main() {
 	client := openai.NewClient()
 
 	stream := client.Responses.NewStreaming(context.Background(), responses.ResponseNewParams{
-		Model:      "gpt-6.2-astra",
+		Model:      "gpt-6.3-astra",
 		Background: openai.Bool(true),
 		Input: responses.ResponseNewParamsInputUnion{
 			OfString: openai.String("Write a very long novel about otters in space."),
@@ -680,7 +680,7 @@ import java.util.concurrent.atomic.AtomicReference;
 
 ResponseCreateParams params =
     ResponseCreateParams.builder()
-        .model("gpt-6.2-astra")
+        .model("gpt-6.3-astra")
         .input("Write a very long novel about otters in space.")
         .background(true)
         .build();
@@ -781,7 +781,7 @@ ResponsesClient client = new(key);
 
 CreateResponseOptions options = new()
 {
-    Model = "gpt-6.2-astra",
+    Model = "gpt-6.3-astra",
     BackgroundModeEnabled = true,
     StreamingEnabled = true,
 };
@@ -865,7 +865,7 @@ require "openai"
 # An uncapped background novel can run beyond the SDK's default ten minutes.
 client = OpenAI::Client.new(timeout: 30 * 60)
 stream = client.responses.stream(
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: "Write a very long novel about otters in space.",
   background: true
 )

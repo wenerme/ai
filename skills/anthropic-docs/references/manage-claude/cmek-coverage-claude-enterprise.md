@@ -51,8 +51,26 @@ The features that store this data stay available, but the data isn’t encrypted
 | Data | Details |
 | ----- | ----- |
 | Existing data before key setup | Written before [your key takes effect](https://platform.claude.com/docs/en/manage-claude/cmek-how-it-works#when-your-key-takes-effect). |
+| Search indexes from before key setup | Content indexed before your key takes effect stays under Anthropic’s key until it’s updated or deleted. Revoking your key doesn’t lock it. See [Search and your key](https://platform.claude.com/docs/en/manage-claude/cmek-coverage-claude-enterprise#search-and-your-key). |
 | Standalone Claude Design app (being deprecated) | The standalone Claude Design app at claude.ai/design is not supported with CMEK, and its data might not be encrypted under your key. The standalone app is closing. Claude Design content in conversations and the **Artifacts** tab is encrypted under your key, as listed under [Encrypted with your key](https://platform.claude.com/docs/en/manage-claude/cmek-coverage-claude-enterprise#encrypted-with-your-key). |
 | Personal preferences and Cowork Global instructions | Cowork **Global instructions** and the **Instructions for Claude** section of [Personal preferences](https://claude.ai/new#settings/account). These are set at the account level and shared across all of a user’s organizations. |
 | Account data for users in your organization | Includes names, email addresses, profile pictures, and device names. |
 | Preserved records | Anthropic can preserve specific records [in three narrow cases](https://platform.claude.com/docs/en/manage-claude/cmek-data-retention#limited-preservation-outside-your-key). |
+| Search terms in request URLs | [Some searches](https://platform.claude.com/docs/en/manage-claude/cmek-coverage-claude-enterprise#search-and-your-key) send the typed terms in the request URL, so they might be recorded in logs outside your key. |
 | Claude Code telemetry | When Claude Code connects through an LLM gateway or proxy (a custom `ANTHROPIC_BASE_URL`), CMEK does not apply to Claude Code’s operational telemetry. To turn this telemetry off, set the `DISABLE_TELEMETRY` environment variable to `1`, as described under [Telemetry services](https://code.claude.com/docs/en/data-usage#telemetry-services) in the Claude Code documentation. |
+
+### Search and your key
+
+Your key takes effect up to a day after you add it. Chats and project files added or updated after that are indexed under your key.
+
+The following content might be missing from search until it’s next updated:
+
+* Content added on the day you add your key.
+* Content added between key setup and December 10, 2026, if you added your key before that date.
+
+Cowork sessions in the cloud, including cloud runs of scheduled tasks, aren’t indexed, so search matches only their titles.
+
+Searches that send the typed terms in the request URL include:
+
+* Search boxes that look up items such as projects, artifacts, or members by name, on the web and in the apps. The search panel in the mobile apps’ side menu is one of them.
+* Chat search in Claude for iOS earlier than 1.260916 and Claude for Android earlier than 1.261123. Update those apps to keep chat search terms out of the URL.

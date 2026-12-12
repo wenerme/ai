@@ -2052,6 +2052,25 @@ Values for sorting variables.
 | `ENV_VAR` | Env var type. |
 | `FILE` | File type. |
 
+## `CiVariablesSecretsMigrationDuoSessionErrorReason`
+
+Reason a GitLab Duo session of a migration of CI/CD variables to secrets did not start.
+
+| Value | Description |
+| ----- | ----------- |
+| `ACCESS_LOST` | User cannot manage CI/CD variables or create secrets. |
+| `CONFIG_TIMEOUT` | CI/CD configuration took too long to load. |
+| `ENTITLEMENT_BLOCKED` | GitLab Secrets Manager subscription does not allow creating secrets. |
+| `FLOW_NOT_ENABLED` | GitLab Duo Developer flow is not enabled for the project, or the user cannot run it. |
+| `MULTIPLE_ENVIRONMENT_SCOPES` | Jobs that use the migrated variables need a secret for each environment scope. |
+| `NO_JOB_REFERENCES` | No jobs use the migrated variables. |
+| `NO_SECRETS_CREATED` | Migration created no secrets. |
+| `PROJECT_INACTIVE` | Project is archived or pending deletion. |
+| `SECRETS_MANAGER_INACTIVE` | Secrets manager of the project is not active. |
+| `START_FAILED` | Session did not start for another reason. |
+| `TOO_MANY_JOBS` | Too many jobs use the migrated variables for one session. |
+| `UNSUPPORTED_JOB_NAMES` | Jobs that use the migrated variables have names that GitLab Duo cannot use. |
+
 ## `CiVariablesSecretsMigrationFailureReason`
 
 Reason a secret could not be created from a CI/CD variable.
@@ -6511,6 +6530,7 @@ Name of the feature that the callout is for.
 | `ALL_SEATS_USED_ALERT` | Callout feature name for all_seats_used_alert. |
 | `APPROACHING_SEAT_COUNT_THRESHOLD` | Callout feature name for approaching_seat_count_threshold. |
 | `BILLING_RETRIAL_CARD` | Callout feature name for billing_retrial_card. |
+| `BLSA_FABLE_SELECTION_SPOTLIGHT` | Callout feature name for blsa_fable_selection_spotlight. |
 | `BLSA_MYTHOS_ACCESS_SPOTLIGHT` | Callout feature name for blsa_mythos_access_spotlight. |
 | `CI_MINUTES_LIMIT_ALERT_DANGER_STAGE` | Callout feature name for ci_minutes_limit_alert_danger_stage. |
 | `CI_MINUTES_LIMIT_ALERT_EXCEEDED_STAGE` | Callout feature name for ci_minutes_limit_alert_exceeded_stage. |
