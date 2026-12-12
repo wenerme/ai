@@ -1106,7 +1106,7 @@ Retrieves the current state of a managed agent session. See [managing sessions](
 
       - `"daybreak_red"`
 
-  - `expires_after: optional object { anchor, minutes }  or null`
+  - `expires_after: optional AgentSessionExpiration or null`
 
     Inactivity timeout, or null if the session does not expire.
 

@@ -1166,6 +1166,23 @@ You can schedule a cron job that backs up your repositories and GitLab metadata.
 
 ### Linux package (Omnibus)
 
+1. If the `crontab` command is not installed, install the cron package for your operating system
+   and start the cron service.
+   For example:
+
+   - Amazon Linux 2023:
+
+     ```shell
+     sudo dnf install cronie
+     sudo systemctl enable --now crond
+     ```
+
+   - Debian:
+
+     ```shell
+     sudo apt-get install cron
+     ```
+
 1. Edit the crontab for the `root` user:
 
    ```shell

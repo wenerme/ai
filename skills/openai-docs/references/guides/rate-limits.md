@@ -156,6 +156,8 @@ Model access and rate limits are separate. Meeting a usage-tier threshold doesn'
 
 ## Error mitigation
 
+The [official OpenAI SDKs](https://developers.openai.com/api/docs/libraries.md#install-an-official-sdk) automatically retry requests after temporary failures, using exponential backoff. For most applications, you can [use the SDK defaults](#retrying-with-exponential-backoff) without installing a retry library. If a request still fails, check the error code before sending it again.
+
 ### Handle rapid traffic increases and model overload
 
 The API can return `slow_down` when your request rate increases too quickly, or `server_is_overloaded` when the requested model is temporarily overloaded. Check the HTTP status and `error.code` to tell these conditions apart:
@@ -186,149 +188,92 @@ For streaming requests, these HTTP error responses apply before the stream start
 
 ### What are some steps I can take to mitigate this?
 
-The OpenAI Cookbook has a [Python notebook](https://developers.openai.com/cookbook/examples/how_to_handle_rate_limits) that explains how to avoid rate limit errors, as well an example [Python script](https://github.com/openai/openai-cookbook/blob/main/examples/api_request_parallel_processor.py) for staying under rate limits while batch processing API requests.
-
-You should also exercise caution when providing programmatic access, bulk processing features, and automated social media posting - consider only enabling these for trusted customers.
+Consider limiting programmatic access, bulk processing, and automated social media posting to trusted customers.
 
 To protect against automated and high-volume misuse, set a usage limit for individual users within a specified time frame (daily, weekly, or monthly). Consider implementing a hard cap or a manual review process for users who exceed the limit.
 
 #### Retrying with exponential backoff
 
-When a request exceeds a temporary rate limit, the API returns a `429` error. The response can include a `Retry-After` header that tells you how many seconds to wait before trying again. Treat this value as a minimum: wait at least that long and add a small random delay so multiple clients don't retry at the same time.
+The SDK increases the delay between attempts when it retries a request after a temporary error, such as a rate limit (HTTP `429`) or model overload (HTTP `503`). Two retries allow up to three attempts, including the original request. Each unsuccessful request can count toward your per-minute limit.
 
-Each [official OpenAI SDK](https://developers.openai.com/api/docs/libraries.md#install-an-official-sdk) automatically retries eligible `429` and `503` responses, subject to its retry settings. Handling of `Retry-After`, especially long delays, varies by SDK version and configuration. Check the retry behavior of your installed version rather than assuming every server delay is supported.
+| SDK                                                                           | Default retries | Client setting          |
+| ----------------------------------------------------------------------------- | --------------- | ----------------------- |
+| [Python](https://github.com/openai/openai-python#retries)                     | 2               | `max_retries`           |
+| [TypeScript](https://github.com/openai/openai-node#retries)                   | 2               | `maxRetries`            |
+| [Go](https://github.com/openai/openai-go#retries)                             | 2               | `option.WithMaxRetries` |
+| [Java](https://github.com/openai/openai-java#retries)                         | 2               | `maxRetries`            |
+| [Ruby](https://github.com/openai/openai-ruby#retries)                         | 2               | `max_retries`           |
+| [.NET](https://github.com/openai/openai-dotnet#automatically-retrying-errors) | 3               | `ClientRetryPolicy`     |
 
-If a valid server delay exceeds the supported or configured maximum retry delay, stop retrying and defer the request rather than retrying sooner. An SDK can return the original HTTP error when it declines a delay above its limit. Continue to handle cancellation and timeout errors separately: a canceled request or expired deadline can stop retries without returning that HTTP error. A timeout for each attempt isn't necessarily a deadline for the entire operation.
+Some SDKs cap the delay between retries. For example, the Java and Ruby SDKs can retry after 8 seconds by default even when the API returns `Retry-After: 56`. To wait the full `Retry-After` delay after a temporary rate limit, set the retry count to `0` and schedule the next attempt in your application.
 
-If you're using your own HTTP client, follow `Retry-After` when the header is present and contains a valid value. If it's missing or invalid, fall back to exponential backoff with jitter. Limit both the number of attempts and the total time spent retrying. If you manage retries in your application, disable SDK retries or account for them in those limits so nested retry loops don't multiply requests. Don't retry quota, billing, or other errors that require you to take action.
+You can also disable retries for a single request in supported SDKs. In Python, call `client.with_options(max_retries=0)` to get a client for that request. In TypeScript, pass `{ maxRetries: 0 }` as the second argument to `responses.create`.
 
-Exponential backoff means waiting briefly after an unsuccessful request, then increasing the delay after each unsuccessful retry. This continues until the request succeeds or reaches a configured retry limit.
+##### Handle a 429 after SDK retries
 
-This approach has many benefits:
+Check `error.code` even if the SDK raises a rate limit exception. The API also returns `429` for billing errors. The error type `insufficient_quota` alone can't tell you whether to add credits or change a spend limit.
 
-- Automatic retries means you can recover from rate limit errors without crashes or missing data
-- Exponential backoff means that your first retries can be tried quickly, while still benefiting from longer delays if your first few retries fail
-- Adding random jitter to the delay helps retries from all hitting at the same time.
+| Error code                          | What to do                                                                                                                           |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `rate_limit_exceeded`               | Reduce your request rate or token usage. If `Retry-After` is present, wait at least that long before trying again.                   |
+| `slow_down`                         | Reduce traffic and [increase it gradually](#handle-rapid-traffic-increases-and-model-overload).                                      |
+| `credit_balance_exhausted`          | Pause affected work until you [add credits](https://platform.openai.com/settings/organization/billing) and the balance is available. |
+| `project_spend_limit_exceeded`      | Review the [project's spend limit](https://developers.openai.com/api/docs/guides/spend-limits.md) before resuming.                                                   |
+| `organization_spend_limit_exceeded` | Review the [organization's spend limit](https://platform.openai.com/settings/organization/limits) before resuming.                   |
 
-Note that unsuccessful requests contribute to your per-minute limit, so continuously resending a request won’t work.
+This example allows one SDK retry and passes the original error back to the caller. By the time your handler runs, the SDK may already have retried the request after a billing error. Avoid submitting the same request again until you've resolved the [billing or quota issue](https://developers.openai.com/api/docs/guides/error-codes.md#api-errors).
 
-The following examples retry a `gpt-6-luna` request to the [Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create). Each wrapper limits attempts and disables built-in SDK retries.
-
-The Python examples below demonstrate fallback backoff. They don't inspect `Retry-After`: before using them, add handling for valid server hints so the wrappers don't retry sooner than requested. Disable SDK retries or account for them in your application's retry limits.
-
-
-
-##### Example 1: Use a retry library
-
-
-
-
-
-
-The Python example uses [Tenacity](https://tenacity.readthedocs.io/), a third-party retry library. Its `retry` decorator and `wait_random_exponential` function add random exponential backoff.
-
-
-
-
-
-
-
-The Go example uses [`github.com/avast/retry-go/v4`](https://github.com/avast/retry-go). It limits the request to six attempts and honors `Retry-After` within a one-minute delay budget. If a server delay exceeds the one-minute budget or a quota error occurs, the function returns to the caller.
-
-
-
-
-
-
-
-Add `dev.failsafe:failsafe:3.3.2` alongside the OpenAI Java SDK. This example uses `Failsafe` to limit requests to six attempts, disables SDK retries, and honors `Retry-After` within a one-minute delay budget. The example stops retrying if it encounters a quota error or a server delay longer than one minute.
-
-
-
-
-
-
-
-Install `openai` and `p-retry` in your project, save the complete TypeScript program as `retry.ts`, and set `OPENAI_API_KEY`. Run `node --experimental-strip-types retry.ts`. The wrapper disables SDK retries, retries requests that hit transient rate limits, and honors `Retry-After` within its delay budget.
-
-
-
-
-Retry with exponential backoff
+Limit retries and handle the final error
 
 ```typescript
 import OpenAI from "openai";
-import { setTimeout as sleep } from "node:timers/promises";
 
-// Stop on permanent errors or server delays beyond this example's budget.
-function retryDelay(error: unknown): number | undefined {
-  if (
-    !(error instanceof OpenAI.RateLimitError) ||
-    error.code === "insufficient_quota" ||
-    error.code === "billing_hard_limit_reached"
-  )
-    return undefined;
-  const hint = error.headers?.get("retry-after")?.trim();
-  if (!hint) return 0;
-  let delay = Number(hint) * 1000;
-  if (Number.isNaN(delay)) delay = Date.parse(hint) - Date.now();
-  if (Number.isNaN(delay) || delay < 0) return 0;
-  return delay <= 60000 ? delay : undefined;
-}
-const client = new OpenAI({ maxRetries: 0 });
-const operation = () =>
-  client.responses.create({
+const client = new OpenAI({ maxRetries: 1 });
+
+try {
+  const response = await client.responses.create({
     model: "gpt-6-luna",
     input: "Say hello in one sentence.",
     reasoning: { effort: "low" },
-    max_output_tokens: 1024,
+    max_output_tokens: 2048,
   });
-
-import pRetry from "p-retry";
-const response = await pRetry(operation, {
-  retries: 5,
-  minTimeout: 1000,
-  maxTimeout: 60000,
-  randomize: true,
-  onFailedAttempt: async ({ error, retriesLeft }) => {
-    const delay = retryDelay(error);
-    if (delay === undefined) throw error;
-    if (retriesLeft && delay) await sleep(delay);
-  },
-});
-if (response.status !== "completed")
-  throw new Error("Response did not complete");
-console.log(response.output_text);
+  console.log(response.output_text);
+} catch (error) {
+  if (error instanceof OpenAI.RateLimitError) {
+    if (error.code === "credit_balance_exhausted") {
+      console.error("Add credits before resuming requests.");
+    } else if (
+      error.code === "rate_limit_exceeded" ||
+      error.code === "slow_down"
+    ) {
+      console.error("Reduce the request rate.");
+    }
+  }
+  throw error;
+}
 ```
 
 ```python
+import sys
+
 from openai import OpenAI, RateLimitError
-from tenacity import (
-    retry,
-    retry_if_exception_type,
-    stop_after_attempt,
-    wait_random_exponential,
-)  # for exponential backoff
 
-client = OpenAI(max_retries=0)
+client = OpenAI(max_retries=1)
 
+try:
+    response = client.responses.create(
+        model="gpt-6-luna",
+        input="Say hello in one sentence.",
+        reasoning={"effort": "low"},
+        max_output_tokens=2048,
+    )
+except RateLimitError as error:
+    if error.code == "credit_balance_exhausted":
+        print("Add credits before resuming requests.", file=sys.stderr)
+    elif error.code in ("rate_limit_exceeded", "slow_down"):
+        print("Reduce the request rate.", file=sys.stderr)
+    raise
 
-@retry(
-    retry=retry_if_exception_type(RateLimitError),
-    wait=wait_random_exponential(min=1, max=60),
-    stop=stop_after_attempt(6),
-    reraise=True,
-)
-def response_with_backoff(**kwargs):
-    return client.responses.create(**kwargs)
-
-
-response = response_with_backoff(
-    model="gpt-6-luna",
-    input="Say hello in one sentence.",
-    reasoning={"effort": "low"},
-    max_output_tokens=2048,
-)
 print(response.output_text)
 ```
 
@@ -339,686 +284,42 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	retry "github.com/avast/retry-go/v4"
+	"log"
+	"net/http"
+
 	"github.com/openai/openai-go/v3"
 	"github.com/openai/openai-go/v3/option"
 	"github.com/openai/openai-go/v3/responses"
 	"github.com/openai/openai-go/v3/shared"
-	"math"
-	"net/http"
-	"strconv"
-	"strings"
-	"time"
 )
 
-// retryDelay rejects permanent errors and server delays beyond this example's budget.
-func retryDelay(err error) (time.Duration, bool) {
-	var apiError *openai.Error
-	if !errors.As(err, &apiError) || apiError.StatusCode != http.StatusTooManyRequests || apiError.Code == "insufficient_quota" || apiError.Code == "billing_hard_limit_reached" {
-		return 0, false
-	}
-	if apiError.Response == nil {
-		return 0, true
-	}
-	hint := strings.TrimSpace(apiError.Response.Header.Get("Retry-After"))
-	seconds, parseErr := strconv.ParseFloat(hint, 64)
-	if parseErr != nil {
-		if date, dateErr := http.ParseTime(hint); dateErr == nil {
-			seconds, parseErr = time.Until(date).Seconds(), nil
-		}
-	}
-	if parseErr != nil || math.IsNaN(seconds) || seconds < 0 {
-		return 0, true
-	}
-	if seconds > 60 {
-		return 0, false
-	}
-	return time.Duration(seconds * float64(time.Second)), true
-}
-
-func main() {
-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Minute)
-	defer cancel()
-	client := openai.NewClient(option.WithMaxRetries(0))
-	operation := func() (*responses.Response, error) {
-		return client.Responses.New(ctx, responses.ResponseNewParams{Model: "gpt-6-luna", Input: responses.ResponseNewParamsInputUnion{OfString: openai.String("Say hello in one sentence.")}, Reasoning: shared.ReasoningParam{Effort: shared.ReasoningEffortLow}, MaxOutputTokens: openai.Int(1024)})
-	}
-	response, err := retry.DoWithData(operation, retry.Context(ctx), retry.Attempts(6), retry.Delay(time.Second), retry.MaxDelay(time.Minute), retry.LastErrorOnly(true), retry.RetryIf(func(err error) bool { _, ok := retryDelay(err); return ok }), retry.DelayType(func(n uint, err error, config *retry.Config) time.Duration {
-		wait := retry.CombineDelay(retry.BackOffDelay, retry.RandomDelay)(n, err, config)
-		serverDelay, _ := retryDelay(err)
-		if serverDelay > wait {
-			return serverDelay
-		}
-		return wait
-	}))
-	if err != nil {
-		panic(err)
-	}
-	if response.Status != "completed" {
-		panic("Response did not complete")
-	}
-	fmt.Println(response.OutputText())
-}
-```
-
-```java
-import com.openai.client.okhttp.OpenAIOkHttpClient;
-import com.openai.errors.RateLimitException;
-import com.openai.models.Reasoning;
-import com.openai.models.ReasoningEffort;
-import com.openai.models.responses.Response;
-import com.openai.models.responses.ResponseCreateParams;
-import com.openai.models.responses.ResponseStatus;
-import dev.failsafe.Failsafe;
-import dev.failsafe.RetryPolicy;
-import java.time.Duration;
-import java.time.Instant;
-import java.time.ZonedDateTime;
-import java.time.format.DateTimeFormatter;
-import java.util.Set;
-import java.util.concurrent.ThreadLocalRandom;
-
-// Invalid hints use fallback backoff; valid hints above the budget stop retries.
-private static long serverDelayMillis(Throwable failure) {
-  if (!(failure instanceof RateLimitException error)) return 0;
-  var values = error.headers().values("Retry-After");
-  if (values.size() != 1) return 0;
-  String hint = values.get(0).trim();
-  double seconds;
-  try {
-    seconds = Double.parseDouble(hint);
-  } catch (NumberFormatException invalidNumber) {
-    try {
-      seconds =
-          Duration.between(
-                      Instant.now(),
-                      ZonedDateTime.parse(hint, DateTimeFormatter.RFC_1123_DATE_TIME).toInstant())
-                  .toMillis()
-              / 1000.0;
-    } catch (RuntimeException invalidDate) {
-      return 0;
-    }
-  }
-  if (Double.isNaN(seconds) || seconds < 0) return 0;
-  if (seconds > 60) return 60_001;
-  return (long) Math.ceil(seconds * 1000);
-}
-
-private static boolean retryable(Throwable failure) {
-  return failure instanceof RateLimitException error
-      && !Set.of("insufficient_quota", "billing_hard_limit_reached")
-          .contains(error.code().orElse(""))
-      && serverDelayMillis(error) <= 60_000;
-}
-
-public static void main(String[] args) {
-  // Six 30-second requests plus five delays of at most one minute stay within eight minutes.
-  var client =
-      OpenAIOkHttpClient.builder()
-          .fromEnv()
-          .maxRetries(0)
-          .timeout(Duration.ofSeconds(30))
-          .build();
-  var params =
-      ResponseCreateParams.builder()
-          .model("gpt-6-luna")
-          .input("Say hello in one sentence.")
-          .reasoning(Reasoning.builder().effort(ReasoningEffort.LOW).build())
-          .maxOutputTokens(2048)
-          .build();
-  var policy =
-      RetryPolicy.<Response>builder()
-          .handleIf(failure -> retryable(failure))
-          .withMaxAttempts(6)
-          .withMaxDuration(Duration.ofMinutes(8))
-          .withDelayFn(
-              context -> {
-                long ceiling =
-                    Math.min(60_000, 1000L << Math.min(context.getAttemptCount() - 1, 6));
-                long fallback = ThreadLocalRandom.current().nextLong(ceiling + 1);
-                return Duration.ofMillis(
-                    Math.max(fallback, serverDelayMillis(context.getLastException())));
-              })
-          .build();
-  Response response = Failsafe.with(policy).get(() -> client.responses().create(params));
-  if (!response.status().orElseThrow().equals(ResponseStatus.COMPLETED))
-    throw new IllegalStateException("Response did not complete");
-  response.output().stream()
-      .flatMap(item -> item.message().stream())
-      .flatMap(message -> message.content().stream())
-      .flatMap(content -> content.outputText().stream())
-      .forEach(text -> System.out.println(text.text()));
-}
-```
-
-```ruby
-require "openai"
-require "retriable"
-
-client = OpenAI::Client.new(max_retries: 0)
-response = Retriable.retriable(on: OpenAI::Errors::RateLimitError, tries: 6, base_interval: 1, max_interval: 60, multiplier: 2) do
-  client.responses.create(
-    model: "gpt-6-luna",
-    input: "Say hello in one sentence.",
-    reasoning: { effort: :low },
-    max_output_tokens: 1024
-  )
-end
-puts(response.output_text)
-```
-
-
-These retry libraries are third-party tools; review their behavior and security for your application.
-
-
-
-
-
-
-
-##### Example 2: Use a backoff library
-
-
-
-
-
-
-The Python example uses [backoff](https://pypi.org/project/backoff/), which provides decorators for retry behavior.
-
-
-
-
-
-
-
-The Go example uses [`github.com/cenkalti/backoff/v5`](https://github.com/cenkalti/backoff). It limits the request to six attempts, honors `Retry-After` within a one-minute delay budget, and returns permanent errors without retrying.
-
-
-
-
-
-
-
-Add `io.github.resilience4j:resilience4j-retry:2.2.0` alongside the OpenAI Java SDK. This example uses Resilience4j to limit requests to six attempts, disables SDK retries, and honors `Retry-After` within a one-minute delay budget. The example stops retrying if it encounters a quota error or a server delay longer than one minute.
-
-
-
-
-
-
-
-Install `openai` and `exponential-backoff` in your project, save the complete TypeScript program as `retry.ts`, and set `OPENAI_API_KEY`. Run `node --experimental-strip-types retry.ts`. The wrapper disables SDK retries, retries requests that hit transient rate limits, and honors `Retry-After` within its delay budget.
-
-
-
-
-Retry with a backoff schedule
-
-```typescript
-import OpenAI from "openai";
-import { setTimeout as sleep } from "node:timers/promises";
-
-// Stop on permanent errors or server delays beyond this example's budget.
-function retryDelay(error: unknown): number | undefined {
-  if (
-    !(error instanceof OpenAI.RateLimitError) ||
-    error.code === "insufficient_quota" ||
-    error.code === "billing_hard_limit_reached"
-  )
-    return undefined;
-  const hint = error.headers?.get("retry-after")?.trim();
-  if (!hint) return 0;
-  let delay = Number(hint) * 1000;
-  if (Number.isNaN(delay)) delay = Date.parse(hint) - Date.now();
-  if (Number.isNaN(delay) || delay < 0) return 0;
-  return delay <= 60000 ? delay : undefined;
-}
-const client = new OpenAI({ maxRetries: 0 });
-const operation = () =>
-  client.responses.create({
-    model: "gpt-6-luna",
-    input: "Say hello in one sentence.",
-    reasoning: { effort: "low" },
-    max_output_tokens: 1024,
-  });
-
-import { backOff } from "exponential-backoff";
-const response = await backOff(operation, {
-  numOfAttempts: 6,
-  startingDelay: 1000,
-  maxDelay: 60000,
-  jitter: "full",
-  retry: async (error: unknown, attempt: number) => {
-    const delay = retryDelay(error);
-    if (delay === undefined || attempt >= 6) return false;
-    if (delay) await sleep(delay);
-    return true;
-  },
-});
-if (response.status !== "completed")
-  throw new Error("Response did not complete");
-console.log(response.output_text);
-```
-
-```python
-import backoff
-import openai
-from openai import OpenAI
-
-client = OpenAI(max_retries=0)
-
-
-@backoff.on_exception(backoff.expo, openai.RateLimitError, max_tries=6)
-def response_with_backoff(**kwargs):
-    return client.responses.create(**kwargs)
-
-
-response = response_with_backoff(
-    model="gpt-6-luna",
-    input="Say hello in one sentence.",
-    reasoning={"effort": "low"},
-    max_output_tokens=2048,
-)
-print(response.output_text)
-```
-
-```go
-package main
-
-import (
-	"context"
-	"errors"
-	"fmt"
-	"github.com/cenkalti/backoff/v5"
-	"github.com/openai/openai-go/v3"
-	"github.com/openai/openai-go/v3/option"
-	"github.com/openai/openai-go/v3/responses"
-	"github.com/openai/openai-go/v3/shared"
-	"math"
-	"net/http"
-	"strconv"
-	"strings"
-	"time"
-)
-
-// retryDelay rejects permanent errors and server delays beyond this example's budget.
-func retryDelay(err error) (time.Duration, bool) {
-	var apiError *openai.Error
-	if !errors.As(err, &apiError) || apiError.StatusCode != http.StatusTooManyRequests || apiError.Code == "insufficient_quota" || apiError.Code == "billing_hard_limit_reached" {
-		return 0, false
-	}
-	if apiError.Response == nil {
-		return 0, true
-	}
-	hint := strings.TrimSpace(apiError.Response.Header.Get("Retry-After"))
-	seconds, parseErr := strconv.ParseFloat(hint, 64)
-	if parseErr != nil {
-		if date, dateErr := http.ParseTime(hint); dateErr == nil {
-			seconds, parseErr = time.Until(date).Seconds(), nil
-		}
-	}
-	if parseErr != nil || math.IsNaN(seconds) || seconds < 0 {
-		return 0, true
-	}
-	if seconds > 60 {
-		return 0, false
-	}
-	return time.Duration(seconds * float64(time.Second)), true
-}
-
-func main() {
-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Minute)
-	defer cancel()
-	client := openai.NewClient(option.WithMaxRetries(0))
-	operation := func() (*responses.Response, error) {
-		return client.Responses.New(ctx, responses.ResponseNewParams{Model: "gpt-6-luna", Input: responses.ResponseNewParamsInputUnion{OfString: openai.String("Say hello in one sentence.")}, Reasoning: shared.ReasoningParam{Effort: shared.ReasoningEffortLow}, MaxOutputTokens: openai.Int(1024)})
-	}
-	schedule := backoff.NewExponentialBackOff()
-	schedule.InitialInterval = time.Second
-	schedule.MaxInterval = 40 * time.Second // Default jitter keeps each fallback delay below one minute.
-	response, err := backoff.Retry(ctx, func() (*responses.Response, error) {
-		value, err := operation()
-		if err == nil {
-			return value, nil
-		}
-		delay, retryable := retryDelay(err)
-		if !retryable {
-			return value, backoff.Permanent(err)
-		}
-		if delay > 0 {
-			return value, errors.Join(err, backoff.RetryAfter(int(math.Ceil(delay.Seconds()))))
-		}
-		return value, err
-	}, backoff.WithBackOff(schedule), backoff.WithMaxTries(6))
-	if err != nil {
-		panic(err)
-	}
-	if response.Status != "completed" {
-		panic("Response did not complete")
-	}
-	fmt.Println(response.OutputText())
-}
-```
-
-```java
-import com.openai.client.okhttp.OpenAIOkHttpClient;
-import com.openai.errors.RateLimitException;
-import com.openai.models.Reasoning;
-import com.openai.models.ReasoningEffort;
-import com.openai.models.responses.Response;
-import com.openai.models.responses.ResponseCreateParams;
-import com.openai.models.responses.ResponseStatus;
-import io.github.resilience4j.core.IntervalFunction;
-import io.github.resilience4j.retry.Retry;
-import io.github.resilience4j.retry.RetryConfig;
-import java.time.Duration;
-import java.time.Instant;
-import java.time.ZonedDateTime;
-import java.time.format.DateTimeFormatter;
-import java.util.Set;
-
-// Invalid hints use fallback backoff; valid hints above the budget stop retries.
-private static long serverDelayMillis(Throwable failure) {
-  if (!(failure instanceof RateLimitException error)) return 0;
-  var values = error.headers().values("Retry-After");
-  if (values.size() != 1) return 0;
-  String hint = values.get(0).trim();
-  double seconds;
-  try {
-    seconds = Double.parseDouble(hint);
-  } catch (NumberFormatException invalidNumber) {
-    try {
-      seconds =
-          Duration.between(
-                      Instant.now(),
-                      ZonedDateTime.parse(hint, DateTimeFormatter.RFC_1123_DATE_TIME).toInstant())
-                  .toMillis()
-              / 1000.0;
-    } catch (RuntimeException invalidDate) {
-      return 0;
-    }
-  }
-  if (Double.isNaN(seconds) || seconds < 0) return 0;
-  if (seconds > 60) return 60_001;
-  return (long) Math.ceil(seconds * 1000);
-}
-
-private static boolean retryable(Throwable failure) {
-  return failure instanceof RateLimitException error
-      && !Set.of("insufficient_quota", "billing_hard_limit_reached")
-          .contains(error.code().orElse(""))
-      && serverDelayMillis(error) <= 60_000;
-}
-
-public static void main(String[] args) {
-  // Six 30-second requests plus five delays of at most one minute stay within eight minutes.
-  var client =
-      OpenAIOkHttpClient.builder()
-          .fromEnv()
-          .maxRetries(0)
-          .timeout(Duration.ofSeconds(30))
-          .build();
-  var params =
-      ResponseCreateParams.builder()
-          .model("gpt-6-luna")
-          .input("Say hello in one sentence.")
-          .reasoning(Reasoning.builder().effort(ReasoningEffort.LOW).build())
-          .maxOutputTokens(2048)
-          .build();
-  var fallback = IntervalFunction.ofExponentialRandomBackoff(1000, 2.0, 0.5, 40_000);
-  var config =
-      RetryConfig.<Response>custom()
-          .maxAttempts(6)
-          .retryOnException(failure -> retryable(failure))
-          .intervalBiFunction(
-              (attempt, outcome) ->
-                  Math.max(
-                      Math.min(60_000, fallback.apply(attempt)),
-                      outcome.isLeft() ? serverDelayMillis(outcome.getLeft()) : 0))
-          .build();
-  var retry = Retry.of("openai-rate-limit", config);
-  Response response =
-      Retry.decorateSupplier(retry, () -> client.responses().create(params)).get();
-  if (!response.status().orElseThrow().equals(ResponseStatus.COMPLETED))
-    throw new IllegalStateException("Response did not complete");
-  response.output().stream()
-      .flatMap(item -> item.message().stream())
-      .flatMap(message -> message.content().stream())
-      .flatMap(content -> content.outputText().stream())
-      .forEach(text -> System.out.println(text.text()));
-}
-```
-
-```ruby
-require "openai"
-require "retryable"
-
-client = OpenAI::Client.new(max_retries: 0)
-response = Retryable.retryable(on: OpenAI::Errors::RateLimitError, tries: 6, sleep: ->(attempt) { rand * (2**attempt) }) do
-  client.responses.create(
-    model: "gpt-6-luna",
-    input: "Say hello in one sentence.",
-    reasoning: { effort: :low },
-    max_output_tokens: 1024
-  )
-end
-puts(response.output_text)
-```
-
-
-These backoff libraries are third-party tools; review their behavior and security for your application.
-
-
-
-
-
-
-
-##### Example 3: Manual backoff implementation
-
-
-If you don't want to use third-party libraries, you can implement your own backoff logic following this example:
-Using manual backoff implementation
-
-```typescript
-import OpenAI from "openai";
-import { setTimeout as sleep } from "node:timers/promises";
-
-// Stop on permanent errors or server delays beyond this example's budget.
-function retryDelay(error: unknown): number | undefined {
-  if (
-    !(error instanceof OpenAI.RateLimitError) ||
-    error.code === "insufficient_quota" ||
-    error.code === "billing_hard_limit_reached"
-  )
-    return undefined;
-  const hint = error.headers?.get("retry-after")?.trim();
-  if (!hint) return 0;
-  let delay = Number(hint) * 1000;
-  if (Number.isNaN(delay)) delay = Date.parse(hint) - Date.now();
-  if (Number.isNaN(delay) || delay < 0) return 0;
-  return delay <= 60000 ? delay : undefined;
-}
-const client = new OpenAI({ maxRetries: 0 });
-const operation = () =>
-  client.responses.create({
-    model: "gpt-6-luna",
-    input: "Say hello in one sentence.",
-    reasoning: { effort: "low" },
-    max_output_tokens: 1024,
-  });
-
-async function withExponentialBackoff<T>(
-  request: () => Promise<T>
-): Promise<T> {
-  for (let attempt = 0; ; attempt++) {
-    try {
-      return await request();
-    } catch (error) {
-      const serverDelay = retryDelay(error);
-      if (serverDelay === undefined || attempt >= 10) throw error;
-      const jitteredDelay =
-        Math.random() * Math.min(60000, 1000 * 2 ** attempt);
-      await sleep(Math.max(serverDelay, jitteredDelay));
-    }
-  }
-}
-const response = await withExponentialBackoff(operation);
-if (response.status !== "completed")
-  throw new Error("Response did not complete");
-console.log(response.output_text);
-```
-
-```python
-# imports
-import random
-import time
-
-import openai
-from openai import OpenAI
-
-client = OpenAI(max_retries=0)
-
-# define a retry decorator
-
-
-def retry_with_exponential_backoff(
-    func,
-    initial_delay: float = 1,
-    exponential_base: float = 2,
-    jitter: bool = True,
-    max_retries: int = 10,
-    errors: tuple = (openai.RateLimitError,),
-):
-    """Retry a function with exponential backoff."""
-
-    def wrapper(*args, **kwargs):
-        # Initialize variables
-        num_retries = 0
-        delay = initial_delay
-
-        # Loop until a successful response or max_retries is hit or an exception is raised
-        while True:
-            try:
-                return func(*args, **kwargs)
-
-            # Retry on specific errors
-            except errors:
-                # Increment retries
-                num_retries += 1
-
-                # Check if max retries has been reached
-                if num_retries > max_retries:
-                    raise Exception(
-                        f"Maximum number of retries ({max_retries}) exceeded."
-                    )
-
-                # Increment the delay
-                delay *= exponential_base * (1 + jitter * random.random())
-
-                # Sleep for the delay
-                time.sleep(delay)
-
-            # Raise exceptions for any errors not specified
-            except Exception:
-                raise
-
-    return wrapper
-
-
-@retry_with_exponential_backoff
-def response_with_backoff(**kwargs):
-    return client.responses.create(**kwargs)
-
-
-response = response_with_backoff(
-    model="gpt-6-luna",
-    input="Say hello in one sentence.",
-    reasoning={"effort": "low"},
-    max_output_tokens=2048,
-)
-print(response.output_text)
-```
-
-```go
-package main
-
-import (
-	"context"
-	"errors"
-	"fmt"
-	"github.com/openai/openai-go/v3"
-	"github.com/openai/openai-go/v3/option"
-	"github.com/openai/openai-go/v3/responses"
-	"github.com/openai/openai-go/v3/shared"
-	"math"
-	"math/rand/v2"
-	"net/http"
-	"strconv"
-	"strings"
-	"time"
-)
-
-func retryWithExponentialBackoff[T any](ctx context.Context, operation func() (T, error)) (T, error) {
-	delay := time.Second
-	for retries := 0; ; retries++ {
-		value, err := operation()
-		var apiError *openai.Error
-		if err == nil || !errors.As(err, &apiError) || apiError.StatusCode != http.StatusTooManyRequests || apiError.Code == "insufficient_quota" || apiError.Code == "billing_hard_limit_reached" || retries >= 10 {
-			return value, err
-		}
-		delay = time.Duration(float64(delay) * 2 * (1 + rand.Float64()))
-		if delay > time.Minute {
-			delay = time.Minute
-		}
-		wait := delay
-		if apiError.Response != nil {
-			hint := strings.TrimSpace(apiError.Response.Header.Get("Retry-After"))
-			seconds, parseErr := strconv.ParseFloat(hint, 64)
-			if parseErr != nil {
-				if date, dateErr := http.ParseTime(hint); dateErr == nil {
-					seconds, parseErr = time.Until(date).Seconds(), nil
-				}
-			}
-			if parseErr == nil && !math.IsNaN(seconds) && seconds >= 0 {
-				// Defer a request whose server delay exceeds this retry budget.
-				if seconds > 60 {
-					return value, err
-				}
-				serverDelay := time.Duration(seconds*float64(time.Second)) + time.Duration(rand.Float64()*float64(time.Second))
-				if serverDelay > wait {
-					wait = serverDelay
-				}
-			}
-		}
-		timer := time.NewTimer(wait)
-		select {
-		case <-ctx.Done():
-			timer.Stop()
-			var zero T
-			return zero, ctx.Err()
-		case <-timer.C:
-		}
-	}
-}
-
-func main() {
-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Minute)
-	defer cancel()
-	client := openai.NewClient(option.WithMaxRetries(0))
-	response, err := retryWithExponentialBackoff(ctx, func() (*responses.Response, error) {
-		return client.Responses.New(ctx, responses.ResponseNewParams{
-			Model:           "gpt-6-luna",
-			Input:           responses.ResponseNewParamsInputUnion{OfString: openai.String("Say hello in one sentence.")},
-			Reasoning:       shared.ReasoningParam{Effort: shared.ReasoningEffortLow},
-			MaxOutputTokens: openai.Int(1024),
-		})
+func createResponse(ctx context.Context) (*responses.Response, error) {
+	client := openai.NewClient(option.WithMaxRetries(1))
+	return client.Responses.New(ctx, responses.ResponseNewParams{
+		Model:           "gpt-6-luna",
+		Input:           responses.ResponseNewParamsInputUnion{OfString: openai.String("Say hello in one sentence.")},
+		Reasoning:       shared.ReasoningParam{Effort: shared.ReasoningEffortLow},
+		MaxOutputTokens: openai.Int(2048),
 	})
+}
+
+func main() {
+	response, err := createResponse(context.Background())
 	if err != nil {
-		panic(err)
-	}
-	if response.Status != "completed" {
-		panic("Response did not complete")
+		var apiError *openai.Error
+		if errors.As(err, &apiError) && apiError.StatusCode == http.StatusTooManyRequests {
+			switch apiError.Code {
+			case "credit_balance_exhausted":
+				log.Print("Add credits before resuming requests.")
+			case "project_spend_limit_exceeded":
+				log.Print("Review the project spend limit before resuming requests.")
+			case "organization_spend_limit_exceeded":
+				log.Print("Review the organization spend limit before resuming requests.")
+			case "rate_limit_exceeded", "slow_down":
+				log.Print("Reduce the request rate.")
+			}
+		}
+		log.Fatal(err)
 	}
 	fmt.Println(response.OutputText())
 }
@@ -1027,102 +328,44 @@ func main() {
 ```java
 import com.openai.client.okhttp.OpenAIOkHttpClient;
 import com.openai.errors.RateLimitException;
-import com.openai.models.responses.*;
-import java.time.Duration;
-import java.time.Instant;
-import java.time.ZonedDateTime;
-import java.time.format.DateTimeFormatter;
-import java.util.Set;
-import java.util.concurrent.ThreadLocalRandom;
-import java.util.function.Supplier;
+import com.openai.models.Reasoning;
+import com.openai.models.ReasoningEffort;
+import com.openai.models.responses.ResponseCreateParams;
 
-var client =
-    OpenAIOkHttpClient.builder()
-        .fromEnv()
-        .maxRetries(0)
-        .timeout(Duration.ofSeconds(30))
-        .build();
+var client = OpenAIOkHttpClient.builder().fromEnv().maxRetries(1).build();
 var params =
     ResponseCreateParams.builder()
         .model("gpt-6-luna")
         .input("Say hello in one sentence.")
-        .reasoning(
-            com.openai.models.Reasoning.builder()
-                .effort(com.openai.models.ReasoningEffort.LOW)
-                .build())
+        .reasoning(Reasoning.builder().effort(ReasoningEffort.LOW).build())
         .maxOutputTokens(2048)
         .build();
-var response =
-    retryWithExponentialBackoff(() -> client.responses().create(params), 1000, 2, true, 5);
-if (!response.status().orElseThrow().equals(ResponseStatus.COMPLETED))
-  throw new IllegalStateException("Response did not complete");
-response.output().stream()
-    .flatMap(item -> item.message().stream())
-    .flatMap(message -> message.content().stream())
-    .flatMap(content -> content.outputText().stream())
-    .forEach(text -> System.out.println(text.text()));
-
-// Invalid hints use fallback backoff; valid hints above the budget stop retries.
-private static long serverDelayMillis(Throwable failure) {
-  if (!(failure instanceof RateLimitException error)) return 0;
-  var values = error.headers().values("Retry-After");
-  if (values.size() != 1) return 0;
-  String hint = values.get(0).trim();
-  double seconds;
-  try {
-    seconds = Double.parseDouble(hint);
-  } catch (NumberFormatException invalidNumber) {
-    try {
-      seconds =
-          Duration.between(
-                      Instant.now(),
-                      ZonedDateTime.parse(hint, DateTimeFormatter.RFC_1123_DATE_TIME).toInstant())
-                  .toMillis()
-              / 1000.0;
-    } catch (RuntimeException invalidDate) {
-      return 0;
-    }
+try {
+  var response = client.responses().create(params);
+  response.output().stream()
+      .flatMap(item -> item.message().stream())
+      .flatMap(message -> message.content().stream())
+      .flatMap(content -> content.outputText().stream())
+      .forEach(text -> System.out.println(text.text()));
+} catch (RateLimitException error) {
+  switch (error.code().orElse("")) {
+    case "credit_balance_exhausted" ->
+        System.err.println("Add credits before resuming requests.");
+    case "rate_limit_exceeded", "slow_down" -> System.err.println("Reduce the request rate.");
   }
-  if (Double.isNaN(seconds) || seconds < 0) return 0;
-  if (seconds > 60) return 60_001;
-  return (long) Math.ceil(seconds * 1000);
-}
-
-static <T> T retryWithExponentialBackoff(
-    Supplier<T> operation, long initialDelayMs, double base, boolean jitter, int maxRetries)
-    throws InterruptedException {
-  if (initialDelayMs < 1
-      || initialDelayMs > 60_000
-      || !Double.isFinite(base)
-      || base < 1
-      || maxRetries < 0
-      || maxRetries > 5) throw new IllegalArgumentException("Invalid retry budget");
-  double delay = initialDelayMs;
-  for (int retries = 0; ; retries++) {
-    try {
-      return operation.get();
-    } catch (RateLimitException error) {
-      long serverDelay = serverDelayMillis(error);
-      if (retries >= maxRetries
-          || serverDelay > 60_000
-          || Set.of("insufficient_quota", "billing_hard_limit_reached")
-              .contains(error.code().orElse(""))) throw error;
-      long fallback =
-          jitter ? ThreadLocalRandom.current().nextLong((long) delay + 1) : (long) delay;
-      Thread.sleep(Math.max(fallback, serverDelay));
-      delay = Math.min(60_000, delay * base);
-    }
-  }
+  throw error;
 }
 ```
 
 ```csharp
 using System.ClientModel;
 using System.ClientModel.Primitives;
+using System.Text.Json.Nodes;
 using OpenAI.Responses;
 #pragma warning disable OPENAI001
 
-ResponsesClientOptions clientOptions = new() { RetryPolicy = new ClientRetryPolicy(maxRetries: 0) };
+string key = Environment.GetEnvironmentVariable("OPENAI_API_KEY")!;
+ResponsesClientOptions clientOptions = new() { RetryPolicy = new ClientRetryPolicy(maxRetries: 1) };
 ResponsesClient client = new(new ApiKeyCredential(key), clientOptions);
 
 CreateResponseOptions options = new("gpt-6-luna", [ResponseItem.CreateUserMessageItem("Say hello in one sentence.")])
@@ -1130,64 +373,61 @@ CreateResponseOptions options = new("gpt-6-luna", [ResponseItem.CreateUserMessag
     ReasoningOptions = new() { ReasoningEffortLevel = ResponseReasoningEffortLevel.Low },
     MaxOutputTokenCount = 2048
 };
-ResponseResult response = await RetryWithBackoffAsync(() => client.CreateResponseAsync(options));
-Console.WriteLine(response.GetOutputText());
-
-internal static async Task<ResponseResult> RetryWithBackoffAsync(Func<Task<ClientResult<ResponseResult>>> operation)
+try
 {
-    double delaySeconds = 1;
-    const int maxRetries = 10;
-    for (int attempt = 0; ; attempt++)
+    ResponseResult response = await client.CreateResponseAsync(options);
+    Console.WriteLine(response.GetOutputText());
+}
+catch (ClientResultException error) when (error.Status == 429
+    && error.GetRawResponse()?.Content is BinaryData content
+    && JsonNode.Parse(content.ToString())?["error"]?["code"] is JsonValue code)
+{
+    switch (code.ToString())
     {
-        try
-        {
-            return await operation();
-        }
-        catch (ClientResultException error) when (error.Status == 429 && attempt < maxRetries)
-        {
-            delaySeconds *= 2 * (1 + Random.Shared.NextDouble());
-            await Task.Delay(TimeSpan.FromSeconds(delaySeconds));
-        }
+        case "credit_balance_exhausted":
+            Console.Error.WriteLine("Add credits before resuming requests.");
+            break;
+        case "rate_limit_exceeded":
+        case "slow_down":
+            Console.Error.WriteLine("Reduce the request rate.");
+            break;
     }
+    throw;
 }
 ```
 
 ```ruby
 require "openai"
 
-client = OpenAI::Client.new(max_retries: 0)
+client = OpenAI::Client.new(max_retries: 1)
 
-def retry_with_exponential_backoff(initial_delay: 1, exponential_base: 2, jitter: true, max_retries: 10)
-  retries = 0
-  delay = initial_delay
-  begin
-    yield
-  rescue OpenAI::Errors::RateLimitError
-    raise if retries >= max_retries
-
-    retries += 1
-    delay *= exponential_base * (1 + (jitter ? rand : 0))
-    sleep(delay)
-    retry
-  end
-end
-
-response = retry_with_exponential_backoff do
-  client.responses.create(
+begin
+  response = client.responses.create(
     model: "gpt-6-luna",
     input: "Say hello in one sentence.",
     reasoning: { effort: :low },
-    max_output_tokens: 1024
+    max_output_tokens: 2048
   )
+  puts(response.output_text)
+rescue OpenAI::Errors::RateLimitError => error
+  case error.code
+  when "credit_balance_exhausted"
+    warn("Add credits before resuming requests.")
+  when "rate_limit_exceeded", "slow_down"
+    warn("Reduce the request rate.")
+  end
+  raise
 end
-puts(response.output_text)
 ```
 
-Again, OpenAI makes no guarantees on the security or efficiency of this solution but it can be a good starting place for your own solution.
 
+##### When to manage retries yourself
 
+If you use a raw HTTP client or coordinate a queue across workers, you may need to schedule retries yourself. If your worker manages retries, disable SDK retries so the two layers don't multiply attempts. For example, three attempts in a worker with two SDK retries each can send nine requests.
 
-
+- Retry a request only if the failure is temporary. For a valid `Retry-After` header, wait at least the specified time. Otherwise, increase the delay exponentially and add a small random delay (jitter) so workers don't all retry at once.
+- Limit both the number of attempts and the total elapsed time. SDK support for long server delays varies by version. If the server delay exceeds your budget, defer the work. The SDK can return the original error when it can't wait that long. A per-attempt timeout doesn't bound the whole operation. Stop when the caller cancels or its deadline expires.
+- For sustained traffic, [pace requests across workers](https://github.com/openai/openai-cookbook/blob/main/examples/api_request_parallel_processor.py) or use the [Batch API](https://developers.openai.com/api/docs/guides/batch.md) for work that can wait.
 
 #### Reduce the `max_tokens` to match the size of your completions
 

@@ -810,7 +810,7 @@ Content type: `application/json`
 
   `minLength: 0`, `maxLength: 64`
 
-- `expires_after: optional object { anchor, minutes }  or null`
+- `expires_after: optional AgentSessionExpirationParam or null`
 
   Inactivity timeout. Send null to disable expiration. If session expiration is unavailable, omit this field. Even null is rejected.
 
@@ -2182,7 +2182,7 @@ Content type: `application/json`
 
       - `"daybreak_red"`
 
-  - `expires_after: optional object { anchor, minutes }  or null`
+  - `expires_after: optional AgentSessionExpiration or null`
 
     Inactivity timeout, or null if the session does not expire.
 
@@ -3524,7 +3524,7 @@ Lists managed agent sessions using ID-based pagination and the requested sort or
 
       - `"daybreak_red"`
 
-  - `expires_after: optional object { anchor, minutes }  or null`
+  - `expires_after: optional AgentSessionExpiration or null`
 
     Inactivity timeout, or null if the session does not expire.
 
@@ -4805,7 +4805,7 @@ Retrieves the current state of a managed agent session. See [managing sessions](
 
       - `"daybreak_red"`
 
-  - `expires_after: optional object { anchor, minutes }  or null`
+  - `expires_after: optional AgentSessionExpiration or null`
 
     Inactivity timeout, or null if the session does not expire.
 
@@ -5352,7 +5352,7 @@ Content type: `application/json`
 
         `minLength: 0`, `maxLength: 1048576`
 
-- `expires_after: optional object { anchor, minutes }  or null`
+- `expires_after: optional AgentSessionExpirationParam or null`
 
   Inactivity timeout. Send null to disable expiration. If session expiration is unavailable, omit this field. Even null is rejected.
 
@@ -6506,7 +6506,7 @@ Content type: `application/json`
 
       - `"daybreak_red"`
 
-  - `expires_after: optional object { anchor, minutes }  or null`
+  - `expires_after: optional AgentSessionExpiration or null`
 
     Inactivity timeout, or null if the session does not expire.
 
@@ -8842,7 +8842,7 @@ Streams live events for an agent session. See [session events](/api/docs/guides/
 
           - `"daybreak_red"`
 
-      - `expires_after: optional object { anchor, minutes }  or null`
+      - `expires_after: optional AgentSessionExpiration or null`
 
         Inactivity timeout, or null if the session does not expire.
 
@@ -10380,7 +10380,7 @@ Streams live events for an agent session. See [session events](/api/docs/guides/
 
       `minLength: 0`
 
-  - `AgentSessionExpired object { event_id, session, type, obfuscation }`
+  - `AgentSessionExpiredEvent object { event_id, session, type, obfuscation }`
 
     Emitted before the stream closes when the session expires.
 

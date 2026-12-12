@@ -131,7 +131,7 @@ no time filter) with the default `order_by`. `user_ids[]` with
 
 - `data: array of object`
 
-  List of chat metadata sorted chronologically by the request's `order_by` key (default `created_at`), tie break by id
+  List of chat metadata sorted chronologically by the request's `order_by` key (default `created_at`), tie break by id. A page can hold fewer than `limit` chats, even none, while `has_more` is true.
 
   - `id: string`
 
@@ -195,15 +195,15 @@ no time filter) with the default `order_by`. `user_ids[]` with
 
 - `first_id: string or null`
 
-  Opaque pagination cursor for the first chat in the current result set. Pass as `before_id` on the next request to page backwards. Backward pagination is only supported for per-user queries (`user_ids[]` set); org-wide queries do not accept `before_id`. Clients should treat this value as an opaque string and not attempt to parse or interpret its contents, as the format may change without notice.
+  Opaque pagination cursor for the start of the current result set. Pass as `before_id` on the next request to page backwards. Backward pagination is only supported for per-user queries (`user_ids[]` set); org-wide queries do not accept `before_id`. Clients should treat this value as an opaque string and not attempt to parse or interpret its contents, as the format may change without notice. Set whenever `has_more` is true, even on an empty page.
 
 - `has_more: boolean`
 
-  Whether more records exist beyond the current result set
+  Whether more records may exist beyond the current result set
 
 - `last_id: string or null`
 
-  Opaque pagination cursor for the last chat in the current result set. Pass as `after_id` on the next request to page forwards. Clients should treat this value as an opaque string and not attempt to parse or interpret its contents, as the format may change without notice.
+  Opaque pagination cursor for the end of the current result set. Pass as `after_id` on the next request to page forwards. Clients should treat this value as an opaque string and not attempt to parse or interpret its contents, as the format may change without notice. Set whenever `has_more` is true, even on an empty page.
 
 ## Example
 

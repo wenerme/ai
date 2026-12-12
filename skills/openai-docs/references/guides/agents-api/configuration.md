@@ -159,6 +159,7 @@ Set `agent.model` to a model your project can access. The Agents API supports th
 
 | Family  | Model IDs                                                                                                                             |
 | ------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| GPT-6.3 | [`gpt-6.3-astra`](https://developers.openai.com/api/docs/models/gpt-6.3-astra)                                                                                     |
 | GPT-6.2 | [`gpt-6.2-astra`](https://developers.openai.com/api/docs/models/gpt-6.2-astra), [`gpt-6.2-sol`](https://developers.openai.com/api/docs/models/gpt-6.2-sol)                                      |
 | GPT-6.1 | [`gpt-6.1-sol`](https://developers.openai.com/api/docs/models/gpt-6.1-sol), [`gpt-6.1-terra`](https://developers.openai.com/api/docs/models/gpt-6.1-terra)                                      |
 | GPT-6   | [`gpt-6-astra`](https://developers.openai.com/api/docs/models/gpt-6-astra), [`gpt-6-sol`](https://developers.openai.com/api/docs/models/gpt-6-sol), [`gpt-6-luna`](https://developers.openai.com/api/docs/models/gpt-6-luna) |

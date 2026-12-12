@@ -4906,7 +4906,10 @@ paths:
         is in progress when a session for it is `created` or `running`, or when the
         vulnerability has an open merge request from a resolution. This check is behind
         a feature flag named `prevent_duplicate_sast_vulnerability_resolutions`, enabled
-        by default.
+        by default. If the flow detects SAST false positives and a session of the
+        flow is already running for the vulnerability, returns `409 Conflict` with
+        `reason` set to `session_in_flight`. This check is behind a feature flag named
+        `sast_fp_detection_one_session_per_vulnerability`, disabled by default.
       tags:
       - GitLab Duo workflows
       responses:
@@ -5171,8 +5174,9 @@ paths:
         status can be restarted. Other workflows return `403 Forbidden`. Restarting
         a workflow while a restart of it is in progress returns `409 Conflict`, as
         does restarting a SAST vulnerability resolution while another resolution of
-        the vulnerability is in progress. The response describes the new session,
-        so `id` is the ID of the new session.
+        the vulnerability is in progress, or a SAST false positive detection while
+        another session of the flow is running for the vulnerability. The response
+        describes the new session, so `id` is the ID of the new session.
       tags:
       - GitLab Duo workflows
       responses:
@@ -100171,7 +100175,8 @@ components:
               agent for Kubernetes.
             self_rotate: Grants permission for token to rotate itself.
             mcp: Grants read-write access to remote Model Context Protocol (MCP) server
-              for tools execution.
+              for tools execution. Does not grant direct access to the REST API endpoints
+              behind MCP tools.
             mcp_orbit: Grants access to the Orbit Knowledge Graph MCP server for graph
               queries and schema retrieval.
     apiKey:
@@ -102945,6 +102950,10 @@ components:
           - 40
           - 50
           example: 40
+        role:
+          type: string
+          description: Name of the default or custom role for the token.
+          example: Maintainer
         resource_type:
           type: string
           enum:
@@ -116200,6 +116209,10 @@ components:
           - 40
           - 50
           example: 40
+        role:
+          type: string
+          description: Name of the default or custom role for the token.
+          example: Maintainer
         resource_type:
           type: string
           enum:
@@ -140634,9 +140647,8 @@ components:
           nullable: true
         internal:
           type: boolean
-          description: Internal note flag.
+          description: Internal note flag. Default is false.
           nullable: true
-          default: false
         created_at:
           type: string
           description: Date and time the note was created, in ISO 8601 format such
@@ -140678,9 +140690,8 @@ components:
           nullable: true
         internal:
           type: boolean
-          description: Internal note flag.
+          description: Internal note flag. Default is false.
           nullable: true
-          default: false
         created_at:
           type: string
           description: Date and time the note was created, in ISO 8601 format such
@@ -140722,9 +140733,8 @@ components:
           nullable: true
         internal:
           type: boolean
-          description: Internal note flag.
+          description: Internal note flag. Default is false.
           nullable: true
-          default: false
         created_at:
           type: string
           description: Date and time the note was created, in ISO 8601 format such
@@ -140766,9 +140776,8 @@ components:
           nullable: true
         internal:
           type: boolean
-          description: Internal note flag.
+          description: Internal note flag. Default is false.
           nullable: true
-          default: false
         created_at:
           type: string
           description: Date and time the note was created, in ISO 8601 format such
@@ -140810,9 +140819,8 @@ components:
           nullable: true
         internal:
           type: boolean
-          description: Internal note flag.
+          description: Internal note flag. Default is false.
           nullable: true
-          default: false
         created_at:
           type: string
           description: Date and time the note was created, in ISO 8601 format such
@@ -140854,9 +140862,8 @@ components:
           nullable: true
         internal:
           type: boolean
-          description: Internal note flag.
+          description: Internal note flag. Default is false.
           nullable: true
-          default: false
         created_at:
           type: string
           description: Date and time the note was created, in ISO 8601 format such
@@ -140898,9 +140905,8 @@ components:
           nullable: true
         internal:
           type: boolean
-          description: Internal note flag.
+          description: Internal note flag. Default is false.
           nullable: true
-          default: false
         created_at:
           type: string
           description: Date and time the note was created, in ISO 8601 format such
@@ -161039,7 +161045,8 @@ components:
         file:
           type: string
           format: binary
-          description: The CSV file containing the reassignments
+          description: CSV file that contains the reassignments. The file must have
+            a `.csv` extension.
           nullable: true
       required:
       - file

@@ -29,7 +29,7 @@ You successfully promoted this node!
 ```
 
 If you encounter this message when running `gitlab-rake gitlab:geo:set_secondary_as_primary`
-or `gitlab-ctl promote-to-primary-node`, enter a Rails console and run:
+or `gitlab-ctl geo promote`, enter a Rails console and run:
 
   ```ruby
   Rails.application.load_tasks; nil

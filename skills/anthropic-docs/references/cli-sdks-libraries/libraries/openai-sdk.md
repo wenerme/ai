@@ -206,13 +206,16 @@ Here are the most substantial differences from using OpenAI:
 
 * The `strict` parameter for function calling is ignored, which means the tool use JSON is not guaranteed to follow the supplied schema. For guaranteed schema conformance, use the native [Claude API with structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs).
 * `response_format` accepts only `json_schema` with `strict: true`. A request that sets `json_object` or `text` returns a 400 error.
+* On Claude 4.7 and later models and Claude Mythos Preview, a `temperature` below 1 or a `top_p` other than `0.99` returns a 400 error. Omit both fields.
+* On [some models](https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/openai-sdk#simple-fields), a `tool_choice` that forces a tool call (`"required"` or a named function) returns a 400 error. Use `"auto"` instead.
+* `reasoning_effort` is ignored. For how thinking works through the compatibility layer, see [Thinking support](https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/openai-sdk#thinking-support).
 * Audio and file inputs are not supported. A request that includes an `input_audio` or `file` content part returns a 400 error.
 * Prompt caching is not supported, but it is supported in the [Anthropic SDKs](https://platform.claude.com/docs/en/cli-sdks-libraries/overview).
 * The API doesn’t emit [OpenTelemetry spans](https://platform.claude.com/docs/en/manage-claude/opentelemetry) for requests through the compatibility layer. To get these spans, use the native Claude API.
 * System/developer messages are hoisted and concatenated into the top-level `system` field, wherever they appear in the conversation. To add system instructions partway through a conversation, use [mid-conversation system messages](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages) in the native Claude API.
 * Depending on the model, text generated for a request that sets `temperature` or `top_p` to a value other than the Claude API’s default might not carry the [text watermark](https://platform.claude.com/docs/en/build-with-claude/text-watermark#sampling-settings). If you rely on the watermark, omit both parameters.
 
-Most unsupported fields are silently ignored rather than producing errors. These are all documented in the following sections.
+Most other unsupported fields are ignored without an error. [Request fields](https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/openai-sdk#request-fields) says how each field behaves.
 
 ### Output quality considerations
 

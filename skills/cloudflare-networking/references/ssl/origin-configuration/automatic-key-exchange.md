@@ -35,9 +35,13 @@ Automatic key exchange is available on all plans. It only affects new TLS connec
 
 The setting applies to all outbound connections for the zone, including `fetch()` requests from [Workers](https://developers.cloudflare.com/workers/). If the zone has multiple active origins, Cloudflare derives one preference from their traffic-weighted results.
 
+Cloudflare cannot scan every type of origin. Refer to [Origins that Cloudflare does not scan](#origins-that-cloudflare-does-not-scan).
+
 ## How automatic selection works
 
 Cloudflare scans active origins approximately once per month. The first scan can start several weeks after you turn on automatic key exchange. The scan checks the TLS key agreements that each origin supports and prefers.
+
+Until a scan selects a preference, Cloudflare uses default key agreements for the zone. If no compliance requirement is set, Enterprise zones advertise only classical key agreements by default: `X25519`, `P-256`, `P-384`, and `P-521`. Origins of these zones cannot negotiate `X25519MLKEM768` until automatic key exchange selects it. Zones on other plans also advertise `X25519MLKEM768` by default and send an `X25519` key share first.
 
 When an origin supports both classical and post-quantum key agreements, Cloudflare prefers a post-quantum key agreement.
 
@@ -51,6 +55,27 @@ Cloudflare then applies the selected preference in stages:
 For each connection, Cloudflare sends the preferred key share first. Cloudflare also advertises the other key agreements allowed by your compliance requirements. An origin can request another advertised key share with a HelloRetryRequest. This adds one round trip but does not break the connection.
 
 After a successful rollout, Cloudflare keeps the preference until a later scan finds a better option. Cloudflare selects `X25519MLKEM768` when the origin supports it and compliance requirements allow it. If the only post-quantum key agreement that the origin supports is an obsolete draft [hybrid key agreement](https://developers.cloudflare.com/ssl/post-quantum-cryptography/#hybrid-key-agreement), such as `X25519Kyber768Draft00`, Cloudflare selects that key agreement. Otherwise, Cloudflare selects a supported classical key agreement.
+
+### Origins that Cloudflare does not scan
+
+Cloudflare scans only the origins of proxied `A`, `AAAA`, and `CNAME` records in your zone. Each scan connects on port `443` and sends the record's hostname as the Server Name Indication (SNI).
+
+Cloudflare does not scan these origins:
+
+- [Load Balancing](https://developers.cloudflare.com/load-balancing/) pool endpoints. This includes a load balancer that you use as a Cloudflare for SaaS [custom origin](https://developers.cloudflare.com/cloudflare-for-platforms/cloudflare-for-saas/start/advanced-settings/custom-origin/) or as the target of an Origin Rules [DNS record override](https://developers.cloudflare.com/rules/origin-rules/features/#dns-record).
+- Origins of records in another zone, such as a custom origin or a DNS record override target in a different zone of your account.
+- Origins of DNS-only records, such as a DNS record override target that is not proxied.
+- Origins at private or reserved IP addresses, such as the placeholder addresses for [originless setups](https://developers.cloudflare.com/dns/manage-dns-records/how-to/create-dns-records/#originless-setups).
+- Origins behind [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/).
+
+Scan results may also not match your traffic when Cloudflare connects to your origin with a different port or SNI than the scan:
+
+- An Origin Rules [destination port override](https://developers.cloudflare.com/rules/origin-rules/features/#destination-port) sends traffic to a port other than `443`.
+- An Origin Rules [Host header](https://developers.cloudflare.com/rules/origin-rules/features/#host-header) or [SNI](https://developers.cloudflare.com/rules/origin-rules/features/#server-name-indication-sni) override changes the SNI.
+- A Cloudflare for SaaS [SNI rewrite](https://developers.cloudflare.com/cloudflare-for-platforms/cloudflare-for-saas/start/advanced-settings/custom-origin/#sni-rewrites) sets the SNI to the `Host` header or another hostname.
+- Requests for Cloudflare for SaaS custom hostnames that go to your fallback origin use the custom hostname as the SNI.
+
+If Cloudflare cannot scan any of your zone's origins, it does not select a preference. A preference that Cloudflare selected earlier remains in use. If Cloudflare can scan only some origins, it selects the preference from those origins. The preference still applies to all of the zone's connections, including connections to origins that Cloudflare did not scan.
 
 ## Configuration options
 
@@ -115,5 +140,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ssl/origin-configuration/automatic-key-exchange/#page","headline":"Automatic key exchange to origins","description":"Configure how Cloudflare selects TLS 1.3 key agreement algorithms for connections to your origin servers.","url":"https://developers.cloudflare.com/ssl/origin-configuration/automatic-key-exchange/","inLanguage":"en","image":"https://developers.cloudflare.com/ssl/origin-configuration/automatic-key-exchange/og.png?v=ef78dd3fb33e0c07","dateModified":"2026-12-04","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Post-quantum"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ssl/origin-configuration/automatic-key-exchange/#page","headline":"Automatic key exchange to origins","description":"Configure how Cloudflare selects TLS 1.3 key agreement algorithms for connections to your origin servers.","url":"https://developers.cloudflare.com/ssl/origin-configuration/automatic-key-exchange/","inLanguage":"en","image":"https://developers.cloudflare.com/ssl/origin-configuration/automatic-key-exchange/og.png?v=ef78dd3fb33e0c07","dateModified":"2026-12-11","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["Post-quantum"]}
 ```

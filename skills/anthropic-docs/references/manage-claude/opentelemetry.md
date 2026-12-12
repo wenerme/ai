@@ -65,7 +65,7 @@ Set up OpenTelemetry tracing with the Claude API and Anthropic SDK
   </Card>
 
   <Card title="Set up API tracing" icon="cloud" href="https://platform.claude.com/docs/en/manage-claude/opentelemetry/api" layout="horizontal">
-    Add a destination in the Claude Console.
+    Add a destination in the Claude Console or with the Admin API.
   </Card>
 
   <Card title="Span reference" icon="book" href="https://platform.claude.com/docs/en/api/opentelemetry/spans" layout="horizontal">
@@ -84,7 +84,7 @@ Set up OpenTelemetry tracing with the Claude API and Anthropic SDK
 | Client tools, run by the [tool runner](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner) | ✅ | — | ✅ |
 | Tools in a [self-hosted sandbox](https://platform.claude.com/docs/en/manage-claude/opentelemetry/sdk#trace-a-self-hosted-sandbox) | ✅ | — | ✅ |
 | Other API requests, such as uploading files | ✅ | — | ✅ |
-| Setup | [Code](https://platform.claude.com/docs/en/manage-claude/opentelemetry/sdk) | [Console](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api) | Both |
+| Setup | [SDK setup in code](https://platform.claude.com/docs/en/manage-claude/opentelemetry/sdk) | [Console or Admin API](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api) | Both |
 | Required permission | None | [Admin](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#what-you-need) | [Admin](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#what-you-need) |
 | Coverage | Clients using the SDK | Any client | Any client |
 | Cloud platform support | See [Availability of SDK tracing](https://platform.claude.com/docs/en/manage-claude/opentelemetry/sdk#feature-availability) | Claude API<br />Claude Platform on AWS | Claude API<br />Claude Platform on AWS |

@@ -133,7 +133,7 @@ no time filter) with the default `order_by`. `user_ids[]` with
 
 - `data: array of object`
 
-  List of chat metadata sorted chronologically by the request's `order_by` key (default `created_at`), tie break by id
+  List of chat metadata sorted chronologically by the request's `order_by` key (default `created_at`), tie break by id. A page can hold fewer than `limit` chats, even none, while `has_more` is true.
 
   - `id: string`
 
@@ -197,15 +197,15 @@ no time filter) with the default `order_by`. `user_ids[]` with
 
 - `first_id: string or null`
 
-  Opaque pagination cursor for the first chat in the current result set. Pass as `before_id` on the next request to page backwards. Backward pagination is only supported for per-user queries (`user_ids[]` set); org-wide queries do not accept `before_id`. Clients should treat this value as an opaque string and not attempt to parse or interpret its contents, as the format may change without notice.
+  Opaque pagination cursor for the start of the current result set. Pass as `before_id` on the next request to page backwards. Backward pagination is only supported for per-user queries (`user_ids[]` set); org-wide queries do not accept `before_id`. Clients should treat this value as an opaque string and not attempt to parse or interpret its contents, as the format may change without notice. Set whenever `has_more` is true, even on an empty page.
 
 - `has_more: boolean`
 
-  Whether more records exist beyond the current result set
+  Whether more records may exist beyond the current result set
 
 - `last_id: string or null`
 
-  Opaque pagination cursor for the last chat in the current result set. Pass as `after_id` on the next request to page forwards. Clients should treat this value as an opaque string and not attempt to parse or interpret its contents, as the format may change without notice.
+  Opaque pagination cursor for the end of the current result set. Pass as `after_id` on the next request to page forwards. Clients should treat this value as an opaque string and not attempt to parse or interpret its contents, as the format may change without notice. Set whenever `has_more` is true, even on an empty page.
 
 ### Example
 
@@ -706,6 +706,10 @@ Retrieves message history and file metadata for a specific chat.
 
             Whether the file says that the label encrypts it. Null or absent when the file does not say.
 
+          - `label_name: optional string or null`
+
+            The name that the file gives the label, at most 256 characters. Returned only in file metadata and on the files of chat messages, not in the Activity Feed. It can differ from the label's display name in Microsoft Purview, so use `label_id` to look that up. Null or absent when no name was recorded, for example because the file stores no usable name or was uploaded before Anthropic began recording names.
+
           - `set_at: optional string or null`
 
             When the file says the label was applied, in UTC and whole seconds. Null or absent when it gives no time that can be read.
@@ -1058,6 +1062,10 @@ download the bytes.
       - `has_protection: optional boolean or null`
 
         Whether the file says that the label encrypts it. Null or absent when the file does not say.
+
+      - `label_name: optional string or null`
+
+        The name that the file gives the label, at most 256 characters. Returned only in file metadata and on the files of chat messages, not in the Activity Feed. It can differ from the label's display name in Microsoft Purview, so use `label_id` to look that up. Null or absent when no name was recorded, for example because the file stores no usable name or was uploaded before Anthropic began recording names.
 
       - `set_at: optional string or null`
 

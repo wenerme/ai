@@ -151,6 +151,7 @@ Examples:
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/585022) in GitLab 19.5.
 - `file_type` parameter [introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/632278) in GitLab 19.6.
+- Default `byte_limit` [changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/633042) from 1 MiB to 32 KiB in GitLab 19.7.
 
 Reads a file from the artifacts of a CI/CD job as text: either a file inside the artifacts archive, or a
 report artifact stored as its own file, such as a `junit` or `sast` report. To discover what a job or
@@ -158,19 +159,33 @@ pipeline produced, use the `get_job` or `get_pipeline` tool with `include: artif
 
 | Parameter       | Type    | Required | Description |
 |-----------------|---------|----------|-------------|
-| `url`           | string  | No       | URL of the job. Provide this, or `project_id` and `job_id`. |
-| `project_id`    | string  | No       | ID or full path of the project. Required if `url` is not provided. |
-| `job_id`        | integer | No       | ID of the job. Required if `url` is not provided. |
-| `artifact_path` | string  | No       | Path of the file inside the artifacts archive, for example `coverage/index.html`. Required when `file_type` is archive. |
-| `file_type`     | string  | No       | Type of artifact to read. Default is `archive`. For a report stored as its own file, set the `artifacts:reports` type, for example `junit` or `sast`. `artifact_path` is then not needed. |
-| `byte_offset`   | integer | No       | Byte offset to start reading the file from. Default is `0`. |
-| `byte_limit`    | integer | No       | Maximum number of bytes to return. Default and maximum is `1048576` (1 MB). |
+| `url`           | string  | No       | URL of the job.Provide either this URL or both `project_id` and `job_id`. |
+| `project_id`    | string  | No       | ID or full path of the project.Required if you omit `url`. |
+| `job_id`        | integer | No       | ID of the job.Required if you omit `url`. |
+| `artifact_path` | string  | No       | Path of the file inside the artifacts archive, for example `coverage/index.html`.Required for `archive`. |
+| `file_type`     | string  | No       | Artifact type, which defaults to `archive`.For a standalone report, specify the `artifacts:reports` type, for example `junit` or `sast`, and omit `artifact_path`. |
+| `byte_offset`   | integer | No       | Offset in source bytes where the window starts.The default is `0` and the maximum is `20971520` (20 MiB). |
+| `byte_limit`    | integer | No       | Maximum number of source bytes in a window, before any UTF-8 replacement.The default is `32768` (32 KiB) and the maximum is `1048576` (1 MiB). |
 
 Report artifacts from `artifacts:reports` are stored as separate files, not inside the archive. To read
 one, set `file_type` to the report type. Compressed reports are decompressed before they are returned.
 
-When the file is longer than `byte_limit`, the response reports the total size and tells you the
-`byte_offset` to use for the next window. Binary files are not returned; the error names the file,
+`metadata.total_bytes` is the size of the file in source bytes. For Gzip reports, the size count
+stops at 21 MiB (`MAX_COUNTED_BYTES`) of decompressed data. If the count reaches that cap,
+`metadata.total_bytes` is a lower bound.
+
+`metadata.returned.end` is the exclusive end offset in source bytes before any UTF-8 replacement.
+If `metadata.truncated` is `true`, check `system_instruction`. If the next offset is at most
+20 MiB (`MAX_BYTE_OFFSET`), the instruction gives the next `byte_offset` and repeats `byte_limit`
+if you supplied it. Use those values with the same job and artifact arguments. If the next offset
+exceeds 20 MiB, the instruction gives a download URL.
+
+A window can end early so the next window starts with a complete UTF-8 character. The tool
+substitutes `U+FFFD` for invalid UTF-8, for example if the offset falls inside a character or the
+window is too small for a complete character. The serialized response can exceed `byte_limit`
+because it also contains metadata and JSON-escaped content in both text and structured form.
+
+Binary files are not returned. The error names the file,
 its size and type, and where to view it in the browser.
 
 Examples:

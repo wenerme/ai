@@ -174,7 +174,7 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
 
             - `content: string or ResponseInputMessageContentList`
 
-              Text, image, or audio input to the model, used to generate a response.
+              Text, image, or file input to the model, used to generate a response.
               Can also contain previous assistant responses.
 
               - `TextInput = string`
@@ -989,7 +989,7 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
             model will not generate JSON without a system or user message instructing it
             to do so.
 
-      - `tools: optional array of Function { name, parameters, strict, 6 more }  or FileSearch { type, vector_store_ids, filters, 2 more }  or Computer { type }  or 12 more`
+      - `tools: optional array of Function { name, parameters, strict, 6 more }  or FileSearch { type, vector_store_ids, filters, 2 more }  or Computer { type }  or 14 more`
 
         An array of tools the model may call while generating a response. You
         can specify which tool to use by setting the `tool_choice` parameter.
@@ -1579,6 +1579,14 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
             - `"direct"`
 
             - `"programmatic"`
+
+        - `Clock object { type }`
+
+          - `type: "clock" (default: "clock")`
+
+            The tool type. Always `clock`.
+
+            - `"clock"`
 
         - `ProgrammaticToolCalling object { type }`
 
@@ -2269,6 +2277,27 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
             - `"direct"`
 
             - `"programmatic"`
+
+        - `VideoRead object { execution, type }`
+
+          Reads metadata, frames, and audio from video references in user messages. Supply this tool once. Set `execution` on the tool and each new reference to the same value. With `server`, supply a Files API `file_id` on the reference. The service performs reads and includes calls and their outputs in the response. With `client`, supply a local `video_id` and fulfill the returned calls.
+          Hosted reads require unrestricted processing and cannot be combined with tools that require a client handoff. In the beta Responses API, hosted reads also cannot be combined with `multi_agent.enabled: true`. Both modes support response creation and compaction. Neither mode supports Conversations, signed assistant history, or input token counting. Background requests require `store: false` and inline history without `previous_response_id`.
+          For client reads with `store: true`, send the matching tool outputs with `previous_response_id` set to the response that requested them. With stateless HTTP, replay prior input and response items in order before appending the tool outputs. For hosted replay, include the original video reference and completed calls with their matching results in order. On a WebSocket connection, use `previous_response_id` on that same connection to continue an unstored response.
+          The combined inline image and audio data in `input`, including data URL prefixes and encoded bytes, must be less than 512 MiB per request.
+
+          - `execution: "client" or "server"`
+
+            Where to read the video source.
+
+            - `"client"`
+
+            - `"server"`
+
+          - `type: "video_read" (default: "video_read")`
+
+            The tool type. Always `video_read`.
+
+            - `"video_read"`
 
       - `top_p: optional number (default: 1)`
 
@@ -2706,7 +2735,7 @@ Content type: `application/json`
 
             - `content: string or ResponseInputMessageContentList`
 
-              Text, image, or audio input to the model, used to generate a response.
+              Text, image, or file input to the model, used to generate a response.
               Can also contain previous assistant responses.
 
               - `TextInput = string`
@@ -3521,7 +3550,7 @@ Content type: `application/json`
             model will not generate JSON without a system or user message instructing it
             to do so.
 
-      - `tools: optional array of Function { name, parameters, strict, 6 more }  or FileSearch { type, vector_store_ids, filters, 2 more }  or Computer { type }  or 12 more`
+      - `tools: optional array of Function { name, parameters, strict, 6 more }  or FileSearch { type, vector_store_ids, filters, 2 more }  or Computer { type }  or 14 more`
 
         An array of tools the model may call while generating a response. You
         can specify which tool to use by setting the `tool_choice` parameter.
@@ -4111,6 +4140,14 @@ Content type: `application/json`
             - `"direct"`
 
             - `"programmatic"`
+
+        - `Clock object { type }`
+
+          - `type: "clock" (default: "clock")`
+
+            The tool type. Always `clock`.
+
+            - `"clock"`
 
         - `ProgrammaticToolCalling object { type }`
 
@@ -4801,6 +4838,27 @@ Content type: `application/json`
             - `"direct"`
 
             - `"programmatic"`
+
+        - `VideoRead object { execution, type }`
+
+          Reads metadata, frames, and audio from video references in user messages. Supply this tool once. Set `execution` on the tool and each new reference to the same value. With `server`, supply a Files API `file_id` on the reference. The service performs reads and includes calls and their outputs in the response. With `client`, supply a local `video_id` and fulfill the returned calls.
+          Hosted reads require unrestricted processing and cannot be combined with tools that require a client handoff. In the beta Responses API, hosted reads also cannot be combined with `multi_agent.enabled: true`. Both modes support response creation and compaction. Neither mode supports Conversations, signed assistant history, or input token counting. Background requests require `store: false` and inline history without `previous_response_id`.
+          For client reads with `store: true`, send the matching tool outputs with `previous_response_id` set to the response that requested them. With stateless HTTP, replay prior input and response items in order before appending the tool outputs. For hosted replay, include the original video reference and completed calls with their matching results in order. On a WebSocket connection, use `previous_response_id` on that same connection to continue an unstored response.
+          The combined inline image and audio data in `input`, including data URL prefixes and encoded bytes, must be less than 512 MiB per request.
+
+          - `execution: "client" or "server"`
+
+            Where to read the video source.
+
+            - `"client"`
+
+            - `"server"`
+
+          - `type: "video_read" (default: "video_read")`
+
+            The tool type. Always `video_read`.
+
+            - `"video_read"`
 
       - `top_p: optional number (default: 1)`
 
@@ -4974,7 +5032,7 @@ Content type: `application/json`
 
             - `content: string or ResponseInputMessageContentList`
 
-              Text, image, or audio input to the model, used to generate a response.
+              Text, image, or file input to the model, used to generate a response.
               Can also contain previous assistant responses.
 
               - `TextInput = string`
@@ -5789,7 +5847,7 @@ Content type: `application/json`
             model will not generate JSON without a system or user message instructing it
             to do so.
 
-      - `tools: optional array of Function { name, parameters, strict, 6 more }  or FileSearch { type, vector_store_ids, filters, 2 more }  or Computer { type }  or 12 more`
+      - `tools: optional array of Function { name, parameters, strict, 6 more }  or FileSearch { type, vector_store_ids, filters, 2 more }  or Computer { type }  or 14 more`
 
         An array of tools the model may call while generating a response. You
         can specify which tool to use by setting the `tool_choice` parameter.
@@ -6379,6 +6437,14 @@ Content type: `application/json`
             - `"direct"`
 
             - `"programmatic"`
+
+        - `Clock object { type }`
+
+          - `type: "clock" (default: "clock")`
+
+            The tool type. Always `clock`.
+
+            - `"clock"`
 
         - `ProgrammaticToolCalling object { type }`
 
@@ -7069,6 +7135,27 @@ Content type: `application/json`
             - `"direct"`
 
             - `"programmatic"`
+
+        - `VideoRead object { execution, type }`
+
+          Reads metadata, frames, and audio from video references in user messages. Supply this tool once. Set `execution` on the tool and each new reference to the same value. With `server`, supply a Files API `file_id` on the reference. The service performs reads and includes calls and their outputs in the response. With `client`, supply a local `video_id` and fulfill the returned calls.
+          Hosted reads require unrestricted processing and cannot be combined with tools that require a client handoff. In the beta Responses API, hosted reads also cannot be combined with `multi_agent.enabled: true`. Both modes support response creation and compaction. Neither mode supports Conversations, signed assistant history, or input token counting. Background requests require `store: false` and inline history without `previous_response_id`.
+          For client reads with `store: true`, send the matching tool outputs with `previous_response_id` set to the response that requested them. With stateless HTTP, replay prior input and response items in order before appending the tool outputs. For hosted replay, include the original video reference and completed calls with their matching results in order. On a WebSocket connection, use `previous_response_id` on that same connection to continue an unstored response.
+          The combined inline image and audio data in `input`, including data URL prefixes and encoded bytes, must be less than 512 MiB per request.
+
+          - `execution: "client" or "server"`
+
+            Where to read the video source.
+
+            - `"client"`
+
+            - `"server"`
+
+          - `type: "video_read" (default: "video_read")`
+
+            The tool type. Always `video_read`.
+
+            - `"video_read"`
 
       - `top_p: optional number (default: 1)`
 
@@ -7513,7 +7600,7 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
 
               - `content: string or ResponseInputMessageContentList`
 
-                Text, image, or audio input to the model, used to generate a response.
+                Text, image, or file input to the model, used to generate a response.
                 Can also contain previous assistant responses.
 
                 - `TextInput = string`
@@ -8328,7 +8415,7 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
               model will not generate JSON without a system or user message instructing it
               to do so.
 
-        - `tools: optional array of Function { name, parameters, strict, 6 more }  or FileSearch { type, vector_store_ids, filters, 2 more }  or Computer { type }  or 12 more`
+        - `tools: optional array of Function { name, parameters, strict, 6 more }  or FileSearch { type, vector_store_ids, filters, 2 more }  or Computer { type }  or 14 more`
 
           An array of tools the model may call while generating a response. You
           can specify which tool to use by setting the `tool_choice` parameter.
@@ -8918,6 +9005,14 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
               - `"direct"`
 
               - `"programmatic"`
+
+          - `Clock object { type }`
+
+            - `type: "clock" (default: "clock")`
+
+              The tool type. Always `clock`.
+
+              - `"clock"`
 
           - `ProgrammaticToolCalling object { type }`
 
@@ -9609,6 +9704,27 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
 
               - `"programmatic"`
 
+          - `VideoRead object { execution, type }`
+
+            Reads metadata, frames, and audio from video references in user messages. Supply this tool once. Set `execution` on the tool and each new reference to the same value. With `server`, supply a Files API `file_id` on the reference. The service performs reads and includes calls and their outputs in the response. With `client`, supply a local `video_id` and fulfill the returned calls.
+            Hosted reads require unrestricted processing and cannot be combined with tools that require a client handoff. In the beta Responses API, hosted reads also cannot be combined with `multi_agent.enabled: true`. Both modes support response creation and compaction. Neither mode supports Conversations, signed assistant history, or input token counting. Background requests require `store: false` and inline history without `previous_response_id`.
+            For client reads with `store: true`, send the matching tool outputs with `previous_response_id` set to the response that requested them. With stateless HTTP, replay prior input and response items in order before appending the tool outputs. For hosted replay, include the original video reference and completed calls with their matching results in order. On a WebSocket connection, use `previous_response_id` on that same connection to continue an unstored response.
+            The combined inline image and audio data in `input`, including data URL prefixes and encoded bytes, must be less than 512 MiB per request.
+
+            - `execution: "client" or "server"`
+
+              Where to read the video source.
+
+              - `"client"`
+
+              - `"server"`
+
+            - `type: "video_read" (default: "video_read")`
+
+              The tool type. Always `video_read`.
+
+              - `"video_read"`
+
         - `top_p: optional number (default: 1)`
 
           An alternative to temperature for nucleus sampling; 1.0 includes all tokens.
@@ -10009,7 +10125,7 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
 
             - `content: string or ResponseInputMessageContentList`
 
-              Text, image, or audio input to the model, used to generate a response.
+              Text, image, or file input to the model, used to generate a response.
               Can also contain previous assistant responses.
 
               - `TextInput = string`
@@ -10824,7 +10940,7 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
             model will not generate JSON without a system or user message instructing it
             to do so.
 
-      - `tools: optional array of Function { name, parameters, strict, 6 more }  or FileSearch { type, vector_store_ids, filters, 2 more }  or Computer { type }  or 12 more`
+      - `tools: optional array of Function { name, parameters, strict, 6 more }  or FileSearch { type, vector_store_ids, filters, 2 more }  or Computer { type }  or 14 more`
 
         An array of tools the model may call while generating a response. You
         can specify which tool to use by setting the `tool_choice` parameter.
@@ -11414,6 +11530,14 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
             - `"direct"`
 
             - `"programmatic"`
+
+        - `Clock object { type }`
+
+          - `type: "clock" (default: "clock")`
+
+            The tool type. Always `clock`.
+
+            - `"clock"`
 
         - `ProgrammaticToolCalling object { type }`
 
@@ -12105,6 +12229,27 @@ Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026
 
             - `"programmatic"`
 
+        - `VideoRead object { execution, type }`
+
+          Reads metadata, frames, and audio from video references in user messages. Supply this tool once. Set `execution` on the tool and each new reference to the same value. With `server`, supply a Files API `file_id` on the reference. The service performs reads and includes calls and their outputs in the response. With `client`, supply a local `video_id` and fulfill the returned calls.
+          Hosted reads require unrestricted processing and cannot be combined with tools that require a client handoff. In the beta Responses API, hosted reads also cannot be combined with `multi_agent.enabled: true`. Both modes support response creation and compaction. Neither mode supports Conversations, signed assistant history, or input token counting. Background requests require `store: false` and inline history without `previous_response_id`.
+          For client reads with `store: true`, send the matching tool outputs with `previous_response_id` set to the response that requested them. With stateless HTTP, replay prior input and response items in order before appending the tool outputs. For hosted replay, include the original video reference and completed calls with their matching results in order. On a WebSocket connection, use `previous_response_id` on that same connection to continue an unstored response.
+          The combined inline image and audio data in `input`, including data URL prefixes and encoded bytes, must be less than 512 MiB per request.
+
+          - `execution: "client" or "server"`
+
+            Where to read the video source.
+
+            - `"client"`
+
+            - `"server"`
+
+          - `type: "video_read" (default: "video_read")`
+
+            The tool type. Always `video_read`.
+
+            - `"video_read"`
+
       - `top_p: optional number (default: 1)`
 
         An alternative to temperature for nucleus sampling; 1.0 includes all tokens.
@@ -12479,7 +12624,7 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
 
           - `content: string or ResponseInputMessageContentList`
 
-            Text, image, or audio input to the model, used to generate a response.
+            Text, image, or file input to the model, used to generate a response.
             Can also contain previous assistant responses.
 
             - `TextInput = string`
@@ -13192,7 +13337,7 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
 
               - `content: string or ResponseInputMessageContentList`
 
-                Text, image, or audio input to the model, used to generate a response.
+                Text, image, or file input to the model, used to generate a response.
                 Can also contain previous assistant responses.
 
                 - `TextInput = string`
@@ -14007,7 +14152,7 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
               model will not generate JSON without a system or user message instructing it
               to do so.
 
-        - `tools: optional array of Function { name, parameters, strict, 6 more }  or FileSearch { type, vector_store_ids, filters, 2 more }  or Computer { type }  or 12 more`
+        - `tools: optional array of Function { name, parameters, strict, 6 more }  or FileSearch { type, vector_store_ids, filters, 2 more }  or Computer { type }  or 14 more`
 
           An array of tools the model may call while generating a response. You
           can specify which tool to use by setting the `tool_choice` parameter.
@@ -14597,6 +14742,14 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
               - `"direct"`
 
               - `"programmatic"`
+
+          - `Clock object { type }`
+
+            - `type: "clock" (default: "clock")`
+
+              The tool type. Always `clock`.
+
+              - `"clock"`
 
           - `ProgrammaticToolCalling object { type }`
 
@@ -15287,6 +15440,27 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
               - `"direct"`
 
               - `"programmatic"`
+
+          - `VideoRead object { execution, type }`
+
+            Reads metadata, frames, and audio from video references in user messages. Supply this tool once. Set `execution` on the tool and each new reference to the same value. With `server`, supply a Files API `file_id` on the reference. The service performs reads and includes calls and their outputs in the response. With `client`, supply a local `video_id` and fulfill the returned calls.
+            Hosted reads require unrestricted processing and cannot be combined with tools that require a client handoff. In the beta Responses API, hosted reads also cannot be combined with `multi_agent.enabled: true`. Both modes support response creation and compaction. Neither mode supports Conversations, signed assistant history, or input token counting. Background requests require `store: false` and inline history without `previous_response_id`.
+            For client reads with `store: true`, send the matching tool outputs with `previous_response_id` set to the response that requested them. With stateless HTTP, replay prior input and response items in order before appending the tool outputs. For hosted replay, include the original video reference and completed calls with their matching results in order. On a WebSocket connection, use `previous_response_id` on that same connection to continue an unstored response.
+            The combined inline image and audio data in `input`, including data URL prefixes and encoded bytes, must be less than 512 MiB per request.
+
+            - `execution: "client" or "server"`
+
+              Where to read the video source.
+
+              - `"client"`
+
+              - `"server"`
+
+            - `type: "video_read" (default: "video_read")`
+
+              The tool type. Always `video_read`.
+
+              - `"video_read"`
 
         - `top_p: optional number (default: 1)`
 
@@ -15564,7 +15738,7 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
 
               - `content: string or ResponseInputMessageContentList`
 
-                Text, image, or audio input to the model, used to generate a response.
+                Text, image, or file input to the model, used to generate a response.
                 Can also contain previous assistant responses.
 
                 - `TextInput = string`
@@ -16379,7 +16553,7 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
               model will not generate JSON without a system or user message instructing it
               to do so.
 
-        - `tools: optional array of Function { name, parameters, strict, 6 more }  or FileSearch { type, vector_store_ids, filters, 2 more }  or Computer { type }  or 12 more`
+        - `tools: optional array of Function { name, parameters, strict, 6 more }  or FileSearch { type, vector_store_ids, filters, 2 more }  or Computer { type }  or 14 more`
 
           An array of tools the model may call while generating a response. You
           can specify which tool to use by setting the `tool_choice` parameter.
@@ -16969,6 +17143,14 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
               - `"direct"`
 
               - `"programmatic"`
+
+          - `Clock object { type }`
+
+            - `type: "clock" (default: "clock")`
+
+              The tool type. Always `clock`.
+
+              - `"clock"`
 
           - `ProgrammaticToolCalling object { type }`
 
@@ -17659,6 +17841,27 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
               - `"direct"`
 
               - `"programmatic"`
+
+          - `VideoRead object { execution, type }`
+
+            Reads metadata, frames, and audio from video references in user messages. Supply this tool once. Set `execution` on the tool and each new reference to the same value. With `server`, supply a Files API `file_id` on the reference. The service performs reads and includes calls and their outputs in the response. With `client`, supply a local `video_id` and fulfill the returned calls.
+            Hosted reads require unrestricted processing and cannot be combined with tools that require a client handoff. In the beta Responses API, hosted reads also cannot be combined with `multi_agent.enabled: true`. Both modes support response creation and compaction. Neither mode supports Conversations, signed assistant history, or input token counting. Background requests require `store: false` and inline history without `previous_response_id`.
+            For client reads with `store: true`, send the matching tool outputs with `previous_response_id` set to the response that requested them. With stateless HTTP, replay prior input and response items in order before appending the tool outputs. For hosted replay, include the original video reference and completed calls with their matching results in order. On a WebSocket connection, use `previous_response_id` on that same connection to continue an unstored response.
+            The combined inline image and audio data in `input`, including data URL prefixes and encoded bytes, must be less than 512 MiB per request.
+
+            - `execution: "client" or "server"`
+
+              Where to read the video source.
+
+              - `"client"`
+
+              - `"server"`
+
+            - `type: "video_read" (default: "video_read")`
+
+              The tool type. Always `video_read`.
+
+              - `"video_read"`
 
         - `top_p: optional number (default: 1)`
 
@@ -17946,7 +18149,7 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
 
               - `content: string or ResponseInputMessageContentList`
 
-                Text, image, or audio input to the model, used to generate a response.
+                Text, image, or file input to the model, used to generate a response.
                 Can also contain previous assistant responses.
 
                 - `TextInput = string`
@@ -18761,7 +18964,7 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
               model will not generate JSON without a system or user message instructing it
               to do so.
 
-        - `tools: optional array of Function { name, parameters, strict, 6 more }  or FileSearch { type, vector_store_ids, filters, 2 more }  or Computer { type }  or 12 more`
+        - `tools: optional array of Function { name, parameters, strict, 6 more }  or FileSearch { type, vector_store_ids, filters, 2 more }  or Computer { type }  or 14 more`
 
           An array of tools the model may call while generating a response. You
           can specify which tool to use by setting the `tool_choice` parameter.
@@ -19351,6 +19554,14 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
               - `"direct"`
 
               - `"programmatic"`
+
+          - `Clock object { type }`
+
+            - `type: "clock" (default: "clock")`
+
+              The tool type. Always `clock`.
+
+              - `"clock"`
 
           - `ProgrammaticToolCalling object { type }`
 
@@ -20041,6 +20252,27 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
               - `"direct"`
 
               - `"programmatic"`
+
+          - `VideoRead object { execution, type }`
+
+            Reads metadata, frames, and audio from video references in user messages. Supply this tool once. Set `execution` on the tool and each new reference to the same value. With `server`, supply a Files API `file_id` on the reference. The service performs reads and includes calls and their outputs in the response. With `client`, supply a local `video_id` and fulfill the returned calls.
+            Hosted reads require unrestricted processing and cannot be combined with tools that require a client handoff. In the beta Responses API, hosted reads also cannot be combined with `multi_agent.enabled: true`. Both modes support response creation and compaction. Neither mode supports Conversations, signed assistant history, or input token counting. Background requests require `store: false` and inline history without `previous_response_id`.
+            For client reads with `store: true`, send the matching tool outputs with `previous_response_id` set to the response that requested them. With stateless HTTP, replay prior input and response items in order before appending the tool outputs. For hosted replay, include the original video reference and completed calls with their matching results in order. On a WebSocket connection, use `previous_response_id` on that same connection to continue an unstored response.
+            The combined inline image and audio data in `input`, including data URL prefixes and encoded bytes, must be less than 512 MiB per request.
+
+            - `execution: "client" or "server"`
+
+              Where to read the video source.
+
+              - `"client"`
+
+              - `"server"`
+
+            - `type: "video_read" (default: "video_read")`
+
+              The tool type. Always `video_read`.
+
+              - `"video_read"`
 
         - `top_p: optional number (default: 1)`
 
@@ -20318,7 +20550,7 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
 
               - `content: string or ResponseInputMessageContentList`
 
-                Text, image, or audio input to the model, used to generate a response.
+                Text, image, or file input to the model, used to generate a response.
                 Can also contain previous assistant responses.
 
                 - `TextInput = string`
@@ -21133,7 +21365,7 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
               model will not generate JSON without a system or user message instructing it
               to do so.
 
-        - `tools: optional array of Function { name, parameters, strict, 6 more }  or FileSearch { type, vector_store_ids, filters, 2 more }  or Computer { type }  or 12 more`
+        - `tools: optional array of Function { name, parameters, strict, 6 more }  or FileSearch { type, vector_store_ids, filters, 2 more }  or Computer { type }  or 14 more`
 
           An array of tools the model may call while generating a response. You
           can specify which tool to use by setting the `tool_choice` parameter.
@@ -21723,6 +21955,14 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
               - `"direct"`
 
               - `"programmatic"`
+
+          - `Clock object { type }`
+
+            - `type: "clock" (default: "clock")`
+
+              The tool type. Always `clock`.
+
+              - `"clock"`
 
           - `ProgrammaticToolCalling object { type }`
 
@@ -22413,6 +22653,27 @@ curl https://api.openai.com/v1/evals/eval_67abd54d9b0081909a86353f6fb9317a/runs/
               - `"direct"`
 
               - `"programmatic"`
+
+          - `VideoRead object { execution, type }`
+
+            Reads metadata, frames, and audio from video references in user messages. Supply this tool once. Set `execution` on the tool and each new reference to the same value. With `server`, supply a Files API `file_id` on the reference. The service performs reads and includes calls and their outputs in the response. With `client`, supply a local `video_id` and fulfill the returned calls.
+            Hosted reads require unrestricted processing and cannot be combined with tools that require a client handoff. In the beta Responses API, hosted reads also cannot be combined with `multi_agent.enabled: true`. Both modes support response creation and compaction. Neither mode supports Conversations, signed assistant history, or input token counting. Background requests require `store: false` and inline history without `previous_response_id`.
+            For client reads with `store: true`, send the matching tool outputs with `previous_response_id` set to the response that requested them. With stateless HTTP, replay prior input and response items in order before appending the tool outputs. For hosted replay, include the original video reference and completed calls with their matching results in order. On a WebSocket connection, use `previous_response_id` on that same connection to continue an unstored response.
+            The combined inline image and audio data in `input`, including data URL prefixes and encoded bytes, must be less than 512 MiB per request.
+
+            - `execution: "client" or "server"`
+
+              Where to read the video source.
+
+              - `"client"`
+
+              - `"server"`
+
+            - `type: "video_read" (default: "video_read")`
+
+              The tool type. Always `video_read`.
+
+              - `"video_read"`
 
         - `top_p: optional number (default: 1)`
 

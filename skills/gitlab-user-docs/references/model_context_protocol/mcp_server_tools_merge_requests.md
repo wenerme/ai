@@ -78,10 +78,11 @@ Mark my to-dos on merge request 42 in project gitlab-org/gitlab as done
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/639870) to return reviewers, labels, `diffHeadSha`, and `detailedMergeStatus` in the base response, in GitLab 19.7.
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/640199) to return the suggestions on each note in GitLab 19.7.
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/636668) to return `diffsOverflow` and a `system_instruction` when the merge request diff exceeds the diff size limits in GitLab 19.7.
+- [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/646016) to return `mergeAfter` in the base response in GitLab 19.7.
 
 Retrieves a merge request and, optionally, its diffs, commits, notes, pipelines, discussions, approvals, or
 conflicts.
-The base response includes reviewers, labels, `diffHeadSha`, and `detailedMergeStatus`.
+The base response includes reviewers, labels, `diffHeadSha`, `detailedMergeStatus`, and `mergeAfter`.
 Labels retain the raw GraphQL connection shape, with `nodes` containing each label's `id`
 and `title`. In contrast, `list_merge_requests` returns labels as a flat list of titles.
 Additional associated data is returned when you request it with the `include` parameter.
@@ -314,6 +315,8 @@ Example:
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/605881) in GitLab 19.4.
 - `update_note` method [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/592244) in GitLab 19.6.
 - `resolvable` parameter [added](https://gitlab.com/gitlab-org/gitlab/-/work_items/644694) in GitLab 19.7.
+- [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/642455) to report success when a write
+  succeeds but the result cannot be read in GitLab 19.7.
 
 Writes merge request review artifacts as the authenticated user. Each call performs
 exactly one operation, selected with the `method` parameter:
@@ -329,6 +332,17 @@ exactly one operation, selected with the `method` parameter:
 | `post_duo_review`    | Asks GitLab Duo to review the merge request. Requires GitLab Duo Code Review. |
 | `approve`            | Approves the merge request. Already-approved calls succeed with status `already_approved`. |
 | `unapprove`          | Removes your approval. Calls without a prior approval succeed with status `not_approved`. |
+
+If a fine-grained token can run `create_note`, `create_diff_note`, `reply_discussion`,
+`update_note`, or `resolve_discussion` but cannot read the result, the tool reports success
+and lists the missing read permissions.
+Do not repeat a successful `create_note`, `create_diff_note`, or `reply_discussion` call
+because it creates another comment.
+
+If `submit_review` posts a note that the token cannot read, the tool returns an error
+and stops the batch. Notes already posted stay on the merge request. The error response
+omits the note from the failed step. Check the merge request for existing notes before
+you retry.
 
 Responses from `post_duo_review`, `approve`, and `unapprove` include the merge request's
 current `diff_head_sha`, so you can tell whether a standing approval or review still covers

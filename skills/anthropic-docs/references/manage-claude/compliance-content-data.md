@@ -347,7 +347,7 @@ A project in the new projects experience differs from a classic project as follo
 * **Conversations:** It holds remote sessions instead of chats. Its `chats_count` counts those sessions, up to 5,000. To retrieve them, see [List a project’s sessions](https://platform.claude.com/docs/en/manage-claude/compliance-sessions#list-a-projects-sessions).
 * **Files:** Each save of a file gives it a new ID, and the previous ID then returns 404. That 404 does not mean the file is gone. To get the current ID, call [List project attachments](https://platform.claude.com/docs/en/api/compliance/apps/projects/attachments/list) again.
 * **Deleted projects:** When a user deletes a project in the new projects experience, the API stops returning the project and its files, and its sessions are deleted with it. See [Retention and deletion](https://platform.claude.com/docs/en/manage-claude/compliance-sessions#retention-and-deletion). A classic project that a user deletes stays listed, with `deleted_at` set.
-* **Delete requests:** [Delete project](https://platform.claude.com/docs/en/api/compliance/apps/projects/delete) and [Delete file](https://platform.claude.com/docs/en/api/compliance/apps/chats/files/delete) cannot delete a project in the new projects experience or its files. See [Delete not run](https://platform.claude.com/docs/en/manage-claude/compliance-errors#delete-not-run).
+* **Delete requests:** See [Delete a project or file in the new projects experience](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#delete-a-project-or-file-in-the-new-projects-experience).
 
 ## Delete content
 
@@ -355,12 +355,12 @@ A project in the new projects experience differs from a classic project as follo
   Every successful delete is permanent. There is no recovery window. A delete does not always remove all related content. See [Content that remains after a delete](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#content-that-remains-after-a-delete).
 </Warning>
 
-The Compliance API has delete endpoints for chats, files, project documents, and entire projects. A chat deleted with Delete chat cannot be restored, and it stops appearing in list responses afterward. These endpoints cannot delete a project in the [new projects experience](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#the-new-projects-experience) or its files.
+The Compliance API has delete endpoints for chats, files, project documents, and entire projects. A chat deleted with Delete chat cannot be restored, and it stops appearing in list responses afterward.
 
 * [Delete chat](https://platform.claude.com/docs/en/api/compliance/apps/chats/delete): also deletes the chat’s messages and any files attached to those messages.
 * [Delete file](https://platform.claude.com/docs/en/api/compliance/apps/chats/files/delete): handles both chat files and project files.
 * [Delete project document](https://platform.claude.com/docs/en/api/compliance/apps/projects/documents/delete): deletes a single project document by ID.
-* [Delete project](https://platform.claude.com/docs/en/api/compliance/apps/projects/delete): for a classic project, see [Detach chats before deleting a project](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#detach-chats-before-deleting-a-project).
+* [Delete project](https://platform.claude.com/docs/en/api/compliance/apps/projects/delete): for a classic project, see [Detach chats before deleting a project](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#detach-chats-before-deleting-a-project). For a project in the new projects experience, see [Delete a project or file in the new projects experience](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#delete-a-project-or-file-in-the-new-projects-experience).
 
 For a chat in the unified Claude experience, [Delete chat](https://platform.claude.com/docs/en/api/compliance/apps/chats/delete) also deletes the sessions in the cloud that were started for the chat. It does not delete sessions that those sessions started.
 
@@ -399,6 +399,7 @@ Some content can remain after a delete:
 * **File copies in the cloud:** [Delete file](https://platform.claude.com/docs/en/api/compliance/apps/chats/files/delete) does not delete a copy of the file in a chat’s session in the cloud. Deleting the chat deletes the sessions that were started for it, but not sessions that those sessions started.
 * **File copies for code execution:** For a file uploaded to a chat with code execution on, [Delete file](https://platform.claude.com/docs/en/api/compliance/apps/chats/files/delete) does not delete the copy that the chat keeps for running code. To delete that copy, delete each chat that uses the file.
 * **Scheduled tasks:** [Delete project](https://platform.claude.com/docs/en/api/compliance/apps/projects/delete) does not delete the Cowork scheduled tasks in a classic project, and no Compliance API endpoint deletes them. The user who owns a task can delete it in claude.ai.
+* **Projects in the new projects experience:** Deleting one of these projects or its files can leave some content. See [Content the delete can leave](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#content-the-delete-can-leave).
 
 After a chat is deleted, no endpoint lists the remaining files by chat. To delete files that Claude gave a user:
 
@@ -419,6 +420,82 @@ A classic project cannot be deleted while any chats remain attached to it. The A
 ```
 
 To resolve, list the project’s chats with `GET /v1/compliance/apps/chats?user_ids[]={user_id}&project_ids[]={project_id}` (the `project_ids[]` filter requires at least one `user_ids[]` value; enumerate IDs through [List organization users](https://platform.claude.com/docs/en/manage-claude/compliance-org-data#list-organization-users)), delete each one with `DELETE /v1/compliance/apps/chats/{claude_chat_id}` (or move it out of the project from claude.ai), and then retry the project delete.
+
+### Delete a project or file in the new projects experience
+
+These endpoints delete a project in the new projects experience or one of its attachments:
+
+* [Delete project](https://platform.claude.com/docs/en/api/compliance/apps/projects/delete) deletes a project together with its remote sessions, its attachments, and the memory that Claude keeps for it. A session that is running stops.
+* [Delete file](https://platform.claude.com/docs/en/api/compliance/apps/chats/files/delete) deletes one of the project’s attachments, given the file’s current ID. Export the file first if you must keep it.
+
+Once either call succeeds, the Compliance API no longer returns what it deleted. The stored content is then erased. For what can remain, see [Content the delete can leave](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#content-the-delete-can-leave).
+
+To delete a project:
+
+<Steps>
+  <Step title="Export what you must keep">
+    Export from these sources:
+
+    * The [project’s sessions](https://platform.claude.com/docs/en/manage-claude/compliance-sessions#list-a-projects-sessions). The session list can leave out some older sessions, and the delete can still remove them.
+    * The [project’s attachments](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#retrieve-projects-and-attachments).
+    * The chats of the project’s owner. To find them, call [List chats](https://platform.claude.com/docs/en/api/compliance/apps/chats/list) with the owner’s ID in `user_ids[]` and no `project_ids[]`. See [Chats the delete can affect](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#chats-the-delete-can-affect).
+  </Step>
+
+  <Step title="Delete the project">
+    Call Delete project. If the call fails, see the section for its response:
+
+    * **403:** [Delete refused by organization settings](https://platform.claude.com/docs/en/manage-claude/compliance-errors#delete-refused-by-organization-settings)
+    * **409:** [Sessions that block the delete](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#sessions-that-block-the-delete)
+    * **Timeout, 429, or 5xx:** [Partial deletes and retries](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#partial-deletes-and-retries)
+  </Step>
+
+  <Step title="Confirm the delete">
+    A 200 from the delete means the project is gone. If your last delete call didn’t return 200, call [Get project details](https://platform.claude.com/docs/en/api/compliance/apps/projects/retrieve). Use a key that has the read scope and covers the project’s organization.
+
+    | Get project details returns | Meaning |
+    | ----- | ----- |
+    | The project | The project is not deleted yet. |
+    | 404, if a read such as [List projects](https://platform.claude.com/docs/en/api/compliance/apps/projects/list) returned the project just before the delete | The project is usually gone. |
+    | 403 or any other 404 | The response doesn’t show whether the project is gone. |
+  </Step>
+</Steps>
+
+#### Chats the delete can affect
+
+Delete project can affect two kinds of chats. They can be in any project or none, and the delete response does not name them.
+
+* **Chats of an upgraded classic project:** These chats can continue in sessions in the cloud. [Upgrading a classic project](https://code.claude.com/docs/en/claude-projects#members-keep-classic-projects) moves most of the owner’s sessions in it to the new project. Delete project can delete some of those sessions.
+
+  A chat whose session is deleted stays, and [Get chat messages](https://platform.claude.com/docs/en/api/compliance/apps/chats/messages/list) still returns its messages. It can stop taking new messages and lose [content that only its session held](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#what-chat-messages-do-not-return). To delete it, use [Delete chat](https://platform.claude.com/docs/en/api/compliance/apps/chats/delete).
+
+* **Chats opened from a Cowork session:** If the project’s owner opened a chat from a Cowork session that the delete removes, the chat can stop taking messages. Don’t rely on such a chat remaining after the call.
+
+#### Content the delete can leave
+
+Delete project can leave the following content:
+
+* **Remote sessions:** Some of the project’s remote sessions can remain.
+* **Sessions from before an upgrade:** Sessions from before [an upgrade from a classic project](https://code.claude.com/docs/en/claude-projects#members-keep-classic-projects) can remain. Until the delete, the API lists these sessions under the new project.
+* **Scheduled tasks:** The delete ends some of the project’s scheduled tasks, and others can keep running. The user who owns a task can delete it in claude.ai.
+* **Published artifacts and local files:** Artifacts that the sessions published remain. So do files that the sessions left on users’ computers or on self-hosted runners.
+* **Uploads:** When a user attaches a file to a message in a project, the project holds its own copy. Deleting the project or that copy can leave the file that the user uploaded.
+* **Chats:** Some chats can remain. See [Chats the delete can affect](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#chats-the-delete-can-affect).
+
+#### Partial deletes and retries
+
+Deleting a project with many sessions can take several calls. A 503 with no error code or a 429 can come after some of its sessions are deleted. Those sessions stay deleted.
+
+After a call that doesn’t return 200, use the first row that matches:
+
+| Result | What to do |
+| ----- | ----- |
+| `x-should-retry: false` header | Don’t repeat the call. |
+| A timeout or a 5xx response | Repeat the call with backoff. |
+| 429 | Wait at least `retry-after` seconds, then repeat the call. Back off if the 429 repeats. |
+
+#### Sessions that block the delete
+
+Delete project returns 409 Conflict and deletes nothing when the project has a session that blocks the delete. One example is the session of a thread connected to the owner’s computer. A project with more than 5,000 sessions can also be refused this way. See [Project has sessions this API cannot delete](https://platform.claude.com/docs/en/manage-claude/compliance-errors#project-has-sessions-this-api-cannot-delete).
 
 ## Next steps
 

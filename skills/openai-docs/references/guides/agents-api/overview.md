@@ -357,6 +357,9 @@ For the AWS service built on the Agents API, see
 The Agents API retains session state so you can continue work across turns without
   rebuilding the conversation context. You can delete sessions and published
   artifacts when you no longer need them.
+  If data retention is a concern, use
+  [limited retention](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage.md#limit-session-retention)
+  to automatically expire sessions after a period of inactivity.
   The Agents API currently supports data residency only in the United States and
   does not support Zero Data Retention (ZDR). Choosing a self-hosted sandbox does
   not make the Agents API ZDR-eligible. See [Data controls

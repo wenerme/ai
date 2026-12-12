@@ -140,6 +140,23 @@ When `remove_nodejs_compat_eol_v22` is enabled, APIs that reached end-of-life in
 
 This flag is automatically enabled when the `remove_nodejs_compat_eol` flag is enabled after 2027-04-30.
 
+### Pass `AbortSignal` over RPC
+
+| **Default as of** | 2027-01-12 |
+| --- | --- |
+| **Flag to enable** | `enable_abortsignal_rpc` |
+| **Flag to disable** | `disable_abortsignal_rpc` |
+
+When `enable_abortsignal_rpc` is enabled, an [`AbortSignal`](https://developers.cloudflare.com/workers/runtime-apis/web-standards/#abortcontroller-and-abortsignal) can be passed over [Workers RPC](https://developers.cloudflare.com/workers/runtime-apis/rpc/), on its own, inside another value, or as the `signal` of a [`Request`](https://developers.cloudflare.com/workers/runtime-apis/request/). The receiver gets a signal of its own, which aborts with the sender's reason when the sender's signal aborts, even if that happens after the call has returned.
+
+For most code, this is not the right way to cancel an RPC call. Disposing the call's promise, with [`rpc_dispose_cancels_call`](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#disposing-a-pending-rpc-call-cancels-it), cancels a stateless Worker's work without any code in the callee. Pass a signal when the callee has to stop work itself, such as a Durable Object method, or work that continues after the call returns. Refer to [Canceling calls](https://developers.cloudflare.com/workers/runtime-apis/rpc/lifecycle/#canceling-calls) for examples of both.
+
+Only the sending Worker needs the flag. A `Request` sends its signal if you gave it one. The signal of an incoming request is still not sent, unless the `request_signal_passthrough` flag is enabled.
+
+For compatibility dates before `2027-01-12`, add `enable_abortsignal_rpc` to opt in. For compatibility dates on or after `2027-01-12`, add `disable_abortsignal_rpc` to opt out.
+
+When disabled, sending an `AbortSignal` over RPC, or a `Request` whose signal you created, throws a `DataCloneError`.
+
 ### Disposing a pending RPC call cancels it
 
 | **Default as of** | 2027-01-12 |
@@ -158,7 +175,7 @@ When `rpc_dispose_cancels_call` is enabled, disposing the promise returned by a 
 
 The flag only changes the caller's behavior. When a call is canceled, the callee releases the caller's capabilities right away, disposing the stubs it received as arguments, so the callee's [execution context](https://developers.cloudflare.com/workers/runtime-apis/rpc/lifecycle/#end-of-event-handler--execution-context) can end unless it holds other stubs or has pending [`ctx.waitUntil()`](https://developers.cloudflare.com/workers/runtime-apis/context/#waituntil) tasks. The method's JavaScript is not interrupted, but when the callee is a stateless Worker, its pending I/O is canceled when its execution context ends, the same as when an HTTP client disconnects. A canceled call is reported with a `canceled` outcome, like a `fetch()` handler whose client went away.
 
-A [Durable Object](https://developers.cloudflare.com/durable-objects/)'s pending I/O belongs to the object, not to the call that started it, so canceling a call does not stop the work: the method runs to completion, just as a Durable Object's `fetch()` handler keeps running when its client disconnects. If a Durable Object method needs to stop early, the caller must tell the object to stop, for example by calling another method on it. Passing an [`AbortSignal`](https://developers.cloudflare.com/workers/runtime-apis/web-standards/#abortcontroller-and-abortsignal) over RPC, and aborting it when you dispose the call, is planned as the way to do this; it is currently experimental, behind the `enable_abortsignal_rpc` flag.
+A [Durable Object](https://developers.cloudflare.com/durable-objects/)'s pending I/O belongs to the object, not to the call that started it, so canceling a call does not stop the work: the method runs to completion, just as a Durable Object's `fetch()` handler keeps running when its client disconnects. If a Durable Object method needs to stop early, pass it an [`AbortSignal`](https://developers.cloudflare.com/workers/runtime-apis/web-standards/#abortcontroller-and-abortsignal), which needs the [`enable_abortsignal_rpc`](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#pass-abortsignal-over-rpc) flag, and abort the signal when you dispose the call. Refer to [Canceling calls](https://developers.cloudflare.com/workers/runtime-apis/rpc/lifecycle/#canceling-calls) for an example.
 
 For compatibility dates before `2027-01-12`, add `rpc_dispose_cancels_call` to opt in. For compatibility dates on or after `2027-01-12`, add `no_rpc_dispose_cancels_call` to opt out.
 

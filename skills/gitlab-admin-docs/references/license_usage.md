@@ -51,7 +51,8 @@ To export your license usage file:
 
 - Status: Beta
 
-- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/258909) as a [beta](../policy/development_stages_support.md#beta) in GitLab 19.6 [with a feature flag](feature_flags/_index.md) named `billable_usage_export`. Enabled by default.
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/258909) in GitLab 19.6 [with a feature flag](feature_flags/_index.md) named `billable_usage_export`. Disabled by default.
+- [Enabled on GitLab Self-Managed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/272049) and changed to [beta](../policy/development_stages_support.md#beta) in GitLab 19.7.
 
 > [!flag]
 > The availability of this feature is controlled by a feature flag.

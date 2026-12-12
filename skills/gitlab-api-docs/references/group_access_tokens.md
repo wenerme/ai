@@ -13,6 +13,7 @@ Use this API to interact with group access tokens. For more information, see [Gr
 - `last_used_ips` attribute [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/600347) in GitLab 19.2 [with a feature flag](../administration/feature_flags/_index.md) named `expose_last_used_ips_for_access_tokens`. Disabled by default.
 - `last_used_ips` attribute [generally available](https://gitlab.com/gitlab-org/gitlab/-/work_items/603636) in GitLab 19.4. Feature flag `expose_last_used_ips_for_access_tokens` removed.
 - `all` value for the `state` attribute [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/260698) in GitLab 19.6.
+- `role` attribute [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277553) in GitLab 19.7.
 
 Lists all group access tokens for the specified group.
 
@@ -57,7 +58,8 @@ curl --request GET \
       "revoked" : false,
       "last_used_at": null,
       "last_used_ips": [],
-      "access_level": 40
+      "access_level": 40,
+      "role": "Maintainer"
    },
    {
       "user_id" : 141,
@@ -73,15 +75,19 @@ curl --request GET \
       "revoked" : true,
       "last_used_at": "2021-02-13T10:34:57.178Z",
       "last_used_ips": ["192.0.2.10"],
-      "access_level": 40
+      "access_level": 40,
+      "role": "Maintainer"
    }
 ]
 ```
 
 > [!note]
-> The `last_used_ips` attribute lists up to five unique IP addresses that have authenticated with
-> this token. When the limit is reached, the oldest IP address is removed. The list updates once
-> per minute per token.
+>
+> - The `last_used_ips` attribute lists up to five unique IP addresses that have authenticated with
+>   this token. When the limit is reached, the oldest IP address is removed. The list updates once
+>   per minute per token.
+> - The `role` attribute is the name of the token's role. If the token's bot user has a
+>   [custom role](../user/custom_roles/_index.md), `role` is the custom role name.
 
 ## Retrieve details on a group access token
 
@@ -116,6 +122,7 @@ curl --request GET \
    "description": "Test Token description",
    "revoked" : false,
    "access_level": 40,
+   "role": "Maintainer",
    "last_used_at": null,
    "last_used_ips": []
 }
@@ -165,7 +172,8 @@ curl --request POST \
    "id" : 58,
    "expires_at" : "2021-01-31",
    "token" : "D4y...Wzr",
-   "access_level": 30
+   "access_level": 30,
+   "role": "Developer"
 }
 ```
 
@@ -216,6 +224,7 @@ Example response:
     "active": true,
     "expires_at": "2023-08-15",
     "access_level": 30,
+    "role": "Developer",
     "token": "s3cr3t"
 }
 ```

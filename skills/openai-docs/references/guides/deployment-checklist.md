@@ -4,7 +4,7 @@
 
 **Keep the conversation prefix unchanged.** Append new messages and tool results.
 If you need to shorten a tool result, do it before you first send it. With
-GPT-6.2 Astra and Sol, the Responses API can drop saved reasoning that follows
+GPT-6.2 and later, the Responses API can drop saved reasoning that follows
 an edit to earlier history as part of its safeguards. The model may spend extra
 time and tokens repeating work. If it cannot recover that work, answer quality may drop.
 
@@ -13,7 +13,7 @@ Before deployment, run a multi-turn task. Log each response’s
 when the field is nonempty. If you see `prefix_mismatch`,
 [find and fix the edit](https://developers.openai.com/api/docs/guides/keep-prefix-unchanged.md#how-to-update-integrations-to-avoid-prefix-changes).
 In production, [track how often this happens](https://developers.openai.com/api/docs/guides/keep-prefix-unchanged.md#auditing-your-integration-for-prefix-changes)
-by measuring the percentage of GPT-6.2 responses with at least one `prefix_mismatch`.
+by measuring the percentage of responses with at least one `prefix_mismatch` per model.
 
 | Contents                                                                                                | Expected impact                     |
 | ------------------------------------------------------------------------------------------------------- | ----------------------------------- |
@@ -49,7 +49,7 @@ stateful workflows, and agent features.
 ## Choose a model for the workload
 
 Start with [`gpt-6.2-sol`](https://developers.openai.com/api/docs/models/gpt-6.2-sol) at medium reasoning effort for most API workflows.
-Evaluate [`gpt-6.2-astra`](https://developers.openai.com/api/docs/models/gpt-6.2-astra) for demanding engineering or analysis,
+Evaluate [`gpt-6.3-astra`](https://developers.openai.com/api/docs/models/gpt-6.3-astra) for demanding engineering or analysis,
 use [`gpt-6.1-terra`](https://developers.openai.com/api/docs/models/gpt-6.1-terra) for visual tasks such as interpreting charts and screenshots,
 and use [`gpt-6-luna`](https://developers.openai.com/api/docs/models/gpt-6-luna) for small, repeatable tasks. Choose the model that performs well on representative
 tasks rather than routing every request to the most capable model. See
@@ -57,7 +57,7 @@ tasks rather than routing every request to the most capable model. See
 
 When migrating to GPT-6, preserve your current model's workload role and
 effective reasoning effort where supported. Use the Responses API for reasoning
-with tools. GPT-6.2 Astra, GPT-6.2 Sol, and GPT-6.1 Terra require Responses for
+with tools. GPT-6.3 Astra, GPT-6.2 Astra, GPT-6.2 Sol, and GPT-6.1 Terra require Responses for
 tool calling. GPT-6 Luna supports function calling in Chat Completions only with
 `reasoning_effort: "none"`.
 When reasoning effort is not `none`, remove `temperature`, `top_p`, and
@@ -65,8 +65,8 @@ When reasoning effort is not `none`, remove `temperature`, `top_p`, and
 `message.output_text.logprobs` from the Responses `include` array. Check
 [data residency eligibility](https://developers.openai.com/api/docs/guides/data-residency.md#which-models-and-features-are-eligible-for-data-residency)
 before selecting a model or processing tier. See the
-[model migration guidance](https://developers.openai.com/api/docs/guides/latest-model.md#migration-quickstart)
-for other compatibility checks. Run representative evals before changing prompts or adding new
+[GPT-6.3 migration guide](https://developers.openai.com/api/docs/guides/latest-model.md#gpt-6.3-astra-migrating-from-gpt-62-astra)
+for settings to update when moving from GPT-6.2 Astra. Run representative evals before changing prompts or adding new
 capabilities. Compare task success, latency, input, output, reasoning, and
 cache-write tokens, and cost per successful task.
 
@@ -75,9 +75,9 @@ cache-write tokens, and cost per successful task.
 Use `reasoning.effort` to decide how much thinking the model should do before it
 answers.
 
-GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra, and GPT-6 Luna support `low`,
+In Responses, GPT-6.3 Astra, GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra, and GPT-6 Luna support `low`,
 `medium`, `high`, `xhigh`, and `max`. GPT-6.1 Terra and GPT-6 Luna also support
-`none`; GPT-6.2 Astra and GPT-6.2 Sol do not. Lower effort is faster and uses
+`none`. GPT-6.3 Astra, GPT-6.2 Astra, and GPT-6.2 Sol require at least `low`. Lower effort is faster and uses
 fewer reasoning tokens. Higher effort gives the model more time for planning,
 debugging, synthesis, and multi-step tradeoffs.
 
@@ -85,16 +85,17 @@ Use `low` when the job is mostly extraction, routing, classification, or a
 routine rewrite. Use `medium` or `high` when the model needs to diagnose a
 problem, compare options, write a plan, or reason through code. Use `xhigh` or
 `max` only when representative evals show that the quality gain justifies the
-extra latency and cost. When migrating from `minimal`, or from `none` to GPT-6.2
-Astra or GPT-6.2 Sol, start with `low` and compare results. Otherwise, preserve
+extra latency and cost. When migrating from `minimal` or from an unsupported
+`none` setting, start with `low` and compare results. Otherwise, preserve
 your current effective effort and test changes against your quality, latency,
 and cost targets.
 
-For the hardest quality-first workloads, also compare
+On models such as GPT-6.2 Astra, you can compare
 [`reasoning.mode: "pro"`](https://developers.openai.com/api/docs/guides/reasoning.md#reasoning-mode) with
 standard mode at the same effort. Reasoning mode and effort are independent.
 Pro mode can improve reliability by applying more model work before returning a
-single final answer, but it increases latency and token usage.
+single final answer, but it increases latency and token usage. GPT-6.3 Astra
+doesn't support Pro mode and we recommend trying out [persistent reasoning](https://developers.openai.com/api/docs/guides/persistent-reasoning.md) instead.
 
 Tune reasoning effort for the task
 
@@ -262,9 +263,8 @@ Prefer `text.verbosity` to control the default level of detail, then use the
 prompt to specify required content, structure, and length.
 
 Prompts also affect quality, token usage, cost, and latency. Review the
-[latest-model prompting best practices](https://developers.openai.com/api/docs/guides/latest-model.md#prompting-best-practices)
-alongside your verbosity setting, including its testing and verification
-guidance for coding agents.
+[GPT-6.3 prompting best practices](https://developers.openai.com/api/docs/guides/latest-model.md#gpt-6.3-astra-prompting-best-practices)
+when you tune verbosity and define how agents verify their work.
 
 Set lower verbosity for compact output
 
@@ -282,7 +282,7 @@ const incident = [
 ].join("\n");
 
 const response = await openai.responses.create({
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   text: { verbosity: "low" },
   input: incident,
 });
@@ -296,7 +296,7 @@ from openai import OpenAI
 client = OpenAI()
 
 response = client.responses.create(
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     text={"verbosity": "low"},
     input="""
     Summarize this incident for the next on-call engineer.
@@ -332,7 +332,7 @@ func main() {
 		"- likely trigger: cache stampede after deploy",
 	}, "\n")
 	response, err := client.Responses.New(context.Background(), responses.ResponseNewParams{
-		Model: "gpt-6.2-astra",
+		Model: "gpt-6.3-astra",
 		Text:  responses.ResponseTextConfigParam{Verbosity: "low"},
 		Input: responses.ResponseNewParamsInputUnion{OfString: openai.String(incident)},
 	})
@@ -351,7 +351,7 @@ import com.openai.models.responses.ResponseTextConfig;
 
 ResponseCreateParams params =
     ResponseCreateParams.builder()
-        .model("gpt-6.2-astra")
+        .model("gpt-6.3-astra")
         .input(
             "Summarize this incident for the next on-call engineer: checkout latency spiked from 220 ms to 4.8 s, only us-east-1 was affected, rollback is complete, and the likely trigger was a cache stampede.")
         .text(ResponseTextConfig.builder().verbosity(ResponseTextConfig.Verbosity.LOW).build())
@@ -377,7 +377,7 @@ incident = <<~INCIDENT
 INCIDENT
 
 response = client.responses.create(
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   text: { verbosity: :low },
   input: incident
 )
@@ -516,7 +516,7 @@ const crmNamespace: OpenAI.Responses.NamespaceTool = {
 };
 
 const response = await openai.responses.create({
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input:
     "Find the right billing tool and explain why invoice INV-1043 still " +
     "shows overdue after a payment yesterday.",
@@ -578,7 +578,7 @@ crm_namespace = {
 }
 
 response = client.responses.create(
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     input=(
         "Find the right billing tool and explain why invoice INV-1043 still "
         "shows overdue after a payment yesterday."
@@ -618,7 +618,7 @@ func main() {
 	)
 	toolSearch := responses.ToolUnionParam{OfToolSearch: &responses.ToolSearchToolParam{}}
 	response, err := client.Responses.New(context.Background(), responses.ResponseNewParams{
-		Model: "gpt-6.2-astra",
+		Model: "gpt-6.3-astra",
 		Input: responses.ResponseNewParamsInputUnion{OfString: openai.String(
 			"Find the right billing tool and explain why invoice INV-1043 still shows overdue after a payment yesterday.",
 		)},
@@ -662,7 +662,7 @@ import java.util.Map;
 
 ResponseCreateParams params =
     ResponseCreateParams.builder()
-        .model("gpt-6.2-astra")
+        .model("gpt-6.3-astra")
         .input(
             "Find the right billing tool and explain why invoice INV-1043 still shows overdue after a payment yesterday.")
         .addTool(
@@ -758,7 +758,7 @@ crm = namespace_tool(
 )
 
 response = client.responses.create(
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: "Find the right billing tool and explain why invoice INV-1043 still shows overdue after a payment yesterday.",
   tools: [billing, crm, { type: :tool_search }]
 )
@@ -899,12 +899,12 @@ const openai = new OpenAI();
 const longWindow = sessionItems;
 
 const compacted = await openai.responses.compact({
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: longWindow,
 });
 
 const nextResponse = await openai.responses.create({
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   store: false,
   input: [
     // Preserve replayable compacted items.
@@ -932,12 +932,12 @@ client = OpenAI()
 long_window = session_items
 
 compacted = client.responses.compact(
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     input=long_window,
 )
 
 next_response = client.responses.create(
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     store=False,
     input=[
         *compacted.output,  # Use compact output as-is.
@@ -973,7 +973,7 @@ func main() {
 		responses.ResponseInputItemParamOfMessage("Find the cache invalidation bug in this debugging session.", responses.EasyInputMessageRoleUser),
 	}
 	compacted, err := client.Responses.Compact(context.Background(), responses.ResponseCompactParams{
-		Model: "gpt-6.2-astra",
+		Model: "gpt-6.3-astra",
 		Input: responses.ResponseCompactParamsInputUnion{OfResponseInputItemArray: longWindow},
 	})
 	if err != nil {
@@ -986,7 +986,7 @@ func main() {
 		),
 	)
 	nextResponse, err := client.Responses.New(context.Background(), responses.ResponseNewParams{
-		Model: "gpt-6.2-astra",
+		Model: "gpt-6.3-astra",
 		Store: openai.Bool(false),
 		Input: responses.ResponseNewParamsInputUnion{OfInputItemList: input},
 	})
@@ -1012,9 +1012,9 @@ func outputAsInput(output []responses.ResponseOutputItemUnion) []responses.Respo
 ```java
 import com.openai.client.OpenAIClient;
 import com.openai.client.okhttp.OpenAIOkHttpClient;
+import com.openai.core.JsonValue;
 import com.openai.models.responses.EasyInputMessage;
 import com.openai.models.responses.ResponseCompactParams;
-import com.openai.models.responses.ResponseCompactionItemParam;
 import com.openai.models.responses.ResponseCreateParams;
 import com.openai.models.responses.ResponseInputItem;
 import java.util.ArrayList;
@@ -1024,22 +1024,12 @@ var compacted =
         .responses()
         .compact(
             ResponseCompactParams.builder()
-                .model("gpt-6.2-astra")
+                .model("gpt-6.3-astra")
                 .input("Find the cache invalidation bug in this debugging session.")
                 .build());
 var input = new ArrayList<ResponseInputItem>();
 for (var item : compacted.output()) {
-  item.message().map(ResponseInputItem::ofResponseOutputMessage).ifPresent(input::add);
-  item.reasoning().map(ResponseInputItem::ofReasoning).ifPresent(input::add);
-  item.compaction()
-      .map(
-          value ->
-              ResponseInputItem.ofCompaction(
-                  ResponseCompactionItemParam.builder()
-                      .id(value.id())
-                      .encryptedContent(value.encryptedContent())
-                      .build()))
-      .ifPresent(input::add);
+  input.add(JsonValue.from(item).convert(ResponseInputItem.class));
 }
 input.add(
     ResponseInputItem.ofEasyInputMessage(
@@ -1053,7 +1043,7 @@ client
     .responses()
     .create(
         ResponseCreateParams.builder()
-            .model("gpt-6.2-astra")
+            .model("gpt-6.3-astra")
             .inputOfResponse(input)
             .store(false)
             .build())
@@ -1077,7 +1067,7 @@ long_window = [
 ]
 
 compacted = client.responses.compact(
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: long_window
 )
 input = compacted.output.dup
@@ -1087,7 +1077,7 @@ input << {
 }
 
 response = client.responses.create(
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   store: false,
   input: input
 )
@@ -1153,7 +1143,7 @@ const instructions = [
 ].join("\n");
 
 const response = await openai.responses.create({
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   prompt_cache_key: "tenant-acme-support-agent",
   input: [
     { role: "developer", content: instructions },
@@ -1179,7 +1169,7 @@ Use the same tone, safety rules, and tool plan for each ticket.
 """
 
 response = client.responses.create(
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     prompt_cache_key="tenant-acme-support-agent",
     input=[
         {"role": "developer", "content": instructions},
@@ -1213,7 +1203,7 @@ func main() {
 		"Use the same tone, safety rules, and tool plan for each ticket.",
 	}, "\n")
 	response, err := client.Responses.New(context.Background(), responses.ResponseNewParams{
-		Model:          "gpt-6.2-astra",
+		Model:          "gpt-6.3-astra",
 		PromptCacheKey: openai.String("tenant-acme-support-agent"),
 		Input: responses.ResponseNewParamsInputUnion{
 			OfInputItemList: responses.ResponseInputParam{
@@ -1243,7 +1233,7 @@ String instructions =
         + "Use the same tone, safety rules, and tool plan for each ticket.";
 ResponseCreateParams params =
     ResponseCreateParams.builder()
-        .model("gpt-6.2-astra")
+        .model("gpt-6.3-astra")
         .inputOfResponse(
             List.of(
                 ResponseInputItem.ofEasyInputMessage(
@@ -1275,7 +1265,7 @@ ResponsesClient client = new(key);
 
 CreateResponseOptions options = new()
 {
-    Model = "gpt-6.2-astra",
+    Model = "gpt-6.3-astra",
     PromptCacheKey = "tenant-acme-support-agent",
 };
 options.InputItems.Add(ResponseItem.CreateDeveloperMessageItem("Follow the Acme support policy and escalation rubric."));
@@ -1298,7 +1288,7 @@ instructions = <<~INSTRUCTIONS
 INSTRUCTIONS
 
 response = client.responses.create(
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   prompt_cache_key: "tenant-acme-support-agent",
   input: [
     {
@@ -1357,7 +1347,7 @@ const history: OpenAI.Responses.ResponseInput = [
 ];
 
 const first = await openai.responses.create({
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   store: false,
   reasoning: { effort: "medium", context: "current_turn" },
   input: history,
@@ -1370,7 +1360,7 @@ history.push({
 });
 
 const second = await openai.responses.create({
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   store: false,
   reasoning: { effort: "medium", context: "all_turns" },
   input: history,
@@ -1392,7 +1382,7 @@ history = [
 ]
 
 first = client.responses.create(
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     store=False,
     reasoning={"effort": "medium", "context": "current_turn"},
     input=history,
@@ -1407,7 +1397,7 @@ history.append(
 )
 
 second = client.responses.create(
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     store=False,
     reasoning={"effort": "medium", "context": "all_turns"},
     input=history,
@@ -1435,7 +1425,7 @@ func main() {
 		responses.ResponseInputItemParamOfMessage("Investigate why invoice INV-1043 has mismatched tax totals.", responses.EasyInputMessageRoleUser),
 	}
 	first, err := client.Responses.New(context.Background(), responses.ResponseNewParams{
-		Model:     "gpt-6.2-astra",
+		Model:     "gpt-6.3-astra",
 		Store:     openai.Bool(false),
 		Reasoning: shared.ReasoningParam{Effort: shared.ReasoningEffortMedium, Context: shared.ReasoningContextCurrentTurn},
 		Include:   []responses.ResponseIncludable{responses.ResponseIncludableReasoningEncryptedContent},
@@ -1450,7 +1440,7 @@ func main() {
 		responses.EasyInputMessageRoleUser,
 	))
 	second, err := client.Responses.New(context.Background(), responses.ResponseNewParams{
-		Model:     "gpt-6.2-astra",
+		Model:     "gpt-6.3-astra",
 		Store:     openai.Bool(false),
 		Reasoning: shared.ReasoningParam{Effort: shared.ReasoningEffortMedium, Context: shared.ReasoningContextAllTurns},
 		Input:     responses.ResponseNewParamsInputUnion{OfInputItemList: history},
@@ -1498,7 +1488,7 @@ var first =
         .responses()
         .create(
             ResponseCreateParams.builder()
-                .model("gpt-6.2-astra")
+                .model("gpt-6.3-astra")
                 .inputOfResponse(history)
                 .store(false)
                 .reasoning(
@@ -1522,7 +1512,7 @@ client
     .responses()
     .create(
         ResponseCreateParams.builder()
-            .model("gpt-6.2-astra")
+            .model("gpt-6.3-astra")
             .inputOfResponse(history)
             .store(false)
             .reasoning(
@@ -1548,7 +1538,7 @@ ResponsesClient client = new(key);
 
 List<ResponseItem> history = [ResponseItem.CreateUserMessageItem(
     "Investigate why invoice INV-1043 has mismatched tax totals.")];
-CreateResponseOptions firstOptions = new("gpt-6.2-astra", history)
+CreateResponseOptions firstOptions = new("gpt-6.3-astra", history)
 {
     StoredOutputEnabled = false,
     ReasoningOptions = new()
@@ -1561,7 +1551,7 @@ ResponseResult first = await client.CreateResponseAsync(firstOptions);
 history.AddRange(first.OutputItems);
 history.Add(ResponseItem.CreateUserMessageItem(
     "Now write the customer-facing explanation in plain English."));
-CreateResponseOptions secondOptions = new("gpt-6.2-astra", history)
+CreateResponseOptions secondOptions = new("gpt-6.3-astra", history)
 {
     StoredOutputEnabled = false,
     ReasoningOptions = new()
@@ -1586,7 +1576,7 @@ history = [
 ]
 
 first = client.responses.create(
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   store: false,
   reasoning: {
     effort: :medium,
@@ -1602,7 +1592,7 @@ history << {
 }
 
 second = client.responses.create(
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   store: false,
   reasoning: {
     effort: :medium,
@@ -1683,7 +1673,7 @@ const openai = new OpenAI();
 const logBundleFileId = "file_123";
 
 let job = await openai.responses.create({
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   background: true,
   store: false,
   input: "Analyze this large log bundle and cluster the primary failure modes.",
@@ -1715,7 +1705,7 @@ client = OpenAI()
 log_bundle_file_id = "file_123"
 
 job = client.responses.create(
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     background=True,
     store=False,
     input="Analyze this large log bundle and cluster the primary failure modes.",
@@ -1755,7 +1745,7 @@ func main() {
 		FileIDs: []string{"file_abc123"},
 	})
 	job, err := client.Responses.New(context.Background(), responses.ResponseNewParams{
-		Model:      "gpt-6.2-astra",
+		Model:      "gpt-6.3-astra",
 		Background: openai.Bool(true),
 		Store:      openai.Bool(false),
 		Input:      responses.ResponseNewParamsInputUnion{OfString: openai.String("Analyze this large log bundle and cluster the primary failure modes.")},
@@ -1786,7 +1776,7 @@ String fileId = "file_abc123";
 
 ResponseCreateParams params =
     ResponseCreateParams.builder()
-        .model("gpt-6.2-astra")
+        .model("gpt-6.3-astra")
         .input("Analyze this large log bundle and cluster the primary failure modes.")
         .background(true)
         .store(false)
@@ -1818,7 +1808,7 @@ response.output().stream()
 using OpenAI.Responses;
 #pragma warning disable OPENAI001
 
-CreateResponseOptions options = new("gpt-6.2-astra", [ResponseItem.CreateUserMessageItem("Analyze this large log bundle and cluster the primary failure modes.")])
+CreateResponseOptions options = new("gpt-6.3-astra", [ResponseItem.CreateUserMessageItem("Analyze this large log bundle and cluster the primary failure modes.")])
 {
     BackgroundModeEnabled = true,
     StoredOutputEnabled = false
@@ -1842,7 +1832,7 @@ require "openai"
 client = OpenAI::Client.new
 
 job = client.responses.create(
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   background: true,
   store: false,
   input: "Analyze this large log bundle and cluster the primary failure modes.",
@@ -1948,7 +1938,7 @@ const ws = new ResponsesWS(openai);
 try {
   ws.send({
     type: "response.create",
-    model: "gpt-6.2-astra",
+    model: "gpt-6.3-astra",
     store: false,
     input: [
       {
@@ -2025,7 +2015,7 @@ client = OpenAI()
 with client.responses.connect() as connection:
     # Use the same typed parameters as client.responses.create(...).
     connection.response.create(
-        model="gpt-6.2-astra",
+        model="gpt-6.3-astra",
         store=False,
         input=[
             {
@@ -2090,7 +2080,7 @@ if err != nil {
 }
 defer conn.Close()
 if err := conn.Create(ctx, responses.ResponsesClientEventResponseCreateParam{
-	Model: "gpt-6.2-astra",
+	Model: "gpt-6.3-astra",
 	Store: openai.Bool(false),
 	Input: responses.ResponsesClientEventResponseCreateInputUnionParam{
 		OfString: openai.String("Find the flaky test in this run, call the tools you need, and keep going until you can explain the root cause."),
@@ -2144,7 +2134,7 @@ try (var conn = client.responses().connect()) {
   conn.send(
       ResponsesClientEvent.ofResponseCreate(
           ResponsesClientEvent.ResponseCreate.builder()
-              .model("gpt-6.2-astra")
+              .model("gpt-6.3-astra")
               .store(false)
               .input(
                   "Find the flaky test in this run, call the tools you need, and keep going until you can explain the root cause.")
@@ -2204,7 +2194,7 @@ Sync do |task|
   task.with_timeout(120) do
     client.responses.connect(request_options: { timeout: 10 }) do |connection|
       connection.response.create(
-        stream_id: "main", model: "gpt-6.2-astra", store: false,
+        stream_id: "main", model: "gpt-6.3-astra", store: false,
         input: [
           {
             role: "user",

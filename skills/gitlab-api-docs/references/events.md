@@ -104,7 +104,6 @@ Example response:
 [
   {
     "id": 1,
-    "title": null,
     "project_id": 1,
     "action_name": "opened",
     "target_id": 160,
@@ -127,7 +126,6 @@ Example response:
   },
   {
     "id": 2,
-    "title": null,
     "project_id": 1,
     "action_name": "opened",
     "target_id": 159,
@@ -168,7 +166,6 @@ Example response:
 [
   {
     "id": 3,
-    "title": null,
     "project_id": 1,
     "action_name": "created",
     "target_id": 123,
@@ -237,7 +234,6 @@ Example response:
 [
   {
     "id": 3,
-    "title": null,
     "project_id": 15,
     "action_name": "closed",
     "target_id": 830,
@@ -259,7 +255,6 @@ Example response:
   },
   {
     "id": 4,
-    "title": null,
     "project_id": 15,
     "action_name": "pushed",
     "target_id": null,
@@ -290,7 +285,6 @@ Example response:
   },
   {
     "id": 5,
-    "title": null,
     "project_id": 15,
     "action_name": "closed",
     "target_id": 840,
@@ -312,7 +306,6 @@ Example response:
   },
   {
     "id": 7,
-    "title": null,
     "project_id": 15,
     "action_name": "commented on",
     "target_id": 1312,
@@ -391,7 +384,6 @@ Example response:
 [
   {
     "id": 8,
-    "title": null,
     "project_id": 1,
     "action_name": "opened",
     "target_id": 160,
@@ -414,7 +406,6 @@ Example response:
   },
   {
     "id": 9,
-    "title": null,
     "project_id": 1,
     "action_name": "opened",
     "target_id": 159,
@@ -437,14 +428,12 @@ Example response:
   },
   {
     "id": 10,
-    "title": null,
     "project_id": 1,
     "action_name": "commented on",
     "target_id": 1312,
     "target_iid": 1312,
     "target_type": "Note",
     "author_id": 1,
-    "data": null,
     "target_title": null,
     "created_at": "2015-12-04T10:33:58.089Z",
     "note": {

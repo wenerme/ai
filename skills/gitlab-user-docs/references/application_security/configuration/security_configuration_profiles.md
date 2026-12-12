@@ -130,6 +130,8 @@ Merge requests that the flows already opened stay open.
 
 ### Apply an automated triage and remediation profile with the triage and remediation wizard
 
+- Credit estimate [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/639406) in GitLab 19.7 [with a feature flag](../../../administration/feature_flags/_index.md) named `triage_and_remediation_credit_estimate`. Enabled by default.
+
 Prerequisites:
 
 - Have the Security Manager, Maintainer, or Owner role for the group, or a custom role with the `apply_security_scan_profiles` permission.
@@ -159,7 +161,13 @@ To apply an automated triage and remediation profile:
    Capabilities under **Off for** `<top-level group name>` are turned off for that group.
    You can still apply the profile, but those capabilities don't run until they are
    [turned on for the top-level group](../../duo_agent_platform/flows/foundational_flows/_index.md#turn-foundational-flows-on-or-off).
-1. Review the configuration, then select **Apply configuration**.
+1. Review the configuration.
+   Under **Estimated credit usage**, check the estimated monthly
+   [GitLab Credits](../../../subscriptions/gitlab_credits.md) for this profile.
+   The estimate covers every project in the selected scope, including projects that already have
+   the profile, not only the projects this change adds.
+   The estimate is based on vulnerability activity in the last 30 days, so actual usage might differ.
+1. Select **Apply configuration**.
 
 GitLab applies the profile to selected projects right away.
 For a group or subgroup, GitLab applies the profile to its projects in the background.
@@ -282,6 +290,7 @@ dependencies to non-vulnerable versions. For more information, see
 
 - Triage and remediation profile [introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/622469) in GitLab 19.4 [with a feature flag](../../../administration/feature_flags/_index.md) named `triage_and_remediation_profile`. Enabled by default.
 - Triage and remediation profiles UI [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/631416) in GitLab 19.6 [with a feature flag](../../../administration/feature_flags/_index.md) named `triage_and_remediation_profiles_ui`. Enabled by default.
+- Custom profiles in the UI, **Delete** for custom profiles, and **Turn off** for a project [introduced](https://gitlab.com/groups/gitlab-org/-/work_items/24451) in GitLab 19.7 [with a feature flag](../../../administration/feature_flags/_index.md) named `triage_and_remediation_profile_authoring`. Enabled by default.
 
 > [!flag]
 > The availability of this feature is controlled by a feature flag. For more information, see the
@@ -333,6 +342,181 @@ The tab also lists each preset with the severities and capabilities it covers.
 
 To apply a profile, see [apply profiles in the UI](#apply-profiles-in-the-ui) or
 [apply an automated triage and remediation profile with the triage and remediation wizard](#apply-an-automated-triage-and-remediation-profile-with-the-triage-and-remediation-wizard).
+
+#### Create a custom automated triage and remediation profile
+
+Create a custom profile when the presets do not fit your projects.
+For example, to act on fewer severities, to open fewer merge requests,
+or to run a flow only on demand.
+
+A new custom profile starts with the settings of the Standard preset.
+A duplicate starts with the settings of the profile you duplicate.
+Before you create the profile, you can change which flows it turns on and their settings.
+
+Prerequisites:
+
+- The Security Manager, Maintainer, or Owner role for the top-level group,
+  or a custom role with the `apply_security_scan_profiles` and `create_security_scan_profiles` permissions.
+
+To create a custom profile:
+
+1. In the top bar, select **Search or go to** and find your group.
+1. In the left sidebar, select **Secure** > **Security configuration**.
+1. Select the **Automated Triage and Remediation** tab.
+   If the tab shows **Get started** instead of a list of profiles, apply a preset first with the [triage and remediation wizard](#apply-an-automated-triage-and-remediation-profile-with-the-triage-and-remediation-wizard).
+1. Next to any preset, select **Manage profile**.
+1. Start the profile:
+   - To start from the Standard preset, select **Create new profile**.
+   - To start from another profile, select the profile, then select the vertical ellipsis () > **Duplicate**.
+1. Enter a **Name**.
+   The name must be unique among your automated triage and remediation profiles.
+   The name of a duplicate starts as the original name followed by `(copy)`.
+1. Optional. Enter a **Description**.
+1. For each flow, use the toggle to turn the flow on or off.
+   For a flow that is on, expand the flow () and change its settings.
+1. Select **Create profile**.
+
+**Create profile** is unavailable until the profile has a name,
+at least one flow is on, and every field is valid.
+If you do not meet the prerequisites, **Create new profile** and **Duplicate** are unavailable,
+and a message names the roles that can use them.
+
+#### Edit a custom automated triage and remediation profile
+
+Edit a custom profile to change its name, its description, the flows the profile turns on,
+and the settings of each flow.
+
+You cannot edit the GitLab-managed presets.
+To customize a preset, duplicate the preset and edit the duplicate.
+
+Prerequisites:
+
+- The Security Manager, Maintainer, or Owner role for the top-level group,
+  or a custom role with the `apply_security_scan_profiles` and `update_security_scan_profiles` permissions.
+
+To edit a custom profile:
+
+1. In the top bar, select **Search or go to** and find your group.
+1. In the left sidebar, select **Secure** > **Security configuration**.
+1. Select the **Automated Triage and Remediation** tab.
+1. Next to any preset, select **Manage profile**.
+1. Select the custom profile, then select the vertical ellipsis () > **Edit**.
+1. Optional. Change the **Name** or **Description**.
+1. For each flow, use the toggle to turn the flow on or off.
+   For a flow that is on, expand the flow () and change its settings.
+1. Select **Save changes**.
+
+**Save changes** is unavailable until at least one flow is on and every field is valid.
+GitLab outlines each field with an error and shows the accepted values.
+If the save fails, GitLab shows the error in an alert and keeps your changes.
+
+Changes apply to every project that uses the profile.
+After the save, GitLab shows how many projects the changes apply to.
+If you do not meet the prerequisites, **Edit** is unavailable, and its tooltip names the roles that can use it.
+
+#### Automated triage and remediation profile settings
+
+Each flow has some of the following settings:
+
+| Setting | Flows | Description |
+| ------- | ----- | ----------- |
+| **Severity** | All flows | The lowest severity the flow acts on. The flow also acts on every higher severity. To set it, select a severity chip. The chips are listed after this table. |
+| **Run mode** | SAST false positive detection, SAST vulnerability resolution, and secret detection false positive detection | **Automatic** runs on every vulnerability that matches. **On demand** runs when someone starts the flow from the vulnerability report. Dependency scanning auto-remediation has no run mode and always runs automatically. |
+| **CWE class targeting** | SAST false positive detection and SAST vulnerability resolution | The Common Weakness Enumeration (CWE) classes the flow acts on. If you select none, the flow acts on all classes. |
+| **False-positive assessment** | SAST vulnerability resolution | Only findings with this assessment are resolved. Options are **Likely not a false positive, or assessment failed**, **Likely not a false positive**, and **Likely false positive**. |
+| **Upgrade policy** | Dependency scanning auto-remediation | The highest version bump allowed. Projects with agentic breaking change resolution turned on can also get major version upgrades. The options are listed after this table. |
+| **Cooldown** | Dependency scanning auto-remediation | The minimum number of days after a package is released before GitLab can use the package. A whole number from 0 to 100. 0 means no cooldown. Required. |
+| **Open merge requests** | Dependency scanning auto-remediation | How many merge requests the flow can have open at once. A whole number from 0 to 30. 0 means the flow opens no merge requests. Required. |
+| **Runner tags** | Dependency scanning auto-remediation | Tags of the runners that run the auto-remediation job. Optional, up to 20 tags. For the rules for each tag, see [set runner tags for auto-remediation jobs](../remediate/dependency_scanning_auto_remediation.md#set-runner-tags-for-auto-remediation-jobs). |
+
+The UI does not show the open merge request limit of SAST vulnerability resolution.
+A profile you create in the UI uses the default limit of 15 open merge requests for SAST vulnerability resolution.
+If you save changes to the flows of a profile in the UI, the limit resets to 15, including a limit set with the GraphQL API.
+
+##### Severity chips
+
+Severity has a chip for each of the following severities:
+
+- **Critical**
+- **High**
+- **Medium**
+- **Low**
+- **Unknown**
+- **Info**
+
+Select a chip to set the lowest severity the flow acts on.
+If you select the chip that is already the lowest, the lowest severity moves up one level.
+**Critical** is always selected.
+
+For dependency scanning auto-remediation, the lowest chip is **Low**.
+If the profile you start from uses `info` or `unknown` for this flow, as the Proactive preset does, the flow shows **Low**.
+
+The profile summary shows the setting as a scope, for example **Critical only** or **High and above**.
+
+##### Upgrade policy options
+
+Upgrade policy has the following options:
+
+- **Patch versions**
+- **Minor and patch versions**
+- **Major, minor and patch versions**
+
+#### Delete a custom automated triage and remediation profile
+
+Delete a custom profile that you no longer use.
+
+You cannot delete the GitLab-managed presets, or a profile that projects use.
+To delete a profile that projects use, apply another profile to those projects first.
+Archived projects do not count, and GitLab removes the profile from them when you delete it.
+
+Prerequisites:
+
+- The Security Manager, Maintainer, or Owner role for the top-level group,
+  or a custom role with the `apply_security_scan_profiles` and `delete_security_scan_profiles` permissions.
+
+> [!warning]
+> GitLab deletes the profile permanently. You cannot undo this action.
+
+To delete a custom profile:
+
+1. In the top bar, select **Search or go to** and find your group.
+1. In the left sidebar, select **Secure** > **Security configuration**.
+1. Select the **Automated Triage and Remediation** tab.
+1. Next to any preset, select **Manage profile**.
+1. Select the custom profile, then select the vertical ellipsis () > **Delete**.
+1. In the confirmation dialog, select **Delete profile**.
+
+If you do not meet the prerequisites, or if projects use the profile,
+**Delete** is unavailable and its tooltip says why.
+
+#### Turn off automated triage and remediation for a project
+
+Turn off automated triage and remediation for a project to stop its flows there.
+
+Prerequisites:
+
+- The Security Manager, Maintainer, or Owner role for the project,
+  or a custom role with the `apply_security_scan_profiles` permission.
+
+To turn off automated triage and remediation for a project:
+
+1. In the top bar, select **Search or go to** and find your project.
+1. In the left sidebar, select **Secure** > **Security configuration**.
+1. Select the **Automated Triage and Remediation** tab.
+1. Select **Change profile**.
+1. Select the profile that is applied to the project, then select the vertical ellipsis () > **Turn off**.
+1. In the confirmation dialog, select **Turn off**.
+
+After you turn off automated triage and remediation, its flows no longer run on the project.
+Merge requests that the flows already opened stay open.
+You can apply a profile again at any time.
+
+You can also select **Remove profile** () next to **Change profile**.
+**Remove profile** has the same effect as **Turn off**.
+
+To turn off several projects that use a GitLab-managed preset at once,
+use the **Turn off Automated Triage and Remediation** bulk action in the security inventory.
+The bulk action does not turn off projects that use a custom profile.
 
 ### Business logic profile
 
@@ -435,6 +619,8 @@ You can apply a custom profile to many projects at once.
 You do not have to set the same CI/CD variables in each project's `.gitlab-ci.yml` file.
 
 You can create secret detection, SAST, and dependency scanning profiles in the UI or with the GraphQL API.
+To create an automated triage and remediation profile, see
+[create a custom automated triage and remediation profile](#create-a-custom-automated-triage-and-remediation-profile).
 
 ### Create a custom profile in the UI
 

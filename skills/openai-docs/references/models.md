@@ -4,7 +4,7 @@
 
 > Explore models available on the OpenAI API.
 
-If you're not sure where to start, use [GPT-6.2 Astra](/api/docs/models/gpt-6.2-astra), our flagship model for complex reasoning and coding. Choose [GPT-6.2 Sol](/api/docs/models/gpt-6.2-sol) to balance intelligence and cost, or [GPT-6 Luna](/api/docs/models/gpt-6-luna) for cost-sensitive, high-volume workloads.
+If you're not sure where to start, use [GPT-6.3 Astra](/api/docs/models/gpt-6.3-astra), our flagship model for complex reasoning and coding. Choose [GPT-6.2 Sol](/api/docs/models/gpt-6.2-sol) to balance intelligence and cost, or [GPT-6 Luna](/api/docs/models/gpt-6-luna) for cost-sensitive, high-volume workloads.
 
 [Learn more in our model selection guide](/api/docs/guides/model-selection)
 
@@ -12,7 +12,7 @@ All latest OpenAI models support text and image input, text output, multilingual
 
 ## Featured models
 
-- [GPT-6.2 Astra](/api/docs/models/gpt-6.2-astra.md): Our most capable model for your hardest projects, from start to finish.
+- [GPT-6.3 Astra](/api/docs/models/gpt-6.3-astra.md): Our flagship model for your hardest projects
 - [GPT-6.2 Sol](/api/docs/models/gpt-6.2-sol.md): Our go-to model for everyday work, from coding to powering agents at scale.
 - [GPT-6.1 Terra](/api/docs/models/gpt-6.1-terra.md): A fast, efficient model for visual reasoning, precise computer use, and clear, natural writing.
 - [GPT-6 Luna](/api/docs/models/gpt-6-luna.md): Our most efficient model for focused, high-volume tasks.
@@ -41,8 +41,9 @@ See [how OpenAI uses your data](/api/docs/guides/your-data.md) and review [depre
 - [GPT-6 Sol](/api/docs/models/gpt-6-sol.md): Built to power complex coding and agentic workflows.
 - [GPT-6.1 Sol](/api/docs/models/gpt-6.1-sol.md): Near-Astra performance for complex work at a lower cost.
 - [GPT-6.1 Terra](/api/docs/models/gpt-6.1-terra.md): A fast, efficient model for visual reasoning, precise computer use, and clear, natural writing.
-- [GPT-6.2 Astra](/api/docs/models/gpt-6.2-astra.md): Our most capable model for your hardest projects, from start to finish.
+- [GPT-6.2 Astra](/api/docs/models/gpt-6.2-astra.md): A reasoning model for coding, computer use, and document editing.
 - [GPT-6.2 Sol](/api/docs/models/gpt-6.2-sol.md): Our go-to model for everyday work, from coding to powering agents at scale.
+- [GPT-6.3 Astra](/api/docs/models/gpt-6.3-astra.md): Our flagship model for your hardest projects
 - [GPT-Audio-1.5](/api/docs/models/gpt-audio-1.5.md): The best voice model for audio in, audio out with Chat Completions.
 - [GPT-Image-2.5 Flare](/api/docs/models/gpt-image-2.5-flare.md): Fast, high-quality everyday image generation
 - [GPT-Image-2.5 Sunburst](/api/docs/models/gpt-image-2.5-sunburst.md): Our most capable model for image generation and editing

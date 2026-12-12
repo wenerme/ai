@@ -113,14 +113,11 @@ list of restrictions, see
 - Importing of group and project badges [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/538355)
   in GitLab 19.5.
 - Importing of snippets [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/538347) in GitLab 19.6.
+- Importing of project and group wikis [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/538858) in GitLab 19.7.
 
 Offline transfer imports the same group and project items as migration by direct transfer.
 For the full list, see [migrated group items](../../group/import/migrated_items.md#migrated-group-items) and
 [migrated project items](../../group/import/migrated_items.md#migrated-project-items).
-
-The following items are not imported by offline transfer:
-
-- Wikis. Support for wiki import is proposed in [work item 538858](https://gitlab.com/gitlab-org/gitlab/-/work_items/538858).
 
 When you import a group, its subgroups and projects are always imported if they are present in
 the export.

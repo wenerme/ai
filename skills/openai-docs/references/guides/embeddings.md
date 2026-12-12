@@ -170,7 +170,7 @@ Usage is priced per input token. Below is an example of pricing pages of text pe
 
 ## Use cases
 
-The Java examples use `com.openai:openai-java:4.105.0`, `org.apache.commons:commons-csv:1.14.1`, and `com.fasterxml.jackson.core:jackson-databind:2.18.11`. For token counting, add `com.knuddels:jtokkit:1.1.0`. For visualization, clustering, classification, and regression, also add `com.github.haifengl:smile-core:3.1.1`; the examples use that version’s API. Keep imports at the top of your file and helper methods and records at class scope. Place the statements for each step inside a `main` method that declares checked exceptions. Use the same working directory for the CSV files shared by the steps.
+The Java examples use `com.openai:openai-java:4.116.0`, `org.apache.commons:commons-csv:1.14.1`, and `com.fasterxml.jackson.core:jackson-databind:2.18.11`. For token counting, add `com.knuddels:jtokkit:1.1.0`. For visualization, clustering, classification, and regression, also add `com.github.haifengl:smile-core:3.1.1`; the examples use that version’s API. Keep imports at the top of your file and helper methods and records at class scope. Place the statements for each step inside a `main` method that declares checked exceptions. Use the same working directory for the CSV files shared by the steps.
 
 Here we show some representative use cases, using the [Amazon fine-food reviews dataset](https://www.kaggle.com/snap/amazon-fine-food-reviews).
 
@@ -5078,12 +5078,11 @@ For searching over many vectors quickly, we recommend using a vector database. Y
 
 ### Which distance function should I use?
 
-We recommend [cosine similarity](https://en.wikipedia.org/wiki/Cosine_similarity). The choice of distance function typically doesn't matter much.
+We recommend [cosine similarity](https://en.wikipedia.org/wiki/Cosine_similarity). OpenAI embeddings have unit length, so you can compute cosine similarity with a dot product.
 
-OpenAI embeddings are normalized to length 1, which means that:
+Cosine similarity and Euclidean distance rank matches in the same order if you sort similarity from highest to lowest and distance from lowest to highest. For example, a cosine similarity of `0.8` corresponds to a **squared** Euclidean distance of `0.4`.
 
-- Cosine similarity can be computed slightly faster using just a dot product
-- Cosine similarity and Euclidean distance will result in the identical rankings
+Neither score tells you the probability that a result is relevant. Choose a cutoff using labeled queries from your application, including queries with no relevant results.
 
 ### Can I share my embeddings online?
 

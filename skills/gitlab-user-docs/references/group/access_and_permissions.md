@@ -436,6 +436,9 @@ To change access to the MCP server for a top-level group:
 1. In the **MCP client access** section, select or clear the **Allow connection to GitLab** checkbox.
 1. Select **Save changes**.
 
+For an overview of administering the GitLab MCP server, see
+[set up the GitLab MCP server for your organization](../model_context_protocol/mcp_server.md#set-up-the-gitlab-mcp-server-for-your-organization).
+
 ## Troubleshooting
 
 When working with group access and permissions, you might encounter the following issues.

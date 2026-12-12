@@ -93,6 +93,8 @@ If the user sends a message while you hold a wait call, stop holding it. Answer 
 If a message from the user follows that you have not answered and it needs a tool call, make that call now. Otherwise write your reply in a response with no call, even if you can only say that the work is still running. Do not call wait in that response.
 ```
 
+The user’s message can also arrive while Claude is calling other tools. With no wait call to answer, this text has no place to go, and Claude’s reply often doesn’t reach you. If the message can wait, keep it until Claude calls only `wait` or ends its turn.
+
 Claude’s text before a `wait` call doesn’t always reach you as a `text` block: see [Show Claude’s text to the user](https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-async-tool-calls#show-claudes-text-to-the-user).
 
 ## Send a late result

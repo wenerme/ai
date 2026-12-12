@@ -51,7 +51,7 @@ To view the security dashboard for a project, a group, or an organization, you m
 The security dashboard shows filterable charts and panels built with data from vulnerabilities detected in the default branch.
 Most charts and panels include only open (needs triage or confirmed status) vulnerabilities and exclude those that are no longer detected.
 The [MTTR over time](#mttr-over-time), [Resolution breakdown](#resolution-breakdown), and
-[SAST triage and remediation funnel](#sast-triage-and-remediation-funnel) charts include vulnerabilities that are no longer open.
+[Triage and remediation funnel](#triage-and-remediation-funnel) charts include vulnerabilities that are no longer open.
 
 You can view a security dashboard for a project, a group, or an organization. Each dashboard provides a unique viewpoint into your security posture.
 
@@ -67,7 +67,7 @@ All three dashboards include:
   - [Resolution breakdown](#resolution-breakdown)
 - [Filter the entire dashboard](#filter-the-entire-dashboard)
 
-The [SAST triage and remediation funnel](#sast-triage-and-remediation-funnel) chart and the [Export as PDF](#export-as-pdf) option are available only on project and group dashboards.
+The [Triage and remediation funnel](#triage-and-remediation-funnel) chart and the [Export as PDF](#export-as-pdf) option are available only on project and group dashboards.
 
 To view the project or group security dashboard:
 
@@ -89,14 +89,14 @@ The project security dashboard shows vulnerabilities detected in the project's d
 - The [**Vulnerabilities by age**](#vulnerabilities-by-age) chart, which groups open vulnerabilities by age buckets.
 - The [**Top 10 CWEs**](#top-10-cwes) chart, which shows the 10 most common CWEs.
 - The [**MTTR over time**](#mttr-over-time) chart, which shows the weekly mean time to remediation.
+- The [**Triage and remediation funnel**](#triage-and-remediation-funnel) chart, which shows how critical and high vulnerabilities progress from detection to fix, including the stages handled by GitLab Duo.
 - The [](#resolution-breakdown) chart, which shows resolved vulnerabilities by source.
-- The [**SAST triage and remediation funnel**](#sast-triage-and-remediation-funnel) chart, which shows how critical and high SAST vulnerabilities progress from detection to fix, including the stages handled by GitLab Duo.
 
 Open vulnerabilities are those with Needs triage or Confirmed status.
 These charts show only open vulnerabilities, except for the following:
 
 - MTTR over time and Resolution breakdown, which show only resolved vulnerabilities and exclude dismissed ones.
-- SAST triage and remediation funnel, which counts SAST vulnerabilities detected in the time period, whatever their status.
+- Triage and remediation funnel, which counts vulnerabilities detected in the time period, whatever their status.
 
 [Project security dashboard]
 
@@ -112,8 +112,8 @@ supplies the following:
 - The [**Vulnerabilities by age**](#vulnerabilities-by-age) chart, which groups open vulnerabilities by age buckets.
 - The [**Top 10 CWEs**](#top-10-cwes) chart, which shows the 10 most common CWEs.
 - The [**MTTR over time**](#mttr-over-time) chart, which shows the weekly mean time to remediation.
+- The [**Triage and remediation funnel**](#triage-and-remediation-funnel) chart, which shows how critical and high vulnerabilities progress from detection to fix, including the stages handled by GitLab Duo.
 - The [](#resolution-breakdown) chart, which shows resolved vulnerabilities by source.
-- The [**SAST triage and remediation funnel**](#sast-triage-and-remediation-funnel) chart, which shows how critical and high SAST vulnerabilities progress from detection to fix, including the stages handled by GitLab Duo.
 
 ### Organization security dashboard
 
@@ -136,7 +136,7 @@ branches of all projects in the organization. The dashboard includes:
 - [Resolution breakdown](#resolution-breakdown): A chart that shows resolved vulnerabilities by source.
 
 > [!note]
-> The [SAST triage and remediation funnel](#sast-triage-and-remediation-funnel) chart and the
+> The [Triage and remediation funnel](#triage-and-remediation-funnel) chart and the
 > [Export as PDF](#export-as-pdf) option are not available on the organization security
 > dashboard.
 
@@ -312,37 +312,102 @@ The sources are:
 > Until the `BackfillMergeRequestStatusesInVulnerabilities` [advanced search migration](../../../integration/advanced_search/elasticsearch.md#advanced-search-migrations) finishes,
 > the chart displays the message:
 
-#### SAST triage and remediation funnel
+#### Triage and remediation funnel
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/239423) in GitLab 19.3 [with a feature flag](../../../administration/feature_flags/_index.md) named `security_dashboard_agentic_adoption`. Enabled by default.
 - [Generally available](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/253438) in GitLab 19.4. Feature flag `security_dashboard_agentic_adoption` removed.
+- Dependency scanning and secret detection [introduced](https://gitlab.com/groups/gitlab-org/-/work_items/23692) in GitLab 19.7 [with a feature flag](../../../administration/feature_flags/_index.md) named `security_dashboard_funnel_report_types`. Enabled by default.
 
-The **SAST triage and remediation funnel** chart is available on group and project dashboards.
-It shows how critical and high SAST vulnerabilities progress through triage and remediation over a
+> [!flag]
+> The availability of dependency scanning and secret detection in this chart is controlled by a feature flag.
+> For more information, see the history.
+
+The  chart is available on group and project dashboards.
+It shows how critical and high vulnerabilities progress through triage and remediation over a
 30, 60, or 90-day period. The default range is 30 days.
 
-The funnel has up to four stages. Each stage shows the number of vulnerabilities that reach it:
+Each stage shows the number of vulnerabilities that reach it, and each stage is a subset of the
+previous stage.
+
+To change what the funnel shows:
+
+- Select , , or  to switch the report type.
+  The default is .
+  If you [filter the dashboard](#filter-the-entire-dashboard) by report type, the funnel shows only
+  the report types that you selected in the filter.
+- Use the time frame selector to switch the funnel to 30, 60, or 90 days.
+
+If no critical or high vulnerabilities were detected in the selected time frame, the funnel shows a
+message instead of the counts.
+
+[Triage and remediation funnel for SAST, with counts for all four stages.]
+
+##### SAST stages
+
+The SAST funnel has up to four stages:
 
 - **Critical & High SAST vulnerabilities**: Vulnerabilities detected by SAST.
 - **True positive**: Vulnerabilities confirmed as true positives by [SAST false positive detection](../vulnerabilities/false_positive_detection.md).
 - **Vulnerabilities with AI-created MRs**: Vulnerabilities with a merge request created by [Agentic SAST Vulnerability Resolution](../vulnerabilities/agentic_vulnerability_resolution.md).
 - **Vulnerabilities fixed**: Vulnerabilities fixed by a merged AI-created merge request.
 
-Use the time frame selector to switch the funnel between 30, 60, or 90 days.
-
-[SAST triage and remediation funnel]
-
 The last three stages use GitLab Duo. To populate these stages:
 
 - Turn on GitLab Duo for the group and its projects.
-- Configure [SAST false positive detection](../vulnerabilities/false_positive_detection.md).
-- Configure [Agentic SAST Vulnerability Resolution](../vulnerabilities/agentic_vulnerability_resolution.md).
+- Turn on [SAST false positive detection](../vulnerabilities/false_positive_detection.md).
+- Turn on [Agentic SAST Vulnerability Resolution](../vulnerabilities/agentic_vulnerability_resolution.md).
 
-When one of these features is turned off, the funnel replaces the affected stages with a message that
-explains which feature to turn on. The message differs for project and group dashboards, and by which
-feature is unavailable.
+##### Dependency scanning stages
 
-[SAST triage and remediation funnel with features turned off]
+The dependency scanning funnel has up to three stages:
+
+- : Vulnerabilities detected by dependency scanning.
+- : Vulnerabilities with a merge request created by
+  [dependency scanning auto-remediation](../remediate/dependency_scanning_auto_remediation.md).
+- : Vulnerabilities fixed by a merged auto-remediation merge request.
+
+To populate the last two stages, [turn on dependency scanning auto-remediation](../remediate/dependency_scanning_auto_remediation.md#turn-on-dependency-scanning-auto-remediation).
+
+On group dashboards, the dependency scanning stages always show counts because GitLab does not
+check each project for auto-remediation.
+
+Each auto-remediation merge request upgrades one package, but is linked only to the most severe
+vulnerability it fixes. If the upgrade fixes more than one vulnerability, the counts in these stages
+are lower than the number of vulnerabilities fixed.
+
+When [agentic breaking change resolution](../dependency_scanning/agentic-breaking-change-resolution.md)
+is turned on, the  stage shows
+.
+The flow fixes breaking changes in auto-remediation merge
+requests, and the funnel counts these merge requests with the other auto-remediation merge requests.
+
+[Triage and remediation funnel for dependency scanning, with auto-remediation stages.]
+
+##### Secret detection stages
+
+The secret detection funnel has up to three stages:
+
+- : Secrets detected by secret detection.
+- : Secrets confirmed as true positives by
+  [secret false positive detection](../vulnerabilities/secret_false_positive_detection.md).
+- : True positive secrets with the  status.
+
+The last two stages use GitLab Duo. To populate these stages:
+
+- Turn on GitLab Duo for the group and its projects.
+- [Turn on secret false positive detection](../vulnerabilities/secret_false_positive_detection.md#enable-false-positive-detection).
+
+##### Turned-off features
+
+When a stage needs a feature that is turned off, the funnel shows a message instead of that stage
+and the stages after it. The message explains which feature to turn on, and differs for project and
+group dashboards.
+On project dashboards, if you can turn on the feature, select .
+
+For dependency scanning, a message about agentic breaking change resolution can also appear next to
+the chart. It appears when auto-remediation is on but the flow is not available.
+
+[Triage and remediation funnel for SAST, with messages for the turned-off features.]
 
 ### Filter the entire dashboard
 

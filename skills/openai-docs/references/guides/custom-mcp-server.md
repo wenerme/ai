@@ -63,6 +63,8 @@ Only connect to MCP servers you trust. An untrusted server may access or steal i
   Do not push directly to main.
 ```
 
+- **Subscribe to updates.** A read tool returns current data without subscribing to future messages. To send updates as they arrive, implement [MCP Events](https://developers.openai.com/plugins/build/mcp-events#before-you-start).
+
 - **Reviewing and confirming tool calls:**
   - Inspect JSON tool payloads to verify correctness and debug problems. For each tool call, expand the tool call details. Full JSON contents of the tool input and output are available.
   - Write actions by default require confirmation. Carefully review the tool input which will be sent to a write action to ensure the behavior is as desired. Incorrect write actions can inadvertently destroy, alter, or share data!

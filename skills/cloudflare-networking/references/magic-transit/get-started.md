@@ -21,7 +21,13 @@ Before you can begin using Magic Transit, complete the following onboarding step
 
 ## Scope your configuration
 
-Magic Transit is not a self-serve product. Start by [engaging with our team ↗︎](https://www.cloudflare.com/network-services/products/magic-transit/) to assess your needs and implementation timeline. During this assessment, Cloudflare reviews specific requirements such as your prefix count and how fast you can go through the necessary steps to implement Magic Transit on your network.
+To start, [contact the Cloudflare team ↗︎](https://www.cloudflare.com/network-services/products/magic-transit/) to assess your needs and implementation timeline. During this assessment, Cloudflare reviews specific requirements such as your prefix count and how fast you can go through the necessary steps to implement Magic Transit on your network.
+
+Self-serve prefix onboarding
+
+You can onboard your own prefixes with the [self-serve BYOIP flow](https://developers.cloudflare.com/byoip/get-started/), with Cloudflare's ASN or your own ASN. The self-serve flow is not turned on by default for Magic Transit accounts. Contact your account team to turn it on for your account.
+
+The self-serve flow replaces the [Draft Letter of Agency](#draft-letter-of-agency) and [Verify IRR entries](#verify-irr-entries) steps on this page. Cloudflare generates the LOA and validates your IRR and RPKI records. Cloudflare also unlocks your prefix automatically. Refer to [Advertise prefixes](#advertise-prefixes). The other steps on this page still apply.
 
 ## IPs
 
@@ -203,6 +209,22 @@ Also, when using [Cloudflare Network Interconnect](https://developers.cloudflare
 
 MSS clamps are used to backhaul data from the data center where traffic is ingested (close to the end user) to the facility with the CNI link.
 
+### Unlock a prefix onboarded with self-serve BYOIP
+
+If you onboarded your prefix with the [self-serve BYOIP flow](https://developers.cloudflare.com/byoip/get-started/), Cloudflare unlocks the prefix automatically when all of the following conditions are true:
+
+- A Magic Transit service binding covers the entire prefix.
+- The service binding finished provisioning. Provisioning takes about five hours after you create the binding.
+- Your account has a Magic Transit [static route](https://developers.cloudflare.com/magic-transit/how-to/configure-routes/#configure-static-routes) that covers the prefix. The route prefix can be the same as the onboarded prefix or larger. Cloudflare does not check BGP routes for this condition.
+
+If the static route does not exist, the state of the service binding changes to `magic_transit_route_missing`, and the prefix stays locked. Create a static route that covers the prefix, and then wait up to 15 minutes. Cloudflare then activates the service binding and unlocks the prefix. After Cloudflare unlocks the prefix, Cloudflare does not check the static route again. You can change or remove the static route as necessary, for example to use BGP peering. The prefix stays unlocked.
+
+Cloudflare does not advertise the prefix for you. After Cloudflare unlocks the prefix, [advertise it](https://developers.cloudflare.com/magic-transit/how-to/advertise-prefixes/#advertise-or-withdraw-a-bgp-prefix) when you are ready.
+
+Caution
+
+Cloudflare unlocks the prefix automatically, but you must still complete the [pre-flight checks](#run-pre-flight-checks) with Cloudflare before you advertise the prefix. If you advertise the prefix before all checks pass, traffic to the prefix can be dropped or disrupted, and Magic Transit might not protect your network as expected.
+
 ## Next steps
 
 After your prefixes are advertised, configure your DDoS protection settings:
@@ -219,5 +241,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/magic-transit/get-started/#page","headline":"Get started","description":"Set up Magic Transit to protect your network infrastructure.","url":"https://developers.cloudflare.com/magic-transit/get-started/","inLanguage":"en","image":"https://developers.cloudflare.com/magic-transit/get-started/og.png?v=3c5999d1a75ecd1d","dateModified":"2026-11-17","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["IPsec"]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/magic-transit/get-started/#page","headline":"Get started","description":"Set up Magic Transit to protect your network infrastructure.","url":"https://developers.cloudflare.com/magic-transit/get-started/","inLanguage":"en","image":"https://developers.cloudflare.com/magic-transit/get-started/og.png?v=3c5999d1a75ecd1d","dateModified":"2026-12-11","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["IPsec"]}
 ```

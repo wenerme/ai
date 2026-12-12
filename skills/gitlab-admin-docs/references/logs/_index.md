@@ -1412,6 +1412,7 @@ This log is located in the following locations:
 
 ### Tool call fields
 
+- `read_only` field for tool calls [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278207) in GitLab 19.7.
 - `gitaly_calls` and `gitaly_duration_s` fields for tool calls [added](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271952) in GitLab 19.7.
 - `redis_calls`, `redis_duration_s`, and other Redis fields for tool calls [added](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277059) in GitLab 19.7.
 
@@ -1425,7 +1426,7 @@ The line has a `tool_status` field that records how the call ended:
 | `ok` | The tool ran successfully. |
 | `bad_request` | The agent sent missing, malformed, or invalid arguments or tool requirements, or requested an unknown or invalid tool version. GitLab also uses it when the call names too many projects or groups to check tool governance rules. |
 | `unauthorized` | The user lacks access to the resource, or a [tool governance](../../user/ai-governance/tool-governance.md) rule denied the tool. GitLab also uses it when it refuses the GitLab Duo session that the token is bound to. The message returned to the agent might say the resource was not found. |
-| `not_found` | The tool or the resource does not exist, or the resource could not be distinguished from one the user cannot see. |
+| `not_found` | The tool or resource does not exist, the resource is inaccessible, or read-only mode refused the tool. |
 | `rate_limited` | A rate limit throttled the call, either a limit on the tool itself or on the API endpoint it runs. This applies to every tool. Before this status existed, these calls were logged as `error`. |
 | `error` | A backend or downstream failure, or a failure the tool could not categorize. |
 
@@ -1440,7 +1441,7 @@ raises an exception that it does not handle.
 The value is the full class name of the exception, for example `API::Mcp::Handlers::CallTool::ToolDeniedError`.
 The following errors set `error_type`:
 
-- An unknown tool.
+- An unknown tool or a tool refused by read-only mode.
 - An unknown or invalid tool version, or invalid tool requirements.
 - A call that names too many projects or groups for GitLab to check tool governance rules.
 - A denial by a tool governance rule.
@@ -1507,6 +1508,7 @@ The `tools_call` line also has these fields:
 | `canonical_tool_name` | The tool that the alias resolves to. Present only when `tool_name` is an alias. |
 | `tool_version` | The version of the tool that GitLab selected for the call. Empty when GitLab cannot find the tool or the requested version. |
 | `requested_tool_version` | The version the client pinned in `_meta["com.gitlab/tool_requirements"]`. GitLab truncates the value to 255 characters. |
+| `read_only` | The string `true` when `X-Gitlab-Mcp-Server-Read-Only` enables read-only mode for the call, otherwise `false`. |
 | `request_id` | The JSON-RPC request `id`. |
 | `duration_s` | How long the tool ran, in seconds. For a call that GitLab rejects before the tool runs, how long GitLab took to reject it. |
 | `argument_keys` | The names of the arguments the client sent. This field does not contain the values. |
@@ -1612,6 +1614,7 @@ The line has these fields:
 | `gl_user_id` | The ID of the user who made the request. |
 | `toolset_source` | How the client chose tool groups. `default` when the `X-Gitlab-Enabled-Mcp-Server-Toolsets` header is empty or missing, `all` when the header includes `all`, and `explicit` in all other cases. |
 | `requested_toolsets` | The names of the requested tool groups, sorted and separated by commas. Present only when `toolset_source` is `explicit`. |
+| `read_only` | The string `true` when the read-only header restricts listing and calls, otherwise `false`. |
 | `tools_header_present` | The string `true` when the `X-Gitlab-Enabled-Mcp-Server-Tools` header names at least one tool, otherwise `false`. |
 
 When `toolset_source` is `default` and `tools_header_present` is `true`, GitLab returns only the

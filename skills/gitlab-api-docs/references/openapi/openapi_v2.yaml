@@ -57466,6 +57466,10 @@ definitions:
         - 40
         - 50
         example: 40
+      role:
+        type: string
+        description: Name of the default or custom role for the token.
+        example: Maintainer
       resource_type:
         type: string
         enum:
@@ -57492,6 +57496,7 @@ definitions:
     - granular
     - expires_at
     - access_level
+    - role
     - resource_type
     - resource_id
     - token

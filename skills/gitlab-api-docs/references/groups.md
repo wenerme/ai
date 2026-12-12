@@ -586,6 +586,9 @@ List projects in a group. When accessed without authentication, only public proj
 
 By default, this request returns 20 results at a time because the API results [are paginated](rest/_index.md#pagination).
 To list all projects in a large group, use [keyset-based pagination](rest/_index.md#keyset-based-pagination) with `order_by=id`.
+Requests ordered by anything other than `id` get offset pagination.
+Do not add `page` to the first keyset request.
+A request with `page` gets offset pagination, unless it sends `page=1` with `id_after` or `id_before`, as the keyset `Link` header does.
 For groups with many subgroups or projects, keyset pages with `include_subgroups=true` can read a cached list of the group's projects.
 A project created in or moved into the group in the last few minutes can be missing until that list is refreshed.
 

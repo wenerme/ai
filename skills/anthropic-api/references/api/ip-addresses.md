@@ -19,6 +19,8 @@ Anthropic sends requests to your systems from these fixed IP addresses (for exam
 
 All Anthropic customers share these outbound addresses. A request from them shows that it came through Anthropic, not which customer sent it, so don’t use them as your only access control.
 
+On Claude Platform on AWS, [OpenTelemetry trace deliveries](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#delivery-and-health) come from other addresses, which can change.
+
 ### IPv4
 
 ```text wrap

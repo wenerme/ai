@@ -29,7 +29,7 @@ const generalAgent = new Agent({
 });
 
 const runner = new Runner({
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
 });
 
 await runner.run(fastAgent, "Summarize ticket 123.");
@@ -64,7 +64,7 @@ async def main() -> None:
     result = await Runner.run(
         general_agent,
         "Investigate the billing issue on account 456.",
-        run_config=RunConfig(model="gpt-6.2-astra"),
+        run_config=RunConfig(model="gpt-6.3-astra"),
     )
     print(result.final_output)
 
@@ -74,7 +74,7 @@ if __name__ == "__main__":
 ```
 
 
-For most new SDK workflows, start with [`gpt-6.2-astra`](https://developers.openai.com/api/docs/models/gpt-6.2-astra) and move to a smaller variant only when latency or cost matters enough to justify it. Use the platform-wide [Model guidance](https://developers.openai.com/api/docs/guides/latest-model.md) page for current model-selection advice.
+For most new SDK workflows, start with [`gpt-6.3-astra`](https://developers.openai.com/api/docs/models/gpt-6.3-astra) and move to a smaller variant only when latency or cost matters enough to justify it. For migration and prompting advice, see [Using GPT-6.3](https://developers.openai.com/api/docs/guides/latest-model.md).
 
 ## Choose the simplest default strategy
 

@@ -572,20 +572,19 @@ To turn scheduled automations on or off for a project:
 
 - Instructions for each condition [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/627896) in GitLab 19.5 [with a flag](../../../administration/feature_flags/_index.md) named `ai_flow_trigger_goals`. Disabled by default.
 - Generally available in GitLab 19.7. Feature flag `ai_flow_trigger_goals` removed.
-- Instructions for each event in the automation dialog [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276575)
-  in GitLab 19.7. Available only for automations that already have different instructions for their events.
+- Instructions for each event [removed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276636) from the automation dialog and the AI Catalog in GitLab 19.7.
 
 Instructions are text that tells the flow what to do when the automation runs.
-By default, an automation has one set of instructions, which applies to every event and schedule
-in the automation. Some automations have [different instructions for each event](#use-different-instructions-for-an-event).
+An automation has one set of instructions, which applies to every event and schedule
+in the automation.
+To use different instructions for an event, create a separate automation for that event.
 
 Prerequisites:
 
 - You must have the Maintainer or Owner role for the project.
 - The automation must run a custom flow, an external agent, the Developer Flow,
   or a configuration file. For other flows, the **Instructions** field does not appear.
-  For the Developer Flow, instructions are required. If every event has its own instructions
-  and the automation has no schedule, the default instructions are optional.
+  For the Developer Flow, instructions are required.
 - To add instructions to a scheduled automation:
   - A role for the project that is equal to or higher than the role of the automation's
     service account.
@@ -596,43 +595,21 @@ To add instructions to an existing automation:
 1. In the top bar, select **Search or go to** and find your project.
 1. In the left sidebar, select **AI** > **Automations**.
 1. For the automation you want to change, select **More actions** () > **Edit automation**.
-1. In the **Instructions** field, enter the instructions. Use 4096 characters or fewer.
+1. In the  field, enter the instructions. Use 4096 characters or fewer.
+
+   If the automation has different instructions for some events, the field shows the instructions
+   for only one of its events, not a combination. GitLab chooses the instructions that the largest
+   number of events use.
+
+   > [!warning]
+   > When you save the automation, the instructions in the
+   > field replace the instructions for every event, even if you don't change the field.
+
 1. Select **Save changes**.
 
 You can also add instructions when you [create an event-based automation](#create-an-event-based-automation),
 [create a scheduled automation](#create-a-scheduled-automation), or
 [turn on a flow](../flows/custom.md#turn-on-a-flow).
-
-### Use different instructions for an event
-
-An event can have its own instructions. The flow uses them instead of the default instructions
-when that event initiates the automation. Events without their own instructions, and schedules,
-use the default instructions.
-
-You can change the instructions for an event only if the automation already has
-different instructions for its events.
-Otherwise, to use different instructions for an event, create a separate automation for it.
-
-An automation that already has different instructions for its events opens with the
-**Use different instructions for some events** checkbox selected.
-The shared field is called **Default instructions**, and events that use it show
-**Uses default instructions**.
-
-To change the instructions for an event in an automation that already has them:
-
-1. In the top bar, select **Search or go to** and find your project.
-1. In the left sidebar, select **AI** > **Automations**.
-1. For the automation you want to change, select **More actions** () > **Edit automation**.
-1. Under **Runs when**, next to the event, select **Edit event** ().
-1. In the **Instructions** field, enter the instructions for that event.
-1. Select **Save**, then select **Save changes**.
-
-To use the same instructions for every event, clear the
- checkbox,
-then select .
-The default instructions replace the instructions for each event.
-After you save, you can no longer add different instructions for events in that automation
-from the dialog. The checkbox doesn't appear again.
 
 ### Write instructions
 
@@ -659,14 +636,16 @@ To write instructions that get the result you want:
 - Say what the output must look like. For example, give the format or the maximum length.
 - Ask only for work that the service account has permission to do.
 
-The following table shows example instructions.
+Example instructions for each condition:
 
-| Condition | Instructions |
-|-----------|--------------|
-| Mention | `Answer the question in a comment. Keep the reply under 200 words.` |
-| Merge request, **Created** action | `Review the code changes and list any missing tests in a comment.` |
-| Work item, **Created** action | `Add a severity label and a test plan.` |
-| Schedule, **Weekly** | `List the open issues with no activity in the last 30 days in a new issue.` |
+- Mention:
+  > Answer the question in a comment. Keep the reply under 200 words.
+- Merge request, **Created** action:
+  > Review the code changes and list any missing tests in a comment.
+- Work item, **Created** action:
+  > Add a severity label and a test plan.
+- Schedule, **Weekly**:
+  > List the open issues with no activity in the last 30 days in a new issue.
 
 ## Edit an automation
 

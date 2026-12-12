@@ -4,7 +4,7 @@
 
 **Reasoning models** use internal reasoning tokens before producing a response. This helps the model plan, use tools effectively, inspect alternatives, recover from ambiguity, and solve harder multi-step tasks. Reasoning models work especially well for complex problem solving, coding, scientific reasoning, and multi-step agentic workflows. They're also the best models for [Codex CLI](https://github.com/openai/codex), our lightweight coding agent.
 
-Start with `gpt-6.2-astra` for most reasoning workloads. For lower cost, consider [`gpt-6.1-terra`](https://developers.openai.com/api/docs/models/gpt-6.1-terra), or [`gpt-6-luna`](https://developers.openai.com/api/docs/models/gpt-6-luna) for the lowest cost and latency. If you're using a GPT-5.6 or GPT-6 model, see [reasoning mode](#reasoning-mode) for its `pro` option.
+Start with `gpt-6.3-astra` for most reasoning workloads. For lower cost, consider [`gpt-6.1-terra`](https://developers.openai.com/api/docs/models/gpt-6.1-terra), or [`gpt-6-luna`](https://developers.openai.com/api/docs/models/gpt-6-luna) for the lowest cost and latency. See [reasoning mode](#reasoning-mode) for models that support `pro`.
 
 **Reasoning models work better with the [Responses
   API](https://developers.openai.com/api/docs/guides/migrate-to-responses.md)**. While the Chat Completions API
@@ -28,7 +28,7 @@ format '[1,2],[3,4],[5,6]' and prints the transpose in the same format.
 `;
 
 const response = await openai.responses.create({
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   reasoning: { effort: "low" },
   input: [
     {
@@ -52,7 +52,7 @@ format '[1,2],[3,4],[5,6]' and prints the transpose in the same format.
 """
 
 response = client.responses.create(
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     reasoning={"effort": "low"},
     input=[{"role": "user", "content": prompt}],
 )
@@ -77,7 +77,7 @@ func main() {
 format '[1,2],[3,4],[5,6]' and prints the transpose in the same format.`
 
 	response, err := client.Responses.New(context.Background(), responses.ResponseNewParams{
-		Model: "gpt-6.2-astra",
+		Model: "gpt-6.3-astra",
 		Reasoning: responses.ReasoningParam{
 			Effort: responses.ReasoningEffortLow,
 		},
@@ -109,7 +109,7 @@ String prompt =
 
 ResponseCreateParams params =
     ResponseCreateParams.builder()
-        .model("gpt-6.2-astra")
+        .model("gpt-6.3-astra")
         .input(prompt)
         .reasoning(Reasoning.builder().effort(ReasoningEffort.LOW).build())
         .build();
@@ -135,7 +135,7 @@ string prompt =
     """;
 CreateResponseOptions options = new()
 {
-    Model = "gpt-6.2-astra",
+    Model = "gpt-6.3-astra",
     ReasoningOptions = new ResponseReasoningOptions
     {
         ReasoningEffortLevel = ResponseReasoningEffortLevel.Low,
@@ -158,7 +158,7 @@ prompt = <<~PROMPT
 PROMPT
 
 response = client.responses.create(
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   reasoning: { effort: :low },
   input: prompt
 )
@@ -171,7 +171,7 @@ curl https://api.openai.com/v1/responses \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $OPENAI_API_KEY" \
   -d '{
-    "model": "gpt-6.2-astra",
+    "model": "gpt-6.3-astra",
     "reasoning": {"effort": "low"},
     "input": [
       {
@@ -189,10 +189,14 @@ The `reasoning.effort` parameter guides the model on how much to think when perf
 
 Supported values are model-dependent and can include `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, and `max`. Lower effort favors speed and lower token usage, while at higher effort the model thinks more completely to provide higher quality responses. The models also reason adaptively across reasoning efforts, using fewer tokens for simpler tasks and thinking harder for complex tasks.
 
+[GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) supports `low`, `medium`,
+  `high`, `xhigh`, and `max`. Set `reasoning.effort` in the Responses API or
+  `reasoning_effort` in Chat Completions.
+
 [GPT-6 Astra](https://developers.openai.com/api/docs/models/gpt-6-astra) does not support `none` reasoning
-  effort. Setting `reasoning.effort` (Responses) or `reasoning_effort` (Chat
-  Completions) to `none` returns HTTP 400. [GPT-6.1 Sol](https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra.md#gpt-61-sol)
-  does not support `none` or `minimal` and defaults to `medium`.
+effort. Setting `reasoning.effort` (Responses) or `reasoning_effort` (Chat
+Completions) to `none` returns HTTP 400. [GPT-6.1 Sol](https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra.md#gpt-61-sol)
+does not support `none` or `minimal` and defaults to `medium`.
 
 [GPT-6.2 Astra](https://developers.openai.com/api/docs/models/gpt-6.2-astra) and [GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol) reject requests that set `reasoning.effort` (Responses) or `reasoning_effort` (Chat Completions) to `none`.
 
@@ -217,7 +221,9 @@ Some models support only a subset of these values, so check the relevant [model 
 
 ## Reasoning mode
 
-GPT-5.6 and GPT-6 models support `standard` and `pro` reasoning modes in the Responses API. `standard` is the default. Set `reasoning.mode` to `pro` for difficult tasks that need more model work and can tolerate higher latency and token usage.
+In the Responses API, `standard` is the default reasoning mode. GPT-6.3 Astra doesn’t support `pro` mode.
+
+On supported GPT-5.6 and GPT-6 models, set `reasoning.mode` to `pro` for difficult tasks that need more model work and can tolerate higher latency and token usage.
 
 Reasoning mode and reasoning effort are independent. Mode selects standard or pro execution, while `reasoning.effort` controls how much reasoning the model applies within that mode. If you omit `reasoning.effort`, GPT-5.6 defaults to `medium` in both modes. GPT-6.1 Sol, GPT-6 Sol, and GPT-6 Luna also default to `medium` reasoning effort.
 
@@ -302,7 +308,7 @@ format '[1,2],[3,4],[5,6]' and prints the transpose in the same format.
 `;
 
 const response = await openai.responses.create({
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   reasoning: { effort: "medium" },
   input: [
     {
@@ -337,7 +343,7 @@ format '[1,2],[3,4],[5,6]' and prints the transpose in the same format.
 """
 
 response = client.responses.create(
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     reasoning={"effort": "medium"},
     input=[{"role": "user", "content": prompt}],
     max_output_tokens=300,
@@ -371,7 +377,7 @@ func main() {
 format '[1,2],[3,4],[5,6]' and prints the transpose in the same format.`
 
 	response, err := client.Responses.New(context.Background(), responses.ResponseNewParams{
-		Model:           "gpt-6.2-astra",
+		Model:           "gpt-6.3-astra",
 		MaxOutputTokens: openai.Int(300),
 		Reasoning: responses.ReasoningParam{
 			Effort: responses.ReasoningEffortMedium,
@@ -404,7 +410,7 @@ import com.openai.models.responses.ResponseStatus;
 
 ResponseCreateParams params =
     ResponseCreateParams.builder()
-        .model("gpt-6.2-astra")
+        .model("gpt-6.3-astra")
         .input(
             "Write a bash script that takes a matrix represented as a string with format "
                 + "'[1,2],[3,4],[5,6]' and prints the transpose in the same format.")
@@ -437,7 +443,7 @@ ResponsesClient client = new(key);
 
 CreateResponseOptions options = new()
 {
-    Model = "gpt-6.2-astra",
+    Model = "gpt-6.3-astra",
     MaxOutputTokenCount = 300,
     ReasoningOptions = new ResponseReasoningOptions
     {
@@ -491,7 +497,7 @@ prompt = <<~PROMPT
 PROMPT
 
 response = client.responses.create(
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   max_output_tokens: 300,
   reasoning: { effort: :medium },
   input: prompt
@@ -722,7 +728,7 @@ curl https://api.openai.com/v1/responses \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $OPENAI_API_KEY" \
   -d '{
-    "model": "gpt-6.2-astra",
+    "model": "gpt-6.3-astra",
     "store": false,
     "reasoning": {"effort": "medium"},
     "input": "What is the weather like today?",
@@ -1250,7 +1256,7 @@ import OpenAI from "openai";
 const openai = new OpenAI();
 
 const response = await openai.responses.create({
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: "What is the capital of France?",
   reasoning: {
     effort: "low",
@@ -1267,7 +1273,7 @@ from openai import OpenAI
 client = OpenAI()
 
 response = client.responses.create(
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     input="What is the capital of France?",
     reasoning={"effort": "low", "summary": "auto"},
 )
@@ -1290,7 +1296,7 @@ func main() {
 	client := openai.NewClient()
 
 	response, err := client.Responses.New(context.Background(), responses.ResponseNewParams{
-		Model: "gpt-6.2-astra",
+		Model: "gpt-6.3-astra",
 		Input: responses.ResponseNewParamsInputUnion{
 			OfString: openai.String("What is the capital of France?"),
 		},
@@ -1316,7 +1322,7 @@ import com.openai.models.responses.ResponseCreateParams;
 
 ResponseCreateParams params =
     ResponseCreateParams.builder()
-        .model("gpt-6.2-astra")
+        .model("gpt-6.3-astra")
         .input("What is the capital of France?")
         .reasoning(
             Reasoning.builder()
@@ -1340,7 +1346,7 @@ ResponsesClient client = new(key);
 
 CreateResponseOptions options = new()
 {
-    Model = "gpt-6.2-astra",
+    Model = "gpt-6.3-astra",
     ReasoningOptions = new ResponseReasoningOptions
     {
         ReasoningEffortLevel = ResponseReasoningEffortLevel.Low,
@@ -1363,7 +1369,7 @@ require "openai"
 client = OpenAI::Client.new
 
 response = client.responses.create(
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: "What is the capital of France?",
   reasoning: {
     effort: :low,
@@ -1379,7 +1385,7 @@ curl https://api.openai.com/v1/responses \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $OPENAI_API_KEY" \
   -d '{
-    "model": "gpt-6.2-astra",
+    "model": "gpt-6.3-astra",
     "input": "What is the capital of France?",
     "reasoning": {
         "effort": "low",
@@ -1443,7 +1449,7 @@ import OpenAI from "openai";
 const client = new OpenAI();
 
 const response = await client.responses.create({
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: [
     {
       role: "assistant",
@@ -1472,7 +1478,7 @@ from openai import OpenAI
 client = OpenAI()
 
 response = client.responses.create(
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     input=[
         {
             "role": "assistant",
@@ -1518,7 +1524,7 @@ func main() {
 	)
 	finalAnswer.OfMessage.Phase = responses.EasyInputMessagePhaseFinalAnswer
 	response, err := client.Responses.New(context.Background(), responses.ResponseNewParams{
-		Model: "gpt-6.2-astra",
+		Model: "gpt-6.3-astra",
 		Input: responses.ResponseNewParamsInputUnion{OfInputItemList: responses.ResponseInputParam{
 			commentary,
 			finalAnswer,
@@ -1542,7 +1548,7 @@ import java.util.List;
 
 ResponseCreateParams params =
     ResponseCreateParams.builder()
-        .model("gpt-6.2-astra")
+        .model("gpt-6.3-astra")
         .inputOfResponse(
             List.of(
                 ResponseInputItem.ofEasyInputMessage(
@@ -1578,7 +1584,7 @@ require "openai"
 client = OpenAI::Client.new
 
 response = client.responses.create(
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: [
     {
       role: :assistant,
@@ -1660,7 +1666,7 @@ export default function BookList() {
 `.trim();
 
 const response = await openai.responses.create({
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: [
     {
       role: "user",
@@ -1707,7 +1713,7 @@ export default function BookList() {
 """
 
 response = client.responses.create(
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     input=[
         {
             "role": "user",
@@ -1745,7 +1751,7 @@ const books = [
 ];`
 
 	response, err := client.Responses.New(context.Background(), responses.ResponseNewParams{
-		Model: "gpt-6.2-astra",
+		Model: "gpt-6.3-astra",
 		Input: responses.ResponseNewParamsInputUnion{
 			OfString: openai.String(prompt),
 		},
@@ -1780,7 +1786,7 @@ String prompt =
         .strip();
 
 ResponseCreateParams params =
-    ResponseCreateParams.builder().model("gpt-6.2-astra").input(prompt).build();
+    ResponseCreateParams.builder().model("gpt-6.3-astra").input(prompt).build();
 
 client.responses().create(params).output().stream()
     .flatMap(item -> item.message().stream())
@@ -1825,7 +1831,7 @@ string prompt =
     }
     """;
 ResponseResult response = await client.CreateResponseAsync(
-    "gpt-6.2-astra",
+    "gpt-6.3-astra",
     [ResponseItem.CreateUserMessageItem(prompt)]
 );
 Console.WriteLine(response.GetOutputText());
@@ -1850,7 +1856,7 @@ prompt = <<~PROMPT
 PROMPT
 
 response = client.responses.create(
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: prompt
 )
 
@@ -1891,7 +1897,7 @@ your reasoning at the beginning and end, not throughout the code.
 `.trim();
 
 const response = await openai.responses.create({
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: [
     {
       role: "user",
@@ -1920,7 +1926,7 @@ your reasoning at the beginning and end, not throughout the code.
 """
 
 response = client.responses.create(
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     input=[
         {
             "role": "user",
@@ -1953,7 +1959,7 @@ answer and stores the question/answer pair in the database. Make a plan for the
 directory structure you will need, then return each file in full.`
 
 	response, err := client.Responses.New(context.Background(), responses.ResponseNewParams{
-		Model: "gpt-6.2-astra",
+		Model: "gpt-6.3-astra",
 		Input: responses.ResponseNewParamsInputUnion{
 			OfString: openai.String(prompt),
 		},
@@ -1982,7 +1988,7 @@ String prompt =
         .strip();
 
 ResponseCreateParams params =
-    ResponseCreateParams.builder().model("gpt-6.2-astra").input(prompt).build();
+    ResponseCreateParams.builder().model("gpt-6.3-astra").input(prompt).build();
 
 client.responses().create(params).output().stream()
     .flatMap(item -> item.message().stream())
@@ -2007,7 +2013,7 @@ string prompt =
     Plan the directory structure, then return each file in full.
     Only supply your reasoning at the beginning and end, not throughout the code.
     """;
-ResponseResult response = await client.CreateResponseAsync("gpt-6.2-astra", prompt);
+ResponseResult response = await client.CreateResponseAsync("gpt-6.3-astra", prompt);
 
 Console.WriteLine(response.GetOutputText());
 ```
@@ -2025,7 +2031,7 @@ prompt = <<~PROMPT
 PROMPT
 
 response = client.responses.create(
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: prompt
 )
 
@@ -2062,7 +2068,7 @@ them?
 `;
 
 const response = await openai.responses.create({
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: [
     {
       role: "user",
@@ -2087,7 +2093,7 @@ them?
 """
 
 response = client.responses.create(
-    model="gpt-6.2-astra", input=[{"role": "user", "content": prompt}]
+    model="gpt-6.3-astra", input=[{"role": "user", "content": prompt}]
 )
 
 print(response.output_text)
@@ -2111,7 +2117,7 @@ func main() {
 research into new antibiotics? Why should we consider them?`
 
 	response, err := client.Responses.New(context.Background(), responses.ResponseNewParams{
-		Model: "gpt-6.2-astra",
+		Model: "gpt-6.3-astra",
 		Input: responses.ResponseNewParamsInputUnion{
 			OfString: openai.String(prompt),
 		},
@@ -2138,7 +2144,7 @@ String prompt =
         .strip();
 
 ResponseCreateParams params =
-    ResponseCreateParams.builder().model("gpt-6.2-astra").input(prompt).build();
+    ResponseCreateParams.builder().model("gpt-6.3-astra").input(prompt).build();
 
 client.responses().create(params).output().stream()
     .flatMap(item -> item.message().stream())
@@ -2161,7 +2167,7 @@ string prompt =
     new antibiotics? Why should we consider them?
     """;
 ResponseResult response = await client.CreateResponseAsync(
-    "gpt-6.2-astra",
+    "gpt-6.3-astra",
     [ResponseItem.CreateUserMessageItem(prompt)]
 );
 Console.WriteLine(response.GetOutputText());
@@ -2178,7 +2184,7 @@ prompt = <<~PROMPT
 PROMPT
 
 response = client.responses.create(
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: prompt
 )
 

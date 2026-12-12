@@ -62,7 +62,7 @@ To use Docker-in-Docker with TLS enabled:
    ```toml
    [[runners]]
      url = "https://gitlab.com/"
-     token = TOKEN
+     token = "<runner_authentication_token>"
      executor = "docker"
      [runners.docker]
        tls_verify = false
@@ -135,7 +135,7 @@ that you are using.
    ```toml
    [[runners]]
      url = "https://gitlab.com/"
-     token = TOKEN
+     token = "<runner_authentication_token>"
      executor = "docker"
      [runners.docker]
        tls_verify = false
@@ -196,7 +196,7 @@ The following is a sample `config.toml` with temporary volume shared between bui
 ```toml
 [[runners]]
   url = "https://gitlab.com/"
-  token = TOKEN
+  token = "<runner_authentication_token>"
   executor = "docker"
   [runners.docker]
     image = "docker:24.0.5-cli"

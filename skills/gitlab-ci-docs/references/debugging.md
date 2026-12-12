@@ -566,13 +566,17 @@ To resolve this, see the [workaround in issue 352382](https://gitlab.com/gitlab-
 
 ### `config should be an array of hashes` error message
 
-You might see an error similar to the following when using multiple [`!reference` tags](yaml/yaml_optimization.md#reference-tags) in an array:
+You might see an error similar to the following when you use a `!reference` tag
+as an item in an array:
 
 ```plaintext
 This GitLab CI configuration is invalid: jobs:my_job_name:parallel:matrix config should be an array of hashes.
 ```
 
-While the `script`, `rules`, and `stages` keywords support using multiple reference tags, other keywords expecting an array do not.
+Only some keywords support `!reference` array items.
+Other keywords that expect an array return this error,
+or a similar one like `config should be an array of strings`.
+For the list of supported keywords and alternatives, see [`!reference` tags](yaml/yaml_optimization.md#reference-tags).
 You can [use nesting to work around this limitation](https://gitlab.com/gitlab-org/gitlab/-/issues/439828#note_1918858137),
 or use [YAML anchors](yaml/yaml_optimization.md#anchors) instead.
 

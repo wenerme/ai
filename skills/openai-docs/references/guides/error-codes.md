@@ -255,7 +255,7 @@ Python raises `RateLimitError` for `429` responses and `InternalServerError` for
 | InternalServerError      | **Cause:** Issue on our side. <br /> **Solution:** Retry your request after a brief wait and contact us if the issue persists.                                                                                                                                                                                                                                                                                                           |
 | NotFoundError            | **Cause:** Requested resource does not exist. <br /> **Solution:** Ensure you are the correct resource identifier.                                                                                                                                                                                                                                                                                                                       |
 | PermissionDeniedError    | **Cause:** You don't have access to the requested resource. <br /> **Solution:** Ensure you are using the correct API key, organization ID, and resource ID.                                                                                                                                                                                                                                                                             |
-| RateLimitError           | **Cause:** You have hit your assigned rate limit or increased traffic too quickly. <br /> **Solution:** Pace your requests and follow `Retry-After` when it's present, subject to your retry limits. Read more in our [Rate limit guide](https://developers.openai.com/api/docs/guides/rate-limits.md#retrying-with-exponential-backoff).                                                                                                                                |
+| RateLimitError           | **Cause:** The API returned `429` for throttling, a billing issue, or a quota issue. <br /> **Solution:** Check `error.code` and [choose the recovery action](https://developers.openai.com/api/docs/guides/rate-limits.md#handle-a-429-after-sdk-retries).                                                                                                                                                                                                              |
 | UnprocessableEntityError | **Cause:** Unable to process the request despite the format being correct. <br /> **Solution:** Please try the request again.                                                                                                                                                                                                                                                                                                            |
 
 
@@ -357,15 +357,12 @@ Our support team will investigate the issue and get back to you as soon as possi
 ### RateLimitError
 
 
-A `RateLimitError` indicates that you have hit your assigned rate limit. This means that you have sent too many tokens or requests in a given period of time, and our services have temporarily blocked you from sending more.
+The Python SDK raises `RateLimitError` for HTTP `429` responses. It may have already retried the request. Check the exception's `code` before deciding what to do next.
 
-We impose rate limits to ensure fair and efficient use of our resources and to prevent abuse or overload of our services.
+- For `credit_balance_exhausted`, pause affected work until you [add credits](https://platform.openai.com/settings/organization/billing) and the balance is available. For a spend limit error, [review the relevant limit](https://developers.openai.com/api/docs/guides/spend-limits.md) before resuming.
+- For `rate_limit_exceeded` or `slow_down`, reduce traffic. If `Retry-After` is present, wait at least that long before trying again.
 
-If you encounter a `RateLimitError`, please try the following steps:
-
-- Send fewer tokens or requests or slow down. You may need to reduce the frequency or volume of your requests, batch your tokens, or use exponential backoff when `Retry-After` isn't present. You can read our [Rate limit guide](https://developers.openai.com/api/docs/guides/rate-limits.md) for more details.
-- When `Retry-After` is present, wait at least as long as it specifies before retrying. The Python library can stop automatic retries when a server delay exceeds its supported limit. If you retry at the application level, respect the original delay and account for SDK retries.
-- You can also check your API usage statistics from your account dashboard.
+See [how to configure SDK retries and handle 429 errors](https://developers.openai.com/api/docs/guides/rate-limits.md#retrying-with-exponential-backoff).
 
 
 
@@ -394,7 +391,7 @@ const client = new OpenAI();
 
 try {
   const response = await client.responses.create({
-    model: "gpt-6.2-astra",
+    model: "gpt-6.3-astra",
     input: "Hello world",
   });
   console.log(response.output_text);
@@ -418,7 +415,7 @@ from openai import OpenAI
 client = OpenAI()
 
 try:
-    response = client.responses.create(model="gpt-6.2-astra", input="Hello world")
+    response = client.responses.create(model="gpt-6.3-astra", input="Hello world")
 except openai.APIConnectionError as e:
     print(f"Failed to connect to OpenAI API: {e}")
 except openai.RateLimitError as e:
@@ -444,7 +441,7 @@ import (
 func main() {
 	client := openai.NewClient()
 	response, err := client.Responses.New(context.Background(), responses.ResponseNewParams{
-		Model: "gpt-6.2-astra",
+		Model: "gpt-6.3-astra",
 		Input: responses.ResponseNewParamsInputUnion{OfString: openai.String("Hello world")},
 	})
 	if err != nil {
@@ -471,7 +468,7 @@ try {
       client
           .responses()
           .create(
-              ResponseCreateParams.builder().model("gpt-6.2-astra").input("Say hello.").build());
+              ResponseCreateParams.builder().model("gpt-6.3-astra").input("Say hello.").build());
 
   response.output().stream()
       .flatMap(item -> item.message().stream())
@@ -493,7 +490,7 @@ ResponsesClient client = new(key);
 
 try
 {
-    ResponseResult response = await client.CreateResponseAsync("gpt-6.2-astra", "Hello world");
+    ResponseResult response = await client.CreateResponseAsync("gpt-6.3-astra", "Hello world");
     Console.WriteLine(response.GetOutputText());
 }
 catch (ClientResultException error) when (error.Status == 429)
@@ -515,7 +512,7 @@ require "openai"
 
 client = OpenAI::Client.new
 begin
-  response = client.responses.create(model: "gpt-6.2-astra", input: "Say hello.")
+  response = client.responses.create(model: "gpt-6.3-astra", input: "Say hello.")
   puts(response.output_text)
 rescue OpenAI::Errors::APIError => error
   warn(error.message)

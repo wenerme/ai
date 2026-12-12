@@ -4,7 +4,7 @@ agent:
   endpoint: "https://developers.cloudflare.com/.well-known/search?q={query}"
   method: "GET"
   documentation: "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"
-description: "This release introduces new Microsoft HTTP.sys and Microsoft ASP.NET security advisory mapped rules in the Cloudflare Managed Ruleset and the Cloudflare Free Ruleset. It also renames an existing rule in each ruleset to identify CVE-2026-142748, with no change to its detection or action. Supplementary information around the security advisories covered is available through Zero Wire iis2bleed: HTTP.sys over-read leaks IIS web.config and, on some sites, leads to code execution and .NET Framework flaw lets unauthenticated attackers run code through ASP.NET applications."
+description: This release introduces new rules in the Cloudflare Managed Ruleset and the Cloudflare Free Ruleset to cover out of band Microsoft Internet Information Services Remote Code Execution Vulnerability CVE-2026-105519. Supplementary information around the security advisories covered is available through Zero Wire Exploited Microsoft IIS flaw bypasses access restrictions in ASP.NET Forms authentication apps
 title: Changelog
 image: https://developers.cloudflare.com/og-docs.png
 ---
@@ -14,6 +14,18 @@ image: https://developers.cloudflare.com/og-docs.png
 # Changelog
 
 [Subscribe to RSS](https://developers.cloudflare.com/changelog/rss/waf.xml)
+
+## 2026-12-11
+
+
+**WAF Emergency Release - 2026-12-11**
+
+This release introduces new rules in the Cloudflare Managed Ruleset and the Cloudflare Free Ruleset to cover out of band Microsoft Internet Information Services Remote Code Execution Vulnerability [CVE-2026-105519 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-105519). Supplementary information around the security advisories covered is available through Zero Wire [Exploited Microsoft IIS flaw bypasses access restrictions in ASP.NET Forms authentication apps ↗︎](https://radar.cloudflare.com/zero-wire/microsoft-iis-forms-authentication-bypass)
+
+| Ruleset | Rule ID | Description | Previous Action | New Action | Comments |
+| --- | --- | --- | --- | --- | --- |
+| Cloudflare Free Ruleset | ...c34e398f | Microsoft IIS - Auth Bypass - CVE: [CVE-2026-105519 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-105519) | N/A | Block | This is a new detection. |
+| Cloudflare Managed Ruleset | ...53d12139 | Microsoft IIS - Auth Bypass - CVE: [CVE-2026-105519 ↗︎](https://radar.cloudflare.com/zero-wire/cves/CVE-2026-105519) | N/A | Block | This is a new detection. |
 
 ## 2026-12-09
 
@@ -399,29 +411,8 @@ This emergency release adds seven rules to the Cloudflare Free Ruleset to block 
 
 For more information, refer to [WAF Managed Rules](https://developers.cloudflare.com/waf/managed-rules/).
 
-## 2026-10-21
-
-
-**Response custom rules**
-
-The response firewall can block responses before they reach visitors. Cloudflare turns on default protections for everyone, on every plan.
-
-Every plan includes three response custom rules per zone. These rules run in the `http_response_firewall_custom` phase.
-
-Rules support the `block`, `log`, and `execute` actions. You can include at most one `execute` rule within the three-rule allowance.
-
-Response custom rules can combine request fields with response fields. For requests to `/api/` paths, this expression matches responses with status code `500`:
-
-```txt
-starts_with(http.request.uri.path, "/api/") and http.response.code eq 500
-```
-
-For background, refer to the [full transaction detection announcement ↗︎](https://blog.cloudflare.com/full-transaction-waf/).
-
-For supported actions, fields, and limits, refer to [Response firewall](https://developers.cloudflare.com/waf/response-firewall/).
-
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/waf/change-log/changelog/#page","headline":"Changelog","description":"This release introduces new Microsoft HTTP.sys and Microsoft ASP.NET security advisory mapped rules in the Cloudflare Managed Ruleset and the Cloudflare Free Ruleset. It also renames an existing rule in each ruleset to identify CVE-2026-142748, with no change to its detection or action. Supplementary information around the security advisories covered is available through Zero Wire iis2bleed: HTTP.sys over-read leaks IIS web.config and, on some sites, leads to code execution and .NET Framework flaw lets unauthenticated attackers run code through ASP.NET applications.","url":"https://developers.cloudflare.com/waf/change-log/changelog/","inLanguage":"en","image":"https://developers.cloudflare.com/og-docs.png","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/waf/change-log/changelog/#page","headline":"Changelog","description":"This release introduces new rules in the Cloudflare Managed Ruleset and the Cloudflare Free Ruleset to cover out of band Microsoft Internet Information Services Remote Code Execution Vulnerability CVE-2026-105519. Supplementary information around the security advisories covered is available through Zero Wire Exploited Microsoft IIS flaw bypasses access restrictions in ASP.NET Forms authentication apps","url":"https://developers.cloudflare.com/waf/change-log/changelog/","inLanguage":"en","image":"https://developers.cloudflare.com/og-docs.png","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

@@ -286,6 +286,8 @@ The `runnerTags` setting has these limits:
 
 The automated triage and remediation profile accepts the same field under
 `triageAndRemediation.sbomIngested.autoRemediation.runnerTags`.
+You can also set runner tags in the UI when you
+[create or edit a custom automated triage and remediation profile](../configuration/security_configuration_profiles.md#automated-triage-and-remediation-profile-settings).
 
 ## Supported package managers
 

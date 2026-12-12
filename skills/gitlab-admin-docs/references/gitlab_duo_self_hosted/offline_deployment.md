@@ -379,7 +379,7 @@ If your GitLab version requests one of those tags, or if you need a different
 1. On a connected machine, download the `duo-cli` binary:
 
    ```shell
-   curl --location "https://gitlab.com/api/v4/projects/46519181/packages/generic/duo-cli/10.7.0/duo-linux-x64" \
+   curl --location "https://gitlab.com/api/v4/projects/46519181/packages/generic/duo-cli/10.8.0/duo-linux-x64" \
      --output duo-linux-x64
    ```
 
@@ -390,12 +390,12 @@ If your GitLab version requests one of those tags, or if you need a different
 1. Build the custom image with the binary included:
 
    ```dockerfile
-   FROM registry.gitlab.com/gitlab-org/duo-workflow/default-docker-image/workflow-generic-image:v0.4.9
+   FROM registry.gitlab.com/gitlab-org/duo-workflow/default-docker-image/workflow-generic-image:v0.4.11
    COPY duo-linux-x64 /usr/local/bin/duo
    RUN chmod +x /usr/local/bin/duo
    ```
 
-   Replace `v0.4.4` with the tag your GitLab version requests.
+   Replace the tag with the one your GitLab version requests.
 
 1. Transfer the image to your internal registry using the same
    `skopeo copy` procedure described above, then reference it

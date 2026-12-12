@@ -31,7 +31,7 @@ The following table tells you whether to retry. Each section that follows shows 
 | ----- | ----- | ----- |
 | [400 Bad Request](https://platform.claude.com/docs/en/manage-claude/compliance-errors#400-bad-request) | No | Fix the request, or enable the Compliance API if the message says it is not enabled, then resend. If `error.details.error_code` is `transcript_page_read_limit_exceeded` (the message says a page of a session’s transcript is too large to read), do not resend the same request; [Transcript page too large](https://platform.claude.com/docs/en/manage-claude/compliance-errors#transcript-page-too-large) says what to do instead. If that code is `api_key_not_restricted_to_organization`, create a new key, as [Key not restricted to the organization](https://platform.claude.com/docs/en/manage-claude/compliance-errors#key-not-restricted-to-the-organization) says. |
 | [401 Unauthorized](https://platform.claude.com/docs/en/manage-claude/compliance-errors#401-unauthorized) | No | The key is not recognized, has been deactivated, or has expired; re-enable or replace it, then resend. |
-| [403 Forbidden](https://platform.claude.com/docs/en/manage-claude/compliance-errors#403-forbidden) | No | Create a key that carries the missing scope or use the right key type, then resend. |
+| [403 Forbidden](https://platform.claude.com/docs/en/manage-claude/compliance-errors#403-forbidden) | No | Create a key that carries the missing scope or use the right key type, then resend. For a 403 from a project or file delete, see also [Delete refused by organization settings](https://platform.claude.com/docs/en/manage-claude/compliance-errors#delete-refused-by-organization-settings). |
 | [404 Not Found](https://platform.claude.com/docs/en/manage-claude/compliance-errors#404-not-found) | Usually no | A message that names a resource usually means it was deleted or never existed; remove it from your queue. For the exceptions, see [404s that mean something else](https://platform.claude.com/docs/en/manage-claude/compliance-errors#404-not-found). |
 | [409 Conflict](https://platform.claude.com/docs/en/manage-claude/compliance-errors#409-conflict) | No | The request conflicts with the resource’s current state; resolve the conflict (such as detaching child resources), then retry. |
 | [429 Too Many Requests](https://platform.claude.com/docs/en/manage-claude/compliance-errors#429-too-many-requests) | Yes, after `retry-after` | Wait the seconds in `retry-after`, then retry; do not advance your cursor. |
@@ -195,7 +195,7 @@ The projects in project_ids[] have too many sessions to list by project. Send fe
 * For the second body, list without the filter. Match on each session’s `claude_project_id`.
 * For the last body, do the same, or send fewer projects.
 
-The list without the filter leaves out some older sessions, as that section explains.
+The list without the filter leaves out some sessions, as that section explains.
 
 ### Invalid remote session order or filter
 
@@ -297,6 +297,8 @@ A Compliance Access Key’s scopes can’t change after it’s created. To add a
 
 A standalone Claude Console organization is one with no parent organization. It cannot create a Compliance Access Key, so fixes that require one do not apply to it. With a Console Admin API key created while the Compliance API was enabled, it can query the Activity Feed. A Console Admin API key that you create while the [Safety Cases API](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access) is available to your organization also reaches that API. Any other Console Admin API key gets a 403 error from that API. If that API is available to your organization, create another [Console Admin API key](https://platform.claude.com/docs/en/manage-claude/compliance-api-access#create-an-admin-api-key).
 
+On a project in the new projects experience, the project and file deletes can also return a 403 that is not about scope. It usually carries an error code. See [Delete refused by organization settings](https://platform.claude.com/docs/en/manage-claude/compliance-errors#delete-refused-by-organization-settings).
+
 ### Insufficient scope: Activity Feed
 
 **Type:** `permission_error`
@@ -366,6 +368,42 @@ Missing required scopes. Got: ['read:compliance_user_data'] Needed: ['delete:com
 
 **Fix:** [Create a new Compliance Access Key](https://platform.claude.com/docs/en/manage-claude/compliance-api-access#set-up-the-compliance-api) with `delete:compliance_user_data` selected. The delete scope is separate from `read:compliance_user_data` so that read-only audit keys cannot delete content.
 
+### Delete refused by organization settings
+
+**Type:** `permission_error`
+
+**Error code:** `organization_requires_own_api_key` or `organization_compliance_restricted`, returned in `error.details.error_code`
+
+```text wrap
+The project's organization has compliance settings under which only an API key created in that organization can delete this kind of project. Nothing was deleted.
+```
+
+```text wrap
+One of the organizations your API key reaches has compliance settings that do not allow this kind of project to be deleted through the Compliance API, so this request cannot tell whether the project exists. Nothing was deleted.
+```
+
+**Cause:** An organization’s compliance settings, not the key’s scopes, blocked the delete. This can happen with either of these calls:
+
+* `DELETE /v1/compliance/apps/projects/{project_id}` on a project in the new projects experience
+* `DELETE /v1/compliance/apps/chats/files/{claude_file_id}` on one of that project’s files
+
+The bodies shown are the project delete’s. The file delete words them differently, so identify each response by its error code.
+
+A 403 with no error code can have a message that begins `Your API key can delete this kind of`. It means that the key can delete only in its own organization, which does not hold the project.
+
+Where a key can delete projects in the new projects experience depends on the key:
+
+* A Compliance Access Key created in claude.ai after June 2026 deletes them only in the organization it was created in.
+* Keys [created at admin.claude.com](https://platform.claude.com/docs/en/manage-claude/admin-api-keys#keys-under-centralized-management) and most older keys that work across all organizations can delete them in any organization under your parent organization.
+
+**Fix:** Handle each response as follows:
+
+* For `organization_requires_own_api_key`, send the request with a [Compliance Access Key](https://platform.claude.com/docs/en/manage-claude/compliance-api-access#set-up-the-compliance-api) that covers only the project’s organization.
+* For `organization_compliance_restricted`, do not retry. If you need the content deleted, contact your Anthropic representative.
+* For the 403 with no error code, send the request with a key that covers only the project’s organization.
+
+The `organization_compliance_restricted` response and the 403 with no error code can also come after an earlier call deleted the project. To check whether it is gone, see [Delete a project or file in the new projects experience](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#delete-a-project-or-file-in-the-new-projects-experience).
+
 ## 404 Not Found
 
 A 404 whose message names a resource or a resource type means the ID in the path does not exist or was already deleted. Compliance API deletes are permanent, so a 404 on a previously known ID usually means the content is gone. A Compliance API delete call or a retention policy removed it. For a file or artifact, a user might instead have deleted its chat in claude.ai.
@@ -376,6 +414,8 @@ These 404s mean something else:
 * **Bare `Not found` from the Security posture endpoint:** It does not mean that the request did not authenticate. The [Security posture results reference](https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/results-reference#handle-errors) lists its causes.
 * **`Local sessions are not available.`:** Every local session call returns it, the list included, while the endpoints are unavailable to your parent organization. It does not depend on the session ID and can be temporary. Keep your queued IDs, and see [Local session not found](https://platform.claude.com/docs/en/manage-claude/compliance-errors#local-session-not-found).
 * **404 from a `pending` remote session’s messages endpoint:** A session still being provisioned has no transcript yet. Its messages endpoint returns 404 until the session starts. See [Remote session not found](https://platform.claude.com/docs/en/manage-claude/compliance-errors#remote-session-not-found).
+* **A file in the new projects experience:** An ID from before the file’s last save usually returns 404 while the file remains. See [File not found](https://platform.claude.com/docs/en/manage-claude/compliance-errors#file-not-found).
+* **A project in the new projects experience:** The API doesn’t return every such project, so a 404 doesn’t prove that the project or its files are gone. See [Delete a project or file in the new projects experience](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#delete-a-project-or-file-in-the-new-projects-experience).
 
 The activity-type strings cited in each Fix, such as `claude_chat_created`, are values you can pass to the Activity Feed `activity_types[]` filter. For every supported value, see [Query compliance activities](https://platform.claude.com/docs/en/api/compliance/activities/list).
 
@@ -417,11 +457,21 @@ Chat conversation not found: 'claude_chat_01H5CWunD7RpVJ5bHa8RCkja'
 File not found: 0d3b8f72-6c1e-4a59-b2de-7f4c9a1e5b60
 ```
 
+```text wrap
+No file is found with the provided id.
+```
+
 **Cause:** The file ID does not exist in an organization your key can read, or the file has been deleted. Deleting a chat in claude.ai usually also deletes the files attached to it, although the chat itself remains listed. For exceptions, see [Content that remains after a delete](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#content-that-remains-after-a-delete).
 
-The message identifies the file by its underlying UUID rather than by the `claude_file_...` ID sent in the request. The metadata, content, and delete endpoints return this body for both chat-attached files (`claude_file_...`) and project files.
+The metadata, content, and delete endpoints return a body that depends on the ID kind:
 
-**Fix:** Reconcile against recent `claude_file_uploaded` or `claude_file_deleted` activities.
+* **`claude_file_...` ID:** The first body. It identifies the file by its underlying UUID rather than by the ID sent in the request.
+* **`claude_proj_file_...` ID:** The second body. Each save gives the file a new ID, so an ID from before the last save usually returns this body even though the file remains.
+
+**Fix:** Follow the step for the ID kind:
+
+* **`claude_proj_file_...` ID:** List the project’s attachments with `GET /v1/compliance/apps/projects/{project_id}/attachments` to find the file’s current ID.
+* **`claude_file_...` ID:** Reconcile against recent `claude_file_uploaded` or `claude_file_deleted` activities.
 
 When you reconcile, also check for the chat’s `claude_chat_deleted` activity, because files deleted along with a chat have no `claude_file_deleted` activity. When your organization’s retention policy deletes a chat, the Activity Feed records no `claude_chat_deleted` activity.
 
@@ -460,6 +510,8 @@ No project found with provided id, or it has already been deleted.
 ```
 
 **Cause:** The project ID does not exist or has been deleted. The project detail, attachments, and collaborators endpoints return the first body; `DELETE /v1/compliance/apps/projects/{project_id}` returns the second.
+
+The API doesn’t return every project in the new projects experience, so these errors can also appear for one that still exists.
 
 **Fix:** Reconcile against recent `claude_project_created` or `claude_project_deleted` activities. The Activity Feed continues to expose the project’s lifecycle events even after the project itself is gone. When your organization’s retention policy deletes a project, the Activity Feed records no `claude_project_deleted` activity.
 
@@ -566,6 +618,34 @@ The "claude_proj_01KGp4eZNug9ri4kE35RSppq" project cannot be deleted as it has c
 
 **Fix:** List the project’s chats with `GET /v1/compliance/apps/chats?user_ids[]={user_id}&project_ids[]={project_id}` (the `project_ids[]` filter requires at least one `user_ids[]` value; enumerate IDs through [List organization users](https://platform.claude.com/docs/en/manage-claude/compliance-org-data#list-organization-users)), delete each one with `DELETE /v1/compliance/apps/chats/{claude_chat_id}`, and then retry the project delete.
 
+### Project has sessions this API cannot delete
+
+**Type:** `invalid_request_error`
+
+```text wrap
+The "chan_01Hq7ZkXw3Tn5vB8mRc2LdPy" project was not deleted as it has sessions attached to it that this API cannot delete.
+```
+
+**Cause:** `DELETE /v1/compliance/apps/projects/{project_id}` was called on a project in the new projects experience. Any of these can cause the error:
+
+* The project holds a session that this endpoint cannot delete. Examples are a thread connected to the owner’s computer and a thread session that another user owns or started.
+* A chat is connected to the owner’s computer.
+* The project has more than 5,000 sessions.
+
+This request deleted nothing. Sessions that an earlier request for the project deleted stay deleted.
+
+**Fix:** A retry returns the same response until the cause is removed. For a thread connected to the owner’s computer, the owner can do one of these:
+
+* Disconnect the computer from the thread in Claude.
+* Resolve the thread.
+* Delete the thread.
+
+Then, send the delete again.
+
+In most cases, the owner can delete the project in Claude instead. That delete can also leave some sessions.
+
+If neither works, contact your Anthropic representative and include the `request-id` response header.
+
 ## 429 Too Many Requests
 
 Requests to the Compliance API are limited to **600 requests per minute for each [parent organization](https://platform.claude.com/docs/en/manage-claude/compliance-api#how-the-compliance-api-works)**. The limit is one budget shared across every key under the parent (Compliance Access Keys and the Admin API keys of all linked organizations) and across every `/v1/compliance/*` endpoint. Some requests also count against another limit for each parent organization. The remote session endpoints carry a second request budget, and their list has a lower limit for requests with `order_by=updated_at`. The Security posture endpoint has a lower limit of its own. For a standalone Claude Console organization, which has no parent organization, the 600-request budget applies to the organization itself and is shared across its Admin API keys. Contact your Anthropic representative if your integration needs a higher limit.
@@ -604,6 +684,7 @@ anthropic-ratelimit-requests-reset: 2026-04-21T14:38:25Z
 * The remote session endpoints’ second request budget.
 * The remote session list’s limit for `order_by=updated_at`.
 * The Security posture endpoint’s own limit.
+* A separate delete budget for your parent organization. A project or file delete in the new projects experience can exhaust it.
 
 The rest of this section describes the limits after the first.
 
@@ -612,6 +693,13 @@ The rest of this section describes the limits after the first.
 Requests that fail authentication (a missing or unrecognized key, or a Claude API key rather than a Compliance Access Key or Admin API key) are rejected before the rate limiter and do not consume quota. A valid key that lacks the endpoint’s required scope consumes one quota unit before the 403 is returned. On Security posture, the scope is checked before the rate limit, so that 403 uses no quota. That endpoint also has a lower limit of its own, keyed to your parent organization like the shared limit. A request there that the shared limit lets through also counts against the endpoint’s own limit, so a request that the endpoint’s own limit refuses has still used one request of the shared limit. The endpoint’s `anthropic-ratelimit-requests-*` headers describe the limit that refused the request, or else the one with fewer requests left. A 404 counts against both limits when Security posture isn’t available to the requested organization, when the Security posture page has been turned off for that organization, or when the endpoint doesn’t serve that organization.
 
 The [local session endpoints](https://platform.claude.com/docs/en/manage-claude/compliance-sessions#retrieve-local-sessions) count only against the shared limit. The [remote session endpoints](https://platform.claude.com/docs/en/manage-claude/compliance-sessions#retrieve-remote-sessions) also carry a second request budget, keyed to your parent organization like the shared limit, on top of it. A 429 from that budget carries a `retry-after` header that is always `1` (a minimum wait, not the actual reset time). Any `anthropic-ratelimit-*` headers on that response describe the shared limit rather than this budget, so back off exponentially if the 429 repeats. A remote session list request with `order_by=updated_at` that the shared limit lets through also counts against a lower limit for that order. Its `anthropic-ratelimit-requests-*` headers describe whichever of these two limits refused the request, or else the one of the two with fewer requests left. One 429 comes from no request budget: [Server busy reading large transcripts](https://platform.claude.com/docs/en/manage-claude/compliance-errors#server-busy-reading-large-transcripts), which only the local session messages endpoint returns.
+
+These deletes in the new projects experience also count against a delete budget for your parent organization, on top of the shared limit:
+
+* The project delete (`DELETE /v1/compliance/apps/projects/{project_id}`) on a project in the new projects experience
+* The file delete (`DELETE /v1/compliance/apps/chats/files/{claude_file_id}`) on one of its files
+
+A 429 from that budget carries a `retry-after` header of `1`. That is a minimum wait, so back off exponentially if the 429 repeats. For how a project delete proceeds over several calls, see [Delete a project or file in the new projects experience](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#delete-a-project-or-file-in-the-new-projects-experience).
 
 If you poll the [Activity Feed](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed) on a schedule, budget your aggregate request rate (across all keys, linked organizations, and concurrent workers) below the shared limit. Watch `anthropic-ratelimit-requests-remaining` to slow down before you reach it. See [Design your compliance integration](https://platform.claude.com/docs/en/manage-claude/compliance-integration-patterns#choose-a-feed-consumption-pattern) for choosing between window-polling and cursor-driven ingestion.
 
@@ -637,7 +725,10 @@ A 500 without the `x-should-retry: false` header is transient. Retry it with exp
 
 * A small set of [local session 503s](https://platform.claude.com/docs/en/manage-claude/compliance-errors#local-sessions-temporarily-unavailable). They depend on an organization’s settings or encryption key rather than on load.
 * A 503 whose `error.details.error_code` is `deletion_not_run` and that carries `x-should-retry: false`. See [Delete not run](https://platform.claude.com/docs/en/manage-claude/compliance-errors#delete-not-run).
+* A 503 whose code is `organization_data_location_unknown`. See [Delete not run](https://platform.claude.com/docs/en/manage-claude/compliance-errors#delete-not-run).
 * A Security posture 503, which can keep recurring for one organization. See [Security posture errors](https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/results-reference#handle-errors).
+
+On the project and file deletes for the new projects experience, a 503 with no error code means that the delete might have run in part or in full. Retry it as you would after a timeout. See [Delete a project or file in the new projects experience](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#delete-a-project-or-file-in-the-new-projects-experience).
 
 See [Claude API errors](https://platform.claude.com/docs/en/api/errors) for the platform-wide retry semantics.
 
@@ -683,9 +774,25 @@ For service-wide incidents, check [status.anthropic.com](https://status.anthropi
 The delete was not run, and nothing was deleted.
 ```
 
-**Cause:** `DELETE /v1/compliance/apps/projects/{project_id}` was called on a project in the [new projects experience](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#the-new-projects-experience), or `DELETE /v1/compliance/apps/chats/files/{claude_file_id}` was called on one of its files. These endpoints cannot delete them.
+**Cause:** One of these deletes could not run:
 
-**Fix:** Do not retry. The response carries `x-should-retry: false`, and a retry returns the same response. If you need the content deleted, contact your Anthropic representative.
+* `DELETE /v1/compliance/apps/projects/{project_id}` on a project in the [new projects experience](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#the-new-projects-experience)
+* `DELETE /v1/compliance/apps/chats/files/{claude_file_id}` on one of its files
+
+This request deleted nothing. But an earlier request for the same project might have deleted some of its sessions.
+
+These endpoints can also return a 503 with the error code `organization_data_location_unknown` and this body:
+
+```text wrap
+Anthropic cannot establish where an organization's data is stored, so nothing was deleted.
+```
+
+**Fix:** Check the `x-should-retry` response header:
+
+* If it is `true`, retry with exponential backoff. The condition can last for a while.
+* If it is `false`, do not retry, because a retry returns the same response. The header is always `false` for `organization_data_location_unknown`.
+
+An earlier call might already have deleted the project. To check, see [Delete a project or file in the new projects experience](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#delete-a-project-or-file-in-the-new-projects-experience). If you still need the content deleted, contact your Anthropic representative and include the `request-id` response header.
 
 ## Next steps
 

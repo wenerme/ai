@@ -134,9 +134,9 @@ If the working directory of a `claude -p` or Agent SDK session is deleted mid-se
 
 ### If a sandboxed command can't find your credentials
 
-With the [Bash sandbox](https://code.claude.com/docs/en/sandboxing.md) on, commands such as `aws` or an SSH-signed `git commit` can fail in a `claude -p` run. In Claude Code v2.1.341 or later, the sandbox [hides common credential locations by default](https://code.claude.com/docs/en/sandboxing.md#credentials-hidden-by-default). If [retrying the command outside the sandbox](https://code.claude.com/docs/en/sandboxing.md#the-unsandboxed-retry-escape-hatch) needs approval and nobody is there to give it, the retry is denied.
+With the [Bash sandbox](https://code.claude.com/docs/en/sandboxing.md) on, commands such as `aws` or an SSH-signed `git commit` can fail in a `claude -p` run. In Claude Code v2.1.341 or later, the sandbox [hides common credential locations by default](https://code.claude.com/docs/en/sandbox-reference.md#credentials-hidden-by-default). If [retrying the command outside the sandbox](https://code.claude.com/docs/en/sandbox-setup.md#the-unsandboxed-retry-escape-hatch) needs approval and nobody is there to give it, the retry is denied.
 
-To let any sandboxed command read a location such as `~/.aws`, add it to [`sandbox.filesystem.allowRead`](https://code.claude.com/docs/en/settings-reference#sandbox-filesystem-allowread) in `~/.claude/settings.json` on the machine that runs the script. Some tools need a different entry, and your organization can lock this setting. See [A command says you aren't logged in](https://code.claude.com/docs/en/sandboxing.md#a-command-says-you-aren’t-logged-in).
+To give the command access to your credentials, follow [A command says you aren't logged in](https://code.claude.com/docs/en/sandbox-troubleshooting.md#a-command-says-you-arent-logged-in) on the machine that runs the script.
 
 ## Examples
 
@@ -384,14 +384,14 @@ With `--output-format stream-json`, denials appear as `permission_denied` system
 
 ### Create a commit
 
-This example reviews staged changes and creates a commit with an appropriate message:
+This example commits your staged changes with only a `git commit` rule in the `--allowedTools` flag, because Claude can run the [read-only command](https://code.claude.com/docs/en/permissions.md#read-only-commands) `git diff --staged` without one:
 
 ```bash theme={null}
 claude -p "Look at my staged changes and create an appropriate commit" \
-  --allowedTools "Bash(git diff *),Bash(git log *),Bash(git status *),Bash(git commit *)"
+  --allowedTools "Bash(git commit *)"
 ```
 
-The `--allowedTools` flag uses [permission rule syntax](https://code.claude.com/docs/en/settings-reference.md#permission-rule-syntax). With the trailing ` *`, `Bash(git diff *)` matches `git diff` with or without arguments. The space before `*` is important: without it, `Bash(git diff*)` would also match `git diff-index`.
+The `--allowedTools` flag uses [permission rule syntax](https://code.claude.com/docs/en/settings-reference.md#permission-rule-syntax). With the trailing ` *`, `Bash(git commit *)` matches `git commit` with or without arguments. The space before `*` is important: without it, `Bash(git commit*)` would also match `git commit-tree`.
 
 > [!NOTE]
 >

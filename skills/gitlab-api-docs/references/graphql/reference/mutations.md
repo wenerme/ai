@@ -3979,8 +3979,6 @@ Update a squash option for a branch rule.
 
 Bulk set custom risk scores for vulnerability findings using individual UUID entries.
 This operation is best-effort: valid updates are applied even if some fail.
-Returns a resource not available error when the
-`vulnerability_finding_set_custom_risk_scores_api` feature flag is disabled.
 
 **Input type:** `BulkSetVulnerabilityFindingsCustomRiskScoresInput`
 

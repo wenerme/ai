@@ -9,7 +9,7 @@ Reference for the GitLab MCP server work item tools.
 > To provide feedback on this feature, leave a comment on [issue 630189](https://gitlab.com/gitlab-org/gitlab/-/issues/630189).
 
 These tools are part of the `work_items` [toolset](mcp_server.md#select-tool-groups-toolsets).
-Use them to create, update, read, list, and link work items, and list work item types and saved views.
+Use them to create, update, read, list, and link work items, list work item types, and list and create saved views.
 
 For a list of all tools, see [GitLab MCP server tools](mcp_server_tools.md).
 
@@ -183,6 +183,33 @@ Example:
 
 > List the saved views in group `gitlab-org`
 
+## `save_work_item_saved_view`
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/269309) in GitLab 19.7.
+
+Creates a work item saved view in a project or group.
+A saved view stores the filters, sort, and layout of the work items list.
+Provide exactly one of `url`, `group_id`, or `project_id`.
+The response includes the numeric `id` of the saved view.
+To get the work items in the saved view, pass its `id` to [`get_saved_view_work_items`](#get_saved_view_work_items).
+Creating a saved view also subscribes you to it.
+If you are at the subscribed view limit for the namespace, the last view in your subscribed list in that namespace is unsubscribed.
+
+| Parameter          | Type    | Required | Description |
+|--------------------|---------|----------|-------------|
+| `url`              | string  | No       | URL for the project or group. |
+| `group_id`         | string  | No       | ID or path of the group. |
+| `project_id`       | string  | No       | ID or path of the project. |
+| `name`             | string  | Yes      | Name of the saved view. |
+| `description`      | string  | No       | Description of the saved view. |
+| `display_settings` | object  | No       | Display settings, for example `{"viewMode": "board"}`. Supported keys are `viewMode` (`list`, `board`, or `table`), `hiddenMetadataKeys`, `showEmptyGroups`, and `groupSort` (`asc` or `desc`). |
+| `sort`             | string  | No       | Sort order for the work items. Default is `CREATED_DESC`. |
+| `is_private`       | boolean | No       | If `true`, only you can see the saved view. Default is `true`. |
+
+Example:
+
+> Create a saved view in group `gitlab-org` called "Board view" that shows work items on a board
+
 ## `save_work_item`
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/605852) in GitLab 19.4.
@@ -190,11 +217,17 @@ Example:
 - `description_edits` parameter [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/635910) in GitLab 19.6.
 - `clear_milestone` parameter [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/636109) in GitLab 19.7.
 - `clear_weight` [changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279211) to return an error when used with `weight` in GitLab 19.7.
+- [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/642455) to report success when a write
+  succeeds but the result cannot be read in GitLab 19.7.
 
 Creates or updates a GitLab work item, such as an issue, task, or epic. Omit `work_item_iid`
 to create a new work item. Provide `work_item_iid` or a work item URL to update an existing
 one. Send only the fields you intend to set, and omit the rest. The tool names
 `create_work_item` and `update_work_item` are aliases for this tool.
+
+If a fine-grained token can create or update a work item but cannot read the result,
+the tool reports success and lists the missing read permissions.
+Do not repeat a successful create call because it creates another work item.
 
 | Parameter          | Type              | Required | Description |
 |--------------------|-------------------|----------|-------------|

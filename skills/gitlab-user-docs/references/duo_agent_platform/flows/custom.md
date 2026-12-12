@@ -235,12 +235,12 @@ To turn on a flow for all projects in a top-level group:
 1. In the left sidebar, select **AI** > **Flows**.
 1. Select the flow you want to turn on.
 1. In the upper-right corner, select **Enable for all projects**.
+1. Optional. In the  field, enter what the flow should do each time it runs.
+   For more information, see [add instructions](../automations/_index.md#add-instructions).
 1. Under **Conditions**, review the [events](../automations/_index.md#event-types) that trigger the flow.
    By default, the flow runs on **Mention**, **Assign**, and **Assign reviewer**.
    - To add an event, select **Add condition** > **On an event**.
    - To change or remove an event, select the edit or delete icon next to it.
-1. Optional. To tell the flow what to do for an event, edit the event, then enter text in the **Instructions** field.
-   For more information, see [Add instructions](../automations/_index.md#add-instructions).
 1. Select **Enable for all projects**.
 
    If the flow is already turned on in one or more projects in the group,
@@ -272,12 +272,12 @@ To turn on a flow:
    You can select up to 100 projects.
    You can turn on a flow for multiple projects up to 10 times per minute.
 
+1. Optional. In the  field, enter what the flow should do each time it runs.
+   For more information, see [add instructions](../automations/_index.md#add-instructions).
 1. Under **Conditions**, review the [events](../automations/_index.md#event-types) that trigger the flow.
    By default, the flow runs on **Mention**, **Assign**, and **Assign reviewer**.
    - To add an event, select **Add condition** > **On an event**.
    - To change or remove an event, select the edit or delete icon next to it.
-1. Optional. For an event, in the **Instructions** field, enter text that tells the flow what to do.
-   For more information, see [Add instructions](../automations/_index.md#add-instructions).
 1. Select **Enable**.
 
 The flow appears in the group and project **AI** > **Flows** pages.

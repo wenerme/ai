@@ -1803,7 +1803,7 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
                             Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-                        - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+                        - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
                           `javascript_exec`'s config overrides.
 
@@ -3284,7 +3284,7 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
                         When true, guarantees schema validation on tool names and inputs
 
-                    - `BetaToolSearchToolBm25_20251119 object`
+                    - `BetaToolSearchToolBM25_20251119 object`
 
                       - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -4150,7 +4150,7 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
   - `BetaAdvisorTool20260301 object`
 
-  - `BetaToolSearchToolBm25_20251119 object`
+  - `BetaToolSearchToolBM25_20251119 object`
 
   - `BetaToolSearchToolRegex20251119 object`
 
@@ -4239,6 +4239,10 @@ Each code below is the value of `error.details.error_code` in the response body.
 - `document_text_limit_exceeded` (HTTP status 400)
 
   The request's PDFs hold too much text, or its cited documents and web search results could be split into too many sentences. Send less text.
+
+- `mcp_server_name_invalid` (HTTP status 400)
+
+  The model does not accept the name of an MCP server that the request names, in `mcp_servers` or in an `mcp_tool_use` block. Rename the server everywhere the request names it, then retry.
 
 - `media_processing_failed` (HTTP status 400)
 

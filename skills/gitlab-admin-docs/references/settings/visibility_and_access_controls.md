@@ -388,3 +388,6 @@ To change access to the MCP server for your instance:
 1. Select **Save changes**.
 
 When you turn off this setting, the MCP API rejects all requests.
+
+For an overview of administering the GitLab MCP server, see
+[set up the GitLab MCP server for your organization](../../user/model_context_protocol/mcp_server.md#set-up-the-gitlab-mcp-server-for-your-organization).

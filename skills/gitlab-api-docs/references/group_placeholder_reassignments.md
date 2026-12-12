@@ -62,6 +62,7 @@ Supported attributes:
 | Attribute | Type              | Required | Description |
 | --------- | ----------------- | -------- | ----------- |
 | `id`      | integer or string | yes      | ID of the group or [URL-encoded path](rest/_index.md#namespaced-paths) of the group. |
+| `file`    | file              | yes      | CSV file that contains the reassignments. The file must have a `.csv` extension. |
 
 Example request:
 
