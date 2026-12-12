@@ -5,7 +5,7 @@ description: "Browse Eden AI model IDs, capabilities, context windows, and prici
 
 # [Eden AI logo]Eden AI
 
-Access 264 Eden AI models through Mastra's model router. Authentication is handled automatically using the `EDENAI_API_KEY` environment variable.
+Access 262 Eden AI models through Mastra's model router. Authentication is handled automatically using the `EDENAI_API_KEY` environment variable.
 
 Learn more in the [Eden AI documentation](https://docs.edenai.co).
 
@@ -1378,7 +1378,7 @@ for await (const chunk of stream.textStream) {
     "videoInput": false,
     "toolUsage": true,
     "reasoning": true,
-    "contextWindow": 400000,
+    "contextWindow": 272000,
     "maxOutput": 272000,
     "inputCost": 15,
     "outputCost": 120
@@ -1734,7 +1734,7 @@ for await (const chunk of stream.textStream) {
   {
     "model": "edenai/gpt-6.3-astra",
     "imageInput": true,
-    "audioInput": false,
+    "audioInput": true,
     "videoInput": false,
     "toolUsage": true,
     "reasoning": true,
@@ -2316,8 +2316,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 524288,
-    "inputCost": 0.075,
-    "outputCost": 0.3
+    "inputCost": 0.135,
+    "outputCost": 0.54
   },
   {
     "model": "edenai/minimax-m4",
@@ -2702,30 +2702,6 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 10000,
     "inputCost": 0.8,
     "outputCost": 3.2
-  },
-  {
-    "model": "edenai/o3",
-    "imageInput": true,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 200000,
-    "maxOutput": 100000,
-    "inputCost": 2,
-    "outputCost": 8
-  },
-  {
-    "model": "edenai/o3-pro",
-    "imageInput": true,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 200000,
-    "maxOutput": 100000,
-    "inputCost": 20,
-    "outputCost": 80
   },
   {
     "model": "edenai/palmyra-vision-7b",

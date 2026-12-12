@@ -290,6 +290,12 @@ Files blocked by this rule are listed below. For a complete list of criteria, re
   - `/config/server_ed25519_sk`
   - `id_ed25519_sk`
   - `.id_ed25519_sk`
+- Private MLDSA44_ED25519 SSH keys:
+  - `/ssh/id_mldsa44_ed25519`
+  - `/.ssh/personal_mldsa44_ed25519`
+  - `/config/server_mldsa44_ed25519`
+  - `id_mldsa44_ed25519`
+  - `.id_mldsa44_ed25519`
 - Any files ending with these suffixes:
   - `*.pem`
   - `*.key`

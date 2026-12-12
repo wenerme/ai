@@ -49,6 +49,7 @@ Prerequisites:
   - RSA
   - ECDSA
   - ECDSA_SK
+  - MLDSA44_ED25519
 
 To configure Git to use your key:
 

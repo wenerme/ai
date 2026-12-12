@@ -101,6 +101,7 @@ Example response:
   "ed25519_key_restriction": 0,
   "ecdsa_sk_key_restriction": 0,
   "ed25519_sk_key_restriction": 0,
+  "mldsa44_ed25519_key_restriction": 0,
   "first_day_of_week": 0,
   "enforce_terms": true,
   "terms": "Hello world!",
@@ -325,6 +326,7 @@ Example response:
   "ed25519_key_restriction": 0,
   "ecdsa_sk_key_restriction": 0,
   "ed25519_sk_key_restriction": 0,
+  "mldsa44_ed25519_key_restriction": 0,
   "first_day_of_week": 0,
   "enforce_terms": true,
   "terms": "Hello world!",
@@ -832,6 +834,7 @@ to configure other related settings. These requirements are in the `Required` co
 | `mirror_capacity_threshold`              | integer          | no                                   | Minimum capacity to be available before scheduling more mirrors preemptively. Premium and Ultimate only. |
 | `mirror_max_capacity`                    | integer          | no                                   | Maximum number of mirrors that can be synchronizing at the same time. Premium and Ultimate only. |
 | `mirror_max_delay`                       | integer          | no                                   | Maximum time (in minutes) between updates that a mirror can have when scheduled to synchronize. Premium and Ultimate only. |
+| `mldsa44_ed25519_key_restriction`        | integer          | no                                   | The minimum allowed size (in bits) of an uploaded MLDSA44_ED25519 key. Default is `0` (no restriction). `-1` disables MLDSA44_ED25519 keys. Not available in FIPS mode. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/605614) in GitLab 19.7. |
 | `ml_experiment_tracking_run_retention_days` | integer      | no                                   | Number of days to keep model experiment runs that no model version uses, and experiments that have no runs left. Deletion starts no earlier than one period after retention is turned on. `0` keeps all runs and experiments. Maximum: `36500`. Default: `0`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/270962) in GitLab 19.7. |
 | `maven_package_requests_forwarding`      | boolean          | no                                   | Use repo.maven.apache.org as a default remote repository when the package is not found in the GitLab package registry for Maven. Premium and Ultimate only. |
 | `notes_create_limit`                     | integer          | no                                   | Maximum number of note creation requests every minute for each user. Default: `300`. Set to `0` to disable the rate limit. See [Content creation rate limits](../rate_limits/content_creation.md#note-creation). |

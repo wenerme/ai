@@ -1948,18 +1948,18 @@
   "openai-api/admin.md": {
     "url": "https://developers.openai.com/api/reference/resources/admin/index.md",
     "skill": "openai-api",
-    "etag": "W/\"7d80a0b26259f38e47da94ae4e373412\"",
-    "lastModified": "Sat, 12 Dec 2026 03:19:40 GMT",
-    "size": 900155,
-    "updatedAt": "2026-12-12T03:19:40.698Z"
+    "etag": "W/\"0873c3db0b6588b15fd8049690e39fdd\"",
+    "lastModified": "Sat, 12 Dec 2026 07:22:01 GMT",
+    "size": 901599,
+    "updatedAt": "2026-12-12T14:41:28.374Z"
   },
   "openai-api/admin/organization.md": {
     "url": "https://developers.openai.com/api/reference/resources/admin/subresources/organization/index.md",
     "skill": "openai-api",
-    "etag": "W/\"c2a08b532b6b1d288008c0def6d1d7e4\"",
-    "lastModified": "Sat, 12 Dec 2026 03:19:40 GMT",
-    "size": 900146,
-    "updatedAt": "2026-12-12T03:19:40.988Z"
+    "etag": "W/\"3cf546459502e68f7adac206d3315107\"",
+    "lastModified": "Sat, 12 Dec 2026 07:22:01 GMT",
+    "size": 901590,
+    "updatedAt": "2026-12-12T14:41:28.608Z"
   },
   "openai-api/admin/organization/get_api_key_settings.md": {
     "url": "https://developers.openai.com/api/reference/resources/admin/subresources/organization/methods/get_api_key_settings/index.md",
@@ -2516,10 +2516,10 @@
   "openai-api/admin/organization/projects.md": {
     "url": "https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/projects/index.md",
     "skill": "openai-api",
-    "etag": "W/\"b2f2bcec85b9cd9ce602032b60b5b3ce\"",
-    "lastModified": "Sat, 12 Dec 2026 03:19:57 GMT",
-    "size": 202116,
-    "updatedAt": "2026-12-12T03:19:57.490Z"
+    "etag": "W/\"faa5430a5b136df86c324e59c037763a\"",
+    "lastModified": "Sat, 12 Dec 2026 06:47:55 GMT",
+    "size": 203155,
+    "updatedAt": "2026-12-12T14:41:44.122Z"
   },
   "openai-api/admin/organization/projects/archive.md": {
     "url": "https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/projects/methods/archive/index.md",
@@ -3108,26 +3108,26 @@
   "openai-api/admin/organization/projects/text_watermarking.md": {
     "url": "https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/projects/subresources/text_watermarking/index.md",
     "skill": "openai-api",
-    "etag": "W/\"e55e00855d79ae1e85b5eb54965aa2fa\"",
-    "lastModified": "Sat, 12 Dec 2026 03:20:14 GMT",
-    "size": 3197,
-    "updatedAt": "2026-12-12T03:20:14.954Z"
+    "etag": "W/\"4c8cdde4c158d7f10f716bd324a2daa8\"",
+    "lastModified": "Sat, 12 Dec 2026 14:42:00 GMT",
+    "size": 4236,
+    "updatedAt": "2026-12-12T14:42:00.525Z"
   },
   "openai-api/admin/organization/projects/text_watermarking/retrieve.md": {
     "url": "https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/projects/subresources/text_watermarking/methods/retrieve/index.md",
     "skill": "openai-api",
-    "etag": "W/\"c094e0c867898d4e2eef04e1636cf25b\"",
-    "lastModified": "Sat, 12 Dec 2026 03:20:15 GMT",
-    "size": 1063,
-    "updatedAt": "2026-12-12T03:20:15.227Z"
+    "etag": "W/\"7b800beb22a02979c8c1829d39a2fa4d\"",
+    "lastModified": "Sat, 12 Dec 2026 14:42:00 GMT",
+    "size": 1288,
+    "updatedAt": "2026-12-12T14:42:00.815Z"
   },
   "openai-api/admin/organization/projects/text_watermarking/update.md": {
     "url": "https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/projects/subresources/text_watermarking/methods/update/index.md",
     "skill": "openai-api",
-    "etag": "W/\"e3ee2b17105757787766fd62dc4bc8e0\"",
-    "lastModified": "Sat, 12 Dec 2026 03:20:15 GMT",
-    "size": 1709,
-    "updatedAt": "2026-12-12T03:20:15.502Z"
+    "etag": "W/\"94a9b68a4cfddc7635577eb81a1fe928\"",
+    "lastModified": "Sat, 12 Dec 2026 14:42:01 GMT",
+    "size": 2523,
+    "updatedAt": "2026-12-12T14:42:01.055Z"
   },
   "openai-api/admin/organization/projects/users.md": {
     "url": "https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/projects/subresources/users/index.md",
@@ -3372,10 +3372,10 @@
   "openai-api/admin/organization/text_watermarking.md": {
     "url": "https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/text_watermarking/index.md",
     "skill": "openai-api",
-    "etag": "W/\"f79ff8362f7cf3ac8d005d738284854f\"",
-    "lastModified": "Sat, 12 Dec 2026 03:20:22 GMT",
-    "size": 2318,
-    "updatedAt": "2026-12-12T03:20:22.650Z"
+    "etag": "W/\"083e9212855ddba7eafcbf2becf807f9\"",
+    "lastModified": "Sat, 12 Dec 2026 04:14:17 GMT",
+    "size": 2723,
+    "updatedAt": "2026-12-12T14:42:07.992Z"
   },
   "openai-api/admin/organization/text_watermarking/retrieve.md": {
     "url": "https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/text_watermarking/methods/retrieve/index.md",
@@ -3388,10 +3388,10 @@
   "openai-api/admin/organization/text_watermarking/update.md": {
     "url": "https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/text_watermarking/methods/update/index.md",
     "skill": "openai-api",
-    "etag": "W/\"5a71b5613a68131534c6683e9620690a\"",
-    "lastModified": "Sat, 12 Dec 2026 03:20:23 GMT",
-    "size": 1150,
-    "updatedAt": "2026-12-12T03:20:23.203Z"
+    "etag": "W/\"cce9899419b30c73da42f5e8211983ee\"",
+    "lastModified": "Sat, 12 Dec 2026 14:42:08 GMT",
+    "size": 1555,
+    "updatedAt": "2026-12-12T14:42:08.438Z"
   },
   "openai-api/admin/organization/usage.md": {
     "url": "https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/usage/index.md",

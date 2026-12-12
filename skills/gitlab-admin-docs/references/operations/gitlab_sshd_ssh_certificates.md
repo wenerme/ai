@@ -190,6 +190,7 @@ To add a trusted CA key:
 
 1. Generate a CA key pair, as described in [configure trusted CA keys](#configure-trusted-ca-keys).
    You don't need to copy the public key to the GitLab server.
+   You can't use an `ssh-mldsa44-ed25519` key as a CA key.
 1. In the upper-right corner, select **Admin**.
 1. In the left sidebar, select **Access** > **Certificate authorities**.
 1. Select **Add certificate authority**.

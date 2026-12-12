@@ -111966,6 +111966,8 @@ components:
           type: string
         mirror_available:
           type: string
+        mldsa44_ed25519_key_restriction:
+          type: string
         ml_experiment_tracking_run_retention_days:
           type: string
         notify_on_unknown_sign_in:
@@ -137112,6 +137114,16 @@ components:
           description: Minimum allowed size of uploaded ED25519_SK keys, in bits (key
             length for RSA and DSA, curve size for the others). A value of -1 disables
             all ED25519_SK keys. Default is `0` (no restriction).
+          nullable: true
+        mldsa44_ed25519_key_restriction:
+          type: integer
+          enum:
+          - 0
+          - 512
+          - -1
+          description: Minimum allowed size of uploaded MLDSA44_ED25519 keys, in bits
+            (key length for RSA and DSA, curve size for the others). A value of -1
+            disables all MLDSA44_ED25519 keys. Default is `0` (no restriction).
           nullable: true
         allow_account_deletion:
           type: string

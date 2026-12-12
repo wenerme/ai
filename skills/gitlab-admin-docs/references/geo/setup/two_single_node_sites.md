@@ -44,7 +44,10 @@ Prerequisites:
 >
 > Either apply the settings mentioned below directly to the GitLab container's `/etc/gitlab/gitlab.rb` file, or add them to the `GITLAB_OMNIBUS_CONFIG` environment variable in its [Docker Compose](../../../install/docker/installation.md#install-gitlab-by-using-docker-compose) file.
 >
-> When using [Docker Compose](../../../install/docker/installation.md#install-gitlab-by-using-docker-compose), use `docker-compose -f <docker-compose-file-name>.yml up` instead of `gitlab-ctl reconfigure` to apply configuration changes.
+> If you add the settings to `GITLAB_OMNIBUS_CONFIG`, use `docker compose -f <docker-compose-file-name>.yml up -d` instead of `gitlab-ctl reconfigure` to apply configuration changes.
+> Docker Compose recreates the container when the file changes, and GitLab reconfigures itself when the container starts.
+> If you edit `/etc/gitlab/gitlab.rb` instead, apply the changes with
+> `docker exec -it <container_name> gitlab-ctl reconfigure`.
 
 1. SSH into your GitLab primary site and sign in as root:
 

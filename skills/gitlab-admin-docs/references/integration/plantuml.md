@@ -368,8 +368,6 @@ SSL termination.
 1. Configure the `docker-compose.yml` file:
 
    ```yaml
-   version: '3.8'
-
    services:
      plantuml:
        image: plantuml/plantuml-server:tomcat
@@ -395,7 +393,12 @@ SSL termination.
        driver: bridge
    ```
 
-1. Start your PlantUML server with `docker-compose up`.
+1. Start your PlantUML server:
+
+   ```shell
+   docker compose up -d
+   ```
+
 1. [Enable PlantUML integration](#enable-plantuml-integration) with the URL
    `https://your-server:8443`.
 
