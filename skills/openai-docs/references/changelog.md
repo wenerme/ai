@@ -32,7 +32,7 @@ Feature · Model: gpt-6.3-astra · API: v1/responses
 
 Feature · Model: gpt-6.3-astra-healthcare · Model: gpt-6.1-terra-healthcare · Model: gpt-6-luna-healthcare · API: v1/responses
 
-Eligible customers can now use [Healthcare model configurations](https://developers.openai.com/api/docs/pricing#healthcare-model-configurations) for GPT-6.3 Astra, GPT-6.1 Terra, and GPT-6 Luna in the Responses API. When these models use [web search](https://developers.openai.com/api/docs/guides/tools-web-search), they search a dedicated index of medical sources.
+[Eligible customers](https://help.openai.com/en/articles/20001656-healthcare-model-configurations-in-the-openai-api) can now use [Healthcare model configurations](https://developers.openai.com/api/docs/pricing#healthcare-model-configurations) for GPT-6.3 Astra, GPT-6.1 Terra, and GPT-6 Luna in the Responses API. When these models use [web search](https://developers.openai.com/api/docs/guides/tools-web-search), they search a dedicated index of medical sources.
 
 ### Dec 11
 
