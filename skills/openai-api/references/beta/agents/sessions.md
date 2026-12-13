@@ -826,7 +826,7 @@ Content type: `application/json`
 
     `format: int64`, `minimum: 1`, `maximum: 43200`
 
-- `input: optional string or array of SessionMessageParamUser { content, role, type }  or SessionMessageParamDeveloper { content, role, type }  or SessionMessageParamAssistant { content, role, phase, type }  or 2 more or null`
+- `input: optional string or array of unknown or null`
 
   Initial input to submit when the session is created. A string is shorthand for a single user message. Required when `environment.type` is `none`, or when `stream` is `true` for an environment that is not `self_hosted`; optional for self-hosted and non-streaming execution environments.
 

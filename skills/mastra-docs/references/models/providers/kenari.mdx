@@ -5,7 +5,7 @@ description: "Browse Kenari model IDs, capabilities, context windows, and pricin
 
 # [Kenari logo]Kenari
 
-Access 77 Kenari models through Mastra's model router. Authentication is handled automatically using the `KENARI_API_KEY` environment variable.
+Access 78 Kenari models through Mastra's model router. Authentication is handled automatically using the `KENARI_API_KEY` environment variable.
 
 Learn more in the [Kenari documentation](https://kenari.id/docs).
 
@@ -374,6 +374,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 128000,
     "inputCost": 2.22,
     "outputCost": 11.11
+  },
+  {
+    "model": "kenari/gpt-6-3-astra",
+    "imageInput": true,
+    "audioInput": true,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1050000,
+    "maxOutput": 128000,
+    "inputCost": 7.78,
+    "outputCost": 38.89
   },
   {
     "model": "kenari/gpt-6-astra",

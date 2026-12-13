@@ -139,7 +139,7 @@ const AuthorSchema = defineEntity({
   name: 'Author',
   schema: 'main',
   properties: {
-    id: p.number().primary(),
+    id: p.integer().primary(),
     name: p.string(),
   },
 });
@@ -152,7 +152,7 @@ const UserProfileSchema = defineEntity({
   name: 'UserProfile',
   schema: 'users_db',
   properties: {
-    id: p.number().primary(),
+    id: p.integer().primary(),
     username: p.string(),
   },
 });
@@ -173,7 +173,7 @@ export const Author = defineEntity({
   name: 'Author',
   schema: 'main',
   properties: {
-    id: p.number().primary(),
+    id: p.integer().primary(),
     name: p.string(),
   },
 });
@@ -183,7 +183,7 @@ export const UserProfile = defineEntity({
   name: 'UserProfile',
   schema: 'users_db',
   properties: {
-    id: p.number().primary(),
+    id: p.integer().primary(),
     username: p.string(),
   },
 });

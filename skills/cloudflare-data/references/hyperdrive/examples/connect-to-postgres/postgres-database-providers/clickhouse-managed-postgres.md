@@ -61,7 +61,15 @@ Cloudflare CLI
      --name clickhouse-postgres-ca
    ```
 
-2. Copy the certificate `id` from the JSON response. Create a Hyperdrive configuration using that ID and your database connection details:
+2. Copy the certificate `id` from the JSON response, and enable the certificate for Hyperdrive:
+
+   ```sh
+   cf hyperdrive mtls bind \
+     --mtls-certificate-id '<CA_CERTIFICATE_ID>' \
+     --enabled
+   ```
+
+3. Create a Hyperdrive configuration using the certificate ID and your database connection details:
 
    ```sh
    cf hyperdrive create \
@@ -77,7 +85,7 @@ Cloudflare CLI
    ```
 
    Replace each placeholder with your values. Use the direct endpoint port, which defaults to `5432`. Keep the password and command output private.
-3. Copy the Hyperdrive configuration `id` from the output, and turn off query caching on the new configuration:
+4. Copy the Hyperdrive configuration `id` from the output, and turn off query caching on the new configuration:
 
    ```sh
    cf hyperdrive edit <HYPERDRIVE_ID> --caching-disabled
@@ -101,7 +109,21 @@ Wrangler
    pnpm wrangler cert upload certificate-authority --ca-cert postgres-ca.pem --name clickhouse-postgres-ca
    ```
 
-2. Copy the certificate ID from the command output. Create a Hyperdrive configuration using that ID and your database connection details:npmyarnpnpm
+2. Copy the certificate ID from the command output, and enable the certificate for Hyperdrive. Wrangler does not have a command for this step, so run it with the [Cloudflare CLI ( `cf`)](https://developers.cloudflare.com/cf/):npmyarnpnpm
+
+   ```
+   npx cf hyperdrive mtls bind --mtls-certificate-id '<CA_CERTIFICATE_ID>' --enabled
+   ```
+
+   ```
+   yarn cf hyperdrive mtls bind --mtls-certificate-id '<CA_CERTIFICATE_ID>' --enabled
+   ```
+
+   ```
+   pnpm cf hyperdrive mtls bind --mtls-certificate-id '<CA_CERTIFICATE_ID>' --enabled
+   ```
+
+3. Create a Hyperdrive configuration using the certificate ID and your database connection details:npmyarnpnpm
 
    ```
    npx wrangler hyperdrive create clickhouse-postgres --origin-host '<HOSTNAME>' --origin-port '<PORT>' --database '<DATABASE_NAME>' --origin-scheme postgres --origin-user '<USERNAME>' --origin-password '<PASSWORD>' --ca-certificate-id '<CA_CERTIFICATE_ID>' --sslmode verify-full --caching-disabled
@@ -116,7 +138,7 @@ Wrangler
    ```
 
    Replace each placeholder with your values. Use the direct endpoint port, which defaults to `5432`. Keep the password and command output private.
-3. Copy the Hyperdrive configuration ID from the output. Use this ID for the Worker binding in the next section.
+4. Copy the Hyperdrive configuration ID from the output. Use this ID for the Worker binding in the next section.
 
 The `verify-full` mode validates the certificate and database hostname. Hyperdrive checks the connection when you create the configuration. For certificate configuration details, refer to [SSL/TLS certificates](https://developers.cloudflare.com/hyperdrive/configuration/tls-ssl-certificates-for-hyperdrive/).
 
@@ -186,7 +208,7 @@ worker: {
 	entrypoint,
 	// Dates on or after 2026-08-04 enable nodejs_compat by default
 	// Set this to today's date
-	compatibilityDate: "2026-12-08",
+	compatibilityDate: "2026-12-13",
 	env: {
 		HYPERDRIVE: bindings.hyperdrive({
 			id: "<YOUR_HYPERDRIVE_ID>",
@@ -205,7 +227,7 @@ Wrangler
 		"nodejs_compat"
 	],
 	// Set this to today's date
-	"compatibility_date": "2026-12-08",
+	"compatibility_date": "2026-12-13",
 	"hyperdrive": [
 		{
 			"binding": "HYPERDRIVE",
@@ -218,7 +240,7 @@ Wrangler
 ```toml
 compatibility_flags = [ "nodejs_compat" ]
 # Set this to today's date
-compatibility_date = "2026-12-08"
+compatibility_date = "2026-12-13"
 
 [[hyperdrive]]
 binding = "HYPERDRIVE"
@@ -280,5 +302,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/hyperdrive/examples/connect-to-postgres/postgres-database-providers/clickhouse-managed-postgres/#page","headline":"ClickHouse Managed Postgres","description":"Connect Hyperdrive to ClickHouse Managed Postgres using a direct PostgreSQL connection and verified TLS.","url":"https://developers.cloudflare.com/hyperdrive/examples/connect-to-postgres/postgres-database-providers/clickhouse-managed-postgres/","inLanguage":"en","image":"https://developers.cloudflare.com/hyperdrive/examples/connect-to-postgres/postgres-database-providers/clickhouse-managed-postgres/og.png?v=6e07e2fd2b363ca6","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/hyperdrive/examples/connect-to-postgres/postgres-database-providers/clickhouse-managed-postgres/#page","headline":"ClickHouse Managed Postgres","description":"Connect Hyperdrive to ClickHouse Managed Postgres using a direct PostgreSQL connection and verified TLS.","url":"https://developers.cloudflare.com/hyperdrive/examples/connect-to-postgres/postgres-database-providers/clickhouse-managed-postgres/","inLanguage":"en","image":"https://developers.cloudflare.com/hyperdrive/examples/connect-to-postgres/postgres-database-providers/clickhouse-managed-postgres/og.png?v=6e07e2fd2b363ca6","dateModified":"2026-12-12","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

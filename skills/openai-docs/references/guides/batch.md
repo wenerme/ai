@@ -2,7 +2,7 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-Learn how to use OpenAI's Batch API to send asynchronous groups of requests with 50% lower costs, a queued-token limit separate from per-minute limits, and a clear 24-hour turnaround time. The service is ideal for processing jobs that don't require immediate responses. You can also [explore the API reference directly here](https://developers.openai.com/api/reference/resources/batches).
+Learn how to use OpenAI's Batch API to send asynchronous groups of requests with 50% lower costs, a queued-token limit separate from per-minute limits, and a 24-hour completion window. The service is ideal for processing jobs that don't require immediate responses. You can also [explore the API reference directly here](https://developers.openai.com/api/reference/resources/batches).
 
 ## Overview
 
@@ -18,7 +18,7 @@ Compared to using standard endpoints directly, Batch API has:
 
 1. **Better cost efficiency:** 50% cost discount compared to synchronous APIs
 2. **Higher rate limits:** [Substantially more headroom](https://platform.openai.com/settings/organization/limits) compared to the synchronous APIs
-3. **Fast completion times:** Each batch completes within 24 hours (and often more quickly)
+3. **24-hour completion window:** Batches that do not finish within the window [expire](#batch-expiration), with completed results still available
 
 ## Getting started
 
@@ -582,6 +582,8 @@ openai batches cancel \
   --batch-id batch_abc123
 ```
 
+
+After the status changes to `cancelled`, check the Batch object's `output_file_id`. If present, [retrieve the partial results](#5-retrieve-the-results). [Completed work is still billed](https://help.openai.com/en/articles/9197833-batch-api-faq). Before retrying, match results to input requests by `custom_id` and resubmit only requests that did not succeed.
 
 ### 7. Get a list of all batches
 

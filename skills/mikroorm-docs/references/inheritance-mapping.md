@@ -22,7 +22,7 @@ const PersonSchema = defineEntity({
   name: 'Person',
   abstract: true,
   properties: {
-    mapped1: p.number(),
+    mapped1: p.integer(),
     mapped2: p.string(),
     toothbrush: () => p.oneToOne(Toothbrush),
   },
@@ -32,7 +32,7 @@ export const Employee = defineEntity({
   name: 'Employee',
   extends: Person,
   properties: {
-    id: p.number().primary(),
+    id: p.integer().primary(),
     name: p.string(),
   },
 });
@@ -40,7 +40,7 @@ export const Employee = defineEntity({
 export const Toothbrush = defineEntity({
   name: 'Toothbrush',
   properties: {
-    id: p.number().primary(),
+    id: p.integer().primary(),
     // ... more fields
   },
 });
@@ -63,7 +63,7 @@ export const Person = defineEntity({
   name: 'Person',
   abstract: true,
   properties: {
-    mapped1: p.number(),
+    mapped1: p.integer(),
     mapped2: p.string(),
     toothbrush: () => p.oneToOne(Toothbrush),
   },
@@ -73,7 +73,7 @@ export const Employee = defineEntity({
   name: 'Employee',
   extends: Person,
   properties: {
-    id: p.number().primary(),
+    id: p.integer().primary(),
     name: p.string(),
   },
 });
@@ -81,7 +81,7 @@ export const Employee = defineEntity({
 export const Toothbrush = defineEntity({
   name: 'Toothbrush',
   properties: {
-    id: p.number().primary(),
+    id: p.integer().primary(),
     // ... more fields
   },
 });
@@ -555,7 +555,7 @@ const PersonSchema = defineEntity({
   abstract: true,
   inheritance: 'tpt',
   properties: {
-    id: p.number().primary(),
+    id: p.integer().primary(),
     name: p.string(),
   },
 });
@@ -572,7 +572,7 @@ export const Customer = defineEntity({
   name: 'Customer',
   extends: Person,
   properties: {
-    loyaltyPoints: p.number(),
+    loyaltyPoints: p.integer(),
   },
 });
 
@@ -590,7 +590,7 @@ export const Person = defineEntity({
   abstract: true,
   inheritance: 'tpt',
   properties: {
-    id: p.number().primary(),
+    id: p.integer().primary(),
     name: p.string(),
   },
 });
@@ -607,7 +607,7 @@ export const Customer = defineEntity({
   name: 'Customer',
   extends: Person,
   properties: {
-    loyaltyPoints: p.number(),
+    loyaltyPoints: p.integer(),
   },
 });
 ```
@@ -734,7 +734,7 @@ const PersonSchema = defineEntity({
   abstract: true,
   inheritance: 'tpt',
   properties: {
-    id: p.number().primary(),
+    id: p.integer().primary(),
     name: p.string(),
   },
 });
@@ -751,7 +751,7 @@ export const Manager = defineEntity({
   name: 'Manager',
   extends: Employee,
   properties: {
-    teamSize: p.number(),
+    teamSize: p.integer(),
   },
 });
 
@@ -769,7 +769,7 @@ export const Person = defineEntity({
   abstract: true,
   inheritance: 'tpt',
   properties: {
-    id: p.number().primary(),
+    id: p.integer().primary(),
     name: p.string(),
   },
 });
@@ -786,7 +786,7 @@ export const Manager = defineEntity({
   name: 'Manager',
   extends: Employee,
   properties: {
-    teamSize: p.number(),
+    teamSize: p.integer(),
   },
 });
 ```

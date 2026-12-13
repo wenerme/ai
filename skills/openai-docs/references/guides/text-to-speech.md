@@ -231,6 +231,16 @@ If you're using the [Realtime API](https://developers.openai.com/api/docs/guides
 
 The Speech API provides support for realtime audio streaming using [chunk transfer encoding](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Transfer-Encoding). This means the audio can be played before the full file is generated and made accessible.
 
+
+
+
+In Node.js, `playAudio` needs `ffplay` on your `PATH` for local playback.
+Run `ffplay -version` in the same environment as your app to check.
+If you forward `response.body` to another client, you don't need `ffplay`.
+
+
+
+
 Stream spoken audio from input text directly to your speakers
 
 ```typescript

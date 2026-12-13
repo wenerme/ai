@@ -102,7 +102,7 @@ Install or upgrade to the latest version of the Anthropic SDK:
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.15.0")
+        implementation("com.anthropic:anthropic-java:3.21.0")
         ```
       </Tab>
 
@@ -111,7 +111,7 @@ Install or upgrade to the latest version of the Anthropic SDK:
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.15.0</version>
+            <version>3.21.0</version>
         </dependency>
         ```
       </Tab>
@@ -616,27 +616,7 @@ To stop the SDK from sending these headers, for example when your HTTP client in
     ```
 
     <Warning>
-      Set 
-
-      `propagation: false`
-
-       if you use 
-
-      `@opentelemetry/instrumentation-undici`
-
-      , which 
-
-      `@opentelemetry/auto-instrumentations-node`
-
-       includes. Otherwise, an 
-
-      [undici instrumentation bug](https://github.com/open-telemetry/opentelemetry-js-contrib/issues/3711)
-
-       adds a second 
-
-      `traceparent`
-
-       header to each request, which makes the trace context invalid.
+      Set `propagation: false` if you use `@opentelemetry/instrumentation-undici`, which `@opentelemetry/auto-instrumentations-node` includes. Otherwise, an [undici instrumentation bug](https://github.com/open-telemetry/opentelemetry-js-contrib/issues/3711) adds a second `traceparent` header to each request, which makes the trace context invalid.
     </Warning>
   </CodeGroupItem>
 

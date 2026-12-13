@@ -5,7 +5,7 @@ description: "Browse AMD Token Factory (China) model IDs, capabilities, and cont
 
 # [AMD Token Factory (China) logo]AMD Token Factory (China)
 
-Access 11 AMD Token Factory (China) models through Mastra's model router. Authentication is handled automatically using the `AMD_API_KEY` environment variable.
+Access 12 AMD Token Factory (China) models through Mastra's model router. Authentication is handled automatically using the `AMD_API_KEY` environment variable.
 
 Learn more in the [AMD Token Factory (China) documentation](https://developer.amd.com.cn/radeon/tokenfactory).
 
@@ -84,6 +84,18 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 262144,
     "maxOutput": 131072,
+    "inputCost": null,
+    "outputCost": null
+  },
+  {
+    "model": "amd/Hy4-flash",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048320,
+    "maxOutput": 65536,
     "inputCost": null,
     "outputCost": null
   },
