@@ -74,10 +74,10 @@
   "openai-docs/changelog.md": {
     "url": "https://developers.openai.com/api/docs/changelog.md",
     "skill": "openai-docs",
-    "etag": "W/\"26d26643198f49820808bc9a666cceaa\"",
-    "lastModified": "Sat, 12 Dec 2026 03:07:28 GMT",
-    "size": 90206,
-    "updatedAt": "2026-12-12T03:18:42.448Z"
+    "etag": "W/\"4a5afe4d8f4a8dc86d6f951538c8c7a2\"",
+    "lastModified": "Sun, 13 Dec 2026 05:25:13 GMT",
+    "size": 90304,
+    "updatedAt": "2026-12-13T13:09:33.667Z"
   },
   "openai-docs/concepts.md": {
     "url": "https://developers.openai.com/api/docs/concepts.md",
@@ -1642,10 +1642,10 @@
   "openai-docs/guides/tools-web-search.md": {
     "url": "https://developers.openai.com/api/docs/guides/tools-web-search.md",
     "skill": "openai-docs",
-    "etag": "W/\"75dbec847ae57604b3cbb56146308626\"",
-    "lastModified": "Fri, 11 Dec 2026 10:25:42 GMT",
-    "size": 47414,
-    "updatedAt": "2026-12-11T14:53:13.799Z"
+    "etag": "W/\"d3217ca584d059e04f126556d4540d18\"",
+    "lastModified": "Sun, 13 Dec 2026 05:28:00 GMT",
+    "size": 47620,
+    "updatedAt": "2026-12-13T13:10:21.663Z"
   },
   "openai-docs/guides/tools.md": {
     "url": "https://developers.openai.com/api/docs/guides/tools.md",
@@ -1882,10 +1882,10 @@
   "openai-docs/mcp.md": {
     "url": "https://developers.openai.com/api/docs/mcp.md",
     "skill": "openai-docs",
-    "etag": "W/\"3109a4461baade16e12db0270c768ddf\"",
-    "lastModified": "Fri, 11 Dec 2026 03:04:11 GMT",
-    "size": 51712,
-    "updatedAt": "2026-12-11T03:24:09.899Z"
+    "etag": "W/\"5cf7c83793772c67f235f9de26d5c226\"",
+    "lastModified": "Sun, 13 Dec 2026 05:34:34 GMT",
+    "size": 51871,
+    "updatedAt": "2026-12-13T13:10:29.444Z"
   },
   "openai-docs/models.md": {
     "url": "https://developers.openai.com/api/docs/models.md",

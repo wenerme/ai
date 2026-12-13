@@ -154,7 +154,7 @@ The overall [loss function](https://www.ultralytics.com/glossary/loss-function) 
 
 The objectness losses of the three prediction layers (`P3`, `P4`, `P5`) are weighted differently. The balance weights are `[4.0, 1.0, 0.4]` respectively. This approach ensures that the predictions at different scales contribute appropriately to the total loss.
 
-![YOLOv5 objectness loss balance formula](https://latex.codecogs.com/svg.image?L_{obj}=4.0\cdot&space;L_{obj}^{small}+1.0\cdot&space;L_{obj}^{medium}+0.4\cdot&space;L_{obj}^{large})
+![YOLOv5 objectness loss balance formula](https://latex.codecogs.com/svg.image?L_{obj}=4.0\cdot%20L_{obj}^{small}+1.0\cdot%20L_{obj}^{medium}+0.4\cdot%20L_{obj}^{large})
 
 ### 4.3 Eliminate Grid Sensitivity
 
@@ -162,8 +162,8 @@ The YOLOv5 architecture makes some important changes to the box prediction strat
 
 ![Bounding box x-coordinate prediction formula](<https://latex.codecogs.com/svg.image?b_x=\sigma(t_x)+c_x>)
 ![Bounding box y-coordinate prediction formula](<https://latex.codecogs.com/svg.image?b_y=\sigma(t_y)+c_y>)
-![Bounding box width prediction formula](https://latex.codecogs.com/svg.image?b_w=p_w\cdot&space;e^{t_w})
-![Bounding box height prediction formula](https://latex.codecogs.com/svg.image?b_h=p_h\cdot&space;e^{t_h})
+![Bounding box width prediction formula](https://latex.codecogs.com/svg.image?b_w=p_w\cdot%20e^{t_w})
+![Bounding box height prediction formula](https://latex.codecogs.com/svg.image?b_h=p_h\cdot%20e^{t_h})
 
 [YOLOv5 grid computation]
 
@@ -202,7 +202,7 @@ This process follows these steps:
 
 ![Overall maximum ratio formula](<https://latex.codecogs.com/svg.image?r^{max}=max(r_w^{max},r_h^{max})>)
 
-![Anchor matching threshold formula](https://latex.codecogs.com/svg.image?r^{max}<{\rm&space;anchor_t})
+![Anchor matching threshold formula](https://latex.codecogs.com/svg.image?r^{max}<{\rm%20anchor_t})
 
 [YOLOv5 IoU computation]
 

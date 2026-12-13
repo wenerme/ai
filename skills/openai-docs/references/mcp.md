@@ -1053,7 +1053,7 @@ curl https://api.openai.com/v1/responses \
 
 As someone building a custom remote MCP server, authorization and authentication help you protect your data. We recommend using OAuth with [Client ID Metadata Documents](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization#client-id-metadata-documents) for client registration when your authorization server supports CIMD and the plugin creator chooses it. ChatGPT supports CIMD with public-client token exchange (`none`) or signed client assertion token exchange (`private_key_jwt`). Dynamic client registration remains supported when configured. For plugin authentication requirements, see [Authentication](https://developers.openai.com/plugins/build/auth). For protocol details, read the [MCP user guide](https://modelcontextprotocol.io/docs/concepts/transports#authentication-and-authorization) or the [authorization specification](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization).
 
-If you connect your custom remote MCP server through a plugin, users in your workspace will get an OAuth flow to your service.
+Users link their accounts when your plugin requires OAuth. For public servers and servers with both anonymous and protected tools, choose the appropriate [authentication option](https://developers.openai.com/api/docs/guides/custom-mcp-server.md#how-to-use) when connecting your server.
 
 ### Connect in ChatGPT
 
