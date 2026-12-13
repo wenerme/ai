@@ -12,7 +12,7 @@ These lifecycle states describe a model's availability through the OpenAI API. A
 - **Deprecated.** OpenAI has announced the model's retirement. You can still use it until its shutdown date.
 - **Shutdown.** The model no longer accepts requests through the standard API.
 
-In [Upcoming deprecations](#upcoming-deprecations), look for your model ID in the **Affected model** column. For a fine-tuned model, use its base model ID. If you find a match, check the **Shutdown date** in that row.
+In [Upcoming deprecations](#upcoming-deprecations) and [Past deprecations](#past-deprecations), look for the exact model ID from your request in the **Affected model** column. For a fine-tuned model, use its base model ID. If you find a match, check the **Shutdown date** in that row. You can also [check shutdown dates in CI](#best-practices).
 
 For deprecation notice periods and help migrating to a replacement model, see the [deprecation policy](#model-deprecation-notice-periods) and [migration guidance](#migration-guidance) below.
 
@@ -34,10 +34,10 @@ See [feature and endpoint deprecations](#feature-and-endpoint-deprecations) for 
 | **Jan 6, 2027**  | `tts-1`                                                            | Deprecated | `gpt-realtime-2.1-mini`                                    | Oct 1, 2026  |
 | **Jan 6, 2027**  | `tts-1-hd`                                                                                                            | Deprecated | `gpt-realtime-2.1-mini`                                    | Oct 1, 2026  |
 | **Jan 6, 2027**  | `gpt-4o-mini-tts`, `gpt-4o-mini-tts-2025-03-20`, `gpt-4o-mini-tts-2025-12-15`                                         | Deprecated | `gpt-realtime-2.1-mini`                                    | Oct 1, 2026  |
-| **Jan 14, 2027** | GPT-4o (`gpt-4o-2024-08-06`, `gpt-4o-2024-11-20`)        | Deprecated | `gpt-6-luna`                                               | Oct 14, 2026 |
-| **Jan 14, 2027** | GPT-4o mini (`gpt-4o-mini-2024-07-18`)                                                                                | Deprecated | `gpt-6-luna`                                               | Oct 14, 2026 |
-| **Jan 14, 2027** | GPT-4.1 (`gpt-4.1-2025-04-14`)                                                                                        | Deprecated | `gpt-6-luna`                                               | Oct 14, 2026 |
-| **Jan 14, 2027** | GPT-4.1 mini (`gpt-4.1-mini-2025-04-14`)                                                                              | Deprecated | `gpt-6-luna`                                               | Oct 14, 2026 |
+| **Jan 14, 2027** | `gpt-4o`, `gpt-4o-2024-08-06`, `gpt-4o-2024-11-20`       | Deprecated | `gpt-6-luna`                                               | Oct 14, 2026 |
+| **Jan 14, 2027** | `gpt-4o-mini`, `gpt-4o-mini-2024-07-18`                                                                               | Deprecated | `gpt-6-luna`                                               | Oct 14, 2026 |
+| **Jan 14, 2027** | `gpt-4.1`, `gpt-4.1-2025-04-14`                                                                                       | Deprecated | `gpt-6-luna`                                               | Oct 14, 2026 |
+| **Jan 14, 2027** | `gpt-4.1-mini`, `gpt-4.1-mini-2025-04-14`                                                                             | Deprecated | `gpt-6-luna`                                               | Oct 14, 2026 |
 | **Jan 20, 2027** | `gpt-realtime`, `gpt-realtime-2025-08-28` | Deprecated | `gpt-realtime-2.1`                                         | Jul 20, 2026 |
 | **Jan 20, 2027** | `gpt-audio`, `gpt-audio-2025-08-28`                                                                                   | Deprecated | `gpt-audio-1.5`                                            | Jul 20, 2026 |
 | **Jan 20, 2027** | `gpt-4o-audio`                                                                                                        | Deprecated | `gpt-audio-1.5`                                            | Jul 20, 2026 |
@@ -95,13 +95,17 @@ These notice periods give customers time to evaluate recommended replacement mod
 ## Best practices
 
 - Check **the documentation** regularly for model deprecation updates.
-- To monitor model shutdowns **programmatically**, call the [List models endpoint](https://developers.openai.com/api/reference/resources/models/methods/list) (`GET /v1/models`) and check each model's optional `shutdown_date` field. The field is also available from the [Retrieve a model endpoint](https://developers.openai.com/api/reference/resources/models/methods/retrieve).
+- In CI, [retrieve each model](https://developers.openai.com/api/reference/resources/models/methods/retrieve) by its exact ID or [list models](https://developers.openai.com/api/reference/resources/models/methods/list). Check `shutdown_date` for both your current model and its proposed replacement. If the field is missing, check [Upcoming deprecations](#upcoming-deprecations) and [Past deprecations](#past-deprecations). A value of `null` means OpenAI hasn't announced a shutdown date.
 
 ## Migration guidance
 
+Check which parameters and tools the recommended replacement supports.
+
+- For `gpt-6.2-sol`, [check the API and model parameters](https://developers.openai.com/api/docs/guides/latest-model/gpt-6.2-astra.md#update-api-and-model-parameters).
+- For `gpt-6.1-terra` or `gpt-6-luna`, [follow the migration quickstart](https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra.md#migration-quickstart).
 - In Codex, invoke the [OpenAI Docs skill](https://github.com/openai/codex/tree/main/codex-rs/skills/src/assets/samples/openai-docs) with `$openai-docs` and ask it to migrate your project to the recommended replacement.
-- See the [**GPT-6 migration guide**](https://developers.openai.com/api/docs/guides/latest-model.md#gpt-6-astra-migration-quickstart).
-- Run representative requests against both models. Compare outputs, latency, and cost before switching production traffic to the replacement.
+
+Before switching production traffic, use the same tasks to compare quality, latency, and cost per successful task, including usage from retries and corrections. If the old model has shut down, use saved outputs, timings, and usage as your baseline. If you have no saved results, compare the replacement against your application's targets.
 
 ## Update to OpenAI’s self-serve fine-tuning
 

@@ -194,8 +194,8 @@
   "anthropic-docs/build-with-claude/effort.md": {
     "url": "https://platform.claude.com/docs/en/build-with-claude/effort",
     "skill": "anthropic-docs",
-    "size": 37925,
-    "updatedAt": "2026-12-10T00:48:12.747Z"
+    "size": 38936,
+    "updatedAt": "2026-12-13T02:00:28.982Z"
   },
   "anthropic-docs/build-with-claude/effort-per-message.md": {
     "url": "https://platform.claude.com/docs/en/build-with-claude/effort-per-message",
@@ -296,8 +296,8 @@
   "anthropic-docs/agents-and-tools/tool-use/tool-runner.md": {
     "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner",
     "skill": "anthropic-docs",
-    "size": 69683,
-    "updatedAt": "2026-12-12T03:13:09.314Z"
+    "size": 69539,
+    "updatedAt": "2026-12-13T02:00:34.279Z"
   },
   "anthropic-docs/agents-and-tools/tool-use/strict-tool-use.md": {
     "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use",
@@ -674,8 +674,8 @@
   "anthropic-docs/managed-agents/quickstart.md": {
     "url": "https://platform.claude.com/docs/en/managed-agents/quickstart",
     "skill": "anthropic-docs",
-    "size": 45958,
-    "updatedAt": "2026-12-04T00:53:46.479Z"
+    "size": 45926,
+    "updatedAt": "2026-12-13T02:00:54.800Z"
   },
   "anthropic-docs/managed-agents/onboarding.md": {
     "url": "https://platform.claude.com/docs/en/managed-agents/onboarding",
@@ -1244,8 +1244,8 @@
   "anthropic-docs/manage-claude/opentelemetry/sdk.md": {
     "url": "https://platform.claude.com/docs/en/manage-claude/opentelemetry/sdk",
     "skill": "anthropic-docs",
-    "size": 34122,
-    "updatedAt": "2026-11-30T23:21:39.217Z"
+    "size": 34042,
+    "updatedAt": "2026-12-13T02:01:26.657Z"
   },
   "anthropic-docs/manage-claude/opentelemetry/api.md": {
     "url": "https://platform.claude.com/docs/en/manage-claude/opentelemetry/api",
@@ -1310,8 +1310,8 @@
   "anthropic-docs/manage-claude/enterprise-frontier-safeguards/external-storage.md": {
     "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage",
     "skill": "anthropic-docs",
-    "size": 160239,
-    "updatedAt": "2026-12-10T00:49:23.277Z"
+    "size": 160236,
+    "updatedAt": "2026-12-13T02:01:30.331Z"
   },
   "anthropic-docs/manage-claude/enterprise-frontier-safeguards/external-storage-manage.md": {
     "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage-manage",
@@ -1598,20 +1598,20 @@
   "anthropic-docs/about-claude/use-case-guides/customer-support-chat.md": {
     "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat",
     "skill": "anthropic-docs",
-    "size": 54879,
-    "updatedAt": "2026-10-23T00:55:19.454Z"
+    "size": 54845,
+    "updatedAt": "2026-12-13T02:01:45.982Z"
   },
   "anthropic-docs/about-claude/use-case-guides/content-moderation.md": {
     "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/content-moderation",
     "skill": "anthropic-docs",
-    "size": 114576,
-    "updatedAt": "2026-11-11T17:55:43.142Z"
+    "size": 114544,
+    "updatedAt": "2026-12-13T02:01:46.379Z"
   },
   "anthropic-docs/about-claude/use-case-guides/legal-summarization.md": {
     "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/legal-summarization",
     "skill": "anthropic-docs",
-    "size": 57830,
-    "updatedAt": "2026-11-11T17:55:43.542Z"
+    "size": 57767,
+    "updatedAt": "2026-12-13T02:01:46.719Z"
   },
   "anthropic-docs/about-claude/use-case-guides/commerce-agents.md": {
     "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/commerce-agents",
@@ -1694,8 +1694,8 @@
   "anthropic-docs/test-and-evaluate/strengthen-guardrails/reduce-latency.md": {
     "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency",
     "skill": "anthropic-docs",
-    "size": 11523,
-    "updatedAt": "2026-11-20T06:56:40.317Z"
+    "size": 11499,
+    "updatedAt": "2026-12-13T02:01:51.314Z"
   },
   "anthropic-docs/test-and-evaluate/strengthen-guardrails/reduce-hallucinations.md": {
     "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
@@ -1706,14 +1706,14 @@
   "anthropic-docs/test-and-evaluate/strengthen-guardrails/increase-consistency.md": {
     "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency",
     "skill": "anthropic-docs",
-    "size": 13947,
-    "updatedAt": "2026-10-22T10:22:03.430Z"
+    "size": 13931,
+    "updatedAt": "2026-12-13T02:01:51.904Z"
   },
   "anthropic-docs/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks.md": {
     "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
     "skill": "anthropic-docs",
-    "size": 12533,
-    "updatedAt": "2026-10-23T10:26:00.517Z"
+    "size": 12517,
+    "updatedAt": "2026-12-13T02:01:52.188Z"
   },
   "anthropic-docs/test-and-evaluate/strengthen-guardrails/reduce-prompt-leak.md": {
     "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-prompt-leak",

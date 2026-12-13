@@ -55,15 +55,7 @@ cf ssl mtls-certificates create \
   --name <CUSTOM_NAME_FOR_CA_CERT>
 ```
 
-Copy the certificate `id` from the JSON response, then enable the certificate for Hyperdrive:
-
-```sh
-cf hyperdrive mtls bind \
-  --mtls-certificate-id <YOUR_CA_CERT_ID> \
-  --enabled
-```
-
-To disable a certificate later (after removing it from any Hyperdrive configurations that reference it), run the same command with `--enabled=false`.
+Copy the certificate `id` from the JSON response.
 
 Wrangler
 
@@ -84,7 +76,25 @@ Note
 
 You must use the CA certificate bundle that is for your specific region. You cannot use a CA certificate bundle that contains more than one CA certificate, such as a global bundle of CA certificates containing each region's certificate.
 
-### Step 2: Create your Hyperdrive configuration using the CA certificate and the SSL mode
+### Step 2: Enable the CA certificate for Hyperdrive
+
+After you upload a certificate, enable it for Hyperdrive. Enabling a certificate starts deploying it to the Cloudflare network so your Hyperdrive configurations can reference it. You must enable each CA certificate and client certificate before you use it in a Hyperdrive configuration.
+
+Run the following [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/) command, replacing `<CERTIFICATE_ID>` with the ID returned when you uploaded the certificate. Wrangler does not have a command for this step. If you use Wrangler and do not have `cf` installed, run the command with `npx cf` instead.
+
+```sh
+cf hyperdrive mtls bind \
+  --mtls-certificate-id <CERTIFICATE_ID> \
+  --enabled
+```
+
+The response includes a `binding_status` of `pending_deployment` while the certificate deploys to the Cloudflare network.
+
+If you authenticate with an API token, the token requires the **Hyperdrive Write** and **Account SSL and Certificates Read** permissions. To call the API directly, refer to [Bind mTLS Certificate](https://developers.cloudflare.com/api/hyperdrive/mtls/methods/bind/).
+
+To disable a certificate later, run the same command with `--enabled=false`. You cannot disable a certificate while a Hyperdrive configuration references it. Remove the certificate from those configurations first.
+
+### Step 3: Create your Hyperdrive configuration using the CA certificate and the SSL mode
 
 Once your CA certificate has been created, you can create a Hyperdrive configuration with the newly created certificates using either the dashboard or the CLI. You must also specify the SSL mode to use (`verify-ca`/`verify-full` for PostgreSQL or `VERIFY_CA`/`VERIFY_IDENTITY` for MySQL).
 
@@ -168,15 +178,7 @@ cf ssl mtls-certificates create \
   --name <CUSTOM_NAME_FOR_CLIENT_CERTIFICATE>
 ```
 
-Copy the certificate `id` from the JSON response, then enable the certificate for Hyperdrive:
-
-```sh
-cf hyperdrive mtls bind \
-  --mtls-certificate-id <YOUR_CLIENT_CERT_PAIR_ID> \
-  --enabled
-```
-
-To disable a certificate later (after removing it from any Hyperdrive configurations that reference it), run the same command with `--enabled=false`.
+Copy the certificate `id` from the JSON response.
 
 Wrangler
 
@@ -193,7 +195,25 @@ Success! Uploaded client certificate <CUSTOM_NAME_FOR_CLIENT_CERTIFICATE>
 ID: <YOUR_ID_FOR_THE_CLIENT_CERTIFICATE_PAIR>
 ```
 
-### Step 2: Create a Hyperdrive configuration
+### Step 2: Enable the client certificate for Hyperdrive
+
+After you upload a certificate, enable it for Hyperdrive. Enabling a certificate starts deploying it to the Cloudflare network so your Hyperdrive configurations can reference it. You must enable each CA certificate and client certificate before you use it in a Hyperdrive configuration.
+
+Run the following [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/) command, replacing `<CERTIFICATE_ID>` with the ID returned when you uploaded the certificate. Wrangler does not have a command for this step. If you use Wrangler and do not have `cf` installed, run the command with `npx cf` instead.
+
+```sh
+cf hyperdrive mtls bind \
+  --mtls-certificate-id <CERTIFICATE_ID> \
+  --enabled
+```
+
+The response includes a `binding_status` of `pending_deployment` while the certificate deploys to the Cloudflare network.
+
+If you authenticate with an API token, the token requires the **Hyperdrive Write** and **Account SSL and Certificates Read** permissions. To call the API directly, refer to [Bind mTLS Certificate](https://developers.cloudflare.com/api/hyperdrive/mtls/methods/bind/).
+
+To disable a certificate later, run the same command with `--enabled=false`. You cannot disable a certificate while a Hyperdrive configuration references it. Remove the certificate from those configurations first.
+
+### Step 3: Create a Hyperdrive configuration
 
 You can now create a Hyperdrive configuration using the newly created client certificate bundle using the dashboard or the CLI.
 
@@ -261,5 +281,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/hyperdrive/configuration/tls-ssl-certificates-for-hyperdrive/#page","headline":"SSL/TLS certificates","description":"Configure SSL/TLS server and client certificates for secure Hyperdrive database connections.","url":"https://developers.cloudflare.com/hyperdrive/configuration/tls-ssl-certificates-for-hyperdrive/","inLanguage":"en","image":"https://developers.cloudflare.com/hyperdrive/configuration/tls-ssl-certificates-for-hyperdrive/og.png?v=2dd59bd7c8ee13a1","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/hyperdrive/configuration/tls-ssl-certificates-for-hyperdrive/#page","headline":"SSL/TLS certificates","description":"Configure SSL/TLS server and client certificates for secure Hyperdrive database connections.","url":"https://developers.cloudflare.com/hyperdrive/configuration/tls-ssl-certificates-for-hyperdrive/","inLanguage":"en","image":"https://developers.cloudflare.com/hyperdrive/configuration/tls-ssl-certificates-for-hyperdrive/og.png?v=2dd59bd7c8ee13a1","dateModified":"2026-12-12","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

@@ -526,9 +526,15 @@ In this response excerpt, the turn starts at 14:00 UTC on December 7. When the m
 
 To retain the deadline across requests, you should repeat the original `reasoning` settings and `tools`, including `clock`, on each continuation. How you supply the history depends on your preferred integration path:
 
-- **Stored response.** Set `previous_response_id` to the last response's `id`. Send only new input, such as a `function_call_output` with the matching `call_id`.
+- **Stored response.** Set `previous_response_id` to the last response's `id`. Send only new input, such as a `function_call_output` with the matching `call_id`. Repeat any top-level `instructions` you still need. See [Conversation state](https://developers.openai.com/api/docs/guides/conversation-state.md#passing-context-from-the-previous-response) for which context carries forward and how prior input tokens are billed.
 - **Stateless HTTP.** Set `store: false` and add `reasoning.encrypted_content` to `include` from the first request. Wait for each response to finish, including in background mode. Append every item in `response.output` to the previous input in order, then append the new input. Preserve timing items, encrypted reasoning, assistant `phase` values, and tool calls and results.
 - **WebSocket.** With `store: false`, you can still use the latest ID on the active connection for that stream. Keep the same replayable history as for stateless HTTP. If you reconnect or get `previous_response_not_found`, omit `previous_response_id` and [replay the history](https://developers.openai.com/api/docs/guides/websocket-mode.md#reconnect-and-recover).
+
+For an authenticated remote MCP server, send a current access token in the MCP tool's [`authorization` field](https://developers.openai.com/api/docs/guides/tools-connectors-mcp.md#authentication) on every new Responses request, including requests that use `previous_response_id`. The API does not store this field. A reasoning deadline does not extend the token's lifetime.
+
+A crash after a function changes an external system can leave the change complete even if your app has no saved result. Before running such a function, record the operation and its `call_id` in durable storage. Save the result durably when the function completes.
+
+On recovery, reuse the saved result as a `function_call_output` with the same `call_id`. If the function might have succeeded but no result was saved, check the outcome in the external system before retrying. Avoid repeating completed external changes when you replay history.
 
 In each response, look for a `reasoning_deadline` item in the `output` array. Compare `deadline` with the previous UTC cutoff and use the table below to interpret `reason`. If there's no new item, the previous deadline still applies.
 

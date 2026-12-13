@@ -229,6 +229,12 @@ Type: `bool`
 
 Whether the HTTP request originated from an isolated browser.
 
+## IsWebSocketUpgrade
+
+Type: `bool`
+
+Whether the client requested a WebSocket upgrade, even if the upgrade failed.
+
 ## Offramp
 
 Type: `string`
