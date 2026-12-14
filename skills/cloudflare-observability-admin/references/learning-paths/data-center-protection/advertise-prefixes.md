@@ -19,6 +19,8 @@ image: https://developers.cloudflare.com/learning-paths/data-center-protection/a
 
 Once pre-flight checks are completed, Cloudflare unlocks your prefixes for you to [advertise via the dashboard, API or BGP](https://developers.cloudflare.com/magic-transit/how-to/advertise-prefixes/) at a time of your choosing. Refer to [Dynamic advertisement best practices](https://developers.cloudflare.com/byoip/concepts/dynamic-advertisement/best-practices/) to learn more about advertising prefixes.
 
+If you onboarded your prefix with the self-serve BYOIP flow, Cloudflare unlocks the prefix after specific conditions are met. For the conditions, refer to [Unlock a prefix onboarded with self-serve BYOIP](https://developers.cloudflare.com/magic-transit/get-started/#unlock-a-prefix-onboarded-with-self-serve-byoip). You must still complete the pre-flight checks before you advertise the prefix.
+
 If you are using a Cloudflare IP, you do not need to advertise your prefixes.
 
 Caution

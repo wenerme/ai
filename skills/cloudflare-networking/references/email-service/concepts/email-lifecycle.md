@@ -29,9 +29,11 @@ Every email sent through Cloudflare Email Service follows this processing pipeli
 
 ```
 flowchart LR
-    A[Request Received] --> B["Rate Limit, Authentication & Suppression Check"] --> E[Delivery Attempt]
+    A[Request Received] --> B["Rate Limit, Authentication & Suppression Check"] --> S{Spam Check}
+    S -->|Pass| E[Delivery Attempt]
+    S -->|Spam rejected| F[Final Status & Metrics]
     E --> G{Success?}
-    G -->|Yes, successfully delivered| F[Final Status & Metrics]
+    G -->|Yes, successfully delivered| F
     G -->|No - Soft Bounce| H[Retry with Exponential Backoff]
     G -->|No - Hard Bounce| F
     H -->|Retries remaining| E
@@ -54,16 +56,18 @@ flowchart LR
    The per-sending-domain [**Drop suppressed recipients** setting](https://developers.cloudflare.com/email-service/configuration/domains/#drop-suppressed-recipients) is off by default. When off, the REST API returns `400`, the Workers binding throws `E_RECIPIENT_SUPPRESSED`, and SMTP rejects the message if any recipient is suppressed.
 
    When on, Email Service removes suppressed recipients and processes the remaining recipients. Email Service does not process unsubscribe links, so add unsubscribed recipients manually.
-5. **Delivery attempt:** The system connects to the recipient's mail server and attempts message delivery via SMTP. When delivery fails, the system applies different retry logic based on the failure type:
+5. **Spam check:** The system checks the message content and links for spam signals. The system rejects a message classified as spam before delivery and does not send it to the recipient's mail server. This check can run after the API accepts the message, so a rejection does not return an error to the API caller.
+6. **Delivery attempt:** The system connects to the recipient's mail server and attempts message delivery via SMTP. When delivery fails, the system applies different retry logic based on the failure type:
    - **Soft bounces (4xx responses)**: The system retries delivery using exponential backoff timing
    - **Hard bounces (5xx responses)**: The system marks the email as permanently failed with no retry attempts
-6. **Server response handling:** The system processes SMTP response codes from the recipient server to determine the final email status:
+7. **Server response handling:** The system processes SMTP response codes from the recipient server to determine the final email status:
    - **2xx codes**: The email was delivered successfully
    - **4xx codes**: Temporary failure occurred and the email will be retried
    - **5xx codes**: Permanent failure occurred and the email cannot be delivered
-7. **Final status and metrics:** Based on the server response, the system assigns emails one of these final statuses:
+8. **Final status and metrics:** The system assigns one of these final statuses to each email:
    - **Delivered**: The email was successfully accepted by the recipient server
    - **Delivery failed**: The email permanently failed delivery (hard bounce) or exceeded the maximum retry attempts (soft bounce). This status appears as `deliveryFailed` when querying the [GraphQL Analytics API](https://developers.cloudflare.com/email-service/observability/metrics-analytics/).
+   - **Spam rejected**: The system classified the message as spam before delivery and did not send it to the recipient's mail server. This status appears as `spamRejection` when querying the [GraphQL Analytics API](https://developers.cloudflare.com/email-service/observability/metrics-analytics/).
 
 ## Inbound flow (Email Routing)
 
@@ -110,5 +114,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/email-service/concepts/email-lifecycle/#page","headline":"Email lifecycle","description":"The complete email processing flow from send request to final delivery status in Email Service.","url":"https://developers.cloudflare.com/email-service/concepts/email-lifecycle/","inLanguage":"en","image":"https://developers.cloudflare.com/email-service/concepts/email-lifecycle/og.png?v=b525893164e18a0f","dateModified":"2026-11-30","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/email-service/concepts/email-lifecycle/#page","headline":"Email lifecycle","description":"The complete email processing flow from send request to final delivery status in Email Service.","url":"https://developers.cloudflare.com/email-service/concepts/email-lifecycle/","inLanguage":"en","image":"https://developers.cloudflare.com/email-service/concepts/email-lifecycle/og.png?v=b525893164e18a0f","dateModified":"2026-12-14","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

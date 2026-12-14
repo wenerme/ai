@@ -95,10 +95,10 @@ To set up fast lookup with OpenSSH:
 
    ```shell
    # Debian or Ubuntu
-   sudo service ssh reload
+   sudo systemctl reload ssh
 
    # AlmaLinux, RHEL, Oracle Linux, Amazon Linux 2023, or SUSE
-   sudo service sshd reload
+   sudo systemctl reload sshd
    ```
 
 1. Confirm that SSH is working:
@@ -153,10 +153,10 @@ This overview is brief. Refer to the previous instructions for more context.
 
    ```shell
    # Debian or Ubuntu
-   sudo service ssh reload
+   sudo systemctl reload ssh
 
    # AlmaLinux, RHEL, Oracle Linux, Amazon Linux 2023, or SUSE
-   sudo service sshd reload
+   sudo systemctl reload sshd
    ```
 
 ## SELinux support

@@ -182,6 +182,17 @@ Negated filter arguments for AI governance sessions.
 | `triggerEventType` | [`AiGovernanceSessionTriggerEventType`](enums.md#aigovernancesessiontriggereventtype) | Exclude sessions started by the trigger event type. `NONE` excludes sessions with no recorded trigger event. |
 | `triggeredByUserId` | [`UserID`](scalars.md#userid) | Exclude sessions triggered by the user with the given global ID. |
 
+## `AiModelBoundaryBlockedModelInput`
+
+Base model to block, with the reason.
+
+### `AiModelBoundaryBlockedModelInput` arguments {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `baseModel` | [`String!`](scalars.md#string) | Base model to block. Blocks every provider variant of the model. |
+| `reason` | [`AiModelBoundaryBlockReason!`](enums.md#aimodelboundaryblockreason) | Why the model is blocked. |
+
 ## `AiResolveVulnerabilityInput`
 
 ### `AiResolveVulnerabilityInput` arguments {.no_toc}
@@ -576,27 +587,6 @@ CI/CD variable to migrate to a secret.
 | ---- | ---- | ----------- |
 | `checkName` | [`ComplianceStandardsAdherenceCheckName`](enums.md#compliancestandardsadherencecheckname) | Name of the check for the compliance standard. |
 | `standard` | [`ComplianceStandardsAdherenceStandard`](enums.md#compliancestandardsadherencestandard) | Name of the compliance standard. |
-
-## `ComplianceViolationInput`
-
-### `ComplianceViolationInput` arguments {.no_toc}
-
-| Name | Type | Description |
-| ---- | ---- | ----------- |
-| `mergedAfter` | [`Date`](scalars.md#date) | Merge requests merged after the date (inclusive). |
-| `mergedBefore` | [`Date`](scalars.md#date) | Merge requests merged before the date (inclusive). |
-| `projectIds` | [`[ProjectID!]`](scalars.md#projectid) | Filter compliance violations by project. |
-| `targetBranch` | [`String`](scalars.md#string) | Filter compliance violations by target branch. |
-
-## `ComplianceViolationProjectInput`
-
-### `ComplianceViolationProjectInput` arguments {.no_toc}
-
-| Name | Type | Description |
-| ---- | ---- | ----------- |
-| `mergedAfter` | [`Date`](scalars.md#date) | Merge requests merged after the date (inclusive). |
-| `mergedBefore` | [`Date`](scalars.md#date) | Merge requests merged before the date (inclusive). |
-| `targetBranch` | [`String`](scalars.md#string) | Filter compliance violations by target branch. |
 
 ## `CreateValueStreamStageInput`
 

@@ -531,6 +531,23 @@ Find GitLab Duo Chat messages. This field is a [connection](objects.md#connectio
 | `roles` | [`[AiMessageRole!]`](enums.md#aimessagerole) | Array of roles to fetch. |
 | `threadId` | [`AiConversationThreadID`](scalars.md#aiconversationthreadid) | Global Id of the existing thread.If it is not specified, the last thread for the specified conversation_type will be retrieved. |
 
+## `aiModelBoundary`
+
+- Status: Experiment
+
+- Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.
+
+Model boundary of a group, a project or the instance. Returns `null` and a resource-not-available error if the `model_boundary` feature flag is disabled for the top-level group, or for the instance when `instance` is `true`.
+
+**Returns:** [`AiModelBoundary`](objects.md#aimodelboundary)
+
+### `aiModelBoundary` arguments {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `fullPath` | [`ID`](scalars.md#id) | Full path of the group or project. Required unless `instance` is true. |
+| `instance` | [`Boolean`](scalars.md#boolean) | Whether to return the boundary of the instance. Not available on GitLab.com. |
+
 ## `aiModelSelectionNamespaceSettings`
 
 - Status: Experiment

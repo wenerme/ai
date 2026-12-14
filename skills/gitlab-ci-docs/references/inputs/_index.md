@@ -627,7 +627,8 @@ You can set input values with:
 - [Pipeline schedules](../pipelines/schedules.md#create-a-pipeline-schedule)
 - The [`trigger` keyword](../pipelines/downstream_pipelines.md#pass-inputs-to-a-downstream-pipeline)
 
-A pipeline can take up to 20 inputs.
+By default, a pipeline can take up to 20 inputs. On GitLab Self-Managed, administrators can
+[change this limit](../../administration/cicd/limits.md#maximum-number-of-cicd-inputs).
 
 Feedback is welcome on [this issue](https://gitlab.com/gitlab-org/gitlab/-/issues/533802).
 

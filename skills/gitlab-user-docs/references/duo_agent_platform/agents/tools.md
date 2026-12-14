@@ -40,7 +40,6 @@ The following tools are available to custom agents.
 | Get Current User | `get_current_user` | Get the following information about the current user: username, job title, and preferred languages. |
 | Get Downstream Pipelines | `get_downstream_pipelines` | Get the URLs for downstream pipelines. |
 | Get Epic | `get_epic` | Get an epic in a group. |
-| Get Epic Note | `get_epic_note` | Get a note from an epic. |
 | Get Failing Bridge Jobs | `get_failing_bridge_jobs` | Get the failed bridge jobs in a pipeline and the URL of each downstream pipeline. |
 | Get Issue | `get_issue` | Get an issue from a project. |
 | Get Issue Note | `get_issue_note` | Get a note from an issue. |

@@ -135,7 +135,8 @@ Some flows expect the goal in a specific format, and the tool checks it before i
   on the pipeline's branch. If the pipeline belongs to an open merge request, the flow posts its
   suggested fix on that merge request. Otherwise, it opens a new merge request with the fix. If the
   goal is not a pipeline in the project, the tool returns an error and does not start a session.
-- `code_review/v1` expects the URL or IID of a merge request. The session runs on the merge
+- `code_review/v1` expects a bare merge request IID (for example `42`, not `!42`) or the full URL
+  of a merge request in the same project. Prose is rejected. The session runs on the merge
   request's source branch.
 
 These are the same branch and merge request that the flow uses when you start it from the

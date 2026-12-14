@@ -87,6 +87,15 @@ Cache reuse requires the runner to have access to the previous cache.
 If your instance uses multiple runners without [distributed caching](https://docs.gitlab.com/runner/configuration/autoscale/#distributed-runners-caching),
 the store might not be available and the analyzer performs a full scan.
 
+### Diff-based scanning
+
+These languages do not support [diff-based scanning](gitlab_advanced_sast.md#diff-based-scanning).
+When you set `ADVANCED_SAST_PARTIAL_SCAN` to `differential`, the `gitlab-advanced-sast-ext` job
+runs an incremental scan instead, even if `GITLAB_ADVANCED_SAST_EXT_INCREMENTAL_ENABLED` is `"false"`.
+Because the incremental scan covers every file, findings for these languages appear on the
+ tab of the merge request security widget, not on the
+ tab, and fixed vulnerabilities are reported.
+
 ### Turn off incremental scanning
 
 To turn off incremental scanning and scan all code on every run, set the `GITLAB_ADVANCED_SAST_EXT_INCREMENTAL_ENABLED` variable
@@ -174,4 +183,3 @@ During the beta, analysis of these languages has the following known issues:
 - Findings are not fully deduplicated against findings from the Semgrep-based SAST analyzer. In
   Kotlin, Scala, and Swift files, some vulnerabilities might be reported twice.
 - [Custom rulesets](customize_rulesets.md) are not supported.
-- [Diff-based scanning](gitlab_advanced_sast.md#diff-based-scanning) is not supported.

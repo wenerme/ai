@@ -8,6 +8,8 @@
 
   
 
+
+<a id="text-tokens"></a>
     
 
 Flagship models
@@ -60,6 +62,8 @@ Standard
 | gpt-4o | $2.50 | $10.00 | $1.25 |
 | gpt-4o-mini | $0.15 | $0.60 | $0.075 |
 
+
+<a id="background-completion-windows"></a>
       
 
 
@@ -225,6 +229,8 @@ Regional processing (data residency) adds 10% for models released on or after Ma
 
 
 
+
+<a id="image-tokens"></a>
   
 
 Multimodal models
@@ -239,6 +245,8 @@ Prices per 1M tokens unless noted.
 
   
 
+
+<a id="image-generation"></a>
     
 
 Images
@@ -313,6 +321,8 @@ OpenAI bills image generation API usage separately from your ChatGPT subscriptio
 
 
 
+
+<a id="audio"></a>
   
 
 Audio
@@ -322,6 +332,8 @@ Audio
 
 
 
+
+<a id="live-session-duration"></a>
   
 
 GPT-Live
@@ -346,6 +358,8 @@ GPT-Live bills voice sessions per second. To [estimate the total cost](https://d
 
 
 
+
+<a id="audio-tokens"></a>
   
 
 GPT-Realtime
@@ -380,6 +394,8 @@ GPT-Realtime
 
 
   <a id="other-audio-models"></a>
+
+<a id="transcription-and-speech"></a>
   
 
 Speech and transcription
@@ -413,9 +429,13 @@ Speech and transcription
 
 
 
+
+<a id="audio-perception"></a>
   
 
 
+
+<a id="audio-understanding"></a>
   
 
 Audio understanding
@@ -441,6 +461,8 @@ Audio understanding
 
   
 
+
+<a id="specialized-models"></a>
     
 
 Specialized models
@@ -542,6 +564,8 @@ Regional processing (data residency) endpoints are charged a 10% uplift for mode
 
 
 
+
+<a id="built-in-tools"></a>
   
 
 Tools
@@ -583,6 +607,8 @@ Eligible container sessions will be billed by the minute, with a 5-minute minimu
 
 
 
+
+<a id="cloud-platforms"></a>
   
 
 Cloud platforms
@@ -606,6 +632,8 @@ OpenAI models on Amazon Bedrock, Google Cloud Vertex AI, and Microsoft Azure are
 
   
 
+
+<a id="fine-tuning"></a>
     
 
 Fine-tuning

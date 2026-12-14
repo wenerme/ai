@@ -41,8 +41,9 @@ To create a pipeline schedule:
      but scheduled pipelines cannot run more frequently than the instance's
      [maximum scheduled pipeline frequency](../../administration/cicd/limits.md#maximum-scheduled-pipeline-frequency).
    - : Select the branch or tag for the pipeline.
-   - : Set values for any [inputs](../inputs/_index.md) defined in your pipeline's `spec:inputs` section.
-     These input values are used every time the scheduled pipeline runs. A schedule can have a maximum of 20 inputs.
+   - : Set values for any [CI/CD inputs](../inputs/_index.md) defined in your pipeline's `spec:inputs` section.
+     These input values are used every time the scheduled pipeline runs. By default, [a schedule can have up to 20 inputs](../../administration/cicd/limits.md#maximum-number-of-cicd-inputs).
+     If a scheduled pipeline has more inputs than the limit, the pipeline does not get created.
    - : Add any number of [CI/CD variables](../variables/_index.md) to the schedule.
      These variables are available only when the scheduled pipeline runs,
      and not in any other pipeline run. Inputs are recommended for pipeline configuration instead of variables

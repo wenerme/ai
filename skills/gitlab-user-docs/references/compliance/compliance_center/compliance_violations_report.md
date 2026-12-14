@@ -213,61 +213,8 @@ To export a compliance violations report:
 
 A report is compiled and delivered to your email inbox as an attachment.
 
-## Static compliance violations report
+## Static compliance violations report (removed)
 
-> [!warning]
-> This feature was [deprecated](https://gitlab.com/gitlab-org/gitlab/-/issues/551236) in GitLab 18.2
-> and is planned for removal in 19.7.
-
-The static compliance violations report tracked merge request violations for all projects in the group.
-Its view in the compliance center was removed in GitLab 19.7.
-You can still export its data.
-
-### Severity levels
-
-Each compliance violation has one of the following severities.
-
-| Icon                                  | Severity level |
-|:--------------------------------------|:---------------|
-|  | Critical       |
-|      | High           |
-|    | Medium         |
-|       | Low            |
-|      | Info           |
-
-### Violation types
-
-| Violation                         | Severity level | Category                                      | Description                                                                                                                                                                                                                                            |
-|:----------------------------------|:---------------|:----------------------------------------------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Author approved merge request     | High           | [Separation of duties](#separation-of-duties) | Author of the merge request approved their own merge request. For more information, see [Prevent approval by merge request creator](../../project/merge_requests/approvals/settings.md#prevent-approval-by-merge-request-creator).                     |
-| Committers approved merge request | High           | [Separation of duties](#separation-of-duties) | Committers of the merge request approved the merge request they contributed to. For more information, see [Prevent approvals by users who add commits](../../project/merge_requests/approvals/settings.md#prevent-approvals-by-users-who-add-commits). |
-| Fewer than two approvals          | High           | [Separation of duties](#separation-of-duties) | Merge request was merged with fewer than two approvals. For more information, see [Merge request approval rules](../../project/merge_requests/approvals/rules.md).                                                                                     |
-
-#### Separation of duties
-
-GitLab supports a separation of duties policy between users who create and approve merge requests. Our criteria for the
-separation of duties is:
-
-- [A merge request creator is not allowed to approve their merge request](../../project/merge_requests/approvals/settings.md#prevent-approval-by-merge-request-creator).
-- [A merge request committer is not allowed to approve a merge request they have added commits to](../../project/merge_requests/approvals/settings.md#prevent-approvals-by-users-who-add-commits).
-- [The minimum number of approvals required to merge a merge request is at least two](../../project/merge_requests/approvals/rules.md).
-
-### Export a report of merge request compliance violations on projects in a group
-
-Export a report of merge request compliance violations on merge requests belonging to projects in a group. Reports:
-
-- Do not use filters on the violations report.
-- Are truncated at 15 MB so the email attachment is not too large.
-
-Prerequisites:
-
-- You must be an administrator or have the Security Manager or Owner role for the group.
-
-To export a report of merge request compliance violations for projects in a group:
-
-1. In the top bar, select **Search or go to** and find your group.
-1. In the left sidebar, select **Secure** > **Compliance center**.
-1. In the upper-right corner, select **Export**.
-1. Select **Export violations report**.
-
-A report is compiled and delivered to your email inbox as an attachment.
+This feature was [deprecated](https://gitlab.com/gitlab-org/gitlab/-/work_items/551236) in GitLab 18.2
+and [removed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/265556) in GitLab 19.7.
+Use the compliance violations report instead.

@@ -151,6 +151,7 @@ Hi, please message @frank :incoming_envelope:
 
 You can add a to-do item for one comment on an issue, merge request, epic, or task.
 The to-do item links to the comment.
+You cannot add a to-do item for a comment on a commit's page, even when the comment appears in a merge request.
 
 To create a to-do item for a comment:
 

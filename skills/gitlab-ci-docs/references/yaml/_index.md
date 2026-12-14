@@ -6670,6 +6670,7 @@ than the timeout, the job fails.
 
 The job-level timeout can be longer than the [project timeout](../pipelines/settings.md#set-a-limit-for-how-long-jobs-can-run),
 but can't be longer than the [runner's timeout](../runners/configure_runners.md#set-the-maximum-job-timeout).
+If the job timeout is longer than the runner's maximum timeout, the runner's timeout is used instead.
 
 **Keyword type**: Job keyword. You can use it only as part of a job or in the
 [`default` section](#default).
@@ -6696,6 +6697,9 @@ test:
 
 - You can set a default `timeout` for all jobs with [`default`](#default).
   Jobs that define their own `timeout` use that value instead.
+- `timeout` does not support CI/CD variables. To set the timeout dynamically, use one of these options:
+  - [Use inputs to set the job timeout](../inputs/examples.md#set-a-job-timeout-with-inputs).
+  - [Use `RUNNER_SCRIPT_TIMEOUT` to stop the `script` early](../jobs/job_control.md#set-different-script-timeouts-for-each-parallel-matrix-job).
 
 ---
 

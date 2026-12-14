@@ -243,3 +243,91 @@ The expression is evaluated in two steps:
 
 1. Expression evaluation: After the inputs are interpolated, GitLab attempts to create the pipeline.
    During pipeline creation, the expressions are evaluated to determine which jobs to add to the pipeline.
+
+## Set a job timeout with inputs
+
+The [`timeout`](../yaml/_index.md#timeout) keyword does not support CI/CD variables,
+but you can use inputs to set a different job timeout without editing the job configuration.
+
+The job timeout can't be longer than the [runner's maximum timeout](../runners/configure_runners.md#set-the-maximum-job-timeout).
+If the timeout is longer, the runner's timeout is used instead.
+
+### With a pipeline input
+
+To set the timeout each time the pipeline runs, you can use a [pipeline input](_index.md#for-a-pipeline).
+
+For example:
+
+```yaml
+spec:
+  inputs:
+    pipeline_timeout:
+      default: 15m
+---
+
+e2e-test:
+  timeout: $[[ inputs.pipeline_timeout ]]
+  script: ./run-e2e.sh
+```
+
+In this example, the job timeout is 15 minutes, unless you set a different value for `pipeline_timeout`
+when you run the pipeline.
+
+### With a CI/CD variable
+
+To set the timeout from a project or group CI/CD variable, use the [`expand_vars`](_index.md#expand_vars) function.
+The variable must not be masked or environment-scoped, and its value must be a valid duration, like `15m`.
+If the variable is not defined, pipeline creation fails with a `timeout` validation error.
+
+For example, with a project CI/CD variable named `JOB_TIMEOUT`:
+
+```yaml
+spec:
+  inputs:
+    job_timeout:
+      default: '$JOB_TIMEOUT'
+---
+
+e2e-test:
+  timeout: $[[ inputs.job_timeout | expand_vars ]]
+  script: ./run-e2e.sh
+```
+
+### With `include:inputs`
+
+To set the timeout for jobs in included configuration, pass the value with
+[`include:inputs`](_index.md#for-configuration-added-with-include).
+You can configure all jobs that require the same timeout in the same file.
+
+You can use the default, or pass a pipeline input through to the included configuration.
+For example, in a template file named `templates/e2e-test.yml`:
+
+```yaml
+spec:
+  inputs:
+    job_timeout:
+      default: 15m
+---
+
+e2e-test:
+  timeout: $[[ inputs.job_timeout ]]
+  script: ./run-e2e.sh
+```
+
+In the `.gitlab-ci.yml` file:
+
+```yaml
+spec:
+  inputs:
+    custom_timeout:
+      default: 30m
+---
+
+include:
+  - local: templates/e2e-test.yml
+    inputs:
+      job_timeout: $[[ inputs.custom_timeout ]]
+```
+
+In this example, the `e2e-test` job timeout is 30 minutes, unless you set a different value
+for `custom_timeout` when you run the pipeline.

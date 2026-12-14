@@ -1178,6 +1178,10 @@ tags:
     `ref_name`. In merge request pipelines, the merge request ID is available in the
     `$CI_MERGE_REQUEST_IID` variable and the full `ref_name` in the `$CI_MERGE_REQUEST_REF_PATH` variable.
 
+    For merged results pipelines, use `refs/merge-requests/:iid/merge` as the `ref_name`.
+    For merge train pipelines, use `refs/merge-requests/:iid/train`.
+    In both, `$CI_MERGE_REQUEST_REF_PATH` still contains the `head` ref.
+
     Report artifacts are not included in the artifacts archive by default. To download a report, set
     `file_type` when you download job artifacts by job ID, or add the report filename or
     `gl-*-report.json` to `artifacts:paths` so the report is included in the archive.
@@ -64222,11 +64226,9 @@ paths:
         user. By default, returns only issues created by the current user. To get
         all issues, set the `scope` attribute to `all`. On GitLab.com, `scope=all`
         returns `400 Bad Request`. To get statistics for all issues in a group or
-        project, use the group or project issues statistics endpoint. This restriction
-        is behind a feature flag named `restrict_global_issues_scope_all`, disabled
-        by default. The response always includes the number of all, closed, and opened
-        issues that match the filters. The `state` parameter has no effect on this
-        endpoint.
+        project, use the group or project issues statistics endpoint. The response
+        always includes the number of all, closed, and opened issues that match the
+        filters. The `state` parameter has no effect on this endpoint.
       tags:
       - Issues
       responses:
@@ -64491,8 +64493,7 @@ paths:
       - name: scope
         required: false
         description: Return issues for the given scope. On GitLab.com, `all` returns
-          `400 Bad Request`. This restriction is behind a feature flag named `restrict_global_issues_scope_all`,
-          disabled by default.
+          `400 Bad Request`.
         schema:
           type: string
           enum:
@@ -64587,8 +64588,7 @@ paths:
         By default, returns only issues created by the current user. To list all issues,
         use parameter `scope=all`. On GitLab.com, `scope=all` returns `400 Bad Request`.
         To list all issues in a group or project, use the group or project issues
-        endpoint. This restriction is behind a feature flag named `restrict_global_issues_scope_all`,
-        disabled by default.
+        endpoint.
       tags:
       - Issues
       responses:
@@ -64951,8 +64951,7 @@ paths:
       - name: scope
         required: false
         description: Return issues for the given scope. On GitLab.com, `all` returns
-          `400 Bad Request`. This restriction is behind a feature flag named `restrict_global_issues_scope_all`,
-          disabled by default.
+          `400 Bad Request`.
         schema:
           type: string
           enum:
@@ -90156,6 +90155,8 @@ paths:
           description: Forbidden
         '404':
           description: Not found
+        '413':
+          description: Test report is too large
         '400':
           description: Bad Request
       parameters:
@@ -94980,7 +94981,8 @@ paths:
         required: true
         description: Branch or tag name in the repository. `HEAD` or SHA references
           are not supported. For merge request pipelines, use `refs/merge-requests/:iid/head`
-          instead of the branch name.
+          instead of the branch name. For merged results pipelines, use `refs/merge-requests/:iid/merge`.
+          For merge train pipelines, use `refs/merge-requests/:iid/train`.
         schema:
           type: string
         in: path
@@ -95062,7 +95064,8 @@ paths:
         required: true
         description: Branch or tag name in the repository. `HEAD` or SHA references
           are not supported. For merge request pipelines, use `refs/merge-requests/:iid/head`
-          instead of the branch name.
+          instead of the branch name. For merged results pipelines, use `refs/merge-requests/:iid/merge`.
+          For merge train pipelines, use `refs/merge-requests/:iid/train`.
         schema:
           type: string
         in: path
@@ -98384,6 +98387,8 @@ paths:
           description: Unauthorized
         '403':
           description: Forbidden
+        '503':
+          description: Service unavailable
   "/api/v4/applications":
     post:
       operationId: postApiV4Applications
@@ -127290,6 +127295,9 @@ components:
         ci_instance_level_variables:
           type: integer
           example: 25
+        ci_pipeline_inputs_count:
+          type: integer
+          example: 20
         ci_pipeline_size:
           type: integer
           example: 0
@@ -166233,6 +166241,14 @@ components:
           type: integer
           description: Maximum number of instance-level CI/CD variables that can be
             defined.
+          nullable: true
+        ci_pipeline_inputs_count:
+          type: integer
+          minimum: 0
+          maximum: 500
+          description: Maximum number of CI/CD inputs in a single pipeline. Set to
+            `0` to block all CI/CD inputs. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/601218)
+            in GitLab 19.7.
           nullable: true
         ci_pipeline_size:
           type: integer

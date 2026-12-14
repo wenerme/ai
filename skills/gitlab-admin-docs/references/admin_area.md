@@ -557,6 +557,7 @@ The list view displays verification status for a selected component.
 - Collation health check [introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/555916) in GitLab 18.3.
 - Planner statistics check [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/266548) in GitLab 19.6.
 - Pending migrations check [introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/634029) in GitLab 19.7.
+- Unvalidated constraints check [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/646316) in GitLab 19.8.
 - Schema health check, search path check, and loose foreign keys backlog check [moved](https://gitlab.com/gitlab-org/gitlab/-/work_items/634440) to the [database pre-upgrade checks](#database-pre-upgrade-checks) page in GitLab 19.6.
 - Loose foreign keys backlog check [moved back](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277696) to the database diagnostics page in GitLab 19.7.
 
@@ -663,6 +664,52 @@ sudo gitlab-rake gitlab:db:diagnostics:pending_migrations
 ```
 
 The task exits with status `1` when it finds an error.
+
+#### Unvalidated constraints check
+
+GitLab often adds a `CHECK` constraint in two steps. One release adds the constraint as
+`NOT VALID`, and a later release validates it. If rows that already exist break the
+constraint, the migration that validates it fails and the upgrade stops.
+
+The unvalidated constraints check reports, for each database, the `NOT VALID` `CHECK`
+constraints that have at least one row that breaks them. It also reports the constraints
+it could not check, because it ran out of time or the database user cannot read the table.
+The state of those constraints is unknown. Correct or remove the rows that break a
+constraint before the next upgrade.
+
+To find the rows that break a constraint, use the table and the definition from the report:
+
+```sql
+SELECT * FROM <table> WHERE NOT (<definition>);
+```
+
+If the query fails with an error, a row makes the expression of the constraint fail.
+The check reports that constraint as violated, because the validation fails on the same row.
+
+If a constraint is reported as not checked every time you run the check, its table is too
+large to read in the time the check allows, or the database user cannot read it. Run the same
+query for that constraint yourself, in a session with `statement_timeout` set to `0`, because
+the query can take several minutes on a large table.
+If the query returns no rows, the constraint is safe to validate.
+
+Both findings are warnings, so they do not change the exit status of the task.
+Some `NOT VALID` constraints are years old and are never validated, so the report does not
+show which constraint the next upgrade validates.
+
+The check runs only in the Rake task. It does not run on the Admin area page, because it
+reads the tables. A large instance can take up to two minutes for each database.
+
+The check reports a problem only after the `NOT VALID` constraint exists. It cannot report a
+constraint that one upgrade both adds and validates.
+
+To run the check from the console:
+
+```shell
+sudo gitlab-rake gitlab:db:diagnostics:unvalidated_constraints
+```
+
+The check also runs as part of `gitlab:db:diagnostics`. The task exits with status `1`
+when it finds an error.
 
 ### Database pre-upgrade checks
 

@@ -218,9 +218,9 @@ The report prints a summary first, then a section for each check. The **Autovacu
 section lists the findings, the effective settings, the per-table overrides, and the scale factor
 risks for each database.
 
-The **Autovacuum backlog** section lists the tables whose dead tuples exceed their autovacuum
-threshold, with the tables furthest past the threshold first. It also reports how many autovacuum
-workers are running. See [Autovacuum backlog](#autovacuum-backlog).
+The **Autovacuum backlog** section lists tables whose dead tuples exceed their autovacuum
+threshold. It also reports how many autovacuum workers are running. See
+[Autovacuum backlog](#autovacuum-backlog).
 
 The **Planner statistics** section lists tables of 10 MiB or more that PostgreSQL has never
 analyzed, and partitioned tables whose statistics are older than twice their expected interval.
@@ -271,9 +271,9 @@ autovacuum disabled.
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277750) in GitLab 19.7.
 
 The autovacuum backlog check lists the tables that have more dead tuples than the threshold at
-which PostgreSQL vacuums them, and warns when a table is far past that threshold. Use it to find
-the tables that autovacuum does not keep up with. The worker count in the report helps you find
-the cause.
+which PostgreSQL vacuums them, and warns when a table is far past that threshold. It reports only
+tables with more than 10,000 dead tuples. Use it to find the tables that autovacuum does not keep
+up with. The worker count in the report helps you find the cause.
 
 #### How the check measures urgency
 
@@ -317,7 +317,7 @@ Three values precede the table for each database:
   ran, and the most that can run. The limit is `autovacuum_max_workers`, or on PostgreSQL 18 and
   later the lower of that setting and `autovacuum_worker_slots`. The workers serve every database
   on the same PostgreSQL server, so the value describes the server, not one database.
-- **Tables over vacuum threshold**: the number of tables that are due for a vacuum.
+- **Tables over vacuum threshold**: the number of due tables that the check reports.
 
 The table lists up to 20 of these tables, the most urgent first:
 
@@ -343,8 +343,8 @@ just completed. The **Autovacuum workers running now** value shows where to look
 
 #### Autovacuum backlog finding
 
-The check reports one finding. The finding counts every table that is due, not only the tables
-the report lists.
+The check reports one finding. The finding counts every table that meets its condition, not only
+the tables the report lists.
 
 | Finding         | Severity | Reported when | Action |
 |-----------------|----------|---------------|--------|
@@ -387,7 +387,7 @@ as the `ash` schema of pg_ash, are not reported.
 
 ### Check dead tuples and freeze age
 
-The Rake task reports the tables whose dead tuples exceed their autovacuum threshold. See
+The Rake task reports tables whose dead tuples exceed their autovacuum threshold. See
 [Autovacuum backlog](#autovacuum-backlog).
 
 Neither the Database diagnostics page nor the Rake task reports freeze age. Query the database

@@ -309,6 +309,7 @@ specific to container scanning. You can also use any of the [predefined CI/CD va
 | `CS_IGNORE_UNFIXED`                      | `"false"`                                                                       | Ignore findings that are not fixed. Ignored findings are not included in the report.                                                                                                                                                                                                                                                                                                          |
 | `CS_IMAGE`                               | `$CI_APPLICATION_REPOSITORY:$CI_APPLICATION_TAG`                                | The Docker image to be scanned. If set, this variable overrides the `$CI_APPLICATION_REPOSITORY` and `$CI_APPLICATION_TAG` variables.                                                                                                                                                                                                                                                         |
 | `CS_IMAGE_SUFFIX`                        | `""`                                                                            | Suffix added to `CS_ANALYZER_IMAGE`. If set to `-fips`, `FIPS-enabled` image is used for scan. See [FIPS-enabled images](#fips-enabled-images) for more details.                                                                                                                                                                                                                              |
+| `CS_PACKAGE_INVENTORY`                   | `"false"`                                                                       | Experiment. Write `gl-container-scanning-package-inventory.json`, which lists the packages in the image and the files each OS package installed. For more information, see [package inventory](#package-inventory).                                                                                                                                                                           |
 | `CS_QUIET`                               | `""`                                                                            | If set, this variable disables output of the [vulnerabilities table](#container-scanning-job-log-format) in the job log.                                                                                                                                    |
 | `CS_REGISTRY_INSECURE`                   | `"false"`                                                                       | Allow access to insecure registries (HTTP only). Should only be set to `true` when testing the image locally. Works with all scanners, but the registry must listen on port `80/tcp` for Trivy to work.                                                                                                                                                                                       |
 | `CS_REGISTRY_PASSWORD`                   | `$CI_REGISTRY_PASSWORD`                                                         | Password for accessing a Docker registry requiring authentication. The default is only set if `$CS_IMAGE` resides at [`$CI_REGISTRY`](../../../ci/variables/predefined_variables.md). Not supported when FIPS mode is enabled.                                                                                                                                                                |
@@ -945,6 +946,112 @@ container_scanning:
 - You can view this license information in the dependency list page or as part of the downloadable CycloneDX job artifact.
 
 It is important to mention that only SPDX licenses are supported. However, licenses that are non-compliant with SPDX will still be ingested without any user-facing error.
+
+### Package inventory
+
+- Status: Experiment
+
+- [Introduced](https://gitlab.com/gitlab-org/security-products/analyzers/container-scanning/-/merge_requests/3358) as an [experiment](../../../policy/development_stages_support.md#experiment) in Container Scanning [v8.8.0](https://gitlab.com/gitlab-org/security-products/analyzers/container-scanning/-/releases/v8.8.0), during the GitLab 19.7 release.
+
+> [!warning]
+> This feature can be removed or changed at any time without notice.
+
+The package inventory lists the packages container scanning finds in the image,
+whether or not they have vulnerabilities.
+For each OS package, the package inventory lists the files that the package manager recorded
+as installed by that package.
+The container scanning report and the CycloneDX SBOM don't include these files.
+
+The package inventory doesn't use the vulnerability database.
+If the analyzer can't write the package inventory, the job logs a warning.
+The job result and the other reports are unaffected.
+
+#### Turn on the package inventory
+
+Turn on the package inventory when you need the files that each OS package installed,
+for example, to find the OS package that installed a binary.
+
+Prerequisites:
+
+- Container Scanning [v8.8.0](https://gitlab.com/gitlab-org/security-products/analyzers/container-scanning/-/releases/v8.8.0) or later.
+
+To turn on the package inventory:
+
+1. In your `.gitlab-ci.yml` file, set `CS_PACKAGE_INVENTORY` to `"true"`.
+1. Add `gl-container-scanning-package-inventory.json` to `artifacts:paths`.
+   The container scanning template doesn't upload the file.
+   Your `artifacts:paths` value
+   [replaces the list in the template](../../../ci/yaml/includes.md#override-included-configuration-arrays),
+   so also list the default paths:
+
+   ```yaml
+   include:
+     - template: Jobs/Container-Scanning.gitlab-ci.yml
+
+   container_scanning:
+     variables:
+       CS_PACKAGE_INVENTORY: "true"
+     artifacts:
+       paths:
+         - gl-container-scanning-report.json
+         - gl-dependency-scanning-report.json
+         - "**/gl-sbom-*.cdx.json"
+         - gl-container-scanning-package-inventory.json
+   ```
+
+1. Optional. To list language packages other than Java, set `CS_DISABLE_LANGUAGE_VULNERABILITY_SCAN` to `"false"`.
+   This setting also adds findings for language packages to the container scanning report.
+1. Optional. To list language packages in files that an OS package installed,
+   such as a Go binary from an RPM or deb package,
+   set `CS_TRIVY_DETECTION_PRIORITY` to `"comprehensive"`.
+   This setting requires `CS_DISABLE_LANGUAGE_VULNERABILITY_SCAN` set to `"false"`.
+   With the default `precise` detection priority, Trivy skips these files
+   in both the vulnerability scan and the package inventory.
+
+When the next pipeline finishes, `gl-container-scanning-package-inventory.json` is in the
+`container_scanning` job artifacts.
+
+#### Package inventory file contents
+
+The package inventory uses the Trivy JSON format.
+The file includes:
+
+- OS packages, each with `Licenses` and, when Trivy records them, `InstalledFiles`.
+  `InstalledFiles` paths are relative to the image root, for example, `usr/bin/git-lfs`,
+  for RPM, deb, and `apk` packages alike.
+- Language packages, when `CS_DISABLE_LANGUAGE_VULNERABILITY_SCAN` is `"false"`.
+  Python, Node.js, Ruby, and Conda packages are grouped into one entry per language,
+  and each package has a `FilePath` field with the file Trivy found the package in.
+  Other language packages, such as packages in a Go binary,
+  are listed under the file Trivy found the packages in.
+- Image metadata, such as `ImageID`, `RepoDigests`, and the layer `DiffIDs`.
+
+The file doesn't include the image configuration (`Metadata.ImageConfig`),
+which holds the environment variables, labels, and build history of the image.
+To get the image labels, use the CycloneDX SBOM.
+
+`Results` also has empty entries with `"Class": "license"`, one for the OS packages and one
+for each language.
+You can ignore these entries.
+
+#### Known issues with the package inventory
+
+- The package inventory lists `InstalledFiles` only for packages from the distribution vendor.
+  Trivy omits `InstalledFiles` for packages from third-party repositories,
+  for example, `docker-ce-cli` from the Docker RPM repository.
+  These packages have `"Repository": {"Class": "third-party"}` and no `InstalledFiles` field.
+  A vendor package that installed no files, such as `basesystem`,
+  also has no `InstalledFiles` field.
+- `InstalledFiles` comes from the package manager database, not from the file system.
+  If a file was removed after the package was installed, the package inventory still lists the file.
+- The package inventory doesn't resolve symbolic links in `InstalledFiles` paths.
+  On images where `/bin`, `/sbin`, and `/lib` are symbolic links into `/usr`,
+  some deb packages record the link path, for example, `bin/bash` instead of `usr/bin/bash`.
+  To match these paths against files on disk, resolve the links first.
+- The package inventory doesn't list Java packages.
+  Trivy analyzes JAR, WAR, and EAR files only when the vulnerability scanner runs
+  or the output is an SBOM, and the package inventory uses neither.
+  With `CS_DISABLE_LANGUAGE_VULNERABILITY_SCAN` set to `"false"`, the CycloneDX SBOM lists Java packages.
 
 ## End-of-life operating system detection
 

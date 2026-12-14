@@ -137,11 +137,11 @@ dependency is inside it.
 Support varies by language maturity and includes specific package managers and file types for each
 language.
 
-| Language                          | Maturity | Supported package managers                  | Supported file types |
-|-----------------------------------|----------|---------------------------------------------|----------------------|
-| Python[^pipdeptree-support]                | Beta     | `pip`, `pipenv`[^pipenv-static-reachability], `poetry`, `uv` | `.py`                |
-| JavaScript/TypeScript[^support-frontend-frameworks] | Beta     | `npm`, `pnpm`, `yarn`                       | `.js`, `.ts`         |
-| Java[^java-dynamic-nature]                  | Beta     | `maven`[^graph-files], `gradle`[^lockfile-support]   | `.java`              |
+| Language                                            | Maturity            | Supported package managers                                   | Supported file types |
+|-----------------------------------------------------|---------------------|--------------------------------------------------------------|----------------------|
+| Python[^pipdeptree-support]                         | Generally available | `pip`, `pipenv`[^pipenv-static-reachability], `poetry`, `uv` | `.py`                |
+| JavaScript/TypeScript[^support-frontend-frameworks] | Generally available | `npm`, `pnpm`, `yarn`                                        | `.js`, `.ts`         |
+| Java[^java-dynamic-nature]                          | Beta                | `maven`[^graph-files], `gradle`[^lockfile-support]           | `.java`              |
 
 [^pipdeptree-support]: When using dependency scanning with `pipdeptree`,
     [optional dependencies](https://setuptools.pypa.io/en/latest/userguide/dependency_management.html#optional-dependencies)

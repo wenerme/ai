@@ -415,6 +415,23 @@ the expression. For example:
 
 - `if: $VARIABLE`
 
+In expressions joined with `&&` or `||`, this check only works for the last variable, for example:
+
+- `if: $VARIABLE_1_DOES_NOT_WORK && $VARIABLE_2_WORKS`
+
+Instead, compare the variable to both `null` and `""`.
+This check works in any position, with both `&&` and `||`:
+
+- `if: ($VARIABLE_1 != null && $VARIABLE_1 != "") || $VARIABLE_2`
+
+For `||`, you can also use a separate rule for each variable:
+
+```yaml
+rules:
+  - if: $VARIABLE_1
+  - if: $VARIABLE_2
+```
+
 You can also:
 
 - [Use CI/CD inputs in variable expressions](../inputs/examples.md#use-cicd-inputs-in-variable-expressions).

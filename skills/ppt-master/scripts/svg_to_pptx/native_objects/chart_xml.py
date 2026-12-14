@@ -15,15 +15,17 @@ from ..drawingml.utils import (
     text_uses_rtl,
 )
 from .chart_data import (
-    _DEFAULT_CHART_COLORS,
+    _DATA_LABEL_CHART_TYPES,
     _category_axis_is_date,
     _category_axis_reversed,
     _chart_language,
     _chart_list,
     _chart_plot_area_layout,
+    _data_label_flags,
+    _data_label_point_overrides,
     _data_label_position,
-    _data_label_point_items,
     _data_labels_config,
+    _extract_number_format,
     data_labels_show_unlisted,
 )
 from .chart_style import (
@@ -31,6 +33,8 @@ from .chart_style import (
     _axis_title_xml,
     _axis_titles,
     _chart_area_sp_pr_xml,
+    _chart_color,
+    _chart_colors,
     _chart_line_sp_pr_xml,
     _chart_text_entry,
     _chart_text_entry_color,
@@ -44,6 +48,7 @@ from .chart_style import (
     _inferred_bar_gap_width,
     _inferred_bar_overlap,
     _inferred_cross_between,
+    _line_marker_colors,
     _major_gridlines_xml,
 )
 from .marker_attributes import native_json_is_authoritative
@@ -134,29 +139,14 @@ def _series_color_xml(
     )
 
 
-def _data_label_flags_xml(config: dict[str, Any]) -> str:
-    show_value = _chart_bool(
-        _first_present(config.get("show_value"), config.get("showValue"), config.get("value")),
-        True,
-    )
-    show_category = _chart_bool(
-        _first_present(config.get("show_category"), config.get("showCategory"), config.get("category")),
-        False,
-    )
-    show_series = _chart_bool(
-        _first_present(config.get("show_series"), config.get("showSeries"), config.get("series")),
-        False,
-    )
-    show_percent = _chart_bool(
-        _first_present(config.get("show_percent"), config.get("showPercent"), config.get("percent")),
-        False,
-    )
+def _data_label_flags_xml(config: dict[str, Any], point: dict[str, Any] | None = None) -> str:
+    flags = _data_label_flags(config, point)
     return (
         '<c:showLegendKey val="0"/>'
-        f'<c:showVal val="{_bool_attr(show_value)}"/>'
-        f'<c:showCatName val="{_bool_attr(show_category)}"/>'
-        f'<c:showSerName val="{_bool_attr(show_series)}"/>'
-        f'<c:showPercent val="{_bool_attr(show_percent)}"/>'
+        f'<c:showVal val="{_bool_attr(flags["show_value"])}"/>'
+        f'<c:showCatName val="{_bool_attr(flags["show_category"])}"/>'
+        f'<c:showSerName val="{_bool_attr(flags["show_series"])}"/>'
+        f'<c:showPercent val="{_bool_attr(flags["show_percent"])}"/>'
         '<c:showBubbleSize val="0"/>'
     )
 
@@ -280,32 +270,21 @@ def _data_labels_xml(
         font_face=font_face,
         language=language,
     )
-    num_fmt = _first_present(
-        config.get("number_format"),
-        config.get("numberFormat"),
-        config.get("format"),
-    )
+    num_fmt = _extract_number_format(config)
     num_fmt_xml = (
-        f'<c:numFmt formatCode="{_xml_escape(str(num_fmt))}" sourceLinked="0"/>'
+        f'<c:numFmt formatCode="{_xml_escape(num_fmt)}" sourceLinked="0"/>'
         if num_fmt else ""
     )
     flags_xml = _data_label_flags_xml(config)
-    point_items = _data_label_point_items(
+    point_items = _data_label_point_overrides(
         config,
         chart_type,
         grouping,
         point_count,
     )
     if point_items:
-        selected_items = {int(item["idx"]): item for item in point_items}
-        show_unlisted = data_labels_show_unlisted(config)
         point_label_xml = ""
-        for idx in range(point_count):
-            item = selected_items.get(idx)
-            if item is None:
-                if not show_unlisted:
-                    point_label_xml += f'<c:dLbl><c:idx val="{idx}"/><c:delete val="1"/></c:dLbl>'
-                continue
+        for idx, item in sorted(point_items.items()):
             if item.get("delete") is True:
                 point_label_xml += f'<c:dLbl><c:idx val="{idx}"/><c:delete val="1"/></c:dLbl>'
                 continue
@@ -321,14 +300,9 @@ def _data_labels_xml(
                 chart_type,
                 grouping,
             )
-            item_num_fmt = _first_present(
-                item.get("number_format"),
-                item.get("numberFormat"),
-                item.get("format"),
-                num_fmt,
-            )
+            item_num_fmt = _extract_number_format(item, num_fmt)
             item_num_fmt_xml = (
-                f'<c:numFmt formatCode="{_xml_escape(str(item_num_fmt))}" sourceLinked="0"/>'
+                f'<c:numFmt formatCode="{_xml_escape(item_num_fmt)}" sourceLinked="0"/>'
                 if item_num_fmt else ""
             )
             item_bold = _chart_bool(item.get("bold"), bold)
@@ -356,11 +330,11 @@ def _data_labels_xml(
                 f"{item_num_fmt_xml}"
                 f"{item_text_properties_xml}"
                 f"{item_position_xml}"
-                f"{_data_label_flags_xml({**config, **item})}"
+                f"{_data_label_flags_xml(config, item)}"
                 "</c:dLbl>"
             )
         series_label_xml = ""
-        if show_unlisted:
+        if data_labels_show_unlisted(config):
             position_xml = f'<c:dLblPos val="{position}"/>' if position else ""
             series_label_xml = f"{num_fmt_xml}{tx_pr_xml}{position_xml}{flags_xml}"
         return f"<c:dLbls>{point_label_xml}{series_label_xml}{leader_lines_xml}</c:dLbls>"
@@ -405,12 +379,6 @@ def _series_scoped_data_labels(config: dict[str, Any] | None) -> bool:
         bool(config.get(key))
         for key in ("points", "colors", "label_colors", "labelColors")
     )
-
-
-def _chart_color(colors: list[str], index: int) -> str:
-    if index < len(colors):
-        return colors[index]
-    return _DEFAULT_CHART_COLORS[index % len(_DEFAULT_CHART_COLORS)]
 
 
 def _data_point_colors_xml(
@@ -553,7 +521,7 @@ def _series_xml(
             )
             if item.get("point_colors"):
                 point_colors_xml = _line_point_markers_xml(
-                    item["point_colors"],
+                    _line_marker_colors(item, line_style, series_color),
                     size_pt=size_pt,
                 )
             smooth_xml = '<c:smooth val="0"/>'
@@ -584,7 +552,7 @@ def _series_xml(
                 item_data_labels is not None
                 or _series_scoped_data_labels(data_labels)
             )
-            and chart_type in {"area", "bar", "column", "line"}
+            and chart_type in _DATA_LABEL_CHART_TYPES
             else ""
         )
         parts.append(
@@ -1018,19 +986,15 @@ def _axis_pair_xml(
     # ``crosses`` places an axis at the first (autoZero) or last (max) point of
     # the axis it crosses; a reversed axis swaps those ends, so the crossing
     # follows the requested position XOR the crossing axis orientation. The
-    # hidden secondary pair keeps autoZero/max: its crossing sets the area
-    # fill baseline, not a visible axis position.
-    category_reversed = (
-        False if secondary else _category_axis_reversed(category, chart_type)
-    )
-    value_reversed = False if secondary else bool(value.get("reverse"))
+    # hidden secondary category axis keeps autoZero for the area fill baseline.
+    category_reversed = _category_axis_reversed(category, chart_type)
+    value_reversed = bool(value.get("reverse"))
     far_val_pos = "t" if chart_type == "bar" else "r"
     far_cat_pos = "r" if chart_type == "bar" else "t"
-    if secondary:
-        value_crosses = "max"
+    value_crosses = "max" if (val_pos == far_val_pos) != category_reversed else "autoZero"
+    if secondary and cat_delete == "1":
         category_crosses = "autoZero"
     else:
-        value_crosses = "max" if (val_pos == far_val_pos) != category_reversed else "autoZero"
         category_crosses = "max" if (cat_pos == far_cat_pos) != value_reversed else "autoZero"
     return (
         f"<c:{category_tag}>"
@@ -1353,7 +1317,7 @@ def _chart_plot_xml(
             default_font_face=chart_style.get("font_face"),
             language=chart_style.get("primary_language"),
         )
-        if chart_type in {"area", "bar", "column", "line"}
+        if chart_type in _DATA_LABEL_CHART_TYPES
         and not _series_scoped_data_labels(chart_data.get("data_labels"))
         else ""
     )
@@ -1669,12 +1633,7 @@ def _chart_xml(
     primary_language: str | None = None,
 ) -> bytes:
     primary_language = _chart_language(payload) or primary_language
-    style = payload.get("style") if isinstance(payload.get("style"), dict) else {}
-    colors = (
-        [_clean_hex(color, "#4472C4") for color in style.get("colors", [])]
-        if isinstance(style.get("colors"), list)
-        else []
-    )
+    colors = _chart_colors(payload)
     text_sizes = _chart_text_sizes(payload, elem, inherited_styles)
     axis_titles = _axis_titles(payload)
     chart_style = _classic_chart_style(payload, elem, inherited_styles)

@@ -43,6 +43,7 @@ Audit event types belong to the following product categories.
 | [`admin_override_set_for_namespace_duo_availability`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/244301) | Admin set a duo_availability override on a namespace | Yes | GitLab [19.2](https://gitlab.com/gitlab-org/gitlab/-/issues/603325) | Group |
 | [`ai_custom_instructions_updated`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/245563) | Custom AI instructions setting on group changed | Yes | GitLab [19.4](https://gitlab.com/gitlab-org/gitlab/-/work_items/601517) | Group |
 | [`ai_setting_updated`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/230001) | An AI setting is updated | Yes | GitLab [19.0](https://gitlab.com/gitlab-org/gitlab/-/work_items/593015) | Instance |
+| [`model_governance_updated`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/274373) | The Model governance settings of an instance, group, or project are updated | Yes | GitLab [19.8](https://gitlab.com/groups/gitlab-org/-/work_items/24676) | Instance, Group, Project |
 
 ### AI agents
 
