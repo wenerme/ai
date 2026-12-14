@@ -175,10 +175,10 @@ In the following steps, replace `<ssh_host_key_path>` with the one you're using:
 
      ```shell
      # Debian or Ubuntu
-     sudo service ssh reload
+     sudo systemctl reload ssh
 
      # AlmaLinux, RHEL, Oracle Linux, Amazon Linux 2023, or SUSE
-     sudo service sshd reload
+     sudo systemctl reload sshd
      ```
 
    - For `gitlab-sshd`:

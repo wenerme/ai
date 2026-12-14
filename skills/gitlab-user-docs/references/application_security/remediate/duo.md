@@ -127,7 +127,8 @@ To resolve a vulnerability from the vulnerability report:
 1. In the dropdown list that appears, select **Activity**, then select **Vulnerability Resolution available** in the **GitLab Duo resolution** category.
 1. Select outside the filter field. The vulnerability severity totals and list of matching vulnerabilities are updated.
 1. Select the SAST vulnerability you want resolved.
-   - A blue icon is shown next to vulnerabilities that support Vulnerability Resolution.
+   - If  is off for the project,
+     a blue icon appears next to vulnerabilities that support Vulnerability Resolution.
 1. In the upper-right corner, select **Resolve with AI**. If that button is not shown, select
    **AI actions**, then select **Resolve with AI**.
    > [!warning]

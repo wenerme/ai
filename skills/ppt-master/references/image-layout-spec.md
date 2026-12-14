@@ -8,7 +8,7 @@ Neutral geometry and review rules for every image placement. This file calculate
 
 ## 1. Ownership and Inputs
 
-Default Strategist owns resource choice, semantic role, crop boundary, and the preferred image/content or image/shape relationship; Image_Generator owns composition inside each generated bitmap for its planned container; Default Executor owns final SVG regions and geometry and may adapt the preferred relationship while preserving binding resource, content, and crop constraints; Quick's main agent holds all of these in one context. This specification and [`image-layout-patterns.md`](./image-layout-patterns.md) load together on the executor-base `Any image` trigger as the geometry and composition vocabulary; [`svg-image-embedding.md`](./svg-image-embedding.md) owns embedding; [`svg-effects.md`](./svg-effects.md) and [`native-shape-authoring.md`](./native-shape-authoring.md) load on their own executor-base triggers, so apply them when a construction reaches that far.
+Default Strategist owns resource choice, semantic role, crop boundary, and the preferred image/content or image/shape relationship; Image_Generator owns composition inside each generated bitmap for its planned container; Default Executor owns final SVG regions and geometry and may adapt the preferred relationship while preserving binding resource, content, and crop constraints; Quick's main agent holds all of these in one context. Generate Executor loads this specification in the standard bundle alongside [`executor-image.md`](./executor-image.md), [`svg-image-embedding.md`](./svg-image-embedding.md), [`image-layout-patterns.md`](./image-layout-patterns.md), [`svg-effects.md`](./svg-effects.md), and [`native-shape-authoring.md`](./native-shape-authoring.md).
 
 ### 1.1 Geometry notation
 
@@ -111,4 +111,4 @@ column_width[j] = (W - (c - 1) × gx) × u[j] / sum(u);  row_height[k] = (H - (r
 | A panel depends on shear, skew, or perspective | Replace with 2D quadrilateral carriers and focal-safe crops |
 | Gaps, alignments, or overlaps drift without purpose | Recalculate from the shared region and gap values |
 
-The final geometry expresses the active page hierarchy, preserves the selected resource relationships, and stays valid under the conditionally loaded technical contracts.
+The final geometry expresses the active page hierarchy, preserves the selected resource relationships, and stays valid under the loaded technical contracts.

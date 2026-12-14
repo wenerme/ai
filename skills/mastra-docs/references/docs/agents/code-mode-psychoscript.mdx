@@ -96,7 +96,7 @@ export const support = new Agent({
   id: 'support',
   name: 'support',
   instructions: 'You help customers with their orders.',
-  model: '__GATEWAY_OPENAI_MODEL__',
+  model: '__ROUTER_OPENAI_MODEL__',
   tools: { getOrder, refund },
   inputProcessors: [new PsychoscriptCodeModeProcessor()],
 })
@@ -131,7 +131,7 @@ export const support = new Agent({
   id: 'support',
   name: 'support',
   instructions: ['You help customers with their orders.', createInstructions('execute')],
-  model: '__GATEWAY_OPENAI_MODEL__',
+  model: '__ROUTER_OPENAI_MODEL__',
   tools: { getOrder, refund, execute },
 })
 ```

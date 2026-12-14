@@ -722,12 +722,12 @@ For more information, see [billing subjects for credit usage](../../../subscript
 
 ## Troubleshooting
 
-### Error: `Event types include some types that this foundational flow does not support`
+### Error: `This foundational flow does not support one or more of the selected events`
 
 When you create or edit an automation for a foundational flow, you might get this error:
 
 ```plaintext
-Event types include some types that this foundational flow does not support
+This foundational flow does not support one or more of the selected events
 ```
 
 The automation includes an event type that the flow does not accept.
@@ -762,12 +762,12 @@ An event that you can save in an automation is not necessarily an event the flow
 For example, Developer cannot run from **Pipeline events**.
 Use a supported event rather than adding an event only to make a service account selectable.
 
-### Error: `Event types cannot combine autonomous event types`
+### Error: `The following events cannot be in the same automation as other events`
 
 When you save an automation that has both a schedule and an event, you might get this error:
 
 ```plaintext
-Event types cannot combine autonomous event types (scheduled) with other event types. Create a separate automation for them.
+The following events cannot be in the same automation as other events: scheduled. Create a separate automation for them.
 ```
 
 An automation with a schedule cannot have event conditions, and you cannot save the automation until

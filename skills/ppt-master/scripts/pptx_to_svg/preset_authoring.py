@@ -40,8 +40,9 @@ from pptx_shapes import (
 )
 
 from .emu_units import EMU_PER_PX, Xfrm, fmt_num
-from .preset_registry_to_svg import render_preset_geometry
+from .preset_registry_to_svg import SvgPresetPath, render_preset_geometry
 from .preset_svg_markup import (
+    MARKER_ATTRS,
     attrs_to_xml,
     serialize_compact_preset_layers,
     serialize_preset_layers,
@@ -53,14 +54,24 @@ AUTHORING_VALUE = "preset"
 _SVG_NAMESPACE = "http://www.w3.org/2000/svg"
 _ID_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_.:-]*")
 _PAINT_RE = re.compile(r"(?:none|#[0-9A-Fa-f]{6})")
+_LOCAL_REF_RE = re.compile(r"url\(#[A-Za-z_][A-Za-z0-9_.:-]*\)")
+_DASH_NUM_PATTERN = r"(?:\d+(?:\.\d+)?|\.\d+)"
+_DASHARRAY_RE = re.compile(
+    rf"^{_DASH_NUM_PATTERN}(?:(?:\s*,\s*|\s+){_DASH_NUM_PATTERN})+$"
+)
+_PATH_COORD_RE = re.compile(r"[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?")
 _INTEGER_RE = re.compile(r"[+-]?\d+")
+_DEG_UNIT_RE = re.compile(r"([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*deg", re.IGNORECASE)
+_PCT_UNIT_RE = re.compile(r"([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*%")
 _ADJUSTMENT_PREFIX = "data-pptx-av-"
 _STYLE_ATTRS = (
     "fill",
     "fill-opacity",
     "stroke",
+    "stroke-dasharray",
     "stroke-linecap",
     "stroke-linejoin",
+    "stroke-miterlimit",
     "stroke-opacity",
     "stroke-width",
 )
@@ -90,6 +101,7 @@ def render_preset_shape_fragment(
     name: str | None = None,
     style: Mapping[str, str] | None = None,
     filter_id: str | None = None,
+    rotate: float | None = None,
 ) -> str:
     """Render one compact authored preset fragment for SVG insertion."""
     registry = get_preset_registry()
@@ -153,7 +165,8 @@ def render_preset_shape_fragment(
         raise ValueError(
             "Compact authored preset requires explicit local fill and stroke"
         )
-    style_attrs = _validate_style(raw_style)
+    style_attrs = _validate_style(raw_style, rendered.paths)
+    _validate_ring_paint(preset, frame, adjustment_values, style_attrs)
     if (
         style_attrs.get("stroke", "none") != "none"
         and "stroke-width" not in style_attrs
@@ -164,17 +177,229 @@ def render_preset_shape_fragment(
             raise ValueError("Authored connector fill must be none")
         if not _has_visible_stroke(style_attrs):
             raise ValueError("Authored connector requires a visible stroke")
+    _validate_gradient_stroke_layers(preset, rendered.paths, style_attrs)
+    rotate_transform: str | None = None
+    if rotate is not None:
+        if isinstance(rotate, bool) or not isinstance(rotate, (int, float)):
+            raise ValueError("rotate must be a finite number of degrees")
+        rotate_deg = float(rotate)
+        if not math.isfinite(rotate_deg):
+            raise ValueError("rotate must be a finite number of degrees")
+        if rotate_deg != 0.0:
+            cx = x + width / 2.0
+            cy = y + height / 2.0
+            rotate_transform = (
+                f"rotate({fmt_num(rotate_deg, 8)} "
+                f"{fmt_num(cx, 8)} {fmt_num(cy, 8)})"
+            )
+
     group_attrs = {
         "id": element_id,
         **semantic_attrs,
-        **style_attrs,
+        **{name: value for name, value in style_attrs.items() if name not in MARKER_ATTRS},
     }
     if filter_ref is not None:
         group_attrs["filter"] = filter_ref
+    if rotate_transform is not None:
+        group_attrs["transform"] = rotate_transform
     return (
         f'<g{attrs_to_xml(group_attrs)}>\n'
         f"{serialize_compact_preset_layers(rendered.paths, style_attrs)}\n"
         "</g>"
+    )
+
+
+def _serialize_normalized_clip_commands(commands) -> str:
+    parts: list[str] = []
+    for cmd in commands:
+        if cmd.cmd == "M":
+            parts.append(f"M {fmt_num(cmd.args[0], 6)} {fmt_num(cmd.args[1], 6)}")
+        elif cmd.cmd == "L":
+            parts.append(f"L {fmt_num(cmd.args[0], 6)} {fmt_num(cmd.args[1], 6)}")
+        elif cmd.cmd == "C":
+            pts = " ".join(fmt_num(v, 6) for v in cmd.args)
+            parts.append(f"C {pts}")
+        elif cmd.cmd == "Z":
+            parts.append("Z")
+    return " ".join(parts)
+
+
+def render_clip_path_fragment(
+    clip_id: str,
+    path_d: str,
+    *,
+    frame: tuple[float, float, float, float] | None = None,
+    rotate: float | None = None,
+    source_label: str = "shape",
+) -> str:
+    """Validate one closed single-contour path and emit a DrawingML-safe <clipPath>."""
+    if _ID_RE.fullmatch(clip_id) is None:
+        raise ValueError(f"Invalid SVG clipPath id: {clip_id!r}")
+    from svg_to_pptx.drawingml.paths import (
+        clip_contour_bounds,
+        normalize_path_commands,
+        parse_svg_path,
+        quantize_clip_commands,
+        svg_path_to_absolute,
+        transform_path_commands,
+    )
+    from svg_to_pptx.drawingml.utils import parse_transform_matrix, px_to_emu
+
+    commands = normalize_path_commands(svg_path_to_absolute(parse_svg_path(path_d)))
+    if not commands:
+        raise ValueError(f"Cannot emit --as-clip-path for {source_label}: path is empty")
+
+    # Validate single closed contour (no open paths, no holes / multiple subpaths).
+    subpath_count = 0
+    open_subpath = False
+    has_draw_cmd = False
+    for cmd in commands:
+        if cmd.cmd == "M":
+            if open_subpath:
+                raise ValueError(
+                    f"Cannot emit --as-clip-path for {source_label}: "
+                    "contour contains an open subpath"
+                )
+            subpath_count += 1
+            open_subpath = True
+            has_draw_cmd = False
+        elif cmd.cmd in {"L", "C"}:
+            has_draw_cmd = True
+        elif cmd.cmd == "Z":
+            if not open_subpath or not has_draw_cmd:
+                raise ValueError(
+                    f"Cannot emit --as-clip-path for {source_label}: "
+                    "contour contains a degenerate closed subpath"
+                )
+            open_subpath = False
+    if open_subpath or subpath_count == 0:
+        raise ValueError(
+            f"Cannot emit --as-clip-path for {source_label}: "
+            "contour must be closed"
+        )
+    if subpath_count > 1:
+        raise ValueError(
+            f"Cannot emit --as-clip-path for {source_label}: geometry has "
+            f"{subpath_count} subpaths (holes or disconnected contours are "
+            "unsupported in DrawingML image clipPath because PowerPoint has "
+            "no winding-rule control)"
+        )
+
+    label = f"Cannot emit --as-clip-path for {source_label}"
+    pre_bx0, pre_by0, pre_bx1, pre_by1 = clip_contour_bounds(
+        commands, label=f"{label}: source", min_area=1e-3,
+    )
+    if frame is not None:
+        fx, fy, fw, fh = frame
+        # Some registry curves extend slightly beyond their nominal unrotated
+        # frame. This source tolerance must never apply to baked rotation.
+        unrot_tol_x = max(0.5, min(2.0, fw * 0.004))
+        unrot_tol_y = max(0.5, min(2.0, fh * 0.004))
+        if (
+            pre_bx0 < fx - unrot_tol_x
+            or pre_bx1 > fx + fw + unrot_tol_x
+            or pre_by0 < fy - unrot_tol_y
+            or pre_by1 > fy + fh + unrot_tol_y
+        ):
+            raise ValueError(
+                f"Cannot emit --as-clip-path for {source_label}: contour bounds "
+                f"({fmt_num(pre_bx0, 2)}, {fmt_num(pre_by0, 2)}, {fmt_num(pre_bx1, 2)}, "
+                f"{fmt_num(pre_by1, 2)}) extend outside its frame "
+                f"({fmt_num(fx, 2)}, {fmt_num(fy, 2)}, {fmt_num(fw, 2)}, {fmt_num(fh, 2)}); "
+                "DrawingML image clipPath maps geometry relative to the image frame"
+            )
+
+    rotate_deg = 0.0
+    if rotate is not None:
+        if isinstance(rotate, bool) or not isinstance(rotate, (int, float)):
+            raise ValueError("rotate must be a finite number of degrees")
+        rotate_deg = float(rotate)
+        if not math.isfinite(rotate_deg):
+            raise ValueError("rotate must be a finite number of degrees")
+        if rotate_deg != 0.0:
+            if frame is not None:
+                cx = frame[0] + frame[2] / 2.0
+                cy = frame[1] + frame[3] / 2.0
+            else:
+                cx = (pre_bx0 + pre_bx1) / 2.0
+                cy = (pre_by0 + pre_by1) / 2.0
+            matrix = parse_transform_matrix(f"rotate({rotate_deg} {cx} {cy})")
+            commands = transform_path_commands(commands, matrix)
+
+    # Reparse the final decimal spelling before testing SVG and DrawingML geometry.
+    serialized_d = _serialize_normalized_clip_commands(commands)
+    emitted_commands = normalize_path_commands(
+        svg_path_to_absolute(parse_svg_path(serialized_d))
+    )
+    bx0, by0, _, _ = clip_contour_bounds(
+        emitted_commands, label=f"{label}: final", min_area=1e-3,
+    )
+
+    # Standalone Boolean fragments have no target image yet. Check both the
+    # document and tight-frame origins here. Export rechecks each actual use.
+    origins = [frame[:2]] if frame is not None else [(0.0, 0.0), (bx0, by0)]
+    for origin in dict.fromkeys(origins):
+        emu_bounds = clip_contour_bounds(
+            quantize_clip_commands(emitted_commands, origin),
+            label=f"{label}: DrawingML EMU",
+            min_area=1.0,
+        )
+        if frame is not None and rotate_deg != 0.0:
+            x0, y0, x1, y1 = emu_bounds
+            width, height = px_to_emu(frame[2]), px_to_emu(frame[3])
+            if x0 < 0 or y0 < 0 or x1 > width or y1 > height:
+                raise ValueError(
+                    f"{label}: final DrawingML contour bounds {emu_bounds} extend outside its frame "
+                    f"(0, 0, {width}, {height}) in EMU"
+                )
+
+    return (
+        f'<clipPath{attrs_to_xml({"id": clip_id})}>\n'
+        f'  <path{attrs_to_xml({"d": serialized_d})}/>\n'
+        "</clipPath>"
+    )
+
+
+def render_preset_clip_path_fragment(
+    preset: str,
+    frame: tuple[float, float, float, float],
+    *,
+    adjustments: Mapping[str, str | int | float] | None = None,
+    element_id: str,
+    rotate: float | None = None,
+) -> str:
+    """Render one DrawingML preset silhouette as a DrawingML-safe <clipPath>."""
+    registry = get_preset_registry()
+    if preset not in registry:
+        raise ValueError(f"Unknown DrawingML preset shape: {preset!r}")
+    if preset in CONNECTOR_PRESET_TYPES:
+        raise ValueError(
+            f"Connector preset {preset!r} cannot be emitted with --as-clip-path"
+        )
+    x, y, width, height = _validate_frame(frame, "shape")
+    adjustment_values = _normalize_adjustments(adjustments or {})
+    _validate_adjustments(preset, adjustment_values)
+    registry.evaluate(preset, width, height, adjustments=adjustment_values)
+    rendered = render_preset_geometry(
+        preset,
+        Xfrm(x=x, y=y, w=width, h=height),
+        adjustment_values,
+    )
+    if not rendered.paths:
+        raise ValueError(f"Preset {preset!r} produced no visible SVG paths")
+    if len(rendered.paths) != 1 or rendered.paths[0].fill == "none":
+        raise ValueError(
+            f"Preset {preset!r} has {len(rendered.paths)} path layer(s) and "
+            "cannot be emitted as a single image <clipPath> without losing "
+            "geometry; choose a single-contour preset or use "
+            "shape_boolean_svg.py --as-clip-path"
+        )
+    return render_clip_path_fragment(
+        element_id,
+        rendered.paths[0].d,
+        frame=(x, y, width, height),
+        rotate=rotate,
+        source_label=f"preset {preset!r}",
     )
 
 
@@ -203,6 +428,16 @@ def validate_authored_preset_group(group: ET.Element) -> list[str]:
     if encoding == "compact":
         return _validate_compact_authored_preset_group(group)
     return _validate_expanded_authored_preset_group(group)
+
+
+def _compact_style(group: ET.Element) -> dict[str, str]:
+    """Read group paint plus path-local markers for validation and expansion."""
+    style = {name: group.attrib[name] for name in _STYLE_ATTRS if name in group.attrib}
+    for child in group:
+        for name in MARKER_ATTRS:
+            if name in child.attrib:
+                style[name] = child.attrib[name]
+    return style
 
 
 def _validate_compact_authored_preset_group(group: ET.Element) -> list[str]:
@@ -294,16 +529,13 @@ def _validate_compact_authored_preset_group(group: ET.Element) -> list[str]:
             Xfrm(x=frame[0], y=frame[1], w=frame[2], h=frame[3]),
             adjustments,
         )
-        raw_style = {
-            name: group.attrib[name]
-            for name in _STYLE_ATTRS
-            if name in group.attrib
-        }
+        raw_style = _compact_style(group)
         if "fill" not in raw_style or "stroke" not in raw_style:
             raise ValueError(
                 "Compact authored preset requires explicit local fill and stroke"
             )
-        style_attrs = _validate_style(raw_style)
+        style_attrs = _validate_style(raw_style, rendered.paths)
+        _validate_ring_paint(preset, frame, adjustments, style_attrs)
         _validate_filter_reference(group.get("filter"), object_kind)
         noncanonical_style = sorted(
             name for name, value in style_attrs.items()
@@ -325,6 +557,7 @@ def _validate_compact_authored_preset_group(group: ET.Element) -> list[str]:
                 raise ValueError("Authored connector fill must be none")
             if not _has_visible_stroke(style_attrs):
                 raise ValueError("Authored connector requires a visible stroke")
+        _validate_gradient_stroke_layers(preset, rendered.paths, style_attrs)
         expected_markup = serialize_compact_preset_layers(
             rendered.paths,
             style_attrs,
@@ -479,9 +712,10 @@ def _validate_expanded_authored_preset_group(group: ET.Element) -> list[str]:
         )
         style_attrs = _validate_style({
             name: carrier.attrib[name]
-            for name in _STYLE_ATTRS
+            for name in (*_STYLE_ATTRS, *MARKER_ATTRS)
             if name in carrier.attrib
-        })
+        }, rendered.paths)
+        _validate_ring_paint(preset, frame, adjustments, style_attrs)
         filter_ref = _validate_filter_reference(
             carrier.get("filter"),
             object_kind,
@@ -608,11 +842,7 @@ def materialize_compact_authored_preset_tree(root: ET.Element) -> int:
             Xfrm(x=frame[0], y=frame[1], w=frame[2], h=frame[3]),
             adjustments,
         )
-        style_attrs = _validate_style({
-            name: group.attrib[name]
-            for name in _STYLE_ATTRS
-            if name in group.attrib
-        })
+        style_attrs = _validate_style(_compact_style(group), rendered.paths)
         filter_ref = _validate_filter_reference(
             group.get("filter"),
             object_kind,
@@ -687,8 +917,11 @@ def _parse_frame(
     return _validate_frame(tuple(float(part) for part in parts), object_kind)
 
 
-def _validate_style(style: Mapping[str, str]) -> dict[str, str]:
-    unknown = sorted(set(style) - set(_STYLE_ATTRS))
+def _validate_style(
+    style: Mapping[str, str],
+    layers: tuple[SvgPresetPath, ...],
+) -> dict[str, str]:
+    unknown = sorted(set(style) - set(_STYLE_ATTRS) - set(MARKER_ATTRS))
     if unknown:
         raise ValueError(f"Unsupported authored preset style attributes: {unknown}")
     normalized = {name: str(value).strip() for name, value in style.items()}
@@ -700,9 +933,15 @@ def _validate_style(style: Mapping[str, str]) -> dict[str, str]:
         raise ValueError("Authored preset cannot have both fill and stroke set to none")
     for name in ("fill", "stroke"):
         value = normalized.get(name, "none")
-        if _PAINT_RE.fullmatch(value) is None:
-            raise ValueError(f"{name} must be none or a six-digit HEX color")
-        normalized[name] = value.upper() if value != "none" else value
+        if _PAINT_RE.fullmatch(value) is not None:
+            normalized[name] = value.upper() if value != "none" else value
+        elif _LOCAL_REF_RE.fullmatch(value) is not None:
+            normalized[name] = value
+        else:
+            raise ValueError(
+                f"{name} must be none, a six-digit HEX color, or a local "
+                "url(#id) paint reference"
+            )
     if normalized.get("stroke", "none") == "none":
         unused_stroke_attrs = sorted(
             name for name in normalized
@@ -713,10 +952,36 @@ def _validate_style(style: Mapping[str, str]) -> dict[str, str]:
                 "Stroke presentation attributes require a visible stroke: "
                 + ", ".join(unused_stroke_attrs)
             )
+    if normalized.get("stroke-dasharray", "none") != "none":
+        raw_dash = normalized["stroke-dasharray"]
+        if _DASHARRAY_RE.fullmatch(raw_dash) is None:
+            raise ValueError(
+                "stroke-dasharray must be at least two positive finite numbers "
+                "separated by spaces or single commas"
+            )
+        dash_values = [
+            float(token)
+            for token in re.findall(_DASH_NUM_PATTERN, raw_dash)
+        ]
+        if len(dash_values) < 2 or not all(
+            math.isfinite(value) and value > 0 for value in dash_values
+        ):
+            raise ValueError(
+                "stroke-dasharray must contain at least two positive finite numbers"
+            )
+        normalized["stroke-dasharray"] = raw_dash
     if normalized.get("stroke-linecap") not in {None, "butt", "round", "square"}:
         raise ValueError("stroke-linecap must be butt, round, or square")
     if normalized.get("stroke-linejoin") not in {None, "miter", "round", "bevel"}:
         raise ValueError("stroke-linejoin must be miter, round, or bevel")
+    if "stroke-miterlimit" in normalized:
+        from svg_to_pptx.drawingml.utils import (
+            format_project_stroke_miterlimit,
+            parse_project_stroke_miterlimit,
+        )
+
+        limit = parse_project_stroke_miterlimit(normalized["stroke-miterlimit"])
+        normalized["stroke-miterlimit"] = format_project_stroke_miterlimit(limit)
     for name in ("fill-opacity", "stroke-opacity"):
         if name not in normalized:
             continue
@@ -732,11 +997,43 @@ def _validate_style(style: Mapping[str, str]) -> dict[str, str]:
         normalized["stroke-width"] = fmt_num(width, 6)
     if normalized.get("fill", "none") == "none" and "fill-opacity" in normalized:
         raise ValueError("fill-opacity requires a visible fill paint")
+    if any(name in normalized for name in MARKER_ATTRS):
+        _validate_marker_stroke(normalized, layers)
     if not _has_visible_fill(normalized) and not _has_visible_stroke(normalized):
         raise ValueError(
             "Authored preset requires at least one non-transparent visible paint"
         )
     return normalized
+
+
+def _validate_marker_stroke(
+    style: Mapping[str, str],
+    layers: tuple[SvgPresetPath, ...],
+) -> None:
+    """Require one open contour so SVG and native line ends agree."""
+    from svg_to_pptx.drawingml.paths import parse_svg_path
+
+    for name in MARKER_ATTRS:
+        if name in style and _LOCAL_REF_RE.fullmatch(style[name]) is None:
+            raise ValueError(f"{name} must be a local url(#id) reference")
+    if style.get("fill", "none") != "none" or not _has_visible_stroke(style):
+        raise ValueError("Preset markers require fill=none and a visible stroke")
+
+    paths = [layer.d for layer in layers if layer.stroke]
+    error = "Preset markers require a single open stroked contour"
+    if len(paths) != 1:
+        raise ValueError(error)
+    # The registry emits absolute commands. Some closed outlines return to
+    # an earlier vertex and continue into a detail without an explicit Z.
+    vertices = []
+    for command in parse_svg_path(paths[0]):
+        if command.cmd == "Z" or (command.cmd == "M" and vertices):
+            raise ValueError(error)
+        point = tuple(command.args[-2:])
+        if not vertices or vertices[-1] != point:
+            vertices.append(point)
+    if len(vertices) < 2 or len(set(vertices)) != len(vertices):
+        raise ValueError(error)
 
 
 def _validate_filter_reference(
@@ -748,16 +1045,40 @@ def _validate_filter_reference(
         return None
     if object_kind != "shape":
         raise ValueError("Authored preset filters are supported only for shapes")
-    if re.fullmatch(r"url\(#[A-Za-z_][A-Za-z0-9_.:-]*\)", raw_filter) is None:
+    if _LOCAL_REF_RE.fullmatch(raw_filter) is None:
         raise ValueError(
             'Authored preset filter must use exact local filter="url(#id)" syntax'
         )
     return raw_filter
 
 
-def _normalize_adjustments(
+def _parse_human_unit_formula(name: str, token: str) -> str | None:
+    """Convert '<num>deg' (60000/deg) or '<num>%' (1000/pct) to DrawingML val."""
+    deg_match = _DEG_UNIT_RE.fullmatch(token)
+    if deg_match is not None:
+        number = float(deg_match.group(1))
+        if not math.isfinite(number):
+            raise ValueError(f"Adjustment {name!r} degree value must be finite")
+        return f"val {int(round(number * 60000))}"
+    pct_match = _PCT_UNIT_RE.fullmatch(token)
+    if pct_match is not None:
+        number = float(pct_match.group(1))
+        if not math.isfinite(number):
+            raise ValueError(f"Adjustment {name!r} percentage value must be finite")
+        return f"val {int(round(number * 1000))}"
+    lower = token.lower()
+    if lower.endswith("deg") or token.endswith("%"):
+        raise ValueError(
+            f"Adjustment {name!r} has invalid unit syntax {token!r}; "
+            "use '<number>deg' or '<number>%'"
+        )
+    return None
+
+
+def normalize_preset_adjustments(
     adjustments: Mapping[str, str | int | float],
 ) -> dict[str, str]:
+    """Normalize raw/human-unit preset adjustments into DrawingML formulas."""
     normalized: dict[str, str] = {}
     for name, value in adjustments.items():
         if isinstance(value, bool):
@@ -771,11 +1092,25 @@ def _normalize_adjustments(
                 )
             formula = f"val {int(value)}"
         else:
-            formula = str(value).strip()
-            if len(formula.split()) == 1:
-                formula = f"val {formula}"
+            raw = str(value).strip()
+            parts = raw.split()
+            if len(parts) in {2, 3} and parts[0] == "val":
+                unit_tail = " ".join(parts[1:])
+                converted_tail = _parse_human_unit_formula(str(name), unit_tail)
+                formula = converted_tail if converted_tail is not None else raw
+            else:
+                converted = _parse_human_unit_formula(str(name), raw)
+                if converted is not None:
+                    formula = converted
+                elif len(parts) == 1:
+                    formula = f"val {raw}"
+                else:
+                    formula = raw
         normalized[str(name)] = formula
     return normalized
+
+
+_normalize_adjustments = normalize_preset_adjustments
 
 
 def _validate_adjustments(
@@ -821,6 +1156,51 @@ def _validate_adjustments(
             )
 
 
+def _validate_ring_paint(
+    preset: str,
+    frame: tuple[float, float, float, float],
+    adjustments: Mapping[str, str | int | float],
+    style: Mapping[str, str],
+) -> None:
+    """Reject fill-only authored rings with coincident inner and outer arcs."""
+    if preset not in {"donut", "blockArc"} or _has_visible_stroke(style):
+        return
+    geometry = get_preset_registry().evaluate(preset, *frame[2:], adjustments=adjustments)
+    if geometry.guides["dr"] == 0:
+        name = "adj" if preset == "donut" else "adj3"
+        raise ValueError(f"{preset} has zero thickness. Increase {name} or use a visible stroke")
+
+
+def _validate_gradient_stroke_layers(
+    preset: str,
+    layers,
+    style_attrs: Mapping[str, str],
+) -> None:
+    """Reject gradient strokes on presets containing degenerate stroked lines."""
+    stroke_value = style_attrs.get("stroke", "none")
+    if _LOCAL_REF_RE.fullmatch(stroke_value) is None:
+        return
+    for layer in layers:
+        if not layer.stroke:
+            continue
+        coords = [float(val) for val in _PATH_COORD_RE.findall(layer.d)]
+        if len(coords) < 4:
+            continue
+        xs = coords[0::2]
+        ys = coords[1::2]
+        if not xs or not ys:
+            continue
+        zero_w = math.isclose(min(xs), max(xs), rel_tol=0.0, abs_tol=1e-9)
+        zero_h = math.isclose(min(ys), max(ys), rel_tol=0.0, abs_tol=1e-9)
+        if zero_w or zero_h:
+            raise ValueError(
+                f"Preset {preset!r} contains a horizontal or vertical stroked "
+                "path whose bounding box has zero width or height and cannot "
+                "take an objectBoundingBox gradient stroke; use a solid HEX "
+                "stroke (or gradient fill with solid/none stroke) instead"
+            )
+
+
 def _has_visible_fill(style: Mapping[str, str]) -> bool:
     return (
         style.get("fill", "none") != "none"
@@ -846,6 +1226,7 @@ def _is_unexpected_carrier_attr(name: str) -> bool:
         "pointer-events",
         *_SEMANTIC_ATTRS,
         *_PRESENTATION_ATTRS,
+        *MARKER_ATTRS,
     }:
         return False
     return not name.startswith(_ADJUSTMENT_PREFIX)

@@ -394,6 +394,7 @@ in the GitLab Dedicated maintenance docs.
 ## Related topics
 
 - [GitLab Secrets Manager credit usage](credit_usage.md)
+- [Import CI/CD variables into GitLab Secrets Manager](import_ci_cd_variables.md)
 - [Rotate leaked tokens with GitLab Duo](rotate-leaked-tokens.md)
 - [Secret Audit Tool for Variables](https://gitlab.com/guided-explorations/secrets-management/secret-audit-tool-for-variables):
   A community tool that scans a GitLab group hierarchy for CI/CD variables whose names suggest they may hold credentials

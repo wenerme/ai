@@ -43,7 +43,7 @@ The following table shows the possible return codes for API requests.
 | `422 Unprocessable`       | The entity couldn't be processed. |
 | `429 Too Many Requests`   | The user exceeded the [application rate limits](../../administration/instance_limits.md#rate-limits). Wait for the duration given in the `Retry-After` header before you retry. For GitLab.com, see [GitLab.com rate limits](../../user/gitlab_com/rate_limits.md). |
 | `500 Server Error`        | While handling the request, something went wrong on the server. |
-| `503 Service Unavailable` | The server cannot handle the request because the server is temporarily overloaded. |
+| `503 Service Unavailable` | The server cannot handle the request because the server is temporarily overloaded, or authentication is temporarily unavailable. If the response has a `Retry-After` header, wait that long before you retry with the same token. |
 
 ### Status code 400
 

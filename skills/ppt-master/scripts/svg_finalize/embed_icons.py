@@ -57,7 +57,12 @@ if str(_SCRIPTS_DIR) not in sys.path:
 
 from console_encoding import configure_utf8_stdio  # noqa: E402
 from resource_paths import icon_dir_for_svg  # noqa: E402
-from svg_to_pptx.drawingml.utils import parse_inline_style, parse_project_geometry_length  # noqa: E402
+from svg_to_pptx.drawingml.utils import (  # noqa: E402
+    INHERITABLE_ATTRS,
+    PROJECT_STROKE_ENUM_VALUES,
+    parse_inline_style,
+    parse_project_geometry_length,
+)
 
 configure_utf8_stdio()
 
@@ -163,7 +168,10 @@ def _is_preserve_color_asset(content: str) -> bool:
 
 def _detect_icon_style(content: str) -> str:
     """Detect whether an icon is fill-based or stroke-based."""
-    # stroke="currentColor" with fill="none" → stroke style (either quote)
+    root = _root_presentation_attrs(content)
+    if root.get('stroke', '').lower() == 'currentcolor' and root.get('fill', '').lower() == 'none':
+        return 'stroke'
+    # Some assets declare their outline paint on individual shapes.
     if (
         re.search(r'''\sstroke\s*=\s*(["'])\s*currentcolor\s*\1''', content, re.IGNORECASE)
         and re.search(r'''\sfill\s*=\s*(["'])\s*none\s*\1''', content, re.IGNORECASE)
@@ -179,6 +187,60 @@ def _extract_svg_body(content: str) -> list[str]:
         return []
     body = match.group(1).strip()
     return [body] if body else []
+
+
+def _presentation_attrs(tag: str) -> dict[str, str]:
+    """Resolve inline style over presentation attributes on one icon tag."""
+    attrs = {name: value.strip() for name, _, value in _SVG_ATTR_RE.findall(tag)}
+    attrs.update(parse_inline_style(attrs.get('style')))
+    return attrs
+
+
+def _root_presentation_attrs(content: str) -> dict[str, str]:
+    root = re.search(r'<svg\b[^>]*>', content)
+    return _presentation_attrs(root[0]) if root else {}
+
+
+def _outline_defaults(content: str) -> dict[str, str]:
+    """Carry outline defaults from the root discarded during expansion."""
+    attrs = _root_presentation_attrs(content)
+    defaults = {
+        name: attrs[name] for name in ('stroke-linecap', 'stroke-linejoin')
+        if attrs.get(name) in PROJECT_STROKE_ENUM_VALUES[name]
+    }
+    if 'stroke-miterlimit' in attrs:
+        defaults['stroke-miterlimit'] = attrs['stroke-miterlimit']
+    return defaults
+
+
+def _normalize_evenodd_path(attrs: str) -> str:
+    """Encode even-odd holes as opposite contour directions for DrawingML."""
+    if (_attr_value(attrs, 'fill-rule') or '').strip() != 'evenodd':
+        return attrs
+    data = _attr_value(attrs, 'd')
+    if not data:
+        return attrs
+
+    from svg_to_pptx import shape_boolean
+    from svg_to_pptx.drawingml import paths
+
+    try:
+        pathops = shape_boolean._load_pathops()
+        commands = paths.svg_path_to_absolute(paths.parse_svg_path(data))
+        path = shape_boolean._commands_to_pathops(paths.normalize_path_commands(commands), pathops)
+        path.fillType = pathops.FillType.EVEN_ODD
+        winding = shape_boolean._simplify_path(path, pathops)
+        data = shape_boolean._pathops_to_svg_path(winding, pathops)
+    except (OSError, RuntimeError, TypeError, ValueError, ArithmeticError) as exc:
+        print(f'[WARN] Keeping original even-odd icon path: {exc}', file=sys.stderr)
+        return attrs
+
+    def replace_geometry(match: re.Match[str]) -> str:
+        if match[1] == 'd':
+            return f' d="{_xml_attr(data)}"'
+        return '' if match[1] in ('fill-rule', 'clip-rule') else match[0]
+
+    return _SVG_ATTR_RE.sub(replace_geometry, attrs)
 
 
 def _extract_shape_elements(content: str, style: str) -> list[str]:
@@ -204,9 +266,20 @@ def _extract_shape_elements(content: str, style: str) -> list[str]:
                 return ''
         return match[0]
 
+    defaults = _outline_defaults(content) if style == 'stroke' else {}
     elements = []
     for tag, attrs in matches:
-        elements.append(f'<{tag}{_SVG_ATTR_RE.sub(inherit_paint, attrs)}/>')
+        attrs = _SVG_ATTR_RE.sub(inherit_paint, attrs)
+        if defaults:
+            child = _presentation_attrs(attrs)
+            if child.get('stroke', '').lower() != 'none':
+                attrs += ''.join(
+                    f' {name}="{_xml_attr(value)}"'
+                    for name, value in defaults.items() if name not in child
+                )
+        elif style == 'fill' and tag == 'path' and 'fill-rule' in attrs:
+            attrs = _normalize_evenodd_path(attrs)
+        elements.append(f'<{tag}{attrs}/>')
 
     return elements
 
@@ -330,6 +403,14 @@ def extract_paths_from_icon(
     if _is_preserve_color_asset(content):
         geometry = _get_viewbox_geometry(content) or (0.0, 0.0, DEFAULT_ICON_BASE_SIZE, DEFAULT_ICON_BASE_SIZE)
         elements = _extract_svg_body(content)
+        root_attrs = _root_presentation_attrs(content)
+        inherited = ''.join(
+            f' {name}="{_xml_attr(html.unescape(root_attrs[name]))}"'
+            for name in (*INHERITABLE_ATTRS, 'opacity', 'display', 'visibility')
+            if name in root_attrs
+        )
+        if elements and inherited:
+            elements = [f'<g{inherited}>{elements[0]}</g>']
         if target_dir is not None:
             elements = [
                 _rebase_preserve_asset_hrefs(
@@ -409,7 +490,7 @@ def parse_use_element(use_match: str) -> dict[str, str | float]:
     # geometry. Keep them on the replacement group, including visibility.
     for match in re.finditer(
         r'''(?<!\S)(id|class|style|opacity|display|visibility|fill-opacity|stroke-opacity|'''
-        r'''clip-path|filter|data-pptx-[\w.-]+|data-edit-[\w.-]+)\s*=\s*(["'])(.*?)\2''',
+        r'''stroke-miterlimit|clip-path|filter|data-pptx-[\w.-]+|data-edit-[\w.-]+)\s*=\s*(["'])(.*?)\2''',
         use_match,
         re.DOTALL,
     ):
@@ -547,7 +628,7 @@ def generate_icon_group(
         for key, value in attrs.items()
         if key in {
             'id', 'class', 'style', 'opacity', 'display', 'visibility',
-            'fill-opacity', 'stroke-opacity', 'clip-path', 'filter',
+            'fill-opacity', 'stroke-opacity', 'stroke-miterlimit', 'clip-path', 'filter',
         } or key.startswith(('data-pptx-', 'data-edit-'))
     )
 

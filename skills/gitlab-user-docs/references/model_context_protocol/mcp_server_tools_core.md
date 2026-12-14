@@ -172,6 +172,7 @@ Example:
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/251379) in GitLab 19.4.
 - `access_levels` parameter [added](https://gitlab.com/gitlab-org/gitlab/-/work_items/621729) in GitLab 19.7.
+- `state` output field [added](https://gitlab.com/gitlab-org/gitlab/-/work_items/647050) in GitLab 19.7.
 
 Lists the members of a GitLab project with their role and access level.
 
@@ -184,8 +185,11 @@ Lists the members of a GitLab project with their role and access level.
 | `first`             | integer          | No       | Number of members to return for forward pagination (default 20, maximum 100). |
 | `after`             | string           | No       | Cursor for forward pagination. |
 
-For each member, the response returns the user ID, username, name, numeric `access_level`,
-the matching `access_level_name` (for example, `Maintainer`), and the membership `expires_at` date.
+For each member, the response returns the user ID, username, name, `state`,
+numeric `access_level`, the matching `access_level_name` (for example, `Maintainer`),
+and the membership `expires_at` date.
+The `state` is the state of the user account, for example `active`, `blocked`, `deactivated`, or `banned`.
+Members whose accounts are not active are still returned, so check `state` before you treat a member as available.
 Members who were invited by email but have not accepted their invitation yet are not returned.
 
 Each call returns a single page of results.

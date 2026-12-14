@@ -130,7 +130,7 @@ Below the summary tiles, the dashboard groups its cards into sections, one for e
 - :
   [](#agents-by-type),
   [](#most-active-projects), and
-  [](#agent-sessions-with-violations).
+  [](#agent-sessions-to-review).
 - :
   [](#most-active-users).
 - :
@@ -174,7 +174,7 @@ projects have the highest volume of AI agent activity.
 
 Select a project to see its sessions in a side panel.
 
-### Agent sessions with violations
+### Agent sessions to review
 
 The  card lists the five latest agent sessions
 in the selected date range. It follows the  control.

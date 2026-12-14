@@ -11,6 +11,8 @@ Configure tool-level approval policies for AI agents to gate sensitive actions w
 - Per-tab permissions [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/264808) in GitLab 19.6.
 - Tools with no **Automated DAP flows** mode [changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/276716) to be blocked when **On GitLab** is set to  or  in GitLab 19.7.
 - Mode labels [changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278497) from **Always Allow**, **Always Ask**, and **Always Deny** to , , and  in GitLab 19.7.
+- Access type columns [renamed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278497) from **Cloud access**, **Local access**, and **Background access** to , , and  in GitLab 19.7.
+- Default for `create_file_with_contents`, `edit_file`, and `mkdir` in  [changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279768) from  to  in GitLab 19.8 [with a feature flag](../../administration/feature_flags/_index.md) named `duo_workflow_local_tool_governance`. Disabled by default.
 
 > [!warning]
 > This feature is in [beta](../../policy/development_stages_support.md).
@@ -187,6 +189,9 @@ For these conversations:
 | Read (agent session) | Allow |
 | Write | Ask |
 | Delete | Ask |
+
+`create_file_with_contents`, `edit_file`, and `mkdir` default to  for .
+`run_tests` keeps , like `run_command`.
 
 ### Allow common write tools by default
 
@@ -498,6 +503,7 @@ To configure tool governance rules for a group:
 
 1. In the top bar, select **Search or go to** and find your top-level group.
 1. In the left sidebar, select **AI** > **Governance**.
+1. Select the  tab.
 1. For each tool, select a mode from the dropdown list:
    , , or
    .
@@ -518,6 +524,7 @@ To configure tool governance rules for a project:
 
 1. In the top bar, select **Search or go to** and find your project.
 1. In the left sidebar, select **AI** > **Governance**.
+1. Select the  tab.
 1. For each tool, select a mode from the dropdown list:
    , , or
    .

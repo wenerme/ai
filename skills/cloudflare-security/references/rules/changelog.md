@@ -22,6 +22,15 @@ image: https://developers.cloudflare.com/rules/changelog/og.png?v=0e682d94f4e7c3
 ## 2026-12-11
 
 
+**Cloud Connector supports Amazon S3 in the AWS China Regions**
+
+[Cloud Connector](https://developers.cloudflare.com/rules/cloud-connector/) rules for Amazon S3 can now use hostnames in the AWS China Regions, which end in `.amazonaws.com.cn`. Supported formats are `*s3.<REGION>.amazonaws.com.cn`, `*s3.dualstack.<REGION>.amazonaws.com.cn`, and `*s3-website.<REGION>.amazonaws.com.cn`.
+
+Create these rules with the [API](https://developers.cloudflare.com/rules/cloud-connector/create-api/) or [Terraform](https://developers.cloudflare.com/rules/cloud-connector/create-terraform/). Refer to [Amazon Web Services - S3](https://developers.cloudflare.com/rules/cloud-connector/providers/#amazon-web-services---s3) for details.
+
+## 2026-12-11
+
+
 **Client TLS key exchange group now available in Rulesets**
 
 Cloudflare Rules can now identify requests that used a [hybrid post-quantum TLS key exchange](https://developers.cloudflare.com/ssl/post-quantum-cryptography/#hybrid-key-agreement). The `cf.tls_client_key_exchange_group` field reports the group the browser or client negotiated with Cloudflare.

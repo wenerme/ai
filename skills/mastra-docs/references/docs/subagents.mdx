@@ -39,7 +39,7 @@ const researchAgent = new Agent({
   // highlight-next-line
   description: 'Gathers factual information and returns bullet-point summaries.',
   instructions: 'You research topics and return bullet-point summaries of the facts.',
-  model: '__GATEWAY_OPENAI_MODEL_LUNA__',
+  model: '__ROUTER_OPENAI_MODEL_LUNA__',
 })
 
 const writingAgent = new Agent({
@@ -48,7 +48,7 @@ const writingAgent = new Agent({
   // highlight-next-line
   description: 'Transforms research into well-structured articles.',
   instructions: 'You turn research notes into well-structured articles.',
-  model: '__GATEWAY_OPENAI_MODEL_LUNA__',
+  model: '__ROUTER_OPENAI_MODEL_LUNA__',
 })
 
 // highlight-start
@@ -57,7 +57,7 @@ const parentAgent = new Agent({
   name: 'Parent Agent',
   instructions: `You coordinate research and writing using specialized agents.
     Delegate to research-agent for facts, then writing-agent for content.`,
-  model: '__GATEWAY_OPENAI_MODEL__',
+  model: '__ROUTER_OPENAI_MODEL__',
   agents: { researchAgent, writingAgent },
   memory: new Memory({
     storage: new LibSQLStore({ id: 'storage', url: 'file:mastra.db' }),
@@ -90,7 +90,7 @@ const parentAgent = new Agent({
   id: 'parent-agent',
   name: 'Parent Agent',
   instructions: 'You coordinate research and writing using specialized agents and workflows.',
-  model: '__GATEWAY_OPENAI_MODEL__',
+  model: '__ROUTER_OPENAI_MODEL__',
   agents: { researchAgent, writingAgent },
   // highlight-next-line
   workflows: { researchWorkflow }, // tool name: "workflow-researchWorkflow"
@@ -409,7 +409,7 @@ const dataAgent = new Agent({
   name: 'Data Agent',
   description: 'Looks up user account data.',
   instructions: 'You look up user data with your tools.',
-  model: '__GATEWAY_OPENAI_MODEL_LUNA__',
+  model: '__ROUTER_OPENAI_MODEL_LUNA__',
   tools: { sensitiveDataTool },
 })
 
@@ -417,7 +417,7 @@ const parentAgent = new Agent({
   id: 'parent-agent',
   name: 'Parent Agent',
   instructions: 'You delegate user data requests to data-agent.',
-  model: '__GATEWAY_OPENAI_MODEL__',
+  model: '__ROUTER_OPENAI_MODEL__',
   agents: { dataAgent },
   memory: new Memory({
     storage: new LibSQLStore({ id: 'storage', url: 'file:mastra.db' }),
@@ -496,12 +496,12 @@ const parentAgent = new Agent({
   id: 'parent-agent',
   name: 'Parent Agent',
   instructions: 'You coordinate research and writing using specialized agents.',
-  model: '__GATEWAY_OPENAI_MODEL__',
+  model: '__ROUTER_OPENAI_MODEL__',
   agents: { researchAgent, writingAgent },
 })
 
 const rubricScorer = createRubricScorer({
-  model: '__GATEWAY_OPENAI_MODEL_LUNA__',
+  model: '__ROUTER_OPENAI_MODEL_LUNA__',
   criteria: [
     { description: 'The response includes an analysis section' },
     { description: 'The response includes concrete recommendations' },
@@ -547,7 +547,7 @@ Delegation strategy:
 Success criteria:
 - All user questions are fully answered
 - Response is well-formatted and complete`,
-  model: '__GATEWAY_OPENAI_MODEL__',
+  model: '__ROUTER_OPENAI_MODEL__',
   agents: { researchAgent, writingAgent },
 })
 ```
@@ -565,7 +565,7 @@ const parentAgent = new Agent({
   id: 'parent-agent',
   name: 'Parent Agent',
   instructions: 'Coordinate research and writing using the available agents.',
-  model: '__GATEWAY_OPENAI_MODEL__',
+  model: '__ROUTER_OPENAI_MODEL__',
   agents: { researchAgent, writingAgent },
   // highlight-start
   backgroundTasks: {

@@ -1101,6 +1101,34 @@ Updates or creates settings for AI features.
 | `errorReason` | [`AiFlowTriggerErrorReason`](enums.md#aiflowtriggererrorreason) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.Machine-readable reason for the mutation error. |
 | `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
 
+## `aiModelBoundaryUpdate`
+
+- Status: Experiment
+
+- Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.
+
+Replaces the model boundary of a group, a project or the instance. Returns a resource-not-available error and saves nothing if the `model_boundary` feature flag is disabled for the top-level group, or for the instance when `instance` is `true`.
+
+**Input type:** `AiModelBoundaryUpdateInput`
+
+### `aiModelBoundaryUpdate` arguments {.no_toc}
+
+| Name | Type | Description | Default |
+| ---- | ---- | ----------- | ------- |
+| `blockedFamilies` | [`[String!]`](scalars.md#string) | Model families to block, as exact, case-sensitive catalog names (maximum is 100). | `[]` |
+| `blockedModels` | [`[AiModelBoundaryBlockedModelInput!]`](input_objects.md#aimodelboundaryblockedmodelinput) | Base models to block, as exact, case-sensitive catalog names, with the reason for each (maximum is 100). | `[]` |
+| `blockedProviders` | [`[String!]`](scalars.md#string) | Providers to block, as exact, case-sensitive catalog names (maximum is 100). | `[]` |
+| `excludedDeveloperCountries` | [`[String!]`](scalars.md#string) | ISO 3166-1 alpha-2 codes of the developer countries to exclude (maximum is 100). | `[]` |
+| `fullPath` | [`ID`](scalars.md#id) | Full path of the group or project. Required unless `instance` is true. |  |
+| `instance` | [`Boolean`](scalars.md#boolean) | Whether to update the boundary of the instance. Not available on GitLab.com. |  |
+
+### `aiModelBoundaryUpdate` fields {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `boundary` | [`AiModelBoundary`](objects.md#aimodelboundary) | Boundary after the update. |
+| `errors` | [`[String!]!`](scalars.md#string) | Errors encountered during the mutation. |
+
 ## `aiModelSelectionNamespaceModelAllowlistUpdate`
 
 - Status: Experiment

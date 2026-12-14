@@ -36,6 +36,7 @@ Example response:
 ```json
 {
   "ci_instance_level_variables": 25,
+  "ci_pipeline_inputs_count": 20,
   "ci_pipeline_size": 0,
   "ci_pipeline_variables_count": 0,
   "ci_variable_value_size": 0,
@@ -86,6 +87,7 @@ PUT /application/plan_limits
 | --------------------------------- | ------- | -------- | ----------- |
 | `plan_name`                       | string  | yes      | Name of the plan to update. |
 | `ci_instance_level_variables`     | integer | no       | Maximum number of Instance-level CI/CD variables that can be defined. |
+| `ci_pipeline_inputs_count`        | integer | no       | Maximum number of CI/CD inputs in a single pipeline. Default: `20`. Maximum: `500`. Set to `0` to block all CI/CD inputs. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/601218) in GitLab 19.7. |
 | `ci_pipeline_size`                | integer | no       | Maximum number of jobs in a single pipeline. |
 | `ci_pipeline_variables_count`     | integer | no       | Maximum number of pipeline variables in a single pipeline. Default value: `0`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/253433) in GitLab 19.6. |
 | `ci_variable_value_size`          | integer | no       | Maximum size of a CI/CD variable value in bytes. Default value: `0`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/253433) in GitLab 19.6. |
@@ -136,6 +138,7 @@ Example response:
 ```json
 {
   "ci_instance_level_variables": 25,
+  "ci_pipeline_inputs_count": 20,
   "ci_pipeline_size": 0,
   "ci_pipeline_variables_count": 0,
   "ci_variable_value_size": 0,

@@ -357,6 +357,32 @@ deploystacks:
   environment: $PROVIDER/$STACK
 ```
 
+### Set different `script` timeouts for each parallel matrix job
+
+The [`timeout`](../yaml/_index.md#timeout) keyword does not support CI/CD variables,
+so you cannot set a different job timeout for each `parallel:matrix` job.
+Instead, set `timeout` to the longest time any job needs, and set [`RUNNER_SCRIPT_TIMEOUT`](../runners/configure_runners.md#set-script-and-after_script-timeouts)
+in each matrix entry to stop the `script` earlier.
+
+For example:
+
+```yaml
+load-test:
+  timeout: 1h
+  parallel:
+    matrix:
+      - PROFILE: short
+        RUNNER_SCRIPT_TIMEOUT: 10m
+      - PROFILE: long
+        RUNNER_SCRIPT_TIMEOUT: 50m
+  script: ./execute-test.sh
+```
+
+In this example, the `script` in the `short` job stops after 10 minutes, and the `script` in the `long` job
+stops after 50 minutes. When `RUNNER_SCRIPT_TIMEOUT` stops the `script`, the job is marked as failed,
+but `after_script` still runs. To upload artifacts from a job that fails,
+set [`artifacts:when`](../yaml/_index.md#artifactswhen) to `on_failure` or `always`.
+
 ### Use matrix variables in rules
 
 GitLab evaluates rules separately for each individual matrix job,

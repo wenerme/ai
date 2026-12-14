@@ -598,6 +598,25 @@ Types of messages returned from AI features.
 | ----- | ----------- |
 | `TOOL` | Tool selection message. |
 
+## `AiModelBoundaryBlockReason`
+
+Why a model is blocked by a model boundary.
+
+| Value | Description |
+| ----- | ----------- |
+| `COST` | Model costs too much. |
+| `NO_ZDR` | Model does not support zero data retention. |
+| `OTHER` | Another reason. |
+
+## `AiModelBoundaryModelStatus`
+
+Whether a model boundary allows a model.
+
+| Value | Description |
+| ----- | ----------- |
+| `ALLOWED` | No rule of the boundary blocks the model. |
+| `BLOCKED` | Rule of the boundary blocks the model. |
+
 ## `AiModelSelectionFeatures`
 
 AI features that can be configured through the Model Selection feature settings.
@@ -2279,43 +2298,6 @@ Status of the compliance standards adherence.
 | ----- | ----------- |
 | `FAIL` | Fail. |
 | `SUCCESS` | Success. |
-
-## `ComplianceViolationReason`
-
-Reason for the compliance violation.
-
-| Value | Description |
-| ----- | ----------- |
-| `APPROVED_BY_COMMITTER` | Approved by committer. |
-| `APPROVED_BY_INSUFFICIENT_USERS` | Approved by insufficient users. |
-| `APPROVED_BY_MERGE_REQUEST_AUTHOR` | Approved by merge request author. |
-
-## `ComplianceViolationSeverity`
-
-Severity of the compliance violation.
-
-| Value | Description |
-| ----- | ----------- |
-| `CRITICAL` | Critical severity. |
-| `HIGH` | High severity. |
-| `INFO` | Info severity. |
-| `LOW` | Low severity. |
-| `MEDIUM` | Medium severity. |
-
-## `ComplianceViolationSort`
-
-Compliance violation sort values.
-
-| Value | Description |
-| ----- | ----------- |
-| `MERGED_AT_ASC` | Date merged in ascending order, further sorted by ID in ascending order. |
-| `MERGED_AT_DESC` | Date merged in descending order, further sorted by ID in descending order. |
-| `MERGE_REQUEST_TITLE_ASC` | Merge request title in ascending order, further sorted by ID in ascending order. |
-| `MERGE_REQUEST_TITLE_DESC` | Merge request title in descending order, further sorted by ID in descending order. |
-| `SEVERITY_LEVEL_ASC` | Severity in ascending order, further sorted by ID in ascending order. |
-| `SEVERITY_LEVEL_DESC` | Severity in descending order, further sorted by ID in descending order. |
-| `VIOLATION_REASON_ASC` | Violation reason in ascending order, further sorted by ID in ascending order. |
-| `VIOLATION_REASON_DESC` | Violation reason in descending order, further sorted by ID in descending order. |
 
 ## `ComplianceViolationStatus`
 
@@ -6494,7 +6476,7 @@ Name of the feature that the callout is for.
 | `WORK_ITEM_BOARD_VIEW_POPOVER` | Callout feature name for work_item_board_view_popover. |
 | `WORK_ITEM_DECISION_LOG_POPOVER` | Callout feature name for work_item_decision_log_popover. |
 | `WORK_ITEM_EPIC_FEEDBACK` | Callout feature name for work_item_epic_feedback. |
-| `WORK_ITEM_TICKET_MIGRATION` | Callout feature name for work_item_ticket_migration. |
+| `WORK_ITEM_TEST_CASE_MIGRATION` | Callout feature name for work_item_test_case_migration. |
 
 ## `UserEventFilter`
 

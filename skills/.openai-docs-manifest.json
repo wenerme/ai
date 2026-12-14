@@ -1138,10 +1138,10 @@
   "openai-docs/guides/private-safety-processing.md": {
     "url": "https://developers.openai.com/api/docs/guides/private-safety-processing.md",
     "skill": "openai-docs",
-    "etag": "W/\"5d38503efe83ed5080492ba2265ce4ab\"",
-    "lastModified": "Fri, 11 Dec 2026 03:04:10 GMT",
-    "size": 66335,
-    "updatedAt": "2026-12-11T03:23:47.104Z"
+    "etag": "W/\"d837b399816a2d7a1f9789817582ae12\"",
+    "lastModified": "Mon, 14 Dec 2026 11:42:08 GMT",
+    "size": 66100,
+    "updatedAt": "2026-12-14T13:50:06.530Z"
   },
   "openai-docs/guides/production-best-practices.md": {
     "url": "https://developers.openai.com/api/docs/guides/production-best-practices.md",
@@ -1908,10 +1908,10 @@
   "openai-docs/pricing.md": {
     "url": "https://developers.openai.com/api/docs/pricing.md",
     "skill": "openai-docs",
-    "etag": "W/\"66dbd74c19c7090b61a51f9580179d31\"",
-    "lastModified": "Mon, 14 Dec 2026 01:30:57 GMT",
-    "size": 27084,
-    "updatedAt": "2026-12-14T01:53:10.894Z"
+    "etag": "W/\"db02c3140bc5234aba9e38708f23e9b5\"",
+    "lastModified": "Mon, 14 Dec 2026 11:34:53 GMT",
+    "size": 27517,
+    "updatedAt": "2026-12-14T13:50:29.774Z"
   },
   "openai-docs/quickstart.md": {
     "url": "https://developers.openai.com/api/docs/quickstart.md",

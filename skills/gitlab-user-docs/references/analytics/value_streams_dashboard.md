@@ -24,8 +24,6 @@ With the value stream dashboard, you can:
 - Drill down into individual projects or metrics to take actions for improvement.
 - Understand the impact of adding AI to the software development lifecycle (SDLC) and demonstrate the return on investment (ROI) of investments in GitLab Duo.
 
-For a click-through demo, see [the Value Stream Management product tour](https://gitlab.navattic.com/vsm).
-
 To view the value stream dashboard as an analytics dashboard for a group:
 
 1. In the top bar, select **Search or go to** and find your group.

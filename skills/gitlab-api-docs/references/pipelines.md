@@ -406,8 +406,12 @@ Example of response
 
 ## Retrieve a test report for a pipeline
 
-> [!note]
-> This API route is part of the [Unit test report](../ci/testing/unit_test_reports.md) feature.
+- Size limit and test case limit on GitLab.com [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280440) in GitLab 19.8 [with a feature flag](../administration/feature_flags/_index.md) named `limit_pipeline_test_report_api_size`. Disabled by default.
+
+> [!flag]
+> The availability of the size limit and the test case limit on GitLab.com is controlled by a feature flag. For more information, see the history.
+
+This API route is part of the [Unit test report](../ci/testing/unit_test_reports.md) feature.
 
 ```plaintext
 GET /projects/:id/pipelines/:pipeline_id/test_report
@@ -415,6 +419,13 @@ GET /projects/:id/pipelines/:pipeline_id/test_report
 
 Use the `page` and `per_page` [pagination](rest/_index.md#offset-based-pagination) parameters to
 control the pagination of results.
+
+On GitLab.com, the request returns a `413` error if the test reports of the jobs in the pipeline
+are larger than 250 MB in total when uncompressed, or have more than 250,000 test cases in total.
+The totals count only the test reports you can access.
+GitLab Self-Managed and GitLab Dedicated do not have these limits.
+To get the test counts for a pipeline of any size, use the
+[test report summary](#retrieve-a-test-report-summary-for-a-pipeline) endpoint.
 
 | Attribute     | Type           | Required | Description |
 |---------------|----------------|----------|-------------|

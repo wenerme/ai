@@ -285,6 +285,27 @@ This limit cannot be disabled. Defaults to `50`.
 Set to `0` to block all needs dependencies. Pipelines with jobs configured to use `needs`
 then return the error `job can only need 0 others`.
 
+## Maximum number of CI/CD inputs
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/601218) in GitLab 19.7.
+
+You can set a maximum number of [CI/CD inputs](../../ci/inputs/_index.md) that a single pipeline can take.
+
+To configure this limit:
+
+1. In the upper-right corner, select .
+1. In the left sidebar, select  > .
+1. Expand .
+1. Under , set a value for .
+1. Select **Save Default limits**.
+
+The default is `20`. You can set a value from `0` to `500`. Set to `0` to block all CI/CD inputs.
+Values above `20` are supported, but the pipeline UI is designed for the default limit. For example,
+with a high number of inputs the page for running a pipeline can be slow to load, because the input
+fields are not paginated.
+
+You can also set this limit by using the [Plan limits API](../../api/plan_limits.md).
+
 ## Limit job variables
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/254701) in GitLab 19.6.

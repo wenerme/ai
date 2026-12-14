@@ -27,6 +27,10 @@ Do not use \`prepare: false\` with Postgres.js
 
 [`prepare: false` ↗︎](https://github.com/porsager/postgres?tab=readme-ov-file#prepared-statements) disables prepared statements. Postgres.js then sends additional protocol messages to discover parameter types before each query. Hyperdrive's [transaction pooling mode](https://developers.cloudflare.com/hyperdrive/concepts/how-hyperdrive-works/#pooling-mode) does not reliably support this behavior. This can cause queries to hang or fail intermittently.
 
+Hyperdrive cannot tell whether it will receive the next protocol message, so it keeps the origin connection pinned while it waits. If your Hyperdrive configuration has a low [origin connection limit](https://developers.cloudflare.com/hyperdrive/configuration/tune-connection-pool/), the pinned connections can exhaust the pool and other requests build up behind them. Your Worker may then see errors such as `Network connection lost.`, `write CONNECTION_CLOSED`, or `Timed out while waiting for an open slot in the pool`, even though your origin database is healthy.
+
+To fix this, remove `prepare: false` from your Postgres.js options so that `prepare` keeps its default value of `true`. Refer to [Troubleshoot and debug](https://developers.cloudflare.com/hyperdrive/observability/troubleshooting/#postgresjs-queries-hang-or-fail-intermittently) for more information.
+
 Install [Postgres.js ↗︎](https://github.com/porsager/postgres):
 
 npmyarnpnpmbun
@@ -69,7 +73,7 @@ worker: {
 	entrypoint,
 	// Dates on or after 2026-08-04 enable nodejs_compat by default
 	// Set this to today's date
-	compatibilityDate: "2026-12-08",
+	compatibilityDate: "2026-12-14",
 	env: {
 		HYPERDRIVE: bindings.hyperdrive({
 			id: "<YOUR_HYPERDRIVE_ID>",
@@ -88,7 +92,7 @@ Wrangler
 		"nodejs_compat"
 	],
 	// Set this to today's date
-	"compatibility_date": "2026-12-08",
+	"compatibility_date": "2026-12-14",
 	"hyperdrive": [
 		{
 			"binding": "HYPERDRIVE",
@@ -101,7 +105,7 @@ Wrangler
 ```toml
 compatibility_flags = [ "nodejs_compat" ]
 # Set this to today's date
-compatibility_date = "2026-12-08"
+compatibility_date = "2026-12-14"
 
 [[hyperdrive]]
 binding = "HYPERDRIVE"

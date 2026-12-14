@@ -147,7 +147,7 @@ Alternatively, project variables can be added [by using the API](../../api/proje
 
 - Default visibility [changed](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/195494) from  to  in GitLab 18.3.
 
-You can make a CI/CD variable available to all projects in a group. Groups can have a maximum of 30000 CI/CD variables.
+You can make a CI/CD variable available to all projects in a group. Groups can have a maximum of 30,000 CI/CD variables, or 1,000 on GitLab.com.
 
 Prerequisites:
 
@@ -223,7 +223,8 @@ Alternatively, instance variables can be added [by using the API](../../api/inst
 ### Project and group variable limits
 
 - Value size limits [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267953) in GitLab 19.7 [with feature flags](../../administration/feature_flags/_index.md) named `ci_project_variable_limits` and `ci_group_variable_limits`. Enabled by default. Disabled on GitLab.com.
-- [Count limits per plan](../../administration/cicd/limits.md#count-limits-per-plan) [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/613420) in GitLab 19.7 with the same feature flags. Enabled by default.
+- [Count limits per plan](../../administration/cicd/limits.md#count-limits-per-plan) [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/613420) in GitLab 19.7 with the same feature flags. Enabled by default. Disabled on GitLab.com.
+- [Enabled on GitLab.com](https://gitlab.com/gitlab-org/gitlab/-/work_items/639853) for group variables in GitLab 19.7.
 
 > [!flag]
 > The availability of this feature is controlled by a feature flag.
@@ -236,7 +237,7 @@ and values are bound by the [shared size limits](../../administration/cicd/limit
 | Limit                           | GitLab.com | Default (GitLab Self-Managed and GitLab Dedicated) |
 |---------------------------------|------------|----------------------------------------------------|
 | Variables per project           | 8,000      | 8,000                                              |
-| Variables per group             | 30,000     | 30,000                                             |
+| Variables per group             | 1,000      | 30,000                                             |
 | Value size                      | 128 KiB    | Not set                                            |
 | Value size, file type variables | 1 MiB      | Not set                                            |
 

@@ -263,10 +263,10 @@ You must manually replicate the secret file across all of your secondary sites, 
 
    ```shell
    # Debian or Ubuntu
-   sudo service ssh reload
+   sudo systemctl reload ssh
 
    # AlmaLinux, RHEL, Oracle Linux, Amazon Linux 2023, or SUSE
-   sudo service sshd reload
+   sudo systemctl reload sshd
    ```
 
 1. To verify SSH is still functional, from a new terminal, SSH into your GitLab secondary server.

@@ -20,7 +20,7 @@ import { ModelRouterEmbeddingModel } from '@mastra/core/llm'
 const queryTool = createVectorQueryTool({
   vectorStoreName: 'pinecone',
   indexName: 'docs',
-  model: new ModelRouterEmbeddingModel('openai/text-embedding-3-small'),
+  model: new ModelRouterEmbeddingModel('__ROUTER_OPENAI_EMBEDDING_MODEL__'),
 })
 ```
 
@@ -341,7 +341,7 @@ The tool determines the number of results to return based on the user's query, w
 const queryTool = createVectorQueryTool({
   vectorStoreName: 'pinecone',
   indexName: 'docs',
-  model: new ModelRouterEmbeddingModel('openai/text-embedding-3-small'),
+  model: new ModelRouterEmbeddingModel('__ROUTER_OPENAI_EMBEDDING_MODEL__'),
   enableFilter: true,
 })
 ```
@@ -372,9 +372,9 @@ For an example of how agent-driven filtering works, see the [Agent-Driven Metada
 const queryTool = createVectorQueryTool({
   vectorStoreName: 'milvus',
   indexName: 'documentation',
-  model: new ModelRouterEmbeddingModel('openai/text-embedding-3-small'),
+  model: new ModelRouterEmbeddingModel('__ROUTER_OPENAI_EMBEDDING_MODEL__'),
   reranker: {
-    model: '__GATEWAY_OPENAI_MODEL__',
+    model: '__ROUTER_OPENAI_MODEL__',
     options: {
       weights: {
         semantic: 0.5, // Semantic relevance weight
@@ -402,7 +402,7 @@ The reranker processes the initial vector search results and returns a reordered
 const queryTool = createVectorQueryTool({
   vectorStoreName: 'pinecone',
   indexName: 'docs',
-  model: new ModelRouterEmbeddingModel('openai/text-embedding-3-small'),
+  model: new ModelRouterEmbeddingModel('__ROUTER_OPENAI_EMBEDDING_MODEL__'),
   description:
     'Search through document archives to find relevant information for answering questions about company policies and procedures',
 })
@@ -421,7 +421,7 @@ The `databaseConfig` parameter allows you to use features and optimizations spec
     const pineconeQueryTool = createVectorQueryTool({
       vectorStoreName: 'pinecone',
       indexName: 'docs',
-      model: new ModelRouterEmbeddingModel('openai/text-embedding-3-small'),
+      model: new ModelRouterEmbeddingModel('__ROUTER_OPENAI_EMBEDDING_MODEL__'),
       databaseConfig: {
         pinecone: {
           namespace: 'production', // Organize vectors by environment
@@ -449,7 +449,7 @@ The `databaseConfig` parameter allows you to use features and optimizations spec
     const pgVectorQueryTool = createVectorQueryTool({
       vectorStoreName: 'postgres',
       indexName: 'embeddings',
-      model: new ModelRouterEmbeddingModel('openai/text-embedding-3-small'),
+      model: new ModelRouterEmbeddingModel('__ROUTER_OPENAI_EMBEDDING_MODEL__'),
       databaseConfig: {
         pgvector: {
           minScore: 0.7, // Only return results above 70% similarity
@@ -475,7 +475,7 @@ The `databaseConfig` parameter allows you to use features and optimizations spec
     const chromaQueryTool = createVectorQueryTool({
       vectorStoreName: 'chroma',
       indexName: 'documents',
-      model: new ModelRouterEmbeddingModel('openai/text-embedding-3-small'),
+      model: new ModelRouterEmbeddingModel('__ROUTER_OPENAI_EMBEDDING_MODEL__'),
       databaseConfig: {
         chroma: {
           where: {
@@ -506,7 +506,7 @@ The `databaseConfig` parameter allows you to use features and optimizations spec
     const turbopufferQueryTool = createVectorQueryTool({
       vectorStoreName: 'turbopuffer',
       indexName: 'docs',
-      model: new ModelRouterEmbeddingModel('openai/text-embedding-3-small'),
+      model: new ModelRouterEmbeddingModel('__ROUTER_OPENAI_EMBEDDING_MODEL__'),
       databaseConfig: {
         turbopuffer: {
           consistency: 'eventual', // Lower latency, recently written data may not be visible yet
@@ -529,7 +529,7 @@ The `databaseConfig` parameter allows you to use features and optimizations spec
     const multiDbQueryTool = createVectorQueryTool({
       vectorStoreName: 'dynamic-store', // Will be set at runtime
       indexName: 'docs',
-      model: new ModelRouterEmbeddingModel('openai/text-embedding-3-small'),
+      model: new ModelRouterEmbeddingModel('__ROUTER_OPENAI_EMBEDDING_MODEL__'),
       databaseConfig: {
         pinecone: {
           namespace: 'default',
@@ -562,7 +562,7 @@ import { RequestContext } from '@mastra/core/request-context'
 const queryTool = createVectorQueryTool({
   vectorStoreName: 'pinecone',
   indexName: 'docs',
-  model: new ModelRouterEmbeddingModel('openai/text-embedding-3-small'),
+  model: new ModelRouterEmbeddingModel('__ROUTER_OPENAI_EMBEDDING_MODEL__'),
   databaseConfig: {
     pinecone: {
       namespace: 'development',
@@ -595,7 +595,7 @@ Runtime configuration supports these use cases:
 const queryTool = createVectorQueryTool({
   vectorStoreName: 'pinecone',
   indexName: 'docs',
-  model: new ModelRouterEmbeddingModel('openai/text-embedding-3-small'),
+  model: new ModelRouterEmbeddingModel('__ROUTER_OPENAI_EMBEDDING_MODEL__'),
 })
 ```
 
@@ -616,7 +616,7 @@ requestContext.set('filter', { category: 'docs' })
 requestContext.set('databaseConfig', {
   pinecone: { namespace: 'runtime-namespace' },
 })
-requestContext.set('model', 'openai/text-embedding-3-small')
+requestContext.set('model', '__ROUTER_OPENAI_EMBEDDING_MODEL__')
 
 const response = await agent.generate('Find documentation from the knowledge base.', {
   requestContext,
@@ -647,7 +647,7 @@ const vectorQueryTool = createVectorQueryTool({
   vectorStoreName: 'pgVector', // optional since we're passing in a store
   vectorStore: pgVector,
   indexName: 'embeddings',
-  model: new ModelRouterEmbeddingModel('openai/text-embedding-3-small'),
+  model: new ModelRouterEmbeddingModel('__ROUTER_OPENAI_EMBEDDING_MODEL__'),
 })
 
 const requestContext = new RequestContext()
@@ -693,7 +693,7 @@ const vectorStoreResolver: VectorStoreResolver = async ({ requestContext }) => {
 
 const vectorQueryTool = createVectorQueryTool({
   indexName: 'embeddings',
-  model: new ModelRouterEmbeddingModel('openai/text-embedding-3-small'),
+  model: new ModelRouterEmbeddingModel('__ROUTER_OPENAI_EMBEDDING_MODEL__'),
   vectorStore: vectorStoreResolver, // Dynamic resolution!
 })
 

@@ -24,8 +24,6 @@ Value stream analytics helps businesses:
 - Identify and solve inefficiencies.
 - Optimize their workstreams to deliver more value, faster (for example, [reducing merge request review time](https://about.gitlab.com/blog/how-we-reduced-mr-review-time-with-value-stream-management/)).
 
-For a click-through demo, see [the Value Stream Management product tour](https://gitlab.navattic.com/vsm).
-
 Value stream analytics has a hierarchical structure:
 
 - A **value stream** contains a value stream stage list.

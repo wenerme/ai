@@ -31,10 +31,8 @@ Code Suggestions helps you write code in GitLab more efficiently by using AI to 
 
 Use GitLab Duo Code Suggestions to write code more efficiently by using generative AI to suggest code while you're developing.
 
-- <i class="fa-youtube-play" aria-hidden="true"></i>
-  [View a click-through demo](https://gitlab.navattic.com/code-suggestions).
-
-- <i class="fa-youtube-play" aria-hidden="true"></i> [Watch an overview](https://youtu.be/ds7SG1wgcVM)
+<i class="fa-youtube-play" aria-hidden="true"></i>
+For an overview, see [GitLab Duo Code Suggestions](https://youtu.be/ds7SG1wgcVM).
 
 ## Prerequisites
 

@@ -31,12 +31,12 @@ In this page, Account A owns the prefix, and Account B receives the delegation.
 
 In the dashboard, you create and remove delegations in the **Edit IP Prefixes** form. The form has these limits:
 
-| Requirement | Dashboard (Edit IP Prefixes form) | API |
+| What you want to delegate | Dashboard | API |
 | --- | --- | --- |
-| Delegate the entire prefix | Yes | Yes |
-| Delegate part of the prefix (a smaller CIDR) | No | Yes |
-| Delegate to an account that you are not a member of | No | Yes |
-| Delegate to an account that is not in your first 50 accounts, sorted by name | No | Yes |
+| The entire prefix | Yes | Yes |
+| Part of the prefix (a smaller CIDR) | No | Yes |
+| To an account that you are not a member of | No | Yes |
+| To an account outside your first 50 accounts, by name | No | Yes |
 
 On the **BYOIP addresses** tab, the dashboard shows an account name only for your first 50 accounts. For other delegated accounts, it shows the account ID. The delegation is still valid.
 
@@ -174,5 +174,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/byoip/delegate-a-prefix/#page","headline":"Delegate a prefix","description":"Create, verify, and remove a prefix delegation so that another Cloudflare account can use IP addresses from your BYOIP prefix.","url":"https://developers.cloudflare.com/byoip/delegate-a-prefix/","inLanguage":"en","image":"https://developers.cloudflare.com/byoip/delegate-a-prefix/og.png?v=25731d27a3ebd163","dateModified":"2026-12-11","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/byoip/delegate-a-prefix/#page","headline":"Delegate a prefix","description":"Create, verify, and remove a prefix delegation so that another Cloudflare account can use IP addresses from your BYOIP prefix.","url":"https://developers.cloudflare.com/byoip/delegate-a-prefix/","inLanguage":"en","image":"https://developers.cloudflare.com/byoip/delegate-a-prefix/og.png?v=25731d27a3ebd163","dateModified":"2026-12-14","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

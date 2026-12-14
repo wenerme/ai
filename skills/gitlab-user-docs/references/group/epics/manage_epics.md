@@ -131,6 +131,7 @@ To update multiple epics at the same time:
 When bulk editing epics in a group, you can edit the following attributes:
 
 - State (open or closed)
+- [Status](../../work_items/status.md)
 - [Assignees](#assignees)
 - [Labels](../../project/labels.md)
 - [Health status](#health-status)

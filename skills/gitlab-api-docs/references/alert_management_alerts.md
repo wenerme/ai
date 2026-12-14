@@ -19,6 +19,9 @@ POST /projects/:id/alert_management_alerts/:alert_iid/metric_images
 |-------------|----------------|----------|-------------|
 | `id`        | integer or string | yes      | The ID or [URL-encoded path of the project](rest/_index.md#namespaced-paths). |
 | `alert_iid` | integer        | yes      | The internal ID of a project's alert. |
+| `file`      | file           | yes      | The image file to be uploaded. |
+| `url`       | string         | no       | The URL to view more metrics information. |
+| `url_text`  | string         | no       | A description of the image or URL. |
 
 Example request:
 
