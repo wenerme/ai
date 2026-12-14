@@ -152,7 +152,7 @@ jq -n \
     --data-binary @-
 ```
 
-The request returns `200 OK` after the session initializes:
+The API returns `201 Created` when the session initializes. Retrying the request can place a second call.
 
 ```json
 {
@@ -161,7 +161,7 @@ The request returns `200 OK` after the session initializes:
 }
 ```
 
-This response doesn't mean the call has been answered. It contains no SDP or trunk credentials. Preserve `session.id` unchanged for the sideband connection and call controls. You don't need an incoming-call webhook or an accept request for an outbound call.
+The response contains no SDP or trunk credentials. Use `session.id` unchanged for the sideband connection and call controls. Wait for `transport.answered` to confirm pickup. You don't need an incoming-call webhook or an accept request for an outbound call.
 
 ### Monitor and end the call
 

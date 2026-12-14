@@ -5,7 +5,7 @@ description: "Browse OrcaRouter model IDs, capabilities, context windows, and pr
 
 # [OrcaRouter logo]OrcaRouter
 
-Access 140 OrcaRouter models through Mastra's model router. Authentication is handled automatically using the `ORCAROUTER_API_KEY` environment variable.
+Access 141 OrcaRouter models through Mastra's model router. Authentication is handled automatically using the `ORCAROUTER_API_KEY` environment variable.
 
 Learn more in the [OrcaRouter documentation](https://docs.orcarouter.ai).
 
@@ -1190,6 +1190,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 128000,
     "inputCost": 2,
     "outputCost": 10
+  },
+  {
+    "model": "orcarouter/openai/gpt-6.3-astra",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1050000,
+    "maxOutput": 128000,
+    "inputCost": 8,
+    "outputCost": 40
   },
   {
     "model": "orcarouter/orcarouter/auto",

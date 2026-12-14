@@ -1484,7 +1484,7 @@ Use when implementing React state management with Zustand, including context-sco
 
 ## Stats
 
-> 133 skills, 61524 files, 642 MiB total
+> 133 skills, 61532 files, 642 MiB total
 
 | Skill | Files | Size |
 |-------|-------|------|
@@ -1523,7 +1523,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [cloudflare-workers](./skills/cloudflare-workers/SKILL.md) | 913 | 10 MiB |
 | [cloudflare-zero-trust](./skills/cloudflare-zero-trust/SKILL.md) | 982 | 22 MiB |
 | [codex-docs](./skills/codex-docs/SKILL.md) | 164 | 1.4 MiB |
-| [comfyui-docs](./skills/comfyui-docs/SKILL.md) | 14700 | 92 MiB |
+| [comfyui-docs](./skills/comfyui-docs/SKILL.md) | 14707 | 93 MiB |
 | [daisyui-v5](./skills/daisyui-v5/SKILL.md) | 3 | 61 KiB |
 | [deepseek-docs](./skills/deepseek-docs/SKILL.md) | 71 | 640 KiB |
 | [doris-docs](./skills/doris-docs/SKILL.md) | 1703 | 11 MiB |
@@ -1567,7 +1567,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [llamafactory-docs](./skills/llamafactory-docs/SKILL.md) | 40 | 193 KiB |
 | [luanti-docs](./skills/luanti-docs/SKILL.md) | 176 | 1.7 MiB |
 | [mastra](./skills/mastra/SKILL.md) | 15 | 114 KiB |
-| [mastra-docs](./skills/mastra-docs/SKILL.md) | 1167 | 11 MiB |
+| [mastra-docs](./skills/mastra-docs/SKILL.md) | 1168 | 11 MiB |
 | [mihomo-docs](./skills/mihomo-docs/SKILL.md) | 185 | 569 KiB |
 | [mikro-orm-v6-to-v7](./skills/mikro-orm-v6-to-v7/SKILL.md) | 5 | 37 KiB |
 | [mikroorm-docs](./skills/mikroorm-docs/SKILL.md) | 87 | 1.4 MiB |
@@ -1594,7 +1594,7 @@ Use when implementing React state management with Zustand, including context-sco
 | [shadcn](./skills/shadcn/SKILL.md) | 22 | 169 KiB |
 | [skill-writer](./skills/skill-writer/SKILL.md) | 4 | 28 KiB |
 | [sling-cli](./skills/sling-cli/SKILL.md) | 3 | 14 KiB |
-| [slopus-happy-docs](./skills/slopus-happy-docs/SKILL.md) | 79 | 888 KiB |
+| [slopus-happy-docs](./skills/slopus-happy-docs/SKILL.md) | 79 | 889 KiB |
 | [stash-docs](./skills/stash-docs/SKILL.md) | 83 | 400 KiB |
 | [stepfun-docs](./skills/stepfun-docs/SKILL.md) | 88 | 771 KiB |
 | [storybook-docs](./skills/storybook-docs/SKILL.md) | 851 | 4.1 MiB |

@@ -170,7 +170,9 @@ OpenAI reads the video and returns the tool calls, their results, and the answer
 
 If the recording has narration, ask the model to use it to narrow the search. For example, “Listen for the presenter to say the price changed. Read the price on screen just before and after that point. Is each price monthly or annual?”
 
-If the presenter mentions the change at 12:30, the model can inspect frames from 12:29 to 12:31. At two frames per second, that's four frames. Check the returned calls for the exact time ranges, frame rates, and resolutions.
+If the presenter mentions the change at 12:30, the model can inspect frames from 12:29 to 12:31. At two frames per second, that's four frames. Check `video_read_call` for the requested time range, frame rate, and resolution.
+
+For hosted reads, match each call to its `video_read_call_output` by `call_id`. A read can return only audio or only frames even when the model requests both. For audio, check `output.audio.start_seconds`. For each frame in `output.frames`, check `timestamp_seconds`. If the result or its `output` is missing, or `output` is a diagnostic string, treat coverage as unknown.
 
 ## Read video in your app
 

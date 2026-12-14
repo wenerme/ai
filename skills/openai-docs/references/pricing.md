@@ -340,7 +340,7 @@ GPT-Live
 
 
 
-GPT-Live bills voice sessions per second.
+GPT-Live bills voice sessions per second. To [estimate the total cost](https://developers.openai.com/api/docs/guides/voice-latency-cost.md?api=live#estimate-conversation-costs), add any backend model and tool charges separately.
 
 
 

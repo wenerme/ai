@@ -64,7 +64,7 @@ def get_weather(city: str) -> str:
 agent = Agent(
     name="Assistant",
     instructions="You are a helpful voice assistant.",
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     tools=[get_weather],
 )
 
@@ -161,7 +161,7 @@ Work with the Realtime session lifecycle and event model.
 
 
 
-[WebRTC connection](https://developers.openai.com/api/docs/guides/voice-webrtc.md)
+[WebRTC connection](https://developers.openai.com/api/docs/guides/voice-webrtc.md?api=realtime#overview)
 
 Connect browser and mobile audio directly to a Realtime session.
 

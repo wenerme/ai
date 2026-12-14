@@ -138,19 +138,7 @@ Each creation request saves a new voice. To try another saved voice, start a new
 
 To create a voice from a recording, provide a short sample audio reference that the model will seek to replicate.
 
-
-
-    {
-      "Custom voices created from recordings are limited to eligible customers. Contact our "
-    }
-    [{"sales team"}](https://openai.com/contact-sales/)
-    {
-      " to learn more. Once enabled for your organization, you’ll have access to the "
-    }
-    [{"Voices"}](https://platform.openai.com/audio/voices)
-    {" tab under Audio."}
-  
-
+Only eligible customers can create custom voices from recordings. Contact [Sales](https://openai.com/contact-sales/) to learn more. If your organization has access, you can find the [Voices](https://platform.openai.com/audio/voices) tab under Audio.
 
 
 

@@ -296,7 +296,7 @@ When using the Responses API with [WebSockets](https://developers.openai.com/api
 
 Steering messages that are sent mid-turn don't extend the deadline. If the steering message only arrives once the model finishes its existing turn, your update starts a new turn with a fresh 24-hour window.
 
-Here is an example of steering the soccer scheduling task mid-turn:
+To compile this example, use at least [`openai` 7.73.0 for TypeScript](https://github.com/openai/openai-node/releases/tag/v7.73.0), [openai-go v4.6.0](https://github.com/openai/openai-go/releases/tag/v4.6.0), or [openai-java 5.1.0](https://github.com/openai/openai-java/releases/tag/v5.1.0). In Go, import `github.com/openai/openai-go/v4` and `github.com/openai/openai-go/v4/responses`.
 
 Add a scheduling constraint
 
