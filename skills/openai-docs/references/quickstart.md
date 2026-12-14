@@ -8,6 +8,8 @@ To explore commands in your terminal, [install the OpenAI CLI](https://developer
 
 ## Create and export an API key
 
+To create your first API key, you need a supported mobile number for [phone verification](https://help.openai.com/en/articles/8983040-what-does-phone-verification-look-like).
+
 [Create an API Key](https://platform.openai.com/api-keys)
 
 

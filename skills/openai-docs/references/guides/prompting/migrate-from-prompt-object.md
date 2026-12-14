@@ -8,7 +8,11 @@ The `/v1/prompts` endpoint and reusable prompt objects [shut
 
 To migrate away from **Prompts** in the OpenAI API platform, move the prompt content out of the managed `prompt` object and into your application code. This gives you more control over review, testing, deployment, and versioning.
 
-Find the prompt IDs and pinned versions in your application. Look for the corresponding text and settings in source control, exports, or test fixtures. Recreate each version still in use, including its variables, message roles, and model settings. If you only have an ID, rebuild the instructions from the behavior your application requires and compare its output with the expected results in your test cases.
+Find the prompt IDs and pinned versions in your application. Look for the corresponding text and settings in source control, exports, or test fixtures.
+
+If you previously used the prompt in a Responses API request, select the original project and open [API Logs → Responses](https://platform.openai.com/logs?api=responses). Open a retained run that used the prompt and check whether its instructions are available to copy. Use any available text to help reconstruct the prompt, replacing request-specific values with variables. This can recover text from a run, but it does not restore the original template or version history.
+
+Recreate each version still in use, including its variables, message roles, and model settings. If you only have an ID, rebuild the instructions from the behavior your application requires and compare its output with the expected results in your test cases.
 
 
 
@@ -163,7 +167,7 @@ import OpenAI from "openai";
 const client = new OpenAI();
 
 const response = await client.responses.create({
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: [
     {
       role: "system",
@@ -187,7 +191,7 @@ from openai import OpenAI
 client = OpenAI()
 
 response = client.responses.create(
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     input=[
         {
             "role": "system",
@@ -217,7 +221,7 @@ import (
 func main() {
 	client := openai.NewClient()
 	response, err := client.Responses.New(context.Background(), responses.ResponseNewParams{
-		Model: "gpt-6.2-astra",
+		Model: "gpt-6.3-astra",
 		Input: responses.ResponseNewParamsInputUnion{OfInputItemList: responses.ResponseInputParam{
 			responses.ResponseInputItemParamOfMessage("You are a helpful support assistant. Be concise, accurate, and friendly.", responses.EasyInputMessageRoleSystem),
 			responses.ResponseInputItemParamOfMessage("Customer name: Acme. Issue: billing question. Write a response to the customer.", responses.EasyInputMessageRoleUser),
@@ -240,7 +244,7 @@ import java.util.List;
 
 ResponseCreateParams params =
     ResponseCreateParams.builder()
-        .model("gpt-6.2-astra")
+        .model("gpt-6.3-astra")
         .inputOfResponse(
             List.of(
                 ResponseInputItem.ofEasyInputMessage(
@@ -272,7 +276,7 @@ string key = Environment.GetEnvironmentVariable("OPENAI_API_KEY")!;
 ResponsesClient client = new(key);
 
 ResponseResult response = await client.CreateResponseAsync(
-    "gpt-6.2-astra",
+    "gpt-6.3-astra",
     [
         ResponseItem.CreateSystemMessageItem(
             "You are a helpful support assistant. Be concise, accurate, and friendly."
@@ -292,7 +296,7 @@ require "openai"
 client = OpenAI::Client.new
 
 response = client.responses.create(
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: [
     {
       role: :system,
@@ -313,7 +317,7 @@ curl https://api.openai.com/v1/responses \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $OPENAI_API_KEY" \
   -d '{
-    "model": "gpt-6.2-astra",
+    "model": "gpt-6.3-astra",
     "input": [
       {
         "role": "system",
@@ -376,7 +380,7 @@ function buildSupportPrompt({
 }
 
 const response = await client.responses.create({
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: buildSupportPrompt({
     customerName: "Acme",
     issue: "billing question",
@@ -404,7 +408,7 @@ def build_support_prompt(customer_name, issue):
 
 
 response = client.responses.create(
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     input=build_support_prompt(
         customer_name="Acme",
         issue="billing question",
@@ -426,7 +430,7 @@ import (
 func main() {
 	client := openai.NewClient()
 	response, err := client.Responses.New(context.Background(), responses.ResponseNewParams{
-		Model: "gpt-6.2-astra",
+		Model: "gpt-6.3-astra",
 		Input: responses.ResponseNewParamsInputUnion{OfInputItemList: buildSupportPrompt("Acme", "billing question")},
 	})
 	if err != nil {
@@ -473,7 +477,7 @@ private static List<ResponseInputItem> buildSupportPrompt(String customerName, S
 
 ResponseCreateParams params =
     ResponseCreateParams.builder()
-        .model("gpt-6.2-astra")
+        .model("gpt-6.3-astra")
         .inputOfResponse(buildSupportPrompt("Acme", "billing question"))
         .build();
 
@@ -502,7 +506,7 @@ static ResponseItem[] BuildSupportPrompt(string customerName, string issue) =>
 ];
 
 ResponseResult response = await client.CreateResponseAsync(
-    "gpt-6.2-astra",
+    "gpt-6.3-astra",
     BuildSupportPrompt("Acme", "billing question")
 );
 Console.WriteLine(response.GetOutputText());
@@ -527,7 +531,7 @@ end
 client = OpenAI::Client.new
 
 response = client.responses.create(
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: build_support_prompt("Acme", "billing question")
 )
 

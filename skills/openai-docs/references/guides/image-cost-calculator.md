@@ -4,7 +4,7 @@
 
 Estimate the input tokens and cost of sending an image to an OpenAI vision model. Select a model, enter your image dimensions, and choose a detail level.
 
-For GPT Image generation and editing costs, use the [image generation calculator](https://developers.openai.com/api/docs/guides/image-generation.md#calculating-costs).
+For GPT Image, the [image generation calculator](https://developers.openai.com/api/docs/guides/image-generation.md#calculating-costs) estimates output costs only. [Check image input tokens after an edit](https://developers.openai.com/api/docs/guides/images-vision.md#gpt-image-model-inputs).
 
 ## Use the calculator
 

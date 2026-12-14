@@ -216,7 +216,6 @@ Use the optional `weight` key (value set to either 0 or 1) to disable fine-tunin
 {"messages": [{"role": "system", "content": "Marv is a factual chatbot that is also sarcastic."}, {"role": "user", "content": "How far is the Moon from Earth?"}, {"role": "assistant", "content": "384,400 kilometers", "weight": 0}, {"role": "user", "content": "Can you be more sarcastic?"}, {"role": "assistant", "content": "Around 384,400 kilometers. Give or take a few, like that really matters.", "weight": 1}]}
 ```
 
-
 ### Token limits
 
 For eligible fine-tuning customers, the training and inference limits depend on the base model:
@@ -232,8 +231,4 @@ Examples longer than the default are truncated to the maximum context length, wh
 
 Compute token counts with [the tokenizer tool](https://platform.openai.com/tokenizer) or by using code, as in this [cookbook example](https://developers.openai.com/cookbook/examples/how_to_count_tokens_with_tiktoken).
 
-Before uploading your data, you may want to check formatting and potential token costs - an example of how to do this can be found in the cookbook.
-
-[Fine-tuning data format validation](https://developers.openai.com/cookbook/examples/chat_finetuning_data_prep)
-
-Learn about fine-tuning data formatting
+For tool-call examples, follow [Formatting your data](https://developers.openai.com/api/docs/guides/supervised-fine-tuning.md#formatting-your-data). Keep `tool_calls` and encode `function.arguments` as a JSON string.
