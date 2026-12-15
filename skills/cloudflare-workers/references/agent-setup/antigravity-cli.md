@@ -49,7 +49,7 @@ TerminalStandaloneCloud
 
 3. **Launch Antigravity CLI in your project**
 
-   Start `agy` from the root of your project, where `wrangler.jsonc` or `cloudflare.config.ts` lives (if either exists). Inside the CLI, run `/mcp`, select the Cloudflare server, choose **Authenticate**, complete OAuth sign-in in your browser, and paste the authorization code back into the CLI.
+   Start `agy` from the root of your project, where `cloudflare.config.ts` or `wrangler.jsonc` lives (if either exists). Inside the CLI, run `/mcp`, select the Cloudflare server, choose **Authenticate**, complete OAuth sign-in in your browser, and paste the authorization code back into the CLI.
 
    ```bash
    agy
@@ -80,7 +80,7 @@ Skills are instructions the agent loads on demand. The <a href="https://github.c
 - agents-sdkBuild, debug, or review Cloudflare Agents SDK applications using the agents package.
 - artifactsBuild, debug, or review code that uses Cloudflare Artifacts, Git-compatible versioned storage, from Workers, the REST API, or Git clients. Use for the env.ARTIFACTS binding, creating, forking, or importing repositories, repo-scoped tokens, and pushing commits from a Worker.
 - basinBuild and troubleshoot Cloudflare Basin analytics workflows with Basin Pipelines, Basin Catalog, and Basin SQL. Use for streaming data into R2 Iceberg tables, managing catalogs, or querying those tables; also use for requests using the former Data Platform, Pipelines, R2 Data Catalog, or R2 SQL names.
-- cf-cliCloudflare's official cf CLI (beta) for the public Cloudflare API and Workers projects. Use for finding and running Cloudflare commands from the terminal — sign-in and profiles, cf cli search, cf schema, cf deploy/dev/build, resource commands for DNS, zones, D1, KV, and R2 — and for choosing between cf and Wrangler in a project.
+- cf-cliCloudflare's official cf CLI (1.0, generally available) — the recommended default CLI for all new and existing Cloudflare projects. Use for finding and running Cloudflare commands from the terminal — sign-in and profiles, cf cli search, cf schema, cf docs search, cf init/dev/build/deploy, migrating Wrangler projects with cf migrate, resource commands for DNS, zones, D1, KV, and R2 — and for choosing between cf and Wrangler in a project.
 - cloudflareDiscover and choose Cloudflare products for apps, APIs, AI agents, storage, networking, and security. Use for architecture and product selection, including when the user describes a need without naming a Cloudflare product; then find the relevant skill or documentation. Also use when a Cloudflare-proxied site shows a Cloudflare error page, a \`52x\` status, a 1xxx error code, or a Cloudflare \`403\`, to decide whether to fix Cloudflare configuration or the origin.
 - cloudflare-app-bootstrapGet a Cloudflare Workers app to a working local request by connecting its bindings, secrets, and initial data, then verifying real application behavior. Use for app setup or onboarding after the project exists; use frameworks-on-cloudflare or cf-cli to create or configure the project, and wrangler or cf-cli for isolated commands.
 - cloudflare-email-serviceImplement or troubleshoot Cloudflare Email Sending and Email Routing integrations and their delivery configuration.
@@ -101,7 +101,7 @@ Skills are instructions the agent loads on demand. The <a href="https://github.c
 - workers-best-practicesCloudflare Workers best practices for production applications. Use when writing, reviewing, or configuring Workers.
 - workers-developmentRun, inspect, and debug Cloudflare Workers during local development with cf dev, wrangler dev, or the Cloudflare Vite plugin, using Local Explorer to read and seed binding data and query local traces and logs. Also routes production debugging to Workers observability. Use for debugging requests whether or not the project uses Wrangler.
 - workers-profilingProfile or debug CPU usage and memory allocation in deployed Cloudflare Workers and Durable Objects. Then use this information to optimize your code.
-- wranglerRun or troubleshoot Wrangler CLI commands in projects that have a wrangler.jsonc, wrangler.json, or wrangler.toml file, including local development, Previews, deployment, and resource management. For new projects and projects without a Wrangler configuration file, use the cf CLI instead.
+- wranglerRun or troubleshoot Wrangler CLI commands in existing projects that still have a wrangler.jsonc, wrangler.json, or wrangler.toml file, including local development, Previews, deployment, and resource management. Cloudflare CLI (cf) 1.0 is the recommended default for all new applications, and existing Wrangler projects are advised to attempt migrating to cf with cf migrate.
 
 </details>
 
@@ -128,17 +128,17 @@ MCP servers provide typed tools to call into Cloudflare at runtime. There are tw
 
 <details>
 
-<summary>Wrangler CLI
+<summary>Cloudflare CLI
 
 </summary>
 
-Local dev, deploys, and Workers-specific commands.
+Local development, deploys, and commands across the Cloudflare API.
 
-Use <a href="https://developers.cloudflare.com/workers/wrangler/">Wrangler</a> for local development, deploys, and product-specific commands like <code>wrangler d1 migrations apply</code> or <code>wrangler tail</code>. The bundled **wrangler** Skill teaches the agent when to reach for it.
+Use the <a href="https://developers.cloudflare.com/cf/">Cloudflare CLI</a> (<code>cf</code>) for local development, deploys, and resource commands like <code>cf d1 migrations apply</code> or <code>cf observability tail</code>. It covers the public Cloudflare API and prints JSON output. Install it with <code>npm install -g cf</code>, then follow <a href="https://developers.cloudflare.com/cf/agents/">Use cf with coding agents</a>. The bundled <code>cf-cli</code> Skill teaches the agent when to reach for it.
 
-Cloudflare CLI
+Existing Wrangler projects
 
-The <a href="https://developers.cloudflare.com/cf/">Cloudflare CLI</a>, <code>cf</code>, covers the public Cloudflare API and prints JSON output. Install it with <code>npm install -g cf</code>, then follow <a href="https://developers.cloudflare.com/cf/agents/">Use cf with AI agents</a>.
+Projects with a <code>wrangler.jsonc</code> or <code>wrangler.toml</code> file can keep using <a href="https://developers.cloudflare.com/workers/wrangler/">Wrangler</a>, or move to <code>cf</code> with <a href="https://developers.cloudflare.com/cf/wrangler/migrate/">Migrate a Wrangler project</a>.
 
 </details>
 
@@ -186,7 +186,7 @@ Use Workers for Platforms to let my customers deploy their own code in isolated 
 
 ## Tips
 
-- The Cloudflare plugin bundles platform Skills (including `wrangler`) with the Cloudflare API MCP server, so `agy` knows when to run `npx wrangler deploy`, apply D1 migrations, or call the API directly.
+- The Cloudflare plugin bundles platform Skills (including `cf-cli`) with the Cloudflare API MCP server, so `agy` knows when to run `cf deploy`, apply D1 migrations, or call the API directly.
 - The Cloudflare API MCP server uses Code Mode — `agy` writes JavaScript against a typed API to reach any of 2,500+ endpoints in \~1,000 tokens.
 - Run `/mcp` inside `agy` to inspect server connection status, authenticate via OAuth, or restart a server. From your shell, run `agy plugin list` to verify plugin-installed components or `agy mcp list` to inspect servers configured in `~/.gemini/config/mcp_config.json`.
 - Antigravity CLI automatically exposes installed skills as `/<skill-name>` slash commands. Run `/skills` to browse loaded skills and `/skills reload` to refresh them from disk.
@@ -201,7 +201,7 @@ Use Workers for Platforms to let my customers deploy their own code in isolated 
 
 </summary>
 
-All three — and the Cloudflare plugin configures Skills and the MCP server together. Skills give <code>agy</code> persistent Cloudflare knowledge (when to use Durable Objects vs KV, how to structure a Workers project). The Cloudflare API MCP server handles platform operations (DNS, WAF, R2 buckets, Zero Trust). Wrangler handles local dev and Workers-specific commands. For tasks across the whole Cloudflare API, <code>agy</code> can also use the <a href="https://developers.cloudflare.com/cf/">Cloudflare CLI</a>, <code>cf</code>.
+All three — and the Cloudflare plugin configures Skills and the MCP server together. Skills give <code>agy</code> persistent Cloudflare knowledge (when to use Durable Objects vs KV, how to structure a Workers project). The Cloudflare API MCP server handles platform operations (DNS, WAF, R2 buckets, Zero Trust). The <a href="https://developers.cloudflare.com/cf/">Cloudflare CLI</a> (<code>cf</code>) handles local dev, deploys, and commands across the Cloudflare API.
 
 </details>
 
@@ -211,7 +211,7 @@ All three — and the Cloudflare plugin configures Skills and the MCP server tog
 
 </summary>
 
-Yes. The <a href="https://developers.cloudflare.com/cf/">Cloudflare CLI</a>, <code>cf</code>, covers the whole Cloudflare API and prints JSON output. Install it with <code>npm install -g cf</code>, sign in with <code>cf auth login</code>, and tell <code>agy</code> to prefer it in <code>AGENTS.md</code> or <code>~/.gemini/AGENTS.md</code>. Refer to <a href="https://developers.cloudflare.com/cf/agents/">Use cf with AI agents</a>.
+Yes. The <a href="https://developers.cloudflare.com/cf/">Cloudflare CLI</a>, <code>cf</code>, covers Workers projects and the whole Cloudflare API, and prints JSON output. Install it with <code>npm install -g cf</code>, sign in with <code>cf auth login</code>, and tell <code>agy</code> to prefer it in <code>AGENTS.md</code> or <code>~/.gemini/AGENTS.md</code>. Refer to <a href="https://developers.cloudflare.com/cf/agents/">Use cf with coding agents</a>.
 
 </details>
 
@@ -231,7 +231,7 @@ The Cloudflare MCP server uses OAuth. Inside <code>agy</code>, run <code>/mcp</c
 
 </summary>
 
-Yes. Run <code>agy</code> from your existing project directory where <code>wrangler.jsonc</code> or <code>cloudflare.config.ts</code> is located, and it will understand your project configuration and deploy accordingly.
+Yes. Run <code>agy</code> from your existing project directory where <code>cloudflare.config.ts</code> or <code>wrangler.jsonc</code> is located, and it will understand your project configuration and deploy accordingly.
 
 </details>
 
@@ -292,5 +292,5 @@ Was this helpful?
 YesNo
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agent-setup/antigravity-cli/#page","headline":"Antigravity CLI + Cloudflare","description":"Terminal-based coding agent from Google for interactive and headless workflows, with built-in plugins, MCP support, and multi-agent orchestration.","url":"https://developers.cloudflare.com/agent-setup/antigravity-cli/","inLanguage":"en","image":"https://developers.cloudflare.com/agent-setup/antigravity-cli/og.png?v=c1e62564812137c8","dateModified":"2026-12-09","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/agent-setup/antigravity-cli/#page","headline":"Antigravity CLI + Cloudflare","description":"Terminal-based coding agent from Google for interactive and headless workflows, with built-in plugins, MCP support, and multi-agent orchestration.","url":"https://developers.cloudflare.com/agent-setup/antigravity-cli/","inLanguage":"en","image":"https://developers.cloudflare.com/agent-setup/antigravity-cli/og.png?v=c1e62564812137c8","dateModified":"2026-12-15","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

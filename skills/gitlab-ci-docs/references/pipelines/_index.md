@@ -472,16 +472,17 @@ in the merge request.
 
 To filter pipelines by the name defined by [`workflow:name`](../yaml/_index.md#workflowname):
 
-1. In the left sidebar, select **Build** > **Pipelines**.
-1. In the filter bar, select **Pipeline name**.
+1. In the top bar, select  and find your project.
+1. In the left sidebar, select  > .
+1. In the filter bar, select .
 1. Enter the complete, case-sensitive name and press <kbd>Enter</kbd>.
 
 For example, `Nightly build` matches that exact name.
 `Nightly` and `nightly build` do not match.
 You can combine the name with other filters and share the filtered list by copying the URL.
-The **All** tab count is hidden when you combine a pipeline name with another filter.
+The  tab count is hidden when you combine a pipeline name with another filter.
 
-On the **Branches** and **Tags** tabs, the name filter applies to the latest pipeline
+On the  and  tabs, the name filter applies to the latest pipeline
 for each branch or tag.
 
 To filter pipelines by name through the API, you can also

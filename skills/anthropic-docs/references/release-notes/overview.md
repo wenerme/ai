@@ -12,6 +12,11 @@ The Claude Platform release notes list changes to the Claude API, the client SDK
   For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) in the `claude-code` repository.
 </Tip>
 
+### December 15, 2026
+
+* The Claude API has started to reject more calls from Claude Managed Agents cloud sandboxes with `limited` network access, such as calls with another organization’s API key or token. The errors reach sandboxes in stages. For the calls and how to move them, see [Claude API restrictions in limited sandboxes](https://platform.claude.com/docs/en/managed-agents/limited-sandbox-api-calls).
+* The latest [Terraform provider](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform) release includes breaking changes: some arguments and attributes are now objects. Setting one as a string stops `terraform plan`. Comparing one with a string gives no error and can make Terraform change, destroy, or create resources. See the [provider’s changelog](https://github.com/anthropics/terraform-provider-anthropic/blob/main/CHANGELOG.md) for the full list and the steps.
+
 ### December 14, 2026
 
 * The [Plugins API](https://platform.claude.com/docs/en/manage-claude/plugins-api) is out of beta and no longer requires the `ce-plugins-2026-09-01` beta header. A request without the header must include a valid `anthropic-version` header. Its response has `content_scan.reason` values with underscores in place of hyphens, such as `credential_exposure` for `credential-exposure`. SDK and `ant` CLI releases that send the header get hyphens, so check code that compares these values before you upgrade. Claude Enterprise organizations can use the API to inventory their plugins, publish new versions from their own pipelines, and control who can use each plugin.

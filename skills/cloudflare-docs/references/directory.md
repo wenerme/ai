@@ -31,7 +31,7 @@ Try a different search term, or clear your filters.
 
 [**Agent Memory** Persistent AI-powered memory for agents and applications — automatically extract, classify, and recall knowledge from conversations](https://developers.cloudflare.com/agent-memory/)
 
-[A**Agent Readiness** Configure site and page insights for participating search and AI services.](https://developers.cloudflare.com/agent-readiness/)
+[A**Agent Readiness** Ensure AI agents can reach and interact with your site, and share insights with participating search and AI services.](https://developers.cloudflare.com/agent-readiness/)
 
 [**Agents** Build AI-powered agents to perform tasks, persist state, browse the web, and communicate in real-time](https://developers.cloudflare.com/agents/)
 
@@ -107,9 +107,9 @@ Try a different search term, or clear your filters.
 
 [C**Cloudflare Observability** Find Cloudflare documentation for logs, traces, analytics, alerts, telemetry export, and dashboards](https://developers.cloudflare.com/observability/)
 
-[**Cloudflare OHTTP Gateway** Decrypt IP-blinded OHTTP requests to your Cloudflare zone](https://developers.cloudflare.com/ohttp-gateway/)
+[**Cloudflare OHTTP Gateway** Decrypt IP-blinded OHTTP requests to your Cloudflare zone](https://developers.cloudflare.com/ohttp/gateway/)
 
-[**Cloudflare OHTTP Relay** Implement the Oblivious HTTP IETF standard to improve client privacy](https://developers.cloudflare.com/ohttp-relay/)
+[**Cloudflare OHTTP Relay** Implement the Oblivious HTTP IETF standard to improve client privacy](https://developers.cloudflare.com/ohttp/relay/)
 
 [**Cloudflare One** Replace legacy security perimeters with Cloudflare's network to protect your organization](https://developers.cloudflare.com/cloudflare-one/)
 

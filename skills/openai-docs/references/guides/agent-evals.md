@@ -12,6 +12,6 @@ Use [tracing with the Agents SDK](https://developers.openai.com/api/docs/guides/
 
 1. Select representative inputs and include cases where you observed failures.
 1. Define checks for the final response and for important intermediate actions, such as a tool call or handoff.
-1. Run the same cases before and after a change. Inspect the traces for regressions to identify which step needs attention.
+1. Run each case before and after a change. For lookups, use the same saved test records for both runs and for grading. Compare traces to find which step regressed.
 
 [Get started with Promptfoo](https://developers.openai.com/api/docs/guides/promptfoo-codex.md) to set up test cases and assertions. For more on designing evaluation criteria and test sets, see the [evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices.md).

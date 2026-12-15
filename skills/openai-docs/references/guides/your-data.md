@@ -100,6 +100,17 @@ The table below indicates when application state is stored for each endpoint. Ze
 
 #### `/v1/chat/completions`
 
+The `store` parameter controls whether the API saves a chat completion for later retrieval, distillation, or evals. It doesn't change [abuse monitoring retention](#data-retention-controls-for-abuse-monitoring).
+
+If you omit `store`, the API uses the **API call logging** setting for your project in [Data controls](https://platform.openai.com/settings/organization/data-controls/data-retention). Set `store: false` to skip saving a completion for a specific request, even when the project setting would otherwise save it.
+
+| API call logging setting                         | Effective value when you omit `store`            |
+| ------------------------------------------------ | ------------------------------------------------ |
+| Enabled per call (default for new organizations) | `false`                                          |
+| Enabled for all projects                         | `true`                                           |
+| Enabled for selected projects                    | `true` for selected projects, `false` for others |
+| Disabled                                         | `false`, even if you send `store: true`          |
+
 - OpenAI stores audio output as application state for up to 24 hours. You can reuse the audio ID in [multi-turn conversations](https://developers.openai.com/api/docs/guides/audio.md) for 1 hour after generation.
 - When Zero Data Retention is enabled for an organization, the `store` parameter will always be treated as `false`, even if the request attempts to set the value to `true`.
 - See [image and file inputs](#image-and-file-inputs).

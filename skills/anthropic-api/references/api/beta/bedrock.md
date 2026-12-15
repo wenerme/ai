@@ -181,7 +181,7 @@ Create Agent
 
 - `execution_identity: BetaManagedAgentsBedrockExecutionIdentityParams`
 
-  The IAM role, in your account, that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. This field is required: if a create-agent request names no role, or an empty one, Amazon Bedrock refuses it with a 400 error. The role cannot be set, changed or removed after the agent is created: a different role needs a new agent. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. Only a caller that signs in as an IAM role can send a role, so only such a caller can create an agent.
+  The IAM role, in your account, that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. This field is required: if a create-agent request names no role, or an empty one, Amazon Bedrock refuses it with a 400 error. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. Only a caller that signs in as an IAM role can send a role, so only such a caller can create an agent.
 
   - `BetaManagedAgentsAWSRoleExecutionIdentityParams object`
 
@@ -253,7 +253,7 @@ Create Agent
 
         - `type: "high"`
 
-      - `BetaManagedAgentsEffortXhigh object`
+      - `BetaManagedAgentsEffortXHigh object`
 
         Extra-high effort. Not all models accept this level.
 
@@ -391,7 +391,7 @@ Create Agent
 
 - `tools: optional array of BetaManagedAgentsBedrockAgentToolParams or null`
 
-  Tool configurations available to the agent. Maximum 128. Null is treated as an empty array. `web_fetch` and `web_search` are not supported on Amazon Bedrock: a `configs` entry that names either fails with a 400 error.
+  Tool configurations available to the agent. Maximum 256. Null is treated as an empty array. `web_fetch` and `web_search` are not supported on Amazon Bedrock: a `configs` entry that names either fails with a 400 error.
 
   - `BetaManagedAgentsAgentToolset20260401Params object`
 
@@ -1057,6 +1057,36 @@ Create Agent
 
         maxLength: 128
 
+    - `BetaManagedAgentsIAMUserActor object`
+
+      An IAM user.
+
+      - `type: "iam_user_actor"`
+
+      - `arn: string`
+
+        The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+        maxLength: 768
+
+      - `iam_user_id: string`
+
+        The IAM user's unique ID.
+
+        maxLength: 128
+
+    - `BetaManagedAgentsRootUserActor object`
+
+      The root user of an AWS account.
+
+      - `type: "root_user_actor"`
+
+      - `arn: string`
+
+        The root user's ARN.
+
+        maxLength: 768
+
   - `description: string or null`
 
     Description of what the agent does. Null until set.
@@ -1181,7 +1211,7 @@ Create Agent
 
         - `type: "high"`
 
-      - `BetaManagedAgentsEffortXhigh object`
+      - `BetaManagedAgentsEffortXHigh object`
 
         Extra-high effort. Not all models accept this level.
 
@@ -1797,7 +1827,7 @@ Create Agent
 
   - `execution_identity: optional BetaManagedAgentsBedrockExecutionIdentity or null`
 
-    The IAM role that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. It is set when the agent is created and never changes, so every version returns the same value. A different role needs a new agent. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. This field is null only for an agent that was stored with no role, which no request can create.
+    The IAM role that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. This field is null only for an agent that was stored with no role, which no request can create.
 
     - `BetaManagedAgentsAWSRoleExecutionIdentity object`
 
@@ -2527,6 +2557,36 @@ Get Agent
 
         maxLength: 128
 
+    - `BetaManagedAgentsIAMUserActor object`
+
+      An IAM user.
+
+      - `type: "iam_user_actor"`
+
+      - `arn: string`
+
+        The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+        maxLength: 768
+
+      - `iam_user_id: string`
+
+        The IAM user's unique ID.
+
+        maxLength: 128
+
+    - `BetaManagedAgentsRootUserActor object`
+
+      The root user of an AWS account.
+
+      - `type: "root_user_actor"`
+
+      - `arn: string`
+
+        The root user's ARN.
+
+        maxLength: 768
+
   - `description: string or null`
 
     Description of what the agent does. Null until set.
@@ -2651,7 +2711,7 @@ Get Agent
 
         - `type: "high"`
 
-      - `BetaManagedAgentsEffortXhigh object`
+      - `BetaManagedAgentsEffortXHigh object`
 
         Extra-high effort. Not all models accept this level.
 
@@ -3267,7 +3327,7 @@ Get Agent
 
   - `execution_identity: optional BetaManagedAgentsBedrockExecutionIdentity or null`
 
-    The IAM role that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. It is set when the agent is created and never changes, so every version returns the same value. A different role needs a new agent. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. This field is null only for an agent that was stored with no role, which no request can create.
+    The IAM role that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. This field is null only for an agent that was stored with no role, which no request can create.
 
     - `BetaManagedAgentsAWSRoleExecutionIdentity object`
 
@@ -3630,7 +3690,7 @@ Update Agent
 
         - `type: "high"`
 
-      - `BetaManagedAgentsEffortXhigh object`
+      - `BetaManagedAgentsEffortXHigh object`
 
         Extra-high effort. Not all models accept this level.
 
@@ -3736,7 +3796,7 @@ Update Agent
 
 - `tools: optional array of BetaManagedAgentsBedrockAgentToolParams or null`
 
-  Tool configurations available to the agent. Full replacement. Omit to preserve; send empty array or null to clear. Maximum 128. `web_fetch` and `web_search` are not supported on Amazon Bedrock: a `configs` entry that names either fails with a 400 error.
+  Tool configurations available to the agent. Full replacement. Omit to preserve; send empty array or null to clear. Maximum 256. `web_fetch` and `web_search` are not supported on Amazon Bedrock: a `configs` entry that names either fails with a 400 error.
 
   - `BetaManagedAgentsAgentToolset20260401Params object`
 
@@ -4408,6 +4468,36 @@ Update Agent
 
         maxLength: 128
 
+    - `BetaManagedAgentsIAMUserActor object`
+
+      An IAM user.
+
+      - `type: "iam_user_actor"`
+
+      - `arn: string`
+
+        The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+        maxLength: 768
+
+      - `iam_user_id: string`
+
+        The IAM user's unique ID.
+
+        maxLength: 128
+
+    - `BetaManagedAgentsRootUserActor object`
+
+      The root user of an AWS account.
+
+      - `type: "root_user_actor"`
+
+      - `arn: string`
+
+        The root user's ARN.
+
+        maxLength: 768
+
   - `description: string or null`
 
     Description of what the agent does. Null until set.
@@ -4532,7 +4622,7 @@ Update Agent
 
         - `type: "high"`
 
-      - `BetaManagedAgentsEffortXhigh object`
+      - `BetaManagedAgentsEffortXHigh object`
 
         Extra-high effort. Not all models accept this level.
 
@@ -5148,7 +5238,7 @@ Update Agent
 
   - `execution_identity: optional BetaManagedAgentsBedrockExecutionIdentity or null`
 
-    The IAM role that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. It is set when the agent is created and never changes, so every version returns the same value. A different role needs a new agent. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. This field is null only for an agent that was stored with no role, which no request can create.
+    The IAM role that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. This field is null only for an agent that was stored with no role, which no request can create.
 
     - `BetaManagedAgentsAWSRoleExecutionIdentity object`
 
@@ -5490,6 +5580,36 @@ Archive Agent
 
         maxLength: 128
 
+    - `BetaManagedAgentsIAMUserActor object`
+
+      An IAM user.
+
+      - `type: "iam_user_actor"`
+
+      - `arn: string`
+
+        The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+        maxLength: 768
+
+      - `iam_user_id: string`
+
+        The IAM user's unique ID.
+
+        maxLength: 128
+
+    - `BetaManagedAgentsRootUserActor object`
+
+      The root user of an AWS account.
+
+      - `type: "root_user_actor"`
+
+      - `arn: string`
+
+        The root user's ARN.
+
+        maxLength: 768
+
   - `description: string or null`
 
     Description of what the agent does. Null until set.
@@ -5614,7 +5734,7 @@ Archive Agent
 
         - `type: "high"`
 
-      - `BetaManagedAgentsEffortXhigh object`
+      - `BetaManagedAgentsEffortXHigh object`
 
         Extra-high effort. Not all models accept this level.
 
@@ -6230,7 +6350,7 @@ Archive Agent
 
   - `execution_identity: optional BetaManagedAgentsBedrockExecutionIdentity or null`
 
-    The IAM role that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. It is set when the agent is created and never changes, so every version returns the same value. A different role needs a new agent. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. This field is null only for an agent that was stored with no role, which no request can create.
+    The IAM role that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. This field is null only for an agent that was stored with no role, which no request can create.
 
     - `BetaManagedAgentsAWSRoleExecutionIdentity object`
 
@@ -6968,7 +7088,7 @@ Creates a session. In a session that has an `s3_mount` or `s3_object` resource, 
 
             - `type: "high"`
 
-          - `BetaManagedAgentsEffortXhigh object`
+          - `BetaManagedAgentsEffortXHigh object`
 
             Extra-high effort. Not all models accept this level.
 
@@ -7028,7 +7148,7 @@ Creates a session. In a session that has an `s3_mount` or `s3_object` resource, 
 
     - `tools: optional array of BetaManagedAgentsBedrockAgentToolParams or null`
 
-      Replacement tool list. Full replacement: the provided array becomes the tool configuration. Send an empty array or null to clear; omit to preserve the agent's tools. Maximum 128. `web_fetch` and `web_search` are not supported on Amazon Bedrock: a `configs` entry that names either fails with a 400 error.
+      Replacement tool list. Full replacement: the provided array becomes the tool configuration. Send an empty array or null to clear; omit to preserve the agent's tools. Maximum 256. `web_fetch` and `web_search` are not supported on Amazon Bedrock: a `configs` entry that names either fails with a 400 error.
 
       - `BetaManagedAgentsAgentToolset20260401Params object`
 
@@ -7642,7 +7762,7 @@ Creates a session. In a session that has an `s3_mount` or `s3_object` resource, 
 
 - `budget: optional BetaManagedAgentsBudgetLimit`
 
-  Enforced spend ceiling for the session. Omit to create an uncapped session. Every model the session can run (the agent's model and the model of each agent in its `multiagent` roster) must have a list price, or the request fails with a 400 error. If the service does not support this field, the request fails with a 400 error that says `budget` is an unknown field, and the session is not created. A retry does not help. A session created without this field has no spend ceiling, so send the request again without it only if you accept that.
+  Enforced spend ceiling for the session. Omit to create an uncapped session. Every model the session can run (the agent's model and the model of each agent in its `multiagent` roster) must have a list price, or the request fails with a 400 error. If the service does not support this field, the request fails with a 400 error that names `budget`, and the session is not created. A retry does not help. A session created without this field has no spend ceiling, so send the request again without it only if you accept that.
 
   - `type: "limit"`
 
@@ -7736,7 +7856,7 @@ Creates a session. In a session that has an `s3_mount` or `s3_object` resource, 
 
       - `BetaManagedAgentsBedrockDocumentBlock object`
 
-        Document content, specified directly as base64 data or as text. Amazon Bedrock does not take a document by URL or by file ID. A base64 document must be a PDF.
+        Document content, specified directly as base64 data or as text. Amazon Bedrock does not take a document by URL or by file ID. A base64 document must be a PDF, with `media_type` set to `application/pdf`.
 
         - `type: "document"`
 
@@ -8106,7 +8226,7 @@ Creates a session. In a session that has an `s3_mount` or `s3_object` resource, 
 
           - `type: "high"`
 
-        - `BetaManagedAgentsEffortXhigh object`
+        - `BetaManagedAgentsEffortXHigh object`
 
           Extra-high effort. Not all models accept this level.
 
@@ -8835,6 +8955,36 @@ Creates a session. In a session that has an `s3_mount` or `s3_object` resource, 
         The IAM role's unique ID.
 
         maxLength: 128
+
+    - `BetaManagedAgentsIAMUserActor object`
+
+      An IAM user.
+
+      - `type: "iam_user_actor"`
+
+      - `arn: string`
+
+        The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+        maxLength: 768
+
+      - `iam_user_id: string`
+
+        The IAM user's unique ID.
+
+        maxLength: 128
+
+    - `BetaManagedAgentsRootUserActor object`
+
+      The root user of an AWS account.
+
+      - `type: "root_user_actor"`
+
+      - `arn: string`
+
+        The root user's ARN.
+
+        maxLength: 768
 
   - `environment_id: string`
 
@@ -10099,7 +10249,7 @@ Get Session
 
           - `type: "high"`
 
-        - `BetaManagedAgentsEffortXhigh object`
+        - `BetaManagedAgentsEffortXHigh object`
 
           Extra-high effort. Not all models accept this level.
 
@@ -10828,6 +10978,36 @@ Get Session
         The IAM role's unique ID.
 
         maxLength: 128
+
+    - `BetaManagedAgentsIAMUserActor object`
+
+      An IAM user.
+
+      - `type: "iam_user_actor"`
+
+      - `arn: string`
+
+        The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+        maxLength: 768
+
+      - `iam_user_id: string`
+
+        The IAM user's unique ID.
+
+        maxLength: 128
+
+    - `BetaManagedAgentsRootUserActor object`
+
+      The root user of an AWS account.
+
+      - `type: "root_user_actor"`
+
+      - `arn: string`
+
+        The root user's ARN.
+
+        maxLength: 768
 
   - `environment_id: string`
 
@@ -12118,7 +12298,7 @@ Update Session
 
 - `budget: optional BetaManagedAgentsBudgetLimit or null`
 
-  Enforced spend ceiling for the session. Set an object to replace the budget of a session that was created with one, or `null` to remove it; omit this field to keep the budget. A budget cannot be added to a session created without one, and a removed budget cannot be re-added. You can change the budget until the session is terminated. An object fails with a 400 error if its `max_list_cost` is at or below the session's consumed list cost, or if the session has used a model that has no list price. `null` skips those two checks, and changes nothing on a session that has no budget. A change restarts the work that the budget stopped, with no new event from the client. In a session that has an `s3_mount` or `s3_object` resource, restarting the work also starts the sandbox if none is running. If the sandbox does not start, the update still succeeds. In such a session, `session.error` events report a failed mount or copy, or a `working_directory` that cannot be created, and can report other causes. If the service does not support this field, the request fails, even with `null`, with a 400 error that says `budget` is an unknown field, and nothing is saved. A retry does not help. To make the other changes, send the request again without this field. The session's budget then stays as it was.
+  Enforced spend ceiling for the session. Set an object to replace the budget of a session that was created with one, or `null` to remove it; omit this field to keep the budget. A budget cannot be added to a session created without one, and a removed budget cannot be re-added. You can change the budget until the session is terminated. An object fails with a 400 error if its `max_list_cost` is at or below the session's consumed list cost, or if the session has used a model that has no list price. `null` skips those two checks, and changes nothing on a session that has no budget. A change restarts the work that the budget stopped, with no new event from the client. In a session that has an `s3_mount` or `s3_object` resource, restarting the work also starts the sandbox if none is running. If the sandbox does not start, the update still succeeds. In such a session, `session.error` events report a failed mount or copy, or a `working_directory` that cannot be created, and can report other causes. If the service does not support this field, the request fails with a 400 error that names `budget`, even with `null`, and nothing is saved. A retry does not help. To make the other changes, send the request again without this field. The session's budget then stays as it was.
 
   - `type: "limit"`
 
@@ -12142,7 +12322,7 @@ Update Session
 
 - `title: optional string or null`
 
-  Human-readable session title.
+  Human-readable session title. Null leaves the title unchanged.
 
   minLength: 1, maxLength: 500
 
@@ -12290,7 +12470,7 @@ Update Session
 
           - `type: "high"`
 
-        - `BetaManagedAgentsEffortXhigh object`
+        - `BetaManagedAgentsEffortXHigh object`
 
           Extra-high effort. Not all models accept this level.
 
@@ -13019,6 +13199,36 @@ Update Session
         The IAM role's unique ID.
 
         maxLength: 128
+
+    - `BetaManagedAgentsIAMUserActor object`
+
+      An IAM user.
+
+      - `type: "iam_user_actor"`
+
+      - `arn: string`
+
+        The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+        maxLength: 768
+
+      - `iam_user_id: string`
+
+        The IAM user's unique ID.
+
+        maxLength: 128
+
+    - `BetaManagedAgentsRootUserActor object`
+
+      The root user of an AWS account.
+
+      - `type: "root_user_actor"`
+
+      - `arn: string`
+
+        The root user's ARN.
+
+        maxLength: 768
 
   - `environment_id: string`
 
@@ -14030,7 +14240,7 @@ Archive Session
 
           - `type: "high"`
 
-        - `BetaManagedAgentsEffortXhigh object`
+        - `BetaManagedAgentsEffortXHigh object`
 
           Extra-high effort. Not all models accept this level.
 
@@ -14759,6 +14969,36 @@ Archive Session
         The IAM role's unique ID.
 
         maxLength: 128
+
+    - `BetaManagedAgentsIAMUserActor object`
+
+      An IAM user.
+
+      - `type: "iam_user_actor"`
+
+      - `arn: string`
+
+        The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+        maxLength: 768
+
+      - `iam_user_id: string`
+
+        The IAM user's unique ID.
+
+        maxLength: 128
+
+    - `BetaManagedAgentsRootUserActor object`
+
+      The root user of an AWS account.
+
+      - `type: "root_user_actor"`
+
+      - `arn: string`
+
+        The root user's ARN.
+
+        maxLength: 768
 
   - `environment_id: string`
 
@@ -15747,6 +15987,36 @@ List Events
           The IAM role's unique ID.
 
           maxLength: 128
+
+      - `BetaManagedAgentsIAMUserActor object`
+
+        An IAM user.
+
+        - `type: "iam_user_actor"`
+
+        - `arn: string`
+
+          The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+          maxLength: 768
+
+        - `iam_user_id: string`
+
+          The IAM user's unique ID.
+
+          maxLength: 128
+
+      - `BetaManagedAgentsRootUserActor object`
+
+        The root user of an AWS account.
+
+        - `type: "root_user_actor"`
+
+        - `arn: string`
+
+          The root user's ARN.
+
+          maxLength: 768
 
     - `processed_at: optional string`
 
@@ -17326,7 +17596,7 @@ List Events
 
             - `type: "high"`
 
-          - `BetaManagedAgentsEffortXhigh object`
+          - `BetaManagedAgentsEffortXHigh object`
 
             Extra-high effort. Not all models accept this level.
 
@@ -18669,7 +18939,7 @@ Sends events to the session. Unless it holds only `user.interrupt` events, the r
 
       - `BetaManagedAgentsBedrockDocumentBlock object`
 
-        Document content, specified directly as base64 data or as text. Amazon Bedrock does not take a document by URL or by file ID. A base64 document must be a PDF.
+        Document content, specified directly as base64 data or as text. Amazon Bedrock does not take a document by URL or by file ID. A base64 document must be a PDF, with `media_type` set to `application/pdf`.
 
         - `type: "document"`
 
@@ -19174,6 +19444,36 @@ Sends events to the session. Unless it holds only `user.interrupt` events, the r
             The IAM role's unique ID.
 
             maxLength: 128
+
+        - `BetaManagedAgentsIAMUserActor object`
+
+          An IAM user.
+
+          - `type: "iam_user_actor"`
+
+          - `arn: string`
+
+            The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+            maxLength: 768
+
+          - `iam_user_id: string`
+
+            The IAM user's unique ID.
+
+            maxLength: 128
+
+        - `BetaManagedAgentsRootUserActor object`
+
+          The root user of an AWS account.
+
+          - `type: "root_user_actor"`
+
+          - `arn: string`
+
+            The root user's ARN.
+
+            maxLength: 768
 
       - `processed_at: optional string`
 
@@ -19876,6 +20176,36 @@ Stream Events
           The IAM role's unique ID.
 
           maxLength: 128
+
+      - `BetaManagedAgentsIAMUserActor object`
+
+        An IAM user.
+
+        - `type: "iam_user_actor"`
+
+        - `arn: string`
+
+          The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+          maxLength: 768
+
+        - `iam_user_id: string`
+
+          The IAM user's unique ID.
+
+          maxLength: 128
+
+      - `BetaManagedAgentsRootUserActor object`
+
+        The root user of an AWS account.
+
+        - `type: "root_user_actor"`
+
+        - `arn: string`
+
+          The root user's ARN.
+
+          maxLength: 768
 
     - `processed_at: optional string`
 
@@ -21455,7 +21785,7 @@ Stream Events
 
             - `type: "high"`
 
-          - `BetaManagedAgentsEffortXhigh object`
+          - `BetaManagedAgentsEffortXHigh object`
 
             Extra-high effort. Not all models accept this level.
 
@@ -22941,7 +23271,7 @@ List Session Threads
 
             - `type: "high"`
 
-          - `BetaManagedAgentsEffortXhigh object`
+          - `BetaManagedAgentsEffortXHigh object`
 
             Extra-high effort. Not all models accept this level.
 
@@ -24069,7 +24399,7 @@ Get Session Thread
 
             - `type: "high"`
 
-          - `BetaManagedAgentsEffortXhigh object`
+          - `BetaManagedAgentsEffortXHigh object`
 
             Extra-high effort. Not all models accept this level.
 
@@ -25186,7 +25516,7 @@ Archive Session Thread
 
             - `type: "high"`
 
-          - `BetaManagedAgentsEffortXhigh object`
+          - `BetaManagedAgentsEffortXHigh object`
 
             Extra-high effort. Not all models accept this level.
 
@@ -26377,6 +26707,36 @@ List Session Thread Events
           The IAM role's unique ID.
 
           maxLength: 128
+
+      - `BetaManagedAgentsIAMUserActor object`
+
+        An IAM user.
+
+        - `type: "iam_user_actor"`
+
+        - `arn: string`
+
+          The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+          maxLength: 768
+
+        - `iam_user_id: string`
+
+          The IAM user's unique ID.
+
+          maxLength: 128
+
+      - `BetaManagedAgentsRootUserActor object`
+
+        The root user of an AWS account.
+
+        - `type: "root_user_actor"`
+
+        - `arn: string`
+
+          The root user's ARN.
+
+          maxLength: 768
 
     - `processed_at: optional string`
 
@@ -27956,7 +28316,7 @@ List Session Thread Events
 
             - `type: "high"`
 
-          - `BetaManagedAgentsEffortXhigh object`
+          - `BetaManagedAgentsEffortXHigh object`
 
             Extra-high effort. Not all models accept this level.
 
@@ -29463,6 +29823,36 @@ Stream Session Thread Events
 
           maxLength: 128
 
+      - `BetaManagedAgentsIAMUserActor object`
+
+        An IAM user.
+
+        - `type: "iam_user_actor"`
+
+        - `arn: string`
+
+          The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+          maxLength: 768
+
+        - `iam_user_id: string`
+
+          The IAM user's unique ID.
+
+          maxLength: 128
+
+      - `BetaManagedAgentsRootUserActor object`
+
+        The root user of an AWS account.
+
+        - `type: "root_user_actor"`
+
+        - `arn: string`
+
+          The root user's ARN.
+
+          maxLength: 768
+
     - `processed_at: optional string`
 
       Timestamp when the agent finished processing this message. Omitted while the event is queued.
@@ -31041,7 +31431,7 @@ Stream Session Thread Events
 
             - `type: "high"`
 
-          - `BetaManagedAgentsEffortXhigh object`
+          - `BetaManagedAgentsEffortXHigh object`
 
             Extra-high effort. Not all models accept this level.
 
@@ -32467,6 +32857,36 @@ Create a Memory Store
 
         maxLength: 128
 
+    - `BetaManagedAgentsIAMUserActor object`
+
+      An IAM user.
+
+      - `type: "iam_user_actor"`
+
+      - `arn: string`
+
+        The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+        maxLength: 768
+
+      - `iam_user_id: string`
+
+        The IAM user's unique ID.
+
+        maxLength: 128
+
+    - `BetaManagedAgentsRootUserActor object`
+
+      The root user of an AWS account.
+
+      - `type: "root_user_actor"`
+
+      - `arn: string`
+
+        The root user's ARN.
+
+        maxLength: 768
+
   - `description: string`
 
     Free-text description of what the store contains. Empty string when unset.
@@ -33064,6 +33484,36 @@ Retrieve a Memory Store
 
         maxLength: 128
 
+    - `BetaManagedAgentsIAMUserActor object`
+
+      An IAM user.
+
+      - `type: "iam_user_actor"`
+
+      - `arn: string`
+
+        The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+        maxLength: 768
+
+      - `iam_user_id: string`
+
+        The IAM user's unique ID.
+
+        maxLength: 128
+
+    - `BetaManagedAgentsRootUserActor object`
+
+      The root user of an AWS account.
+
+      - `type: "root_user_actor"`
+
+      - `arn: string`
+
+        The root user's ARN.
+
+        maxLength: 768
+
   - `description: string`
 
     Free-text description of what the store contains. Empty string when unset.
@@ -33394,6 +33844,36 @@ Update a Memory Store
         The IAM role's unique ID.
 
         maxLength: 128
+
+    - `BetaManagedAgentsIAMUserActor object`
+
+      An IAM user.
+
+      - `type: "iam_user_actor"`
+
+      - `arn: string`
+
+        The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+        maxLength: 768
+
+      - `iam_user_id: string`
+
+        The IAM user's unique ID.
+
+        maxLength: 128
+
+    - `BetaManagedAgentsRootUserActor object`
+
+      The root user of an AWS account.
+
+      - `type: "root_user_actor"`
+
+      - `arn: string`
+
+        The root user's ARN.
+
+        maxLength: 768
 
   - `description: string`
 
@@ -33912,6 +34392,36 @@ Archive a Memory Store
         The IAM role's unique ID.
 
         maxLength: 128
+
+    - `BetaManagedAgentsIAMUserActor object`
+
+      An IAM user.
+
+      - `type: "iam_user_actor"`
+
+      - `arn: string`
+
+        The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+        maxLength: 768
+
+      - `iam_user_id: string`
+
+        The IAM user's unique ID.
+
+        maxLength: 128
+
+    - `BetaManagedAgentsRootUserActor object`
+
+      The root user of an AWS account.
+
+      - `type: "root_user_actor"`
+
+      - `arn: string`
+
+        The root user's ARN.
+
+        maxLength: 768
 
   - `description: string`
 
@@ -35780,6 +36290,36 @@ List Memory Versions
 
         maxLength: 128
 
+    - `BetaManagedAgentsIAMUserActor object`
+
+      An IAM user.
+
+      - `type: "iam_user_actor"`
+
+      - `arn: string`
+
+        The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+        maxLength: 768
+
+      - `iam_user_id: string`
+
+        The IAM user's unique ID.
+
+        maxLength: 128
+
+    - `BetaManagedAgentsRootUserActor object`
+
+      The root user of an AWS account.
+
+      - `type: "root_user_actor"`
+
+      - `arn: string`
+
+        The root user's ARN.
+
+        maxLength: 768
+
   - `memory_id: string`
 
     The ID of the memory that this version belongs to (`mem_...`). It stays valid as a filter after the memory is deleted.
@@ -35829,6 +36369,14 @@ List Memory Versions
     - `BetaManagedAgentsRoleActor object`
 
       An IAM role.
+
+    - `BetaManagedAgentsIAMUserActor object`
+
+      An IAM user.
+
+    - `BetaManagedAgentsRootUserActor object`
+
+      The root user of an AWS account.
 
 - `next_page: string or null`
 
@@ -36169,6 +36717,36 @@ Retrieve a Memory Version
 
         maxLength: 128
 
+    - `BetaManagedAgentsIAMUserActor object`
+
+      An IAM user.
+
+      - `type: "iam_user_actor"`
+
+      - `arn: string`
+
+        The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+        maxLength: 768
+
+      - `iam_user_id: string`
+
+        The IAM user's unique ID.
+
+        maxLength: 128
+
+    - `BetaManagedAgentsRootUserActor object`
+
+      The root user of an AWS account.
+
+      - `type: "root_user_actor"`
+
+      - `arn: string`
+
+        The root user's ARN.
+
+        maxLength: 768
+
   - `memory_id: string`
 
     The ID of the memory that this version belongs to (`mem_...`). It stays valid as a filter after the memory is deleted.
@@ -36218,6 +36796,14 @@ Retrieve a Memory Version
     - `BetaManagedAgentsRoleActor object`
 
       An IAM role.
+
+    - `BetaManagedAgentsIAMUserActor object`
+
+      An IAM user.
+
+    - `BetaManagedAgentsRootUserActor object`
+
+      The root user of an AWS account.
 
 #### Example
 
@@ -36531,6 +37117,36 @@ Redact a Memory Version
 
         maxLength: 128
 
+    - `BetaManagedAgentsIAMUserActor object`
+
+      An IAM user.
+
+      - `type: "iam_user_actor"`
+
+      - `arn: string`
+
+        The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+        maxLength: 768
+
+      - `iam_user_id: string`
+
+        The IAM user's unique ID.
+
+        maxLength: 128
+
+    - `BetaManagedAgentsRootUserActor object`
+
+      The root user of an AWS account.
+
+      - `type: "root_user_actor"`
+
+      - `arn: string`
+
+        The root user's ARN.
+
+        maxLength: 768
+
   - `memory_id: string`
 
     The ID of the memory that this version belongs to (`mem_...`). It stays valid as a filter after the memory is deleted.
@@ -36580,6 +37196,14 @@ Redact a Memory Version
     - `BetaManagedAgentsRoleActor object`
 
       An IAM role.
+
+    - `BetaManagedAgentsIAMUserActor object`
+
+      An IAM user.
+
+    - `BetaManagedAgentsRootUserActor object`
+
+      The root user of an AWS account.
 
 #### Example
 

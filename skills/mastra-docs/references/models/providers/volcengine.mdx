@@ -5,7 +5,7 @@ description: "Browse Volcengine Ark model IDs, capabilities, context windows, an
 
 # [Volcengine Ark logo]Volcengine Ark
 
-Access 19 Volcengine Ark models through Mastra's model router. Authentication is handled automatically using the `ARK_API_KEY` environment variable.
+Access 22 Volcengine Ark models through Mastra's model router. Authentication is handled automatically using the `ARK_API_KEY` environment variable.
 
 Learn more in the [Volcengine Ark documentation](https://www.volcengine.com/docs/82379/1330310).
 
@@ -20,7 +20,7 @@ const agent = new Agent({
   id: "my-agent",
   name: "My Agent",
   instructions: "You are a helpful assistant",
-  model: "volcengine/deepseek-v4-1-flash-260910"
+  model: "volcengine/deepseek-v4-1-flash-1214-261214"
 });
 
 // Generate a response
@@ -39,6 +39,30 @@ for await (const chunk of stream.textStream) {
 
 <ProviderModelsTable
   models={[
+  {
+    "model": "volcengine/deepseek-v4-1-flash-1214-261214",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": true,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 393216,
+    "inputCost": 0.14922,
+    "outputCost": 0.59686
+  },
+  {
+    "model": "volcengine/deepseek-v4-1-flash-1214-economy-261214",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": true,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 393216,
+    "inputCost": 0.11937,
+    "outputCost": 0.47749
+  },
   {
     "model": "volcengine/deepseek-v4-1-flash-260910",
     "imageInput": true,
@@ -172,6 +196,18 @@ for await (const chunk of stream.textStream) {
     "outputCost": 2.22651
   },
   {
+    "model": "volcengine/doubao-seed-2-2-turbo-261215",
+    "imageInput": true,
+    "audioInput": true,
+    "videoInput": true,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 262144,
+    "inputCost": 0.44765,
+    "outputCost": 2.23823
+  },
+  {
     "model": "volcengine/doubao-seed-character-260628",
     "imageInput": true,
     "audioInput": false,
@@ -186,14 +222,14 @@ for await (const chunk of stream.textStream) {
   {
     "model": "volcengine/doubao-seed-evolving",
     "imageInput": true,
-    "audioInput": false,
+    "audioInput": true,
     "videoInput": true,
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 262144,
-    "inputCost": 0.8906,
-    "outputCost": 4.45301
+    "inputCost": 0.44765,
+    "outputCost": 2.23823
   },
   {
     "model": "volcengine/doubao-seed-translation-250915",
@@ -273,7 +309,7 @@ const agent = new Agent({
   instructions: "You are a helpful assistant",
   model: {
     url: "https://ark.cn-beijing.volces.com/api/v3",
-    id: "volcengine/deepseek-v4-1-flash-260910",
+    id: "volcengine/deepseek-v4-1-flash-1214-261214",
     apiKey: process.env.ARK_API_KEY,
     headers: {
       "X-Custom-Header": "value"
@@ -295,7 +331,7 @@ const agent = new Agent({
     const useAdvanced = requestContext.get("task") === "complex";
     return useAdvanced
       ? "volcengine/kimi-k3-1-pro-261024"
-      : "volcengine/deepseek-v4-1-flash-260910";
+      : "volcengine/deepseek-v4-1-flash-1214-261214";
   }
 });
 ```

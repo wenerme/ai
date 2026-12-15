@@ -99,8 +99,13 @@ Example:
 - `artifacts` facet [introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/585022) in GitLab 19.5.
 - Opt-in log tail reads [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/633041) in GitLab 19.6.
 - [Changed](https://gitlab.com/gitlab-org/gitlab/-/work_items/630771) to accept more than one `include` facet per call in GitLab 19.6.
+- `poll_after_seconds` hint [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/645602) in GitLab 19.8.
 
 Gets a CI/CD job's metadata, and optionally its trace/log or the artifacts it produced.
+For jobs in an active state (`created`, `canceling`, `scheduled`, `preparing`, `pending`,
+`running`, `waiting_for_callback`, or `waiting_for_resource`), the response includes a
+`poll_after_seconds: 30` hint that instructs callers when to poll again.
+A `created` job has no hint while its pipeline waits for a manual job.
 
 | Parameter     | Type    | Required | Description |
 |---------------|---------|----------|-------------|

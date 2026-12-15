@@ -5,7 +5,7 @@ description: "Browse MiniMax Token Plan (minimax.io) model IDs, capabilities, an
 
 # [MiniMax Token Plan (minimax.io) logo]MiniMax Token Plan (minimax.io)
 
-Access 10 MiniMax Token Plan (minimax.io) models through Mastra's model router. Authentication is handled automatically using the `MINIMAX_API_KEY` environment variable.
+Access 11 MiniMax Token Plan (minimax.io) models through Mastra's model router. Authentication is handled automatically using the `MINIMAX_API_KEY` environment variable.
 
 Learn more in the [MiniMax Token Plan (minimax.io) documentation](https://platform.minimax.io/docs/token-plan/intro).
 
@@ -20,7 +20,7 @@ const agent = new Agent({
   id: "my-agent",
   name: "My Agent",
   instructions: "You are a helpful assistant",
-  model: "minimax-coding-plan/MiniMax-M2"
+  model: "minimax-coding-plan/DeepSeek-Flash"
 });
 
 // Generate a response
@@ -39,6 +39,18 @@ for await (const chunk of stream.textStream) {
 
 <ProviderModelsTable
   models={[
+  {
+    "model": "minimax-coding-plan/DeepSeek-Flash",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1000000,
+    "maxOutput": 393216,
+    "inputCost": null,
+    "outputCost": null
+  },
   {
     "model": "minimax-coding-plan/MiniMax-M3.1-Flash",
     "imageInput": true,
@@ -81,7 +93,7 @@ const agent = new Agent({
   instructions: "You are a helpful assistant",
   model: {
     url: "https://api.minimax.io/anthropic/v1",
-    id: "minimax-coding-plan/MiniMax-M2",
+    id: "minimax-coding-plan/DeepSeek-Flash",
     apiKey: process.env.MINIMAX_API_KEY,
     headers: {
       "X-Custom-Header": "value"
@@ -103,7 +115,7 @@ const agent = new Agent({
     const useAdvanced = requestContext.get("task") === "complex";
     return useAdvanced
       ? "minimax-coding-plan/MiniMax-M4"
-      : "minimax-coding-plan/MiniMax-M2";
+      : "minimax-coding-plan/DeepSeek-Flash";
   }
 });
 ```

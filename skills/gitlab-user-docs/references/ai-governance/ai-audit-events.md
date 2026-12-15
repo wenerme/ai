@@ -454,6 +454,8 @@ The five minutes also allow for a difference between the clocks of your computer
 
 ## Activity events for external agents connected with the GitLab CLI
 
+- `approval_source`, `approval_scope`, and `destructive_command` fields [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279941) in GitLab 19.8.
+
 Besides the session events, `glab` sends the activity of each session as AI audit events:
 
 | Event | Recorded for |
@@ -481,6 +483,9 @@ For the differences between agents, see [data that is sent](externally-connected
 | `tool_namespace` | Tool events | Codex only. The group of the tool, as Codex records it. For example, the MCP server that provides it. |
 | `tool_call_id` | Tool events | The ID of the tool call. The result of a call has the same ID as the call. |
 | `tool_args` | `ai_tool_invoked` | The arguments of the tool call. Arguments that are not a JSON object are sent as `{"input": <arguments>}`. Arguments over 8 KB, arguments that are not valid JSON, and arguments in an event that would otherwise exceed the size limit are replaced with `{"omitted": "arguments exceeded size limit"}`. |
+| `approval_source` | `ai_tool_invoked` | Claude Code only. How the call was approved: `preapproved_config` for a permission rule in the settings files or on the command line, `user_explicit` for a person at the approval prompt, or `auto_mode` for auto mode. Not set when Claude Code does not record which rule or mode allowed the call. |
+| `approval_scope` | `ai_tool_invoked` | Claude Code only. For `user_explicit`, `once` for this call only, or `session` for a rule the person added for the session. |
+| `destructive_command` | `ai_tool_invoked` | Set by GitLab, not `glab`, for a call to the agent's shell tool, such as the Bash tool of Claude Code, when `tool_args` has the command. `true` when the command deletes something, such as `rm` or `git push --force`. GitLab keeps this field when it removes `tool_args`. Set only when the `ai_compliance_violation_detection` feature flag is on and the command is 8 KB or less. |
 | `agent_initiated` | Tool events | Always `true`. |
 | `outcome` | Tool events | `pending` for `ai_tool_invoked`. For a result, `success`, `error`, or the outcome the agent records, such as `completed` for Codex. |
 | `duration_s` | `ai_tool_response_received`, `ai_tool_execution_failed` | How long the tool call took, in seconds. |

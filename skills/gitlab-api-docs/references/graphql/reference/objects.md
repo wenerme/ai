@@ -1349,7 +1349,7 @@ This connection has additional fields beyond the [standard connection fields](#s
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `count` | [`Int!`](scalars.md#int) | Total count of collection. Returns limit + 1 for counts greater than the limit.  <strong>Arguments for `count`:</strong> <dl><dt>`limit` ([`Int`](scalars.md#int))</dt><dd>Limit applied to the count query, returns limit + 1. When not provided, returns the exact count.</dd></dl> |
-| `runStats` | [`AiFlowTriggerRunStats`](#aiflowtriggerrunstats) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.Statistics of the runs created in the last 30 days by all flow triggers in the collection, not only the current page. |
+| `runStats` | [`AiFlowTriggerRunStats`](#aiflowtriggerrunstats) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.Statistics of the runs created in the last 30 days by all flow triggers in the collection, not only the current page. This field can only be resolved for one flow trigger collection in any single request. |
 
 ## `AiFlowsMetadata`
 
@@ -8059,7 +8059,7 @@ Outcome of the last Sync of a DAP Software Factory configuration.
 | `commitSha` | [`String`](scalars.md#string) | Commit of the default branch that was synced. |
 | `createdStages` | [`[String!]!`](scalars.md#string) | Stages whose triggers were created. |
 | `deletedStages` | [`[String!]!`](scalars.md#string) | Stages whose triggers were deleted. |
-| `errors` | [`[DapFactoryValidationMessage!]!`](#dapfactoryvalidationmessage) | Why the Sync did not apply the file, when its status is `INVALID` or `FAILED`. |
+| `errors` | [`[DapFactoryValidationMessage!]!`](#dapfactoryvalidationmessage) | Why the Sync did not apply the file, or applied only part of it, when its status is `INVALID`, `FAILED`, or `PARTIAL`. |
 | `failedStages` | [`[DapFactoryValidationMessage!]!`](#dapfactoryvalidationmessage) | Stages whose triggers could not be applied. |
 | `status` | [`DapFactorySyncStatus!`](enums.md#dapfactorysyncstatus) | Outcome of the Sync. |
 | `syncedAt` | [`Time`](scalars.md#time) | Timestamp of when the Sync ran. |

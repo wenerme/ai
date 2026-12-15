@@ -716,7 +716,7 @@ Project permissions for [issues](project/issues/_index.md):
 | Archive or reopen [requirements](project/requirements/_index.md)[^guest-users-archive]     |       |    ✓    |    ✓     |        ✓         |     ✓     |     ✓      |   ✓   |
 | Create or edit [requirements](project/requirements/_index.md)[^guest-authored-items]        |       |    ✓    |    ✓     |        ✓         |     ✓     |     ✓      |   ✓   |
 | Import or export [requirements](project/requirements/_index.md)                   |       |    ✓    |    ✓     |        ✓         |     ✓     |     ✓      |   ✓   |
-| Archive [test cases](../ci/test_cases/_index.md)                                  |       |    ✓    |    ✓     |        ✓         |     ✓     |     ✓      |   ✓   |
+| Close [test cases](../ci/test_cases/_index.md)                                  |       |    ✓    |    ✓     |        ✓         |     ✓     |     ✓      |   ✓   |
 | Create [test cases](../ci/test_cases/_index.md)                                   |       |    ✓    |    ✓     |        ✓         |     ✓     |     ✓      |   ✓   |
 | Move [test cases](../ci/test_cases/_index.md)                                     |       |    ✓    |    ✓     |        ✓         |     ✓     |     ✓      |   ✓   |
 | Reopen [test cases](../ci/test_cases/_index.md)                                   |       |    ✓    |    ✓     |        ✓         |     ✓     |     ✓      |   ✓   |

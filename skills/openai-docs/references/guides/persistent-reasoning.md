@@ -532,7 +532,7 @@ To retain the deadline across requests, you should repeat the original `reasonin
 
 For an authenticated remote MCP server, send a current access token in the MCP tool's [`authorization` field](https://developers.openai.com/api/docs/guides/tools-connectors-mcp.md#authentication) on every new Responses request, including requests that use `previous_response_id`. The API does not store this field. A reasoning deadline does not extend the token's lifetime.
 
-A crash after a function changes an external system can leave the change complete even if your app has no saved result. Before running such a function, record the operation and its `call_id` in durable storage. Save the result durably when the function completes.
+Your app can crash after a function changes an external system but before saving the result. For sensitive actions, [verify that approval covers the current arguments](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals.md#protect-data-across-workflow-steps). Before running the function, record the operation and its `call_id` in durable storage. Save the result there when the function completes.
 
 On recovery, reuse the saved result as a `function_call_output` with the same `call_id`. If the function might have succeeded but no result was saved, check the outcome in the external system before retrying. Avoid repeating completed external changes when you replay history.
 

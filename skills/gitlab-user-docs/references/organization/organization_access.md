@@ -24,17 +24,17 @@ instead of to a group or project.
 
 - Access for users with the Artifact Admin role [added](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/268954) in GitLab 19.7.
 
-[Artifact Central](https://docs.gitlab.com/artifact-registry/) has four roles: Artifact Admin, Artifact Manager,
+[Artifact Central](https://docs.gitlab.com/artifact-central/) has four roles: Artifact Admin, Artifact Manager,
 Artifact Contributor, and Artifact Viewer.
 Group and project roles don't grant access to Artifact Central.
-For what each role can do, see [Artifact Central roles](https://docs.gitlab.com/artifact-registry/#roles).
+For what each role can do, see [Artifact Central roles](https://docs.gitlab.com/artifact-central/#roles).
 
 A role that you assign from  applies to every
 repository in Artifact Central, and is called inherited access.
 A role on a single repository is called direct access.
 A user can be assigned roles with both inherited and direct access.
 To learn more about role behavior when a user has roles with different scopes,
-see [role scope](https://docs.gitlab.com/artifact-registry/#role-scope).
+see [role scope](https://docs.gitlab.com/artifact-central/#role-scope).
 
 ### Organization administrators and Artifact Admins
 
@@ -75,7 +75,7 @@ Prerequisites:
     If [Admin Mode](../../administration/settings/sign_in_restrictions.md#admin-mode) is enabled for the instance,
     turn on **Admin Mode** for your session.
   - The Artifact Admin role.
-- Artifact Central [turned on](https://docs.gitlab.com/artifact-registry/#enable-artifact-central) for your organization.
+- Artifact Central [turned on](https://docs.gitlab.com/artifact-central/#enable-artifact-central) for your organization.
 
 To view Artifact Central members:
 

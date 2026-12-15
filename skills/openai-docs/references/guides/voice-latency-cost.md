@@ -201,54 +201,39 @@ Translation and transcription sessions use a different streaming architecture. T
 
 ## Per-Response costs
 
-Realtime API costs are accrued when a Response is created, and is charged based on the numbers of input and output tokens (except for input transcription costs, see below). There is no cost currently for network bandwidth or connections. A Response can be created manually or automatically if voice activity detection (VAD) is turned on. VAD will effectively filter out empty input audio, so empty audio doesn't count as input tokens unless the client manually adds it as conversation input.
+For each Response, you pay for input and output tokens. We bill [input transcription](#input-transcription-costs) separately. We currently don't charge for network bandwidth or connections. A Response can be created manually or automatically if voice activity detection (VAD) is turned on. VAD will effectively filter out empty input audio, so empty audio doesn't count as input tokens unless the client manually adds it as conversation input.
 
 The entire conversation is sent to the model for each Response. The output from a turn will be added as Items to the server Conversation and become the input to subsequent turns, thus turns later in the session will be more expensive.
 
-Text token costs can be estimated using our [tokenization tools](https://platform.openai.com/tokenizer). Audio tokens in user messages are 1 token per 100 ms of audio, while audio tokens in assistant messages are 1 token per 50ms of audio. Note that token counts include special tokens aside from the content of a message which will surface as small variations in these counts, for example a user message with 10 text tokens of content may count as 12 tokens.
+Text token costs can be estimated using our [tokenization tools](https://developers.openai.com/api/docs/tokenizer.md). Audio tokens in user messages are 1 token per 100 ms of audio, while audio tokens in assistant messages are 1 token per 50ms of audio. Note that token counts include special tokens aside from the content of a message which will surface as small variations in these counts, for example a user message with 10 text tokens of content may count as 12 tokens.
 
 ### Example
 
-Here’s a simple example to illustrate token costs over a multi-turn Realtime API session.
+On the first turn, the instructions use 100 text tokens and the user's message adds 20 audio tokens. The assistant replies with 10 text tokens and 20 audio tokens.
 
-For the first turn in the conversation we’ve added 100 tokens of instructions, a user message of 20 audio tokens (for example added by VAD based on the user speaking), for a total of 120 input tokens. Creating a Response generates an assistant output message (20 audio, 10 text tokens).
-
-Then we create a second turn with another user audio message. What will the tokens for turn 2 look like? The Conversation at this point includes the initial instructions, first user message, the output assistant message from the first turn, plus the second user message (25 audio tokens). This turn will have 110 text and 64 audio tokens for input, plus the output tokens of another assistant output message.
+On the second turn, the user adds 25 audio tokens. The input includes the instructions, both user messages, and the assistant's first reply. That's 110 text tokens (100 + 10) and 65 audio tokens (20 + 20 + 25), for a total of 175 input tokens.
 
 ![tokens on successive conversation turns](https://cdn.openai.com/API/docs/images/realtime-costs-turns.png)
 
-The messages from the first turn are likely to be cached for turn 2, which reduces the input cost. See below for more information on caching.
-
-The tokens used for a Response can be read from the `response.done` event, which looks like the following.
+The second reply adds 65 output tokens, bringing the total for that response to 240 tokens. The `response.done` event reports these counts in `response.usage`.
 
 ```json
 {
-  "type": "response.done",
-  "response": {
-    ...
-    "usage": {
-      "total_tokens": 253,
-      "input_tokens": 132,
-      "output_tokens": 121,
-      "input_token_details": {
-        "text_tokens": 119,
-        "audio_tokens": 13,
-        "image_tokens": 0,
-        "cached_tokens": 64,
-        "cached_tokens_details": {
-          "text_tokens": 64,
-          "audio_tokens": 0,
-          "image_tokens": 0
-        }
-      },
-      "output_token_details": {
-        "text_tokens": 30,
-        "audio_tokens": 91
-      }
-    }
+  "total_tokens": 240,
+  "input_tokens": 175,
+  "output_tokens": 65,
+  "input_token_details": {
+    "text_tokens": 110,
+    "audio_tokens": 65
+  },
+  "output_token_details": {
+    "text_tokens": 35,
+    "audio_tokens": 30
   }
 }
 ```
+
+Count [cached input tokens](#caching) only once. In `input_token_details`, the `image_tokens` count already includes any `image_tokens` reported under `cached_tokens_details`.
 
 ## Input transcription costs
 
@@ -271,7 +256,7 @@ Read input transcription usage from the `conversation.item.input_audio_transcrip
 
 Realtime API supports [prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching.md), which is applied automatically and can dramatically reduce the costs of input tokens during multi-turn sessions. Caching applies when the input tokens of a Response match tokens from a previous Response, though this is best-effort and not guaranteed.
 
-The best strategy for maximizing cache rate is keep a session’s history static. Removing or changing content in the conversation will “bust” the cache up to the point of the change — the input no longer matches as much as before. Note that instructions and tool definitions are at the beginning of a conversation, thus changing these mid-session will reduce the cache rate for subsequent turns.
+To maximize cache hits, keep the conversation history unchanged. If you remove or edit a message, only the prefix before the change can match the cache. Note that instructions and tool definitions are at the beginning of a conversation, thus changing these mid-session will reduce the cache rate for subsequent turns.
 
 ## Truncation
 
@@ -279,7 +264,7 @@ When the number of tokens in a conversation exceeds the model's input token limi
 
 Clients can set a smaller token window than the model’s maximum, which is a good way to control token usage and cost. This is controlled with the `token_limits.post_instructions` configuration (if you configure truncation with a `retention_ratio` type as shown below). As the name indicates, this controls the maximum number of input tokens for a Response, except for the instruction tokens. Setting `post_instructions` to 1,000 means that items over the 1,000 input token limit won't be sent to the model for a Response.
 
-Truncation busts the cache near the beginning of the conversation, and if truncation occurs on every turn then cache rate will be very low. To mitigate this issue clients can configure truncation to drop more messages than necessary, which will extend the headroom before another truncation is needed. This can be controlled with the `session.truncation.retention_ratio` setting. The server defaults to a value of `1.0` , meaning truncation will remove only the items necessary. A value of `0.8` means a truncation would retain 80% of the maximum, dropping an additional 20%.
+Truncation busts the cache near the beginning of the conversation, and if truncation occurs on every turn then the cache rate will be low. To mitigate this issue clients can configure truncation to drop more messages than necessary, which will extend the headroom before another truncation is needed. This can be controlled with the `session.truncation.retention_ratio` setting. The server defaults to a value of `1.0` , meaning truncation will remove only the items necessary. A value of `0.8` means a truncation would retain 80% of the maximum, dropping an additional 20%.
 
 If you’re attempting to reduce Realtime API cost per session (for a given model), we recommend reducing limiting the number of tokens and setting a `retention_ratio` less than 1, as in the following example. Remember that there may be a tradeoff here in terms of lower cost but lower model memory for a given turn.
 

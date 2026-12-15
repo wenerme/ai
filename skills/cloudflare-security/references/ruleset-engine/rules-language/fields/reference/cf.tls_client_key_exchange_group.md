@@ -25,6 +25,8 @@ In a [WAF custom rule](https://developers.cloudflare.com/waf/custom-rules/), you
 
 To forward the group to your origin, use a [Request Header Transform Rule](https://developers.cloudflare.com/rules/transform/request-header-modification/) to set an HTTP request header, such as `X-TLS-Key-Exchange-Group`, with `cf.tls_client_key_exchange_group` as its dynamic value.
 
+In Workers, the same value is available as [`request.cf.tlsClientKeyExchangeGroup`](https://developers.cloudflare.com/workers/runtime-apis/request/#incomingrequestcfproperties).
+
 Example value:
 
 ```txt

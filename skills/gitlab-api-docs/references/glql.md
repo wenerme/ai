@@ -473,6 +473,7 @@ Example response:
 - `Timestamp` parameter kind and the `optional` and `requires` attributes [introduced](https://gitlab.com/gitlab-org/glql/-/merge_requests/529) in GitLab 19.5.
 - `String` items in `List` parameters [introduced](https://gitlab.com/gitlab-org/glql/-/merge_requests/541) in GitLab 19.5.
 - `dimensions` and `metrics` [changed](https://gitlab.com/gitlab-org/glql/-/merge_requests/591) from string arrays to object arrays with a `name` and, for metrics, `requires_dimension` in GitLab 19.7.
+- `description` for each entry in `dimensions` and `metrics` [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273654) in GitLab 19.7.
 
 Retrieves the GLQL schema: the available data sources with their filter, display, and sort
 fields, the operator, value kind, and reference type vocabularies, the available functions, and
@@ -544,14 +545,16 @@ Response attributes for `sources[].modes[]`:
 
 Response attributes for `sources[].modes[].dimensions[]`:
 
-| Attribute | Type   | Description |
-|-----------|--------|-------------|
-| `name`    | string | The name to use in `dimensions`. |
+| Attribute     | Type   | Description |
+|---------------|--------|-------------|
+| `description` | string | What the dimension groups by. Absent on GitLab Community Edition. |
+| `name`        | string | The name to use in `dimensions`. |
 
 Response attributes for `sources[].modes[].metrics[]`:
 
 | Attribute            | Type   | Description |
 |----------------------|--------|-------------|
+| `description`        | string | What the metric computes. Absent on GitLab Community Edition. |
 | `name`               | string | The name to use in `metrics`. |
 | `requires_dimension` | string | Name of the dimension the query must also group by, such as a date for a metric that compares with the previous period. Present only where one is required. |
 

@@ -451,16 +451,16 @@ All webhooks in the same group share the limit. On GitLab Self-Managed and GitLa
 administrators can [change this limit](../administration/settings/rate-limit-on-webhook-operations.md).
 
 ```plaintext
-POST /groups/:id/hooks/:hook_id/events/:hook_event_id/resend
+POST /groups/:id/hooks/:hook_id/events/:hook_log_id/resend
 ```
 
 Supported attributes:
 
-| Attribute       | Type              | Required | Description |
-|---------------- |------------------ |--------- |------------ |
-| `hook_event_id` | Integer           | Yes      | The ID of a hook event. |
-| `hook_id`       | Integer           | Yes      | The ID of a group hook. |
-| `id`            | Integer or string | Yes      | The ID or [URL-encoded path](rest/_index.md#namespaced-paths) of the group. |
+| Attribute     | Type              | Required | Description |
+|:--------------|:------------------|:---------|:------------|
+| `hook_id`     | Integer           | Yes      | The ID of a group hook. |
+| `hook_log_id` | Integer           | Yes      | The ID of a hook event. |
+| `id`          | Integer or string | Yes      | The ID or [URL-encoded path](rest/_index.md#namespaced-paths) of the group. |
 
 Example request:
 

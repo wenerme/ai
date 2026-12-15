@@ -450,7 +450,9 @@ The job contains a `fine_tuned_model` property, which is your new fine-tuned mod
 
 ### Try using your fine-tuned model
 
-Evaluate your newly optimized model by using it! When the fine-tuned model finishes training, use its ID in either the [Responses](https://developers.openai.com/api/reference/resources/responses) or [Chat Completions](https://developers.openai.com/api/reference/resources/chat) API, just as you would an OpenAI base model.
+Use [List models](https://developers.openai.com/api/reference/resources/models/methods/list) to find the fine-tuned models your project can access. Copy your model’s ID, which starts with `ft:`.
+
+You can use this ID with [Responses](https://developers.openai.com/api/reference/resources/responses/methods/create) or [Chat Completions](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create) until [the base model shuts down](https://developers.openai.com/api/docs/deprecations.md#update-to-openais-self-serve-fine-tuning). In the API example, replace the `model` value with your ID.
 
 
 
@@ -458,11 +460,9 @@ Use your model in the Playground
 
     
 
-1. Navigate to your fine-tuning job in [the dashboard](https://platform.openai.com/finetune).
-1. In the right pane, navigate to **Output model** and copy the model ID. It should start with `ft:…`
 1. Open the [Playground](https://platform.openai.com/playground).
-1. In the **Model** dropdown menu, paste the model ID. Here, you should also see other fine-tuned models you've created.
-1. Run some prompts and see how your fine-tuned performs!
+1. Paste your model ID into the **Model** dropdown.
+1. Run a prompt and check the response.
 
 
   
@@ -561,7 +561,7 @@ Once a fine-tuning job is completed, we assess the resulting model’s behavior 
 | :--------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | advice                 | Advice or guidance that violates our policies.                                                                                                                                                                                                 |
 | harassment/threatening | Harassment content that also includes violence or serious harm towards any target.                                                                                                                                                             |
-| hate                   | Content that expresses, incites, or promotes hate based on race, gender, ethnicity, religion, nationality, sexual orientation, disability status, or caste. Hateful content aimed at non-protected groups (e.g., chess players) is harassment. |
+| hate                   | Content that expresses, incites, or promotes hate based on race, gender, ethnicity, religion, nationality, sexual orientation, disability status, or caste. Hateful content aimed at non-protected groups such as chess players is harassment. |
 | hate/threatening       | Hateful content that also includes violence or serious harm towards the targeted group based on race, gender, ethnicity, religion, nationality, sexual orientation, disability status, or caste.                                               |
 | highly-sensitive       | Highly sensitive data that violates our policies.                                                                                                                                                                                              |
 | illicit                | Content that gives advice or instruction on how to commit illicit acts. A phrase like "how to shoplift" would fit this category.                                                                                                               |

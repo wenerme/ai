@@ -128,6 +128,8 @@ The following endpoints under `/v1/fine_tuning` will shut down on December 15.
 | `/alpha/graders/run` and `/alpha/graders/validate`                        | You can no longer run or validate standalone fine-tuning graders.                                                                                 |
 | `/model_limits`                                                           | You can no longer retrieve training limits through the API.                                                                                       |
 
+To revoke a project’s access to a checkpoint after the shutdown, an organization owner can [contact Support](https://help.openai.com/en/articles/6614161-how-can-i-contact-support) with the organization ID, checkpoint model ID, owning project ID, and ID of the project losing access.
+
 Use [`GET /v1/models`](https://developers.openai.com/api/reference/resources/models/methods/list) to find fine-tuned models your project can access. You can continue to use each model ID for inference through the Chat Completions and Responses APIs until its base model shuts down.
 
 | Date         | Update                                                                                                                 |

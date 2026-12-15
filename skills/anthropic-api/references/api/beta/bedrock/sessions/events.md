@@ -507,6 +507,36 @@ List Events
 
           maxLength: 128
 
+      - `BetaManagedAgentsIAMUserActor object`
+
+        An IAM user.
+
+        - `type: "iam_user_actor"`
+
+        - `arn: string`
+
+          The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+          maxLength: 768
+
+        - `iam_user_id: string`
+
+          The IAM user's unique ID.
+
+          maxLength: 128
+
+      - `BetaManagedAgentsRootUserActor object`
+
+        The root user of an AWS account.
+
+        - `type: "root_user_actor"`
+
+        - `arn: string`
+
+          The root user's ARN.
+
+          maxLength: 768
+
     - `processed_at: optional string`
 
       Timestamp when the agent finished processing this message. Omitted while the event is queued.
@@ -2085,7 +2115,7 @@ List Events
 
             - `type: "high"`
 
-          - `BetaManagedAgentsEffortXhigh object`
+          - `BetaManagedAgentsEffortXHigh object`
 
             Extra-high effort. Not all models accept this level.
 
@@ -3428,7 +3458,7 @@ Sends events to the session. Unless it holds only `user.interrupt` events, the r
 
       - `BetaManagedAgentsBedrockDocumentBlock object`
 
-        Document content, specified directly as base64 data or as text. Amazon Bedrock does not take a document by URL or by file ID. A base64 document must be a PDF.
+        Document content, specified directly as base64 data or as text. Amazon Bedrock does not take a document by URL or by file ID. A base64 document must be a PDF, with `media_type` set to `application/pdf`.
 
         - `type: "document"`
 
@@ -3933,6 +3963,36 @@ Sends events to the session. Unless it holds only `user.interrupt` events, the r
             The IAM role's unique ID.
 
             maxLength: 128
+
+        - `BetaManagedAgentsIAMUserActor object`
+
+          An IAM user.
+
+          - `type: "iam_user_actor"`
+
+          - `arn: string`
+
+            The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+            maxLength: 768
+
+          - `iam_user_id: string`
+
+            The IAM user's unique ID.
+
+            maxLength: 128
+
+        - `BetaManagedAgentsRootUserActor object`
+
+          The root user of an AWS account.
+
+          - `type: "root_user_actor"`
+
+          - `arn: string`
+
+            The root user's ARN.
+
+            maxLength: 768
 
       - `processed_at: optional string`
 
@@ -4635,6 +4695,36 @@ Stream Events
           The IAM role's unique ID.
 
           maxLength: 128
+
+      - `BetaManagedAgentsIAMUserActor object`
+
+        An IAM user.
+
+        - `type: "iam_user_actor"`
+
+        - `arn: string`
+
+          The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+          maxLength: 768
+
+        - `iam_user_id: string`
+
+          The IAM user's unique ID.
+
+          maxLength: 128
+
+      - `BetaManagedAgentsRootUserActor object`
+
+        The root user of an AWS account.
+
+        - `type: "root_user_actor"`
+
+        - `arn: string`
+
+          The root user's ARN.
+
+          maxLength: 768
 
     - `processed_at: optional string`
 
@@ -6214,7 +6304,7 @@ Stream Events
 
             - `type: "high"`
 
-          - `BetaManagedAgentsEffortXhigh object`
+          - `BetaManagedAgentsEffortXHigh object`
 
             Extra-high effort. Not all models accept this level.
 
@@ -7852,7 +7942,7 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
 
 - `BetaManagedAgentsBedrockDocumentBlock object`
 
-  Document content, specified directly as base64 data or as text. Amazon Bedrock does not take a document by URL or by file ID. A base64 document must be a PDF.
+  Document content, specified directly as base64 data or as text. Amazon Bedrock does not take a document by URL or by file ID. A base64 document must be a PDF, with `media_type` set to `application/pdf`.
 
   - `type: "document"`
 
@@ -8000,7 +8090,7 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
 
       - `BetaManagedAgentsBedrockDocumentBlock object`
 
-        Document content, specified directly as base64 data or as text. Amazon Bedrock does not take a document by URL or by file ID. A base64 document must be a PDF.
+        Document content, specified directly as base64 data or as text. Amazon Bedrock does not take a document by URL or by file ID. A base64 document must be a PDF, with `media_type` set to `application/pdf`.
 
         - `type: "document"`
 
@@ -8555,6 +8645,36 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
           The IAM role's unique ID.
 
           maxLength: 128
+
+      - `BetaManagedAgentsIAMUserActor object`
+
+        An IAM user.
+
+        - `type: "iam_user_actor"`
+
+        - `arn: string`
+
+          The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+          maxLength: 768
+
+        - `iam_user_id: string`
+
+          The IAM user's unique ID.
+
+          maxLength: 128
+
+      - `BetaManagedAgentsRootUserActor object`
+
+        The root user of an AWS account.
+
+        - `type: "root_user_actor"`
+
+        - `arn: string`
+
+          The root user's ARN.
+
+          maxLength: 768
 
     - `processed_at: optional string`
 
@@ -9531,6 +9651,36 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
           The IAM role's unique ID.
 
           maxLength: 128
+
+      - `BetaManagedAgentsIAMUserActor object`
+
+        An IAM user.
+
+        - `type: "iam_user_actor"`
+
+        - `arn: string`
+
+          The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+          maxLength: 768
+
+        - `iam_user_id: string`
+
+          The IAM user's unique ID.
+
+          maxLength: 128
+
+      - `BetaManagedAgentsRootUserActor object`
+
+        The root user of an AWS account.
+
+        - `type: "root_user_actor"`
+
+        - `arn: string`
+
+          The root user's ARN.
+
+          maxLength: 768
 
     - `processed_at: optional string`
 
@@ -11110,7 +11260,7 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
 
             - `type: "high"`
 
-          - `BetaManagedAgentsEffortXhigh object`
+          - `BetaManagedAgentsEffortXHigh object`
 
             Extra-high effort. Not all models accept this level.
 
@@ -12304,7 +12454,7 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
 
   - `BetaManagedAgentsBedrockDocumentBlock object`
 
-    Document content, specified directly as base64 data or as text. Amazon Bedrock does not take a document by URL or by file ID. A base64 document must be a PDF.
+    Document content, specified directly as base64 data or as text. Amazon Bedrock does not take a document by URL or by file ID. A base64 document must be a PDF, with `media_type` set to `application/pdf`.
 
     - `type: "document"`
 
@@ -12411,6 +12561,36 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
         The IAM role's unique ID.
 
         maxLength: 128
+
+    - `BetaManagedAgentsIAMUserActor object`
+
+      An IAM user.
+
+      - `type: "iam_user_actor"`
+
+      - `arn: string`
+
+        The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+        maxLength: 768
+
+      - `iam_user_id: string`
+
+        The IAM user's unique ID.
+
+        maxLength: 128
+
+    - `BetaManagedAgentsRootUserActor object`
+
+      The root user of an AWS account.
+
+      - `type: "root_user_actor"`
+
+      - `arn: string`
+
+        The root user's ARN.
+
+        maxLength: 768
 
   - `content: optional array of BetaManagedAgentsTextBlock or BetaManagedAgentsImageBlock or BetaManagedAgentsDocumentBlock or BetaManagedAgentsSearchResultBlock`
 
@@ -12710,6 +12890,36 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
 
         maxLength: 128
 
+    - `BetaManagedAgentsIAMUserActor object`
+
+      An IAM user.
+
+      - `type: "iam_user_actor"`
+
+      - `arn: string`
+
+        The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+        maxLength: 768
+
+      - `iam_user_id: string`
+
+        The IAM user's unique ID.
+
+        maxLength: 128
+
+    - `BetaManagedAgentsRootUserActor object`
+
+      The root user of an AWS account.
+
+      - `type: "root_user_actor"`
+
+      - `arn: string`
+
+        The root user's ARN.
+
+        maxLength: 768
+
 ### Beta Managed Agents Bedrock User Interrupt Event
 
 - `BetaManagedAgentsBedrockUserInterruptEvent object`
@@ -12763,6 +12973,36 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
         The IAM role's unique ID.
 
         maxLength: 128
+
+    - `BetaManagedAgentsIAMUserActor object`
+
+      An IAM user.
+
+      - `type: "iam_user_actor"`
+
+      - `arn: string`
+
+        The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+        maxLength: 768
+
+      - `iam_user_id: string`
+
+        The IAM user's unique ID.
+
+        maxLength: 128
+
+    - `BetaManagedAgentsRootUserActor object`
+
+      The root user of an AWS account.
+
+      - `type: "root_user_actor"`
+
+      - `arn: string`
+
+        The root user's ARN.
+
+        maxLength: 768
 
   - `processed_at: optional string`
 
@@ -12863,6 +13103,36 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
         The IAM role's unique ID.
 
         maxLength: 128
+
+    - `BetaManagedAgentsIAMUserActor object`
+
+      An IAM user.
+
+      - `type: "iam_user_actor"`
+
+      - `arn: string`
+
+        The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+        maxLength: 768
+
+      - `iam_user_id: string`
+
+        The IAM user's unique ID.
+
+        maxLength: 128
+
+    - `BetaManagedAgentsRootUserActor object`
+
+      The root user of an AWS account.
+
+      - `type: "root_user_actor"`
+
+      - `arn: string`
+
+        The root user's ARN.
+
+        maxLength: 768
 
   - `session_thread_id: string or null`
 
@@ -13116,6 +13386,36 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
 
         maxLength: 128
 
+    - `BetaManagedAgentsIAMUserActor object`
+
+      An IAM user.
+
+      - `type: "iam_user_actor"`
+
+      - `arn: string`
+
+        The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+        maxLength: 768
+
+      - `iam_user_id: string`
+
+        The IAM user's unique ID.
+
+        maxLength: 128
+
+    - `BetaManagedAgentsRootUserActor object`
+
+      The root user of an AWS account.
+
+      - `type: "root_user_actor"`
+
+      - `arn: string`
+
+        The root user's ARN.
+
+        maxLength: 768
+
   - `processed_at: optional string`
 
     Timestamp when the agent finished processing this message. Omitted while the event is queued.
@@ -13176,7 +13476,7 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
 
     - `BetaManagedAgentsBedrockDocumentBlock object`
 
-      Document content, specified directly as base64 data or as text. Amazon Bedrock does not take a document by URL or by file ID. A base64 document must be a PDF.
+      Document content, specified directly as base64 data or as text. Amazon Bedrock does not take a document by URL or by file ID. A base64 document must be a PDF, with `media_type` set to `application/pdf`.
 
       - `type: "document"`
 
@@ -13287,6 +13587,36 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
         The IAM role's unique ID.
 
         maxLength: 128
+
+    - `BetaManagedAgentsIAMUserActor object`
+
+      An IAM user.
+
+      - `type: "iam_user_actor"`
+
+      - `arn: string`
+
+        The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+        maxLength: 768
+
+      - `iam_user_id: string`
+
+        The IAM user's unique ID.
+
+        maxLength: 128
+
+    - `BetaManagedAgentsRootUserActor object`
+
+      The root user of an AWS account.
+
+      - `type: "root_user_actor"`
+
+      - `arn: string`
+
+        The root user's ARN.
+
+        maxLength: 768
 
   - `tool_use_id: string`
 
@@ -13711,6 +14041,36 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
             The IAM role's unique ID.
 
             maxLength: 128
+
+        - `BetaManagedAgentsIAMUserActor object`
+
+          An IAM user.
+
+          - `type: "iam_user_actor"`
+
+          - `arn: string`
+
+            The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+            maxLength: 768
+
+          - `iam_user_id: string`
+
+            The IAM user's unique ID.
+
+            maxLength: 128
+
+        - `BetaManagedAgentsRootUserActor object`
+
+          The root user of an AWS account.
+
+          - `type: "root_user_actor"`
+
+          - `arn: string`
+
+            The root user's ARN.
+
+            maxLength: 768
 
       - `processed_at: optional string`
 
@@ -14179,6 +14539,36 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
           The IAM role's unique ID.
 
           maxLength: 128
+
+      - `BetaManagedAgentsIAMUserActor object`
+
+        An IAM user.
+
+        - `type: "iam_user_actor"`
+
+        - `arn: string`
+
+          The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+          maxLength: 768
+
+        - `iam_user_id: string`
+
+          The IAM user's unique ID.
+
+          maxLength: 128
+
+      - `BetaManagedAgentsRootUserActor object`
+
+        The root user of an AWS account.
+
+        - `type: "root_user_actor"`
+
+        - `arn: string`
+
+          The root user's ARN.
+
+          maxLength: 768
 
     - `processed_at: optional string`
 
@@ -15758,7 +16148,7 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
 
             - `type: "high"`
 
-          - `BetaManagedAgentsEffortXhigh object`
+          - `BetaManagedAgentsEffortXHigh object`
 
             Extra-high effort. Not all models accept this level.
 

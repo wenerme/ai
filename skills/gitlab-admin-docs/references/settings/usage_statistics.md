@@ -197,6 +197,10 @@ the **Admin** area.
 1. Restart GitLab:
 
    ```shell
+   # For systems running systemd
+   sudo systemctl restart gitlab.target
+
+   # For systems running SysV init
    sudo service gitlab restart
    ```
 
@@ -255,6 +259,10 @@ To control Service Ping Generation through configuration:
 1. Restart GitLab:
 
    ```shell
+   # For systems running systemd
+   sudo systemctl restart gitlab.target
+
+   # For systems running SysV init
    sudo service gitlab restart
    ```
 
@@ -311,6 +319,10 @@ To enable or disable optional data in Service Ping:
 1. Restart GitLab:
 
    ```shell
+   # For systems running systemd
+   sudo systemctl restart gitlab.target
+
+   # For systems running SysV init
    sudo service gitlab restart
    ```
 

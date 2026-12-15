@@ -39,6 +39,32 @@ Two or more queries can be combined with [set operations](#set-operations) (`UNI
 
 ---
 
+## Warehouse settings
+
+Use `stats.enabled` to control automatic table statistics for the selected warehouse. The setting persists across queries and applies to everyone who queries that warehouse.
+
+Table statistics help Basin SQL estimate how many rows each stage of a query will produce. The query planner uses these estimates to choose a more efficient execution plan. This can reduce memory usage and improve query performance, particularly for queries that join multiple large tables.
+
+To enable automatic table statistics, run the following statement.
+
+```sql
+SET stats.enabled = true;
+```
+
+- `SHOW stats.enabled;` returns the current setting.
+- `SET stats.enabled = false;` disables automatic table statistics. This is the default.
+- `RESET stats.enabled;` restores the inherited default ( `false`).
+
+Note
+
+Stats require that [compaction](https://developers.cloudflare.com/basin-catalog/table-maintenance/) is enabled [Basin Catalog](https://developers.cloudflare.com/basin-catalog/).
+
+Currently, stats generation is limited to 100GB per-table snapshot. This will be raised in the near future. For append-only tables, Basin SQL scans the entire table the first time it generates statistics. Subsequent runs only scan files that have changed. For tables with updates or deletes, Basin SQL scans the entire table each time it generates statistics.
+
+There is no additional Basin SQL charge for enabling automatic table statistics. Standard R2 request charges apply when reading data files.
+
+---
+
 ## Schema discovery commands
 
 ### SHOW DATABASES
@@ -957,5 +983,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"WebPage","@id":"https://developers.cloudflare.com/basin-sql/sql-reference/#page","headline":"SQL reference","description":"Comprehensive reference for SQL syntax, functions, and data types supported in Basin SQL.","url":"https://developers.cloudflare.com/basin-sql/sql-reference/","inLanguage":"en","image":"https://developers.cloudflare.com/basin-sql/sql-reference/og.png?v=ac761896d6b1b401","dateModified":"2026-10-21","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["SQL"]}
+{"@context":"https://schema.org","@type":"WebPage","@id":"https://developers.cloudflare.com/basin-sql/sql-reference/#page","headline":"SQL reference","description":"Comprehensive reference for SQL syntax, functions, and data types supported in Basin SQL.","url":"https://developers.cloudflare.com/basin-sql/sql-reference/","inLanguage":"en","image":"https://developers.cloudflare.com/basin-sql/sql-reference/og.png?v=ac761896d6b1b401","dateModified":"2026-12-15","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"},"keywords":["SQL"]}
 ```

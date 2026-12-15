@@ -248,6 +248,10 @@ clear Redis' cache. To do this, run:
   sudo -u git -H bundle exec rake cache:clear RAILS_ENV=production
   ```
 
+If only the branches or tags of one project are wrong, you can
+[rebuild the repository ref cache](../repository_ref_cache.md#branches-or-tags-are-missing-or-out-of-date)
+for that project instead.
+
 ## Precompile the assets
 
 Sometimes during version upgrades you might end up with some wrong CSS or
@@ -446,6 +450,23 @@ For larger instances with significant database size, automate database reindexin
 #### Schedule with crontab
 
 For packaged GitLab installations, use crontab:
+
+1. If the `crontab` command is not installed, install the cron package for your operating system
+   and start the cron service.
+   For example:
+
+   - Amazon Linux 2023:
+
+     ```shell
+     sudo dnf install cronie
+     sudo systemctl enable --now crond
+     ```
+
+   - Debian:
+
+     ```shell
+     sudo apt-get install cron
+     ```
 
 1. Edit the crontab:
 

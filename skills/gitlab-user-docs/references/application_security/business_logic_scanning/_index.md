@@ -89,7 +89,8 @@ Prerequisites:
   - The runner must have [network access to `gitlab.com` and `registry.gitlab.com`](../../../administration/gitlab_duo/configure/_index.md#allow-connections-from-the-runner).
     Offline environments and custom image registries are not supported.
   - GitLab-managed models for GitLab Duo.
-    Business logic scanning uses the default model.
+    Business logic scanning uses the model set for the instance.
+    For details, see [configure a scan](#configure-a-scan).
     Self-hosted models are not supported.
     Running your own GitLab Duo Workflow Service (GitLab Duo Self-Hosted) is not supported.
 
@@ -246,6 +247,10 @@ The scan reads these variables from the project's CI/CD settings when it starts.
 - On GitLab Self-Managed and GitLab Dedicated, the scan uses the model set for the instance.
   To change it,
   [select a model for the instance](../../../administration/gitlab_duo/model_selection.md#select-a-model-for-the-instance).
+  On GitLab Self-Managed, you can select Claude Fable 5.2.
+  The same data retention and credit considerations apply as on GitLab.com.
+  Claude Mythos models might appear in the model list, but they are not available on GitLab Self-Managed.
+  Do not select them.
 
 ## Known issues
 

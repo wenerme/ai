@@ -238,7 +238,7 @@ When creating an agent, you can apply a policy to every tool in `agent_toolset_2
       {
         agent_toolset_20260401 = {
           default_config = {
-            permission_policy = "always_ask"
+            permission_policy = { always_ask = {} }
           }
         }
       },
@@ -497,7 +497,7 @@ This example connects a GitHub MCP server and allows its tools to run without co
         mcp_toolset = {
           mcp_server_name = "github"
           default_config = {
-            permission_policy = "always_allow"
+            permission_policy = { always_allow = {} }
           }
         }
       },
@@ -705,10 +705,10 @@ Use the `configs` (csharp, go: `Configs`) array to override the default for indi
       {
         agent_toolset_20260401 = {
           default_config = {
-            permission_policy = "always_allow"
+            permission_policy = { always_allow = {} }
           }
           configs = [
-            { bash = { permission_policy = "always_ask" } },
+            { bash = { permission_policy = { always_ask = {} } } },
           ]
         }
       },
@@ -1057,10 +1057,10 @@ The following example sets `auto` as the default for the agent toolset and for t
       {
         agent_toolset_20260401 = {
           default_config = {
-            permission_policy = "auto"
+            permission_policy = { auto = {} }
           }
           configs = [
-            { bash = { permission_policy = "always_ask" } },
+            { bash = { permission_policy = { always_ask = {} } } },
           ]
         }
       },
@@ -1068,7 +1068,7 @@ The following example sets `auto` as the default for the agent toolset and for t
         mcp_toolset = {
           mcp_server_name = "github"
           default_config = {
-            permission_policy = "auto"
+            permission_policy = { auto = {} }
           }
         }
       },

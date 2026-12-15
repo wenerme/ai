@@ -35,7 +35,7 @@ The following are the available options:
 - [/json - Capture structured data using AI](https://developers.cloudflare.com/browser-run/quick-actions/json-endpoint/)
 - [/links - Retrieve links from a webpage](https://developers.cloudflare.com/browser-run/quick-actions/links-endpoint/)
 - [/crawl - Crawl web content](https://developers.cloudflare.com/browser-run/quick-actions/crawl-endpoint/)
-- [Reference](https://developers.cloudflare.com/api/resources/browser_rendering/)
+- [Reference](https://developers.cloudflare.com/api/browser-run/)
 
 [`/crawl`](https://developers.cloudflare.com/browser-run/quick-actions/crawl-endpoint/) is available via the REST API and [`cf browser-run crawl`](https://developers.cloudflare.com/browser-run/reference/cli-commands/#browser-run-crawl), not the Workers browser binding.
 
@@ -68,7 +68,7 @@ export default defineConfig({
   	name: "my-worker",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-08",
+  	compatibilityDate: "2026-12-15",
   	env: {
   		BROWSER: bindings.browser(),
   	},
@@ -83,7 +83,7 @@ Wrangler
 	"name": "my-worker",
 	"main": "src/index.ts",
 	// Set this to today's date
-	"compatibility_date": "2026-12-08",
+	"compatibility_date": "2026-12-15",
 	"browser": {
 		"binding": "BROWSER"
 	}
@@ -94,7 +94,7 @@ Wrangler
 name = "my-worker"
 main = "src/index.ts"
 # Set this to today's date
-compatibility_date = "2026-12-08"
+compatibility_date = "2026-12-15"
 
 [browser]
 binding = "BROWSER"
@@ -128,7 +128,7 @@ export default defineConfig({
   	name: "my-worker",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-08",
+  	compatibilityDate: "2026-12-15",
   	env: {
   		BROWSER: bindings.browser({ dev: { remote: true } }),
   	},
@@ -143,7 +143,7 @@ Wrangler
 	"name": "my-worker",
 	"main": "src/index.ts",
 	// Set this to today's date
-	"compatibility_date": "2026-12-08",
+	"compatibility_date": "2026-12-15",
 	"browser": {
 		"binding": "BROWSER",
 		"remote": true
@@ -155,7 +155,7 @@ Wrangler
 name = "my-worker"
 main = "src/index.ts"
 # Set this to today's date
-compatibility_date = "2026-12-08"
+compatibility_date = "2026-12-15"
 
 [browser]
 binding = "BROWSER"

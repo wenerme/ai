@@ -5,7 +5,7 @@ description: "Browse Cloudflare Workers AI model IDs, capabilities, context wind
 
 # [Cloudflare Workers AI logo]Cloudflare Workers AI
 
-Access 18 Cloudflare Workers AI models through Mastra's model router. Authentication is handled automatically using the `CLOUDFLARE_API_KEY` environment variable. Configure `CLOUDFLARE_ACCOUNT_ID` as well.
+Access 19 Cloudflare Workers AI models through Mastra's model router. Authentication is handled automatically using the `CLOUDFLARE_API_KEY` environment variable. Configure `CLOUDFLARE_ACCOUNT_ID` as well.
 
 Learn more in the [Cloudflare Workers AI documentation](https://developers.cloudflare.com/workers-ai/models/).
 
@@ -77,14 +77,14 @@ for await (const chunk of stream.textStream) {
     "outputCost": 0.24
   },
   {
-    "model": "cloudflare-workers-ai/@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    "model": "cloudflare-workers-ai/@cf/deepseek-ai/deepseek-v4.1-flash-1214",
     "imageInput": true,
     "audioInput": false,
     "videoInput": false,
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1048576,
-    "maxOutput": 1048576,
+    "maxOutput": 384000,
     "inputCost": 0.3,
     "outputCost": 1.2
   },

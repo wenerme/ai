@@ -5,7 +5,7 @@ description: "Browse Kenari model IDs, capabilities, context windows, and pricin
 
 # [Kenari logo]Kenari
 
-Access 77 Kenari models through Mastra's model router. Authentication is handled automatically using the `KENARI_API_KEY` environment variable.
+Access 83 Kenari models through Mastra's model router. Authentication is handled automatically using the `KENARI_API_KEY` environment variable.
 
 Learn more in the [Kenari documentation](https://kenari.id/docs).
 
@@ -158,6 +158,30 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 384000,
     "inputCost": 0.1806,
     "outputCost": 0.3333
+  },
+  {
+    "model": "kenari/deepseek-v4-1-flash-1214",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1000000,
+    "maxOutput": 384000,
+    "inputCost": 0.1806,
+    "outputCost": 0.3333
+  },
+  {
+    "model": "kenari/deepseek-v4-1-flash-1214-fast",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1000000,
+    "maxOutput": 384000,
+    "inputCost": 0.3611,
+    "outputCost": 0.6667
   },
   {
     "model": "kenari/deepseek-v4-flash-0731",
@@ -600,20 +624,20 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 65536,
-    "inputCost": 0.07142857,
-    "outputCost": 0.28571429
+    "inputCost": 0.0694,
+    "outputCost": 0.2778
   },
   {
     "model": "kenari/kimi-k2-6",
     "imageInput": true,
     "audioInput": false,
-    "videoInput": true,
+    "videoInput": false,
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 262144,
     "maxOutput": 262144,
-    "inputCost": 0.57142857,
-    "outputCost": 2.85714286
+    "inputCost": 0.5556,
+    "outputCost": 2.78
   },
   {
     "model": "kenari/kimi-k2-7-code",
@@ -676,6 +700,18 @@ for await (const chunk of stream.textStream) {
     "outputCost": 0.3333
   },
   {
+    "model": "kenari/mimo-v2-6-pro",
+    "imageInput": true,
+    "audioInput": true,
+    "videoInput": true,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 131072,
+    "inputCost": 0.5,
+    "outputCost": 1
+  },
+  {
     "model": "kenari/minimax-m2-7",
     "imageInput": false,
     "audioInput": false,
@@ -708,8 +744,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 524288,
-    "inputCost": 0.36,
-    "outputCost": 1.42857143
+    "inputCost": 0.35,
+    "outputCost": 1.39
   },
   {
     "model": "kenari/minimax-m3-1-flash",
@@ -868,6 +904,30 @@ for await (const chunk of stream.textStream) {
     "outputCost": null
   },
   {
+    "model": "kenari/nemotron-3-5-lightning:free",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 262144,
+    "maxOutput": 262144,
+    "inputCost": null,
+    "outputCost": null
+  },
+  {
+    "model": "kenari/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "imageInput": true,
+    "audioInput": true,
+    "videoInput": true,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 256000,
+    "maxOutput": 65536,
+    "inputCost": null,
+    "outputCost": null
+  },
+  {
     "model": "kenari/nemotron-3-super-120b-a12b",
     "imageInput": false,
     "audioInput": false,
@@ -907,13 +967,25 @@ for await (const chunk of stream.textStream) {
     "model": "kenari/qwen3-7-plus",
     "imageInput": true,
     "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1000000,
+    "maxOutput": 131072,
+    "inputCost": 0.3722,
+    "outputCost": 1.44
+  },
+  {
+    "model": "kenari/qwen3-8-flash",
+    "imageInput": true,
+    "audioInput": false,
     "videoInput": true,
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1000000,
     "maxOutput": 131072,
-    "inputCost": 0.38285714,
-    "outputCost": 1.48571429
+    "inputCost": 0.1667,
+    "outputCost": 0.4167
   },
   {
     "model": "kenari/qwen3-8-max",

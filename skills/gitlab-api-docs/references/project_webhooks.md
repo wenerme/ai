@@ -373,15 +373,16 @@ All webhooks in the same project share the limit. On GitLab Self-Managed and Git
 administrators can [change this limit](../administration/settings/rate-limit-on-webhook-operations.md).
 
 ```plaintext
-POST /projects/:id/hooks/:hook_id/events/:hook_event_id/resend
+POST /projects/:id/hooks/:hook_id/events/:hook_log_id/resend
 ```
 
 Supported attributes:
 
-| Attribute       | Type    | Required | Description |
-|:----------------|:--------|:---------|:------------|
-| `hook_event_id` | integer | Yes      | ID of a project webhook event. |
-| `hook_id`       | integer | Yes      | ID of a project webhook. |
+| Attribute     | Type              | Required | Description |
+|:--------------|:------------------|:---------|:------------|
+| `hook_id`     | integer           | Yes      | ID of a project webhook. |
+| `hook_log_id` | integer           | Yes      | ID of a project webhook event. |
+| `id`          | integer or string | Yes      | ID or [URL-encoded path of the project](rest/_index.md#namespaced-paths). |
 
 Example response:
 

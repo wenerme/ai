@@ -5602,7 +5602,7 @@ Creates a custom dashboard in an organization.
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `body` | [`String!`](scalars.md#string) | Content of the note. |
-| `internal` | [`Boolean`](scalars.md#boolean) | Internal flag for a note. Default is false. |
+| `internal` | [`Boolean`](scalars.md#boolean) | Not supported for diff notes. Returns an error when true. |
 | `noteableId` | [`NoteableID!`](scalars.md#noteableid) | Global ID of the resource to add a note to. |
 | `position` | [`DiffPositionInput!`](input_objects.md#diffpositioninput) | Position of the note on a diff. |
 
@@ -5695,7 +5695,7 @@ Deprecated in GitLab 17.5. Replaced by `WorkItem` type. For more information, se
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `body` | [`String!`](scalars.md#string) | Content of the note. |
-| `internal` | [`Boolean`](scalars.md#boolean) | Internal flag for a note. Default is false. |
+| `internal` | [`Boolean`](scalars.md#boolean) | Not supported for diff notes. Returns an error when true. |
 | `noteableId` | [`NoteableID!`](scalars.md#noteableid) | Global ID of the resource to add a note to. |
 | `position` | [`DiffImagePositionInput!`](input_objects.md#diffimagepositioninput) | Position of the note on a diff. |
 
@@ -5791,7 +5791,7 @@ Creates a diff note on a merge request using minimal parameters. SHAs, file path
 | `endOldLine` | [`Int`](scalars.md#int) | End line number on the old version of the file for a multiline note. When provided, oldLine is required and marks the start of the comment range. |
 | `filePath` | [`String!`](scalars.md#string) | Path of the file to comment on. For renamed files, either the old or new path can be used. |
 | `headSha` | [`String!`](scalars.md#string) | HEAD SHA of the merge request diff. The request fails if it does not match the current diff, guarding against commenting on a stale diff. |
-| `internal` | [`Boolean`](scalars.md#boolean) | Internal flag for a note. Default is false. |
+| `internal` | [`Boolean`](scalars.md#boolean) | Not supported for diff notes. Returns an error when true. |
 | `newLine` | [`Int`](scalars.md#int) | Line number on the new version of the file. Use alone for added lines, with oldLine for unchanged context lines. At least one of newLine or oldLine is required. |
 | `noteableId` | [`MergeRequestID!`](scalars.md#mergerequestid) | Global ID of the merge request to add a diff note to. |
 | `oldLine` | [`Int`](scalars.md#int) | Line number on the old version of the file. Use alone for removed lines, with newLine for unchanged context lines. At least one of newLine or oldLine is required. |
