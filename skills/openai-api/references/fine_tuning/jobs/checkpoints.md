@@ -4,6 +4,8 @@
 
 **get** `/fine_tuning/jobs/{fine_tuning_job_id}/checkpoints`
 
+This endpoint shuts down on December 15, 2026. See the [fine-tuning shutdown timeline](/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
+
 List checkpoints for a fine-tuning job.
 
 ### Path Parameters

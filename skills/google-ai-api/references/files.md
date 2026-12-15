@@ -8,197 +8,188 @@
 
 The Gemini API supports uploading media files separately from the prompt input, allowing your media to be reused across multiple requests and multiple prompts. For more details, check out the [Prompting with media](/docs/file-input-methods) guide.
 
-## Methods  {% id="methods" %}
+## Methods {#methods}
 
-{% table %}
-  * Method
-  * HTTP request
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Method
 
-  * [Getting a file](/api-reference/files/get-file)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/files/{file}`
+</th>
+<th>
 
-    Gets the metadata for the given [`File`](/api-reference/files#Resource:File).
+HTTP request
 
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+[Getting a file](/api-reference/files/get-file)
 
-  * [Listing files](/api-reference/files/list-files)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/files`
+</th>
+<th>
 
-    Lists the metadata for [`File`](/api-reference/files#Resource:File)s owned by the requesting project.
+`GET` `/v1beta/files/{file}`
 
+Gets the metadata for the given [`File`](/api-reference/files#Resource:File).
 
-  ---
+</th>
+</tr>
+<tr>
+<td>
 
-  * [Deleting a file](/api-reference/files/delete-file)
-  *     {% mark class="http-delete" %}{% icon name="close" /%}`DELETE`{% /mark %} `/v1beta/files/{file}`
+[Listing files](/api-reference/files/list-files)
 
-    Deletes the [`File`](/api-reference/files#Resource:File).
+</td>
+<td>
 
+`GET` `/v1beta/files`
 
-  ---
+Lists the metadata for [`File`](/api-reference/files#Resource:File)s owned by the requesting project.
 
-  * [Registering files](/api-reference/files/register-files)
-  *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/files:register`
+</td>
+</tr>
+<tr>
+<td>
 
-    Registers a Google Cloud Storage files with FileService.
+[Deleting a file](/api-reference/files/delete-file)
 
+</td>
+<td>
 
-  ---
+`DELETE` `/v1beta/files/{file}`
 
-  * [Creating a file](/api-reference/files/create-file)
-  *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/files`
+Deletes the [`File`](/api-reference/files#Resource:File).
 
-    Creates a [`File`](/api-reference/files#Resource:File).
+</td>
+</tr>
+<tr>
+<td>
 
-{% /table %}
+[Registering files](/api-reference/files/register-files)
 
-## Resources  {% id="resources" %}
+</td>
+<td>
 
-### File  {% id="Resource:File" %}
+`POST` `/v1beta/files:register`
+
+Registers a Google Cloud Storage files with FileService.
+
+</td>
+</tr>
+<tr>
+<td>
+
+[Creating a file](/api-reference/files/create-file)
+
+</td>
+<td>
+
+`POST` `/v1beta/files`
+
+Creates a [`File`](/api-reference/files#Resource:File).
+
+</td>
+</tr>
+</tbody>
+</table>
+
+## Resources {#resources}
+
+### File {#Resource:File}
 
 A file uploaded to the API.
 
 **Properties:**
 
-{% section class="api-ref-property-list" %}
-  {% details %}
-  {% summary %}
-  **metadata**: `Union type`
+**metadata**: `Union type`
 
-  Metadata for the File.
+Metadata for the File.
 
-  {% /summary %}
+Union field `metadata` can be only one of the following:
 
-  Union field `metadata` can be only one of the following:
+**videoMetadata**: `VideoFileMetadata`
 
-  {% details %}
-  {% summary %}
-  **videoMetadata**: `VideoFileMetadata`
+Output only. Metadata for a video.
 
-  Output only. Metadata for a video.
+**videoDuration**: `string`
 
-  {% /summary %}
+Duration of the video.
 
-  **videoDuration**: `string`
+**name**: `string`
 
-  Duration of the video.
+Immutable. Identifier. The [`File`](/api-reference/files#Resource:File) resource name. The ID (name excluding the "files/" prefix) can contain up to 40 characters that are lowercase alphanumeric or dashes (-). The ID cannot start or end with a dash. If the name is empty on create, a unique name will be generated. Example: `files/123-456`
 
-  {% /details %}
+**displayName**: `string`
 
-  {% /details %}
+Optional. The human-readable display name for the [`File`](/api-reference/files#Resource:File). The display name must be no more than 512 characters in length, including spaces. Example: "Welcome Image"
 
-  {% hr /%}
+**mimeType**: `string`
 
-  **name**: `string`
+Output only. MIME type of the file.
 
-  Immutable. Identifier. The [`File`](/api-reference/files#Resource:File) resource name. The ID (name excluding the "files/" prefix) can contain up to 40 characters that are lowercase alphanumeric or dashes (-). The ID cannot start or end with a dash. If the name is empty on create, a unique name will be generated. Example: `files/123-456`
+**sizeBytes**: `string`
 
-  {% hr /%}
+Output only. Size of the file in bytes.
 
-  **displayName**: `string`
+**createTime**: `string`
 
-  Optional. The human-readable display name for the [`File`](/api-reference/files#Resource:File). The display name must be no more than 512 characters in length, including spaces. Example: "Welcome Image"
+Output only. The timestamp of when the [`File`](/api-reference/files#Resource:File) was created.
 
-  {% hr /%}
+**updateTime**: `string`
 
-  **mimeType**: `string`
+Output only. The timestamp of when the [`File`](/api-reference/files#Resource:File) was last updated.
 
-  Output only. MIME type of the file.
+**expirationTime**: `string`
 
-  {% hr /%}
+Output only. The timestamp of when the [`File`](/api-reference/files#Resource:File) will be deleted. Only set if the [`File`](/api-reference/files#Resource:File) is scheduled to expire.
 
-  **sizeBytes**: `string`
+**sha256Hash**: `string`
 
-  Output only. Size of the file in bytes.
+Output only. SHA-256 hash of the uploaded bytes.
 
-  {% hr /%}
+**uri**: `string`
 
-  **createTime**: `string`
+Output only. The uri of the [`File`](/api-reference/files#Resource:File).
 
-  Output only. The timestamp of when the [`File`](/api-reference/files#Resource:File) was created.
+**downloadUri**: `string`
 
-  {% hr /%}
+Output only. The download uri of the [`File`](/api-reference/files#Resource:File).
 
-  **updateTime**: `string`
+**state**: `string enum`
 
-  Output only. The timestamp of when the [`File`](/api-reference/files#Resource:File) was last updated.
+Output only. Processing state of the File.
 
-  {% hr /%}
+Possible values:
 
-  **expirationTime**: `string`
+- `STATE_UNSPECIFIED`: The default value. This value is used if the state is omitted.
+- `PROCESSING`: File is being processed and cannot be used for inference yet.
+- `ACTIVE`: File is processed and available for inference.
+- `FAILED`: File failed processing.
 
-  Output only. The timestamp of when the [`File`](/api-reference/files#Resource:File) will be deleted. Only set if the [`File`](/api-reference/files#Resource:File) is scheduled to expire.
+**source**: `string enum`
 
-  {% hr /%}
+Source of the File.
 
-  **sha256Hash**: `string`
+Possible values:
 
-  Output only. SHA-256 hash of the uploaded bytes.
+- `SOURCE_UNSPECIFIED`: Used if source is not specified.
+- `UPLOADED`: Indicates the file is uploaded by the user.
+- `GENERATED`: Indicates the file is generated by Google.
+- `REGISTERED`: Indicates the file is a registered, i.e. a Google Cloud Storage file.
 
-  {% hr /%}
+**error**: [`Status`](/api-reference/files#Resource:Status)
 
-  **uri**: `string`
+Output only. Error status if File processing failed.
 
-  Output only. The uri of the [`File`](/api-reference/files#Resource:File).
+## Data Models {#data-models}
 
-  {% hr /%}
-
-  **downloadUri**: `string`
-
-  Output only. The download uri of the [`File`](/api-reference/files#Resource:File).
-
-  {% hr /%}
-
-  {% details %}
-  {% summary %}
-  **state**: `string enum`
-
-  Output only. Processing state of the File.
-
-  {% /summary %}
-
-  Possible values:
-
-  - `STATE_UNSPECIFIED`: The default value. This value is used if the state is omitted.
-  - `PROCESSING`: File is being processed and cannot be used for inference yet.
-  - `ACTIVE`: File is processed and available for inference.
-  - `FAILED`: File failed processing.
-
-  {% /details %}
-
-  {% hr /%}
-
-  {% details %}
-  {% summary %}
-  **source**: `string enum`
-
-  Source of the File.
-
-  {% /summary %}
-
-  Possible values:
-
-  - `SOURCE_UNSPECIFIED`: Used if source is not specified.
-  - `UPLOADED`: Indicates the file is uploaded by the user.
-  - `GENERATED`: Indicates the file is generated by Google.
-  - `REGISTERED`: Indicates the file is a registered, i.e. a Google Cloud Storage file.
-
-  {% /details %}
-
-  {% hr /%}
-
-  **error**: [`Status`](/api-reference/files#Resource:Status)
-
-  Output only. Error status if File processing failed.
-
-{% /section %}
-
-## Data Models  {% id="data-models" %}
-
-### Status  {% id="Resource:Status" %}
+### Status {#Resource:Status}
 
 The [`Status`](/api-reference/files#Resource:Status) type defines a logical error model that is suitable for
 different programming environments, including REST APIs and RPC APIs. It is
@@ -210,22 +201,15 @@ You can find out more about this error model and how to work with it in the
 
 **Properties:**
 
-{% section class="api-ref-property-list" %}
-  **code**: `integer`
+**code**: `integer`
 
-  The status code, which should be an enum value of google.rpc.Code.
+The status code, which should be an enum value of google.rpc.Code.
 
-  {% hr /%}
+**message**: `string`
 
-  **message**: `string`
+A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client.
 
-  A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client.
+**details**: `object array`
 
-  {% hr /%}
-
-  **details**: `object array`
-
-  A list of messages that carry the error details. There is a common set of message types for APIs to use.
-
-{% /section %}
+A list of messages that carry the error details. There is a common set of message types for APIs to use.
 

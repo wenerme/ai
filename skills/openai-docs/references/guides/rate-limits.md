@@ -429,9 +429,11 @@ If you use a raw HTTP client or coordinate a queue across workers, you may need 
 - Limit both the number of attempts and the total elapsed time. SDK support for long server delays varies by version. If the server delay exceeds your budget, defer the work. The SDK can return the original error when it can't wait that long. A per-attempt timeout doesn't bound the whole operation. Stop when the caller cancels or its deadline expires.
 - For sustained traffic, [pace requests across workers](https://github.com/openai/openai-cookbook/blob/main/examples/api_request_parallel_processor.py) or use the [Batch API](https://developers.openai.com/api/docs/guides/batch.md) for work that can wait.
 
-#### Reduce the `max_tokens` to match the size of your completions
+<a id="reduce-the-max_tokens-to-match-the-size-of-your-completions"></a>
 
-Your rate limit is calculated as the maximum of `max_tokens` and the estimated number of tokens based on the character count of your request. Try to set the `max_tokens` value as close to your expected response size as possible.
+#### Match the output token limit to your expected response size
+
+An output limit that's too high can cause rate limit errors. Use [`max_output_tokens`](https://developers.openai.com/api/reference/resources/responses/methods/create) for Responses, [`max_completion_tokens`](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create) for Chat Completions, or [`max_tokens`](https://developers.openai.com/api/reference/resources/completions/methods/create) for legacy Completions. For reasoning models, allow for [reasoning tokens as well as visible output](https://developers.openai.com/api/docs/guides/token-counting.md#understand-output-token-counts).
 
 #### Batching requests
 

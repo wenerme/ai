@@ -2,6 +2,8 @@
 
 **get** `/fine_tuning/jobs/{fine_tuning_job_id}/events`
 
+This endpoint shuts down on December 15, 2026. See the [fine-tuning shutdown timeline](/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
+
 Get status updates for a fine-tuning job.
 
 ### Path Parameters

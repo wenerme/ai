@@ -32,13 +32,13 @@ Reducing usage-based charges starts with understanding where your consumption co
 
 ### Cache and CDN
 
-Cached responses are the cheapest path through Cloudflare. Every cache hit avoids origin fetch costs, Argo routing charges, and Workers execution.
+Cached responses are the cheapest path through Cloudflare. Every cache hit avoids origin fetch costs and Workers execution.
 
 | Strategy | What it reduces |
 | --- | --- |
-| Increase cache hit ratio with longer TTLs and appropriate `Cache-Control` headers | Argo data transfer, Workers invocations, origin load |
+| Increase cache hit ratio with longer TTLs and appropriate `Cache-Control` headers | Workers invocations, origin load |
 | Use [Cache Reserve](https://developers.cloudflare.com/cache/advanced-configuration/cache-reserve/) for long-tail content that is accessed infrequently | Origin fetches — keeps content cached even when it would normally be evicted |
-| Use [tiered caching](https://developers.cloudflare.com/cache/how-to/tiered-cache/) to reduce origin pulls | Origin bandwidth and Argo transfer between Cloudflare data centers |
+| Use [tiered caching](https://developers.cloudflare.com/cache/how-to/tiered-cache/) to reduce origin pulls | Origin bandwidth |
 | Configure [cache rules](https://developers.cloudflare.com/cache/how-to/cache-rules/) to cache more static content by default | Overall cache hit ratio |
 
 ### Workers & Durable Objects
@@ -96,5 +96,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/billing/manage/optimize-costs/#page","headline":"Optimize costs","description":"Strategies for reducing usage-based charges across Cloudflare products.","url":"https://developers.cloudflare.com/billing/manage/optimize-costs/","inLanguage":"en","image":"https://developers.cloudflare.com/billing/manage/optimize-costs/og.png?v=426015c252630861","dateModified":"2026-11-13","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/billing/manage/optimize-costs/#page","headline":"Optimize costs","description":"Strategies for reducing usage-based charges across Cloudflare products.","url":"https://developers.cloudflare.com/billing/manage/optimize-costs/","inLanguage":"en","image":"https://developers.cloudflare.com/billing/manage/optimize-costs/og.png?v=426015c252630861","dateModified":"2026-12-14","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

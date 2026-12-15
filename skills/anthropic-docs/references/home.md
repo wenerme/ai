@@ -161,7 +161,7 @@ description: Build with Claude models through the Messages API or Claude Managed
   * [Maven Central](https://central.sonatype.com/artifact/com.anthropic/anthropic-java)
 
   ```kotlin
-  implementation("com.anthropic:anthropic-java:3.21.0")
+  implementation("com.anthropic:anthropic-java:3.22.0")
   ```
 
   ```java Java
@@ -269,7 +269,7 @@ description: Build with Claude models through the Messages API or Claude Managed
     </HomeFeature>
 
     <HomeFeature title="Structured outputs" href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs" art="structured-outputs">
-      Constrains Claude’s response to a JSON schema that you give, so the output is valid and parseable.
+      Makes Claude’s response follow a JSON schema that you give, so the output is valid and parseable.
     </HomeFeature>
 
     <HomeFeature title="Effort" href="https://platform.claude.com/docs/en/build-with-claude/effort" art="effort">
@@ -312,11 +312,11 @@ description: Build with Claude models through the Messages API or Claude Managed
 
   ## What’s new
 
+  * December 14, 2026: [Plugins API out of beta](https://platform.claude.com/docs/en/release-notes/overview#plugins-api-out-of-beta) — The Plugins API is out of beta and no longer requires the ce-plugins-2026-09-01 beta header.
   * December 11, 2026: [Delete projects in the new projects experience through the Compliance API](https://platform.claude.com/docs/en/release-notes/overview#compliance-api-delete-new-projects) — The Compliance API can delete projects in the new projects experience and their files.
   * December 10, 2026: [Admin API project tags](https://platform.claude.com/docs/en/release-notes/overview#admin-api-project-tags) — You can now use the Admin API to manage the project tags that classify your Claude Enterprise organization’s usage and cost.
   * December 10, 2026: [OpenTelemetry spans for Message Batch requests](https://platform.claude.com/docs/en/release-notes/overview#opentelemetry-message-batch-spans) — The API emits anthropic.messages.create spans for the requests in a Message Batch when it processes them.
-  * December 9, 2026: [Permission policies on custom tools](https://platform.claude.com/docs/en/release-notes/overview#custom-tool-permission-policies) — We’ve added permission policies to custom tools in Claude Managed Agents.
-  * December 9, 2026: [Admin API IP allowlist](https://platform.claude.com/docs/en/release-notes/overview#admin-api-ip-allowlist) — You can now read and replace the IP allowlist of your Claude Console or Claude Enterprise (claude.ai) organization with the Admin API.
+  * December 10, 2026: [Usage and cost reports by project and project tag](https://platform.claude.com/docs/en/release-notes/overview#usage-cost-reports-by-project) — You can now break down usage and cost by claude.ai project and project tag in the Usage and Cost Analytics API.
 
   [Release notes](https://platform.claude.com/docs/en/release-notes/overview)
 

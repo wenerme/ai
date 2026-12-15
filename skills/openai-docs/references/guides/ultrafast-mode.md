@@ -4,7 +4,7 @@
 
 Ultrafast mode is the fastest service tier in the OpenAI API. It supports GPT-6.2 Astra, GPT-6.2 Sol, GPT-6 Astra, and GPT-6.1 Sol. Use it when speed justifies the higher cost.
 
-To use Ultrafast in ChatGPT Work or Codex, [choose a speed in the composer](https://learn.chatgpt.com/docs/agent-configuration/speed#choose-a-speed-in-the-composer).
+To use Ultrafast in ChatGPT or Codex, [choose a speed in the composer](https://learn.chatgpt.com/docs/agent-configuration/speed#choose-a-speed-in-the-composer).
 
 We strongly recommend [WebSockets](https://developers.openai.com/api/docs/guides/websocket-mode.md), especially for agentic applications that make many tool calls in quick succession. Without a persistent connection, network overhead can reduce the latency gains.
 

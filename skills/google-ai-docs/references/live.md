@@ -13,9 +13,9 @@ experience for your users.
 
 ![](https://www.gstatic.com/cloud-cms/995b16822e9fa0e87694e97e1da60e42.png)
 
-{% button href="https://aistudio.google.com/live?model=gemini-4-live" icon="mic" variant="primary" %}Try in AI Studio{% /button %} {% button href="https://github.com/google-gemini/gemini-live-api-examples" icon="code" variant="primary" %}Clone examples from GitHub{% /button %} {% button href="/docs/coding-agents" icon="terminal" variant="primary" %}Use coding agent skills{% /button %}
+[Try in AI Studio](https://aistudio.google.com/live?model=gemini-4-live) [Clone examples from GitHub](https://github.com/google-gemini/gemini-live-api-examples) [Use coding agent skills](/docs/coding-agents)
 
-## Use cases  {% id="use-cases" %}
+## Use cases {#use-cases}
 
 Live API can be used to build real-time voice agents for a
 variety of industries, including:
@@ -44,7 +44,7 @@ variety of industries, including:
   live subtitles, meeting transcription, voice dictation, and customer call logging.
 
 
-## Key features  {% id="key-features" %}
+## Key features {#key-features}
 
 Live API offers a comprehensive set of features for building
 robust voice agents:
@@ -75,32 +75,67 @@ robust voice agents:
   Real-time voice-to-voice translation in 70+ languages.
 
 
-## Technical specifications  {% id="technical-specifications" %}
+## Technical specifications {#technical-specifications}
 
 The following table outlines the technical specifications for the
 Live API:
 
-{% table %}
-  * Category
-  * Details
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Category
 
-  * Input modalities
-  * Audio (raw 16-bit PCM audio, 16kHz, little-endian), images (JPEG <= 1FPS), text
+</th>
+<th>
 
-  ---
+Details
 
-  * Output modalities
-  * Audio (raw 16-bit PCM audio, 24kHz, little-endian)
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+Input modalities
 
-  * Protocol
-  * Stateful WebSocket connection (WSS)
-{% /table %}
+</th>
+<th>
 
-## Choose an implementation approach  {% id="implementation-approach" %}
+Audio (raw 16-bit PCM audio, 16kHz, little-endian), images (JPEG <= 1FPS), text
+
+</th>
+</tr>
+<tr>
+<td>
+
+Output modalities
+
+</td>
+<td>
+
+Audio (raw 16-bit PCM audio, 24kHz, little-endian)
+
+</td>
+</tr>
+<tr>
+<td>
+
+Protocol
+
+</td>
+<td>
+
+Stateful WebSocket connection (WSS)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+## Choose an implementation approach {#implementation-approach}
 
 When integrating with Live API, you'll need to choose one of the following
 implementation approaches:
@@ -113,51 +148,43 @@ implementation approaches:
   using [WebSockets](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API) to stream data, bypassing your backend.
 
 
-{% callout type="note" %}
-  Note: Client-to-server generally offers better performance for streaming audio
-  and video, since it bypasses the need to send the stream to your backend first.
-  It's also easier to set up since you don't need to implement a proxy that sends
-  data from your client to your server and then your server to the API. However,
-  for production environments, in order to mitigate security risks, we recommend
-  using [ephemeral tokens](/docs/live-api/ephemeral-tokens) instead of standard
-  API keys.
+> Note: Client-to-server generally offers better performance for streaming audio
+> and video, since it bypasses the need to send the stream to your backend first.
+> It's also easier to set up since you don't need to implement a proxy that sends
+> data from your client to your server and then your server to the API. However,
+> for production environments, in order to mitigate security risks, we recommend
+> using [ephemeral tokens](/docs/live-api/ephemeral-tokens) instead of standard
+> API keys.
 
-{% /callout %}
-
-## Get started  {% id="get-started" %}
+## Get started {#get-started}
 
 Select the guide that matches your development environment:
 
-{% card-grid %}
-  {% card badge="Server-to-server" description="Connect to the Gemini Live API using the GenAI SDK to build a\nreal-time multimodal application with a Python backend." href="/docs/live-api/get-started-sdk" title="GenAI SDK tutorial" /%}
+[GenAI SDK tutorial](/docs/live-api/get-started-sdk) — Server-to-server — Connect to the Gemini Live API using the GenAI SDK to build a real-time multimodal application with a Python backend.
 
-  {% card badge="Client-to-server" description="Connect to the Gemini Live API using WebSockets to build a\nreal-time multimodal application with a JavaScript frontend and ephemeral\ntokens." href="/docs/live-api/get-started-websocket" title="WebSocket tutorial" /%}
+[WebSocket tutorial](/docs/live-api/get-started-websocket) — Client-to-server — Connect to the Gemini Live API using WebSockets to build a real-time multimodal application with a JavaScript frontend and ephemeral tokens.
 
-  {% card badge="Agent Development Kit" description=Create an agent and use the Agent Development Kit (ADK)
-Streaming to enable voice and video communication. href="https://google.github.io/adk-docs/streaming/" title="ADK tutorial" /%}
+[ADK tutorial](https://google.github.io/adk-docs/streaming/) — Agent Development Kit — Create an agent and use the Agent Development Kit (ADK) Streaming to enable voice and video communication.
 
-{% /card-grid %}
-
-## Partner integrations  {% id="partner-integrations" %}
+## Partner integrations {#partner-integrations}
 
 To streamline the development of real-time audio and video apps, you can use
 a third-party integration that supports the Gemini Live API over WebRTC or
 WebSockets.
 
-{% card-grid %}
-  {% card description="Use the Gemini Live API with LiveKit Agents." href="https://docs.livekit.io/agents/models/realtime/plugins/gemini/" title="LiveKit" /%}
+[LiveKit](https://docs.livekit.io/agents/models/realtime/plugins/gemini/) — Use the Gemini Live API with LiveKit Agents.
 
-  {% card description="Create a real-time AI chatbot using Gemini Live and Pipecat." href="https://docs.pipecat.ai/guides/features/gemini-live" title="Pipecat by Daily" /%}
+[Pipecat by Daily](https://docs.pipecat.ai/guides/features/gemini-live) — Create a real-time AI chatbot using Gemini Live and Pipecat.
 
-  {% card description="Create live video and audio streaming applications with\nFishjam." href="https://docs.fishjam.io/tutorials/gemini-live-integration" title="Fishjam by Software Mansion" /%}
+[Agora](https://docs.agora.io/en/conversational-ai/models/mllm/gemini) — Build real-time conversational AI applications with Agora.
 
-  {% card description="Build real-time voice and video AI applications with Vision\nAgents." href="https://visionagents.ai/integrations/gemini" title="Vision Agents by Stream" /%}
+[Stream Agents](https://getstream.io/agents/with/gemini) — Build real-time voice and video AI applications with Stream Agents.
 
-  {% card description="Connect inbound and outbound calls to Live API with\nVoximplant." href="https://voximplant.com/products/gemini-client" title="Voximplant" /%}
+[Vercel](https://vercel.com/docs/ai-gateway/modalities/realtime) — Build real-time voice agents using Gemini Live and Vercel AI Gateway.
 
-  {% card description="Build real-time conversational AI applications with Agora." href="https://docs.agora.io/en/conversational-ai/models/mllm/gemini" title="Agora" /%}
+[Fishjam by Software Mansion](https://docs.fishjam.io/tutorials/gemini-live-integration) — Create live video and audio streaming applications with Fishjam.
 
-  {% card description="Get started with the Gemini Live API using Firebase AI\nLogic." href="https://firebase.google.com/docs/ai-logic/live-api?api=dev" title="Firebase AI SDK" /%}
+[Voximplant](https://voximplant.com/products/gemini-client) — Connect inbound and outbound calls to Live API with Voximplant.
 
-{% /card-grid %}
+[Firebase AI SDK](https://firebase.google.com/docs/ai-logic/live-api?api=dev) — Get started with the Gemini Live API using Firebase AI Logic.
 

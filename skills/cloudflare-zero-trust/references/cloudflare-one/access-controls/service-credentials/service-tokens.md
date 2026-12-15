@@ -433,6 +433,21 @@ To revoke the previous secret immediately, omit `--previous-client-secret-expire
 
 Make a `POST` request to the [Rotate a service token](https://developers.cloudflare.com/api/resources/zero_trust/subresources/access/subresources/service_tokens/methods/rotate/) endpoint. Set `previous_client_secret_expires_at` to an RFC 3339 timestamp when the previous secret should expire:
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Access: Service Tokens Write</code>
+- <code>Zero Trust Write</code>
+
+</details>
+
 *Rotate a service tokenbash*
 
 ```bash

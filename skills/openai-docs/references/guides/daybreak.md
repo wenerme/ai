@@ -29,11 +29,12 @@ For reduced refusals, your organization needs the approval listed for the model,
 | `gpt-5.6-luna`          | Blue or Red                                 | `daybreak_blue` |
 | `gpt-6-sol`             | Blue or Red                                 | `daybreak_blue` |
 | `gpt-6-luna`            | Blue or Red                                 | `daybreak_blue` |
+| `gpt-6.3-astra`         | Red                                         | `daybreak_blue` |
+| `gpt-6.2-astra`         | Red                                         | `daybreak_blue` |
 | `gpt-6-astra`           | Red                                         | `daybreak_blue` |
+| `gpt-6.2-sol`           | Red                                         | `daybreak_blue` |
 | `gpt-6.1-sol`           | Red                                         | `daybreak_blue` |
 | `gpt-6.1-terra`         | Red                                         | `daybreak_blue` |
-| `gpt-6.2-astra`         | Red                                         | `daybreak_blue` |
-| `gpt-6.2-sol`           | Red                                         | `daybreak_blue` |
 | `gpt-5.5-cyber-preview` | Red (existing access only)                  | `daybreak_red`  |
 | `gpt-5.6-cyber`         | Red                                         | `daybreak_red`  |
 | `gpt-6-cyber`           | Red + [model approval](#set-up-gpt-6-cyber) | `daybreak_red`  |

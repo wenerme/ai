@@ -44,7 +44,7 @@ Content type: `application/json`
 
     Reasoning settings to update. Omit to keep the current effort.
 
-    - `effort: optional "none" or "minimal" or "low" or 4 more or null`
+    - `effort: optional "none" or "minimal" or "low" or 5 more or null`
 
       Omit to keep the current effort. Null selects the model's default effort.
 
@@ -61,6 +61,8 @@ Content type: `application/json`
       - `"xhigh"`
 
       - `"max"`
+
+      - `"persistent"`
 
   - `service_tier: optional "auto" or "default" or "flex" or 3 more or null`
 
@@ -520,7 +522,7 @@ Content type: `application/json`
 
       The agent's reasoning configuration.
 
-      - `effort: "none" or "minimal" or "low" or 4 more or null`
+      - `effort: "none" or "minimal" or "low" or 5 more or null`
 
         The requested reasoning effort, or `null` when the model selects its own default.
 
@@ -537,6 +539,8 @@ Content type: `application/json`
         - `"xhigh"`
 
         - `"max"`
+
+        - `"persistent"`
 
       - `summary: "concise" or "detailed" or "auto" or null`
 

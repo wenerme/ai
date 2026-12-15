@@ -1113,14 +1113,14 @@ cf zero-trust cws tenant-structures nodes update <node-id> [options]
 - `--structure-id` `string` required
 
   ID of the parent tenant structure
-- `--name` `string` Display name (e.g. an OU or account name), mutable. Optional; empty by default.
+- `--name` `string` Full replacement display name.
 - `--native-id` `string` required
 
-  Cloud-native identifier of this node, unique within the structure; the parent-reference target. Shape depends on the structure's application. Immutable after create.
+  Cloud-native identifier. Must match the existing immutable value.
 - `--node-kind` `string` required
 
-  Position in the tree. Legal values depend on the structure's application (aws: root/ou/account; cloudflare: org/account/zone). At most one root per structure. Immutable after create.
-- `--parent` `string` Native ID of this node's parent. Required for non-root nodes and omitted for the root. The parent must be in the same structure and able to contain this node kind.
+  Position in the tree. Must match the existing immutable value.
+- `--parent` `string` Full replacement parent native ID; omit for the root.
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing

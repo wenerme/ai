@@ -18,195 +18,187 @@ Gemini is only able to execute code in Python. You can still ask Gemini to
 generate code in another language, but the model can't use the code execution
 tool to run it.
 
-## Enable code execution  {% id="enable-code-execution" %}
+## Enable code execution {#enable-code-execution}
 
 To enable code execution, configure the code execution tool on the model. This
 allows the model to generate and run code.
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client()
-  
-  interaction = client.interactions.create(
-      model="gemini-4-hydrogen",
-      input="What is the sum of the first 50 prime numbers? "
-            "Generate and run code for the calculation, and make sure you get all 50.",
-      tools=[{"type": "code_execution"}]
-  )
-  
-  for step in interaction.steps:
-      if step.type == "model_output":
-          for content_block in step.content:
-              if content_block.type == "text":
-                  print(content_block.text)
-      elif step.type == "code_execution_call":
-          print(step.arguments.code)
-      elif step.type == "code_execution_result":
-          print(step.result)
-  ```
+Python
 
-  {% /tab %}
+```python
+from google import genai
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const client = new GoogleGenAI({});
-  
-  const interaction = await client.interactions.create({
-      model: "gemini-4-hydrogen",
-      input: "What is the sum of the first 50 prime numbers? " +
-             "Generate and run code for the calculation, and make sure you get all 50.",
-      tools: [{ type: "code_execution" }]
-  });
-  
-  for (const step of interaction.steps) {
-      if (step.type === "model_output") {
-          for (const contentBlock of step.content || []) {
-              if (contentBlock.type === "text") {
-                  console.log(contentBlock.text);
-              }
-          }
-      } else if (step.type === "code_execution_call") {
-          console.log(step.arguments.code);
-      } else if (step.type === "code_execution_result") {
-          console.log(step.result);
-      }
-  }
-  ```
+client = genai.Client()
 
-  {% /tab %}
+interaction = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input="What is the sum of the first 50 prime numbers? "
+          "Generate and run code for the calculation, and make sure you get all 50.",
+    tools=[{"type": "code_execution"}]
+)
 
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.gaos.models.interactions.CodeExecution;
-  import com.google.genai.gaos.models.interactions.CodeExecutionCallStep;
-  import com.google.genai.gaos.models.interactions.CodeExecutionResultStep;
-  import com.google.genai.gaos.models.interactions.Content;
-  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  import com.google.genai.gaos.models.interactions.InteractionsInput;
-  import com.google.genai.gaos.models.interactions.ModelOutputStep;
-  import com.google.genai.gaos.models.interactions.Step;
-  import com.google.genai.gaos.models.interactions.TextContent;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import java.util.Arrays;
-  import java.util.Collections;
-  
-  Client client = new Client();
-  
-  CreateModelInteraction params =
-      CreateModelInteraction.builder()
-          .model("gemini-4-hydrogen")
-          .input(
-              InteractionsInput.of(
-                  "What is the sum of the first 50 prime numbers? "
-                      + "Generate and run code for the calculation, and make sure you get all 50."))
-          .tools(Arrays.asList(CodeExecution.builder().build()))
-          .build();
-  
-  Interaction interaction =
-      client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
-  
-  for (Step step : interaction.steps().orElse(Collections.emptyList())) {
-    if (step instanceof ModelOutputStep) {
-      ModelOutputStep outputStep = (ModelOutputStep) step;
-      for (Content contentBlock : outputStep.content().orElse(Collections.emptyList())) {
-        if (contentBlock instanceof TextContent) {
-          System.out.println(((TextContent) contentBlock).text().orElse(""));
+for step in interaction.steps:
+    if step.type == "model_output":
+        for content_block in step.content:
+            if content_block.type == "text":
+                print(content_block.text)
+    elif step.type == "code_execution_call":
+        print(step.arguments.code)
+    elif step.type == "code_execution_result":
+        print(step.result)
+```
+
+JavaScript
+
+```javascript
+import { GoogleGenAI } from "@google/genai";
+
+const client = new GoogleGenAI({});
+
+const interaction = await client.interactions.create({
+    model: "gemini-4-hydrogen",
+    input: "What is the sum of the first 50 prime numbers? " +
+           "Generate and run code for the calculation, and make sure you get all 50.",
+    tools: [{ type: "code_execution" }]
+});
+
+for (const step of interaction.steps) {
+    if (step.type === "model_output") {
+        for (const contentBlock of step.content || []) {
+            if (contentBlock.type === "text") {
+                console.log(contentBlock.text);
+            }
         }
-      }
-    } else if (step instanceof CodeExecutionCallStep) {
-      CodeExecutionCallStep callStep = (CodeExecutionCallStep) step;
-      callStep.arguments().ifPresent(args -> System.out.println(args.code().orElse("")));
-    } else if (step instanceof CodeExecutionResultStep) {
-      CodeExecutionResultStep resultStep = (CodeExecutionResultStep) step;
-      System.out.println(resultStep.result().flatMap(r -> r.string()).orElse(""));
+    } else if (step.type === "code_execution_call") {
+        console.log(step.arguments.code);
+    } else if (step.type === "code_execution_result") {
+        console.log(step.result);
     }
+}
+```
+
+Java
+
+```java
+import com.google.genai.Client;
+import com.google.genai.gaos.models.interactions.CodeExecution;
+import com.google.genai.gaos.models.interactions.CodeExecutionCallStep;
+import com.google.genai.gaos.models.interactions.CodeExecutionResultStep;
+import com.google.genai.gaos.models.interactions.Content;
+import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.InteractionsInput;
+import com.google.genai.gaos.models.interactions.ModelOutputStep;
+import com.google.genai.gaos.models.interactions.Step;
+import com.google.genai.gaos.models.interactions.TextContent;
+import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+import java.util.Arrays;
+import java.util.Collections;
+
+Client client = new Client();
+
+CreateModelInteraction params =
+    CreateModelInteraction.builder()
+        .model("gemini-4-hydrogen")
+        .input(
+            InteractionsInput.of(
+                "What is the sum of the first 50 prime numbers? "
+                    + "Generate and run code for the calculation, and make sure you get all 50."))
+        .tools(Arrays.asList(CodeExecution.builder().build()))
+        .build();
+
+Interaction interaction =
+    client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
+
+for (Step step : interaction.steps().orElse(Collections.emptyList())) {
+  if (step instanceof ModelOutputStep) {
+    ModelOutputStep outputStep = (ModelOutputStep) step;
+    for (Content contentBlock : outputStep.content().orElse(Collections.emptyList())) {
+      if (contentBlock instanceof TextContent) {
+        System.out.println(((TextContent) contentBlock).text().orElse(""));
+      }
+    }
+  } else if (step instanceof CodeExecutionCallStep) {
+    CodeExecutionCallStep callStep = (CodeExecutionCallStep) step;
+    callStep.arguments().ifPresent(args -> System.out.println(args.code().orElse("")));
+  } else if (step instanceof CodeExecutionResultStep) {
+    CodeExecutionResultStep resultStep = (CodeExecutionResultStep) step;
+    System.out.println(resultStep.result().flatMap(r -> r.string()).orElse(""));
   }
-  ```
+}
+```
 
-  {% /tab %}
+Go
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-4-hydrogen"),
-              Input: interactions.NewInteractionsInput(
-                  "What is the sum of the first 50 prime numbers? " +
-                      "Generate and run code for the calculation, and make sure you get all 50.",
-              ),
-              Tools: []interactions.Tool{
-                  interactions.NewTool(interactions.CodeExecution{}),
-              },
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      for _, step := range res.Interaction.Steps {
-          if outStep := step.ModelOutputStep; outStep != nil {
-              for _, contentBlock := range outStep.Content {
-                  if textContent := contentBlock.TextContent; textContent != nil {
-                      fmt.Println(textContent.GetText())
-                  }
-              }
-          } else if callStep := step.CodeExecutionCallStep; callStep != nil {
-              if code := callStep.Arguments.GetCode(); code != nil {
-                  fmt.Println(*code)
-              }
-          } else if resultStep := step.CodeExecutionResultStep; resultStep != nil {
-              if result := resultStep.GetResult().Str; result != nil {
-                  fmt.Println(*result)
-              }
-          }
-      }
-  }
-  ```
+```go
+package main
 
-  {% /tab %}
+import (
+    "context"
+    "fmt"
+    "log"
 
-  {% tab label="REST" %}
-  ```shell
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-  -H "x-goog-api-key: $GEMINI_API_KEY" \
-  -H 'Content-Type: application/json' \
-  -H "Api-Revision: 2026-05-20" \
-  -d '{
-      "model": "gemini-4-hydrogen",
-      "input": "What is the sum of the first 50 prime numbers? Generate and run code for the calculation, and make sure you get all 50.",
-      "tools": [{"type": "code_execution"}]
-  }'
-  ```
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
 
-  {% /tab %}
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
 
-{% /tabs %}
+    res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
+            Model: interactions.Model("gemini-4-hydrogen"),
+            Input: interactions.NewInteractionsInput(
+                "What is the sum of the first 50 prime numbers? " +
+                    "Generate and run code for the calculation, and make sure you get all 50.",
+            ),
+            Tools: []interactions.Tool{
+                interactions.NewTool(interactions.CodeExecution{}),
+            },
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    for _, step := range res.Interaction.Steps {
+        if outStep := step.ModelOutputStep; outStep != nil {
+            for _, contentBlock := range outStep.Content {
+                if textContent := contentBlock.TextContent; textContent != nil {
+                    fmt.Println(textContent.GetText())
+                }
+            }
+        } else if callStep := step.CodeExecutionCallStep; callStep != nil {
+            if code := callStep.Arguments.GetCode(); code != nil {
+                fmt.Println(*code)
+            }
+        } else if resultStep := step.CodeExecutionResultStep; resultStep != nil {
+            if result := resultStep.GetResult().Str; result != nil {
+                fmt.Println(*result)
+            }
+        }
+    }
+}
+```
+
+REST
+
+```shell
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+-H "x-goog-api-key: $GEMINI_API_KEY" \
+-H 'Content-Type: application/json' \
+-H "Api-Revision: 2026-05-20" \
+-d '{
+    "model": "gemini-4-hydrogen",
+    "input": "What is the sum of the first 50 prime numbers? Generate and run code for the calculation, and make sure you get all 50.",
+    "tools": [{"type": "code_execution"}]
+}'
+```
 
 The output might look something like the following, which has been formatted for
 readability:
@@ -267,7 +259,7 @@ code execution:
 * `code_execution_call`: Code generated by the model that is meant to be executed
 * `code_execution_result`: Result of the executable code
 
-## Code execution with images  {% id="images" %}
+## Code execution with images {#images}
 
 Gemini models can write and execute Python code to actively manipulate and
 inspect images.
@@ -285,560 +277,543 @@ inspect images.
   as drawing arrows to show relationships.
 
 
-{% callout type="note" %}
-  While the model automatically handles zooming for small details, you
-  should prompt it explicitly to use code for other tasks, such as "Write code to
-  count the number of gears" or "Rotate this image to make it upright".
+> **Note:**
+> 
+> While the model automatically handles zooming for small details, you
+> should prompt it explicitly to use code for other tasks, such as "Write code to
+> count the number of gears" or "Rotate this image to make it upright".
 
-{% /callout %}
-
-## Enable code execution with images  {% id="code-exec-with-images" %}
+## Enable code execution with images {#code-exec-with-images}
 
 Code execution with images is supported in Gemini 3 Flash and later models,
 including Gemini 3.8 Flash and the Gemini 4 models. You can activate this
 behavior by enabling both code execution as a tool and thinking.
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  from google import genai
-  import requests
-  import base64
-  from PIL import Image
-  import io
-  
-  image_path = "https://goo.gle/instrument-img"
-  image_bytes = requests.get(image_path).content
-  
-  client = genai.Client()
-  
-  interaction = client.interactions.create(
-      model="gemini-4-hydrogen",
-      input=[
-          {"type": "image", "data": base64.b64encode(image_bytes).decode('utf-8'), "mime_type": "image/jpeg"},
-          {"type": "text", "text": "Zoom into the expression pedals and tell me how many pedals are there?"}
-      ],
-      tools=[{"type": "code_execution"}]
-  )
-  
-  for step in interaction.steps:
-      if step.type == "model_output":
-          for content_block in step.content:
-              if content_block.type == "text":
-                  print(content_block.text)
-              elif content_block.type == "image":
-                  display(Image.open(io.BytesIO(base64.b64decode(content_block.data))))
-      elif step.type == "code_execution_call":
-          print(step.arguments.code)
-      elif step.type == "code_execution_result":
-          print(step.result)
-  ```
+Python
 
-  {% /tab %}
+```python
+from google import genai
+import requests
+import base64
+from PIL import Image
+import io
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  async function main() {
-    const client = new GoogleGenAI({});
-  
-    const imageUrl = "https://goo.gle/instrument-img";
-    const response = await fetch(imageUrl);
-    const imageArrayBuffer = await response.arrayBuffer();
-    const base64ImageData = Buffer.from(imageArrayBuffer).toString('base64');
-  
-    const interaction = await client.interactions.create({
-      model: "gemini-4-hydrogen",
-      input: [
-        {
-          type: "image",
-          data: base64ImageData,
-          mime_type: "image/jpeg"
-        },
-        { type: "text", text: "Zoom into the expression pedals and tell me how many pedals are there?" }
-      ],
-      tools: [{ type: "code_execution" }]
-    });
-  
-    for (const step of interaction.steps) {
-      if (step.type === "model_output") {
-        for (const contentBlock of step.content || []) {
-          if (contentBlock.type === "text") {
-            console.log("Text:", contentBlock.text);
-          }
-        }
-      } else if (step.type === "code_execution_call") {
-        console.log(`\nGenerated Code:\n`, step.arguments.code);
-      } else if (step.type === "code_execution_result") {
-        console.log(`\nExecution Output:\n`, step.result);
-      }
-    }
-  }
-  
-  await main();
-  ```
+image_path = "https://goo.gle/instrument-img"
+image_bytes = requests.get(image_path).content
 
-  {% /tab %}
+client = genai.Client()
 
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.gaos.models.interactions.CodeExecution;
-  import com.google.genai.gaos.models.interactions.CodeExecutionCallStep;
-  import com.google.genai.gaos.models.interactions.CodeExecutionResultStep;
-  import com.google.genai.gaos.models.interactions.Content;
-  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
-  import com.google.genai.gaos.models.interactions.ImageContent;
-  import com.google.genai.gaos.models.interactions.ImageContentMimeType;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  import com.google.genai.gaos.models.interactions.InteractionsInput;
-  import com.google.genai.gaos.models.interactions.ModelOutputStep;
-  import com.google.genai.gaos.models.interactions.Step;
-  import com.google.genai.gaos.models.interactions.TextContent;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import java.io.InputStream;
-  import java.net.URI;
-  import java.nio.file.Files;
-  import java.nio.file.Paths;
-  import java.util.Arrays;
-  import java.util.Base64;
-  import java.util.Collections;
-  
-  String imageUrl = "https://goo.gle/instrument-img";
-  byte[] imageBytes;
-  try (InputStream in = URI.create(imageUrl).toURL().openStream()) {
-    imageBytes = in.readAllBytes();
-  }
-  String base64Image = Base64.getEncoder().encodeToString(imageBytes);
-  
-  Client client = new Client();
-  
-  CreateModelInteraction params =
-      CreateModelInteraction.builder()
-          .model("gemini-4-hydrogen")
-          .input(
-              InteractionsInput.ofContent(
-                  Arrays.asList(
-                      ImageContent.builder()
-                          .data(base64Image)
-                          .mimeType(ImageContentMimeType.IMAGE_JPEG)
-                          .build(),
-                      TextContent.builder()
-                          .text(
-                              "Zoom into the expression pedals and tell me how many pedals are there?")
-                          .build())))
-          .tools(Arrays.asList(CodeExecution.builder().build()))
-          .build();
-  
-  Interaction interaction =
-      client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
-  
-  for (Step step : interaction.steps().orElse(Collections.emptyList())) {
-    if (step instanceof ModelOutputStep) {
-      ModelOutputStep outputStep = (ModelOutputStep) step;
-      for (Content contentBlock : outputStep.content().orElse(Collections.emptyList())) {
-        if (contentBlock instanceof TextContent) {
-          System.out.println(((TextContent) contentBlock).text().orElse(""));
-        } else if (contentBlock instanceof ImageContent) {
-          ImageContent imgContent = (ImageContent) contentBlock;
-          if (imgContent.data().isPresent()) {
-            byte[] decoded = Base64.getDecoder().decode(imgContent.data().get());
-            Files.write(Paths.get("output_image.jpg"), decoded);
-          }
+interaction = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input=[
+        {"type": "image", "data": base64.b64encode(image_bytes).decode('utf-8'), "mime_type": "image/jpeg"},
+        {"type": "text", "text": "Zoom into the expression pedals and tell me how many pedals are there?"}
+    ],
+    tools=[{"type": "code_execution"}]
+)
+
+for step in interaction.steps:
+    if step.type == "model_output":
+        for content_block in step.content:
+            if content_block.type == "text":
+                print(content_block.text)
+            elif content_block.type == "image":
+                display(Image.open(io.BytesIO(base64.b64decode(content_block.data))))
+    elif step.type == "code_execution_call":
+        print(step.arguments.code)
+    elif step.type == "code_execution_result":
+        print(step.result)
+```
+
+JavaScript
+
+```javascript
+import { GoogleGenAI } from "@google/genai";
+
+async function main() {
+  const client = new GoogleGenAI({});
+
+  const imageUrl = "https://goo.gle/instrument-img";
+  const response = await fetch(imageUrl);
+  const imageArrayBuffer = await response.arrayBuffer();
+  const base64ImageData = Buffer.from(imageArrayBuffer).toString('base64');
+
+  const interaction = await client.interactions.create({
+    model: "gemini-4-hydrogen",
+    input: [
+      {
+        type: "image",
+        data: base64ImageData,
+        mime_type: "image/jpeg"
+      },
+      { type: "text", text: "Zoom into the expression pedals and tell me how many pedals are there?" }
+    ],
+    tools: [{ type: "code_execution" }]
+  });
+
+  for (const step of interaction.steps) {
+    if (step.type === "model_output") {
+      for (const contentBlock of step.content || []) {
+        if (contentBlock.type === "text") {
+          console.log("Text:", contentBlock.text);
         }
       }
-    } else if (step instanceof CodeExecutionCallStep) {
-      CodeExecutionCallStep callStep = (CodeExecutionCallStep) step;
-      callStep.arguments().ifPresent(args -> System.out.println(args.code().orElse("")));
-    } else if (step instanceof CodeExecutionResultStep) {
-      CodeExecutionResultStep resultStep = (CodeExecutionResultStep) step;
-      System.out.println(resultStep.result().flatMap(r -> r.string()).orElse(""));
+    } else if (step.type === "code_execution_call") {
+      console.log(`\nGenerated Code:\n`, step.arguments.code);
+    } else if (step.type === "code_execution_result") {
+      console.log(`\nExecution Output:\n`, step.result);
     }
   }
-  ```
+}
 
-  {% /tab %}
+await main();
+```
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "encoding/base64"
-      "fmt"
-      "io"
-      "log"
-      "net/http"
-      "os"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
+Java
+
+```java
+import com.google.genai.Client;
+import com.google.genai.gaos.models.interactions.CodeExecution;
+import com.google.genai.gaos.models.interactions.CodeExecutionCallStep;
+import com.google.genai.gaos.models.interactions.CodeExecutionResultStep;
+import com.google.genai.gaos.models.interactions.Content;
+import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+import com.google.genai.gaos.models.interactions.ImageContent;
+import com.google.genai.gaos.models.interactions.ImageContentMimeType;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.InteractionsInput;
+import com.google.genai.gaos.models.interactions.ModelOutputStep;
+import com.google.genai.gaos.models.interactions.Step;
+import com.google.genai.gaos.models.interactions.TextContent;
+import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+import java.io.InputStream;
+import java.net.URI;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.Arrays;
+import java.util.Base64;
+import java.util.Collections;
+
+String imageUrl = "https://goo.gle/instrument-img";
+byte[] imageBytes;
+try (InputStream in = URI.create(imageUrl).toURL().openStream()) {
+  imageBytes = in.readAllBytes();
+}
+String base64Image = Base64.getEncoder().encodeToString(imageBytes);
+
+Client client = new Client();
+
+CreateModelInteraction params =
+    CreateModelInteraction.builder()
+        .model("gemini-4-hydrogen")
+        .input(
+            InteractionsInput.ofContent(
+                Arrays.asList(
+                    ImageContent.builder()
+                        .data(base64Image)
+                        .mimeType(ImageContentMimeType.IMAGE_JPEG)
+                        .build(),
+                    TextContent.builder()
+                        .text(
+                            "Zoom into the expression pedals and tell me how many pedals are there?")
+                        .build())))
+        .tools(Arrays.asList(CodeExecution.builder().build()))
+        .build();
+
+Interaction interaction =
+    client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
+
+for (Step step : interaction.steps().orElse(Collections.emptyList())) {
+  if (step instanceof ModelOutputStep) {
+    ModelOutputStep outputStep = (ModelOutputStep) step;
+    for (Content contentBlock : outputStep.content().orElse(Collections.emptyList())) {
+      if (contentBlock instanceof TextContent) {
+        System.out.println(((TextContent) contentBlock).text().orElse(""));
+      } else if (contentBlock instanceof ImageContent) {
+        ImageContent imgContent = (ImageContent) contentBlock;
+        if (imgContent.data().isPresent()) {
+          byte[] decoded = Base64.getDecoder().decode(imgContent.data().get());
+          Files.write(Paths.get("output_image.jpg"), decoded);
+        }
       }
-  
-      imageURL := "https://goo.gle/instrument-img"
-      httpResp, err := http.Get(imageURL)
-      if err != nil {
-          log.Fatal(err)
-      }
-      defer httpResp.Body.Close()
-      imageBytes, err := io.ReadAll(httpResp.Body)
-      if err != nil {
-          log.Fatal(err)
-      }
-      base64Image := base64.StdEncoding.EncodeToString(imageBytes)
-  
-      res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-4-hydrogen"),
-              Input: interactions.NewInteractionsInput([]interactions.Content{
-                  interactions.NewContent(interactions.ImageContent{
-                      Data:     genai.Ptr(base64Image),
-                      MimeType: interactions.ImageContentMimeType("image/jpeg").ToPointer(),
-                  }),
-                  interactions.NewContent(interactions.TextContent{
-                      Text: "Zoom into the expression pedals and tell me how many pedals are there?",
-                  }),
-              }),
-              Tools: []interactions.Tool{
-                  interactions.NewTool(interactions.CodeExecution{}),
-              },
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      for _, step := range res.Interaction.Steps {
-          if outStep := step.ModelOutputStep; outStep != nil {
-              for _, contentBlock := range outStep.Content {
-                  if textContent := contentBlock.TextContent; textContent != nil {
-                      fmt.Println(textContent.GetText())
-                  } else if imgContent := contentBlock.ImageContent; imgContent != nil && imgContent.Data != nil {
-                      decoded, err := base64.StdEncoding.DecodeString(*imgContent.Data)
-                      if err == nil {
-                          _ = os.WriteFile("output_image.jpg", decoded, 0644)
-                      }
-                  }
-              }
-          } else if callStep := step.CodeExecutionCallStep; callStep != nil {
-              if code := callStep.Arguments.GetCode(); code != nil {
-                  fmt.Println(*code)
-              }
-          } else if resultStep := step.CodeExecutionResultStep; resultStep != nil {
-              if result := resultStep.GetResult().Str; result != nil {
-                  fmt.Println(*result)
-              }
-          }
-      }
+    }
+  } else if (step instanceof CodeExecutionCallStep) {
+    CodeExecutionCallStep callStep = (CodeExecutionCallStep) step;
+    callStep.arguments().ifPresent(args -> System.out.println(args.code().orElse("")));
+  } else if (step instanceof CodeExecutionResultStep) {
+    CodeExecutionResultStep resultStep = (CodeExecutionResultStep) step;
+    System.out.println(resultStep.result().flatMap(r -> r.string()).orElse(""));
   }
-  ```
+}
+```
 
-  {% /tab %}
+Go
 
-  {% tab label="REST" %}
-  ```shell
-  IMG_URL="https://goo.gle/instrument-img"
-  MODEL="gemini-4-hydrogen"
-  
-  MIME_TYPE=$(curl -sIL "$IMG_URL" | grep -i '^content-type:' | awk -F ': ' '{print $2}' | sed 's/\r$//' | head -n 1)
-  if [[ -z "$MIME_TYPE" || ! "$MIME_TYPE" == image/* ]]; then
-    MIME_TYPE="image/jpeg"
-  fi
-  
-  if [[ "$(uname)" == "Darwin" ]]; then
-    IMAGE_B64=$(curl -sL "$IMG_URL" | base64 -b 0)
-  elif [[ "$(base64 --version 2>&1)" = *"FreeBSD"* ]]; then
-    IMAGE_B64=$(curl -sL "$IMG_URL" | base64)
-  else
-    IMAGE_B64=$(curl -sL "$IMG_URL" | base64 -w0)
-  fi
-  
-  # Use jq to create the JSON payload to avoid "Argument list too long" error with large base64 strings
-  echo -n "$IMAGE_B64" > image_b64.txt
-  jq -n \
-    --rawfile b64 image_b64.txt \
-    --arg mime "$MIME_TYPE" \
-    '{
-      model: "gemini-4-hydrogen",
-      input: [
-        {type: "image", data: $b64, mime_type: $mime},
-        {type: "text", text: "Zoom into the expression pedals and tell me how many pedals are there?"}
-      ],
-      tools: [{type: "code_execution"}]
-    }' > payload.json
-  
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-      -H "x-goog-api-key: $GEMINI_API_KEY" \
-      -H 'Content-Type: application/json' \
-      -H "Api-Revision: 2026-05-20" \
-      -d @payload.json
-  ```
+```go
+package main
 
-  {% /tab %}
+import (
+    "context"
+    "encoding/base64"
+    "fmt"
+    "io"
+    "log"
+    "net/http"
+    "os"
 
-{% /tabs %}
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
 
-## Use code execution in multi-turn interactions  {% id="code-in-chat" %}
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    imageURL := "https://goo.gle/instrument-img"
+    httpResp, err := http.Get(imageURL)
+    if err != nil {
+        log.Fatal(err)
+    }
+    defer httpResp.Body.Close()
+    imageBytes, err := io.ReadAll(httpResp.Body)
+    if err != nil {
+        log.Fatal(err)
+    }
+    base64Image := base64.StdEncoding.EncodeToString(imageBytes)
+
+    res, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
+            Model: interactions.Model("gemini-4-hydrogen"),
+            Input: interactions.NewInteractionsInput([]interactions.Content{
+                interactions.NewContent(interactions.ImageContent{
+                    Data:     genai.Ptr(base64Image),
+                    MimeType: interactions.ImageContentMimeType("image/jpeg").ToPointer(),
+                }),
+                interactions.NewContent(interactions.TextContent{
+                    Text: "Zoom into the expression pedals and tell me how many pedals are there?",
+                }),
+            }),
+            Tools: []interactions.Tool{
+                interactions.NewTool(interactions.CodeExecution{}),
+            },
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    for _, step := range res.Interaction.Steps {
+        if outStep := step.ModelOutputStep; outStep != nil {
+            for _, contentBlock := range outStep.Content {
+                if textContent := contentBlock.TextContent; textContent != nil {
+                    fmt.Println(textContent.GetText())
+                } else if imgContent := contentBlock.ImageContent; imgContent != nil && imgContent.Data != nil {
+                    decoded, err := base64.StdEncoding.DecodeString(*imgContent.Data)
+                    if err == nil {
+                        _ = os.WriteFile("output_image.jpg", decoded, 0644)
+                    }
+                }
+            }
+        } else if callStep := step.CodeExecutionCallStep; callStep != nil {
+            if code := callStep.Arguments.GetCode(); code != nil {
+                fmt.Println(*code)
+            }
+        } else if resultStep := step.CodeExecutionResultStep; resultStep != nil {
+            if result := resultStep.GetResult().Str; result != nil {
+                fmt.Println(*result)
+            }
+        }
+    }
+}
+```
+
+REST
+
+```shell
+IMG_URL="https://goo.gle/instrument-img"
+MODEL="gemini-4-hydrogen"
+
+MIME_TYPE=$(curl -sIL "$IMG_URL" | grep -i '^content-type:' | awk -F ': ' '{print $2}' | sed 's/\r$//' | head -n 1)
+if [[ -z "$MIME_TYPE" || ! "$MIME_TYPE" == image/* ]]; then
+  MIME_TYPE="image/jpeg"
+fi
+
+if [[ "$(uname)" == "Darwin" ]]; then
+  IMAGE_B64=$(curl -sL "$IMG_URL" | base64 -b 0)
+elif [[ "$(base64 --version 2>&1)" = *"FreeBSD"* ]]; then
+  IMAGE_B64=$(curl -sL "$IMG_URL" | base64)
+else
+  IMAGE_B64=$(curl -sL "$IMG_URL" | base64 -w0)
+fi
+
+# Use jq to create the JSON payload to avoid "Argument list too long" error with large base64 strings
+echo -n "$IMAGE_B64" > image_b64.txt
+jq -n \
+  --rawfile b64 image_b64.txt \
+  --arg mime "$MIME_TYPE" \
+  '{
+    model: "gemini-4-hydrogen",
+    input: [
+      {type: "image", data: $b64, mime_type: $mime},
+      {type: "text", text: "Zoom into the expression pedals and tell me how many pedals are there?"}
+    ],
+    tools: [{type: "code_execution"}]
+  }' > payload.json
+
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+    -H "x-goog-api-key: $GEMINI_API_KEY" \
+    -H 'Content-Type: application/json' \
+    -H "Api-Revision: 2026-05-20" \
+    -d @payload.json
+```
+
+## Use code execution in multi-turn interactions {#code-in-chat}
 
 You can also use code execution as part of a multi-turn conversation using
 `previous_interaction_id`.
 
-{% tabs %}
-  {% tab label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client()
-  
-  interaction1 = client.interactions.create(
-      model="gemini-4-hydrogen",
-      input="I have a math question for you.",
-      tools=[{"type": "code_execution"}]
-  )
-  print(interaction1.output_text)
-  
-  interaction2 = client.interactions.create(
-      model="gemini-4-hydrogen",
-      previous_interaction_id=interaction1.id,
-      input="What is the sum of the first 50 prime numbers? "
-            "Generate and run code for the calculation, and make sure you get all 50.",
-      tools=[{"type": "code_execution"}]
-  )
-  
-  for step in interaction2.steps:
-      if step.type == "model_output":
-          for content_block in step.content:
-              if content_block.type == "text":
-                  print(content_block.text)
-      elif step.type == "code_execution_call":
-          print(step.arguments.code)
-      elif step.type == "code_execution_result":
-          print(step.result)
-  ```
+Python
 
-  {% /tab %}
+```python
+from google import genai
 
-  {% tab label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const client = new GoogleGenAI({});
-  
-  const interaction1 = await client.interactions.create({
-      model: "gemini-4-hydrogen",
-      input: "I have a math question for you.",
-      tools: [{ type: "code_execution" }]
-  });
-  console.log(interaction1.output_text);
-  
-  const interaction2 = await client.interactions.create({
-      model: "gemini-4-hydrogen",
-      previous_interaction_id: interaction1.id,
-      input: "What is the sum of the first 50 prime numbers? " +
-             "Generate and run code for the calculation, and make sure you get all 50.",
-      tools: [{ type: "code_execution" }]
-  });
-  
-  for (const step of interaction2.steps) {
-      if (step.type === "model_output") {
-          for (const contentBlock of step.content || []) {
-              if (contentBlock.type === "text") {
-                  console.log(contentBlock.text);
-              }
-          }
-      } else if (step.type === "code_execution_call") {
-          console.log(step.arguments.code);
-      } else if (step.type === "code_execution_result") {
-          console.log(step.result);
-      }
-  }
-  ```
+client = genai.Client()
 
-  {% /tab %}
+interaction1 = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input="I have a math question for you.",
+    tools=[{"type": "code_execution"}]
+)
+print(interaction1.output_text)
 
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.gaos.models.interactions.CodeExecution;
-  import com.google.genai.gaos.models.interactions.CodeExecutionCallStep;
-  import com.google.genai.gaos.models.interactions.CodeExecutionResultStep;
-  import com.google.genai.gaos.models.interactions.Content;
-  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  import com.google.genai.gaos.models.interactions.InteractionsInput;
-  import com.google.genai.gaos.models.interactions.ModelOutputStep;
-  import com.google.genai.gaos.models.interactions.Step;
-  import com.google.genai.gaos.models.interactions.TextContent;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import java.util.Arrays;
-  import java.util.Collections;
-  
-  Client client = new Client();
-  
-  CreateModelInteraction params1 =
-      CreateModelInteraction.builder()
-          .model("gemini-4-hydrogen")
-          .input(InteractionsInput.of("I have a math question for you."))
-          .tools(Arrays.asList(CodeExecution.builder().build()))
-          .build();
-  
-  Interaction interaction1 =
-      client.interactions.create(CreateInteractionRequestBody.of(params1)).interaction().get();
-  System.out.println(interaction1.outputText().orElse(""));
-  
-  CreateModelInteraction params2 =
-      CreateModelInteraction.builder()
-          .model("gemini-4-hydrogen")
-          .previousInteractionId(interaction1.id().get())
-          .input(
-              InteractionsInput.of(
-                  "What is the sum of the first 50 prime numbers? "
-                      + "Generate and run code for the calculation, and make sure you get all 50."))
-          .tools(Arrays.asList(CodeExecution.builder().build()))
-          .build();
-  
-  Interaction interaction2 =
-      client.interactions.create(CreateInteractionRequestBody.of(params2)).interaction().get();
-  
-  for (Step step : interaction2.steps().orElse(Collections.emptyList())) {
-    if (step instanceof ModelOutputStep) {
-      ModelOutputStep outputStep = (ModelOutputStep) step;
-      for (Content contentBlock : outputStep.content().orElse(Collections.emptyList())) {
-        if (contentBlock instanceof TextContent) {
-          System.out.println(((TextContent) contentBlock).text().orElse(""));
+interaction2 = client.interactions.create(
+    model="gemini-4-hydrogen",
+    previous_interaction_id=interaction1.id,
+    input="What is the sum of the first 50 prime numbers? "
+          "Generate and run code for the calculation, and make sure you get all 50.",
+    tools=[{"type": "code_execution"}]
+)
+
+for step in interaction2.steps:
+    if step.type == "model_output":
+        for content_block in step.content:
+            if content_block.type == "text":
+                print(content_block.text)
+    elif step.type == "code_execution_call":
+        print(step.arguments.code)
+    elif step.type == "code_execution_result":
+        print(step.result)
+```
+
+JavaScript
+
+```javascript
+import { GoogleGenAI } from "@google/genai";
+
+const client = new GoogleGenAI({});
+
+const interaction1 = await client.interactions.create({
+    model: "gemini-4-hydrogen",
+    input: "I have a math question for you.",
+    tools: [{ type: "code_execution" }]
+});
+console.log(interaction1.output_text);
+
+const interaction2 = await client.interactions.create({
+    model: "gemini-4-hydrogen",
+    previous_interaction_id: interaction1.id,
+    input: "What is the sum of the first 50 prime numbers? " +
+           "Generate and run code for the calculation, and make sure you get all 50.",
+    tools: [{ type: "code_execution" }]
+});
+
+for (const step of interaction2.steps) {
+    if (step.type === "model_output") {
+        for (const contentBlock of step.content || []) {
+            if (contentBlock.type === "text") {
+                console.log(contentBlock.text);
+            }
         }
-      }
-    } else if (step instanceof CodeExecutionCallStep) {
-      CodeExecutionCallStep callStep = (CodeExecutionCallStep) step;
-      callStep.arguments().ifPresent(args -> System.out.println(args.code().orElse("")));
-    } else if (step instanceof CodeExecutionResultStep) {
-      CodeExecutionResultStep resultStep = (CodeExecutionResultStep) step;
-      System.out.println(resultStep.result().flatMap(r -> r.string()).orElse(""));
+    } else if (step.type === "code_execution_call") {
+        console.log(step.arguments.code);
+    } else if (step.type === "code_execution_result") {
+        console.log(step.result);
     }
+}
+```
+
+Java
+
+```java
+import com.google.genai.Client;
+import com.google.genai.gaos.models.interactions.CodeExecution;
+import com.google.genai.gaos.models.interactions.CodeExecutionCallStep;
+import com.google.genai.gaos.models.interactions.CodeExecutionResultStep;
+import com.google.genai.gaos.models.interactions.Content;
+import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.InteractionsInput;
+import com.google.genai.gaos.models.interactions.ModelOutputStep;
+import com.google.genai.gaos.models.interactions.Step;
+import com.google.genai.gaos.models.interactions.TextContent;
+import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+import java.util.Arrays;
+import java.util.Collections;
+
+Client client = new Client();
+
+CreateModelInteraction params1 =
+    CreateModelInteraction.builder()
+        .model("gemini-4-hydrogen")
+        .input(InteractionsInput.of("I have a math question for you."))
+        .tools(Arrays.asList(CodeExecution.builder().build()))
+        .build();
+
+Interaction interaction1 =
+    client.interactions.create(CreateInteractionRequestBody.of(params1)).interaction().get();
+System.out.println(interaction1.outputText().orElse(""));
+
+CreateModelInteraction params2 =
+    CreateModelInteraction.builder()
+        .model("gemini-4-hydrogen")
+        .previousInteractionId(interaction1.id().get())
+        .input(
+            InteractionsInput.of(
+                "What is the sum of the first 50 prime numbers? "
+                    + "Generate and run code for the calculation, and make sure you get all 50."))
+        .tools(Arrays.asList(CodeExecution.builder().build()))
+        .build();
+
+Interaction interaction2 =
+    client.interactions.create(CreateInteractionRequestBody.of(params2)).interaction().get();
+
+for (Step step : interaction2.steps().orElse(Collections.emptyList())) {
+  if (step instanceof ModelOutputStep) {
+    ModelOutputStep outputStep = (ModelOutputStep) step;
+    for (Content contentBlock : outputStep.content().orElse(Collections.emptyList())) {
+      if (contentBlock instanceof TextContent) {
+        System.out.println(((TextContent) contentBlock).text().orElse(""));
+      }
+    }
+  } else if (step instanceof CodeExecutionCallStep) {
+    CodeExecutionCallStep callStep = (CodeExecutionCallStep) step;
+    callStep.arguments().ifPresent(args -> System.out.println(args.code().orElse("")));
+  } else if (step instanceof CodeExecutionResultStep) {
+    CodeExecutionResultStep resultStep = (CodeExecutionResultStep) step;
+    System.out.println(resultStep.result().flatMap(r -> r.string()).orElse(""));
   }
-  ```
+}
+```
 
-  {% /tab %}
+Go
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      res1, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model: interactions.Model("gemini-4-hydrogen"),
-              Input: interactions.NewInteractionsInput("I have a math question for you."),
-              Tools: []interactions.Tool{
-                  interactions.NewTool(interactions.CodeExecution{}),
-              },
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-      if res1.Interaction.OutputText != nil {
-          fmt.Println(*res1.Interaction.OutputText)
-      }
-  
-      res2, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
-              Model:                 interactions.Model("gemini-4-hydrogen"),
-              PreviousInteractionID: res1.Interaction.ID,
-              Input: interactions.NewInteractionsInput(
-                  "What is the sum of the first 50 prime numbers? " +
-                      "Generate and run code for the calculation, and make sure you get all 50.",
-              ),
-              Tools: []interactions.Tool{
-                  interactions.NewTool(interactions.CodeExecution{}),
-              },
-          }),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      for _, step := range res2.Interaction.Steps {
-          if outStep := step.ModelOutputStep; outStep != nil {
-              for _, contentBlock := range outStep.Content {
-                  if textContent := contentBlock.TextContent; textContent != nil {
-                      fmt.Println(textContent.GetText())
-                  }
-              }
-          } else if callStep := step.CodeExecutionCallStep; callStep != nil {
-              if code := callStep.Arguments.GetCode(); code != nil {
-                  fmt.Println(*code)
-              }
-          } else if resultStep := step.CodeExecutionResultStep; resultStep != nil {
-              if result := resultStep.GetResult().Str; result != nil {
-                  fmt.Println(*result)
-              }
-          }
-      }
-  }
-  ```
+```go
+package main
 
-  {% /tab %}
+import (
+    "context"
+    "fmt"
+    "log"
 
-  {% tab label="REST" %}
-  ```shell
-  # First turn
-  RESPONSE1=$(curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-  -H "x-goog-api-key: $GEMINI_API_KEY" \
-  -H 'Content-Type: application/json' \
-  -H "Api-Revision: 2026-05-20" \
-  -d '{
-      "model": "gemini-4-hydrogen",
-      "input": "I have a math question for you.",
-      "tools": [{"type": "code_execution"}]
-  }')
-  
-  INTERACTION_ID=$(echo $RESPONSE1 | jq -r '.id')
-  
-  # Second turn with previous_interaction_id
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-  -H "x-goog-api-key: $GEMINI_API_KEY" \
-  -H 'Content-Type: application/json' \
-  -H "Api-Revision: 2026-05-20" \
-  -d '{
-      "model": "gemini-4-hydrogen",
-      "previous_interaction_id": "'"$INTERACTION_ID"'",
-      "input": "What is the sum of the first 50 prime numbers? Generate and run code for the calculation, and make sure you get all 50.",
-      "tools": [{"type": "code_execution"}]
-  }'
-  ```
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
 
-  {% /tab %}
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
 
-{% /tabs %}
+    res1, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
+            Model: interactions.Model("gemini-4-hydrogen"),
+            Input: interactions.NewInteractionsInput("I have a math question for you."),
+            Tools: []interactions.Tool{
+                interactions.NewTool(interactions.CodeExecution{}),
+            },
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res1.Interaction.OutputText != nil {
+        fmt.Println(*res1.Interaction.OutputText)
+    }
 
-## Input/output (I/O)  {% id="input-output" %}
+    res2, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(interactions.CreateModelInteraction{
+            Model:                 interactions.Model("gemini-4-hydrogen"),
+            PreviousInteractionID: res1.Interaction.ID,
+            Input: interactions.NewInteractionsInput(
+                "What is the sum of the first 50 prime numbers? " +
+                    "Generate and run code for the calculation, and make sure you get all 50.",
+            ),
+            Tools: []interactions.Tool{
+                interactions.NewTool(interactions.CodeExecution{}),
+            },
+        }),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    for _, step := range res2.Interaction.Steps {
+        if outStep := step.ModelOutputStep; outStep != nil {
+            for _, contentBlock := range outStep.Content {
+                if textContent := contentBlock.TextContent; textContent != nil {
+                    fmt.Println(textContent.GetText())
+                }
+            }
+        } else if callStep := step.CodeExecutionCallStep; callStep != nil {
+            if code := callStep.Arguments.GetCode(); code != nil {
+                fmt.Println(*code)
+            }
+        } else if resultStep := step.CodeExecutionResultStep; resultStep != nil {
+            if result := resultStep.GetResult().Str; result != nil {
+                fmt.Println(*result)
+            }
+        }
+    }
+}
+```
+
+REST
+
+```shell
+# First turn
+RESPONSE1=$(curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+-H "x-goog-api-key: $GEMINI_API_KEY" \
+-H 'Content-Type: application/json' \
+-H "Api-Revision: 2026-05-20" \
+-d '{
+    "model": "gemini-4-hydrogen",
+    "input": "I have a math question for you.",
+    "tools": [{"type": "code_execution"}]
+}')
+
+INTERACTION_ID=$(echo $RESPONSE1 | jq -r '.id')
+
+# Second turn with previous_interaction_id
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+-H "x-goog-api-key: $GEMINI_API_KEY" \
+-H 'Content-Type: application/json' \
+-H "Api-Revision: 2026-05-20" \
+-d '{
+    "model": "gemini-4-hydrogen",
+    "previous_interaction_id": "'"$INTERACTION_ID"'",
+    "input": "What is the sum of the first 50 prime numbers? Generate and run code for the calculation, and make sure you get all 50.",
+    "tools": [{"type": "code_execution"}]
+}'
+```
+
+## Input/output (I/O) {#input-output}
 
 Starting with
 [Gemini 2.0 Flash](/docs/models), code
@@ -847,7 +822,7 @@ capabilities, you can upload CSV and text files, ask questions about the
 files, and have [Matplotlib](https://matplotlib.org/) graphs generated as part
 of the response. The output files are returned as inline images in the response.
 
-### I/O pricing  {% id="input-output-pricing" %}
+### I/O pricing {#input-output-pricing}
 
 When using code execution I/O, you're charged for input tokens and output
 tokens:
@@ -863,7 +838,7 @@ tokens:
 * Thinking tokens
 * Summary generated by the model
 
-### I/O details  {% id="input-output-details" %}
+### I/O details {#input-output-details}
 
 When you're working with code execution I/O, be aware of the following technical
 details:
@@ -882,7 +857,7 @@ details:
   and the output file is always returned as inline data.
 
 
-## Billing  {% id="billing" %}
+## Billing {#billing}
 
 There's no additional charge for enabling code execution from the Gemini API.
 You'll be billed at the current rate of input and output tokens based on the
@@ -918,7 +893,7 @@ The billing model is shown in the following diagram:
   prompt.
 
 
-## Limitations  {% id="limitations" %}
+## Limitations {#limitations}
 
 * The model can only generate and execute code. It can't return other artifacts
   like media files.
@@ -930,7 +905,7 @@ The billing model is shown in the following diagram:
   execution successfully.
 
 
-## Supported tools combinations  {% id="supported-tools-combinations" %}
+## Supported tools combinations {#supported-tools-combinations}
 
 Code execution tool can be combined with
 [Grounding with Google Search](/docs/google-search) to
@@ -939,7 +914,7 @@ power more complex use cases.
 Gemini 4 and Gemini 3 models support combining built-in tools (like Code Execution) with
 custom tools (function calling).
 
-## Supported libraries  {% id="supported-libraries" %}
+## Supported libraries {#supported-libraries}
 
 The code execution environment includes the following libraries:
 
@@ -983,12 +958,11 @@ The code execution environment includes the following libraries:
 
 You can't install your own libraries.
 
-{% callout type="note" %}
-  Only `matplotlib` is supported for graph rendering using code execution.
+> **Note:**
+> 
+> Only `matplotlib` is supported for graph rendering using code execution.
 
-{% /callout %}
-
-## What's next  {% id="whats-next" %}
+## What's next {#whats-next}
 
 * Try the [Code execution quickstart](https://colab.research.google.com/github/google-gemini/cookbook/blob/main/quickstarts/Code_Execution.ipynb) in Google Colab.
 * Learn about other Gemini API tools:

@@ -174,6 +174,21 @@ Run [`cf containers snapshots get`](https://developers.cloudflare.com/workers/wr
 cf containers snapshots get <SNAPSHOT_ID>
 ```
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Workers Containers Write</code>
+- <code>Workers Containers Read</code>
+
+</details>
+
 *Get a snapshotbash*
 
 ```bash
@@ -195,6 +210,20 @@ Run [`cf containers snapshots delete`](https://developers.cloudflare.com/workers
 ```sh
 cf containers snapshots delete <SNAPSHOT_ID>
 ```
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Workers Containers Write</code>
+
+</details>
 
 *Delete a snapshotbash*
 

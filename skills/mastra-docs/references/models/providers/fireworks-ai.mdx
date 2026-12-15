@@ -5,7 +5,7 @@ description: "Browse Fireworks AI model IDs, capabilities, context windows, and 
 
 # [Fireworks AI logo]Fireworks AI
 
-Access 62 Fireworks AI models through Mastra's model router. Authentication is handled automatically using the `FIREWORKS_API_KEY` environment variable.
+Access 65 Fireworks AI models through Mastra's model router. Authentication is handled automatically using the `FIREWORKS_API_KEY` environment variable.
 
 Learn more in the [Fireworks AI documentation](https://fireworks.ai/docs/).
 
@@ -62,6 +62,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 384000,
     "inputCost": 0.3,
     "outputCost": 1.2
+  },
+  {
+    "model": "fireworks-ai/accounts/fireworks/models/deepseek-v4p1-flash-1214",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 384000,
+    "inputCost": 0.15,
+    "outputCost": 0.6
   },
   {
     "model": "fireworks-ai/accounts/fireworks/models/ember-1",
@@ -196,6 +208,30 @@ for await (const chunk of stream.textStream) {
     "outputCost": 4.25
   },
   {
+    "model": "fireworks-ai/accounts/fireworks/models/nemotron-3-ultra-nvfp4",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 262144,
+    "maxOutput": 128000,
+    "inputCost": 0.6,
+    "outputCost": 2.4
+  },
+  {
+    "model": "fireworks-ai/accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 262144,
+    "maxOutput": 262144,
+    "inputCost": 0.05,
+    "outputCost": 0.2
+  },
+  {
     "model": "fireworks-ai/accounts/fireworks/models/qwen3p8-2p4t-a95b",
     "imageInput": false,
     "audioInput": false,
@@ -326,6 +362,30 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 384000,
     "inputCost": 0.225,
     "outputCost": 0.9
+  },
+  {
+    "model": "fireworks-ai/accounts/fireworks/routers/deepseek-v4p1-flash-1214-ultrafast",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 384000,
+    "inputCost": 0.375,
+    "outputCost": 1.5
+  },
+  {
+    "model": "fireworks-ai/accounts/fireworks/routers/deepseek-v4p1-flash-1214-us",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 384000,
+    "inputCost": 0.1875,
+    "outputCost": 0.75
   },
   {
     "model": "fireworks-ai/accounts/fireworks/routers/deepseek-v4p1-flash-spot",
@@ -710,6 +770,30 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 131072,
     "inputCost": 0.625,
     "outputCost": 2.125
+  },
+  {
+    "model": "fireworks-ai/accounts/fireworks/routers/nemotron-3-ultra-nvfp4-spot",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 262144,
+    "maxOutput": 128000,
+    "inputCost": 0.3,
+    "outputCost": 1.2
+  },
+  {
+    "model": "fireworks-ai/accounts/fireworks/routers/nemotron-lightning-3p5-30b-a3b-spot",
+    "imageInput": false,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 262144,
+    "maxOutput": 262144,
+    "inputCost": 0.025,
+    "outputCost": 0.1
   },
   {
     "model": "fireworks-ai/accounts/fireworks/routers/qwen-max-latest",

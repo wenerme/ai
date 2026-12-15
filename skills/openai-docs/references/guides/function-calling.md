@@ -117,7 +117,6 @@ To decide whether to manage the loop yourself, [compare the Responses API and th
 Let's look at an end-to-end tool calling flow for a `get_horoscope` function that gets a daily horoscope for an astrological sign.
 
 
-
   Complete tool calling example
 
 ```typescript
@@ -510,6 +509,7 @@ puts(response.output_text)
 
 
 
+
 Note that for reasoning models like GPT-5 or o4-mini, any reasoning items
   returned in model responses with tool calls must also be passed back with tool
   call outputs. For guidance on preserving the history that produced those
@@ -639,7 +639,6 @@ It is also possible to use [fine-tuning](https://developers.openai.com/api/docs/
 ## Handling function calls
 
 A response can include zero, one, or multiple function calls. Check your [task limits](#the-tool-calling-flow) before running each function. If you continue the conversation, return a result for each call.
-
 
 
 The response `output` array contains an entry with the `type` having a value of `function_call`. Each entry with a `call_id` (used later to submit the function result), `name`, and JSON-encoded `arguments`.
@@ -822,6 +821,7 @@ end
 
 
 
+
 In the example above, we have a hypothetical `call_function` to route each call. Here’s a possible implementation:
 
 Execute function calls and append results
@@ -948,7 +948,6 @@ For functions that return images or files, you can pass an [array of image or fi
 If your function has no return value (for example, `send_email`), return a string that indicates success or failure, such as `"success"`.
 
 ### Incorporating results into response
-
 
 
 After appending the results to your `input`, you can send them back to the model to get a final response.
@@ -1090,6 +1089,7 @@ puts(response.output_text)
 
 
 
+
 Final response
 
 ```json
@@ -1168,7 +1168,6 @@ calling, explicitly set `strict: false`.
 
 
 
-
 Strict mode enabled
 
 ```json
@@ -1176,9 +1175,7 @@ Strict mode enabled
     "type": "function",
     "name": "get_weather",
     "description": "Retrieves current weather for the given location.",
-    //highlight-start
     "strict": true,
-    //highlight-end
     "parameters": {
         "type": "object",
         "properties": {
@@ -1187,17 +1184,13 @@ Strict mode enabled
                 "description": "City and country e.g. Bogotá, Colombia"
             },
             "units": {
-                //highlight-start
                 "type": ["string", "null"],
                 "enum": ["celsius", "fahrenheit", null],
-                //highlight-end
                 "description": "Units the temperature will be returned in."
             }
         },
-        //highlight-start
         "required": ["location", "units"],
         "additionalProperties": false
-        //highlight-end
     }
 }
 ```
@@ -1214,6 +1207,7 @@ Strict mode disabled
     "type": "function",
     "name": "get_weather",
     "description": "Retrieves current weather for the given location.",
+    "strict": false,
     "parameters": {
         "type": "object",
         "properties": {
@@ -1222,19 +1216,16 @@ Strict mode disabled
                 "description": "City and country e.g. Bogotá, Colombia"
             },
             "units": {
-                //highlight-start
                 "type": "string",
-                //highlight-end
                 "enum": ["celsius", "fahrenheit"],
                 "description": "Units the temperature will be returned in."
             }
         },
-        //highlight-start
-        "required": ["location"],
-        //highlight-end
+        "required": ["location"]
     }
 }
 ```
+
 
 
 
@@ -1253,7 +1244,6 @@ Specifically for fine tuned models:
 2. Schemas are cached for performance, and are not eligible for [zero data retention](https://developers.openai.com/api/docs/guides/your-data.md#zero-data-retention).
 
 ## Streaming
-
 
 
 Streaming can be used to surface progress by showing which function is called as the model fills its arguments, and even displaying the arguments in real time.
@@ -1743,6 +1733,7 @@ When the model has finished calling the functions an event of type `response.fun
 | `response_id`  | The id of the response that the function call belongs to                                                     |
 | `output_index` | The index of the output item in the response. This represents the individual function calls in the response. |
 | `item`         | The function call item that includes a `name`, `arguments` and `id` field.                                   |
+
 
 
 

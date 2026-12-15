@@ -737,7 +737,7 @@ The response holds the tags that are left.
 
 ## See usage and cost by project tag
 
-To see the totals, open the [spend by project or tag](https://claude.ai/admin-settings/usage/projects) page under **Organization settings** in claude.ai, and group by your tag key. To get them from your own systems, see the sample API request in [Track spend by cost code with project tags](https://support.claude.com/en/articles/18251257-track-spend-by-cost-code-with-project-tags) in the Claude Help Center.
+To see the totals, open the [spend by project or tag](https://claude.ai/admin-settings/usage/projects) page under **Organization settings** in claude.ai and group by your tag key. To get usage and cost by project tag from your own systems, see [Report usage and cost by project and project tag](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags).
 
 ## Considerations
 

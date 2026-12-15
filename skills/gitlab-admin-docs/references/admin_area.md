@@ -557,6 +557,7 @@ The list view displays verification status for a selected component.
 - Collation health check [introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/555916) in GitLab 18.3.
 - Planner statistics check [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/266548) in GitLab 19.6.
 - Pending migrations check [introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/634029) in GitLab 19.7.
+- Batched background migrations check [introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/645803) in GitLab 19.8.
 - Unvalidated constraints check [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/646316) in GitLab 19.8.
 - Schema health check, search path check, and loose foreign keys backlog check [moved](https://gitlab.com/gitlab-org/gitlab/-/work_items/634440) to the [database pre-upgrade checks](#database-pre-upgrade-checks) page in GitLab 19.6.
 - Loose foreign keys backlog check [moved back](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277696) to the database diagnostics page in GitLab 19.7.
@@ -661,6 +662,40 @@ To run the check from the console:
 
 ```shell
 sudo gitlab-rake gitlab:db:diagnostics:pending_migrations
+```
+
+The task exits with status `1` when it finds an error.
+
+#### Batched background migrations check
+
+The batched background migrations check reports batched background migrations
+that failed or are not finished, for each database. An upgrade can fail when a later migration
+finalizes a batched background migration that failed or never finished.
+The database diagnostics page does not show this check. Run it from the console.
+
+The check reports:
+
+- A failed batched background migration is an error. To fix the error, see the failed migration on the
+   >  page of the Admin area,
+  and fix it before the next upgrade.
+- A paused, active, or finalizing batched background migration is a warning. Wait for an active
+  migration to finish. A paused migration does not finish on its own, so resume it from the
+  same page before the next upgrade. A finalizing migration that stays in that state while no
+  upgrade is running was interrupted. Run it again with the
+  `gitlab:background_migrations:execute[<database>_<id>]` Rake task. The console output lists
+  this value in the `ID` column.
+- A database that should hold the `batched_background_migrations` table but does not gets a warning that
+  batched background migrations were not checked. Databases that never hold the table, such as Geo and
+  embedding, report nothing.
+
+The check lists the first 50 migrations, with failed migrations first. The findings count every
+failed and unfinished migration. For how to inspect and fix them, see
+[batched background migrations](../update/background_migrations.md).
+
+To run the check from the console:
+
+```shell
+sudo gitlab-rake gitlab:db:diagnostics:batched_background_migrations
 ```
 
 The task exits with status `1` when it finds an error.

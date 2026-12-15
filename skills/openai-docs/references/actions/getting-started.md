@@ -2,29 +2,17 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
+Use these steps only if you can still [edit an existing custom GPT](https://help.openai.com/en/articles/9442513-configuring-actions-in-gpts) that you haven't migrated. For a plugin, [replace the action](https://developers.openai.com/api/docs/actions/introduction.md#replace-a-gpt-action) instead.
+
 ## Weather.gov example
 
-The NSW (National Weather Service) maintains a [public API](https://www.weather.gov/documentation/services-web-api) that users can query to receive a weather forecast for any lat-long point. To retrieve a forecast, there’s 2 steps:
+The [National Weather Service API](https://www.weather.gov/documentation/services-web-api) uses two requests to look up a forecast. The first gets the forecast office and grid coordinates for a latitude and longitude. The second uses those values to get the forecast.
 
-1. A user provides a lat-long to the api.weather.gov/points API and receives back a WFO (weather forecast office), grid-X, and grid-Y coordinates
-2. Those 3 elements feed into the api.weather.gov/forecast API to retrieve a forecast for that coordinate
+## Step 1: Write and test the OpenAPI schema
 
-For the purpose of this exercise, let’s build a Custom GPT where a user writes a city, landmark, or lat-long coordinates, and the Custom GPT answers questions about a weather forecast in that location.
-
-## Step 1: Write and test Open API schema (using Actions GPT)
-
-A GPT Action requires an [Open API schema](https://swagger.io/specification/) to describe the parameters of the API call, which is a standard for describing APIs.
-
-OpenAI released a public [Actions GPT](https://chatgpt.com/g/g-TYEliDU6A-actionsgpt) to help developers write this schema. For example, go to the Actions GPT and ask: _“Go to https://www.weather.gov/documentation/services-web-api and read the documentation on that page. Build an Open API Schema for the /points/\{latitude},\{longitude} and /gridpoints/\{office}/\{gridX},\{gridY}/forecast” API calls”_
-
-<img
-  className="images-example-image" src="https://cdn.openai.com/API/images/guides/actions_action_gpt.png"
-  alt="The above Actions GPT request"
-/>
+Use the following schema to define both operations, `getPointData` and `getGridpointForecast`.
 
 
-
-Below is the full Open API Schema that the Actions GPT Returned:
 
 ```yaml
 openapi: 3.1.0
@@ -191,24 +179,16 @@ Often, ChatGPT provides the correct directions on all 5 elements. Once you have 
 
 ## Step 3: Create the GPT Action and test
 
-Now is the time to create your Custom GPT. If you've never created a Custom GPT before, start at our [Creating a GPT guide](https://help.openai.com/en/articles/8554397-creating-a-gpt).
+Open your existing GPT in the editor. If you can no longer edit it, [replace the action in a plugin](https://developers.openai.com/api/docs/actions/introduction.md#replace-a-gpt-action).
 
-1. Provide a name, description, and image to describe your Custom GPT
-2. Go to the Action section and paste in your Open API schema. Take a note of the Action names and json parameters when writing your instructions.
-3. Add in your authentication settings
-4. Go back to the main page and add in instructions
+1. Under **Actions**, select **Create new action**.
+2. Paste the OpenAPI schema from step 1.
+3. For the weather API, leave **Authentication** set to **None**.
+4. Return to the GPT's instructions and describe when to call each operation.
 
 
 
-There are many ways to write successful instructions: the most important thing is that the instructions enable the model to reflect the user's preferences.
-
-Typically, there are three sections:
-
-1. _Context_ to explain to the model what the GPT Action(s) is doing
-2. _Instructions_ on the sequence of steps – this is where you reference the Action name and any parameters the API call needs to pay attention to
-3. _Additional Notes_ if there’s anything to keep in mind
-
-Here’s an example of the instructions for the Weather GPT. Notice how the instructions refer to the API action name and json parameters from the Open API schema.
+Describe the user's goal, the order of the API calls, and any defaults. Use the operation names and parameters from your schema, as in these weather instructions.
 
 ```text
 **Context**: A user needs information related to a weather forecast of a specific location.
@@ -295,5 +275,3 @@ _Challenge:_ The Custom GPT is giving an authentication error
 _Challenge:_ The Custom GPT cannot handle more difficult / ambiguous questions
 
 - _Solution:_ Try to prompt engineer your instructions in the Custom GPT. See examples in our [prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering.md)
-
-This concludes the guide to building a Custom GPT. Good luck building and leveraging the [OpenAI developer forum](https://community.openai.com/) if you have additional questions.

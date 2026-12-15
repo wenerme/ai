@@ -19,7 +19,7 @@ With federated search, you query once and receive unified results from all clust
 :::note[Prerequisites]
 
 - OpenObserve Enterprise edition
-- Multiple clusters configured as a supercluster
+- Multiple clusters configured as a supercluster. See [Supercluster setup](../../../enterprise-setup/supercluster.md).
 
 ## How to verify if your environment is in a supercluster
 Check whether the Region dropdown appears on the Logs page. If visible, your clusters are configured as a supercluster.

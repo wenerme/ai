@@ -8,18 +8,38 @@
 
 For a detailed guide on counting tokens using the Gemini API, including how images, audio and video are counted, see the [Token counting guide](/docs/tokens) and accompanying [Cookbook recipe](https://colab.research.google.com/github/google-gemini/cookbook/blob/main/quickstarts/Counting_Tokens.ipynb).
 
-## Methods  {% id="methods" %}
+## Methods {#methods}
 
-{% table %}
-  * Method
-  * HTTP request
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Method
 
-  * [Counting tokens](/api-reference/tokens/count-tokens)
-  *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/models/{model}:countTokens`
+</th>
+<th>
 
-    Runs a model's tokenizer on input `Content` and returns the token count.
+HTTP request
 
-{% /table %}
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+[Counting tokens](/api-reference/tokens/count-tokens)
+
+</th>
+<th>
+
+`POST` `/v1beta/models/{model}:countTokens`
+
+Runs a model's tokenizer on input `Content` and returns the token count.
+
+</th>
+</tr>
+</tbody>
+</table>
 

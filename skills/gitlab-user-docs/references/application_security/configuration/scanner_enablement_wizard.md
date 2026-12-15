@@ -9,6 +9,9 @@
 Use the Scanner Enablement Wizard to apply [security configuration profiles](security_configuration_profiles.md)
 to projects in a group. The wizard configures dependency scanning, SAST, and secret
 detection, and updates the coverage shown in the [security inventory](../security_inventory/_index.md).
+When the [business logic profile](security_configuration_profiles.md#business-logic-profile) or the
+[SkillGuard profile](security_configuration_profiles.md#skillguard-profile) is available for the top-level group,
+the wizard also offers those profiles, and Quick setup selects them by default.
 
 Prerequisites:
 
@@ -92,6 +95,7 @@ The Scanner Enablement Wizard provides two approaches:
 ### Quick setup
 
 - Mode step [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/635247) in GitLab 19.6 [with a feature flag](../../../administration/feature_flags/_index.md) named `scanner_wizard_attach_modes`. Enabled by default.
+- Per-scanner project counts on the mode step [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/635253) in GitLab 19.7.
 
 > [!flag]
 > The availability of the mode step is controlled by a feature flag. For more information, see the
@@ -123,12 +127,18 @@ To use Quick setup:
    GitLab checks each scanner separately.
    For example, with ,
    a project that already runs SAST but not secret detection gets the secret detection profile.
+
+   For each selected scanner, each mode shows the number of projects it affects, when that number is known.
+   The count for  is an estimate, shown as **Up to**,
+   because it includes every project with no recorded scan result.
 1. Optional. To use a different profile for a scanner, next to **Scanners**, select
     ().
    On the  step, from the
     dropdown list, select a profile,
    then select .
 1. On the  step, review the scanners and the mode.
+    shows the largest of the per-scanner counts for the mode you selected,
+   shown as **Up to** if any count is an estimate. If no count is known, it shows the mode name.
 1. Select **Apply configuration**.
 
 After you apply a configuration, GitLab applies the profiles to projects in batches, which can take several

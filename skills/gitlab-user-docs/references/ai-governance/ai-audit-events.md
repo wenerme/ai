@@ -129,6 +129,8 @@ You can filter the session list to narrow results:
 
 ## View session details
 
+-  section [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/266063) in GitLab 19.6.
+
 To inspect the events within a session:
 
 1. Select a session row to open the session details panel.
@@ -136,6 +138,23 @@ To inspect the events within a session:
    and a chronological list of audit events.
 1. Select an individual event to view its full details, including entity
    and target information.
+
+For GitLab Duo Agent Platform sessions, the panel also shows a
+ section.
+It lists the merge requests, work items, and comments that the session is linked to, in two groups:
+
+- : The items that started the session or triggered it.
+- : The items that the session created.
+
+Comments appear as `Comment by <author>`.
+The section hides items you don't have permission to view.
+Sessions from external agents connected with the GitLab CLI and from the GitLab MCP server have no linked items.
+For these sessions, and for sessions with no links, the panel doesn't show the section.
+
+The section shows up to 20 merge requests, 20 work items, and 20 comments.
+When a session has more links, the section shows
+
+When the session has a details page, the message also links to it.
 
 Some flows, such as
 [business logic scanning](../application_security/business_logic_scanning/_index.md),

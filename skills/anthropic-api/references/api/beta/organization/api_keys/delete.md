@@ -1,0 +1,70 @@
+---
+title: Delete Admin API Key
+url: https://platform.claude.com/docs/en/api/beta/organization/api_keys/delete
+---
+
+# Delete Admin API Key
+
+**DELETE** `/v1/organizations/api_keys/{api_key_id}`
+
+Only an Admin API key can be deleted. Archive any other API key instead.
+
+Requires an API key that acts as a user or service account.
+
+## Path parameters
+
+- `api_key_id: string`
+
+  ID of the API key.
+
+## Headers
+
+- `"anthropic-version": optional string`
+
+  The version of the Claude API you want to use.
+
+  Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning?sdk_languages=http).
+
+## Returns
+
+- `BetaDeletedAPIKey object`
+
+  A deleted Admin API key.
+
+  - `type: "api_key_deleted"`
+
+    Deleted object type. Always `"api_key_deleted"`.
+
+    default: api_key_deleted
+
+  - `api_key_id: string`
+
+    ID of the deleted API key.
+
+## Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=http).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+- `sandbox_egress_restricted` (HTTP status 403)
+
+  The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
+## Example
+
+```bash
+curl https://api.anthropic.com/v1/organizations/api_keys/$API_KEY_ID \
+    -X DELETE \
+    -H 'anthropic-version: 2026-10-21' \
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY"
+```
+
+### Response (200)
+
+```json
+{
+  "api_key_id": "admin_api_key_01BcDeFgHjKmNpQrStUvWxYz",
+  "type": "api_key_deleted"
+}
+```

@@ -232,7 +232,7 @@ Creating a credential doesn’t contact the server, so run a session to test the
 
 The [validation endpoint for OAuth credentials](https://platform.claude.com/docs/en/managed-agents/vaults#diagnose-an-o-auth-refresh-failure) doesn’t support `wag` credentials.
 
-## Implementation details, rules, and special cases
+## Technical details, rules, and special cases
 
 ### How tokens are shared and renewed
 

@@ -851,7 +851,13 @@ The request is rejected if any workspace still references this config.
 
   default: external_key_deleted
 
+- `external_key_id: string`
+
+  ID of the deleted External Key.
+
 - `id: string`
+
+  **Deprecated**: Use `external_key_id` instead; `id` always has the same value.
 
   ID of the deleted External Key.
 
@@ -883,6 +889,7 @@ curl https://api.anthropic.com/v1/organizations/external_keys/$EXTERNAL_KEY_ID \
 ```json
 {
   "id": "ekey_01AbCdEfGhIjKlMnOpQrStUv",
+  "external_key_id": "ekey_01AbCdEfGhIjKlMnOpQrStUv",
   "type": "external_key_deleted"
 }
 ```
@@ -1171,7 +1178,13 @@ curl https://api.anthropic.com/v1/organizations/external_keys/$EXTERNAL_KEY_ID/v
 
     default: external_key_deleted
 
+  - `external_key_id: string`
+
+    ID of the deleted External Key.
+
   - `id: string`
+
+    **Deprecated**: Use `external_key_id` instead; `id` always has the same value.
 
     ID of the deleted External Key.
 

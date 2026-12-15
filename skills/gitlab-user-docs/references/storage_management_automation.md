@@ -368,40 +368,40 @@ You can use [keyset pagination](https://python-gitlab.readthedocs.io/en/stable/a
 to iterate over large lists of pipelines and jobs.
 
 ```python
-   ci_job_artifacts = []
+ci_job_artifacts = []
 
-    for project in projects:
-        project_obj = gl.projects.get(project.id)
+for project in projects:
+    project_obj = gl.projects.get(project.id)
 
-        jobs = project.jobs.list(pagination="keyset", order_by="id", per_page=100, iterator=True)
+    jobs = project.jobs.list(pagination="keyset", order_by="id", per_page=100, iterator=True)
 
-        for job in jobs:
-            artifacts = job.attributes['artifacts']
-            #print("DEBUG: ID {i}: {a}".format(i=job.id, a=json.dumps(artifacts, indent=4)))
-            if not artifacts:
-                continue
+    for job in jobs:
+        artifacts = job.attributes['artifacts']
+        #print("DEBUG: ID {i}: {a}".format(i=job.id, a=json.dumps(artifacts, indent=4)))
+        if not artifacts:
+            continue
 
-            for a in artifacts:
-                data = {
-                    "project_id": project_obj.id,
-                    "project_web_url": project_obj.name,
-                    "project_path_with_namespace": project_obj.path_with_namespace,
-                    "job_id": job.id,
-                    "artifact_filename": a['filename'],
-                    "artifact_file_type": a['file_type'],
-                    "artifact_size": a['size']
-                }
+        for a in artifacts:
+            data = {
+                "project_id": project_obj.id,
+                "project_web_url": project_obj.web_url,
+                "project_path_with_namespace": project_obj.path_with_namespace,
+                "job_id": job.id,
+                "artifact_filename": a['filename'],
+                "artifact_file_type": a['file_type'],
+                "artifact_size": a['size']
+            }
 
-                ci_job_artifacts.append(data)
+            ci_job_artifacts.append(data)
 
-    print("\nDone collecting data.")
+print("\nDone collecting data.")
 
-    if len(ci_job_artifacts) > 0:
-        print("| Project | Job | Artifact name | Artifact type | Artifact size |\n|---------|-----|---------------|---------------|---------------|") # Start markdown friendly table
-        for artifact in ci_job_artifacts:
-            print('| [{project_name}]({project_web_url}) | {job_name} | {artifact_name} | {artifact_type} | {artifact_size} |'.format(project_name=artifact['project_path_with_namespace'], project_web_url=artifact['project_web_url'], job_name=artifact['job_id'], artifact_name=artifact['artifact_filename'], artifact_type=artifact['artifact_file_type'], artifact_size=render_size_mb(artifact['artifact_size'])))
-    else:
-        print("No artifacts found.")
+if len(ci_job_artifacts) > 0:
+    print("| Project | Job | Artifact name | Artifact type | Artifact size |\n|---------|-----|---------------|---------------|---------------|") # Start markdown friendly table
+    for artifact in ci_job_artifacts:
+        print('| [{project_name}]({project_web_url}) | {job_name} | {artifact_name} | {artifact_type} | {artifact_size} |'.format(project_name=artifact['project_path_with_namespace'], project_web_url=artifact['project_web_url'], job_name=artifact['job_id'], artifact_name=artifact['artifact_filename'], artifact_type=artifact['artifact_file_type'], artifact_size=render_size_mb(artifact['artifact_size'])))
+else:
+    print("No artifacts found.")
 ```
 
 At the end of the script, job artifacts are printed as a Markdown formatted table. You can copy the table
@@ -412,12 +412,12 @@ $ python3 get_all_projects_top_level_namespace_storage_analysis_cleanup_example.
 
 | Project | Job | Artifact name | Artifact type | Artifact size |
 |---------|-----|---------------|---------------|---------------|
-| [gitlab-da/playground/artifact-gen-group/gen-job-artifacts-4](Gen Job Artifacts 4) | 4828297946 | artifacts.zip | archive | 50.0154 |
-| [gitlab-da/playground/artifact-gen-group/gen-job-artifacts-4](Gen Job Artifacts 4) | 4828297946 | metadata.gz | metadata | 0.0001 |
-| [gitlab-da/playground/artifact-gen-group/gen-job-artifacts-4](Gen Job Artifacts 4) | 4828297946 | job.log | trace | 0.0030 |
-| [gitlab-da/playground/artifact-gen-group/gen-job-artifacts-4](Gen Job Artifacts 4) | 4828297945 | artifacts.zip | archive | 20.0063 |
-| [gitlab-da/playground/artifact-gen-group/gen-job-artifacts-4](Gen Job Artifacts 4) | 4828297945 | metadata.gz | metadata | 0.0001 |
-| [gitlab-da/playground/artifact-gen-group/gen-job-artifacts-4](Gen Job Artifacts 4) | 4828297945 | job.log | trace | 0.0030 |
+| [gitlab-da/playground/artifact-gen-group/gen-job-artifacts-4](https://gitlab.com/gitlab-da/playground/artifact-gen-group/gen-job-artifacts-4) | 4828297946 | artifacts.zip | archive | 50.0154 |
+| [gitlab-da/playground/artifact-gen-group/gen-job-artifacts-4](https://gitlab.com/gitlab-da/playground/artifact-gen-group/gen-job-artifacts-4) | 4828297946 | metadata.gz | metadata | 0.0001 |
+| [gitlab-da/playground/artifact-gen-group/gen-job-artifacts-4](https://gitlab.com/gitlab-da/playground/artifact-gen-group/gen-job-artifacts-4) | 4828297946 | job.log | trace | 0.0030 |
+| [gitlab-da/playground/artifact-gen-group/gen-job-artifacts-4](https://gitlab.com/gitlab-da/playground/artifact-gen-group/gen-job-artifacts-4) | 4828297945 | artifacts.zip | archive | 20.0063 |
+| [gitlab-da/playground/artifact-gen-group/gen-job-artifacts-4](https://gitlab.com/gitlab-da/playground/artifact-gen-group/gen-job-artifacts-4) | 4828297945 | metadata.gz | metadata | 0.0001 |
+| [gitlab-da/playground/artifact-gen-group/gen-job-artifacts-4](https://gitlab.com/gitlab-da/playground/artifact-gen-group/gen-job-artifacts-4) | 4828297945 | job.log | trace | 0.0030 |
 ```
 
 ### Delete job artifacts in bulk
@@ -438,45 +438,46 @@ In the following example, the script loops through job attributes and marks them
 When the collection loops remove the object locks, the script deletes the job artifacts marked for deletion.
 
 ```python
-   for project in projects:
-        project_obj = gl.projects.get(project.id)
+for project in projects:
+    project_obj = gl.projects.get(project.id)
 
-        jobs = project.jobs.list(pagination="keyset", order_by="id", per_page=100, iterator=True)
+    jobs = project.jobs.list(pagination="keyset", order_by="id", per_page=100, iterator=True)
 
-        for job in jobs:
-            artifacts = job.attributes['artifacts']
-            if not artifacts:
-                continue
+    for job in jobs:
+        artifacts = job.attributes['artifacts']
+        if not artifacts:
+            continue
 
-            # Advanced filtering: Age and Size
-            # Example: 90 days, 10 MB threshold (TODO: Make this configurable)
-            threshold_age = 90 * 24 * 60 * 60
-            threshold_size = 10 * 1024 * 1024
+        # Advanced filtering: Age and Size
+        # Example: 90 days, 10 MB threshold (TODO: Make this configurable)
+        threshold_age = 90 * 24 * 60 * 60
+        threshold_size = 10 * 1024 * 1024
 
-            # job age, need to parse API format: 2023-08-08T22:41:08.270Z
-            created_at = datetime.datetime.strptime(job.created_at, '%Y-%m-%dT%H:%M:%S.%fZ')
-            now = datetime.datetime.now()
-            age = (now - created_at).total_seconds()
-            # Shorter: Use a function
-            # age = calculate_age(job.created_at)
+        # job age, need to parse API format: 2023-08-08T22:41:08.270Z
+        created_at = datetime.datetime.strptime(job.created_at, '%Y-%m-%dT%H:%M:%S.%fZ')
+        now = datetime.datetime.now()
+        age = (now - created_at).total_seconds()
+        # Shorter: Use a function
+        # age = calculate_age(job.created_at)
 
-            for a in artifacts:
-                # Analysis collection code removed for readability
+        for a in artifacts:
+            # Analysis collection code removed for readability
 
-                # Advanced filtering: match job artifacts age and size against thresholds
-                if (float(age) > float(threshold_age)) or (float(a['size']) > float(threshold_size)):
-                    # mark job for deletion (cannot delete inside the loop)
+            # Advanced filtering: match job artifacts age and size against thresholds
+            if (float(age) > float(threshold_age)) or (float(a['size']) > float(threshold_size)):
+                # mark job for deletion (cannot delete inside the loop)
+                if job not in jobs_marked_delete_artifacts:
                     jobs_marked_delete_artifacts.append(job)
 
-    print("\nDone collecting data.")
+print("\nDone collecting data.")
 
-    # Advanced filtering: Delete all job artifacts marked to being deleted.
-    for job in jobs_marked_delete_artifacts:
-        # delete the artifact
-        print("DEBUG", job)
-        job.delete_artifacts()
+# Advanced filtering: Delete all job artifacts marked to being deleted.
+for job in jobs_marked_delete_artifacts:
+    # delete the artifact
+    print("DEBUG", job)
+    job.delete_artifacts()
 
-    # Print collection summary (removed for readability)
+# Print collection summary (removed for readability)
 ```
 
 ### Delete all job artifacts for a project
@@ -511,7 +512,7 @@ glab api --method DELETE projects/$GL_PROJECT_ID/artifacts
 ### Python
 
 ```python
-        project.artifacts.delete()
+project.artifacts.delete()
 ```
 
 ### Delete job logs
@@ -538,13 +539,13 @@ To avoid this API call from being blocked, set the script to sleep for a short a
 that delete the job artifact:
 
 ```python
-    for job in jobs_marked_delete_artifacts:
-        # delete the artifacts and job log
-        print("DEBUG", job)
-        #job.delete_artifacts()
-        job.erase()
-        # Sleep for 1 second
-        time.sleep(1)
+for job in jobs_marked_delete_artifacts:
+    # delete the artifacts and job log
+    print("DEBUG", job)
+    #job.delete_artifacts()
+    job.erase()
+    # Sleep for 1 second
+    time.sleep(1)
 ```
 
 Support for creating a retention policy for job logs is proposed in [issue 374717](https://gitlab.com/gitlab-org/gitlab/-/issues/374717).
@@ -718,21 +719,21 @@ You can also use the [`python-gitlab` API library](https://python-gitlab.readthe
 the `created_at` attribute to implement a similar algorithm that compares the job artifact age:
 
 ```python
-        # ...
+# ...
 
-        for pipeline in project.pipelines.list(iterator=True):
-            pipeline_obj = project.pipelines.get(pipeline.id)
-            print("DEBUG: {p}".format(p=json.dumps(pipeline_obj.attributes, indent=4)))
+for pipeline in project.pipelines.list(iterator=True):
+    pipeline_obj = project.pipelines.get(pipeline.id)
+    print("DEBUG: {p}".format(p=json.dumps(pipeline_obj.attributes, indent=4)))
 
-            created_at = datetime.datetime.strptime(pipeline.created_at, '%Y-%m-%dT%H:%M:%S.%fZ')
-            now = datetime.datetime.now()
-            age = (now - created_at).total_seconds()
+    created_at = datetime.datetime.strptime(pipeline.created_at, '%Y-%m-%dT%H:%M:%S.%fZ')
+    now = datetime.datetime.now()
+    age = (now - created_at).total_seconds()
 
-            threshold_age = 90 * 24 * 60 * 60
+    threshold_age = 90 * 24 * 60 * 60
 
-            if (float(age) > float(threshold_age)):
-                print("Deleting pipeline", pipeline.id)
-                pipeline_obj.delete()
+    if (float(age) > float(threshold_age)):
+        print("Deleting pipeline", pipeline.id)
+        pipeline_obj.delete()
 ```
 
 ### List expiry settings for job artifacts
@@ -759,50 +760,50 @@ The following process describes how the script searches for the artifact expiry 
 1. If yes, the script parses the sub key `expire_in` and stores the details to print later in a Markdown table summary.
 
 ```python
-    ci_job_artifacts_expiry = {}
+ci_job_artifacts_expiry = {}
 
-    # Loop over projects, fetch .gitlab-ci.yml, run the linter to get the full translated config, and extract the `artifacts:` setting
-    # https://python-gitlab.readthedocs.io/en/stable/gl_objects/ci_lint.html
-    for project in projects:
-            project_obj = gl.projects.get(project.id)
-            project_name = project_obj.name
-            project_web_url = project_obj.web_url
-            try:
-                lint_result = project_obj.ci_lint.get()
-                if lint_result.merged_yaml is None:
-                    continue
+# Loop over projects, fetch .gitlab-ci.yml, run the linter to get the full translated config, and extract the `artifacts:` setting
+# https://python-gitlab.readthedocs.io/en/stable/gl_objects/ci_lint.html
+for project in projects:
+    project_obj = gl.projects.get(project.id)
+    project_name = project_obj.name
+    project_web_url = project_obj.web_url
+    try:
+        lint_result = project_obj.ci_lint.get()
+        if lint_result.merged_yaml is None:
+            continue
 
-                ci_pipeline = yaml.safe_load(lint_result.merged_yaml)
-                #print("Project {p} Config\n{c}\n\n".format(p=project_name, c=json.dumps(ci_pipeline, indent=4)))
+        ci_pipeline = yaml.safe_load(lint_result.merged_yaml)
+        #print("Project {p} Config\n{c}\n\n".format(p=project_name, c=json.dumps(ci_pipeline, indent=4)))
 
-                for k in ci_pipeline:
-                    v = ci_pipeline[k]
-                    # This is a job object with `script` attribute
-                    if isinstance(v, dict) and 'script' in v:
-                        print(".", end="", flush=True) # Get some feedback that it is still looping
-                        artifacts = v['artifacts'] if 'artifacts' in v else {}
+        for k in ci_pipeline:
+            v = ci_pipeline[k]
+            # This is a job object with `script` attribute
+            if isinstance(v, dict) and 'script' in v:
+                print(".", end="", flush=True) # Get some feedback that it is still looping
+                artifacts = v['artifacts'] if 'artifacts' in v else {}
 
-                        print("Project {p} job {j} artifacts {a}".format(p=project_name, j=k, a=json.dumps(artifacts, indent=4)))
+                print("Project {p} job {j} artifacts {a}".format(p=project_name, j=k, a=json.dumps(artifacts, indent=4)))
 
-                        expire_in = None
-                        if 'expire_in' in artifacts:
-                            expire_in = artifacts['expire_in']
+                expire_in = None
+                if 'expire_in' in artifacts:
+                    expire_in = artifacts['expire_in']
 
-                        store_key = project_web_url + '_' + k
-                        ci_job_artifacts_expiry[store_key] = { 'project_web_url': project_web_url,
-                                                        'project_name': project_name,
-                                                        'job_name': k,
-                                                        'artifacts_expiry': expire_in}
+                store_key = project_web_url + '_' + k
+                ci_job_artifacts_expiry[store_key] = { 'project_web_url': project_web_url,
+                                                'project_name': project_name,
+                                                'job_name': k,
+                                                'artifacts_expiry': expire_in}
 
-            except Exception as e:
-                 print(f"Exception searching artifacts on ci_pipelines: {e}".format(e=e))
+    except Exception as e:
+        print(f"Exception searching artifacts on ci_pipelines: {e}")
 
-    if len(ci_job_artifacts_expiry) > 0:
-        print("| Project | Job | Artifact expiry |\n|---------|-----|-----------------|") #Start markdown friendly table
-        for k, details in ci_job_artifacts_expiry.items():
-            if details['job_name'][0] == '.':
-                continue # ignore job templates that start with a '.'
-            print(f'| [{ details["project_name"] }]({details["project_web_url"]}) | { details["job_name"] } | { details["artifacts_expiry"] if details["artifacts_expiry"] is not None else "❌ N/A" } |')
+if len(ci_job_artifacts_expiry) > 0:
+    print("| Project | Job | Artifact expiry |\n|---------|-----|-----------------|") #Start markdown friendly table
+    for k, details in ci_job_artifacts_expiry.items():
+        if details['job_name'][0] == '.':
+            continue # ignore job templates that start with a '.'
+        print(f'| [{ details["project_name"] }]({details["project_web_url"]}) | { details["job_name"] } | { details["artifacts_expiry"] if details["artifacts_expiry"] is not None else "❌ N/A" } |')
 ```
 
 The script generates a Markdown summary table with:
@@ -921,17 +922,21 @@ you can configure:
 The following example uses the [`python-gitlab` API library](https://python-gitlab.readthedocs.io/en/stable/gl_objects/repository_tags.html) to fetch a list of tags, and calls the `delete_in_bulk()` method with filter parameters.
 
 ```python
-        repositories = project.repositories.list(iterator=True, size=True)
-        if len(repositories) > 0:
-            repository = repositories.pop()
-            tags = repository.tags.list()
+repositories = project.repositories.list(get_all=True, size=True)
+if len(repositories) > 0:
+    repository = repositories.pop()
+    tags = repository.tags.list()
 
-            # Cleanup: Keep only the latest tag
-            repository.tags.delete_in_bulk(keep_n=1)
-            # Cleanup: Delete all tags older than 1 month
-            repository.tags.delete_in_bulk(older_than="1m")
-            # Cleanup: Delete all tags matching the regex `v.*`, and keep the latest 2 tags
-            repository.tags.delete_in_bulk(name_regex_delete="v.+", keep_n=2)
+    # Choose one cleanup call. The API allows one bulk delete per repository per hour.
+
+    # Cleanup: Keep only the latest tag
+    repository.tags.delete_in_bulk(keep_n=1)
+
+    # Or: Delete all tags older than 1 month
+    # repository.tags.delete_in_bulk(older_than="1month")
+
+    # Or: Delete all tags matching the regex `v.+`, and keep the latest 2 tags
+    # repository.tags.delete_in_bulk(name_regex_delete="v.+", keep_n=2)
 ```
 
 ### Create a cleanup policy for containers
@@ -1012,14 +1017,14 @@ The following script example uses the `python-gitlab` library to fetch all packa
 and loops over its package files to print the `file_name` and `size` attributes.
 
 ```python
-        packages = project.packages.list(order_by="created_at")
+packages = project.packages.list(order_by="created_at")
 
-        for package in packages:
+for package in packages:
 
-            package_files = package.package_files.list()
-            for package_file in package_files:
-                print("Package name: {p} File name: {f} Size {s}".format(
-                    p=package.name, f=package_file.file_name, s=render_size_mb(package_file.size)))
+    package_files = package.package_files.list()
+    for package_file in package_files:
+        print("Package name: {p} File name: {f} Size {s}".format(
+            p=package.name, f=package_file.file_name, s=render_size_mb(package_file.size)))
 ```
 
 ### Delete packages
@@ -1039,33 +1044,34 @@ to extend the code described in the [list packages and files](#list-packages-and
 The following code example also calculates the package age and deletes the package when the conditions match:
 
 ```python
-        packages = project.packages.list(order_by="created_at")
-        for package in packages:
-            package_size = 0.0
+packages = project.packages.list(order_by="created_at")
+for package in packages:
+    package_size = 0.0
 
-            package_files = package.package_files.list()
-            for package_file in package_files:
-                print("Package name: {p} File name: {f} Size {s}".format(
-                    p=package.name, f=package_file.file_name, s=render_size_mb(package_file.size)))
+    package_files = package.package_files.list()
+    for package_file in package_files:
+        print("Package name: {p} File name: {f} Size {s}".format(
+            p=package.name, f=package_file.file_name, s=render_size_mb(package_file.size)))
 
-                package_size =+ package_file.size
+        package_size += package_file.size
 
-            print("Package size: {s}\n\n".format(s=render_size_mb(package_size)))
+    print("Package size: {s}\n\n".format(s=render_size_mb(package_size)))
 
-            threshold_size = 10 * 1024 * 1024
+    threshold_size = 10 * 1024 * 1024
 
-            if (package_size > float(threshold_size)):
-                print("Package size {s} > threshold {t}, deleting package.".format(
-                    s=render_size_mb(package_size), t=render_size_mb(threshold_size)))
-                package.delete()
+    if (package_size > float(threshold_size)):
+        print("Package size {s} > threshold {t}, deleting package.".format(
+            s=render_size_mb(package_size), t=render_size_mb(threshold_size)))
+        package.delete()
+        continue
 
-            threshold_age = 90 * 24 * 60 * 60
-            package_age = created_at = calculate_age(package.created_at)
+    threshold_age = 90 * 24 * 60 * 60
+    package_age = created_at = calculate_age(package.created_at)
 
-            if (float(package_age > float(threshold_age))):
-                print("Package age {a} > threshold {t}, deleting package.".format(
-                    a=render_age_time(package_age), t=render_age_time(threshold_age)))
-                package.delete()
+    if (float(package_age) > float(threshold_age)):
+        print("Package age {a} > threshold {t}, deleting package.".format(
+            a=render_age_time(package_age), t=render_age_time(threshold_age)))
+        package.delete()
 ```
 
 The code generates the following output that you can use for further analysis:
@@ -1080,8 +1086,8 @@ Package size: 1.0004
 
 Package name: generator File name: 10-nightly.tar.gz Size 10.0018
 Package name: generator File name: 20-nightly.tar.gz Size 20.0033
-Package size: 20.0033
-Package size 20.0033 > threshold 10.0000, deleting package.
+Package size: 30.0051
+Package size 30.0051 > threshold 10.0000, deleting package.
 ```
 
 ### Dependency Proxy

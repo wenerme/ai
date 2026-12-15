@@ -238,7 +238,7 @@ Lists delivery records for a project-owned automation.
 
                   The configured reasoning policy.
 
-                  - `effort: "none" or "minimal" or "low" or 4 more or null`
+                  - `effort: "none" or "minimal" or "low" or 5 more or null`
 
                     The requested reasoning effort, or `null` when the model selects its own default.
 
@@ -255,6 +255,8 @@ Lists delivery records for a project-owned automation.
                     - `"xhigh"`
 
                     - `"max"`
+
+                    - `"persistent"`
 
                   - `summary: "concise" or "detailed" or "auto" or null`
 

@@ -1165,11 +1165,18 @@ Content type: `application/json`
 
     `minItems: 1`, `maxItems: 4`
 
-- `store: optional boolean or null (default: false)`
+- `store: optional boolean or null`
 
-  Whether or not to store the output of this chat completion request for
-  use in our [model distillation](/api/docs/guides/supervised-fine-tuning#distilling-from-a-larger-model) or
-  [evals](/api/docs/guides/evals) products.
+  Whether to store this chat completion for later retrieval,
+  [model distillation](/api/docs/guides/supervised-fine-tuning#distilling-from-a-larger-model),
+  or [evals](/api/docs/guides/evals).
+
+  If you omit `store`, the API uses your project's
+  [API call logging setting](/api/docs/guides/your-data#v1chatcompletions).
+  New organizations start with **Enabled per call**, so omitting `store`
+  has the same effect as setting it to `false`. If logging is enabled by
+  default for your project, omitting `store` has the same effect as setting
+  it to `true`. Set `store` to `false` to opt out for this request.
 
   Supports text and image inputs. Note: image inputs over 8MB will be dropped.
 
@@ -2467,8 +2474,7 @@ data: [DONE]
 
 **delete** `/chat/completions/{completion_id}`
 
-Delete a stored chat completion. Only Chat Completions that have been
-created with the `store` parameter set to `true` can be deleted.
+Delete a stored chat completion.
 
 ### Path Parameters
 
@@ -2516,8 +2522,8 @@ curl -X DELETE https://api.openai.com/v1/chat/completions/chat_abc123 \
 
 **get** `/chat/completions`
 
-List stored Chat Completions. Only Chat Completions that have been stored
-with the `store` parameter set to `true` will be returned.
+List chat completions stored with `store: true` or by default through
+your project's [API call logging setting](/api/docs/guides/your-data#v1chatcompletions).
 
 ### Query Parameters
 
@@ -3133,8 +3139,8 @@ curl https://api.openai.com/v1/chat/completions \
 
 **get** `/chat/completions/{completion_id}`
 
-Get a stored chat completion. Only Chat Completions that have been created
-with the `store` parameter set to `true` will be returned.
+Get a chat completion stored with `store: true` or by default through
+your project's [API call logging setting](/api/docs/guides/your-data#v1chatcompletions).
 
 ### Path Parameters
 
@@ -3702,9 +3708,8 @@ curl https://api.openai.com/v1/chat/completions/chatcmpl-abc123 \
 
 **post** `/chat/completions/{completion_id}`
 
-Modify a stored chat completion. Only Chat Completions that have been
-created with the `store` parameter set to `true` can be modified. Currently,
-the only supported modification is to update the `metadata` field.
+Update the `metadata` field of a stored chat completion. This is the only
+field you can modify.
 
 ### Path Parameters
 
@@ -7562,9 +7567,7 @@ curl -X POST https://api.openai.com/v1/chat/completions/chat_abc123 \
 
 **get** `/chat/completions/{completion_id}/messages`
 
-Get the messages in a stored chat completion. Only Chat Completions that
-have been created with the `store` parameter set to `true` will be
-returned.
+Get the messages in a stored chat completion.
 
 ### Path Parameters
 

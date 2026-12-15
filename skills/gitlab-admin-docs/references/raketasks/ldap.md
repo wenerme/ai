@@ -238,5 +238,5 @@ echo -e "main:\n  password: '123'" | sudo RAILS_ENV=production -u git -H bundle 
   It can also be used as a receiving application for secrets out of Google Cloud:
 
   ```shell
-  gcloud secrets versions access latest --secret="my-test-secret" > $1 | sudo gitlab-rake gitlab:ldap:secret:write
+  gcloud secrets versions access latest --secret="my-test-secret" | sudo gitlab-rake gitlab:ldap:secret:write
   ```

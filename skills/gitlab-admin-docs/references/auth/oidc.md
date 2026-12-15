@@ -1,5 +1,7 @@
 # Use OpenID Connect as an authentication provider
 
+Configure OpenID Connect as an OmniAuth provider for GitLab Self-Managed, including Google, Microsoft Entra ID, Keycloak, and step-up authentication.
+
 - Tier: Free, Premium, Ultimate
 - Offering: GitLab Self-Managed
 

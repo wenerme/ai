@@ -21,10 +21,10 @@ You can check how many users have unmigrated password hashes:
 
 ```shell
 # omnibus-gitlab
-sudo gitlab-rake gitlab:password:check_hashes:[true]
+sudo gitlab-rake 'gitlab:password:check_hashes[true]'
 
 # installation from source
-bundle exec rake gitlab:password:check_hashes:[true] RAILS_ENV=production
+bundle exec rake 'gitlab:password:check_hashes[true]' RAILS_ENV=production
 ```
 
 > [!note]

@@ -58,6 +58,7 @@ GitLab parses a subset of JUnit XML elements and attributes to display test resu
 
 The following elements and attributes are not parsed:
 
+- Text directly inside `testsuites` and `testsuite` elements
 - `testsuite` attributes (tests, failures, errors, timestamp)
 - `testcase` attributes (assertions, line, status)
 - `properties` elements

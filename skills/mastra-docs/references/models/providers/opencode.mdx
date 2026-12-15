@@ -5,7 +5,7 @@ description: "Browse OpenCode model IDs, capabilities, context windows, and pric
 
 # [OpenCode logo]OpenCode
 
-Access 154 OpenCode models through Mastra's model router. Authentication is handled automatically using the `OPENCODE_API_KEY` environment variable.
+Access 155 OpenCode models through Mastra's model router. Authentication is handled automatically using the `OPENCODE_API_KEY` environment variable.
 
 Learn more in the [OpenCode documentation](https://opencode.ai/v2/docs/console/models/).
 
@@ -254,6 +254,18 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 384000,
     "inputCost": 0.12,
     "outputCost": 0.48
+  },
+  {
+    "model": "opencode/deepseek-v4.1-flash-fast",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1000000,
+    "maxOutput": 384000,
+    "inputCost": 0.6,
+    "outputCost": 2.4
   },
   {
     "model": "opencode/deepseek-v4.1-flash-free",

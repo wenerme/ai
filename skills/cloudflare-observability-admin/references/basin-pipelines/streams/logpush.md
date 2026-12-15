@@ -23,14 +23,7 @@ Basin Pipelines is available as a native Logpush destination. When you configure
 
 ## Supported datasets
 
-The Basin Pipelines destination supports the following Logpush datasets:
-
-| Scope | Datasets |
-| --- | --- |
-| Zone | `http_requests`, `firewall_events`, `dns_logs` |
-| Account | `workers_trace_events` |
-
-For the full list of fields available in each dataset, refer to [Datasets](https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/).
+The Basin Pipelines destination supports all Logpush datasets. For the full list of datasets and the fields available in each, refer to [Datasets](https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/).
 
 ## Get started
 
@@ -45,5 +38,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/basin-pipelines/streams/logpush/#page","headline":"Logpush as a source","description":"Use Cloudflare Logpush to send logs from Cloudflare products to a Basin Pipelines stream.","url":"https://developers.cloudflare.com/basin-pipelines/streams/logpush/","inLanguage":"en","image":"https://developers.cloudflare.com/basin-pipelines/streams/logpush/og.png?v=2804eca69c482ac3","dateModified":"2026-10-01","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/basin-pipelines/streams/logpush/#page","headline":"Logpush as a source","description":"Use Cloudflare Logpush to send logs from Cloudflare products to a Basin Pipelines stream.","url":"https://developers.cloudflare.com/basin-pipelines/streams/logpush/","inLanguage":"en","image":"https://developers.cloudflare.com/basin-pipelines/streams/logpush/og.png?v=2804eca69c482ac3","dateModified":"2026-12-14","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

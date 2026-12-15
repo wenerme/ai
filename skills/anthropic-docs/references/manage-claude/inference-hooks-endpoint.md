@@ -915,7 +915,7 @@ Enforcement adds your AI security server’s round trip to the latency of every 
 
 ### Source IP addresses
 
-Requests to your AI security server originate from `160.79.106.0/24`, part of Anthropic’s published [outbound IP ranges](https://platform.claude.com/docs/en/api/ip-addresses). Allowlist that block, not the inbound ranges on the same page, which don’t cover it. Allowlisting narrows your server’s exposure, but it is not a substitute for signature verification: the block carries Anthropic egress traffic beyond Inference hooks.
+Requests to your AI security server originate from `160.79.104.0/21` or `153.61.216.0/21`, part of Anthropic’s published [outbound IP ranges](https://platform.claude.com/docs/en/api/ip-addresses#outbound-ip-addresses). Allowlist those blocks, not the inbound ranges on the same page, which don’t cover all of them. Allowlisting narrows your server’s exposure, but it is not a substitute for signature verification: the blocks carry Anthropic egress traffic beyond Inference hooks.
 
 ## Forward compatibility
 

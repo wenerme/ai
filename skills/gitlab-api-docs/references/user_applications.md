@@ -198,7 +198,7 @@ Declaring granular scopes records which fine-grained permissions the application
 
 Each group and project in a `selected_memberships` scope must be one that the authenticated user can access.
 
-When the set changes, GitLab revokes each user's authorization of the application and the tokens issued with it. Each user must authorize the application again.
+When an application that already declared a set gets a different one, GitLab revokes the consent that users gave to the application, together with their access tokens and authorization codes. The revocation runs in the background after GitLab responds to the request. Users must authorize the application again to accept the new set.
 
 To remove every granular scope from an application that has no other scope, set `scopes` in the same request.
 

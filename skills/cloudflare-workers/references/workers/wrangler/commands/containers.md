@@ -474,6 +474,7 @@ cf containers ssh <id> [--stdio] [-- <command...>]
 
   ID of the container instance
 - `[SSH-COMMAND]` `string` Command and arguments to run in the container
+- `--tty` `boolean` Allocate a pseudo-terminal. By default, one is allocated when stdin and stdout are terminals
 - `--stdio` `boolean` Proxy SSH traffic over stdin/stdout
 - `--dry-run` `boolean` default: false
 

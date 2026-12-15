@@ -10,9 +10,9 @@ Rate limits regulate the number of requests you can make to the Gemini API
 within a given timeframe. These limits help maintain fair usage, protect against
 abuse, and help maintain system performance for all users.
 
-{% button href="https://aistudio.google.com/rate-limit?timeRange=last-28-days" variant="primary" %}View your active rate limits in AI Studio{% /button %}
+[View your active rate limits in AI Studio](https://aistudio.google.com/rate-limit?timeRange=last-28-days)
 
-## How rate limits work  {% id="how-rate-limits-work" %}
+## How rate limits work {#how-rate-limits-work}
 
 Rate limits are usually measured across three dimensions:
 
@@ -39,7 +39,7 @@ with Google Search on Gemini 3 and newer models is subject to a default limit of
 
 Rate limits are more restricted for experimental and preview models.
 
-### Spend-based rate limits  {% id="spend-rate-limits" %}
+### Spend-based rate limits {#spend-rate-limits}
 
 In addition to requests per minute (RPM) and tokens per minute (TPM) limits, the
 Gemini API enforces spend-based rate limits to protect against unexpected
@@ -73,7 +73,7 @@ error. To resolve this:
 * If you consistently hit this limit during normal usage,
   [request a rate limit increase](/docs/rate-limits#request-rate-limit-increase).
 
-## Usage tiers  {% id="usage-tiers" %}
+## Usage tiers {#usage-tiers}
 
 Rate limits are tied to your billing account's usage tier. As you meet the
 qualification criteria, your account upgrades automatically to a higher tier
@@ -102,350 +102,966 @@ other factors identified during the review process.
 This system helps maintain the security and integrity of the Gemini API platform
 for all users.
 
-## Gemini API rate limits  {% id="current-rate-limits" %}
+## Gemini API rate limits {#current-rate-limits}
 
 Rate limits depend on a variety of factors (such as your usage tier) and can be
 viewed in Google AI Studio. As your tier and account status change over time,
 your rate limits will automatically update.
 
-{% button href="https://aistudio.google.com/rate-limit?timeRange=last-28-days" variant="primary" %}View your active rate limits in AI Studio{% /button %}
+[View your active rate limits in AI Studio](https://aistudio.google.com/rate-limit?timeRange=last-28-days)
 
 Specified rate limits are not guaranteed and actual capacity may vary.
 
-### Gemini Transcribe 1 rate limits  {% id="gemini-transcribe-1" %}
+### Gemini Transcribe 1 rate limits {#gemini-transcribe-1}
 
 The following standard interactive rate limits apply to
 [`gemini-transcribe-1`](/docs/models/gemini-transcribe-1) on the
 [Interactions API](/docs/transcribe) and
 [`generateContent`](/docs/transcribe?generate-content=true) API:
 
-{% table %}
-  * Usage tier
-  * Requests per minute (RPM)
-  * Tokens per minute (TPM)
-  * Requests per day (RPD)
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Usage tier
 
-  * Free
-  * 30
-  * 100,000
-  * 300
+</th>
+<th>
 
-  ---
+Requests per minute (RPM)
 
-  * Tier 1
-  * 150
-  * 1,000,000
-  * 1,500
+</th>
+<th>
 
-  ---
+Tokens per minute (TPM)
 
-  * Tier 2
-  * 1,000
-  * 2,000,000
-  * Unlimited
+</th>
+<th>
 
-  ---
+Requests per day (RPD)
 
-  * Tier 3
-  * 4,000
-  * 5,000,000
-  * Unlimited
-{% /table %}
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Free
+
+</th>
+<th>
+
+30
+
+</th>
+<th>
+
+100,000
+
+</th>
+<th>
+
+300
+
+</th>
+</tr>
+<tr>
+<td>
+
+Tier 1
+
+</td>
+<td>
+
+150
+
+</td>
+<td>
+
+1,000,000
+
+</td>
+<td>
+
+1,500
+
+</td>
+</tr>
+<tr>
+<td>
+
+Tier 2
+
+</td>
+<td>
+
+1,000
+
+</td>
+<td>
+
+2,000,000
+
+</td>
+<td>
+
+Unlimited
+
+</td>
+</tr>
+<tr>
+<td>
+
+Tier 3
+
+</td>
+<td>
+
+4,000
+
+</td>
+<td>
+
+5,000,000
+
+</td>
+<td>
+
+Unlimited
+
+</td>
+</tr>
+</tbody>
+</table>
 
 Gemini Transcribe 1 doesn't support the [Batch API](/docs/batch-api),
 [Flex inference](/docs/flex-inference), or
 [Priority inference](/docs/priority-inference).
 
-### Gemini Transcribe Live 1 rate limits  {% id="gemini-transcribe-live-1" %}
+### Gemini Transcribe Live 1 rate limits {#gemini-transcribe-live-1}
 
 The following standard interactive rate limits apply to
 [`gemini-transcribe-live-1`](/docs/models/gemini-transcribe-live-1) on the
 [Gemini Live API](/docs/live-api/live-transcribe):
 
-{% table %}
-  * Usage tier
-  * Requests per minute (RPM)
-  * Tokens per minute (TPM)
-  * Requests per day (RPD)
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Usage tier
 
-  * Free
-  * Not set
-  * 50,000
-  * Not set
+</th>
+<th>
 
-  ---
+Requests per minute (RPM)
 
-  * Tier 1
-  * Not set
-  * 200,000
-  * Not set
+</th>
+<th>
 
-  ---
+Tokens per minute (TPM)
 
-  * Tier 2
-  * Not set
-  * 1,000,000
-  * Not set
+</th>
+<th>
 
-  ---
+Requests per day (RPD)
 
-  * Tier 3
-  * Not set
-  * 2,000,000
-  * Not set
-{% /table %}
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-### Gemini Nano Banana 3 rate limits  {% id="gemini-nano-banana-3" %}
+Free
+
+</th>
+<th>
+
+Not set
+
+</th>
+<th>
+
+50,000
+
+</th>
+<th>
+
+Not set
+
+</th>
+</tr>
+<tr>
+<td>
+
+Tier 1
+
+</td>
+<td>
+
+Not set
+
+</td>
+<td>
+
+200,000
+
+</td>
+<td>
+
+Not set
+
+</td>
+</tr>
+<tr>
+<td>
+
+Tier 2
+
+</td>
+<td>
+
+Not set
+
+</td>
+<td>
+
+1,000,000
+
+</td>
+<td>
+
+Not set
+
+</td>
+</tr>
+<tr>
+<td>
+
+Tier 3
+
+</td>
+<td>
+
+Not set
+
+</td>
+<td>
+
+2,000,000
+
+</td>
+<td>
+
+Not set
+
+</td>
+</tr>
+</tbody>
+</table>
+
+### Gemini Nano Banana 3 rate limits {#gemini-nano-banana-3}
 
 The following standard interactive rate limits apply to
 [`gemini-nano-banana-3`](/docs/models/gemini-nano-banana-3):
 
-{% table %}
-  * Usage tier
-  * Requests per minute (RPM)
-  * Tokens per minute (TPM)
-  * Requests per day (RPD)
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Usage tier
 
-  * Free
-  * Not supported
-  * Not supported
-  * Not supported
+</th>
+<th>
 
-  ---
+Requests per minute (RPM)
 
-  * Tier 1
-  * 100
-  * 500,000
-  * 1,000
+</th>
+<th>
 
-  ---
+Tokens per minute (TPM)
 
-  * Tier 2
-  * 1,000
-  * 1,000,000
-  * 15,000
+</th>
+<th>
 
-  ---
+Requests per day (RPD)
 
-  * Tier 3
-  * 5,000
-  * 10,000,000
-  * Unlimited
-{% /table %}
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-### Gemini 4 Live rate limits  {% id="gemini-4-live" %}
+Free
+
+</th>
+<th>
+
+Not supported
+
+</th>
+<th>
+
+Not supported
+
+</th>
+<th>
+
+Not supported
+
+</th>
+</tr>
+<tr>
+<td>
+
+Tier 1
+
+</td>
+<td>
+
+100
+
+</td>
+<td>
+
+500,000
+
+</td>
+<td>
+
+1,000
+
+</td>
+</tr>
+<tr>
+<td>
+
+Tier 2
+
+</td>
+<td>
+
+1,000
+
+</td>
+<td>
+
+1,000,000
+
+</td>
+<td>
+
+15,000
+
+</td>
+</tr>
+<tr>
+<td>
+
+Tier 3
+
+</td>
+<td>
+
+5,000
+
+</td>
+<td>
+
+10,000,000
+
+</td>
+<td>
+
+Unlimited
+
+</td>
+</tr>
+</tbody>
+</table>
+
+### Gemini 4 Live rate limits {#gemini-4-live}
 
 The following standard interactive rate limits apply to
 [`gemini-4-live`](/docs/models/gemini-4-live) on the
 [Gemini Live API](/docs/live-api):
 
-{% table %}
-  * Usage tier
-  * Requests per minute (RPM)
-  * Tokens per minute (TPM)
-  * Requests per day (RPD)
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Usage tier
 
-  * Free
-  * Not set
-  * 65,000
-  * Not set
+</th>
+<th>
 
-  ---
+Requests per minute (RPM)
 
-  * Tier 1
-  * Not set
-  * 250,000
-  * Not set
+</th>
+<th>
 
-  ---
+Tokens per minute (TPM)
 
-  * Tier 2
-  * Not set
-  * 600,000
-  * Not set
+</th>
+<th>
 
-  ---
+Requests per day (RPD)
 
-  * Tier 3
-  * Not set
-  * 15,000,000
-  * Not set
-{% /table %}
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-### Gemini 4 Live Translate rate limits  {% id="gemini-4-live-translate" %}
+Free
+
+</th>
+<th>
+
+Not set
+
+</th>
+<th>
+
+65,000
+
+</th>
+<th>
+
+Not set
+
+</th>
+</tr>
+<tr>
+<td>
+
+Tier 1
+
+</td>
+<td>
+
+Not set
+
+</td>
+<td>
+
+250,000
+
+</td>
+<td>
+
+Not set
+
+</td>
+</tr>
+<tr>
+<td>
+
+Tier 2
+
+</td>
+<td>
+
+Not set
+
+</td>
+<td>
+
+600,000
+
+</td>
+<td>
+
+Not set
+
+</td>
+</tr>
+<tr>
+<td>
+
+Tier 3
+
+</td>
+<td>
+
+Not set
+
+</td>
+<td>
+
+15,000,000
+
+</td>
+<td>
+
+Not set
+
+</td>
+</tr>
+</tbody>
+</table>
+
+### Gemini 4 Live Translate rate limits {#gemini-4-live-translate}
 
 The following standard interactive rate limits apply to
 [`gemini-4-live-translate`](/docs/models/gemini-4-live-translate) on the
 [Gemini Live API](/docs/live-api/live-translate):
 
-{% table %}
-  * Usage tier
-  * Requests per minute (RPM)
-  * Tokens per minute (TPM)
-  * Requests per day (RPD)
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Usage tier
 
-  * Free
-  * Not set
-  * 20,000
-  * Not set
+</th>
+<th>
 
-  ---
+Requests per minute (RPM)
 
-  * Tier 1
-  * Not set
-  * 100,000
-  * Not set
+</th>
+<th>
 
-  ---
+Tokens per minute (TPM)
 
-  * Tier 2
-  * Not set
-  * 1,000,000
-  * Not set
+</th>
+<th>
 
-  ---
+Requests per day (RPD)
 
-  * Tier 3
-  * Not set
-  * 5,000,000
-  * Not set
-{% /table %}
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-### Gemini Omni Flash rate limits  {% id="gemini-omni-flash-rate-limits" %}
+Free
+
+</th>
+<th>
+
+Not set
+
+</th>
+<th>
+
+20,000
+
+</th>
+<th>
+
+Not set
+
+</th>
+</tr>
+<tr>
+<td>
+
+Tier 1
+
+</td>
+<td>
+
+Not set
+
+</td>
+<td>
+
+100,000
+
+</td>
+<td>
+
+Not set
+
+</td>
+</tr>
+<tr>
+<td>
+
+Tier 2
+
+</td>
+<td>
+
+Not set
+
+</td>
+<td>
+
+1,000,000
+
+</td>
+<td>
+
+Not set
+
+</td>
+</tr>
+<tr>
+<td>
+
+Tier 3
+
+</td>
+<td>
+
+Not set
+
+</td>
+<td>
+
+5,000,000
+
+</td>
+<td>
+
+Not set
+
+</td>
+</tr>
+</tbody>
+</table>
+
+### Gemini Omni Flash rate limits {#gemini-omni-flash-rate-limits}
 
 The following standard interactive rate limits apply to
 [`gemini-omni-1.2-flash`](/docs/models/gemini-omni-flash):
 
-{% table %}
-  * Usage tier
-  * Requests per minute (RPM)
-  * Requests per day (RPD)
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Usage tier
 
-  * Free
-  * Not supported
-  * Not supported
+</th>
+<th>
 
-  ---
+Requests per minute (RPM)
 
-  * Tier 1
-  * 8
-  * 40
+</th>
+<th>
 
-  ---
+Requests per day (RPD)
 
-  * Tier 2
-  * 16
-  * 200
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+Free
 
-  * Tier 3
-  * 40
-  * 2,000
-{% /table %}
+</th>
+<th>
 
-### Genie 4 rate limits  {% id="genie-4" %}
+Not supported
+
+</th>
+<th>
+
+Not supported
+
+</th>
+</tr>
+<tr>
+<td>
+
+Tier 1
+
+</td>
+<td>
+
+8
+
+</td>
+<td>
+
+40
+
+</td>
+</tr>
+<tr>
+<td>
+
+Tier 2
+
+</td>
+<td>
+
+16
+
+</td>
+<td>
+
+200
+
+</td>
+</tr>
+<tr>
+<td>
+
+Tier 3
+
+</td>
+<td>
+
+40
+
+</td>
+<td>
+
+2,000
+
+</td>
+</tr>
+</tbody>
+</table>
+
+### Genie 4 rate limits {#genie-4}
 
 The following concurrent session and daily request limits apply to
 [`genie-4`](/docs/models/genie-4) on the [Interactions API](/docs/genie):
 
-{% table %}
-  * Usage tier
-  * Concurrent active sessions
-  * Requests per day (RPD)
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Usage tier
 
-  * Free
-  * Not supported
-  * Not supported
+</th>
+<th>
 
-  ---
+Concurrent active sessions
 
-  * Tier 1
-  * 2
-  * 50
+</th>
+<th>
 
-  ---
+Requests per day (RPD)
 
-  * Tier 2
-  * 5
-  * 250
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+Free
 
-  * Tier 3
-  * 10
-  * 1,000
-{% /table %}
+</th>
+<th>
+
+Not supported
+
+</th>
+<th>
+
+Not supported
+
+</th>
+</tr>
+<tr>
+<td>
+
+Tier 1
+
+</td>
+<td>
+
+2
+
+</td>
+<td>
+
+50
+
+</td>
+</tr>
+<tr>
+<td>
+
+Tier 2
+
+</td>
+<td>
+
+5
+
+</td>
+<td>
+
+250
+
+</td>
+</tr>
+<tr>
+<td>
+
+Tier 3
+
+</td>
+<td>
+
+10
+
+</td>
+<td>
+
+1,000
+
+</td>
+</tr>
+</tbody>
+</table>
 
 Real-time in-session control messages (`user_action` and mid-session `input`
 events) do not consume separate RPM or RPD quota. Genie 4 doesn't support the
 [Batch API](/docs/batch-api), [Flex inference](/docs/flex-inference), or
 [Priority inference](/docs/priority-inference).
 
-### Gemini Decision 1 rate limits  {% id="gemini-decision" %}
+### Gemini Decision 1 rate limits {#gemini-decision}
 
 The following standard interactive rate limits apply to
 [Gemini Decision 1](/docs/models/gemini-decision-1) on the
 [Decisions API](/docs/decisions-api):
 
-{% table %}
-  * Usage tier
-  * Requests per minute (RPM)
-  * Tokens per minute (TPM)
-  * Requests per day (RPD)
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Usage tier
 
-  * Free
-  * 200
-  * 50,000
-  * 10,000
+</th>
+<th>
 
-  ---
+Requests per minute (RPM)
 
-  * Tier 1
-  * 4,500
-  * 3,000,000
-  * 150,000
+</th>
+<th>
 
-  ---
+Tokens per minute (TPM)
 
-  * Tier 2
-  * 15,000
-  * 12,000,000
-  * Unlimited
+</th>
+<th>
 
-  ---
+Requests per day (RPD)
 
-  * Tier 3
-  * 90,000
-  * 60,000,000
-  * Unlimited
-{% /table %}
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Free
+
+</th>
+<th>
+
+200
+
+</th>
+<th>
+
+50,000
+
+</th>
+<th>
+
+10,000
+
+</th>
+</tr>
+<tr>
+<td>
+
+Tier 1
+
+</td>
+<td>
+
+4,500
+
+</td>
+<td>
+
+3,000,000
+
+</td>
+<td>
+
+150,000
+
+</td>
+</tr>
+<tr>
+<td>
+
+Tier 2
+
+</td>
+<td>
+
+15,000
+
+</td>
+<td>
+
+12,000,000
+
+</td>
+<td>
+
+Unlimited
+
+</td>
+</tr>
+<tr>
+<td>
+
+Tier 3
+
+</td>
+<td>
+
+90,000
+
+</td>
+<td>
+
+60,000,000
+
+</td>
+<td>
+
+Unlimited
+
+</td>
+</tr>
+</tbody>
+</table>
 
 Gemini Decision 1 doesn't support the [Batch API](/docs/batch-api).
 
-## Priority inference rate limits  {% id="priority" %}
+## Priority inference rate limits {#priority}
 
 [Priority](/docs/priority-inference) consumption holds its own rate
 limits even though consumption is counted towards overall interactive traffic
 rate limits. **Default rate limits are: 0.3x the [standard rate limit](https://aistudio.google.com/rate-limit) for each model and tier**
 
-## Batch API rate limits  {% id="batch-api" %}
+## Batch API rate limits {#batch-api}
 
 [Batch API](/docs/batch-api) requests are subject to their own rate
 limits, separate from the non-batch API calls.
@@ -457,379 +1073,898 @@ limits, separate from the non-batch API calls.
   maximum number of tokens that can be enqueued for batch processing across
   all your active batch jobs for a given model.
 
-{% tabs %}
-  {% tab title="Tier 1" %}
-  {% table %}
-  * Model
-  * Batch enqueued tokens
+Tier 1
 
-  ---
+<table>
+<thead>
+<tr>
+<th>
 
-  * Gemini 4 Carbon
-  * 5,000,000
+Model
 
-  ---
+</th>
+<th>
 
-  * Gemini 4 Argon
-  * 5,000,000
+Batch enqueued tokens
 
-  ---
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  * Gemini 4 Neon
-  * 5,000,000
+Gemini 4 Carbon
 
-  ---
+</th>
+<th>
 
-  * Gemini 4 Hydrogen
-  * 3,000,000
+5,000,000
 
-  ---
+</th>
+</tr>
+<tr>
+<td>
 
-  * Gemini 3.1 Pro Preview
-  * 5,000,000
+Gemini 4 Argon
 
-  ---
+</td>
+<td>
 
-  * Gemini 3.8 Flash
-  * 3,000,000
+5,000,000
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Gemini 3.6 Flash
-  * 3,000,000
+Gemini 4 Neon
 
-  ---
+</td>
+<td>
 
-  * Gemini 3.5 Flash-Lite
-  * 10,000,000
+5,000,000
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Gemini 3.1 Flash Lite
-  * 10,000,000
+Gemini 4 Hydrogen
 
-  ---
+</td>
+<td>
 
-  * Gemini 3.1 Flash Lite Preview
-  * 10,000,000
+3,000,000
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Gemini 2.5 Pro TTS
-  * 25,000
+Gemini 3.1 Pro Preview
 
-  ---
+</td>
+<td>
 
-  * Gemini 2.5 Flash Image Preview
-  * 3,000,000
+5,000,000
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Gemini 2.5 Flash TTS
-  * 100,000
+Gemini 3.8 Flash
 
-  ---
+</td>
+<td>
 
-  * Gemini 2.5 Flash Lite
-  * 10,000,000
+3,000,000
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Gemini 2.5 Flash Lite Preview
-  * 10,000,000
+Gemini 3.6 Flash
 
-  ---
+</td>
+<td>
 
-  * Gemini 2.0 Flash
-  * 10,000,000
+3,000,000
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Gemini 2.0 Flash Image
-  * 3,000,000
+Gemini 3.5 Flash-Lite
 
-  ---
+</td>
+<td>
 
-  * Gemini 2.0 Flash Lite
-  * 10,000,000
+10,000,000
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Gemini Nano Banana 3 🍌
-  * 2,000,000
+Gemini 3.1 Flash Lite
 
-  ---
+</td>
+<td>
 
-  * Gemini 3.1 Flash Image Preview 🍌
-  * 1,000,000
+10,000,000
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Gemini 3.1 Flash Lite Image 🍌
-  * 2,000,000
+Gemini 3.1 Flash Lite Preview
 
-  ---
+</td>
+<td>
 
-  * Gemini 3 Pro Image Preview 🍌
-  * 2,000,000
+10,000,000
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Gemini Embedding
-  * 500,000
-  {% /table %}
+Gemini 2.5 Pro TTS
 
-  {% /tab %}
+</td>
+<td>
 
-  {% tab title="Tier 2" %}
-  {% table %}
-  * Model
-  * Batch enqueued tokens
+25,000
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Gemini 4 Carbon
-  * 500,000,000
+Gemini 2.5 Flash Image Preview
 
-  ---
+</td>
+<td>
 
-  * Gemini 4 Argon
-  * 500,000,000
+3,000,000
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Gemini 4 Neon
-  * 500,000,000
+Gemini 2.5 Flash TTS
 
-  ---
+</td>
+<td>
 
-  * Gemini 4 Hydrogen
-  * 400,000,000
+100,000
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Gemini 3.1 Pro Preview
-  * 500,000,000
+Gemini 2.5 Flash Lite
 
-  ---
+</td>
+<td>
 
-  * Gemini 3.5 Flash-Lite
-  * 500,000,000
+10,000,000
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Gemini 3.1 Flash Lite
-  * 500,000,000
+Gemini 2.5 Flash Lite Preview
 
-  ---
+</td>
+<td>
 
-  * Gemini 3.1 Flash Lite Preview
-  * 500,000,000
+10,000,000
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Gemini 3.8 Flash
-  * 400,000,000
+Gemini 2.0 Flash
 
-  ---
+</td>
+<td>
 
-  * Gemini 3.6 Flash
-  * 400,000,000
+10,000,000
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Gemini 2.5 Pro TTS
-  * 100,000
+Gemini 2.0 Flash Image
 
-  ---
+</td>
+<td>
 
-  * Gemini 2.5 Flash Image Preview
-  * 400,000,000
+3,000,000
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Gemini 2.5 Flash TTS
-  * 100,000
+Gemini 2.0 Flash Lite
 
-  ---
+</td>
+<td>
 
-  * Gemini 2.5 Flash Lite
-  * 500,000,000
+10,000,000
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Gemini 2.5 Flash Lite Preview
-  * 500,000,000
+Gemini Nano Banana 3 🍌
 
-  ---
+</td>
+<td>
 
-  * Gemini 2.0 Flash
-  * 1,000,000,000
+2,000,000
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Gemini 2.0 Flash Image
-  * 400,000,000
+Gemini 3.1 Flash Image Preview 🍌
 
-  ---
+</td>
+<td>
 
-  * Gemini 2.0 Flash Lite
-  * 1,000,000,000
+1,000,000
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Gemini Nano Banana 3 🍌
-  * 400,000,000
+Gemini 3.1 Flash Lite Image 🍌
 
-  ---
+</td>
+<td>
 
-  * Gemini 3.1 Flash Image Preview 🍌
-  * 250,000,000
+2,000,000
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Gemini 3.1 Flash Lite Image 🍌
-  * 270,000,000
+Gemini 3 Pro Image Preview 🍌
 
-  ---
+</td>
+<td>
 
-  * Gemini 3 Pro Image Preview 🍌
-  * 270,000,000
+2,000,000
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Gemini Embedding
-  * 5,000,000
-  {% /table %}
+Gemini Embedding
 
-  {% /tab %}
+</td>
+<td>
 
-  {% tab title="Tier 3" %}
-  {% table %}
-  * Model
-  * Batch enqueued tokens
+500,000
 
-  ---
+</td>
+</tr>
+</tbody>
+</table>
 
-  * Gemini 4 Carbon
-  * 1,000,000,000
+Tier 2
 
-  ---
+<table>
+<thead>
+<tr>
+<th>
 
-  * Gemini 4 Argon
-  * 1,000,000,000
+Model
 
-  ---
+</th>
+<th>
 
-  * Gemini 4 Neon
-  * 1,000,000,000
+Batch enqueued tokens
 
-  ---
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  * Gemini 4 Hydrogen
-  * 1,000,000,000
+Gemini 4 Carbon
 
-  ---
+</th>
+<th>
 
-  * Gemini 3.1 Pro Preview
-  * 1,000,000,000
+500,000,000
 
-  ---
+</th>
+</tr>
+<tr>
+<td>
 
-  * Gemini 3.5 Flash-Lite
-  * 1,000,000,000
+Gemini 4 Argon
 
-  ---
+</td>
+<td>
 
-  * Gemini 3.1 Flash Lite
-  * 1,000,000,000
+500,000,000
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Gemini 3.1 Flash Lite Preview
-  * 1,000,000,000
+Gemini 4 Neon
 
-  ---
+</td>
+<td>
 
-  * Gemini 3.8 Flash
-  * 1,000,000,000
+500,000,000
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Gemini 3.6 Flash
-  * 1,000,000,000
+Gemini 4 Hydrogen
 
-  ---
+</td>
+<td>
 
-  * Gemini 2.5 Pro TTS
-  * 1,000,000
+400,000,000
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Gemini 2.5 Flash Image Preview
-  * 1,000,000,000
+Gemini 3.1 Pro Preview
 
-  ---
+</td>
+<td>
 
-  * Gemini 2.5 Flash TTS
-  * 4,000,000
+500,000,000
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Gemini 2.5 Flash Lite
-  * 1,000,000,000
+Gemini 3.5 Flash-Lite
 
-  ---
+</td>
+<td>
 
-  * Gemini 2.5 Flash Lite Preview
-  * 1,000,000,000
+500,000,000
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Gemini 2.0 Flash
-  * 5,000,000,000
+Gemini 3.1 Flash Lite
 
-  ---
+</td>
+<td>
 
-  * Gemini 2.0 Flash Image
-  * 1,000,000,000
+500,000,000
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Gemini 2.0 Flash Lite
-  * 5,000,000,000
+Gemini 3.1 Flash Lite Preview
 
-  ---
+</td>
+<td>
 
-  * Gemini Nano Banana 3 🍌
-  * 1,000,000,000
+500,000,000
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Gemini 3.1 Flash Image Preview 🍌
-  * 750,000,000
+Gemini 3.8 Flash
 
-  ---
+</td>
+<td>
 
-  * Gemini 3.1 Flash Lite Image 🍌
-  * 1,000,000,000
+400,000,000
 
-  ---
+</td>
+</tr>
+<tr>
+<td>
 
-  * Gemini 3 Pro Image Preview 🍌
-  * 1,000,000,000
+Gemini 3.6 Flash
 
-  ---
+</td>
+<td>
 
-  * Gemini Embedding
-  * 10,000,000
-  {% /table %}
+400,000,000
 
-  {% /tab %}
+</td>
+</tr>
+<tr>
+<td>
 
-{% /tabs %}
+Gemini 2.5 Pro TTS
 
-## How to upgrade to the next tier  {% id="how-to-upgrade-to-the-next-tier" %}
+</td>
+<td>
+
+100,000
+
+</td>
+</tr>
+<tr>
+<td>
+
+Gemini 2.5 Flash Image Preview
+
+</td>
+<td>
+
+400,000,000
+
+</td>
+</tr>
+<tr>
+<td>
+
+Gemini 2.5 Flash TTS
+
+</td>
+<td>
+
+100,000
+
+</td>
+</tr>
+<tr>
+<td>
+
+Gemini 2.5 Flash Lite
+
+</td>
+<td>
+
+500,000,000
+
+</td>
+</tr>
+<tr>
+<td>
+
+Gemini 2.5 Flash Lite Preview
+
+</td>
+<td>
+
+500,000,000
+
+</td>
+</tr>
+<tr>
+<td>
+
+Gemini 2.0 Flash
+
+</td>
+<td>
+
+1,000,000,000
+
+</td>
+</tr>
+<tr>
+<td>
+
+Gemini 2.0 Flash Image
+
+</td>
+<td>
+
+400,000,000
+
+</td>
+</tr>
+<tr>
+<td>
+
+Gemini 2.0 Flash Lite
+
+</td>
+<td>
+
+1,000,000,000
+
+</td>
+</tr>
+<tr>
+<td>
+
+Gemini Nano Banana 3 🍌
+
+</td>
+<td>
+
+400,000,000
+
+</td>
+</tr>
+<tr>
+<td>
+
+Gemini 3.1 Flash Image Preview 🍌
+
+</td>
+<td>
+
+250,000,000
+
+</td>
+</tr>
+<tr>
+<td>
+
+Gemini 3.1 Flash Lite Image 🍌
+
+</td>
+<td>
+
+270,000,000
+
+</td>
+</tr>
+<tr>
+<td>
+
+Gemini 3 Pro Image Preview 🍌
+
+</td>
+<td>
+
+270,000,000
+
+</td>
+</tr>
+<tr>
+<td>
+
+Gemini Embedding
+
+</td>
+<td>
+
+5,000,000
+
+</td>
+</tr>
+</tbody>
+</table>
+
+Tier 3
+
+<table>
+<thead>
+<tr>
+<th>
+
+Model
+
+</th>
+<th>
+
+Batch enqueued tokens
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Gemini 4 Carbon
+
+</th>
+<th>
+
+1,000,000,000
+
+</th>
+</tr>
+<tr>
+<td>
+
+Gemini 4 Argon
+
+</td>
+<td>
+
+1,000,000,000
+
+</td>
+</tr>
+<tr>
+<td>
+
+Gemini 4 Neon
+
+</td>
+<td>
+
+1,000,000,000
+
+</td>
+</tr>
+<tr>
+<td>
+
+Gemini 4 Hydrogen
+
+</td>
+<td>
+
+1,000,000,000
+
+</td>
+</tr>
+<tr>
+<td>
+
+Gemini 3.1 Pro Preview
+
+</td>
+<td>
+
+1,000,000,000
+
+</td>
+</tr>
+<tr>
+<td>
+
+Gemini 3.5 Flash-Lite
+
+</td>
+<td>
+
+1,000,000,000
+
+</td>
+</tr>
+<tr>
+<td>
+
+Gemini 3.1 Flash Lite
+
+</td>
+<td>
+
+1,000,000,000
+
+</td>
+</tr>
+<tr>
+<td>
+
+Gemini 3.1 Flash Lite Preview
+
+</td>
+<td>
+
+1,000,000,000
+
+</td>
+</tr>
+<tr>
+<td>
+
+Gemini 3.8 Flash
+
+</td>
+<td>
+
+1,000,000,000
+
+</td>
+</tr>
+<tr>
+<td>
+
+Gemini 3.6 Flash
+
+</td>
+<td>
+
+1,000,000,000
+
+</td>
+</tr>
+<tr>
+<td>
+
+Gemini 2.5 Pro TTS
+
+</td>
+<td>
+
+1,000,000
+
+</td>
+</tr>
+<tr>
+<td>
+
+Gemini 2.5 Flash Image Preview
+
+</td>
+<td>
+
+1,000,000,000
+
+</td>
+</tr>
+<tr>
+<td>
+
+Gemini 2.5 Flash TTS
+
+</td>
+<td>
+
+4,000,000
+
+</td>
+</tr>
+<tr>
+<td>
+
+Gemini 2.5 Flash Lite
+
+</td>
+<td>
+
+1,000,000,000
+
+</td>
+</tr>
+<tr>
+<td>
+
+Gemini 2.5 Flash Lite Preview
+
+</td>
+<td>
+
+1,000,000,000
+
+</td>
+</tr>
+<tr>
+<td>
+
+Gemini 2.0 Flash
+
+</td>
+<td>
+
+5,000,000,000
+
+</td>
+</tr>
+<tr>
+<td>
+
+Gemini 2.0 Flash Image
+
+</td>
+<td>
+
+1,000,000,000
+
+</td>
+</tr>
+<tr>
+<td>
+
+Gemini 2.0 Flash Lite
+
+</td>
+<td>
+
+5,000,000,000
+
+</td>
+</tr>
+<tr>
+<td>
+
+Gemini Nano Banana 3 🍌
+
+</td>
+<td>
+
+1,000,000,000
+
+</td>
+</tr>
+<tr>
+<td>
+
+Gemini 3.1 Flash Image Preview 🍌
+
+</td>
+<td>
+
+750,000,000
+
+</td>
+</tr>
+<tr>
+<td>
+
+Gemini 3.1 Flash Lite Image 🍌
+
+</td>
+<td>
+
+1,000,000,000
+
+</td>
+</tr>
+<tr>
+<td>
+
+Gemini 3 Pro Image Preview 🍌
+
+</td>
+<td>
+
+1,000,000,000
+
+</td>
+</tr>
+<tr>
+<td>
+
+Gemini Embedding
+
+</td>
+<td>
+
+10,000,000
+
+</td>
+</tr>
+</tbody>
+</table>
+
+## How to upgrade to the next tier {#how-to-upgrade-to-the-next-tier}
 
 To transition from the Free tier to a paid tier, you must first
 [set up billing in AI Studio](/docs/billing).
@@ -845,7 +1980,7 @@ within 10 minutes. Navigate to the
 [Billing page](https://aistudio.google.com/billing) in AI Studio to check your
 tiers.
 
-## Request a rate limit increase  {% id="request-rate-limit-increase" %}
+## Request a rate limit increase {#request-rate-limit-increase}
 
 Each model variation has an associated rate limit (requests per minute, RPM).
 For details on those rate limits, see the
@@ -854,7 +1989,7 @@ For details on those rate limits, see the
 If you need an unlimited billing tier cap or custom rate limits beyond Tier 3,
 submit a request using the form below.
 
-{% button href="https://forms.gle/ETzX94k8jf7iSotH9" variant="primary" %}Request paid tier rate limit increase{% /button %}
+[Request paid tier rate limit increase](https://forms.gle/ETzX94k8jf7iSotH9)
 
 We offer no guarantees about increasing your rate limit, but we'll do our best
 to review your request.

@@ -722,6 +722,7 @@ In this example, if `job2` fails, `job1` is canceled if it is still running and 
 #### `workflow:name`
 
 - Long names are truncated at 255 characters, [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/632045) in GitLab 19.6 [with a feature flag](../../administration/feature_flags/_index.md) named `ci_truncate_workflow_name`. Enabled by default.
+- [Generally available](https://gitlab.com/gitlab-org/gitlab/-/work_items/633739) in GitLab 19.8. Feature flag `ci_truncate_workflow_name` removed.
 
 You can use `name` in `workflow:` to define a name for pipelines.
 

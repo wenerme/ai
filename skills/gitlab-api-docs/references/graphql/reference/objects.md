@@ -35,6 +35,7 @@ Represents the Geo replication and verification state of a abuse_report_upload.
 | `id` | [`ID!`](scalars.md#id) | ID of the AbuseReportUploadRegistry. |
 | `lastSyncFailure` | [`String`](scalars.md#string) | Error message during sync of the AbuseReportUploadRegistry. |
 | `lastSyncedAt` | [`Time`](scalars.md#time) | Timestamp of the most recent successful sync of the AbuseReportUploadRegistry. |
+| `links` | [`[GeoRegistryLink!]`](#georegistrylink) | Links related to the model record of the AbuseReportUploadRegistry. Can be requested for only one AbuseReportUploadRegistry per request. Only the troubleshooting link is returned if the model record does not exist. |
 | `missingOnPrimary` | [`Boolean`](scalars.md#boolean) | Indicate if the AbuseReportUploadRegistry is missing on primary. |
 | `modelRecordId` | [`Int`](scalars.md#int) | ID of the AbuseReportUploadRegistry's model record. |
 | `retryAt` | [`Time`](scalars.md#time) | Timestamp after which the AbuseReportUploadRegistry is resynced. |
@@ -207,6 +208,7 @@ Represents the Geo replication and verification state of an `achievement_upload`
 | `id` | [`ID!`](scalars.md#id) | ID of the AchievementUploadRegistry. |
 | `lastSyncFailure` | [`String`](scalars.md#string) | Error message during sync of the AchievementUploadRegistry. |
 | `lastSyncedAt` | [`Time`](scalars.md#time) | Timestamp of the most recent successful sync of the AchievementUploadRegistry. |
+| `links` | [`[GeoRegistryLink!]`](#georegistrylink) | Links related to the model record of the AchievementUploadRegistry. Can be requested for only one AchievementUploadRegistry per request. Only the troubleshooting link is returned if the model record does not exist. |
 | `missingOnPrimary` | [`Boolean`](scalars.md#boolean) | Indicate if the AchievementUploadRegistry is missing on primary. |
 | `modelRecordId` | [`Int`](scalars.md#int) | ID of the AchievementUploadRegistry's model record. |
 | `retryAt` | [`Time`](scalars.md#time) | Timestamp after which the AchievementUploadRegistry is resynced. |
@@ -2199,6 +2201,7 @@ Represents the Geo replication and verification state of a alert_management_metr
 | `id` | [`ID!`](scalars.md#id) | ID of the AlertManagementMetricImageUploadRegistry. |
 | `lastSyncFailure` | [`String`](scalars.md#string) | Error message during sync of the AlertManagementMetricImageUploadRegistry. |
 | `lastSyncedAt` | [`Time`](scalars.md#time) | Timestamp of the most recent successful sync of the AlertManagementMetricImageUploadRegistry. |
+| `links` | [`[GeoRegistryLink!]`](#georegistrylink) | Links related to the model record of the AlertManagementMetricImageUploadRegistry. Can be requested for only one AlertManagementMetricImageUploadRegistry per request. Only the troubleshooting link is returned if the model record does not exist. |
 | `missingOnPrimary` | [`Boolean`](scalars.md#boolean) | Indicate if the AlertManagementMetricImageUploadRegistry is missing on primary. |
 | `modelRecordId` | [`Int`](scalars.md#int) | ID of the AlertManagementMetricImageUploadRegistry's model record. |
 | `retryAt` | [`Time`](scalars.md#time) | Timestamp after which the AlertManagementMetricImageUploadRegistry is resynced. |
@@ -2404,6 +2407,7 @@ Represents the Geo replication and verification state of an `appearance_upload`.
 | `id` | [`ID!`](scalars.md#id) | ID of the AppearanceUploadRegistry. |
 | `lastSyncFailure` | [`String`](scalars.md#string) | Error message during sync of the AppearanceUploadRegistry. |
 | `lastSyncedAt` | [`Time`](scalars.md#time) | Timestamp of the most recent successful sync of the AppearanceUploadRegistry. |
+| `links` | [`[GeoRegistryLink!]`](#georegistrylink) | Links related to the model record of the AppearanceUploadRegistry. Can be requested for only one AppearanceUploadRegistry per request. Only the troubleshooting link is returned if the model record does not exist. |
 | `missingOnPrimary` | [`Boolean`](scalars.md#boolean) | Indicate if the AppearanceUploadRegistry is missing on primary. |
 | `modelRecordId` | [`Int`](scalars.md#int) | ID of the AppearanceUploadRegistry's model record. |
 | `retryAt` | [`Time`](scalars.md#time) | Timestamp after which the AppearanceUploadRegistry is resynced. |
@@ -3996,6 +4000,7 @@ Represents the Geo replication and verification state of a `bulk_import_export_u
 | `id` | [`ID!`](scalars.md#id) | ID of the BulkImportExportUploadUploadRegistry. |
 | `lastSyncFailure` | [`String`](scalars.md#string) | Error message during sync of the BulkImportExportUploadUploadRegistry. |
 | `lastSyncedAt` | [`Time`](scalars.md#time) | Timestamp of the most recent successful sync of the BulkImportExportUploadUploadRegistry. |
+| `links` | [`[GeoRegistryLink!]`](#georegistrylink) | Links related to the model record of the BulkImportExportUploadUploadRegistry. Can be requested for only one BulkImportExportUploadUploadRegistry per request. Only the troubleshooting link is returned if the model record does not exist. |
 | `missingOnPrimary` | [`Boolean`](scalars.md#boolean) | Indicate if the BulkImportExportUploadUploadRegistry is missing on primary. |
 | `modelRecordId` | [`Int`](scalars.md#int) | ID of the BulkImportExportUploadUploadRegistry's model record. |
 | `retryAt` | [`Time`](scalars.md#time) | Timestamp after which the BulkImportExportUploadUploadRegistry is resynced. |
@@ -5945,6 +5950,7 @@ Represents the Geo replication and verification state of a ci_secure_file.
 | `id` | [`ID!`](scalars.md#id) | ID of the CiSecureFileRegistry. |
 | `lastSyncFailure` | [`String`](scalars.md#string) | Error message during sync of the CiSecureFileRegistry. |
 | `lastSyncedAt` | [`Time`](scalars.md#time) | Timestamp of the most recent successful sync of the CiSecureFileRegistry. |
+| `links` | [`[GeoRegistryLink!]`](#georegistrylink) | Links related to the model record of the CiSecureFileRegistry. Can be requested for only one CiSecureFileRegistry per request. Only the troubleshooting link is returned if the model record does not exist. |
 | `missingOnPrimary` | [`Boolean`](scalars.md#boolean) | Indicate if the CiSecureFileRegistry is missing on primary. |
 | `modelRecordId` | [`Int`](scalars.md#int) | ID of the CiSecureFileRegistry's model record. |
 | `retryAt` | [`Time`](scalars.md#time) | Timestamp after which the CiSecureFileRegistry is resynced. |
@@ -7185,6 +7191,7 @@ Represents the Geo replication and verification state of an Container Repository
 | `id` | [`ID!`](scalars.md#id) | ID of the ContainerRepositoryRegistry. |
 | `lastSyncFailure` | [`String`](scalars.md#string) | Error message during sync of the ContainerRepositoryRegistry. |
 | `lastSyncedAt` | [`Time`](scalars.md#time) | Timestamp of the most recent successful sync of the ContainerRepositoryRegistry. |
+| `links` | [`[GeoRegistryLink!]`](#georegistrylink) | Links related to the model record of the ContainerRepositoryRegistry. Can be requested for only one ContainerRepositoryRegistry per request. Only the troubleshooting link is returned if the model record does not exist. |
 | `missingOnPrimary` | [`Boolean`](scalars.md#boolean) | Indicate if the ContainerRepositoryRegistry is missing on primary. |
 | `modelRecordId` | [`Int`](scalars.md#int) | ID of the ContainerRepositoryRegistry's model record. |
 | `retryAt` | [`Time`](scalars.md#time) | Timestamp after which the ContainerRepositoryRegistry is resynced. |
@@ -8471,6 +8478,7 @@ Represents the Geo replication and verification state of a `dependency_list_expo
 | `id` | [`ID!`](scalars.md#id) | ID of the DependencyListExportPartUploadRegistry. |
 | `lastSyncFailure` | [`String`](scalars.md#string) | Error message during sync of the DependencyListExportPartUploadRegistry. |
 | `lastSyncedAt` | [`Time`](scalars.md#time) | Timestamp of the most recent successful sync of the DependencyListExportPartUploadRegistry. |
+| `links` | [`[GeoRegistryLink!]`](#georegistrylink) | Links related to the model record of the DependencyListExportPartUploadRegistry. Can be requested for only one DependencyListExportPartUploadRegistry per request. Only the troubleshooting link is returned if the model record does not exist. |
 | `missingOnPrimary` | [`Boolean`](scalars.md#boolean) | Indicate if the DependencyListExportPartUploadRegistry is missing on primary. |
 | `modelRecordId` | [`Int`](scalars.md#int) | ID of the DependencyListExportPartUploadRegistry's model record. |
 | `retryAt` | [`Time`](scalars.md#time) | Timestamp after which the DependencyListExportPartUploadRegistry is resynced. |
@@ -8513,6 +8521,7 @@ Represents the Geo replication and verification state of a `dependency_list_expo
 | `id` | [`ID!`](scalars.md#id) | ID of the DependencyListExportUploadRegistry. |
 | `lastSyncFailure` | [`String`](scalars.md#string) | Error message during sync of the DependencyListExportUploadRegistry. |
 | `lastSyncedAt` | [`Time`](scalars.md#time) | Timestamp of the most recent successful sync of the DependencyListExportUploadRegistry. |
+| `links` | [`[GeoRegistryLink!]`](#georegistrylink) | Links related to the model record of the DependencyListExportUploadRegistry. Can be requested for only one DependencyListExportUploadRegistry per request. Only the troubleshooting link is returned if the model record does not exist. |
 | `missingOnPrimary` | [`Boolean`](scalars.md#boolean) | Indicate if the DependencyListExportUploadRegistry is missing on primary. |
 | `modelRecordId` | [`Int`](scalars.md#int) | ID of the DependencyListExportUploadRegistry's model record. |
 | `retryAt` | [`Time`](scalars.md#time) | Timestamp after which the DependencyListExportUploadRegistry is resynced. |
@@ -8645,6 +8654,7 @@ Represents the Geo replication and verification state of a dependency_proxy_blob
 | `id` | [`ID!`](scalars.md#id) | ID of the DependencyProxyBlobRegistry. |
 | `lastSyncFailure` | [`String`](scalars.md#string) | Error message during sync of the DependencyProxyBlobRegistry. |
 | `lastSyncedAt` | [`Time`](scalars.md#time) | Timestamp of the most recent successful sync of the DependencyProxyBlobRegistry. |
+| `links` | [`[GeoRegistryLink!]`](#georegistrylink) | Links related to the model record of the DependencyProxyBlobRegistry. Can be requested for only one DependencyProxyBlobRegistry per request. Only the troubleshooting link is returned if the model record does not exist. |
 | `missingOnPrimary` | [`Boolean`](scalars.md#boolean) | Indicate if the DependencyProxyBlobRegistry is missing on primary. |
 | `modelRecordId` | [`Int`](scalars.md#int) | ID of the DependencyProxyBlobRegistry's model record. |
 | `retryAt` | [`Time`](scalars.md#time) | Timestamp after which the DependencyProxyBlobRegistry is resynced. |
@@ -8721,6 +8731,7 @@ Represents the Geo replication and verification state of a dependency_proxy_mani
 | `id` | [`ID!`](scalars.md#id) | ID of the DependencyProxyManifestRegistry. |
 | `lastSyncFailure` | [`String`](scalars.md#string) | Error message during sync of the DependencyProxyManifestRegistry. |
 | `lastSyncedAt` | [`Time`](scalars.md#time) | Timestamp of the most recent successful sync of the DependencyProxyManifestRegistry. |
+| `links` | [`[GeoRegistryLink!]`](#georegistrylink) | Links related to the model record of the DependencyProxyManifestRegistry. Can be requested for only one DependencyProxyManifestRegistry per request. Only the troubleshooting link is returned if the model record does not exist. |
 | `missingOnPrimary` | [`Boolean`](scalars.md#boolean) | Indicate if the DependencyProxyManifestRegistry is missing on primary. |
 | `modelRecordId` | [`Int`](scalars.md#int) | ID of the DependencyProxyManifestRegistry's model record. |
 | `retryAt` | [`Time`](scalars.md#time) | Timestamp after which the DependencyProxyManifestRegistry is resynced. |
@@ -9097,6 +9108,7 @@ Represents the Geo replication and verification state of a `design_management_ac
 | `id` | [`ID!`](scalars.md#id) | ID of the DesignManagementActionUploadRegistry. |
 | `lastSyncFailure` | [`String`](scalars.md#string) | Error message during sync of the DesignManagementActionUploadRegistry. |
 | `lastSyncedAt` | [`Time`](scalars.md#time) | Timestamp of the most recent successful sync of the DesignManagementActionUploadRegistry. |
+| `links` | [`[GeoRegistryLink!]`](#georegistrylink) | Links related to the model record of the DesignManagementActionUploadRegistry. Can be requested for only one DesignManagementActionUploadRegistry per request. Only the troubleshooting link is returned if the model record does not exist. |
 | `missingOnPrimary` | [`Boolean`](scalars.md#boolean) | Indicate if the DesignManagementActionUploadRegistry is missing on primary. |
 | `modelRecordId` | [`Int`](scalars.md#int) | ID of the DesignManagementActionUploadRegistry's model record. |
 | `retryAt` | [`Time`](scalars.md#time) | Timestamp after which the DesignManagementActionUploadRegistry is resynced. |
@@ -9139,6 +9151,7 @@ Represents the Geo replication and verification state of a Design Management Rep
 | `id` | [`ID!`](scalars.md#id) | ID of the DesignManagementRepositoryRegistry. |
 | `lastSyncFailure` | [`String`](scalars.md#string) | Error message during sync of the DesignManagementRepositoryRegistry. |
 | `lastSyncedAt` | [`Time`](scalars.md#time) | Timestamp of the most recent successful sync of the DesignManagementRepositoryRegistry. |
+| `links` | [`[GeoRegistryLink!]`](#georegistrylink) | Links related to the model record of the DesignManagementRepositoryRegistry. Can be requested for only one DesignManagementRepositoryRegistry per request. Only the troubleshooting link is returned if the model record does not exist. |
 | `missingOnPrimary` | [`Boolean`](scalars.md#boolean) | Indicate if the DesignManagementRepositoryRegistry is missing on primary. |
 | `modelRecordId` | [`Int`](scalars.md#int) | ID of the DesignManagementRepositoryRegistry's model record. |
 | `retryAt` | [`Time`](scalars.md#time) | Timestamp after which the DesignManagementRepositoryRegistry is resynced. |
@@ -10966,6 +10979,18 @@ Status of a GitLab Duo Agent Platform functional verification check.
 | `vulnerabilityExportUploadRegistries` | [`VulnerabilityExportUploadRegistryConnection`](#vulnerabilityexportuploadregistryconnection) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.0.Find Vulnerability Export Upload registries on this Geo node. Ignored if `geo_vulnerability_export_upload_replication` feature flag is disabled. This field is a [connection](#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`.  <strong>Arguments for `vulnerabilityExportUploadRegistries`:</strong> <dl><dt>`ids` ([`[GeoVulnerabilityExportUploadRegistryID!]`](scalars.md#geovulnerabilityexportuploadregistryid))</dt><dd>Filters registries by their ID.</dd><dt>`keyword` ([`String`](scalars.md#string))</dt><dd>Deprecated in GitLab 17.9. A keyword search feature on Geo registries will not be built in the UI due to poor search UX and performance.</dd><dt>`replicationState` ([`ReplicationStateEnum`](enums.md#replicationstateenum))</dt><dd>Filters registries by their replication state.</dd><dt>`sort` ([`GeoRegistrySort`](enums.md#georegistrysort))</dt><dd>Sort registries by given criteria.</dd><dt>`verificationState` ([`VerificationStateEnum`](enums.md#verificationstateenum))</dt><dd>Filters registries by their verification state.</dd></dl> |
 | `vulnerabilityRemediationUploadRegistries` | [`VulnerabilityRemediationUploadRegistryConnection`](#vulnerabilityremediationuploadregistryconnection) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.2.Find Vulnerability Remediation Upload registries on this Geo node. Ignored if `geo_vulnerability_remediation_upload_replication` feature flag is disabled. This field is a [connection](#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`.  <strong>Arguments for `vulnerabilityRemediationUploadRegistries`:</strong> <dl><dt>`ids` ([`[GeoVulnerabilityRemediationUploadRegistryID!]`](scalars.md#geovulnerabilityremediationuploadregistryid))</dt><dd>Filters registries by their ID.</dd><dt>`keyword` ([`String`](scalars.md#string))</dt><dd>Deprecated in GitLab 17.9. A keyword search feature on Geo registries will not be built in the UI due to poor search UX and performance.</dd><dt>`replicationState` ([`ReplicationStateEnum`](enums.md#replicationstateenum))</dt><dd>Filters registries by their replication state.</dd><dt>`sort` ([`GeoRegistrySort`](enums.md#georegistrysort))</dt><dd>Sort registries by given criteria.</dd><dt>`verificationState` ([`VerificationStateEnum`](enums.md#verificationstateenum))</dt><dd>Filters registries by their verification state.</dd></dl> |
 
+## `GeoRegistryLink`
+
+Represents a link related to the model record of a Geo registry.
+
+### `GeoRegistryLink` fields {.no_toc}
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `path` | [`String!`](scalars.md#string) | Path of the link on the instance, or the URL of an external link. |
+| `text` | [`String!`](scalars.md#string) | Text to display for the link. |
+| `type` | [`GeoRegistryLinkType!`](enums.md#georegistrylinktype) | Type of the link. |
+
 ## `GitlabInstanceFeatureFlag`
 
 A feature flag for the GitLab instance.
@@ -12411,6 +12436,7 @@ Represents the Geo replication and verification state of a group_upload.
 | `id` | [`ID!`](scalars.md#id) | ID of the GroupUploadRegistry. |
 | `lastSyncFailure` | [`String`](scalars.md#string) | Error message during sync of the GroupUploadRegistry. |
 | `lastSyncedAt` | [`Time`](scalars.md#time) | Timestamp of the most recent successful sync of the GroupUploadRegistry. |
+| `links` | [`[GeoRegistryLink!]`](#georegistrylink) | Links related to the model record of the GroupUploadRegistry. Can be requested for only one GroupUploadRegistry per request. Only the troubleshooting link is returned if the model record does not exist. |
 | `missingOnPrimary` | [`Boolean`](scalars.md#boolean) | Indicate if the GroupUploadRegistry is missing on primary. |
 | `modelRecordId` | [`Int`](scalars.md#int) | ID of the GroupUploadRegistry's model record. |
 | `retryAt` | [`Time`](scalars.md#time) | Timestamp after which the GroupUploadRegistry is resynced. |
@@ -12468,6 +12494,7 @@ Represents the Geo sync and verification state of a group wiki repository.
 | `id` | [`ID!`](scalars.md#id) | ID of the GroupWikiRepositoryRegistry. |
 | `lastSyncFailure` | [`String`](scalars.md#string) | Error message during sync of the GroupWikiRepositoryRegistry. |
 | `lastSyncedAt` | [`Time`](scalars.md#time) | Timestamp of the most recent successful sync of the GroupWikiRepositoryRegistry. |
+| `links` | [`[GeoRegistryLink!]`](#georegistrylink) | Links related to the model record of the GroupWikiRepositoryRegistry. Can be requested for only one GroupWikiRepositoryRegistry per request. Only the troubleshooting link is returned if the model record does not exist. |
 | `missingOnPrimary` | [`Boolean`](scalars.md#boolean) | Indicate if the GroupWikiRepositoryRegistry is missing on primary. |
 | `modelRecordId` | [`Int`](scalars.md#int) | ID of the GroupWikiRepositoryRegistry's model record. |
 | `retryAt` | [`Time`](scalars.md#time) | Timestamp after which the GroupWikiRepositoryRegistry is resynced. |
@@ -12557,6 +12584,7 @@ Represents the Geo replication and verification state of an import/export archiv
 | `importExportUploadUploadId` | [`ID!`](scalars.md#id) | ID of the import/export archive upload. |
 | `lastSyncFailure` | [`String`](scalars.md#string) | Error message during sync of the ImportExportUploadUploadRegistry. |
 | `lastSyncedAt` | [`Time`](scalars.md#time) | Timestamp of the most recent successful sync of the ImportExportUploadUploadRegistry. |
+| `links` | [`[GeoRegistryLink!]`](#georegistrylink) | Links related to the model record of the ImportExportUploadUploadRegistry. Can be requested for only one ImportExportUploadUploadRegistry per request. Only the troubleshooting link is returned if the model record does not exist. |
 | `missingOnPrimary` | [`Boolean`](scalars.md#boolean) | Indicate if the ImportExportUploadUploadRegistry is missing on primary. |
 | `modelRecordId` | [`Int`](scalars.md#int) | ID of the ImportExportUploadUploadRegistry's model record. |
 | `retryAt` | [`Time`](scalars.md#time) | Timestamp after which the ImportExportUploadUploadRegistry is resynced. |
@@ -12845,6 +12873,7 @@ Represents the Geo replication and verification state of a `issuable_metric_imag
 | `issuableMetricImageUploadId` | [`ID!`](scalars.md#id) | ID of the Issuable Metric Image Upload. |
 | `lastSyncFailure` | [`String`](scalars.md#string) | Error message during sync of the IssuableMetricImageUploadRegistry. |
 | `lastSyncedAt` | [`Time`](scalars.md#time) | Timestamp of the most recent successful sync of the IssuableMetricImageUploadRegistry. |
+| `links` | [`[GeoRegistryLink!]`](#georegistrylink) | Links related to the model record of the IssuableMetricImageUploadRegistry. Can be requested for only one IssuableMetricImageUploadRegistry per request. Only the troubleshooting link is returned if the model record does not exist. |
 | `missingOnPrimary` | [`Boolean`](scalars.md#boolean) | Indicate if the IssuableMetricImageUploadRegistry is missing on primary. |
 | `modelRecordId` | [`Int`](scalars.md#int) | ID of the IssuableMetricImageUploadRegistry's model record. |
 | `retryAt` | [`Time`](scalars.md#time) | Timestamp after which the IssuableMetricImageUploadRegistry is resynced. |
@@ -13154,6 +13183,7 @@ Represents the Geo replication and verification state of a job_artifact.
 | `id` | [`ID!`](scalars.md#id) | ID of the JobArtifactRegistry. |
 | `lastSyncFailure` | [`String`](scalars.md#string) | Error message during sync of the JobArtifactRegistry. |
 | `lastSyncedAt` | [`Time`](scalars.md#time) | Timestamp of the most recent successful sync of the JobArtifactRegistry. |
+| `links` | [`[GeoRegistryLink!]`](#georegistrylink) | Links related to the model record of the JobArtifactRegistry. Can be requested for only one JobArtifactRegistry per request. Only the troubleshooting link is returned if the model record does not exist. |
 | `missingOnPrimary` | [`Boolean`](scalars.md#boolean) | Indicate if the JobArtifactRegistry is missing on primary. |
 | `modelRecordId` | [`Int`](scalars.md#int) | ID of the JobArtifactRegistry's model record. |
 | `retryAt` | [`Time`](scalars.md#time) | Timestamp after which the JobArtifactRegistry is resynced. |
@@ -13328,6 +13358,7 @@ Represents the Geo sync and verification state of an LFS object.
 | `lastSyncFailure` | [`String`](scalars.md#string) | Error message during sync of the LfsObjectRegistry. |
 | `lastSyncedAt` | [`Time`](scalars.md#time) | Timestamp of the most recent successful sync of the LfsObjectRegistry. |
 | `lfsObjectId` | [`ID!`](scalars.md#id) | ID of the LFS object. |
+| `links` | [`[GeoRegistryLink!]`](#georegistrylink) | Links related to the model record of the LfsObjectRegistry. Can be requested for only one LfsObjectRegistry per request. Only the troubleshooting link is returned if the model record does not exist. |
 | `missingOnPrimary` | [`Boolean`](scalars.md#boolean) | Indicate if the LfsObjectRegistry is missing on primary. |
 | `modelRecordId` | [`Int`](scalars.md#int) | ID of the LfsObjectRegistry's model record. |
 | `retryAt` | [`Time`](scalars.md#time) | Timestamp after which the LfsObjectRegistry is resynced. |
@@ -13809,7 +13840,7 @@ Paginated collection of [`MergeAccessLevel`](#mergeaccesslevel). See [Standard c
 | `commits` | [`CommitConnection`](#commitconnection) | Merge request commits. This field is a [connection](#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`. |
 | `commitsWithoutMergeCommits` | [`CommitConnection`](#commitconnection) | Merge request commits excluding merge commits. This field is a [connection](#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`. |
 | `committers` | [`UserCoreConnection`](#usercoreconnection) | Users who have added commits to the merge request. This field is a [connection](#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`. |
-| `conflictFiles` | [`[MergeRequestConflict!]`](#mergerequestconflict) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Files with conflicts that prevent the merge request from being merged, including raw Git conflict markers. Null unless the merge request cannot be merged and the current user can push to the source branch. This field can only be resolved once per request. |
+| `conflictFiles` | [`MergeRequestConflictConnection`](#mergerequestconflictconnection) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Files with conflicts that prevent the merge request from being merged, including raw Git conflict markers. Null unless the merge request cannot be merged and the current user can push to the source branch. This field can only be resolved once per request. This field is a [connection](#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`. |
 | `conflictStatus` | [`MergeRequestConflictStatus`](enums.md#mergerequestconflictstatus) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Why conflict files are or are not available. Use alongside conflictFiles to distinguish permission errors, unchecked mergeability, and missing branches. |
 | `conflicts` | [`Boolean!`](scalars.md#boolean) | Indicates if the merge request has conflicts. |
 | `createdAt` | [`Time!`](scalars.md#time) | Timestamp of when the merge request was created. |
@@ -14116,6 +14147,10 @@ File with conflicts in a merge request that cannot be merged.
 | `sections` | [`[MergeRequestConflictSection!]`](#mergerequestconflictsection) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.Conflicts in the file, in file order. Returns null when the file cannot be resolved section by section, for example when its conflict markers cannot be parsed. Resolve such files with new content instead. |
 | `theirPath` | [`String`](scalars.md#string) | Path of the conflicting file on the target branch. |
 
+## `MergeRequestConflictConnection`
+
+Paginated collection of [`MergeRequestConflict`](#mergerequestconflict). See [Standard connection fields](#standard-connection-fields) for the fields available on every connection.
+
 ## `MergeRequestConflictSection`
 
 Conflict in a file, with the lines each side of the conflict keeps.
@@ -14172,6 +14207,7 @@ Represents the Geo sync and verification state of a Merge Request diff.
 | `id` | [`ID!`](scalars.md#id) | ID of the MergeRequestDiffRegistry. |
 | `lastSyncFailure` | [`String`](scalars.md#string) | Error message during sync of the MergeRequestDiffRegistry. |
 | `lastSyncedAt` | [`Time`](scalars.md#time) | Timestamp of the most recent successful sync of the MergeRequestDiffRegistry. |
+| `links` | [`[GeoRegistryLink!]`](#georegistrylink) | Links related to the model record of the MergeRequestDiffRegistry. Can be requested for only one MergeRequestDiffRegistry per request. Only the troubleshooting link is returned if the model record does not exist. |
 | `mergeRequestDiffId` | [`ID!`](scalars.md#id) | ID of the Merge Request diff. |
 | `missingOnPrimary` | [`Boolean`](scalars.md#boolean) | Indicate if the MergeRequestDiffRegistry is missing on primary. |
 | `modelRecordId` | [`Int`](scalars.md#int) | ID of the MergeRequestDiffRegistry's model record. |
@@ -15934,6 +15970,7 @@ Represents the Geo replication and verification state of an `organization_detail
 | `id` | [`ID!`](scalars.md#id) | ID of the OrganizationDetailUploadRegistry. |
 | `lastSyncFailure` | [`String`](scalars.md#string) | Error message during sync of the OrganizationDetailUploadRegistry. |
 | `lastSyncedAt` | [`Time`](scalars.md#time) | Timestamp of the most recent successful sync of the OrganizationDetailUploadRegistry. |
+| `links` | [`[GeoRegistryLink!]`](#georegistrylink) | Links related to the model record of the OrganizationDetailUploadRegistry. Can be requested for only one OrganizationDetailUploadRegistry per request. Only the troubleshooting link is returned if the model record does not exist. |
 | `missingOnPrimary` | [`Boolean`](scalars.md#boolean) | Indicate if the OrganizationDetailUploadRegistry is missing on primary. |
 | `modelRecordId` | [`Int`](scalars.md#int) | ID of the OrganizationDetailUploadRegistry's model record. |
 | `organizationDetailUploadId` | [`ID!`](scalars.md#id) | ID of the Organization Detail Upload. |
@@ -16224,6 +16261,7 @@ Represents the Geo sync and verification state of a package file.
 | `id` | [`ID!`](scalars.md#id) | ID of the PackageFileRegistry. |
 | `lastSyncFailure` | [`String`](scalars.md#string) | Error message during sync of the PackageFileRegistry. |
 | `lastSyncedAt` | [`Time`](scalars.md#time) | Timestamp of the most recent successful sync of the PackageFileRegistry. |
+| `links` | [`[GeoRegistryLink!]`](#georegistrylink) | Links related to the model record of the PackageFileRegistry. Can be requested for only one PackageFileRegistry per request. Only the troubleshooting link is returned if the model record does not exist. |
 | `missingOnPrimary` | [`Boolean`](scalars.md#boolean) | Indicate if the PackageFileRegistry is missing on primary. |
 | `modelRecordId` | [`Int`](scalars.md#int) | ID of the PackageFileRegistry's model record. |
 | `packageFileId` | [`ID!`](scalars.md#id) | ID of the PackageFile. |
@@ -16480,6 +16518,7 @@ Represents the Geo replication and verification state of a packages_debian_proje
 | `id` | [`ID!`](scalars.md#id) | ID of the PackagesDebianProjectComponentFileRegistry. |
 | `lastSyncFailure` | [`String`](scalars.md#string) | Error message during sync of the PackagesDebianProjectComponentFileRegistry. |
 | `lastSyncedAt` | [`Time`](scalars.md#time) | Timestamp of the most recent successful sync of the PackagesDebianProjectComponentFileRegistry. |
+| `links` | [`[GeoRegistryLink!]`](#georegistrylink) | Links related to the model record of the PackagesDebianProjectComponentFileRegistry. Can be requested for only one PackagesDebianProjectComponentFileRegistry per request. Only the troubleshooting link is returned if the model record does not exist. |
 | `missingOnPrimary` | [`Boolean`](scalars.md#boolean) | Indicate if the PackagesDebianProjectComponentFileRegistry is missing on primary. |
 | `modelRecordId` | [`Int`](scalars.md#int) | ID of the PackagesDebianProjectComponentFileRegistry's model record. |
 | `packagesDebianProjectComponentFileId` | [`ID!`](scalars.md#id) | ID of the Packages::Debian::ProjectComponentFile. |
@@ -16522,6 +16561,7 @@ Represents the Geo replication and verification state of a packages_helm_metadat
 | `id` | [`ID!`](scalars.md#id) | ID of the PackagesHelmMetadataCacheRegistry. |
 | `lastSyncFailure` | [`String`](scalars.md#string) | Error message during sync of the PackagesHelmMetadataCacheRegistry. |
 | `lastSyncedAt` | [`Time`](scalars.md#time) | Timestamp of the most recent successful sync of the PackagesHelmMetadataCacheRegistry. |
+| `links` | [`[GeoRegistryLink!]`](#georegistrylink) | Links related to the model record of the PackagesHelmMetadataCacheRegistry. Can be requested for only one PackagesHelmMetadataCacheRegistry per request. Only the troubleshooting link is returned if the model record does not exist. |
 | `missingOnPrimary` | [`Boolean`](scalars.md#boolean) | Indicate if the PackagesHelmMetadataCacheRegistry is missing on primary. |
 | `modelRecordId` | [`Int`](scalars.md#int) | ID of the PackagesHelmMetadataCacheRegistry's model record. |
 | `packagesHelmMetadataCacheId` | [`ID!`](scalars.md#id) | ID of the Helm Metadata Cache. |
@@ -16564,6 +16604,7 @@ Represents the Geo replication and verification state of a packages_nuget_symbol
 | `id` | [`ID!`](scalars.md#id) | ID of the PackagesNugetSymbolRegistry. |
 | `lastSyncFailure` | [`String`](scalars.md#string) | Error message during sync of the PackagesNugetSymbolRegistry. |
 | `lastSyncedAt` | [`Time`](scalars.md#time) | Timestamp of the most recent successful sync of the PackagesNugetSymbolRegistry. |
+| `links` | [`[GeoRegistryLink!]`](#georegistrylink) | Links related to the model record of the PackagesNugetSymbolRegistry. Can be requested for only one PackagesNugetSymbolRegistry per request. Only the troubleshooting link is returned if the model record does not exist. |
 | `missingOnPrimary` | [`Boolean`](scalars.md#boolean) | Indicate if the PackagesNugetSymbolRegistry is missing on primary. |
 | `modelRecordId` | [`Int`](scalars.md#int) | ID of the PackagesNugetSymbolRegistry's model record. |
 | `packagesNugetSymbolId` | [`ID!`](scalars.md#id) | ID of the Packages::Nuget::Symbol. |
@@ -16671,6 +16712,7 @@ Represents the Geo replication and verification state of a pages_deployment.
 | `id` | [`ID!`](scalars.md#id) | ID of the PagesDeploymentRegistry. |
 | `lastSyncFailure` | [`String`](scalars.md#string) | Error message during sync of the PagesDeploymentRegistry. |
 | `lastSyncedAt` | [`Time`](scalars.md#time) | Timestamp of the most recent successful sync of the PagesDeploymentRegistry. |
+| `links` | [`[GeoRegistryLink!]`](#georegistrylink) | Links related to the model record of the PagesDeploymentRegistry. Can be requested for only one PagesDeploymentRegistry per request. Only the troubleshooting link is returned if the model record does not exist. |
 | `missingOnPrimary` | [`Boolean`](scalars.md#boolean) | Indicate if the PagesDeploymentRegistry is missing on primary. |
 | `modelRecordId` | [`Int`](scalars.md#int) | ID of the PagesDeploymentRegistry's model record. |
 | `pagesDeploymentId` | [`ID!`](scalars.md#id) | ID of the Pages Deployment. |
@@ -16829,6 +16871,7 @@ Represents the Geo replication and verification state of a personal_snippet_uplo
 | `id` | [`ID!`](scalars.md#id) | ID of the PersonalSnippetUploadRegistry. |
 | `lastSyncFailure` | [`String`](scalars.md#string) | Error message during sync of the PersonalSnippetUploadRegistry. |
 | `lastSyncedAt` | [`Time`](scalars.md#time) | Timestamp of the most recent successful sync of the PersonalSnippetUploadRegistry. |
+| `links` | [`[GeoRegistryLink!]`](#georegistrylink) | Links related to the model record of the PersonalSnippetUploadRegistry. Can be requested for only one PersonalSnippetUploadRegistry per request. Only the troubleshooting link is returned if the model record does not exist. |
 | `missingOnPrimary` | [`Boolean`](scalars.md#boolean) | Indicate if the PersonalSnippetUploadRegistry is missing on primary. |
 | `modelRecordId` | [`Int`](scalars.md#int) | ID of the PersonalSnippetUploadRegistry's model record. |
 | `personalSnippetUploadId` | [`ID!`](scalars.md#id) | ID of the Personal Snippet Upload. |
@@ -16985,6 +17028,7 @@ Represents the Geo sync and verification state of a pipeline artifact.
 | `id` | [`ID!`](scalars.md#id) | ID of the PipelineArtifactRegistry. |
 | `lastSyncFailure` | [`String`](scalars.md#string) | Error message during sync of the PipelineArtifactRegistry. |
 | `lastSyncedAt` | [`Time`](scalars.md#time) | Timestamp of the most recent successful sync of the PipelineArtifactRegistry. |
+| `links` | [`[GeoRegistryLink!]`](#georegistrylink) | Links related to the model record of the PipelineArtifactRegistry. Can be requested for only one PipelineArtifactRegistry per request. Only the troubleshooting link is returned if the model record does not exist. |
 | `missingOnPrimary` | [`Boolean`](scalars.md#boolean) | Indicate if the PipelineArtifactRegistry is missing on primary. |
 | `modelRecordId` | [`Int`](scalars.md#int) | ID of the PipelineArtifactRegistry's model record. |
 | `pipelineArtifactId` | [`ID!`](scalars.md#id) | ID of the pipeline artifact. |
@@ -17380,6 +17424,7 @@ Response for `Pipelines` aggregation engine.
 | `duration` | [`PipelinesAggregationResponseDurationMetrics`](#pipelinesaggregationresponsedurationmetrics) | Aggregated `duration` metrics. |
 | `durationQuantile` | [`Float`](scalars.md#float) | Pipeline duration quantile in seconds.  <strong>Arguments for `durationQuantile`:</strong> <dl><dt>`quantile` ([`Float`](scalars.md#float))</dt><dd></dd></dl> |
 | `outcomeRate` | [`Float`](scalars.md#float) | Share of completed pipelines (success, failed, canceled, skipped) that ended with the given status.  <strong>Arguments for `outcomeRate`:</strong> <dl><dt>`status` ([`[String!]`](scalars.md#string))</dt><dd>Up to 1000 values.</dd></dl> |
+| `sourceRate` | [`Float`](scalars.md#float) | Share of pipelines that were started by the given sources.  <strong>Arguments for `sourceRate`:</strong> <dl><dt>`source` ([`[String!]`](scalars.md#string))</dt><dd>Pipeline sources to calculate the rate for. Up to 1000 values.</dd></dl> |
 | `totalCount` | [`Int`](scalars.md#int) | Total number of pipelines, optionally filtered by source or status.  <strong>Arguments for `totalCount`:</strong> <dl><dt>`source` ([`[String!]`](scalars.md#string))</dt><dd>Only count pipelines with the given sources. Up to 1000 values.</dd><dt>`status` ([`[String!]`](scalars.md#string))</dt><dd>Only count pipelines with the given statuses. Up to 1000 values.</dd></dl> |
 
 ## `PipelinesAggregationResponseConnection`
@@ -17454,6 +17499,7 @@ Represents policy violation for `any_merge_request` report_type.
 | `avatarUrl` | [`String`](scalars.md#string) | Avatar URL of the group. |
 | `fullPath` | [`ID!`](scalars.md#id) | Full path of the namespace. |
 | `id` | [`ID!`](scalars.md#id) | ID of the namespace. |
+| `webPath` | [`String!`](scalars.md#string) | Web path of the group. |
 | `webUrl` | [`String!`](scalars.md#string) | Web URL of the group. |
 
 ## `PolicyApprovalSettingsOverride`
@@ -18171,6 +18217,7 @@ Compliance violation for a project.
 | ---- | ---- | ----------- |
 | `aiAuditEvent` | [`AiAuditEvent`](#aiauditevent) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.AI audit event the violation was raised from. Requires `read_agent_artifacts` on the session's project or group. Null for a violation raised from another audit event. This field can only be resolved for one violation in any single request. |
 | `aiAuditEventId` | [`ID`](scalars.md#id) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.ID of the AI audit event the violation was raised from. Null for a violation raised from another audit event. |
+| `aiGovernanceSession` | [`AiGovernanceSession`](#aigovernancesession) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.8.AI governance session of an external agent the violation was raised from. Requires `read_agent_artifacts` on the session's project. Null for a violation raised from a GitLab Duo session or from another audit event. This field can only be resolved for one violation in any single request. |
 | `auditEvent` | [`AuditEvent!`](#auditevent) | Audit event related to the violation. For a violation raised from an AI audit event, only the fields recorded on the violation are set, and `aiAuditEvent` returns the event. |
 | `commenters` | [`UserCoreConnection!`](#usercoreconnection) | All commenters on the noteable. This field is a [connection](#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`. |
 | `complianceControl` | [`ComplianceRequirementsControl!`](#compliancerequirementscontrol) | Compliance control of the violation. |
@@ -18276,6 +18323,7 @@ Represents the Geo replication and verification state of a relation export file 
 | `id` | [`ID!`](scalars.md#id) | ID of the ProjectImportExportRelationExportUploadUploadRegistry. |
 | `lastSyncFailure` | [`String`](scalars.md#string) | Error message during sync of the ProjectImportExportRelationExportUploadUploadRegistry. |
 | `lastSyncedAt` | [`Time`](scalars.md#time) | Timestamp of the most recent successful sync of the ProjectImportExportRelationExportUploadUploadRegistry. |
+| `links` | [`[GeoRegistryLink!]`](#georegistrylink) | Links related to the model record of the ProjectImportExportRelationExportUploadUploadRegistry. Can be requested for only one ProjectImportExportRelationExportUploadUploadRegistry per request. Only the troubleshooting link is returned if the model record does not exist. |
 | `missingOnPrimary` | [`Boolean`](scalars.md#boolean) | Indicate if the ProjectImportExportRelationExportUploadUploadRegistry is missing on primary. |
 | `modelRecordId` | [`Int`](scalars.md#int) | ID of the ProjectImportExportRelationExportUploadUploadRegistry's model record. |
 | `projectImportExportRelationExportUploadUploadId` | [`ID!`](scalars.md#id) | ID of the Relation Export File Upload. |
@@ -18524,6 +18572,7 @@ Represents the Geo replication and verification state of a project repository.
 | `id` | [`ID!`](scalars.md#id) | ID of the ProjectRepositoryRegistry. |
 | `lastSyncFailure` | [`String`](scalars.md#string) | Error message during sync of the ProjectRepositoryRegistry. |
 | `lastSyncedAt` | [`Time`](scalars.md#time) | Timestamp of the most recent successful sync of the ProjectRepositoryRegistry. |
+| `links` | [`[GeoRegistryLink!]`](#georegistrylink) | Links related to the model record of the ProjectRepositoryRegistry. Can be requested for only one ProjectRepositoryRegistry per request. Only the troubleshooting link is returned if the model record does not exist. |
 | `missingOnPrimary` | [`Boolean`](scalars.md#boolean) | Indicate if the ProjectRepositoryRegistry is missing on primary. |
 | `modelRecordId` | [`Int`](scalars.md#int) | ID of the ProjectRepositoryRegistry's model record. |
 | `projectId` | [`ID!`](scalars.md#id) | ID of the Project. |
@@ -18780,6 +18829,7 @@ Represents the Geo replication and verification state of a `project_topic_upload
 | `id` | [`ID!`](scalars.md#id) | ID of the ProjectTopicUploadRegistry. |
 | `lastSyncFailure` | [`String`](scalars.md#string) | Error message during sync of the ProjectTopicUploadRegistry. |
 | `lastSyncedAt` | [`Time`](scalars.md#time) | Timestamp of the most recent successful sync of the ProjectTopicUploadRegistry. |
+| `links` | [`[GeoRegistryLink!]`](#georegistrylink) | Links related to the model record of the ProjectTopicUploadRegistry. Can be requested for only one ProjectTopicUploadRegistry per request. Only the troubleshooting link is returned if the model record does not exist. |
 | `missingOnPrimary` | [`Boolean`](scalars.md#boolean) | Indicate if the ProjectTopicUploadRegistry is missing on primary. |
 | `modelRecordId` | [`Int`](scalars.md#int) | ID of the ProjectTopicUploadRegistry's model record. |
 | `projectTopicUploadId` | [`ID!`](scalars.md#id) | ID of the Project Topic Upload. |
@@ -18822,6 +18872,7 @@ Represents the Geo replication and verification state of a project_upload.
 | `id` | [`ID!`](scalars.md#id) | ID of the ProjectUploadRegistry. |
 | `lastSyncFailure` | [`String`](scalars.md#string) | Error message during sync of the ProjectUploadRegistry. |
 | `lastSyncedAt` | [`Time`](scalars.md#time) | Timestamp of the most recent successful sync of the ProjectUploadRegistry. |
+| `links` | [`[GeoRegistryLink!]`](#georegistrylink) | Links related to the model record of the ProjectUploadRegistry. Can be requested for only one ProjectUploadRegistry per request. Only the troubleshooting link is returned if the model record does not exist. |
 | `missingOnPrimary` | [`Boolean`](scalars.md#boolean) | Indicate if the ProjectUploadRegistry is missing on primary. |
 | `modelRecordId` | [`Int`](scalars.md#int) | ID of the ProjectUploadRegistry's model record. |
 | `projectUploadId` | [`ID!`](scalars.md#id) | ID of the Project Upload. |
@@ -18879,6 +18930,7 @@ Represents the Geo replication and verification state of a project_wiki_reposito
 | `id` | [`ID!`](scalars.md#id) | ID of the ProjectWikiRepositoryRegistry. |
 | `lastSyncFailure` | [`String`](scalars.md#string) | Error message during sync of the ProjectWikiRepositoryRegistry. |
 | `lastSyncedAt` | [`Time`](scalars.md#time) | Timestamp of the most recent successful sync of the ProjectWikiRepositoryRegistry. |
+| `links` | [`[GeoRegistryLink!]`](#georegistrylink) | Links related to the model record of the ProjectWikiRepositoryRegistry. Can be requested for only one ProjectWikiRepositoryRegistry per request. Only the troubleshooting link is returned if the model record does not exist. |
 | `missingOnPrimary` | [`Boolean`](scalars.md#boolean) | Indicate if the ProjectWikiRepositoryRegistry is missing on primary. |
 | `modelRecordId` | [`Int`](scalars.md#int) | ID of the ProjectWikiRepositoryRegistry's model record. |
 | `projectWikiRepositoryId` | [`ID!`](scalars.md#id) | ID of the Project Wiki Repository. |
@@ -20694,6 +20746,7 @@ Represents the Geo sync and verification state of a snippet repository.
 | `id` | [`ID!`](scalars.md#id) | ID of the SnippetRepositoryRegistry. |
 | `lastSyncFailure` | [`String`](scalars.md#string) | Error message during sync of the SnippetRepositoryRegistry. |
 | `lastSyncedAt` | [`Time`](scalars.md#time) | Timestamp of the most recent successful sync of the SnippetRepositoryRegistry. |
+| `links` | [`[GeoRegistryLink!]`](#georegistrylink) | Links related to the model record of the SnippetRepositoryRegistry. Can be requested for only one SnippetRepositoryRegistry per request. Only the troubleshooting link is returned if the model record does not exist. |
 | `missingOnPrimary` | [`Boolean`](scalars.md#boolean) | Indicate if the SnippetRepositoryRegistry is missing on primary. |
 | `modelRecordId` | [`Int`](scalars.md#int) | ID of the SnippetRepositoryRegistry's model record. |
 | `retryAt` | [`Time`](scalars.md#time) | Timestamp after which the SnippetRepositoryRegistry is resynced. |
@@ -21136,6 +21189,7 @@ Represents the Geo sync and verification state of a terraform state version.
 | `id` | [`ID!`](scalars.md#id) | ID of the TerraformStateVersionRegistry. |
 | `lastSyncFailure` | [`String`](scalars.md#string) | Error message during sync of the TerraformStateVersionRegistry. |
 | `lastSyncedAt` | [`Time`](scalars.md#time) | Timestamp of the most recent successful sync of the TerraformStateVersionRegistry. |
+| `links` | [`[GeoRegistryLink!]`](#georegistrylink) | Links related to the model record of the TerraformStateVersionRegistry. Can be requested for only one TerraformStateVersionRegistry per request. Only the troubleshooting link is returned if the model record does not exist. |
 | `missingOnPrimary` | [`Boolean`](scalars.md#boolean) | Indicate if the TerraformStateVersionRegistry is missing on primary. |
 | `modelRecordId` | [`Int`](scalars.md#int) | ID of the TerraformStateVersionRegistry's model record. |
 | `retryAt` | [`Time`](scalars.md#time) | Timestamp after which the TerraformStateVersionRegistry is resynced. |
@@ -21647,6 +21701,7 @@ Represents the Geo replication and verification state of an upload.
 | `id` | [`ID!`](scalars.md#id) | ID of the UploadRegistry. |
 | `lastSyncFailure` | [`String`](scalars.md#string) | Error message during sync of the UploadRegistry. |
 | `lastSyncedAt` | [`Time`](scalars.md#time) | Timestamp of the most recent successful sync of the UploadRegistry. |
+| `links` | [`[GeoRegistryLink!]`](#georegistrylink) | Links related to the model record of the UploadRegistry. Can be requested for only one UploadRegistry per request. Only the troubleshooting link is returned if the model record does not exist. |
 | `missingOnPrimary` | [`Boolean`](scalars.md#boolean) | Indicate if the UploadRegistry is missing on primary. |
 | `modelRecordId` | [`Int`](scalars.md#int) | ID of the UploadRegistry's model record. |
 | `retryAt` | [`Time`](scalars.md#time) | Timestamp after which the UploadRegistry is resynced. |
@@ -22005,6 +22060,7 @@ Represents the Geo replication and verification state of a `user_permission_expo
 | `id` | [`ID!`](scalars.md#id) | ID of the UserPermissionExportUploadUploadRegistry. |
 | `lastSyncFailure` | [`String`](scalars.md#string) | Error message during sync of the UserPermissionExportUploadUploadRegistry. |
 | `lastSyncedAt` | [`Time`](scalars.md#time) | Timestamp of the most recent successful sync of the UserPermissionExportUploadUploadRegistry. |
+| `links` | [`[GeoRegistryLink!]`](#georegistrylink) | Links related to the model record of the UserPermissionExportUploadUploadRegistry. Can be requested for only one UserPermissionExportUploadUploadRegistry per request. Only the troubleshooting link is returned if the model record does not exist. |
 | `missingOnPrimary` | [`Boolean`](scalars.md#boolean) | Indicate if the UserPermissionExportUploadUploadRegistry is missing on primary. |
 | `modelRecordId` | [`Int`](scalars.md#int) | ID of the UserPermissionExportUploadUploadRegistry's model record. |
 | `retryAt` | [`Time`](scalars.md#time) | Timestamp after which the UserPermissionExportUploadUploadRegistry is resynced. |
@@ -22094,6 +22150,7 @@ Represents the Geo replication and verification state of a `user_upload`.
 | `id` | [`ID!`](scalars.md#id) | ID of the UserUploadRegistry. |
 | `lastSyncFailure` | [`String`](scalars.md#string) | Error message during sync of the UserUploadRegistry. |
 | `lastSyncedAt` | [`Time`](scalars.md#time) | Timestamp of the most recent successful sync of the UserUploadRegistry. |
+| `links` | [`[GeoRegistryLink!]`](#georegistrylink) | Links related to the model record of the UserUploadRegistry. Can be requested for only one UserUploadRegistry per request. Only the troubleshooting link is returned if the model record does not exist. |
 | `missingOnPrimary` | [`Boolean`](scalars.md#boolean) | Indicate if the UserUploadRegistry is missing on primary. |
 | `modelRecordId` | [`Int`](scalars.md#int) | ID of the UserUploadRegistry's model record. |
 | `retryAt` | [`Time`](scalars.md#time) | Timestamp after which the UserUploadRegistry is resynced. |
@@ -22517,6 +22574,7 @@ Represents the Geo replication and verification state of a vulnerability_archive
 | `id` | [`ID!`](scalars.md#id) | ID of the VulnerabilityArchiveExportUploadRegistry. |
 | `lastSyncFailure` | [`String`](scalars.md#string) | Error message during sync of the VulnerabilityArchiveExportUploadRegistry. |
 | `lastSyncedAt` | [`Time`](scalars.md#time) | Timestamp of the most recent successful sync of the VulnerabilityArchiveExportUploadRegistry. |
+| `links` | [`[GeoRegistryLink!]`](#georegistrylink) | Links related to the model record of the VulnerabilityArchiveExportUploadRegistry. Can be requested for only one VulnerabilityArchiveExportUploadRegistry per request. Only the troubleshooting link is returned if the model record does not exist. |
 | `missingOnPrimary` | [`Boolean`](scalars.md#boolean) | Indicate if the VulnerabilityArchiveExportUploadRegistry is missing on primary. |
 | `modelRecordId` | [`Int`](scalars.md#int) | ID of the VulnerabilityArchiveExportUploadRegistry's model record. |
 | `retryAt` | [`Time`](scalars.md#time) | Timestamp after which the VulnerabilityArchiveExportUploadRegistry is resynced. |
@@ -22877,6 +22935,7 @@ Represents the Geo replication and verification state of a Vulnerability Export 
 | `id` | [`ID!`](scalars.md#id) | ID of the VulnerabilityExportPartUploadRegistry. |
 | `lastSyncFailure` | [`String`](scalars.md#string) | Error message during sync of the VulnerabilityExportPartUploadRegistry. |
 | `lastSyncedAt` | [`Time`](scalars.md#time) | Timestamp of the most recent successful sync of the VulnerabilityExportPartUploadRegistry. |
+| `links` | [`[GeoRegistryLink!]`](#georegistrylink) | Links related to the model record of the VulnerabilityExportPartUploadRegistry. Can be requested for only one VulnerabilityExportPartUploadRegistry per request. Only the troubleshooting link is returned if the model record does not exist. |
 | `missingOnPrimary` | [`Boolean`](scalars.md#boolean) | Indicate if the VulnerabilityExportPartUploadRegistry is missing on primary. |
 | `modelRecordId` | [`Int`](scalars.md#int) | ID of the VulnerabilityExportPartUploadRegistry's model record. |
 | `retryAt` | [`Time`](scalars.md#time) | Timestamp after which the VulnerabilityExportPartUploadRegistry is resynced. |
@@ -22919,6 +22978,7 @@ Represents the Geo replication and verification state of a Vulnerability Export 
 | `id` | [`ID!`](scalars.md#id) | ID of the VulnerabilityExportUploadRegistry. |
 | `lastSyncFailure` | [`String`](scalars.md#string) | Error message during sync of the VulnerabilityExportUploadRegistry. |
 | `lastSyncedAt` | [`Time`](scalars.md#time) | Timestamp of the most recent successful sync of the VulnerabilityExportUploadRegistry. |
+| `links` | [`[GeoRegistryLink!]`](#georegistrylink) | Links related to the model record of the VulnerabilityExportUploadRegistry. Can be requested for only one VulnerabilityExportUploadRegistry per request. Only the troubleshooting link is returned if the model record does not exist. |
 | `missingOnPrimary` | [`Boolean`](scalars.md#boolean) | Indicate if the VulnerabilityExportUploadRegistry is missing on primary. |
 | `modelRecordId` | [`Int`](scalars.md#int) | ID of the VulnerabilityExportUploadRegistry's model record. |
 | `retryAt` | [`Time`](scalars.md#time) | Timestamp after which the VulnerabilityExportUploadRegistry is resynced. |
@@ -23278,6 +23338,7 @@ Represents the Geo replication and verification state of a `vulnerability_remedi
 | `id` | [`ID!`](scalars.md#id) | ID of the VulnerabilityRemediationUploadRegistry. |
 | `lastSyncFailure` | [`String`](scalars.md#string) | Error message during sync of the VulnerabilityRemediationUploadRegistry. |
 | `lastSyncedAt` | [`Time`](scalars.md#time) | Timestamp of the most recent successful sync of the VulnerabilityRemediationUploadRegistry. |
+| `links` | [`[GeoRegistryLink!]`](#georegistrylink) | Links related to the model record of the VulnerabilityRemediationUploadRegistry. Can be requested for only one VulnerabilityRemediationUploadRegistry per request. Only the troubleshooting link is returned if the model record does not exist. |
 | `missingOnPrimary` | [`Boolean`](scalars.md#boolean) | Indicate if the VulnerabilityRemediationUploadRegistry is missing on primary. |
 | `modelRecordId` | [`Int`](scalars.md#int) | ID of the VulnerabilityRemediationUploadRegistry's model record. |
 | `retryAt` | [`Time`](scalars.md#time) | Timestamp after which the VulnerabilityRemediationUploadRegistry is resynced. |

@@ -1265,7 +1265,13 @@ Read and play the requested audio response with the WebSocket output steps below
 
 To work with audio output in server-to-server applications using a WebSocket, you will need to listen for [`response.output_audio.delta`](https://developers.openai.com/api/reference/resources/realtime) events containing the Base64-encoded chunks of audio data from the model. You will either need to buffer these chunks and write them out to a file, or maybe immediately stream them to another source like [a phone call with Twilio](https://www.twilio.com/en-us/blog/twilio-openai-realtime-api-launch-integration).
 
-Note that the [`response.output_audio.done`](https://developers.openai.com/api/reference/resources/realtime) and [`response.done`](https://developers.openai.com/api/reference/resources/realtime) events won't actually contain audio data in them - just audio content transcriptions. To get the actual bytes, you'll need to listen for the [`response.output_audio.delta`](https://developers.openai.com/api/reference/resources/realtime) events.
+
+
+
+Read audio chunks from [`response.output_audio.delta`](https://developers.openai.com/api/reference/resources/realtime/server-events#response.output_audio.delta) and the transcript from [`response.output_audio_transcript.done`](https://developers.openai.com/api/reference/resources/realtime/server-events#response.output_audio_transcript.done). Neither that transcript event nor `response.output_audio.done` means local audio playback has finished. Both completion events can also arrive when a response is interrupted, incomplete, or canceled.
+
+
+
 
 The format of the output chunks can be configured either for the entire session, or per response.
 
@@ -2595,15 +2601,17 @@ for key in ("type", "code", "message", "param", "event_id"):
 
 ## Interruption and Truncation
 
-In many voice applications the user can interrupt the model while it's speaking. Realtime API handles interruptions when VAD is enabled, in that it detects user speech, cancels the ongoing response, and starts a new one. However in this scenario you will want the model to know where it was interrupted, so it can continue the conversation naturally (for example if the user says "what was that last thing?"). We call this **truncating** the model's last response, that is, removing the unplayed portion of the model's last response from the conversation.
+In many voice applications the user can interrupt the model while it's speaking. By default, VAD detects user speech and cancels the ongoing response when speech starts. The server automatically starts a new response when speech stops. The `turn_detection.interrupt_response` and `turn_detection.create_response` settings control cancellation and response creation separately. However in this scenario you will want the model to know where it was interrupted, so it can continue the conversation naturally (for example if the user says "what was that last thing?"). We call this **truncating** the model's last response, that is, removing the unplayed portion of the model's last response from the conversation.
 
 In WebRTC and SIP connections the server manages a buffer of output audio, and thus knows how much audio has been played at a given moment. The server will automatically truncate unplayed audio when there's a user interruption.
 
-With a WebSocket connection the client manages audio playback, and thus must stop playback and handle truncation. Here's how this procedure works:
+With a WebSocket connection the client manages audio playback, and thus must stop playback and handle truncation. With automatic interruption enabled (`interrupt_response: true`, the default), follow these steps:
 
 1. On `input_audio_buffer.speech_started`, immediately stop playback of the model's audio and discard any queued audio for that item. Record how many milliseconds of that item's audio the user actually heard.
 1. Send a [`conversation.item.truncate`](https://developers.openai.com/api/reference/resources/realtime) event with the interrupted item's ID, the audio content index, and that played duration as `audio_end_ms`. This removes the unplayed portion from the conversation.
 1. When VAD interrupts an in-progress response, the server cancels it and sends `response.done` with `response.status` set to `cancelled`. Use that event to observe completion; don't wait for it before stopping playback or sending the truncation event.
+
+With `interrupt_response: false`, VAD still emits speech events, but the server lets the ongoing response continue. Keep playing its audio until your application decides to interrupt. When it does, send [`response.cancel`](https://developers.openai.com/api/reference/resources/realtime/client-events#response.cancel) if the response is still generating, then stop playback, discard queued audio, and truncate at the played duration as described above. See [Keep VAD, but disable automatic responses](#keep-vad-but-disable-automatic-responses) for manual response control.
 
 Here's an example:
 

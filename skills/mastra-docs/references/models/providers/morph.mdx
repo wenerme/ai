@@ -5,7 +5,7 @@ description: "Browse Morph model IDs, capabilities, context windows, and pricing
 
 # [Morph logo]Morph
 
-Access 14 Morph models through Mastra's model router. Authentication is handled automatically using the `MORPH_API_KEY` environment variable.
+Access 15 Morph models through Mastra's model router. Authentication is handled automatically using the `MORPH_API_KEY` environment variable.
 
 Learn more in the [Morph documentation](https://docs.morphllm.com/introduction).
 
@@ -65,6 +65,18 @@ for await (const chunk of stream.textStream) {
   },
   {
     "model": "morph/morph-dsv41flash-1017",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 1048576,
+    "inputCost": 0.12,
+    "outputCost": 0.8
+  },
+  {
+    "model": "morph/morph-dsv41flash-1214",
     "imageInput": true,
     "audioInput": false,
     "videoInput": false,

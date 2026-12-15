@@ -62,7 +62,9 @@ Prerequisites:
 
 - GitLab Secrets Manager [enabled](_index.md#enable-gitlab-secrets-manager) and active for the project.
 - The Maintainer or Owner role for the project, or a custom role with the `admin_cicd_variables` permission.
-- Permission to [read metadata and create secrets](_index.md#manage-secrets-permissions) in the project.
+- The  and
+
+  [permissions](_index.md#manage-secrets-permissions) in the project.
 
 To import variables:
 

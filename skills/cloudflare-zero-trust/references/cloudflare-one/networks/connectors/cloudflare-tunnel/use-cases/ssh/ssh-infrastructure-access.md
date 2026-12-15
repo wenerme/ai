@@ -505,7 +505,7 @@ At least one of the following <a href="https://developers.cloudflare.com/fundame
 
 </details>
 
-*List SSH Certificate Authorities (CA)bash*
+*Get the SSH Certificate Authority (CA)bash*
 
 ```bash
 curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/access/gateway_ca" \

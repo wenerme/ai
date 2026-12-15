@@ -19,36 +19,35 @@ image: https://developers.cloudflare.com/support/troubleshooting/http-status-cod
 
 ## Error 525: SSL handshake failed
 
-This error indicates that the SSL handshake between Cloudflare and the origin web server failed.
+Cloudflare can return `525` when the [TLS handshake ↗︎](https://www.cloudflare.com/learning/ssl/what-happens-in-a-tls-handshake/) with an origin fails.
+
+This error can occur whenever Cloudflare uses TLS to connect to a destination. Examples include HTTPS requests from Workers and origin connections in **Full**, **Full (strict)**, or **Strict (SSL-Only Origin Pull)** mode.
+
+With [Flexible](https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/flexible/), Cloudflare uses HTTP to reach the origin for HTTPS requests on port `443`. On other supported HTTPS ports, such as `8443`, Cloudflare uses **Full** mode and can return `525`.
 
 ### Common causes
 
-Error `525` occurs when these two conditions are true:
-
-- The [SSL handshake ↗︎](https://www.cloudflare.com/learning/ssl/what-happens-in-a-tls-handshake/) fails between Cloudflare and the origin web server.
-- [*Full* or *Full (Strict)*](https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes) **SSL** is set in the **Overview** tab of your Cloudflare **SSL/TLS** app.
-
-Note
-
-If your hosting provider frequently changes your origin web server's IP address, refer to Cloudflare's documentation on [dynamic DNS updates](https://developers.cloudflare.com/dns/manage-dns-records/how-to/managing-dynamic-ip-addresses).
+- The origin stops the handshake before it sends a certificate.
+- The origin does not accept the hostname that Cloudflare sends through SNI.
+- Cloudflare and the origin have no TLS version, [cipher suite](https://developers.cloudflare.com/ssl/origin-configuration/cipher-suites/), or [key exchange group](#key-exchange-compliance-requirements) in common.
 
 ### Resolution
 
-Contact your hosting provider to exclude the following common causes at your origin web server:
+Compare the time of the `525` error with the TLS errors in your origin server logs. Make sure that your server can present a certificate for the hostname that Cloudflare requests. Compare the TLS versions, cipher suites, and key exchange groups that each side supports.
 
-- No valid SSL certificate is installed.
-- Port `443` (or another custom secure port) is not open.
-- No SNI support.
-- The [cipher suites](https://developers.cloudflare.com/ssl/origin-configuration/cipher-suites/) used by Cloudflare do not match the cipher suites supported by the origin web server.
-- A [key exchange compliance requirement](https://developers.cloudflare.com/ssl/origin-configuration/automatic-key-exchange/#compliance-requirements) is enabled for your zone, but the destination server does not support the required key exchange algorithm. Refer to [Key exchange compliance requirements](#key-exchange-compliance-requirements).
+For related origin connection errors, refer to the matching error.
+
+| What happened | Error |
+| --- | --- |
+| The origin refused the connection. | [521](https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-521/) |
+| The connection or TLS handshake with the origin timed out. | [522](https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-522/) |
+| In a strict mode, Cloudflare received a certificate that failed validation. For example, the hostname did not match. | [526](https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-526/) |
 
 Note
 
-If `525` errors occur intermittently, review the origin web server error logs to determine the cause. Configure Apache to [log mod\_ssl errors ↗︎](https://cwiki.apache.org/confluence/display/HTTPD/DebuggingSSLProblems#Enable_SSL_logging). Also, nginx includes SSL errors in its standard error log, but may possibly require [an increased log level ↗︎](https://docs.nginx.com/nginx/admin-guide/monitoring/logging/).
+For intermittent errors, [enable Apache TLS logging ↗︎](https://cwiki.apache.org/confluence/display/HTTPD/DebuggingSSLProblems#Enable_SSL_logging) or [increase the nginx error log level ↗︎](https://docs.nginx.com/nginx/admin-guide/monitoring/logging/).
 
-- Verify that a certificate is installed on your origin server. For details on running tests, refer to [Troubleshoot requests with curl](https://developers.cloudflare.com/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites/#troubleshoot-requests-with-curl). If no certificate is installed, you can generate and install a free [Cloudflare origin CA certificate](https://developers.cloudflare.com/ssl/origin-configuration/origin-ca) to encrypt traffic between Cloudflare and your origin web server.
-- [Review the cipher suites](https://developers.cloudflare.com/ssl/edge-certificates/additional-options/cipher-suites/) used by your server to ensure they are compatible with Cloudflare.
-- Check your server's error logs from the timestamps when `525` errors occur to identify any issues causing the connection to be reset during the SSL handshake.
+If your origin needs a certificate, you can install a [Cloudflare Origin CA certificate](https://developers.cloudflare.com/ssl/origin-configuration/origin-ca/). If your origin IP address changes often, refer to [Dynamic DNS updates](https://developers.cloudflare.com/dns/manage-dns-records/how-to/managing-dynamic-ip-addresses/).
 
 ### Diagnose with Origin Analytics
 
@@ -56,19 +55,19 @@ Use [Origin Analytics](https://developers.cloudflare.com/speed/origin-analytics/
 
 ### Key exchange compliance requirements
 
-If your zone has a compliance requirement enabled (**SSL/TLS** > **Overview** > **Origin connection & post-quantum encryption**), Cloudflare restricts outbound TLS 1.3 connections to only the key agreements permitted by that requirement. Destination servers that do not support the required key exchange algorithm will fail the handshake and return a `525` error.
+In the dashboard, go to **SSL/TLS** > **Overview** > **Configure** > **Origin connection & post-quantum encryption**. Turning off **Automatic key exchange** leaves the compliance requirements in place.
 
-For example:
+A TLS 1.3 handshake fails if the server supports none of the groups that Cloudflare offers. For example, Cloudflare can return `525` in these cases.
 
-- **Post-quantum hybrid**: Cloudflare only advertises post-quantum hybrid key agreements ( `X25519MLKEM768`). Destinations that do not support post-quantum key exchange will return `525`.
-- **FIPS**: Cloudflare only advertises FIPS-approved curves. Destinations that do not support FIPS-approved curves (for example, those that only support X25519) will return `525`.
+- You select **Post-quantum hybrid** and the server supports only classical groups.
+- You select **FIPS** and the server supports only `X25519`.
+- You select both and the server supports no hybrid group that meets both requirements.
 
-This setting affects:
+Before TLS 1.3, a server needs ECDHE to meet the **FIPS** requirement. Static RSA key exchange does not meet that requirement. An RSA certificate can still work with ECDHE-RSA.
 
-- Connections from Cloudflare to your origin server.
-- Outbound `fetch()` calls from [Workers](https://developers.cloudflare.com/workers/) running under that zone, including requests to third-party APIs that may not yet support post-quantum key exchange.
+Review every server behind the hostname and any third-party APIs that [Workers](https://developers.cloudflare.com/workers/) call through `fetch()`. If only some requests fail, compare the groups that each server supports.
 
-To resolve this, go to **SSL/TLS** > **Overview** > **Origin connection & post-quantum encryption** and remove the compliance requirement. **Automatic key exchange** (the default, with no compliance requirements selected) negotiates the best mutually supported key agreement and maintains compatibility with a wide range of servers.
+Configure the affected destinations to meet your requirements. If your policy permits it, clear the incompatible requirement and select **Save**.
 
 Note
 
@@ -83,5 +82,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-525/#page","headline":"Error 525","description":"Troubleshoot HTTP 525 error responses.","url":"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-525/","inLanguage":"en","image":"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-525/og.png?v=e030976cf6fb6896","dateModified":"2026-11-23","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-525/#page","headline":"Error 525","description":"Troubleshoot HTTP 525 error responses.","url":"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-525/","inLanguage":"en","image":"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-525/og.png?v=e030976cf6fb6896","dateModified":"2026-12-15","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

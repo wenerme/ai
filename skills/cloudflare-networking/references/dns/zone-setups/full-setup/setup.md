@@ -163,6 +163,8 @@ Required API token permissions
 
 At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
 
+- <code>Hostname Bindings Write</code>
+- <code>Hostname Bindings Read</code>
 - <code>Observability Write</code>
 - <code>Observability Read</code>
 - <code>Zone Security Insights Partner Assets Read</code>

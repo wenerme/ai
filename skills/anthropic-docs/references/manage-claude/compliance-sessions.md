@@ -555,9 +555,20 @@ In Claude Tag, messages from other Claude sessions and other bots’ Slack posts
 
 A transcript has these limits:
 
+* In any remote session, a `user` message can include [text that Anthropic adds for Claude](https://platform.claude.com/docs/en/manage-claude/compliance-sessions#text-that-anthropic-adds). The transcript leaves out some of that text.
 * Not every `user` message is from a person, even when it has no `delivery` object. Posts that an app makes through a person’s Slack account can appear as `user` messages. So can Claude’s answers from that person’s own session.
-* Some `user` messages include text that Anthropic’s servers wrote for Claude.
 * Claude doesn’t receive every Slack post, so keep your Slack history if you need every post.
+
+### Text that Anthropic adds to user messages
+
+In any remote session, Anthropic’s servers can add text for Claude to a `user` message. The transcript leaves out some of that text and doesn’t always mark the rest. In Claude Tag and the [new projects experience](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#the-new-projects-experience), some added text sits between XML-style tags inside a `text` block:
+
+* **`<system-note>`** holds a note for Claude, such as how to handle the message or what changed in the session.
+* **`<session-context nonce="...">`** holds instructions and context for the session, such as a project’s instructions and memory. It usually opens the first `user` message, and it can be the whole message. Its closing tag repeats the `nonce` attribute.
+
+The transcript can leave out some or all of the text between tags that Anthropic added, and no field marks the omission. The tags stay, so a transcript can show an empty pair, such as `<system-note></system-note>`.
+
+A person can also type these tags into a message, so the tags alone don’t prove who wrote the text. Nor does an empty pair prove that text was left out. When you scan or review a transcript, include the text between the tags.
 
 ## Retention and deletion
 

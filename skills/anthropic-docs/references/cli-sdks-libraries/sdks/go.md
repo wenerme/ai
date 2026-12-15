@@ -661,14 +661,26 @@ To set both yourself, wrap the reader with the `anthropic.File()` helper, which 
 ```go
 // A file from the filesystem
 file, err := os.Open("/path/to/file.json")
-anthropic.FileUploadParams{
-	File: anthropic.File(file, "custom-name.json", "application/json"),
+if err != nil {
+	panic(err)
 }
+defer file.Close()
+fileMetadata, err := client.Files.Upload(context.TODO(), anthropic.FileUploadParams{
+	File: anthropic.File(file, "custom-name.json", "application/json"),
+})
+if err != nil {
+	panic(err)
+}
+fmt.Println(fileMetadata.ID)
 
 // A file from a string
-anthropic.FileUploadParams{
+fileMetadata, err = client.Files.Upload(context.TODO(), anthropic.FileUploadParams{
 	File: anthropic.File(strings.NewReader("my file contents"), "custom-name.json", "application/json"),
+})
+if err != nil {
+	panic(err)
 }
+fmt.Println(fileMetadata.ID)
 ```
 
 ## Pagination

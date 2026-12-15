@@ -10178,7 +10178,7 @@ Resolves the conflicts of a merge request the way the web UI does: commits a mer
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `commitMessage` | [`String`](scalars.md#string) | Message of the merge commit. Defaults to the message the web UI uses. |
-| `files` | [`[MergeRequestConflictFileResolutionInput!]!`](input_objects.md#mergerequestconflictfileresolutioninput) | Resolution of every file in `MergeRequest.conflictFiles`. Maximum is 1000 files. |
+| `files` | [`[MergeRequestConflictFileResolutionInput!]!`](input_objects.md#mergerequestconflictfileresolutioninput) | Resolution of every file in `MergeRequest.conflictFiles`. `MergeRequest.conflictFiles` is paginated, so read every page to resolve every file. Maximum is 1000 files. |
 | `iid` | [`String!`](scalars.md#string) | IID of the merge request to mutate. |
 | `projectPath` | [`ID!`](scalars.md#id) | Project the merge request to mutate is in. |
 

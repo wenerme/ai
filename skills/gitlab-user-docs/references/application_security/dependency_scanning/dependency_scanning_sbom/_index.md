@@ -2125,8 +2125,10 @@ When using the dependency scanning CI/CD component, the analyzer can be customiz
 
 Use your own CycloneDX SBOM document generated with a third-party CycloneDX SBOM generator or a custom tool as [a CI/CD artifact report](../../../../ci/yaml/artifacts_reports.md#artifactsreportscyclonedx) in a custom CI job.
 
+For the fields that GitLab reads from a third-party SBOM and how it handles them, see [SBOM support](sbom_support.md).
+
 To activate dependency scanning using SBOM, the provided CycloneDX SBOM document must:
 
-- Comply with [the CycloneDX specification](https://github.com/CycloneDX/specification) version `1.4`, `1.5`, or `1.6`. Online validator available on [CycloneDX Web Tool](https://cyclonedx.github.io/cyclonedx-web-tool).
-- Comply with [the GitLab CycloneDX property taxonomy](../../../../development/sec/cyclonedx_property_taxonomy.md).
+- Comply with [the CycloneDX specification](https://github.com/CycloneDX/specification) version `1.4`, `1.5`, `1.6`, or `1.7`. Online validator available on [CycloneDX Web Tool](https://cyclonedx.github.io/cyclonedx-web-tool).
+- Comply with [the GitLab CycloneDX property taxonomy](../../../../development/sec/cyclonedx_property_taxonomy.md), unless the `third_party_sbom_support` feature flag is enabled for the project and the SBOM has no `gitlab:` properties in `metadata.properties`.
 - Be uploaded as [a CI/CD artifact report](../../../../ci/yaml/artifacts_reports.md#artifactsreportscyclonedx) from a successful CI job.

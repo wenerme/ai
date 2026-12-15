@@ -29,7 +29,7 @@ Enabling the catalog on a bucket turns on the REST catalog interface and provide
 
 1. In the Cloudflare dashboard, go to the **Basin Catalog** page. [Go to **Basin Catalog** ↗](https://dash.cloudflare.com/?to=/:account/data-catalog/overview)
 2. Select **Create catalog**.
-3. Enter an R2 bucket name. You can select an existing bucket or enter a new bucket name to create one. If creating a new bucket, optionally select a location hint.
+3. In **Catalog name**, enter the name of an existing R2 bucket or enter a new name to create a bucket. For new buckets, refer to [Data location](https://developers.cloudflare.com/basin-catalog/platform/data-location/) to configure a location hint or jurisdiction.
 4. Select **Next** to configure table maintenance. Optionally enable [compaction](https://developers.cloudflare.com/basin-catalog/table-maintenance/) and [snapshot expiration](https://developers.cloudflare.com/basin-catalog/table-maintenance/) during setup.
 5. Review your configuration and select **Create catalog**.
 6. Once created, the catalog detail page displays your **Catalog URI** and **Warehouse name**.
@@ -388,7 +388,7 @@ pnpm wrangler r2 bucket local-uploads enable <BUCKET_NAME>
 
 ## Limitations
 
-- Basin Catalog does not currently support R2 buckets in a non-default jurisdiction.
+- Basin Catalog supports R2 buckets in the default jurisdiction and, in beta, the FedRAMP Moderate jurisdiction. For availability and setup, refer to [Jurisdictional restrictions](https://developers.cloudflare.com/basin-catalog/platform/data-location/#jurisdictional-restrictions).
 
 ## Learn more
 
@@ -409,5 +409,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/basin-catalog/manage-catalogs/#page","headline":"Manage catalogs","description":"Understand how to manage Iceberg REST catalogs associated with R2 buckets","url":"https://developers.cloudflare.com/basin-catalog/manage-catalogs/","inLanguage":"en","image":"https://developers.cloudflare.com/basin-catalog/manage-catalogs/og.png?v=b56be5e9a67ac7cf","dateModified":"2026-12-03","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/basin-catalog/manage-catalogs/#page","headline":"Manage catalogs","description":"Understand how to manage Iceberg REST catalogs associated with R2 buckets","url":"https://developers.cloudflare.com/basin-catalog/manage-catalogs/","inLanguage":"en","image":"https://developers.cloudflare.com/basin-catalog/manage-catalogs/og.png?v=b56be5e9a67ac7cf","dateModified":"2026-12-14","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

@@ -19,6 +19,40 @@ image: https://developers.cloudflare.com/fundamentals/manage-members/roles/og.pn
 
 Whenever you [add a new member](https://developers.cloudflare.com/fundamentals/manage-members/manage/) to your account, you can assign policies to those users and make use of the available roles. Roles can only ever be assigned to their given scope and multiple roles can be assigned to a given policy.
 
+## Organization-scoped roles
+
+Organization-scoped roles apply to resources that are part of an Organization, and they do not delegate access to resources within child accounts.
+
+| Role | Description |
+| --- | --- |
+| Organization Super Administrator | Can edit any setting and manage memberships on Organizations and sub-organizations. Super Administrators can revoke the access of other Super Administrators. |
+| Organization Administrator | Can create and edit sub-organizations, edit any setting, and view memberships. |
+| Organization Administrator Read Only | Read-only access to Organizations and memberships. |
+| Organization Audit Logs | View Organization details and audit logs. |
+| Organization Resource Sharing | Manage shares, recipients, and shared resources. |
+
+### Account-scoped roles you can assign at Organization scope
+
+These account-scoped roles can be assigned to Organization administrators to confer account-scoped permission to one or more accounts within an Organization at once.
+
+| Role | Description |
+| --- | --- |
+| Super Administrator | Can edit any Cloudflare setting, make purchases, update billing, and manage memberships. Super Administrators can revoke the access of other Super Administrators. |
+| Administrator | Can access the full account and edit subscriptions. Cannot manage memberships nor billing profile. |
+| Administrator Read Only | Can access the full account in read only mode |
+| Analytics | Can read Analytics. |
+| Billing | Can edit the account's billing profile and subscriptions. |
+| Billing Read | Can view billing profiles, subscriptions, usage data, invoices, entitlements, and rate plans. |
+| Domain Administrator | Grants full access to zones in an account, as well as account-wide Firewall, Access, and Worker resources. Does not include domain registration. |
+| Domain Administrator Read Only | Grants read-only access to zones in an account, and read-only access to account-wide Firewall, Access, and Worker resources. |
+| Log Share | Can edit Log Share configuration. |
+| Log Share Reader | Can read Enterprise Log Share. |
+| Cloudflare Zero Trust | Can edit Cloudflare Zero Trust. |
+| Cloudflare Zero Trust Read Only | Can access Cloudflare for Zero Trust read only mode. |
+| Firewall | Can edit WAF, IP Firewall, and Zone Lockdown settings. |
+| Workers Platform Admin | Can create, read, update, and delete all resources in the Workers Platform. |
+| Workers Platform (Read-only) | Can read all resources in the Workers Platform. |
+
 ## Account-scoped roles
 
 Account-scoped roles apply across an entire Cloudflare account, and through all domains in that account.
@@ -150,7 +184,7 @@ Resource-scoped roles apply for a specific resource within an account.
 
 Note
 
-Resource-scoped roles is currently in Beta.
+Resource-scoped roles are currently in Beta.
 
 | Role | Description |
 | --- | --- |
@@ -173,5 +207,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/fundamentals/manage-members/roles/#page","headline":"Roles","description":"Review the account-scoped, domain-scoped, and resource-scoped roles available for Cloudflare account members.","url":"https://developers.cloudflare.com/fundamentals/manage-members/roles/","inLanguage":"en","image":"https://developers.cloudflare.com/fundamentals/manage-members/roles/og.png?v=adf9a7f8fdfd1e4a","dateModified":"2026-11-26","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/fundamentals/manage-members/roles/#page","headline":"Roles","description":"Review the account-scoped, domain-scoped, and resource-scoped roles available for Cloudflare account members.","url":"https://developers.cloudflare.com/fundamentals/manage-members/roles/","inLanguage":"en","image":"https://developers.cloudflare.com/fundamentals/manage-members/roles/og.png?v=adf9a7f8fdfd1e4a","dateModified":"2026-12-14","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

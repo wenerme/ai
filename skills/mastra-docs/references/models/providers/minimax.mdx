@@ -5,7 +5,7 @@ description: "Browse MiniMax (minimax.io) model IDs, capabilities, context windo
 
 # [MiniMax (minimax.io) logo]MiniMax (minimax.io)
 
-Access 9 MiniMax (minimax.io) models through Mastra's model router. Authentication is handled automatically using the `MINIMAX_API_KEY` environment variable.
+Access 11 MiniMax (minimax.io) models through Mastra's model router. Authentication is handled automatically using the `MINIMAX_API_KEY` environment variable.
 
 Learn more in the [MiniMax (minimax.io) documentation](https://platform.minimax.io/docs/guides/quickstart).
 
@@ -20,7 +20,7 @@ const agent = new Agent({
   id: "my-agent",
   name: "My Agent",
   instructions: "You are a helpful assistant",
-  model: "minimax/MiniMax-M2"
+  model: "minimax/DeepSeek-Flash"
 });
 
 // Generate a response
@@ -39,6 +39,18 @@ for await (const chunk of stream.textStream) {
 
 <ProviderModelsTable
   models={[
+  {
+    "model": "minimax/DeepSeek-Flash",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1000000,
+    "maxOutput": 393216,
+    "inputCost": 0.15,
+    "outputCost": 0.6
+  },
   {
     "model": "minimax/MiniMax-M3",
     "imageInput": true,
@@ -67,13 +79,25 @@ for await (const chunk of stream.textStream) {
     "model": "minimax/MiniMax-M4",
     "imageInput": true,
     "audioInput": false,
-    "videoInput": false,
+    "videoInput": true,
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1000000,
     "maxOutput": 262144,
     "inputCost": 0.8,
     "outputCost": 3.1
+  },
+  {
+    "model": "minimax/MiniMax-M4-Highspeed",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": true,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1000000,
+    "maxOutput": 262144,
+    "inputCost": 1.6,
+    "outputCost": 6.2
   }
 ]}
 />
@@ -93,7 +117,7 @@ const agent = new Agent({
   instructions: "You are a helpful assistant",
   model: {
     url: "https://api.minimax.io/anthropic/v1",
-    id: "minimax/MiniMax-M2",
+    id: "minimax/DeepSeek-Flash",
     apiKey: process.env.MINIMAX_API_KEY,
     headers: {
       "X-Custom-Header": "value"
@@ -114,8 +138,8 @@ const agent = new Agent({
   model: ({ requestContext }) => {
     const useAdvanced = requestContext.get("task") === "complex";
     return useAdvanced
-      ? "minimax/MiniMax-M4"
-      : "minimax/MiniMax-M2";
+      ? "minimax/MiniMax-M4-Highspeed"
+      : "minimax/DeepSeek-Flash";
   }
 });
 ```

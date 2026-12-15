@@ -100,7 +100,7 @@ Lists managed agent sessions using ID-based pagination and the requested sort or
 
       The agent's reasoning configuration.
 
-      - `effort: "none" or "minimal" or "low" or 4 more or null`
+      - `effort: "none" or "minimal" or "low" or 5 more or null`
 
         The requested reasoning effort, or `null` when the model selects its own default.
 
@@ -117,6 +117,8 @@ Lists managed agent sessions using ID-based pagination and the requested sort or
         - `"xhigh"`
 
         - `"max"`
+
+        - `"persistent"`
 
       - `summary: "concise" or "detailed" or "auto" or null`
 

@@ -23,724 +23,700 @@ actions and data. Function calling has 3 primary use cases:
 
 You can browse examples of these use cases below:
 
-### Schedule Meeting  {% id="meeting" %}
+### Schedule Meeting {#meeting}
 
 This example shows how to define a function that schedules a meeting with attendees at a specific time, allowing the model to parse user requests and return structured arguments to trigger actions in external systems.
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-  from google import genai
-  
-  schedule_meeting_function = {
-      "type": "function",
-      "name": "schedule_meeting",
-      "description": "Schedules a meeting with specified attendees at a given time and date.",
-      "parameters": {
+Python
+
+```python
+from google import genai
+
+schedule_meeting_function = {
+    "type": "function",
+    "name": "schedule_meeting",
+    "description": "Schedules a meeting with specified attendees at a given time and date.",
+    "parameters": {
+        "type": "object",
+        "properties": {
+            "attendees": {"type": "array", "items": {"type": "string"}},
+            "date": {"type": "string", "description": "Date (e.g., '2024-07-29')"},
+            "time": {"type": "string", "description": "Time (e.g., '15:00')"},
+            "topic": {"type": "string", "description": "The meeting topic."},
+        },
+        "required": ["attendees", "date", "time", "topic"],
+    },
+}
+
+client = genai.Client()
+
+interaction = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input="Schedule a meeting with Bob and Alice for 03/14/2025 at 10:00 AM about Q3 planning.",
+    tools=[{"type": "function", **schedule_meeting_function}],
+)
+
+for step in interaction.steps:
+    if step.type == "function_call":
+        print(f"Function to call: {step.name}")
+        print(f"Arguments: {step.arguments}")
+```
+
+JavaScript
+
+```javascript
+import { GoogleGenAI } from '@google/genai';
+
+const client = new GoogleGenAI({});
+
+const interaction = await client.interactions.create({
+  model: 'gemini-4-hydrogen',
+  input: 'Schedule a meeting with Bob and Alice for 03/27/2025 at 10:00 AM about Q3 planning.',
+  tools: [
+    {
+      type: "function",
+      name: "schedule_meeting",
+      description: "Schedule a meeting with specified attendees, date, time, and topic.",
+      parameters: {
+        type: "object",
+        properties: {
+          attendees: {
+            type: "array",
+            items: { type: "string" },
+            description: "List of attendee names or email addresses",
+          },
+          date: { type: "string", description: "Date of the meeting (YYYY-MM-DD)" },
+          time: { type: "string", description: "Time of the meeting (HH:MM)" },
+          topic: { type: "string", description: "Subject or topic of the meeting" },
+        },
+        required: ["attendees", "date", "time", "topic"],
+      },
+    },
+  ],
+});
+
+for (const step of interaction.steps) {
+  if (step.type === 'function_call') {
+    console.log(`Function to call: ${step.name}`);
+    console.log(`Arguments: ${JSON.stringify(step.arguments)}`);
+  }
+}
+```
+
+REST
+
+```shell
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "gemini-4-hydrogen",
+    "input": "Schedule a meeting with Bob and Alice for 03/27/2025 at 10:00 AM about Q3 planning.",
+    "tools": [{
+        "type": "function",
+        "name": "schedule_meeting",
+        "description": "Schedules a meeting with specified attendees at a given time and date.",
+        "parameters": {
           "type": "object",
           "properties": {
-              "attendees": {"type": "array", "items": {"type": "string"}},
-              "date": {"type": "string", "description": "Date (e.g., '2024-07-29')"},
-              "time": {"type": "string", "description": "Time (e.g., '15:00')"},
-              "topic": {"type": "string", "description": "The meeting topic."},
+            "attendees": {"type": "array", "items": {"type": "string"}},
+            "date": {"type": "string"},
+            "time": {"type": "string"},
+            "topic": {"type": "string"}
           },
-          "required": ["attendees", "date", "time", "topic"],
-      },
-  }
-  
-  client = genai.Client()
-  
-  interaction = client.interactions.create(
-      model="gemini-4-hydrogen",
-      input="Schedule a meeting with Bob and Alice for 03/14/2025 at 10:00 AM about Q3 planning.",
-      tools=[{"type": "function", **schedule_meeting_function}],
-  )
-  
-  for step in interaction.steps:
-      if step.type == "function_call":
-          print(f"Function to call: {step.name}")
-          print(f"Arguments: {step.arguments}")
-  ```
+          "required": ["attendees", "date", "time", "topic"]
+        }
+    }]
+  }'
+```
 
-  {% /tab %}
+Java
 
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from '@google/genai';
-  
-  const client = new GoogleGenAI({});
-  
-  const interaction = await client.interactions.create({
-    model: 'gemini-4-hydrogen',
-    input: 'Schedule a meeting with Bob and Alice for 03/27/2025 at 10:00 AM about Q3 planning.',
-    tools: [
-      {
-        type: "function",
-        name: "schedule_meeting",
-        description: "Schedule a meeting with specified attendees, date, time, and topic.",
-        parameters: {
-          type: "object",
-          properties: {
-            attendees: {
-              type: "array",
-              items: { type: "string" },
-              description: "List of attendee names or email addresses",
-            },
-            date: { type: "string", description: "Date of the meeting (YYYY-MM-DD)" },
-            time: { type: "string", description: "Time of the meeting (HH:MM)" },
-            topic: { type: "string", description: "Subject or topic of the meeting" },
-          },
-          required: ["attendees", "date", "time", "topic"],
-        },
-      },
-    ],
-  });
-  
-  for (const step of interaction.steps) {
-    if (step.type === 'function_call') {
-      console.log(`Function to call: ${step.name}`);
-      console.log(`Arguments: ${JSON.stringify(step.arguments)}`);
+```java
+import com.google.genai.Client;
+import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+import com.google.genai.gaos.models.interactions.Function;
+import com.google.genai.gaos.models.interactions.FunctionCallStep;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.InteractionsInput;
+import com.google.genai.gaos.models.interactions.Model;
+import com.google.genai.gaos.models.interactions.Step;
+import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
+
+Client client = new Client();
+
+Map<String, Object> attendeesProp = new HashMap<>();
+attendeesProp.put("type", "array");
+Map<String, Object> itemsMap = new HashMap<>(); itemsMap.put("type", "string"); attendeesProp.put("items", itemsMap);
+
+Map<String, Object> dateProp = new HashMap<>();
+dateProp.put("type", "string");
+dateProp.put("description", "Date (e.g., \"2024-07-29\")");
+
+Map<String, Object> timeProp = new HashMap<>();
+timeProp.put("type", "string");
+timeProp.put("description", "Time (e.g., \"15:00\")");
+
+Map<String, Object> topicProp = new HashMap<>();
+topicProp.put("type", "string");
+topicProp.put("description", "The meeting topic.");
+
+Map<String, Object> properties = new HashMap<>();
+properties.put("attendees", attendeesProp);
+properties.put("date", dateProp);
+properties.put("time", timeProp);
+properties.put("topic", topicProp);
+
+Map<String, Object> parameters = new HashMap<>();
+parameters.put("type", "object");
+parameters.put("properties", properties);
+parameters.put("required", Arrays.asList("attendees", "date", "time", "topic"));
+
+Function scheduleMeetingFunction =
+    Function.builder()
+        .name("schedule_meeting")
+        .description("Schedules a meeting with specified attendees at a given time and date.")
+        .parameters(parameters)
+        .build();
+
+CreateModelInteraction params =
+    CreateModelInteraction.builder()
+        .model(Model.of("gemini-3.6-flash"))
+        .input(InteractionsInput.of("Schedule a meeting with Bob and Alice for 03/27/2025 at 10:00 AM about Q3 planning."))
+        .tools(Arrays.asList(scheduleMeetingFunction))
+        .build();
+
+Interaction interaction =
+    client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
+
+if (interaction.steps().isPresent()) {
+  for (Step step : interaction.steps().get()) {
+    if (step instanceof FunctionCallStep) {
+      FunctionCallStep functionCall = (FunctionCallStep) step;
+      System.out.println("Function to call: " + functionCall.name().orElse(""));
+      System.out.println("Arguments: " + functionCall.arguments().orElse(null));
     }
   }
-  ```
+}
+```
 
-  {% /tab %}
+Go
 
-  {% tab filename="sample.sh" label="REST" %}
-  ```shell
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H 'Content-Type: application/json' \
-    -d '{
-      "model": "gemini-4-hydrogen",
-      "input": "Schedule a meeting with Bob and Alice for 03/27/2025 at 10:00 AM about Q3 planning.",
-      "tools": [{
-          "type": "function",
-          "name": "schedule_meeting",
-          "description": "Schedules a meeting with specified attendees at a given time and date.",
-          "parameters": {
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    scheduleMeetingFunction := interactions.NewTool(interactions.Function{
+        Name:        genai.Ptr("schedule_meeting"),
+        Description: genai.Ptr("Schedules a meeting with specified attendees at a given time and date."),
+        Parameters: map[string]any{
             "type": "object",
-            "properties": {
-              "attendees": {"type": "array", "items": {"type": "string"}},
-              "date": {"type": "string"},
-              "time": {"type": "string"},
-              "topic": {"type": "string"}
+            "properties": map[string]any{
+                "attendees": map[string]any{
+                    "type":  "array",
+                    "items": map[string]any{"type": "string"},
+                },
+                "date": map[string]any{
+                    "type":        "string",
+                    "description": "Date (e.g., '2024-07-29')",
+                },
+                "time": map[string]any{
+                    "type":        "string",
+                    "description": "Time (e.g., '15:00')",
+                },
+                "topic": map[string]any{
+                    "type":        "string",
+                    "description": "The meeting topic.",
+                },
             },
-            "required": ["attendees", "date", "time", "topic"]
-          }
-      }]
-    }'
-  ```
+            "required": []string{"attendees", "date", "time", "topic"},
+        },
+    })
 
-  {% /tab %}
-
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
-  import com.google.genai.gaos.models.interactions.Function;
-  import com.google.genai.gaos.models.interactions.FunctionCallStep;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  import com.google.genai.gaos.models.interactions.InteractionsInput;
-  import com.google.genai.gaos.models.interactions.Model;
-  import com.google.genai.gaos.models.interactions.Step;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import java.util.Arrays;
-  import java.util.Collections;
-  import java.util.HashMap;
-  import java.util.Map;
-  
-  Client client = new Client();
-  
-  Map<String, Object> attendeesProp = new HashMap<>();
-  attendeesProp.put("type", "array");
-  Map<String, Object> itemsMap = new HashMap<>(); itemsMap.put("type", "string"); attendeesProp.put("items", itemsMap);
-  
-  Map<String, Object> dateProp = new HashMap<>();
-  dateProp.put("type", "string");
-  dateProp.put("description", "Date (e.g., \"2024-07-29\")");
-  
-  Map<String, Object> timeProp = new HashMap<>();
-  timeProp.put("type", "string");
-  timeProp.put("description", "Time (e.g., \"15:00\")");
-  
-  Map<String, Object> topicProp = new HashMap<>();
-  topicProp.put("type", "string");
-  topicProp.put("description", "The meeting topic.");
-  
-  Map<String, Object> properties = new HashMap<>();
-  properties.put("attendees", attendeesProp);
-  properties.put("date", dateProp);
-  properties.put("time", timeProp);
-  properties.put("topic", topicProp);
-  
-  Map<String, Object> parameters = new HashMap<>();
-  parameters.put("type", "object");
-  parameters.put("properties", properties);
-  parameters.put("required", Arrays.asList("attendees", "date", "time", "topic"));
-  
-  Function scheduleMeetingFunction =
-      Function.builder()
-          .name("schedule_meeting")
-          .description("Schedules a meeting with specified attendees at a given time and date.")
-          .parameters(parameters)
-          .build();
-  
-  CreateModelInteraction params =
-      CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.6-flash"))
-          .input(InteractionsInput.of("Schedule a meeting with Bob and Alice for 03/27/2025 at 10:00 AM about Q3 planning."))
-          .tools(Arrays.asList(scheduleMeetingFunction))
-          .build();
-  
-  Interaction interaction =
-      client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
-  
-  if (interaction.steps().isPresent()) {
-    for (Step step : interaction.steps().get()) {
-      if (step instanceof FunctionCallStep) {
-        FunctionCallStep functionCall = (FunctionCallStep) step;
-        System.out.println("Function to call: " + functionCall.name().orElse(""));
-        System.out.println("Arguments: " + functionCall.arguments().orElse(null));
-      }
+    resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(
+            interactions.CreateModelInteraction{
+                Model: interactions.Model("gemini-4-hydrogen"),
+                Input: interactions.NewInteractionsInput("Schedule a meeting with Bob and Alice for 03/14/2025 at 10:00 AM about Q3 planning."),
+                Tools: []interactions.Tool{scheduleMeetingFunction},
+            },
+        ),
+    })
+    if err != nil {
+        log.Fatal(err)
     }
-  }
-  ```
 
-  {% /tab %}
+    for _, step := range resp.Interaction.Steps {
+        if step.FunctionCallStep != nil {
+            fc := step.FunctionCallStep
+            fmt.Println("Function to call:", fc.Name)
+            fmt.Println("Arguments:", fc.Arguments)
+        }
+    }
+}
+```
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      scheduleMeetingFunction := interactions.NewTool(interactions.Function{
-          Name:        genai.Ptr("schedule_meeting"),
-          Description: genai.Ptr("Schedules a meeting with specified attendees at a given time and date."),
-          Parameters: map[string]any{
-              "type": "object",
-              "properties": map[string]any{
-                  "attendees": map[string]any{
-                      "type":  "array",
-                      "items": map[string]any{"type": "string"},
-                  },
-                  "date": map[string]any{
-                      "type":        "string",
-                      "description": "Date (e.g., '2024-07-29')",
-                  },
-                  "time": map[string]any{
-                      "type":        "string",
-                      "description": "Time (e.g., '15:00')",
-                  },
-                  "topic": map[string]any{
-                      "type":        "string",
-                      "description": "The meeting topic.",
-                  },
-              },
-              "required": []string{"attendees", "date", "time", "topic"},
-          },
-      })
-  
-      resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(
-              interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
-                  Input: interactions.NewInteractionsInput("Schedule a meeting with Bob and Alice for 03/14/2025 at 10:00 AM about Q3 planning."),
-                  Tools: []interactions.Tool{scheduleMeetingFunction},
-              },
-          ),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      for _, step := range resp.Interaction.Steps {
-          if step.FunctionCallStep != nil {
-              fc := step.FunctionCallStep
-              fmt.Println("Function to call:", fc.Name)
-              fmt.Println("Arguments:", fc.Arguments)
-          }
-      }
-  }
-  ```
-
-  {% /tab %}
-
-{% /tabs %}
-
-### Get Weather  {% id="weather" %}
+### Get Weather {#weather}
 
 This example shows how to define a function that retrieves temperature data for a location, enabling the model to call external APIs to answer queries requiring real-time or external information.
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-  from google import genai
-  
-  weather_function = {
+Python
+
+```python
+from google import genai
+
+weather_function = {
+    "type": "function",
+    "name": "get_current_temperature",
+    "description": "Gets the current temperature for a given location.",
+    "parameters": {
+        "type": "object",
+        "properties": {
+            "location": {
+                "type": "string",
+                "description": "The city name, e.g. San Francisco",
+            },
+        },
+        "required": ["location"],
+    },
+}
+
+client = genai.Client()
+
+interaction = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input="What's the temperature in London?",
+    tools=[weather_function],
+)
+
+for step in interaction.steps:
+    if step.type == "function_call":
+        print(f"Function to call: {step.name}")
+        print(f"Arguments: {step.arguments}")
+```
+
+JavaScript
+
+```javascript
+import { GoogleGenAI } from '@google/genai';
+
+const client = new GoogleGenAI({});
+
+const interaction = await client.interactions.create({
+  model: 'gemini-4-hydrogen',
+  input: "What's the temperature in London?",
+  tools: [
+    {
+      type: "function",
+      name: "get_current_weather",
+      description: "Get the current weather for a given location",
+      parameters: {
+        type: "object",
+        properties: {
+          location: { type: "string", description: "City and state, e.g. San Francisco, CA" },
+          unit: { type: "string", enum: ["celsius", "fahrenheit"] },
+        },
+        required: ["location"],
+      },
+    },
+  ],
+});
+
+for (const step of interaction.steps) {
+  if (step.type === 'function_call') {
+    console.log(`Function to call: ${step.name}`);
+    console.log(`Arguments: ${JSON.stringify(step.arguments)}`);
+  }
+}
+```
+
+REST
+
+```shell
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "gemini-4-hydrogen",
+    "input": "What'\''s the temperature in London?",
+    "tools": [{
       "type": "function",
       "name": "get_current_temperature",
       "description": "Gets the current temperature for a given location.",
       "parameters": {
-          "type": "object",
-          "properties": {
-              "location": {
-                  "type": "string",
-                  "description": "The city name, e.g. San Francisco",
-              },
-          },
-          "required": ["location"],
-      },
-  }
-  
-  client = genai.Client()
-  
-  interaction = client.interactions.create(
-      model="gemini-4-hydrogen",
-      input="What's the temperature in London?",
-      tools=[weather_function],
-  )
-  
-  for step in interaction.steps:
-      if step.type == "function_call":
-          print(f"Function to call: {step.name}")
-          print(f"Arguments: {step.arguments}")
-  ```
-
-  {% /tab %}
-
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from '@google/genai';
-  
-  const client = new GoogleGenAI({});
-  
-  const interaction = await client.interactions.create({
-    model: 'gemini-4-hydrogen',
-    input: "What's the temperature in London?",
-    tools: [
-      {
-        type: "function",
-        name: "get_current_weather",
-        description: "Get the current weather for a given location",
-        parameters: {
-          type: "object",
-          properties: {
-            location: { type: "string", description: "City and state, e.g. San Francisco, CA" },
-            unit: { type: "string", enum: ["celsius", "fahrenheit"] },
-          },
-          required: ["location"],
+        "type": "object",
+        "properties": {
+          "location": {"type": "string", "description": "The city name"}
         },
-      },
-    ],
-  });
-  
-  for (const step of interaction.steps) {
-    if (step.type === 'function_call') {
-      console.log(`Function to call: ${step.name}`);
-      console.log(`Arguments: ${JSON.stringify(step.arguments)}`);
+        "required": ["location"]
+      }
+    }]
+  }'
+```
+
+Java
+
+```java
+import com.google.genai.Client;
+import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+import com.google.genai.gaos.models.interactions.Function;
+import com.google.genai.gaos.models.interactions.FunctionCallStep;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.InteractionsInput;
+import com.google.genai.gaos.models.interactions.Model;
+import com.google.genai.gaos.models.interactions.Step;
+import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
+
+Client client = new Client();
+
+Map<String, Object> locationProp = new HashMap<>();
+locationProp.put("type", "string");
+locationProp.put("description", "The city name, e.g. San Francisco");
+
+Map<String, Object> properties = new HashMap<>();
+properties.put("location", locationProp);
+
+Map<String, Object> parameters = new HashMap<>();
+parameters.put("type", "object");
+parameters.put("properties", properties);
+parameters.put("required", Arrays.asList("location"));
+
+Function weatherFunction =
+    Function.builder()
+        .name("get_current_temperature")
+        .description("Gets the current temperature for a given location.")
+        .parameters(parameters)
+        .build();
+
+CreateModelInteraction params =
+    CreateModelInteraction.builder()
+        .model(Model.of("gemini-3.6-flash"))
+        .input(InteractionsInput.of("What's the temperature in London?"))
+        .tools(Arrays.asList(weatherFunction))
+        .build();
+
+Interaction interaction =
+    client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
+
+if (interaction.steps().isPresent()) {
+  for (Step step : interaction.steps().get()) {
+    if (step instanceof FunctionCallStep) {
+      FunctionCallStep functionCall = (FunctionCallStep) step;
+      System.out.println("Function to call: " + functionCall.name().orElse(""));
+      System.out.println("Arguments: " + functionCall.arguments().orElse(null));
     }
   }
-  ```
+}
+```
 
-  {% /tab %}
+Go
 
-  {% tab filename="sample.sh" label="REST" %}
-  ```shell
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H 'Content-Type: application/json' \
-    -d '{
-      "model": "gemini-4-hydrogen",
-      "input": "What'\''s the temperature in London?",
-      "tools": [{
-        "type": "function",
-        "name": "get_current_temperature",
-        "description": "Gets the current temperature for a given location.",
-        "parameters": {
-          "type": "object",
-          "properties": {
-            "location": {"type": "string", "description": "The city name"}
-          },
-          "required": ["location"]
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    weatherFunction := interactions.NewTool(interactions.Function{
+        Name:        genai.Ptr("get_current_temperature"),
+        Description: genai.Ptr("Gets the current temperature for a given location."),
+        Parameters: map[string]any{
+            "type": "object",
+            "properties": map[string]any{
+                "location": map[string]any{
+                    "type":        "string",
+                    "description": "The city name, e.g. San Francisco",
+                },
+            },
+            "required": []string{"location"},
+        },
+    })
+
+    resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(
+            interactions.CreateModelInteraction{
+                Model: interactions.Model("gemini-4-hydrogen"),
+                Input: interactions.NewInteractionsInput("What's the temperature in London?"),
+                Tools: []interactions.Tool{weatherFunction},
+            },
+        ),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    for _, step := range resp.Interaction.Steps {
+        if step.FunctionCallStep != nil {
+            fc := step.FunctionCallStep
+            fmt.Println("Function to call:", fc.Name)
+            fmt.Println("Arguments:", fc.Arguments)
         }
-      }]
-    }'
-  ```
-
-  {% /tab %}
-
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
-  import com.google.genai.gaos.models.interactions.Function;
-  import com.google.genai.gaos.models.interactions.FunctionCallStep;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  import com.google.genai.gaos.models.interactions.InteractionsInput;
-  import com.google.genai.gaos.models.interactions.Model;
-  import com.google.genai.gaos.models.interactions.Step;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import java.util.Arrays;
-  import java.util.Collections;
-  import java.util.HashMap;
-  import java.util.Map;
-  
-  Client client = new Client();
-  
-  Map<String, Object> locationProp = new HashMap<>();
-  locationProp.put("type", "string");
-  locationProp.put("description", "The city name, e.g. San Francisco");
-  
-  Map<String, Object> properties = new HashMap<>();
-  properties.put("location", locationProp);
-  
-  Map<String, Object> parameters = new HashMap<>();
-  parameters.put("type", "object");
-  parameters.put("properties", properties);
-  parameters.put("required", Arrays.asList("location"));
-  
-  Function weatherFunction =
-      Function.builder()
-          .name("get_current_temperature")
-          .description("Gets the current temperature for a given location.")
-          .parameters(parameters)
-          .build();
-  
-  CreateModelInteraction params =
-      CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.6-flash"))
-          .input(InteractionsInput.of("What's the temperature in London?"))
-          .tools(Arrays.asList(weatherFunction))
-          .build();
-  
-  Interaction interaction =
-      client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
-  
-  if (interaction.steps().isPresent()) {
-    for (Step step : interaction.steps().get()) {
-      if (step instanceof FunctionCallStep) {
-        FunctionCallStep functionCall = (FunctionCallStep) step;
-        System.out.println("Function to call: " + functionCall.name().orElse(""));
-        System.out.println("Arguments: " + functionCall.arguments().orElse(null));
-      }
     }
-  }
-  ```
+}
+```
 
-  {% /tab %}
-
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      weatherFunction := interactions.NewTool(interactions.Function{
-          Name:        genai.Ptr("get_current_temperature"),
-          Description: genai.Ptr("Gets the current temperature for a given location."),
-          Parameters: map[string]any{
-              "type": "object",
-              "properties": map[string]any{
-                  "location": map[string]any{
-                      "type":        "string",
-                      "description": "The city name, e.g. San Francisco",
-                  },
-              },
-              "required": []string{"location"},
-          },
-      })
-  
-      resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(
-              interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
-                  Input: interactions.NewInteractionsInput("What's the temperature in London?"),
-                  Tools: []interactions.Tool{weatherFunction},
-              },
-          ),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      for _, step := range resp.Interaction.Steps {
-          if step.FunctionCallStep != nil {
-              fc := step.FunctionCallStep
-              fmt.Println("Function to call:", fc.Name)
-              fmt.Println("Arguments:", fc.Arguments)
-          }
-      }
-  }
-  ```
-
-  {% /tab %}
-
-{% /tabs %}
-
-### Create Chart  {% id="chart" %}
+### Create Chart {#chart}
 
 This example shows how to define a function that generates a bar chart from structured data, demonstrating how the model can use external tools to perform computations or create visual assets:
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-  from google import genai
-  
-  create_chart_function = {
-      "type": "function",
-      "name": "create_bar_chart",
-      "description": "Creates a bar chart given a title, labels, and values.",
-      "parameters": {
+Python
+
+```python
+from google import genai
+
+create_chart_function = {
+    "type": "function",
+    "name": "create_bar_chart",
+    "description": "Creates a bar chart given a title, labels, and values.",
+    "parameters": {
+        "type": "object",
+        "properties": {
+            "title": {"type": "string", "description": "The title for the chart."},
+            "labels": {"type": "array", "items": {"type": "string"}},
+            "values": {"type": "array", "items": {"type": "number"}},
+        },
+        "required": ["title", "labels", "values"],
+    },
+}
+
+client = genai.Client()
+
+interaction = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input="Create a bar chart titled 'Quarterly Sales' with Q1: 50000, Q2: 75000, Q3: 60000.",
+    tools=[create_chart_function],
+)
+
+for step in interaction.steps:
+    if step.type == "function_call":
+        print(f"Function to call: {step.name}")
+        print(f"Arguments: {step.arguments}")
+```
+
+JavaScript
+
+```javascript
+import { GoogleGenAI } from '@google/genai';
+
+const client = new GoogleGenAI({});
+
+const interaction = await client.interactions.create({
+  model: 'gemini-4-hydrogen',
+  input: "Create a bar chart titled 'Quarterly Sales' with Q1: 50000, Q2: 75000, Q3: 60000.",
+  tools: [
+    {
+      type: "function",
+      name: "create_chart",
+      description: "Create a chart based on provided data",
+      parameters: {
+        type: "object",
+        properties: {
+          chart_type: { type: "string", enum: ["bar", "line", "pie"] },
+          data: { type: "string", description: "JSON string of chart data points" },
+          title: { type: "string", description: "Title of the chart" },
+        },
+        required: ["chart_type", "data", "title"],
+      },
+    },
+  ],
+});
+
+for (const step of interaction.steps) {
+  if (step.type === 'function_call') {
+    console.log(`${step.name}(${JSON.stringify(step.arguments)})`);
+  }
+}
+```
+
+REST
+
+```shell
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "gemini-4-hydrogen",
+    "input": "Create a bar chart titled '\''Quarterly Sales'\'' with Q1: 50000, Q2: 75000, Q3: 60000.",
+    "tools": [{
+        "type": "function",
+        "name": "create_bar_chart",
+        "description": "Creates a bar chart given a title, labels, and values.",
+        "parameters": {
           "type": "object",
           "properties": {
-              "title": {"type": "string", "description": "The title for the chart."},
-              "labels": {"type": "array", "items": {"type": "string"}},
-              "values": {"type": "array", "items": {"type": "number"}},
+            "title": {"type": "string"},
+            "labels": {"type": "array", "items": {"type": "string"}},
+            "values": {"type": "array", "items": {"type": "number"}}
           },
-          "required": ["title", "labels", "values"],
-      },
-  }
-  
-  client = genai.Client()
-  
-  interaction = client.interactions.create(
-      model="gemini-4-hydrogen",
-      input="Create a bar chart titled 'Quarterly Sales' with Q1: 50000, Q2: 75000, Q3: 60000.",
-      tools=[create_chart_function],
-  )
-  
-  for step in interaction.steps:
-      if step.type == "function_call":
-          print(f"Function to call: {step.name}")
-          print(f"Arguments: {step.arguments}")
-  ```
+          "required": ["title", "labels", "values"]
+        }
+    }]
+  }'
+```
 
-  {% /tab %}
+Java
 
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from '@google/genai';
-  
-  const client = new GoogleGenAI({});
-  
-  const interaction = await client.interactions.create({
-    model: 'gemini-4-hydrogen',
-    input: "Create a bar chart titled 'Quarterly Sales' with Q1: 50000, Q2: 75000, Q3: 60000.",
-    tools: [
-      {
-        type: "function",
-        name: "create_chart",
-        description: "Create a chart based on provided data",
-        parameters: {
-          type: "object",
-          properties: {
-            chart_type: { type: "string", enum: ["bar", "line", "pie"] },
-            data: { type: "string", description: "JSON string of chart data points" },
-            title: { type: "string", description: "Title of the chart" },
-          },
-          required: ["chart_type", "data", "title"],
-        },
-      },
-    ],
-  });
-  
-  for (const step of interaction.steps) {
-    if (step.type === 'function_call') {
-      console.log(`${step.name}(${JSON.stringify(step.arguments)})`);
+```java
+import com.google.genai.Client;
+import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+import com.google.genai.gaos.models.interactions.Function;
+import com.google.genai.gaos.models.interactions.FunctionCallStep;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.InteractionsInput;
+import com.google.genai.gaos.models.interactions.Model;
+import com.google.genai.gaos.models.interactions.Step;
+import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
+
+Client client = new Client();
+
+Map<String, Object> properties = new HashMap<>();
+Map<String, Object> titleMap = new HashMap<>(); titleMap.put("type", "string"); titleMap.put("description", "The title for the chart."); properties.put("title", titleMap);
+Map<String, Object> labelsMap = new HashMap<>(); labelsMap.put("type", "array"); labelsMap.put("items", Collections.singletonMap("type", "string")); properties.put("labels", labelsMap);
+Map<String, Object> valuesMap = new HashMap<>(); valuesMap.put("type", "array"); valuesMap.put("items", Collections.singletonMap("type", "number")); properties.put("values", valuesMap);
+
+Map<String, Object> parameters = new HashMap<>();
+parameters.put("type", "object");
+parameters.put("properties", properties);
+parameters.put("required", Arrays.asList("title", "labels", "values"));
+
+Function createChartFunction =
+    Function.builder()
+        .name("create_bar_chart")
+        .description("Creates a bar chart given a title, labels, and values.")
+        .parameters(parameters)
+        .build();
+
+CreateModelInteraction params =
+    CreateModelInteraction.builder()
+        .model(Model.of("gemini-3.6-flash"))
+        .input(InteractionsInput.of("Create a bar chart titled 'Quarterly Sales' with Q1: 50000, Q2: 75000, Q3: 60000."))
+        .tools(Arrays.asList(createChartFunction))
+        .build();
+
+Interaction interaction =
+    client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
+
+if (interaction.steps().isPresent()) {
+  for (Step step : interaction.steps().get()) {
+    if (step instanceof FunctionCallStep) {
+      FunctionCallStep functionCall = (FunctionCallStep) step;
+      System.out.println(functionCall.name().orElse("") + "(" + functionCall.arguments().orElse(null) + ")");
     }
   }
-  ```
+}
+```
 
-  {% /tab %}
+Go
 
-  {% tab filename="sample.sh" label="REST" %}
-  ```shell
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H 'Content-Type: application/json' \
-    -d '{
-      "model": "gemini-4-hydrogen",
-      "input": "Create a bar chart titled '\''Quarterly Sales'\'' with Q1: 50000, Q2: 75000, Q3: 60000.",
-      "tools": [{
-          "type": "function",
-          "name": "create_bar_chart",
-          "description": "Creates a bar chart given a title, labels, and values.",
-          "parameters": {
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    createChartFunction := interactions.NewTool(interactions.Function{
+        Name:        genai.Ptr("create_bar_chart"),
+        Description: genai.Ptr("Creates a bar chart given a title, labels, and values."),
+        Parameters: map[string]any{
             "type": "object",
-            "properties": {
-              "title": {"type": "string"},
-              "labels": {"type": "array", "items": {"type": "string"}},
-              "values": {"type": "array", "items": {"type": "number"}}
+            "properties": map[string]any{
+                "title": map[string]any{
+                    "type":        "string",
+                    "description": "The title for the chart.",
+                },
+                "labels": map[string]any{
+                    "type":  "array",
+                    "items": map[string]any{"type": "string"},
+                },
+                "values": map[string]any{
+                    "type":  "array",
+                    "items": map[string]any{"type": "number"},
+                },
             },
-            "required": ["title", "labels", "values"]
-          }
-      }]
-    }'
-  ```
+            "required": []string{"title", "labels", "values"},
+        },
+    })
 
-  {% /tab %}
-
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
-  import com.google.genai.gaos.models.interactions.Function;
-  import com.google.genai.gaos.models.interactions.FunctionCallStep;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  import com.google.genai.gaos.models.interactions.InteractionsInput;
-  import com.google.genai.gaos.models.interactions.Model;
-  import com.google.genai.gaos.models.interactions.Step;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import java.util.Arrays;
-  import java.util.Collections;
-  import java.util.HashMap;
-  import java.util.Map;
-  
-  Client client = new Client();
-  
-  Map<String, Object> properties = new HashMap<>();
-  Map<String, Object> titleMap = new HashMap<>(); titleMap.put("type", "string"); titleMap.put("description", "The title for the chart."); properties.put("title", titleMap);
-  Map<String, Object> labelsMap = new HashMap<>(); labelsMap.put("type", "array"); labelsMap.put("items", Collections.singletonMap("type", "string")); properties.put("labels", labelsMap);
-  Map<String, Object> valuesMap = new HashMap<>(); valuesMap.put("type", "array"); valuesMap.put("items", Collections.singletonMap("type", "number")); properties.put("values", valuesMap);
-  
-  Map<String, Object> parameters = new HashMap<>();
-  parameters.put("type", "object");
-  parameters.put("properties", properties);
-  parameters.put("required", Arrays.asList("title", "labels", "values"));
-  
-  Function createChartFunction =
-      Function.builder()
-          .name("create_bar_chart")
-          .description("Creates a bar chart given a title, labels, and values.")
-          .parameters(parameters)
-          .build();
-  
-  CreateModelInteraction params =
-      CreateModelInteraction.builder()
-          .model(Model.of("gemini-3.6-flash"))
-          .input(InteractionsInput.of("Create a bar chart titled 'Quarterly Sales' with Q1: 50000, Q2: 75000, Q3: 60000."))
-          .tools(Arrays.asList(createChartFunction))
-          .build();
-  
-  Interaction interaction =
-      client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
-  
-  if (interaction.steps().isPresent()) {
-    for (Step step : interaction.steps().get()) {
-      if (step instanceof FunctionCallStep) {
-        FunctionCallStep functionCall = (FunctionCallStep) step;
-        System.out.println(functionCall.name().orElse("") + "(" + functionCall.arguments().orElse(null) + ")");
-      }
+    resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(
+            interactions.CreateModelInteraction{
+                Model: interactions.Model("gemini-4-hydrogen"),
+                Input: interactions.NewInteractionsInput("Create a bar chart titled 'Quarterly Sales' with Q1: 50000, Q2: 75000, Q3: 60000."),
+                Tools: []interactions.Tool{createChartFunction},
+            },
+        ),
+    })
+    if err != nil {
+        log.Fatal(err)
     }
-  }
-  ```
 
-  {% /tab %}
+    for _, step := range resp.Interaction.Steps {
+        if step.FunctionCallStep != nil {
+            fc := step.FunctionCallStep
+            fmt.Println("Function to call:", fc.Name)
+            fmt.Println("Arguments:", fc.Arguments)
+        }
+    }
+}
+```
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      createChartFunction := interactions.NewTool(interactions.Function{
-          Name:        genai.Ptr("create_bar_chart"),
-          Description: genai.Ptr("Creates a bar chart given a title, labels, and values."),
-          Parameters: map[string]any{
-              "type": "object",
-              "properties": map[string]any{
-                  "title": map[string]any{
-                      "type":        "string",
-                      "description": "The title for the chart.",
-                  },
-                  "labels": map[string]any{
-                      "type":  "array",
-                      "items": map[string]any{"type": "string"},
-                  },
-                  "values": map[string]any{
-                      "type":  "array",
-                      "items": map[string]any{"type": "number"},
-                  },
-              },
-              "required": []string{"title", "labels", "values"},
-          },
-      })
-  
-      resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(
-              interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
-                  Input: interactions.NewInteractionsInput("Create a bar chart titled 'Quarterly Sales' with Q1: 50000, Q2: 75000, Q3: 60000."),
-                  Tools: []interactions.Tool{createChartFunction},
-              },
-          ),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      for _, step := range resp.Interaction.Steps {
-          if step.FunctionCallStep != nil {
-              fc := step.FunctionCallStep
-              fmt.Println("Function to call:", fc.Name)
-              fmt.Println("Arguments:", fc.Arguments)
-          }
-      }
-  }
-  ```
-
-  {% /tab %}
-
-{% /tabs %}
-
-## How function calling works  {% id="how-it-works" %}
+## How function calling works {#how-it-works}
 
 ![](https://www.gstatic.com/cloud-cms/6fae8435a773b720d5db0c8746efb318.png)
 
@@ -760,327 +736,313 @@ model, and external functions:
 This process can be repeated over multiple turns. The model supports calling
 multiple functions in a single turn ([parallel function calling](/docs/function-calling#parallel_function_calling)) and in sequence ([compositional function calling](/docs/function-calling#compositional_function_calling)).
 
-### Step 1: Define a function declaration  {% id="step-1" %}
+### Step 1: Define a function declaration {#step-1}
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-  set_light_values_declaration = {
-      "type": "function",
-      "name": "set_light_values",
-      "description": "Sets the brightness and color temperature of a light.",
-      "parameters": {
-          "type": "object",
-          "properties": {
-              "brightness": {
-                  "type": "integer",
-                  "description": "Light level from 0 to 100",
-              },
-              "color_temp": {
-                  "type": "string",
-                  "enum": ["daylight", "cool", "warm"],
-                  "description": "Color temperature",
-              },
-          },
-          "required": ["brightness", "color_temp"],
-      },
-  }
-  
-  def set_light_values(brightness: int, color_temp: str) -> dict:
-      """Set the brightness and color temperature of a room light."""
-      return {"brightness": brightness, "colorTemperature": color_temp}
-  ```
+Python
 
-  {% /tab %}
-
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javascript
-  const setLightValuesTool = {
-    type: 'function',
-    name: 'set_light_values',
-    description: 'Sets the brightness and color temperature of a light.',
-    parameters: {
-      type: 'object',
-      properties: {
-        brightness: { type: 'number', description: 'Light level from 0 to 100' },
-        color_temp: { type: 'string', enum: ['daylight', 'cool', 'warm'] },
-      },
-      required: ['brightness', 'color_temp'],
-    },
-  };
-  
-  function setLightValues(brightness = 0, color_temp = 'daylight') {
-    return { brightness: brightness, colorTemperature: color_temp };
-  }
-  ```
-
-  {% /tab %}
-
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
-  import com.google.genai.gaos.models.interactions.Function;
-  import com.google.genai.gaos.models.interactions.FunctionCallStep;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  import com.google.genai.gaos.models.interactions.InteractionsInput;
-  import com.google.genai.gaos.models.interactions.Model;
-  import com.google.genai.gaos.models.interactions.Step;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import java.util.Arrays;
-  import java.util.Collections;
-  import java.util.HashMap;
-  import java.util.Map;
-  
-  Client client = new Client();
-  Map<String, Object> parameters = new HashMap<>();
-  parameters.put("type", "object");
-  
-  Function function = Function.builder()
-      .name("custom_function")
-      .description("A custom function.")
-      .parameters(parameters)
-      .build();
-  
-  CreateModelInteraction params = CreateModelInteraction.builder()
-      .model(Model.of("gemini-3.6-flash"))
-      .input(InteractionsInput.of("Call the function."))
-      .tools(Arrays.asList(function))
-      .build();
-  
-  Interaction interaction =
-      client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
-  
-  if (interaction.steps().isPresent()) {
-    for (Step step : interaction.steps().get()) {
-      if (step instanceof FunctionCallStep) {
-        FunctionCallStep fc = (FunctionCallStep) step;
-        System.out.println("Function: " + fc.name().orElse(""));
-      }
-    }
-  }
-  ```
-
-  {% /tab %}
-
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-  )
-  
-  func setLightValues(brightness int, colorTemp string) map[string]any {
-      return map[string]any{
-          "brightness":       brightness,
-          "colorTemperature": colorTemp,
-      }
-  }
-  
-  func main() {
-      setLightValuesDeclaration := interactions.NewTool(interactions.Function{
-          Name:        genai.Ptr("set_light_values"),
-          Description: genai.Ptr("Sets the brightness and color temperature of a light."),
-          Parameters: map[string]any{
-              "type": "object",
-              "properties": map[string]any{
-                  "brightness": map[string]any{
-                      "type":        "integer",
-                      "description": "Light level from 0 to 100",
-                  },
-                  "color_temp": map[string]any{
-                      "type":        "string",
-                      "enum":        []string{"daylight", "cool", "warm"},
-                      "description": "Color temperature",
-                  },
-              },
-              "required": []string{"brightness", "color_temp"},
-          },
-      })
-      _ = setLightValuesDeclaration
-  }
-  ```
-
-  {% /tab %}
-
-{% /tabs %}
-
-### Step 2: Call the model with function declarations  {% id="step-2" %}
-
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client()
-  
-  interaction = client.interactions.create(
-      model="gemini-4-hydrogen",
-      input="Turn the lights down to a romantic level",
-      tools=[set_light_values_declaration],
-  )
-  
-  fc_step = next(s for s in interaction.steps if s.type == "function_call")
-  print(fc_step)
-  ```
-
-  {% /tab %}
-
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from '@google/genai';
-  
-  const client = new GoogleGenAI({});
-  
-  const interaction = await client.interactions.create({
-    model: 'gemini-4-hydrogen',
-    input: 'Turn the lights down to a romantic level',
-    tools: [
-      {
-        type: "function",
-        name: "set_light_values",
-        description: "Set the brightness and color temperature of a room light.",
-        parameters: {
-          type: "object",
-          properties: {
-            brightness: { type: "number", description: "Light level from 0 to 100." },
-            color_temp: { type: "string", description: "Color temperature (e.g. daylight, cool_white, warm_white)." },
-          },
-          required: ["brightness", "color_temp"],
+```python
+set_light_values_declaration = {
+    "type": "function",
+    "name": "set_light_values",
+    "description": "Sets the brightness and color temperature of a light.",
+    "parameters": {
+        "type": "object",
+        "properties": {
+            "brightness": {
+                "type": "integer",
+                "description": "Light level from 0 to 100",
+            },
+            "color_temp": {
+                "type": "string",
+                "enum": ["daylight", "cool", "warm"],
+                "description": "Color temperature",
+            },
         },
+        "required": ["brightness", "color_temp"],
+    },
+}
+
+def set_light_values(brightness: int, color_temp: str) -> dict:
+    """Set the brightness and color temperature of a room light."""
+    return {"brightness": brightness, "colorTemperature": color_temp}
+```
+
+JavaScript
+
+```javascript
+const setLightValuesTool = {
+  type: 'function',
+  name: 'set_light_values',
+  description: 'Sets the brightness and color temperature of a light.',
+  parameters: {
+    type: 'object',
+    properties: {
+      brightness: { type: 'number', description: 'Light level from 0 to 100' },
+      color_temp: { type: 'string', enum: ['daylight', 'cool', 'warm'] },
+    },
+    required: ['brightness', 'color_temp'],
+  },
+};
+
+function setLightValues(brightness = 0, color_temp = 'daylight') {
+  return { brightness: brightness, colorTemperature: color_temp };
+}
+```
+
+Java
+
+```java
+import com.google.genai.Client;
+import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+import com.google.genai.gaos.models.interactions.Function;
+import com.google.genai.gaos.models.interactions.FunctionCallStep;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.InteractionsInput;
+import com.google.genai.gaos.models.interactions.Model;
+import com.google.genai.gaos.models.interactions.Step;
+import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
+
+Client client = new Client();
+Map<String, Object> parameters = new HashMap<>();
+parameters.put("type", "object");
+
+Function function = Function.builder()
+    .name("custom_function")
+    .description("A custom function.")
+    .parameters(parameters)
+    .build();
+
+CreateModelInteraction params = CreateModelInteraction.builder()
+    .model(Model.of("gemini-3.6-flash"))
+    .input(InteractionsInput.of("Call the function."))
+    .tools(Arrays.asList(function))
+    .build();
+
+Interaction interaction =
+    client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
+
+if (interaction.steps().isPresent()) {
+  for (Step step : interaction.steps().get()) {
+    if (step instanceof FunctionCallStep) {
+      FunctionCallStep fc = (FunctionCallStep) step;
+      System.out.println("Function: " + fc.name().orElse(""));
+    }
+  }
+}
+```
+
+Go
+
+```go
+package main
+
+import (
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+)
+
+func setLightValues(brightness int, colorTemp string) map[string]any {
+    return map[string]any{
+        "brightness":       brightness,
+        "colorTemperature": colorTemp,
+    }
+}
+
+func main() {
+    setLightValuesDeclaration := interactions.NewTool(interactions.Function{
+        Name:        genai.Ptr("set_light_values"),
+        Description: genai.Ptr("Sets the brightness and color temperature of a light."),
+        Parameters: map[string]any{
+            "type": "object",
+            "properties": map[string]any{
+                "brightness": map[string]any{
+                    "type":        "integer",
+                    "description": "Light level from 0 to 100",
+                },
+                "color_temp": map[string]any{
+                    "type":        "string",
+                    "enum":        []string{"daylight", "cool", "warm"},
+                    "description": "Color temperature",
+                },
+            },
+            "required": []string{"brightness", "color_temp"},
+        },
+    })
+    _ = setLightValuesDeclaration
+}
+```
+
+### Step 2: Call the model with function declarations {#step-2}
+
+Python
+
+```python
+from google import genai
+
+client = genai.Client()
+
+interaction = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input="Turn the lights down to a romantic level",
+    tools=[set_light_values_declaration],
+)
+
+fc_step = next(s for s in interaction.steps if s.type == "function_call")
+print(fc_step)
+```
+
+JavaScript
+
+```javascript
+import { GoogleGenAI } from '@google/genai';
+
+const client = new GoogleGenAI({});
+
+const interaction = await client.interactions.create({
+  model: 'gemini-4-hydrogen',
+  input: 'Turn the lights down to a romantic level',
+  tools: [
+    {
+      type: "function",
+      name: "set_light_values",
+      description: "Set the brightness and color temperature of a room light.",
+      parameters: {
+        type: "object",
+        properties: {
+          brightness: { type: "number", description: "Light level from 0 to 100." },
+          color_temp: { type: "string", description: "Color temperature (e.g. daylight, cool_white, warm_white)." },
+        },
+        required: ["brightness", "color_temp"],
       },
-    ],
-  });
-  
-  let fcStep;
-  for (const step of interaction.steps || []) {
-    if (step.type === 'function_call') {
-      fcStep = step;
-      break;
+    },
+  ],
+});
+
+let fcStep;
+for (const step of interaction.steps || []) {
+  if (step.type === 'function_call') {
+    fcStep = step;
+    break;
+  }
+}
+console.log(fcStep);
+```
+
+Java
+
+```java
+import com.google.genai.Client;
+import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+import com.google.genai.gaos.models.interactions.Function;
+import com.google.genai.gaos.models.interactions.FunctionCallStep;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.InteractionsInput;
+import com.google.genai.gaos.models.interactions.Model;
+import com.google.genai.gaos.models.interactions.Step;
+import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
+
+Client client = new Client();
+Map<String, Object> parameters = new HashMap<>();
+parameters.put("type", "object");
+
+Function function = Function.builder()
+    .name("custom_function")
+    .description("A custom function.")
+    .parameters(parameters)
+    .build();
+
+CreateModelInteraction params = CreateModelInteraction.builder()
+    .model(Model.of("gemini-3.6-flash"))
+    .input(InteractionsInput.of("Call the function."))
+    .tools(Arrays.asList(function))
+    .build();
+
+Interaction interaction =
+    client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
+
+if (interaction.steps().isPresent()) {
+  for (Step step : interaction.steps().get()) {
+    if (step instanceof FunctionCallStep) {
+      FunctionCallStep fc = (FunctionCallStep) step;
+      System.out.println("Function: " + fc.name().orElse(""));
     }
   }
-  console.log(fcStep);
-  ```
+}
+```
 
-  {% /tab %}
+Go
 
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
-  import com.google.genai.gaos.models.interactions.Function;
-  import com.google.genai.gaos.models.interactions.FunctionCallStep;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  import com.google.genai.gaos.models.interactions.InteractionsInput;
-  import com.google.genai.gaos.models.interactions.Model;
-  import com.google.genai.gaos.models.interactions.Step;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import java.util.Arrays;
-  import java.util.Collections;
-  import java.util.HashMap;
-  import java.util.Map;
-  
-  Client client = new Client();
-  Map<String, Object> parameters = new HashMap<>();
-  parameters.put("type", "object");
-  
-  Function function = Function.builder()
-      .name("custom_function")
-      .description("A custom function.")
-      .parameters(parameters)
-      .build();
-  
-  CreateModelInteraction params = CreateModelInteraction.builder()
-      .model(Model.of("gemini-3.6-flash"))
-      .input(InteractionsInput.of("Call the function."))
-      .tools(Arrays.asList(function))
-      .build();
-  
-  Interaction interaction =
-      client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
-  
-  if (interaction.steps().isPresent()) {
-    for (Step step : interaction.steps().get()) {
-      if (step instanceof FunctionCallStep) {
-        FunctionCallStep fc = (FunctionCallStep) step;
-        System.out.println("Function: " + fc.name().orElse(""));
-      }
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
     }
-  }
-  ```
 
-  {% /tab %}
+    setLightValuesDeclaration := interactions.NewTool(interactions.Function{
+        Name:        genai.Ptr("set_light_values"),
+        Description: genai.Ptr("Sets the brightness and color temperature of a light."),
+        Parameters: map[string]any{
+            "type": "object",
+            "properties": map[string]any{
+                "brightness": map[string]any{
+                    "type":        "integer",
+                    "description": "Light level from 0 to 100",
+                },
+                "color_temp": map[string]any{
+                    "type":        "string",
+                    "enum":        []string{"daylight", "cool", "warm"},
+                    "description": "Color temperature",
+                },
+            },
+            "required": []string{"brightness", "color_temp"},
+        },
+    })
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      setLightValuesDeclaration := interactions.NewTool(interactions.Function{
-          Name:        genai.Ptr("set_light_values"),
-          Description: genai.Ptr("Sets the brightness and color temperature of a light."),
-          Parameters: map[string]any{
-              "type": "object",
-              "properties": map[string]any{
-                  "brightness": map[string]any{
-                      "type":        "integer",
-                      "description": "Light level from 0 to 100",
-                  },
-                  "color_temp": map[string]any{
-                      "type":        "string",
-                      "enum":        []string{"daylight", "cool", "warm"},
-                      "description": "Color temperature",
-                  },
-              },
-              "required": []string{"brightness", "color_temp"},
-          },
-      })
-  
-      resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(
-              interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
-                  Input: interactions.NewInteractionsInput("Turn the lights down to a romantic level"),
-                  Tools: []interactions.Tool{setLightValuesDeclaration},
-              },
-          ),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      var fcStep *interactions.FunctionCallStep
-      for _, step := range resp.Interaction.Steps {
-          if step.FunctionCallStep != nil {
-              fcStep = step.FunctionCallStep
-              break
-          }
-      }
-      fmt.Println(fcStep)
-  }
-  ```
+    resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(
+            interactions.CreateModelInteraction{
+                Model: interactions.Model("gemini-4-hydrogen"),
+                Input: interactions.NewInteractionsInput("Turn the lights down to a romantic level"),
+                Tools: []interactions.Tool{setLightValuesDeclaration},
+            },
+        ),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
 
-  {% /tab %}
-
-{% /tabs %}
+    var fcStep *interactions.FunctionCallStep
+    for _, step := range resp.Interaction.Steps {
+        if step.FunctionCallStep != nil {
+            fcStep = step.FunctionCallStep
+            break
+        }
+    }
+    fmt.Println(fcStep)
+}
+```
 
 The model returns a `function_call` step with `type`, `name`, and `arguments`:
 
@@ -1090,387 +1052,372 @@ name='set_light_values'
 arguments={'color_temp': 'warm', 'brightness': 25}
 ```
 
-### Step 3: Execute the function  {% id="step-3" %}
+### Step 3: Execute the function {#step-3}
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-  fc_step = next(s for s in interaction.steps if s.type == "function_call")
-  
-  if fc_step.name == "set_light_values":
-      result = set_light_values(**fc_step.arguments)
-      print(f"Function execution result: {result}")
-  ```
+Python
 
-  {% /tab %}
+```python
+fc_step = next(s for s in interaction.steps if s.type == "function_call")
 
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javascript
-  function setLightValues(brightness = 0, color_temp = '') {
-    return { brightness: brightness, colorTemperature: color_temp };
+if fc_step.name == "set_light_values":
+    result = set_light_values(**fc_step.arguments)
+    print(f"Function execution result: {result}")
+```
+
+JavaScript
+
+```javascript
+function setLightValues(brightness = 0, color_temp = '') {
+  return { brightness: brightness, colorTemperature: color_temp };
+}
+
+let fcStep;
+for (const step of interaction.steps || []) {
+  if (step.type === 'function_call') {
+    fcStep = step;
+    break;
   }
-  
-  let fcStep;
-  for (const step of interaction.steps || []) {
-    if (step.type === 'function_call') {
-      fcStep = step;
-      break;
+}
+
+let result;
+if (fcStep?.name === 'set_light_values') {
+  result = setLightValues(fcStep.arguments?.brightness, fcStep.arguments?.color_temp);
+  console.log(`Function execution result: ${JSON.stringify(result)}`);
+}
+```
+
+Java
+
+```java
+import com.google.genai.Client;
+import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+import com.google.genai.gaos.models.interactions.Function;
+import com.google.genai.gaos.models.interactions.FunctionCallStep;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.InteractionsInput;
+import com.google.genai.gaos.models.interactions.Model;
+import com.google.genai.gaos.models.interactions.Step;
+import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
+
+Client client = new Client();
+Map<String, Object> parameters = new HashMap<>();
+parameters.put("type", "object");
+
+Function function = Function.builder()
+    .name("custom_function")
+    .description("A custom function.")
+    .parameters(parameters)
+    .build();
+
+CreateModelInteraction params = CreateModelInteraction.builder()
+    .model(Model.of("gemini-3.6-flash"))
+    .input(InteractionsInput.of("Call the function."))
+    .tools(Arrays.asList(function))
+    .build();
+
+Interaction interaction =
+    client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
+
+if (interaction.steps().isPresent()) {
+  for (Step step : interaction.steps().get()) {
+    if (step instanceof FunctionCallStep) {
+      FunctionCallStep fc = (FunctionCallStep) step;
+      System.out.println("Function: " + fc.name().orElse(""));
     }
   }
-  
-  let result;
-  if (fcStep?.name === 'set_light_values') {
-    result = setLightValues(fcStep.arguments?.brightness, fcStep.arguments?.color_temp);
-    console.log(`Function execution result: ${JSON.stringify(result)}`);
-  }
-  ```
+}
+```
 
-  {% /tab %}
+Go
 
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
-  import com.google.genai.gaos.models.interactions.Function;
-  import com.google.genai.gaos.models.interactions.FunctionCallStep;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  import com.google.genai.gaos.models.interactions.InteractionsInput;
-  import com.google.genai.gaos.models.interactions.Model;
-  import com.google.genai.gaos.models.interactions.Step;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import java.util.Arrays;
-  import java.util.Collections;
-  import java.util.HashMap;
-  import java.util.Map;
-  
-  Client client = new Client();
-  Map<String, Object> parameters = new HashMap<>();
-  parameters.put("type", "object");
-  
-  Function function = Function.builder()
-      .name("custom_function")
-      .description("A custom function.")
-      .parameters(parameters)
-      .build();
-  
-  CreateModelInteraction params = CreateModelInteraction.builder()
-      .model(Model.of("gemini-3.6-flash"))
-      .input(InteractionsInput.of("Call the function."))
-      .tools(Arrays.asList(function))
-      .build();
-  
-  Interaction interaction =
-      client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
-  
-  if (interaction.steps().isPresent()) {
-    for (Step step : interaction.steps().get()) {
-      if (step instanceof FunctionCallStep) {
-        FunctionCallStep fc = (FunctionCallStep) step;
-        System.out.println("Function: " + fc.name().orElse(""));
-      }
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func setLightValues(brightness int, colorTemp string) map[string]any {
+    return map[string]any{
+        "brightness":       brightness,
+        "colorTemperature": colorTemp,
     }
-  }
-  ```
+}
 
-  {% /tab %}
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func setLightValues(brightness int, colorTemp string) map[string]any {
-      return map[string]any{
-          "brightness":       brightness,
-          "colorTemperature": colorTemp,
-      }
-  }
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      setLightValuesDeclaration := interactions.NewTool(interactions.Function{
-          Name:        genai.Ptr("set_light_values"),
-          Description: genai.Ptr("Sets the brightness and color temperature of a light."),
-          Parameters: map[string]any{
-              "type": "object",
-              "properties": map[string]any{
-                  "brightness": map[string]any{
-                      "type":        "integer",
-                      "description": "Light level from 0 to 100",
-                  },
-                  "color_temp": map[string]any{
-                      "type":        "string",
-                      "enum":        []string{"daylight", "cool", "warm"},
-                      "description": "Color temperature",
-                  },
-              },
-              "required": []string{"brightness", "color_temp"},
-          },
-      })
-  
-      resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(
-              interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
-                  Input: interactions.NewInteractionsInput("Turn the lights down to a romantic level"),
-                  Tools: []interactions.Tool{setLightValuesDeclaration},
-              },
-          ),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      for _, step := range resp.Interaction.Steps {
-          if step.FunctionCallStep != nil {
-              fcStep := step.FunctionCallStep
-              if fcStep.Name == "set_light_values" {
-                  brightness := 25
-                  if b, ok := fcStep.Arguments["brightness"].(float64); ok {
-                      brightness = int(b)
-                  }
-                  colorTemp := "warm"
-                  if c, ok := fcStep.Arguments["color_temp"].(string); ok {
-                      colorTemp = c
-                  }
-                  result := setLightValues(brightness, colorTemp)
-                  fmt.Println("Function execution result:", result)
-              }
-          }
-      }
-  }
-  ```
-
-  {% /tab %}
-
-{% /tabs %}
-
-### Step 4: Send result back to model  {% id="step-4" %}
-
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-  final_interaction = client.interactions.create(
-      model="gemini-4-hydrogen",
-      input=[
-          {
-              "type": "function_result",
-              "name": fc_step.name,
-              "call_id": fc_step.id,
-              "result": [{"type": "text", "text": json.dumps(result)}],
-          }
-      ],
-      tools=[set_light_values_declaration],
-      previous_interaction_id=interaction.id,
-  )
-  
-  print(final_interaction.output_text)
-  ```
-
-  {% /tab %}
-
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javascript
-  const finalInteraction = await client.interactions.create({
-    model: 'gemini-4-hydrogen',
-    input: [{
-      type: 'function_result',
-      name: fcStep.name,
-      call_id: fcStep.id,
-      result: [{ type: 'text', text: JSON.stringify(result) }]
-    }],
-    tools: [
-      {
-        type: "function",
-        name: "set_light_values",
-        description: "Set the brightness and color temperature of a room light.",
-        parameters: {
-          type: "object",
-          properties: {
-            brightness: { type: "number", description: "Light level from 0 to 100." },
-            color_temp: { type: "string", description: "Color temperature (e.g. daylight, cool_white, warm_white)." },
-          },
-          required: ["brightness", "color_temp"],
+    setLightValuesDeclaration := interactions.NewTool(interactions.Function{
+        Name:        genai.Ptr("set_light_values"),
+        Description: genai.Ptr("Sets the brightness and color temperature of a light."),
+        Parameters: map[string]any{
+            "type": "object",
+            "properties": map[string]any{
+                "brightness": map[string]any{
+                    "type":        "integer",
+                    "description": "Light level from 0 to 100",
+                },
+                "color_temp": map[string]any{
+                    "type":        "string",
+                    "enum":        []string{"daylight", "cool", "warm"},
+                    "description": "Color temperature",
+                },
+            },
+            "required": []string{"brightness", "color_temp"},
         },
-      },
+    })
+
+    resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(
+            interactions.CreateModelInteraction{
+                Model: interactions.Model("gemini-4-hydrogen"),
+                Input: interactions.NewInteractionsInput("Turn the lights down to a romantic level"),
+                Tools: []interactions.Tool{setLightValuesDeclaration},
+            },
+        ),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    for _, step := range resp.Interaction.Steps {
+        if step.FunctionCallStep != nil {
+            fcStep := step.FunctionCallStep
+            if fcStep.Name == "set_light_values" {
+                brightness := 25
+                if b, ok := fcStep.Arguments["brightness"].(float64); ok {
+                    brightness = int(b)
+                }
+                colorTemp := "warm"
+                if c, ok := fcStep.Arguments["color_temp"].(string); ok {
+                    colorTemp = c
+                }
+                result := setLightValues(brightness, colorTemp)
+                fmt.Println("Function execution result:", result)
+            }
+        }
+    }
+}
+```
+
+### Step 4: Send result back to model {#step-4}
+
+Python
+
+```python
+final_interaction = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input=[
+        {
+            "type": "function_result",
+            "name": fc_step.name,
+            "call_id": fc_step.id,
+            "result": [{"type": "text", "text": json.dumps(result)}],
+        }
     ],
-    previous_interaction_id: interaction.id,
-  });
-  
-  console.log(finalInteraction.output_text);
-  ```
+    tools=[set_light_values_declaration],
+    previous_interaction_id=interaction.id,
+)
 
-  {% /tab %}
+print(final_interaction.output_text)
+```
 
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
-  import com.google.genai.gaos.models.interactions.Function;
-  import com.google.genai.gaos.models.interactions.FunctionCallStep;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  import com.google.genai.gaos.models.interactions.InteractionsInput;
-  import com.google.genai.gaos.models.interactions.Model;
-  import com.google.genai.gaos.models.interactions.Step;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import java.util.Arrays;
-  import java.util.Collections;
-  import java.util.HashMap;
-  import java.util.Map;
-  
-  Client client = new Client();
-  Map<String, Object> parameters = new HashMap<>();
-  parameters.put("type", "object");
-  
-  Function function = Function.builder()
-      .name("custom_function")
-      .description("A custom function.")
-      .parameters(parameters)
-      .build();
-  
-  CreateModelInteraction params = CreateModelInteraction.builder()
-      .model(Model.of("gemini-3.6-flash"))
-      .input(InteractionsInput.of("Call the function."))
-      .tools(Arrays.asList(function))
-      .build();
-  
-  Interaction interaction =
-      client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
-  
-  if (interaction.steps().isPresent()) {
-    for (Step step : interaction.steps().get()) {
-      if (step instanceof FunctionCallStep) {
-        FunctionCallStep fc = (FunctionCallStep) step;
-        System.out.println("Function: " + fc.name().orElse(""));
-      }
+JavaScript
+
+```javascript
+const finalInteraction = await client.interactions.create({
+  model: 'gemini-4-hydrogen',
+  input: [{
+    type: 'function_result',
+    name: fcStep.name,
+    call_id: fcStep.id,
+    result: [{ type: 'text', text: JSON.stringify(result) }]
+  }],
+  tools: [
+    {
+      type: "function",
+      name: "set_light_values",
+      description: "Set the brightness and color temperature of a room light.",
+      parameters: {
+        type: "object",
+        properties: {
+          brightness: { type: "number", description: "Light level from 0 to 100." },
+          color_temp: { type: "string", description: "Color temperature (e.g. daylight, cool_white, warm_white)." },
+        },
+        required: ["brightness", "color_temp"],
+      },
+    },
+  ],
+  previous_interaction_id: interaction.id,
+});
+
+console.log(finalInteraction.output_text);
+```
+
+Java
+
+```java
+import com.google.genai.Client;
+import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+import com.google.genai.gaos.models.interactions.Function;
+import com.google.genai.gaos.models.interactions.FunctionCallStep;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.InteractionsInput;
+import com.google.genai.gaos.models.interactions.Model;
+import com.google.genai.gaos.models.interactions.Step;
+import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
+
+Client client = new Client();
+Map<String, Object> parameters = new HashMap<>();
+parameters.put("type", "object");
+
+Function function = Function.builder()
+    .name("custom_function")
+    .description("A custom function.")
+    .parameters(parameters)
+    .build();
+
+CreateModelInteraction params = CreateModelInteraction.builder()
+    .model(Model.of("gemini-3.6-flash"))
+    .input(InteractionsInput.of("Call the function."))
+    .tools(Arrays.asList(function))
+    .build();
+
+Interaction interaction =
+    client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
+
+if (interaction.steps().isPresent()) {
+  for (Step step : interaction.steps().get()) {
+    if (step instanceof FunctionCallStep) {
+      FunctionCallStep fc = (FunctionCallStep) step;
+      System.out.println("Function: " + fc.name().orElse(""));
     }
   }
-  ```
+}
+```
 
-  {% /tab %}
+Go
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      setLightValuesDeclaration := interactions.NewTool(interactions.Function{
-          Name:        genai.Ptr("set_light_values"),
-          Description: genai.Ptr("Sets the brightness and color temperature of a light."),
-          Parameters: map[string]any{
-              "type": "object",
-              "properties": map[string]any{
-                  "brightness": map[string]any{
-                      "type":        "integer",
-                      "description": "Light level from 0 to 100",
-                  },
-                  "color_temp": map[string]any{
-                      "type":        "string",
-                      "enum":        []string{"daylight", "cool", "warm"},
-                      "description": "Color temperature",
-                  },
-              },
-              "required": []string{"brightness", "color_temp"},
-          },
-      })
-  
-      resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(
-              interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
-                  Input: interactions.NewInteractionsInput("Turn the lights down to a romantic level"),
-                  Tools: []interactions.Tool{setLightValuesDeclaration},
-              },
-          ),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      var fcStep *interactions.FunctionCallStep
-      for _, step := range resp.Interaction.Steps {
-          if step.FunctionCallStep != nil {
-              fcStep = step.FunctionCallStep
-              break
-          }
-      }
-  
-      if fcStep != nil {
-          resultJson := `{"brightness": 25, "colorTemperature": "warm"}`
-          resultStep := interactions.NewStep(interactions.FunctionResultStep{
-              Name:   genai.Ptr(fcStep.Name),
-              CallID: fcStep.ID,
-              Result: interactions.NewFunctionResultStepResultUnion([]interactions.FunctionResultSubcontent{
-                  interactions.NewFunctionResultSubcontent(interactions.TextContent{
-                      Text: resultJson,
-                  }),
-              }),
-          })
-  
-          finalResp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-              Body: operations.NewCreateInteractionRequestBody(
-                  interactions.CreateModelInteraction{
-                      Model:                 interactions.Model("gemini-4-hydrogen"),
-                      PreviousInteractionID: resp.Interaction.ID,
-                      Tools:                 []interactions.Tool{setLightValuesDeclaration},
-                      Input:                 interactions.NewInteractionsInput([]interactions.Step{resultStep}),
-                  },
-              ),
-          })
-          if err != nil {
-              log.Fatal(err)
-          }
-  
-          fmt.Println(finalResp.Interaction.GetOutputText())
-      }
-  }
-  ```
+```go
+package main
 
-  {% /tab %}
+import (
+    "context"
+    "fmt"
+    "log"
 
-{% /tabs %}
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
 
-{% callout type="note" %}
-   Tool declarations aren't stored with the
-  interaction. Send the same `tools` array on every request, including requests
-  that pass `previous_interaction_id`, as the examples in this step do. If a later
-  request leaves tools out, the model only knows about the tools it already
-  called. This matters most with
-  [tool retrieval](/docs/tool-retrieval#resend-tools). 
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
 
-{% /callout %}
+    setLightValuesDeclaration := interactions.NewTool(interactions.Function{
+        Name:        genai.Ptr("set_light_values"),
+        Description: genai.Ptr("Sets the brightness and color temperature of a light."),
+        Parameters: map[string]any{
+            "type": "object",
+            "properties": map[string]any{
+                "brightness": map[string]any{
+                    "type":        "integer",
+                    "description": "Light level from 0 to 100",
+                },
+                "color_temp": map[string]any{
+                    "type":        "string",
+                    "enum":        []string{"daylight", "cool", "warm"},
+                    "description": "Color temperature",
+                },
+            },
+            "required": []string{"brightness", "color_temp"},
+        },
+    })
 
-### Stateless function calling  {% id="stateless-function-calling" %}
+    resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(
+            interactions.CreateModelInteraction{
+                Model: interactions.Model("gemini-4-hydrogen"),
+                Input: interactions.NewInteractionsInput("Turn the lights down to a romantic level"),
+                Tools: []interactions.Tool{setLightValuesDeclaration},
+            },
+        ),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    var fcStep *interactions.FunctionCallStep
+    for _, step := range resp.Interaction.Steps {
+        if step.FunctionCallStep != nil {
+            fcStep = step.FunctionCallStep
+            break
+        }
+    }
+
+    if fcStep != nil {
+        resultJson := `{"brightness": 25, "colorTemperature": "warm"}`
+        resultStep := interactions.NewStep(interactions.FunctionResultStep{
+            Name:   genai.Ptr(fcStep.Name),
+            CallID: fcStep.ID,
+            Result: interactions.NewFunctionResultStepResultUnion([]interactions.FunctionResultSubcontent{
+                interactions.NewFunctionResultSubcontent(interactions.TextContent{
+                    Text: resultJson,
+                }),
+            }),
+        })
+
+        finalResp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+            Body: operations.NewCreateInteractionRequestBody(
+                interactions.CreateModelInteraction{
+                    Model:                 interactions.Model("gemini-4-hydrogen"),
+                    PreviousInteractionID: resp.Interaction.ID,
+                    Tools:                 []interactions.Tool{setLightValuesDeclaration},
+                    Input:                 interactions.NewInteractionsInput([]interactions.Step{resultStep}),
+                },
+            ),
+        })
+        if err != nil {
+            log.Fatal(err)
+        }
+
+        fmt.Println(finalResp.Interaction.GetOutputText())
+    }
+}
+```
+
+> **Note:**
+> 
+>  Tool declarations aren't stored with the
+> interaction. Send the same `tools` array on every request, including requests
+> that pass `previous_interaction_id`, as the examples in this step do. If a later
+> request leaves tools out, the model only knows about the tools it already
+> called. This matters most with
+> [tool retrieval](/docs/tool-retrieval#resend-tools).
+
+### Stateless function calling {#stateless-function-calling}
 
 You can also use function calling in stateless mode by managing the conversation history on the client side and setting `store=false`.
 
@@ -1482,337 +1429,329 @@ In stateless mode, you must pass the full history of the conversation in the `in
 
 If you use [tool retrieval](/docs/tool-retrieval) with `defer_loading`, the model-generated steps also include `tool_search_call` and `tool_search_result` steps. Send them back unchanged, including their `signature` field, or the next request fails with a `400` error. See [Stateless conversations](/docs/tool-retrieval#stateless).
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-  from google import genai
-  import json
-  
-  client = genai.Client()
-  
-  history = [
-      {
-          "type": "user_input",
-          "content": [{"type": "text", "text": "Turn the lights down to a romantic level"}]
-      }
-  ]
-  
-  interaction = client.interactions.create(
-      model="gemini-4-hydrogen",
-      store=False,
-      input=history,
-      tools=[set_light_values_declaration],
-  )
-  
-  for step in interaction.steps:
-      history.append(step.model_dump())
-  
-  fc_step = next(s for s in interaction.steps if s.type == "function_call")
-  if fc_step.name == "set_light_values":
-      result = set_light_values(**fc_step.arguments)
-  
-  history.append({
-      "type": "function_result",
-      "name": fc_step.name,
-      "call_id": fc_step.id,
-      "result": [{"type": "text", "text": json.dumps(result)}],
-  })
-  
-  final_interaction = client.interactions.create(
-      model="gemini-4-hydrogen",
-      store=False,
-      input=history,
-      tools=[set_light_values_declaration],
-  )
-  
-  print(final_interaction.output_text)
-  ```
+Python
 
-  {% /tab %}
+```python
+from google import genai
+import json
 
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const client = new GoogleGenAI({});
-  
-  async function main() {
-    const history = [
-      {
-        type: "user_input",
-        content: [{ type: "text", text: "Turn the lights down to a romantic level" }]
-      }
-    ];
-  
-    const interaction = await client.interactions.create({
-      model: "gemini-4-hydrogen",
-      store: false,
-      input: history,
-      tools: [setLightValuesTool],
-    });
-  
-    history.push(...interaction.steps);
-  
-    const fcStep = interaction.steps.find(s => s.type === 'function_call');
-    let result;
-    if (fcStep.name === 'set_light_values') {
-      result = setLightValues(fcStep.arguments.brightness, fcStep.arguments.color_temp);
+client = genai.Client()
+
+history = [
+    {
+        "type": "user_input",
+        "content": [{"type": "text", "text": "Turn the lights down to a romantic level"}]
     }
-  
-    history.push({
-      type: 'function_result',
-      name: fcStep.name,
-      call_id: fcStep.id,
-      result: [{ type: 'text', text: JSON.stringify(result) }]
-    });
-  
-    const finalInteraction = await client.interactions.create({
-      model: 'gemini-4-hydrogen',
-      store: false,
-      input: history,
-      tools: [setLightValuesTool],
-    });
-  
-    console.log(finalInteraction.output_text);
+]
+
+interaction = client.interactions.create(
+    model="gemini-4-hydrogen",
+    store=False,
+    input=history,
+    tools=[set_light_values_declaration],
+)
+
+for step in interaction.steps:
+    history.append(step.model_dump())
+
+fc_step = next(s for s in interaction.steps if s.type == "function_call")
+if fc_step.name == "set_light_values":
+    result = set_light_values(**fc_step.arguments)
+
+history.append({
+    "type": "function_result",
+    "name": fc_step.name,
+    "call_id": fc_step.id,
+    "result": [{"type": "text", "text": json.dumps(result)}],
+})
+
+final_interaction = client.interactions.create(
+    model="gemini-4-hydrogen",
+    store=False,
+    input=history,
+    tools=[set_light_values_declaration],
+)
+
+print(final_interaction.output_text)
+```
+
+JavaScript
+
+```javascript
+import { GoogleGenAI } from "@google/genai";
+
+const client = new GoogleGenAI({});
+
+async function main() {
+  const history = [
+    {
+      type: "user_input",
+      content: [{ type: "text", text: "Turn the lights down to a romantic level" }]
+    }
+  ];
+
+  const interaction = await client.interactions.create({
+    model: "gemini-4-hydrogen",
+    store: false,
+    input: history,
+    tools: [setLightValuesTool],
+  });
+
+  history.push(...interaction.steps);
+
+  const fcStep = interaction.steps.find(s => s.type === 'function_call');
+  let result;
+  if (fcStep.name === 'set_light_values') {
+    result = setLightValues(fcStep.arguments.brightness, fcStep.arguments.color_temp);
   }
-  
-  await main();
-  ```
 
-  {% /tab %}
+  history.push({
+    type: 'function_result',
+    name: fcStep.name,
+    call_id: fcStep.id,
+    result: [{ type: 'text', text: JSON.stringify(result) }]
+  });
 
-  {% tab filename="sample.sh" label="REST" %}
-  ```shell
-  # Turn 1: Send request with tools and store: false
-  RESPONSE1=$(curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H 'Content-Type: application/json' \
-    -d '{
-      "model": "gemini-4-hydrogen",
-      "store": false,
-      "input": [
-        {
-          "type": "user_input",
-          "content": "Turn the lights down to a romantic level"
-        }
-      ],
-      "tools": [{
-        "type": "function",
-        "name": "set_light_values",
-        "description": "Sets the brightness and color temperature of a light.",
-        "parameters": {
-          "type": "object",
-          "properties": {
-            "brightness": {"type": "integer", "description": "Light level from 0 to 100"},
-            "color_temp": {"type": "string", "enum": ["daylight", "cool", "warm"]}
-          },
-          "required": ["brightness", "color_temp"]
-        }
-      }]
-    }')
-  
-  # Extract model steps (thought, function_call)
-  MODEL_STEPS=$(echo "$RESPONSE1" | jq '.steps')
-  
-  # Extract function call details to execute
-  FC_NAME=$(echo "$RESPONSE1" | jq -r '.steps[] | select(.type=="function_call") | .name')
-  FC_ID=$(echo "$RESPONSE1" | jq -r '.steps[] | select(.type=="function_call") | .id')
-  
-  # Assume local execution returns: {"brightness": 25, "colorTemperature": "warm"}
-  RESULT="{\"brightness\": 25, \"colorTemperature\": \"warm\"}"
-  
-  # Reconstruct history for Turn 2
-  HISTORY=$(jq -n \
-    --argjson first_input '[{"type": "user_input", "content": "Turn the lights down to a romantic level"}]' \
-    --argjson model_steps "$MODEL_STEPS" \
-    --arg fc_name "$FC_NAME" \
-    --arg fc_id "$FC_ID" \
-    --arg result "$RESULT" \
-    '$first_input + $model_steps + [{"type": "function_result", "name": $fc_name, "call_id": $fc_id, "result": [{"type": "text", "text": $result}]}]')
-  
-  # Turn 2: Send the full history
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H 'Content-Type: application/json' \
-    -d "{
-      \"model\": \"gemini-4-hydrogen\",
-      \"store\": false,
-      \"input\": $HISTORY,
-      \"tools\": [{
-        \"type\": \"function\",
-        \"name\": \"set_light_values\",
-        \"description\": \"Sets the brightness and color temperature of a light.\",
-        \"parameters\": {
-          \"type\": \"object\",
-          \"properties\": {
-            \"brightness\": {\"type\": \"integer\"},
-            \"color_temp\": {\"type\": \"string\"}
-          },
-          \"required\": [\"brightness\", \"color_temp\"]
-        }
-      }]
-    }"
-  ```
+  const finalInteraction = await client.interactions.create({
+    model: 'gemini-4-hydrogen',
+    store: false,
+    input: history,
+    tools: [setLightValuesTool],
+  });
 
-  {% /tab %}
+  console.log(finalInteraction.output_text);
+}
 
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
-  import com.google.genai.gaos.models.interactions.Function;
-  import com.google.genai.gaos.models.interactions.FunctionCallStep;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  import com.google.genai.gaos.models.interactions.InteractionsInput;
-  import com.google.genai.gaos.models.interactions.Model;
-  import com.google.genai.gaos.models.interactions.Step;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import java.util.Arrays;
-  import java.util.Collections;
-  import java.util.HashMap;
-  import java.util.Map;
-  
-  Client client = new Client();
-  Map<String, Object> parameters = new HashMap<>();
-  parameters.put("type", "object");
-  
-  Function function = Function.builder()
-      .name("custom_function")
-      .description("A custom function.")
-      .parameters(parameters)
-      .build();
-  
-  CreateModelInteraction params = CreateModelInteraction.builder()
-      .model(Model.of("gemini-3.6-flash"))
-      .input(InteractionsInput.of("Call the function."))
-      .tools(Arrays.asList(function))
-      .build();
-  
-  Interaction interaction =
-      client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
-  
-  if (interaction.steps().isPresent()) {
-    for (Step step : interaction.steps().get()) {
-      if (step instanceof FunctionCallStep) {
-        FunctionCallStep fc = (FunctionCallStep) step;
-        System.out.println("Function: " + fc.name().orElse(""));
+await main();
+```
+
+REST
+
+```shell
+# Turn 1: Send request with tools and store: false
+RESPONSE1=$(curl -s -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "gemini-4-hydrogen",
+    "store": false,
+    "input": [
+      {
+        "type": "user_input",
+        "content": "Turn the lights down to a romantic level"
       }
+    ],
+    "tools": [{
+      "type": "function",
+      "name": "set_light_values",
+      "description": "Sets the brightness and color temperature of a light.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "brightness": {"type": "integer", "description": "Light level from 0 to 100"},
+          "color_temp": {"type": "string", "enum": ["daylight", "cool", "warm"]}
+        },
+        "required": ["brightness", "color_temp"]
+      }
+    }]
+  }')
+
+# Extract model steps (thought, function_call)
+MODEL_STEPS=$(echo "$RESPONSE1" | jq '.steps')
+
+# Extract function call details to execute
+FC_NAME=$(echo "$RESPONSE1" | jq -r '.steps[] | select(.type=="function_call") | .name')
+FC_ID=$(echo "$RESPONSE1" | jq -r '.steps[] | select(.type=="function_call") | .id')
+
+# Assume local execution returns: {"brightness": 25, "colorTemperature": "warm"}
+RESULT="{\"brightness\": 25, \"colorTemperature\": \"warm\"}"
+
+# Reconstruct history for Turn 2
+HISTORY=$(jq -n \
+  --argjson first_input '[{"type": "user_input", "content": "Turn the lights down to a romantic level"}]' \
+  --argjson model_steps "$MODEL_STEPS" \
+  --arg fc_name "$FC_NAME" \
+  --arg fc_id "$FC_ID" \
+  --arg result "$RESULT" \
+  '$first_input + $model_steps + [{"type": "function_result", "name": $fc_name, "call_id": $fc_id, "result": [{"type": "text", "text": $result}]}]')
+
+# Turn 2: Send the full history
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d "{
+    \"model\": \"gemini-4-hydrogen\",
+    \"store\": false,
+    \"input\": $HISTORY,
+    \"tools\": [{
+      \"type\": \"function\",
+      \"name\": \"set_light_values\",
+      \"description\": \"Sets the brightness and color temperature of a light.\",
+      \"parameters\": {
+        \"type\": \"object\",
+        \"properties\": {
+          \"brightness\": {\"type\": \"integer\"},
+          \"color_temp\": {\"type\": \"string\"}
+        },
+        \"required\": [\"brightness\", \"color_temp\"]
+      }
+    }]
+  }"
+```
+
+Java
+
+```java
+import com.google.genai.Client;
+import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+import com.google.genai.gaos.models.interactions.Function;
+import com.google.genai.gaos.models.interactions.FunctionCallStep;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.InteractionsInput;
+import com.google.genai.gaos.models.interactions.Model;
+import com.google.genai.gaos.models.interactions.Step;
+import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
+
+Client client = new Client();
+Map<String, Object> parameters = new HashMap<>();
+parameters.put("type", "object");
+
+Function function = Function.builder()
+    .name("custom_function")
+    .description("A custom function.")
+    .parameters(parameters)
+    .build();
+
+CreateModelInteraction params = CreateModelInteraction.builder()
+    .model(Model.of("gemini-3.6-flash"))
+    .input(InteractionsInput.of("Call the function."))
+    .tools(Arrays.asList(function))
+    .build();
+
+Interaction interaction =
+    client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
+
+if (interaction.steps().isPresent()) {
+  for (Step step : interaction.steps().get()) {
+    if (step instanceof FunctionCallStep) {
+      FunctionCallStep fc = (FunctionCallStep) step;
+      System.out.println("Function: " + fc.name().orElse(""));
     }
   }
-  ```
+}
+```
 
-  {% /tab %}
+Go
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      setLightValuesDeclaration := interactions.NewTool(interactions.Function{
-          Name:        genai.Ptr("set_light_values"),
-          Description: genai.Ptr("Sets the brightness and color temperature of a light."),
-          Parameters: map[string]any{
-              "type": "object",
-              "properties": map[string]any{
-                  "brightness": map[string]any{
-                      "type":        "integer",
-                      "description": "Light level from 0 to 100",
-                  },
-                  "color_temp": map[string]any{
-                      "type":        "string",
-                      "enum":        []string{"daylight", "cool", "warm"},
-                      "description": "Color temperature",
-                  },
-              },
-              "required": []string{"brightness", "color_temp"},
-          },
-      })
-  
-      history := []interactions.Step{
-          interactions.NewStep(interactions.UserInputStep{
-              Content: []interactions.Content{
-                  interactions.NewContent(interactions.TextContent{
-                      Text: "Turn the lights down to a romantic level",
-                  }),
-              },
-          }),
-      }
-  
-      resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(
-              interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
-                  Store: genai.Ptr(false),
-                  Input: interactions.NewInteractionsInput(history),
-                  Tools: []interactions.Tool{setLightValuesDeclaration},
-              },
-          ),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      history = append(history, resp.Interaction.Steps...)
-      var fcStep *interactions.FunctionCallStep
-      for _, step := range resp.Interaction.Steps {
-          if step.FunctionCallStep != nil {
-              fcStep = step.FunctionCallStep
-              break
-          }
-      }
-  
-      if fcStep != nil {
-          resultJson := `{"brightness": 25, "colorTemperature": "warm"}`
-          history = append(history, interactions.NewStep(interactions.FunctionResultStep{
-              Name:   genai.Ptr(fcStep.Name),
-              CallID: fcStep.ID,
-              Result: interactions.NewFunctionResultStepResultUnion([]interactions.FunctionResultSubcontent{
-                  interactions.NewFunctionResultSubcontent(interactions.TextContent{
-                      Text: resultJson,
-                  }),
-              }),
-          }))
-  
-          finalResp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-              Body: operations.NewCreateInteractionRequestBody(
-                  interactions.CreateModelInteraction{
-                      Model: interactions.Model("gemini-4-hydrogen"),
-                      Store: genai.Ptr(false),
-                      Input: interactions.NewInteractionsInput(history),
-                      Tools: []interactions.Tool{setLightValuesDeclaration},
-                  },
-              ),
-          })
-          if err != nil {
-              log.Fatal(err)
-          }
-  
-          fmt.Println(finalResp.Interaction.GetOutputText())
-      }
-  }
-  ```
+```go
+package main
 
-  {% /tab %}
+import (
+    "context"
+    "fmt"
+    "log"
 
-{% /tabs %}
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
 
-## Function declarations  {% id="function-declarations" %}
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    setLightValuesDeclaration := interactions.NewTool(interactions.Function{
+        Name:        genai.Ptr("set_light_values"),
+        Description: genai.Ptr("Sets the brightness and color temperature of a light."),
+        Parameters: map[string]any{
+            "type": "object",
+            "properties": map[string]any{
+                "brightness": map[string]any{
+                    "type":        "integer",
+                    "description": "Light level from 0 to 100",
+                },
+                "color_temp": map[string]any{
+                    "type":        "string",
+                    "enum":        []string{"daylight", "cool", "warm"},
+                    "description": "Color temperature",
+                },
+            },
+            "required": []string{"brightness", "color_temp"},
+        },
+    })
+
+    history := []interactions.Step{
+        interactions.NewStep(interactions.UserInputStep{
+            Content: []interactions.Content{
+                interactions.NewContent(interactions.TextContent{
+                    Text: "Turn the lights down to a romantic level",
+                }),
+            },
+        }),
+    }
+
+    resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(
+            interactions.CreateModelInteraction{
+                Model: interactions.Model("gemini-4-hydrogen"),
+                Store: genai.Ptr(false),
+                Input: interactions.NewInteractionsInput(history),
+                Tools: []interactions.Tool{setLightValuesDeclaration},
+            },
+        ),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    history = append(history, resp.Interaction.Steps...)
+    var fcStep *interactions.FunctionCallStep
+    for _, step := range resp.Interaction.Steps {
+        if step.FunctionCallStep != nil {
+            fcStep = step.FunctionCallStep
+            break
+        }
+    }
+
+    if fcStep != nil {
+        resultJson := `{"brightness": 25, "colorTemperature": "warm"}`
+        history = append(history, interactions.NewStep(interactions.FunctionResultStep{
+            Name:   genai.Ptr(fcStep.Name),
+            CallID: fcStep.ID,
+            Result: interactions.NewFunctionResultStepResultUnion([]interactions.FunctionResultSubcontent{
+                interactions.NewFunctionResultSubcontent(interactions.TextContent{
+                    Text: resultJson,
+                }),
+            }),
+        }))
+
+        finalResp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+            Body: operations.NewCreateInteractionRequestBody(
+                interactions.CreateModelInteraction{
+                    Model: interactions.Model("gemini-4-hydrogen"),
+                    Store: genai.Ptr(false),
+                    Input: interactions.NewInteractionsInput(history),
+                    Tools: []interactions.Tool{setLightValuesDeclaration},
+                },
+            ),
+        })
+        if err != nil {
+            log.Fatal(err)
+        }
+
+        fmt.Println(finalResp.Interaction.GetOutputText())
+    }
+}
+```
+
+## Function declarations {#function-declarations}
 
 A function declaration is passed as a tool and includes:
 
@@ -1825,546 +1764,529 @@ A function declaration is passed as a tool and includes:
   *   `required` (array): Mandatory parameter names.
 
 
-{% callout type="note" %}
-  To add or remove functions partway through a conversation, send the same
-  `tools` list every turn and use `added_tools` and `removed_tools` on a
-  `system_input` step. Changing the `tools` list between turns invalidates the
-  prompt cache. See
-  [Add or remove tools mid-conversation](/docs/mid-conversation-instructions#tools).
+> **Note:**
+> 
+> To add or remove functions partway through a conversation, send the same
+> `tools` list every turn and use `added_tools` and `removed_tools` on a
+> `system_input` step. Changing the `tools` list between turns invalidates the
+> prompt cache. See
+> [Add or remove tools mid-conversation](/docs/mid-conversation-instructions#tools).
 
-{% /callout %}
-
-## Function calling with thinking models  {% id="thinking" %}
+## Function calling with thinking models {#thinking}
 
 Gemini 3 series models use an internal ["thinking"](/docs/thinking) process that improves function calling. The SDKs automatically handle [thought signatures](/docs/thought-signatures) for you.
 
-## Parallel function calling  {% id="parallel_function_calling" %}
+## Parallel function calling {#parallel_function_calling}
 
 Call multiple functions at once when they are independent:
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-  power_disco_ball = {"type": "function", "name": "power_disco_ball", "description": "Powers the disco ball.",
-      "parameters": {"type": "object", "properties": {"power": {"type": "boolean"}}, "required": ["power"]}}
-  start_music = {"type": "function", "name": "start_music", "description": "Play music.",
-      "parameters": {"type": "object", "properties": {"energetic": {"type": "boolean"}, "loud": {"type": "boolean"}}, "required": ["energetic", "loud"]}}
-  dim_lights = {"type": "function", "name": "dim_lights", "description": "Dim the lights.",
-      "parameters": {"type": "object", "properties": {"brightness": {"type": "number"}}, "required": ["brightness"]}}
-  
-  client = genai.Client()
-  
-  interaction = client.interactions.create(
-      model="gemini-4-hydrogen",
-      input="Turn this place into a party!",
-      tools=[power_disco_ball, start_music, dim_lights],
-      generation_config={"tool_choice": "any"},
-  )
-  
-  for step in interaction.steps:
-      if step.type == "function_call":
-          args = ", ".join(f"{key}={val}" for key, val in step.arguments.items())
-          print(f"{step.name}({args})")
-  ```
+Python
 
-  {% /tab %}
+```python
+power_disco_ball = {"type": "function", "name": "power_disco_ball", "description": "Powers the disco ball.",
+    "parameters": {"type": "object", "properties": {"power": {"type": "boolean"}}, "required": ["power"]}}
+start_music = {"type": "function", "name": "start_music", "description": "Play music.",
+    "parameters": {"type": "object", "properties": {"energetic": {"type": "boolean"}, "loud": {"type": "boolean"}}, "required": ["energetic", "loud"]}}
+dim_lights = {"type": "function", "name": "dim_lights", "description": "Dim the lights.",
+    "parameters": {"type": "object", "properties": {"brightness": {"type": "number"}}, "required": ["brightness"]}}
 
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javascript
-  const powerDiscoBall = { type: 'function', name: 'power_disco_ball', description: 'Powers the disco ball.',
-    parameters: { type: 'object', properties: { power: { type: 'boolean' } }, required: ['power'] } };
-  const startMusic = { type: 'function', name: 'start_music', description: 'Play music.',
-    parameters: { type: 'object', properties: { energetic: { type: 'boolean' }, loud: { type: 'boolean' } }, required: ['energetic', 'loud'] } };
-  const dimLights = { type: 'function', name: 'dim_lights', description: 'Dim the lights.',
-    parameters: { type: 'object', properties: { brightness: { type: 'number' } }, required: ['brightness'] } };
-  
-  const interaction = await client.interactions.create({
-    model: 'gemini-4-hydrogen',
-    input: 'Turn this place into a party!',
-    tools: [powerDiscoBall, startMusic, dimLights],
-    generation_config: { tool_choice: 'any' },
-  });
-  
-  for (const step of interaction.steps) {
-    if (step.type === 'function_call') {
-      console.log(`${step.name}(${JSON.stringify(step.arguments)})`);
-    }
+client = genai.Client()
+
+interaction = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input="Turn this place into a party!",
+    tools=[power_disco_ball, start_music, dim_lights],
+    generation_config={"tool_choice": "any"},
+)
+
+for step in interaction.steps:
+    if step.type == "function_call":
+        args = ", ".join(f"{key}={val}" for key, val in step.arguments.items())
+        print(f"{step.name}({args})")
+```
+
+JavaScript
+
+```javascript
+const powerDiscoBall = { type: 'function', name: 'power_disco_ball', description: 'Powers the disco ball.',
+  parameters: { type: 'object', properties: { power: { type: 'boolean' } }, required: ['power'] } };
+const startMusic = { type: 'function', name: 'start_music', description: 'Play music.',
+  parameters: { type: 'object', properties: { energetic: { type: 'boolean' }, loud: { type: 'boolean' } }, required: ['energetic', 'loud'] } };
+const dimLights = { type: 'function', name: 'dim_lights', description: 'Dim the lights.',
+  parameters: { type: 'object', properties: { brightness: { type: 'number' } }, required: ['brightness'] } };
+
+const interaction = await client.interactions.create({
+  model: 'gemini-4-hydrogen',
+  input: 'Turn this place into a party!',
+  tools: [powerDiscoBall, startMusic, dimLights],
+  generation_config: { tool_choice: 'any' },
+});
+
+for (const step of interaction.steps) {
+  if (step.type === 'function_call') {
+    console.log(`${step.name}(${JSON.stringify(step.arguments)})`);
   }
-  ```
+}
+```
 
-  {% /tab %}
+REST
 
-  {% tab filename="sample.sh" label="REST" %}
-  ```shell
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H 'Content-Type: application/json' \
-    -d '{
-      "model": "gemini-4-hydrogen",
-      "input": "Turn this place into a party!",
-      "tools": [
-        {
-          "type": "function",
-          "name": "power_disco_ball",
-          "description": "Powers the disco ball.",
-          "parameters": {
-            "type": "object",
-            "properties": {
-              "power": {"type": "boolean"}
-            },
-            "required": ["power"]
-          }
-        },
-        {
-          "type": "function",
-          "name": "start_music",
-          "description": "Play music.",
-          "parameters": {
-            "type": "object",
-            "properties": {
-              "energetic": {"type": "boolean"},
-              "loud": {"type": "boolean"}
-            },
-            "required": ["energetic", "loud"]
-          }
-        },
-        {
-          "type": "function",
-          "name": "dim_lights",
-          "description": "Dim the lights.",
-          "parameters": {
-            "type": "object",
-            "properties": {
-              "brightness": {"type": "number"}
-            },
-            "required": ["brightness"]
-          }
+```shell
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "gemini-4-hydrogen",
+    "input": "Turn this place into a party!",
+    "tools": [
+      {
+        "type": "function",
+        "name": "power_disco_ball",
+        "description": "Powers the disco ball.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "power": {"type": "boolean"}
+          },
+          "required": ["power"]
         }
-      ]
-    }'
-  ```
-
-  {% /tab %}
-
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
-  import com.google.genai.gaos.models.interactions.Function;
-  import com.google.genai.gaos.models.interactions.FunctionCallStep;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  import com.google.genai.gaos.models.interactions.InteractionsInput;
-  import com.google.genai.gaos.models.interactions.Model;
-  import com.google.genai.gaos.models.interactions.Step;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import java.util.Arrays;
-  import java.util.Collections;
-  import java.util.HashMap;
-  import java.util.Map;
-  
-  Client client = new Client();
-  Map<String, Object> parameters = new HashMap<>();
-  parameters.put("type", "object");
-  
-  Function function = Function.builder()
-      .name("custom_function")
-      .description("A custom function.")
-      .parameters(parameters)
-      .build();
-  
-  CreateModelInteraction params = CreateModelInteraction.builder()
-      .model(Model.of("gemini-3.6-flash"))
-      .input(InteractionsInput.of("Call the function."))
-      .tools(Arrays.asList(function))
-      .build();
-  
-  Interaction interaction =
-      client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
-  
-  if (interaction.steps().isPresent()) {
-    for (Step step : interaction.steps().get()) {
-      if (step instanceof FunctionCallStep) {
-        FunctionCallStep fc = (FunctionCallStep) step;
-        System.out.println("Function: " + fc.name().orElse(""));
+      },
+      {
+        "type": "function",
+        "name": "start_music",
+        "description": "Play music.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "energetic": {"type": "boolean"},
+            "loud": {"type": "boolean"}
+          },
+          "required": ["energetic", "loud"]
+        }
+      },
+      {
+        "type": "function",
+        "name": "dim_lights",
+        "description": "Dim the lights.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "brightness": {"type": "number"}
+          },
+          "required": ["brightness"]
+        }
       }
+    ]
+  }'
+```
+
+Java
+
+```java
+import com.google.genai.Client;
+import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+import com.google.genai.gaos.models.interactions.Function;
+import com.google.genai.gaos.models.interactions.FunctionCallStep;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.InteractionsInput;
+import com.google.genai.gaos.models.interactions.Model;
+import com.google.genai.gaos.models.interactions.Step;
+import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
+
+Client client = new Client();
+Map<String, Object> parameters = new HashMap<>();
+parameters.put("type", "object");
+
+Function function = Function.builder()
+    .name("custom_function")
+    .description("A custom function.")
+    .parameters(parameters)
+    .build();
+
+CreateModelInteraction params = CreateModelInteraction.builder()
+    .model(Model.of("gemini-3.6-flash"))
+    .input(InteractionsInput.of("Call the function."))
+    .tools(Arrays.asList(function))
+    .build();
+
+Interaction interaction =
+    client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
+
+if (interaction.steps().isPresent()) {
+  for (Step step : interaction.steps().get()) {
+    if (step instanceof FunctionCallStep) {
+      FunctionCallStep fc = (FunctionCallStep) step;
+      System.out.println("Function: " + fc.name().orElse(""));
     }
   }
-  ```
+}
+```
 
-  {% /tab %}
+Go
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      powerDiscoBall := interactions.NewTool(interactions.Function{
-          Name:        genai.Ptr("power_disco_ball"),
-          Description: genai.Ptr("Powers the disco ball."),
-          Parameters: map[string]any{
-              "type": "object",
-              "properties": map[string]any{
-                  "power": map[string]any{"type": "boolean"},
-              },
-              "required": []string{"power"},
-          },
-      })
-  
-      startMusic := interactions.NewTool(interactions.Function{
-          Name:        genai.Ptr("start_music"),
-          Description: genai.Ptr("Play music."),
-          Parameters: map[string]any{
-              "type": "object",
-              "properties": map[string]any{
-                  "energetic": map[string]any{"type": "boolean"},
-                  "loud":      map[string]any{"type": "boolean"},
-              },
-              "required": []string{"energetic", "loud"},
-          },
-      })
-  
-      dimLights := interactions.NewTool(interactions.Function{
-          Name:        genai.Ptr("dim_lights"),
-          Description: genai.Ptr("Dim the lights."),
-          Parameters: map[string]any{
-              "type": "object",
-              "properties": map[string]any{
-                  "brightness": map[string]any{"type": "number"},
-              },
-              "required": []string{"brightness"},
-          },
-      })
-  
-      resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(
-              interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
-                  Input: interactions.NewInteractionsInput("Turn this place into a party!"),
-                  Tools: []interactions.Tool{powerDiscoBall, startMusic, dimLights},
-                  GenerationConfig: &interactions.GenerationConfig{
-                      ToolChoice: genai.Ptr(interactions.NewToolChoice(interactions.ToolChoiceTypeAny)),
-                  },
-              },
-          ),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      for _, step := range resp.Interaction.Steps {
-          if step.FunctionCallStep != nil {
-              fc := step.FunctionCallStep
-              fmt.Printf("%s(%v)\n", fc.Name, fc.Arguments)
-          }
-      }
-  }
-  ```
+```go
+package main
 
-  {% /tab %}
+import (
+    "context"
+    "fmt"
+    "log"
 
-{% /tabs %}
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
 
-## Compositional function calling  {% id="compositional_function_calling" %}
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    powerDiscoBall := interactions.NewTool(interactions.Function{
+        Name:        genai.Ptr("power_disco_ball"),
+        Description: genai.Ptr("Powers the disco ball."),
+        Parameters: map[string]any{
+            "type": "object",
+            "properties": map[string]any{
+                "power": map[string]any{"type": "boolean"},
+            },
+            "required": []string{"power"},
+        },
+    })
+
+    startMusic := interactions.NewTool(interactions.Function{
+        Name:        genai.Ptr("start_music"),
+        Description: genai.Ptr("Play music."),
+        Parameters: map[string]any{
+            "type": "object",
+            "properties": map[string]any{
+                "energetic": map[string]any{"type": "boolean"},
+                "loud":      map[string]any{"type": "boolean"},
+            },
+            "required": []string{"energetic", "loud"},
+        },
+    })
+
+    dimLights := interactions.NewTool(interactions.Function{
+        Name:        genai.Ptr("dim_lights"),
+        Description: genai.Ptr("Dim the lights."),
+        Parameters: map[string]any{
+            "type": "object",
+            "properties": map[string]any{
+                "brightness": map[string]any{"type": "number"},
+            },
+            "required": []string{"brightness"},
+        },
+    })
+
+    resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(
+            interactions.CreateModelInteraction{
+                Model: interactions.Model("gemini-4-hydrogen"),
+                Input: interactions.NewInteractionsInput("Turn this place into a party!"),
+                Tools: []interactions.Tool{powerDiscoBall, startMusic, dimLights},
+                GenerationConfig: &interactions.GenerationConfig{
+                    ToolChoice: genai.Ptr(interactions.NewToolChoice(interactions.ToolChoiceTypeAny)),
+                },
+            },
+        ),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    for _, step := range resp.Interaction.Steps {
+        if step.FunctionCallStep != nil {
+            fc := step.FunctionCallStep
+            fmt.Printf("%s(%v)\n", fc.Name, fc.Arguments)
+        }
+    }
+}
+```
+
+## Compositional function calling {#compositional_function_calling}
 
 Chain multiple function calls together for complex requests (e.g., get location
 first, then get weather for that location).
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-  get_weather_forecast_declaration = {
-      "type": "function",
-      "name": "get_weather_forecast",
-      "description": "Gets the current weather temperature for a given location.",
-      "parameters": {
-          "type": "object",
-          "properties": {
-              "location": {"type": "string", "description": "The location"},
-          },
-          "required": ["location"],
-      },
-  }
-  
-  set_thermostat_temperature_declaration = {
-      "type": "function",
-      "name": "set_thermostat_temperature",
-      "description": "Sets the thermostat to a desired temperature.",
-      "parameters": {
-          "type": "object",
-          "properties": {
-              "temperature": {
-                  "type": "integer",
-                  "description": "The temperature in Celsius",
-              },
-          },
-          "required": ["temperature"],
-      },
-  }
-  
-  client = genai.Client()
-  
-  interaction = client.interactions.create(
-      model="gemini-4-hydrogen",
-      input="If it's warmer than 20°C in London, set the thermostat to 20°C, otherwise 18°C.",
-      tools=[
-          get_weather_forecast_declaration,
-          set_thermostat_temperature_declaration,
-      ],
-  )
-  
-  for step in interaction.steps:
-      if step.type == "function_call":
-          print(f"Function to call: {step.name}")
-          print(f"Arguments: {step.arguments}")
-      elif hasattr(step, "content") and step.content:
-           for part in step.content:
-               if hasattr(part, "text"):
-                   print(part.text)
-  ```
+Python
 
-  {% /tab %}
+```python
+get_weather_forecast_declaration = {
+    "type": "function",
+    "name": "get_weather_forecast",
+    "description": "Gets the current weather temperature for a given location.",
+    "parameters": {
+        "type": "object",
+        "properties": {
+            "location": {"type": "string", "description": "The location"},
+        },
+        "required": ["location"],
+    },
+}
 
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from '@google/genai';
-  
-  const client = new GoogleGenAI({});
-  
-  const interaction = await client.interactions.create({
-    model: 'gemini-4-hydrogen',
-    input: "If it's warmer than 20°C in London, set the thermostat to 20°C, otherwise 18°C.",
-    tools: [
-      {
-        type: "function",
-        name: "get_weather_forecast",
-        description: "Get the weather forecast for a given location and number of days.",
-        parameters: {
-          type: "object",
-          properties: {
-            location: { type: "string", description: "The city and state, e.g. San Francisco, CA" },
-            days: { type: "number", description: "Number of days for the forecast." },
-          },
-          required: ["location"],
+set_thermostat_temperature_declaration = {
+    "type": "function",
+    "name": "set_thermostat_temperature",
+    "description": "Sets the thermostat to a desired temperature.",
+    "parameters": {
+        "type": "object",
+        "properties": {
+            "temperature": {
+                "type": "integer",
+                "description": "The temperature in Celsius",
+            },
         },
-      },
-      {
-        type: "function",
-        name: "set_thermostat_temperature",
-        description: "Set the target temperature for the home thermostat.",
-        parameters: {
-          type: "object",
-          properties: {
-            temperature: { type: "number", description: "Target temperature in Fahrenheit." },
-          },
-          required: ["temperature"],
-        },
-      },
+        "required": ["temperature"],
+    },
+}
+
+client = genai.Client()
+
+interaction = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input="If it's warmer than 20°C in London, set the thermostat to 20°C, otherwise 18°C.",
+    tools=[
+        get_weather_forecast_declaration,
+        set_thermostat_temperature_declaration,
     ],
-  });
-  
-  for (const step of interaction.steps) {
-    if (step.type === 'function_call') {
-      console.log(`Function to call: ${step.name}`);
-      console.log(`Arguments: ${JSON.stringify(step.arguments)}`);
-    } else if ('content' in step && Array.isArray(step.content)) {
-      for (const part of step.content || []) {
-        if ('text' in part && part.text) {
-          console.log(part.text);
-        }
-      }
-    }
-  }
-  ```
+)
 
-  {% /tab %}
+for step in interaction.steps:
+    if step.type == "function_call":
+        print(f"Function to call: {step.name}")
+        print(f"Arguments: {step.arguments}")
+    elif hasattr(step, "content") and step.content:
+         for part in step.content:
+             if hasattr(part, "text"):
+                 print(part.text)
+```
 
-  {% tab filename="sample.sh" label="REST" %}
-  ```shell
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H 'Content-Type: application/json' \
-    -d '{
-      "model": "gemini-4-hydrogen",
-      "input": "If it'\''s warmer than 20°C in London, set the thermostat to 20°C, otherwise 18°C.",
-      "tools": [
-        {
-          "type": "function",
-          "name": "get_weather_forecast",
-          "description": "Gets the current weather temperature for a given location.",
-          "parameters": {
-            "type": "object",
-            "properties": {
-              "location": {"type": "string"}
-            },
-            "required": ["location"]
-          }
+JavaScript
+
+```javascript
+import { GoogleGenAI } from '@google/genai';
+
+const client = new GoogleGenAI({});
+
+const interaction = await client.interactions.create({
+  model: 'gemini-4-hydrogen',
+  input: "If it's warmer than 20°C in London, set the thermostat to 20°C, otherwise 18°C.",
+  tools: [
+    {
+      type: "function",
+      name: "get_weather_forecast",
+      description: "Get the weather forecast for a given location and number of days.",
+      parameters: {
+        type: "object",
+        properties: {
+          location: { type: "string", description: "The city and state, e.g. San Francisco, CA" },
+          days: { type: "number", description: "Number of days for the forecast." },
         },
-        {
-          "type": "function",
-          "name": "set_thermostat_temperature",
-          "description": "Sets the thermostat to a desired temperature.",
-          "parameters": {
-            "type": "object",
-            "properties": {
-              "temperature": {"type": "integer"}
-            },
-            "required": ["temperature"]
-          }
-        }
-      ]
-    }'
-  ```
+        required: ["location"],
+      },
+    },
+    {
+      type: "function",
+      name: "set_thermostat_temperature",
+      description: "Set the target temperature for the home thermostat.",
+      parameters: {
+        type: "object",
+        properties: {
+          temperature: { type: "number", description: "Target temperature in Fahrenheit." },
+        },
+        required: ["temperature"],
+      },
+    },
+  ],
+});
 
-  {% /tab %}
-
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
-  import com.google.genai.gaos.models.interactions.Function;
-  import com.google.genai.gaos.models.interactions.FunctionCallStep;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  import com.google.genai.gaos.models.interactions.InteractionsInput;
-  import com.google.genai.gaos.models.interactions.Model;
-  import com.google.genai.gaos.models.interactions.Step;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import java.util.Arrays;
-  import java.util.Collections;
-  import java.util.HashMap;
-  import java.util.Map;
-  
-  Client client = new Client();
-  Map<String, Object> parameters = new HashMap<>();
-  parameters.put("type", "object");
-  
-  Function function = Function.builder()
-      .name("custom_function")
-      .description("A custom function.")
-      .parameters(parameters)
-      .build();
-  
-  CreateModelInteraction params = CreateModelInteraction.builder()
-      .model(Model.of("gemini-3.6-flash"))
-      .input(InteractionsInput.of("Call the function."))
-      .tools(Arrays.asList(function))
-      .build();
-  
-  Interaction interaction =
-      client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
-  
-  if (interaction.steps().isPresent()) {
-    for (Step step : interaction.steps().get()) {
-      if (step instanceof FunctionCallStep) {
-        FunctionCallStep fc = (FunctionCallStep) step;
-        System.out.println("Function: " + fc.name().orElse(""));
+for (const step of interaction.steps) {
+  if (step.type === 'function_call') {
+    console.log(`Function to call: ${step.name}`);
+    console.log(`Arguments: ${JSON.stringify(step.arguments)}`);
+  } else if ('content' in step && Array.isArray(step.content)) {
+    for (const part of step.content || []) {
+      if ('text' in part && part.text) {
+        console.log(part.text);
       }
     }
   }
-  ```
+}
+```
 
-  {% /tab %}
+REST
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      getWeatherForecastDeclaration := interactions.NewTool(interactions.Function{
-          Name:        genai.Ptr("get_weather_forecast"),
-          Description: genai.Ptr("Gets the current weather temperature for a given location."),
-          Parameters: map[string]any{
-              "type": "object",
-              "properties": map[string]any{
-                  "location": map[string]any{
-                      "type":        "string",
-                      "description": "The location",
-                  },
-              },
-              "required": []string{"location"},
+```shell
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "gemini-4-hydrogen",
+    "input": "If it'\''s warmer than 20°C in London, set the thermostat to 20°C, otherwise 18°C.",
+    "tools": [
+      {
+        "type": "function",
+        "name": "get_weather_forecast",
+        "description": "Gets the current weather temperature for a given location.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "location": {"type": "string"}
           },
-      })
-  
-      setThermostatTemperatureDeclaration := interactions.NewTool(interactions.Function{
-          Name:        genai.Ptr("set_thermostat_temperature"),
-          Description: genai.Ptr("Sets the thermostat to a desired temperature."),
-          Parameters: map[string]any{
-              "type": "object",
-              "properties": map[string]any{
-                  "temperature": map[string]any{
-                      "type":        "integer",
-                      "description": "The temperature in Celsius",
-                  },
-              },
-              "required": []string{"temperature"},
+          "required": ["location"]
+        }
+      },
+      {
+        "type": "function",
+        "name": "set_thermostat_temperature",
+        "description": "Sets the thermostat to a desired temperature.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "temperature": {"type": "integer"}
           },
-      })
-  
-      resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(
-              interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
-                  Input: interactions.NewInteractionsInput("If it's warmer than 20°C in London, set the thermostat to 20°C, otherwise 18°C."),
-                  Tools: []interactions.Tool{getWeatherForecastDeclaration, setThermostatTemperatureDeclaration},
-              },
-          ),
-      })
-      if err != nil {
-          log.Fatal(err)
+          "required": ["temperature"]
+        }
       }
-  
-      for _, step := range resp.Interaction.Steps {
-          if step.FunctionCallStep != nil {
-              fc := step.FunctionCallStep
-              fmt.Println("Function to call:", fc.Name)
-              fmt.Println("Arguments:", fc.Arguments)
-          } else if step.ModelOutputStep != nil {
-              for _, part := range step.ModelOutputStep.Content {
-                  if part.TextContent != nil {
-                      fmt.Println(part.TextContent.Text)
-                  }
-              }
-          }
-      }
+    ]
+  }'
+```
+
+Java
+
+```java
+import com.google.genai.Client;
+import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+import com.google.genai.gaos.models.interactions.Function;
+import com.google.genai.gaos.models.interactions.FunctionCallStep;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.InteractionsInput;
+import com.google.genai.gaos.models.interactions.Model;
+import com.google.genai.gaos.models.interactions.Step;
+import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
+
+Client client = new Client();
+Map<String, Object> parameters = new HashMap<>();
+parameters.put("type", "object");
+
+Function function = Function.builder()
+    .name("custom_function")
+    .description("A custom function.")
+    .parameters(parameters)
+    .build();
+
+CreateModelInteraction params = CreateModelInteraction.builder()
+    .model(Model.of("gemini-3.6-flash"))
+    .input(InteractionsInput.of("Call the function."))
+    .tools(Arrays.asList(function))
+    .build();
+
+Interaction interaction =
+    client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
+
+if (interaction.steps().isPresent()) {
+  for (Step step : interaction.steps().get()) {
+    if (step instanceof FunctionCallStep) {
+      FunctionCallStep fc = (FunctionCallStep) step;
+      System.out.println("Function: " + fc.name().orElse(""));
+    }
   }
-  ```
+}
+```
 
-  {% /tab %}
+Go
 
-{% /tabs %}
+```go
+package main
 
-## Scaling to large tool libraries  {% id="tool-retrieval" %}
+import (
+    "context"
+    "fmt"
+    "log"
+
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    getWeatherForecastDeclaration := interactions.NewTool(interactions.Function{
+        Name:        genai.Ptr("get_weather_forecast"),
+        Description: genai.Ptr("Gets the current weather temperature for a given location."),
+        Parameters: map[string]any{
+            "type": "object",
+            "properties": map[string]any{
+                "location": map[string]any{
+                    "type":        "string",
+                    "description": "The location",
+                },
+            },
+            "required": []string{"location"},
+        },
+    })
+
+    setThermostatTemperatureDeclaration := interactions.NewTool(interactions.Function{
+        Name:        genai.Ptr("set_thermostat_temperature"),
+        Description: genai.Ptr("Sets the thermostat to a desired temperature."),
+        Parameters: map[string]any{
+            "type": "object",
+            "properties": map[string]any{
+                "temperature": map[string]any{
+                    "type":        "integer",
+                    "description": "The temperature in Celsius",
+                },
+            },
+            "required": []string{"temperature"},
+        },
+    })
+
+    resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(
+            interactions.CreateModelInteraction{
+                Model: interactions.Model("gemini-4-hydrogen"),
+                Input: interactions.NewInteractionsInput("If it's warmer than 20°C in London, set the thermostat to 20°C, otherwise 18°C."),
+                Tools: []interactions.Tool{getWeatherForecastDeclaration, setThermostatTemperatureDeclaration},
+            },
+        ),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    for _, step := range resp.Interaction.Steps {
+        if step.FunctionCallStep != nil {
+            fc := step.FunctionCallStep
+            fmt.Println("Function to call:", fc.Name)
+            fmt.Println("Arguments:", fc.Arguments)
+        } else if step.ModelOutputStep != nil {
+            for _, part := range step.ModelOutputStep.Content {
+                if part.TextContent != nil {
+                    fmt.Println(part.TextContent.Text)
+                }
+            }
+        }
+    }
+}
+```
+
+## Scaling to large tool libraries {#tool-retrieval}
 
 Every function declaration you send is billed as input tokens on every request,
 and tool selection accuracy declines as the number of candidates grows. Once you
@@ -2400,7 +2322,7 @@ context. Gemini loads the full schema when it needs it, or you can run the
 search yourself with `execution: "client"`. See the
 [Tool retrieval](/docs/tool-retrieval) guide.
 
-## Function calling modes  {% id="function_calling_modes" %}
+## Function calling modes {#function_calling_modes}
 
 Control how the model uses tools using `tool_choice` in `generation_config`:
 
@@ -2409,465 +2331,449 @@ Control how the model uses tools using `tool_choice` in `generation_config`:
 * `none`: Model is prohibited from making function calls.
 * `validated`: Model ensures function schema adherence.
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-  generation_config = {
-      "tool_choice": {
-          "allowed_tools": {
-              "mode": "any",
-              "tools": ["get_current_temperature"]
-          }
-      }
-  }
-  ```
+Python
 
-  {% /tab %}
-
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javascript
-  const generation_config = {
-    tool_choice: {
-      allowed_tools: {
-        mode: 'any',
-        tools: ['get_current_temperature']
-      }
-    }
-  };
-  ```
-
-  {% /tab %}
-
-  {% tab filename="sample.sh" label="REST" %}
-  ```shell
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H 'Content-Type: application/json' \
-    -d '{
-      "model": "gemini-4-hydrogen",
-      "input": "What is the temperature in Boston?",
-      "tools": [{
-        "type": "function",
-        "name": "get_current_temperature",
-        "description": "Gets the current temperature for a given location.",
-        "parameters": {
-          "type": "object",
-          "properties": {
-            "location": {"type": "string"}
-          },
-          "required": ["location"]
-        }
-      }],
-      "generation_config": {
-        "tool_choice": {
-          "allowed_tools": {
+```python
+generation_config = {
+    "tool_choice": {
+        "allowed_tools": {
             "mode": "any",
             "tools": ["get_current_temperature"]
-          }
         }
-      }
-    }'
-  ```
+    }
+}
+```
 
-  {% /tab %}
+JavaScript
 
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
-  import com.google.genai.gaos.models.interactions.Function;
-  import com.google.genai.gaos.models.interactions.FunctionCallStep;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  import com.google.genai.gaos.models.interactions.InteractionsInput;
-  import com.google.genai.gaos.models.interactions.Model;
-  import com.google.genai.gaos.models.interactions.Step;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import java.util.Arrays;
-  import java.util.Collections;
-  import java.util.HashMap;
-  import java.util.Map;
-  
-  Client client = new Client();
-  Map<String, Object> parameters = new HashMap<>();
-  parameters.put("type", "object");
-  
-  Function function = Function.builder()
-      .name("custom_function")
-      .description("A custom function.")
-      .parameters(parameters)
-      .build();
-  
-  CreateModelInteraction params = CreateModelInteraction.builder()
-      .model(Model.of("gemini-3.6-flash"))
-      .input(InteractionsInput.of("Call the function."))
-      .tools(Arrays.asList(function))
-      .build();
-  
-  Interaction interaction =
-      client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
-  
-  if (interaction.steps().isPresent()) {
-    for (Step step : interaction.steps().get()) {
-      if (step instanceof FunctionCallStep) {
-        FunctionCallStep fc = (FunctionCallStep) step;
-        System.out.println("Function: " + fc.name().orElse(""));
-      }
+```javascript
+const generation_config = {
+  tool_choice: {
+    allowed_tools: {
+      mode: 'any',
+      tools: ['get_current_temperature']
     }
   }
-  ```
+};
+```
 
-  {% /tab %}
+REST
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-  )
-  
-  func main() {
-      generationConfig := interactions.GenerationConfig{
-          ToolChoice: genai.Ptr(interactions.NewToolChoice(interactions.ToolChoiceConfig{
-              AllowedTools: &interactions.AllowedTools{
-                  Mode:  interactions.ToolChoiceTypeAny.ToPointer(),
-                  Tools: []string{"get_current_temperature"},
-              },
-          })),
+```shell
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "gemini-4-hydrogen",
+    "input": "What is the temperature in Boston?",
+    "tools": [{
+      "type": "function",
+      "name": "get_current_temperature",
+      "description": "Gets the current temperature for a given location.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "location": {"type": "string"}
+        },
+        "required": ["location"]
       }
-      _ = generationConfig
+    }],
+    "generation_config": {
+      "tool_choice": {
+        "allowed_tools": {
+          "mode": "any",
+          "tools": ["get_current_temperature"]
+        }
+      }
+    }
+  }'
+```
+
+Java
+
+```java
+import com.google.genai.Client;
+import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+import com.google.genai.gaos.models.interactions.Function;
+import com.google.genai.gaos.models.interactions.FunctionCallStep;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.InteractionsInput;
+import com.google.genai.gaos.models.interactions.Model;
+import com.google.genai.gaos.models.interactions.Step;
+import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
+
+Client client = new Client();
+Map<String, Object> parameters = new HashMap<>();
+parameters.put("type", "object");
+
+Function function = Function.builder()
+    .name("custom_function")
+    .description("A custom function.")
+    .parameters(parameters)
+    .build();
+
+CreateModelInteraction params = CreateModelInteraction.builder()
+    .model(Model.of("gemini-3.6-flash"))
+    .input(InteractionsInput.of("Call the function."))
+    .tools(Arrays.asList(function))
+    .build();
+
+Interaction interaction =
+    client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
+
+if (interaction.steps().isPresent()) {
+  for (Step step : interaction.steps().get()) {
+    if (step instanceof FunctionCallStep) {
+      FunctionCallStep fc = (FunctionCallStep) step;
+      System.out.println("Function: " + fc.name().orElse(""));
+    }
   }
-  ```
+}
+```
 
-  {% /tab %}
+Go
 
-{% /tabs %}
+```go
+package main
 
-## Multi-tool use  {% id="native-tools" %}
+import (
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+)
+
+func main() {
+    generationConfig := interactions.GenerationConfig{
+        ToolChoice: genai.Ptr(interactions.NewToolChoice(interactions.ToolChoiceConfig{
+            AllowedTools: &interactions.AllowedTools{
+                Mode:  interactions.ToolChoiceTypeAny.ToPointer(),
+                Tools: []string{"get_current_temperature"},
+            },
+        })),
+    }
+    _ = generationConfig
+}
+```
+
+## Multi-tool use {#native-tools}
 
 You can enable multiple tools, combining built-in tools with function calling in
 the same request. Gemini 4 and Gemini 3 models can combine built-in tools with function
 calling out-of-the-box in Interactions. Passing `previous_interaction_id`
 automatically circulates the built-in tool context.
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-  from google import genai
-  import json
-  
-  client = genai.Client()
-  
-  get_weather = {
-      "type": "function",
-      "name": "get_weather",
-      "description": "Gets the weather for a requested city.",
-      "parameters": {
+Python
+
+```python
+from google import genai
+import json
+
+client = genai.Client()
+
+get_weather = {
+    "type": "function",
+    "name": "get_weather",
+    "description": "Gets the weather for a requested city.",
+    "parameters": {
+        "type": "object",
+        "properties": {
+            "city": {
+                "type": "string",
+                "description": "The city and state, e.g. Utqiaġvik, Alaska",
+            },
+        },
+        "required": ["city"],
+    },
+}
+
+tools = [
+    {"type": "google_search"},
+    get_weather
+]
+
+interaction = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input="What is the northernmost city in the United States? What's the weather like there today?",
+    tools=tools
+)
+
+for step in interaction.steps:
+    if step.type == "function_call":
+        print(f"Function call: {step.name} (ID: {step.id})")
+        result = {"response": "Very cold. 22 degrees Fahrenheit."}
+        interaction_2 = client.interactions.create(
+            model="gemini-4-hydrogen",
+            previous_interaction_id=interaction.id,
+            tools=tools,
+            input=[{
+                "type": "function_result",
+                "name": step.name,
+                "call_id": step.id,
+                "result": [{"type": "text", "text": json.dumps(result)}]
+            }]
+        )
+
+        print(interaction_2.output_text)
+```
+
+JavaScript
+
+```javascript
+import { GoogleGenAI } from '@google/genai';
+
+const client = new GoogleGenAI({});
+
+const weatherTool = {
+  type: 'function',
+  name: 'get_weather',
+  description: 'Gets the weather for a given location.',
+  parameters: {
+    type: 'object',
+    properties: {
+      location: {
+        type: 'string',
+        description: 'The city and state, e.g. San Francisco, CA',
+      },
+    },
+    required: ['location'],
+  },
+};
+
+const tools = [
+  { type: 'google_search' }, // Built-in tool
+  weatherTool,
+];
+
+const interaction = await client.interactions.create({
+  model: 'gemini-4-hydrogen',
+  input: "What is the northernmost city in the United States? What's the weather like there today?",
+  tools: tools,
+});
+
+for (const step of interaction.steps) {
+  if (step.type === 'function_call') {
+    console.log(`Function call: ${step.name} (ID: ${step.id})`);
+    const result = { response: 'Very cold. 22 degrees Fahrenheit.' };
+    const interaction_2 = await client.interactions.create({
+      model: 'gemini-4-hydrogen',
+      previous_interaction_id: interaction.id,
+      tools: tools,
+      input: [
+        {
+          type: 'function_result',
+          name: step.name,
+          call_id: step.id,
+          result: [{ type: 'text', text: JSON.stringify(result) }],
+        },
+      ],
+    });
+
+    console.log(interaction_2.output_text);
+  }
+}
+```
+
+REST
+
+```shell
+# Turn 1: Send request with built-in google_search tool and custom weather tool
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "gemini-4-hydrogen",
+    "input": "What is the northernmost city in the United States? What'\''s the weather like there today?",
+    "tools": [
+      {"type": "google_search"},
+      {
+        "type": "function",
+        "name": "get_weather",
+        "description": "Gets the weather for a given location.",
+        "parameters": {
           "type": "object",
           "properties": {
-              "city": {
-                  "type": "string",
-                  "description": "The city and state, e.g. Utqiaġvik, Alaska",
-              },
+            "location": {"type": "string", "description": "The city and state, e.g. San Francisco, CA"}
           },
-          "required": ["city"],
-      },
-  }
-  
-  tools = [
+          "required": ["location"]
+        }
+      }
+    ]
+  }'
+
+# Turn 2: Provide function result and pass previous_interaction_id
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "gemini-4-hydrogen",
+    "previous_interaction_id": "INTERACTION_ID",
+    "tools": [
       {"type": "google_search"},
-      get_weather
-  ]
-  
-  interaction = client.interactions.create(
-      model="gemini-4-hydrogen",
-      input="What is the northernmost city in the United States? What's the weather like there today?",
-      tools=tools
-  )
-  
-  for step in interaction.steps:
-      if step.type == "function_call":
-          print(f"Function call: {step.name} (ID: {step.id})")
-          result = {"response": "Very cold. 22 degrees Fahrenheit."}
-          interaction_2 = client.interactions.create(
-              model="gemini-4-hydrogen",
-              previous_interaction_id=interaction.id,
-              tools=tools,
-              input=[{
-                  "type": "function_result",
-                  "name": step.name,
-                  "call_id": step.id,
-                  "result": [{"type": "text", "text": json.dumps(result)}]
-              }]
-          )
-  
-          print(interaction_2.output_text)
-  ```
+      {
+        "type": "function",
+        "name": "get_weather",
+        "description": "Gets the weather for a given location.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "location": {"type": "string", "description": "The city and state, e.g. San Francisco, CA"}
+          },
+          "required": ["location"]
+        }
+      }
+    ],
+    "input": [
+      {
+        "type": "function_result",
+        "name": "get_weather",
+        "call_id": "call_123",
+        "result": [{"type": "text", "text": "{\"response\": \"Very cold. 22 degrees Fahrenheit.\"}"}]
+      }
+    ]
+  }'
+```
 
-  {% /tab %}
+Java
 
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from '@google/genai';
-  
-  const client = new GoogleGenAI({});
-  
-  const weatherTool = {
-    type: 'function',
-    name: 'get_weather',
-    description: 'Gets the weather for a given location.',
-    parameters: {
-      type: 'object',
-      properties: {
-        location: {
-          type: 'string',
-          description: 'The city and state, e.g. San Francisco, CA',
+```java
+import com.google.genai.Client;
+import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+import com.google.genai.gaos.models.interactions.Function;
+import com.google.genai.gaos.models.interactions.FunctionCallStep;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.InteractionsInput;
+import com.google.genai.gaos.models.interactions.Model;
+import com.google.genai.gaos.models.interactions.Step;
+import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
+
+Client client = new Client();
+Map<String, Object> parameters = new HashMap<>();
+parameters.put("type", "object");
+
+Function function = Function.builder()
+    .name("custom_function")
+    .description("A custom function.")
+    .parameters(parameters)
+    .build();
+
+CreateModelInteraction params = CreateModelInteraction.builder()
+    .model(Model.of("gemini-3.6-flash"))
+    .input(InteractionsInput.of("Call the function."))
+    .tools(Arrays.asList(function))
+    .build();
+
+Interaction interaction =
+    client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
+
+if (interaction.steps().isPresent()) {
+  for (Step step : interaction.steps().get()) {
+    if (step instanceof FunctionCallStep) {
+      FunctionCallStep fc = (FunctionCallStep) step;
+      System.out.println("Function: " + fc.name().orElse(""));
+    }
+  }
+}
+```
+
+Go
+
+```go
+package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    getWeather := interactions.NewTool(interactions.Function{
+        Name:        genai.Ptr("get_weather"),
+        Description: genai.Ptr("Gets the weather for a requested city."),
+        Parameters: map[string]any{
+            "type": "object",
+            "properties": map[string]any{
+                "city": map[string]any{
+                    "type":        "string",
+                    "description": "The city and state, e.g. Utqiaġvik, Alaska",
+                },
+            },
+            "required": []string{"city"},
         },
-      },
-      required: ['location'],
-    },
-  };
-  
-  const tools = [
-    { type: 'google_search' }, // Built-in tool
-    weatherTool,
-  ];
-  
-  const interaction = await client.interactions.create({
-    model: 'gemini-4-hydrogen',
-    input: "What is the northernmost city in the United States? What's the weather like there today?",
-    tools: tools,
-  });
-  
-  for (const step of interaction.steps) {
-    if (step.type === 'function_call') {
-      console.log(`Function call: ${step.name} (ID: ${step.id})`);
-      const result = { response: 'Very cold. 22 degrees Fahrenheit.' };
-      const interaction_2 = await client.interactions.create({
-        model: 'gemini-4-hydrogen',
-        previous_interaction_id: interaction.id,
-        tools: tools,
-        input: [
-          {
-            type: 'function_result',
-            name: step.name,
-            call_id: step.id,
-            result: [{ type: 'text', text: JSON.stringify(result) }],
-          },
-        ],
-      });
-  
-      console.log(interaction_2.output_text);
+    })
+
+    tools := []interactions.Tool{
+        interactions.NewTool(interactions.GoogleSearch{}),
+        getWeather,
     }
-  }
-  ```
 
-  {% /tab %}
-
-  {% tab filename="sample.sh" label="REST" %}
-  ```shell
-  # Turn 1: Send request with built-in google_search tool and custom weather tool
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H 'Content-Type: application/json' \
-    -d '{
-      "model": "gemini-4-hydrogen",
-      "input": "What is the northernmost city in the United States? What'\''s the weather like there today?",
-      "tools": [
-        {"type": "google_search"},
-        {
-          "type": "function",
-          "name": "get_weather",
-          "description": "Gets the weather for a given location.",
-          "parameters": {
-            "type": "object",
-            "properties": {
-              "location": {"type": "string", "description": "The city and state, e.g. San Francisco, CA"}
+    resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(
+            interactions.CreateModelInteraction{
+                Model: interactions.Model("gemini-4-hydrogen"),
+                Input: interactions.NewInteractionsInput("What is the northernmost city in the United States? What's the weather like there today?"),
+                Tools: tools,
             },
-            "required": ["location"]
-          }
-        }
-      ]
-    }'
-  
-  # Turn 2: Provide function result and pass previous_interaction_id
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H 'Content-Type: application/json' \
-    -d '{
-      "model": "gemini-4-hydrogen",
-      "previous_interaction_id": "INTERACTION_ID",
-      "tools": [
-        {"type": "google_search"},
-        {
-          "type": "function",
-          "name": "get_weather",
-          "description": "Gets the weather for a given location.",
-          "parameters": {
-            "type": "object",
-            "properties": {
-              "location": {"type": "string", "description": "The city and state, e.g. San Francisco, CA"}
-            },
-            "required": ["location"]
-          }
-        }
-      ],
-      "input": [
-        {
-          "type": "function_result",
-          "name": "get_weather",
-          "call_id": "call_123",
-          "result": [{"type": "text", "text": "{\"response\": \"Very cold. 22 degrees Fahrenheit.\"}"}]
-        }
-      ]
-    }'
-  ```
-
-  {% /tab %}
-
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
-  import com.google.genai.gaos.models.interactions.Function;
-  import com.google.genai.gaos.models.interactions.FunctionCallStep;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  import com.google.genai.gaos.models.interactions.InteractionsInput;
-  import com.google.genai.gaos.models.interactions.Model;
-  import com.google.genai.gaos.models.interactions.Step;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import java.util.Arrays;
-  import java.util.Collections;
-  import java.util.HashMap;
-  import java.util.Map;
-  
-  Client client = new Client();
-  Map<String, Object> parameters = new HashMap<>();
-  parameters.put("type", "object");
-  
-  Function function = Function.builder()
-      .name("custom_function")
-      .description("A custom function.")
-      .parameters(parameters)
-      .build();
-  
-  CreateModelInteraction params = CreateModelInteraction.builder()
-      .model(Model.of("gemini-3.6-flash"))
-      .input(InteractionsInput.of("Call the function."))
-      .tools(Arrays.asList(function))
-      .build();
-  
-  Interaction interaction =
-      client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
-  
-  if (interaction.steps().isPresent()) {
-    for (Step step : interaction.steps().get()) {
-      if (step instanceof FunctionCallStep) {
-        FunctionCallStep fc = (FunctionCallStep) step;
-        System.out.println("Function: " + fc.name().orElse(""));
-      }
+        ),
+    })
+    if err != nil {
+        log.Fatal(err)
     }
-  }
-  ```
 
-  {% /tab %}
+    for _, step := range resp.Interaction.Steps {
+        if step.FunctionCallStep != nil {
+            fcStep := step.FunctionCallStep
+            fmt.Printf("Function call: %s (ID: %s)\n", fcStep.Name, fcStep.ID)
+            resultJson := `{"response": "Very cold. 22 degrees Fahrenheit."}`
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      getWeather := interactions.NewTool(interactions.Function{
-          Name:        genai.Ptr("get_weather"),
-          Description: genai.Ptr("Gets the weather for a requested city."),
-          Parameters: map[string]any{
-              "type": "object",
-              "properties": map[string]any{
-                  "city": map[string]any{
-                      "type":        "string",
-                      "description": "The city and state, e.g. Utqiaġvik, Alaska",
-                  },
-              },
-              "required": []string{"city"},
-          },
-      })
-  
-      tools := []interactions.Tool{
-          interactions.NewTool(interactions.GoogleSearch{}),
-          getWeather,
-      }
-  
-      resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(
-              interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
-                  Input: interactions.NewInteractionsInput("What is the northernmost city in the United States? What's the weather like there today?"),
-                  Tools: tools,
-              },
-          ),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      for _, step := range resp.Interaction.Steps {
-          if step.FunctionCallStep != nil {
-              fcStep := step.FunctionCallStep
-              fmt.Printf("Function call: %s (ID: %s)\n", fcStep.Name, fcStep.ID)
-              resultJson := `{"response": "Very cold. 22 degrees Fahrenheit."}`
-  
-              resultStep := interactions.NewStep(interactions.FunctionResultStep{
-                  Name:   genai.Ptr(fcStep.Name),
-                  CallID: fcStep.ID,
-                  Result: interactions.NewFunctionResultStepResultUnion([]interactions.FunctionResultSubcontent{
-                      interactions.NewFunctionResultSubcontent(interactions.TextContent{
-                          Text: resultJson,
-                      }),
-                  }),
-              })
-  
-              resp2, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-                  Body: operations.NewCreateInteractionRequestBody(
-                      interactions.CreateModelInteraction{
-                          Model:                 interactions.Model("gemini-4-hydrogen"),
-                          PreviousInteractionID: resp.Interaction.ID,
-                          Tools:                 tools,
-                          Input:                 interactions.NewInteractionsInput([]interactions.Step{resultStep}),
-                      },
-                  ),
-              })
-              if err != nil {
-                  log.Fatal(err)
-              }
-  
-              fmt.Println(resp2.Interaction.GetOutputText())
-          }
-      }
-  }
-  ```
+            resultStep := interactions.NewStep(interactions.FunctionResultStep{
+                Name:   genai.Ptr(fcStep.Name),
+                CallID: fcStep.ID,
+                Result: interactions.NewFunctionResultStepResultUnion([]interactions.FunctionResultSubcontent{
+                    interactions.NewFunctionResultSubcontent(interactions.TextContent{
+                        Text: resultJson,
+                    }),
+                }),
+            })
 
-  {% /tab %}
+            resp2, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+                Body: operations.NewCreateInteractionRequestBody(
+                    interactions.CreateModelInteraction{
+                        Model:                 interactions.Model("gemini-4-hydrogen"),
+                        PreviousInteractionID: resp.Interaction.ID,
+                        Tools:                 tools,
+                        Input:                 interactions.NewInteractionsInput([]interactions.Step{resultStep}),
+                    },
+                ),
+            })
+            if err != nil {
+                log.Fatal(err)
+            }
 
-{% /tabs %}
+            fmt.Println(resp2.Interaction.GetOutputText())
+        }
+    }
+}
+```
 
-## Multimodal function responses  {% id="multimodal" %}
+## Multimodal function responses {#multimodal}
 
 For Gemini 3 and later models, you can include multimodal content in
 the function response parts that you send to the model. The model can process
@@ -2893,251 +2799,243 @@ INVALID_ARGUMENT` error that names the field and lists the accepted types.
 
 The following example shows how to send a function response containing image data back to the model in an interaction:
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-  import base64
-  from google import genai
-  import requests
-  
-  client = genai.Client()
-  
-  tool_call = next(s for s in interaction.steps if s.type == "function_call")
-  
-  image_path = "https://goo.gle/instrument-img"
-  image_bytes = requests.get(image_path).content
-  
-  base64_image_data = base64.b64encode(image_bytes).decode("utf-8")
-  
-  final_interaction = client.interactions.create(
-      model="gemini-4-hydrogen",
-      previous_interaction_id=interaction.id,
-      input=[
-          {
-              "type": "function_result",
-              "name": tool_call.name,
-              "call_id": tool_call.id,
-              "result": [
-                  {"type": "text", "text": "instrument.jpg"},
-                  {
-                      "type": "image",
-                      "mime_type": "image/jpeg",
-                      "data": base64_image_data,
-                  },
-              ],
-          }
-      ],
-  )
-  
-  print(final_interaction.output_text)
-  ```
+Python
 
-  {% /tab %}
+```python
+import base64
+from google import genai
+import requests
 
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const client = new GoogleGenAI({});
-  
-  let toolCall;
-  for (const s of interaction.steps || []) {
-    if (s.type === 'function_call') {
-      toolCall = s;
-      break;
-    }
-  }
-  
-  const base64ImageData = "BASE64_IMAGE_DATA";
-  
-  const finalInteraction = await client.interactions.create({
-      model: 'gemini-4-hydrogen',
-      previous_interaction_id: interaction.id,
-      input: [{
-          type: 'function_result',
-          name: (toolCall && toolCall.type === 'function_call' ? toolCall.name : ''),
-          call_id: (toolCall && toolCall.type === 'function_call' ? toolCall.id : ''),
-          result: [
-              { type: 'text', text: 'instrument.jpg' },
-              {
-                  type: 'image',
-                  mime_type: 'image/jpeg',
-                  data: base64ImageData,
-              }
-          ]
-      }]
-  });
-  
-  console.log(finalInteraction.output_text);
-  ```
+client = genai.Client()
 
-  {% /tab %}
+tool_call = next(s for s in interaction.steps if s.type == "function_call")
 
-  {% tab filename="sample.sh" label="REST" %}
-  ```shell
-  curl -X POST "https://generativelanguage.googleapis.com/v1/interactions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H 'Content-Type: application/json' \
-    -d '{
-      "model": "gemini-4-hydrogen",
-      "previous_interaction_id": "INTERACTION_ID",
-      "input": [
+image_path = "https://goo.gle/instrument-img"
+image_bytes = requests.get(image_path).content
+
+base64_image_data = base64.b64encode(image_bytes).decode("utf-8")
+
+final_interaction = client.interactions.create(
+    model="gemini-4-hydrogen",
+    previous_interaction_id=interaction.id,
+    input=[
         {
-          "type": "function_result",
-          "name": "get_image",
-          "call_id": "call_123",
-          "result": [
-            {"type": "text", "text": "instrument.jpg"},
-            {
-              "type": "image",
-              "mime_type": "image/jpeg",
-              "data": "BASE64_IMAGE_DATA"
-            }
-          ]
+            "type": "function_result",
+            "name": tool_call.name,
+            "call_id": tool_call.id,
+            "result": [
+                {"type": "text", "text": "instrument.jpg"},
+                {
+                    "type": "image",
+                    "mime_type": "image/jpeg",
+                    "data": base64_image_data,
+                },
+            ],
         }
-      ]
-    }'
-  ```
+    ],
+)
 
-  {% /tab %}
+print(final_interaction.output_text)
+```
 
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
-  import com.google.genai.gaos.models.interactions.Function;
-  import com.google.genai.gaos.models.interactions.FunctionCallStep;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  import com.google.genai.gaos.models.interactions.InteractionsInput;
-  import com.google.genai.gaos.models.interactions.Model;
-  import com.google.genai.gaos.models.interactions.Step;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import java.util.Arrays;
-  import java.util.Collections;
-  import java.util.HashMap;
-  import java.util.Map;
-  
-  Client client = new Client();
-  Map<String, Object> parameters = new HashMap<>();
-  parameters.put("type", "object");
-  
-  Function function = Function.builder()
-      .name("custom_function")
-      .description("A custom function.")
-      .parameters(parameters)
-      .build();
-  
-  CreateModelInteraction params = CreateModelInteraction.builder()
-      .model(Model.of("gemini-3.6-flash"))
-      .input(InteractionsInput.of("Call the function."))
-      .tools(Arrays.asList(function))
-      .build();
-  
-  Interaction interaction =
-      client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
-  
-  if (interaction.steps().isPresent()) {
-    for (Step step : interaction.steps().get()) {
-      if (step instanceof FunctionCallStep) {
-        FunctionCallStep fc = (FunctionCallStep) step;
-        System.out.println("Function: " + fc.name().orElse(""));
+JavaScript
+
+```javascript
+import { GoogleGenAI } from "@google/genai";
+
+const client = new GoogleGenAI({});
+
+let toolCall;
+for (const s of interaction.steps || []) {
+  if (s.type === 'function_call') {
+    toolCall = s;
+    break;
+  }
+}
+
+const base64ImageData = "BASE64_IMAGE_DATA";
+
+const finalInteraction = await client.interactions.create({
+    model: 'gemini-4-hydrogen',
+    previous_interaction_id: interaction.id,
+    input: [{
+        type: 'function_result',
+        name: (toolCall && toolCall.type === 'function_call' ? toolCall.name : ''),
+        call_id: (toolCall && toolCall.type === 'function_call' ? toolCall.id : ''),
+        result: [
+            { type: 'text', text: 'instrument.jpg' },
+            {
+                type: 'image',
+                mime_type: 'image/jpeg',
+                data: base64ImageData,
+            }
+        ]
+    }]
+});
+
+console.log(finalInteraction.output_text);
+```
+
+REST
+
+```shell
+curl -X POST "https://generativelanguage.googleapis.com/v1/interactions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "gemini-4-hydrogen",
+    "previous_interaction_id": "INTERACTION_ID",
+    "input": [
+      {
+        "type": "function_result",
+        "name": "get_image",
+        "call_id": "call_123",
+        "result": [
+          {"type": "text", "text": "instrument.jpg"},
+          {
+            "type": "image",
+            "mime_type": "image/jpeg",
+            "data": "BASE64_IMAGE_DATA"
+          }
+        ]
       }
+    ]
+  }'
+```
+
+Java
+
+```java
+import com.google.genai.Client;
+import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+import com.google.genai.gaos.models.interactions.Function;
+import com.google.genai.gaos.models.interactions.FunctionCallStep;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.InteractionsInput;
+import com.google.genai.gaos.models.interactions.Model;
+import com.google.genai.gaos.models.interactions.Step;
+import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
+
+Client client = new Client();
+Map<String, Object> parameters = new HashMap<>();
+parameters.put("type", "object");
+
+Function function = Function.builder()
+    .name("custom_function")
+    .description("A custom function.")
+    .parameters(parameters)
+    .build();
+
+CreateModelInteraction params = CreateModelInteraction.builder()
+    .model(Model.of("gemini-3.6-flash"))
+    .input(InteractionsInput.of("Call the function."))
+    .tools(Arrays.asList(function))
+    .build();
+
+Interaction interaction =
+    client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
+
+if (interaction.steps().isPresent()) {
+  for (Step step : interaction.steps().get()) {
+    if (step instanceof FunctionCallStep) {
+      FunctionCallStep fc = (FunctionCallStep) step;
+      System.out.println("Function: " + fc.name().orElse(""));
     }
   }
-  ```
+}
+```
 
-  {% /tab %}
+Go
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      getInstrumentImage := interactions.NewTool(interactions.Function{
-          Name:        genai.Ptr("get_instrument_image"),
-          Description: genai.Ptr("Gets an image of an instrument."),
-          Parameters: map[string]any{
-              "type": "object",
-          },
-      })
-  
-      resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(
-              interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
-                  Input: interactions.NewInteractionsInput("Show me the instrument."),
-                  Tools: []interactions.Tool{getInstrumentImage},
-              },
-          ),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      var toolCall *interactions.FunctionCallStep
-      for _, step := range resp.Interaction.Steps {
-          if step.FunctionCallStep != nil {
-              toolCall = step.FunctionCallStep
-              break
-          }
-      }
-  
-      if toolCall != nil {
-          base64ImageData := "BASE64_IMAGE_DATA"
-  
-          resultStep := interactions.NewStep(interactions.FunctionResultStep{
-              Name:   genai.Ptr(toolCall.Name),
-              CallID: toolCall.ID,
-              Result: interactions.NewFunctionResultStepResultUnion([]interactions.FunctionResultSubcontent{
-                  interactions.NewFunctionResultSubcontent(interactions.TextContent{
-                      Text: "instrument.jpg",
-                  }),
-                  interactions.NewFunctionResultSubcontent(interactions.ImageContent{
-                      MimeType: interactions.ImageContentMimeTypeImageJpeg.ToPointer(),
-                      Data:     genai.Ptr(base64ImageData),
-                  }),
-              }),
-          })
-  
-          finalResp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-              Body: operations.NewCreateInteractionRequestBody(
-                  interactions.CreateModelInteraction{
-                      Model:                 interactions.Model("gemini-4-hydrogen"),
-                      PreviousInteractionID: resp.Interaction.ID,
-                      Input:                 interactions.NewInteractionsInput([]interactions.Step{resultStep}),
-                  },
-              ),
-          })
-          if err != nil {
-              log.Fatal(err)
-          }
-  
-          fmt.Println(finalResp.Interaction.GetOutputText())
-      }
-  }
-  ```
+```go
+package main
 
-  {% /tab %}
+import (
+    "context"
+    "fmt"
+    "log"
 
-{% /tabs %}
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
 
-### Return files by URI  {% id="file-uri" %}
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    getInstrumentImage := interactions.NewTool(interactions.Function{
+        Name:        genai.Ptr("get_instrument_image"),
+        Description: genai.Ptr("Gets an image of an instrument."),
+        Parameters: map[string]any{
+            "type": "object",
+        },
+    })
+
+    resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(
+            interactions.CreateModelInteraction{
+                Model: interactions.Model("gemini-4-hydrogen"),
+                Input: interactions.NewInteractionsInput("Show me the instrument."),
+                Tools: []interactions.Tool{getInstrumentImage},
+            },
+        ),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    var toolCall *interactions.FunctionCallStep
+    for _, step := range resp.Interaction.Steps {
+        if step.FunctionCallStep != nil {
+            toolCall = step.FunctionCallStep
+            break
+        }
+    }
+
+    if toolCall != nil {
+        base64ImageData := "BASE64_IMAGE_DATA"
+
+        resultStep := interactions.NewStep(interactions.FunctionResultStep{
+            Name:   genai.Ptr(toolCall.Name),
+            CallID: toolCall.ID,
+            Result: interactions.NewFunctionResultStepResultUnion([]interactions.FunctionResultSubcontent{
+                interactions.NewFunctionResultSubcontent(interactions.TextContent{
+                    Text: "instrument.jpg",
+                }),
+                interactions.NewFunctionResultSubcontent(interactions.ImageContent{
+                    MimeType: interactions.ImageContentMimeTypeImageJpeg.ToPointer(),
+                    Data:     genai.Ptr(base64ImageData),
+                }),
+            }),
+        })
+
+        finalResp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+            Body: operations.NewCreateInteractionRequestBody(
+                interactions.CreateModelInteraction{
+                    Model:                 interactions.Model("gemini-4-hydrogen"),
+                    PreviousInteractionID: resp.Interaction.ID,
+                    Input:                 interactions.NewInteractionsInput([]interactions.Step{resultStep}),
+                },
+            ),
+        })
+        if err != nil {
+            log.Fatal(err)
+        }
+
+        fmt.Println(finalResp.Interaction.GetOutputText())
+    }
+}
+```
+
+### Return files by URI {#file-uri}
 
 Inline data counts toward the request size limit. For large files, such as
 videos, long audio, or multi-page documents, upload the file with the
@@ -3149,134 +3047,128 @@ spreadsheet and a video by their Files API URIs. For `video` blocks, you can set
 applies as for an input video. For details, see
 [Agentic video understanding](/docs/video-understanding#agentic-video-understanding).
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client()
-  
-  tool_call = next(s for s in interaction.steps if s.type == "function_call")
-  
-  # Your tool uploads the files and returns their URIs.
-  sheet = client.files.upload(
-      file="q3_sales.xlsx",
-      config={"mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"},
-  )
-  clip = client.files.upload(file="store_walkthrough.mp4")
-  
-  final_interaction = client.interactions.create(
-      model="gemini-4-hydrogen",
-      previous_interaction_id=interaction.id,
-      input=[
-          {
-              "type": "function_result",
-              "name": tool_call.name,
-              "call_id": tool_call.id,
-              "result": [
-                  {"type": "text", "text": "{\"status\": \"ok\"}"},
-                  {
-                      "type": "document",
-                      "uri": sheet.uri,
-                      "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-                  },
-                  {
-                      "type": "video",
-                      "uri": clip.uri,
-                      "mime_type": "video/mp4",
-                      "processing": "agentic",
-                  },
-              ],
-          }
-      ],
-  )
-  
-  print(final_interaction.output_text)
-  ```
+Python
 
-  {% /tab %}
+```python
+from google import genai
 
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const client = new GoogleGenAI({});
-  
-  const toolCall = interaction.steps.find(s => s.type === 'function_call');
-  
-  // Your tool uploads the files and returns their URIs.
-  const sheet = await client.files.upload({
-      file: 'q3_sales.xlsx',
-      config: { mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' },
-  });
-  const clip = await client.files.upload({ file: 'store_walkthrough.mp4' });
-  
-  const finalInteraction = await client.interactions.create({
-      model: 'gemini-4-hydrogen',
-      previous_interaction_id: interaction.id,
-      input: [{
-          type: 'function_result',
-          name: toolCall.name,
-          call_id: toolCall.id,
-          result: [
-              { type: 'text', text: '{"status": "ok"}' },
-              {
-                  type: 'document',
-                  uri: sheet.uri,
-                  mime_type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-              },
-              {
-                  type: 'video',
-                  uri: clip.uri,
-                  mime_type: 'video/mp4',
-                  processing: 'agentic',
-              }
-          ]
-      }]
-  });
-  
-  console.log(finalInteraction.output_text);
-  ```
+client = genai.Client()
 
-  {% /tab %}
+tool_call = next(s for s in interaction.steps if s.type == "function_call")
 
-  {% tab filename="sample.sh" label="REST" %}
-  ```shell
-  curl -X POST "https://generativelanguage.googleapis.com/v1/interactions" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H 'Content-Type: application/json' \
-    -d '{
-      "model": "gemini-4-hydrogen",
-      "previous_interaction_id": "INTERACTION_ID",
-      "input": [
+# Your tool uploads the files and returns their URIs.
+sheet = client.files.upload(
+    file="q3_sales.xlsx",
+    config={"mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"},
+)
+clip = client.files.upload(file="store_walkthrough.mp4")
+
+final_interaction = client.interactions.create(
+    model="gemini-4-hydrogen",
+    previous_interaction_id=interaction.id,
+    input=[
         {
-          "type": "function_result",
-          "name": "view_file",
-          "call_id": "call_123",
-          "result": [
-            {"type": "text", "text": "{\"status\": \"ok\"}"},
+            "type": "function_result",
+            "name": tool_call.name,
+            "call_id": tool_call.id,
+            "result": [
+                {"type": "text", "text": "{\"status\": \"ok\"}"},
+                {
+                    "type": "document",
+                    "uri": sheet.uri,
+                    "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                },
+                {
+                    "type": "video",
+                    "uri": clip.uri,
+                    "mime_type": "video/mp4",
+                    "processing": "agentic",
+                },
+            ],
+        }
+    ],
+)
+
+print(final_interaction.output_text)
+```
+
+JavaScript
+
+```javascript
+import { GoogleGenAI } from "@google/genai";
+
+const client = new GoogleGenAI({});
+
+const toolCall = interaction.steps.find(s => s.type === 'function_call');
+
+// Your tool uploads the files and returns their URIs.
+const sheet = await client.files.upload({
+    file: 'q3_sales.xlsx',
+    config: { mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' },
+});
+const clip = await client.files.upload({ file: 'store_walkthrough.mp4' });
+
+const finalInteraction = await client.interactions.create({
+    model: 'gemini-4-hydrogen',
+    previous_interaction_id: interaction.id,
+    input: [{
+        type: 'function_result',
+        name: toolCall.name,
+        call_id: toolCall.id,
+        result: [
+            { type: 'text', text: '{"status": "ok"}' },
             {
-              "type": "document",
-              "uri": "https://generativelanguage.googleapis.com/v1beta/files/SHEET_FILE_ID",
-              "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                type: 'document',
+                uri: sheet.uri,
+                mime_type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
             },
             {
-              "type": "video",
-              "uri": "https://generativelanguage.googleapis.com/v1beta/files/VIDEO_FILE_ID",
-              "mime_type": "video/mp4",
-              "processing": "agentic"
+                type: 'video',
+                uri: clip.uri,
+                mime_type: 'video/mp4',
+                processing: 'agentic',
             }
-          ]
-        }
-      ]
-    }'
-  ```
+        ]
+    }]
+});
 
-  {% /tab %}
+console.log(finalInteraction.output_text);
+```
 
-{% /tabs %}
+REST
 
-### Slice and inspect files in function responses  {% id="file-inspection-options" %}
+```shell
+curl -X POST "https://generativelanguage.googleapis.com/v1/interactions" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "gemini-4-hydrogen",
+    "previous_interaction_id": "INTERACTION_ID",
+    "input": [
+      {
+        "type": "function_result",
+        "name": "view_file",
+        "call_id": "call_123",
+        "result": [
+          {"type": "text", "text": "{\"status\": \"ok\"}"},
+          {
+            "type": "document",
+            "uri": "https://generativelanguage.googleapis.com/v1beta/files/SHEET_FILE_ID",
+            "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+          },
+          {
+            "type": "video",
+            "uri": "https://generativelanguage.googleapis.com/v1beta/files/VIDEO_FILE_ID",
+            "mime_type": "video/mp4",
+            "processing": "agentic"
+          }
+        ]
+      }
+    ]
+  }'
+```
+
+### Slice and inspect files in function responses {#file-inspection-options}
 
 Your tools can return sliced pages, spreadsheet ranges, or media clips inside a
 top-level `function_result` block using the same `processing` and `resolution`
@@ -3289,187 +3181,181 @@ See
 and [Clip audio intervals](/docs/audio#clipping-intervals) for all available
 options.
 
-{% tabs %}
-  {% tab filename="function_result_slice.py" label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client()
-  
-  manual_file = client.files.upload(file="service_manual.pdf")
-  
-  tools = [
-      {
-          "type": "function",
-          "name": "inspect_document_pages",
-          "description": "Load specific pages of service_manual.pdf.",
-          "parameters": {
-              "type": "object",
-              "properties": {
-                  "start_page": {"type": "integer", "description": "1-indexed start page."},
-                  "end_page": {"type": "integer", "description": "1-indexed end page."},
-              },
-              "required": ["start_page", "end_page"],
-          },
-      }
-  ]
-  
-  turn1 = client.interactions.create(
-      model="gemini-4-hydrogen",
-      tools=tools,
-      input="Use inspect_document_pages to read pages 14-16 of service_manual.pdf.",
-  )
-  
-  call = next(s for s in turn1.steps if s.type == "function_call")
-  
-  turn2 = client.interactions.create(
-      model="gemini-4-hydrogen",
-      previous_interaction_id=turn1.id,
-      tools=tools,
-      input=[
-          {
-              "type": "function_result",
-              "call_id": call.id,
-              "name": call.name,
-              "result": [
-                  {
-                      "type": "document",
-                      "uri": manual_file.uri,
-                      "mime_type": "application/pdf",
-                      "resolution": "high",
-                      "processing": {
-                          "type": "static",
-                          "page_options": {
-                              "start_page": call.arguments["start_page"],
-                              "end_page": call.arguments["end_page"],
-                              "content_layers": ["page_image"],
-                          },
-                      },
-                  }
-              ],
-          }
-      ],
-  )
-  
-  print(turn2.output_text)
-  ```
+Python
 
-  {% /tab %}
+```python
+from google import genai
 
-  {% tab filename="function_result_slice.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  
-  const ai = new GoogleGenAI({});
-  
-  const manualFile = await ai.files.upload({
-    file: "service_manual.pdf",
-    config: { mimeType: "application/pdf" },
-  });
-  
-  const tools = [
+client = genai.Client()
+
+manual_file = client.files.upload(file="service_manual.pdf")
+
+tools = [
     {
-      type: "function",
-      name: "inspect_document_pages",
-      description: "Load specific pages of service_manual.pdf.",
-      parameters: {
-        type: "object",
-        properties: {
-          start_page: { type: "integer", description: "1-indexed start page." },
-          end_page: { type: "integer", description: "1-indexed end page." },
+        "type": "function",
+        "name": "inspect_document_pages",
+        "description": "Load specific pages of service_manual.pdf.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "start_page": {"type": "integer", "description": "1-indexed start page."},
+                "end_page": {"type": "integer", "description": "1-indexed end page."},
+            },
+            "required": ["start_page", "end_page"],
         },
-        required: ["start_page", "end_page"],
+    }
+]
+
+turn1 = client.interactions.create(
+    model="gemini-4-hydrogen",
+    tools=tools,
+    input="Use inspect_document_pages to read pages 14-16 of service_manual.pdf.",
+)
+
+call = next(s for s in turn1.steps if s.type == "function_call")
+
+turn2 = client.interactions.create(
+    model="gemini-4-hydrogen",
+    previous_interaction_id=turn1.id,
+    tools=tools,
+    input=[
+        {
+            "type": "function_result",
+            "call_id": call.id,
+            "name": call.name,
+            "result": [
+                {
+                    "type": "document",
+                    "uri": manual_file.uri,
+                    "mime_type": "application/pdf",
+                    "resolution": "high",
+                    "processing": {
+                        "type": "static",
+                        "page_options": {
+                            "start_page": call.arguments["start_page"],
+                            "end_page": call.arguments["end_page"],
+                            "content_layers": ["page_image"],
+                        },
+                    },
+                }
+            ],
+        }
+    ],
+)
+
+print(turn2.output_text)
+```
+
+JavaScript
+
+```javascript
+import { GoogleGenAI } from "@google/genai";
+
+const ai = new GoogleGenAI({});
+
+const manualFile = await ai.files.upload({
+  file: "service_manual.pdf",
+  config: { mimeType: "application/pdf" },
+});
+
+const tools = [
+  {
+    type: "function",
+    name: "inspect_document_pages",
+    description: "Load specific pages of service_manual.pdf.",
+    parameters: {
+      type: "object",
+      properties: {
+        start_page: { type: "integer", description: "1-indexed start page." },
+        end_page: { type: "integer", description: "1-indexed end page." },
       },
+      required: ["start_page", "end_page"],
     },
-  ];
-  
-  const turn1 = await ai.interactions.create({
-    model: "gemini-4-hydrogen",
-    tools,
-    input: "Use inspect_document_pages to read pages 14-16 of service_manual.pdf.",
-  });
-  
-  const toolCall = turn1.steps.find((s) => s.type === "function_call");
-  
-  const turn2 = await ai.interactions.create({
-    model: "gemini-4-hydrogen",
-    previous_interaction_id: turn1.id,
-    tools,
-    input: [
-      {
-        type: "function_result",
-        call_id: toolCall.id,
-        name: toolCall.name,
-        result: [
-          {
-            type: "document",
-            uri: manualFile.uri,
-            mime_type: "application/pdf",
-            resolution: "high",
-            processing: {
-              type: "static",
-              page_options: {
-                start_page: toolCall.arguments.start_page,
-                end_page: toolCall.arguments.end_page,
-                content_layers: ["page_image"],
-              },
+  },
+];
+
+const turn1 = await ai.interactions.create({
+  model: "gemini-4-hydrogen",
+  tools,
+  input: "Use inspect_document_pages to read pages 14-16 of service_manual.pdf.",
+});
+
+const toolCall = turn1.steps.find((s) => s.type === "function_call");
+
+const turn2 = await ai.interactions.create({
+  model: "gemini-4-hydrogen",
+  previous_interaction_id: turn1.id,
+  tools,
+  input: [
+    {
+      type: "function_result",
+      call_id: toolCall.id,
+      name: toolCall.name,
+      result: [
+        {
+          type: "document",
+          uri: manualFile.uri,
+          mime_type: "application/pdf",
+          resolution: "high",
+          processing: {
+            type: "static",
+            page_options: {
+              start_page: toolCall.arguments.start_page,
+              end_page: toolCall.arguments.end_page,
+              content_layers: ["page_image"],
             },
           },
-        ],
-      },
-    ],
-  });
-  
-  console.log(turn2.output_text);
-  ```
+        },
+      ],
+    },
+  ],
+});
 
-  {% /tab %}
+console.log(turn2.output_text);
+```
 
-  {% tab filename="function_result_slice.sh" label="REST" %}
-  ```shell
-  curl -X POST "https://generativelanguage.googleapis.com/v1/interactions" \
-    -H "Content-Type: application/json" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -d '{
-      "model": "gemini-4-hydrogen",
-      "previous_interaction_id": "INTERACTION_ID",
-      "input": [
-        {
-          "type": "function_result",
-          "call_id": "CALL_ID",
-          "name": "inspect_document_pages",
-          "result": [
-            {
-              "type": "document",
-              "uri": "https://generativelanguage.googleapis.com/v1beta/files/MANUAL_FILE_ID",
-              "mime_type": "application/pdf",
-              "resolution": "high",
-              "processing": {
-                "type": "static",
-                "page_options": {
-                  "start_page": 14,
-                  "end_page": 16,
-                  "content_layers": ["page_image"]
-                }
+REST
+
+```shell
+curl -X POST "https://generativelanguage.googleapis.com/v1/interactions" \
+  -H "Content-Type: application/json" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -d '{
+    "model": "gemini-4-hydrogen",
+    "previous_interaction_id": "INTERACTION_ID",
+    "input": [
+      {
+        "type": "function_result",
+        "call_id": "CALL_ID",
+        "name": "inspect_document_pages",
+        "result": [
+          {
+            "type": "document",
+            "uri": "https://generativelanguage.googleapis.com/v1beta/files/MANUAL_FILE_ID",
+            "mime_type": "application/pdf",
+            "resolution": "high",
+            "processing": {
+              "type": "static",
+              "page_options": {
+                "start_page": 14,
+                "end_page": 16,
+                "content_layers": ["page_image"]
               }
             }
-          ]
-        }
-      ]
-    }'
-  ```
+          }
+        ]
+      }
+    ]
+  }'
+```
 
-  {% /tab %}
-
-{% /tabs %}
-
-## Function calling with Structured output  {% id="structured-output" %}
+## Function calling with Structured output {#structured-output}
 
 For Gemini 3 series models, combine function calling with
 [structured output](/docs/structured-output) for
 consistently formatted responses.
 
-## Remote MCP (Model Context Protocol)  {% id="mcp" %}
+## Remote MCP (Model Context Protocol) {#mcp}
 
 Interactions API supports connecting to remote MCP servers to give the model access to external tools and services. You provide the server `name` and `url` in the tools configuration.
 
@@ -3488,621 +3374,599 @@ When using Remote MCP, be aware of the following constraints:
 
 ### Example
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-  from google import genai
-  
-  client = genai.Client()
-  
-  interaction = client.interactions.create(
-      model="gemini-4-hydrogen",
-      input="Check the weather in San Francisco.",
-      tools=[
-          {
-              "type": "mcp_server",
-              "name": "weather",
-              "url": "https://gemini-api-demos.uc.r.appspot.com/mcp",
-          }
-      ]
-  )
-  ```
+Python
 
-  {% /tab %}
+```python
+from google import genai
 
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from '@google/genai';
-  
-  const client = new GoogleGenAI({});
-  
-  const interaction = await client.interactions.create({
-      model: 'gemini-4-hydrogen',
-      input: 'Check the weather in San Francisco.',
-      tools: [
-          {
-              type: 'mcp_server',
-              name: 'weather',
-              url: 'https://gemini-api-demos.uc.r.appspot.com/mcp'
-          }
-      ]
-  });
-  ```
+client = genai.Client()
 
-  {% /tab %}
+interaction = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input="Check the weather in San Francisco.",
+    tools=[
+        {
+            "type": "mcp_server",
+            "name": "weather",
+            "url": "https://gemini-api-demos.uc.r.appspot.com/mcp",
+        }
+    ]
+)
+```
 
-  {% tab filename="sample.sh" label="REST" %}
-  ```shell
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
-    -H "Content-Type: application/json" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-  -d '{
-      "model": "gemini-4-hydrogen",
-      "input": "Check the weather in San Francisco.",
-      "tools": [
-          {
-              "type": "mcp_server",
-              "name": "weather",
-              "url": "https://gemini-api-demos.uc.r.appspot.com/mcp"
-          }
-      ]
-  }'
-  ```
+JavaScript
 
-  {% /tab %}
+```javascript
+import { GoogleGenAI } from '@google/genai';
 
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
-  import com.google.genai.gaos.models.interactions.Function;
-  import com.google.genai.gaos.models.interactions.FunctionCallStep;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  import com.google.genai.gaos.models.interactions.InteractionsInput;
-  import com.google.genai.gaos.models.interactions.Model;
-  import com.google.genai.gaos.models.interactions.Step;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import java.util.Arrays;
-  import java.util.Collections;
-  import java.util.HashMap;
-  import java.util.Map;
-  
-  Client client = new Client();
-  Map<String, Object> parameters = new HashMap<>();
-  parameters.put("type", "object");
-  
-  Function function = Function.builder()
-      .name("custom_function")
-      .description("A custom function.")
-      .parameters(parameters)
-      .build();
-  
-  CreateModelInteraction params = CreateModelInteraction.builder()
-      .model(Model.of("gemini-3.6-flash"))
-      .input(InteractionsInput.of("Call the function."))
-      .tools(Arrays.asList(function))
-      .build();
-  
-  Interaction interaction =
-      client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
-  
-  if (interaction.steps().isPresent()) {
-    for (Step step : interaction.steps().get()) {
-      if (step instanceof FunctionCallStep) {
-        FunctionCallStep fc = (FunctionCallStep) step;
-        System.out.println("Function: " + fc.name().orElse(""));
-      }
+const client = new GoogleGenAI({});
+
+const interaction = await client.interactions.create({
+    model: 'gemini-4-hydrogen',
+    input: 'Check the weather in San Francisco.',
+    tools: [
+        {
+            type: 'mcp_server',
+            name: 'weather',
+            url: 'https://gemini-api-demos.uc.r.appspot.com/mcp'
+        }
+    ]
+});
+```
+
+REST
+
+```shell
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
+  -H "Content-Type: application/json" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+-d '{
+    "model": "gemini-4-hydrogen",
+    "input": "Check the weather in San Francisco.",
+    "tools": [
+        {
+            "type": "mcp_server",
+            "name": "weather",
+            "url": "https://gemini-api-demos.uc.r.appspot.com/mcp"
+        }
+    ]
+}'
+```
+
+Java
+
+```java
+import com.google.genai.Client;
+import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+import com.google.genai.gaos.models.interactions.Function;
+import com.google.genai.gaos.models.interactions.FunctionCallStep;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.InteractionsInput;
+import com.google.genai.gaos.models.interactions.Model;
+import com.google.genai.gaos.models.interactions.Step;
+import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
+
+Client client = new Client();
+Map<String, Object> parameters = new HashMap<>();
+parameters.put("type", "object");
+
+Function function = Function.builder()
+    .name("custom_function")
+    .description("A custom function.")
+    .parameters(parameters)
+    .build();
+
+CreateModelInteraction params = CreateModelInteraction.builder()
+    .model(Model.of("gemini-3.6-flash"))
+    .input(InteractionsInput.of("Call the function."))
+    .tools(Arrays.asList(function))
+    .build();
+
+Interaction interaction =
+    client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
+
+if (interaction.steps().isPresent()) {
+  for (Step step : interaction.steps().get()) {
+    if (step instanceof FunctionCallStep) {
+      FunctionCallStep fc = (FunctionCallStep) step;
+      System.out.println("Function: " + fc.name().orElse(""));
     }
   }
-  ```
+}
+```
 
-  {% /tab %}
+Go
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "log"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(
-              interactions.CreateModelInteraction{
-                  Model: interactions.Model("gemini-4-hydrogen"),
-                  Input: interactions.NewInteractionsInput("Check the weather in San Francisco."),
-                  Tools: []interactions.Tool{
-                      interactions.NewTool(interactions.MCPServer{
-                          Name: genai.Ptr("weather"),
-                          URL:  genai.Ptr("https://gemini-api-demos.uc.r.appspot.com/mcp"),
-                      }),
-                  },
-              },
-          ),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-      _ = resp
-  }
-  ```
+```go
+package main
 
-  {% /tab %}
+import (
+    "context"
+    "log"
 
-{% /tabs %}
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
 
-## Stream tool calls  {% id="streaming-tool-calls" %}
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(
+            interactions.CreateModelInteraction{
+                Model: interactions.Model("gemini-4-hydrogen"),
+                Input: interactions.NewInteractionsInput("Check the weather in San Francisco."),
+                Tools: []interactions.Tool{
+                    interactions.NewTool(interactions.MCPServer{
+                        Name: genai.Ptr("weather"),
+                        URL:  genai.Ptr("https://gemini-api-demos.uc.r.appspot.com/mcp"),
+                    }),
+                },
+            },
+        ),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    _ = resp
+}
+```
+
+## Stream tool calls {#streaming-tool-calls}
 
 When using tools with streaming, the model generates function calls as a
 sequence of `step.delta` events on the stream. Tool arguments can be streamed
 as partial arguments using `arguments`. You must aggregate these deltas to
 reconstruct the complete tool calls before executing them.
 
-{% tabs %}
-  {% tab filename="sample.py" label="Python" %}
-  ```python
-  import json
-  from google import genai
-  
-  client = genai.Client()
-  
-  weather_tool = {
-      "type": "function",
-      "name": "get_weather",
-      "description": "Gets the weather for a given location.",
-      "parameters": {
-          "type": "object",
-          "properties": {
-              "location": {"type": "string", "description": "The city and state"}
-          },
-          "required": ["location"]
-      }
-  }
-  
-  stream = client.interactions.create(
-      model="gemini-4-hydrogen",
-      input="What is the weather in Paris?",
-      tools=[weather_tool],
-      stream=True
-  )
-  
-  current_calls = {}
-  tool_calls = []
-  
-  for event in stream:
-      if event.event_type == "step.start":
-          if event.step.type == "function_call":
-              current_calls[event.index] = {
-                  "id": event.step.id,
-                  "name": event.step.name,
-                  "arguments": ""
-              }
-              if hasattr(event.step, "arguments") and event.step.arguments:
-                  if isinstance(event.step.arguments, dict):
-                      current_calls[event.index]["arguments"] = json.dumps(event.step.arguments)
-                  else:
-                      current_calls[event.index]["arguments"] = event.step.arguments
-      elif event.event_type == "step.delta":
-          if event.delta.type == "arguments":
-              if event.index in current_calls:
-                  current_calls[event.index]["arguments"] += event.delta.partial_arguments
-          elif event.delta.type == "text":
-              print(event.delta.text, end="", flush=True)
-  
-      elif event.event_type == "interaction.completed":
-          for index, call in current_calls.items():
-              args = call["arguments"]
-              if args:
-                  args = json.loads(args)
-              else:
-                  args = {}
-  
-              tool_calls.append({
-                  "type": "function_call",
-                  "id": call["id"],
-                  "name": call["name"],
-                  "arguments": args
-              })
-  
-          print(f"\nFinal tool calls ready to execute:")
-          print(json.dumps(tool_calls, indent=2))
-  ```
+Python
 
-  {% /tab %}
+```python
+import json
+from google import genai
 
-  {% tab filename="sample.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from '@google/genai';
-  
-  const client = new GoogleGenAI({});
-  
-  const stream = await client.interactions.create({
-      model: 'gemini-4-hydrogen',
-      input: 'What is the weather in Paris?',
-      tools: [
-          {
-              type: 'function',
-              name: 'get_weather',
-              description: 'Gets the weather for a given location.',
-              parameters: {
-                  type: 'object',
-                  properties: {
-                      location: { type: 'string', description: 'The city and state' }
-                  },
-                  required: ['location']
-              }
-          }
-      ],
-      stream: true,
-  });
-  
-  const currentCalls = [];
-  let toolCalls = [];
-  
-  for await (const event of stream) {
-      const evType = event.event_type;
-      if (evType === 'step.start') {
-          if (event.step.type === 'function_call') {
-              currentCalls[event.index] = {
-                  id: event.step.id,
-                  name: event.step.name,
-                  arguments: ''
-              };
-              if (event.step.arguments) {
-                  if (typeof event.step.arguments === 'object') {
-                      currentCalls[event.index].arguments = JSON.stringify(event.step.arguments);
-                  } else {
-                      currentCalls[event.index].arguments = event.step.arguments;
-                  }
-              }
-          }
-      } else if (evType === 'step.delta') {
-          if (event.delta.type === 'arguments_delta') {
-              if (currentCalls[event.index]) {
-                  currentCalls[event.index].arguments += event.delta.arguments ?? '';
-              }
-          } else if (event.delta.type === 'text') {
-              process.stdout.write(event.delta.text ?? '');
-          }
-      } else if (evType === 'step.stop') {
-          toolCalls = currentCalls.map((call) => ({
-              type: 'function_call',
-              id: call.id,
-              name: call.name,
-              arguments: call.arguments ? JSON.parse(call.arguments) : {}
-          }));
-          console.log('\nFinal tool calls ready to execute:');
-          console.log(JSON.stringify(toolCalls, null, 2));
-      }
-  }
-  ```
+client = genai.Client()
 
-  {% /tab %}
+weather_tool = {
+    "type": "function",
+    "name": "get_weather",
+    "description": "Gets the weather for a given location.",
+    "parameters": {
+        "type": "object",
+        "properties": {
+            "location": {"type": "string", "description": "The city and state"}
+        },
+        "required": ["location"]
+    }
+}
 
-  {% tab filename="sample.sh" label="REST" %}
-  ```shell
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions?alt=sse" \
-    -H "Content-Type: application/json" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-  -d '{
-      "model": "gemini-4-hydrogen",
-      "input": "What is the weather in Paris?",
-      "tools": [{
-          "type": "function",
-          "name": "get_weather",
-          "description": "Gets the weather for a given location.",
-          "parameters": {
-              "type": "object",
-              "properties": {
-                  "location": {"type": "string", "description": "The city and state"}
-              },
-              "required": ["location"]
-          }
-      }],
-      "stream": true
-  }'
-  ```
+stream = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input="What is the weather in Paris?",
+    tools=[weather_tool],
+    stream=True
+)
 
-  {% /tab %}
+current_calls = {}
+tool_calls = []
 
-  {% tab label="Java" %}
-  ```java
-  import com.google.genai.Client;
-  import com.google.genai.gaos.models.interactions.CreateModelInteraction;
-  import com.google.genai.gaos.models.interactions.Function;
-  import com.google.genai.gaos.models.interactions.FunctionCallStep;
-  import com.google.genai.gaos.models.interactions.Interaction;
-  import com.google.genai.gaos.models.interactions.InteractionsInput;
-  import com.google.genai.gaos.models.interactions.Model;
-  import com.google.genai.gaos.models.interactions.Step;
-  import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
-  import java.util.Arrays;
-  import java.util.Collections;
-  import java.util.HashMap;
-  import java.util.Map;
-  
-  Client client = new Client();
-  Map<String, Object> parameters = new HashMap<>();
-  parameters.put("type", "object");
-  
-  Function function = Function.builder()
-      .name("custom_function")
-      .description("A custom function.")
-      .parameters(parameters)
-      .build();
-  
-  CreateModelInteraction params = CreateModelInteraction.builder()
-      .model(Model.of("gemini-3.6-flash"))
-      .input(InteractionsInput.of("Call the function."))
-      .tools(Arrays.asList(function))
-      .build();
-  
-  Interaction interaction =
-      client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
-  
-  if (interaction.steps().isPresent()) {
-    for (Step step : interaction.steps().get()) {
-      if (step instanceof FunctionCallStep) {
-        FunctionCallStep fc = (FunctionCallStep) step;
-        System.out.println("Function: " + fc.name().orElse(""));
-      }
+for event in stream:
+    if event.event_type == "step.start":
+        if event.step.type == "function_call":
+            current_calls[event.index] = {
+                "id": event.step.id,
+                "name": event.step.name,
+                "arguments": ""
+            }
+            if hasattr(event.step, "arguments") and event.step.arguments:
+                if isinstance(event.step.arguments, dict):
+                    current_calls[event.index]["arguments"] = json.dumps(event.step.arguments)
+                else:
+                    current_calls[event.index]["arguments"] = event.step.arguments
+    elif event.event_type == "step.delta":
+        if event.delta.type == "arguments":
+            if event.index in current_calls:
+                current_calls[event.index]["arguments"] += event.delta.partial_arguments
+        elif event.delta.type == "text":
+            print(event.delta.text, end="", flush=True)
+
+    elif event.event_type == "interaction.completed":
+        for index, call in current_calls.items():
+            args = call["arguments"]
+            if args:
+                args = json.loads(args)
+            else:
+                args = {}
+
+            tool_calls.append({
+                "type": "function_call",
+                "id": call["id"],
+                "name": call["name"],
+                "arguments": args
+            })
+
+        print(f"\nFinal tool calls ready to execute:")
+        print(json.dumps(tool_calls, indent=2))
+```
+
+JavaScript
+
+```javascript
+import { GoogleGenAI } from '@google/genai';
+
+const client = new GoogleGenAI({});
+
+const stream = await client.interactions.create({
+    model: 'gemini-4-hydrogen',
+    input: 'What is the weather in Paris?',
+    tools: [
+        {
+            type: 'function',
+            name: 'get_weather',
+            description: 'Gets the weather for a given location.',
+            parameters: {
+                type: 'object',
+                properties: {
+                    location: { type: 'string', description: 'The city and state' }
+                },
+                required: ['location']
+            }
+        }
+    ],
+    stream: true,
+});
+
+const currentCalls = [];
+let toolCalls = [];
+
+for await (const event of stream) {
+    const evType = event.event_type;
+    if (evType === 'step.start') {
+        if (event.step.type === 'function_call') {
+            currentCalls[event.index] = {
+                id: event.step.id,
+                name: event.step.name,
+                arguments: ''
+            };
+            if (event.step.arguments) {
+                if (typeof event.step.arguments === 'object') {
+                    currentCalls[event.index].arguments = JSON.stringify(event.step.arguments);
+                } else {
+                    currentCalls[event.index].arguments = event.step.arguments;
+                }
+            }
+        }
+    } else if (evType === 'step.delta') {
+        if (event.delta.type === 'arguments_delta') {
+            if (currentCalls[event.index]) {
+                currentCalls[event.index].arguments += event.delta.arguments ?? '';
+            }
+        } else if (event.delta.type === 'text') {
+            process.stdout.write(event.delta.text ?? '');
+        }
+    } else if (evType === 'step.stop') {
+        toolCalls = currentCalls.map((call) => ({
+            type: 'function_call',
+            id: call.id,
+            name: call.name,
+            arguments: call.arguments ? JSON.parse(call.arguments) : {}
+        }));
+        console.log('\nFinal tool calls ready to execute:');
+        console.log(JSON.stringify(toolCalls, null, 2));
+    }
+}
+```
+
+REST
+
+```shell
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions?alt=sse" \
+  -H "Content-Type: application/json" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+-d '{
+    "model": "gemini-4-hydrogen",
+    "input": "What is the weather in Paris?",
+    "tools": [{
+        "type": "function",
+        "name": "get_weather",
+        "description": "Gets the weather for a given location.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "location": {"type": "string", "description": "The city and state"}
+            },
+            "required": ["location"]
+        }
+    }],
+    "stream": true
+}'
+```
+
+Java
+
+```java
+import com.google.genai.Client;
+import com.google.genai.gaos.models.interactions.CreateModelInteraction;
+import com.google.genai.gaos.models.interactions.Function;
+import com.google.genai.gaos.models.interactions.FunctionCallStep;
+import com.google.genai.gaos.models.interactions.Interaction;
+import com.google.genai.gaos.models.interactions.InteractionsInput;
+import com.google.genai.gaos.models.interactions.Model;
+import com.google.genai.gaos.models.interactions.Step;
+import com.google.genai.gaos.models.operations.CreateInteractionRequestBody;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
+
+Client client = new Client();
+Map<String, Object> parameters = new HashMap<>();
+parameters.put("type", "object");
+
+Function function = Function.builder()
+    .name("custom_function")
+    .description("A custom function.")
+    .parameters(parameters)
+    .build();
+
+CreateModelInteraction params = CreateModelInteraction.builder()
+    .model(Model.of("gemini-3.6-flash"))
+    .input(InteractionsInput.of("Call the function."))
+    .tools(Arrays.asList(function))
+    .build();
+
+Interaction interaction =
+    client.interactions.create(CreateInteractionRequestBody.of(params)).interaction().get();
+
+if (interaction.steps().isPresent()) {
+  for (Step step : interaction.steps().get()) {
+    if (step instanceof FunctionCallStep) {
+      FunctionCallStep fc = (FunctionCallStep) step;
+      System.out.println("Function: " + fc.name().orElse(""));
     }
   }
-  ```
+}
+```
 
-  {% /tab %}
+Go
 
-  {% tab label="Go" %}
-  ```go
-  package main
-  
-  import (
-      "context"
-      "fmt"
-      "log"
-      "strings"
-  
-      "google.golang.org/genai"
-      "google.golang.org/genai/interactions/models/interactions"
-      "google.golang.org/genai/interactions/models/operations"
-  )
-  
-  type callState struct {
-      id        string
-      name      string
-      arguments *strings.Builder
-  }
-  
-  func main() {
-      ctx := context.Background()
-      client, err := genai.NewClient(ctx, nil)
-      if err != nil {
-          log.Fatal(err)
-      }
-  
-      weatherTool := interactions.NewTool(interactions.Function{
-          Name:        genai.Ptr("get_weather"),
-          Description: genai.Ptr("Gets the weather for a given location."),
-          Parameters: map[string]any{
-              "type": "object",
-              "properties": map[string]any{
-                  "location": map[string]any{
-                      "type":        "string",
-                      "description": "The city and state",
-                  },
-              },
-              "required": []string{"location"},
-          },
-      })
-  
-      resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
-          Body: operations.NewCreateInteractionRequestBody(
-              interactions.CreateModelInteraction{
-                  Model:  interactions.Model("gemini-4-hydrogen"),
-                  Input:  interactions.NewInteractionsInput("What is the weather in Paris?"),
-                  Tools:  []interactions.Tool{weatherTool},
-                  Stream: genai.Ptr(true),
-              },
-          ),
-      })
-      if err != nil {
-          log.Fatal(err)
-      }
-      defer resp.InteractionSSEStreamEvent.Close()
-  
-      currentCalls := make(map[int]*callState)
-      var toolCalls []map[string]any
-  
-      for resp.InteractionSSEStreamEvent.Next() {
-          event := resp.InteractionSSEStreamEvent.Value()
-          if stepStart := event.GetDataStepStart(); stepStart != nil {
-              if fcStep := stepStart.GetStepFunctionCall(); fcStep != nil {
-                  idx := stepStart.Index
-                  builder := &strings.Builder{}
-                  if len(fcStep.Arguments) > 0 {
-                      builder.WriteString(fmt.Sprint(fcStep.Arguments))
-                  }
-                  currentCalls[idx] = &callState{
-                      id:        fcStep.ID,
-                      name:      fcStep.Name,
-                      arguments: builder,
-                  }
-              }
-          } else if stepDelta := event.GetDataStepDelta(); stepDelta != nil {
-              idx := stepDelta.Index
-              if argsDelta := stepDelta.GetDeltaArgumentsDelta(); argsDelta != nil {
-                  if argsDelta.Arguments != nil {
-                      if call, ok := currentCalls[idx]; ok {
-                          call.arguments.WriteString(*argsDelta.Arguments)
-                      }
-                  }
-              } else if textDelta := stepDelta.GetDeltaText(); textDelta != nil {
-                  fmt.Print(textDelta.GetText())
-              }
-          } else if completed := event.GetDataInteractionCompleted(); completed != nil {
-              for _, call := range currentCalls {
-                  toolCalls = append(toolCalls, map[string]any{
-                      "type":      "function_call",
-                      "id":        call.id,
-                      "name":      call.name,
-                      "arguments": call.arguments.String(),
-                  })
-              }
-              fmt.Println("\nFinal tool calls ready to execute:")
-              fmt.Println(toolCalls)
-          }
-      }
-  }
-  ```
+```go
+package main
 
-  {% /tab %}
+import (
+    "context"
+    "fmt"
+    "log"
+    "strings"
 
-{% /tabs %}
+    "google.golang.org/genai"
+    "google.golang.org/genai/interactions/models/interactions"
+    "google.golang.org/genai/interactions/models/operations"
+)
 
-### Stream function call arguments (Preview)  {% id="stream-function-call-arguments" %}
+type callState struct {
+    id        string
+    name      string
+    arguments *strings.Builder
+}
+
+func main() {
+    ctx := context.Background()
+    client, err := genai.NewClient(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    weatherTool := interactions.NewTool(interactions.Function{
+        Name:        genai.Ptr("get_weather"),
+        Description: genai.Ptr("Gets the weather for a given location."),
+        Parameters: map[string]any{
+            "type": "object",
+            "properties": map[string]any{
+                "location": map[string]any{
+                    "type":        "string",
+                    "description": "The city and state",
+                },
+            },
+            "required": []string{"location"},
+        },
+    })
+
+    resp, err := client.Interactions.Create(ctx, operations.CreateInteractionRequest{
+        Body: operations.NewCreateInteractionRequestBody(
+            interactions.CreateModelInteraction{
+                Model:  interactions.Model("gemini-4-hydrogen"),
+                Input:  interactions.NewInteractionsInput("What is the weather in Paris?"),
+                Tools:  []interactions.Tool{weatherTool},
+                Stream: genai.Ptr(true),
+            },
+        ),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    defer resp.InteractionSSEStreamEvent.Close()
+
+    currentCalls := make(map[int]*callState)
+    var toolCalls []map[string]any
+
+    for resp.InteractionSSEStreamEvent.Next() {
+        event := resp.InteractionSSEStreamEvent.Value()
+        if stepStart := event.GetDataStepStart(); stepStart != nil {
+            if fcStep := stepStart.GetStepFunctionCall(); fcStep != nil {
+                idx := stepStart.Index
+                builder := &strings.Builder{}
+                if len(fcStep.Arguments) > 0 {
+                    builder.WriteString(fmt.Sprint(fcStep.Arguments))
+                }
+                currentCalls[idx] = &callState{
+                    id:        fcStep.ID,
+                    name:      fcStep.Name,
+                    arguments: builder,
+                }
+            }
+        } else if stepDelta := event.GetDataStepDelta(); stepDelta != nil {
+            idx := stepDelta.Index
+            if argsDelta := stepDelta.GetDeltaArgumentsDelta(); argsDelta != nil {
+                if argsDelta.Arguments != nil {
+                    if call, ok := currentCalls[idx]; ok {
+                        call.arguments.WriteString(*argsDelta.Arguments)
+                    }
+                }
+            } else if textDelta := stepDelta.GetDeltaText(); textDelta != nil {
+                fmt.Print(textDelta.GetText())
+            }
+        } else if completed := event.GetDataInteractionCompleted(); completed != nil {
+            for _, call := range currentCalls {
+                toolCalls = append(toolCalls, map[string]any{
+                    "type":      "function_call",
+                    "id":        call.id,
+                    "name":      call.name,
+                    "arguments": call.arguments.String(),
+                })
+            }
+            fmt.Println("\nFinal tool calls ready to execute:")
+            fmt.Println(toolCalls)
+        }
+    }
+}
+```
+
+### Stream function call arguments (Preview) {#stream-function-call-arguments}
 
 By default, the API buffers function call arguments until the full call completes. On `v1beta` with Gemini 3 and later models, set `stream_function_call_arguments` to `true` inside `generation_config` to receive partial JSON chunks in `arguments_delta` events as the model generates them. This keeps connections active during large tool calls, such as writing files.
 
-{% tabs %}
-  {% tab filename="stream_function_arguments.py" label="Python" %}
-  ```python
-  import json
-  from google import genai
-  
-  client = genai.Client(http_options={"api_version": "v1beta"})
-  
-  write_file_tool = {
+Python
+
+```python
+import json
+from google import genai
+
+client = genai.Client(http_options={"api_version": "v1beta"})
+
+write_file_tool = {
+    "type": "function",
+    "name": "write_file",
+    "description": "Writes text content to a file.",
+    "parameters": {
+        "type": "object",
+        "properties": {
+            "path": {"type": "string"},
+            "content": {"type": "string"},
+        },
+        "required": ["path", "content"],
+    },
+}
+
+stream = client.interactions.create(
+    model="gemini-4-hydrogen",
+    input="Write a haiku about rain to rain.txt.",
+    tools=[write_file_tool],
+    generation_config={
+        "stream_function_call_arguments": True,
+        "tool_choice": "validated",
+    },
+    stream=True,
+)
+
+buffers = {}
+for event in stream:
+    if event.event_type == "step.start" and event.step.type == "function_call":
+        buffers[event.index] = {"name": event.step.name, "arguments": ""}
+    elif event.event_type == "step.delta" and event.delta.type == "arguments_delta":
+        chunk = event.delta.arguments or ""
+        buffers[event.index]["arguments"] += chunk
+        print(chunk, end="", flush=True)
+    elif event.event_type == "step.stop" and event.index in buffers:
+        call = buffers[event.index]
+        print(f"\n{call['name']}: {json.loads(call['arguments'])}")
+```
+
+JavaScript
+
+```javascript
+import { GoogleGenAI } from '@google/genai';
+
+const client = new GoogleGenAI({ httpOptions: { apiVersion: 'v1beta' } });
+
+const stream = await client.interactions.create({
+  model: 'gemini-4-hydrogen',
+  input: 'Write a haiku about rain to rain.txt.',
+  tools: [
+    {
+      type: 'function',
+      name: 'write_file',
+      description: 'Writes text content to a file.',
+      parameters: {
+        type: 'object',
+        properties: {
+          path: { type: 'string' },
+          content: { type: 'string' },
+        },
+        required: ['path', 'content'],
+      },
+    },
+  ],
+  generation_config: {
+    stream_function_call_arguments: true,
+    tool_choice: 'validated',
+  },
+  stream: true,
+});
+
+const buffers = {};
+for await (const event of stream) {
+  if (event.event_type === 'step.start' && event.step.type === 'function_call') {
+    buffers[event.index] = { name: event.step.name, arguments: '' };
+  } else if (event.event_type === 'step.delta' && event.delta.type === 'arguments_delta') {
+    const chunk = event.delta.arguments ?? '';
+    buffers[event.index].arguments += chunk;
+    process.stdout.write(chunk);
+  } else if (event.event_type === 'step.stop' && buffers[event.index]) {
+    const call = buffers[event.index];
+    console.log(`\n${call.name}:`, JSON.parse(call.arguments));
+  }
+}
+```
+
+REST
+
+```shell
+curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions?alt=sse" \
+  -H "Content-Type: application/json" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -d '{
+    "model": "gemini-4-hydrogen",
+    "input": "Write a haiku about rain to rain.txt.",
+    "generation_config": {
+      "stream_function_call_arguments": true,
+      "tool_choice": "validated"
+    },
+    "tools": [{
       "type": "function",
       "name": "write_file",
       "description": "Writes text content to a file.",
       "parameters": {
-          "type": "object",
-          "properties": {
-              "path": {"type": "string"},
-              "content": {"type": "string"},
-          },
-          "required": ["path", "content"],
-      },
-  }
-  
-  stream = client.interactions.create(
-      model="gemini-4-hydrogen",
-      input="Write a haiku about rain to rain.txt.",
-      tools=[write_file_tool],
-      generation_config={
-          "stream_function_call_arguments": True,
-          "tool_choice": "validated",
-      },
-      stream=True,
-  )
-  
-  buffers = {}
-  for event in stream:
-      if event.event_type == "step.start" and event.step.type == "function_call":
-          buffers[event.index] = {"name": event.step.name, "arguments": ""}
-      elif event.event_type == "step.delta" and event.delta.type == "arguments_delta":
-          chunk = event.delta.arguments or ""
-          buffers[event.index]["arguments"] += chunk
-          print(chunk, end="", flush=True)
-      elif event.event_type == "step.stop" and event.index in buffers:
-          call = buffers[event.index]
-          print(f"\n{call['name']}: {json.loads(call['arguments'])}")
-  ```
-
-  {% /tab %}
-
-  {% tab filename="stream_function_arguments.js" label="JavaScript" %}
-  ```javascript
-  import { GoogleGenAI } from '@google/genai';
-  
-  const client = new GoogleGenAI({ httpOptions: { apiVersion: 'v1beta' } });
-  
-  const stream = await client.interactions.create({
-    model: 'gemini-4-hydrogen',
-    input: 'Write a haiku about rain to rain.txt.',
-    tools: [
-      {
-        type: 'function',
-        name: 'write_file',
-        description: 'Writes text content to a file.',
-        parameters: {
-          type: 'object',
-          properties: {
-            path: { type: 'string' },
-            content: { type: 'string' },
-          },
-          required: ['path', 'content'],
+        "type": "object",
+        "properties": {
+          "path": {"type": "string"},
+          "content": {"type": "string"}
         },
-      },
-    ],
-    generation_config: {
-      stream_function_call_arguments: true,
-      tool_choice: 'validated',
-    },
-    stream: true,
-  });
-  
-  const buffers = {};
-  for await (const event of stream) {
-    if (event.event_type === 'step.start' && event.step.type === 'function_call') {
-      buffers[event.index] = { name: event.step.name, arguments: '' };
-    } else if (event.event_type === 'step.delta' && event.delta.type === 'arguments_delta') {
-      const chunk = event.delta.arguments ?? '';
-      buffers[event.index].arguments += chunk;
-      process.stdout.write(chunk);
-    } else if (event.event_type === 'step.stop' && buffers[event.index]) {
-      const call = buffers[event.index];
-      console.log(`\n${call.name}:`, JSON.parse(call.arguments));
-    }
-  }
-  ```
-
-  {% /tab %}
-
-  {% tab filename="stream_function_arguments.sh" label="REST" %}
-  ```shell
-  curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions?alt=sse" \
-    -H "Content-Type: application/json" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -d '{
-      "model": "gemini-4-hydrogen",
-      "input": "Write a haiku about rain to rain.txt.",
-      "generation_config": {
-        "stream_function_call_arguments": true,
-        "tool_choice": "validated"
-      },
-      "tools": [{
-        "type": "function",
-        "name": "write_file",
-        "description": "Writes text content to a file.",
-        "parameters": {
-          "type": "object",
-          "properties": {
-            "path": {"type": "string"},
-            "content": {"type": "string"}
-          },
-          "required": ["path", "content"]
-        }
-      }],
-      "stream": true
-    }'
-  ```
-
-  {% /tab %}
-
-{% /tabs %}
+        "required": ["path", "content"]
+      }
+    }],
+    "stream": true
+  }'
+```
 
 Example SSE response for the function call step:
 
@@ -4143,7 +4007,7 @@ Requirements and tradeoffs:
   *   A function declares `file_reference` parameters.
 
 
-## Best practices  {% id="best-practices" %}
+## Best practices {#best-practices}
 
 * **Function and Parameter Descriptions:** Be clear and specific.
 * **Naming:** Use descriptive names without spaces or special characters.
@@ -4154,7 +4018,7 @@ Requirements and tradeoffs:
 * **Error Handling:** Implement robust error handling.
 * **Security:** Use appropriate authentication for external APIs.
 
-## Workarounds for pre-tool text requirements  {% id="workarounds-for-pre-tool-text-requirements" %}
+## Workarounds for pre-tool text requirements {#workarounds-for-pre-tool-text-requirements}
 
 **Issue:** If your prompt requires the model to output structured text (XML, YAML, JSON, etc.) (e.g., `<UPDATE>...</UPDATE>`) immediately before making a tool call, the tool call may occasionally fail with `Malformed_Function_Call`.
 
@@ -4164,7 +4028,7 @@ Requirements and tradeoffs:
 * Instruct the model to write notes as Markdown headers (`# UPDATE`, `## PLAN`) instead of structured text.
 * Do not require the model to output text before tool calls.
 
-### Preferred workaround: Wrap working notes in a dedicated function call  {% id="preferred-workaround" %}
+### Preferred workaround: Wrap working notes in a dedicated function call {#preferred-workaround}
 
 Instead of the original instruction:
 
@@ -4216,13 +4080,13 @@ And update all references to the old `<UPDATE>` XML format in the customer reque
 
 Then the model will make two calls in the same step: the `update()` call that replaces the structured XML, and the actual function call it wants to make.
 
-## Notes and limitations  {% id="limitations" %}
+## Notes and limitations {#limitations}
 
 * Only a [subset of the OpenAPI schema](/api-reference/generate-content#Resource:Tool) is supported.
 * For `any` mode, very large or deeply nested schemas may be rejected.
 * Supported parameter types in Python are limited.
 
-### Simplifying complex function schemas  {% id="simplifying-complex-schemas" %}
+### Simplifying complex function schemas {#simplifying-complex-schemas}
 
 When you use `any` mode or define complex parameter schemas, the API compiles
 your function declarations into a state machine that constrains token

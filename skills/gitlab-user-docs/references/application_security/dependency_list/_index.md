@@ -21,7 +21,7 @@ or [container scanning](../container_scanning/_index.md) on the default branch o
 The dependency list also shows dependencies from any
 [CycloneDX reports](../../../ci/yaml/artifacts_reports.md#artifactsreportscyclonedx) uploaded from the
 latest default branch pipeline.
-The CycloneDX reports must comply with [the CycloneDX specification](https://github.com/CycloneDX/specification) version `1.4`, `1.5`, or `1.6`.
+The CycloneDX reports must comply with [the CycloneDX specification](https://github.com/CycloneDX/specification) version `1.4`, `1.5`, `1.6`, or `1.7`.
 You can use the [CycloneDX Web Tool](https://cyclonedx.github.io/cyclonedx-web-tool) to validate CycloneDX reports.
 
 > [!note]

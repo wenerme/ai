@@ -117,16 +117,16 @@ To create an iOS distribution with the Apple Store integration and fastlane:
 
 1. Generate an API Key for App Store Connect API. In the Apple App Store Connect portal, [generate a new private key for your project](https://developer.apple.com/documentation/appstoreconnectapi/creating-api-keys-for-app-store-connect-api).
 1. Enable the Apple App Store Connect integration:
-   1. In the top bar, select **Search or go to** and find your project.
-   1. Select **Settings** > **Integrations**.
+   1. In the top bar, select  and find your project.
+   1. Select  > .
    1. Select **Apple App Store Connect**.
-   1. Under **Enable integration**, select the **Active** checkbox.
+   1. Under , select the  checkbox.
    1. Provide the Apple App Store Connect configuration information:
-      - **Issuer ID**: The Apple App Store Connect issuer ID.
-      - **Key ID**: The key ID of the generated private key.
-      - **Private key**: The generated private key. You can download this key only once.
-      - **Protected branches and tags only**: Enable to set variables on protected branches and tags only.
-   1. Select **Save changes**.
+      -
+      - : The key ID of the generated private key.
+      - : You can download this key only once.
+      - : Enable to set variables on protected branches and tags only.
+   1. Select .
 1. Add the release step to your pipeline and fastlane configuration.
 
 The following is a sample `fastlane/Fastfile`:

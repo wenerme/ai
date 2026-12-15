@@ -422,7 +422,9 @@ You can guide GitLab Duo with repository-specific review instructions:
 - Target specific file patterns with tailored review criteria.
 - Provide more detailed explanations for certain types of changes.
 
-Code Review Flow does not reference `AGENTS.md` and `SKILL.md` files.
+Code Review Flow does not automatically read `AGENTS.md` or `SKILL.md` files.
+You can reference them in your custom instructions, but the flow might not read them.
+For a referenced file, the flow uses a summary, not the full text.
 
 To configure custom instructions, see [customize review instructions for GitLab Duo](../../../customize/review_instructions.md).
 

@@ -102,7 +102,7 @@ The command says whether the SMTP server accepted the email. If it fails, see [S
 
 Then, [turn on risk detection for your agents](https://platform.claude.com/docs/en/managed-agents/self-hosted/risk-detection/setup).
 
-## Implementation details
+## Technical details
 
 ### Trust your own certificate authority
 

@@ -85,7 +85,10 @@ For JaCoCo, the matching process is:
 
 1. Find all merge requests for the same pipeline ref.
 1. For all changed files, collect the absolute paths.
-1. For each relative path in the report, use the first matching absolute path.
+1. For each relative path (`<package>` and `<sourcefile>`) in the report, match against the
+   collected absolute paths.
+   For [aggregated reports](jacoco.md#aggregated-reports-for-multi-module-projects) with `<group>` elements, GitLab prioritizes paths whose directory
+   segments match the `name` attribute of the `<group>` element.
 
 For Cobertura, GitLab also uses the `<sources>` element to reconstruct paths:
 
@@ -140,8 +143,10 @@ Annotations might not appear for the following reasons:
   artifact and compare the `filename` attribute on a `<class>` element to the file's
   path in the repository relative to the project root.
 - The project has multiple modules with duplicate relative paths. When paths are not
-  unique across modules, GitLab cannot resolve which file the annotation belongs to.
-  Ensure relative paths are unique across modules:
+  unique across modules, GitLab cannot resolve which file the annotation belongs to unless
+  an [aggregated JaCoCo report](jacoco.md#aggregated-reports-for-multi-module-projects) includes `name` attributes for `<group>` elements that match the module
+  directory names.
+  Otherwise, ensure relative paths are unique across modules:
 
   ```diff
       src/main/java/org/acme/DemoExample.java

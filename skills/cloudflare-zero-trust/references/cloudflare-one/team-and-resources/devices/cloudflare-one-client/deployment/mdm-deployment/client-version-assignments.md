@@ -102,6 +102,20 @@ To change the target versions or device profiles later, run `cf zero-trust devic
 
 Send a `POST` request to the [Deployment Groups API](https://developers.cloudflare.com/api/resources/zero_trust/subresources/devices/subresources/deployment_groups/methods/create/):
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Write</code>
+
+</details>
+
 *Create deployment groupbash*
 
 ```bash
