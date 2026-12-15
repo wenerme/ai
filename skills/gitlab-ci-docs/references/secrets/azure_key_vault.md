@@ -13,7 +13,7 @@ Values retrieved with `secrets:` are [masked in job logs](_index.md#masking-in-j
 Prerequisites:
 
 - Have a [Key Vault](https://learn.microsoft.com/en-us/azure/key-vault/general/quick-create-portal) on Azure.
-  - Your IAM user must be [granted the **Key Vault Administrator** role assignment](https://learn.microsoft.com/en-us/azure/role-based-access-control/quickstart-assign-role-user-portal#grant-access)
+  - Your IAM user must be [granted the  role assignment](https://learn.microsoft.com/en-us/azure/role-based-access-control/quickstart-assign-role-user-portal#grant-access)
     for the **resource group** assigned to the Key Vault. Otherwise, you can't create secrets inside the Key Vault.
 - [Configure OpenID Connect in Azure to retrieve temporary credentials](../cloud_services/azure/_index.md). These
   steps include instructions on how to create an Azure AD application for Key Vault access.
@@ -99,7 +99,7 @@ Caller is not authorized to perform action on resource.\r\nIf role assignments, 
 ForbiddenByRbac
 ```
 
-If your Azure Key Vault is using RBAC, you must add the **Key Vault Secrets User** role assignment to your Azure AD
+If your Azure Key Vault is using RBAC, you must add the  role assignment to your Azure AD
 application.
 
 For example:

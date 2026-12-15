@@ -260,9 +260,9 @@ For more information, see [access secrets from external tools](external-tools.md
 After the Secrets Manager is set up for the project or group, users with the Owner role
 can also go to the secrets permissions settings from the secrets list:
 
-1. In the top bar, select **Search or go to** and find your project or group.
-1. In the left sidebar, select **Secure** > **Secrets manager**.
-1. In the upper-right corner, select **Settings** ().
+1. In the top bar, select  and find your project or group.
+1. In the left sidebar, select  > .
+1. In the upper-right corner, select  ().
 
 ### For a project
 
@@ -348,7 +348,8 @@ To update the secrets permissions for a group:
      so a user can change existing secrets but cannot add new ones.
    - Optional. Set an  to make the permissions expire.
 
-Users with the Owner role for the group always have permissions to perform all operations in the Secrets Manager.
+Users with the Owner role for the group have the read metadata, create, update, and delete permissions by default.
+The read value permission is not a default permission for any role.
 
 ## Deletion of a project or group
 
@@ -442,9 +443,9 @@ The error names the CI/CD variable of the secret that the job could not read.
 Possible causes:
 
 - The secret does not exist or was deleted.
-- The secret's **Environments** setting does not include the job's environment.
+- The secret's  setting does not include the job's environment.
   A job without an `environment` can read only secrets available to all environments.
-- The secret's **Branches** or **Protected Branches** setting does not include the job's branch.
+- The secret's  or  setting does not include the job's branch.
 
 ### Error: `inline auth JWT is required`
 

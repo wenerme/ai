@@ -1,50 +1,28 @@
-# GitLab Duo contextual awareness
+# GitLab Duo context
 
-Learn what information GitLab Duo can access to provide suggestions, and how to exclude sensitive content from Code Review context.
+Understand what context GitLab Duo features can use, and how to exclude content from Code Review context.
 
-Different information is available to help GitLab Duo make decisions and offer suggestions.
+GitLab Duo uses context to make decisions and offer suggestions.
+Context can be available always, based on your location, or when you refer to it explicitly,
+for example by URL, ID, or file path.
+Context that depends on your location changes when you navigate.
 
-Information can be available:
+## Context available to GitLab Duo
 
-- Always.
-- Based on your location (the context changes when you navigate).
-- When referenced explicitly. For example, you mention the information by URL, ID, or file path.
+| Context | Availability | Notes |
+|---------|--------------|-------|
+| GitLab documentation | Always | None |
+| General programming knowledge, best practices, and language specifics | Always | None |
+| Content in the file you're viewing or editing, including code before and after your cursor | Always | None |
+| Current page title and URL | Always | Chat in the GitLab UI only. |
+| Latest Repository X-Ray report from Code Suggestions | Always | Available to the `/refactor`, `/fix`, `/tests`, and `/explain` slash commands. |
+| Code selected in a file | Based on location | None |
+| Files you tell Chat about | When referenced | Provide a direct file path. In your IDE, you can also use the `/include` command. |
+| Issues, epics, and [other work item types](../work_items/_index.md#work-item-types) | Based on location, or when referenced | GitLab Duo Enterprise only. |
+| Merge requests, merge request commits, and merge request pipeline CI/CD jobs | Based on location, or when referenced | GitLab Duo Enterprise only. Location-based context is available in the GitLab UI only. |
 
-## Always available
-
-- GitLab documentation.
-- General programming knowledge, best practices, and language specifics.
-- Content in the file you're viewing or editing, including code before and after your cursor.
-- When using Chat in the GitLab UI, the current page title and URL.
-- The `/refactor`, `/fix`, `/tests`, and `/explain` slash commands have access to the latest
-  Repository X-Ray report from Code Suggestions.
-
-## Based on location
-
-When you have any of these resources open, GitLab Duo knows about them:
-
-- Files you've told Chat about, by either:
-  - Providing a direct file path.
-  - In your IDE, including with the `/include` command.
-- Code selected in a file.
-- Issues (GitLab Duo Enterprise only).
-- Epics (GitLab Duo Enterprise only).
-- [Other work item types](../work_items/_index.md#work-item-types) (GitLab Duo Enterprise only).
-
-> [!note]
-> In the IDEs, secrets and sensitive values that match known formats are redacted before
-> they are sent to GitLab Duo Chat.
-
-In the UI, when you're in a merge request, GitLab Duo also knows about:
-
-- The merge request itself (GitLab Duo Enterprise only).
-- Commits in the merge request (GitLab Duo Enterprise only).
-- The merge request pipeline's CI/CD jobs (GitLab Duo Enterprise only).
-
-### When referenced explicitly
-
-All of the resources that are available based on your location
-are also available when you refer to them explicitly by their ID or URL.
+In the IDEs, secrets and sensitive values that match known formats are redacted before
+they are sent to GitLab Duo Chat.
 
 ## Exclude context from Code Review
 

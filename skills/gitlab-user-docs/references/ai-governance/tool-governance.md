@@ -405,6 +405,39 @@ With GitLab Duo CLI 9.33.0 and later:
 
 Earlier versions of the GitLab Duo CLI treat these tools like any other external MCP tool.
 
+### Tools used only by foundational flows
+
+- Restricting tools to their foundational flows [introduced](https://gitlab.com/gitlab-org/modelops/applied-ml/code-suggestions/ai-assist/-/merge_requests/8701) in GitLab 19.7.
+
+Some tools exist only for foundational flows, such as `post_duo_code_review`.
+In GitLab 19.4 and later, these tools are not listed
+in the  tab,
+and you cannot set a mode for them.
+Only foundational flows that use these tools can call them.
+Custom agents and custom flows cannot call these tools:
+
+- A custom agent, or an agent in a custom flow, that lists one of these tools runs without it.
+- A custom flow step that calls one of these tools directly fails when you save or run the flow.
+  The error names the flow the tool is limited to.
+
+The [AI Gateway](../../administration/gitlab_duo/gateway.md) enforces this restriction, not your GitLab instance:
+
+- For the GitLab-managed AI Gateway, the restriction applies
+  regardless of your GitLab version.
+- For a self-hosted AI Gateway, the restriction applies
+  when you upgrade the AI Gateway to 19.7 or later.
+
+In GitLab 18.7, for GitLab Self-Managed with the GitLab-managed AI Gateway,
+custom flows cannot post review comments with the `post_duo_code_review` tool.
+Use the [Code Review Flow](../duo_agent_platform/flows/foundational_flows/code_review/_index.md) instead.
+In GitLab 18.7, an administrator must enable the
+`duo_code_review_on_agent_platform` [feature flag](../../administration/feature_flags/_index.md) for this flow.
+
+Custom flows can post review comments with the following tools:
+
+- In GitLab 19.2 and later: `create_merge_request_diff_note`
+- In GitLab 19.4 and later: `submit_mr_review`
+
 ### Approval prompt (Ask)
 
 When a GitLab Duo Agent Platform agent calls a tool configured as

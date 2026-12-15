@@ -42,7 +42,7 @@ Add to `claude_desktop_config.json` (Claude Desktop) or `~/.claude.json` (Claude
 ```json
 {
 	"mcpServers": {
-		"browser-rendering": {
+		"browser-run": {
 			"command": "npx",
 			"args": [
 				"-y",
@@ -62,7 +62,7 @@ Add to `.opencode.jsonc`:
 ```json
 {
 	"mcp": {
-		"browser-rendering": {
+		"browser-run": {
 			"type": "local",
 			"command": [
 				"npx",
@@ -84,7 +84,7 @@ Add to `~/.cursor/mcp.json`:
 ```json
 {
 	"mcpServers": {
-		"browser-rendering": {
+		"browser-run": {
 			"command": "npx",
 			"args": [
 				"-y",
@@ -152,5 +152,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/browser-run/cdp/mcp-clients/#page","headline":"Using with MCP clients (CDP)","description":"Configure AI coding agents to control Browser Run sessions through the Model Context Protocol (MCP) using the chrome-devtools-mcp package.","url":"https://developers.cloudflare.com/browser-run/cdp/mcp-clients/","inLanguage":"en","image":"https://developers.cloudflare.com/browser-run/cdp/mcp-clients/og.png?v=1f81202e0024194b","dateModified":"2026-09-26","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/browser-run/cdp/mcp-clients/#page","headline":"Using with MCP clients (CDP)","description":"Configure AI coding agents to control Browser Run sessions through the Model Context Protocol (MCP) using the chrome-devtools-mcp package.","url":"https://developers.cloudflare.com/browser-run/cdp/mcp-clients/","inLanguage":"en","image":"https://developers.cloudflare.com/browser-run/cdp/mcp-clients/og.png?v=1f81202e0024194b","dateModified":"2026-12-15","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

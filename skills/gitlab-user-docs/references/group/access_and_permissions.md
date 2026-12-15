@@ -116,6 +116,8 @@ list of security implications when accessing GitLab from a disallowed IP address
   or artifacts in an IP-restricted group. For example, a merge request that closes an issue in an
   IP-restricted group by using an issue reference in the merge request description.
 - IP restrictions apply to project and group access tokens, service accounts, deploy keys, and deploy tokens.
+- IP restrictions do not apply to [Artifact Central](https://docs.gitlab.com/artifact-central/authenticate/#ip-address-restrictions).
+  A client with a valid token can authenticate from any IP address.
 
 ### GitLab.com access restrictions
 

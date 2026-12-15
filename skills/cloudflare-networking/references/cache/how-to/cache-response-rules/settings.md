@@ -144,13 +144,27 @@ Refer to <a href="https://developers.cloudflare.com/cache/how-to/cache-response-
 
 ### Action: set\_cache\_tags
 
-Modifies the cache tags associated with the response. Cache tags can be used for targeted [cache purging](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-tags/).
+Changes the tags that Cloudflare uses to [purge a cached response](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-tags/). Cloudflare starts with the origin tags and applies matching actions in rule order. It ignores case and removes duplicate tags.
+
+- `add` adds tags to the current list.
+- `remove` removes matching tags. If you remove every tag, the response has no tags.
+- `set` replaces all tags from the origin and earlier rules. If the expression returns only empty or oversized tags, the new list is empty.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
 | `operation` | String | **Required.** One of: `add`, `remove`, `set`. |
-| `values` | Array | A list of cache tag strings. Mutually exclusive with `expression`. |
-| `expression` | String | An expression that evaluates to an array of cache tags. Mutually exclusive with `values`. |
+| `values` | Array | Up to 25 static tags per action, each 1 to 100 bytes long. Mutually exclusive with `expression`. |
+| `expression` | String | An expression that returns an array of tags. Cloudflare ignores empty values and values over 1,024 bytes. Mutually exclusive with `values`. |
+
+Cloudflare rejects a rule if a static value exceeds these limits or contains a space or a character outside printable ASCII. Cloudflare also rejects an expression that reads the `Cache-Tag` header, because Cloudflare already reads that header from the origin. If the source header is missing, Cloudflare skips the operation.
+
+The [limit of 1,000 tags per cached resource](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-tags/#cache-tag-limits) applies to the final list after all matching rules run.
+
+For example, if your origin sends 990 distinct tags, you can add 10 new tags. If you remove 20 tags first, you can add 30 new tags.
+
+Cloudflare stores the resulting list alongside the original `Cache-Tag` headers. Large combined headers can cause cache misses even when the origin headers fit within the [response header limit](https://developers.cloudflare.com/fundamentals/reference/connection-limits/#response-limits). Removing tags in a rule does not reduce the size of the origin headers.
+
+If a Worker supplies tags through `cf.cacheTags` for the same fetch, Cloudflare combines them with the origin tags. It ignores tag changes from Cache Response Rules.
 
 <details>
 
@@ -176,7 +190,7 @@ API action: <code>set_cache_tags</code>.
 ```json
 "action_parameters": {
   "operation": "add",
-  "expression": "split(http.response.headers[\"Surrogate-Keys\"][0], \",\", 1)"
+  "expression": "split(http.response.headers[\"surrogate-keys\"][0], \",\", 128)"
 }
 ```
 
@@ -285,5 +299,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cache/how-to/cache-response-rules/settings/#page","headline":"Available settings","description":"Available settings for cache response rules.","url":"https://developers.cloudflare.com/cache/how-to/cache-response-rules/settings/","inLanguage":"en","image":"https://developers.cloudflare.com/cache/how-to/cache-response-rules/settings/og.png?v=d29a9d2e0afd40e0","dateModified":"2026-10-28","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/cache/how-to/cache-response-rules/settings/#page","headline":"Available settings","description":"Available settings for cache response rules.","url":"https://developers.cloudflare.com/cache/how-to/cache-response-rules/settings/","inLanguage":"en","image":"https://developers.cloudflare.com/cache/how-to/cache-response-rules/settings/og.png?v=d29a9d2e0afd40e0","dateModified":"2026-12-15","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

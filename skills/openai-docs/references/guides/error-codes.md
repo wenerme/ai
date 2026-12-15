@@ -148,7 +148,7 @@ To resolve this error, please follow these steps:
 
 - Pace your requests and avoid making unnecessary or redundant calls.
 - If a `Retry-After` header is present, wait at least as long as it specifies before trying again. If it's missing, use exponential backoff with jitter and limit the number of retries. SDK support for long server delays varies by version and configuration. Read more in our [rate limit guide](https://developers.openai.com/api/docs/guides/rate-limits.md#retrying-with-exponential-backoff).
-- If you are sharing your organization with other users, note that limits are applied per organization and not per user. It is worth checking on the usage of the rest of your team as this will contribute to the limit.
+- Check [which requests share a rate limit](https://developers.openai.com/api/docs/guides/rate-limits.md#how-do-these-rate-limits-work). For model requests, account for traffic from other users in your organization or project. For the Costs API, check other jobs on the same network.
 - If you are using a free or low-tier plan, consider upgrading to a pay-as-you-go plan that offers a higher rate limit. You can compare the restrictions of each plan in our [rate limit guide](https://developers.openai.com/api/docs/guides/rate-limits.md).
 - Reach out to your organization owner to increase the rate limits on your project
 

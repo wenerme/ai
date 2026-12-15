@@ -53,10 +53,10 @@ import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
 
 export default defineConfig({
   worker: {
-  	name: "browser-rendering",
+  	name: "browser-run",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-08",
+  	compatibilityDate: "2026-12-15",
   	compatibilityFlags: ["nodejs_compat"],
   	workersDev: true,
   	env: {
@@ -72,10 +72,10 @@ Wrangler
 {
 	"$schema": "./node_modules/wrangler/config-schema.json",
 	// Top-level configuration
-	"name": "browser-rendering",
+	"name": "browser-run",
 	"main": "src/index.ts",
 	// Set this to today's date
-	"compatibility_date": "2026-12-08",
+	"compatibility_date": "2026-12-15",
 	"upload_source_maps": true,
 	"workers_dev": true,
 	"compatibility_flags": ["nodejs_compat"],
@@ -87,10 +87,10 @@ Wrangler
 
 ```toml
 "$schema" = "./node_modules/wrangler/config-schema.json"
-name = "browser-rendering"
+name = "browser-run"
 main = "src/index.ts"
 # Set this to today's date
-compatibility_date = "2026-12-08"
+compatibility_date = "2026-12-15"
 upload_source_maps = true
 workers_dev = true
 compatibility_flags = [ "nodejs_compat" ]
@@ -139,10 +139,10 @@ import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
 
 export default defineConfig({
   worker: {
-  	name: "browser-rendering",
+  	name: "browser-run",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-08",
+  	compatibilityDate: "2026-12-15",
   	env: {
   		MYBROWSER: bindings.browser({ dev: { remote: true } }),
   	},
@@ -154,10 +154,10 @@ Wrangler
 
 ```jsonc
 {
-	"name": "browser-rendering",
+	"name": "browser-run",
 	"main": "src/index.ts",
 	// Set this to today's date
-	"compatibility_date": "2026-12-08",
+	"compatibility_date": "2026-12-15",
 	"browser": {
 		"binding": "MYBROWSER",
 		"remote": true
@@ -166,10 +166,10 @@ Wrangler
 ```
 
 ```toml
-name = "browser-rendering"
+name = "browser-run"
 main = "src/index.ts"
 # Set this to today's date
-compatibility_date = "2026-12-08"
+compatibility_date = "2026-12-15"
 
 [browser]
 binding = "MYBROWSER"
@@ -211,5 +211,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/browser-run/reference/configuration/#page","headline":"Configuration","description":"Configure a browser binding, local development, and deployment for Browser Run Workers using the Cloudflare CLI (cf) or Wrangler.","url":"https://developers.cloudflare.com/browser-run/reference/configuration/","inLanguage":"en","image":"https://developers.cloudflare.com/browser-run/reference/configuration/og.png?v=d38533f739b3ec3f","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/browser-run/reference/configuration/#page","headline":"Configuration","description":"Configure a browser binding, local development, and deployment for Browser Run Workers using the Cloudflare CLI (cf) or Wrangler.","url":"https://developers.cloudflare.com/browser-run/reference/configuration/","inLanguage":"en","image":"https://developers.cloudflare.com/browser-run/reference/configuration/og.png?v=d38533f739b3ec3f","dateModified":"2026-12-15","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

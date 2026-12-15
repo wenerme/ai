@@ -158,6 +158,45 @@ new Uint8Array(await blob.arrayBuffer());
 // Without the flag: Uint8Array [0xED, 0xA0, 0x80]
 ```
 
+### `node:assert` uses loose equality for `equal()` and `deepEqual()`
+
+| **Default as of** | 2027-01-26 |
+| --- | --- |
+| **Flag to enable** | `node_assert_loose_equality` |
+| **Flag to disable** | `no_node_assert_loose_equality` |
+
+When you enable the `node_assert_loose_equality` compatibility flag along with the [`nodejs_compat`](https://developers.cloudflare.com/workers/runtime-apis/nodejs/) flag, the `equal()`, `notEqual()`, `deepEqual()` and `notDeepEqual()` functions exported from `node:assert` use loose comparison, as they do in Node.js. Before this flag they behaved like `strictEqual()`, `notStrictEqual()`, `deepStrictEqual()` and `notDeepStrictEqual()`.
+
+```js
+import assert from "node:assert";
+
+assert.equal(1, "1"); // passes with the flag, throws without it
+assert.deepEqual({ a: 1 }, { a: "1" }); // passes with the flag, throws without it
+```
+
+`node:assert/strict` and `assert.strict` are not affected and keep using strict comparison.
+
+To keep the strict behavior after the compatibility date, set the `no_node_assert_loose_equality` flag.
+
+### Encode `node:zlib` string input as UTF-8
+
+| **Default as of** | 2027-01-19 |
+| --- | --- |
+| **Flag to enable** | `zlib_string_utf8_standard` |
+| **Flag to disable** | `zlib_string_utf8_legacy` |
+
+When `zlib_string_utf8_standard` is enabled, strings passed to the one-shot `node:zlib` functions (such as `deflateSync()`, `gzip()`, `brotliCompressSync()` and `zstdCompressSync()`) and to `crc32()` are encoded as UTF-8 the same way `Buffer.from(str, 'utf8')` does, matching Node.js. A lone surrogate is replaced with U+FFFD (`ef bf bd`).
+
+Before this flag, a lone surrogate was encoded as its WTF-8 bytes (for example `ed a0 80` for `"\ud800"`), so the compressed output and checksum differed from Node.js:
+
+```js
+import { crc32 } from "node:zlib";
+
+crc32("\ud800"); // 2339517385 with the flag, 499426600 without it
+```
+
+Strings that contain only well-formed UTF-16 are encoded the same either way.
+
 ### Pass `AbortSignal` over RPC
 
 | **Default as of** | 2027-01-12 |
@@ -174,6 +213,23 @@ Only the sending Worker needs the flag. A `Request` sends its signal if you gave
 For compatibility dates before `2027-01-12`, add `enable_abortsignal_rpc` to opt in. For compatibility dates on or after `2027-01-12`, add `disable_abortsignal_rpc` to opt out.
 
 When disabled, sending an `AbortSignal` over RPC, or a `Request` whose signal you created, throws a `DataCloneError`.
+
+### Node.js-compatible argument validation in node:events
+
+| **Default as of** | 2027-01-12 |
+| --- | --- |
+| **Flag to enable** | `node_events_args_standard` |
+| **Flag to disable** | `node_events_args_legacy` |
+
+When `node_events_args_standard` is enabled, `listenerCount()`, `getMaxListeners()` and `setMaxListeners()` in `node:events` validate their arguments the way Node.js does.
+
+The static `listenerCount()` and `getMaxListeners()` throw a `TypeError` with code `ERR_INVALID_ARG_TYPE` when the emitter is not an `EventEmitter` or `EventTarget`. Without the flag, they return `0` and the default listener limit. `setMaxListeners()`, both the static helper and the `EventEmitter` method, throws a `TypeError` with code `ERR_INVALID_ARG_TYPE` when the limit is not a number, and a `RangeError` with code `ERR_OUT_OF_RANGE` and the Node.js message when it is negative.
+
+```js
+import { listenerCount } from "node:events";
+
+listenerCount({}, "foo"); // throws TypeError [ERR_INVALID_ARG_TYPE]
+```
 
 ### Disposing a pending RPC call cancels it
 

@@ -30,7 +30,8 @@ The table below shows the available permissions, which preset roles include them
 | Groups                 | View and manage groups                                                               | `Read`, `Write`         | `Read`                 | `Read`, `Write`           | `Read`, `Write`            | `Read`                     |                      |
 | Roles                  | View and manage roles                                                                | `Read`, `Write`         | `Read`                 | `Read`, `Write`           | `Read`, `Write`            | `Read`                     |                      |
 | Organization Admin     | Manage organization users, projects, invites, admin API keys, and rate limits        | `Read`, `Write`         |                        |                           |                            |                            |                      |
-| Usage                  | View usage dashboard and export                                                      | `Read`                  |                        |                           |                            |                            | ✓                    |
+| Usage (organization)   | View and export data from the Usage Dashboard                                        | `Read`                  |                        |                           |                            |                            | ✓                    |
+| Usage (project)        | View spend for this project                                                          |                         |                        | `Read`                    |                            |                            | ✓                    |
 | External Keys          | View and manage keys for Enterprise Key Management                                   | `Read`, `Write`         |                        |                           |                            |                            |                      |
 | IP allowlist           | View and manage IP allowlist                                                         | `Read`, `Write`         |                        |                           |                            |                            |                      |
 | mTLS                   | View and manage mutual TLS settings                                                  | `Read`, `Write`         |                        |                           |                            |                            |                      |
@@ -53,6 +54,8 @@ The table below shows the available permissions, which preset roles include them
 
 
 
+
+The **Usage Dashboard and Export** permission on a project doesn't grant dashboard access on its own. Check your organization role and [Usage Dashboard visibility](https://platform.openai.com/settings/organization/data-controls/visibility) under **Data controls**.
 
 #### Batch permission implications
 

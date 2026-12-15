@@ -15,7 +15,7 @@ OpenAI’s text embeddings measure the relatedness of text strings. Embeddings a
 
 An embedding is a vector (list) of floating point numbers. The [distance](#which-distance-function-should-i-use) between two vectors measures their relatedness. Small distances suggest high relatedness and large distances suggest low relatedness.
 
-Visit our [pricing page](https://openai.com/api/pricing/) to learn about embeddings pricing. Requests are billed based on the number of [tokens](https://platform.openai.com/tokenizer) in the [input](https://developers.openai.com/api/reference/resources/embeddings/methods/create#embeddings/create-input).
+Visit our [pricing page](https://openai.com/api/pricing/) to learn about embeddings pricing. Requests are billed based on the number of [tokens](https://developers.openai.com/api/docs/tokenizer.md) in the [input](https://developers.openai.com/api/reference/resources/embeddings/methods/create#embeddings/create-input).
 
 ## How to get embeddings
 

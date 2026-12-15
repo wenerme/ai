@@ -149,6 +149,8 @@ To stay under the limit:
 #### Access only the request body
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/325318) in GitLab 19.7 [with a feature flag](../../administration/feature_flags/_index.md) named `ci_trigger_request_body_variable`. Disabled by default.
+- [Enabled on GitLab.com](https://gitlab.com/gitlab-org/gitlab/-/work_items/643504) in GitLab 19.7.
+- [Enabled on GitLab Self-Managed and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/work_items/643504) in GitLab 19.8.
 
 > [!flag]
 > The availability of this feature is controlled by a feature flag.

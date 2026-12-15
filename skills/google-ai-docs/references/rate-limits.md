@@ -485,6 +485,132 @@ Unlimited
 </tbody>
 </table>
 
+### Lyria 4 rate limits {#lyria-4}
+
+The following standard interactive rate limits apply to
+[`lyria-4`](/docs/models/lyria-4):
+
+<table>
+<thead>
+<tr>
+<th>
+
+Usage tier
+
+</th>
+<th>
+
+Requests per minute (RPM)
+
+</th>
+<th>
+
+Tokens per minute (TPM)
+
+</th>
+<th>
+
+Requests per day (RPD)
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Free
+
+</th>
+<th>
+
+Not supported
+
+</th>
+<th>
+
+Not supported
+
+</th>
+<th>
+
+Not supported
+
+</th>
+</tr>
+<tr>
+<td>
+
+Tier 1
+
+</td>
+<td>
+
+150
+
+</td>
+<td>
+
+4,000,000
+
+</td>
+<td>
+
+500
+
+</td>
+</tr>
+<tr>
+<td>
+
+Tier 2
+
+</td>
+<td>
+
+500
+
+</td>
+<td>
+
+10,000,000
+
+</td>
+<td>
+
+Unlimited
+
+</td>
+</tr>
+<tr>
+<td>
+
+Tier 3
+
+</td>
+<td>
+
+5,000
+
+</td>
+<td>
+
+30,000,000
+
+</td>
+<td>
+
+Unlimited
+
+</td>
+</tr>
+</tbody>
+</table>
+
+Lyria 4 doesn't support the [Batch API](/docs/batch-api),
+[Flex inference](/docs/flex-inference), or
+[Priority inference](/docs/priority-inference).
+
 ### Gemini 4 Live rate limits {#gemini-4-live}
 
 The following standard interactive rate limits apply to

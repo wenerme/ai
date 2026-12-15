@@ -31,7 +31,7 @@ so keep paging until `has_more` is `false`.
 
 #### Query parameters
 
-- `"activity_types[]": optional array of "abuse_decision_received" or "account_deleted" or "account_migration_completed" or 692 more`
+- `"activity_types[]": optional array of "abuse_decision_received" or "account_deleted" or "account_migration_completed" or 693 more`
 
   Filter activities by type. See the response `data` schema for the additional fields each type returns. Cannot be combined with `exclude_activity_types[]`.
 
@@ -2700,6 +2700,10 @@ so keep paging until `has_more` is `false`.
 
     A user enrolled a passkey for confirming sensitive actions on their account.
 
+  - `"step_up_credential_revoked"`
+
+    A passkey for confirming sensitive actions was removed from a user's account.
+
   - `"subscription_cancellation_scheduled"`
 
     Subscription cancellation was scheduled at end of billing period.
@@ -2873,7 +2877,7 @@ so keep paging until `has_more` is `false`.
 
     format: date-time
 
-- `"exclude_activity_types[]": optional array of "abuse_decision_received" or "account_deleted" or "account_migration_completed" or 692 more`
+- `"exclude_activity_types[]": optional array of "abuse_decision_received" or "account_deleted" or "account_migration_completed" or 693 more`
 
   Exclude activities of these types. Cannot be combined with `activity_types[]`.
 
@@ -5542,6 +5546,10 @@ so keep paging until `has_more` is `false`.
 
     A user enrolled a passkey for confirming sensitive actions on their account.
 
+  - `"step_up_credential_revoked"`
+
+    A passkey for confirming sensitive actions was removed from a user's account.
+
   - `"subscription_cancellation_scheduled"`
 
     Subscription cancellation was scheduled at end of billing period.
@@ -5713,7 +5721,7 @@ so keep paging until `has_more` is `false`.
 
 #### Returns
 
-- `data: optional array of AbuseDecisionReceived or AccountDeleted or AccountMigrationCompleted or 692 more`
+- `data: optional array of AbuseDecisionReceived or AccountDeleted or AccountMigrationCompleted or 693 more`
 
   List of activity records. Each element's `type` field identifies which activity it is and which additional fields are present.
 
@@ -42836,11 +42844,11 @@ so keep paging until `has_more` is `false`.
 
     - `destination_origin: optional string or null`
 
-      Scheme, host and port of the storage the file was sent to, e.g. "https://upload.example.com"; the path and query are never included. If the host could contain a key or token, it is replaced by the connector's listed upload host that it matched, e.g. "*.example.com", or by "credential-redacted.invalid" when that listed host could contain one too; the scheme and port are kept. Set when export_destination is connector.
+      Scheme, host and port of the storage the file was sent to, e.g. "https://upload.example.com"; the path and query are never included. If the host could contain a key or token, it is replaced by the connector's listed upload host that it matched, e.g. "*.example.com", or by "credential-redacted.invalid" when that listed host could contain one too; the scheme and port are kept. Set when export_destination is connector, unless the organization has a customer-managed key.
 
     - `file_sha256: optional string or null`
 
-      SHA-256 digest (lowercase hex) of the exported file's bytes, so an auditor can match the event to a copy of the file; the file itself is never recorded. Set when export_destination is connector.
+      SHA-256 digest (lowercase hex) of the exported file's bytes, so an auditor can match the event to a copy of the file; the file itself is never recorded. Set when export_destination is connector, unless the organization has a customer-managed key.
 
     - `mcp_server_id: optional string or null`
 
@@ -172854,6 +172862,242 @@ so keep paging until `has_more` is `false`.
     - `credential_id: string`
 
       Identifier of the enrolled credential, e.g. "sucr_...".
+
+    - `id: optional string`
+
+      Unique identifier for the activity e.g. 'activity_abcd1234'
+
+    - `created_at: optional string`
+
+      When this activity occurred.
+
+      format: date-time
+
+    - `organization_id: optional string or null`
+
+      Organization ID this activity is associated with
+
+    - `organization_uuid: optional string or null`
+
+      Organization UUID where the activity occurred. Null when the activity is not tied to an organization (for example, login and logout events or calls to the Compliance API).
+
+  - `StepUpCredentialRevoked object`
+
+    A passkey for confirming sensitive actions was removed from a user's account.
+
+    - `type: optional "step_up_credential_revoked"`
+
+      default: step_up_credential_revoked
+
+    - `actor: APIActor or UserActor or UnauthenticatedUserActor or 8 more`
+
+      - `APIActor object`
+
+        - `type: optional "api_actor"`
+
+          default: api_actor
+
+        - `api_key_id: string`
+
+        - `ip_address: string`
+
+        - `user_agent: string`
+
+      - `UserActor object`
+
+        - `type: optional "user_actor"`
+
+          default: user_actor
+
+        - `email_address: string`
+
+          format: email
+
+        - `ip_address: string`
+
+        - `user_agent: string`
+
+        - `user_id: string`
+
+      - `UnauthenticatedUserActor object`
+
+        - `type: optional "unauthenticated_user_actor"`
+
+          default: unauthenticated_user_actor
+
+        - `ip_address: string`
+
+        - `user_agent: string`
+
+        - `unauthenticated_email_address: optional string or null`
+
+          format: email
+
+      - `AnthropicActor object`
+
+        - `type: optional "anthropic_actor"`
+
+          default: anthropic_actor
+
+        - `email_address: optional string or null`
+
+          format: email
+
+      - `SystemActor object`
+
+        Automated background processing performed by Anthropic systems, acting
+        without a user or customer credential.
+
+        - `type: optional "system_actor"`
+
+          default: system_actor
+
+        - `service: optional string or null`
+
+          Name of the automated process that performed the action, when known.
+
+      - `AdminAPIKeyActor object`
+
+        - `type: optional "admin_api_key_actor"`
+
+          default: admin_api_key_actor
+
+        - `admin_api_key_id: string`
+
+        - `ip_address: string`
+
+        - `user_agent: string`
+
+      - `ServiceAccountActor object`
+
+        - `type: optional "service_account_actor"`
+
+          default: service_account_actor
+
+        - `ip_address: string`
+
+        - `service_account_id: string`
+
+        - `user_agent: string`
+
+      - `ScimDirectorySyncActor object`
+
+        - `type: optional "scim_directory_sync_actor"`
+
+          default: scim_directory_sync_actor
+
+        - `directory_id: string`
+
+        - `workos_event_id: string`
+
+        - `idp_connection_type: optional string or null`
+
+      - `FederatedIdentityActor object`
+
+        A federated external workload authenticated via a verified OIDC token.
+
+        Carries the verified issuer, subject, and audience claims from the
+        presented JWT.
+
+        - `type: optional "federated_identity_actor"`
+
+          default: federated_identity_actor
+
+        - `issuer: string`
+
+        - `subject: string`
+
+        - `audience: optional array of string`
+
+        - `ip_address: optional string or null`
+
+        - `user_agent: optional string or null`
+
+      - `FederatedActor object`
+
+        An external identity asserted by a trusted provider — a cloud-provider
+        gateway or a customer-registered federation issuer — acting without an
+        Anthropic-provisioned account or service account.
+
+        - `type: optional "federated_actor"`
+
+          default: federated_actor
+
+        - `provider: Aws or Azure or Gcp or Oidc`
+
+          - `Aws object`
+
+            Asserting party: the AWS account the organization is bound to.
+
+            - `type: optional "aws"`
+
+              default: aws
+
+            - `account_id: string`
+
+            - `signed_principal: string`
+
+              The AWS-signed ARN of the IAM principal that requested the token.
+
+          - `Azure object`
+
+            Asserting party: the Azure subscription the organization is bound to.
+
+            - `type: optional "azure"`
+
+              default: azure
+
+            - `subscription_id: string`
+
+          - `Gcp object`
+
+            Asserting party: the GCP project the organization is bound to.
+
+            - `type: optional "gcp"`
+
+              default: gcp
+
+            - `project_number: string`
+
+          - `Oidc object`
+
+            Asserting party: a customer-registered OIDC federation issuer.
+
+            - `type: optional "oidc"`
+
+              default: oidc
+
+            - `issuer: optional string or null`
+
+              The federation issuer's URL. Null when the presented credential failed verification.
+
+        - `ip_address: optional string or null`
+
+        - `subject: optional string or null`
+
+          The provider's verified identifier for the caller; its form depends on the provider.
+
+        - `user_agent: optional string or null`
+
+      - `AttestedDeviceActor object`
+
+        An attested mobile device authenticated via Apple App Attest.
+
+        - `type: optional "attested_device_actor"`
+
+          default: attested_device_actor
+
+        - `external_client_id: string`
+
+        - `kid_hash: string`
+
+        - `ip_address: optional string or null`
+
+        - `user_agent: optional string or null`
+
+    - `credential_id: string`
+
+      Identifier of the removed credential, e.g. "sucr_...".
 
     - `id: optional string`
 

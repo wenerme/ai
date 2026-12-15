@@ -9386,6 +9386,75 @@ Used to improve our products
 </tbody>
 </table>
 
+## Lyria 4 {#lyria-4}
+
+*[`lyria-4`](/docs/models/lyria-4)*
+
+[Try in AI Studio](https://ai.studio/lyria4)
+
+Google's music generation and editing model for 48 kHz stereo songs up to 5
+minutes, instrumental audio references, and iterative song and stem editing.
+
+<table>
+<thead>
+<tr>
+<th>
+
+Feature
+
+</th>
+<th>
+
+Free Tier
+
+</th>
+<th>
+
+Paid Tier, per request in USD
+
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
+
+Lyria 4 (Full Song)
+
+</th>
+<th>
+
+Not available
+
+</th>
+<th>
+
+$0.10 per song*
+
+</th>
+</tr>
+<tr>
+<td>
+
+Used to improve our products
+
+</td>
+<td>
+
+Not available
+
+</td>
+<td>
+
+[No](/docs/terms)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+* Billed per request, including each editing turn. Blocked requests aren't billed. See [Pricing and billing](/docs/music-generation#billing).
+
 ## Lyria 3.5 {#lyria-3-5}
 
 *[`lyria-3.5`](/docs/models/lyria-3.5)*

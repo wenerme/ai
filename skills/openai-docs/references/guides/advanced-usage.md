@@ -27,9 +27,8 @@ Language models read and write text in chunks called tokens. In English, a token
 
 As a rough rule of thumb, 1 token is approximately 4 characters or 0.75 words for English text.
 
-Check out our 
-  [tokenizer tool](https://platform.openai.com/tokenizer) 
-  to test specific strings and see how they are translated into tokens.
+Check out our [tokenizer tool](https://developers.openai.com/api/docs/tokenizer.md) to test
+  specific strings and see how they are translated into tokens.
 
 For example, the string `"ChatGPT is great!"` is encoded into six tokens: `["Chat", "G", "PT", " is", " great", "!"]`.
 
@@ -563,7 +562,7 @@ import OpenAI from "openai";
 const client = new OpenAI();
 
 const response = await client.chat.completions.create({
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   messages: [
     { role: "user", content: "Translate this sentence into plain English." },
   ],
@@ -581,7 +580,7 @@ from openai import OpenAI
 client = OpenAI()
 
 response = client.chat.completions.create(
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     messages=[
         {"role": "user", "content": "Translate this sentence into plain English."}
     ],
@@ -604,7 +603,7 @@ import (
 func main() {
 	client := openai.NewClient()
 	response, err := client.Chat.Completions.New(context.Background(), openai.ChatCompletionNewParams{
-		Model:    "gpt-6.2-astra",
+		Model:    "gpt-6.3-astra",
 		Messages: []openai.ChatCompletionMessageParamUnion{openai.UserMessage("Translate this sentence into plain English.")},
 	})
 	if err != nil {
@@ -621,7 +620,7 @@ import com.openai.models.chat.completions.ChatCompletionCreateParams;
 
 ChatCompletionCreateParams params =
     ChatCompletionCreateParams.builder()
-        .model("gpt-6.2-astra")
+        .model("gpt-6.3-astra")
         .addUserMessage("Translate this sentence into plain English.")
         .build();
 
@@ -636,7 +635,7 @@ require "openai"
 
 client = OpenAI::Client.new
 response = client.chat.completions.create(
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   messages: [
     {
       role: :user,

@@ -66,7 +66,6 @@ the Interactions API and `generateContent` unless specified otherwise:
 | [MCP Servers Tool](/docs/function-calling#mcp) | supported | supported |
 | **Realtime APIs** |  |  |
 | [Live API (WebSockets)](/docs/live-api) |  | supported |
-| [Live Music API](/docs/realtime-music-generation) ([Deprecated](/docs/deprecations#lyria-preview-models), shuts down on December 15, 2026) |  | supported |
 | [Ephemeral Tokens (Live API)](/docs/live-api/ephemeral-tokens) |  | supported |
 | **Platform APIs** |  |  |
 | [Models API](/docs/models) | supported | supported |

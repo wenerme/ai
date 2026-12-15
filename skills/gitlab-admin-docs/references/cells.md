@@ -96,6 +96,21 @@ The cells related configuration in `config/gitlab.yml` is in this format:
 | `cell.topology_service_client.tls.enabled`      | `true`                                                | When `true`, enables mTLS for communication with the topology service. This requires the `cell.topology_service_client.tls.secret` to be properly configured. If set to `false`, the connection will be made without TLS encryption.                                                                                           |
 | `cell.topology_service_client.tls.secret`       | `nil`                                                 | [Kubernetes TLS Secret](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_create/kubectl_create_secret_tls/) name that contains the mTLS credentials. Required when TLS is enabled. The secret must include `tls.crt` and `tls.key` keys. If not explicitly set, defaults to `<release.name>-topology-tls`. This secret **must be created manually**; the Helm chart does not create it automatically.                |
 
+## Increase the sequence range of a cell
+
+To move sequences to the next sequence range of the cell, run:
+
+```shell
+gitlab-rake "gitlab:db:increase_sequences_range[issues_id_seq merge_requests_id_seq]"
+```
+
+The task moves every named sequence that has a next range, so name only the sequences that need one.
+If a sequence has no next range and less than half of its range left,
+the task first requests a new range from the Topology Service.
+If the request fails, the task stops before it changes any sequence, and you can run it again.
+For cells with ranges in the Topology Service configuration, such as the legacy cell,
+add the range to that configuration instead.
+
 ## Related configuration
 
 For information on how to configure other components of the cells architecture, see:

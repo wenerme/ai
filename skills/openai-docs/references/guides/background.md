@@ -33,8 +33,9 @@ eligible request, including follow-ups. In this example, both requests qualify f
 
 ## Start a background request
 
-Set `background` to `true` and save the response ID returned by the API. Use a
-webhook to learn when the request finishes and retrieve the response by ID.
+Set `background` to `true` and save the response's `id` before your program
+exits. The SDK examples print only the initial status. Use a webhook to learn
+when the request finishes.
 This example uses the default completion window (`soonest`).
 
 Generate a response in the background
@@ -256,10 +257,12 @@ Then append the new `function_call_output` item.
 
 ## Polling background responses
 
-As an alternative to webhooks, use the response ID to check the request's status
-with the [retrieve endpoint](https://developers.openai.com/api/reference/resources/responses/methods/retrieve). Keep polling
-while the status is `queued` or `in_progress`. When the status changes to a
-terminal state, stop polling.
+Each SDK example below starts a new request. To poll an existing response,
+replace the create call with a [retrieve call](https://developers.openai.com/api/reference/resources/responses/methods/retrieve)
+using the ID you saved. In cURL, replace `resp_123` with that ID.
+
+Keep polling while `status` is `queued` or `in_progress`. Check for `completed`
+before treating the output as final.
 
 Retrieve a response executing in the background
 

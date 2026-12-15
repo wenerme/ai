@@ -921,6 +921,8 @@ Audit event types belong to the following product categories.
 | Type name | Event triggered when | Saved to database | Introduced in | Scope |
 |:----------|:---------------------|:------------------|:--------------|:------|
 | [`project_service_desk_enabled_updated`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279615) | The setting that controls Service Desk for a project is updated | Yes | GitLab [19.7](https://gitlab.com/gitlab-org/gitlab/-/work_items/645644) | Project |
+| [`service_desk_add_external_participants_from_cc_updated`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279624) | The Service Desk setting to add external participants from Cc is updated | Yes | GitLab [19.7](https://gitlab.com/gitlab-org/gitlab/-/work_items/645645) | Project |
+| [`service_desk_outgoing_name_updated`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279624) | The Service Desk outgoing name is updated | Yes | GitLab [19.7](https://gitlab.com/gitlab-org/gitlab/-/work_items/645645) | Project |
 | [`ticket_closed_by_project_bot`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/226641) | A Service Desk ticket is closed using a project access token | Yes | GitLab [18.10](https://gitlab.com/gitlab-org/gitlab/-/issues/592448) | Project |
 | [`ticket_created_by_project_bot`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/226641) | A Service Desk ticket is created using a project access token | Yes | GitLab [18.10](https://gitlab.com/gitlab-org/gitlab/-/issues/592448) | Project |
 | [`ticket_reopened_by_project_bot`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/226641) | A Service Desk ticket is reopened using a project access token | Yes | GitLab [18.10](https://gitlab.com/gitlab-org/gitlab/-/issues/592448) | Project |

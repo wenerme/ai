@@ -301,7 +301,7 @@ The following content appears twice: first for the Cloudflare CLI (`cf`), then f
 
 Cloudflare CLI
 
-Use `envOverrides` with `bindings.worker()` when you want to control the behavior of a binding. It routes the binding to a test Worker running inside the test server. For example, a test Worker can replace the Browser Rendering binding and return a known screenshot without starting a browser.
+Use `envOverrides` with `bindings.worker()` when you want to control the behavior of a binding. It routes the binding to a test Worker running inside the test server. For example, a test Worker can replace the Browser Run binding and return a known screenshot without starting a browser.
 
 The test Worker can also expose JSRPC methods that configure its behavior. Use `worker.getExport()` to access the default export from your test. The test Worker in this example is a project of its own, so build it with `cf build` too.
 
@@ -315,7 +315,7 @@ const server = createTestServer({
 			projectDir: "./workers/web",
 			envOverrides: { BROWSER: bindings.worker({ worker: "mock-browser" }) },
 		},
-		// The test Worker (mock-browser) that replaces the Browser Rendering binding
+		// The test Worker (mock-browser) that replaces the Browser Run binding
 		{ projectDir: "./workers/mock-browser" },
 	],
 });
@@ -340,7 +340,7 @@ const server = createTestServer({
 			projectDir: "./workers/web",
 			envOverrides: { BROWSER: bindings.worker({ worker: "mock-browser" }) },
 		},
-		// The test Worker (mock-browser) that replaces the Browser Rendering binding
+		// The test Worker (mock-browser) that replaces the Browser Run binding
 		{ projectDir: "./workers/mock-browser" },
 	],
 });
@@ -431,7 +431,7 @@ const server = createTestServer({
 
 Wrangler
 
-Use `bindingOverrides` when you want to control the behavior of a binding. It routes the binding to a test Worker running inside the harness. For example, a test Worker can replace the Browser Rendering binding and return a known screenshot without starting a browser.
+Use `bindingOverrides` when you want to control the behavior of a binding. It routes the binding to a test Worker running inside the harness. For example, a test Worker can replace the Browser Run binding and return a known screenshot without starting a browser.
 
 The test Worker can also expose JSRPC methods that configure its behavior. Use `worker.getExport()` to access the default export from your test.
 
@@ -442,7 +442,7 @@ const server = createTestHarness({
 			configPath: "./workers/web/wrangler.jsonc",
 			bindingOverrides: { BROWSER: "mock-browser" },
 		},
-		// The test Worker (mock-browser) that replaces the Browser Rendering binding
+		// The test Worker (mock-browser) that replaces the Browser Run binding
 		{ configPath: "./workers/mock-browser/wrangler.jsonc" },
 	],
 });
@@ -464,7 +464,7 @@ const server = createTestHarness({
 			configPath: "./workers/web/wrangler.jsonc",
 			bindingOverrides: { BROWSER: "mock-browser" },
 		},
-		// The test Worker (mock-browser) that replaces the Browser Rendering binding
+		// The test Worker (mock-browser) that replaces the Browser Run binding
 		{ configPath: "./workers/mock-browser/wrangler.jsonc" },
 	],
 });
@@ -490,5 +490,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/testing/test-server/prepare-test-state/#page","headline":"Prepare test state","description":"Seed local storage and replace dependencies in test server tests.","url":"https://developers.cloudflare.com/workers/testing/test-server/prepare-test-state/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/testing/test-server/prepare-test-state/og.png?v=8c075738cb08b42c","dateModified":"2026-12-02","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/workers/testing/test-server/prepare-test-state/#page","headline":"Prepare test state","description":"Seed local storage and replace dependencies in test server tests.","url":"https://developers.cloudflare.com/workers/testing/test-server/prepare-test-state/","inLanguage":"en","image":"https://developers.cloudflare.com/workers/testing/test-server/prepare-test-state/og.png?v=8c075738cb08b42c","dateModified":"2026-12-15","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

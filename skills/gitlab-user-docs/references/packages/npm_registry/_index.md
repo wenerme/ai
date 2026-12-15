@@ -35,8 +35,8 @@ Do not use authentication methods other than the methods documented here. Undocu
 
 Create or edit the `.npmrc` file in the same directory as your `package.json`. Include the following lines in the `.npmrc` file:
 
-```shell
-  //<domain_name>/api/v4/projects/<project_id>/packages/npm/:_authToken="${NPM_TOKEN}"
+```ini
+//<domain_name>/api/v4/projects/<project_id>/packages/npm/:_authToken="${NPM_TOKEN}"
 ```
 
 > [!warning]
@@ -47,7 +47,7 @@ For example:
 
 ### For an instance
 
-```shell
+```ini
 //<domain_name>/api/v4/packages/npm/:_authToken="${NPM_TOKEN}"
 ```
 
@@ -55,7 +55,7 @@ Replace `<domain_name>` with your domain name. For example, `gitlab.com`.
 
 ### For a group
 
-```shell
+```ini
 //<domain_name>/api/v4/groups/<group_id>/-/packages/npm/:_authToken="${NPM_TOKEN}"
 ```
 
@@ -66,7 +66,7 @@ Make sure to replace:
 
 ### For a project
 
-```shell
+```ini
 //<domain_name>/api/v4/projects/<project_id>/packages/npm/:_authToken="${NPM_TOKEN}"
 ```
 
@@ -153,7 +153,7 @@ Before configuring the registry URL, it's important to understand the scope of d
 
 When publishing packages, use the project endpoint:
 
-```shell
+```plaintext
 https://gitlab.example.com/api/v4/projects/<project_id>/packages/npm/
 ```
 
@@ -181,7 +181,7 @@ npm config set @scope:registry=https://gitlab.example.com/api/v4/projects/<proje
 
 Add a `publishConfig` section to your `package.json`:
 
-```shell
+```json
 {
   "publishConfig": {
     "@scope:registry": "https://gitlab.example.com/api/v4/projects/<project_id>/packages/npm/"
@@ -202,19 +202,19 @@ Create or edit the `.npmrc` file in your project root. Use the appropriate URL b
 
 - For a project:
 
-  ```shell
+  ```ini
   @scope:registry=https://gitlab.example.com/api/v4/projects/<project_id>/packages/npm/
   ```
 
 - For a group:
 
-  ```shell
+  ```ini
   @scope:registry=https://gitlab.example.com/api/v4/groups/<group_id>/-/packages/npm/
   ```
 
 - For an instance:
 
-  ```shell
+  ```ini
   @scope:registry=https://gitlab.example.com/api/v4/packages/npm/
   ```
 
@@ -279,7 +279,7 @@ For more information, see [Scoped packages](https://docs.npmjs.com/cli/v11/using
 
 Make sure that the name of your package in the `package.json` file matches this convention:
 
-```shell
+```json
 "name": "@my-org/package-name"
 ```
 
@@ -351,7 +351,7 @@ Prerequisites:
 1. Set the registry:
 
    ```shell
-   npm config set @scope:registry https://<domain_name>.com/api/v4/packages/npm/
+   npm config set @scope:registry=https://<domain_name>/api/v4/packages/npm/
    ```
 
    - Replace `@scope` with the top-level group of the project you're installing the package from.
@@ -505,7 +505,7 @@ You can route package requests to organizations and users outside of GitLab.
 To do this, add lines to your `.npmrc` file. Replace `@my-other-org` with the namespace or group that owns your project's repository,
 and use your organization's URL. The name is case-sensitive and must match the name of your group or namespace exactly.
 
-```shell
+```ini
 @scope:registry=https://my_domain_name.com/api/v4/packages/npm/
 @my-other-org:registry=https://my_domain_name.example.com/api/v4/packages/npm/
 ```
@@ -718,7 +718,7 @@ should look like:
 
 And the `.npmrc` file should look like:
 
-```shell
+```ini
 @scope:registry=https://your_domain_name/api/v4/projects/your_project_id/packages/npm/
 //your_domain_name/api/v4/projects/your_project_id/packages/npm/:_authToken="${NPM_TOKEN}"
 ```

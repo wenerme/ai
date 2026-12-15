@@ -25,6 +25,8 @@ Cloudflare may crawl or make HTTP requests to your site to make sure its protect
 
 Cloudflare will crawl your site when you have specific products enabled:
 
+- [**Agent Readiness Diagnostics**](https://developers.cloudflare.com/agent-readiness/features/diagnostics/)
+  - *User-Agent*: `Mozilla/5.0 (compatible; Cloudflare-AgentReadiness/1.0)`
 - [**Always Online**](https://developers.cloudflare.com/cache/how-to/always-online/)
   - *User-Agent*: `Mozilla/5.0 (compatible; CloudFlare-AlwaysOnline/1.0; +http://www.cloudflare.com/always-online)`
 - [**Health checks**](https://developers.cloudflare.com/health-checks/)

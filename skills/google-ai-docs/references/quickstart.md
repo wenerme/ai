@@ -1290,7 +1290,7 @@ learn about aspect ratios, image editing, and references.
 
 [Speech generation](/docs/speech-generation) — Generate expressive, multi-speaker speech with Gemini 3.1 Flash TTS.
 
-[Music generation](/docs/music-generation) — Create clips and full-length songs with Lyria 3.5.
+[Music generation](/docs/music-generation) — Create and edit full-length songs with Lyria 4.
 
 ## 7. Use structured output {#7-use-structured-output}
 

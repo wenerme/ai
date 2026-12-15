@@ -162,7 +162,7 @@ For example, at an input rate of $2 per million tokens, 1,000 uncached input tok
 
 **One useful framework for thinking about reducing costs is to consider costs as a function of the number of tokens and the cost per token.** You can approach cost reduction in two ways using this framework. First, you could work to reduce the cost per token by switching to smaller models for some tasks in order to reduce costs. Alternatively, you could try to reduce the number of tokens required. You could do this in a few ways, such as by using shorter prompts, [fine-tuning](https://developers.openai.com/api/docs/guides/model-optimization.md) models, or caching common user queries so that they don't need to be processed repeatedly.
 
-You can experiment with our interactive [tokenizer tool](https://platform.openai.com/tokenizer) to help you estimate costs. The API and playground also returns token counts as part of the response. Once you’ve got things working with our most capable model, you can see if the other models can produce the same results with lower latency and costs. Learn more in our [token usage help article](https://help.openai.com/en/articles/6614209-how-do-i-check-my-token-usage).
+You can experiment with our interactive [tokenizer tool](https://developers.openai.com/api/docs/tokenizer.md) to help you estimate costs. The API and playground also returns token counts as part of the response. Once you’ve got things working with our most capable model, you can see if the other models can produce the same results with lower latency and costs. Learn more in our [token usage help article](https://help.openai.com/en/articles/6614209-how-do-i-check-my-token-usage).
 
 ## MLOps strategy
 

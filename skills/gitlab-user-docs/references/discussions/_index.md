@@ -66,8 +66,10 @@ You can disable notifications and mentions in [group settings](../group/manage.m
 
 ### Mention a group in an issue or merge request
 
-When you mention a group in a comment, every member of the group gets a to-do item
-added to their to-do list.
+- Popover for group mentions [introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/431173) in GitLab 19.8.
+
+When you mention a group in a comment, GitLab creates a to-do item
+for every direct member of the group.
 
 1. In the top bar, select **Search or go to** and find your project.
 1. Go to your merge request or issue:
@@ -77,7 +79,20 @@ added to their to-do list.
    For example, `@alex`, `@alex-team`, or `@alex-team/marketing`.
 1. Select **Comment**.
 
-GitLab creates a to-do item for all the group and subgroup members.
+GitLab does not create a to-do item for members inherited from a parent group,
+or for members of the group's subgroups.
+
+To see the direct members of a group, hover over the mention in a saved comment or description.
+In the plain text editor, you can also select
+and hover over the mention before you comment.
+The popover shows avatars of up to six direct members, and a link to the full
+list of direct members.
+The link shows the number of direct members, which does not include pending invitations.
+If a group has more than 1,000 direct members, the link shows **1,000+**.
+If [mentions are disabled](../group/manage.md#disable-group-mentions) for the group,
+the popover says so, and the mention does not create to-do items.
+You must be signed in to see the popover.
+If you cannot view the members of the group, the popover shows no members.
 
 For more information, see [mention subgroups](../group/subgroups/_index.md#mention-subgroups).
 

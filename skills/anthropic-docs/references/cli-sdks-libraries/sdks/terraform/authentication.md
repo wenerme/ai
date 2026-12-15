@@ -141,7 +141,7 @@ The default block’s Managed Agents resources go in the workspace its credentia
 
 To manage [Managed Agents resources](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform/behavior#managed-agents-resources) in a workspace that Terraform creates, use two configurations. One `terraform apply` can’t both create the workspace and manage those resources, because the provider authenticates before it plans, and the credential determines the workspace. The first configuration creates the workspace and a federation rule for it, as [Example: a team’s workspace and CI identity](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform/authentication#example-a-teams-workspace-and-ci-identity) does. The second runs with a credential for that workspace.
 
-Set `workspace_id` in the second configuration’s provider block, so that the provider stops if the credential acts in another workspace.
+Set `workspace_id` in the second configuration’s provider block, so that the provider stops if the credential acts in another workspace. For a personal or service account key scoped to the organization, `workspace_id` determines the workspace instead of the credential.
 
 ## Multiple identities
 

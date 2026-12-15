@@ -349,6 +349,36 @@ List Memory Versions
 
         maxLength: 128
 
+    - `BetaManagedAgentsIAMUserActor object`
+
+      An IAM user.
+
+      - `type: "iam_user_actor"`
+
+      - `arn: string`
+
+        The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+        maxLength: 768
+
+      - `iam_user_id: string`
+
+        The IAM user's unique ID.
+
+        maxLength: 128
+
+    - `BetaManagedAgentsRootUserActor object`
+
+      The root user of an AWS account.
+
+      - `type: "root_user_actor"`
+
+      - `arn: string`
+
+        The root user's ARN.
+
+        maxLength: 768
+
   - `memory_id: string`
 
     The ID of the memory that this version belongs to (`mem_...`). It stays valid as a filter after the memory is deleted.
@@ -398,6 +428,14 @@ List Memory Versions
     - `BetaManagedAgentsRoleActor object`
 
       An IAM role.
+
+    - `BetaManagedAgentsIAMUserActor object`
+
+      An IAM user.
+
+    - `BetaManagedAgentsRootUserActor object`
+
+      The root user of an AWS account.
 
 - `next_page: string or null`
 
@@ -738,6 +776,36 @@ Retrieve a Memory Version
 
         maxLength: 128
 
+    - `BetaManagedAgentsIAMUserActor object`
+
+      An IAM user.
+
+      - `type: "iam_user_actor"`
+
+      - `arn: string`
+
+        The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+        maxLength: 768
+
+      - `iam_user_id: string`
+
+        The IAM user's unique ID.
+
+        maxLength: 128
+
+    - `BetaManagedAgentsRootUserActor object`
+
+      The root user of an AWS account.
+
+      - `type: "root_user_actor"`
+
+      - `arn: string`
+
+        The root user's ARN.
+
+        maxLength: 768
+
   - `memory_id: string`
 
     The ID of the memory that this version belongs to (`mem_...`). It stays valid as a filter after the memory is deleted.
@@ -787,6 +855,14 @@ Retrieve a Memory Version
     - `BetaManagedAgentsRoleActor object`
 
       An IAM role.
+
+    - `BetaManagedAgentsIAMUserActor object`
+
+      An IAM user.
+
+    - `BetaManagedAgentsRootUserActor object`
+
+      The root user of an AWS account.
 
 ### Example
 
@@ -1100,6 +1176,36 @@ Redact a Memory Version
 
         maxLength: 128
 
+    - `BetaManagedAgentsIAMUserActor object`
+
+      An IAM user.
+
+      - `type: "iam_user_actor"`
+
+      - `arn: string`
+
+        The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+        maxLength: 768
+
+      - `iam_user_id: string`
+
+        The IAM user's unique ID.
+
+        maxLength: 128
+
+    - `BetaManagedAgentsRootUserActor object`
+
+      The root user of an AWS account.
+
+      - `type: "root_user_actor"`
+
+      - `arn: string`
+
+        The root user's ARN.
+
+        maxLength: 768
+
   - `memory_id: string`
 
     The ID of the memory that this version belongs to (`mem_...`). It stays valid as a filter after the memory is deleted.
@@ -1150,6 +1256,14 @@ Redact a Memory Version
 
       An IAM role.
 
+    - `BetaManagedAgentsIAMUserActor object`
+
+      An IAM user.
+
+    - `BetaManagedAgentsRootUserActor object`
+
+      The root user of an AWS account.
+
 ### Example
 
 ```bash
@@ -1191,7 +1305,7 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/memory_stores/$MEMOR
 
 ### Beta Managed Agents Bedrock Memory Actor
 
-- `BetaManagedAgentsBedrockMemoryActor = BetaManagedAgentsBedrockSessionActor or BetaManagedAgentsPersonActor or BetaManagedAgentsRoleActor`
+- `BetaManagedAgentsBedrockMemoryActor = BetaManagedAgentsBedrockSessionActor or BetaManagedAgentsPersonActor or BetaManagedAgentsRoleActor or 2 more`
 
   Who wrote a memory version. A write through a memory tool is a `session_actor`. A write through the API is the caller, with the fields `created_by` has on a memory store. Treat a `type` you don't know as an unknown writer.
 
@@ -1252,6 +1366,36 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/memory_stores/$MEMOR
       The IAM role's unique ID.
 
       maxLength: 128
+
+  - `BetaManagedAgentsIAMUserActor object`
+
+    An IAM user.
+
+    - `type: "iam_user_actor"`
+
+    - `arn: string`
+
+      The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+      maxLength: 768
+
+    - `iam_user_id: string`
+
+      The IAM user's unique ID.
+
+      maxLength: 128
+
+  - `BetaManagedAgentsRootUserActor object`
+
+    The root user of an AWS account.
+
+    - `type: "root_user_actor"`
+
+    - `arn: string`
+
+      The root user's ARN.
+
+      maxLength: 768
 
 ### Beta Managed Agents Bedrock Memory Version
 
@@ -1351,6 +1495,36 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/memory_stores/$MEMOR
 
         maxLength: 128
 
+    - `BetaManagedAgentsIAMUserActor object`
+
+      An IAM user.
+
+      - `type: "iam_user_actor"`
+
+      - `arn: string`
+
+        The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+        maxLength: 768
+
+      - `iam_user_id: string`
+
+        The IAM user's unique ID.
+
+        maxLength: 128
+
+    - `BetaManagedAgentsRootUserActor object`
+
+      The root user of an AWS account.
+
+      - `type: "root_user_actor"`
+
+      - `arn: string`
+
+        The root user's ARN.
+
+        maxLength: 768
+
   - `memory_id: string`
 
     The ID of the memory that this version belongs to (`mem_...`). It stays valid as a filter after the memory is deleted.
@@ -1400,6 +1574,14 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/memory_stores/$MEMOR
     - `BetaManagedAgentsRoleActor object`
 
       An IAM role.
+
+    - `BetaManagedAgentsIAMUserActor object`
+
+      An IAM user.
+
+    - `BetaManagedAgentsRootUserActor object`
+
+      The root user of an AWS account.
 
 ### Beta Managed Agents Bedrock Session Actor
 

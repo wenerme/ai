@@ -40,6 +40,7 @@ For more information about compliance controls, see [Compliance frameworks](../c
 ### Violations from AI agent actions
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/278624) in GitLab 19.7 [with a feature flag](../../../administration/feature_flags/_index.md) named `ai_compliance_violation_detection`. Disabled by default.
+- Detection in Claude Code sessions that the GitLab CLI syncs [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279941) in GitLab 19.8.
 
 > [!flag]
 > The availability of this feature is controlled by a feature flag.
@@ -47,12 +48,29 @@ For more information about compliance controls, see [Compliance frameworks](../c
 > This feature is available for testing, but not ready for production use.
 
 GitLab detects violations from the actions of
-[GitLab Duo Agent Platform](../../duo_agent_platform/_index.md) agents.
+[GitLab Duo Agent Platform](../../duo_agent_platform/_index.md) agents, and of
+Claude Code sessions that the
+[GitLab CLI](../../ai-governance/ai-audit-events.md#session-events-for-external-agents-connected-with-the-gitlab-cli)
+syncs into a project.
 When an agent runs a Delete-category tool without an approval prompt, because a tool rule
 pre-approved it, and a framework applied to the project includes the
 `delete_tools_require_approval` control, GitLab records a violation for that tool call.
 Calls approved by a person, a session approval, auto mode, or a PreToolUse hook, and calls
 with no recorded approval, do not raise a violation.
+
+For a Claude Code session, GitLab relies on the approval that Claude Code recorded
+on the user's computer, which GitLab cannot verify.
+
+Claude Code runs every shell command through its Bash tool, so for a Bash call GitLab checks
+the command itself. When GitLab receives the call, it checks whether the command deletes
+something, such as `rm`, `git push --force`, `git reset --hard`, `kubectl delete`, or
+`terraform destroy`.
+A Bash call that a permission rule in the Claude Code settings allowed, and whose command
+deletes something, raises a violation, whether or not the command succeeded.
+Claude Code records the rule only when the rule allows the whole Bash tool, such as `Bash`,
+or the exact command, such as `Bash(git push --force)`.
+GitLab does not expand variables, aliases, or command substitutions, so it might not detect
+every command that deletes something.
 
 A violation is based on how the tool call was approved when it ran.
 Later changes to the [tool governance](../../ai-governance/tool-governance.md) rules
@@ -67,8 +85,16 @@ is turned on for the project.
 
 GitLab does not detect violations for:
 
-- Tool calls that external agents make through the GitLab MCP server or the GitLab CLI.
+- Tool calls made through the GitLab MCP server, because the server records no approval.
 - Agent sessions that do not run in a project.
+- Calls that the GitLab CLI syncs from agents other than Claude Code, because only Claude Code
+  records how each call was approved.
+- Calls to Claude Code tools other than Bash, such as MCP tools, that the GitLab CLI syncs.
+- Bash calls that Claude Code allowed with a prefix rule, such as `Bash(git:*)`,
+  or with a separate rule for each command in a compound command, such as `rm -rf build && ls`.
+  Claude Code records no rule for these calls.
+- Bash calls whose arguments the GitLab CLI does not send, because they are over 8 KB as JSON,
+  and Bash calls with a command over 8 KB.
 
 In the report, the  column shows
  and the agent session.

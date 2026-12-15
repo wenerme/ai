@@ -93,7 +93,7 @@ For Claude Code, the Agent SDK, or Cowork, see [Claude Code monitoring](https://
 
 ## Send traces to a partner platform
 
-Send traces to any observability platform that accepts OTLP, including these partners:
+Send traces to any platform that accepts the OpenTelemetry Protocol (OTLP), including these partners:
 
 <CardGroup cols={3}>
   <Card title="Arize AI" image="https://platform.claude.com/docs/images/partner-logos/arize.svg" imageDark="https://platform.claude.com/docs/images/partner-logos/arize-dark.svg" imageOffsetLeft={2} href="https://arize.com/docs/ax/integrations/platforms/claude-managed-agents/claude-managed-agents-tracing">
@@ -104,7 +104,7 @@ Send traces to any observability platform that accepts OTLP, including these par
     Active observability platform for agents.
   </Card>
 
-  <Card title="Databricks" image="https://platform.claude.com/docs/images/partner-logos/databricks.svg" imageDark="https://platform.claude.com/docs/images/partner-logos/databricks-dark.svg" imageHeight={26} imageOffsetLeft={1} href="https://docs.databricks.com/aws/en/ai-gateway/unified-trace-table">
+  <Card title="Databricks" image="https://platform.claude.com/docs/images/partner-logos/databricks.svg" imageDark="https://platform.claude.com/docs/images/partner-logos/databricks-dark.svg" imageHeight={26} imageOffsetLeft={1} href="https://docs.databricks.com/aws/en/ai-gateway/trace-claude-requests">
     Unified AI control plane for observability and evaluation.
   </Card>
 

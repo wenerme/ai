@@ -5,7 +5,7 @@ description: "Browse NanoGPT model IDs, capabilities, context windows, and prici
 
 # [NanoGPT logo]NanoGPT
 
-Access 601 NanoGPT models through Mastra's model router. Authentication is handled automatically using the `NANO_GPT_API_KEY` environment variable.
+Access 607 NanoGPT models through Mastra's model router. Authentication is handled automatically using the `NANO_GPT_API_KEY` environment variable.
 
 Learn more in the [NanoGPT documentation](https://docs.nano-gpt.com).
 
@@ -1324,6 +1324,30 @@ for await (const chunk of stream.textStream) {
     "outputCost": 1.25
   },
   {
+    "model": "nano-gpt/deepseek/deepseek-v4.1-flash-1214-uncensored",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 256000,
+    "inputCost": 0.15,
+    "outputCost": 0.6
+  },
+  {
+    "model": "nano-gpt/deepseek/deepseek-v4.1-flash-1214-uncensored:thinking",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 256000,
+    "inputCost": 0.15,
+    "outputCost": 0.6
+  },
+  {
     "model": "nano-gpt/deepseek/deepseek-v4.1-flash-1214:thinking",
     "imageInput": true,
     "audioInput": false,
@@ -1344,8 +1368,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 262144,
     "maxOutput": 128000,
-    "inputCost": 0.297,
-    "outputCost": 1.045
+    "inputCost": 0.22,
+    "outputCost": 0.836
   },
   {
     "model": "nano-gpt/deepseek/deepseek-v4.1-flash-uncensored",
@@ -2352,8 +2376,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 262144,
     "maxOutput": 131072,
-    "inputCost": 0.0765,
-    "outputCost": 0.2295
+    "inputCost": 0.07,
+    "outputCost": 0.24
   },
   {
     "model": "nano-gpt/google/gemma-4-31b-it",
@@ -2836,16 +2860,28 @@ for await (const chunk of stream.textStream) {
     "outputCost": 3
   },
   {
-    "model": "nano-gpt/lyber/deepseek-v4.1-flash-1017-abliterated",
+    "model": "nano-gpt/lyber/deepseek-v4.1-flash-1214-abliterated",
     "imageInput": true,
     "audioInput": false,
     "videoInput": false,
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1048576,
-    "maxOutput": 126976,
-    "inputCost": 0.29,
-    "outputCost": 0.99
+    "maxOutput": 262144,
+    "inputCost": 0.3,
+    "outputCost": 1.2
+  },
+  {
+    "model": "nano-gpt/lyber/deepseek-v4.1-flash-1214-abliterated:thinking",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 262144,
+    "inputCost": 0.3,
+    "outputCost": 1.2
   },
   {
     "model": "nano-gpt/lyber/ergo-abliterated",
@@ -3856,6 +3892,18 @@ for await (const chunk of stream.textStream) {
     "outputCost": 0.5
   },
   {
+    "model": "nano-gpt/obliteratus/kimi-k3.1-pro-obliterated",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1000000,
+    "maxOutput": 131072,
+    "inputCost": 2,
+    "outputCost": 10
+  },
+  {
     "model": "nano-gpt/openai/gpt-4.1",
     "imageInput": true,
     "audioInput": false,
@@ -4456,6 +4504,30 @@ for await (const chunk of stream.textStream) {
     "outputCost": 60
   },
   {
+    "model": "nano-gpt/openuncensored/deepseek-v4.1-flash-1214-uncensored",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 131072,
+    "inputCost": 0.12,
+    "outputCost": 0.45
+  },
+  {
+    "model": "nano-gpt/openuncensored/deepseek-v4.1-flash-1214-uncensored:thinking",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 131072,
+    "inputCost": 0.12,
+    "outputCost": 0.45
+  },
+  {
     "model": "nano-gpt/orca/orcacyber-ergo-1.0",
     "imageInput": false,
     "audioInput": false,
@@ -4766,30 +4838,6 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 60000,
     "inputCost": 0.15,
     "outputCost": 1
-  },
-  {
-    "model": "nano-gpt/pqhaz/DeepSeek-V4.1-Flash-1017-heretic",
-    "imageInput": true,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 512000,
-    "maxOutput": 128000,
-    "inputCost": 0.198,
-    "outputCost": 0.792
-  },
-  {
-    "model": "nano-gpt/pqhaz/DeepSeek-V4.1-Flash-1017-heretic:thinking",
-    "imageInput": true,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 512000,
-    "maxOutput": 128000,
-    "inputCost": 0.198,
-    "outputCost": 0.792
   },
   {
     "model": "nano-gpt/prism-ml/ternary-bonsai-2-27b",
@@ -6048,6 +6096,30 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 65536,
+    "inputCost": 0.35,
+    "outputCost": 1.4
+  },
+  {
+    "model": "nano-gpt/TEE/deepseek-v4.1-flash-1214",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 393216,
+    "inputCost": 0.35,
+    "outputCost": 1.4
+  },
+  {
+    "model": "nano-gpt/TEE/deepseek-v4.1-flash-1214:thinking",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": false,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1048576,
+    "maxOutput": 393216,
     "inputCost": 0.35,
     "outputCost": 1.4
   },

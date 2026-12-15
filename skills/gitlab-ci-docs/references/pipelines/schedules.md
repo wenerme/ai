@@ -156,6 +156,36 @@ the schedule owner might have been blocked or removed from the project.
 
 Take ownership of the schedule to reactivate it.
 
+### No pipeline appears after a schedule runs
+
+Pipeline schedules create pipelines in the background,
+both at the scheduled time and when you run a schedule manually.
+If GitLab cannot create the pipeline, no pipeline appears on the  page
+and GitLab does not display an error.
+
+To resolve this issue, check for these causes:
+
+- The [`rules`](../yaml/_index.md#rules) for every job exclude scheduled pipelines.
+  Update the `rules` so that at least one job runs when `$CI_PIPELINE_SOURCE` is `schedule`.
+- The [`workflow:rules`](../yaml/_index.md#workflowrules) exclude scheduled pipelines.
+  Update the `workflow:rules` so that the pipeline runs when `$CI_PIPELINE_SOURCE` is `schedule`.
+- The target branch or tag of the schedule does not exist.
+  Edit the schedule and select an existing branch or tag.
+- The target branch or tag of the schedule does not have a CI/CD configuration file.
+  Add the configuration file to the branch or tag,
+  or edit the schedule and select a branch or tag that has one.
+- For scheduled runs, the schedule owner cannot run pipelines on the protected target branch or tag.
+  Update the protection rules to include the owner,
+  or take ownership of the schedule with a user who can run pipelines there.
+
+Other configuration errors do not cause this issue.
+For example, when a job `needs` a job that does not run in scheduled pipelines,
+GitLab creates a failed pipeline that shows the error.
+
+On GitLab Self-Managed, administrators can find the reason in the
+[`application_json.log`](../../administration/logs/_index.md#application_jsonlog) file.
+Search for entries that contain `Failed to create a scheduled pipeline`.
+
 ### Distribute pipeline schedules to prevent system load
 
 To prevent excessive load from too many pipelines starting simultaneously,

@@ -71,7 +71,7 @@ The request body requires `code` (string), a JavaScript function expression. Bro
 
 Looking for more parameters?
 
-Visit the [Browser Run API reference](https://developers.cloudflare.com/api/resources/browser_rendering/subresources/script/methods/create/) for all available parameters, such as selecting the runner with `library` and capping the script run with `timeout`.
+Visit the [Browser Run API reference](https://developers.cloudflare.com/api/browser-run/script/methods/create/) for all available parameters, such as selecting the runner with `library` and capping the script run with `timeout`.
 
 ### Basic usage
 
@@ -133,7 +133,7 @@ This endpoint takes no query parameters. The session keeps the launch options it
 
 Looking for more parameters?
 
-Visit the [Browser Run API reference](https://developers.cloudflare.com/api/resources/browser_rendering/subresources/script/methods/execute/) for all available parameters, such as attaching the run to a specific page with `targetId`.
+Visit the [Browser Run API reference](https://developers.cloudflare.com/api/browser-run/script/methods/execute/) for all available parameters, such as attaching the run to a specific page with `targetId`.
 
 ### Basic usage
 
@@ -531,7 +531,7 @@ Disconnecting, for example with `puppeteer.disconnect()` or by dropping a WebSoc
 
 Requests to the same session and target are not serialized, so overlapping runs on one page can interfere with each other. To run scripts concurrently in one session, give each run its own target:
 
-1. Create another page with the [DevTools Browser Targets Create API](https://developers.cloudflare.com/api/resources/browser_rendering/subresources/devtools/subresources/browser/subresources/targets/methods/create/) ( `PUT /accounts/<accountId>/browser-run/devtools/browser/<sessionId>/json/new`).
+1. Create another page with the [DevTools Browser Targets Create API](https://developers.cloudflare.com/api/browser-run/devtools/browser/targets/methods/create/) ( `PUT /accounts/<accountId>/browser-run/devtools/browser/<sessionId>/json/new`).
 2. Pass the returned target ID as `targetId` to `/script/<sessionId>`.
 
 Pages created this way live in the session's default context, so they persist across runs and can be targeted again later.
@@ -556,5 +556,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/browser-run/script/#page","headline":"Custom scripts","description":"Run your own Playwright, Puppeteer, or Chrome DevTools Protocol (CDP) automation in a Browser Run session with a single API request, using the /script endpoints.","url":"https://developers.cloudflare.com/browser-run/script/","inLanguage":"en","image":"https://developers.cloudflare.com/browser-run/script/og.png?v=448105e9a58f660d","dateModified":"2026-12-14","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/browser-run/script/#page","headline":"Custom scripts","description":"Run your own Playwright, Puppeteer, or Chrome DevTools Protocol (CDP) automation in a Browser Run session with a single API request, using the /script endpoints.","url":"https://developers.cloudflare.com/browser-run/script/","inLanguage":"en","image":"https://developers.cloudflare.com/browser-run/script/og.png?v=448105e9a58f660d","dateModified":"2026-12-15","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

@@ -306,7 +306,7 @@ Results
 ```json
 {
   "object": "vector_store.search_results.page",
-  "search_query": "How many woodchucks are allowed per passenger?",
+  "search_query": ["How many woodchucks are allowed per passenger?"],
   "data": [
     {
       "file_id": "file-12345",
@@ -520,7 +520,9 @@ Complex
 
 ### Ranking
 
-If you find that your file search results are not sufficiently relevant, you can adjust the `ranking_options` to improve the quality of responses. This includes specifying a `ranker`, such as `auto` or `default-2024-08-21`, and setting a `score_threshold` between 0.0 and 1.0. A higher `score_threshold` will limit the results to more relevant chunks, though it may exclude some potentially useful ones. When `ranking_options.hybrid_search` is provided you can also tune `hybrid_search.embedding_weight` (`rrf_embedding_weight`) and `hybrid_search.text_weight` (`rrf_text_weight`) to control how reciprocal rank fusion balances semantic embedding matches vs. sparse keyword matches. Increase the former to emphasize semantic similarity, increase the latter to emphasize textual overlap, and ensure at least one of the weights is greater than zero.
+When you [search a vector store directly](https://developers.openai.com/api/reference/resources/vector_stores/methods/search), use `ranking_options` to control which results you get. Set `score_threshold` between 0 and 1 to exclude results below that score. A higher threshold can exclude useful matches. The `ranker` field defaults to `auto`. Set it to `none` to skip the ranking step.
+
+Direct search doesn't accept `hybrid_search`. To [balance semantic and keyword matches](https://developers.openai.com/api/docs/guides/tools-file-search.md#balancing-semantic-and-keyword-matches), set the weights on the `file_search` tool.
 
 ## Vector stores
 
@@ -2201,7 +2203,7 @@ const textSources = results.data
   .join("\n");
 
 const completion = await client.chat.completions.create({
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   messages: [
     {
       role: "developer",
@@ -2225,7 +2227,7 @@ formatted_results = format_results(results.data)
 "\n".join("\n".join(c.text for c in result.content) for result in results.data)
 
 completion = client.chat.completions.create(
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     messages=[
         {
             "role": "developer",
@@ -2263,7 +2265,7 @@ func main() {
 	}
 
 	completion, err := client.Chat.Completions.New(context.Background(), openai.ChatCompletionNewParams{
-		Model: "gpt-6.2-astra",
+		Model: "gpt-6.3-astra",
 		Messages: []openai.ChatCompletionMessageParamUnion{
 			openai.DeveloperMessage("Produce a concise answer to the query based on the provided sources."),
 			openai.UserMessage(fmt.Sprintf("Sources: %s\n\nQuery: %q", formatResults(results.Data), userQuery)),
@@ -2325,7 +2327,7 @@ var completion =
         .completions()
         .create(
             ChatCompletionCreateParams.builder()
-                .model("gpt-6.2-astra")
+                .model("gpt-6.3-astra")
                 .addDeveloperMessage(
                     "Answer the query concisely using only the provided sources.")
                 .addUserMessage(
@@ -2349,7 +2351,7 @@ sources = (results.data || []).map do |result|
 end.join
 
 completion = client.chat.completions.create(
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   messages: [
     {
       role: :developer,

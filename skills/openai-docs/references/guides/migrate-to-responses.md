@@ -264,8 +264,6 @@ puts(response.output_text)
 
 When you get a response back from the Responses API, the fields differ slightly.
 Instead of a `message`, you receive a typed `response` object with its own `id`.
-Responses are stored by default. Chat completions are stored by default for new accounts.
-To disable storage when using either API, set `store: false`.
 
 The objects you receive back from these APIs will differ slightly. In Chat Completions, you receive an array of
 `choices`, each containing a `message`. In Responses, you receive an array of Items labeled `output`.
@@ -334,7 +332,7 @@ The objects you receive back from these APIs will differ slightly. In Chat Compl
 
 ### Additional differences
 
-- Responses are stored by default. Chat completions are stored by default for new accounts. To disable storage in either API, set `store: false`.
+- The Responses API stores responses by default. In Chat Completions, the default value of `store` depends on [your project's API call logging setting](https://developers.openai.com/api/docs/guides/your-data.md#v1chatcompletions). New organizations start with **Enabled per call**, so Chat Completions uses `false` when you omit `store`.
 - [Reasoning](https://developers.openai.com/api/docs/guides/reasoning.md) models have a richer experience in the Responses API with [improved tool usage](https://developers.openai.com/api/docs/guides/reasoning.md#keeping-reasoning-items-in-context). Starting with GPT-5.4, Chat Completions does not support tool calling with `reasoning_effort` values other than `none`.
 - Structured Outputs API shape is different. Instead of `response_format`, use `text.format` in Responses. Learn more in the [Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs.md) guide.
 - The function-calling API shape is different, both for the function config on the request, and function calls sent back in the response. See the full difference in the [function calling guide](https://developers.openai.com/api/docs/guides/function-calling.md).
@@ -1336,7 +1334,9 @@ Even when using `previous_response_id`, all previous input tokens for responses 
 
 ### 4. Decide when to store state
 
-Responses are stored for at least 30 days by default, subject to the [data retention exceptions](https://developers.openai.com/api/docs/guides/your-data.md#v1responses). Chat Completions are stored by default for new accounts. To disable storage in either API, set `store: false`.
+Responses are stored for at least 30 days by default, subject to the [data retention exceptions](https://developers.openai.com/api/docs/guides/your-data.md#v1responses).
+
+If you omit `store` in Chat Completions, check [your project's API call logging setting](https://developers.openai.com/api/docs/guides/your-data.md#v1chatcompletions). If that setting leaves completions unsaved, set `store: false` in Responses to preserve that behavior.
 
 Some organizations, such as those with Zero Data Retention (ZDR) requirements, cannot use the Responses API in a stateful way due to compliance or data retention policies. To support these cases, OpenAI offers encrypted reasoning items, allowing you to keep your workflow stateless while still benefiting from reasoning items.
 

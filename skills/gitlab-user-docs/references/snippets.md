@@ -48,6 +48,11 @@ access the project.
 > and snippets. Existing snippets using the `Internal` visibility setting keep this setting.
 > For more information, see [issue 12388](https://gitlab.com/gitlab-org/gitlab/-/issues/12388).
 
+To edit or delete a project snippet that another user created, you must have the
+Maintainer or Owner role for the project.
+This rule applies to project snippets of every visibility level.
+For more information, see [project permissions](permissions.md#projects).
+
 For personal snippets, the snippet's visibility setting controls access directly:
 
 - **Public**: Anyone can access the snippet without authentication.
