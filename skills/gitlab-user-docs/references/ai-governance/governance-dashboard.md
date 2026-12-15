@@ -257,7 +257,7 @@ The card ignores the date range and the  control.
 
 SkillGuard is in limited beta.
 On GitLab.com, GitLab turns on SkillGuard for selected top-level groups.
-To join, contact your GitLab account team.
+To join, [request access](https://about.gitlab.com/early-access-preview/#form) or contact your GitLab account team.
 SkillGuard is not available on GitLab Dedicated.
 
 The card:

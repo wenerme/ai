@@ -33,6 +33,8 @@ GET /projects/:id/releases
 | `order_by`    | string         | no       | The field to use as order. Either `released_at` (default) or `created_at`. |
 | `sort`        | string         | no       | The direction of the order. Either `desc` (default) for descending order or `asc` for ascending order. |
 | `include_html_description` | boolean        | no       | If `true`, a response includes HTML rendered Markdown of the release description.   |
+| `updated_after`  | datetime       | no       | Return releases updated on or after the specified time. Expected in ISO 8601 format (`2019-03-15T08:00:00Z`). |
+| `updated_before` | datetime       | no       | Return releases updated on or before the specified time. Expected in ISO 8601 format (`2019-03-15T08:00:00Z`). |
 
 If successful, returns [`200 OK`](../rest/troubleshooting.md#status-codes) and the following
 response attributes:
@@ -473,7 +475,8 @@ POST /projects/:id/releases
 | `tag_message`      | string          | no                          | Message to use if creating a new annotated tag.                                                                                  |
 | `description`      | string          | no                          | The description of the release. You can use [Markdown](../../user/markdown.md).                                                  |
 | `ref`              | string          | yes, if `tag_name` doesn't exist | If a tag specified in `tag_name` doesn't exist, the release is created from `ref` and tagged with `tag_name`. It can be a commit SHA, another tag name, or a branch name. |
-| `milestones`       | array of string | no                          | The title of each milestone the release is associated with. [GitLab Premium](https://about.gitlab.com/pricing/) customers can specify group milestones.                                                                      |
+| `milestones`       | array of string | no                          | The title of each milestone the release is associated with. [GitLab Premium](https://about.gitlab.com/pricing/) customers can specify group milestones. Cannot be combined with `milestone_ids`. |
+| `milestone_ids`    | array of integer | no                         | The ID of each milestone the release is associated with. In GitLab Premium and Ultimate, you can specify group milestones. Cannot be combined with `milestones`. |
 | `assets:links`     | array of hash   | no                          | An array of assets links.                                                                                                        |
 | `assets:links:name`| string          | required by: `assets:links` | The name of the link. Link names must be unique within the release.                                                              |
 | `assets:links:url` | string          | required by: `assets:links` | The URL of the link. Link URLs must be unique within the release.                                                                |
@@ -656,7 +659,8 @@ PUT /projects/:id/releases/:tag_name
 | `tag_name`    | string          | yes      | The Git tag the release is associated with.                                                                 |
 | `name`        | string          | no       | The release name.                                                                                           |
 | `description` | string          | no       | The description of the release. You can use [Markdown](../../user/markdown.md).                             |
-| `milestones`  | array of string | no       | The title of each milestone to associate with the release. [GitLab Premium](https://about.gitlab.com/pricing/) customers can specify group milestones. To remove all milestones from the release, specify `[]`. |
+| `milestones`  | array of string | no       | The title of each milestone to associate with the release. [GitLab Premium](https://about.gitlab.com/pricing/) customers can specify group milestones. Cannot be combined with `milestone_ids`. To remove all milestones from the release, specify `[]`. |
+| `milestone_ids` | array of integer | no    | The ID of each milestone to associate with the release. In GitLab Premium and Ultimate, you can specify group milestones. Cannot be combined with `milestones`. To remove all milestones from the release, specify `[]`. |
 | `released_at` | datetime        | no       | The date when the release is/was ready. Expected in ISO 8601 format (`2019-03-15T08:00:00Z`).          |
 
 Example request:

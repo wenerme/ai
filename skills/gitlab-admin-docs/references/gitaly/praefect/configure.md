@@ -369,7 +369,7 @@ praefect['configuration'] = {
       session_pooled: {
          # ...
          host: POSTGRESQL_HOST,
-         port: 5432
+         port: 5432,
 
          # Use the following to override parameters of direct database connection.
          # Comment out where the parameters are the same for both connections.

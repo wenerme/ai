@@ -267,3 +267,44 @@ it. If the advisory data was incomplete when that happened, the finding keeps th
 severity until a later scan updates it.
 
 To update an affected finding, run a new dependency scanning job on the default branch.
+
+## Packages of a third-party SBOM are missing or show an unknown location
+
+The dependency list shows no packages, fewer than the SBOM records, or the location  for them.
+
+This issue has the following causes:
+
+| Cause | What to check |
+|-------|---------------|
+| The SBOM fails the CycloneDX schema. | The  alert lists the error. |
+| The job did not succeed, or the pipeline did not run on the default branch. | The job and the pipeline. |
+| The feature flag is not enabled for the project of the job. | GitLab lists each component of type `library` with no path, skips components of type `framework`, and shows the entry `Required GitLab CycloneDX properties are missing` in the alert. Check the flag. |
+| GitLab skips a component. | The [special cases](sbom_support.md#special-cases-and-defaults) describe which components. |
+| The tool records no file that GitLab reads. | GitLab lists the package at the default location. |
+| A later pipeline replaced the rows. | The special cases describe a GitLab analyzer SBOM and a third-party SBOM in different pipelines. |
+
+## Findings of a third-party SBOM are missing from the vulnerability report
+
+The dependency list shows the packages of the SBOM, but the vulnerability report shows no findings from it.
+
+This issue has the following causes:
+
+| Cause | What to check |
+|-------|---------------|
+| The feature flag is not enabled for the project of the job. | GitLab creates no findings from the `vulnerabilities` entries. Check the flag. |
+| The SBOM has no `vulnerabilities` array. | Check that the tool records the array. |
+| The job uploads a `dependency_scanning` report with the CycloneDX report, or the SBOMs of several tools. | Upload each third-party SBOM from a job of its own. The special cases describe both. |
+| No entry names a component that GitLab lists, or the `id` of the entry is unusable. | Check that the entries name components that the dependency list shows. The special cases describe the unusable `id`. |
+| The SBOM has `gitlab:` properties in `metadata.properties`. | The SBOM is a GitLab analyzer SBOM. |
+| A finding that GitLab created from a GitLab analyzer SBOM in the same pipeline reports the same identifier at the same file and package. | GitLab marks the third-party finding as a duplicate and does not list it. |
+
+## Packages and findings of a third-party SBOM stay after the feature flag is turned off
+
+The dependency list shows the packages, and the vulnerability report shows the findings, of a third-party SBOM after the feature flag is turned off for the project of the job.
+
+The packages stay until GitLab ingests the next pipeline on the default branch, which replaces them.
+The findings stay because later pipelines store no scan for the tool,
+so nothing marks the findings as no longer detected.
+To remove the findings, dismiss them in the vulnerability report.
+To have GitLab mark them as no longer detected instead, before you turn the feature flag off, run a pipeline on the default branch that uploads an SBOM with an empty `vulnerabilities` array and the same tool name in `metadata.tools`.
+For more information, see the special cases.

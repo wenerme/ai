@@ -153,6 +153,7 @@ Alternatively, you can [configure the integration](https://about.gitlab.com/solu
   On GitLab Self-Managed and GitLab Dedicated, this feature is still an experiment.
 - [Generally available](https://gitlab.com/gitlab-org/gitlab/-/work_items/638482) in GitLab 19.7.
   On GitLab Self-Managed and GitLab Dedicated, experiment and beta features are no longer required.
+- Audio and video clips [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/277962) in GitLab 19.8.
 
 > [!note]
 > If you use multiple Slack installations without Slack Enterprise Grid, Slack rate limits GitLab Duo to 15 conversation objects in each minute.
@@ -181,6 +182,14 @@ GitLab Duo acts with the permissions of the person who mentions it.
 
 When mentioned in a channel, the agent reads recent messages from that channel as context for its response.
 Messages posted after the one it is responding to are not included.
+
+GitLab Duo also reads audio and video clips that are recorded in Slack, including clips in direct messages.
+Audio and video files that you upload are not read.
+GitLab Duo uses the transcript that Slack creates for each clip.
+For longer clips, Slack provides only the start of the transcript, so GitLab Duo reads only that part.
+If Slack cannot transcribe a clip, GitLab Duo receives a note that you sent a clip, but not the content of the clip.
+If Slack takes longer than about two minutes to transcribe a clip, GitLab Duo receives a note that the transcript is not ready yet.
+
 After users interact with GitLab Duo, it creates an agent session that is visible only to the person who invoked it.
 
 > [!note]

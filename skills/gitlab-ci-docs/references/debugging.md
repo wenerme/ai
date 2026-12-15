@@ -393,6 +393,12 @@ To resolve this error, reduce the number of jobs defined in the configuration:
 - Tier: Free
 - Offering: GitLab.com
 
+- Identity verification for service accounts [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280356) in GitLab 19.7 [with a feature flag](../administration/feature_flags/_index.md) named `identity_verification_service_accounts`. Disabled by default.
+
+> [!flag]
+> The availability of identity verification for service accounts is controlled by a feature flag.
+> For more information, see the history.
+
 When using GitLab-hosted runners on GitLab.com with a free plan,
 if you see an error message that says `Identity verification is required in order to run CI jobs`,
 you must complete identity verification.
@@ -414,6 +420,17 @@ Alternatively, you can:
 - Purchase additional compute minutes for your namespace.
 - Use project or group runners instead of GitLab-hosted runners.
 - Ask your group owner to set up self-managed runners.
+
+If a project or group access token triggered the pipeline,
+the user who created the token must complete identity verification.
+If that user no longer exists or is banned, a verified user must create a new access token.
+
+If a service account triggered the pipeline:
+
+- If a user created the service account, that user must complete identity verification.
+  If that user no longer exists or is banned, a verified user must create a new service account.
+- If GitLab created the service account, a user with the Owner role for the top-level group,
+  or the owner of the personal namespace, must complete identity verification.
 
 ### `A CI/CD pipeline must run and be successful before merge` message
 

@@ -1,8 +1,10 @@
-### Dotenv Settings
+### Dotenv
 
-If any of `dotenv-load`, `dotenv-filename`, `dotenv-override`, `dotenv-path`,
-or `dotenv-required` are set, `just` will try to load environment variables
-from a file.
+#### Settings
+
+If any of the `dotenv-load`, `dotenv-filename`, `dotenv-override`,
+`dotenv-path`, or `dotenv-required` settings are set, `just` will try to load
+environment variables for the current module from a file.
 
 If `dotenv-path` is set, `just` will look for a file at the given path, which
 may be absolute, or relative to the working directory.
@@ -78,3 +80,21 @@ submodules.
 
 Environment files are loaded in submodules<sup>1.49.0</sup> and may override
 variables defined in parent module environment files.
+
+#### Attribute
+
+The `[dotenv]`<sup>master</sup> recipe attribute can be used to load environment
+variables for a single recipe.
+
+The `path`<sup>master</sup> key accepts an expression that evaluates to a path
+to a dotenv file:
+
+```just
+[dotenv(path=".env")]
+foo:
+  echo $VAR
+```
+
+The path may be absolute or relative, in which case it is evaluated relative to
+the module's working directory. It is an error if the dotenv file does not
+exist.

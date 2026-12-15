@@ -262,7 +262,7 @@ When Multi-agent mode is enabled, the Responses API provides six hosted collabor
 | `interrupt_agent` | Interrupt another agent's active turn without deleting its context.            |
 | `list_agents`     | Return the current agent tree, statuses, and each agent's `last_task_message`. |
 
-Handling developer-defined tool calls works in the same way as without Multi-agent enabled. Any agent in the tree may emit a `function_call`. Your application must execute the call and submit a matching `function_call_output`.
+Handling developer-defined tool calls works in the same way as without Multi-agent enabled. Any agent in the tree may emit a `function_call`. Before executing a call, check the remaining [task budget](https://developers.openai.com/api/docs/guides/function-calling.md#the-tool-calling-flow) shared across all agents. For calls within that budget, execute the call and submit a matching `function_call_output`.
 
 Note that all agents in the tree have access to the tools configured in the API request’s model call.
 
@@ -272,7 +272,7 @@ Note that all agents in the tree have access to the tools configured in the API 
 
 HTTP and WebSocket support the same Multi-agent capabilities, but WebSocket is recommended for tool-heavy or long-running workflows. Its persistent connection lets your application return function outputs as they become available, reducing continuation overhead and allowing agents to spend less time waiting.
 
-With HTTP, the response completes once every active agent has either finished or paused to wait for a client-executed function call. Your application then executes all outstanding function calls and submits their outputs in a new Responses API request, allowing the paused agents to resume.
+With HTTP, the response completes once every active agent has either finished or paused to wait for a client-executed function call. If the outstanding function calls fit within the remaining task budget, your application executes them and submits their outputs in a new Responses API request, allowing the paused agents to resume.
 
 With WebSocket, your application can inject each function output into the response as soon as it becomes available, without waiting for the active response to complete. The waiting agent can resume immediately while other agents continue working. This reduces coordination delays and avoids extra request round trips when agents finish or request tools at different times.
 
@@ -947,7 +947,7 @@ end
 ```
 
 
-If one or more agents call developer-defined functions, execute every pending call and create a continuation request containing their outputs.
+Before executing pending function calls, check whether the whole batch fits within the remaining task budget across all agents. If it exceeds the budget, stop and tell the caller why. Otherwise, execute every pending call and create a continuation request containing their outputs.
 
 ### WebSocket
 

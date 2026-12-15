@@ -99,9 +99,9 @@ When the setting is enforced, the CI/CD job token is always restricted to the pr
 ### Add a group or project to the job token allowlist
 
 - Adding groups to the job token allowlist [introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/415519) in GitLab 17.0.
-- **Token Access** section renamed to **Job token permissions**, and [**Limit access to this project** setting renamed to **Authorized groups and projects**](https://gitlab.com/gitlab-org/gitlab/-/issues/415519) in GitLab 17.2.
-- [**Authorized groups and projects** setting renamed to **CI/CD job token allowlist**](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/160078) in GitLab 17.3.
-- **Add project** option [renamed to **Add**](https://gitlab.com/gitlab-org/gitlab/-/issues/470880/) in GitLab 17.6.
+- **Token Access** section renamed to , and [**Limit access to this project** setting renamed to **Authorized groups and projects**](https://gitlab.com/gitlab-org/gitlab/-/issues/415519) in GitLab 17.2.
+- [**Authorized groups and projects** setting renamed to ](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/160078) in GitLab 17.3.
+- **Add project** option [renamed to ](https://gitlab.com/gitlab-org/gitlab/-/issues/470880/) in GitLab 17.6.
 
 You can add groups or projects to your job token allowlist to allow access to your project's resources
 with a job token for authentication. By default, the allowlist of any project only includes itself.
@@ -132,12 +132,12 @@ Prerequisites:
 
 To add a group or project to the allowlist:
 
-1. In the top bar, select **Search or go to** and find your project.
-1. In the left sidebar, select **Settings** > **CI/CD**.
-1. Expand **Job token permissions**.
-1. To the right of **CI/CD job token allowlist**, select **Add**.
-1. Select **Group or project**
-1. Input the path to the group or project to add to the allowlist, and select **Add**.
+1. In the top bar, select  and find your project.
+1. In the left sidebar, select  > .
+1. Expand .
+1. To the right of , select .
+1. From the dropdown list, select .
+1. Input the path to the group or project to add to the allowlist, and select .
 
 You can also add a group or project to the allowlist [with the API](../../api/graphql/reference/mutations.md#cijobtokenscopeaddgrouporproject).
 
@@ -173,19 +173,19 @@ Prerequisites:
 
 To set a feature to be only visible to project members:
 
-1. In the top bar, select **Search or go to** and find your project.
-1. In the left sidebar, select **Settings** > **General**.
-1. Expand **Visibility, project features, permissions**.
-1. Set the visibility to **Only project members** for the features you want to restrict access to.
+1. In the top bar, select  and find your project.
+1. In the left sidebar, select  > .
+1. Expand .
+1. Set the visibility to  for the features you want to restrict access to.
    - Access to fetch artifacts is controlled by the CI/CD visibility setting.
-1. Select **Save changes**.
+1. Select .
 
 ### Allow any project to access your project
 
 - Offering: GitLab Self-Managed, GitLab Dedicated
 
-- **Token Access** section renamed to **Job token permissions**, and [**Limit access to this project** setting renamed to **Authorized groups and projects**](https://gitlab.com/gitlab-org/gitlab/-/issues/415519) in GitLab 17.2.
-- [**Authorized groups and projects** setting renamed to **CI/CD job token allowlist**](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/160078) in GitLab 17.3.
+- **Token Access** section renamed to , and [**Limit access to this project** setting renamed to **Authorized groups and projects**](https://gitlab.com/gitlab-org/gitlab/-/issues/415519) in GitLab 17.2.
+- [**Authorized groups and projects** setting renamed to ](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/160078) in GitLab 17.3.
 
 > [!warning]
 > It is a security risk to disable the token access limit and allowlist. A malicious user could try to compromise
@@ -198,7 +198,7 @@ You should only disable this setting for testing or a similar reason,
 and you should enable it again as soon as possible.
 
 This option is only available on GitLab Self-Managed or GitLab Dedicated instances with the
-[**Enable and enforce job token allowlist for all projects** setting](../../administration/settings/continuous_integration.md#enforce-job-token-allowlist)
+[ setting](../../administration/settings/continuous_integration.md#enforce-job-token-allowlist)
 disabled.
 
 Prerequisites:
@@ -207,11 +207,13 @@ Prerequisites:
 
 To disable the job token allowlist:
 
-1. In the top bar, select **Search or go to** and find your project.
-1. In the left sidebar, select **Settings** > **CI/CD**.
-1. Expand **Job token permissions**.
-1. Select **All groups and projects**.
-1. Recommended. When finished testing, select **Only this project and any groups and projects in the allowlist** to re-enable the job token allowlist.
+1. In the top bar, select  and find your project.
+1. In the left sidebar, select  > .
+1. Expand .
+1. Select .
+1. Select .
+1. Recommended. When finished testing, select
+   and select  to re-enable the job token allowlist.
 
 You can also modify this setting with the [GraphQL](../../api/graphql/reference/mutations.md#projectcicdsettingsupdate)
 (`inboundJobTokenScopeEnabled`) or [REST](../../api/project_job_token_scopes.md#update-the-cicd-job-token-access-settings-for-a-project) API.
@@ -223,8 +225,8 @@ You can also modify this setting with the [GraphQL](../../api/graphql/reference/
 ### Allow Git push requests to your project repository
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/389060) in GitLab 17.2. [with a feature flag](../../administration/feature_flags/_index.md) named `allow_push_repository_for_job_token`. Disabled by default.
-- **Token Access** section renamed to **Job token permissions**, and [**Limit access to this project** setting renamed to **Authorized groups and projects**](https://gitlab.com/gitlab-org/gitlab/-/issues/415519) in GitLab 17.2.
-- [**Authorized groups and projects** setting renamed to **CI/CD job token allowlist**](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/160078) in GitLab 17.3.
+- **Token Access** section renamed to , and [**Limit access to this project** setting renamed to **Authorized groups and projects**](https://gitlab.com/gitlab-org/gitlab/-/issues/415519) in GitLab 17.2.
+- [**Authorized groups and projects** setting renamed to ](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/160078) in GitLab 17.3.
 - [Enabled on GitLab.com](https://gitlab.com/gitlab-org/gitlab/-/issues/468320) in GitLab 18.3
 - [Generally available](https://gitlab.com/gitlab-org/gitlab/-/issues/468320) in GitLab 18.4. Feature flag `allow_push_repository_for_job_token` removed.
 
@@ -250,10 +252,11 @@ Prerequisites:
 
 To grant permission to job tokens generated in your project to push to the project's repository:
 
-1. In the top bar, select **Search or go to** and find your project.
-1. In the left sidebar, select **Settings** > **CI/CD**.
-1. Expand **Job token permissions**.
-1. In the **Permissions** section, select **Allow Git push requests to the repository**.
+1. In the top bar, select  and find your project.
+1. In the left sidebar, select  > .
+1. Expand .
+1. In the  section, select .
+1. Select .
 
 You can also control this setting with the `ci_push_repository_for_job_token_allowed` parameter in
 the [projects API](../../api/projects.md#update-a-project).
@@ -276,8 +279,8 @@ When a job token push succeeds, no CI/CD pipelines are triggered in the target p
 
 For cross-project push to work, all of the following must be true:
 
-- The target project has **Allow Git push requests to the repository** enabled.
-- The target project has **Allow cross-project Git push requests from allowlisted projects** enabled.
+- The target project has  enabled.
+- The target project has  enabled.
 - The target project has the [job token allowlist](#add-a-group-or-project-to-the-job-token-allowlist) enabled.
 - The source project is on the target project's allowlist with
   for  in its fine-grained permissions, or with default permissions
@@ -291,12 +294,12 @@ Prerequisites:
 
 To allow cross-project push requests:
 
-1. In the top bar, select **Search or go to** and find your project.
-1. Select **Settings** > **CI/CD**.
-1. Expand **Job token permissions**.
-1. In the **Permissions** section, select **Allow Git push requests to the repository**.
-1. Select **Allow cross-project Git push requests from allowlisted projects**.
-1. Select **Save Changes**.
+1. In the top bar, select  and find your project.
+1. In the left sidebar, select  > .
+1. Expand .
+1. In the  section, select .
+1. Select .
+1. Select .
 1. [Add the source project or its group to the allowlist with fine-grained permissions](fine_grained_permissions.md#add-fine-grained-permissions-to-the-job-token-allowlist).
    For , select .
    Or, leave default permissions enabled.
@@ -389,11 +392,11 @@ You cannot use job tokens to authenticate GraphQL requests.
 You can track which other projects use a CI/CD job token to authenticate with your project
 in an authentication log. To check the log:
 
-1. In the top bar, select **Search or go to** and find your project.
-1. In the left sidebar, select **Settings** > **CI/CD**.
-1. Expand **Job token permissions**. The **Authentication log** section displays the
+1. In the top bar, select  and find your project.
+1. In the left sidebar, select  > .
+1. Expand . The  section displays the
    list of other projects that accessed your project by authenticating with a job token.
-1. Optional. Select **Download CSV** to download the full authentication log, in CSV format.
+1. Optional. Select  to download the full authentication log, in CSV format.
 
 The authentication log displays a maximum of 100 authentication events. If the number of events
 is more than 100, download the CSV file to view the log.
@@ -486,10 +489,10 @@ Prerequisites:
 
 To use the legacy format for your CI/CD tokens:
 
-1. In the top bar, select **Search or go to** and find your group.
-1. In the left sidebar, select **Settings** > **CI/CD**.
-1. Expand **General pipelines**.
-1. Turn off **Enable JWT format for CI/CD job tokens**.
+1. In the top bar, select  and find your group.
+1. In the left sidebar, select  > .
+1. Expand .
+1. Turn off .
 
 Your CI/CD tokens now use the legacy format. If you want to use the JWT format again later, you can re-enable this setting.
 
@@ -544,7 +547,7 @@ While troubleshooting CI/CD job token authentication issues, be aware that:
 
 ### The `semantic-release` tool and job tokens
 
-There is a known issue if you use the `semantic-release` tool with the [**Allow Git push requests to the repository** setting](#allow-git-push-requests-to-your-project-repository).
+There is a known issue if you use the `semantic-release` tool with the [ setting](#allow-git-push-requests-to-your-project-repository).
 When enabled:
 
 - The tool authenticates with the job token, even if the tool is configured to use a personal access token.

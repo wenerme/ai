@@ -25,9 +25,9 @@ To learn how to structure a project's configuration, refer to [Programmatic conf
 
 Select a highlighted line to show its type and description below it.
 
-Generated from `@cloudflare/config`1.0.0
+Generated from `@cloudflare/config`1.1.1
 
-defineConfig6 optionsWorker21 optionsBindings40 optionsTriggers5 optionsExports7 options
+defineConfig6 optionsWorker21 optionsBindings41 optionsTriggers5 optionsExports7 options
 
 Expand allCopy
 
@@ -1562,7 +1562,7 @@ A binding to a <a href="https://developers.cloudflare.com/cloudflare-for-platfor
 
 <code>durableObject</code>Builder<a href="#config-reference-bindings-bindings-durableobject-all">Link to durableObject</a>
 
-<code>durableObject&lt;TWorker extends WorkerReference, TExportName extends DurableObjectExportName&lt;TWorker&gt;&gt;(options: DurableObjectBindingOptions&lt;TWorker, TExportName&gt;): DurableObjectBinding&lt;TWorker, TExportName&gt;;</code>
+<code>durableObject&lt;TWorker extends WorkerReference, TExportName extends DurableObjectExportName&lt;TWorker&gt;&gt;(options: DurableObjectBindingOptions&lt;TWorker, TExportName&gt;): DurableObjectBinding&lt;TWorker, NoInfer&lt;TExportName&gt;&gt;;</code>
 
 A binding to a <a href="https://developers.cloudflare.com/durable-objects/api/">Durable Object</a> class.
 
@@ -1611,6 +1611,24 @@ The name or definition of the Worker that exports the class. Pass the definition
 The exported class name of the Durable Object.
 
 </details>
+
+}),
+
+<details>
+
+<summary>MY_FEDERATED_CREDENTIAL: bindings.federatedCredential({ (federatedCredential reference)</summary>
+
+
+
+<code>federatedCredential</code>Builder<a href="#config-reference-bindings-bindings-federatedcredential-default">Link to federatedCredential</a>
+
+<code>federatedCredential&lt;TProvider extends FederatedCredentialProvider&gt;(options: FederatedCredentialBindingOptions&lt;TProvider&gt;): FederatedCredentialBinding&lt;TProvider&gt;;</code>
+
+A binding that sends requests to a provider's API with credentials that the platform gets by exchanging the Worker's OIDC identity. <code>provider</code> picks the other options and the runtime type, such as <code>AwsCredentialBinding</code> for <code>"aws"</code>.
+
+</details>
+
+/\* settings \*/
 
 }),
 

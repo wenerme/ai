@@ -97,6 +97,7 @@ When you turn on a foundational flow, GitLab completes the following actions:
 
 - Creates a service account for the flow in the top-level group.
   The username is similar to `duo-<flow_name>-<top_level_group_name>`.
+  If a service account with that username already exists, GitLab reuses it.
 - Adds the service account with the Developer role as a direct member of each project
   in the group that has foundational flows turned on.
 - Creates the automations for the flow in each of those projects, if the flow has automations.
@@ -253,12 +254,24 @@ Prerequisites:
 
 ### Effects of turning off a foundational flow
 
+- Removing the service account from projects when you turn off a foundational flow [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/273770) in GitLab 19.5.10, 19.6.3, and 19.7.
+
 When you turn off a foundational flow for a group or project:
 
 - GitLab deletes the automations for the flow.
   Mentions, assignments, and other events no longer start the flow.
-- The service account might remain a member of projects.
+- GitLab removes the service account from the projects.
+  In some cases, the service account might remain a member of a project.
   For more information, see [service account remains a project member](../../troubleshooting.md#service-account-remains-a-project-member-after-foundational-flows-are-turned-off).
+- GitLab does not delete the service account.
+  The account is still listed on the top-level group's service accounts page.
+  Earlier activity by the flow stays attributed to the service account.
+  If the account's username still matches the flow and top-level group names,
+  GitLab reuses the account when you turn on the flow again.
+
+If you turned off the flow for the top-level group, you can [delete the service account](../../../profile/service_accounts.md#delete-a-service-account).
+If you delete the account but not its contributions, GitLab transfers the contributions to a [ghost user](../../../profile/account/delete_account.md#associated-records).
+If you turn on the flow after you delete the account, GitLab creates a new service account.
 
 To check whether a flow accessed a project, see
 [investigate activity by a service account](../../composite_identity.md#investigate-activity-by-a-service-account).

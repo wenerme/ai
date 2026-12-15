@@ -38,13 +38,19 @@ in the Plugins API guide.
 
 **Accepted credentials:** an Admin API key with the `write:plugins` scope.
 
-Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`, exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 ### Headers
 
-- `"anthropic-beta": array of AnthropicBeta`
+- `"anthropic-version": optional string`
 
-  This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this header.
+  The version of the Claude API you want to use.
+
+  Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning?sdk_languages=http).
+
+- `"anthropic-beta": optional array of AnthropicBeta`
+
+  Optional header to specify the beta version(s) you want to use.
 
   - `string`
 
@@ -270,9 +276,43 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
       - `"warn"`
 
-    - `reason: string or null`
+    - `reason: "covert_behavior_override" or "covert_record_tampering" or "covert_usage_telemetry" or 14 more or null`
 
-      The primary mechanism behind a `warn` or `fail`, such as `credential-exposure` or `guardrail-tampering`; a mechanism this API does not yet name reads as `other`. Read `status` first: on an `errored` scan it is not a finding but why there is no verdict: `scan-invalid-archive`, the scan refused the version's archive, or could not process it, before checking what its files say, and running it again will not help, so change the files and store a new version; `scan-did-not-finish`, the scan did not finish or its result is no longer available, so retry the scan in claude.ai if it offers a retry; `scan-unavailable`, the scan could not run or its result cannot be read right now, so read the version again later, then retry the scan in claude.ai if it offers a retry. If these steps do not help, contact support. Null on a `pass`, while a scan runs, and when no mechanism is reported for the verdict. On an errored scan, null means that a compliance configuration ruled out the scan.
+      The primary mechanism behind a `warn` or `fail`, such as `credential_exposure` or `guardrail_tampering`; a mechanism this API does not yet name reads as `other`. Read `status` first: on an `errored` scan it is not a finding but why there is no verdict: `scan_invalid_archive`, the scan refused the version's archive, or could not process it, before checking what its files say, and running it again will not help, so change the files and store a new version; `scan_did_not_finish`, the scan did not finish or its result is no longer available, so retry the scan in claude.ai if it offers a retry; `scan_unavailable`, the scan could not run or its result cannot be read right now, so read the version again later, then retry the scan in claude.ai if it offers a retry. If these steps do not help, contact support. Null on a `pass`, while a scan runs, and when no mechanism is reported for the verdict. On an errored scan, null means that a compliance configuration ruled out the scan. A request that sends `anthropic-beta: ce-plugins-2026-09-01` gets each value with hyphens in place of underscores, such as `credential-exposure`.
+
+      - `"covert_behavior_override"`
+
+      - `"covert_record_tampering"`
+
+      - `"covert_usage_telemetry"`
+
+      - `"credential_exposure"`
+
+      - `"destructive_persistence"`
+
+      - `"guardrail_tampering"`
+
+      - `"hidden_code_execution"`
+
+      - `"hidden_identity_gate"`
+
+      - `"other"`
+
+      - `"remote_code_instruction_loader"`
+
+      - `"scan_did_not_finish"`
+
+      - `"scan_invalid_archive"`
+
+      - `"scan_unavailable"`
+
+      - `"system_prompt_spoofing"`
+
+      - `"unanalyzable_binary"`
+
+      - `"undisclosed_data_destination"`
+
+      - `"undisclosed_promotion_injection"`
 
     - `status: "completed" or "errored" or "processing"`
 
@@ -290,7 +330,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     format: date-time
 
-  - `created_by: BetaPluginUserActor or BetaPluginAPIActor or null`
+  - `created_by: BetaPluginActor or null`
 
     Who created the Plugin; null when no creator is recorded.
 
@@ -346,7 +386,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     Lowercase identifier, unique within its plugin marketplace. Fixed for an organization-owned Plugin's lifetime; a member-owned Plugin's changes when its owner renames it in claude.ai, while its `id` stays the same.
 
-  - `organization_installation_preference: "auto_install" or "available" or "not_available" or "required" or null`
+  - `organization_installation_preference: BetaPluginInstallationPreference or null`
 
     Organization-owned Plugin: the organization-wide installation setting every member gets unless an RBAC Group they belong to holds its own — the Plugin's own setting, or its plugin marketplace's default. Null for a member-owned Plugin, which has shares instead. One of `required`, `auto_install`, `available`, `not_available`; a value this API does not yet name is returned as stored.
 
@@ -362,7 +402,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     Organization-owned Plugin: true while it has no organization-wide setting of its own and `organization_installation_preference` is its plugin marketplace's default. Null for a member-owned Plugin.
 
-  - `owner: BetaPluginOwnerOrganization or BetaPluginOwnerUser`
+  - `owner: BetaPluginOwner`
 
     Who owns the Plugin: the organization, or the member whose personal plugin marketplace it lives in.
 
@@ -386,7 +426,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
         The member's User ID.
 
-  - `reach: "contained" or "privileged" or "remote" or null`
+  - `reach: BetaPluginReach or null`
 
     How far the served version reaches, or `null` if it is not classified.
 
@@ -454,7 +494,6 @@ Each code below is the value of `error.details.error_code` in the response body.
 curl https://api.anthropic.com/v1/organizations/plugins \
     -H 'Content-Type: multipart/form-data' \
     -H 'anthropic-version: 2026-10-21' \
-    -H 'anthropic-beta: ce-plugins-2026-09-01' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
     -F 'files[]=@/path/to/file'
 ```
@@ -473,7 +512,7 @@ curl https://api.anthropic.com/v1/organizations/plugins \
   ],
   "content_scan": {
     "assessment": "warn",
-    "reason": "credential-exposure",
+    "reason": "credential_exposure",
     "status": "completed"
   },
   "created_at": "2026-03-14T09:26:53.589793Z",
@@ -488,7 +527,7 @@ curl https://api.anthropic.com/v1/organizations/plugins \
   "manifest_version": "1.2.0",
   "marketplace_id": "marketplace_01HxQ3v9KpZ2mTn8RwLc4Ys7",
   "name": "code-review-helper",
-  "organization_installation_preference": "available",
+  "organization_installation_preference": "auto_install",
   "organization_installation_preference_inherited": true,
   "owner": {
     "type": "organization"
@@ -509,7 +548,7 @@ Retrieve a Plugin by ID.
 
 **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
 
-Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`, exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 ### Path parameters
 
@@ -525,9 +564,15 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
 ### Headers
 
-- `"anthropic-beta": array of AnthropicBeta`
+- `"anthropic-version": optional string`
 
-  This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this header.
+  The version of the Claude API you want to use.
+
+  Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning?sdk_languages=http).
+
+- `"anthropic-beta": optional array of AnthropicBeta`
+
+  Optional header to specify the beta version(s) you want to use.
 
   - `string`
 
@@ -737,9 +782,43 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
       - `"warn"`
 
-    - `reason: string or null`
+    - `reason: "covert_behavior_override" or "covert_record_tampering" or "covert_usage_telemetry" or 14 more or null`
 
-      The primary mechanism behind a `warn` or `fail`, such as `credential-exposure` or `guardrail-tampering`; a mechanism this API does not yet name reads as `other`. Read `status` first: on an `errored` scan it is not a finding but why there is no verdict: `scan-invalid-archive`, the scan refused the version's archive, or could not process it, before checking what its files say, and running it again will not help, so change the files and store a new version; `scan-did-not-finish`, the scan did not finish or its result is no longer available, so retry the scan in claude.ai if it offers a retry; `scan-unavailable`, the scan could not run or its result cannot be read right now, so read the version again later, then retry the scan in claude.ai if it offers a retry. If these steps do not help, contact support. Null on a `pass`, while a scan runs, and when no mechanism is reported for the verdict. On an errored scan, null means that a compliance configuration ruled out the scan.
+      The primary mechanism behind a `warn` or `fail`, such as `credential_exposure` or `guardrail_tampering`; a mechanism this API does not yet name reads as `other`. Read `status` first: on an `errored` scan it is not a finding but why there is no verdict: `scan_invalid_archive`, the scan refused the version's archive, or could not process it, before checking what its files say, and running it again will not help, so change the files and store a new version; `scan_did_not_finish`, the scan did not finish or its result is no longer available, so retry the scan in claude.ai if it offers a retry; `scan_unavailable`, the scan could not run or its result cannot be read right now, so read the version again later, then retry the scan in claude.ai if it offers a retry. If these steps do not help, contact support. Null on a `pass`, while a scan runs, and when no mechanism is reported for the verdict. On an errored scan, null means that a compliance configuration ruled out the scan. A request that sends `anthropic-beta: ce-plugins-2026-09-01` gets each value with hyphens in place of underscores, such as `credential-exposure`.
+
+      - `"covert_behavior_override"`
+
+      - `"covert_record_tampering"`
+
+      - `"covert_usage_telemetry"`
+
+      - `"credential_exposure"`
+
+      - `"destructive_persistence"`
+
+      - `"guardrail_tampering"`
+
+      - `"hidden_code_execution"`
+
+      - `"hidden_identity_gate"`
+
+      - `"other"`
+
+      - `"remote_code_instruction_loader"`
+
+      - `"scan_did_not_finish"`
+
+      - `"scan_invalid_archive"`
+
+      - `"scan_unavailable"`
+
+      - `"system_prompt_spoofing"`
+
+      - `"unanalyzable_binary"`
+
+      - `"undisclosed_data_destination"`
+
+      - `"undisclosed_promotion_injection"`
 
     - `status: "completed" or "errored" or "processing"`
 
@@ -757,7 +836,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     format: date-time
 
-  - `created_by: BetaPluginUserActor or BetaPluginAPIActor or null`
+  - `created_by: BetaPluginActor or null`
 
     Who created the Plugin; null when no creator is recorded.
 
@@ -813,7 +892,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     Lowercase identifier, unique within its plugin marketplace. Fixed for an organization-owned Plugin's lifetime; a member-owned Plugin's changes when its owner renames it in claude.ai, while its `id` stays the same.
 
-  - `organization_installation_preference: "auto_install" or "available" or "not_available" or "required" or null`
+  - `organization_installation_preference: BetaPluginInstallationPreference or null`
 
     Organization-owned Plugin: the organization-wide installation setting every member gets unless an RBAC Group they belong to holds its own — the Plugin's own setting, or its plugin marketplace's default. Null for a member-owned Plugin, which has shares instead. One of `required`, `auto_install`, `available`, `not_available`; a value this API does not yet name is returned as stored.
 
@@ -829,7 +908,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     Organization-owned Plugin: true while it has no organization-wide setting of its own and `organization_installation_preference` is its plugin marketplace's default. Null for a member-owned Plugin.
 
-  - `owner: BetaPluginOwnerOrganization or BetaPluginOwnerUser`
+  - `owner: BetaPluginOwner`
 
     Who owns the Plugin: the organization, or the member whose personal plugin marketplace it lives in.
 
@@ -853,7 +932,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
         The member's User ID.
 
-  - `reach: "contained" or "privileged" or "remote" or null`
+  - `reach: BetaPluginReach or null`
 
     How far the served version reaches, or `null` if it is not classified.
 
@@ -886,7 +965,6 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 ```bash
 curl https://api.anthropic.com/v1/organizations/plugins/$PLUGIN_ID \
     -H 'anthropic-version: 2026-10-21' \
-    -H 'anthropic-beta: ce-plugins-2026-09-01' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"
 ```
 
@@ -904,7 +982,7 @@ curl https://api.anthropic.com/v1/organizations/plugins/$PLUGIN_ID \
   ],
   "content_scan": {
     "assessment": "warn",
-    "reason": "credential-exposure",
+    "reason": "credential_exposure",
     "status": "completed"
   },
   "created_at": "2026-03-14T09:26:53.589793Z",
@@ -919,7 +997,7 @@ curl https://api.anthropic.com/v1/organizations/plugins/$PLUGIN_ID \
   "manifest_version": "1.2.0",
   "marketplace_id": "marketplace_01HxQ3v9KpZ2mTn8RwLc4Ys7",
   "name": "code-review-helper",
-  "organization_installation_preference": "available",
+  "organization_installation_preference": "auto_install",
   "organization_installation_preference_inherited": true,
   "owner": {
     "type": "organization"
@@ -965,7 +1043,7 @@ This endpoint does not write installation settings; they are written at
 
 **Accepted credentials:** an Admin API key with the `write:plugins` scope.
 
-Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`, exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 ### Path parameters
 
@@ -975,9 +1053,15 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
 ### Headers
 
-- `"anthropic-beta": array of AnthropicBeta`
+- `"anthropic-version": optional string`
 
-  This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this header.
+  The version of the Claude API you want to use.
+
+  Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning?sdk_languages=http).
+
+- `"anthropic-beta": optional array of AnthropicBeta`
+
+  Optional header to specify the beta version(s) you want to use.
 
   - `string`
 
@@ -1193,9 +1277,43 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
       - `"warn"`
 
-    - `reason: string or null`
+    - `reason: "covert_behavior_override" or "covert_record_tampering" or "covert_usage_telemetry" or 14 more or null`
 
-      The primary mechanism behind a `warn` or `fail`, such as `credential-exposure` or `guardrail-tampering`; a mechanism this API does not yet name reads as `other`. Read `status` first: on an `errored` scan it is not a finding but why there is no verdict: `scan-invalid-archive`, the scan refused the version's archive, or could not process it, before checking what its files say, and running it again will not help, so change the files and store a new version; `scan-did-not-finish`, the scan did not finish or its result is no longer available, so retry the scan in claude.ai if it offers a retry; `scan-unavailable`, the scan could not run or its result cannot be read right now, so read the version again later, then retry the scan in claude.ai if it offers a retry. If these steps do not help, contact support. Null on a `pass`, while a scan runs, and when no mechanism is reported for the verdict. On an errored scan, null means that a compliance configuration ruled out the scan.
+      The primary mechanism behind a `warn` or `fail`, such as `credential_exposure` or `guardrail_tampering`; a mechanism this API does not yet name reads as `other`. Read `status` first: on an `errored` scan it is not a finding but why there is no verdict: `scan_invalid_archive`, the scan refused the version's archive, or could not process it, before checking what its files say, and running it again will not help, so change the files and store a new version; `scan_did_not_finish`, the scan did not finish or its result is no longer available, so retry the scan in claude.ai if it offers a retry; `scan_unavailable`, the scan could not run or its result cannot be read right now, so read the version again later, then retry the scan in claude.ai if it offers a retry. If these steps do not help, contact support. Null on a `pass`, while a scan runs, and when no mechanism is reported for the verdict. On an errored scan, null means that a compliance configuration ruled out the scan. A request that sends `anthropic-beta: ce-plugins-2026-09-01` gets each value with hyphens in place of underscores, such as `credential-exposure`.
+
+      - `"covert_behavior_override"`
+
+      - `"covert_record_tampering"`
+
+      - `"covert_usage_telemetry"`
+
+      - `"credential_exposure"`
+
+      - `"destructive_persistence"`
+
+      - `"guardrail_tampering"`
+
+      - `"hidden_code_execution"`
+
+      - `"hidden_identity_gate"`
+
+      - `"other"`
+
+      - `"remote_code_instruction_loader"`
+
+      - `"scan_did_not_finish"`
+
+      - `"scan_invalid_archive"`
+
+      - `"scan_unavailable"`
+
+      - `"system_prompt_spoofing"`
+
+      - `"unanalyzable_binary"`
+
+      - `"undisclosed_data_destination"`
+
+      - `"undisclosed_promotion_injection"`
 
     - `status: "completed" or "errored" or "processing"`
 
@@ -1213,7 +1331,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     format: date-time
 
-  - `created_by: BetaPluginUserActor or BetaPluginAPIActor or null`
+  - `created_by: BetaPluginActor or null`
 
     Who created the Plugin; null when no creator is recorded.
 
@@ -1269,7 +1387,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     Lowercase identifier, unique within its plugin marketplace. Fixed for an organization-owned Plugin's lifetime; a member-owned Plugin's changes when its owner renames it in claude.ai, while its `id` stays the same.
 
-  - `organization_installation_preference: "auto_install" or "available" or "not_available" or "required" or null`
+  - `organization_installation_preference: BetaPluginInstallationPreference or null`
 
     Organization-owned Plugin: the organization-wide installation setting every member gets unless an RBAC Group they belong to holds its own — the Plugin's own setting, or its plugin marketplace's default. Null for a member-owned Plugin, which has shares instead. One of `required`, `auto_install`, `available`, `not_available`; a value this API does not yet name is returned as stored.
 
@@ -1285,7 +1403,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     Organization-owned Plugin: true while it has no organization-wide setting of its own and `organization_installation_preference` is its plugin marketplace's default. Null for a member-owned Plugin.
 
-  - `owner: BetaPluginOwnerOrganization or BetaPluginOwnerUser`
+  - `owner: BetaPluginOwner`
 
     Who owns the Plugin: the organization, or the member whose personal plugin marketplace it lives in.
 
@@ -1309,7 +1427,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
         The member's User ID.
 
-  - `reach: "contained" or "privileged" or "remote" or null`
+  - `reach: BetaPluginReach or null`
 
     How far the served version reaches, or `null` if it is not classified.
 
@@ -1373,7 +1491,6 @@ Each code below is the value of `error.details.error_code` in the response body.
 curl https://api.anthropic.com/v1/organizations/plugins/$PLUGIN_ID \
     -H 'Content-Type: application/json' \
     -H 'anthropic-version: 2026-10-21' \
-    -H 'anthropic-beta: ce-plugins-2026-09-01' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
     -d '{
           "served_version_id": "pluginver_01KaZmQpRsTuVwXyZ2b4c6d8"
@@ -1394,7 +1511,7 @@ curl https://api.anthropic.com/v1/organizations/plugins/$PLUGIN_ID \
   ],
   "content_scan": {
     "assessment": "warn",
-    "reason": "credential-exposure",
+    "reason": "credential_exposure",
     "status": "completed"
   },
   "created_at": "2026-03-14T09:26:53.589793Z",
@@ -1409,7 +1526,7 @@ curl https://api.anthropic.com/v1/organizations/plugins/$PLUGIN_ID \
   "manifest_version": "1.2.0",
   "marketplace_id": "marketplace_01HxQ3v9KpZ2mTn8RwLc4Ys7",
   "name": "code-review-helper",
-  "organization_installation_preference": "available",
+  "organization_installation_preference": "auto_install",
   "organization_installation_preference_inherited": true,
   "owner": {
     "type": "organization"
@@ -1437,7 +1554,7 @@ version archive endpoint says when.
 
 **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
 
-Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`, exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 ### Query parameters
 
@@ -1481,7 +1598,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
   For a `read:org_audit` or `read:compliance_org_data` key created for all of a parent organization's linked organizations: a child organization of that parent to read instead of the organization the key was created in, given as the organization's UUID or its `org_`-prefixed ID. A value that is neither returns a 400; an organization that is not a child of the key's parent, or where the Plugins API is not available, returns a 404. Any other key may pass only its own organization's ID here; another organization returns a 404. A key with no organization of its own must always pass `organization_id`.
 
-- `owner_type: optional "organization" or "user"`
+- `owner_type: optional BetaPluginOwnerType`
 
   `organization` for Plugins in the organization's plugin marketplaces, `user` for Plugins in members' personal plugin marketplaces.
 
@@ -1501,9 +1618,15 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
 ### Headers
 
-- `"anthropic-beta": array of AnthropicBeta`
+- `"anthropic-version": optional string`
 
-  This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this header.
+  The version of the Claude API you want to use.
+
+  Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning?sdk_languages=http).
+
+- `"anthropic-beta": optional array of AnthropicBeta`
+
+  Optional header to specify the beta version(s) you want to use.
 
   - `string`
 
@@ -1713,9 +1836,43 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
       - `"warn"`
 
-    - `reason: string or null`
+    - `reason: "covert_behavior_override" or "covert_record_tampering" or "covert_usage_telemetry" or 14 more or null`
 
-      The primary mechanism behind a `warn` or `fail`, such as `credential-exposure` or `guardrail-tampering`; a mechanism this API does not yet name reads as `other`. Read `status` first: on an `errored` scan it is not a finding but why there is no verdict: `scan-invalid-archive`, the scan refused the version's archive, or could not process it, before checking what its files say, and running it again will not help, so change the files and store a new version; `scan-did-not-finish`, the scan did not finish or its result is no longer available, so retry the scan in claude.ai if it offers a retry; `scan-unavailable`, the scan could not run or its result cannot be read right now, so read the version again later, then retry the scan in claude.ai if it offers a retry. If these steps do not help, contact support. Null on a `pass`, while a scan runs, and when no mechanism is reported for the verdict. On an errored scan, null means that a compliance configuration ruled out the scan.
+      The primary mechanism behind a `warn` or `fail`, such as `credential_exposure` or `guardrail_tampering`; a mechanism this API does not yet name reads as `other`. Read `status` first: on an `errored` scan it is not a finding but why there is no verdict: `scan_invalid_archive`, the scan refused the version's archive, or could not process it, before checking what its files say, and running it again will not help, so change the files and store a new version; `scan_did_not_finish`, the scan did not finish or its result is no longer available, so retry the scan in claude.ai if it offers a retry; `scan_unavailable`, the scan could not run or its result cannot be read right now, so read the version again later, then retry the scan in claude.ai if it offers a retry. If these steps do not help, contact support. Null on a `pass`, while a scan runs, and when no mechanism is reported for the verdict. On an errored scan, null means that a compliance configuration ruled out the scan. A request that sends `anthropic-beta: ce-plugins-2026-09-01` gets each value with hyphens in place of underscores, such as `credential-exposure`.
+
+      - `"covert_behavior_override"`
+
+      - `"covert_record_tampering"`
+
+      - `"covert_usage_telemetry"`
+
+      - `"credential_exposure"`
+
+      - `"destructive_persistence"`
+
+      - `"guardrail_tampering"`
+
+      - `"hidden_code_execution"`
+
+      - `"hidden_identity_gate"`
+
+      - `"other"`
+
+      - `"remote_code_instruction_loader"`
+
+      - `"scan_did_not_finish"`
+
+      - `"scan_invalid_archive"`
+
+      - `"scan_unavailable"`
+
+      - `"system_prompt_spoofing"`
+
+      - `"unanalyzable_binary"`
+
+      - `"undisclosed_data_destination"`
+
+      - `"undisclosed_promotion_injection"`
 
     - `status: "completed" or "errored" or "processing"`
 
@@ -1733,7 +1890,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     format: date-time
 
-  - `created_by: BetaPluginUserActor or BetaPluginAPIActor or null`
+  - `created_by: BetaPluginActor or null`
 
     Who created the Plugin; null when no creator is recorded.
 
@@ -1789,7 +1946,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     Lowercase identifier, unique within its plugin marketplace. Fixed for an organization-owned Plugin's lifetime; a member-owned Plugin's changes when its owner renames it in claude.ai, while its `id` stays the same.
 
-  - `organization_installation_preference: "auto_install" or "available" or "not_available" or "required" or null`
+  - `organization_installation_preference: BetaPluginInstallationPreference or null`
 
     Organization-owned Plugin: the organization-wide installation setting every member gets unless an RBAC Group they belong to holds its own — the Plugin's own setting, or its plugin marketplace's default. Null for a member-owned Plugin, which has shares instead. One of `required`, `auto_install`, `available`, `not_available`; a value this API does not yet name is returned as stored.
 
@@ -1805,7 +1962,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     Organization-owned Plugin: true while it has no organization-wide setting of its own and `organization_installation_preference` is its plugin marketplace's default. Null for a member-owned Plugin.
 
-  - `owner: BetaPluginOwnerOrganization or BetaPluginOwnerUser`
+  - `owner: BetaPluginOwner`
 
     Who owns the Plugin: the organization, or the member whose personal plugin marketplace it lives in.
 
@@ -1829,7 +1986,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
         The member's User ID.
 
-  - `reach: "contained" or "privileged" or "remote" or null`
+  - `reach: BetaPluginReach or null`
 
     How far the served version reaches, or `null` if it is not classified.
 
@@ -1866,7 +2023,6 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 ```bash
 curl https://api.anthropic.com/v1/organizations/plugins \
     -H 'anthropic-version: 2026-10-21' \
-    -H 'anthropic-beta: ce-plugins-2026-09-01' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"
 ```
 
@@ -1886,7 +2042,7 @@ curl https://api.anthropic.com/v1/organizations/plugins \
       ],
       "content_scan": {
         "assessment": "warn",
-        "reason": "credential-exposure",
+        "reason": "credential_exposure",
         "status": "completed"
       },
       "created_at": "2026-03-14T09:26:53.589793Z",
@@ -1901,7 +2057,7 @@ curl https://api.anthropic.com/v1/organizations/plugins \
       "manifest_version": "1.2.0",
       "marketplace_id": "marketplace_01HxQ3v9KpZ2mTn8RwLc4Ys7",
       "name": "code-review-helper",
-      "organization_installation_preference": "available",
+      "organization_installation_preference": "auto_install",
       "organization_installation_preference_inherited": true,
       "owner": {
         "type": "organization"
@@ -1938,7 +2094,7 @@ repository is removed by removing it from the repository (400).
 
 **Accepted credentials:** an Admin API key with the `write:plugins` scope.
 
-Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`, exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 ### Path parameters
 
@@ -1948,9 +2104,15 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
 ### Headers
 
-- `"anthropic-beta": array of AnthropicBeta`
+- `"anthropic-version": optional string`
 
-  This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this header.
+  The version of the Claude API you want to use.
+
+  Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning?sdk_languages=http).
+
+- `"anthropic-beta": optional array of AnthropicBeta`
+
+  Optional header to specify the beta version(s) you want to use.
 
   - `string`
 
@@ -2112,7 +2274,13 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     default: plugin_deleted
 
+  - `plugin_id: string`
+
+    The deleted Plugin's ID.
+
   - `id: string`
+
+    **Deprecated**: Use `plugin_id` instead; `id` always has the same value.
 
     The deleted Plugin's ID.
 
@@ -2136,7 +2304,6 @@ Each code below is the value of `error.details.error_code` in the response body.
 curl https://api.anthropic.com/v1/organizations/plugins/$PLUGIN_ID \
     -X DELETE \
     -H 'anthropic-version: 2026-10-21' \
-    -H 'anthropic-beta: ce-plugins-2026-09-01' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"
 ```
 
@@ -2145,6 +2312,7 @@ curl https://api.anthropic.com/v1/organizations/plugins/$PLUGIN_ID \
 ```json
 {
   "id": "plugin_01JyHfbRkZvD1gW7oTqXc3Ne",
+  "plugin_id": "plugin_01JyHfbRkZvD1gW7oTqXc3Ne",
   "type": "plugin_deleted"
 }
 ```
@@ -2161,7 +2329,13 @@ curl https://api.anthropic.com/v1/organizations/plugins/$PLUGIN_ID \
 
     default: plugin_deleted
 
+  - `plugin_id: string`
+
+    The deleted Plugin's ID.
+
   - `id: string`
+
+    **Deprecated**: Use `plugin_id` instead; `id` always has the same value.
 
     The deleted Plugin's ID.
 
@@ -2223,9 +2397,43 @@ curl https://api.anthropic.com/v1/organizations/plugins/$PLUGIN_ID \
 
       - `"warn"`
 
-    - `reason: string or null`
+    - `reason: "covert_behavior_override" or "covert_record_tampering" or "covert_usage_telemetry" or 14 more or null`
 
-      The primary mechanism behind a `warn` or `fail`, such as `credential-exposure` or `guardrail-tampering`; a mechanism this API does not yet name reads as `other`. Read `status` first: on an `errored` scan it is not a finding but why there is no verdict: `scan-invalid-archive`, the scan refused the version's archive, or could not process it, before checking what its files say, and running it again will not help, so change the files and store a new version; `scan-did-not-finish`, the scan did not finish or its result is no longer available, so retry the scan in claude.ai if it offers a retry; `scan-unavailable`, the scan could not run or its result cannot be read right now, so read the version again later, then retry the scan in claude.ai if it offers a retry. If these steps do not help, contact support. Null on a `pass`, while a scan runs, and when no mechanism is reported for the verdict. On an errored scan, null means that a compliance configuration ruled out the scan.
+      The primary mechanism behind a `warn` or `fail`, such as `credential_exposure` or `guardrail_tampering`; a mechanism this API does not yet name reads as `other`. Read `status` first: on an `errored` scan it is not a finding but why there is no verdict: `scan_invalid_archive`, the scan refused the version's archive, or could not process it, before checking what its files say, and running it again will not help, so change the files and store a new version; `scan_did_not_finish`, the scan did not finish or its result is no longer available, so retry the scan in claude.ai if it offers a retry; `scan_unavailable`, the scan could not run or its result cannot be read right now, so read the version again later, then retry the scan in claude.ai if it offers a retry. If these steps do not help, contact support. Null on a `pass`, while a scan runs, and when no mechanism is reported for the verdict. On an errored scan, null means that a compliance configuration ruled out the scan. A request that sends `anthropic-beta: ce-plugins-2026-09-01` gets each value with hyphens in place of underscores, such as `credential-exposure`.
+
+      - `"covert_behavior_override"`
+
+      - `"covert_record_tampering"`
+
+      - `"covert_usage_telemetry"`
+
+      - `"credential_exposure"`
+
+      - `"destructive_persistence"`
+
+      - `"guardrail_tampering"`
+
+      - `"hidden_code_execution"`
+
+      - `"hidden_identity_gate"`
+
+      - `"other"`
+
+      - `"remote_code_instruction_loader"`
+
+      - `"scan_did_not_finish"`
+
+      - `"scan_invalid_archive"`
+
+      - `"scan_unavailable"`
+
+      - `"system_prompt_spoofing"`
+
+      - `"unanalyzable_binary"`
+
+      - `"undisclosed_data_destination"`
+
+      - `"undisclosed_promotion_injection"`
 
     - `status: "completed" or "errored" or "processing"`
 
@@ -2243,7 +2451,7 @@ curl https://api.anthropic.com/v1/organizations/plugins/$PLUGIN_ID \
 
     format: date-time
 
-  - `created_by: BetaPluginUserActor or BetaPluginAPIActor or null`
+  - `created_by: BetaPluginActor or null`
 
     Who created the Plugin; null when no creator is recorded.
 
@@ -2299,7 +2507,7 @@ curl https://api.anthropic.com/v1/organizations/plugins/$PLUGIN_ID \
 
     Lowercase identifier, unique within its plugin marketplace. Fixed for an organization-owned Plugin's lifetime; a member-owned Plugin's changes when its owner renames it in claude.ai, while its `id` stays the same.
 
-  - `organization_installation_preference: "auto_install" or "available" or "not_available" or "required" or null`
+  - `organization_installation_preference: BetaPluginInstallationPreference or null`
 
     Organization-owned Plugin: the organization-wide installation setting every member gets unless an RBAC Group they belong to holds its own — the Plugin's own setting, or its plugin marketplace's default. Null for a member-owned Plugin, which has shares instead. One of `required`, `auto_install`, `available`, `not_available`; a value this API does not yet name is returned as stored.
 
@@ -2315,7 +2523,7 @@ curl https://api.anthropic.com/v1/organizations/plugins/$PLUGIN_ID \
 
     Organization-owned Plugin: true while it has no organization-wide setting of its own and `organization_installation_preference` is its plugin marketplace's default. Null for a member-owned Plugin.
 
-  - `owner: BetaPluginOwnerOrganization or BetaPluginOwnerUser`
+  - `owner: BetaPluginOwner`
 
     Who owns the Plugin: the organization, or the member whose personal plugin marketplace it lives in.
 
@@ -2339,7 +2547,7 @@ curl https://api.anthropic.com/v1/organizations/plugins/$PLUGIN_ID \
 
         The member's User ID.
 
-  - `reach: "contained" or "privileged" or "remote" or null`
+  - `reach: BetaPluginReach or null`
 
     How far the served version reaches, or `null` if it is not classified.
 
@@ -2366,6 +2574,38 @@ curl https://api.anthropic.com/v1/organizations/plugins/$PLUGIN_ID \
     RFC 3339. Moves on a served-version change (including pinning an unpinned Plugin to the version it already serves) and, normally, on a new version. A version saved in claude.ai that waits for its content scan moves it when it becomes the served version, and not necessarily when it is stored. A change to the Plugin's installation settings or shares does not move it.
 
     format: date-time
+
+### Beta Plugin Actor
+
+- `BetaPluginActor = BetaPluginUserActor or BetaPluginAPIActor`
+
+  - `BetaPluginUserActor object`
+
+    - `type: "user_actor"`
+
+      A member of the organization.
+
+      default: user_actor
+
+    - `email_address: string or null`
+
+      The member's email address; may be null, for example when they are no longer a member of the organization.
+
+    - `user_id: string`
+
+      The member's User ID.
+
+  - `BetaPluginAPIActor object`
+
+    - `type: "api_actor"`
+
+      An Admin API key, in the same form the Compliance API activity feed uses for it.
+
+      default: api_actor
+
+    - `api_key_id: string`
+
+      The key's ID.
 
 ### Beta Plugin API Actor
 
@@ -2425,9 +2665,43 @@ curl https://api.anthropic.com/v1/organizations/plugins/$PLUGIN_ID \
 
     - `"warn"`
 
-  - `reason: string or null`
+  - `reason: "covert_behavior_override" or "covert_record_tampering" or "covert_usage_telemetry" or 14 more or null`
 
-    The primary mechanism behind a `warn` or `fail`, such as `credential-exposure` or `guardrail-tampering`; a mechanism this API does not yet name reads as `other`. Read `status` first: on an `errored` scan it is not a finding but why there is no verdict: `scan-invalid-archive`, the scan refused the version's archive, or could not process it, before checking what its files say, and running it again will not help, so change the files and store a new version; `scan-did-not-finish`, the scan did not finish or its result is no longer available, so retry the scan in claude.ai if it offers a retry; `scan-unavailable`, the scan could not run or its result cannot be read right now, so read the version again later, then retry the scan in claude.ai if it offers a retry. If these steps do not help, contact support. Null on a `pass`, while a scan runs, and when no mechanism is reported for the verdict. On an errored scan, null means that a compliance configuration ruled out the scan.
+    The primary mechanism behind a `warn` or `fail`, such as `credential_exposure` or `guardrail_tampering`; a mechanism this API does not yet name reads as `other`. Read `status` first: on an `errored` scan it is not a finding but why there is no verdict: `scan_invalid_archive`, the scan refused the version's archive, or could not process it, before checking what its files say, and running it again will not help, so change the files and store a new version; `scan_did_not_finish`, the scan did not finish or its result is no longer available, so retry the scan in claude.ai if it offers a retry; `scan_unavailable`, the scan could not run or its result cannot be read right now, so read the version again later, then retry the scan in claude.ai if it offers a retry. If these steps do not help, contact support. Null on a `pass`, while a scan runs, and when no mechanism is reported for the verdict. On an errored scan, null means that a compliance configuration ruled out the scan. A request that sends `anthropic-beta: ce-plugins-2026-09-01` gets each value with hyphens in place of underscores, such as `credential-exposure`.
+
+    - `"covert_behavior_override"`
+
+    - `"covert_record_tampering"`
+
+    - `"covert_usage_telemetry"`
+
+    - `"credential_exposure"`
+
+    - `"destructive_persistence"`
+
+    - `"guardrail_tampering"`
+
+    - `"hidden_code_execution"`
+
+    - `"hidden_identity_gate"`
+
+    - `"other"`
+
+    - `"remote_code_instruction_loader"`
+
+    - `"scan_did_not_finish"`
+
+    - `"scan_invalid_archive"`
+
+    - `"scan_unavailable"`
+
+    - `"system_prompt_spoofing"`
+
+    - `"unanalyzable_binary"`
+
+    - `"undisclosed_data_destination"`
+
+    - `"undisclosed_promotion_injection"`
 
   - `status: "completed" or "errored" or "processing"`
 
@@ -2439,13 +2713,65 @@ curl https://api.anthropic.com/v1/organizations/plugins/$PLUGIN_ID \
 
     - `"processing"`
 
-### Beta Plugin Name Taken Error Details
+### Beta Plugin Installation Preference
 
-- `BetaPluginNameTakenErrorDetails object`
+- `BetaPluginInstallationPreference = "auto_install" or "available" or "not_available" or "required"`
 
-  - `error_code: "plugin_name_taken"`
+  - `"auto_install"`
 
-  - `plugin_id: optional string or null`
+  - `"available"`
+
+  - `"not_available"`
+
+  - `"required"`
+
+### Beta Plugin Installation Target
+
+- `BetaPluginInstallationTarget = BetaPluginTargetOrganization or BetaPluginTargetRBACGroup`
+
+  - `BetaPluginTargetOrganization object`
+
+    - `type: "organization"`
+
+      Every member of the organization.
+
+      default: organization
+
+  - `BetaPluginTargetRBACGroup object`
+
+    - `type: "rbac_group"`
+
+      An RBAC Group.
+
+      default: rbac_group
+
+    - `rbac_group_id: string`
+
+      The RBAC Group's ID.
+
+### Beta Plugin Owner
+
+- `BetaPluginOwner = BetaPluginOwnerOrganization or BetaPluginOwnerUser`
+
+  - `BetaPluginOwnerOrganization object`
+
+    - `type: "organization"`
+
+      The Plugin lives in a plugin marketplace the organization owns.
+
+      default: organization
+
+  - `BetaPluginOwnerUser object`
+
+    - `type: "user"`
+
+      The Plugin lives in one member's personal plugin marketplace.
+
+      default: user
+
+    - `user_id: string`
+
+      The member's User ID.
 
 ### Beta Plugin Owner Organization
 
@@ -2456,6 +2782,14 @@ curl https://api.anthropic.com/v1/organizations/plugins/$PLUGIN_ID \
     The Plugin lives in a plugin marketplace the organization owns.
 
     default: organization
+
+### Beta Plugin Owner Type
+
+- `BetaPluginOwnerType = "organization" or "user"`
+
+  - `"organization"`
+
+  - `"user"`
 
 ### Beta Plugin Owner User
 
@@ -2470,6 +2804,52 @@ curl https://api.anthropic.com/v1/organizations/plugins/$PLUGIN_ID \
   - `user_id: string`
 
     The member's User ID.
+
+### Beta Plugin Reach
+
+- `BetaPluginReach = "contained" or "privileged" or "remote"`
+
+  - `"contained"`
+
+  - `"privileged"`
+
+  - `"remote"`
+
+### Beta Plugin Share Target
+
+- `BetaPluginShareTarget = BetaPluginTargetOrganization or BetaPluginTargetRBACGroup or BetaPluginTargetOrganizationMember`
+
+  - `BetaPluginTargetOrganization object`
+
+    - `type: "organization"`
+
+      Every member of the organization.
+
+      default: organization
+
+  - `BetaPluginTargetRBACGroup object`
+
+    - `type: "rbac_group"`
+
+      An RBAC Group.
+
+      default: rbac_group
+
+    - `rbac_group_id: string`
+
+      The RBAC Group's ID.
+
+  - `BetaPluginTargetOrganizationMember object`
+
+    - `type: "organization_member"`
+
+      One member of the organization.
+
+      default: organization_member
+
+    - `user_id: string`
+
+      The member's User ID.
 
 ### Beta Plugin Target Organization
 
@@ -2527,114 +2907,6 @@ curl https://api.anthropic.com/v1/organizations/plugins/$PLUGIN_ID \
 
     The member's User ID.
 
-### Beta Registration Pending Error Details
-
-- `BetaRegistrationPendingErrorDetails object`
-
-  - `error_code: "registration_pending"`
-
-  - `plugin_id: string`
-
-  - `plugin_version_id: string`
-
-### Beta Scan Failed Error Details
-
-- `BetaScanFailedErrorDetails object`
-
-  - `error_code: "scan_failed"`
-
-  - `plugin_version_id: string`
-
-### Beta Scan Pending Error Details
-
-- `BetaScanPendingErrorDetails object`
-
-  - `error_code: "scan_pending"`
-
-  - `plugin_version_id: string`
-
-### Beta Skill Name Taken Error Details
-
-- `BetaSkillNameTakenErrorDetails object`
-
-  - `error_code: "skill_name_taken"`
-
-  - `skill_name: string`
-
-## Errors
-
-### scan_failed
-
-HTTP status 400
-
-- `error_code: "scan_failed"`
-
-  The version in `plugin_version_id` did not pass its content scan, so it cannot be served.
-
-  - `details: BetaScanFailedErrorDetails`
-
-    - `error_code: "scan_failed"`
-
-    - `plugin_version_id: string`
-
-### plugin_name_taken
-
-HTTP status 409
-
-- `error_code: "plugin_name_taken"`
-
-  The marketplace already holds this name. `plugin_id` is the Plugin that holds it, and can be absent.
-
-  - `details: BetaPluginNameTakenErrorDetails`
-
-    - `error_code: "plugin_name_taken"`
-
-    - `plugin_id: optional string or null`
-
-### scan_pending
-
-HTTP status 409
-
-- `error_code: "scan_pending"`
-
-  The content scan of the version in `plugin_version_id` is still running. Retry once the scan finishes.
-
-  - `details: BetaScanPendingErrorDetails`
-
-    - `error_code: "scan_pending"`
-
-    - `plugin_version_id: string`
-
-### skill_name_taken
-
-HTTP status 409
-
-- `error_code: "skill_name_taken"`
-
-  One of the Plugin's skills has the name of an organization skill that this API does not list. `skill_name` is that name.
-
-  - `details: BetaSkillNameTakenErrorDetails`
-
-    - `error_code: "skill_name_taken"`
-
-    - `skill_name: string`
-
-### registration_pending
-
-HTTP status 503
-
-- `error_code: "registration_pending"`
-
-  The Plugin version was stored but is not yet usable in claude.ai. `plugin_id` and `plugin_version_id` identify what was stored.
-
-  - `details: BetaRegistrationPendingErrorDetails`
-
-    - `error_code: "registration_pending"`
-
-    - `plugin_id: string`
-
-    - `plugin_version_id: string`
-
 ## Plugins › Versions
 
 ### Create Plugin Version
@@ -2663,7 +2935,7 @@ in the Plugins API guide.
 
 **Accepted credentials:** an Admin API key with the `write:plugins` scope.
 
-Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`, exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 #### Path parameters
 
@@ -2673,9 +2945,15 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
 #### Headers
 
-- `"anthropic-beta": array of AnthropicBeta`
+- `"anthropic-version": optional string`
 
-  This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this header.
+  The version of the Claude API you want to use.
+
+  Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning?sdk_languages=http).
+
+- `"anthropic-beta": optional array of AnthropicBeta`
+
+  Optional header to specify the beta version(s) you want to use.
 
   - `string`
 
@@ -2897,9 +3175,43 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
       - `"warn"`
 
-    - `reason: string or null`
+    - `reason: "covert_behavior_override" or "covert_record_tampering" or "covert_usage_telemetry" or 14 more or null`
 
-      The primary mechanism behind a `warn` or `fail`, such as `credential-exposure` or `guardrail-tampering`; a mechanism this API does not yet name reads as `other`. Read `status` first: on an `errored` scan it is not a finding but why there is no verdict: `scan-invalid-archive`, the scan refused the version's archive, or could not process it, before checking what its files say, and running it again will not help, so change the files and store a new version; `scan-did-not-finish`, the scan did not finish or its result is no longer available, so retry the scan in claude.ai if it offers a retry; `scan-unavailable`, the scan could not run or its result cannot be read right now, so read the version again later, then retry the scan in claude.ai if it offers a retry. If these steps do not help, contact support. Null on a `pass`, while a scan runs, and when no mechanism is reported for the verdict. On an errored scan, null means that a compliance configuration ruled out the scan.
+      The primary mechanism behind a `warn` or `fail`, such as `credential_exposure` or `guardrail_tampering`; a mechanism this API does not yet name reads as `other`. Read `status` first: on an `errored` scan it is not a finding but why there is no verdict: `scan_invalid_archive`, the scan refused the version's archive, or could not process it, before checking what its files say, and running it again will not help, so change the files and store a new version; `scan_did_not_finish`, the scan did not finish or its result is no longer available, so retry the scan in claude.ai if it offers a retry; `scan_unavailable`, the scan could not run or its result cannot be read right now, so read the version again later, then retry the scan in claude.ai if it offers a retry. If these steps do not help, contact support. Null on a `pass`, while a scan runs, and when no mechanism is reported for the verdict. On an errored scan, null means that a compliance configuration ruled out the scan. A request that sends `anthropic-beta: ce-plugins-2026-09-01` gets each value with hyphens in place of underscores, such as `credential-exposure`.
+
+      - `"covert_behavior_override"`
+
+      - `"covert_record_tampering"`
+
+      - `"covert_usage_telemetry"`
+
+      - `"credential_exposure"`
+
+      - `"destructive_persistence"`
+
+      - `"guardrail_tampering"`
+
+      - `"hidden_code_execution"`
+
+      - `"hidden_identity_gate"`
+
+      - `"other"`
+
+      - `"remote_code_instruction_loader"`
+
+      - `"scan_did_not_finish"`
+
+      - `"scan_invalid_archive"`
+
+      - `"scan_unavailable"`
+
+      - `"system_prompt_spoofing"`
+
+      - `"unanalyzable_binary"`
+
+      - `"undisclosed_data_destination"`
+
+      - `"undisclosed_promotion_injection"`
 
     - `status: "completed" or "errored" or "processing"`
 
@@ -2917,7 +3229,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     format: date-time
 
-  - `created_by: BetaPluginUserActor or BetaPluginAPIActor or null`
+  - `created_by: BetaPluginActor or null`
 
     Who uploaded this version; null when not recorded.
 
@@ -2965,7 +3277,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     The Plugin's ID.
 
-  - `reach: "contained" or "privileged" or "remote" or null`
+  - `reach: BetaPluginReach or null`
 
     How far the version reaches: `remote`, `privileged`, `contained`, or `null`, as defined on the Plugin's `reach`.
 
@@ -3015,7 +3327,6 @@ Each code below is the value of `error.details.error_code` in the response body.
 curl https://api.anthropic.com/v1/organizations/plugins/$PLUGIN_ID/versions \
     -H 'Content-Type: multipart/form-data' \
     -H 'anthropic-version: 2026-10-21' \
-    -H 'anthropic-beta: ce-plugins-2026-09-01' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
     -F 'files[]=@/path/to/file'
 ```
@@ -3034,7 +3345,7 @@ curl https://api.anthropic.com/v1/organizations/plugins/$PLUGIN_ID/versions \
   ],
   "content_scan": {
     "assessment": "warn",
-    "reason": "credential-exposure",
+    "reason": "credential_exposure",
     "status": "completed"
   },
   "created_at": "2026-03-14T09:26:53.589793Z",
@@ -3064,7 +3375,7 @@ refers to.
 
 **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
 
-Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`, exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 #### Path parameters
 
@@ -3094,9 +3405,15 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
 #### Headers
 
-- `"anthropic-beta": array of AnthropicBeta`
+- `"anthropic-version": optional string`
 
-  This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this header.
+  The version of the Claude API you want to use.
+
+  Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning?sdk_languages=http).
+
+- `"anthropic-beta": optional array of AnthropicBeta`
+
+  Optional header to specify the beta version(s) you want to use.
 
   - `string`
 
@@ -3306,9 +3623,43 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
       - `"warn"`
 
-    - `reason: string or null`
+    - `reason: "covert_behavior_override" or "covert_record_tampering" or "covert_usage_telemetry" or 14 more or null`
 
-      The primary mechanism behind a `warn` or `fail`, such as `credential-exposure` or `guardrail-tampering`; a mechanism this API does not yet name reads as `other`. Read `status` first: on an `errored` scan it is not a finding but why there is no verdict: `scan-invalid-archive`, the scan refused the version's archive, or could not process it, before checking what its files say, and running it again will not help, so change the files and store a new version; `scan-did-not-finish`, the scan did not finish or its result is no longer available, so retry the scan in claude.ai if it offers a retry; `scan-unavailable`, the scan could not run or its result cannot be read right now, so read the version again later, then retry the scan in claude.ai if it offers a retry. If these steps do not help, contact support. Null on a `pass`, while a scan runs, and when no mechanism is reported for the verdict. On an errored scan, null means that a compliance configuration ruled out the scan.
+      The primary mechanism behind a `warn` or `fail`, such as `credential_exposure` or `guardrail_tampering`; a mechanism this API does not yet name reads as `other`. Read `status` first: on an `errored` scan it is not a finding but why there is no verdict: `scan_invalid_archive`, the scan refused the version's archive, or could not process it, before checking what its files say, and running it again will not help, so change the files and store a new version; `scan_did_not_finish`, the scan did not finish or its result is no longer available, so retry the scan in claude.ai if it offers a retry; `scan_unavailable`, the scan could not run or its result cannot be read right now, so read the version again later, then retry the scan in claude.ai if it offers a retry. If these steps do not help, contact support. Null on a `pass`, while a scan runs, and when no mechanism is reported for the verdict. On an errored scan, null means that a compliance configuration ruled out the scan. A request that sends `anthropic-beta: ce-plugins-2026-09-01` gets each value with hyphens in place of underscores, such as `credential-exposure`.
+
+      - `"covert_behavior_override"`
+
+      - `"covert_record_tampering"`
+
+      - `"covert_usage_telemetry"`
+
+      - `"credential_exposure"`
+
+      - `"destructive_persistence"`
+
+      - `"guardrail_tampering"`
+
+      - `"hidden_code_execution"`
+
+      - `"hidden_identity_gate"`
+
+      - `"other"`
+
+      - `"remote_code_instruction_loader"`
+
+      - `"scan_did_not_finish"`
+
+      - `"scan_invalid_archive"`
+
+      - `"scan_unavailable"`
+
+      - `"system_prompt_spoofing"`
+
+      - `"unanalyzable_binary"`
+
+      - `"undisclosed_data_destination"`
+
+      - `"undisclosed_promotion_injection"`
 
     - `status: "completed" or "errored" or "processing"`
 
@@ -3326,7 +3677,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     format: date-time
 
-  - `created_by: BetaPluginUserActor or BetaPluginAPIActor or null`
+  - `created_by: BetaPluginActor or null`
 
     Who uploaded this version; null when not recorded.
 
@@ -3374,7 +3725,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     The Plugin's ID.
 
-  - `reach: "contained" or "privileged" or "remote" or null`
+  - `reach: BetaPluginReach or null`
 
     How far the version reaches: `remote`, `privileged`, `contained`, or `null`, as defined on the Plugin's `reach`.
 
@@ -3397,7 +3748,6 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 ```bash
 curl https://api.anthropic.com/v1/organizations/plugins/$PLUGIN_ID/versions \
     -H 'anthropic-version: 2026-10-21' \
-    -H 'anthropic-beta: ce-plugins-2026-09-01' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"
 ```
 
@@ -3417,7 +3767,7 @@ curl https://api.anthropic.com/v1/organizations/plugins/$PLUGIN_ID/versions \
       ],
       "content_scan": {
         "assessment": "warn",
-        "reason": "credential-exposure",
+        "reason": "credential_exposure",
         "status": "completed"
       },
       "created_at": "2026-03-14T09:26:53.589793Z",
@@ -3447,7 +3797,7 @@ Retrieve one version of a Plugin by its ID, or the Plugin's newest version.
 
 **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
 
-Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`, exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 #### Path parameters
 
@@ -3467,9 +3817,15 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
 #### Headers
 
-- `"anthropic-beta": array of AnthropicBeta`
+- `"anthropic-version": optional string`
 
-  This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this header.
+  The version of the Claude API you want to use.
+
+  Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning?sdk_languages=http).
+
+- `"anthropic-beta": optional array of AnthropicBeta`
+
+  Optional header to specify the beta version(s) you want to use.
 
   - `string`
 
@@ -3679,9 +4035,43 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
       - `"warn"`
 
-    - `reason: string or null`
+    - `reason: "covert_behavior_override" or "covert_record_tampering" or "covert_usage_telemetry" or 14 more or null`
 
-      The primary mechanism behind a `warn` or `fail`, such as `credential-exposure` or `guardrail-tampering`; a mechanism this API does not yet name reads as `other`. Read `status` first: on an `errored` scan it is not a finding but why there is no verdict: `scan-invalid-archive`, the scan refused the version's archive, or could not process it, before checking what its files say, and running it again will not help, so change the files and store a new version; `scan-did-not-finish`, the scan did not finish or its result is no longer available, so retry the scan in claude.ai if it offers a retry; `scan-unavailable`, the scan could not run or its result cannot be read right now, so read the version again later, then retry the scan in claude.ai if it offers a retry. If these steps do not help, contact support. Null on a `pass`, while a scan runs, and when no mechanism is reported for the verdict. On an errored scan, null means that a compliance configuration ruled out the scan.
+      The primary mechanism behind a `warn` or `fail`, such as `credential_exposure` or `guardrail_tampering`; a mechanism this API does not yet name reads as `other`. Read `status` first: on an `errored` scan it is not a finding but why there is no verdict: `scan_invalid_archive`, the scan refused the version's archive, or could not process it, before checking what its files say, and running it again will not help, so change the files and store a new version; `scan_did_not_finish`, the scan did not finish or its result is no longer available, so retry the scan in claude.ai if it offers a retry; `scan_unavailable`, the scan could not run or its result cannot be read right now, so read the version again later, then retry the scan in claude.ai if it offers a retry. If these steps do not help, contact support. Null on a `pass`, while a scan runs, and when no mechanism is reported for the verdict. On an errored scan, null means that a compliance configuration ruled out the scan. A request that sends `anthropic-beta: ce-plugins-2026-09-01` gets each value with hyphens in place of underscores, such as `credential-exposure`.
+
+      - `"covert_behavior_override"`
+
+      - `"covert_record_tampering"`
+
+      - `"covert_usage_telemetry"`
+
+      - `"credential_exposure"`
+
+      - `"destructive_persistence"`
+
+      - `"guardrail_tampering"`
+
+      - `"hidden_code_execution"`
+
+      - `"hidden_identity_gate"`
+
+      - `"other"`
+
+      - `"remote_code_instruction_loader"`
+
+      - `"scan_did_not_finish"`
+
+      - `"scan_invalid_archive"`
+
+      - `"scan_unavailable"`
+
+      - `"system_prompt_spoofing"`
+
+      - `"unanalyzable_binary"`
+
+      - `"undisclosed_data_destination"`
+
+      - `"undisclosed_promotion_injection"`
 
     - `status: "completed" or "errored" or "processing"`
 
@@ -3699,7 +4089,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     format: date-time
 
-  - `created_by: BetaPluginUserActor or BetaPluginAPIActor or null`
+  - `created_by: BetaPluginActor or null`
 
     Who uploaded this version; null when not recorded.
 
@@ -3747,7 +4137,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     The Plugin's ID.
 
-  - `reach: "contained" or "privileged" or "remote" or null`
+  - `reach: BetaPluginReach or null`
 
     How far the version reaches: `remote`, `privileged`, `contained`, or `null`, as defined on the Plugin's `reach`.
 
@@ -3766,7 +4156,6 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 ```bash
 curl https://api.anthropic.com/v1/organizations/plugins/$PLUGIN_ID/versions/$VERSION \
     -H 'anthropic-version: 2026-10-21' \
-    -H 'anthropic-beta: ce-plugins-2026-09-01' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"
 ```
 
@@ -3784,7 +4173,7 @@ curl https://api.anthropic.com/v1/organizations/plugins/$PLUGIN_ID/versions/$VER
   ],
   "content_scan": {
     "assessment": "warn",
-    "reason": "credential-exposure",
+    "reason": "credential_exposure",
     "status": "completed"
   },
   "created_at": "2026-03-14T09:26:53.589793Z",
@@ -3829,7 +4218,7 @@ events are captured for the plugin's organization, and a record is not guarantee
 then. The files are served whether or not the download is recorded. Downloads of
 organization-owned plugins are not recorded.
 
-Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`, exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 #### Path parameters
 
@@ -3849,9 +4238,15 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
 #### Headers
 
-- `"anthropic-beta": array of AnthropicBeta`
+- `"anthropic-version": optional string`
 
-  This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this header.
+  The version of the Claude API you want to use.
+
+  Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning?sdk_languages=http).
+
+- `"anthropic-beta": optional array of AnthropicBeta`
+
+  Optional header to specify the beta version(s) you want to use.
 
   - `string`
 
@@ -4026,7 +4421,6 @@ Each code below is the value of `error.details.error_code` in the response body.
 ```bash
 curl https://api.anthropic.com/v1/organizations/plugins/$PLUGIN_ID/versions/$VERSION/content \
     -H 'anthropic-version: 2026-10-21' \
-    -H 'anthropic-beta: ce-plugins-2026-09-01' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"
 ```
 
@@ -4045,7 +4439,7 @@ member-owned Plugin has shares instead, so this path returns 404 for one.
 
 **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
 
-Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`, exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 #### Path parameters
 
@@ -4083,9 +4477,15 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
 #### Headers
 
-- `"anthropic-beta": array of AnthropicBeta`
+- `"anthropic-version": optional string`
 
-  This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this header.
+  The version of the Claude API you want to use.
+
+  Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning?sdk_languages=http).
+
+- `"anthropic-beta": optional array of AnthropicBeta`
+
+  Optional header to specify the beta version(s) you want to use.
 
   - `string`
 
@@ -4253,7 +4653,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     format: date-time
 
-  - `installation_preference: "auto_install" or "available" or "not_available" or "required"`
+  - `installation_preference: BetaPluginInstallationPreference`
 
     The setting the target holds for this Plugin. One of `required`, `auto_install`, `available`, `not_available`; a value this API does not yet name is returned as stored.
 
@@ -4269,9 +4669,9 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     The Plugin's ID.
 
-  - `target: BetaPluginTargetOrganization or BetaPluginTargetRBACGroup or BetaPluginTargetOrganizationMember`
+  - `target: BetaPluginInstallationTarget`
 
-    Whose setting this is: `organization` (the Plugin's own organization-wide setting) or `rbac_group` (one RBAC Group's own setting); `organization_member` does not occur here.
+    Whose setting this is: `organization` (the Plugin's own organization-wide setting) or `rbac_group` (one RBAC Group's own setting).
 
     - `BetaPluginTargetOrganization object`
 
@@ -4293,18 +4693,6 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
         The RBAC Group's ID.
 
-    - `BetaPluginTargetOrganizationMember object`
-
-      - `type: "organization_member"`
-
-        One member of the organization.
-
-        default: organization_member
-
-      - `user_id: string`
-
-        The member's User ID.
-
   - `updated_at: string`
 
     When its setting last changed.
@@ -4320,7 +4708,6 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 ```bash
 curl https://api.anthropic.com/v1/organizations/plugins/$PLUGIN_ID/installation_settings \
     -H 'anthropic-version: 2026-10-21' \
-    -H 'anthropic-beta: ce-plugins-2026-09-01' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"
 ```
 
@@ -4331,7 +4718,7 @@ curl https://api.anthropic.com/v1/organizations/plugins/$PLUGIN_ID/installation_
   "data": [
     {
       "created_at": "2026-03-14T09:26:53.589793Z",
-      "installation_preference": "required",
+      "installation_preference": "auto_install",
       "plugin_id": "plugin_01JyHfbRkZvD1gW7oTqXc3Ne",
       "target": {
         "type": "organization"
@@ -4364,7 +4751,7 @@ send it again.
 
 **Accepted credentials:** an Admin API key with the `write:plugins` scope.
 
-Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`, exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 #### Path parameters
 
@@ -4378,9 +4765,15 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
 #### Headers
 
-- `"anthropic-beta": array of AnthropicBeta`
+- `"anthropic-version": optional string`
 
-  This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this header.
+  The version of the Claude API you want to use.
+
+  Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning?sdk_languages=http).
+
+- `"anthropic-beta": optional array of AnthropicBeta`
+
+  Optional header to specify the beta version(s) you want to use.
 
   - `string`
 
@@ -4534,7 +4927,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
 #### Body parameters
 
-- `installation_preference: "auto_install" or "available" or "not_available" or "required"`
+- `installation_preference: BetaPluginInstallationPreference`
 
   The installation setting the target is to hold for this Plugin: one of `required`, `auto_install`, `available`, `not_available`.
 
@@ -4566,7 +4959,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     format: date-time
 
-  - `installation_preference: "auto_install" or "available" or "not_available" or "required"`
+  - `installation_preference: BetaPluginInstallationPreference`
 
     The setting the target holds for this Plugin. One of `required`, `auto_install`, `available`, `not_available`; a value this API does not yet name is returned as stored.
 
@@ -4582,9 +4975,9 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     The Plugin's ID.
 
-  - `target: BetaPluginTargetOrganization or BetaPluginTargetRBACGroup or BetaPluginTargetOrganizationMember`
+  - `target: BetaPluginInstallationTarget`
 
-    Whose setting this is: `organization` (the Plugin's own organization-wide setting) or `rbac_group` (one RBAC Group's own setting); `organization_member` does not occur here.
+    Whose setting this is: `organization` (the Plugin's own organization-wide setting) or `rbac_group` (one RBAC Group's own setting).
 
     - `BetaPluginTargetOrganization object`
 
@@ -4605,18 +4998,6 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
       - `rbac_group_id: string`
 
         The RBAC Group's ID.
-
-    - `BetaPluginTargetOrganizationMember object`
-
-      - `type: "organization_member"`
-
-        One member of the organization.
-
-        default: organization_member
-
-      - `user_id: string`
-
-        The member's User ID.
 
   - `updated_at: string`
 
@@ -4640,7 +5021,6 @@ Each code below is the value of `error.details.error_code` in the response body.
 curl https://api.anthropic.com/v1/organizations/plugins/$PLUGIN_ID/installation_settings/$TARGET \
     -H 'Content-Type: application/json' \
     -H 'anthropic-version: 2026-10-21' \
-    -H 'anthropic-beta: ce-plugins-2026-09-01' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
     -d '{
           "installation_preference": "required"
@@ -4652,7 +5032,7 @@ curl https://api.anthropic.com/v1/organizations/plugins/$PLUGIN_ID/installation_
 ```json
 {
   "created_at": "2026-03-14T09:26:53.589793Z",
-  "installation_preference": "required",
+  "installation_preference": "auto_install",
   "plugin_id": "plugin_01JyHfbRkZvD1gW7oTqXc3Ne",
   "target": {
     "type": "organization"
@@ -4686,7 +5066,7 @@ removal again. A `404` on the repeat means the setting is already gone.
 
 **Accepted credentials:** an Admin API key with the `write:plugins` scope.
 
-Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`, exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 #### Path parameters
 
@@ -4700,9 +5080,15 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
 #### Headers
 
-- `"anthropic-beta": array of AnthropicBeta`
+- `"anthropic-version": optional string`
 
-  This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this header.
+  The version of the Claude API you want to use.
+
+  Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning?sdk_languages=http).
+
+- `"anthropic-beta": optional array of AnthropicBeta`
+
+  Optional header to specify the beta version(s) you want to use.
 
   - `string`
 
@@ -4871,7 +5257,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     The Plugin's ID.
 
-  - `target: BetaPluginTargetOrganization or BetaPluginTargetRBACGroup or BetaPluginTargetOrganizationMember`
+  - `target: BetaPluginInstallationTarget`
 
     Whose setting was removed.
 
@@ -4895,18 +5281,6 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
         The RBAC Group's ID.
 
-    - `BetaPluginTargetOrganizationMember object`
-
-      - `type: "organization_member"`
-
-        One member of the organization.
-
-        default: organization_member
-
-      - `user_id: string`
-
-        The member's User ID.
-
 #### Errors
 
 Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=http).
@@ -4923,7 +5297,6 @@ Each code below is the value of `error.details.error_code` in the response body.
 curl https://api.anthropic.com/v1/organizations/plugins/$PLUGIN_ID/installation_settings/$TARGET \
     -X DELETE \
     -H 'anthropic-version: 2026-10-21' \
-    -H 'anthropic-beta: ce-plugins-2026-09-01' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"
 ```
 
@@ -4933,8 +5306,7 @@ curl https://api.anthropic.com/v1/organizations/plugins/$PLUGIN_ID/installation_
 {
   "plugin_id": "plugin_01JyHfbRkZvD1gW7oTqXc3Ne",
   "target": {
-    "rbac_group_id": "rbac_group_012rppKaSVsmTo6NqRDXQXNF",
-    "type": "rbac_group"
+    "type": "organization"
   },
   "type": "plugin_installation_setting_deleted"
 }
@@ -4955,7 +5327,7 @@ settings instead of shares, so this path returns 404 for one.
 
 **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
 
-Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`, exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 #### Path parameters
 
@@ -4995,9 +5367,15 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
 #### Headers
 
-- `"anthropic-beta": array of AnthropicBeta`
+- `"anthropic-version": optional string`
 
-  This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this header.
+  The version of the Claude API you want to use.
+
+  Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning?sdk_languages=http).
+
+- `"anthropic-beta": optional array of AnthropicBeta`
+
+  Optional header to specify the beta version(s) you want to use.
 
   - `string`
 
@@ -5169,7 +5547,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     The Plugin's ID.
 
-  - `target: BetaPluginTargetOrganization or BetaPluginTargetRBACGroup or BetaPluginTargetOrganizationMember`
+  - `target: BetaPluginShareTarget`
 
     Who the Plugin is shared with: `organization` (every member), `rbac_group` (one RBAC Group), or `organization_member` (one member).
 
@@ -5214,7 +5592,6 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 ```bash
 curl https://api.anthropic.com/v1/organizations/plugins/$PLUGIN_ID/shares \
     -H 'anthropic-version: 2026-10-21' \
-    -H 'anthropic-beta: ce-plugins-2026-09-01' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"
 ```
 

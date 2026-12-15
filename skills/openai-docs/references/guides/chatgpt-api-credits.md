@@ -44,6 +44,12 @@ If you’re new to the API, you will be able to link your subscription to your P
   
 
 
+
+
+**Claim in ChatGPT**
+
+
+
 1. Sign in to [**ChatGPT**](https://chatgpt.com/) with the account that owns the eligible subscription.
 2. For Pro, open [**Settings → Billing**](https://chatgpt.com/settings/billing). For Business, open your workspace’s billing settings in ChatGPT or the [**Admin Console**](https://admin.openai.com/).
 3. Find the API credits benefit and start the claim flow.
@@ -53,6 +59,12 @@ If you’re new to the API, you will be able to link your subscription to your P
   
 
   
+
+
+
+
+**Claim in API Platform**
+
 
 
 1. Sign in to [**API Platform**](https://platform.openai.com/) with the email address associated with your eligible ChatGPT subscription.
@@ -65,6 +77,8 @@ If you’re new to the API, you will be able to link your subscription to your P
 
 
 
+
+If the API credits benefit is missing from Billing, follow the [missing-offer checks for your plan](https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions) before trying to link an organization.
 
 In API Platform, select the organization you linked to ChatGPT. Open [**Billing → Credit grants**](https://platform.openai.com/settings/organization/billing/credit-grants) to check that you received the credits.
 
@@ -116,4 +130,4 @@ To continue when no credits remain:
 - **Downgrading to an ineligible plan:** If you downgrade to an ineligible ChatGPT plan, such as Plus, Go, or Free, your API organization link is removed at the end of the billing cycle.
 - **Moving from Pro to Business:** Moving to Business ends the Pro link. After the workspace's paid subscription has been active for seven days, a Business workspace owner can create a new link to claim the Business benefit.
 - **Moving from Business to Enterprise:** If your ChatGPT Business subscription moves to ChatGPT Enterprise, your API organization link is removed at the end of the billing cycle. ChatGPT Enterprise is not eligible for this benefit.
-- **Changing the receiving organization:** Contact support if you need to change the linked API Organization.
+- **Changing the receiving organization:** Before removing the link, check your remaining promotional balance and renewal date. Removing the link immediately removes unused credits from this benefit; purchased API credits are unaffected. If a grant was issued, neither side can link again until that grant period ends. To switch at renewal, follow the [steps to change the receiving API organization](https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions).

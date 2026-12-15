@@ -6,6 +6,8 @@
 
 **post** `/fine_tuning/alpha/graders/run`
 
+This endpoint shuts down on December 15, 2026. See the [fine-tuning shutdown timeline](/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
+
 Run a grader.
 
 ### Body Parameters
@@ -803,6 +805,8 @@ curl -X POST https://api.openai.com/v1/fine_tuning/alpha/graders/run \
 ## Validate grader
 
 **post** `/fine_tuning/alpha/graders/validate`
+
+This endpoint shuts down on December 15, 2026. See the [fine-tuning shutdown timeline](/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
 
 Validate a grader.
 

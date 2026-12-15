@@ -82,7 +82,7 @@ List sessions enrolled in a history store.
 
       The agent's reasoning configuration.
 
-      - `effort: "none" or "minimal" or "low" or 4 more or null`
+      - `effort: "none" or "minimal" or "low" or 5 more or null`
 
         The requested reasoning effort, or `null` when the model selects its own default.
 
@@ -99,6 +99,8 @@ List sessions enrolled in a history store.
         - `"xhigh"`
 
         - `"max"`
+
+        - `"persistent"`
 
       - `summary: "concise" or "detailed" or "auto" or null`
 

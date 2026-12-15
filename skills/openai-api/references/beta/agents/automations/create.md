@@ -454,7 +454,7 @@ Content type: `application/json`
 
             Configuration for model reasoning. Omit to keep the current settings; pass `null` to reset to the model's default effort.
 
-            - `effort: optional "none" or "minimal" or "low" or 4 more or null`
+            - `effort: optional "none" or "minimal" or "low" or 5 more or null`
 
               The amount of reasoning effort the model should use. Omission lets the model select it.
 
@@ -471,6 +471,8 @@ Content type: `application/json`
               - `"xhigh"`
 
               - `"max"`
+
+              - `"persistent"`
 
             - `summary: optional "concise" or "detailed" or "auto" or null`
 
@@ -1078,7 +1080,7 @@ Content type: `application/json`
 
             The configured reasoning policy.
 
-            - `effort: "none" or "minimal" or "low" or 4 more or null`
+            - `effort: "none" or "minimal" or "low" or 5 more or null`
 
               The requested reasoning effort, or `null` when the model selects its own default.
 
@@ -1095,6 +1097,8 @@ Content type: `application/json`
               - `"xhigh"`
 
               - `"max"`
+
+              - `"persistent"`
 
             - `summary: "concise" or "detailed" or "auto" or null`
 

@@ -128,5 +128,5 @@ gcloud kms decrypt --key my-key --keyring my-test-kms --plaintext-file=- --ciphe
 It can also be used as a receiving application for secrets out of Google Cloud:
 
 ```shell
-gcloud secrets versions access latest --secret="my-test-secret" > $1 | sudo gitlab-rake gitlab:service_desk_email:secret:write
+gcloud secrets versions access latest --secret="my-test-secret" | sudo gitlab-rake gitlab:service_desk_email:secret:write
 ```

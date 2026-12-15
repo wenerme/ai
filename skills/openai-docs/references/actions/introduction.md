@@ -2,36 +2,21 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-GPT Actions are stored in [Custom GPTs](https://openai.com/blog/introducing-gpts), which enable users to customize ChatGPT for specific use cases by providing instructions, attaching documents as knowledge, and connecting to 3rd party services.
+GPT Actions let custom GPTs call external APIs. The standard retirement date for custom GPTs was December 11, 2026. Check the [retirement FAQ](https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq) for the date that applies to your account or workspace.
 
-GPT Actions empower ChatGPT users to interact with external applications via RESTful APIs calls outside of ChatGPT simply by using natural language. They convert natural language text into the json schema required for an API call. GPT Actions are usually either used to do [data retrieval](https://developers.openai.com/api/docs/actions/data-retrieval.md) to ChatGPT (e.g. query a Data Warehouse) or take action in another application (e.g. file a JIRA ticket).
+## Replace a GPT Action
+
+Custom actions don't transfer when you migrate a GPT to a plugin. Check whether an existing app can perform the same task. If none can and your account or workspace supports custom integrations, [define a tool on an MCP server](https://developers.openai.com/plugins/build/mcp-server#define-tools-from-user-goals) and [test it in ChatGPT](https://developers.openai.com/plugins/deploy/connect-chatgpt#test-an-mcp-server-optional) before you switch.
 
 ## How GPT Actions work
 
-At their core, GPT Actions leverage [Function Calling](https://developers.openai.com/api/docs/guides/function-calling.md) to execute API calls.
-
-Similar to ChatGPT's Data Analysis capability (which generates Python code and then executes it), they leverage Function Calling to (1) decide which API call is relevant to the user's question and (2) generate the json input necessary for the API call. Then finally, the GPT Action executes the API call using that json input.
-
-Developers can even specify the authentication mechanism of an action, and the Custom GPT will execute the API call using the third party app’s authentication. GPT Actions obfuscates the complexity of the API call to the end user: they simply ask a question in natural language, and ChatGPT provides the output in natural language as well.
-
-## The Power of GPT Actions
-
-APIs allow for **interoperability** to enable your organization to access other applications. However, enabling users to access the right information from 3rd-party APIs can require significant overhead from developers.
-
-GPT Actions provide a viable alternative: developers can now simply describe the schema of an API call, configure authentication, and add in some instructions to the GPT, and ChatGPT provides the bridge between the user's natural language questions and the API layer.
+A custom GPT uses [function calling](https://developers.openai.com/api/docs/guides/function-calling.md) to choose an operation and supply its arguments. The action calls your API to [retrieve data](https://developers.openai.com/api/docs/actions/data-retrieval.md) or make a change, such as creating a support ticket.
 
 ## Simplified example
 
-The [getting started guide](https://developers.openai.com/api/docs/actions/getting-started.md) walks through an example using two API calls from [weather.gov](https://developers.openai.com/api/docs/actions/weather.gov) to generate a forecast:
+In the [weather example](https://developers.openai.com/api/docs/actions/getting-started.md#weathergov-example), a user asks what to pack for a trip to Washington, DC. The GPT makes two requests to `api.weather.gov`.
 
-- /points/\{latitude},\{longitude} inputs lat-long coordinates and outputs forecast office (wfo) and x-y coordinates
-- /gridpoints/\{office}/\{gridX},\{gridY}/forecast inputs wfo,x,y coordinates and outputs a forecast
-
-Once a developer has encoded the json schema required to populate both of those API calls in a GPT Action, a user can simply ask "What I should pack on a trip to Washington DC this weekend?" The GPT Action will then figure out the lat-long of that location, execute both API calls in order, and respond with a packing list based on the weekend forecast it receives back.
-
-In this example, GPT Actions will supply api.weather.gov with two API inputs:
-
-/points API call:
+First, it sends the latitude and longitude to `/points/{latitude},{longitude}`.
 
 ```json
 {
@@ -40,19 +25,19 @@ In this example, GPT Actions will supply api.weather.gov with two API inputs:
 }
 ```
 
-/forecast API call:
+If the `properties.forecast` URL in the response ends in `/gridpoints/LWX/97,71/forecast`, the GPT calls `getGridpointForecast` with these arguments.
 
 ```json
 {
-  "wfo": "LWX",
-  "x": 97,
-  "y": 71
+  "office": "LWX",
+  "gridX": 97,
+  "gridY": 71
 }
 ```
 
 ## Get started on building
 
-Check out the [getting started guide](https://developers.openai.com/api/docs/actions/getting-started.md) for a deeper dive on this weather example and our [actions library](https://developers.openai.com/api/docs/actions/actions-library.md) for pre-built example GPT Actions of the most common 3rd party apps.
+If you can still edit an existing GPT that you haven't migrated, [test the weather example](https://developers.openai.com/api/docs/actions/getting-started.md) or check the [Actions library](https://developers.openai.com/api/docs/actions/actions-library.md). To use the same API in a plugin, [replace the action](#replace-a-gpt-action).
 
 ## Additional information
 

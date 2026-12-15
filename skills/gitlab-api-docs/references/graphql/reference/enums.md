@@ -3333,6 +3333,16 @@ Geo registry class.
 | `VULNERABILITY_EXPORT_UPLOAD_REGISTRY` | Geo::VulnerabilityExportUploadRegistry registry class. |
 | `VULNERABILITY_REMEDIATION_UPLOAD_REGISTRY` | Geo::VulnerabilityRemediationUploadRegistry registry class. |
 
+## `GeoRegistryLinkType`
+
+Type of a link related to the model record of a Geo registry.
+
+| Value | Description |
+| ----- | ----------- |
+| `MODEL_DOCS` | Documentation of the record's feature. |
+| `TROUBLESHOOTING` | Geo troubleshooting documentation. |
+| `VIEW_MODEL` | Page of the resource that owns the record. |
+
 ## `GeoRegistrySort`
 
 Values for sorting Geo registries.
@@ -6469,6 +6479,7 @@ Name of the feature that the callout is for.
 | `VERIFICATION_REMINDER` | Callout feature name for verification_reminder. |
 | `VIRTUAL_REGISTRY_PERMISSION_CHANGE_ALERT` | Callout feature name for virtual_registry_permission_change_alert. |
 | `VULNERABILITY_ARCHIVAL` | Callout feature name for vulnerability_archival. |
+| `VULNERABILITY_MANAGEMENT_BUNDLE_TRIAL_BANNER` | Callout feature name for vulnerability_management_bundle_trial_banner. |
 | `VULNERABILITY_REPORT_LIMITED_EXPERIENCE` | Callout feature name for vulnerability_report_limited_experience. |
 | `WEB_HOOK_DELIVERY_LOGGING_CALLOUT` | Callout feature name for web_hook_delivery_logging_callout. |
 | `WEB_IDE_ALERT_DISMISSED` | Callout feature name for web_ide_alert_dismissed. |

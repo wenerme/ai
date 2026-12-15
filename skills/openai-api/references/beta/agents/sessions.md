@@ -382,7 +382,7 @@ Content type: `application/json`
 
     Configuration for model reasoning. Omit to keep the current settings; pass `null` to reset to the model's default effort.
 
-    - `effort: optional "none" or "minimal" or "low" or 4 more or null`
+    - `effort: optional "none" or "minimal" or "low" or 5 more or null`
 
       The amount of reasoning effort the model should use. Omission lets the model select it.
 
@@ -399,6 +399,8 @@ Content type: `application/json`
       - `"xhigh"`
 
       - `"max"`
+
+      - `"persistent"`
 
     - `summary: optional "concise" or "detailed" or "auto" or null`
 
@@ -1146,7 +1148,7 @@ Content type: `application/json`
 
       The agent's reasoning configuration.
 
-      - `effort: "none" or "minimal" or "low" or 4 more or null`
+      - `effort: "none" or "minimal" or "low" or 5 more or null`
 
         The requested reasoning effort, or `null` when the model selects its own default.
 
@@ -1163,6 +1165,8 @@ Content type: `application/json`
         - `"xhigh"`
 
         - `"max"`
+
+        - `"persistent"`
 
       - `summary: "concise" or "detailed" or "auto" or null`
 
@@ -2488,7 +2492,7 @@ Lists managed agent sessions using ID-based pagination and the requested sort or
 
       The agent's reasoning configuration.
 
-      - `effort: "none" or "minimal" or "low" or 4 more or null`
+      - `effort: "none" or "minimal" or "low" or 5 more or null`
 
         The requested reasoning effort, or `null` when the model selects its own default.
 
@@ -2505,6 +2509,8 @@ Lists managed agent sessions using ID-based pagination and the requested sort or
         - `"xhigh"`
 
         - `"max"`
+
+        - `"persistent"`
 
       - `summary: "concise" or "detailed" or "auto" or null`
 
@@ -3769,7 +3775,7 @@ Retrieves the current state of a managed agent session. See [managing sessions](
 
       The agent's reasoning configuration.
 
-      - `effort: "none" or "minimal" or "low" or 4 more or null`
+      - `effort: "none" or "minimal" or "low" or 5 more or null`
 
         The requested reasoning effort, or `null` when the model selects its own default.
 
@@ -3786,6 +3792,8 @@ Retrieves the current state of a managed agent session. See [managing sessions](
         - `"xhigh"`
 
         - `"max"`
+
+        - `"persistent"`
 
       - `summary: "concise" or "detailed" or "auto" or null`
 
@@ -4994,7 +5002,7 @@ Content type: `application/json`
 
     Reasoning settings to update. Omit to keep the current effort.
 
-    - `effort: optional "none" or "minimal" or "low" or 4 more or null`
+    - `effort: optional "none" or "minimal" or "low" or 5 more or null`
 
       Omit to keep the current effort. Null selects the model's default effort.
 
@@ -5011,6 +5019,8 @@ Content type: `application/json`
       - `"xhigh"`
 
       - `"max"`
+
+      - `"persistent"`
 
   - `service_tier: optional "auto" or "default" or "flex" or 3 more or null`
 
@@ -5470,7 +5480,7 @@ Content type: `application/json`
 
       The agent's reasoning configuration.
 
-      - `effort: "none" or "minimal" or "low" or 4 more or null`
+      - `effort: "none" or "minimal" or "low" or 5 more or null`
 
         The requested reasoning effort, or `null` when the model selects its own default.
 
@@ -5487,6 +5497,8 @@ Content type: `application/json`
         - `"xhigh"`
 
         - `"max"`
+
+        - `"persistent"`
 
       - `summary: "concise" or "detailed" or "auto" or null`
 
@@ -7806,7 +7818,7 @@ Streams live events for an agent session. See [session events](/api/docs/guides/
 
           The agent's reasoning configuration.
 
-          - `effort: "none" or "minimal" or "low" or 4 more or null`
+          - `effort: "none" or "minimal" or "low" or 5 more or null`
 
             The requested reasoning effort, or `null` when the model selects its own default.
 
@@ -7823,6 +7835,8 @@ Streams live events for an agent session. See [session events](/api/docs/guides/
             - `"xhigh"`
 
             - `"max"`
+
+            - `"persistent"`
 
           - `summary: "concise" or "detailed" or "auto" or null`
 

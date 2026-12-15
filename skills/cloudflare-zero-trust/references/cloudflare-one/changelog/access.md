@@ -19,6 +19,17 @@ image: https://developers.cloudflare.com/cloudflare-one/changelog/access/og.png?
 
 [Subscribe to RSS](https://developers.cloudflare.com/changelog/rss/access.xml)
 
+## 2026-12-14
+
+
+**MCP server portals support Skills over MCP**
+
+[MCP server portals](https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/) now pass through the [MCP Skills extension ↗︎](https://modelcontextprotocol.io/extensions/skills/overview). Users can discover workflow instructions and read supporting files from the upstream servers they already use, without connecting to each server separately.
+
+Connect to your existing portal URL with an [MCP client that supports the Skills extension ↗︎](https://modelcontextprotocol.io/extensions/client-matrix). Existing server permissions apply, and no separate portal setting is required.
+
+For supported methods and URI examples, refer to [Skills over MCP](https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/#skills-over-mcp).
+
 ## 2026-12-09
 
 

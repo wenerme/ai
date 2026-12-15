@@ -299,7 +299,7 @@ cf browser-run quick-action accessibility-tree [options]
 - `--wait-for-selector-selector` `string` The waitForSelector.selector field
 - `--wait-for-selector-timeout` `number` The waitForSelector.timeout field
 - `--wait-for-selector-visible` `boolean` The waitForSelector.visible field
-- `--wait-for-timeout` `number` Waits for a specified timeout before continuing.
+- `--wait-for-timeout` `number` Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset.
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -347,7 +347,7 @@ cf browser-run quick-action content [options]
 - `--wait-for-selector-selector` `string` The waitForSelector.selector field
 - `--wait-for-selector-timeout` `number` The waitForSelector.timeout field
 - `--wait-for-selector-visible` `boolean` The waitForSelector.visible field
-- `--wait-for-timeout` `number` Waits for a specified timeout before continuing.
+- `--wait-for-timeout` `number` Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset.
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -399,7 +399,7 @@ cf browser-run quick-action json [options]
 - `--wait-for-selector-selector` `string` The waitForSelector.selector field
 - `--wait-for-selector-timeout` `number` The waitForSelector.timeout field
 - `--wait-for-selector-visible` `boolean` The waitForSelector.visible field
-- `--wait-for-timeout` `number` Waits for a specified timeout before continuing.
+- `--wait-for-timeout` `number` Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset.
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -453,7 +453,7 @@ cf browser-run quick-action links [options]
 - `--wait-for-selector-selector` `string` The waitForSelector.selector field
 - `--wait-for-selector-timeout` `number` The waitForSelector.timeout field
 - `--wait-for-selector-visible` `boolean` The waitForSelector.visible field
-- `--wait-for-timeout` `number` Waits for a specified timeout before continuing.
+- `--wait-for-timeout` `number` Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset.
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -501,7 +501,7 @@ cf browser-run quick-action markdown [options]
 - `--wait-for-selector-selector` `string` The waitForSelector.selector field
 - `--wait-for-selector-timeout` `number` The waitForSelector.timeout field
 - `--wait-for-selector-visible` `boolean` The waitForSelector.visible field
-- `--wait-for-timeout` `number` Waits for a specified timeout before continuing.
+- `--wait-for-timeout` `number` Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset.
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -568,7 +568,7 @@ cf browser-run quick-action pdf [options]
 - `--wait-for-selector-selector` `string` The waitForSelector.selector field
 - `--wait-for-selector-timeout` `number` The waitForSelector.timeout field
 - `--wait-for-selector-visible` `boolean` The waitForSelector.visible field
-- `--wait-for-timeout` `number` Waits for a specified timeout before continuing.
+- `--wait-for-timeout` `number` Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset.
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -622,7 +622,7 @@ cf browser-run quick-action scrape [options]
 - `--wait-for-selector-selector` `string` The waitForSelector.selector field
 - `--wait-for-selector-timeout` `number` The waitForSelector.timeout field
 - `--wait-for-selector-visible` `boolean` The waitForSelector.visible field
-- `--wait-for-timeout` `number` Waits for a specified timeout before continuing.
+- `--wait-for-timeout` `number` Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset.
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -685,7 +685,7 @@ cf browser-run quick-action screenshot [options]
 - `--wait-for-selector-selector` `string` The waitForSelector.selector field
 - `--wait-for-selector-timeout` `number` The waitForSelector.timeout field
 - `--wait-for-selector-visible` `boolean` The waitForSelector.visible field
-- `--wait-for-timeout` `number` Waits for a specified timeout before continuing.
+- `--wait-for-timeout` `number` Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset.
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -783,7 +783,7 @@ cf browser-run quick-action snapshot [options]
 - `--wait-for-selector-selector` `string` The waitForSelector.selector field
 - `--wait-for-selector-timeout` `number` The waitForSelector.timeout field
 - `--wait-for-selector-visible` `boolean` The waitForSelector.visible field
-- `--wait-for-timeout` `number` Waits for a specified timeout before continuing.
+- `--wait-for-timeout` `number` Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset.
 - `--dry-run` `boolean` default: false
 
   Validate and show what would happen without executing
@@ -862,7 +862,7 @@ cf browser-run script create [options]
 - `--browser` `"kitesurf"` Rendering backend for this script. Set to `kitesurf` to run it on Kitesurf (beta), which supports CDP only and rejects `keep_alive`, `lab` and `recording`.
 - `--code` `string` required
 
-  Function body executed against the selected library's runner.
+  A sync or async function expression, not a function body. Its return value is the result, and a returned promise is awaited first. Puppeteer passes { page, browser, request }, Playwright passes { page, context, browser, request }, and CDP passes { send, on, off, sessionId, targetId, request }.
 - `--library` `"playwright" | "puppeteer"` Library the script runs with. Defaults to raw CDP when omitted.
 - `--timeout` `number` default: 60000
 
@@ -888,7 +888,7 @@ cf browser-run script execute <session-id> [options]
   Browser session ID
 - `--code` `string` required
 
-  Function body executed against the selected library's runner.
+  A sync or async function expression, not a function body. Its return value is the result, and a returned promise is awaited first. Puppeteer passes { page, browser, request }, Playwright passes { page, context, browser, request }, and CDP passes { send, on, off, sessionId, targetId, request }.
 - `--library` `"playwright" | "puppeteer"` Library the script runs with. Defaults to raw CDP when omitted.
 - `--target-id` `string` Page target the script attaches to. Defaults to the session's first page.
 - `--timeout` `number` default: 60000

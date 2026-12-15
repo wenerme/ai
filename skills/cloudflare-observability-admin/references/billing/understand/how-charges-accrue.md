@@ -64,7 +64,7 @@ If Argo is enabled, Cloudflare routes the request through the fastest path acros
 
 | Resource | Billing impact |
 | --- | --- |
-| Argo data transfer | Metered per GB transferred between Cloudflare and your origin. First 1 GB included. Refer to [Argo Smart Routing](https://developers.cloudflare.com/argo-smart-routing/) for current rates. |
+| Argo data transfer | Metered per GB of data transfer. First 1 GB included. Refer to [Argo Smart Routing](https://developers.cloudflare.com/argo-smart-routing/) for current rates. |
 
 ### 5. Workers execution (if configured)
 
@@ -119,15 +119,15 @@ The final response is sent to the visitor. No additional charges apply at this s
 
 A single page load can generate dozens of requests. Each request may touch a different combination of the products above. Your monthly invoice aggregates all of these individual operations across all requests, all domains, and the full billing period.
 
-The key takeaway: **cached responses are the cheapest path**. Every cache hit avoids origin fetch costs, Argo routing charges, Workers execution, and R2 operations. Optimizing your cache hit ratio is the single most effective way to reduce usage-based charges.
+The key takeaway: **cached responses are the cheapest path**. Every cache hit avoids origin fetch costs, Workers execution, and R2 operations. Optimizing your cache hit ratio is the single most effective way to reduce usage-based charges.
 
 ## Cost optimization strategies
 
 | Strategy | Products affected | Impact |
 | --- | --- | --- |
-| Maximize cache hit ratio with appropriate Cache-Control headers | Argo, Workers, origin bandwidth | High — every cache hit eliminates origin-side costs |
+| Maximize cache hit ratio with appropriate Cache-Control headers | Workers, origin bandwidth | High — every cache hit eliminates origin-side costs |
 | Use Cache Reserve for long-tail content | Cache, origin | Medium — reduces origin fetches for infrequently accessed content |
-| Set appropriate TTLs to avoid unnecessary revalidation | Cache, Argo | Medium — reduces origin round-trips |
+| Set appropriate TTLs to avoid unnecessary revalidation | Cache | Medium — reduces origin round-trips |
 | Use Workers Smart Placement to run Workers closer to your data | Workers CPU time | Medium — reduces execution time for data-dependent Workers |
 | Use R2 lifecycle rules to move infrequently accessed data to Infrequent Access tier | R2 storage | Medium — reduces storage costs for archival data |
 | Monitor usage with the [billable usage dashboard](https://developers.cloudflare.com/billing/manage/billable-usage/) | All usage-based products | High — visibility is the first step to optimization |
@@ -151,5 +151,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/billing/understand/how-charges-accrue/#page","headline":"How charges accrue","description":"How a request generates billable usage across Cloudflare products.","url":"https://developers.cloudflare.com/billing/understand/how-charges-accrue/","inLanguage":"en","image":"https://developers.cloudflare.com/billing/understand/how-charges-accrue/og.png?v=29273dcb2c2e4838","dateModified":"2026-11-13","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/billing/understand/how-charges-accrue/#page","headline":"How charges accrue","description":"How a request generates billable usage across Cloudflare products.","url":"https://developers.cloudflare.com/billing/understand/how-charges-accrue/","inLanguage":"en","image":"https://developers.cloudflare.com/billing/understand/how-charges-accrue/og.png?v=29273dcb2c2e4838","dateModified":"2026-12-14","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

@@ -4,7 +4,7 @@ agent:
   endpoint: "https://developers.cloudflare.com/.well-known/search?q={query}"
   method: "GET"
   documentation: "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"
-description: Route Cloudflare alerts to PagerDuty.
+description: Connect Cloudflare Alerts to PagerDuty using OAuth to trigger and resolve incidents on your PagerDuty services.
 title: Configure PagerDuty
 image: https://developers.cloudflare.com/notifications/get-started/configure-pagerduty/og.png?v=ede932aacb2e9e2b
 ---
@@ -19,35 +19,82 @@ image: https://developers.cloudflare.com/notifications/get-started/configure-pag
 
 Note
 
-PagerDuty is available if your account has at least one zone on a Business or higher plan.
+PagerDuty is available if your Cloudflare account has at least one zone on a Business or Enterprise plan. Refer to [Cloudflare plans ↗︎](https://www.cloudflare.com/plans/) for plan details.
 
-Cloudflare supports routing alerts to PagerDuty, so you can use the same service definitions and escalation paths you already have configured. When an alert fires, Cloudflare sends it to all PagerDuty services configured for that alert. PagerDuty then handles de-duping, rate limiting, and escalation based on your service configuration.
+Connect your Cloudflare account to PagerDuty to route Cloudflare alerts to your PagerDuty services and on-call escalation policies.
 
-To use PagerDuty, you need a [PagerDuty account ↗︎](https://www.pagerduty.com/sign-up/) with User, Admin, Manager, Global Admin, or Account Owner permissions.
+## Integration benefits
+
+- Route Cloudflare alerts to your existing PagerDuty services, schedules, and escalation policies.
+- Trigger and automatically resolve PagerDuty incidents for alert types that report start and end events.
+- Group repeated alerts using deduplication keys so responders see a single incident per event.
+- Connect up to 50 PagerDuty services per authorization flow.
+- Add more PagerDuty services or upgrade legacy PagerDuty destinations in place without disconnecting existing alerts.
+
+## How it works
+
+When you connect PagerDuty from the Cloudflare dashboard, Cloudflare uses OAuth to list your PagerDuty services and create a **Cloudflare Notifications** integration (PagerDuty Events API v2) on each service you select. Cloudflare stores the integration routing keys server-side.
+
+When a configured Cloudflare alert fires, Cloudflare sends a `trigger` event with a `dedup_key` to PagerDuty Events API v2 (`https://events.pagerduty.com/v2/enqueue`) for every PagerDuty service attached to that alert. For alert types that emit a resolution event when conditions return to normal, Cloudflare sends a matching `resolve` event. PagerDuty then applies each service's escalation policy, alert grouping, and notification rules.
+
+## Requirements
+
+Before you connect PagerDuty, confirm you have the following:
+
+- **Cloudflare plan**: At least one zone on a Business or Enterprise plan.
+- **Cloudflare permissions**: A Cloudflare user with permission to view and edit notifications, such as the **Super Administrator** or **Administrator** role.
+- **PagerDuty account**: A [PagerDuty account ↗︎](https://www.pagerduty.com/sign-up/) with permission to authorize the Cloudflare app and add integrations to the target services. If the Cloudflare app is not installed on your PagerDuty account, a PagerDuty Admin or Account Owner must install or approve it first.
+
+## Support
+
+If you need help configuring or troubleshooting this integration, contact Cloudflare Support through the [Cloudflare Support portal ↗︎](https://dash.cloudflare.com/?to=/:account/support). Refer to [Contacting Cloudflare Support](https://developers.cloudflare.com/support/contacting-cloudflare-support/) for support options by plan, or ask questions in the [Cloudflare Community ↗︎](https://community.cloudflare.com/).
 
 ## Connect PagerDuty
 
-1. In the Cloudflare dashboard, go to **Alerts** > **Destinations**. [Go to **Alerts** ↗](https://dash.cloudflare.com/?to=/:account/notifications)
-2. In the **Connected notification services** card, select **Connect**.
-3. Log in to your [PagerDuty account ↗︎](https://www.pagerduty.com/) to connect it to your Cloudflare account.
-4. Choose the services you want to use and select **Connect**.
-5. The browser will navigate back to your Cloudflare dashboard. Select **Continue**.
-
-Your connected PagerDuty services will appear in the **Connected notification services** card.
-
-## Edit or disconnect PagerDuty
-
-To change which PagerDuty services are connected, you need to disconnect and reconnect:
+You have 15 minutes to authorize Cloudflare in PagerDuty, and another 15 minutes after you return to the dashboard to connect your services.
 
 1. In the Cloudflare dashboard, go to **Alerts** > **Destinations**. [Go to **Alerts** ↗](https://dash.cloudflare.com/?to=/:account/notifications)
-2. In the **Connected notification services** card, select **View** on the PagerDuty service you want to disconnect.
-3. Select **Disconnect** > **Confirm**.
-4. Make your changes in [PagerDuty ↗︎](https://www.pagerduty.com/).
-5. [Reconnect PagerDuty](https://developers.cloudflare.com/notifications/get-started/configure-pagerduty/).
+2. Select **Create destination**.
+3. Select **Incident Management**, then select **PagerDuty**.
+4. Select **Connect**. Your browser redirects to PagerDuty.
+5. Log in to your PagerDuty account and approve access for Cloudflare. PagerDuty redirects you back to the **Choose PagerDuty services** page in the Cloudflare dashboard.
+6. Select the PagerDuty services that should receive Cloudflare alerts. Use **Search services** to filter by name. You can select up to 50 services at a time, and services already linked to your account show **Connected**.
+7. Select **Connect**.
+
+Your browser returns to the **Destinations** page, where your connected PagerDuty services appear. In PagerDuty, Cloudflare adds a **Cloudflare Notifications** integration to each selected service.
+
+### Attach PagerDuty to an alert
+
+Once connected, select any connected PagerDuty service as a destination when you create or edit an alert. Refer to [Configure alerts](https://developers.cloudflare.com/notifications/get-started/) for steps to create or edit alerts and send a test alert.
+
+### Add services or upgrade a legacy connection
+
+You can add more PagerDuty services at any time by repeating the steps in [Connect PagerDuty](#connect-pagerduty). You do not need to disconnect PagerDuty first.
+
+If your account has legacy PagerDuty destinations, the **Choose PagerDuty services** page matches them to PagerDuty services by name, pre-selects the matching services, and labels them **Replaces** with the existing destination name. Verify that each matched service belongs to the PagerDuty account you logged in to, then select **Connect**. Cloudflare upgrades those destinations in place and preserves every alert policy that references them.
 
 Note
 
-Disconnecting PagerDuty disables any alerts currently routed to it. If PagerDuty was the only destination for an alert, that alert will have no destination until you reconfigure it.
+After upgrading a legacy PagerDuty destination, resolve any PagerDuty incidents opened before the upgrade directly in PagerDuty. PagerDuty only accepts resolve events from the routing key that triggered the incident.
+
+## Disconnect PagerDuty
+
+Caution
+
+Disconnecting PagerDuty removes all PagerDuty destinations from your Cloudflare account and removes PagerDuty from every alert that uses it. Alerts with no other delivery destination stop sending notifications until you add another destination.
+
+1. In the Cloudflare dashboard, go to **Alerts** > **Destinations**. [Go to **Alerts** ↗](https://dash.cloudflare.com/?to=/:account/notifications)
+2. On any PagerDuty destination row, open the action menu (⋯) and select **Disconnect PagerDuty**.
+3. In the confirmation dialog, select **Disconnect PagerDuty**.
+
+### Remove the integration in PagerDuty
+
+Disconnecting in Cloudflare stops Cloudflare from sending alerts to PagerDuty. To also remove the integration from your PagerDuty services:
+
+1. Log in to your [PagerDuty account ↗︎](https://www.pagerduty.com/) and go to **Services** > **Service Directory**.
+2. Open each service that previously received Cloudflare alerts and select the **Integrations** tab.
+3. Delete the **Cloudflare Notifications** integration from the service.
+4. (Optional) To uninstall the Cloudflare OAuth app from your PagerDuty account, a PagerDuty Admin or Account Owner can remove Cloudflare from your account's installed apps in PagerDuty.
 
 Was this helpful?
 
@@ -58,5 +105,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/notifications/get-started/configure-pagerduty/#page","headline":"Configure PagerDuty","description":"Route Cloudflare alerts to PagerDuty.","url":"https://developers.cloudflare.com/notifications/get-started/configure-pagerduty/","inLanguage":"en","image":"https://developers.cloudflare.com/notifications/get-started/configure-pagerduty/og.png?v=ede932aacb2e9e2b","dateModified":"2026-10-02","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/notifications/get-started/configure-pagerduty/#page","headline":"Configure PagerDuty","description":"Connect Cloudflare Alerts to PagerDuty using OAuth to trigger and resolve incidents on your PagerDuty services.","url":"https://developers.cloudflare.com/notifications/get-started/configure-pagerduty/","inLanguage":"en","image":"https://developers.cloudflare.com/notifications/get-started/configure-pagerduty/og.png?v=ede932aacb2e9e2b","dateModified":"2026-12-14","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

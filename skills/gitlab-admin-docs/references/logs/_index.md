@@ -956,6 +956,8 @@ This file contains the JSON version of the logs in `auth.log`, for example:
 
 - [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/258338) in GitLab 19.4.8 and 19.5.
 - `remote_ip`, `path`, and `method` fields [added](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/265941) in GitLab 19.4.8, 19.5.6, and 19.6.
+- `endpoint_id` and `feature_category` fields [added](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/270792) in GitLab 19.8 [with a feature flag](../feature_flags/_index.md) named `rate_limiter_endpoint_block_summary`. Disabled by default.
+- [Enabled on GitLab.com](https://gitlab.com/gitlab-org/gitlab/-/work_items/638075) in GitLab 19.8.
 
 When the LabKit rate limiter blocks a request, GitLab returns a `429` status code
 before the request reaches a controller or an API endpoint.
@@ -982,6 +984,8 @@ For example:
     "status":429,
     "matched":"throttle_unauthenticated_api",
     "rule":"unauthenticated_api",
+    "endpoint_id":"GET /api/:version/projects",
+    "feature_category":"groups_and_projects",
     "remote_ip":"x.x.x.x",
     "path":"/api/v4/projects",
     "method":"GET",
@@ -1004,6 +1008,8 @@ The message has these fields:
 | `status`           | Always `429`. |
 | `matched`          | Name of the throttle that blocked the request. For a rule with no throttle, the name of the rule. The `Rack_Attack` message uses the same field name. |
 | `rule`             | Name of the LabKit rule that blocked the request. |
+| `endpoint_id`      | Endpoint that the request was for. The same values as the `endpoint_id` field of a `rate_limit_block_summary` message, except `other`. Present only when the `rate_limiter_endpoint_block_summary` feature flag is enabled. |
+| `feature_category` | Feature category of the endpoint. `unknown` when the endpoint has no feature category, and for every message with an `endpoint_id` of `unknown`. Present only when the `rate_limiter_endpoint_block_summary` feature flag is enabled. |
 | `remote_ip`        | IP address of the client. GitLab logs this field for every rule, also for rules that count requests by requester. |
 | `path`             | Path of the request, without the query string. If GitLab is installed under a relative URL, the path does not include the relative URL. The `path` field of a `Rack_Attack` message includes both. |
 | `method`           | HTTP method of the request. |

@@ -1628,8 +1628,6 @@ Coding (refactoring)
 Reasoning models can implement complex algorithms and produce code. This prompt asks the model to refactor a React component based on specific criteria.
 
 
-
-
   Refactor code
 
 ```typescript
@@ -1877,8 +1875,6 @@ Coding (planning)
 Reasoning models can also create multi-step plans. This example prompt asks the model to create a filesystem structure for a full solution, along with Python code that implements the desired use case.
 
 
-
-
   Plan and create a Python project
 
 ```typescript
@@ -2050,8 +2046,6 @@ STEM Research
     
 
 OpenAI o-series models have shown excellent performance in STEM research. Prompts asking for support of basic research tasks should show strong results.
-
-
 
 
   Ask questions related to basic scientific research

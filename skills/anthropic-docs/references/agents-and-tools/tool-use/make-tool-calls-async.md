@@ -165,7 +165,7 @@ The API adds short text of its own to running results and late results. This tex
 
 The text that the API adds to results gives each async call a short reference. Only Claude uses the reference: it isn’t the call’s `id`, and you don’t send or parse it. It can still appear in Claude’s responses or thinking. Anyone who can read them, such as your users, can see it. It doesn’t prove that a result is real.
 
-## Implementation details and rules
+## Technical details and rules
 
 ### The wait tool’s fields
 

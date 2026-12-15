@@ -1044,9 +1044,6 @@ pnpm wrangler flagship flags split <APP-ID> <KEY>
 - `--default-variation` `string` alias: --default
 
   Fallback variation when bucketing cannot run
-- `--force` `boolean` alias: --ydefault: false
-
-  Skip the confirmation prompt when this split replaces existing targeting rules
 - `--json` `boolean` default: false
 
   Return output as JSON
@@ -1082,7 +1079,7 @@ Global flags
 
 ## `flagship flags rollout`
 
-Roll out one variation to a percentage of traffic
+Roll out one variation to a percentage of traffic. Updates the flag's existing rollout rule in place, or adds one after the existing rules
 
 npmyarnpnpm
 
@@ -1109,14 +1106,11 @@ pnpm wrangler flagship flags rollout <APP-ID> <KEY> --to <TO> --percentage <PERC
   Variation to roll out
 - `--percentage` `number` required
 
-  Percentage of traffic to serve the rollout variation (0-100)
-- `--by` `string` Context attribute used for sticky bucketing
+  Percentage of traffic to serve the rollout variation (0-100). A new rollout runs after existing targeting rules; 0 removes the rollout
+- `--by` `string` Context attribute used for sticky bucketing. When updating an existing rollout, omitting this keeps its current attribute; pass targetingKey to reset it
 - `--from-variation` `string` alias: --from
 
   Fallback variation for the remaining traffic
-- `--force` `boolean` alias: --ydefault: false
-
-  Skip the confirmation prompt when this rollout replaces existing targeting rules
 - `--json` `boolean` default: false
 
   Return output as JSON

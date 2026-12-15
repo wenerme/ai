@@ -8,121 +8,120 @@
 
 The models endpoint provides a way for you to programmatically list the available models, and retrieve extended metadata such as supported functionality and context window sizing. Read more in [the Models guide](/docs/models).
 
-## Methods  {% id="methods" %}
+## Methods {#methods}
 
-{% table %}
-  * Method
-  * HTTP request
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Method
 
-  * [Getting a model](/api-reference/models/get-model)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/models/{model}`
+</th>
+<th>
 
-    Gets information about a specific [`Model`](/api-reference/models#Resource:Model) such as its version number, token limits, [parameters](/docs/prompting-strategies#model-parameters) and other metadata.
+HTTP request
 
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+[Getting a model](/api-reference/models/get-model)
 
-  * [Listing models](/api-reference/models/list-models)
-  *     {% mark class="http-get" %}{% icon name="south_west" /%}`GET`{% /mark %} `/v1beta/models`
+</th>
+<th>
 
-    Lists the [`Model`s](/docs/models) available through the Gemini API.
+`GET` `/v1beta/models/{model}`
 
-{% /table %}
+Gets information about a specific [`Model`](/api-reference/models#Resource:Model) such as its version number, token limits, [parameters](/docs/prompting-strategies#model-parameters) and other metadata.
 
-## Resources  {% id="resources" %}
+</th>
+</tr>
+<tr>
+<td>
 
-### Model  {% id="Resource:Model" %}
+[Listing models](/api-reference/models/list-models)
+
+</td>
+<td>
+
+`GET` `/v1beta/models`
+
+Lists the [`Model`s](/docs/models) available through the Gemini API.
+
+</td>
+</tr>
+</tbody>
+</table>
+
+## Resources {#resources}
+
+### Model {#Resource:Model}
 
 Information about a Generative Language Model.
 
 **Properties:**
 
-{% section class="api-ref-property-list" %}
-  **name**: {% mark %}required{% /mark %} `string`
+**name**: required `string`
 
-  The resource name of the [`Model`](/api-reference/models#Resource:Model). Refer to [Model variants](/docs/models#model-versions) for all allowed values. Format: `models/{model}` with a `{model}` naming convention of:
+The resource name of the [`Model`](/api-reference/models#Resource:Model). Refer to [Model variants](/docs/models#model-versions) for all allowed values. Format: `models/{model}` with a `{model}` naming convention of:
 
-  - "{base_model_id}-{version}"
+- "{base_model_id}-{version}"
 
-  Examples:
+Examples:
 
-  - `models/gemini-1.5-flash-001`
+- `models/gemini-1.5-flash-001`
 
-  {% hr /%}
+**baseModelId**: required `string`
 
-  **baseModelId**: {% mark %}required{% /mark %} `string`
+The name of the base model, pass this to the generation request. Examples:
 
-  The name of the base model, pass this to the generation request. Examples:
+- `gemini-1.5-flash`
 
-  - `gemini-1.5-flash`
+**version**: required `string`
 
-  {% hr /%}
+The version number of the model. This represents the major version (`1.0` or `1.5`)
 
-  **version**: {% mark %}required{% /mark %} `string`
+**displayName**: `string`
 
-  The version number of the model. This represents the major version (`1.0` or `1.5`)
+The human-readable name of the model. E.g. "Gemini 1.5 Flash". The name can be up to 128 characters long and can consist of any UTF-8 characters.
 
-  {% hr /%}
+**description**: `string`
 
-  **displayName**: `string`
+A short description of the model.
 
-  The human-readable name of the model. E.g. "Gemini 1.5 Flash". The name can be up to 128 characters long and can consist of any UTF-8 characters.
+**inputTokenLimit**: `integer`
 
-  {% hr /%}
+Maximum number of input tokens allowed for this model.
 
-  **description**: `string`
+**outputTokenLimit**: `integer`
 
-  A short description of the model.
+Maximum number of output tokens available for this model.
 
-  {% hr /%}
+**supportedGenerationMethods**: `string array`
 
-  **inputTokenLimit**: `integer`
+The model's supported generation methods. The corresponding API method names are defined as Pascal case strings, such as `generateMessage` and `generateContent`.
 
-  Maximum number of input tokens allowed for this model.
+**temperature**: `number`
 
-  {% hr /%}
+Controls the randomness of the output. Values can range over `[0.0,max_temperature]`, inclusive. A higher value will produce responses that are more varied, while a value closer to `0.0` will typically result in less surprising responses from the model. This value specifies default to be used by the backend while making the call to the model.
 
-  **outputTokenLimit**: `integer`
+**maxTemperature**: `number`
 
-  Maximum number of output tokens available for this model.
+The maximum temperature this model can use.
 
-  {% hr /%}
+**topP**: `number`
 
-  **supportedGenerationMethods**: `string array`
+For [Nucleus sampling](/docs/prompting-strategies#model-parameters). Nucleus sampling considers the smallest set of tokens whose probability sum is at least `top_p`. This value specifies default to be used by the backend while making the call to the model.
 
-  The model's supported generation methods. The corresponding API method names are defined as Pascal case strings, such as `generateMessage` and `generateContent`.
+**topK**: `integer`
 
-  {% hr /%}
+For Top-k sampling. Top-k sampling considers the set of `top_k` most probable tokens. This value specifies default to be used by the backend while making the call to the model. If empty, indicates the model doesn't use top-k sampling, and `top_k` isn't allowed as a generation parameter.
 
-  **temperature**: `number`
+**thinking**: `boolean`
 
-  Controls the randomness of the output. Values can range over `[0.0,max_temperature]`, inclusive. A higher value will produce responses that are more varied, while a value closer to `0.0` will typically result in less surprising responses from the model. This value specifies default to be used by the backend while making the call to the model.
-
-  {% hr /%}
-
-  **maxTemperature**: `number`
-
-  The maximum temperature this model can use.
-
-  {% hr /%}
-
-  **topP**: `number`
-
-  For [Nucleus sampling](/docs/prompting-strategies#model-parameters). Nucleus sampling considers the smallest set of tokens whose probability sum is at least `top_p`. This value specifies default to be used by the backend while making the call to the model.
-
-  {% hr /%}
-
-  **topK**: `integer`
-
-  For Top-k sampling. Top-k sampling considers the set of `top_k` most probable tokens. This value specifies default to be used by the backend while making the call to the model. If empty, indicates the model doesn't use top-k sampling, and `top_k` isn't allowed as a generation parameter.
-
-  {% hr /%}
-
-  **thinking**: `boolean`
-
-  Whether the model supports thinking.
-
-{% /section %}
+Whether the model supports thinking.
 

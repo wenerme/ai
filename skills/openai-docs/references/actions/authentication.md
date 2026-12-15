@@ -2,9 +2,9 @@
 
 > For the complete documentation index, see [llms.txt](/llms.txt). Markdown versions of documentation pages are available by appending `.md` to the page URL.
 
-Actions offer different authentication schemas to accommodate various use cases. To specify the authentication schema for your action, use the GPT editor and select "None", "API Key", or "OAuth".
+These settings apply only to an existing custom GPT that you can still edit and haven't migrated. For a plugin, [replace the action](https://developers.openai.com/api/docs/actions/introduction.md#replace-a-gpt-action) instead.
 
-By default, the authentication method for all actions is set to "None", but you can change this and allow different actions to have different authentication methods.
+In the GPT editor, choose **None** (the default), **API Key**, or **OAuth** for each action.
 
 ## No authentication
 
@@ -20,11 +20,11 @@ This approach is useful if you have an API that takes slightly more consequentia
 
 ## OAuth
 
-Actions allow OAuth sign in for each user. This is the best way to provide personalized experiences and make the most powerful actions available to users. A simple example of the OAuth flow with actions will look like the following:
+Use OAuth when each user needs to sign in to their own account.
 
-- To start, select "Authentication" in the GPT editor UI, and select "OAuth".
+- In the GPT editor, select **Authentication**, then **OAuth**.
 - You will be prompted to enter the OAuth client ID, client secret, authorization URL, token URL, and scope.
-  - The client ID and secret can be simple text strings but should [follow OAuth best practices](https://www.oauth.com/oauth2-servers/client-registration/client-id-secret/).
+  - Follow [OAuth best practices for client IDs and secrets](https://www.oauth.com/oauth2-servers/client-registration/client-id-secret/).
   - We store an encrypted version of the client secret, while the client ID is available to end users.
 - OAuth requests will include the following information: `request={'grant_type': 'authorization_code', 'client_id': 'YOUR_CLIENT_ID', 'client_secret': 'YOUR_CLIENT_SECRET', 'code': 'abc123', 'redirect_uri': 'https://chat.openai.com/aip/{g-YOUR-GPT-ID-HERE}/oauth/callback'}` Note: `https://chatgpt.com/aip/{g-YOUR-GPT-ID-HERE}/oauth/callback` is also valid.
 - In order for someone to use an action with OAuth, they will need to send a message that invokes the action and then the user will be presented with a "Sign in to [domain]" button in the ChatGPT UI.
@@ -39,4 +39,4 @@ Failure to login issues on Custom GPTs (Redirect URLs)?
 - Be sure to enable this redirect URL in your OAuth application:
 - #1 Redirect URL: `https://chat.openai.com/aip/{g-YOUR-GPT-ID-HERE}/oauth/callback` (Different domain possible for some clients)
 - #2 Redirect URL: `https://chatgpt.com/aip/{g-YOUR-GPT-ID-HERE}/oauth/callback` (Get your GPT ID in the URL bar of the ChatGPT UI once you save) if you have several GPTs you'd need to enable for each or a wildcard depending on risk tolerance.
-- Debug Note: Your Auth Provider will typically log failures (e.g. 'redirect_uri is not registered for client'), which helps debug login issues as well.
+- Check your OAuth provider's logs for sign-in errors such as `redirect_uri is not registered for client`.

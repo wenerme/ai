@@ -65,7 +65,7 @@ The request body requires `code` (string), a JavaScript function expression. Bro
 | Parameter | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | `keep_alive` | `number` | No | `60000` | Session idle timeout in milliseconds. The value must be between `10000` and `1200000`, inclusive. |
-| `lab` | `boolean` | No | `false` | Uses Browser Run's experimental pool when set to `true`. These browser instances enable experimental Chrome features for testing before they reach stable Chrome. |
+| `lab` | `boolean` | No | `false` | Uses Browser Run's experimental pool when set to `true`. Refer to [Lab sessions](https://developers.cloudflare.com/browser-run/features/lab/). |
 | `recording` | `boolean` | No | `false` | [Records the browser session](https://developers.cloudflare.com/browser-run/features/session-recording/) when set to `true`. |
 | `browser` | `string` | No | — | Selects the browser backend. The accepted value is `kitesurf`. Refer to [Run a script on Kitesurf](#run-a-script-on-kitesurf). |
 
@@ -239,7 +239,7 @@ export default defineConfig({
   	name: "browser-script-example",
   	entrypoint,
   	// Set this to today's date
-  	compatibilityDate: "2026-12-08",
+  	compatibilityDate: "2026-12-15",
   	env: {
   		BROWSER: bindings.browser(),
   	},
@@ -255,7 +255,7 @@ Wrangler
   "name": "browser-script-example",
   "main": "src/index.ts",
   // Set this to today's date
-  "compatibility_date": "2026-12-08",
+  "compatibility_date": "2026-12-15",
   "browser": {
     "binding": "BROWSER"
   }
@@ -266,7 +266,7 @@ Wrangler
 name = "browser-script-example"
 main = "src/index.ts"
 # Set this to today's date
-compatibility_date = "2026-12-08"
+compatibility_date = "2026-12-15"
 
 [browser]
 binding = "BROWSER"
@@ -556,5 +556,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/browser-run/script/#page","headline":"Custom scripts","description":"Run your own Playwright, Puppeteer, or Chrome DevTools Protocol (CDP) automation in a Browser Run session with a single API request, using the /script endpoints.","url":"https://developers.cloudflare.com/browser-run/script/","inLanguage":"en","image":"https://developers.cloudflare.com/browser-run/script/og.png?v=448105e9a58f660d","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/browser-run/script/#page","headline":"Custom scripts","description":"Run your own Playwright, Puppeteer, or Chrome DevTools Protocol (CDP) automation in a Browser Run session with a single API request, using the /script endpoints.","url":"https://developers.cloudflare.com/browser-run/script/","inLanguage":"en","image":"https://developers.cloudflare.com/browser-run/script/og.png?v=448105e9a58f660d","dateModified":"2026-12-14","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

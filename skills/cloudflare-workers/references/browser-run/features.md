@@ -25,6 +25,7 @@ image: https://developers.cloudflare.com/browser-run/features/og.png?v=85155a1e8
 - [Reuse sessions](https://developers.cloudflare.com/browser-run/features/reuse-sessions/)
 - [Guardrails](https://developers.cloudflare.com/browser-run/features/guardrails/)
 - [Outbound Workers](https://developers.cloudflare.com/browser-run/features/outbound-workers/)
+- [Lab sessions](https://developers.cloudflare.com/browser-run/features/lab/)
 
 Was this helpful?
 

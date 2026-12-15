@@ -181,6 +181,21 @@ Install the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-sta
 
 Send a `POST` request to the [Devices API](https://developers.cloudflare.com/api/resources/zero_trust/subresources/devices/subresources/override_codes/methods/create/). Set `scope` to `device` and set `device_id` to the device ID. Set `duration_hours` to a value from `1` to `24`. The [API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) needs at least `Zero Trust Read` permissions:
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Read</code>
+- <code>Zero Trust Write</code>
+
+</details>
+
 *Generate an uninstall protection override codebash*
 
 ```bash
@@ -232,6 +247,21 @@ cf zero-trust devices override-codes create \
 Set `--duration-hours` to a value from `1` to `24`. The `code` field in the output contains the account-wide uninstall token.
 
 Send a `POST` request to the [Devices API](https://developers.cloudflare.com/api/resources/zero_trust/subresources/devices/subresources/override_codes/methods/create/). Set `scope` to `account` and do not include `device_id`. Set `duration_hours` to a value from `1` to `24`. The [API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) needs at least `Zero Trust Read` permissions:
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Zero Trust Read</code>
+- <code>Zero Trust Write</code>
+
+</details>
 
 *Generate an uninstall protection override codebash*
 

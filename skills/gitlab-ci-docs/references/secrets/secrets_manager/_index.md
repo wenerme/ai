@@ -282,17 +282,33 @@ To update the secrets permissions for a project:
 1. Expand .
 1. Under , in the  section:
    - Select  to add permissions rules for specific users or roles.
-   - You can set permission scopes to read metadata, read value, delete, create, and update secrets.
-     You can select the update scope without the create scope, so a user can change
-     existing secrets but cannot add new ones.
+   - You can set the permission scopes
+     ,
+     ,
+     ,
+     , and
+     .
+      lets users read secret metadata,
+     but not the secret values.
+      lets users retrieve secret values through the API.
+      is selected by default
+     and is required to select any other scope.
+     You can select the  scope
+     without the  scope,
+     so a user can change existing secrets but cannot add new ones.
    - Optional. Set an  to make the permissions expire.
 
 For secrets managers enabled in GitLab 19.4 and later, users with the Maintainer role for the project have the
-read metadata, create, and update permissions by default.
+,
+, and
 
-Users with the Developer role for the project have the read metadata and create permissions by default.
-The create permission does not include update, so these users can add secrets
-but cannot change secrets that already exist.
+permissions by default.
+
+Users with the Developer role for the project have the
+ and
+ permissions by default.
+The  permission does not include update,
+so these users can add secrets but cannot change secrets that already exist.
 
 Users with the Owner role can remove or change these default permissions.
 
@@ -316,9 +332,20 @@ To update the secrets permissions for a group:
    - In a subgroup, select  >  and expand .
 1. Under , in the  section:
    - Select  to add permissions rules for specific users or roles.
-   - You can set permission scopes to read metadata, read value, delete, create, and update secrets.
-     You can select the update scope without the create scope, so a user can change
-     existing secrets but cannot add new ones.
+   - You can set the permission scopes
+     ,
+     ,
+     ,
+     , and
+     .
+      lets users read secret metadata,
+     but not the secret values.
+      lets users retrieve secret values through the API.
+      is selected by default
+     and is required to select any other scope.
+     You can select the  scope
+     without the  scope,
+     so a user can change existing secrets but cannot add new ones.
    - Optional. Set an  to make the permissions expire.
 
 Users with the Owner role for the group always have permissions to perform all operations in the Secrets Manager.

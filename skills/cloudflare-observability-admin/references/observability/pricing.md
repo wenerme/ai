@@ -57,9 +57,17 @@ You will be able to view your current ingestion and storage usage, remaining all
 
 On Free, Cloudflare stops ingesting new data when you reach the daily limit. Ingestion resumes when the allowance resets at 00:00 UTC. Data you already sent stays queryable until its seven-day retention period ends.
 
-On Paid, Cloudflare keeps ingesting and storing data. Usage beyond your allowance is billed at the rates in the plans table.
+On Paid, Cloudflare bills usage beyond your allowance at the rates in the plans table. Ingestion is subject to the [daily ingestion limit](#daily-ingestion-limit).
 
 The Paid ingestion and storage allowances are separate. Unused ingestion allowance does not cover storage, and unused storage allowance does not cover ingestion. Unused allowances do not carry over to the next billing cycle.
+
+### Daily ingestion limit
+
+Workers Paid and Enterprise accounts have a daily Observability ingestion limit of 5 TB (5,000 GB) per account. This limit is separate from your billing-cycle allowance.
+
+If your account exceeds the limit, Cloudflare applies account-level sampling for the rest of the UTC day. Events dropped by sampling do not count toward billable ingestion. The daily limit resets at 00:00 UTC, and Cloudflare raises the sampling rate in stages over the following hours.
+
+Use the [Observability Usage Limit API](https://developers.cloudflare.com/api/observability/usage-limit/methods/get/) to check your account's daily limit and current sampling rate.
 
 ## How usage is measured
 
@@ -151,5 +159,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/observability/pricing/#page","headline":"Pricing","description":"Understand Cloudflare Observability ingestion and storage pricing.","url":"https://developers.cloudflare.com/observability/pricing/","inLanguage":"en","image":"https://developers.cloudflare.com/observability/pricing/og.png?v=6b4ce7ba6d5bba9b","dateModified":"2026-11-11","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/observability/pricing/#page","headline":"Pricing","description":"Understand Cloudflare Observability ingestion and storage pricing.","url":"https://developers.cloudflare.com/observability/pricing/","inLanguage":"en","image":"https://developers.cloudflare.com/observability/pricing/og.png?v=6b4ce7ba6d5bba9b","dateModified":"2026-12-14","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

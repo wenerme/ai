@@ -244,7 +244,14 @@ To resolve this issue, [set a default GitLab Duo namespace](../profile/preferenc
 ## Service account remains a project member after foundational flows are turned off
 
 After you turn off foundational flows, the service account for a flow might remain a member of projects in the group.
-This issue is tracked in [issue 586410](https://gitlab.com/gitlab-org/gitlab/-/work_items/586410).
+
+In GitLab 19.5.10, 19.6.3, and 19.7, GitLab removes the service account from projects
+when you turn off foundational flows.
+In earlier versions, the service account remains a member of the projects.
+
+In some cases, the service account remains a member of a project in these versions too.
+For example, GitLab cannot remove the service account if the flow was turned off
+for the top-level group in an earlier version.
 
 A remaining membership does not show that the service account accessed the project.
 To check for activity, see [investigate activity by a service account](composite_identity.md#investigate-activity-by-a-service-account).
@@ -295,6 +302,8 @@ The file must be a PEM-formatted CA bundle that contains your root CA and any in
 
 You might expect to set this as a CI/CD variable, but custom CI/CD variables are
 [not available](flows/execution/execution-variables.md#custom-cicd-variables) in GitLab Duo Agent Platform jobs.
+You also cannot set it as a [flow variable](flows/custom.md#manage-flow-variables),
+because keys that start with `GIT_` or `NODE_` are reserved.
 You must use the runner's `config.toml` `environment` directive instead.
 
 To connect GitLab Duo CLI to your GitLab instance over a custom CA, add `NODE_EXTRA_CA_CERTS`

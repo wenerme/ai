@@ -1272,7 +1272,7 @@ pnpm wrangler versions upload [PATH]
 - `--jsx-fragment` `string` The function that is called for each JSX fragment
 - `--tsconfig` `string` Path to a custom tsconfig.json file
 - `--minify` `boolean` Minify the Worker
-- `--upload-source-maps` `boolean` Include source maps when uploading this Worker (defaults to true)
+- `--upload-source-maps` `boolean` Include source maps when uploading this Worker (defaults to true when observability is enabled)
 - `--dry-run` `boolean` Compile a project and run checks without actually uploading the Worker
 - `--secrets-file` `string` Path to a file containing secrets to upload with the version (JSON or .env format). Dotenv values expand $VAR and ${VAR}; process environment values override file values. Only use trusted dotenv secrets files; they can read and upload any process environment value. Escape literal dollar signs with $ or use JSON. Applies additively with secrets from previous deployments - omitted secrets will not be deleted.
 - `--keep-vars` `boolean` default: false
@@ -1701,6 +1701,9 @@ pnpm wrangler triggers deploy
 - `--dry-run` `boolean` default: false
 
   Don't actually deploy
+- `--show-diff` `boolean` default: false
+
+  Show changes to routes, custom domains, cron schedules, workers.dev, and Preview URLs before deploying
 
 <details>
 

@@ -245,7 +245,7 @@ To turn on a flow for all projects in a top-level group:
 
    If the flow is already turned on in one or more projects in the group,
    select **Replace and enable for all projects**.
-   The project configurations are deleted and the group configuration is used instead.
+   The project configurations and their flow variables are deleted and the group configuration is used instead.
 
 In the group, the flow is labeled **Enabled for all projects**.
 In each project, the flow is labeled **Enabled by** followed by the group name.
@@ -325,6 +325,72 @@ Prerequisites:
    select **More actions** () > **Delete**.
 1. On the confirmation dialog, select **Delete**.
 
+## Manage flow variables
+
+- Status: Beta
+
+- [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/602887) as a [beta](../../../policy/development_stages_support.md#beta) in GitLab 19.7 [with a flag](../../../administration/feature_flags/_index.md) named `ai_catalog_flow_variables`. Disabled by default.
+
+> [!flag]
+> The availability of this feature is controlled by a feature flag.
+> For more information, see the history.
+
+Use flow variables to pass credentials and settings, such as an API token for an external service,
+to a flow. Each variable is available as an environment variable in the jobs of that flow in that project.
+
+The following rules apply to flow variables:
+
+- Variables apply to one flow in one project.
+  Other flows, and the same flow turned on in another project, do not receive them.
+- You cannot set variables on a flow turned on for a group.
+  If the flow is turned on for all projects in a top-level group, its projects cannot receive flow variables.
+  Otherwise, set the variables on the flow in each project that needs them.
+  If you turn on the flow for all projects, GitLab deletes the flow variables already set on that flow in the group's projects.
+- A flow can have at most 20 variables in a project.
+- Values are masked in the job log by default.
+  A masked value must have at least eight characters and no spaces.
+- When a flow variable has the same key as a variable that GitLab sets for the job,
+  the GitLab value is used.
+  Variables from project integrations, such as Harbor, are the exception:
+  a flow variable with the same key replaces the integration variable.
+- Keys that GitLab, the runner, or the job shell relies on are reserved.
+  For examples, see [set flow variables](../../../api/duo_agent_platform_flows.md#set-flow-variables).
+- External agents and flows that run only on GitLab-hosted runners do not support flow variables.
+
+Masking hides a value in the job log only. The agent can read every flow variable, so a value
+can reach the session output or the model context, for example through prompt injection.
+Anyone who can run the flow can also ask the agent to write a value to a comment or a commit.
+Give a flow only the credentials it requires, with the narrowest scope the external service allows.
+
+Prerequisites:
+
+- The Maintainer or Owner role for the project.
+- The flow must be turned on in the project.
+
+To add a flow variable:
+
+1. In the top bar, select  and find your project.
+1. In the left sidebar, select  > .
+1. Select the flow you want to manage.
+1. In the  section, select .
+1. Complete the fields. Under , select
+   to hide the value in job logs, or  to show it.
+1. Select .
+
+To edit a flow variable:
+
+1. In the  section, for the variable you want to change,
+   select the vertical ellipsis () > .
+1. Update the fields. Leave  blank to keep the current value.
+   To make a masked variable visible, enter the value again.
+1. Select .
+
+To delete a flow variable:
+
+1. In the  section, for the variable you want to delete,
+   select the vertical ellipsis () > .
+1. On the confirmation dialog, select .
+
 ## Turn off a flow
 
 Prerequisites:
@@ -339,7 +405,10 @@ To turn off a flow:
 1. Find the flow you want to remove and select **Actions** () > **Disable**.
 1. On the confirmation dialog, select **Disable**.
 
-The flow no longer appears in the project or group, and can't be run. Any service accounts or automations associated with the flow are also removed.
+The flow no longer appears in the project or group, and can't be run.
+GitLab deletes the automations for the flow, and removes the flow's service account from the project, or from the projects in the group.
+GitLab does not delete the service account.
+If the account's username still matches the flow and top-level group names, GitLab reuses the account when you turn on the flow again.
 You can turn off a flow or agent up to 30 times per minute.
 
 ## Use a flow

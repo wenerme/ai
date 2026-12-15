@@ -113,7 +113,7 @@ If a check fails, return a standard OAuth error such as `invalid_grant` or `inva
 
 At the MCP server, validate the access token as you would any other.
 
-## Implementation details and rules
+## Technical details and rules
 
 ### Grant claims
 

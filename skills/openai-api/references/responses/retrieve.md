@@ -5118,6 +5118,12 @@ Retrieves a model response with the given ID.
     characteristics, and price points. Refer to the [model guide](/api/docs/models)
     to browse and compare available models.
 
+    The Daybreak Blue and Daybreak Red latest aliases are deprecated. For
+    organizations with an approved exception, retirement is scheduled for 2026-12-14. Use a
+    supported explicit model ID available to your project. For response creation requests,
+    choose an access_programs.cyber value compatible with the model and your approved access.
+    See https://developers.openai.com/api/docs/guides/daybreak.
+
     - `string`
 
     - `"gpt-6-astra" or "gpt-6.2-astra" or "gpt-6.3-astra" or 90 more`
@@ -5308,7 +5314,7 @@ Retrieves a model response with the given ID.
 
       - `"gpt-3.5-turbo-16k-0613"`
 
-    - `ResponsesOnlyModel = "o1-pro" or "o1-pro-2025-03-19" or "o3-pro" or 27 more`
+    - `ResponsesOnlyModel = "o1-pro" or "o1-pro-2025-03-19" or "o3-pro" or 28 more`
 
       - `"o1-pro"`
 
@@ -5355,6 +5361,8 @@ Retrieves a model response with the given ID.
       - `"gpt-6-rosalind"`
 
       - `"gpt-6.2-astra-law"`
+
+      - `"gpt-6.3-astra-law"`
 
       - `"gpt-6-astra-healthcare"`
 

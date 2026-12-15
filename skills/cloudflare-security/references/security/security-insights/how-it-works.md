@@ -66,7 +66,13 @@ To change this setting, you need permission to manage scan settings. Refer to [R
 
 Use an [API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) with **Account Security Center Insights Edit** permission scoped to your account. A zone-scoped token cannot change this account-level setting.
 
-1. To check the current setting, send a `GET` request:
+1. To check the current setting, send a `GET` request:<details><summary>
+
+   Required API token permissions</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+   - <code>Account Security Center Insights Write</code>
+   - <code>Account Security Center Insights Read</code></details>
 
    *Retrieves Account Statebash*
 
@@ -78,7 +84,12 @@ Use an [API token](https://developers.cloudflare.com/fundamentals/api/get-starte
    	--header "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
    ```
 
-2. To turn on automatic scans, send a `PUT` request with `scans_enabled` set to `true`:
+2. To turn on automatic scans, send a `PUT` request with `scans_enabled` set to `true`:<details><summary>
+
+   Required API token permissions</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+   - <code>Account Security Center Insights Write</code></details>
 
    *Updates Account Statebash*
 
@@ -93,7 +104,12 @@ Use an [API token](https://developers.cloudflare.com/fundamentals/api/get-starte
    	}'
    ```
 
-   To turn off automatic scans, use the same endpoint with `scans_enabled` set to `false`:
+   To turn off automatic scans, use the same endpoint with `scans_enabled` set to `false`:<details><summary>
+
+   Required API token permissions</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+   - <code>Account Security Center Insights Write</code></details>
 
    *Updates Account Statebash*
 
@@ -169,6 +185,20 @@ Accounts on all plans can start on-demand scans, subject to [Roles and permissio
 3. [Review Security Insights](https://developers.cloudflare.com/security/security-insights/review-insights/) for the account.
 
 To start a full account scan through the API, send a `POST` request with an empty JSON object. Use an API token with **Account Security Center Insights Edit** permission scoped to the account:
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Account Security Center Insights Write</code>
+
+</details>
 
 *Start On-Demand Account Scanbash*
 

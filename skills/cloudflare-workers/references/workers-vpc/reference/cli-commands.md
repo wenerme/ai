@@ -184,7 +184,9 @@ pnpm wrangler vpc service create <NAME> --type <TYPE> --tunnel-id <TUNNEL-ID>
 - `--tunnel-id` `string` required
 
   UUID of the Cloudflare tunnel
-- `--cert-verification-mode` `string` TLS certificate verification mode for the connection to the origin
+- `--cert-verification-mode` `string` Origin verification: verify\_full checks chain and hostname; verify\_ca checks chain only; disabled skips verification and cannot be used with a custom CA. Required when providing certificates. On update, TLS options you omit are cleared
+- `--certificate-authority` `string` UUID returned by wrangler cert upload certificate-authority
+- `--client-certificate` `string` UUID returned by wrangler cert upload mtls-certificate
 
 <details>
 
@@ -390,7 +392,9 @@ pnpm wrangler vpc service update <SERVICE-ID> --name <NAME> --type <TYPE> --tunn
 - `--tunnel-id` `string` required
 
   UUID of the Cloudflare tunnel
-- `--cert-verification-mode` `string` TLS certificate verification mode for the connection to the origin
+- `--cert-verification-mode` `string` Origin verification: verify\_full checks chain and hostname; verify\_ca checks chain only; disabled skips verification and cannot be used with a custom CA. Required when providing certificates. On update, TLS options you omit are cleared
+- `--certificate-authority` `string` UUID returned by wrangler cert upload certificate-authority
+- `--client-certificate` `string` UUID returned by wrangler cert upload mtls-certificate
 
 <details>
 

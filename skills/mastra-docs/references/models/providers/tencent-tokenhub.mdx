@@ -292,18 +292,6 @@ for await (const chunk of stream.textStream) {
     "outputCost": 20
   },
   {
-    "model": "tencent-tokenhub/mimo-v2.5-pro",
-    "imageInput": false,
-    "audioInput": false,
-    "videoInput": false,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 1048576,
-    "maxOutput": 131072,
-    "inputCost": 0.435,
-    "outputCost": 0.87
-  },
-  {
     "model": "tencent-tokenhub/mimo-v2.6-flash",
     "imageInput": true,
     "audioInput": false,
@@ -355,13 +343,25 @@ for await (const chunk of stream.textStream) {
     "model": "tencent-tokenhub/minimax-m4",
     "imageInput": true,
     "audioInput": false,
-    "videoInput": false,
+    "videoInput": true,
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1000000,
     "maxOutput": 262144,
     "inputCost": 0.8,
     "outputCost": 3.1
+  },
+  {
+    "model": "tencent-tokenhub/minimax-m4-highspeed",
+    "imageInput": true,
+    "audioInput": false,
+    "videoInput": true,
+    "toolUsage": true,
+    "reasoning": true,
+    "contextWindow": 1000000,
+    "maxOutput": 262144,
+    "inputCost": 1.6,
+    "outputCost": 6.2
   },
   {
     "model": "tencent-tokenhub/step-5",

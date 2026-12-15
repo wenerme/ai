@@ -19,7 +19,7 @@ You call this API with a personal access token, project or group access token, o
 token that has the `api` scope.
 The token the API returns is a separate, short-lived OpenBao JWT, not a GitLab access token.
 It expires after five minutes.
-Reading a secret value also requires the principal to have the read value permission for that secret.
+Reading a secret value also requires the principal to have the  permission for that secret.
 
 To use the returned connection details to read a secret, see
 [access secrets from external tools](../ci/secrets/secrets_manager/external-tools.md).

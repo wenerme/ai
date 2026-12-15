@@ -104,7 +104,7 @@ grep <PROJECT_NAME> <FILE> | jq .
 #### Find all requests with a total duration > 5 seconds
 
 ```shell
-jq 'select(.duration_s > 5000)' <FILE>
+jq 'select(.duration_s > 5)' <FILE>
 ```
 
 #### Find all project requests with more than 5 Gitaly calls
@@ -116,13 +116,13 @@ grep <PROJECT_NAME> <FILE> | jq 'select(.gitaly_calls > 5)'
 #### Find all requests with a Gitaly duration > 10 seconds
 
 ```shell
-jq 'select(.gitaly_duration_s > 10000)' <FILE>
+jq 'select(.gitaly_duration_s > 10)' <FILE>
 ```
 
 #### Find all requests with a queue duration > 10 seconds
 
 ```shell
-jq 'select(.queue_duration_s > 10000)' <FILE>
+jq 'select(.queue_duration_s > 10)' <FILE>
 ```
 
 #### Top 10 requests by # of Gitaly calls
@@ -148,9 +148,9 @@ jq -s -r 'group_by(.controller+.action) | sort_by(-length) | limit(3; .[]) | sor
 **Example output**
 
 ```plaintext
-CT: 2721   METHOD: SessionsController#new  DURS: 844.06,  713.81,  704.66
-CT: 2435   METHOD: MetricsController#index DURS: 299.29,  284.01,  158.57
-CT: 1328   METHOD: Projects::NotesController#index DURS: 403.99,  386.29,  384.39
+CT: 2721   METHOD: SessionsController#new  DURS: 0.84406,  0.71381,  0.70466
+CT: 2435   METHOD: MetricsController#index DURS: 0.29929,  0.28401,  0.15857
+CT: 1328   METHOD: Projects::NotesController#index DURS: 0.40399,  0.38629,  0.38439
 ```
 
 Alternatively, use [`fast-stats`](https://gitlab.com/gitlab-com/support/toolbox/fast-stats):
@@ -170,9 +170,9 @@ jq -s -r 'group_by(.route) | sort_by(-length) | limit(3; .[]) | sort_by(-.durati
 **Example output**
 
 ```plaintext
-CT: 2472 ROUTE: /api/:version/internal/allowed   DURS: 56402.65,  38411.43,  19500.41
-CT: 297  ROUTE: /api/:version/projects/:id/repository/tags       DURS: 731.39,  685.57,  480.86
-CT: 190  ROUTE: /api/:version/projects/:id/repository/commits    DURS: 1079.02,  979.68,  958.21
+CT: 2472 ROUTE: /api/:version/internal/allowed   DURS: 56.40265,  38.41143,  19.50041
+CT: 297  ROUTE: /api/:version/projects/:id/repository/tags       DURS: 0.73139,  0.68557,  0.48086
+CT: 190  ROUTE: /api/:version/projects/:id/repository/commits    DURS: 1.07902,  0.97968,  0.95821
 ```
 
 Alternatively, use [`fast-stats`](https://gitlab.com/gitlab-com/support/toolbox/fast-stats):

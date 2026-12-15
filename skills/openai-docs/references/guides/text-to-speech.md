@@ -10,7 +10,7 @@ The `tts-1`, `tts-1-hd`, and `gpt-4o-mini-tts` models are deprecated and will
   shutdown. See the [deprecation
   notice](https://developers.openai.com/api/docs/deprecations.md#2026-10-01-text-to-speech-models).
 
-The Audio API provides a [`speech`](https://developers.openai.com/api/reference/resources/audio/subresources/speech/methods/create) endpoint based on our [GPT-4o mini TTS (text-to-speech) model](https://developers.openai.com/api/docs/models/gpt-4o-mini-tts). It comes with 11 built-in voices and can be used to:
+The Audio API provides a [`speech`](https://developers.openai.com/api/reference/resources/audio/subresources/speech/methods/create) endpoint based on our [GPT-4o mini TTS (text-to-speech) model](https://developers.openai.com/api/docs/models/gpt-4o-mini-tts). Available voices depend on the model; see [Voice options](#voice-options). You can use the endpoint to:
 
 - Narrate a written blog post
 - Produce spoken audio in multiple languages
@@ -225,7 +225,7 @@ For best quality, we recommend using `marin` or `cedar`.
 
 Voice availability depends on the model. The `tts-1` and `tts-1-hd` models support a smaller set: `alloy`, `ash`, `coral`, `echo`, `fable`, `onyx`, `nova`, `sage`, and `shimmer`.
 
-If you're using the [Realtime API](https://developers.openai.com/api/docs/guides/realtime.md), note that the set of available voices is slightly different—see the [realtime conversations guide](https://developers.openai.com/api/docs/guides/realtime-conversations.md#voice-options) for current realtime voices.
+If you use `fable`, `nova`, or `onyx`, choose a different voice before migrating to the [Realtime API](https://developers.openai.com/api/docs/guides/realtime.md). See the [realtime conversations guide](https://developers.openai.com/api/docs/guides/realtime-conversations.md#voice-options) for available Realtime voices.
 
 ### Streaming realtime audio
 

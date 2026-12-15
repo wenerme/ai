@@ -10,78 +10,100 @@ Embeddings are a numerical representation of text input that open up a number of
 
 Unlike generative AI models that create new content, the Gemini Embedding model is only intended to transform the format of your input data into a numerical representation. While Google is responsible for providing an embedding model that transforms the format of your input data to the numerical-format requested, users retain full responsibility for the data they input and the resulting embeddings. By using the Gemini Embedding model you confirm that you have the necessary rights to any content that you upload. Do not generate content that infringes on others' intellectual property or privacy rights. Your use of this service is subject to our [Prohibited Use Policy](https://policies.google.com/terms/generative-ai/use-policy) and [Google's Terms of Service](/docs/terms).
 
-## Methods  {% id="methods" %}
+## Methods {#methods}
 
-{% table %}
-  * Method
-  * HTTP request
+<table>
+<thead>
+<tr>
+<th>
 
-  ---
+Method
 
-  * [Embedding content](/api-reference/embeddings/embed-content)
-  *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/models/{model}:embedContent`
+</th>
+<th>
 
-    Generates a text embedding vector from the input `Content` using the specified [Gemini Embedding model](/docs/models#specialized-task-models).
+HTTP request
 
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>
 
-  ---
+[Embedding content](/api-reference/embeddings/embed-content)
 
-  * [Embedding a batch of contents](/api-reference/embeddings/batch-embed-contents)
-  *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/models/{model}:batchEmbedContents`
+</th>
+<th>
 
-    Generates multiple embedding vectors from the input `Content` which consists of a batch of strings represented as `EmbedContentRequest` objects.
+`POST` `/v1beta/models/{model}:embedContent`
 
+Generates a text embedding vector from the input `Content` using the specified [Gemini Embedding model](/docs/models#specialized-task-models).
 
-  ---
+</th>
+</tr>
+<tr>
+<td>
 
-  * [Creating an embedding batch](/api-reference/embeddings/async-batch-embed-content)
-  *     {% mark class="http-post" %}{% icon name="north_east" /%}`POST`{% /mark %} `/v1beta/models/{model}:asyncBatchEmbedContent`
+[Embedding a batch of contents](/api-reference/embeddings/batch-embed-contents)
 
-    Enqueues a batch of `EmbedContent` requests for batch processing.
+</td>
+<td>
 
-{% /table %}
+`POST` `/v1beta/models/{model}:batchEmbedContents`
 
-## Data Models  {% id="data-models" %}
+Generates multiple embedding vectors from the input `Content` which consists of a batch of strings represented as `EmbedContentRequest` objects.
 
-### EmbedContentResponse  {% id="Resource:EmbedContentResponse" %}
+</td>
+</tr>
+<tr>
+<td>
+
+[Creating an embedding batch](/api-reference/embeddings/async-batch-embed-content)
+
+</td>
+<td>
+
+`POST` `/v1beta/models/{model}:asyncBatchEmbedContent`
+
+Enqueues a batch of `EmbedContent` requests for batch processing.
+
+</td>
+</tr>
+</tbody>
+</table>
+
+## Data Models {#data-models}
+
+### EmbedContentResponse {#Resource:EmbedContentResponse}
 
 The response to an `EmbedContentRequest`.
 
 **Properties:**
 
-{% section class="api-ref-property-list" %}
-  **embedding**: [`ContentEmbedding`](/api-reference/embeddings#Resource:ContentEmbedding)
+**embedding**: [`ContentEmbedding`](/api-reference/embeddings#Resource:ContentEmbedding)
 
-  Output only. The embedding generated from the input content.
+Output only. The embedding generated from the input content.
 
-  {% hr /%}
+**usageMetadata**: [`EmbeddingUsageMetadata`](/api-reference/embeddings#Resource:EmbeddingUsageMetadata)
 
-  **usageMetadata**: [`EmbeddingUsageMetadata`](/api-reference/embeddings#Resource:EmbeddingUsageMetadata)
+Output only. The usage metadata for the request.
 
-  Output only. The usage metadata for the request.
-
-{% /section %}
-
-### ContentEmbedding  {% id="Resource:ContentEmbedding" %}
+### ContentEmbedding {#Resource:ContentEmbedding}
 
 A list of floats representing an embedding.
 
 **Properties:**
 
-{% section class="api-ref-property-list" %}
-  **values**: `number array`
+**values**: `number array`
 
-  The embedding values. This is for 3P users only and will not be populated for 1P calls.
+The embedding values. This is for 3P users only and will not be populated for 1P calls.
 
-  {% hr /%}
+**shape**: `integer array`
 
-  **shape**: `integer array`
+This field stores the soft tokens tensor frame shape (e.g. [1, 1, 256, 2048]).
 
-  This field stores the soft tokens tensor frame shape (e.g. [1, 1, 256, 2048]).
-
-{% /section %}
-
-### TaskType  {% id="Resource:TaskType" %}
+### TaskType {#Resource:TaskType}
 
 **Possible values:**
 
@@ -95,1231 +117,800 @@ A list of floats representing an embedding.
 - `FACT_VERIFICATION`: Specifies that the given text will be used for fact verification.
 - `CODE_RETRIEVAL_QUERY`: Specifies that the given text will be used for code retrieval.
 
-### EmbedContentBatch  {% id="Resource:EmbedContentBatch" %}
+### EmbedContentBatch {#Resource:EmbedContentBatch}
 
 A resource representing a batch of `EmbedContent` requests.
 
 **Properties:**
 
-{% section class="api-ref-property-list" %}
-  **model**: {% mark %}required{% /mark %} `string`
+**model**: required `string`
 
-  The name of the `Model` to use for generating the completion. Format: `models/{model}`.
+The name of the `Model` to use for generating the completion. Format: `models/{model}`.
 
-  {% hr /%}
+**displayName**: required `string`
 
-  **displayName**: {% mark %}required{% /mark %} `string`
+The user-defined name of this batch.
 
-  The user-defined name of this batch.
+**inputConfig**: required `InputEmbedContentConfig`
 
-  {% hr /%}
+Input configuration of the instances on which batch processing are performed.
 
-  {% details %}
-  {% summary %}
-  **inputConfig**: {% mark %}required{% /mark %} `InputEmbedContentConfig`
+**source**: required `Union type`
 
-  Input configuration of the instances on which batch processing are performed.
+The source of the input.
 
-  {% /summary %}
+Union field `source` can be only one of the following:
 
-  {% details %}
-  {% summary %}
-  **source**: {% mark %}required{% /mark %} `Union type`
+**fileName**: `string`
 
-  The source of the input.
+The name of the `File` containing the input requests.
 
-  {% /summary %}
+**requests**: `InlinedEmbedContentRequests`
 
-  Union field `source` can be only one of the following:
+The requests to be processed in the batch.
 
-  **fileName**: `string`
+**requests**: required `InlinedEmbedContentRequest array`
 
-  The name of the `File` containing the input requests.
+The requests to be processed in the batch.
 
-  {% details %}
-  {% summary %}
-  **requests**: `InlinedEmbedContentRequests`
+**request**: required `EmbedContentRequest`
 
-  The requests to be processed in the batch.
+The request to be processed in the batch.
 
-  {% /summary %}
+**model**: required `string`
 
-  {% details %}
-  {% summary %}
-  **requests**: {% mark %}required{% /mark %} `InlinedEmbedContentRequest array`
+The model's resource name. This serves as an ID for the Model to use. This name should match a model name returned by the `ListModels` method. Format: `models/{model}`
 
-  The requests to be processed in the batch.
+**content**: required `Content`
 
-  {% /summary %}
+The content to embed. Only the `parts.text` fields will be counted.
 
-  {% details %}
-  {% summary %}
-  **request**: {% mark %}required{% /mark %} `EmbedContentRequest`
+**parts**: `Part array`
 
-  The request to be processed in the batch.
+Ordered `Parts` that constitute a single message. Parts may have different MIME types.
 
-  {% /summary %}
+**data**: `Union type`
 
-  **model**: {% mark %}required{% /mark %} `string`
+Union field `data` can be only one of the following:
 
-  The model's resource name. This serves as an ID for the Model to use. This name should match a model name returned by the `ListModels` method. Format: `models/{model}`
+**text**: `string`
 
-  {% details %}
-  {% summary %}
-  **content**: {% mark %}required{% /mark %} `Content`
+Inline text.
 
-  The content to embed. Only the `parts.text` fields will be counted.
+**inlineData**: `Blob`
 
-  {% /summary %}
+Inline media bytes.
 
-  {% details %}
-  {% summary %}
-  **parts**: `Part array`
+**mimeType**: `string`
 
-  Ordered `Parts` that constitute a single message. Parts may have different MIME types.
+The IANA standard MIME type of the source data. Examples of supported types:
 
-  {% /summary %}
+- Images: image/png, image/jpeg, image/jpg, image/webp, image/heic, image/heif, image/gif, image/avif
+- Audio: audio/*, video/audio/s16le, video/audio/wav
+- Video: video/*
+- Text: text/plain, text/html, text/css, text/javascript, text/x-typescript, text/csv, text/markdown, text/x-python, text/xml, text/rtf, video/text/timestamp
+- Applications: application/x-javascript, application/x-typescript, application/x-python-code, application/json, application/x-ipynb+json, application/rtf, application/pdf For additional context, see [Supported file formats](/docs/file-input-methods#supported-content-types).
 
-  {% details %}
-  {% summary %}
-  **data**: `Union type`
+**data**: `string`
 
-  {% /summary %}
+Raw bytes for media formats.
 
-  Union field `data` can be only one of the following:
+**displayName**: `string`
 
-  **text**: `string`
+Optional. Specifies the name used to refer to this blob to the model (e.g. "my_blob.png"). Used as the blob reference identifier when `verbalization_mode` is set to `REFERENCE_ONLY`.
 
-  Inline text.
+**functionCall**: `FunctionCall`
 
-  {% details %}
-  {% summary %}
-  **inlineData**: `Blob`
+A predicted `FunctionCall` returned from the model that contains a string representing the `FunctionDeclaration.name` with the arguments and their values.
 
-  Inline media bytes.
+**name**: required `string`
 
-  {% /summary %}
+The name of the function to call. Must be a-z, A-Z, 0-9, or contain underscores and dashes, with a maximum length of 128.
 
-  **mimeType**: `string`
+**id**: `string`
 
-  The IANA standard MIME type of the source data. Examples of supported types:
+Optional. Unique identifier of the function call. If populated, the client to execute the `function_call` and return the response with the matching `id`.
 
-  - Images: image/png, image/jpeg, image/jpg, image/webp, image/heic, image/heif, image/gif, image/avif
-  - Audio: audio/*, video/audio/s16le, video/audio/wav
-  - Video: video/*
-  - Text: text/plain, text/html, text/css, text/javascript, text/x-typescript, text/csv, text/markdown, text/x-python, text/xml, text/rtf, video/text/timestamp
-  - Applications: application/x-javascript, application/x-typescript, application/x-python-code, application/json, application/x-ipynb+json, application/rtf, application/pdf For additional context, see [Supported file formats](/docs/file-input-methods#supported-content-types).
+**args**: `object`
 
-  **data**: `string`
+Optional. The function parameters and values in JSON object format.
 
-  Raw bytes for media formats.
+**functionResponse**: `FunctionResponse`
 
-  **displayName**: `string`
+The result output of a `FunctionCall` that contains a string representing the `FunctionDeclaration.name` and a structured JSON object containing any output from the function is used as context to the model.
 
-  Optional. Specifies the name used to refer to this blob to the model (e.g. "my_blob.png"). Used as the blob reference identifier when `verbalization_mode` is set to `REFERENCE_ONLY`.
+**name**: required `string`
 
-  {% /details %}
+The name of the function to call. Must be a-z, A-Z, 0-9, or contain underscores and dashes, with a maximum length of 128.
 
-  {% details %}
-  {% summary %}
-  **functionCall**: `FunctionCall`
+**response**: required `object`
 
-  A predicted `FunctionCall` returned from the model that contains a string representing the `FunctionDeclaration.name` with the arguments and their values.
+The function response in JSON object format. Callers can use any keys of their choice that fit the function's syntax to return the function output, e.g. "output", "result", etc. In particular, if the function call failed to execute, the response can have an "error" key to return error details to the model. Multimedia can be included by using a subobject containing a single "$ref" key whose value is the `inline_data.display_name` or `file_data.display_name` of a `FunctionResponsePart` holding the multimedia. See [Multimodal function responses](/docs/function-calling#multimodal).
 
-  {% /summary %}
+**id**: `string`
 
-  **name**: {% mark %}required{% /mark %} `string`
+Optional. The identifier of the function call this response is for. Populated by the client to match the corresponding function call `id`.
 
-  The name of the function to call. Must be a-z, A-Z, 0-9, or contain underscores and dashes, with a maximum length of 128.
+**parts**: `FunctionResponsePart array`
 
-  **id**: `string`
+Optional. Ordered `Parts` that constitute a function response. Parts may have different IANA MIME types.
 
-  Optional. Unique identifier of the function call. If populated, the client to execute the `function_call` and return the response with the matching `id`.
+**data**: `Union type`
 
-  **args**: `object`
+The data of the function response part.
 
-  Optional. The function parameters and values in JSON object format.
+Union field `data` can be only one of the following:
 
-  {% /details %}
+**inlineData**: `FunctionResponseBlob`
 
-  {% details %}
-  {% summary %}
-  **functionResponse**: `FunctionResponse`
+Inline media bytes.
 
-  The result output of a `FunctionCall` that contains a string representing the `FunctionDeclaration.name` and a structured JSON object containing any output from the function is used as context to the model.
+**mimeType**: `string`
 
-  {% /summary %}
+The IANA standard MIME type of the source data. Examples:
 
-  **name**: {% mark %}required{% /mark %} `string`
+- image/png
+- image/jpeg
 
-  The name of the function to call. Must be a-z, A-Z, 0-9, or contain underscores and dashes, with a maximum length of 128.
+If an unsupported MIME type is provided, an error will be returned. For a complete list of supported types, see [Supported file formats](/docs/file-input-methods#supported-content-types).
 
-  **response**: {% mark %}required{% /mark %} `object`
+**data**: `string`
 
-  The function response in JSON object format. Callers can use any keys of their choice that fit the function's syntax to return the function output, e.g. "output", "result", etc. In particular, if the function call failed to execute, the response can have an "error" key to return error details to the model. Multimedia can be included by using a subobject containing a single "$ref" key whose value is the `inline_data.display_name` or `file_data.display_name` of a `FunctionResponsePart` holding the multimedia. See [Multimodal function responses](/docs/function-calling#multimodal).
+Raw bytes for media formats.
 
-  **id**: `string`
+**displayName**: `string`
 
-  Optional. The identifier of the function call this response is for. Populated by the client to match the corresponding function call `id`.
+Optional. Display name of the blob. Used to provide a label or filename to distinguish blobs, and to reference the blob from `FunctionResponse.response` (for example, via `{"$ref": "DISPLAY_NAME"}`).
 
-  {% details %}
-  {% summary %}
-  **parts**: `FunctionResponsePart array`
+**fileData**: `FunctionResponseFileData`
 
-  Optional. Ordered `Parts` that constitute a function response. Parts may have different IANA MIME types.
+URI based data.
 
-  {% /summary %}
+**fileUri**: required `string`
 
-  {% details %}
-  {% summary %}
-  **data**: `Union type`
+URI.
 
-  The data of the function response part.
+**mimeType**: `string`
 
-  {% /summary %}
+The IANA standard MIME type of the source data. If an unsupported MIME type is provided, an error will be returned. For a complete list of supported types, see [Multimodal function responses](/docs/function-calling#multimodal) and [Supported file formats](/docs/file-input-methods#supported-content-types).
 
-  Union field `data` can be only one of the following:
+**displayName**: `string`
 
-  {% details %}
-  {% summary %}
-  **inlineData**: `FunctionResponseBlob`
+Optional. Display name of the file. Used to provide a label or filename to distinguish file data, and to reference the file from `FunctionResponse.response` (for example, via `{"$ref": "DISPLAY_NAME"}`).
 
-  Inline media bytes.
+**metadata**: `Union type`
 
-  {% /summary %}
+Controls extra preprocessing of data. Set this when `inline_data` or `file_data` is present to configure per-part static media preprocessing.
 
-  **mimeType**: `string`
+Union field `metadata` can be only one of the following:
 
-  The IANA standard MIME type of the source data. Examples:
+**videoMetadata**: `VideoMetadata`
 
-  - image/png
-  - image/jpeg
+Optional. Video metadata. The metadata should only be specified while the video data is presented in inline_data or file_data.
 
-  If an unsupported MIME type is provided, an error will be returned. For a complete list of supported types, see [Supported file formats](/docs/file-input-methods#supported-content-types).
+**startOffset**: `string`
 
-  **data**: `string`
+Optional. The start offset of the video.
 
-  Raw bytes for media formats.
+**endOffset**: `string`
 
-  **displayName**: `string`
+Optional. The end offset of the video.
 
-  Optional. Display name of the blob. Used to provide a label or filename to distinguish blobs, and to reference the blob from `FunctionResponse.response` (for example, via `{"$ref": "DISPLAY_NAME"}`).
+**fps**: `number`
 
-  {% /details %}
+Optional. The frame rate of the video sent to the model. If not specified, the default value will be 1.0. The fps range is (0.0, 24.0].
 
-  {% details %}
-  {% summary %}
-  **fileData**: `FunctionResponseFileData`
+**contentLayers**: `string enum array`
 
-  URI based data.
+Optional. Content layers to return. If empty, defaults to [FRAMES, AUDIO].
 
-  {% /summary %}
+Possible values:
 
-  **fileUri**: {% mark %}required{% /mark %} `string`
+- `CONTENT_LAYER_UNSPECIFIED`: Default value.
+- `FRAMES`: Extract video frames.
+- `AUDIO`: Extract audio track.
+- `TRANSCRIPT`: Extract audio transcript.
 
-  URI.
+**documentMetadata**: `DocumentMetadata`
 
-  **mimeType**: `string`
+Optional. Document metadata. The metadata should only be specified while the document data is presented in inline_data or file_data.
 
-  The IANA standard MIME type of the source data. If an unsupported MIME type is provided, an error will be returned. For a complete list of supported types, see [Multimodal function responses](/docs/function-calling#multimodal) and [Supported file formats](/docs/file-input-methods#supported-content-types).
+**startPage**: `integer`
 
-  **displayName**: `string`
+Optional. 1-indexed inclusive start page.
 
-  Optional. Display name of the file. Used to provide a label or filename to distinguish file data, and to reference the file from `FunctionResponse.response` (for example, via `{"$ref": "DISPLAY_NAME"}`).
+**endPage**: `integer`
 
-  {% /details %}
+Optional. 1-indexed inclusive end page.
 
-  {% /details %}
+**contentLayers**: `string enum array`
 
-  {% details %}
-  {% summary %}
-  **metadata**: `Union type`
+Optional. Content layers to return. If empty, defaults to [PAGE_IMAGE] when DocumentMetadata is set. When DocumentMetadata is not set, default document processing is used (for example, page images for PDFs).
 
-  Controls extra preprocessing of data. Set this when `inline_data` or `file_data` is present to configure per-part static media preprocessing.
+Possible values:
 
-  {% /summary %}
+- `CONTENT_LAYER_UNSPECIFIED`: Default value.
+- `PAGE_IMAGE`: Rendered page images.
+- `PAGE_TEXT`: Extracted page text.
 
-  Union field `metadata` can be only one of the following:
+**spreadsheetMetadata**: `SpreadsheetMetadata`
 
-  {% details %}
-  {% summary %}
-  **videoMetadata**: `VideoMetadata`
+Optional. Spreadsheet metadata. The metadata should only be specified while the spreadsheet data is presented in inline_data or file_data.
 
-  Optional. Video metadata. The metadata should only be specified while the video data is presented in inline_data or file_data.
+**visibleCells**: `string`
 
-  {% /summary %}
+Optional. The range of cells to extract, in A1 notation (e.g. "A1:D10"). If not set, the full occupied area of the sheet is used.
 
-  **startOffset**: `string`
+**sheetIndex**: `integer`
 
-  Optional. The start offset of the video.
+Optional. The 1-indexed index of the sheet to extract, in workbook order. If not set, all sheets are extracted.
 
-  **endOffset**: `string`
+**contentLayers**: `string enum array`
 
-  Optional. The end offset of the video.
+Optional. Content layers to return. If empty, defaults to [DATA, FORMULAS] when SpreadsheetMetadata is set.
 
-  **fps**: `number`
+Possible values:
 
-  Optional. The frame rate of the video sent to the model. If not specified, the default value will be 1.0. The fps range is (0.0, 24.0].
+- `CONTENT_LAYER_UNSPECIFIED`: Default value.
+- `DATA`: Cell values, merges, and formats.
+- `FORMULAS`: Formula expressions and their computed results.
+- `VISUAL`: A rendered image of the sheet.
 
-  {% details %}
-  {% summary %}
-  **contentLayers**: `string enum array`
+**audioMetadata**: `AudioMetadata`
 
-  Optional. Content layers to return. If empty, defaults to [FRAMES, AUDIO].
+Optional. Audio metadata. The metadata should only be specified while the audio data is presented in inline_data or file_data.
 
-  {% /summary %}
+**startOffset**: `string`
 
-  Possible values:
+Optional. The start offset of the audio, relative to the start of the audio stream.
 
-  - `CONTENT_LAYER_UNSPECIFIED`: Default value.
-  - `FRAMES`: Extract video frames.
-  - `AUDIO`: Extract audio track.
-  - `TRANSCRIPT`: Extract audio transcript.
+**endOffset**: `string`
 
-  {% /details %}
+Optional. The end offset of the audio, relative to the start of the audio stream.
 
-  {% /details %}
+**mediaProcessing**: `string enum`
 
-  {% details %}
-  {% summary %}
-  **documentMetadata**: `DocumentMetadata`
+Optional. How the model processes this part's media for understanding. Only meaningful for video parts (`inline_data` or `file_data` with video mime). Non-video parts ignore this field.
 
-  Optional. Document metadata. The metadata should only be specified while the document data is presented in inline_data or file_data.
+Possible values:
 
-  {% /summary %}
+- `MEDIA_PROCESSING_UNSPECIFIED`: Defaults to model-specific processing.
+- `STATIC`: Fixed-rate frame extraction. All frames placed in context.
+- `AGENTIC`: Model-driven dynamic navigation. Recommended for most use cases.
 
-  **startPage**: `integer`
+**mediaResolution**: `MediaResolution`
 
-  Optional. 1-indexed inclusive start page.
+Optional. Media resolution for the input media.
 
-  **endPage**: `integer`
+**value**: `Union type`
 
-  Optional. 1-indexed inclusive end page.
+The media resolution level.
 
-  {% details %}
-  {% summary %}
-  **contentLayers**: `string enum array`
+Union field `value` can be only one of the following:
 
-  Optional. Content layers to return. If empty, defaults to [PAGE_IMAGE] when DocumentMetadata is set. When DocumentMetadata is not set, default document processing is used (for example, page images for PDFs).
+**level**: `string enum`
 
-  {% /summary %}
+The tokenization quality used for given media.
 
-  Possible values:
+Possible values:
 
-  - `CONTENT_LAYER_UNSPECIFIED`: Default value.
-  - `PAGE_IMAGE`: Rendered page images.
-  - `PAGE_TEXT`: Extracted page text.
+- `MEDIA_RESOLUTION_UNSPECIFIED`: Media resolution has not been set.
+- `MEDIA_RESOLUTION_LOW`: Media resolution set to low.
+- `MEDIA_RESOLUTION_MEDIUM`: Media resolution set to medium.
+- `MEDIA_RESOLUTION_HIGH`: Media resolution set to high.
+- `MEDIA_RESOLUTION_ULTRA_HIGH`: Media resolution set to ultra high.
 
-  {% /details %}
+**willContinue**: `boolean`
 
-  {% /details %}
+Optional. Signals that function call continues, and more responses will be returned, turning the function call into a generator. Is only applicable to NON_BLOCKING function calls, is ignored otherwise. If set to false, future responses will not be considered. It is allowed to return empty `response` with `will_continue=False` to signal that the function call is finished. This may still trigger the model generation. To avoid triggering the generation and finish the function call, additionally set `scheduling` to `SILENT`.
 
-  {% details %}
-  {% summary %}
-  **spreadsheetMetadata**: `SpreadsheetMetadata`
+**scheduling**: `string enum`
 
-  Optional. Spreadsheet metadata. The metadata should only be specified while the spreadsheet data is presented in inline_data or file_data.
+Optional. Specifies how the response should be scheduled in the conversation. Only applicable to NON_BLOCKING function calls, is ignored otherwise. Defaults to WHEN_IDLE.
 
-  {% /summary %}
+Possible values:
 
-  **visibleCells**: `string`
+- `SCHEDULING_UNSPECIFIED`: This value is unused.
+- `SILENT`: Only add the result to the conversation context, do not interrupt or trigger generation.
+- `WHEN_IDLE`: Add the result to the conversation context, and prompt to generate output without interrupting ongoing generation.
+- `INTERRUPT`: Add the result to the conversation context, interrupt ongoing generation and prompt to generate output.
 
-  Optional. The range of cells to extract, in A1 notation (e.g. "A1:D10"). If not set, the full occupied area of the sheet is used.
+**fileData**: `FileData`
 
-  **sheetIndex**: `integer`
+URI based data.
 
-  Optional. The 1-indexed index of the sheet to extract, in workbook order. If not set, all sheets are extracted.
+**fileUri**: required `string`
 
-  {% details %}
-  {% summary %}
-  **contentLayers**: `string enum array`
+URI.
 
-  Optional. Content layers to return. If empty, defaults to [DATA, FORMULAS] when SpreadsheetMetadata is set.
+**mimeType**: `string`
 
-  {% /summary %}
+Optional. The IANA standard MIME type of the source data.
 
-  Possible values:
+**displayName**: `string`
 
-  - `CONTENT_LAYER_UNSPECIFIED`: Default value.
-  - `DATA`: Cell values, merges, and formats.
-  - `FORMULAS`: Formula expressions and their computed results.
-  - `VISUAL`: A rendered image of the sheet.
+Optional. Specifies the name used to refer to this file to the model (e.g. "my_file.pdf"). Used as the file reference identifier when `verbalization_mode` is set to `REFERENCE_ONLY`.
 
-  {% /details %}
+**executableCode**: `ExecutableCode`
 
-  {% /details %}
+Code generated by the model that is meant to be executed.
 
-  {% details %}
-  {% summary %}
-  **audioMetadata**: `AudioMetadata`
+**language**: required `string enum`
 
-  Optional. Audio metadata. The metadata should only be specified while the audio data is presented in inline_data or file_data.
+Programming language of the `code`.
 
-  {% /summary %}
+Possible values:
 
-  **startOffset**: `string`
+- `LANGUAGE_UNSPECIFIED`: Unspecified language. This value should not be used.
+- `PYTHON`: Python >= 3.10, with numpy and simpy available. Python is the default language.
 
-  Optional. The start offset of the audio, relative to the start of the audio stream.
+**code**: required `string`
 
-  **endOffset**: `string`
+The code to be executed.
 
-  Optional. The end offset of the audio, relative to the start of the audio stream.
+**id**: `string`
 
-  {% /details %}
+Optional. Unique identifier of the `ExecutableCode` part. The server returns the `CodeExecutionResult` with the matching `id`.
 
-  {% /details %}
+**codeExecutionResult**: `CodeExecutionResult`
 
-  {% details %}
-  {% summary %}
-  **mediaProcessing**: `string enum`
+Result of executing the `ExecutableCode`.
 
-  Optional. How the model processes this part's media for understanding. Only meaningful for video parts (`inline_data` or `file_data` with video mime). Non-video parts ignore this field.
+**outcome**: required `string enum`
 
-  {% /summary %}
+Outcome of the code execution.
 
-  Possible values:
+Possible values:
 
-  - `MEDIA_PROCESSING_UNSPECIFIED`: Defaults to model-specific processing.
-  - `STATIC`: Fixed-rate frame extraction. All frames placed in context.
-  - `AGENTIC`: Model-driven dynamic navigation. Recommended for most use cases.
+- `OUTCOME_UNSPECIFIED`: Unspecified status. This value should not be used.
+- `OUTCOME_OK`: Code execution completed successfully. `output` contains the stdout, if any.
+- `OUTCOME_FAILED`: Code execution failed. `output` contains the stderr and stdout, if any.
+- `OUTCOME_DEADLINE_EXCEEDED`: Code execution ran for too long, and was cancelled. There may or may not be a partial `output` present.
 
-  {% /details %}
+**id**: `string`
 
-  {% details %}
-  {% summary %}
-  **mediaResolution**: `MediaResolution`
+Optional. The identifier of the `ExecutableCode` part this result is for. Only populated if the corresponding `ExecutableCode` has an id.
 
-  Optional. Media resolution for the input media.
+**output**: `string`
 
-  {% /summary %}
+Optional. Contains stdout when code execution is successful, stderr or other description otherwise.
 
-  {% details %}
-  {% summary %}
-  **value**: `Union type`
+**toolCall**: `ToolCall`
 
-  The media resolution level.
+Server-side tool call. This field is populated when the model predicts a tool invocation that should be executed on the server. The client is expected to echo this message back to the API.
 
-  {% /summary %}
+**toolType**: required `ToolType`
 
-  Union field `value` can be only one of the following:
+The type of tool that was called.
 
-  {% details %}
-  {% summary %}
-  **level**: `string enum`
+Possible values:
 
-  The tokenization quality used for given media.
+- `TOOL_TYPE_UNSPECIFIED`: Unspecified tool type.
+- `GOOGLE_SEARCH_WEB`: Google search tool, maps to Tool.google_search.search_types.web_search.
+- `GOOGLE_SEARCH_IMAGE`: Image search tool, maps to Tool.google_search.search_types.image_search.
+- `URL_CONTEXT`: URL context tool, maps to Tool.url_context.
+- `GOOGLE_MAPS`: Google maps tool, maps to Tool.google_maps.
+- `FILE_SEARCH`: File search tool, maps to Tool.file_search.
+- `MEDIA_PROCESSING`: Media processing tool types (e.g. video, audio, etc.), maps to invisible tools used for multimodal understanding like GOOGLE_UNDERSTANDING_VIDEO.
 
-  {% /summary %}
+**id**: `string`
 
-  Possible values:
+Optional. Unique identifier of the tool call. The server returns the tool response with the matching `id`.
 
-  - `MEDIA_RESOLUTION_UNSPECIFIED`: Media resolution has not been set.
-  - `MEDIA_RESOLUTION_LOW`: Media resolution set to low.
-  - `MEDIA_RESOLUTION_MEDIUM`: Media resolution set to medium.
-  - `MEDIA_RESOLUTION_HIGH`: Media resolution set to high.
-  - `MEDIA_RESOLUTION_ULTRA_HIGH`: Media resolution set to ultra high.
+**toolName**: `string`
 
-  {% /details %}
+Optional. The name of the tool that was called.
 
-  {% /details %}
+**args**: `object`
 
-  {% /details %}
+Optional. The tool call arguments. Example: {"arg1" : "value1", "arg2" : "value2" , ...}
 
-  {% /details %}
+**toolResponse**: `ToolResponse`
 
-  **willContinue**: `boolean`
+The output from a server-side `ToolCall` execution. This field is populated by the client with the results of executing the corresponding `ToolCall`.
 
-  Optional. Signals that function call continues, and more responses will be returned, turning the function call into a generator. Is only applicable to NON_BLOCKING function calls, is ignored otherwise. If set to false, future responses will not be considered. It is allowed to return empty `response` with `will_continue=False` to signal that the function call is finished. This may still trigger the model generation. To avoid triggering the generation and finish the function call, additionally set `scheduling` to `SILENT`.
+**toolType**: required `ToolType`
 
-  {% details %}
-  {% summary %}
-  **scheduling**: `string enum`
+The type of tool that was called, matching the `tool_type` in the corresponding `ToolCall`.
 
-  Optional. Specifies how the response should be scheduled in the conversation. Only applicable to NON_BLOCKING function calls, is ignored otherwise. Defaults to WHEN_IDLE.
+Possible values:
 
-  {% /summary %}
+- `TOOL_TYPE_UNSPECIFIED`: Unspecified tool type.
+- `GOOGLE_SEARCH_WEB`: Google search tool, maps to Tool.google_search.search_types.web_search.
+- `GOOGLE_SEARCH_IMAGE`: Image search tool, maps to Tool.google_search.search_types.image_search.
+- `URL_CONTEXT`: URL context tool, maps to Tool.url_context.
+- `GOOGLE_MAPS`: Google maps tool, maps to Tool.google_maps.
+- `FILE_SEARCH`: File search tool, maps to Tool.file_search.
+- `MEDIA_PROCESSING`: Media processing tool types (e.g. video, audio, etc.), maps to invisible tools used for multimodal understanding like GOOGLE_UNDERSTANDING_VIDEO.
 
-  Possible values:
+**id**: `string`
 
-  - `SCHEDULING_UNSPECIFIED`: This value is unused.
-  - `SILENT`: Only add the result to the conversation context, do not interrupt or trigger generation.
-  - `WHEN_IDLE`: Add the result to the conversation context, and prompt to generate output without interrupting ongoing generation.
-  - `INTERRUPT`: Add the result to the conversation context, interrupt ongoing generation and prompt to generate output.
+Optional. The identifier of the tool call this response is for.
 
-  {% /details %}
+**response**: `object`
 
-  {% /details %}
+Optional. The tool response.
 
-  {% details %}
-  {% summary %}
-  **fileData**: `FileData`
+**metadata**: `Union type`
 
-  URI based data.
+Controls extra preprocessing of data. Set this when `inline_data` or `file_data` is present to configure per-part static media preprocessing.
 
-  {% /summary %}
+Union field `metadata` can be only one of the following:
 
-  **fileUri**: {% mark %}required{% /mark %} `string`
+**videoMetadata**: `VideoMetadata`
 
-  URI.
+Optional. Video metadata. The metadata should only be specified while the video data is presented in inline_data or file_data.
 
-  **mimeType**: `string`
+**startOffset**: `string`
 
-  Optional. The IANA standard MIME type of the source data.
+Optional. The start offset of the video.
 
-  **displayName**: `string`
+**endOffset**: `string`
 
-  Optional. Specifies the name used to refer to this file to the model (e.g. "my_file.pdf"). Used as the file reference identifier when `verbalization_mode` is set to `REFERENCE_ONLY`.
+Optional. The end offset of the video.
 
-  {% /details %}
+**fps**: `number`
 
-  {% details %}
-  {% summary %}
-  **executableCode**: `ExecutableCode`
+Optional. The frame rate of the video sent to the model. If not specified, the default value will be 1.0. The fps range is (0.0, 24.0].
 
-  Code generated by the model that is meant to be executed.
+**contentLayers**: `string enum array`
 
-  {% /summary %}
+Optional. Content layers to return. If empty, defaults to [FRAMES, AUDIO].
 
-  {% details %}
-  {% summary %}
-  **language**: {% mark %}required{% /mark %} `string enum`
+Possible values:
 
-  Programming language of the `code`.
+- `CONTENT_LAYER_UNSPECIFIED`: Default value.
+- `FRAMES`: Extract video frames.
+- `AUDIO`: Extract audio track.
+- `TRANSCRIPT`: Extract audio transcript.
 
-  {% /summary %}
+**documentMetadata**: `DocumentMetadata`
 
-  Possible values:
+Optional. Document metadata. The metadata should only be specified while the document data is presented in inline_data or file_data.
 
-  - `LANGUAGE_UNSPECIFIED`: Unspecified language. This value should not be used.
-  - `PYTHON`: Python >= 3.10, with numpy and simpy available. Python is the default language.
+**startPage**: `integer`
 
-  {% /details %}
+Optional. 1-indexed inclusive start page.
 
-  **code**: {% mark %}required{% /mark %} `string`
+**endPage**: `integer`
 
-  The code to be executed.
+Optional. 1-indexed inclusive end page.
 
-  **id**: `string`
+**contentLayers**: `string enum array`
 
-  Optional. Unique identifier of the `ExecutableCode` part. The server returns the `CodeExecutionResult` with the matching `id`.
+Optional. Content layers to return. If empty, defaults to [PAGE_IMAGE] when DocumentMetadata is set. When DocumentMetadata is not set, default document processing is used (for example, page images for PDFs).
 
-  {% /details %}
+Possible values:
 
-  {% details %}
-  {% summary %}
-  **codeExecutionResult**: `CodeExecutionResult`
+- `CONTENT_LAYER_UNSPECIFIED`: Default value.
+- `PAGE_IMAGE`: Rendered page images.
+- `PAGE_TEXT`: Extracted page text.
 
-  Result of executing the `ExecutableCode`.
+**spreadsheetMetadata**: `SpreadsheetMetadata`
 
-  {% /summary %}
+Optional. Spreadsheet metadata. The metadata should only be specified while the spreadsheet data is presented in inline_data or file_data.
 
-  {% details %}
-  {% summary %}
-  **outcome**: {% mark %}required{% /mark %} `string enum`
+**visibleCells**: `string`
 
-  Outcome of the code execution.
+Optional. The range of cells to extract, in A1 notation (e.g. "A1:D10"). If not set, the full occupied area of the sheet is used.
 
-  {% /summary %}
+**sheetIndex**: `integer`
 
-  Possible values:
+Optional. The 1-indexed index of the sheet to extract, in workbook order. If not set, all sheets are extracted.
 
-  - `OUTCOME_UNSPECIFIED`: Unspecified status. This value should not be used.
-  - `OUTCOME_OK`: Code execution completed successfully. `output` contains the stdout, if any.
-  - `OUTCOME_FAILED`: Code execution failed. `output` contains the stderr and stdout, if any.
-  - `OUTCOME_DEADLINE_EXCEEDED`: Code execution ran for too long, and was cancelled. There may or may not be a partial `output` present.
+**contentLayers**: `string enum array`
 
-  {% /details %}
+Optional. Content layers to return. If empty, defaults to [DATA, FORMULAS] when SpreadsheetMetadata is set.
 
-  **id**: `string`
+Possible values:
 
-  Optional. The identifier of the `ExecutableCode` part this result is for. Only populated if the corresponding `ExecutableCode` has an id.
+- `CONTENT_LAYER_UNSPECIFIED`: Default value.
+- `DATA`: Cell values, merges, and formats.
+- `FORMULAS`: Formula expressions and their computed results.
+- `VISUAL`: A rendered image of the sheet.
 
-  **output**: `string`
+**audioMetadata**: `AudioMetadata`
 
-  Optional. Contains stdout when code execution is successful, stderr or other description otherwise.
+Optional. Audio metadata. The metadata should only be specified while the audio data is presented in inline_data or file_data.
 
-  {% /details %}
+**startOffset**: `string`
 
-  {% details %}
-  {% summary %}
-  **toolCall**: `ToolCall`
+Optional. The start offset of the audio, relative to the start of the audio stream.
 
-  Server-side tool call. This field is populated when the model predicts a tool invocation that should be executed on the server. The client is expected to echo this message back to the API.
+**endOffset**: `string`
 
-  {% /summary %}
+Optional. The end offset of the audio, relative to the start of the audio stream.
 
-  {% details %}
-  {% summary %}
-  **toolType**: {% mark %}required{% /mark %} `ToolType`
+**thought**: `boolean`
 
-  The type of tool that was called.
+Optional. Indicates if the part is thought from the model.
 
-  {% /summary %}
+**thoughtSignature**: `string`
 
-  Possible values:
+Optional. An opaque signature for the thought so it can be reused in subsequent requests.
 
-  - `TOOL_TYPE_UNSPECIFIED`: Unspecified tool type.
-  - `GOOGLE_SEARCH_WEB`: Google search tool, maps to Tool.google_search.search_types.web_search.
-  - `GOOGLE_SEARCH_IMAGE`: Image search tool, maps to Tool.google_search.search_types.image_search.
-  - `URL_CONTEXT`: URL context tool, maps to Tool.url_context.
-  - `GOOGLE_MAPS`: Google maps tool, maps to Tool.google_maps.
-  - `FILE_SEARCH`: File search tool, maps to Tool.file_search.
-  - `MEDIA_PROCESSING`: Media processing tool types (e.g. video, audio, etc.), maps to invisible tools used for multimodal understanding like GOOGLE_UNDERSTANDING_VIDEO.
+**partMetadata**: `object`
 
-  {% /details %}
+Custom metadata associated with the Part. Agents using genai.Part as content representation may need to keep track of the additional information. For example it can be name of a file/source from which the Part originates or a way to multiplex multiple Part streams.
 
-  **id**: `string`
+**mediaResolution**: `MediaResolution`
 
-  Optional. Unique identifier of the tool call. The server returns the tool response with the matching `id`.
+Optional. Media resolution for the input media.
 
-  **toolName**: `string`
+**value**: `Union type`
 
-  Optional. The name of the tool that was called.
+The media resolution level.
 
-  **args**: `object`
+Union field `value` can be only one of the following:
 
-  Optional. The tool call arguments. Example: {"arg1" : "value1", "arg2" : "value2" , ...}
+**level**: `string enum`
 
-  {% /details %}
+The tokenization quality used for given media.
 
-  {% details %}
-  {% summary %}
-  **toolResponse**: `ToolResponse`
+Possible values:
 
-  The output from a server-side `ToolCall` execution. This field is populated by the client with the results of executing the corresponding `ToolCall`.
+- `MEDIA_RESOLUTION_UNSPECIFIED`: Media resolution has not been set.
+- `MEDIA_RESOLUTION_LOW`: Media resolution set to low.
+- `MEDIA_RESOLUTION_MEDIUM`: Media resolution set to medium.
+- `MEDIA_RESOLUTION_HIGH`: Media resolution set to high.
+- `MEDIA_RESOLUTION_ULTRA_HIGH`: Media resolution set to ultra high.
 
-  {% /summary %}
+**mediaProcessing**: `string enum`
 
-  {% details %}
-  {% summary %}
-  **toolType**: {% mark %}required{% /mark %} `ToolType`
+Optional. How the model processes this part's media for understanding. Only meaningful for video parts (`inline_data` or `file_data` with video mime). Non-video parts ignore this field.
 
-  The type of tool that was called, matching the `tool_type` in the corresponding `ToolCall`.
+Possible values:
 
-  {% /summary %}
+- `MEDIA_PROCESSING_UNSPECIFIED`: Defaults to model-specific processing.
+- `STATIC`: Fixed-rate frame extraction. All frames placed in context.
+- `AGENTIC`: Model-driven dynamic navigation. Recommended for most use cases.
 
-  Possible values:
+**audioTranscription**: `AudioTranscription`
 
-  - `TOOL_TYPE_UNSPECIFIED`: Unspecified tool type.
-  - `GOOGLE_SEARCH_WEB`: Google search tool, maps to Tool.google_search.search_types.web_search.
-  - `GOOGLE_SEARCH_IMAGE`: Image search tool, maps to Tool.google_search.search_types.image_search.
-  - `URL_CONTEXT`: URL context tool, maps to Tool.url_context.
-  - `GOOGLE_MAPS`: Google maps tool, maps to Tool.google_maps.
-  - `FILE_SEARCH`: File search tool, maps to Tool.file_search.
-  - `MEDIA_PROCESSING`: Media processing tool types (e.g. video, audio, etc.), maps to invisible tools used for multimodal understanding like GOOGLE_UNDERSTANDING_VIDEO.
+Optional. Audio (input or output) transcription. This is only set when this Part contains audio data.
 
-  {% /details %}
+**text**: required `string`
 
-  **id**: `string`
+The transcription text of this audio segment.
 
-  Optional. The identifier of the tool call this response is for.
+**speakerLabel**: `string`
 
-  **response**: `object`
+Optional. A label identifying the speaker of this audio segment (e.g. "spk_1", "spk_2"). Present when diarization is set.
 
-  Optional. The tool response.
+**words**: `WordInfo array`
 
-  {% /details %}
+Optional. Detailed word-level transcriptions and timing details. Present when word_timestamp is set.
 
-  {% /details %}
+**word**: required `string`
 
-  {% details %}
-  {% summary %}
-  **metadata**: `Union type`
+Transcript of the word.
 
-  Controls extra preprocessing of data. Set this when `inline_data` or `file_data` is present to configure per-part static media preprocessing.
+**startOffset**: `string`
 
-  {% /summary %}
+Optional. Start offset in time of the word relative to the start of the audio.
 
-  Union field `metadata` can be only one of the following:
+**endOffset**: `string`
 
-  {% details %}
-  {% summary %}
-  **videoMetadata**: `VideoMetadata`
+Optional. End offset in time of the word relative to the start of the audio.
 
-  Optional. Video metadata. The metadata should only be specified while the video data is presented in inline_data or file_data.
+**languageCode**: `string`
 
-  {% /summary %}
+Optional. Represents the [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language code of the detected language for this audio segment (e.g. "en", "es"). Populated automatically in `VERBATIM` transcription mode.
 
-  **startOffset**: `string`
+**speechMetadata**: `SpeechMetadata`
 
-  Optional. The start offset of the video.
+Optional. Metadata applied to text parts to customize how they should be spoken or synthesized, such as specifying speaker identity or speaking style.
 
-  **endOffset**: `string`
+**speaker**: `string`
 
-  Optional. The end offset of the video.
+Optional. Optional speaker name for multi-speaker synthesis.
 
-  **fps**: `number`
+**style**: `string`
 
-  Optional. The frame rate of the video sent to the model. If not specified, the default value will be 1.0. The fps range is (0.0, 24.0].
+Optional. Optional style instruction for the speech synthesis.
 
-  {% details %}
-  {% summary %}
-  **contentLayers**: `string enum array`
+**imageMetadata**: `ImageMetadata`
 
-  Optional. Content layers to return. If empty, defaults to [FRAMES, AUDIO].
+Optional. Metadata describing how the model uses an input image. Only valid on parts that contain an image.
 
-  {% /summary %}
+**referenceType**: `string enum`
 
-  Possible values:
+Optional. How the model uses this image.
 
-  - `CONTENT_LAYER_UNSPECIFIED`: Default value.
-  - `FRAMES`: Extract video frames.
-  - `AUDIO`: Extract audio track.
-  - `TRANSCRIPT`: Extract audio transcript.
+Possible values:
 
-  {% /details %}
+- `REFERENCE_TYPE_UNSPECIFIED`: Default value. No masked-editing role is assigned to the image.
+- `BASE_IMAGE`: The image to edit; the mask is applied to it. At most one per turn. If no image is marked, the model selects the image to edit.
+- `MASK`: A mask over the base image. White pixels mark the area to edit. Exactly one per masked edit; must match the base image's size.
 
-  {% /details %}
+**role**: `string`
 
-  {% details %}
-  {% summary %}
-  **documentMetadata**: `DocumentMetadata`
+Optional. The producer of the content. Must be either 'user' or 'model'. Useful to set for multi-turn conversations, otherwise can be left blank or unset.
 
-  Optional. Document metadata. The metadata should only be specified while the document data is presented in inline_data or file_data.
+**embedContentConfig**: [`EmbedContentConfig`](/api-reference/embeddings#Resource:EmbedContentConfig)
 
-  {% /summary %}
+Optional. Configuration for the EmbedContent request.
 
-  **startPage**: `integer`
+**metadata**: `object`
 
-  Optional. 1-indexed inclusive start page.
+Optional. The metadata to be associated with the request.
 
-  **endPage**: `integer`
+**name**: `string`
 
-  Optional. 1-indexed inclusive end page.
+Output only. Identifier. Resource name of the batch. Format: `batches/{batch_id}`.
 
-  {% details %}
-  {% summary %}
-  **contentLayers**: `string enum array`
+**output**: `EmbedContentBatchOutput`
 
-  Optional. Content layers to return. If empty, defaults to [PAGE_IMAGE] when DocumentMetadata is set. When DocumentMetadata is not set, default document processing is used (for example, page images for PDFs).
+Output only. The output of the batch request.
 
-  {% /summary %}
+**output**: `Union type`
 
-  Possible values:
+The output of the batch request.
 
-  - `CONTENT_LAYER_UNSPECIFIED`: Default value.
-  - `PAGE_IMAGE`: Rendered page images.
-  - `PAGE_TEXT`: Extracted page text.
+Union field `output` can be only one of the following:
 
-  {% /details %}
+**responsesFile**: `string`
 
-  {% /details %}
+Output only. The file ID of the file containing the responses. The file will be a JSONL file with a single response per line. The responses will be [`EmbedContentResponse`](/api-reference/embeddings#Resource:EmbedContentResponse) messages formatted as JSON. The responses will be written in the same order as the input requests.
 
-  {% details %}
-  {% summary %}
-  **spreadsheetMetadata**: `SpreadsheetMetadata`
+**inlinedResponses**: `InlinedEmbedContentResponses`
 
-  Optional. Spreadsheet metadata. The metadata should only be specified while the spreadsheet data is presented in inline_data or file_data.
+Output only. The responses to the requests in the batch. Returned when the batch was built using inlined requests. The responses will be in the same order as the input requests.
 
-  {% /summary %}
+**inlinedResponses**: `InlinedEmbedContentResponse array`
 
-  **visibleCells**: `string`
+Output only. The responses to the requests in the batch.
 
-  Optional. The range of cells to extract, in A1 notation (e.g. "A1:D10"). If not set, the full occupied area of the sheet is used.
+**output**: `Union type`
 
-  **sheetIndex**: `integer`
+The output of the request.
 
-  Optional. The 1-indexed index of the sheet to extract, in workbook order. If not set, all sheets are extracted.
+Union field `output` can be only one of the following:
 
-  {% details %}
-  {% summary %}
-  **contentLayers**: `string enum array`
+**error**: `Status`
 
-  Optional. Content layers to return. If empty, defaults to [DATA, FORMULAS] when SpreadsheetMetadata is set.
+Output only. The error encountered while processing the request.
 
-  {% /summary %}
+**code**: `integer`
 
-  Possible values:
+The status code, which should be an enum value of google.rpc.Code.
 
-  - `CONTENT_LAYER_UNSPECIFIED`: Default value.
-  - `DATA`: Cell values, merges, and formats.
-  - `FORMULAS`: Formula expressions and their computed results.
-  - `VISUAL`: A rendered image of the sheet.
+**message**: `string`
 
-  {% /details %}
+A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client.
 
-  {% /details %}
+**details**: `object array`
 
-  {% details %}
-  {% summary %}
-  **audioMetadata**: `AudioMetadata`
+A list of messages that carry the error details. There is a common set of message types for APIs to use.
 
-  Optional. Audio metadata. The metadata should only be specified while the audio data is presented in inline_data or file_data.
+**response**: [`EmbedContentResponse`](/api-reference/embeddings#Resource:EmbedContentResponse)
 
-  {% /summary %}
+Output only. The response to the request.
 
-  **startOffset**: `string`
+**metadata**: `object`
 
-  Optional. The start offset of the audio, relative to the start of the audio stream.
+Output only. The metadata associated with the request.
 
-  **endOffset**: `string`
+**createTime**: `string`
 
-  Optional. The end offset of the audio, relative to the start of the audio stream.
+Output only. The time at which the batch was created.
 
-  {% /details %}
+**endTime**: `string`
 
-  {% /details %}
+Output only. The time at which the batch processing completed.
 
-  **thought**: `boolean`
+**updateTime**: `string`
 
-  Optional. Indicates if the part is thought from the model.
+Output only. The time at which the batch was last updated.
 
-  **thoughtSignature**: `string`
+**batchStats**: `EmbedContentBatchStats`
 
-  Optional. An opaque signature for the thought so it can be reused in subsequent requests.
+Output only. Stats about the batch.
 
-  **partMetadata**: `object`
+**requestCount**: `string`
 
-  Custom metadata associated with the Part. Agents using genai.Part as content representation may need to keep track of the additional information. For example it can be name of a file/source from which the Part originates or a way to multiplex multiple Part streams.
+Output only. The number of requests in the batch.
 
-  {% details %}
-  {% summary %}
-  **mediaResolution**: `MediaResolution`
+**successfulRequestCount**: `string`
 
-  Optional. Media resolution for the input media.
+Output only. The number of requests that were successfully processed.
 
-  {% /summary %}
+**failedRequestCount**: `string`
 
-  {% details %}
-  {% summary %}
-  **value**: `Union type`
+Output only. The number of requests that failed to be processed.
 
-  The media resolution level.
+**pendingRequestCount**: `string`
 
-  {% /summary %}
+Output only. The number of requests that are still pending processing.
 
-  Union field `value` can be only one of the following:
+**state**: `BatchState`
 
-  {% details %}
-  {% summary %}
-  **level**: `string enum`
+Output only. The state of the batch.
 
-  The tokenization quality used for given media.
+Possible values:
 
-  {% /summary %}
+- `BATCH_STATE_UNSPECIFIED`: The batch state is unspecified.
+- `BATCH_STATE_PENDING`: The service is preparing to run the batch.
+- `BATCH_STATE_RUNNING`: The batch is in progress.
+- `BATCH_STATE_SUCCEEDED`: The batch completed successfully.
+- `BATCH_STATE_FAILED`: The batch failed.
+- `BATCH_STATE_CANCELLED`: The batch has been cancelled.
+- `BATCH_STATE_EXPIRED`: The batch has expired.
 
-  Possible values:
+**priority**: `string`
 
-  - `MEDIA_RESOLUTION_UNSPECIFIED`: Media resolution has not been set.
-  - `MEDIA_RESOLUTION_LOW`: Media resolution set to low.
-  - `MEDIA_RESOLUTION_MEDIUM`: Media resolution set to medium.
-  - `MEDIA_RESOLUTION_HIGH`: Media resolution set to high.
-  - `MEDIA_RESOLUTION_ULTRA_HIGH`: Media resolution set to ultra high.
+Optional. The priority of the batch. Batches with a higher priority value will be processed before batches with a lower priority value. Negative values are allowed. Default is 0.
 
-  {% /details %}
-
-  {% /details %}
-
-  {% /details %}
-
-  {% details %}
-  {% summary %}
-  **mediaProcessing**: `string enum`
-
-  Optional. How the model processes this part's media for understanding. Only meaningful for video parts (`inline_data` or `file_data` with video mime). Non-video parts ignore this field.
-
-  {% /summary %}
-
-  Possible values:
-
-  - `MEDIA_PROCESSING_UNSPECIFIED`: Defaults to model-specific processing.
-  - `STATIC`: Fixed-rate frame extraction. All frames placed in context.
-  - `AGENTIC`: Model-driven dynamic navigation. Recommended for most use cases.
-
-  {% /details %}
-
-  {% details %}
-  {% summary %}
-  **audioTranscription**: `AudioTranscription`
-
-  Optional. Audio (input or output) transcription. This is only set when this Part contains audio data.
-
-  {% /summary %}
-
-  **text**: {% mark %}required{% /mark %} `string`
-
-  The transcription text of this audio segment.
-
-  **speakerLabel**: `string`
-
-  Optional. A label identifying the speaker of this audio segment (e.g. "spk_1", "spk_2"). Present when diarization is set.
-
-  {% details %}
-  {% summary %}
-  **words**: `WordInfo array`
-
-  Optional. Detailed word-level transcriptions and timing details. Present when word_timestamp is set.
-
-  {% /summary %}
-
-  **word**: {% mark %}required{% /mark %} `string`
-
-  Transcript of the word.
-
-  **startOffset**: `string`
-
-  Optional. Start offset in time of the word relative to the start of the audio.
-
-  **endOffset**: `string`
-
-  Optional. End offset in time of the word relative to the start of the audio.
-
-  {% /details %}
-
-  **languageCode**: `string`
-
-  Optional. Represents the [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language code of the detected language for this audio segment (e.g. "en", "es"). Populated automatically in `VERBATIM` transcription mode.
-
-  {% /details %}
-
-  {% details %}
-  {% summary %}
-  **speechMetadata**: `SpeechMetadata`
-
-  Optional. Metadata applied to text parts to customize how they should be spoken or synthesized, such as specifying speaker identity or speaking style.
-
-  {% /summary %}
-
-  **speaker**: `string`
-
-  Optional. Optional speaker name for multi-speaker synthesis.
-
-  **style**: `string`
-
-  Optional. Optional style instruction for the speech synthesis.
-
-  {% /details %}
-
-  {% details %}
-  {% summary %}
-  **imageMetadata**: `ImageMetadata`
-
-  Optional. Metadata describing how the model uses an input image. Only valid on parts that contain an image.
-
-  {% /summary %}
-
-  {% details %}
-  {% summary %}
-  **referenceType**: `string enum`
-
-  Optional. How the model uses this image.
-
-  {% /summary %}
-
-  Possible values:
-
-  - `REFERENCE_TYPE_UNSPECIFIED`: Default value. No masked-editing role is assigned to the image.
-  - `BASE_IMAGE`: The image to edit; the mask is applied to it. At most one per turn. If no image is marked, the model selects the image to edit.
-  - `MASK`: A mask over the base image. White pixels mark the area to edit. Exactly one per masked edit; must match the base image's size.
-
-  {% /details %}
-
-  {% /details %}
-
-  {% /details %}
-
-  **role**: `string`
-
-  Optional. The producer of the content. Must be either 'user' or 'model'. Useful to set for multi-turn conversations, otherwise can be left blank or unset.
-
-  {% /details %}
-
-  **embedContentConfig**: [`EmbedContentConfig`](/api-reference/embeddings#Resource:EmbedContentConfig)
-
-  Optional. Configuration for the EmbedContent request.
-
-  {% /details %}
-
-  **metadata**: `object`
-
-  Optional. The metadata to be associated with the request.
-
-  {% /details %}
-
-  {% /details %}
-
-  {% /details %}
-
-  {% /details %}
-
-  {% hr /%}
-
-  **name**: `string`
-
-  Output only. Identifier. Resource name of the batch. Format: `batches/{batch_id}`.
-
-  {% hr /%}
-
-  {% details %}
-  {% summary %}
-  **output**: `EmbedContentBatchOutput`
-
-  Output only. The output of the batch request.
-
-  {% /summary %}
-
-  {% details %}
-  {% summary %}
-  **output**: `Union type`
-
-  The output of the batch request.
-
-  {% /summary %}
-
-  Union field `output` can be only one of the following:
-
-  **responsesFile**: `string`
-
-  Output only. The file ID of the file containing the responses. The file will be a JSONL file with a single response per line. The responses will be [`EmbedContentResponse`](/api-reference/embeddings#Resource:EmbedContentResponse) messages formatted as JSON. The responses will be written in the same order as the input requests.
-
-  {% details %}
-  {% summary %}
-  **inlinedResponses**: `InlinedEmbedContentResponses`
-
-  Output only. The responses to the requests in the batch. Returned when the batch was built using inlined requests. The responses will be in the same order as the input requests.
-
-  {% /summary %}
-
-  {% details %}
-  {% summary %}
-  **inlinedResponses**: `InlinedEmbedContentResponse array`
-
-  Output only. The responses to the requests in the batch.
-
-  {% /summary %}
-
-  {% details %}
-  {% summary %}
-  **output**: `Union type`
-
-  The output of the request.
-
-  {% /summary %}
-
-  Union field `output` can be only one of the following:
-
-  {% details %}
-  {% summary %}
-  **error**: `Status`
-
-  Output only. The error encountered while processing the request.
-
-  {% /summary %}
-
-  **code**: `integer`
-
-  The status code, which should be an enum value of google.rpc.Code.
-
-  **message**: `string`
-
-  A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client.
-
-  **details**: `object array`
-
-  A list of messages that carry the error details. There is a common set of message types for APIs to use.
-
-  {% /details %}
-
-  **response**: [`EmbedContentResponse`](/api-reference/embeddings#Resource:EmbedContentResponse)
-
-  Output only. The response to the request.
-
-  {% /details %}
-
-  **metadata**: `object`
-
-  Output only. The metadata associated with the request.
-
-  {% /details %}
-
-  {% /details %}
-
-  {% /details %}
-
-  {% /details %}
-
-  {% hr /%}
-
-  **createTime**: `string`
-
-  Output only. The time at which the batch was created.
-
-  {% hr /%}
-
-  **endTime**: `string`
-
-  Output only. The time at which the batch processing completed.
-
-  {% hr /%}
-
-  **updateTime**: `string`
-
-  Output only. The time at which the batch was last updated.
-
-  {% hr /%}
-
-  {% details %}
-  {% summary %}
-  **batchStats**: `EmbedContentBatchStats`
-
-  Output only. Stats about the batch.
-
-  {% /summary %}
-
-  **requestCount**: `string`
-
-  Output only. The number of requests in the batch.
-
-  **successfulRequestCount**: `string`
-
-  Output only. The number of requests that were successfully processed.
-
-  **failedRequestCount**: `string`
-
-  Output only. The number of requests that failed to be processed.
-
-  **pendingRequestCount**: `string`
-
-  Output only. The number of requests that are still pending processing.
-
-  {% /details %}
-
-  {% hr /%}
-
-  {% details %}
-  {% summary %}
-  **state**: `BatchState`
-
-  Output only. The state of the batch.
-
-  {% /summary %}
-
-  Possible values:
-
-  - `BATCH_STATE_UNSPECIFIED`: The batch state is unspecified.
-  - `BATCH_STATE_PENDING`: The service is preparing to run the batch.
-  - `BATCH_STATE_RUNNING`: The batch is in progress.
-  - `BATCH_STATE_SUCCEEDED`: The batch completed successfully.
-  - `BATCH_STATE_FAILED`: The batch failed.
-  - `BATCH_STATE_CANCELLED`: The batch has been cancelled.
-  - `BATCH_STATE_EXPIRED`: The batch has expired.
-
-  {% /details %}
-
-  {% hr /%}
-
-  **priority**: `string`
-
-  Optional. The priority of the batch. Batches with a higher priority value will be processed before batches with a lower priority value. Negative values are allowed. Default is 0.
-
-{% /section %}
-
-### EmbedContentConfig  {% id="Resource:EmbedContentConfig" %}
+### EmbedContentConfig {#Resource:EmbedContentConfig}
 
 Configurations for the EmbedContent request.
 
 **Properties:**
 
-{% section class="api-ref-property-list" %}
-  **title**: `string`
+**title**: `string`
 
-  Optional. The title for the text.
+Optional. The title for the text.
 
-  {% hr /%}
+**taskType**: [`TaskType`](/api-reference/embeddings#Resource:TaskType)
 
-  {% details %}
-  {% summary %}
-  **taskType**: [`TaskType`](/api-reference/embeddings#Resource:TaskType)
+Optional. The task type of the embedding.
 
-  Optional. The task type of the embedding.
+Possible values:
 
-  {% /summary %}
+- `TASK_TYPE_UNSPECIFIED`: Unset value, which will default to one of the other enum values.
+- `RETRIEVAL_QUERY`: Specifies the given text is a query in a search/retrieval setting.
+- `RETRIEVAL_DOCUMENT`: Specifies the given text is a document from the corpus being searched.
+- `SEMANTIC_SIMILARITY`: Specifies the given text will be used for STS.
+- `CLASSIFICATION`: Specifies that the given text will be classified.
+- `CLUSTERING`: Specifies that the embeddings will be used for clustering.
+- `QUESTION_ANSWERING`: Specifies that the given text will be used for question answering.
+- `FACT_VERIFICATION`: Specifies that the given text will be used for fact verification.
+- `CODE_RETRIEVAL_QUERY`: Specifies that the given text will be used for code retrieval.
 
-  Possible values:
+**autoTruncate**: `boolean`
 
-  - `TASK_TYPE_UNSPECIFIED`: Unset value, which will default to one of the other enum values.
-  - `RETRIEVAL_QUERY`: Specifies the given text is a query in a search/retrieval setting.
-  - `RETRIEVAL_DOCUMENT`: Specifies the given text is a document from the corpus being searched.
-  - `SEMANTIC_SIMILARITY`: Specifies the given text will be used for STS.
-  - `CLASSIFICATION`: Specifies that the given text will be classified.
-  - `CLUSTERING`: Specifies that the embeddings will be used for clustering.
-  - `QUESTION_ANSWERING`: Specifies that the given text will be used for question answering.
-  - `FACT_VERIFICATION`: Specifies that the given text will be used for fact verification.
-  - `CODE_RETRIEVAL_QUERY`: Specifies that the given text will be used for code retrieval.
+Optional. Whether to silently truncate the input content if it's longer than the maximum sequence length.
 
-  {% /details %}
+**outputDimensionality**: `integer`
 
-  {% hr /%}
+Optional. Reduced dimension for the output embedding. If set, excessive values in the output embedding are truncated from the end.
 
-  **autoTruncate**: `boolean`
+**documentOcr**: `boolean`
 
-  Optional. Whether to silently truncate the input content if it's longer than the maximum sequence length.
+Optional. Whether to enable OCR for document content.
 
-  {% hr /%}
+**audioTrackExtraction**: `boolean`
 
-  **outputDimensionality**: `integer`
+Optional. Whether to extract audio from video content.
 
-  Optional. Reduced dimension for the output embedding. If set, excessive values in the output embedding are truncated from the end.
-
-  {% hr /%}
-
-  **documentOcr**: `boolean`
-
-  Optional. Whether to enable OCR for document content.
-
-  {% hr /%}
-
-  **audioTrackExtraction**: `boolean`
-
-  Optional. Whether to extract audio from video content.
-
-{% /section %}
-
-### EmbeddingUsageMetadata  {% id="Resource:EmbeddingUsageMetadata" %}
+### EmbeddingUsageMetadata {#Resource:EmbeddingUsageMetadata}
 
 Metadata on the usage of the embedding request.
 
 **Properties:**
 
-{% section class="api-ref-property-list" %}
-  **promptTokenCount**: `integer`
+**promptTokenCount**: `integer`
 
-  Output only. Number of tokens in the prompt.
+Output only. Number of tokens in the prompt.
 
-  {% hr /%}
+**promptTokenDetails**: `ModalityTokenCount array`
 
-  {% details %}
-  {% summary %}
-  **promptTokenDetails**: `ModalityTokenCount array`
+Output only. List of modalities that were processed in the request input.
 
-  Output only. List of modalities that were processed in the request input.
+**modality**: `GenerativeLanguageModality`
 
-  {% /summary %}
+The modality associated with this token count.
 
-  {% details %}
-  {% summary %}
-  **modality**: `GenerativeLanguageModality`
+Possible values:
 
-  The modality associated with this token count.
+- `MODALITY_UNSPECIFIED`: Unspecified modality.
+- `TEXT`: Plain text.
+- `IMAGE`: Image.
+- `VIDEO`: Video.
+- `AUDIO`: Audio.
+- `DOCUMENT`: Document, e.g. PDF.
 
-  {% /summary %}
+**tokenCount**: `integer`
 
-  Possible values:
-
-  - `MODALITY_UNSPECIFIED`: Unspecified modality.
-  - `TEXT`: Plain text.
-  - `IMAGE`: Image.
-  - `VIDEO`: Video.
-  - `AUDIO`: Audio.
-  - `DOCUMENT`: Document, e.g. PDF.
-
-  {% /details %}
-
-  **tokenCount**: `integer`
-
-  Number of tokens.
-
-  {% /details %}
-
-{% /section %}
+Number of tokens.
 

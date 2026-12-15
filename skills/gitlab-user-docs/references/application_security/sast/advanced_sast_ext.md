@@ -8,6 +8,7 @@
 - Incremental scanning [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/249721) in GitLab 19.4.
 - Support for Dart, Kotlin, and Scala [added](https://gitlab.com/gitlab-org/gitlab/-/issues/630101) in GitLab 19.4.
 - Support for Rust [added](https://gitlab.com/gitlab-org/gitlab/-/issues/630101) in GitLab 19.5.
+- Support for custom rulesets [added](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279927) in GitLab 19.7.
 
 GitLab Advanced SAST analyzes Dart, Kotlin, Objective-C, Rust, Scala, and Swift code by using
 cross-file, cross-function taint analysis, which extends
@@ -132,6 +133,16 @@ gitlab-advanced-sast-ext:
 With the cache turned off, every pipeline runs a full scan and pays no cache cost.
 Turning incremental scanning back on then requires one full scan to prime the store again.
 
+## Customize rules
+
+You can disable default rules, override their metadata, and replace or add to them with your own
+rules in Semgrep syntax. Put these customizations in the `[gitlab-advanced-sast-ext]` section of
+the [ruleset configuration file](customize_rulesets.md), `.gitlab/sast-ruleset.toml`. The
+`gitlab-advanced-sast-ext` job ignores the `[gitlab-advanced-sast]` section.
+
+For details and examples, see
+[Customize GitLab Advanced SAST rules for additional languages](customize_rulesets.md#customize-gitlab-advanced-sast-rules-for-additional-languages).
+
 ## Vulnerability coverage
 
 The analyzer traces untrusted input from sources to vulnerable sinks across files and functions.
@@ -182,4 +193,3 @@ During the beta, analysis of these languages has the following known issues:
 
 - Findings are not fully deduplicated against findings from the Semgrep-based SAST analyzer. In
   Kotlin, Scala, and Swift files, some vulnerabilities might be reported twice.
-- [Custom rulesets](customize_rulesets.md) are not supported.

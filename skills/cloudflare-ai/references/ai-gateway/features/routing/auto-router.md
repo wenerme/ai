@@ -221,7 +221,42 @@ Auto Router ranks and selects from the following models when they match <code>cf
 
 ## Use with OpenCode
 
-[OpenCode ↗︎](https://opencode.ai/) can use Auto Router as a custom model. Set the `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_GATEWAY_ID`, and `CLOUDFLARE_API_TOKEN` environment variables, then add this `opencode.json` file to your project root:
+[OpenCode ↗︎](https://opencode.ai/) can use Auto Router as a custom model. Set `CLOUDFLARE_ACCOUNT_ID` to your Cloudflare account ID, `CLOUDFLARE_GATEWAY_ID` to your gateway slug, and `CLOUDFLARE_API_TOKEN` to an [AI Gateway token with Run permission](https://developers.cloudflare.com/ai-gateway/configuration/authentication/).
+
+Run `opencode --version` to check your installed version. Add the matching configuration to `opencode.json` in your project root. If you already have an OpenCode configuration file, merge the example into it instead of replacing it.
+
+*opencode.jsonjson*
+
+```json
+{
+	"$schema": "https://opencode.ai/config.json",
+	"providers": {
+		"cloudflare-auto-gateway": {
+			"name": "Cloudflare AI Gateway",
+			"package": "@opencode/ai/providers/openai-compatible",
+			"settings": {
+				"baseURL": "https://gateway.ai.cloudflare.com/v1/{env:CLOUDFLARE_ACCOUNT_ID}/{env:CLOUDFLARE_GATEWAY_ID}/compat"
+			},
+			"headers": {
+				"cf-aig-authorization": "Bearer {env:CLOUDFLARE_API_TOKEN}"
+			},
+			"models": {
+				"cloudflare/auto": {
+					"name": "Cloudflare Auto",
+					"capabilities": {
+						"input": ["text", "image"],
+						"output": ["text"]
+					},
+					"limit": {
+						"context": 1000000,
+						"output": 32000
+					}
+				}
+			}
+		}
+	}
+}
+```
 
 *opencode.jsonjson*
 
@@ -261,7 +296,7 @@ Auto Router ranks and selects from the following models when they match <code>cf
 }
 ```
 
-Start OpenCode with `opencode` and select **Cloudflare Auto**. For more OpenCode configuration options, refer to [OpenCode](https://developers.cloudflare.com/ai-gateway/integrations/coding-agents/opencode/).
+Start OpenCode with `opencode`, then open `/models` and select **Cloudflare Auto**. For more OpenCode configuration options, refer to [OpenCode](https://developers.cloudflare.com/ai-gateway/integrations/coding-agents/opencode/).
 
 ### Install the AI Gateway plugin
 
@@ -290,5 +325,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ai-gateway/features/routing/auto-router/#page","headline":"Auto Router","description":"Automatically select a model for each request that balances response quality and cost.","url":"https://developers.cloudflare.com/ai-gateway/features/routing/auto-router/","inLanguage":"en","image":"https://developers.cloudflare.com/ai-gateway/features/routing/auto-router/og.png?v=2485574d63144221","dateModified":"2026-12-09","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/ai-gateway/features/routing/auto-router/#page","headline":"Auto Router","description":"Automatically select a model for each request that balances response quality and cost.","url":"https://developers.cloudflare.com/ai-gateway/features/routing/auto-router/","inLanguage":"en","image":"https://developers.cloudflare.com/ai-gateway/features/routing/auto-router/og.png?v=2485574d63144221","dateModified":"2026-12-14","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

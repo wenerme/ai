@@ -575,7 +575,7 @@ pnpm wrangler d1 execute <DATABASE>
 - `--yes` `boolean` alias: --y
 
   Answer "yes" to any prompts
-- `--local` `boolean` Execute commands/files against a local DB for use with wrangler dev
+- `--local` `boolean` Execute commands/files against a local DB for use with wrangler dev (default)
 - `--remote` `boolean` Execute commands/files against a remote D1 database for use with remote bindings or your deployed Worker
 - `--persist-to` `string` Specify directory to use for local persistence (for use with --local)
 - `--json` `boolean` default: false
@@ -632,7 +632,7 @@ pnpm wrangler d1 export <NAME> --output <OUTPUT>
 - `<NAME>` `string` required
 
   The name of the D1 database to export
-- `--local` `boolean` Export from your local DB you use with wrangler dev
+- `--local` `boolean` Export from your local DB you use with wrangler dev (default)
 - `--remote` `boolean` Export from a remote D1 database
 - `--skip-confirmation` `boolean` alias: --ydefault: false
 
@@ -643,6 +643,7 @@ pnpm wrangler d1 export <NAME> --output <OUTPUT>
 - `--table` `string` Specify which tables to include in export
 - `--no-schema` `boolean` Only output table contents, not the DB schema
 - `--no-data` `boolean` Only output table schema, not the contents of the DBs themselves
+- `--compatibility` `string` Dump format. sqlite3\_cli\_only matches the output of the sqlite3 .dump command, including virtual tables, but cannot be imported into D1
 
 <details>
 
@@ -752,7 +753,7 @@ pnpm wrangler d1 time-travel restore <DATABASE>
 
   The name or binding of the DB
 - `--bookmark` `string` Bookmark to use for time travel
-- `--timestamp` `string` Accepts a Unix (seconds from epoch) or RFC3339 timestamp (e.g. 2023-07-13T08:46:42.228Z) to retrieve a bookmark for (within the last 30 days)
+- `--timestamp` `string` Unix (seconds since epoch) or RFC3339 timestamp (for example, 2023-07-13T08:46:42.228Z) to restore to. Use a timestamp within your plan's retention window: 7 days on Workers Free or 30 days on Workers Paid.
 - `--json` `boolean` default: false
 
   Return output as JSON
@@ -863,7 +864,7 @@ pnpm wrangler d1 migrations list <DATABASE>
 - `<DATABASE>` `string` required
 
   The name or binding of the DB
-- `--local` `boolean` Check migrations against a local DB for use with wrangler dev
+- `--local` `boolean` Check migrations against a local DB for use with wrangler dev (default)
 - `--remote` `boolean` Check migrations against a remote DB for use with wrangler dev --remote
 - `--preview` `boolean` default: false
 
@@ -925,12 +926,15 @@ pnpm wrangler d1 migrations apply <DATABASE>
 - `<DATABASE>` `string` required
 
   The name or binding of the DB
-- `--local` `boolean` Execute commands/files against a local DB for use with wrangler dev
+- `--local` `boolean` Execute commands/files against a local DB for use with wrangler dev (default)
 - `--remote` `boolean` Execute commands/files against a remote DB for use with wrangler dev --remote
 - `--preview` `boolean` default: false
 
   Execute commands/files against a preview D1 DB
 - `--persist-to` `string` Specify directory to use for local persistence (you must use --local with this flag)
+- `--force` `boolean` alias: --ydefault: false
+
+  Automatically apply all pending migrations without prompt
 
 <details>
 

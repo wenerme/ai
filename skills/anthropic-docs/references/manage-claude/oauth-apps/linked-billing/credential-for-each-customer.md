@@ -541,7 +541,7 @@ These rules then apply:
 * The service account can still manage user profiles and send the requests that you pay for.
 * To go back to the default, turn the same setting off.
 
-## Implementation details, rules, and special cases
+## Technical details, rules, and special cases
 
 The rest of this page is the detail behind the steps. It covers failed refreshes, a full refresh sample, and how an API key or a refresh affects a running client. A customer who approved only the deprecated scope has no access token of their own: see [If you still use the deprecated scope](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/set-up-your-app#if-you-still-use-the-deprecated-scope).
 

@@ -18,7 +18,7 @@ Any user who has permission to view, update, or delete alerts can also access Al
 Evaluation events go to the organization's own `triggers` stream, with a copy in the `_meta` organization. The former `ZO_USAGE_REPORT_TO_OWN_ORG` setting was removed, and no configuration is needed. The one exception is `ZO_USAGE_REPORTING_MODE=remote` (the default is `local`): in that mode the organization's own copy is not written.
 
 ## How to interpret the Alert History table
-[Alert History page with one row per evaluation: timestamp, time range, duration, status, condition, retries and dedup]
+[Alert History page with one row per evaluation: timestamp, time range, duration, status, condition, retries and suppression]
 
 Each row represents one alert evaluation.
 

@@ -5,7 +5,7 @@ description: "Browse Kenari model IDs, capabilities, context windows, and pricin
 
 # [Kenari logo]Kenari
 
-Access 78 Kenari models through Mastra's model router. Authentication is handled automatically using the `KENARI_API_KEY` environment variable.
+Access 77 Kenari models through Mastra's model router. Authentication is handled automatically using the `KENARI_API_KEY` environment variable.
 
 Learn more in the [Kenari documentation](https://kenari.id/docs).
 
@@ -148,7 +148,7 @@ for await (const chunk of stream.textStream) {
     "outputCost": 11.11
   },
   {
-    "model": "kenari/deepseek-v4-1-flash",
+    "model": "kenari/deepseek-v4-1-flash-1017",
     "imageInput": true,
     "audioInput": false,
     "videoInput": false,
@@ -160,7 +160,7 @@ for await (const chunk of stream.textStream) {
     "outputCost": 0.3333
   },
   {
-    "model": "kenari/deepseek-v4-flash",
+    "model": "kenari/deepseek-v4-flash-0731",
     "imageInput": false,
     "audioInput": false,
     "videoInput": false,
@@ -186,7 +186,7 @@ for await (const chunk of stream.textStream) {
   {
     "model": "kenari/gemini-3-8-flash",
     "imageInput": true,
-    "audioInput": true,
+    "audioInput": false,
     "videoInput": true,
     "toolUsage": true,
     "reasoning": true,
@@ -293,15 +293,15 @@ for await (const chunk of stream.textStream) {
   },
   {
     "model": "kenari/glm-5-4",
-    "imageInput": false,
+    "imageInput": true,
     "audioInput": false,
-    "videoInput": false,
+    "videoInput": true,
     "toolUsage": true,
     "reasoning": true,
     "contextWindow": 1000000,
     "maxOutput": 131072,
-    "inputCost": 0.2857,
-    "outputCost": 3.43
+    "inputCost": 0.2778,
+    "outputCost": 3.33
   },
   {
     "model": "kenari/gpt-5-6-luna",
@@ -936,8 +936,8 @@ for await (const chunk of stream.textStream) {
     "reasoning": true,
     "contextWindow": 1048576,
     "maxOutput": 131072,
-    "inputCost": 0.0917,
-    "outputCost": 0.4722
+    "inputCost": 0.1833,
+    "outputCost": 0.9444
   },
   {
     "model": "kenari/solar-mini-4-5:free",
@@ -950,18 +950,6 @@ for await (const chunk of stream.textStream) {
     "maxOutput": 131072,
     "inputCost": null,
     "outputCost": null
-  },
-  {
-    "model": "kenari/step-3-7-flash",
-    "imageInput": true,
-    "audioInput": false,
-    "videoInput": true,
-    "toolUsage": true,
-    "reasoning": true,
-    "contextWindow": 256000,
-    "maxOutput": 256000,
-    "inputCost": 0.2333,
-    "outputCost": 1.33
   },
   {
     "model": "kenari/whisper-large-v3-turbo",

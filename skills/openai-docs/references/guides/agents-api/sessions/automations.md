@@ -2317,18 +2317,22 @@ curl https://api.openai.com/v1/agents/automations/auto_123/invocations \
 ```
 
 
-The history contains invocations already created, but it does not include every future occurrence. Inspect these fields:
+The history contains invocations already created, but it does not include every future occurrence. Find the expected scheduled occurrence by `scheduled_at`, then inspect these fields:
 
-| Field          | What to check                                                                                              |
-| -------------- | ---------------------------------------------------------------------------------------------------------- |
-| `status`       | Starts as `queued`; becomes `completed` when delivery succeeds.                                            |
-| `session_id`   | The value identifies the session to follow after delivery and can be `null` before a session is available. |
-| `source.type`  | `manual` for a manual invocation or `automation` for a scheduled run.                                      |
-| `scheduled_at` | The intended scheduled time, or `null` for a manual invocation.                                            |
+| Field          | What to check                                                                                                                                  |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `status`       | `queued` means delivery is pending. `completed` means delivery succeeded. For `skipped`, inspect `skip_reason`; for `failed`, inspect `error`. |
+| `session_id`   | The value identifies the session to follow after delivery and can be `null` before a session is available.                                     |
+| `source.type`  | `manual` for a manual invocation or `automation` for a scheduled run.                                                                          |
+| `scheduled_at` | The intended scheduled time, or `null` for a manual invocation.                                                                                |
+| `skip_reason`  | Why the occurrence was skipped, or `null` if it was not skipped.                                                                               |
+| `error`        | For a failed delivery, inspect `error.code` and `error.message`. The value is `null` when no delivery failure occurred.                        |
 
 **A completed delivery doesn't mean the agent has completed its work.** For a new session, it means the session accepted its initial input. For an existing session, it means the session accepted the notification and the request to start work.
 
 Use the invocation's `session_id` to [follow session events](https://developers.openai.com/api/docs/guides/agents-api/sessions/events.md) and inspect the turn's outcome.
+
+Before retrying a transient failure or replacing a session, [check saved work](https://developers.openai.com/api/docs/guides/agents-api/errors.md#retry-transient-failures).
 
 The automation schedules the work. Your application displays session output and sends any notifications to the user.
 

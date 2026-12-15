@@ -35,6 +35,7 @@ Example response:
 
 ```json
 {
+  "ai_project_memories_per_user": 50,
   "ci_instance_level_variables": 25,
   "ci_pipeline_inputs_count": 20,
   "ci_pipeline_size": 0,
@@ -58,6 +59,8 @@ Example response:
   "draft_notes_per_merge_request": 200,
   "enforcement_limit": 10000,
   "generic_packages_max_file_size": 5368709120,
+  "git_egress_bytes_per_month": 0,
+  "git_egress_limit_mode": "log",
   "helm_max_file_size": 5242880,
   "notification_limit": 10000,
   "maven_max_file_size": 3221225472,
@@ -86,6 +89,7 @@ PUT /application/plan_limits
 | Attribute                         | Type    | Required | Description |
 | --------------------------------- | ------- | -------- | ----------- |
 | `plan_name`                       | string  | yes      | Name of the plan to update. |
+| `ai_project_memories_per_user`    | integer | no       | Maximum number of project memory entries one user can keep in a project. Default: `50`. Set to `0` for unlimited. GitLab does not enforce this limit yet. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280720) in GitLab 19.8. |
 | `ci_instance_level_variables`     | integer | no       | Maximum number of Instance-level CI/CD variables that can be defined. |
 | `ci_pipeline_inputs_count`        | integer | no       | Maximum number of CI/CD inputs in a single pipeline. Default: `20`. Maximum: `500`. Set to `0` to block all CI/CD inputs. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/601218) in GitLab 19.7. |
 | `ci_pipeline_size`                | integer | no       | Maximum number of jobs in a single pipeline. |
@@ -109,6 +113,8 @@ PUT /application/plan_limits
 | `draft_notes_per_merge_request`   | integer | no       | Maximum number of draft notes one user can have on a merge request. Set to `0` for unlimited. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267480) in GitLab 19.6. |
 | `enforcement_limit`               | integer | no       | Maximum storage size for root namespace limit enforcement in MiB. |
 | `generic_packages_max_file_size`  | integer | no       | Maximum generic package file size in bytes. |
+| `git_egress_bytes_per_month`      | integer | no       | Maximum number of bytes a top-level group or personal namespace can fetch through Gitway each month. Set to `0` for unlimited. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/645014) in GitLab 19.7. |
+| `git_egress_limit_mode`           | string  | no       | What Gitway does with Git requests for a namespace that has reached `git_egress_bytes_per_month` this month. `log`, the default, allows them and logs them. `hard` refuses them. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/645014) in GitLab 19.7. |
 | `helm_max_file_size`              | integer | no       | Maximum Helm chart file size in bytes. |
 | `maven_max_file_size`             | integer | no       | Maximum Maven package file size in bytes. |
 | `notification_limit`              | integer | no       | Maximum storage size for root namespace limit notifications in MiB. |
@@ -137,6 +143,7 @@ Example response:
 
 ```json
 {
+  "ai_project_memories_per_user": 50,
   "ci_instance_level_variables": 25,
   "ci_pipeline_inputs_count": 20,
   "ci_pipeline_size": 0,
@@ -159,6 +166,8 @@ Example response:
   "dotenv_size": 5120,
   "draft_notes_per_merge_request": 200,
   "generic_packages_max_file_size": 5368709120,
+  "git_egress_bytes_per_month": 0,
+  "git_egress_limit_mode": "log",
   "helm_max_file_size": 5242880,
   "maven_max_file_size": 3221225472,
   "npm_max_file_size": 524288000,

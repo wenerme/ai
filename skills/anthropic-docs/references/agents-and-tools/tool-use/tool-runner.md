@@ -1787,7 +1787,7 @@ Enable streaming to process each turn’s response incrementally. Each iteration
 
 <CardGroup cols={2}>
   <Card title="Strict tool use" icon="check" href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use">
-    Enforce JSON Schema compliance on Claude’s tool inputs with grammar-constrained sampling.
+    Enforce JSON Schema compliance on Claude’s tool inputs.
   </Card>
 
   <Card title="Handle tool calls" icon="arrows-left-right" href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls">

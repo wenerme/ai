@@ -8,6 +8,8 @@
 
 **post** `/fine_tuning/alpha/graders/run`
 
+This endpoint shuts down on December 15, 2026. See the [fine-tuning shutdown timeline](/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
+
 Run a grader.
 
 ### Body Parameters
@@ -805,6 +807,8 @@ curl -X POST https://api.openai.com/v1/fine_tuning/alpha/graders/run \
 ## Validate grader
 
 **post** `/fine_tuning/alpha/graders/validate`
+
+This endpoint shuts down on December 15, 2026. See the [fine-tuning shutdown timeline](/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
 
 Validate a grader.
 
@@ -2391,6 +2395,8 @@ curl https://api.openai.com/v1/fine_tuning/alpha/graders/validate \
 
 **post** `/fine_tuning/checkpoints/{fine_tuned_model_checkpoint}/permissions`
 
+This endpoint shuts down on December 15, 2026. See the [fine-tuning shutdown timeline](/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
+
 **NOTE:** Calling this endpoint requires an [admin API key](/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).
 
 This enables organization owners to share fine-tuned models with other projects in their organization.
@@ -2474,6 +2480,8 @@ curl https://api.openai.com/v1/fine_tuning/checkpoints/ft:gpt-4.1-mini-2025-04-1
 
 **delete** `/fine_tuning/checkpoints/{fine_tuned_model_checkpoint}/permissions/{permission_id}`
 
+This endpoint shuts down on December 15, 2026. See the [fine-tuning shutdown timeline](/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
+
 **NOTE:** This endpoint requires an [admin API key](/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).
 
 Organization owners can use this endpoint to delete a permission for a fine-tuned model checkpoint.
@@ -2524,6 +2532,8 @@ curl https://api.openai.com/v1/fine_tuning/checkpoints/ft:gpt-4.1-mini-2025-04-1
 ## List checkpoint permissions
 
 **get** `/fine_tuning/checkpoints/{fine_tuned_model_checkpoint}/permissions`
+
+This endpoint shuts down on December 15, 2026. See the [fine-tuning shutdown timeline](/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
 
 **NOTE:** This endpoint requires an [admin API key](/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).
 
@@ -2626,6 +2636,8 @@ curl https://api.openai.com/v1/fine_tuning/checkpoints/ft:gpt-4.1-mini-2025-04-1
 ## List checkpoint permissions
 
 **get** `/fine_tuning/checkpoints/{fine_tuned_model_checkpoint}/permissions`
+
+This endpoint shuts down on December 15, 2026. See the [fine-tuning shutdown timeline](/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
 
 **NOTE:** This endpoint requires an [admin API key](/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).
 
@@ -2838,6 +2850,8 @@ curl https://api.openai.com/v1/fine_tuning/checkpoints/ft:gpt-4.1-mini-2025-04-1
 ## Cancel fine-tuning
 
 **post** `/fine_tuning/jobs/{fine_tuning_job_id}/cancel`
+
+This endpoint shuts down on December 15, 2026. See the [fine-tuning shutdown timeline](/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
 
 Immediately cancel a fine-tune job.
 
@@ -3771,6 +3785,8 @@ curl -X POST https://api.openai.com/v1/fine_tuning/jobs/ftjob-abc123/cancel \
 ## Create fine-tuning job
 
 **post** `/fine_tuning/jobs`
+
+This endpoint shuts down on December 15, 2026. See the [fine-tuning shutdown timeline](/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
 
 Creates a fine-tuning job which begins the process of creating a new model from a given dataset.
 
@@ -5892,6 +5908,8 @@ curl https://api.openai.com/v1/fine_tuning/jobs \
 
 **get** `/fine_tuning/jobs`
 
+This endpoint shuts down on December 15, 2026. See the [fine-tuning shutdown timeline](/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
+
 List your organization's fine-tuning jobs
 
 ### Query Parameters
@@ -6861,6 +6879,8 @@ curl "https://api.openai.com/v1/fine_tuning/jobs?limit=2&metadata[key]=value" \
 
 **get** `/fine_tuning/jobs/{fine_tuning_job_id}/events`
 
+This endpoint shuts down on December 15, 2026. See the [fine-tuning shutdown timeline](/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
+
 Get status updates for a fine-tuning job.
 
 ### Path Parameters
@@ -6970,6 +6990,8 @@ curl https://api.openai.com/v1/fine_tuning/jobs/ftjob-abc123/events \
 ## Pause fine-tuning
 
 **post** `/fine_tuning/jobs/{fine_tuning_job_id}/pause`
+
+This endpoint shuts down on December 15, 2026. See the [fine-tuning shutdown timeline](/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
 
 Pause a fine-tune job.
 
@@ -7918,6 +7940,8 @@ curl -X POST https://api.openai.com/v1/fine_tuning/jobs/ftjob-abc123/pause \
 
 **post** `/fine_tuning/jobs/{fine_tuning_job_id}/resume`
 
+This endpoint shuts down on December 15, 2026. See the [fine-tuning shutdown timeline](/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
+
 Resume a fine-tune job.
 
 ### Path Parameters
@@ -8864,6 +8888,8 @@ curl -X POST https://api.openai.com/v1/fine_tuning/jobs/ftjob-abc123/resume \
 ## Retrieve fine-tuning job
 
 **get** `/fine_tuning/jobs/{fine_tuning_job_id}`
+
+This endpoint shuts down on December 15, 2026. See the [fine-tuning shutdown timeline](/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
 
 Get info about a fine-tuning job.
 
@@ -10821,6 +10847,8 @@ curl https://api.openai.com/v1/fine_tuning/jobs/ft-AF1WoRqd3aJAHsqc9NY7iL8F \
 ## List fine-tuning checkpoints
 
 **get** `/fine_tuning/jobs/{fine_tuning_job_id}/checkpoints`
+
+This endpoint shuts down on December 15, 2026. See the [fine-tuning shutdown timeline](/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).
 
 List checkpoints for a fine-tuning job.
 

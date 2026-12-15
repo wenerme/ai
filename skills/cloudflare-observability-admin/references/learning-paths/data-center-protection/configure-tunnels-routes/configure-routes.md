@@ -339,6 +339,21 @@ You will need your [account ID](https://developers.cloudflare.com/fundamentals/a
 
 Create a `PUT` request to update the BGP settings for your account. Fields you omit keep their current values, so this request does not change your route redistribution settings. The following example sets the CF Account ASN to `65000`:
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Magic WAN Write</code>
+- <code>Magic Transit Write</code>
+
+</details>
+
 *Update BGP Settingsbash*
 
 ```bash
@@ -397,6 +412,23 @@ You will need your [account ID](https://developers.cloudflare.com/fundamentals/a
 
 To check the current setting, create a `GET` request to retrieve the BGP settings for your account:
 
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Magic WAN Write</code>
+- <code>Magic WAN Read</code>
+- <code>Magic Transit Read</code>
+- <code>Magic Transit Write</code>
+
+</details>
+
 *Get BGP Settingsbash*
 
 ```bash
@@ -420,6 +452,21 @@ curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/magic/bgp/settin
 ```
 
 To turn off static route redistribution, create a `PUT` request that sets `static:wan` to `false`. Fields you omit keep their current values, so this request does not change your CF Account ASN:
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Magic WAN Write</code>
+- <code>Magic Transit Write</code>
+
+</details>
 
 *Update BGP Settingsbash*
 
@@ -573,6 +620,21 @@ Export filters apply to routes selected for peer advertisement. Prefixes in the 
 You need your [account ID](https://developers.cloudflare.com/fundamentals/account/find-account-and-zone-ids/) and [API token](https://developers.cloudflare.com/fundamentals/api/get-started/account-owned-tokens/) to use the API.
 
 The following request creates an allow profile for corporate subnets:
+
+<details>
+
+<summary>
+
+Required API token permissions
+
+</summary>
+
+At least one of the following <a href="https://developers.cloudflare.com/fundamentals/api/reference/permissions/">token permissions</a> is required:
+
+- <code>Magic WAN Write</code>
+- <code>Magic Transit Write</code>
+
+</details>
 
 *Create BGP Filter Profilebash*
 

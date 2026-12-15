@@ -1266,7 +1266,7 @@ The name of the export to bind to. Defaults to the default export.
 
 <code>durableObject</code>Builder<a href="#config-cross-worker-web-bindings-durableobject-all">Link to durableObject</a>
 
-<code>durableObject&lt;TWorker extends WorkerReference, TExportName extends DurableObjectExportName&lt;TWorker&gt;&gt;(options: DurableObjectBindingOptions&lt;TWorker, TExportName&gt;): DurableObjectBinding&lt;TWorker, TExportName&gt;;</code>
+<code>durableObject&lt;TWorker extends WorkerReference, TExportName extends DurableObjectExportName&lt;TWorker&gt;&gt;(options: DurableObjectBindingOptions&lt;TWorker, TExportName&gt;): DurableObjectBinding&lt;TWorker, NoInfer&lt;TExportName&gt;&gt;;</code>
 
 A binding to a <a href="https://developers.cloudflare.com/durable-objects/api/">Durable Object</a> class.
 
@@ -3305,7 +3305,7 @@ Bindings on the Worker's <code>env</code> object, keyed by name. Create entries 
 
 <code>durableObject</code>Builder<a href="#config-container-bindings-durableobject-all">Link to durableObject</a>
 
-<code>durableObject&lt;TWorker extends WorkerReference, TExportName extends DurableObjectExportName&lt;TWorker&gt;&gt;(options: DurableObjectBindingOptions&lt;TWorker, TExportName&gt;): DurableObjectBinding&lt;TWorker, TExportName&gt;;</code>
+<code>durableObject&lt;TWorker extends WorkerReference, TExportName extends DurableObjectExportName&lt;TWorker&gt;&gt;(options: DurableObjectBindingOptions&lt;TWorker, TExportName&gt;): DurableObjectBinding&lt;TWorker, NoInfer&lt;TExportName&gt;&gt;;</code>
 
 A binding to a <a href="https://developers.cloudflare.com/durable-objects/api/">Durable Object</a> class.
 

@@ -1,5 +1,7 @@
 # Sessions
 
+[Create session](/api/reference/resources/live/methods/create.md) `post /live/sessions`
+
 ## Accept call
 
 **post** `/live/sessions/{session_id}/accept`

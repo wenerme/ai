@@ -12,7 +12,7 @@ We’ll explore considerations specific to the various types of retrieval integr
 
 ## Data retrieval using APIs
 
-Many organizations rely on 3rd party software to store important data. Think Salesforce for customer data, Zendesk for support data, Confluence for internal process data, and Google Drive for business documents. These providers often provide REST APIs which enable external systems to search for and retrieve information.
+Many services provide REST APIs to search for and retrieve records, such as customer data in Salesforce or documents in Google Drive.
 
 When building an action to integrate with a provider's REST API, start by reviewing the existing documentation. You’ll need to confirm a few things:
 
@@ -22,9 +22,9 @@ When building an action to integrate with a provider's REST API, start by review
 2. Authentication scheme
    - For example, [Google Drive uses OAuth](https://developers.google.com/workspace/guides/configure-oauth-consent) to authenticate users and ensure that only their available files are available for retrieval.
 3. OpenAPI spec
-   - Some providers will provide an OpenAPI spec document which you can import directly into your action. See [Zendesk](https://developer.zendesk.com/api-reference/ticketing/introduction/#download-openapi-file), for an example.
+   - If your provider publishes an OpenAPI file, import it into your action. See the [ticketing API example](https://developer.zendesk.com/api-reference/ticketing/introduction/#download-openapi-file).
      - You may want to remove references to methods your GPT _won’t_ access, which constrains the actions your GPT can perform.
-   - For providers who _don’t_ provide an OpenAPI spec document, you can create your own using the [ActionsGPT](https://chatgpt.com/g/g-TYEliDU6A-actionsgpt) (a GPT developed by OpenAI).
+   - If the provider doesn't supply a schema, use its API documentation to [write an OpenAPI schema](https://developers.openai.com/api/docs/actions/getting-started.md#step-1-write-and-test-the-openapi-schema) for the operations you need.
 
 Your goal is to get the GPT to use the action to search for and retrieve documents containing context which are relevant to the user’s prompt. Your GPT follows your instructions to use the provided search and get methods to achieve this goal.
 
@@ -35,15 +35,15 @@ Organizations use relational databases to store a variety of records pertaining 
 When building an action to integrate with a relational database, there are a few things to keep in mind:
 
 1. Availability of REST APIs
-   - Many relational databases do not natively expose a REST API for processing queries. In that case, you may need to build or buy middleware which can sit between your GPT and the database.
-   - This middleware should do the following:
+   - If your database doesn't expose a REST API, use a service between the GPT and the database.
+   - The service handles three tasks.
      - Accept a formal query string
      - Pass the query string to the database
      - Respond back to the requester with the returned records
 2. Accessibility from the public internet
    - Unlike APIs which are designed to be accessed from the public internet, relational databases are traditionally designed to be used within an organization’s application infrastructure. Because GPTs are hosted on OpenAI’s infrastructure, you’ll need to make sure that any APIs you expose are accessible outside of your firewall.
 3. Complex query strings
-   - Relational databases uses formal query syntax like SQL to retrieve relevant records. This means that you need to provide additional instructions to the GPT indicating which query syntax is supported. The good news is that GPTs are usually very good at generating formal queries based on user input.
+   - Tell the GPT which query language your database supports, such as SQL.
 4. Database permissions
    - Although databases support user-level permissions, it is likely that your end users won’t have permission to access the database directly. If you opt to use a service account to provide access, consider giving the service account read-only permissions. This can avoid inadvertently overwriting or deleting existing data.
 
@@ -51,12 +51,12 @@ Your goal is to get the GPT to write a formal query related to the user’s prom
 
 ## Data retrieval using Vector Databases
 
-If you want to equip your GPT with the most relevant search results, you might consider integrating your GPT with a vector database which supports semantic search as described above. There are many managed and self hosted solutions available on the market, [see here for a partial list](https://github.com/openai/chatgpt-retrieval-plugin#choosing-a-vector-database).
+For semantic search, use a vector database. See the [list of vector databases](https://github.com/openai/chatgpt-retrieval-plugin#choosing-a-vector-database) for managed and self-hosted options.
 
 When building an action to integrate with a vector database, there are a few things to keep in mind:
 
 1. Availability of REST APIs
-   - Many relational databases do not natively expose a REST API for processing queries. In that case, you may need to build or buy middleware which can sit between your GPT and the database (more on middleware below).
+   - If your vector database doesn't expose a REST API, use an API gateway as described below.
 2. Accessibility from the public internet
    - Unlike APIs which are designed to be accessed from the public internet, relational databases are traditionally designed to be used within an organization’s application infrastructure. Because GPTs are hosted on OpenAI’s infrastructure, you’ll need to make sure that any APIs you expose are accessible outside of your firewall.
 3. Query embedding
@@ -64,13 +64,13 @@ When building an action to integrate with a vector database, there are a few thi
 4. Database permissions
    - Because vector databases store text chunks as opposed to full documents, it can be difficult to maintain user permissions which might have existed on the original source documents. Remember that any user who can access your GPT will have access to all of the text chunks in the database and plan accordingly.
 
-### Middleware for vector databases
+### API gateway for vector databases
 
-As described above, middleware for vector databases typically needs to do two things:
+The API gateway handles two tasks.
 
 1. Expose access to the vector database via a REST API
 2. Convert plaintext query strings into vector embeddings
 
-![Middleware for vector databases](https://cdn.openai.com/API/docs/images/actions-db-diagram.webp)
+![API gateway for a vector database](https://cdn.openai.com/API/docs/images/actions-db-diagram.webp)
 
 The goal is to get your GPT to submit a relevant query to a vector database to trigger a semantic search, and then use the returned text chunks to augment the response.

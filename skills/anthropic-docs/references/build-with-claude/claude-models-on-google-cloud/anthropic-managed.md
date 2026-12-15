@@ -57,6 +57,8 @@ If you have an existing discount, contact your Anthropic or Google Cloud account
   <Step title="Open the Claude Console">
     When your Anthropic organization is active, the button on the Claude page changes to **Open Claude Console**. Click it. Google Cloud checks your IAM access. Then it redirects your browser to `platform.claude.com`. You’re signed in to the new organization.
 
+    If Google asks you to allow the Claude Console, see [Allow the Claude Console in Google Workspace](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#allow-the-claude-console-in-google-workspace).
+
     While you’re in the Claude Console, [find your workspace ID](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#find-your-workspace-id) and copy it. Everyone who calls Claude Models on Google Cloud (Anthropic managed) needs it. Pass it on to your developers.
   </Step>
 </Steps>
@@ -71,6 +73,7 @@ If you run into one of the following problems while you set up Claude Models on 
 * **A permission error on your first API call:** Check that `claude.googleapis.com` is enabled on the project you’re calling. Check that the caller has `roles/claude.user` or `roles/claude.admin` on that project. For what each role allows, see [IAM roles](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#iam-roles). A new grant or a newly enabled service can take a moment to apply.
 * **“Signed in as a different account” after following the setup link:** Click **Log out and continue**. Then use the email address you entered in step 3.
 * **The button says “Finish Setup” instead of “Open Claude Console”:** Your Anthropic organization exists, but its setup isn’t complete. An administrator has to finish the organization details form.
+* **“Access blocked” on a Google page:** Ask your Google Workspace or Cloud Identity administrator to follow the steps in [Allow the Claude Console in Google Workspace](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#allow-the-claude-console-in-google-workspace).
 * **The Usage page shows no data after your first API call:** Usage data can take a few minutes to appear in the Claude Console.
 
 ## Manage access
@@ -100,6 +103,55 @@ Enabling `claude.googleapis.com` creates a service agent for the project. Don’
 ### Using the Claude Console
 
 With Claude Models on Google Cloud (Anthropic managed), you can’t use an email address to sign in to your Anthropic organization. Instead, click **Open Claude Console** on the [Claude page](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#set-up-your-account) in the Google Cloud console. Google Cloud IAM controls who can open the Claude Console. Of the three predefined [IAM roles](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#iam-roles), only `roles/claude.admin` on the project lets you open the Claude Console.
+
+#### Allow the Claude Console in Google Workspace
+
+When you open the Claude Console, Google might show a consent screen that asks you to allow it. Select the Google account you use in the Google Cloud console. If Google shows a checkbox labeled **See, create, edit, and delete your Anthropic-managed Claude Platform resources**, select it, then click **Continue**. If you don’t select it, the Claude Console can’t connect and asks you to try again.
+
+The consent screen applies only to the Claude Console, not to API and SDK calls from your own code. If you sign in with Workforce Identity Federation, you don’t get this consent screen.
+
+Google treats the Claude Console as a third-party app. Your Google Workspace or Cloud Identity administrator controls the **Unconfigured third-party apps** setting at **Security > Access and data control > API controls > Settings** in the Google Admin console. If that setting is anything other than **Allow users to access any third-party apps**, Google can block people instead of showing the consent screen. Blocked people can’t use the Claude Console until the administrator allows it. An administrator who restricts Google services might also need to allow it.
+
+To allow the Claude Console, an administrator with the **Service Settings** privilege follows these steps in the Google Admin console:
+
+1. Go to **Security > Access and data control > API controls**.
+
+2. Click **Manage App Access**.
+
+3. Under **Configured apps**, click **Configure new app**.
+
+4. Enter the following client ID, then click **Search**:
+
+   ```text wrap
+   713353885684-ipfv4m15r2hpjl35kb76napu1lghk3mc.apps.googleusercontent.com
+   ```
+
+5. Click the app in the search results.
+
+6. For **Scope**, choose one of the following, then click **Continue**:
+
+   * To cover the people with `roles/claude.admin`, click **Select org units**, click **Include organizations**, select the checkbox for each organizational unit they’re in, then click **Select**.
+   * To cover everyone, leave the top organizational unit selected.
+
+7. For **Access to Google data**, choose one of the following, then click **Continue**:
+
+   * **Specific Google data:** The app can request only the scopes you specify. Specify all of these scopes:
+
+     * `openid`
+     * `email` (also written `https://www.googleapis.com/auth/userinfo.email`)
+     * `https://www.googleapis.com/auth/claude.api`
+
+   * **Limited:** The app can access only unrestricted Google services. Choose this if your organization doesn’t restrict any Google services.
+
+   * **Trusted:** The app can access all Google services, both restricted and unrestricted. Choose this only if you can’t use either of the preceding options. The Claude Console requests only the scopes listed earlier, but **Trusted** doesn’t limit it to them.
+
+8. Review the settings, then click **Finish**.
+
+If the app is already listed under **Configured apps**, replace steps 3–5: point to it and click **Change access**. If someone requested access to it, replace steps 2–5: click **Apps pending review**, point to the app, and click **Configure access**. Then, make the same choices as in steps 6 and 7.
+
+Changes can take up to 24 hours to take effect. For more about these settings, see [Control which apps access Google Workspace data](https://knowledge.workspace.google.com/admin/apps/control-which-apps-access-google-workspace-data) in Google’s documentation.
+
+Google shows a blocked person an “Access blocked” page with an error code such as `access_not_configured` or `admin_policy_enforced`. The page can show a message from the administrator or offer a way to request access. To remove the block, the administrator follows the steps in this section.
 
 ### Workspaces
 
@@ -177,8 +229,8 @@ Install the package that provides the client:
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.21.0")
-        implementation("com.anthropic:anthropic-java-google-cloud:3.21.0")
+        implementation("com.anthropic:anthropic-java:3.22.0")
+        implementation("com.anthropic:anthropic-java-google-cloud:3.22.0")
         ```
       </Tab>
 
@@ -187,12 +239,12 @@ Install the package that provides the client:
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.21.0</version>
+            <version>3.22.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-google-cloud</artifactId>
-            <version>3.21.0</version>
+            <version>3.22.0</version>
         </dependency>
         ```
       </Tab>

@@ -43,7 +43,7 @@ construct namespace, mount, or authentication paths yourself.
     with the [Secrets Manager API JWT](../../../auth/tokens/fine_grained_access_tokens_rest.md#secrets-manager-api-jwt)
     permission.
 - Your role is at least Reporter.
-- You have the read value permission.
+- You have the  permission.
   A project Owner (or a group Owner, for group secrets) can grant this permission.
   See [Manage secrets permissions](_index.md#manage-secrets-permissions).
 
@@ -66,7 +66,7 @@ To authenticate with a service account:
    for the service account with the `api` scope.
 1. [Add the service account](../../../user/profile/service_accounts.md#add-a-service-account-to-a-group-or-project)
    to the project or group with at least the Reporter role.
-1. [Grant the service account the read value permission](_index.md#manage-secrets-permissions).
+1. [Grant the service account the  permission](_index.md#manage-secrets-permissions).
 
 ## Read a secret
 

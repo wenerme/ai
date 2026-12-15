@@ -212,7 +212,7 @@ Queues a manual delivery without changing the saved schedule.
 
                   The configured reasoning policy.
 
-                  - `effort: "none" or "minimal" or "low" or 4 more or null`
+                  - `effort: "none" or "minimal" or "low" or 5 more or null`
 
                     The requested reasoning effort, or `null` when the model selects its own default.
 
@@ -229,6 +229,8 @@ Queues a manual delivery without changing the saved schedule.
                     - `"xhigh"`
 
                     - `"max"`
+
+                    - `"persistent"`
 
                   - `summary: "concise" or "detailed" or "auto" or null`
 
@@ -1331,7 +1333,7 @@ Lists delivery records for a project-owned automation.
 
                   The configured reasoning policy.
 
-                  - `effort: "none" or "minimal" or "low" or 4 more or null`
+                  - `effort: "none" or "minimal" or "low" or 5 more or null`
 
                     The requested reasoning effort, or `null` when the model selects its own default.
 
@@ -1348,6 +1350,8 @@ Lists delivery records for a project-owned automation.
                     - `"xhigh"`
 
                     - `"max"`
+
+                    - `"persistent"`
 
                   - `summary: "concise" or "detailed" or "auto" or null`
 
@@ -2455,7 +2459,7 @@ Retrieves a delivery record for a project-owned automation.
 
                   The configured reasoning policy.
 
-                  - `effort: "none" or "minimal" or "low" or 4 more or null`
+                  - `effort: "none" or "minimal" or "low" or 5 more or null`
 
                     The requested reasoning effort, or `null` when the model selects its own default.
 
@@ -2472,6 +2476,8 @@ Retrieves a delivery record for a project-owned automation.
                     - `"xhigh"`
 
                     - `"max"`
+
+                    - `"persistent"`
 
                   - `summary: "concise" or "detailed" or "auto" or null`
 
@@ -3535,7 +3541,7 @@ curl https://api.openai.com/v1/agents/automations/$AUTOMATION_ID/invocations/$IN
 
                   The configured reasoning policy.
 
-                  - `effort: "none" or "minimal" or "low" or 4 more or null`
+                  - `effort: "none" or "minimal" or "low" or 5 more or null`
 
                     The requested reasoning effort, or `null` when the model selects its own default.
 
@@ -3552,6 +3558,8 @@ curl https://api.openai.com/v1/agents/automations/$AUTOMATION_ID/invocations/$IN
                     - `"xhigh"`
 
                     - `"max"`
+
+                    - `"persistent"`
 
                   - `summary: "concise" or "detailed" or "auto" or null`
 
@@ -4519,7 +4527,7 @@ curl https://api.openai.com/v1/agents/automations/$AUTOMATION_ID/invocations/$IN
 
                 The configured reasoning policy.
 
-                - `effort: "none" or "minimal" or "low" or 4 more or null`
+                - `effort: "none" or "minimal" or "low" or 5 more or null`
 
                   The requested reasoning effort, or `null` when the model selects its own default.
 
@@ -4536,6 +4544,8 @@ curl https://api.openai.com/v1/agents/automations/$AUTOMATION_ID/invocations/$IN
                   - `"xhigh"`
 
                   - `"max"`
+
+                  - `"persistent"`
 
                 - `summary: "concise" or "detailed" or "auto" or null`
 

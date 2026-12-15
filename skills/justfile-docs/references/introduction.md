@@ -66,8 +66,8 @@ Yay, all your tests passed!
 - Wherever possible, errors are resolved statically. Unknown recipes and
   circular dependencies are reported before anything runs.
 
-- `just` [loads `.env` files](#dotenv-settings), making it easy to populate
-  environment variables.
+- `just` [loads `.env` files](#dotenv), making it easy to populate environment
+  variables.
 
 - Recipes can be [listed from the command line](#listing-available-recipes).
 

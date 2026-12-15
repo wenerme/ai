@@ -2,8 +2,8 @@
 
 **get** `/chat/completions`
 
-List stored Chat Completions. Only Chat Completions that have been stored
-with the `store` parameter set to `true` will be returned.
+List chat completions stored with `store: true` or by default through
+your project's [API call logging setting](/api/docs/guides/your-data#v1chatcompletions).
 
 ### Query Parameters
 
@@ -574,7 +574,7 @@ curl https://api.openai.com/v1/chat/completions \
     {
       "object": "chat.completion",
       "id": "chatcmpl-AyPNinnUqUDYo9SAdA52NobMflmj2",
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6.3-astra",
       "created": 1738960610,
       "request_id": "req_ded8ab984ec4bf840f37566c1011c417",
       "tool_choice": null,

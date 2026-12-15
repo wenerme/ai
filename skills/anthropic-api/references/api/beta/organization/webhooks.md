@@ -1401,7 +1401,13 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
 
     default: webhook_endpoint_deleted
 
+  - `webhook_endpoint_id: string`
+
+    ID of the deleted webhook endpoint.
+
   - `id: string`
+
+    **Deprecated**: Use `webhook_endpoint_id` instead; `id` always has the same value.
 
     ID of the deleted webhook endpoint.
 
@@ -1430,7 +1436,8 @@ curl https://api.anthropic.com/v1/organizations/webhooks/$WEBHOOK_ENDPOINT_ID \
 ```json
 {
   "id": "id",
-  "type": "webhook_endpoint_deleted"
+  "type": "webhook_endpoint_deleted",
+  "webhook_endpoint_id": "webhook_endpoint_id"
 }
 ```
 
@@ -1665,7 +1672,13 @@ curl https://api.anthropic.com/v1/organizations/webhooks/$WEBHOOK_ENDPOINT_ID/re
 
     default: webhook_endpoint_deleted
 
+  - `webhook_endpoint_id: string`
+
+    ID of the deleted webhook endpoint.
+
   - `id: string`
+
+    **Deprecated**: Use `webhook_endpoint_id` instead; `id` always has the same value.
 
     ID of the deleted webhook endpoint.
 

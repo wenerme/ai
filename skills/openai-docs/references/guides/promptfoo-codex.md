@@ -10,11 +10,19 @@ This guide starts with a small eval: run a translation example in your terminal,
 
 ## Start in the CLI
 
-With [Node.js 22.22.0 or newer installed](https://www.promptfoo.dev/docs/installation/), choose how to run Promptfoo's example. It compares translations from different models against test cases:
+Both setup methods require Node.js. Run `node --version` and compare the result with [Promptfoo's supported Node.js versions](https://www.promptfoo.dev/docs/installation/#nodejs-runtime-support).
+
+Choose one way to set up Promptfoo's example. It compares translations from different models against test cases.
 
 
 
   
+
+
+
+
+**`npx`**
+
 
 
 ```bash
@@ -27,7 +35,13 @@ cd getting-started
   
 
 
-Use an active Python 3.10+ virtual environment. The [pip wrapper](https://github.com/promptfoo/promptfoo-python) also requires Node.js 22.22.0 or newer.
+
+
+**`pip`**
+
+
+
+For the [pip wrapper](https://github.com/promptfoo/promptfoo-python), use an active Python 3.10+ virtual environment.
 
 ```bash
 pip install promptfoo
@@ -53,6 +67,12 @@ Run the eval, then open the results viewer. The eval makes model calls that incu
   
 
 
+
+
+**If you chose `npx`**
+
+
+
 ```bash
 npx promptfoo@latest eval
 npx promptfoo@latest view
@@ -61,6 +81,12 @@ npx promptfoo@latest view
   
 
   
+
+
+
+
+**If you chose `pip`**
+
 
 
 ```bash

@@ -84,23 +84,23 @@ The default `before_script` generates a temporary `.npmrc` that is used to authe
 As part of publishing a package, semantic-release increases the version number in `package.json`. For semantic-release to commit this change and push it back to GitLab, the pipeline requires a custom CI/CD variable named `GITLAB_TOKEN`. To create this variable:
 
 1. Open the left sidebar.
-1. Select **Settings** > **Access tokens**.
-1. In your project, select **Add new token**.
-1. In the **Token name** box, enter a token name.
+1. Select  > .
+1. In your project, select .
+1. In the  box, enter a token name.
 
 
-1. Under **Select scopes**, select the **api** checkbox.
+1. Under , select the **api** checkbox.
 
 
 1. Select **Create project access token**.
 1. Copy the token value.
-1. In the left sidebar, select **Settings** > **CI/CD**.
-1. Expand **Variables**.
-1. Select **Add variable**.
-1. Under **Visibility**, select **Masked**.
-1. In the **Key** box, enter `GITLAB_TOKEN`.
-1. In the **Value** box, enter the token value.
-1. Select **Add variable**.
+1. In the left sidebar, select  > .
+1. Expand .
+1. Select .
+1. Under , select .
+1. In the  box, enter `GITLAB_TOKEN`.
+1. In the  box, enter the token value.
+1. Select .
 
 ## Configure semantic-release
 
@@ -135,7 +135,7 @@ Test the pipeline by creating a commit with a message like:
 fix: testing patch releases
 ```
 
-Push the commit to the default branch. The pipeline should create a new release (`v1.0.0`) on the project's **Releases** page and publish a new version of the package to the project's **Package registry** page.
+Push the commit to the default branch. The pipeline should create a new release (`v1.0.0`) on the project's  page and publish a new version of the package to the project's  page.
 
 To create a minor release, use a commit message like:
 

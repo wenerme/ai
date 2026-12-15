@@ -512,5 +512,5 @@ For managed agent sessions on AWS, see
 
 ## Next steps
 
-For setup in ChatGPT Work and Codex, see
-[Use ChatGPT Work and Codex with Amazon Bedrock](https://developers.openai.com/codex/amazon-bedrock).
+For setup instructions, see
+[Use ChatGPT and Codex with Amazon Bedrock](https://developers.openai.com/codex/amazon-bedrock).

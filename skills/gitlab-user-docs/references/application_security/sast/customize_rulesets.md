@@ -40,11 +40,11 @@ or adding rules.
 
 The table below shows the customization options that are available for each analyzer type.
 
-| Customization                          | GitLab Advanced SAST                                                                                                                                             | GitLab Semgrep             | [Other analyzers](analyzers.md#official-analyzers) and [IaC scanning](../iac_scanning/_index.md) |
-|----------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------|----------------------------------------------------|
-| Disable default rules               | Yes                                                                                                                                                      | Yes                | Yes                                        |
-| Override metadata of default rules  | Yes                                                                                                                                                      | Yes                | Yes                                        |
-| Replace or add to default rules | Supports modifying the behavior of default non-taint, structural rules and the application of file and raw passthroughs. Other passthrough types are ignored. | Supports full passthroughs. | No                                         |
+| Customization                       | GitLab Advanced SAST                                                                                                                                             | GitLab Advanced SAST for [additional languages](advanced_sast_ext.md)                                                                            | GitLab Semgrep              | [Other analyzers](analyzers.md#official-analyzers) and [IaC scanning](../iac_scanning/_index.md) |
+|-------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------|--------------------------------------------------------------------------------------------------|
+| Disable default rules               | Yes                                                                                                                                                      | Yes                                                                                                                                      | Yes                 | Yes                                                                                      |
+| Override metadata of default rules  | Yes                                                                                                                                                      | Yes                                                                                                                                      | Yes                 | Yes                                                                                      |
+| Replace or add to default rules     | Supports modifying the behavior of default non-taint, structural rules and the application of file and raw passthroughs. Other passthrough types are ignored. | Supports rules in Semgrep syntax and all passthrough types. The analyzer skips rules with unsupported constructs and runs the rest.              | Supports full passthroughs. | No                                                                                       |
 
 > [!note]
 > The scope of GitLab support is limited to the Semgrep analyzer integration and default rulesets. If you replace or add to the default rules, you must manage compatibility issues that might occur as a result.
@@ -58,6 +58,7 @@ specific rule based on organizational policy.
 See the following examples:
 
 - [Disable specific default GitLab Advanced SAST rules](#disable-specific-default-gitlab-advanced-sast-rules)
+- [Customize rules for additional languages](#customize-gitlab-advanced-sast-rules-for-additional-languages)
 - [Disable specific default rules of other SAST analyzers](#disable-specific-default-rules-of-other-sast-analyzers)
 
 ### Override metadata of default rules
@@ -391,7 +392,9 @@ Configuration example:
 > The [Semgrep-based analyzer](https://gitlab.com/gitlab-org/security-products/analyzers/semgrep)
 > supports all passthrough types.
 > GitLab Advanced SAST supports only the `file` and `raw` types
-> and ignores other types. For more information, see [rule customization options](#rule-customization-options).
+> and ignores other types. GitLab Advanced SAST for
+> additional languages supports all types.
+> For more information, see [rule customization options](#rule-customization-options).
 
 The `[[$analyzer.passthrough]]` section allows you to build a custom configuration for an analyzer. You
 can define up to 20 of these sections per analyzer. Passthroughs are composed into a _passthrough chain_
@@ -581,6 +584,118 @@ the variant IDs, run the job with `SECURE_LOG_LEVEL: "debug"`. The job log
 then includes the engine's raw JSON output. Each result there carries the
 variant ID in `check_id`, and `extra.metadata.source-id` names the source
 template the variant was generated from.
+
+### Customize GitLab Advanced SAST rules for additional languages
+
+The `gitlab-advanced-sast-ext` job scans the additional languages of
+GitLab Advanced SAST. It reads the `[gitlab-advanced-sast-ext]` section of the ruleset
+configuration file:
+
+- The `gitlab-advanced-sast-ext` job ignores the `[gitlab-advanced-sast]` section.
+- The `gitlab-advanced-sast` job ignores the `[gitlab-advanced-sast-ext]` section.
+
+To apply a GitLab Advanced SAST ruleset to the additional languages:
+
+1. Copy the `[gitlab-advanced-sast]` section.
+   In the copy, rename the section and every table header in it, such as
+   `[[gitlab-advanced-sast.ruleset]]`, to start with `gitlab-advanced-sast-ext`.
+1. In the copy, change each identifier `type` of `gitlab-advanced-sast_id` to
+   `gitlab-advanced-sast-ext_id`, and set its `value` to the rule ID of the additional language.
+   The rule ID is in the `gitlab-advanced-sast-ext_id` identifier of each finding in
+   [`gl-sast-report.json`](_index.md#download-a-sast-report), for example `sql-injection`.
+1. Keep `cwe` and `semgrep_id` identifiers unchanged.
+1. If the copy has passthroughs whose rules target only the other GitLab Advanced SAST languages,
+   remove them, or set `keepdefaultrules = true`. Otherwise the passthrough rules replace the default
+   rules, match no code in the additional languages, and the job reports no findings.
+
+The [custom rulesets demonstration project](https://gitlab.com/gitlab-org/security-products/demos/analyzer-configurations/gitlab-advanced-sast-ext/custom-rulesets)
+tests each type of customization in this section in a pipeline.
+
+#### Disable or override default rules
+
+The following ruleset disables every SQL injection rule, disables the `command-injection` rule,
+and sets the severity of every path traversal finding to `Low`:
+
+```toml
+[gitlab-advanced-sast-ext]
+  [[gitlab-advanced-sast-ext.ruleset]]
+    disable = true
+    [gitlab-advanced-sast-ext.ruleset.identifier]
+      type = "cwe"
+      value = "89"
+
+  [[gitlab-advanced-sast-ext.ruleset]]
+    disable = true
+    [gitlab-advanced-sast-ext.ruleset.identifier]
+      type = "gitlab-advanced-sast-ext_id"
+      value = "command-injection"
+
+  [[gitlab-advanced-sast-ext.ruleset]]
+    [gitlab-advanced-sast-ext.ruleset.identifier]
+      type = "cwe"
+      value = "22"
+    [gitlab-advanced-sast-ext.ruleset.override]
+      severity = "Low"
+```
+
+As in GitLab Advanced SAST, the analyzer removes a disabled rule before the scan starts.
+The scan does not spend time on that rule. Overrides apply to the report after the scan.
+
+#### Replace or add to the default rules of additional languages
+
+Custom rules use Semgrep syntax. The following ruleset replaces the default rules with the rules
+in `.gitlab/my-rules.yml`:
+
+```yaml
+# .gitlab/my-rules.yml
+rules:
+  - id: kt-hello-world
+    languages: [kotlin]
+    severity: ERROR
+    message: Unauthorized use of Hello World.
+    pattern: println("Hello World")
+```
+
+```toml
+[gitlab-advanced-sast-ext]
+  [[gitlab-advanced-sast-ext.passthrough]]
+    type  = "file"
+    value = ".gitlab/my-rules.yml"
+```
+
+To run the custom rules in addition to the default rules, set `keepdefaultrules = true`:
+
+```toml
+[gitlab-advanced-sast-ext]
+  keepdefaultrules = true
+
+  [[gitlab-advanced-sast-ext.passthrough]]
+    type  = "file"
+    value = ".gitlab/my-rules.yml"
+```
+
+A finding from a custom rule has two identifiers:
+
+- `gitlab-advanced-sast-ext_id`, set to `sg:` followed by the rule ID. For example, `sg:kt-hello-world`.
+- `semgrep_id`, set to the rule ID. For example, `kt-hello-world`.
+
+To disable a custom rule, use either identifier.
+
+The severity of a finding from a custom rule follows the same mapping as in
+[GitLab Advanced SAST](#replace-all-default-gitlab-advanced-sast-rules). `ERROR` becomes `Critical`,
+`WARNING` becomes `Medium`, and `INFO` becomes `Info`. A `security-severity` in the rule's
+`metadata` takes precedence.
+
+#### Rules that are skipped
+
+The analyzer skips a custom rule that uses a construct it does not support, and runs the rest of
+the rules. The job log lists each custom rule on a line that starts with `== rules:`, followed by
+`loaded` or by `skipped:` and the reason. For example:
+
+```plaintext
+== rules: kt-bad-type     kotlin  search  skipped: unsupported operator `metavariable-type`
+== rules: kt-hello-world  kotlin  search  loaded
+```
 
 ### Disable specific default rules of other SAST analyzers
 

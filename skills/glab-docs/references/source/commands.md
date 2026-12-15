@@ -16,6 +16,7 @@ info: To determine the technical writer assigned to the Stage/Group associated w
 subcommands, options, and examples.
 
 - [`glab alias`](alias/_index.md)
+- [`glab analytics`](analytics/_index.md)
 - [`glab api`](api/_index.md)
 - [`glab artifact-central`](artifact-central/_index.md)
 - [`glab attestation`](attestation/_index.md)

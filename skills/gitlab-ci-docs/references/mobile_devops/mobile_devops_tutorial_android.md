@@ -128,13 +128,13 @@ Signed builds can be uploaded to the Google Play Store by using the Mobile DevOp
 
 1. [Create a Google service account](https://docs.fastlane.tools/actions/supply/#setup) in Google Cloud Platform and grant that account access to the project in Google Play.
 1. Enable the Google Play integration:
-   1. In the top bar, select **Search or go to** and find your project.
-   1. Select **Settings** > **Integrations**.
-   1. Select **Google Play**.
-   1. Under **Enable integration**, select the **Active** checkbox.
+   1. In the top bar, select  and find your project.
+   1. Select  > .
+   1. Select .
+   1. Under , select the  checkbox.
    1. In **Package name**, enter the package name of the app. For example, `com.gitlab.app_name`.
-   1. In **Service account key (.JSON)** drag or upload your key file.
-   1. Select **Save changes**.
+   1. In  drag or upload your key file.
+   1. Select .
 1. Add the release step to your pipeline.
 
 The following is a sample `fastlane/Fastfile`:

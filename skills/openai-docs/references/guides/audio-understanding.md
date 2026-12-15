@@ -250,7 +250,7 @@ To send audio without uploading a file, pass an `input_audio` item with a base64
 
 ## Analyze a long call
 
-For an hour-long call, split the recording into four 15-minute clips. Send each clip in a separate conversation. If you don't need the result of one clip to analyze the next, you can send the requests in parallel.
+For an hour-long call, start with four 15-minute clips. Split any clip that exceeds the [audio size limits](#formats-and-limits). Send each clip in a separate conversation. If you don't need the result of one clip to analyze the next, you can send the requests in parallel.
 
 1. **Ask for timestamps relative to each clip.** For example, “When did the customer first ask for a refund? Give the time from the start of this clip in minutes and seconds, and quote what they said.”
 2. **Add the clip's start time.** If the model reports 02:10 in the clip that starts at 15:00, the customer asked at 17:10 in the full recording. Check the recording around that time before citing it.

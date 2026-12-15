@@ -581,7 +581,7 @@ To configure Gitaly with TLS:
    }
    ```
 
-1. Delete `gitaly['listen_addr']` to allow only encrypted connections.
+1. Delete `listen_addr` from `gitaly['configuration']` to allow only encrypted connections.
 1. Save the file and [reconfigure GitLab](../restart_gitlab.md#reconfigure-a-linux-package-installation).
 
 <div align="right">

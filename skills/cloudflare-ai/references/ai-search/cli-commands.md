@@ -133,6 +133,9 @@ cf ai-search create <id> [options]
 
   The rewrite\_query field
 - `--score-threshold` `number` Minimum similarity score a chunk must reach to be returned. Defaults to 0.4.
+- `--search-for-agents-hostname` `string` Canonical DNS hostname served by Search for Agents.
+- `--search-for-agents-zone-id` `string` Zone ID of the hostname.
+- `--search-for-agents-zone-name` `string` Name of the zone that owns the hostname.
 - `--source` `string` R2 bucket name or HTTP(S) root website URL to index. When type is omitted, the source determines it.
 - `--source-params-d1-query` `string` Read-only SELECT query run against the D1 database. It must return an `id` column that uniquely identifies each row. Columns named `title` and `content` set the document title and body, and up to 5 `meta_*` columns become filterable custom metadata; any other column is indexed as a labelled field. Every sync reads the full result, up to 100,000 rows, with the instance's token, and those reads count against your D1 usage. Leading and trailing whitespace is trimmed before the query is stored.
 - `--source-params-d1-template` `"labelled" | "content_only" | "key_value" | "json"` How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content\_only renders the title and content (labelled fields only when there is no content); key\_value renders every column as name: value; json renders every column as a JSON object.
@@ -986,6 +989,9 @@ cf ai-search update <instance-id> [options]
 - `--rewrite-model` `string` A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model.
 - `--rewrite-query` `boolean` The rewrite\_query field
 - `--score-threshold` `number` Minimum similarity score a chunk must reach to be returned. Defaults to 0.4.
+- `--search-for-agents-hostname` `string` Canonical DNS hostname served by Search for Agents.
+- `--search-for-agents-zone-id` `string` Zone ID of the hostname.
+- `--search-for-agents-zone-name` `string` Name of the zone that owns the hostname.
 - `--source` `string` R2 bucket name or HTTP(S) root website URL to index.
 - `--source-params-d1-query` `string` Read-only SELECT query run against the D1 database. It must return an `id` column that uniquely identifies each row. Columns named `title` and `content` set the document title and body, and up to 5 `meta_*` columns become filterable custom metadata; any other column is indexed as a labelled field. Every sync reads the full result, up to 100,000 rows, with the instance's token, and those reads count against your D1 usage. Leading and trailing whitespace is trimmed before the query is stored. Omit to keep the stored query.
 - `--source-params-d1-template` `"labelled" | "content_only" | "key_value" | "json"` How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content\_only renders the title and content (labelled fields only when there is no content); key\_value renders every column as name: value; json renders every column as a JSON object. Omit to keep the stored template.

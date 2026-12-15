@@ -204,6 +204,7 @@ To use the OpenAI SDK compatibility feature, you need to:
 
 Here are the most substantial differences from using OpenAI:
 
+* The Responses API (`/v1/responses`) is not supported. Use Chat Completions.
 * The `strict` parameter for function calling is ignored, which means the tool use JSON is not guaranteed to follow the supplied schema. For guaranteed schema conformance, use the native [Claude API with structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs).
 * `response_format` accepts only `json_schema` with `strict: true`. A request that sets `json_object` or `text` returns a 400 error.
 * On Claude 4.7 and later models and Claude Mythos Preview, a `temperature` below 1 or a `top_p` other than `0.99` returns a 400 error. Omit both fields.
@@ -332,6 +333,7 @@ Rate limits follow Anthropic’s [standard limits](https://platform.claude.com/d
 | `temperature` | Between 0 and 1 (inclusive). Values greater than 1 are capped at 1. On Claude 4.7 and later models and Claude Mythos Preview, any value below 1 returns a 400 error, so omit it. See [Using the Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages). |
 | `n` | Must be exactly 1. Any other value returns a 400 error. |
 | `response_format` | Supported with limits. Only `json_schema` with `strict: true` is accepted, and the structured outputs [JSON Schema limitations](https://platform.claude.com/docs/en/build-with-claude/structured-outputs#json-schema-limitations) apply. Any other value, including `json_object` and `text`, returns a 400 error. |
+| `response_format.json_schema.description` | Ignored. Put the text in a `description` inside `schema` instead. |
 | `logprobs` | Ignored |
 | `metadata` | Ignored |
 | `prediction` | Ignored |

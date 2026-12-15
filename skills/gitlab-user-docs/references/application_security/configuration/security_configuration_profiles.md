@@ -21,7 +21,8 @@ For an overview, see [Introducing security configuration profiles](https://www.y
 When you apply a profile to a group, GitLab applies it to each project in the group and its subgroups.
 Profiles are not attached to the group itself, so projects that you add to the group later do not get the profile.
 To cover them, [apply the profile](#apply-profiles) again.
-For dependency scanning, SAST, and secret detection profiles, you can also use the [Scanner Enablement Wizard](scanner_enablement_wizard.md#quick-setup).
+For dependency scanning, SAST, secret detection, business logic, and SkillGuard profiles,
+you can also use the [Scanner Enablement Wizard](scanner_enablement_wizard.md#quick-setup).
 
 You can use two kinds of profiles:
 
@@ -176,7 +177,9 @@ For a group or subgroup, GitLab applies the profile to its projects in the backg
 
 Use the [Scanner Enablement Wizard](scanner_enablement_wizard.md) to apply profiles to projects that lack scanner
 coverage. The wizard configures dependency scanning, SAST, and secret detection, and updates the coverage shown in
-the [security inventory](../security_inventory/_index.md).
+the [security inventory](../security_inventory/_index.md). When the [business logic profile](#business-logic-profile)
+or the [SkillGuard profile](#skillguard-profile) is available for the top-level group, the wizard also offers those
+profiles, and Quick setup selects them by default.
 
 ### Apply profiles with the GitLab CLI
 
@@ -247,9 +250,9 @@ triage, and remediation with minimal configuration.
 | [Dependency scanning](#dependency-scanning-profile) | Scans dependencies with the recommended configuration. | [UI](#apply-profiles-in-the-ui), [wizard](#apply-profiles-with-the-scanner-enablement-wizard), [CLI](#apply-profiles-with-the-gitlab-cli), [API](#apply-profiles-with-the-graphql-api) |
 | [Dependency scanning auto-remediation](#dependency-scanning-auto-remediation-profile) | Opens merge requests that upgrade vulnerable dependencies. | [CLI](#apply-profiles-with-the-gitlab-cli), [API](#apply-profiles-with-the-graphql-api) |
 | [Automated triage and remediation](#automated-triage-and-remediation-profile) | Turns on GitLab Duo triage flows and dependency scanning auto-remediation. | [UI](#apply-profiles-in-the-ui), [wizard](#apply-an-automated-triage-and-remediation-profile-with-the-triage-and-remediation-wizard), [CLI](#apply-profiles-with-the-gitlab-cli), [API](#apply-profiles-with-the-graphql-api) |
-| [Business logic](#business-logic-profile) | Uses an AI agent to find business logic vulnerabilities. | [UI](#apply-profiles-in-the-ui), [CLI](#apply-profiles-with-the-gitlab-cli), [API](#apply-profiles-with-the-graphql-api) |
-| [Security Review](#security-review-profile) | Posts review threads on merge requests instead of running the business logic scan. | [UI](#apply-profiles-in-the-ui), [API](#apply-profiles-with-the-graphql-api) |
-| [SkillGuard](#skillguard-profile) | Uses an AI agent to find security risks in AI agent skill files. | [UI](#apply-profiles-in-the-ui), [API](#apply-profiles-with-the-graphql-api) |
+| [Business logic](#business-logic-profile) | Uses an AI agent to find business logic vulnerabilities. | [UI](#apply-profiles-in-the-ui), [wizard](#apply-profiles-with-the-scanner-enablement-wizard), [CLI](#apply-profiles-with-the-gitlab-cli), [API](#apply-profiles-with-the-graphql-api) |
+| [Security Review](#security-review-profile) | Posts review threads on merge requests instead of running the business logic scan. | [UI](#apply-profiles-in-the-ui), [wizard](#apply-profiles-with-the-scanner-enablement-wizard), [API](#apply-profiles-with-the-graphql-api) |
+| [SkillGuard](#skillguard-profile) | Uses an AI agent to find security risks in AI agent skill files. | [UI](#apply-profiles-in-the-ui), [wizard](#apply-profiles-with-the-scanner-enablement-wizard), [API](#apply-profiles-with-the-graphql-api) |
 
 ### Secret detection profile
 

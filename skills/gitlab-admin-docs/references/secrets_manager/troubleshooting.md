@@ -115,19 +115,22 @@ For a Cloud Native installation:
 
 ```shell
 kubectl logs -n gitlab -l app=webservice -c webservice \
-  | grep -E "Projects::SecretsController|Groups::SecretsController|secrets_manager/audit_logs"
+  | grep -E "Projects::SecretsController|Groups::SecretsController|secrets_manager/(.*/)?audit_logs"
 ```
 
 For a Linux package installation:
 
 ```shell
-grep -E "Projects::SecretsController|Groups::SecretsController|secrets_manager/audit_logs" \
+grep -E "Projects::SecretsController|Groups::SecretsController|secrets_manager/(.*/)?audit_logs" \
   /var/log/gitlab/gitlab-rails/production_json.log
 ```
 
 GraphQL operations appear with a `caller_id` such as `graphql:createProjectSecret` or
-`graphql:getGroupSecrets`. The audit callback appears as the path
-`/api/v4/internal/secrets_manager/audit_logs`.
+`graphql:getGroupSecrets`. The audit callback appears under one of these paths:
+
+- `/api/v4/internal/secrets_manager/audit_logs`
+- `/api/v4/internal/secrets_manager/projects/:project_id/audit_logs`
+- `/api/v4/internal/secrets_manager/groups/:group_id/audit_logs`
 
 ### Sidekiq logs
 
@@ -345,8 +348,13 @@ Other database problems:
 
 ## Audit events are missing
 
-OpenBao posts audit events to GitLab at `/api/v4/internal/secrets_manager/audit_logs`. The GitLab
-chart enables audit logging by default. If audit events do not arrive:
+OpenBao posts audit events to GitLab using one of these endpoints:
+
+- `/api/v4/internal/secrets_manager/audit_logs`
+- `/api/v4/internal/secrets_manager/projects/:project_id/audit_logs`
+- `/api/v4/internal/secrets_manager/groups/:group_id/audit_logs`
+
+The GitLab chart enables audit logging by default. If audit events do not arrive:
 
 - Setting `config.audit.http.enabled` to `false` stops OpenBao from posting events. Confirm that
   audit logging is enabled.

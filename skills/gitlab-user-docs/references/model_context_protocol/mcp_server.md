@@ -19,6 +19,7 @@ Connect AI tools to your GitLab instance with the GitLab MCP server.
 - `orbit` toolset [added](https://gitlab.com/gitlab-org/orbit/knowledge-graph/-/work_items/1294) in GitLab 19.6.
 - Server instructions for GitLab Duo flows [added](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/267999) in GitLab 19.6.
 - `mcp` scope [restricted](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280435) to the GitLab MCP server in GitLab 19.7.
+- `observability` toolset [added](https://gitlab.com/gitlab-org/gitlab/-/work_items/640996) as a [beta](../../policy/development_stages_support.md#beta) in GitLab 19.7 [with a feature flag](../../administration/feature_flags/_index.md) named `mcp_observability_tools`. Disabled by default.
 
 > [!warning]
 > To provide feedback on this feature, leave a comment on [issue 630189](https://gitlab.com/gitlab-org/gitlab/-/issues/630189).
@@ -169,6 +170,7 @@ Available toolsets:
 | `wikis` | No (opt-in) |
 | `code_security` | No (opt-in) |
 | `orbit` | No (opt-in) |
+| `observability` | No (opt-in) |
 
 The `duo_agent_platform` tools are listed only when GitLab Duo Agent Platform is available for you.
 This applies even when you request the toolset in the header or set the header to `all`.
@@ -213,6 +215,12 @@ The tools are listed and run only when you meet the [Orbit requirements](https:/
 
 Orbit tools are listed only when you request the `orbit` toolset or set the header to `all`.
 Naming an Orbit tool in `X-Gitlab-Enabled-Mcp-Server-Tools` does not list it.
+
+The `observability` toolset is in [beta](../../policy/development_stages_support.md#beta).
+Use its tools to list the fields and values in [Observability](../../operations/observability/observability.md) logs, traces, and metrics.
+Each call checks that you have at least the Developer role for the group whose Observability instance it reads.
+The tools are read-only, whatever your role.
+For more information, see [Observability tools](mcp_server_tools_observability.md).
 
 Listing a tool does not grant access. Each tool still checks your project and namespace permissions when called.
 

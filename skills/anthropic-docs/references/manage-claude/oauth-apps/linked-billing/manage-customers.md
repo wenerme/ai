@@ -397,7 +397,7 @@ A customer can unlink your app at any time on their [Linked platforms](https://p
 
 Checking more often shows an unlink sooner, at the cost of more requests.
 
-## Implementation details, rules, and special cases
+## Technical details, rules, and special cases
 
 The rest of this page covers the API details behind these tasks. It also covers special cases, such as a failed unlink.
 
