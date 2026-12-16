@@ -6,7 +6,7 @@
 You can use an external service to validate a pipeline before it's created.
 
 GitLab sends a POST request to the external service URL with the pipeline
-data as payload. The response code from the external service determines if GitLab
+data as a JSON payload, with the `Content-Type: application/json` header. The response code from the external service determines if GitLab
 should accept or reject the pipeline. If the response is:
 
 - `200`, the pipeline is accepted.

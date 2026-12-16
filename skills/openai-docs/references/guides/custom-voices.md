@@ -118,7 +118,7 @@ Replace `voice_123` with the ID returned by your creation request:
 
 ```json
 {
-  "model": "gpt-live-1",
+  "model": "gpt-live-1.1",
   "instructions": "You are a helpful voice assistant. A calm, reassuring adult voice for a customer support assistant. Speak with an American English accent, a mid-range pitch, a smooth, warm tone, and a steady, conversational pace.",
   "audio": { "output": { "voice": { "id": "voice_123" } } }
 }
@@ -358,7 +358,7 @@ creation requests above, then save the returned voice ID.
 Pass a custom voice as an object, such as `{ "id": "voice_123" }`. Named voices
 such as `"marin"` use strings.
 
-`gpt-live-1` supports custom voices with English accents. To use an accent, also
+`gpt-live-1.1` supports custom voices with English accents. To use an accent, also
 specify it in `session.instructions`, such as "Speak British English" or "Speak
 Irish English." The example below uses British English; change the instruction
 to match the accent you want for your custom voice.
@@ -367,7 +367,7 @@ Include the following configuration in the initial session:
 
 ```json
 {
-  "model": "gpt-live-1",
+  "model": "gpt-live-1.1",
   "instructions": "You are a helpful voice assistant. Speak British English.",
   "audio": { "output": { "voice": { "id": "voice_123" } } }
 }

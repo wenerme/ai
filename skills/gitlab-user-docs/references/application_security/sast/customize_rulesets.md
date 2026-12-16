@@ -44,7 +44,7 @@ The table below shows the customization options that are available for each anal
 |-------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------|--------------------------------------------------------------------------------------------------|
 | Disable default rules               | Yes                                                                                                                                                      | Yes                                                                                                                                      | Yes                 | Yes                                                                                      |
 | Override metadata of default rules  | Yes                                                                                                                                                      | Yes                                                                                                                                      | Yes                 | Yes                                                                                      |
-| Replace or add to default rules     | Supports modifying the behavior of default non-taint, structural rules and the application of file and raw passthroughs. Other passthrough types are ignored. | Supports rules in Semgrep syntax and all passthrough types. The analyzer skips rules with unsupported constructs and runs the rest.              | Supports full passthroughs. | No                                                                                       |
+| Replace or add to default rules     | Supports modifying the behavior of default non-taint, structural rules and the application of file and raw passthroughs. Other passthrough types are ignored. | Supports rules in Semgrep syntax and all passthrough types. The analyzer skips search rules with unsupported constructs and runs the rest. A taint rule it cannot run fails the job, unless the rule is for other languages only. | Supports full passthroughs. | No                                                                                       |
 
 > [!note]
 > The scope of GitLab support is limited to the Semgrep analyzer integration and default rulesets. If you replace or add to the default rules, you must manage compatibility issues that might occur as a result.
@@ -686,10 +686,74 @@ The severity of a finding from a custom rule follows the same mapping as in
 `WARNING` becomes `Medium`, and `INFO` becomes `Info`. A `security-severity` in the rule's
 `metadata` takes precedence.
 
+#### Add sources, sinks, and sanitizers to default rules
+
+A default rule might not model an API your code uses. To cover that API, add a source, a sink, or a
+sanitizer to the default rule. Write a Semgrep taint rule, and
+set `metadata.extends` to the ID of the default rule. The ID is in the `gitlab-advanced-sast-ext_id`
+identifier of a finding, for example `sql-injection`.
+
+The following rule makes the first argument of `MyDao.raw` a sink of the `sql-injection` rule:
+
+```yaml
+# .gitlab/my-rules.yml
+rules:
+  - id: my-dao-raw-sql
+    mode: taint
+    languages: [kotlin]
+    severity: ERROR
+    message: SQL text reaches MyDao.raw
+    metadata:
+      extends: sql-injection
+    pattern-sinks:
+      - patterns:
+          - pattern: MyDao.raw($SQL, ...)
+          - focus-metavariable: $SQL
+```
+
+An extension rule adds to the default rules, so the ruleset must keep them:
+
+```toml
+[gitlab-advanced-sast-ext]
+  keepdefaultrules = true
+
+  [[gitlab-advanced-sast-ext.passthrough]]
+    type  = "file"
+    value = ".gitlab/my-rules.yml"
+```
+
+Extension rules have the following behavior:
+
+- An extension rule has `pattern-sources`, `pattern-sinks`, `pattern-sanitizers`, or any
+  combination of them. A source flows into the default rule's sinks. A sink receives the default
+  rule's sources. A sanitizer cuts the default rule's flows.
+- An extension rule can extend several default rules, for example
+  `extends: [sql-injection, command-injection]`.
+- The analyzer reports findings under the default rule, with the default rule's name, CWE, and severity.
+  The finding does not use the `message` or `severity` of the extension rule.
+- An extension rule changes only the default rules it names. A source added to `sql-injection`
+  is not a source of other rules.
+- In Kotlin and Scala files, the analyzer reports every finding of an extended rule, even a finding
+  that the Semgrep-based analyzer also reports.
+- If the scan does not run the extended rule, the extension adds nothing and the job does not fail.
+  For example, the ruleset disables the rule, or the de-duplication with the Semgrep-based
+  analyzer turns off the Swift rule `keychain-weak-accessibility`. The job log shows a line that
+  starts with `== warning: --rules:` and names the extension rule.
+
+The job fails in the following cases, and the job log names the rule and the fix:
+
+- `metadata.extends` names a rule that does not exist.
+- The ruleset replaces the default rules, because `keepdefaultrules = true` is not set.
+- A source or sanitizer extends a default rule that reports a code pattern rather than a flow.
+  Such a rule takes sinks only.
+- An extension rule has `label` on a source or `requires` on a sink.
+- The analyzer cannot apply a sanitizer or a propagator (`pattern-propagators`) of an extension rule.
+
 #### Rules that are skipped
 
 The analyzer skips a custom rule that uses a construct it does not support, and runs the rest of
-the rules. The job log lists each custom rule on a line that starts with `== rules:`, followed by
+the rules. A custom taint rule for one of these languages that the analyzer cannot run fails the
+job instead. The job log lists each custom rule on a line that starts with `== rules:`, followed by
 `loaded` or by `skipped:` and the reason. For example:
 
 ```plaintext

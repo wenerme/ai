@@ -607,6 +607,60 @@ curl https://api.openai.com/v1/organization/admin_api_keys/key_abc \
 
     - `"organization.admin_api_key.deleted"`
 
+# API Key Expiry Policy
+
+## Retrieve organization API key expiry policy
+
+**get** `/organization/api_key_expiry_policy`
+
+Retrieve the organization's API key expiry policy. A null maximum means the organization does not require expiration. Individual projects can set a stricter limit.
+
+### Returns
+
+- `OrganizationAPIKeyExpiryPolicy object { max_expiry_seconds, object }`
+
+  - `max_expiry_seconds: integer or null`
+
+    When you create a key or update its expiration, the key must expire within this many seconds. If null, this policy does not require expiration. Changing the limit does not change existing expiration dates.
+
+    `minimum: 1`
+
+  - `object: "organization.api_key_expiry_policy" (default: "organization.api_key_expiry_policy")`
+
+    - `"organization.api_key_expiry_policy"`
+
+### Example
+
+```http
+curl https://api.openai.com/v1/organization/api_key_expiry_policy \
+  -H "Authorization: Bearer $OPENAI_ADMIN_KEY"
+```
+
+#### Response example
+
+```json
+{
+  "object": "organization.api_key_expiry_policy",
+  "max_expiry_seconds": 604800
+}
+```
+
+## Domain Types
+
+### Organization API Key Expiry Policy
+
+- `OrganizationAPIKeyExpiryPolicy object { max_expiry_seconds, object }`
+
+  - `max_expiry_seconds: integer or null`
+
+    When you create a key or update its expiration, the key must expire within this many seconds. If null, this policy does not require expiration. Changing the limit does not change existing expiration dates.
+
+    `minimum: 1`
+
+  - `object: "organization.api_key_expiry_policy" (default: "organization.api_key_expiry_policy")`
+
+    - `"organization.api_key_expiry_policy"`
+
 # API Key Settings
 
 ## Retrieve organization API key settings
@@ -11338,6 +11392,106 @@ curl -X POST https://api.openai.com/v1/organization/projects/proj_abc \
   - `"AE_STORAGE"`
 
   - `"AE_STORAGE_PROCESSING"`
+
+# API Key Expiry Policy
+
+## Retrieve project API key expiry policy
+
+**get** `/organization/projects/{project_id}/api_key_expiry_policy`
+
+Retrieve the project's saved API key expiry limit and the effective limit. The shorter limit applies. If only one limit is set, it applies. When the limits are equal, `effective_max_expiry_seconds.source` is `project`. If `effective_max_expiry_seconds` is null, expiration is optional.
+
+### Path Parameters
+
+- `project_id: string`
+
+  The ID of the project
+
+### Returns
+
+- `ProjectAPIKeyExpiryPolicy object { effective_max_expiry_seconds, max_expiry_seconds, object }`
+
+  - `effective_max_expiry_seconds: object { source, value }  or null`
+
+    The shortest configured limit and its source. Null when expiration is optional.
+
+    - `source: "organization" or "project"`
+
+      The scope that sets the effective limit. If the limits are equal, the source is `project`.
+
+      - `"organization"`
+
+      - `"project"`
+
+    - `value: integer`
+
+      A key must expire within this many seconds of creation or its latest expiration update. Changing the limit leaves existing expiration dates unchanged.
+
+      `minimum: 1`
+
+  - `max_expiry_seconds: integer or null`
+
+    The project's saved limit in seconds, even if the organization sets a shorter limit. This value is null if the project has no limit or expiry policies are disabled.
+
+    `minimum: 1`
+
+  - `object: "project.api_key_expiry_policy" (default: "project.api_key_expiry_policy")`
+
+    - `"project.api_key_expiry_policy"`
+
+### Example
+
+```http
+curl https://api.openai.com/v1/organization/projects/proj_abc/api_key_expiry_policy \
+  -H "Authorization: Bearer $OPENAI_ADMIN_KEY"
+```
+
+#### Response example
+
+```json
+{
+  "object": "project.api_key_expiry_policy",
+  "max_expiry_seconds": 864000,
+  "effective_max_expiry_seconds": {
+    "value": 604800,
+    "source": "organization"
+  }
+}
+```
+
+## Domain Types
+
+### Project API Key Expiry Policy
+
+- `ProjectAPIKeyExpiryPolicy object { effective_max_expiry_seconds, max_expiry_seconds, object }`
+
+  - `effective_max_expiry_seconds: object { source, value }  or null`
+
+    The shortest configured limit and its source. Null when expiration is optional.
+
+    - `source: "organization" or "project"`
+
+      The scope that sets the effective limit. If the limits are equal, the source is `project`.
+
+      - `"organization"`
+
+      - `"project"`
+
+    - `value: integer`
+
+      A key must expire within this many seconds of creation or its latest expiration update. Changing the limit leaves existing expiration dates unchanged.
+
+      `minimum: 1`
+
+  - `max_expiry_seconds: integer or null`
+
+    The project's saved limit in seconds, even if the organization sets a shorter limit. This value is null if the project has no limit or expiry policies are disabled.
+
+    `minimum: 1`
+
+  - `object: "project.api_key_expiry_policy" (default: "project.api_key_expiry_policy")`
+
+    - `"project.api_key_expiry_policy"`
 
 # API Keys
 
@@ -23574,6 +23728,14 @@ Get completions usage details for the organization.
 
   Return only usage for these API keys.
 
+- `api_source: optional "agents_api" or "unlabeled"`
+
+  Filter by product attribution. agents_api selects activity attributed to Agents; unlabeled selects all other activity this endpoint reports, including missing or unknown attribution. Unlabeled does not necessarily mean Direct API usage. Omit to include all eligible sources.
+
+  - `"agents_api"`
+
+  - `"unlabeled"`
+
 - `batch: optional boolean`
 
   If `true`, return batch jobs only. If `false`, return non-batch jobs only. By default, return both.
@@ -24191,6 +24353,14 @@ Get costs details for the organization.
 
   Return only costs for these API keys.
 
+- `api_source: optional "agents_api" or "unlabeled"`
+
+  Filter by product attribution. agents_api selects activity attributed to Agents; unlabeled selects all other activity this endpoint reports, including missing or unknown attribution. Unlabeled does not necessarily mean Direct API usage. Omit to include all eligible sources.
+
+  - `"agents_api"`
+
+  - `"unlabeled"`
+
 - `bucket_width: optional "1d" (default: "1d")`
 
   Width of each time bucket in response. Currently only `1d` is supported, default to `1d`.
@@ -24201,9 +24371,9 @@ Get costs details for the organization.
 
   End time (Unix seconds) of the query time range, exclusive.
 
-- `group_by: optional array of "project_id" or "user_id" or "line_item" or 3 more`
+- `group_by: optional array of "project_id" or "user_id" or "line_item" or 4 more`
 
-  Group the costs by the specified fields. Supported fields include `project_id`, `user_id`, `line_item`, `api_key_id`, `api_source`, and `completion_window`. Support for combining `user_id` with `project_id` grouping or the `project_ids` filter depends on the organization and requested time range. Unsupported combinations return HTTP 400. When grouped by `api_source`, results use `agents_api` for attributed Agents API activity and `unlabeled` for all other activity. Without source grouping, `api_source` is null. When grouped by `completion_window`, results use `2h`, `8h`, or `unlabeled` when no known or applicable window is available. Without window grouping, `completion_window` is null. Unlabeled does not imply Standard traffic. The field may be omitted when completion-window reporting is unavailable. Batch's 24h window and legacy Flex scheduling are not included. Existing line item names and exact-name filters are unchanged. Keep the same grouping and filters when following `next_page`.
+  Group the costs by the specified fields. Supported fields include `project_id`, `user_id`, `line_item`, `api_key_id`, `model_family`, `api_source`, and `completion_window`. Support for combining `user_id` with `project_id` grouping or the `project_ids` filter depends on the organization and requested time range. Unsupported combinations return HTTP 400. When grouped by `api_source`, results use `agents_api` for attributed Agents API activity and `unlabeled` for all other activity. Without source grouping, `api_source` is null. When grouped by `model_family`, results include the billing reporting-family label. Charges without a mapping remain in the null family group so totals still reconcile. Without family grouping, `model_family` is null, including when a family filter is used. Family names may be added over time; clients should accept names they do not recognize. When grouped by `completion_window`, results use `2h`, `8h`, or `unlabeled` when no known or applicable window is available. Without window grouping, `completion_window` is null. Unlabeled does not imply Standard traffic. The field may be omitted when completion-window reporting is unavailable. Batch's 24h window and legacy Flex scheduling are not included. Existing line item names and exact-name filters are unchanged. Keep the same grouping and filters when following `next_page`.
 
   - `"project_id"`
 
@@ -24212,6 +24382,8 @@ Get costs details for the organization.
   - `"line_item"`
 
   - `"api_key_id"`
+
+  - `"model_family"`
 
   - `"api_source"`
 
@@ -24224,6 +24396,62 @@ Get costs details for the organization.
 - `line_items: optional array of string`
 
   Return only costs for these exact line item names. Each value must match the complete `line_item` value, for example `gpt-6.3-astra, input_tokens`.
+
+- `model_families: optional string or "gpt-5.5" or "gpt-5.4" or "gpt-5.2" or 6 more or array of CostModelFamily`
+
+  Filter by exact billing reporting-family names. Pass one name or repeat model_families[] for multiple names; any listed name may match, and other filters still apply. Unknown nonempty names match no records. Omit for all families. Empty strings, empty arrays, and empty array entries are invalid. Wildcards, aliases, and a selector for the null family are not supported.
+
+  - `string`
+
+    `minLength: 1`
+
+  - `"gpt-5.5" or "gpt-5.4" or "gpt-5.2" or 6 more`
+
+    - `"gpt-5.5"`
+
+    - `"gpt-5.4"`
+
+    - `"gpt-5.2"`
+
+    - `"gpt-5.1"`
+
+    - `"gpt-5"`
+
+    - `"gpt-4.1"`
+
+    - `"gpt-4o"`
+
+    - `"o3"`
+
+    - `"o4-mini"`
+
+  - `array of CostModelFamily`
+
+    `minItems: 1`
+
+    - `string`
+
+      `minLength: 1`
+
+    - `"gpt-5.5" or "gpt-5.4" or "gpt-5.2" or 6 more`
+
+      - `"gpt-5.5"`
+
+      - `"gpt-5.4"`
+
+      - `"gpt-5.2"`
+
+      - `"gpt-5.1"`
+
+      - `"gpt-5"`
+
+      - `"gpt-4.1"`
+
+      - `"gpt-4o"`
+
+      - `"o3"`
+
+      - `"o4-mini"`
 
 - `page: optional string`
 
@@ -24243,7 +24471,7 @@ Get costs details for the organization.
 
     - `"bucket"`
 
-  - `results: array of object { amount, line_item, object, 9 more }`
+  - `results: array of object { amount, line_item, object, 10 more }`
 
     - `amount: object { currency, value }`
 
@@ -24278,6 +24506,10 @@ Get costs details for the organization.
     - `model: optional string or null`
 
       The model associated with the billed product, including purchased capacity. This may differ from the model ID used in a request, including fine-tuned model IDs. Null when line_item is null or a model association is unavailable or not applicable.
+
+    - `model_family: optional string or null`
+
+      Billing reporting-family label when grouped by model_family. Null for charges without a mapping, or when not grouped by family, even if filtered. New labels may be added, and some labels describe non-model charges.
 
     - `quantity: optional number or null`
 
@@ -24346,6 +24578,8 @@ curl "https://api.openai.com/v1/organization/costs?start_time=1796256000" \
           "line_item": null,
           "model": null,
           "token_type": null,
+          "model_family": null,
+          "api_source": null,
           "completion_window": null,
           "project_id": null
         }
@@ -28239,6 +28473,34 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
 ## Domain Types
 
+### Cost Model Family
+
+- `CostModelFamily = string or "gpt-5.5" or "gpt-5.4" or "gpt-5.2" or 6 more`
+
+  - `string`
+
+    `minLength: 1`
+
+  - `"gpt-5.5" or "gpt-5.4" or "gpt-5.2" or 6 more`
+
+    - `"gpt-5.5"`
+
+    - `"gpt-5.4"`
+
+    - `"gpt-5.2"`
+
+    - `"gpt-5.1"`
+
+    - `"gpt-5"`
+
+    - `"gpt-4.1"`
+
+    - `"gpt-4o"`
+
+    - `"o3"`
+
+    - `"o4-mini"`
+
 ### Cost Quantity Unit
 
 - `CostQuantityUnit = string or "tokens" or "1000_tokens" or "duration_seconds" or 5 more`
@@ -30229,7 +30491,7 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
 
     - `"bucket"`
 
-  - `results: array of object { amount, line_item, object, 9 more }`
+  - `results: array of object { amount, line_item, object, 10 more }`
 
     - `amount: object { currency, value }`
 
@@ -30264,6 +30526,10 @@ curl "https://api.openai.com/v1/organization/usage/web_search_calls?start_time=1
     - `model: optional string or null`
 
       The model associated with the billed product, including purchased capacity. This may differ from the model ID used in a request, including fine-tuned model IDs. Null when line_item is null or a model association is unavailable or not applicable.
+
+    - `model_family: optional string or null`
+
+      Billing reporting-family label when grouped by model_family. Null for charges without a mapping, or when not grouped by family, even if filtered. New labels may be added, and some labels describe non-model charges.
 
     - `quantity: optional number or null`
 
@@ -34800,6 +35066,833 @@ curl https://api.openai.com/v1/organization/users/user_abc123/roles/role_01J1F8R
     When the role was last updated.
 
     `format: unixtime`
+
+# Webhooks
+
+## Create Organization Webhook Endpoint
+
+**post** `/organization/webhook_endpoints`
+
+Creates a webhook endpoint and returns its signing secret once. If a retry reports that the URL already exists after a lost response, list the endpoints and rotate the matching endpoint's secret.
+
+### Body Parameters
+
+Content type: `application/json`
+
+- `event_types: array of string`
+
+  The event types that trigger deliveries to this endpoint.
+
+  `minItems: 1`
+
+- `name: string`
+
+  A human-readable name for the webhook endpoint.
+
+  `minLength: 1`, `maxLength: 256`
+
+- `url: string`
+
+  The HTTPS URL that receives webhook deliveries.
+
+  `pattern: ^https://[^/\s?#]+`, `maxLength: 2048`
+
+### Returns
+
+- `OrganizationWebhookEndpointWithSecret object { id, created_at, event_types, 6 more }`
+
+  - `id: string`
+
+    The unique ID of the webhook endpoint.
+
+  - `created_at: integer`
+
+    The Unix timestamp when the endpoint was created.
+
+    `format: unixtime`
+
+  - `event_types: array of string`
+
+    The event types that trigger deliveries to this endpoint.
+
+  - `name: string`
+
+    The human-readable name of the endpoint.
+
+  - `object: "webhook_endpoint" (default: "webhook_endpoint")`
+
+    The object type, which is always webhook_endpoint.
+
+    - `"webhook_endpoint"`
+
+  - `signing_secret: string`
+
+    The endpoint's signing secret. This is returned only when the endpoint is created or the secret is rotated.
+
+  - `signing_secret_hint: string or null`
+
+    A masked hint for the endpoint's signing secret.
+
+  - `updated_at: integer or null`
+
+    Last configuration or signing-secret change. Null for legacy endpoints without a timestamp.
+
+    `format: unixtime`
+
+  - `url: string`
+
+    The HTTPS URL that receives webhook deliveries.
+
+### Example
+
+```http
+curl https://api.openai.com/v1/organization/webhook_endpoints \
+    -H 'Content-Type: application/json' \
+    -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
+    -d '{
+          "event_types": [
+            "x"
+          ],
+          "name": "x",
+          "url": "url"
+        }'
+```
+
+#### 200 — Example
+
+```json
+{
+  "id": "id",
+  "created_at": 0,
+  "event_types": [
+    "string"
+  ],
+  "name": "name",
+  "object": "webhook_endpoint",
+  "signing_secret": "signing_secret",
+  "signing_secret_hint": "signing_secret_hint",
+  "updated_at": 0,
+  "url": "url"
+}
+```
+
+## Delete Organization Webhook Endpoint
+
+**delete** `/organization/webhook_endpoints/{webhook_endpoint_id}`
+
+Deletes a webhook endpoint for the authenticated organization.
+
+### Path Parameters
+
+- `webhook_endpoint_id: string`
+
+  The ID of the webhook endpoint.
+
+### Returns
+
+- `OrganizationWebhookDeletion object { id, deleted, object }`
+
+  Confirmation that the organization webhook endpoint was deleted.
+
+  - `id: string`
+
+    The ID of the deleted webhook endpoint.
+
+  - `deleted: true (default: true)`
+
+    Always true after deletion.
+
+    - `true`
+
+  - `object: "webhook_endpoint.deleted" (default: "webhook_endpoint.deleted")`
+
+    The object type, which is always webhook_endpoint.deleted.
+
+    - `"webhook_endpoint.deleted"`
+
+### Example
+
+```http
+curl https://api.openai.com/v1/organization/webhook_endpoints/$WEBHOOK_ENDPOINT_ID \
+    -X DELETE \
+    -H "Authorization: Bearer $OPENAI_ADMIN_KEY"
+```
+
+#### 200 — Example
+
+```json
+{
+  "id": "id",
+  "deleted": true,
+  "object": "webhook_endpoint.deleted"
+}
+```
+
+## List Organization Webhook Endpoints
+
+**get** `/organization/webhook_endpoints`
+
+Returns webhook endpoints for the authenticated organization in creation order.
+
+### Query Parameters
+
+- `after: optional string or null`
+
+  ID of the last webhook endpoint from the previous page.
+
+- `limit: optional integer`
+
+  Maximum number of webhook endpoints to return. Defaults to 20.
+
+  `minimum: 1`, `maximum: 100`
+
+- `order: optional "asc" or "desc"`
+
+  Creation order, with ID as the tie-breaker.
+
+  - `"asc"`
+
+  - `"desc"`
+
+### Returns
+
+- `data: array of OrganizationWebhookEndpoint`
+
+  The webhook endpoints in this page.
+
+  - `id: string`
+
+    The unique ID of the webhook endpoint.
+
+  - `created_at: integer`
+
+    The Unix timestamp when the endpoint was created.
+
+    `format: unixtime`
+
+  - `event_types: array of string`
+
+    The event types that trigger deliveries to this endpoint.
+
+  - `name: string`
+
+    The human-readable name of the endpoint.
+
+  - `object: "webhook_endpoint" (default: "webhook_endpoint")`
+
+    The object type, which is always webhook_endpoint.
+
+    - `"webhook_endpoint"`
+
+  - `signing_secret_hint: string or null`
+
+    A masked hint for the endpoint's signing secret.
+
+  - `updated_at: integer or null`
+
+    Last configuration or signing-secret change. Null for legacy endpoints without a timestamp.
+
+    `format: unixtime`
+
+  - `url: string`
+
+    The HTTPS URL that receives webhook deliveries.
+
+- `first_id: string or null`
+
+  The ID of the first endpoint in this page.
+
+- `has_more: boolean`
+
+  Whether more webhook endpoints are available.
+
+- `last_id: string or null`
+
+  The ID of the last endpoint in this page.
+
+- `object: "list" (default: "list")`
+
+  The object type, which is always list.
+
+  - `"list"`
+
+### Example
+
+```http
+curl https://api.openai.com/v1/organization/webhook_endpoints \
+    -H "Authorization: Bearer $OPENAI_ADMIN_KEY"
+```
+
+#### 200 — Example
+
+```json
+{
+  "data": [
+    {
+      "id": "id",
+      "created_at": 0,
+      "event_types": [
+        "string"
+      ],
+      "name": "name",
+      "object": "webhook_endpoint",
+      "signing_secret_hint": "signing_secret_hint",
+      "updated_at": 0,
+      "url": "url"
+    }
+  ],
+  "first_id": "first_id",
+  "has_more": true,
+  "last_id": "last_id",
+  "object": "list"
+}
+```
+
+## Retrieve Organization Webhook Endpoint
+
+**get** `/organization/webhook_endpoints/{webhook_endpoint_id}`
+
+Retrieves a webhook endpoint for the authenticated organization.
+
+### Path Parameters
+
+- `webhook_endpoint_id: string`
+
+  The ID of the webhook endpoint.
+
+### Returns
+
+- `OrganizationWebhookEndpoint object { id, created_at, event_types, 5 more }`
+
+  - `id: string`
+
+    The unique ID of the webhook endpoint.
+
+  - `created_at: integer`
+
+    The Unix timestamp when the endpoint was created.
+
+    `format: unixtime`
+
+  - `event_types: array of string`
+
+    The event types that trigger deliveries to this endpoint.
+
+  - `name: string`
+
+    The human-readable name of the endpoint.
+
+  - `object: "webhook_endpoint" (default: "webhook_endpoint")`
+
+    The object type, which is always webhook_endpoint.
+
+    - `"webhook_endpoint"`
+
+  - `signing_secret_hint: string or null`
+
+    A masked hint for the endpoint's signing secret.
+
+  - `updated_at: integer or null`
+
+    Last configuration or signing-secret change. Null for legacy endpoints without a timestamp.
+
+    `format: unixtime`
+
+  - `url: string`
+
+    The HTTPS URL that receives webhook deliveries.
+
+### Example
+
+```http
+curl https://api.openai.com/v1/organization/webhook_endpoints/$WEBHOOK_ENDPOINT_ID \
+    -H "Authorization: Bearer $OPENAI_ADMIN_KEY"
+```
+
+#### 200 — Example
+
+```json
+{
+  "id": "id",
+  "created_at": 0,
+  "event_types": [
+    "string"
+  ],
+  "name": "name",
+  "object": "webhook_endpoint",
+  "signing_secret_hint": "signing_secret_hint",
+  "updated_at": 0,
+  "url": "url"
+}
+```
+
+## Rotate Organization Webhook Endpoint Signing Secret
+
+**post** `/organization/webhook_endpoints/{webhook_endpoint_id}/rotate_secret`
+
+Rotates the signing secret for a webhook endpoint in the authenticated organization.
+
+### Path Parameters
+
+- `webhook_endpoint_id: string`
+
+  The ID of the webhook endpoint.
+
+### Body Parameters
+
+Content type: `application/json`
+
+- `keep_old_secret_active_for_24_hours: optional boolean`
+
+  Whether to keep the previous signing secret valid for 24 hours after rotation. Defaults to true for workspace safety alerts and false for other organization webhooks. Set to false to invalidate the previous secret immediately.
+
+### Returns
+
+- `OrganizationWebhookEndpointWithSecret object { id, created_at, event_types, 6 more }`
+
+  - `id: string`
+
+    The unique ID of the webhook endpoint.
+
+  - `created_at: integer`
+
+    The Unix timestamp when the endpoint was created.
+
+    `format: unixtime`
+
+  - `event_types: array of string`
+
+    The event types that trigger deliveries to this endpoint.
+
+  - `name: string`
+
+    The human-readable name of the endpoint.
+
+  - `object: "webhook_endpoint" (default: "webhook_endpoint")`
+
+    The object type, which is always webhook_endpoint.
+
+    - `"webhook_endpoint"`
+
+  - `signing_secret: string`
+
+    The endpoint's signing secret. This is returned only when the endpoint is created or the secret is rotated.
+
+  - `signing_secret_hint: string or null`
+
+    A masked hint for the endpoint's signing secret.
+
+  - `updated_at: integer or null`
+
+    Last configuration or signing-secret change. Null for legacy endpoints without a timestamp.
+
+    `format: unixtime`
+
+  - `url: string`
+
+    The HTTPS URL that receives webhook deliveries.
+
+### Example
+
+```http
+curl https://api.openai.com/v1/organization/webhook_endpoints/$WEBHOOK_ENDPOINT_ID/rotate_secret \
+    -X POST \
+    -H "Authorization: Bearer $OPENAI_ADMIN_KEY"
+```
+
+#### 200 — Example
+
+```json
+{
+  "id": "id",
+  "created_at": 0,
+  "event_types": [
+    "string"
+  ],
+  "name": "name",
+  "object": "webhook_endpoint",
+  "signing_secret": "signing_secret",
+  "signing_secret_hint": "signing_secret_hint",
+  "updated_at": 0,
+  "url": "url"
+}
+```
+
+## Test Organization Webhook Endpoint
+
+**post** `/organization/webhook_endpoints/{webhook_endpoint_id}/test`
+
+Sends a sample event to a webhook endpoint for the authenticated organization.
+
+### Path Parameters
+
+- `webhook_endpoint_id: string`
+
+  The ID of the webhook endpoint.
+
+### Body Parameters
+
+Content type: `application/json`
+
+- `event_type: string`
+
+  The event type to send as a sample delivery.
+
+  `minLength: 1`
+
+### Returns
+
+- `OrganizationWebhookTestResult object { event_type, object, status_code, 2 more }`
+
+  The destination response for an organization webhook test delivery.
+
+  - `event_type: string`
+
+    The event type sent in the test.
+
+  - `object: "webhook_endpoint.test" (default: "webhook_endpoint.test")`
+
+    The object type, which is always webhook_endpoint.test.
+
+    - `"webhook_endpoint.test"`
+
+  - `status_code: integer`
+
+    The HTTP status code returned by the endpoint.
+
+  - `success: true (default: true)`
+
+    Whether the test request completed. Always true for returned results; use status_code to determine the endpoint response.
+
+    - `true`
+
+  - `webhook_endpoint_id: string`
+
+    The ID of the webhook endpoint that received the test.
+
+### Example
+
+```http
+curl https://api.openai.com/v1/organization/webhook_endpoints/$WEBHOOK_ENDPOINT_ID/test \
+    -H 'Content-Type: application/json' \
+    -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
+    -d '{
+          "event_type": "x"
+        }'
+```
+
+#### 200 — Example
+
+```json
+{
+  "event_type": "event_type",
+  "object": "webhook_endpoint.test",
+  "status_code": 0,
+  "success": true,
+  "webhook_endpoint_id": "webhook_endpoint_id"
+}
+```
+
+## Update Organization Webhook Endpoint
+
+**post** `/organization/webhook_endpoints/{webhook_endpoint_id}`
+
+Updates a webhook endpoint for the authenticated organization.
+
+### Path Parameters
+
+- `webhook_endpoint_id: string`
+
+  The ID of the webhook endpoint.
+
+### Body Parameters
+
+Content type: `application/json`
+
+- `event_types: optional array of string`
+
+  The complete set of event types that should trigger deliveries.
+
+  `minItems: 1`
+
+- `name: optional string`
+
+  A new human-readable name for the webhook endpoint.
+
+  `minLength: 1`, `maxLength: 256`
+
+- `url: optional string`
+
+  A new HTTPS URL that receives webhook deliveries.
+
+  `pattern: ^https://[^/\s?#]+`, `maxLength: 2048`
+
+### Returns
+
+- `OrganizationWebhookEndpoint object { id, created_at, event_types, 5 more }`
+
+  - `id: string`
+
+    The unique ID of the webhook endpoint.
+
+  - `created_at: integer`
+
+    The Unix timestamp when the endpoint was created.
+
+    `format: unixtime`
+
+  - `event_types: array of string`
+
+    The event types that trigger deliveries to this endpoint.
+
+  - `name: string`
+
+    The human-readable name of the endpoint.
+
+  - `object: "webhook_endpoint" (default: "webhook_endpoint")`
+
+    The object type, which is always webhook_endpoint.
+
+    - `"webhook_endpoint"`
+
+  - `signing_secret_hint: string or null`
+
+    A masked hint for the endpoint's signing secret.
+
+  - `updated_at: integer or null`
+
+    Last configuration or signing-secret change. Null for legacy endpoints without a timestamp.
+
+    `format: unixtime`
+
+  - `url: string`
+
+    The HTTPS URL that receives webhook deliveries.
+
+### Example
+
+```http
+curl https://api.openai.com/v1/organization/webhook_endpoints/$WEBHOOK_ENDPOINT_ID \
+    -X POST \
+    -H "Authorization: Bearer $OPENAI_ADMIN_KEY"
+```
+
+#### 200 — Example
+
+```json
+{
+  "id": "id",
+  "created_at": 0,
+  "event_types": [
+    "string"
+  ],
+  "name": "name",
+  "object": "webhook_endpoint",
+  "signing_secret_hint": "signing_secret_hint",
+  "updated_at": 0,
+  "url": "url"
+}
+```
+
+## Domain Types
+
+### Organization Webhook Deletion
+
+- `OrganizationWebhookDeletion object { id, deleted, object }`
+
+  Confirmation that the organization webhook endpoint was deleted.
+
+  - `id: string`
+
+    The ID of the deleted webhook endpoint.
+
+  - `deleted: true (default: true)`
+
+    Always true after deletion.
+
+    - `true`
+
+  - `object: "webhook_endpoint.deleted" (default: "webhook_endpoint.deleted")`
+
+    The object type, which is always webhook_endpoint.deleted.
+
+    - `"webhook_endpoint.deleted"`
+
+### Organization Webhook Endpoint
+
+- `OrganizationWebhookEndpoint object { id, created_at, event_types, 5 more }`
+
+  - `id: string`
+
+    The unique ID of the webhook endpoint.
+
+  - `created_at: integer`
+
+    The Unix timestamp when the endpoint was created.
+
+    `format: unixtime`
+
+  - `event_types: array of string`
+
+    The event types that trigger deliveries to this endpoint.
+
+  - `name: string`
+
+    The human-readable name of the endpoint.
+
+  - `object: "webhook_endpoint" (default: "webhook_endpoint")`
+
+    The object type, which is always webhook_endpoint.
+
+    - `"webhook_endpoint"`
+
+  - `signing_secret_hint: string or null`
+
+    A masked hint for the endpoint's signing secret.
+
+  - `updated_at: integer or null`
+
+    Last configuration or signing-secret change. Null for legacy endpoints without a timestamp.
+
+    `format: unixtime`
+
+  - `url: string`
+
+    The HTTPS URL that receives webhook deliveries.
+
+### Organization Webhook Endpoint With Secret
+
+- `OrganizationWebhookEndpointWithSecret object { id, created_at, event_types, 6 more }`
+
+  - `id: string`
+
+    The unique ID of the webhook endpoint.
+
+  - `created_at: integer`
+
+    The Unix timestamp when the endpoint was created.
+
+    `format: unixtime`
+
+  - `event_types: array of string`
+
+    The event types that trigger deliveries to this endpoint.
+
+  - `name: string`
+
+    The human-readable name of the endpoint.
+
+  - `object: "webhook_endpoint" (default: "webhook_endpoint")`
+
+    The object type, which is always webhook_endpoint.
+
+    - `"webhook_endpoint"`
+
+  - `signing_secret: string`
+
+    The endpoint's signing secret. This is returned only when the endpoint is created or the secret is rotated.
+
+  - `signing_secret_hint: string or null`
+
+    A masked hint for the endpoint's signing secret.
+
+  - `updated_at: integer or null`
+
+    Last configuration or signing-secret change. Null for legacy endpoints without a timestamp.
+
+    `format: unixtime`
+
+  - `url: string`
+
+    The HTTPS URL that receives webhook deliveries.
+
+### Organization Webhook Event Type List
+
+- `OrganizationWebhookEventTypeList object { data, object }`
+
+  Webhook event types available to the authenticated organization.
+
+  - `data: array of string`
+
+    The webhook event types available to the authenticated organization.
+
+  - `object: "list" (default: "list")`
+
+    The object type, which is always list.
+
+    - `"list"`
+
+### Organization Webhook Test Result
+
+- `OrganizationWebhookTestResult object { event_type, object, status_code, 2 more }`
+
+  The destination response for an organization webhook test delivery.
+
+  - `event_type: string`
+
+    The event type sent in the test.
+
+  - `object: "webhook_endpoint.test" (default: "webhook_endpoint.test")`
+
+    The object type, which is always webhook_endpoint.test.
+
+    - `"webhook_endpoint.test"`
+
+  - `status_code: integer`
+
+    The HTTP status code returned by the endpoint.
+
+  - `success: true (default: true)`
+
+    Whether the test request completed. Always true for returned results; use status_code to determine the endpoint response.
+
+    - `true`
+
+  - `webhook_endpoint_id: string`
+
+    The ID of the webhook endpoint that received the test.
+
+# Event Types
+
+## List Organization Webhook Event Types
+
+**get** `/organization/webhook_event_types`
+
+Returns webhook event types visible to the authenticated organization.
+
+### Returns
+
+- `OrganizationWebhookEventTypeList object { data, object }`
+
+  Webhook event types available to the authenticated organization.
+
+  - `data: array of string`
+
+    The webhook event types available to the authenticated organization.
+
+  - `object: "list" (default: "list")`
+
+    The object type, which is always list.
+
+    - `"list"`
+
+### Example
+
+```http
+curl https://api.openai.com/v1/organization/webhook_event_types \
+    -H "Authorization: Bearer $OPENAI_ADMIN_KEY"
+```
+
+#### 200 — Example
+
+```json
+{
+  "data": [
+    "string"
+  ],
+  "object": "list"
+}
+```
 
 # Workload Identity Providers
 

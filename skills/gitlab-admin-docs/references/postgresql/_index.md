@@ -55,3 +55,4 @@ Read how to [set up PostgreSQL replication and failover](replication_and_failove
 - Database guides for GitLab development
 - [Upgrade external database](external_upgrade.md)
 - [Upgrading operating systems for PostgreSQL](upgrading_os.md)
+- [Database diagnostics](diagnostics.md)

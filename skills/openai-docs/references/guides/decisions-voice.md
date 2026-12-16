@@ -193,7 +193,7 @@ In your WebRTC session request, put this object under `session`, alongside your 
 
 ```json
 {
-  "model": "gpt-live-1",
+  "model": "gpt-live-1.1",
   "instructions": "Delegate the driver’s whole request, including cabin controls, navigation, and local search. Wait for the app to report what happened, then tell the driver in natural language.",
   "delegation": {
     "type": "decisions",

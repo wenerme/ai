@@ -130,7 +130,7 @@ Your app can’t see some of what the customer sees, so plan what your product t
 ## Next steps
 
 <CardGroup cols={2}>
-  <Card title="Link your Claude organization button" icon="code" href="https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/link-button">
+  <Card title="Link your Claude organization button" icon="code" href="https://platform.claude.com/docs/en/manage-claude/oauth-apps/buttons#linked-billing">
     The button’s HTML, CSS, colors, and logo
   </Card>
 

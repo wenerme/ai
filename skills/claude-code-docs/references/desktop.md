@@ -70,6 +70,16 @@ Type what you want Claude to do and press **Enter** to send. Claude reads your p
 
 Click the **+** button next to the prompt box for file attachments, [skills](#use-skills), [connectors](#connect-external-tools), and [plugins](#install-plugins).
 
+### Talk to Claude in a voice call
+
+To start a voice call, click the **Talk to Claude** button if you see it in the prompt box. Claude answers out loud and passes your requests to the session. Answer permission prompts, plan approvals, and multiple-choice questions on screen. To hang up, click **End call**.
+
+The **Talk to Claude** button has this icon:
+
+![Talk to Claude icon: five vertical bars, tallest in the middle](https://mintcdn.com/claude-code/4KnY2PXVwLx7T7zv/images/voice-call-icon.svg?fit=max\&auto=format\&n=4KnY2PXVwLx7T7zv\&q=85\&s=43f4ee93a8165ece34f8b98e1d32860c)
+
+Voice calls are in public beta on Pro, Max, Ultra, and Team plans. If you see the same button in a cloud session at [claude.ai/code](https://claude.ai/code), it starts a call there too.
+
 ### Accept a suggested prompt
 
 After Claude replies, the Code tab can show a suggested next prompt as gray text in the empty prompt box. Claude Code [generates each suggestion](https://code.claude.com/docs/en/interactive-mode.md#prompt-suggestions) from your conversation with a short background request that counts toward your plan's usage limits or your API costs.
@@ -206,7 +216,7 @@ Even on an approved site, Claude won't purchase items, create accounts, or bypas
 
 #### Choose between the Browser and the Chrome extension
 
-The Browser pane uses a clean browser profile, separate from your personal browser, with none of your saved logins or history. Use it for building and testing your app and for sites that don't need your identity. When you want Claude to act as you in your logged-in sessions, use the [Claude in Chrome extension](https://code.claude.com/docs/en/chrome.md) instead, which shares your browser's login state.
+The Browser pane uses a browser profile separate from your personal browser. Use it for building and testing your app and for sites that don't need your identity. When you want Claude to act as you in your logged-in sessions, use the [Claude in Chrome extension](https://code.claude.com/docs/en/chrome.md) instead, which shares your browser's login state.
 
 #### Restrict external browsing for your organization
 
@@ -455,7 +465,7 @@ On macOS, grant two system permissions before the toggle takes effect:
 * **Accessibility**: lets Claude click, type, and scroll
 * **Screen Recording**: lets Claude see what's on your screen
 
-The Settings page shows the current status of each permission. If either is denied, click **Open System Settings** next to it.
+Click the **Open System Settings** button next to each permission you haven't granted, then allow it.
 
 ### App permissions
 
@@ -1172,11 +1182,10 @@ An empty array counts as a list that no host matches, unlike an unset key, which
 
 **Set by admin** next to a model in the model picker means that your managed settings set it as [`model`](https://code.claude.com/docs/en/model-config#control-the-model-users-run-on). If the label shows, that model comes ahead of the user's last pick when a new local session starts, if they can select it. Users can still pick another model for a session.
 
-To stop setting the starting model:
+To stop setting the model that new sessions start on, follow these steps:
 
-1. Open **Settings > Code** or **Settings > Claude Code** on a user's computer and look under **Starting values from your organization** to see which managed source applies.
-2. Remove `model` from each managed source that sets it, and have users restart Desktop.
-3. Have each user pick a model before they send a session's first message, in each folder they use. Until then, new sessions can still start on the model you removed.
+1. Remove the `model` key from each [managed source](https://code.claude.com/docs/en/managed-settings.md#how-claude-code-combines-managed-sources) that sets it, and have users restart Claude Desktop.
+2. Have each user pick a model before they send a session's first message, in each folder they use. Until then, new sessions can still start on the model you removed.
 
 If your [organization default model](https://code.claude.com/docs/en/model-config.md#organization-default-model) overrides user selection, these sessions start on that default when the user can select it, even though your `model` takes precedence in the terminal. To let users choose, also turn off **Always start with the default model and effort level** in [**Organization settings > Models**](https://claude.ai/admin-settings/models) and in each custom role with its own default.
 
@@ -1289,7 +1298,7 @@ claude.app
 *.claudemcpcontent.com
 ```
 
-Traffic is HTTPS on port 443 unless you configure a custom port for [OTLP](https://code.claude.com/docs/en/monitoring-usage.md), an LLM gateway, or an MCP server.
+Traffic other than [voice call](#talk-to-claude-in-a-voice-call) audio is HTTPS on port 443 unless you configure a custom port for [OTLP](https://code.claude.com/docs/en/monitoring-usage.md), an LLM gateway, or an MCP server.
 
 For proxy servers, custom certificate authorities, mTLS, and the domains the standalone CLI needs, see [network configuration](https://code.claude.com/docs/en/network-config.md).
 

@@ -10,7 +10,7 @@ Creates a webhook endpoint for the authenticated project.
 
 Content type: `application/json`
 
-- `event_types: array of "health.alert.triggered" or "health.alert.resolved" or "batch.completed" or 26 more`
+- `event_types: array of "health.alert.triggered" or "health.alert.resolved" or "batch.completed" or 27 more`
 
   The event types that trigger deliveries to this endpoint.
 
@@ -61,6 +61,8 @@ Content type: `application/json`
   - `"agent.environment.suspended"`
 
   - `"agent.environment.expired"`
+
+  - `"agent.fleet.finished"`
 
   - `"agent.session.created"`
 
@@ -513,7 +515,7 @@ Sends a sample event to a webhook endpoint for the authenticated project.
 
 Content type: `application/json`
 
-- `event_type: "health.alert.triggered" or "health.alert.resolved" or "batch.completed" or 26 more`
+- `event_type: "health.alert.triggered" or "health.alert.resolved" or "batch.completed" or 27 more`
 
   The event type to send as a sample delivery.
 
@@ -562,6 +564,8 @@ Content type: `application/json`
   - `"agent.environment.suspended"`
 
   - `"agent.environment.expired"`
+
+  - `"agent.fleet.finished"`
 
   - `"agent.session.created"`
 
@@ -648,7 +652,7 @@ Updates a webhook endpoint for the authenticated project.
 
 Content type: `application/json`
 
-- `event_types: optional array of "health.alert.triggered" or "health.alert.resolved" or "batch.completed" or 26 more`
+- `event_types: optional array of "health.alert.triggered" or "health.alert.resolved" or "batch.completed" or 27 more`
 
   The complete set of event types that should trigger deliveries.
 
@@ -699,6 +703,8 @@ Content type: `application/json`
   - `"agent.environment.suspended"`
 
   - `"agent.environment.expired"`
+
+  - `"agent.fleet.finished"`
 
   - `"agent.session.created"`
 

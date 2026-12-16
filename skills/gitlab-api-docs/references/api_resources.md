@@ -36,6 +36,7 @@ The following API resources are available in the project context:
 | [Alert management alerts](alert_management_alerts.md)                          | `/projects/:id/alert_management_alerts/:alert_iid/metric_images` |
 | [Attestations](attestations.md)                                                | `/projects/:id/attestations/:subject_digest` |
 | [Branches](branches.md)                                                        | `/projects/:id/repository/branches/`, `/projects/:id/repository/merged_branches` |
+| [Cargo packages](packages/cargo.md)                                           | `/projects/:id/packages/cargo` |
 | [Commits](commits.md)                                                          | `/projects/:id/repository/commits`, `/projects/:id/statuses` |
 | [Container registry](container_registry.md)                                    | `/projects/:id/registry/repositories` |
 | [Container repository protection rules](container_repository_protection_rules.md)  | `/projects/:id/registry/protection/repository/rules` |

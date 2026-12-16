@@ -115,7 +115,7 @@ verified task result in `input`. For example, send this startup event over a
 {
   "type": "session.start",
   "session": {
-    "model": "gpt-live-1",
+    "model": "gpt-live-1.1",
     "instructions": "Help the user review completed work and delegate follow-up tasks.",
     "input": [
       {

@@ -160,8 +160,12 @@ Group permissions for [compliance](compliance/_index.md) features including comp
 | View licenses in [dependency list](application_security/dependency_list/_index.md)     |       |         |          |        ✓         |     ✓     |     ✓      |   ✓   |
 | View [compliance center](compliance/compliance_center/_index.md)                       |       |         |          |        ✓         |           |            |   ✓   |
 | Manage [compliance frameworks](compliance/compliance_frameworks/_index.md)             |       |         |          |        ✓         |           |            |   ✓   |
-| Assign [compliance frameworks](compliance/compliance_frameworks/_index.md) to projects |       |         |          |        ✓         |           |            |   ✓   |
+| Assign [compliance frameworks](compliance/compliance_frameworks/_index.md) to projects[^compliance-framework-removal] |       |         |          |        ✓         |           |            |   ✓   |
 | Manage [audit streams](compliance/audit_event_streaming.md)                            |       |         |          |        ✓         |           |            |   ✓   |
+
+[^compliance-framework-removal]: Removing a compliance framework with a configured
+    [compliance pipeline](compliance/compliance_pipelines.md) from a project requires the Owner role
+    for the project's top-level group or for the group that owns the framework.
 
 [^users-view-events]: Users can view events based on their individual actions only. For more details, see the [prerequisites](compliance/audit_events.md#prerequisites).
 

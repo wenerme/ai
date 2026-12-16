@@ -13814,7 +13814,7 @@ Paginated collection of [`MergeAccessLevel`](#mergeaccesslevel). See [Standard c
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| `agentPresence` | [`DuoWorkflowAgentPresence`](#duoworkflowagentpresence) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.Agent attribution for a merge request created by a GitLab Duo Agent Platform session. Available to anyone who can read the merge request; `userPermissions.readDuoWorkflow` tells whether the session itself can be opened. Returns null when no session created the merge request or when the `agent_presence_consolidation` feature flag is disabled. |
+| `agentPresence` | [`DuoWorkflowAgentPresence`](#duoworkflowagentpresence) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.Agent attribution for a merge request created by a GitLab Duo Agent Platform session. Available to anyone who can read the merge request; `userPermissions.readDuoWorkflow` tells whether the session itself can be opened. Returns null when no session created the merge request. |
 | `aiSuggestedReviewers` | [`AiSuggestedReviewerConnection`](#aisuggestedreviewerconnection) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.AI-recommended reviewers for the merge request. Returns `null` unless the recommend reviewers flow is enabled for the project. This field is a [connection](#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`. |
 | `allowCollaboration` | [`Boolean`](scalars.md#boolean) | Indicates if members of the target project can push to the fork. |
 | `allowsMultipleAssignees` | [`Boolean!`](scalars.md#boolean) | Allows assigning multiple users to a merge request. |
@@ -15371,9 +15371,9 @@ Paginated collection of [`NestedEnvironment`](#nestedenvironment). See [Standard
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| `agentPresence` | [`DuoWorkflowAgentPresence`](#duoworkflowagentpresence) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.5.Agent attribution for a note posted by a GitLab Duo Agent Platform session. Available to anyone who can read the note; `userPermissions.readDuoWorkflow` tells whether the session itself can be opened. Returns null when no session posted the note, including system notes not linked to a session, or when the `agent_presence_consolidation` feature flag is disabled. |
-| `agentSessionAction` | [`DuoWorkflowAgentSessionAction`](enums.md#duoworkflowagentsessionaction) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.System note about what happened during a GitLab Duo Agent Platform session. Shows next to the agent actor line instead of the note text. Returns null for other notes or when the `agent_presence_consolidation` feature flag is disabled. |
-| `agentSessionFailureReason` | [`String`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Why the session failed. Returns null when the system note for a `FAILED` session records no reason, for other notes, or when the `agent_presence_consolidation` feature flag is disabled. |
+| `agentPresence` | [`DuoWorkflowAgentPresence`](#duoworkflowagentpresence) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.5.Agent attribution for a note posted by a GitLab Duo Agent Platform session. Available to anyone who can read the note; `userPermissions.readDuoWorkflow` tells whether the session itself can be opened. Returns null when no session posted the note, including system notes not linked to a session. |
+| `agentSessionAction` | [`DuoWorkflowAgentSessionAction`](enums.md#duoworkflowagentsessionaction) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.System note about what happened during a GitLab Duo Agent Platform session. Shows next to the agent actor line instead of the note text. Returns null for other notes. |
+| `agentSessionFailureReason` | [`String`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Why the session failed. Returns null when the system note for a `FAILED` session records no reason, or for other notes. |
 | `author` | [`UserCore`](#usercore) | User who wrote the note. |
 | `authorIsContributor` | [`Boolean`](scalars.md#boolean) | Indicates whether the note author is a contributor. |
 | `awardEmoji` | [`AwardEmojiConnection`](#awardemojiconnection) | List of emoji reactions associated with the note. This field is a [connection](#connections-and-pagination) and accepts the four standard pagination arguments: `before`, `after`, `first`, `last`. |
@@ -23792,7 +23792,7 @@ This connection has additional fields beyond the [standard connection fields](#s
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| `agentPresence` | [`DuoWorkflowAgentPresence`](#duoworkflowagentpresence) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.Agent attribution for a work item created by a GitLab Duo Agent Platform session. Available to anyone who can read the work item; `userPermissions.readDuoWorkflow` tells whether the session itself can be opened. Returns null when no session created the work item or when the `agent_presence_consolidation` feature flag is disabled. |
+| `agentPresence` | [`DuoWorkflowAgentPresence`](#duoworkflowagentpresence) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.6.Agent attribution for a work item created by a GitLab Duo Agent Platform session. Available to anyone who can read the work item; `userPermissions.readDuoWorkflow` tells whether the session itself can be opened. Returns null when no session created the work item. |
 | `archived` | [`Boolean!`](scalars.md#boolean) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 16.5.Whether the work item belongs to an archived project or group. |
 | `author` | [`UserCore`](#usercore) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 15.9.User that created the work item. |
 | `availableQuickActions` | [`[QuickActionCommand!]`](#quickactioncommand) | Quick actions available to the current user on the work item. |
@@ -23932,7 +23932,6 @@ Represents a decision recorded in the decision log of a work item.
 | `resolvingNoteId` | [`NoteID`](scalars.md#noteid) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Global ID of the comment that resolved the decision. |
 | `sourceLink` | [`String`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.URL of the comment, discussion, or external resource that prompted the decision. Present only on manually created decisions. |
 | `state` | [`WorkItemDecisionState!`](enums.md#workitemdecisionstate) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.5.State of the decision. |
-| `title` | [`String`](scalars.md#string) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.4.Question being decided. Deprecated, use question instead. May be absent for decisions recorded as already resolved at creation. |
 
 ## `WorkItemDecisionConnection`
 

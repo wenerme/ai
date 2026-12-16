@@ -69,6 +69,18 @@ GitLab always redirects this URL to the actual asset
 location, so even if the assets move to a different location, you can continue
 to use the same URL. This is defined during [link creation](../../../api/releases/links.md#create-a-release-link) or [updating](../../../api/releases/links.md#update-a-release-link) using the `filepath` API attribute.
 
+Follow these rules when you set `filepath`:
+
+- Start the path with a slash (`/`).
+- Use only ASCII letters (`a-z`, `A-Z`), digits, underscores (`_`), hyphens (`-`), periods (`.`), and slashes (`/`).
+- Do not use two slashes in a row (`//`).
+- End the path with an ASCII letter or a digit.
+- Include at least three characters after the first slash.
+- Limit the total length to 128 characters or fewer.
+
+For example, `/binaries/app-1.0.tar.gz` is valid, but `/binaries/app-1.0+build.deb` is not valid
+because it contains a plus sign (`+`).
+
 The format of the URL is:
 
 ```plaintext

@@ -497,7 +497,7 @@ Once your organization has a signing secret, every request Anthropic sends is si
 
 [Rotating the secret](https://platform.claude.com/docs/en/manage-claude/inference-hooks-configuration#rotate-your-signing-secret) is an immediate cutover, but requests signed with the previous secret can still arrive for about a minute afterward, plus anything already in flight. Have your AI security server accept signatures from both secrets during the switchover so those stragglers aren’t rejected.
 
-The following samples are server implementations, so there is no shell tab: an AI security server is a long-running HTTPS service rather than a one-shot request. Each sample uses only the language’s standard library; the [Standard Webhooks](https://www.standardwebhooks.com/) project also publishes verification libraries for most languages.
+The following samples are server implementations: an AI security server is a long-running HTTPS service rather than a one-shot request. Where a language’s standard library has HMAC, the sample uses no other library. The [Standard Webhooks](https://www.standardwebhooks.com/) project also publishes verification libraries for most languages.
 
 <CodeGroup exclude="shell">
   ```python Python

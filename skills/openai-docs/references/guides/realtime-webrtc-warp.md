@@ -69,7 +69,7 @@ For a channel created with `id: 4`, send this JSON body to `POST /v1/live/sessio
 ```json
 {
   "session": {
-    "model": "gpt-live-1"
+    "model": "gpt-live-1.1"
   },
   "transport": {
     "type": "webrtc",

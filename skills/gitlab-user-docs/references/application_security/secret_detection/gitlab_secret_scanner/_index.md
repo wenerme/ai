@@ -22,9 +22,22 @@ false positives.
 
 The analyzer provides:
 
-- Generic secret detection: Identifies unstructured secrets and passwords, including contextual secrets beyond the standard GitLab Secret Detection rule coverage.
-- False positive reduction: Combines multiple heuristic techniques to evaluate both the secret and its surrounding context to reduce noise in scan results.
-- Encoded secret detection: Detects secrets that are encoded rather than stored in plain text. Supports base64-encoded strings.
+- Generic secret detection: Finds secrets that the default ruleset doesn't cover.
+  These include secrets with no fixed format, such as database passwords and internal API keys, and
+  secrets of vendors that have no rule in the default ruleset.
+  The analyzer finds these secrets from the context around a value and from the properties of the
+  value itself.
+- False positive reduction: Reduces the number of findings for values that look like secrets but aren't,
+  such as placeholder values and test data.
+  The analyzer examines each finding and its context, so that you can focus on the findings that are
+  most likely real secrets.
+- Encoded secret detection: Finds secrets that are encoded instead of stored in plain text.
+  When generic secret detection finds a Base64, Base64URL, hexadecimal, or JSON Web Token (JWT)
+  value, it decodes the value one time and looks for credentials in the decoded text.
+  For more information, see [encoded secrets](generic_secrets.md#encoded-secrets).
+- Additional validity checks: GitLab can check whether more types of secrets are active when this
+  analyzer detects them, so you can prioritize what to fix first.
+  For more information, see [validity checks](../../vulnerabilities/validity_check.md).
 
 ## Turn on the analyzer
 
@@ -86,14 +99,17 @@ When you turn on the analyzer, it runs with the following configuration:
 | Setting | Default | How to change |
 |---------|---------|---------------|
 | Generic secret detection | On | Set `SECRET_DETECTION_GSS_ENABLE_GENERIC_SECRETS` to `false`. See [generic secrets](#generic-secrets). |
-| False positive reduction | On | Not configurable. |
+| False positive reduction | On | Not configurable. See [false positive reduction](#false-positive-reduction). |
 | Minimum confidence | High | Set `SECRET_DETECTION_GSS_MIN_CONFIDENCE`. See [confidence level](#confidence-level). |
+| Debug report | Off | Set `SECRET_DETECTION_GSS_DEBUG_REPORT` to `true` to generate a second report with the findings that are lower than the minimum confidence level. |
 | Rules | The default GitLab Secret Detection ruleset | See [customize rules](#customize-rules). |
 | Analyzer version | The latest release of major version `1` | Set `GSS_ANALYZER_VERSION`. See [pin to a specific analyzer version](#pin-to-a-specific-analyzer-version). |
 
 ## Generic secrets
 
-When the analyzer is turned on, generic secret detection is on by default.
+Generic secret detection is turned on by default when you turn on the analyzer.
+For information about which secrets the analyzer finds, how findings are named,
+and which secrets it might not detect, see [generic secrets](generic_secrets.md).
 
 To turn off generic secret detection, set the `SECRET_DETECTION_GSS_ENABLE_GENERIC_SECRETS` CI/CD
 variable to `false`:
@@ -108,10 +124,26 @@ secret_detection:
     SECRET_DETECTION_GSS_ENABLE_GENERIC_SECRETS: "false"
 ```
 
+## False positive reduction
+
+False positive reduction decreases the number of findings in the vulnerability report for values
+that look like credentials but are not real secrets, such as placeholder values or values in test files.
+False positive reduction is always turned on and cannot be configured.
+For more information, see [false positive reduction](false_positive_reduction.md).
+
 ## Confidence level
 
-The analyzer assigns each finding a confidence level of `low`, `medium`, or `high`. It reports
-only findings at or above the minimum confidence level. The default is `high`.
+Each finding has a confidence level of `low`, `medium`, or `high`.
+The confidence level shows how likely the finding is to be a real secret.
+The analyzer reports only the findings that meet or exceed the minimum confidence level.
+
+Use the minimum confidence level to choose between coverage and noise:
+
+| Minimum confidence level | Findings in the vulnerability report |
+|--------------------------|--------------------------------------|
+| `high` (default)         | The fewest findings, with the least noise. Some real secrets might not appear. |
+| `medium`                 | More real secrets, and more findings that aren't secrets. |
+| `low`                    | The most real secrets, and the most findings that aren't secrets. |
 
 To report more findings, set the `SECRET_DETECTION_GSS_MIN_CONFIDENCE` CI/CD variable to `medium`
 or `low`:
@@ -126,7 +158,8 @@ secret_detection:
     SECRET_DETECTION_GSS_MIN_CONFIDENCE: "medium"
 ```
 
-Lower confidence levels report more secrets, but also more false positives.
+For more information, see
+[meaning of each confidence level](false_positive_reduction.md#meaning-of-each-confidence-level).
 
 ## Customize rules
 
@@ -288,8 +321,30 @@ For the rest of the configuration, see
 
 For common issues in pipeline secret detection, see the [troubleshooting](../pipeline/_index.md#troubleshooting) documentation.
 The analyzer fetches commits [the same way as the Gitleaks-based analyzer](../pipeline/_index.md#how-the-analyzer-fetches-commits).
-The Gitleaks-based analyzer uses version `v7.41.0`. Replace it with `v0.34.0`, the
+The Gitleaks-based analyzer uses version `v7.41.0`. Replace it with `v1.0.0`, the
 matching version of this analyzer.
+
+### Warning: `THE SECRET DETECTION SCAN IS NOT COMPLETE`
+
+You might get a warning in the job log that states:
+
+```plaintext
+WARNING: THE SECRET DETECTION SCAN IS NOT COMPLETE.
+The scanner did not scan some data.
+The report contains only the findings of the scanned data.
+The scanner log above names the data that the scanner did not scan.
+```
+
+This issue occurs when the analyzer can't scan some data, but its report of the other data is
+valid.
+For example, Git can't read some commits, references, or files in the clone.
+A part of the commit history can also fail to scan, or the scan can reach its limit on the number
+of findings.
+The job doesn't fail, and the vulnerability report contains the findings of the scanned data.
+
+To resolve this issue, read the job log before the warning.
+The log names the data that the analyzer didn't scan.
+Fix the cause that the log names, and then run the pipeline again.
 
 ### View findings suppressed by confidence threshold
 

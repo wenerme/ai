@@ -19,8 +19,8 @@ If your company has a Claude Console organization, you can use the Admin API wit
 Claude Enterprise (claude.ai) organizations call the Admin API with an Enterprise Admin API key created in claude.ai. From this page, only the members, invites, and [organization info](https://platform.claude.com/docs/en/manage-claude/admin-api#accessing-organization-info) endpoints apply to them. Outside this page, they can also call the following APIs and endpoints:
 
 * The [Usage and Cost Analytics API](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api), which is in beta and takes a key with the `read:analytics` scope.
-* Enterprise-only endpoints: groups, custom-role reads, and the [Spend Limits API](https://platform.claude.com/docs/en/manage-claude/spend-limits-api).
-* The [Plugins API](https://platform.claude.com/docs/en/manage-claude/plugins-api), the [Claude Tag API](https://platform.claude.com/docs/en/manage-claude/claude-tag-api), the [project tag endpoints](https://platform.claude.com/docs/en/manage-claude/project-tags), and the [Claude Code Managed Settings API](https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings), which are Enterprise-only and in beta.
+* Enterprise-only endpoints: groups, custom-role reads, the [Spend Limits API](https://platform.claude.com/docs/en/manage-claude/spend-limits-api), and the [Plugins API](https://platform.claude.com/docs/en/manage-claude/plugins-api).
+* The [Claude Tag API](https://platform.claude.com/docs/en/manage-claude/claude-tag-api), the [project tag endpoints](https://platform.claude.com/docs/en/manage-claude/project-tags), and the [Claude Code Managed Settings API](https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings), which are Enterprise-only and in beta.
 * The [IP allowlist endpoints](https://platform.claude.com/docs/en/manage-claude/ip-allowlist-api), which are in beta and are also available to Claude Console organizations.
 
 For members, invites, groups, and custom roles, see [User management](https://platform.claude.com/docs/en/manage-claude/user-management).
@@ -1830,6 +1830,7 @@ On [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.c
 * The [Usage and Cost Analytics API](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api) endpoints, which are in beta: `/v1/organizations/analytics/usage` and `/v1/organizations/analytics/cost`.
 * The usage endpoint of the legacy [Usage and Cost API](https://platform.claude.com/docs/en/manage-claude/usage-cost-api): `/v1/organizations/usage_report/messages`.
 * The [Rate Limits API](https://platform.claude.com/docs/en/manage-claude/rate-limits-api) endpoints that read limits: `GET /v1/organizations/rate_limits` and `GET /v1/organizations/workspaces/{workspace_id}/rate_limits`.
+* The endpoints of the [telemetry destinations API](https://platform.claude.com/docs/en/api/beta/organization/telemetry_destinations), to [send OpenTelemetry traces](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#admin-api-and-cli) to your observability platform.
 
 ## Best practices
 

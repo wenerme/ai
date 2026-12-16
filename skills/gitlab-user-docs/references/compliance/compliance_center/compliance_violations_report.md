@@ -72,6 +72,19 @@ or the exact command, such as `Bash(git push --force)`.
 GitLab does not expand variables, aliases, or command substitutions, so it might not detect
 every command that deletes something.
 
+The GitLab CLI also syncs the calls Claude Code makes to the tools of the
+[GitLab MCP server](../../model_context_protocol/mcp_server.md).
+A call that a permission rule in the Claude Code settings allowed raises a violation when
+the tool is Delete-category, the same as a GitLab Duo call to that tool,
+whether or not the call succeeded.
+GitLab recognizes the server by its name, `GitLab`, as in
+[Connect Claude Code to the GitLab MCP server](../../model_context_protocol/mcp_server.md#connect-claude-code-to-the-gitlab-mcp-server)
+and [Connect a Claude organization to the GitLab MCP server](../../model_context_protocol/mcp_server.md#connect-a-claude-organization-to-the-gitlab-mcp-server).
+The name is not case-sensitive, so GitLab treats any MCP server named `gitlab` in Claude Code
+as the GitLab MCP server.
+If you set the [`X-Gitlab-Mcp-Server-Tool-Name-Prefix` header](../../model_context_protocol/mcp_server.md#http-transport-recommended)
+to `gitlab_`, as in its example, GitLab still recognizes the tools.
+
 A violation is based on how the tool call was approved when it ran.
 Later changes to the [tool governance](../../ai-governance/tool-governance.md) rules
 do not change or remove the violation.
@@ -85,11 +98,15 @@ is turned on for the project.
 
 GitLab does not detect violations for:
 
-- Tool calls made through the GitLab MCP server, because the server records no approval.
+- Tool calls that the GitLab MCP server records, because the server records no approval.
+  For Claude Code, GitLab uses the calls that the GitLab CLI syncs instead.
 - Agent sessions that do not run in a project.
 - Calls that the GitLab CLI syncs from agents other than Claude Code, because only Claude Code
   records how each call was approved.
-- Calls to Claude Code tools other than Bash, such as MCP tools, that the GitLab CLI syncs.
+- Calls that the GitLab CLI syncs to Claude Code tools other than Bash and the GitLab MCP server
+  tools, such as the tools of other MCP servers.
+  This includes calls to the GitLab MCP server when its name in Claude Code is not `GitLab`
+  in any letter case, or when its tool names have a prefix other than `gitlab_`.
 - Bash calls that Claude Code allowed with a prefix rule, such as `Bash(git:*)`,
   or with a separate rule for each command in a compound command, such as `rm -rf build && ls`.
   Claude Code records no rule for these calls.

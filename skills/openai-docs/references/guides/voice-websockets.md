@@ -58,7 +58,7 @@ ws.socket.on("open", () => {
       delegation: {
         type: "responses",
         responses: {
-          model: "gpt-5.6-luna",
+          model: "gpt-6-luna",
           tools: [{ type: "web_search" }],
           tool_choice: "auto",
         },
@@ -152,7 +152,7 @@ async def main() -> None:
         "delegation": {
             "type": "responses",
             "responses": {
-                "model": "gpt-5.6-luna",
+                "model": "gpt-6-luna",
                 "tools": [{"type": "web_search"}],
                 "tool_choice": "auto",
             },
@@ -268,7 +268,7 @@ func run() error {
 		Instructions: openai.String("Be concise. Delegate requests needing current information to the backend, which can search the web."),
 		Audio:        live.SessionConfigAudioParam{Format: live.AudioFormatParamOfAudioPCM(24000), Output: live.SessionConfigAudioOutputParam{Voice: live.SessionConfigAudioOutputVoiceUnionParam{OfString: openai.String("marin")}}},
 		Delegation: live.SessionConfigDelegationUnionParam{OfResponses: &live.SessionConfigDelegationResponsesParam{Responses: live.ResponsesDelegationConfigParam{
-			Model: "gpt-5.6-luna", Tools: []live.ResponsesDelegationConfigToolUnionParam{{OfWebSearch: &live.ResponsesDelegationConfigToolWebSearchParam{}}},
+			Model: "gpt-6-luna", Tools: []live.ResponsesDelegationConfigToolUnionParam{{OfWebSearch: &live.ResponsesDelegationConfigToolWebSearchParam{}}},
 			ToolChoice: live.ResponsesDelegationConfigToolChoiceUnionParam{OfLiveToolChoiceEnum: openai.String("auto")},
 		}}},
 	}
@@ -417,7 +417,7 @@ public final class LiveConnectionWebsocketExample {
                     .build())
             .responsesDelegation(
                 ResponsesDelegationConfig.builder()
-                    .model("gpt-5.6-luna")
+                    .model("gpt-6-luna")
                     .addToolWebSearch()
                     .toolChoice(ResponsesDelegationConfig.ToolChoice.LiveToolChoiceEnum.AUTO)
                     .build())
@@ -545,7 +545,7 @@ session = {
   delegation: {
     type: :responses,
     responses: {
-      model: "gpt-5.6-luna",
+      model: "gpt-6-luna",
       tools: [{ type: :web_search }],
       tool_choice: :auto
     }

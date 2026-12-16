@@ -86,7 +86,7 @@ Include prior text messages in `session.input` when you create the session. For 
 
 ```typescript
 export const session = {
-  model: "gpt-live-1",
+  model: "gpt-live-1.1",
   input: [
     {
       type: "message",
@@ -116,7 +116,7 @@ export const session = {
 from openai.types.live.session_config_param import SessionConfigParam
 
 session: SessionConfigParam = {
-    "model": "gpt-live-1",
+    "model": "gpt-live-1.1",
     "input": [
         {
             "type": "message",
@@ -139,7 +139,7 @@ import (
 	"github.com/openai/openai-go/v3/live"
 )
 
-var session = live.SessionConfigParam{Model: "gpt-live-1", Input: []live.InitialItemUnionParam{
+var session = live.SessionConfigParam{Model: "gpt-live-1.1", Input: []live.InitialItemUnionParam{
 	{OfUser: &live.InitialItemUserParam{Content: []live.InitialItemUserContentParam{{Text: "I need help with my recent order."}}}},
 	{OfAssistant: &live.InitialItemAssistantParam{Content: []live.InitialItemAssistantContentUnionParam{{OfOutputText: &live.InitialItemAssistantContentOutputTextParam{Text: "What is the order number?"}}}}},
 }}
@@ -150,7 +150,7 @@ import com.openai.models.live.*;
 
 var session =
     SessionConfig.builder()
-        .model("gpt-live-1")
+        .model("gpt-live-1.1")
         .addInput(
             InitialItem.User.builder()
                 .addContent(
@@ -172,7 +172,7 @@ var session =
 ```ruby
 require "openai"
 session = OpenAI::Models::Live::SessionConfig.new(
-  model: "gpt-live-1", input: [
+  model: "gpt-live-1.1", input: [
     {
       type: :message,
       role: :user,

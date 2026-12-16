@@ -88,7 +88,7 @@ Set a project model allowlist/denylist
 const modelPermissions =
   await client.admin.organization.projects.modelPermissions.update("proj_abc", {
     mode: "allow_list",
-    model_ids: ["gpt-4.1", "o3"],
+    model_ids: ["gpt-6-luna", "gpt-6.2-sol"],
   });
 
 console.log(modelPermissions.mode);
@@ -98,7 +98,7 @@ console.log(modelPermissions.mode);
 model_permissions = client.admin.organization.projects.model_permissions.update(
     "proj_abc",
     mode="allow_list",
-    model_ids=["gpt-4.1", "o3"],
+    model_ids=["gpt-6-luna", "gpt-6.2-sol"],
 )
 
 print(model_permissions.mode)
@@ -112,7 +112,7 @@ modelPermissions, err := client.Admin.Organization.Projects.ModelPermissions.Upd
 	"proj_abc",
 	openai.AdminOrganizationProjectModelPermissionUpdateParams{
 		Mode:     openai.AdminOrganizationProjectModelPermissionUpdateParamsModeAllowList,
-		ModelIDs: []string{"gpt-4.1", "o3"},
+		ModelIDs: []string{"gpt-6-luna", "gpt-6.2-sol"},
 	},
 )
 if err != nil {
@@ -137,7 +137,7 @@ ProjectModelPermissions modelPermissions =
             "proj_abc",
             ModelPermissionUpdateParams.builder()
                 .mode(ModelPermissionUpdateParams.Mode.ALLOW_LIST)
-                .modelIds(List.of("gpt-4.1", "o3"))
+                .modelIds(List.of("gpt-6-luna", "gpt-6.2-sol"))
                 .build());
 
 System.out.println(modelPermissions.mode());
@@ -147,7 +147,7 @@ System.out.println(modelPermissions.mode());
 model_permissions = openai.admin.organization.projects.model_permissions.update(
   "proj_abc",
   mode: :allow_list,
-  model_ids: ["gpt-4.1", "o3"]
+  model_ids: ["gpt-6-luna", "gpt-6.2-sol"]
 )
 
 puts(model_permissions.mode)

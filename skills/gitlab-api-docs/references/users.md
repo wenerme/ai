@@ -1099,7 +1099,7 @@ Supported attributes:
 | `assigned_merge_requests`         | number | Number of merge requests that are active and assigned to the current user. |
 | `merge_requests`                  | number | [Deprecated](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/50026) in GitLab 13.8. Equivalent to and replaced by `assigned_merge_requests`. |
 | `review_requested_merge_requests` | number | Number of merge requests that the current user has been requested to review. |
-| `todos`                           | number | Number of pending to-do items for current user. |
+| `todos`                           | number | Number of pending to-do items for current user. When the `todos_pending_count_bounded` feature flag is enabled, counts at most 10,000 and returns 10,001 above that. |
 
 ```plaintext
 GET /user_counts

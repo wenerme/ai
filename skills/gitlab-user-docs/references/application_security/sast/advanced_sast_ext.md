@@ -8,7 +8,8 @@
 - Incremental scanning [introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/249721) in GitLab 19.4.
 - Support for Dart, Kotlin, and Scala [added](https://gitlab.com/gitlab-org/gitlab/-/issues/630101) in GitLab 19.4.
 - Support for Rust [added](https://gitlab.com/gitlab-org/gitlab/-/issues/630101) in GitLab 19.5.
-- Support for custom rulesets [added](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279927) in GitLab 19.7.
+- Support for custom rulesets [added](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/279927) in GitLab 19.8.
+- Custom sources, sinks, and sanitizers for default rules [added](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/281361) in GitLab 19.8.
 
 GitLab Advanced SAST analyzes Dart, Kotlin, Objective-C, Rust, Scala, and Swift code by using
 cross-file, cross-function taint analysis, which extends
@@ -135,8 +136,14 @@ Turning incremental scanning back on then requires one full scan to prime the st
 
 ## Customize rules
 
-You can disable default rules, override their metadata, and replace or add to them with your own
-rules in Semgrep syntax. Put these customizations in the `[gitlab-advanced-sast-ext]` section of
+You can customize the default rules in the following ways:
+
+- Disable them.
+- Override their metadata.
+- Replace or add to them with your own rules in Semgrep syntax.
+- Add sources, sinks, and sanitizers to them.
+
+Put these customizations in the `[gitlab-advanced-sast-ext]` section of
 the [ruleset configuration file](customize_rulesets.md), `.gitlab/sast-ruleset.toml`. The
 `gitlab-advanced-sast-ext` job ignores the `[gitlab-advanced-sast]` section.
 

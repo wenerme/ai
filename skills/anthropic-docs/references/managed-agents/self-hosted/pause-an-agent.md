@@ -28,8 +28,6 @@ To send the requests on this page, you need these:
   A pause ends the sandboxes of the agent’s sessions, idle ones included, and of coordinators’ sessions where the agent is running a command. Unpausing doesn’t bring back their processes, logs, or files outside a `/workspace` volume.
 </Warning>
 
-This page describes servers and sandbox stacks on the current release. On release 0.17.x, a tool call can still run after a pause. On Kubernetes, that release can also delete idle volumes during a pause, so set `dispatcher.retentionDays` to `0` until the sessions run again.
-
 If the console on your server shows [risk detection](https://platform.claude.com/docs/en/managed-agents/self-hosted/risk-detection), you can use the console instead for an agent that isn’t archived or paused. Under **Agents**, open the agent and check its ID in the URL. Then, click **Pause agent** and confirm.
 
 Send the request with your agent’s ID. The `x-api-key` header in the examples holds the server API key, because a server has no single sign-on by default. With a token, send `Authorization: Bearer $ANTHROPIC_AUTH_TOKEN` instead of that header, here and in later requests:
@@ -63,7 +61,7 @@ The response is the agent with a `status` object, shortened here:
 
 During the pause, your clients see changes such as these:
 
-* **Requests:** New sessions, messages, and tool confirmations get a `400` error whose `error.details.error_code` is `agent_paused`. So do new sessions of a coordinator that [lists the agent as a subagent](https://platform.claude.com/docs/en/managed-agents/self-hosted/differences#features-that-behave-differently). The server still accepts tool results unless the request also has an interrupt.
+* **Requests:** New sessions, messages, and tool confirmations get a `400` error whose `error.details.error_code` is `agent_paused`. So do new sessions of a coordinator that [lists the agent as a subagent](https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration#predefined-and-inline-agents). The server still accepts tool results unless the request also has an interrupt.
 * **Session status:** For each session that hasn’t ended, the `status` (csharp, go: `Status`) field in the response is an object like the agent’s, not a string. The C#, Java, PHP, and Ruby SDKs can throw an error when your code reads it. The next example reads it safely.
 
 The server API key counts as an administrator. With the built-in roles, only an administrator can lift a pause that an administrator set. If an administrator pauses an agent that a non-administrator already paused, the pause becomes the administrator’s.

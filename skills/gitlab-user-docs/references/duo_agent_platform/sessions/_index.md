@@ -113,10 +113,7 @@ After cancellation:
   Disabled by default.
 - [Enabled on GitLab.com, GitLab Self-Managed, and GitLab Dedicated](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275587)
   in GitLab 19.7 as a [beta](../../../policy/development_stages_support.md#beta) feature.
-
-> [!flag]
-> The availability of this feature is controlled by a feature flag.
-> For more information, see the history.
+- Feature flag `dap_session_restarts` [removed](https://gitlab.com/gitlab-org/gitlab/-/work_items/630993) in GitLab 19.8.
 
 Retry a failed or canceled session to run the flow again with the same prompt.
 
@@ -146,17 +143,12 @@ After you retry a session:
 
 ## Agent attribution on comments and work items
 
-- Offering: GitLab.com, GitLab Self-Managed
-- Status: Beta
-
 - [Introduced](https://gitlab.com/groups/gitlab-org/-/work_items/22957) in GitLab 19.7 as a
   [beta](../../../policy/development_stages_support.md#beta) feature
   [with a feature flag](../../../administration/feature_flags/_index.md) named
   `agent_presence_consolidation`. Disabled by default.
-
-> [!flag]
-> The availability of this feature is controlled by a feature flag.
-> For more information, see the history.
+- [Generally available](https://gitlab.com/gitlab-org/gitlab/-/work_items/629188) in GitLab 19.8.
+  Feature flag `agent_presence_consolidation` removed.
 
 When a session creates a work item or posts a comment, GitLab shows which agent ran the session
 and who it ran for.
@@ -173,11 +165,7 @@ For example, `Session by <agent_name> triggered by a schedule`.
 
 Anyone who can view the work item or comment can see this text.
 
-When the feature flag is on, a work item that a session creates on behalf of a user
-lists that user as its author.
-When the flag is off, work items that a session creates through the REST API list the agent's
-service account as the author.
-Turning off the flag doesn't change the author of existing work items.
+A work item that a session creates on behalf of a user lists that user as its author.
 
 ## Review and control agent actions
 

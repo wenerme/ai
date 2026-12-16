@@ -30,6 +30,84 @@ Content type: `application/json`
 
   `minItems: 0`, `maxItems: 16384`
 
+  - `AgentSessionInputSetOutcome object { outcome, type }`
+
+    Install an outcome for the current and subsequent turns, replacing any previous outcome.
+
+    - `outcome: object { input, max_iterations, model }`
+
+      An outcome is evaluated after successful root turns until its iteration limit is reached.
+
+      - `input: string or array of InputContentParam`
+
+        The evaluation criteria, optionally accompanied by reference images.
+
+        - `string`
+
+          `minLength: 0`, `maxLength: 1048576`
+
+        - `array of InputContentParam`
+
+          `minItems: 0`, `maxItems: 16384`
+
+          - `InputText object { text, type }`
+
+            Text input to the model.
+
+            - `text: string`
+
+              The text sent to the model.
+
+              `minLength: 0`, `maxLength: 1048576`
+
+            - `type: "input_text" (default: "input_text")`
+
+              The type of the object. Always `input_text`.
+
+              - `"input_text"`
+
+          - `InputImage object { image_url, type }`
+
+            Image input to the model.
+
+            - `image_url: string`
+
+              The URL of the image sent to the model.
+
+              `minLength: 0`, `maxLength: 1048576`
+
+            - `type: "input_image" (default: "input_image")`
+
+              The type of the object. Always `input_image`.
+
+              - `"input_image"`
+
+      - `max_iterations: integer`
+
+        Maximum number of evaluations, from 1 to 10.
+
+        `format: int64`, `minimum: 0`, `maximum: 4294967295`
+
+      - `model: string`
+
+        `minLength: 0`, `maxLength: 1048576`
+
+    - `type: "agent.session.input.set_outcome" (default: "agent.session.input.set_outcome")`
+
+      The type of the object. Always `agent.session.input.set_outcome`.
+
+      - `"agent.session.input.set_outcome"`
+
+  - `AgentSessionInputClearOutcome object { type }`
+
+    Stop pending evaluations and leave the writer running.
+
+    - `type: "agent.session.input.clear_outcome" (default: "agent.session.input.clear_outcome")`
+
+      The type of the object. Always `agent.session.input.clear_outcome`.
+
+      - `"agent.session.input.clear_outcome"`
+
   - `AgentSessionInputMcpApprovalRequestResult object { request_id, response, type }`
 
     Responds to a pending MCP tool-call approval request.
@@ -172,33 +250,9 @@ Content type: `application/json`
 
           Text input to the model.
 
-          - `text: string`
-
-            The text sent to the model.
-
-            `minLength: 0`, `maxLength: 1048576`
-
-          - `type: "input_text" (default: "input_text")`
-
-            The type of the object. Always `input_text`.
-
-            - `"input_text"`
-
         - `InputImage object { image_url, type }`
 
           Image input to the model.
-
-          - `image_url: string`
-
-            The URL of the image sent to the model.
-
-            `minLength: 0`, `maxLength: 1048576`
-
-          - `type: "input_image" (default: "input_image")`
-
-            The type of the object. Always `input_image`.
-
-            - `"input_image"`
 
       - `role: "user" (default: "user")`
 
@@ -290,12 +344,12 @@ curl https://api.openai.com/v1/agents/sessions/$SESSION_ID/events \
     -d '{
           "events": [
             {
-              "request_id": "request_id",
-              "response": {
-                "decision": "approve",
-                "type": "mcp_tool_call"
+              "outcome": {
+                "input": "string",
+                "max_iterations": 0,
+                "model": "model"
               },
-              "type": "agent.session.input.mcp_approval_request_result"
+              "type": "agent.session.input.set_outcome"
             }
           ]
         }'
@@ -323,9 +377,523 @@ Streams live events for an agent session. See [session events](/api/docs/guides/
 
 ### Returns
 
-- `AgentSessionEvent = AgentSessionErrorEvent or AgentSessionEnvironmentReadyEvent or AgentSessionEnvironmentSuspendedEvent or 32 more`
+- `AgentSessionEvent = AgentSessionOutcomeSet { event_id, outcome_id, session_id, 2 more }  or AgentSessionOutcomeCleared { event_id, outcome_id, session_id, 2 more }  or AgentSessionOutcomeEvaluationStarted { evaluation, event_id, session_id, 3 more }  or 40 more`
 
   An event emitted by a Managed Agents session.
+
+  - `AgentSessionOutcomeSet object { event_id, outcome_id, session_id, 2 more }`
+
+    The outcome is available for evaluation lookups, even before the first turn.
+
+    - `event_id: string`
+
+      `minLength: 0`
+
+    - `outcome_id: string`
+
+      `minLength: 0`
+
+    - `session_id: string`
+
+      `minLength: 0`
+
+    - `type: "agent.session.outcome.set" (default: "agent.session.outcome.set")`
+
+      The type of the object. Always `agent.session.outcome.set`.
+
+      - `"agent.session.outcome.set"`
+
+    - `obfuscation: optional string`
+
+      Random alphanumeric padding. Present when stream obfuscation is enabled.
+
+      `minLength: 0`
+
+  - `AgentSessionOutcomeCleared object { event_id, outcome_id, session_id, 2 more }`
+
+    The outcome removed by a clear_outcome command.
+
+    - `event_id: string`
+
+      `minLength: 0`
+
+    - `outcome_id: string`
+
+      `minLength: 0`
+
+    - `session_id: string`
+
+      `minLength: 0`
+
+    - `type: "agent.session.outcome.cleared" (default: "agent.session.outcome.cleared")`
+
+      The type of the object. Always `agent.session.outcome.cleared`.
+
+      - `"agent.session.outcome.cleared"`
+
+    - `obfuscation: optional string`
+
+      Random alphanumeric padding. Present when stream obfuscation is enabled.
+
+      `minLength: 0`
+
+  - `AgentSessionOutcomeEvaluationStarted object { evaluation, event_id, session_id, 3 more }`
+
+    - `evaluation: object { id, error, feedback, 7 more }`
+
+      - `id: string`
+
+        `minLength: 0`
+
+      - `error: object { code, message }  or null`
+
+        - `code: string`
+
+          `minLength: 0`
+
+        - `message: string`
+
+          `minLength: 0`
+
+      - `feedback: string or null`
+
+        `minLength: 0`
+
+      - `iteration: integer`
+
+        `format: int64`, `minimum: 0`, `maximum: 4294967295`
+
+      - `outcome_id: string`
+
+        `minLength: 0`
+
+      - `session_id: string`
+
+        `minLength: 0`
+
+      - `status: "queued" or "in_progress" or "completed" or 2 more`
+
+        - `"queued"`
+
+        - `"in_progress"`
+
+        - `"completed"`
+
+        - `"interrupted"`
+
+        - `"failed"`
+
+      - `turn_id: string`
+
+        `minLength: 0`
+
+      - `usage: TokenUsage or null`
+
+        Tokens used by this evaluation alone, or null when unavailable.
+
+        - `input_tokens: integer`
+
+          The number of input tokens used by the agent.
+
+          `format: int64`
+
+        - `input_tokens_details: object { cached_tokens }`
+
+          A breakdown of the agent's input token usage.
+
+          - `cached_tokens: integer`
+
+            The number of input tokens retrieved from the prompt cache.
+
+            `format: int64`
+
+        - `output_tokens: integer`
+
+          The number of output tokens generated by the agent.
+
+          `format: int64`
+
+        - `output_tokens_details: object { reasoning_tokens }`
+
+          A breakdown of the agent's output token usage.
+
+          - `reasoning_tokens: integer`
+
+            The number of output tokens used for reasoning.
+
+            `format: int64`
+
+        - `total_tokens: integer`
+
+          The total number of input and output tokens used by the agent.
+
+          `format: int64`
+
+      - `verdict: "pass" or "needs_revision" or null`
+
+        - `"pass"`
+
+        - `"needs_revision"`
+
+    - `event_id: string`
+
+      `minLength: 0`
+
+    - `session_id: string`
+
+      `minLength: 0`
+
+    - `turn_id: string`
+
+      `minLength: 0`
+
+    - `type: "agent.session.outcome.evaluation.started" (default: "agent.session.outcome.evaluation.started")`
+
+      The type of the object. Always `agent.session.outcome.evaluation.started`.
+
+      - `"agent.session.outcome.evaluation.started"`
+
+    - `obfuscation: optional string`
+
+      Random alphanumeric padding. Present when stream obfuscation is enabled.
+
+      `minLength: 0`
+
+  - `AgentSessionOutcomeEvaluationHeartbeat object { evaluation, event_id, session_id, 3 more }`
+
+    - `evaluation: object { id, error, feedback, 7 more }`
+
+      - `id: string`
+
+        `minLength: 0`
+
+      - `error: object { code, message }  or null`
+
+        - `code: string`
+
+          `minLength: 0`
+
+        - `message: string`
+
+          `minLength: 0`
+
+      - `feedback: string or null`
+
+        `minLength: 0`
+
+      - `iteration: integer`
+
+        `format: int64`, `minimum: 0`, `maximum: 4294967295`
+
+      - `outcome_id: string`
+
+        `minLength: 0`
+
+      - `session_id: string`
+
+        `minLength: 0`
+
+      - `status: "queued" or "in_progress" or "completed" or 2 more`
+
+        - `"queued"`
+
+        - `"in_progress"`
+
+        - `"completed"`
+
+        - `"interrupted"`
+
+        - `"failed"`
+
+      - `turn_id: string`
+
+        `minLength: 0`
+
+      - `usage: TokenUsage or null`
+
+        Tokens used by this evaluation alone, or null when unavailable.
+
+      - `verdict: "pass" or "needs_revision" or null`
+
+        - `"pass"`
+
+        - `"needs_revision"`
+
+    - `event_id: string`
+
+      `minLength: 0`
+
+    - `session_id: string`
+
+      `minLength: 0`
+
+    - `turn_id: string`
+
+      `minLength: 0`
+
+    - `type: "agent.session.outcome.evaluation.heartbeat" (default: "agent.session.outcome.evaluation.heartbeat")`
+
+      The type of the object. Always `agent.session.outcome.evaluation.heartbeat`.
+
+      - `"agent.session.outcome.evaluation.heartbeat"`
+
+    - `obfuscation: optional string`
+
+      Random alphanumeric padding. Present when stream obfuscation is enabled.
+
+      `minLength: 0`
+
+  - `AgentSessionOutcomeEvaluationCompleted object { evaluation, event_id, session_id, 3 more }`
+
+    - `evaluation: object { id, error, feedback, 7 more }`
+
+      - `id: string`
+
+        `minLength: 0`
+
+      - `error: object { code, message }  or null`
+
+        - `code: string`
+
+          `minLength: 0`
+
+        - `message: string`
+
+          `minLength: 0`
+
+      - `feedback: string or null`
+
+        `minLength: 0`
+
+      - `iteration: integer`
+
+        `format: int64`, `minimum: 0`, `maximum: 4294967295`
+
+      - `outcome_id: string`
+
+        `minLength: 0`
+
+      - `session_id: string`
+
+        `minLength: 0`
+
+      - `status: "queued" or "in_progress" or "completed" or 2 more`
+
+        - `"queued"`
+
+        - `"in_progress"`
+
+        - `"completed"`
+
+        - `"interrupted"`
+
+        - `"failed"`
+
+      - `turn_id: string`
+
+        `minLength: 0`
+
+      - `usage: TokenUsage or null`
+
+        Tokens used by this evaluation alone, or null when unavailable.
+
+      - `verdict: "pass" or "needs_revision" or null`
+
+        - `"pass"`
+
+        - `"needs_revision"`
+
+    - `event_id: string`
+
+      `minLength: 0`
+
+    - `session_id: string`
+
+      `minLength: 0`
+
+    - `turn_id: string`
+
+      `minLength: 0`
+
+    - `type: "agent.session.outcome.evaluation.completed" (default: "agent.session.outcome.evaluation.completed")`
+
+      The type of the object. Always `agent.session.outcome.evaluation.completed`.
+
+      - `"agent.session.outcome.evaluation.completed"`
+
+    - `obfuscation: optional string`
+
+      Random alphanumeric padding. Present when stream obfuscation is enabled.
+
+      `minLength: 0`
+
+  - `AgentSessionOutcomeEvaluationFailed object { evaluation, event_id, session_id, 3 more }`
+
+    - `evaluation: object { id, error, feedback, 7 more }`
+
+      - `id: string`
+
+        `minLength: 0`
+
+      - `error: object { code, message }  or null`
+
+        - `code: string`
+
+          `minLength: 0`
+
+        - `message: string`
+
+          `minLength: 0`
+
+      - `feedback: string or null`
+
+        `minLength: 0`
+
+      - `iteration: integer`
+
+        `format: int64`, `minimum: 0`, `maximum: 4294967295`
+
+      - `outcome_id: string`
+
+        `minLength: 0`
+
+      - `session_id: string`
+
+        `minLength: 0`
+
+      - `status: "queued" or "in_progress" or "completed" or 2 more`
+
+        - `"queued"`
+
+        - `"in_progress"`
+
+        - `"completed"`
+
+        - `"interrupted"`
+
+        - `"failed"`
+
+      - `turn_id: string`
+
+        `minLength: 0`
+
+      - `usage: TokenUsage or null`
+
+        Tokens used by this evaluation alone, or null when unavailable.
+
+      - `verdict: "pass" or "needs_revision" or null`
+
+        - `"pass"`
+
+        - `"needs_revision"`
+
+    - `event_id: string`
+
+      `minLength: 0`
+
+    - `session_id: string`
+
+      `minLength: 0`
+
+    - `turn_id: string`
+
+      `minLength: 0`
+
+    - `type: "agent.session.outcome.evaluation.failed" (default: "agent.session.outcome.evaluation.failed")`
+
+      The type of the object. Always `agent.session.outcome.evaluation.failed`.
+
+      - `"agent.session.outcome.evaluation.failed"`
+
+    - `obfuscation: optional string`
+
+      Random alphanumeric padding. Present when stream obfuscation is enabled.
+
+      `minLength: 0`
+
+  - `AgentSessionOutcomeEvaluationInterrupted object { evaluation, event_id, session_id, 3 more }`
+
+    - `evaluation: object { id, error, feedback, 7 more }`
+
+      - `id: string`
+
+        `minLength: 0`
+
+      - `error: object { code, message }  or null`
+
+        - `code: string`
+
+          `minLength: 0`
+
+        - `message: string`
+
+          `minLength: 0`
+
+      - `feedback: string or null`
+
+        `minLength: 0`
+
+      - `iteration: integer`
+
+        `format: int64`, `minimum: 0`, `maximum: 4294967295`
+
+      - `outcome_id: string`
+
+        `minLength: 0`
+
+      - `session_id: string`
+
+        `minLength: 0`
+
+      - `status: "queued" or "in_progress" or "completed" or 2 more`
+
+        - `"queued"`
+
+        - `"in_progress"`
+
+        - `"completed"`
+
+        - `"interrupted"`
+
+        - `"failed"`
+
+      - `turn_id: string`
+
+        `minLength: 0`
+
+      - `usage: TokenUsage or null`
+
+        Tokens used by this evaluation alone, or null when unavailable.
+
+      - `verdict: "pass" or "needs_revision" or null`
+
+        - `"pass"`
+
+        - `"needs_revision"`
+
+    - `event_id: string`
+
+      `minLength: 0`
+
+    - `session_id: string`
+
+      `minLength: 0`
+
+    - `turn_id: string`
+
+      `minLength: 0`
+
+    - `type: "agent.session.outcome.evaluation.interrupted" (default: "agent.session.outcome.evaluation.interrupted")`
+
+      The type of the object. Always `agent.session.outcome.evaluation.interrupted`.
+
+      - `"agent.session.outcome.evaluation.interrupted"`
+
+    - `obfuscation: optional string`
+
+      Random alphanumeric padding. Present when stream obfuscation is enabled.
+
+      `minLength: 0`
 
   - `AgentSessionErrorEvent object { error, event_id, session_id, 2 more }`
 
@@ -376,6 +944,56 @@ Streams live events for an agent session. See [session events](/api/docs/guides/
       The type of the object. Always `error`.
 
       - `"error"`
+
+    - `obfuscation: optional string`
+
+      Random alphanumeric padding. Present when stream obfuscation is enabled.
+
+      `minLength: 0`
+
+  - `AgentSessionBudgetConsumedPercentageEvent object { event_id, session_id, spend_control, 3 more }`
+
+    Emitted when recorded spend crosses an OpenAI-defined percentage of the session limit. A jump across several thresholds emits only the highest newly crossed threshold.
+
+    - `event_id: string`
+
+      The unique event ID. Retries of this crossing retain the same ID.
+
+      `minLength: 0`
+
+    - `session_id: string`
+
+      The session whose spending crossed the threshold.
+
+      `minLength: 0`
+
+    - `spend_control: object { currency, limit }`
+
+      The limit used for this crossing, unaffected by later budget edits.
+
+      - `currency: "usd" (default: "usd")`
+
+        The currency of the limit, always USD.
+
+        - `"usd"`
+
+      - `limit: integer`
+
+        The positive limit in USD cents at the time of this event.
+
+        `format: int64`, `minimum: 1`, `maximum: 4503599627370495`
+
+    - `threshold_percentage: integer`
+
+      The highest newly crossed integer percentage. Additional values may be enabled.
+
+      `format: int64`, `minimum: 1`, `maximum: 100`
+
+    - `type: "agent.session.budget_consumed_percentage" (default: "agent.session.budget_consumed_percentage")`
+
+      The type of the object. Always `agent.session.budget_consumed_percentage`.
+
+      - `"agent.session.budget_consumed_percentage"`
 
     - `obfuscation: optional string`
 
@@ -1707,44 +2325,6 @@ Streams live events for an agent session. See [session events](/api/docs/guides/
 
         Best-effort token usage for the session, including its subagents, or null if unknown. Recorded usage may change.
 
-        - `input_tokens: integer`
-
-          The number of input tokens used by the agent.
-
-          `format: int64`
-
-        - `input_tokens_details: object { cached_tokens }`
-
-          A breakdown of the agent's input token usage.
-
-          - `cached_tokens: integer`
-
-            The number of input tokens retrieved from the prompt cache.
-
-            `format: int64`
-
-        - `output_tokens: integer`
-
-          The number of output tokens generated by the agent.
-
-          `format: int64`
-
-        - `output_tokens_details: object { reasoning_tokens }`
-
-          A breakdown of the agent's output token usage.
-
-          - `reasoning_tokens: integer`
-
-            The number of output tokens used for reasoning.
-
-            `format: int64`
-
-        - `total_tokens: integer`
-
-          The total number of input and output tokens used by the agent.
-
-          `format: int64`
-
       - `vault_ids: array of string`
 
         The IDs of vaults made available to the session.
@@ -1781,6 +2361,70 @@ Streams live events for an agent session. See [session events](/api/docs/guides/
 
           `format: int64`, `minimum: 1`, `maximum: 43200`
 
+      - `outcome: optional object { id, input, max_iterations, 2 more }  or null`
+
+        The outcome configured by input events, if any.
+
+        - `id: string`
+
+          `minLength: 0`
+
+        - `input: string or array of InputContent`
+
+          The evaluation criteria, optionally accompanied by reference images.
+
+          - `string`
+
+            `minLength: 0`
+
+          - `array of InputContent`
+
+            `minItems: 0`, `maxItems: 2000`
+
+            - `InputText object { text, type }`
+
+              Text input recorded in a session item.
+
+              - `text: string`
+
+                The text supplied to the agent.
+
+                `minLength: 0`
+
+              - `type: "input_text" (default: "input_text")`
+
+                The type of the object. Always `input_text`.
+
+                - `"input_text"`
+
+            - `InputImage object { image_url, type }`
+
+              Image input recorded in a session item.
+
+              - `image_url: string`
+
+                The URL of the image supplied to the agent, which may be a base64-encoded data URL.
+
+                `minLength: 0`
+
+              - `type: "input_image" (default: "input_image")`
+
+                The type of the object. Always `input_image`.
+
+                - `"input_image"`
+
+        - `max_iterations: integer`
+
+          `format: int64`, `minimum: 0`, `maximum: 4294967295`
+
+        - `model: string`
+
+          `minLength: 0`
+
+        - `remaining_iterations: integer`
+
+          `format: int64`, `minimum: 0`, `maximum: 4294967295`
+
       - `prompt_cache_options: optional object { ttl }  or null`
 
         Default prompt cache lifetime for turns in this session, when configured.
@@ -1793,7 +2437,7 @@ Streams live events for an agent session. See [session events](/api/docs/guides/
 
       - `review: optional "none" or "auto_review"`
 
-        Review applied to eligible actions in this session. Omitted when review is none and automatic review is not enabled. Omission means none.
+        Review applied to eligible actions in this session. Omission means none.
 
         - `"none"`
 
@@ -2487,33 +3131,9 @@ Streams live events for an agent session. See [session events](/api/docs/guides/
 
               Text input recorded in a session item.
 
-              - `text: string`
-
-                The text supplied to the agent.
-
-                `minLength: 0`
-
-              - `type: "input_text" (default: "input_text")`
-
-                The type of the object. Always `input_text`.
-
-                - `"input_text"`
-
             - `InputImage object { image_url, type }`
 
               Image input recorded in a session item.
-
-              - `image_url: string`
-
-                The URL of the image supplied to the agent, which may be a base64-encoded data URL.
-
-                `minLength: 0`
-
-              - `type: "input_image" (default: "input_image")`
-
-                The type of the object. Always `input_image`.
-
-                - `"input_image"`
 
         - `status: AgentFunctionCallStatus`
 

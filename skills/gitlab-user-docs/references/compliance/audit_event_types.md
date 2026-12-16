@@ -697,6 +697,7 @@ Audit event types belong to the following product categories.
 | [`group_transferred_to_organization`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/244346) | A top-level group is transferred to a different organization | Yes | GitLab [19.3](https://gitlab.com/gitlab-org/gitlab/-/work_items/596669) | Group |
 | [`organization_hard_deleted`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/238553) | An organization is hard-deleted (the database record is destroyed) | Yes | GitLab [19.1](https://gitlab.com/gitlab-org/gitlab/-/work_items/594310) | Instance |
 | [`organization_soft_deleted`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/235915) | An organization is soft-deleted | Yes | GitLab [19.1](https://gitlab.com/gitlab-org/gitlab/-/work_items/594308) | Instance |
+| [`organization_user_removed`](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/281454) | A user is removed from an organization | Yes | GitLab [19.7](https://gitlab.com/gitlab-org/gitlab/-/work_items/629292) | Instance |
 
 ### Package registry
 

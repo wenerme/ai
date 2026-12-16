@@ -21,7 +21,7 @@ image: https://developers.cloudflare.com/r2/platform/limits/og.png?v=9931fea88af
 | --- | --- |
 | Data storage per bucket | Unlimited |
 | Number of objects per bucket | Unlimited |
-| Maximum number of buckets per account | Unlimited, with a default limit of 100,000. Each bucket above 100,000 costs [$0.10 per month](https://developers.cloudflare.com/r2/pricing/#r2-pricing). |
+| Maximum number of buckets per account | 1,000,000 by default. The first 100,000 buckets are included. Each additional bucket costs [$0.10 per month](https://developers.cloudflare.com/r2/pricing/#r2-pricing). |
 | Maximum rate of bucket management operations per bucket <sup>[1](#user-content-fn-1)</sup> | 50 per second |
 | Number of custom domains per bucket | 100 |
 | Object key length | 1,024 bytes |
@@ -34,9 +34,13 @@ image: https://developers.cloudflare.com/r2/platform/limits/og.png?v=9931fea88af
 
 Limits specified in MiB (mebibyte), GiB (gibibyte), or TiB (tebibyte) are storage units of measurement based on base-2. 1 GiB (gibibyte) is equivalent to 2<sup>30</sup> bytes (or 1024<sup>3</sup> bytes). This is distinct from 1 GB (gigabyte), which is 10<sup>9</sup> bytes (or 1000<sup>3</sup> bytes).
 
-Need a higher limit?
+Request a limit increase
 
-To request an adjustment to a limit, complete the [Limit Increase Request Form ↗︎](https://forms.gle/eX6pXvit1wBv77Yw5). If the limit can be increased, Cloudflare will contact you with next steps.
+Open [Limits in the Cloudflare dashboard ↗︎](https://dash.cloudflare.com/?to=/:account/limits-usage). To find it from your account, go to **Settings** > **Limits** under **Manage account**.
+
+Select **Request increase**, then choose the product and limit. If the product is listed but the limit is missing, select **Other** and describe the limit.
+
+If Cloudflare can increase the limit, we will contact you with next steps.
 
 ## Rate limiting on managed public buckets through `r2.dev`
 
@@ -71,7 +75,11 @@ You can break down bandwidth usage by:
 - Upload or download
 - Request location
 
-If your workload requires more upload or download bandwidth than your current limit, contact the [Cloudflare Sales team ↗︎](https://www.cloudflare.com/plans/enterprise/contact/) or your account team. High-bandwidth options include reserved bandwidth through dedicated network links and a higher R2 bandwidth limit. For more information, refer to [R2 pricing](https://developers.cloudflare.com/r2/pricing/#bandwidth).
+### Request a bandwidth increase
+
+To request a higher bandwidth limit on Cloudflare's shared network, open [Limits in the Cloudflare dashboard ↗︎](https://dash.cloudflare.com/?to=/:account/limits-usage). Select **Request increase**, choose **R2**, then select **Upload bandwidth per account** or **Download bandwidth per account**.
+
+For [reserved bandwidth](https://developers.cloudflare.com/r2/pricing/#bandwidth) on dedicated network links, contact the [Cloudflare Sales team ↗︎](https://www.cloudflare.com/plans/enterprise/contact/) or your account team.
 
 ## Footnotes
 
@@ -90,5 +98,5 @@ YesNo
 [![](https://developers.cloudflare.com/_astro/logo.te5VL_aD.svg)Docs](https://developers.cloudflare.com/)
 
 ```json
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/r2/platform/limits/#page","headline":"Limits","description":"Account, bucket, and object limits for Cloudflare R2 storage.","url":"https://developers.cloudflare.com/r2/platform/limits/","inLanguage":"en","image":"https://developers.cloudflare.com/r2/platform/limits/og.png?v=9931fea88af8d800","dateModified":"2026-12-08","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://developers.cloudflare.com/r2/platform/limits/#page","headline":"Limits","description":"Account, bucket, and object limits for Cloudflare R2 storage.","url":"https://developers.cloudflare.com/r2/platform/limits/","inLanguage":"en","image":"https://developers.cloudflare.com/r2/platform/limits/og.png?v=9931fea88af8d800","dateModified":"2026-12-15","publisher":{"@type":"Organization","name":"Cloudflare","description":"One platform for your apps, agents, and workforce. Build, secure, and scale without managing infrastructure","url":"https://www.cloudflare.com/","sameAs":["https://github.com/cloudflare","https://www.linkedin.com/company/cloudflare","https://x.com/cloudflare"],"logo":{"@type":"ImageObject","url":"https://developers.cloudflare.com/logo.svg"},"address":{"@type":"PostalAddress","streetAddress":"101 Townsend St","addressLocality":"San Francisco","addressRegion":"CA","postalCode":"94107","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"Customer Support","url":"https://support.cloudflare.com/","availableLanguage":["English"]},{"@type":"ContactPoint","contactType":"Sales","url":"https://www.cloudflare.com/contact/","availableLanguage":["English"]}]},"isPartOf":{"@type":"WebSite","@id":"https://developers.cloudflare.com/#website","name":"Cloudflare Docs","url":"https://developers.cloudflare.com/"}}
 ```

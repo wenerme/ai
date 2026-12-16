@@ -175,6 +175,7 @@ The messages endpoint returns the session’s transcript, reconstructed from the
 * Tool definitions and MCP server configuration are not part of the transcript.
 * Images, PDFs, and other binary or structured blocks are not returned. Each appears as a `text` block reading `[<block type> content not shown]` (for example, `[image content not shown]`) with `truncated` set to `true`. Non-text items inside a tool result, such as [web search](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool) results or the output of the [code execution tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool), are replaced by one `[N non-text item(s) not shown]` entry, and the tool result block’s `truncated` is `true`. The matching tool call, with the search query or the code in its `input`, is still returned.
 * Citation metadata on `text` blocks, such as the source citations on an answer that draws on web search results, is omitted. The text itself is returned, and the block carries `truncated` set to `true`.
+* [Connector text kept in a file](https://platform.claude.com/docs/en/manage-claude/compliance-sessions#connector-text-in-files) is not returned with the connector call. The call’s `input` shows only a reference to the file, and a saved result shows only the file’s path and a short preview.
 
 Project instruction files such as `CLAUDE.md` appear as ordinary user-role content. Skill content appears when the client sends it as message content and is not distinguished from other user text. For a coverage summary, see the [Compliance API FAQ](https://platform.claude.com/docs/en/manage-claude/compliance-faq#data-coverage-and-retention); for a table comparing local sessions with remote sessions and OpenTelemetry logging, see [Endpoint families and coverage](https://platform.claude.com/docs/en/manage-claude/compliance-sessions#endpoint-families-and-coverage).
 
@@ -548,6 +549,19 @@ Each message carries a `role` (`user` or `assistant`) and a `content` array of `
 Two parameters cap how many bytes of each tool block are returned: `tool_use_input_max_bytes` and `tool_result_max_bytes`, both defaulting to 10,000 bytes. Pass `-1` for the server maximum (about 1 MiB for each string); `0` returns [400 Bad Request](https://platform.claude.com/docs/en/manage-claude/compliance-errors#400-bad-request). A block cut off by either cap carries `"truncated": true`, and a truncated `tool_use` input is not valid JSON, so parse tool inputs only from untruncated blocks (or raise the cap and refetch).
 
 The messages endpoint returns [404 Not Found](https://platform.claude.com/docs/en/manage-claude/compliance-errors#404-not-found) for `pending` sessions, sessions that do not exist or have been deleted, and sessions in organizations your key cannot read.
+
+### Connector text kept in a file
+
+In some organizations, Claude can pass connector text through a file instead of writing it in the conversation. When it does, the `tool_result` block normally ends with extra `text` entries that hold the text, so scan both tool inputs and tool results.
+
+* **Text sent to a connector:** The `tool_use` block’s `input` holds `sha256:<hash>:<path>` in place of a long text argument. The result ends with one entry for each such reference: the line `[Text from file sha256:<hash>:<path>]`, then the text. The entry can be missing, for example when the call was denied or the user stopped Claude while it was running. It can also be missing when the text was edited before it was sent or the session ran on a self-hosted runner pool. File uploads and attachments use the same kind of reference but get no entry.
+* **Connector result saved to a file:** The result holds the file’s path and a short preview. It ends with one or more entries, each with the line `[Text from file <path>]` and then saved text. These entries can be missing, for example when the result was too long to show in the conversation.
+
+Each entry is truncated to 10,000 bytes by default. To get more, pass `tool_result_max_bytes=-1`. For [chat messages](https://platform.claude.com/docs/en/api/compliance/apps/chats/messages/list), the default is 10,000 characters, and the parameter is `tool_result_max_chars`.
+
+A tool can return text that looks like an entry. To confirm sent text, take an untruncated entry and compare the SHA-256 hash of the UTF-8 text after its first line with the hash in `input`. Saved text has no hash to check.
+
+Local session transcripts do not include these entries.
 
 ### What remote session transcripts leave out
 

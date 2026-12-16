@@ -5,7 +5,7 @@ description: Zero Data Retention (ZDR) for eligible organizations that use Claud
 ---
 
 <Warning>
-  Enterprise Frontier Safeguards is in beta. It’s available under your agreement with Anthropic, such as the Internal use only terms, [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms) and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms). Settings and behavior can change during the beta.
+  Enterprise Frontier Safeguards is in beta. It’s available under your agreement with Anthropic, such as the Internal use only terms, the [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms), and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms).
 </Warning>
 
 Enterprise Frontier Safeguards (EFS) is [Zero Data Retention (ZDR)](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention) for eligible organizations that use [Claude’s most capable models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements), such as Claude Fable 5.1. Anthropic doesn’t retain your prompts and responses. Sealed Safety Data is written to storage that you own. EFS requires your own bucket. A workspace on [Anthropic-managed storage](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/faq#glossary) isn’t on EFS, because Anthropic stores encrypted copies of that workspace’s prompts and responses.
@@ -48,7 +48,7 @@ Use EFS when you want Claude’s most capable models but need to keep your Seale
 
 Anthropic doesn’t charge for EFS, and EFS doesn’t change model behavior, API pricing, or rate limits. Your cloud provider bills you for that storage as usual, including reads, writes, and data egress.
 
-EFS covers requests to the Messages API in a workspace configured for EFS regardless of model. It does not cover data that is stored by Claude Platform features for their own use, even within a Messages API request, such as code execution containers, Files API uploads, Batch API results, and Claude Managed Agents sessions. See [Data and retention](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/faq#data-and-retention) in the FAQ.
+EFS covers requests to the Messages API in a workspace configured for EFS regardless of model. It does not cover data that Claude Platform features store for their own use, even within a Messages API request. Examples are code execution containers, Files API uploads, Batch API results, and Claude Managed Agents sessions. See [Data and retention](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/faq#data-and-retention) in the FAQ.
 
 <Warning>
   EFS is not a [HIPAA-eligible service](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#hipaa-readiness) and is not covered under your Business Associate Agreement (BAA). Do not send protected health information (PHI) to a workspace that uses EFS.
@@ -57,6 +57,8 @@ EFS covers requests to the Messages API in a workspace configured for EFS regard
 ## Get access
 
 If your company has a Business Associate Agreement (BAA) with Anthropic, EFS is not currently available for your organization.
+
+On Claude Platform, accepting the terms gives access to EFS only to organizations that [don’t process protected health information (PHI)](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#phi).
 
 To get EFS, follow these steps:
 
@@ -70,11 +72,11 @@ On Amazon Bedrock, you get access through AWS. See [Enterprise Frontier Safeguar
 
 Once EFS takes effect for a workspace, it applies to every request to every model in that workspace, including models that don’t require data retention.
 
-To use EFS for only some traffic, use separate workspaces. The [API key](https://platform.claude.com/docs/en/manage-claude/workspaces#api-keys-and-resource-scoping) or workspace ID that you send determines which card a request uses. A new workspace leaves your existing workspaces and their API keys as they are.
+To use EFS for only some traffic, use separate workspaces. The [Developer API key](https://platform.claude.com/docs/en/manage-claude/workspaces#api-keys-and-resource-scoping) or workspace ID that you send determines which workspace a request uses. A new workspace leaves your existing workspaces and their Developer API keys as they are.
 
 ## Enterprise Data Controls
 
-On Claude Platform, accepting the [EFS and Enterprise Data Controls terms](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#get-access) gives you both. With Enterprise Data Controls, you can [use a customer-managed key](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/customer-managed-keys) or [turn off Anthropic Human Review](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#turn-off-anthropic-human-review) on Anthropic-managed storage. With either one, [Access Transparency](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#check-access-transparency) is on for your organization.
+On Claude Platform, accepting the [EFS and Enterprise Data Controls terms](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#get-access) gives you both. With Enterprise Data Controls, you can [use a customer-managed key](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/customer-managed-keys) or [turn off Anthropic Human Review](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#turn-off-anthropic-human-review) on Anthropic-managed storage. Either one can turn on [Access Transparency](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#check-access-transparency).
 
 ## See also
 
@@ -89,6 +91,10 @@ On Claude Platform, accepting the [EFS and Enterprise Data Controls terms](https
 
   <Card title="Use a customer-managed key" icon="lock" href="https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/customer-managed-keys">
     Encrypt your data using a key you hold in your own key management service, with EFS or with Anthropic-managed storage.
+  </Card>
+
+  <Card title="Use the Cyber Verification Program" icon="shield" href="https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/cyber-verification-program">
+    Find where the program works with EFS, and what it needs.
   </Card>
 </CardGroup>
 

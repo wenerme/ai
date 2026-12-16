@@ -117,6 +117,10 @@ rather than before replication:
 - Replacements for features that GitLab Dedicated does not support.
   Start the move from LDAP early if it applies to you.
 
+Optionally, test sign-in on each tenant before replication to that tenant starts.
+Until then, the tenant uses the identity provider configured for it in Switchboard.
+For more information, see [instance authentication](../configure_instance/authentication/_index.md#instance-authentication).
+
 This phase usually takes the longest, and its duration depends far more on your environment than on your
 data volume.
 
@@ -131,6 +135,21 @@ Your source instance continues to serve users throughout.
 No downtime occurs during replication.
 You monitor progress from your GitLab Self-Managed instance in the Geo sites section of the Admin area.
 For more information, see [Geo](../../geo/_index.md).
+
+From the start of replication until its cutover, each GitLab Dedicated tenant is a Geo secondary site
+of your source instance.
+During this time:
+
+- The tenant proxies most requests to your source instance, including sign-in and any changes.
+- Sign-in uses the identity provider configuration of your source instance,
+  not the one configured for the tenant.
+  Depending on the sign-in method and the callback URLs your identity provider accepts,
+  a user who signs in to the tenant might be returned to your source instance,
+  or sign-in might fail.
+
+You test sign-in and your integrations on the pre-production tenant during the testing period.
+For more information, see [Geo proxying for secondary sites](../../geo/secondary_proxy/_index.md)
+and [Geo with single sign-on (SSO)](../../geo/replication/single_sign_on.md).
 
 Replication starts with conservative concurrency limits.
 On the secondary site entry in your Admin area, use the tuning settings to

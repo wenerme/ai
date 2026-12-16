@@ -111,6 +111,8 @@ The error message lists the non-eligible features detected in the request; remov
 
 There are two ways to set up HIPAA-ready API access. Eligible organizations can enable it directly in the Claude Console with Anthropic’s standard BAA; organizations that require a negotiated BAA should work with their account team.
 
+An organization can’t turn on HIPAA readiness either way if Anthropic has a [record that it doesn’t process PHI](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#phi). Anthropic adds the record when your company makes that confirmation to get EFS for the organization.
+
 #### Enable in the Console (standard BAA)
 
 The self-serve HIPAA configuration isn’t available to an organization with a ZDR arrangement. For how the BAA applies to an organization with ZDR, see the [HIPAA Implementation Guide](https://trust.anthropic.com/resources).
@@ -137,10 +139,11 @@ For more requirements on cloud platforms, see [HIPAA readiness on Claude Models 
 
 #### Get help enabling in the Console
 
-If you’re an organization admin, whom to contact depends on the **HIPAA compliance** card:
+If you’re an organization admin, what to do depends on the **HIPAA compliance** card:
 
 * If the **Enable** button is disabled, contact [Anthropic support](https://support.claude.com) or your account team.
-* If you can’t see the card, contact the [Anthropic sales team](https://claude.com/contact-sales). Anthropic executes the BAA and enables HIPAA readiness for your organization.
+* If your company confirmed that the organization doesn’t process PHI, the Claude Console hides the card. Use a separate organization for workloads that process PHI.
+* If you can’t see the card for another reason, contact the [Anthropic sales team](https://claude.com/contact-sales). Anthropic executes the BAA and enables HIPAA readiness for your organization.
 
 #### Contact sales (custom BAA)
 
@@ -172,7 +175,7 @@ The 30-day data retention requirement applies wherever Covered Models are offere
 
 ### Enable 30-day retention for a workspace
 
-Organizations with a Legacy ZDR arrangement can make these models available in a specific workspace by enabling 30-day retention for that workspace only. Other workspaces in the organization keep Legacy ZDR. The Default Workspace always follows the organization’s setting, so use another workspace.
+Organizations with a Legacy ZDR arrangement can use [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements) in a workspace by enabling 30-day retention for that workspace. The setting covers the workspace’s requests to every model, not only to Covered Models. Other workspaces in the organization keep Legacy ZDR.
 
 <Steps>
   <Step title="Open the workspace’s data retention settings">
@@ -180,13 +183,23 @@ Organizations with a Legacy ZDR arrangement can make these models available in a
   </Step>
 
   <Step title="Turn on 30-day data retention">
+    <Warning>
+      In the default workspace, 30-day retention can also cover [requests from people who didn’t choose a workspace](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#retention-in-the-default-workspace).
+    </Warning>
+
     Select **Standard data retention** (30-day retention) and click **Save**. A confirmation dialog box then asks you to review and accept the terms that apply to data retention for the workspace. Data retention turns on for the workspace only after you accept them.
   </Step>
 
   <Step title="Verify">
-    Requests to Covered Models from this workspace now succeed. Workspaces without an override continue to follow the organization default.
+    Reload the page and confirm that the workspace has **Standard data retention** selected. Requests to Covered Models from this workspace then succeed.
   </Step>
 </Steps>
+
+#### Retention in the default workspace
+
+Some apps allow people to sign in with a Claude Console account without choosing a workspace. Their requests then fall back to the [default workspace](https://platform.claude.com/docs/en/manage-claude/workspaces#how-workspaces-work). If you enable 30-day retention there, it covers those requests too. To avoid retaining those requests, enable 30-day retention for a different workspace instead.
+
+If the Claude Console says that the default workspace’s retention is managed at the organization level, use a different workspace.
 
 ## Feature eligibility
 

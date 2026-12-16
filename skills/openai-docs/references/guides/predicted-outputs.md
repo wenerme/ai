@@ -4,11 +4,16 @@
 
 **Predicted Outputs** enable you to speed up API responses from [Chat Completions](https://developers.openai.com/api/reference/resources/chat) when many of the output tokens are known ahead of time. This is most common when you are regenerating a text or code file with minor modifications. You can provide your prediction using the [`prediction` request parameter in Chat Completions](https://developers.openai.com/api/reference/resources/chat#chat-create-prediction).
 
-Predicted Outputs are available today using the latest `gpt-4o`, `gpt-4o-mini`, `gpt-4.1`, `gpt-4.1-mini`, and `gpt-4.1-nano` models. Read on to learn how to use Predicted Outputs to reduce latency in your applications.
+Predicted Outputs require a model that supports `prediction`. The remaining
+  supported models (`gpt-4o`, `gpt-4o-mini`, `gpt-4.1`, and `gpt-4.1-mini`) are
+  [deprecated](https://developers.openai.com/api/docs/deprecations.md#2026-10-14-gpt-4-series-model-deprecations)
+  and shut down on January 14, 2027. The examples below are for existing
+  integrations. For new applications, see [Latency
+  optimization](https://developers.openai.com/api/docs/guides/latency-optimization.md).
 
 ## Code refactoring example
 
-Predicted Outputs are particularly useful for regenerating text documents and code files with small modifications. Let's say you want the [GPT-4o model](https://developers.openai.com/api/docs/models#gpt-4o) to refactor a piece of JavaScript or Java code, and convert the `username` property of the `User` class to be `email` instead:
+Predicted Outputs are particularly useful for regenerating text documents and code files with small modifications. Let's say you want `gpt-4.1` to refactor a piece of JavaScript or Java code, and convert the `username` property of the `User` class to be `email` instead:
 
 ```typescript
 class User {
@@ -684,7 +689,7 @@ This time, there were no rejected prediction tokens, because the entire content 
 
 When using Predicted Outputs, you should consider the following factors and limitations.
 
-- Predicted Outputs are only supported with the GPT-4o, GPT-4o mini, GPT-4.1, GPT-4.1 mini, and GPT-4.1 nano series of models.
+- Predicted Outputs are only supported with the GPT-4o, GPT-4o mini, GPT-4.1, and GPT-4.1 mini series of models.
 - When providing a prediction, any tokens provided that are not part of the final completion are still charged at completion token rates. See the [`rejected_prediction_tokens` property of the `usage` object](https://developers.openai.com/api/reference/resources/chat#chat/object-usage) to see how many tokens are not used in the final response.
 - The following [API parameters](https://developers.openai.com/api/reference/resources/chat) are not supported when using Predicted Outputs:
   - `n`: values higher than 1 are not supported

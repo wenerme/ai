@@ -34,12 +34,27 @@ We are investigating the use of
 
 ## NFS server
 
-Installing the `nfs-kernel-server` package allows you to share directories with
-the clients running the GitLab application:
+Install the NFS server package to share directories with the nodes that run the GitLab application:
+
+### Ubuntu/Debian
 
 ```shell
 sudo apt-get update
 sudo apt-get install nfs-kernel-server
+```
+
+### RHEL/Oracle Linux/AlmaLinux 8/9/10 and Amazon Linux 2023
+
+```shell
+sudo dnf install nfs-utils
+sudo systemctl enable --now nfs-server
+```
+
+### openSUSE Leap 15.6 and SLES 15
+
+```shell
+sudo zypper install nfs-kernel-server
+sudo systemctl enable --now nfs-server
 ```
 
 ### Required features
@@ -86,11 +101,12 @@ which causes NFS clients to slow precipitously due to
 
 To disable NFS server delegation, do the following:
 
-1. On the NFS server, run:
+1. On the NFS server, create a `sysctl` configuration file and load it.
+   The file keeps the setting after a reboot.
 
    ```shell
-   echo 0 > /proc/sys/fs/leases-enable
-   sysctl -w fs.leases-enable=0
+   echo 'fs.leases-enable = 0' | sudo tee /etc/sysctl.d/90-gitlab-nfs.conf
+   sudo sysctl -p /etc/sysctl.d/90-gitlab-nfs.conf
    ```
 
 1. Restart the NFS server:
@@ -110,12 +126,28 @@ To disable NFS server delegation, do the following:
 
 ## NFS client
 
-The `nfs-common` provides NFS functionality without installing server components which
-we don't need running on the application nodes.
+Install the NFS client package on the nodes that run the GitLab application.
+On Ubuntu, Debian, openSUSE, and SLES, the client package doesn't include the NFS server.
+On RHEL-based distributions and Amazon Linux 2023, `nfs-utils` includes the NFS server,
+but the server stays disabled unless you enable it.
+
+### Ubuntu/Debian
 
 ```shell
-apt-get update
-apt-get install nfs-common
+sudo apt-get update
+sudo apt-get install nfs-common
+```
+
+### RHEL/Oracle Linux/AlmaLinux 8/9/10 and Amazon Linux 2023
+
+```shell
+sudo dnf install nfs-utils
+```
+
+### openSUSE Leap 15.6 and SLES 15
+
+```shell
+sudo zypper install nfs-client
 ```
 
 ### Mount options

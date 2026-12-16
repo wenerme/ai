@@ -312,11 +312,11 @@ description: Build with Claude models through the Messages API or Claude Managed
 
   ## What’s new
 
+  * December 16, 2026: [OpenTelemetry spans for advisor calls](https://platform.claude.com/docs/en/release-notes/overview#opentelemetry-advisor-call-spans) — API tracing now covers the advisor tool’s calls to its model.
+  * December 16, 2026: [OpenTelemetry spans for compactions](https://platform.claude.com/docs/en/release-notes/overview#opentelemetry-compaction-spans) — API tracing now covers compactions in Managed Agents sessions.
   * December 15, 2026: [Claude API calls from limited sandboxes](https://platform.claude.com/docs/en/release-notes/overview#managed-agents-limited-sandbox-api-calls) — The Claude API has started to reject more calls from Claude Managed Agents cloud sandboxes with limited network access, such as calls with another organization’s API key or token.
-  * December 15, 2026: [Terraform provider: arguments that take objects](https://platform.claude.com/docs/en/release-notes/overview#terraform-provider-object-arguments) — The latest Terraform provider release includes breaking changes: some arguments and attributes are now objects.
-  * December 14, 2026: [Plugins API out of beta](https://platform.claude.com/docs/en/release-notes/overview#plugins-api-out-of-beta) — The Plugins API is out of beta and no longer requires the ce-plugins-2026-09-01 beta header.
-  * December 11, 2026: [Delete projects in the new projects experience through the Compliance API](https://platform.claude.com/docs/en/release-notes/overview#compliance-api-delete-new-projects) — The Compliance API can delete projects in the new projects experience and their files.
-  * December 10, 2026: [Admin API project tags](https://platform.claude.com/docs/en/release-notes/overview#admin-api-project-tags) — You can now use the Admin API to manage the project tags that classify your Claude Enterprise organization’s usage and cost.
+  * December 15, 2026: [OpenTelemetry API tracing on Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/release-notes/overview#opentelemetry-api-tracing-google-cloud) — API tracing is now available on Claude Models on Google Cloud (Anthropic managed).
+  * December 15, 2026: [OpenTelemetry spans for the OpenAI-compatible endpoint](https://platform.claude.com/docs/en/release-notes/overview#opentelemetry-chat-completions-spans) — API tracing now covers requests to the OpenAI-compatible endpoint, POST /v1/chat/completions, with an anthropic.chat.completions.create span.
 
   [Release notes](https://platform.claude.com/docs/en/release-notes/overview)
 

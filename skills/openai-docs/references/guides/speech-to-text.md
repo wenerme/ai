@@ -1070,7 +1070,7 @@ Useful prompting scenarios include:
 - Preserving punctuation, capitalization, and filler words.
 - Selecting a preferred writing system for a language.
 
-For `whisper-1`, prompts have a 224-token limit and provide less control than the recommended transcription model. See [Improving reliability](#improving-reliability) if your workflow requires Whisper.
+For `whisper-1`, prompts have a 224-token limit.
 
 
 
@@ -1241,7 +1241,7 @@ For live audio from a microphone, call, or media stream, use the [Realtime trans
 
 ## Improving reliability
 
-If you use `whisper-1` for timestamps, subtitles, or translation, these techniques can improve recognition of uncommon words and acronyms. For new general-purpose transcription, start with `gpt-transcribe` and use [transcription context](#add-transcription-context) instead.
+To improve recognition of uncommon words and acronyms, give `gpt-transcribe` [context about the recording](#add-transcription-context). You can also use a text model to review the transcript.
 
 
 
@@ -1249,9 +1249,7 @@ If you use `whisper-1` for timestamps, subtitles, or translation, these techniqu
 
 
 
-The first method involves using the optional prompt parameter to pass a dictionary of the correct spellings.
-
-Whisper doesn't follow instructions like a general-purpose text model and accepts prompts of up to 224 tokens.
+Use `prompt` to show how to spell names and terms that occur in the recording.
 
 Prompt parameter
 
@@ -1263,7 +1261,7 @@ const openai = new OpenAI();
 
 const transcription = await openai.audio.transcriptions.create({
   file: fs.createReadStream("fixtures/speech.wav"),
-  model: "whisper-1",
+  model: "gpt-transcribe",
   response_format: "text",
   prompt:
     "ZyntriQix, Digique Plus, CynapseFive, VortiQore V8, EchoNix Array, OrbitalLink Seven, DigiFractal Matrix, PULSE, RAPT, B.R.I.C.K., Q.U.A.R.T.Z., F.L.I.N.T.",
@@ -1279,7 +1277,7 @@ client = OpenAI()
 audio_file = open("speech.wav", "rb")
 
 transcription = client.audio.transcriptions.create(
-    model="whisper-1",
+    model="gpt-transcribe",
     file=audio_file,
     response_format="text",
     prompt="ZyntriQix, Digique Plus, CynapseFive, VortiQore V8, EchoNix Array, OrbitalLink Seven, DigiFractal Matrix, PULSE, RAPT, B.R.I.C.K., Q.U.A.R.T.Z., F.L.I.N.T.",
@@ -1310,7 +1308,7 @@ func main() {
 	var transcription []byte
 	err = client.Post(context.Background(), "audio/transcriptions", openai.AudioTranscriptionNewParams{
 		File:           file,
-		Model:          openai.AudioModelWhisper1,
+		Model:          "gpt-transcribe",
 		ResponseFormat: openai.AudioResponseFormatText,
 		Prompt:         openai.String("ZyntriQix, Digique Plus, CynapseFive, VortiQore V8, EchoNix Array, OrbitalLink Seven, DigiFractal Matrix, PULSE, RAPT, B.R.I.C.K., Q.U.A.R.T.Z., F.L.I.N.T."),
 	}, &transcription)
@@ -1339,7 +1337,7 @@ try (HttpResponse result =
         .create(
             TranscriptionCreateParams.builder()
                 .file(Path.of(System.getenv("OPENAI_EXAMPLE_AUDIO_PATH")))
-                .model("whisper-1")
+                .model("gpt-transcribe")
                 .responseFormat(AudioResponseFormat.TEXT)
                 .prompt(
                     "ZyntriQix, Digique Plus, CynapseFive, VortiQore V8, EchoNix Array, "
@@ -1354,7 +1352,7 @@ try (HttpResponse result =
 using OpenAI.Audio;
 
 string key = Environment.GetEnvironmentVariable("OPENAI_API_KEY")!;
-string model = "whisper-1";
+string model = "gpt-transcribe";
 AudioClient client = new(model, key);
 
 await using FileStream audio = File.OpenRead("speech.wav");
@@ -1380,8 +1378,8 @@ client = OpenAI::Client.new
 audio = Pathname("speech.wav")
 transcript = client.audio.transcriptions.create(
   file: audio,
-  model: "whisper-1",
-  prompt: "The speaker says OpenAI and Responses API"
+  model: "gpt-transcribe",
+  prompt: "ZyntriQix, Digique Plus, CynapseFive, VortiQore V8, EchoNix Array, OrbitalLink Seven, DigiFractal Matrix, PULSE, RAPT, B.R.I.C.K., Q.U.A.R.T.Z., F.L.I.N.T."
 )
 raise "Expected a JSON transcript response" if transcript.is_a?(StringIO)
 
@@ -1394,12 +1392,10 @@ curl --request POST \
   --header "Authorization: Bearer $OPENAI_API_KEY" \
   --header 'Content-Type: multipart/form-data' \
   --form file=@/path/to/file/speech.mp3 \
-  --form model=whisper-1 \
+  --form model=gpt-transcribe \
   --form prompt="ZyntriQix, Digique Plus, CynapseFive, VortiQore V8, EchoNix Array, OrbitalLink Seven, DigiFractal Matrix, PULSE, RAPT, B.R.I.C.K., Q.U.A.R.T.Z., F.L.I.N.T."
 ```
 
-
-While it increases reliability, this technique is limited to 224 tokens, so your list of product identifiers needs to be relatively small for this to be a scalable solution.
 
 
 
@@ -1411,9 +1407,7 @@ While it increases reliability, this technique is limited to 224 tokens, so your
 
 
 
-The second method uses a text model to post-process the transcript.
-
-Provide instructions through the `system_prompt` variable. As with the transcription prompt, you can include company and product names.
+Give the text model the original transcript and the correct spellings of company and product names. Ask it to make only the necessary corrections.
 
 Post-processing
 
@@ -1430,8 +1424,7 @@ periods, commas, and capitalization, and use only the context provided.
 
 const transcript = await transcribe(audioFile);
 const completion = await openai.chat.completions.create({
-  model: "gpt-4.1",
-  temperature: temperature,
+  model: "gpt-6-luna",
   messages: [
     {
       role: "system",
@@ -1460,10 +1453,9 @@ context provided.
 """
 
 
-def generate_corrected_transcript(temperature, system_prompt, audio_file):
+def generate_corrected_transcript(system_prompt, audio_file):
     response = client.chat.completions.create(
-        model="gpt-4.1",
-        temperature=temperature,
+        model="gpt-6-luna",
         messages=[
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": transcribe(audio_file, "")},
@@ -1472,7 +1464,7 @@ def generate_corrected_transcript(temperature, system_prompt, audio_file):
     return response.choices[0].message.content
 
 
-corrected_text = generate_corrected_transcript(0, system_prompt, fake_company_filepath)
+corrected_text = generate_corrected_transcript(system_prompt, fake_company_filepath)
 ```
 
 ```go
@@ -1506,14 +1498,13 @@ func main() {
 	client := openai.NewClient()
 	transcription, err := client.Audio.Transcriptions.New(context.Background(), openai.AudioTranscriptionNewParams{
 		File:  file,
-		Model: openai.AudioModelGPT4oTranscribe,
+		Model: "gpt-transcribe",
 	})
 	if err != nil {
 		panic(err)
 	}
 	completion, err := client.Chat.Completions.New(context.Background(), openai.ChatCompletionNewParams{
-		Model:       "gpt-4.1",
-		Temperature: openai.Float(0),
+		Model: "gpt-6-luna",
 		Messages: []openai.ChatCompletionMessageParamUnion{
 			openai.SystemMessage(systemPrompt),
 			openai.UserMessage(transcription.Text),
@@ -1552,7 +1543,7 @@ var result =
         .create(
             TranscriptionCreateParams.builder()
                 .file(Path.of(System.getenv("OPENAI_EXAMPLE_AUDIO_PATH")))
-                .model("gpt-4o-transcribe")
+                .model("gpt-transcribe")
                 .build());
 
 var completion =
@@ -1561,8 +1552,7 @@ var completion =
         .completions()
         .create(
             ChatCompletionCreateParams.builder()
-                .model("gpt-4.1")
-                .temperature(0.0)
+                .model("gpt-6-luna")
                 .store(true)
                 .addSystemMessage(systemPrompt)
                 .addUserMessage(result.asTranscription().text())
@@ -1577,10 +1567,10 @@ using OpenAI.Audio;
 using OpenAI.Chat;
 
 string key = Environment.GetEnvironmentVariable("OPENAI_API_KEY")!;
-string model = "gpt-4.1";
+string model = "gpt-6-luna";
 ChatClient client = new(model, key);
 
-string transcriptionModel = "gpt-4o-transcribe";
+string transcriptionModel = "gpt-transcribe";
 AudioClient audio = new(transcriptionModel, key);
 
 await using FileStream source = File.OpenRead("speech.wav");
@@ -1596,13 +1586,11 @@ string systemPrompt =
     Only add necessary punctuation such as periods, commas, and
     capitalization, and use only the context provided.
     """;
-ChatCompletionOptions correctionOptions = new() { Temperature = 0 };
 ChatCompletion completion = await client.CompleteChatAsync(
     [
         new SystemChatMessage(systemPrompt),
         new UserChatMessage(transcription.Text),
-    ],
-    correctionOptions
+    ]
 );
 Console.WriteLine(completion.Content[0].Text);
 ```
@@ -1615,17 +1603,24 @@ client = OpenAI::Client.new
 audio = Pathname("speech.wav")
 transcript = client.audio.transcriptions.create(
   file: audio,
-  model: "gpt-4o-mini-transcribe"
+  model: "gpt-transcribe"
 )
 
 raise "Expected a JSON transcript response" if transcript.is_a?(StringIO)
 
 response = client.responses.create(
-  model: "gpt-4.1",
-  input: "Add punctuation and paragraph breaks without changing the words:\n#{transcript.text}"
+  model: "gpt-6-luna",
+  instructions: <<~PROMPT,
+    Correct spelling in the transcript using these company and product names:
+    ZyntriQix, Digique Plus, CynapseFive, VortiQore V8, EchoNix Array,
+    OrbitalLink Seven, DigiFractal Matrix, PULSE, RAPT, B.R.I.C.K.,
+    Q.U.A.R.T.Z., F.L.I.N.T. Only make necessary corrections to spelling,
+    punctuation, and capitalization. Return only the corrected transcript.
+  PROMPT
+  input: transcript.text
 )
 puts(response.output_text)
 ```
 
 
-A text model can correct misspellings and handle longer terminology lists than Whisper's 224-token prompt window. Evaluate corrections against the original audio to avoid changing what the speaker said.
+Check the corrections against the original audio to make sure they preserve what the speaker said.

@@ -16727,6 +16727,7 @@ Creates a work item.
 | `descriptionWidget` | [`WorkItemWidgetDescriptionInput`](input_objects.md#workitemwidgetdescriptioninput) | Input for description widget. |
 | `developmentWidget` | [`WorkItemWidgetDevelopmentCreateInput`](input_objects.md#workitemwidgetdevelopmentcreateinput) | Input for development widget. |
 | `discussionsToResolve` | [`WorkItemResolveDiscussionsInput`](input_objects.md#workitemresolvediscussionsinput) | Information required to resolve discussions in a noteable, when the work item is created. |
+| `escalationPolicyWidget` | [`WorkItemWidgetEscalationPolicyInput`](input_objects.md#workitemwidgetescalationpolicyinput) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Input for escalation policy widget. |
 | `escalationStatusWidget` | [`WorkItemWidgetEscalationStatusInput`](input_objects.md#workitemwidgetescalationstatusinput) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Input for escalation status widget. |
 | `healthStatusWidget` | [`WorkItemWidgetHealthStatusInput`](input_objects.md#workitemwidgethealthstatusinput) | Input for health status widget. |
 | `hierarchyWidget` | [`WorkItemWidgetHierarchyCreateInput`](input_objects.md#workitemwidgethierarchycreateinput) | Input for hierarchy widget. |
@@ -16819,7 +16820,6 @@ Records a decision in the decision log of a work item.
 | `question` | [`String`](scalars.md#string) | Question being decided. Required unless resolution is provided. |
 | `resolution` | [`WorkItemDecisionResolutionInput`](input_objects.md#workitemdecisionresolutioninput) | When present, records the decision as resolved at creation. Incompatible with options. |
 | `sourceLink` | [`String`](scalars.md#string) | URL of the comment, discussion, or external resource that prompted the decision. |
-| `title` | [`String`](scalars.md#string) | Deprecated in GitLab 19.6. Use `question`. |
 | `workItemId` | [`WorkItemID!`](scalars.md#workitemid) | Global ID of the work item. |
 
 ### `workItemDecisionCreate` fields {.no_toc}
@@ -16903,7 +16903,6 @@ Updates a decision in the decision log of a work item.
 | `resolvingNoteId` | [`NoteID`](scalars.md#noteid) | Global ID of the comment that resolved the decision. Can only be updated on resolved decisions. |
 | `selectedOptionContent` | [`String`](scalars.md#string) | Content of the selected option. Unless exactly one option is selected, a new selected option with this content is added and any selected options are deselected. Can only be updated on resolved decisions. |
 | `sourceLink` | [`String`](scalars.md#string) | URL of the comment, discussion, or external resource that prompted the decision. |
-| `title` | [`String`](scalars.md#string) | Deprecated in GitLab 19.6. Use `question`. |
 
 ### `workItemDecisionUpdate` fields {.no_toc}
 
@@ -17435,6 +17434,7 @@ Updates a work item by Global ID.
 | `currentUserTodosWidget` | [`WorkItemWidgetCurrentUserTodosInput`](input_objects.md#workitemwidgetcurrentusertodosinput) | Input for to-dos widget. |
 | `customFieldsWidget` | [`[WorkItemWidgetCustomFieldValueInputType!]`](input_objects.md#workitemwidgetcustomfieldvalueinputtype) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 17.10.Input for custom fields widget. |
 | `descriptionWidget` | [`WorkItemWidgetDescriptionInput`](input_objects.md#workitemwidgetdescriptioninput) | Input for description widget. |
+| `escalationPolicyWidget` | [`WorkItemWidgetEscalationPolicyInput`](input_objects.md#workitemwidgetescalationpolicyinput) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Input for escalation policy widget. |
 | `escalationStatusWidget` | [`WorkItemWidgetEscalationStatusInput`](input_objects.md#workitemwidgetescalationstatusinput) | Introduced as an [experiment](../../../policy/development_stages_support.md#experiment) in GitLab 19.7.Input for escalation status widget. |
 | `healthStatusWidget` | [`WorkItemWidgetHealthStatusInput`](input_objects.md#workitemwidgethealthstatusinput) | Input for health status widget. |
 | `hierarchyWidget` | [`WorkItemWidgetHierarchyUpdateInput`](input_objects.md#workitemwidgethierarchyupdateinput) | Input for hierarchy widget. |

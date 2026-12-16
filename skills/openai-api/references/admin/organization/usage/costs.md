@@ -14,6 +14,14 @@ Get costs details for the organization.
 
   Return only costs for these API keys.
 
+- `api_source: optional "agents_api" or "unlabeled"`
+
+  Filter by product attribution. agents_api selects activity attributed to Agents; unlabeled selects all other activity this endpoint reports, including missing or unknown attribution. Unlabeled does not necessarily mean Direct API usage. Omit to include all eligible sources.
+
+  - `"agents_api"`
+
+  - `"unlabeled"`
+
 - `bucket_width: optional "1d" (default: "1d")`
 
   Width of each time bucket in response. Currently only `1d` is supported, default to `1d`.
@@ -24,9 +32,9 @@ Get costs details for the organization.
 
   End time (Unix seconds) of the query time range, exclusive.
 
-- `group_by: optional array of "project_id" or "user_id" or "line_item" or 3 more`
+- `group_by: optional array of "project_id" or "user_id" or "line_item" or 4 more`
 
-  Group the costs by the specified fields. Supported fields include `project_id`, `user_id`, `line_item`, `api_key_id`, `api_source`, and `completion_window`. Support for combining `user_id` with `project_id` grouping or the `project_ids` filter depends on the organization and requested time range. Unsupported combinations return HTTP 400. When grouped by `api_source`, results use `agents_api` for attributed Agents API activity and `unlabeled` for all other activity. Without source grouping, `api_source` is null. When grouped by `completion_window`, results use `2h`, `8h`, or `unlabeled` when no known or applicable window is available. Without window grouping, `completion_window` is null. Unlabeled does not imply Standard traffic. The field may be omitted when completion-window reporting is unavailable. Batch's 24h window and legacy Flex scheduling are not included. Existing line item names and exact-name filters are unchanged. Keep the same grouping and filters when following `next_page`.
+  Group the costs by the specified fields. Supported fields include `project_id`, `user_id`, `line_item`, `api_key_id`, `model_family`, `api_source`, and `completion_window`. Support for combining `user_id` with `project_id` grouping or the `project_ids` filter depends on the organization and requested time range. Unsupported combinations return HTTP 400. When grouped by `api_source`, results use `agents_api` for attributed Agents API activity and `unlabeled` for all other activity. Without source grouping, `api_source` is null. When grouped by `model_family`, results include the billing reporting-family label. Charges without a mapping remain in the null family group so totals still reconcile. Without family grouping, `model_family` is null, including when a family filter is used. Family names may be added over time; clients should accept names they do not recognize. When grouped by `completion_window`, results use `2h`, `8h`, or `unlabeled` when no known or applicable window is available. Without window grouping, `completion_window` is null. Unlabeled does not imply Standard traffic. The field may be omitted when completion-window reporting is unavailable. Batch's 24h window and legacy Flex scheduling are not included. Existing line item names and exact-name filters are unchanged. Keep the same grouping and filters when following `next_page`.
 
   - `"project_id"`
 
@@ -35,6 +43,8 @@ Get costs details for the organization.
   - `"line_item"`
 
   - `"api_key_id"`
+
+  - `"model_family"`
 
   - `"api_source"`
 
@@ -46,7 +56,63 @@ Get costs details for the organization.
 
 - `line_items: optional array of string`
 
-  Return only costs for these exact line item names. Each value must match the complete `line_item` value, for example `gpt-6.2-astra, input_tokens`.
+  Return only costs for these exact line item names. Each value must match the complete `line_item` value, for example `gpt-6.3-astra, input_tokens`.
+
+- `model_families: optional string or "gpt-5.5" or "gpt-5.4" or "gpt-5.2" or 6 more or array of CostModelFamily`
+
+  Filter by exact billing reporting-family names. Pass one name or repeat model_families[] for multiple names; any listed name may match, and other filters still apply. Unknown nonempty names match no records. Omit for all families. Empty strings, empty arrays, and empty array entries are invalid. Wildcards, aliases, and a selector for the null family are not supported.
+
+  - `string`
+
+    `minLength: 1`
+
+  - `"gpt-5.5" or "gpt-5.4" or "gpt-5.2" or 6 more`
+
+    - `"gpt-5.5"`
+
+    - `"gpt-5.4"`
+
+    - `"gpt-5.2"`
+
+    - `"gpt-5.1"`
+
+    - `"gpt-5"`
+
+    - `"gpt-4.1"`
+
+    - `"gpt-4o"`
+
+    - `"o3"`
+
+    - `"o4-mini"`
+
+  - `array of CostModelFamily`
+
+    `minItems: 1`
+
+    - `string`
+
+      `minLength: 1`
+
+    - `"gpt-5.5" or "gpt-5.4" or "gpt-5.2" or 6 more`
+
+      - `"gpt-5.5"`
+
+      - `"gpt-5.4"`
+
+      - `"gpt-5.2"`
+
+      - `"gpt-5.1"`
+
+      - `"gpt-5"`
+
+      - `"gpt-4.1"`
+
+      - `"gpt-4o"`
+
+      - `"o3"`
+
+      - `"o4-mini"`
 
 - `page: optional string`
 
@@ -66,7 +132,7 @@ Get costs details for the organization.
 
     - `"bucket"`
 
-  - `results: array of object { amount, line_item, object, 9 more }`
+  - `results: array of object { amount, line_item, object, 10 more }`
 
     - `amount: object { currency, value }`
 
@@ -101,6 +167,10 @@ Get costs details for the organization.
     - `model: optional string or null`
 
       The model associated with the billed product, including purchased capacity. This may differ from the model ID used in a request, including fine-tuned model IDs. Null when line_item is null or a model association is unavailable or not applicable.
+
+    - `model_family: optional string or null`
+
+      Billing reporting-family label when grouped by model_family. Null for charges without a mapping, or when not grouped by family, even if filtered. New labels may be added, and some labels describe non-model charges.
 
     - `quantity: optional number or null`
 
@@ -169,6 +239,8 @@ curl "https://api.openai.com/v1/organization/costs?start_time=1796256000" \
           "line_item": null,
           "model": null,
           "token_type": null,
+          "model_family": null,
+          "api_source": null,
           "completion_window": null,
           "project_id": null
         }
@@ -205,8 +277,8 @@ curl "https://api.openai.com/v1/organization/costs?start_time=1796256000&end_tim
                         "value": 0.06,
                         "currency": "usd"
                     },
-                    "line_item": "gpt-6.2-astra, input_tokens",
-                    "model": "gpt-6.2-astra",
+                    "line_item": "gpt-6.3-astra, input_tokens",
+                    "model": "gpt-6.3-astra",
                     "token_type": "input",
                     "completion_window": "2h",
                     "project_id": null,

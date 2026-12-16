@@ -578,8 +578,10 @@ For projects with a security policy:
 For projects that use GitLab Secrets Manager:
 
 > [!warning]
-> All secrets in GitLab Secrets Manager for the group, its subgroups, and its projects are
+> If you transfer the project to a different top-level group or to a personal namespace,
+> all secrets in GitLab Secrets Manager for the project are
 > [permanently deleted during the transfer](../../ci/secrets/secrets_manager/_index.md#transfer-of-a-project-or-group).
+> A transfer inside the same top-level group keeps the secrets.
 
 For projects with name or path conflicts:
 

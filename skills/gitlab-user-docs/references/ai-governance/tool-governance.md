@@ -156,6 +156,9 @@ or .
 To allow the tool in the Developer Flow, set
 to .
 
+The Developer Flow does not start when `run_command` is blocked, or when `create_file_with_contents`,
+`edit_file`, `mkdir`, and `run_tests` are all blocked.
+
 ### External surfaces for GitLab Duo
 
 - [Introduced](https://gitlab.com/groups/gitlab-org/-/work_items/24939) in GitLab 19.7 [with a feature flag](../../administration/feature_flags/_index.md) named `duo_tool_governance_messaging_surface`. Disabled by default.
